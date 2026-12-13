@@ -120,9 +120,10 @@ def main() -> int:
     checks = {"F0": sp.simplify(b0 - 1) == 0 or sp.simplify(b0 + 1) == 0, "F1": bool(f1),
               "F2_in_literature_band": -2 <= d <= -1, "F3_kappa_derived": abs(d) <= mp.mpf("0.3")}
     print(json.dumps(out, indent=1), json.dumps(checks))
-    (_HERE / "alpha-formation-amplitude.witness.json").write_text(json.dumps(
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    (_HERE / "alpha-formation-amplitude.witness.json").write_text(json.dumps(q0_stamped(
         {"id": "alpha-formation-amplitude-212Po", "prereg": "PREREGISTRATION.md", "exact": res, "data": out,
-         "checks": {k: bool(v) for k, v in checks.items()}}, indent=1) + "\n")
+         "checks": {k: bool(v) for k, v in checks.items()}}, "proton"), indent=1) + "\n")
     return 0
 
 

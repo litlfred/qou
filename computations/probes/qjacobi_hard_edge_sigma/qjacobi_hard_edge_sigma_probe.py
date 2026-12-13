@@ -51,8 +51,9 @@ def main():
     checks = {"J1_A_within_15pct": rA is not None and abs(mp.mpf(rA) - 1) <= mp.mpf("0.15"),
               "J2_sigma_A_independent": False}
     print(json.dumps(checks))
-    (HERE / "qjacobi-hard-edge-sigma.witness.json").write_text(json.dumps(
-        {"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, indent=1) + "\n")
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    (HERE / "qjacobi-hard-edge-sigma.witness.json").write_text(json.dumps(q0_stamped(
+        {"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, "proton"), indent=1) + "\n")
 
 
 if __name__ == "__main__":

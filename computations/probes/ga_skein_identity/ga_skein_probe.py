@@ -23,4 +23,4 @@ for name, k, ref in (("53", sp.Rational(5, 12), "1.254504"), ("sG", sp.Rational(
     out[f"I3_{name}_g_at_q0"] = mp.nstr(g, 10); out[f"I3_{name}_rel_vs_recorded"] = mp.nstr(abs(g - mp.mpf(ref))/mp.mpf(ref), 4)
 out["I3_pass"] = bool(all(mp.mpf(out[f"I3_{x}_rel_vs_recorded"]) < mp.mpf("1e-6") for x in ("53", "sG")))
 out["seen_after_the_fact_k_for_PDG_1.2754"] = mp.nstr((mp.mpf("1.2754") - mp.mpf(5)/4)/((1/V2n - 1)/4), 6)
-print(json.dumps(out, indent=1)); json.dump(out, open("ga_skein.witness.json", "w"), indent=1)
+print(json.dumps(out, indent=1)); json.dump(__import__("qou_substrate.witness",fromlist=["q0_stamped"]).q0_stamped(out, "proton"), open("ga_skein.witness.json", "w"), indent=1)

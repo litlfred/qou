@@ -63,9 +63,10 @@ def main() -> int:
     checks = {"N1_within_0p25dex": all(abs(mp.mpf(r["dex_pred"])) <= mp.mpf("0.25") for r in rows.values()),
               "N2_closer_than_qs": all(abs(mp.mpf(r["dex_pred"])) < abs(mp.mpf(r["dex_qs5"])) for r in rows.values())}
     print(json.dumps(checks, indent=1))
-    (_HERE / "rn-ra.witness.json").write_text(json.dumps({"id": "alpha-radial-rn-ra", "prereg": "PREREGISTRATION-rn-ra.md",
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    (_HERE / "rn-ra.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-radial-rn-ra", "prereg": "PREREGISTRATION-rn-ra.md",
         "data": {"S_req": {k: mp.nstr(v, 10) for k, v in sreq.items()}, "rho": {k: mp.nstr(v, 10) for k, v in rho.items()},
-                 "rows": rows, "checks": checks}}, indent=1) + "\n")
+                 "rows": rows, "checks": checks}}, "proton"), indent=1) + "\n")
     return 0
 
 

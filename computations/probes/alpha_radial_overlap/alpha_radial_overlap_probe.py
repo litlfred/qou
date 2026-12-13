@@ -48,8 +48,9 @@ def main() -> int:
               "K3_touching_rho_larger": rhot > rho0}
     out["checks"] = checks
     print(json.dumps(checks, indent=1))
-    (_HERE / "alpha-radial-overlap.witness.json").write_text(json.dumps({"id": "alpha-radial-overlap",
-        "prereg": "PREREGISTRATION.md", "data": out}, indent=1) + "\n")
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    (_HERE / "alpha-radial-overlap.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-radial-overlap",
+        "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1) + "\n")
     return 0
 
 

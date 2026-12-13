@@ -147,5 +147,7 @@
     "as_predicted": true,
     "average_share_inside1_across_quarter": "7/16"
   },
-  "all_predictions_held": true
+  "all_predictions_held": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact Fraction arithmetic on lattice counts; no q0 is read"
 }

@@ -54,9 +54,10 @@ def main() -> int:
     checks = {"P1_N128_within_0p21": all(abs(mp.mpf(v)) <= mp.mpf("0.21") for v in out["N128"].values()),
               "P2_N126_within_0p21": all(abs(mp.mpf(v)) <= mp.mpf("0.21") for v in out["N126"].values())}
     print(json.dumps(checks))
-    (_HERE / "proton-side.witness.json").write_text(json.dumps({"id": "alpha-qs-proton-side",
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    (_HERE / "proton-side.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-qs-proton-side",
         "prereg": "PREREGISTRATION-proton-side.md", "S_req": {k: mp.nstr(v, 10) for k, v in sreq.items()},
-        "data": out, "checks": checks}, indent=1) + "\n")
+        "data": out, "checks": checks}, "proton"), indent=1) + "\n")
     return 0
 
 

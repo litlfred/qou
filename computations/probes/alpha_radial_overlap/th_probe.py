@@ -61,9 +61,10 @@ def main() -> int:
     checks = {"T1_qs_within_0p21dex": abs(mp.mpf(r["dex_qs5"])) <= mp.mpf("0.21"),
               "T2_trend_continues": mp.mpf(r["dex_qs5"]) >= mp.mpf("-0.031")}
     print(json.dumps(checks, indent=1))
-    (_HERE / "th.witness.json").write_text(json.dumps({"id": "alpha-quasispin-th", "prereg": "PREREGISTRATION-th.md",
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    (_HERE / "th.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-quasispin-th", "prereg": "PREREGISTRATION-th.md",
         "data": {"S_req": {k: mp.nstr(v, 10) for k, v in sreq.items()}, "rho": {k: mp.nstr(v, 10) for k, v in rho.items()},
-                 "rows": rows, "checks": checks}}, indent=1) + "\n")
+                 "rows": rows, "checks": checks}}, "proton"), indent=1) + "\n")
     return 0
 
 

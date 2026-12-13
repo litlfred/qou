@@ -3,7 +3,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
 from mpmath import mp, mpf, nstr, sqrt
 import composite_beta_error_split_probe as P
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 rows, qn = P.load(); meas, bame = P.measured_set()
 T = []
@@ -29,4 +29,4 @@ out = dict(n_tail=len(tail), n_rest=len(rest), slope_c_MeV=nstr(c, 6), R2_out_ta
            P4_confirmed=bool(r2 > mpf("0.5")), P5_confirmed=bool(rms_t / rms_r < mpf("1.3")))
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-slope.witness.json"),
-    dict(description="Diagnostic leave-tail-out isospin slope vs the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out))
+    q0_stamped(dict(description="Diagnostic leave-tail-out isospin slope vs the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "proton"))

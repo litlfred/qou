@@ -8,7 +8,7 @@ set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
 from codata_constants import M_E_MEV
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import composite_beta_error_split_probe as P
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
@@ -55,4 +55,4 @@ out["P17_confirmed"] = bool(not any(mpf("0.8") <= f <= mpf("1.2") for f in fr.va
 out["P18_confirmed"] = bool(abs(mpf(out["candidates"][best]["composite_beta_median"]) / med0 - 1) < mpf("0.25"))
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(HERE, "beta-bond-class-split.witness.json"),
-    dict(description="Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out))
+    q0_stamped(dict(description="Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out), "proton"))

@@ -3,26 +3,122 @@
   "name": "witness-float64-padding-audit",
   "description": "Values serialized at high precision that are really float64 expansions \u2014 fake precision. Honest zero-padding of exact short values is not flagged.",
   "data": {
-    "occurrences": 1,
-    "distinct_values": 1,
-    "files": 1,
-    "live_files": 1,
-    "new_not_baselined": 1,
+    "occurrences": 17,
+    "distinct_values": 13,
+    "files": 3,
+    "live_files": 3,
+    "new_not_baselined": 17,
     "rows": [
       {
-        "file": "computations/c-alpha-from-Q-beta-trace.witness.json",
-        "field": "data.route_A_topological.c_alpha_MeV",
-        "value": "2.42698950704001203959592203318607062101364135742187500000000",
-        "real_value": "2.426989507040012"
+        "file": "computations/h2o-bond-angle-magnitude-vsepr.witness.json",
+        "field": "data.narrowing_pred_n1_deg",
+        "value": "2.76477886425744090459488688793499022722244262695312500000000",
+        "real_value": "2.764778864257441"
+      },
+      {
+        "file": "computations/h2o-bond-angle-magnitude-vsepr.witness.json",
+        "field": "data.narrowing_observed_deg",
+        "value": "4.97119999999999961914909363258630037307739257812500000000000",
+        "real_value": "4.9712"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "assertions[5].computed",
+        "value": "746.418007597966834509861655533313751220703125000000000000000",
+        "real_value": "746.4180075979668"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "assertions[5].expected",
+        "value": "746.418007597966834509861655533313751220703125000000000000000",
+        "real_value": "746.4180075979668"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "assertions[6].computed",
+        "value": "381.418818658681516353681217879056930541992187500000000000000",
+        "real_value": "381.4188186586815"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "assertions[6].expected",
+        "value": "381.418818658681516353681217879056930541992187500000000000000",
+        "real_value": "381.4188186586815"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "parameters.z_markov",
+        "value": "0.612688037146465247495541461830725893378257751464843750000000",
+        "real_value": "0.6126880371464652"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "data.topological_mass.borromean_mass_ratio_me",
+        "value": "746.418007597966834509861655533313751220703125000000000000000",
+        "real_value": "746.4180075979668"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "data.topological_mass.borromean_mass_ratio_err",
+        "value": "0.0000166056553304849268412959895080405203771078959107398986816406",
+        "real_value": "1.6605655330484927e-05"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "data.topological_mass.borromean_mass_MeV",
+        "value": "381.418818658681516353681217879056930541992187500000000000000",
+        "real_value": "381.4188186586815"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "data.skein_ratio.codata_m_n_over_m_p",
+        "value": "1.00137841946336236809145248116692528128623962402343750000000",
+        "real_value": "1.0013784194633624"
+      },
+      {
+        "file": "computations/mass-from-q-symbolic.witness.json",
+        "field": "data.error_budget.borromean_mass_rel_err",
+        "value": "0.0000000222471258215262812719618522750569811208265491586644202470779",
+        "real_value": "2.224712582152628e-08"
+      },
+      {
+        "file": "computations/molecular-frobenius-lp.witness.json",
+        "field": "data.molecules[0].predicted_eV",
+        "value": "8.80229922140752840675759216537699103355407714843750000000000",
+        "real_value": "8.802299221407528"
+      },
+      {
+        "file": "computations/molecular-frobenius-lp.witness.json",
+        "field": "data.molecules[1].predicted_eV",
+        "value": "10.0925582006716272331914296955801546573638916015625000000000",
+        "real_value": "10.092558200671627"
+      },
+      {
+        "file": "computations/molecular-frobenius-lp.witness.json",
+        "field": "data.molecules[2].predicted_eV",
+        "value": "13.4567442675621702363741860608570277690887451171875000000000",
+        "real_value": "13.45674426756217"
+      },
+      {
+        "file": "computations/molecular-frobenius-lp.witness.json",
+        "field": "data.molecules[3].predicted_eV",
+        "value": "15.3359237142897715244771461584605276584625244140625000000000",
+        "real_value": "15.335923714289772"
+      },
+      {
+        "file": "computations/molecular-frobenius-lp.witness.json",
+        "field": "data.molecules[4].predicted_eV",
+        "value": "55.5568832582856373392132809385657310485839843750000000000000",
+        "real_value": "55.55688325828564"
       }
     ]
   },
   "scriptFile": "witness_float64_padding_audit.py",
   "scriptHash": "9248499631dc",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
-  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
+  "scriptCommitSha": "660134ceac4c3ad3284202e177d83106f5d88e8a",
+  "commitSha": "bb13d727e36f375a94bca71678f0e508157a9c6e",
   "engine": "python",
-  "computedAt": "2026-12-06T14:47:58.213361+00:00",
+  "computedAt": "2026-12-13T03:48:26.752219+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

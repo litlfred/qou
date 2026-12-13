@@ -223,5 +223,7 @@
   "writhe": 9,
   "jones": "-s**26 + s**24 - s**22 + s**20 - s**18 + s**16 - s**14 + s**12 + s**8",
   "closure_by_jones": "T(2,9)"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact braid/sympy word and Lean-text checks of the dictionary; no q0 is read"
 }

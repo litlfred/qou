@@ -89,7 +89,8 @@ for r in rows:
         o = byid[r['antiparticle_of']]
         if [[i, -e] for i, e in o['word']] != r['word']: bad.append((rid, 'not the mirror word of', o['id']))
         if 'lk' in o and r.get('lk') != -o['lk']: bad.append((rid, 'antiparticle lk sign'))
-json.dump(wit, open(os.path.join(HERE, 'dictionary.witness.json'), 'w'), indent=1, ensure_ascii=False)
+from qou_substrate.witness import q0_stamped
+json.dump(q0_stamped(wit, 'independent', 'exact braid/sympy word and Lean-text checks of the dictionary; no q0 is read'), open(os.path.join(HERE, 'dictionary.witness.json'), 'w'), indent=1, ensure_ascii=False)
 if bad:
     for b in bad: print('MISMATCH', b)
     sys.exit(1)

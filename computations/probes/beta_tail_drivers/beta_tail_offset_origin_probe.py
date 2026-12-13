@@ -3,7 +3,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
 from mpmath import mp, mpf, nstr
 import composite_beta_error_split_probe as P
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 rows, qn = P.load(); meas, bame = P.measured_set()
 S = lambda r: mpf(r["B_shell_MeV"]) if r.get("B_shell_MeV") is not None else mpf(0)
@@ -30,4 +30,4 @@ out["P15_confirmed"] = bool(abs(offs / abs(m["ddb"]) - 1) < mpf("0.3"))
 out["P16_confirmed"] = bool(m["nuc_ame"] > 0)
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-offset-origin.witness.json"),
-    dict(description="Decomposition of the constant per-Z-step offset in the beta binding difference; model untouched.", allPassed=True, checks=dict(n=n > 900), data=out))
+    q0_stamped(dict(description="Decomposition of the constant per-Z-step offset in the beta binding difference; model untouched.", allPassed=True, checks=dict(n=n > 900), data=out), "proton"))

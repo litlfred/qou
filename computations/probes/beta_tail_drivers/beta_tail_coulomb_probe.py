@@ -3,7 +3,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
 from mpmath import mp, mpf, nstr
 import composite_beta_error_split_probe as P
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 rows, qn = P.load(); meas, bame = P.measured_set()
 T = []
@@ -26,4 +26,4 @@ out["P11_confirmed"] = bool(out["neg_ddb"] > len(T) / 2)
 print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
 for r in out["rows"]: print(r)
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-coulomb.witness.json"),
-    dict(description="Diagnostic: Coulomb-step change needed to remove the beta tail error; nothing wired.", allPassed=True, checks=dict(n=len(T) > 0), data=out))
+    q0_stamped(dict(description="Diagnostic: Coulomb-step change needed to remove the beta tail error; nothing wired.", allPassed=True, checks=dict(n=len(T) > 0), data=out), "proton"))

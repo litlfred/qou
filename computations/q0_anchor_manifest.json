@@ -10,6 +10,16 @@
     "qbeta_decay_sdp_extended_ck"
   ],
   "physical_proton": [
+    "shell_sign_test_probe",
+    "tensor_arm",
+    "deformation_arm",
+    "diatomic_re_conditional_rows_witness",
+    "coupled_qou_beyond_sm_predictive_probe",
+    "f3c_eigenphase_kenyon_probe",
+    "f3c_framed_colour_tower_probe",
+    "f3c_h3_massive_chain_probe",
+    "f3c_kenyon_ust_probe",
+    "f6b_colour_tower_probe",
     "dirac_point_probe",
     "folded_yukawa_probe",
     "kruppa_radius_probe",

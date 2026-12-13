@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from mpmath import mp, mpf, nstr, sqrt
 import composite_beta_error_split_probe as P
 from qou_substrate.constants import Q_MP
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 q = mpf(Q_MP)
 br = lambda n: (q ** n - q ** (-n)) / (q - 1 / q)
@@ -34,4 +34,4 @@ out["P6_confirmed"] = bool(rms(tail, "new") / rms(tail, "ddb") - 1 <= mpf("-0.1"
 out["P7_confirmed"] = bool(med(T, "new") / med(T, "ddb") - 1 <= mpf("0.02"))
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-pairing.witness.json"),
-    dict(description="Diagnostic unfitted pairing shape on the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out))
+    q0_stamped(dict(description="Diagnostic unfitted pairing shape on the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "proton"))
