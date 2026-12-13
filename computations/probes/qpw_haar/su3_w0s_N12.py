@@ -154,17 +154,24 @@ def add(r, rhs=0):
             piv[c] = (row, rhs); rank += 1
             return
     if rhs: print("INCONSISTENT mod p")
-add({idx[()]: F(1)}, 1)
-for r_ in IR:
+import pickle, os as _os
+CK='/home/user/qou/computations/probes/qpw_haar/N12.ckpt'
+skip=0
+if _os.path.exists(CK):
+    piv, rank, skip = pickle.load(open(CK,'rb')); print('resumed rank',rank,'skip',skip,flush=True)
+else:
+    add({idx[()]: F(1)}, 1)
+for r_ in ([] if skip else IR):
     if any(wt(k)!=(0,0,0) for k in r_): continue
     row = {}
     for k, c in r_.items(): row[idx[k]] = row.get(idx[k], 0) + c
     add(row)
-t0 = time.time(); cnt = 0
+t0 = time.time(); cnt = 0; _lastck = time.time()
 for x in mons:
     if rank == n: break
     if wt(x)!=(0,0,0): continue
     cnt += 1
+    if cnt <= skip: continue
     byleft = {}
     for (w1, w2), c in delta(x).items(): byleft.setdefault(w1, {}); byleft[w1][w2] = byleft[w1].get(w2, 0) + c
     perm = {}
@@ -176,6 +183,8 @@ for x in mons:
                 if wt(w2)==(0,0,0): row[idx[w2]] = row.get(idx[w2], 0) + cm * c
     sub = perm.setdefault((), {}); sub[idx[x]] = sub.get(idx[x], 0) - 1
     for r in perm.values(): add(r)
+    if cnt % 100 == 0 and time.time()-_lastck > 300:
+        pickle.dump((piv, rank, cnt), open(CK+'.tmp','wb')); _os.replace(CK+'.tmp', CK); _lastck = time.time()
     if cnt % 200 == 0: print("x", cnt, "deg", len(x), "rank", rank, "/", n, "%.0fs" % (time.time()-t0), flush=True)
 print("modular rank", rank, "of", n, "rows", nrows, "in %.1fs" % (time.time() - t1), flush=True)
 sol = {}
