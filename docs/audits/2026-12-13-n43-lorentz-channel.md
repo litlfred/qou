@@ -107,3 +107,23 @@ anticommutes with the odd (kinetic) part, $V$ commutes with everything. Corpus a
 * The only central (spin-scalar, $\Gamma$-commuting) phase in the corpus braid structure is the framing/writhe
   $U(1)$ factor ($\theta$, $q^{-Ne}$). Reading: it is the candidate carrier of $V$. The framed-trace reading strips
   it ("framed traces see no writhe"), which would put the corpus in the one-channel case. Not derived.
+
+## The curl-factor Reading has no instance (owner card 2026-12-13, "Add content field, test instance")
+
+The first version of `SpinOrbitCurlWeightReading` only defined `w = q⁻²z`, so any field gave a one-line
+instance and the class asserted nothing. It now carries a content field, `ls_match`. On `V_l ⊗ V_{1/2}`
+the monodromy `R₂₁R₁₂` has eigenvalues `q^(2l)` and `q^(−2l−2)`, and `2L·S` takes the values `l` and
+`−(l+1)`. So the monodromy's `l·s` coefficient is `b_l = (q^(2l) − q^(−2l−2))/(2l+1) = q⁻¹(q − q⁻¹)[2l+1]/(2l+1)`.
+The Reading requires `(q − 1)·w·(2l+1) = c·(q^(2l) − q^(−2l−2))` for every `l ≥ 1`, with a single
+normalisation `c`.
+
+`no_instance_of_one_lt` (Lean, sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`) proves
+there is no such instance over `ℝ` with `q > 1`. The rungs `l = 1, 2` force `5(q² − q⁻⁴) = 3(q⁴ − q⁻⁶)`.
+But `5(q² − q⁻⁴) − 3(q⁴ − q⁻⁶) = −q⁻¹(q − q⁻¹)³(3(q² + q⁻²) + 4)`, which is strictly negative for `q > 1`,
+so the equality cannot hold.
+
+Scope: this is a scope-(b) exclusion, and the invariant is the `l`-shape `[2l+1]/(2l+1)`. The proof uses
+only `w ≠ 0`, so it excludes every `l`-independent spin-orbit weight read off the braid monodromy, not just
+`1/[2]`. The two sides agree at first and second order in `log q` and first differ at third order, so a
+constant weight survives only as a leading-order statement. N43's ½ therefore stays the Lorentz-split
+choice of the well.
