@@ -1,13 +1,13 @@
 ---
 # qou-ov94
 title: 'SM gap: exponent a in the electromagnetic factor q^(a Q1 Q2) (N-table F8)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:37Z
-updated_at: 2026-12-13T12:23:37Z
+updated_at: 2026-12-13T12:31:26Z
 parent: qou-4iop
 ---
 
@@ -21,7 +21,7 @@ folio/quantum-observable-universe/lean/QOU/StandardModel/HyperchargeInputs (clas
 Instantiate HyperchargeInputs, then derive a; or name a. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
 
 ## Owner thread
-unowned
+thread "Settle weak carrier and EM exponent" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW), claimed 2026-12-13, branch claude/project-thread-corfiw
 
 ## Source
 PR 14062 §4 T1; PR 14071 F8. Epic qou-4iop, milestone qou-htfv.

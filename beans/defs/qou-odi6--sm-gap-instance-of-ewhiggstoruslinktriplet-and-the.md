@@ -1,13 +1,13 @@
 ---
 # qou-odi6
 title: 'SM gap: instance of EWHiggsTorusLinkTriplet, and the weak carrier reading T(2,4) versus T(3,5) (ledger C6)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:32Z
-updated_at: 2026-12-13T12:23:32Z
+updated_at: 2026-12-13T12:31:26Z
 parent: qou-4iop
 ---
 
@@ -21,7 +21,7 @@ knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean : EWHiggsT
 Derive the selection principle that picks the triplet, and state which object is the boson and which the force carrier; or name the reading in the N-table. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
 
 ## Owner thread
-unowned
+thread "Settle weak carrier and EM exponent" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW), claimed 2026-12-13, branch claude/project-thread-corfiw
 
 ## Source
 PR 14055 §3b, §7 C6; PR 14062 §3c. Epic qou-4iop, milestone qou-htfv.
