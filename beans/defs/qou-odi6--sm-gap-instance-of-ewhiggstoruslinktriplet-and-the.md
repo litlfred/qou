@@ -31,3 +31,6 @@ Already claimed by thread "Settle weak carrier and EM exponent"; not double-clai
 
 ## 2026-12-13T12:43:44Z result (PR 14098, issue 14097)
 Reduced to one premise: the weak label on T(3,5) is a role, not a carrier. Lean WeakCarrierComponents.lean (sorry-free): sigma_0^4 closes to 2 components, (sigma_0 sigma_1)^5 to 1, so T(3,5) is not an EW particle under N12's two-component rule; W = T(2,4). No ACCURACY line reads T(3,5); its only number-bearing use is [10]_q in alpha_EM. Label clash: 45 blocks "weak", electroweak-higgs-torus-link-triplet says "EM/strong sector" (owner wording decision). Still open: selection principle C1, instance of EWHiggsTorusLinkTriplet. Audit docs/audits/2026-12-13-weak-carrier-and-em-exponent.md.
+
+## Owner ruling 2026-12-13 13:54Z
+"Keep 'weak' as a role label": T(3,5) is the saturating weak-vertex carrier as a role, not an EW gauge boson (N12, one-component closure). The triplet block's wording is now "saturating force carriers" (PR #14098, 85ee5f5e32). Still open: C1 selection, C_sector, and no instance of EWHiggsTorusLinkTriplet (named choices, N12).
