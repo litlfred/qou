@@ -4,7 +4,7 @@ FILES={"HF":"hydrogen_fluoride","OH":"Hydroxyl_radical","NH":"Imidogen","CH":"Me
 ATOMS={"HF":("H","F"),"OH":("O","H"),"NH":("N","H"),"CH":("C","H"),"CS":("C","S"),"SO":("S","O"),"PN":("P","N"),"CN":("C","N"),"C2":("C","C"),"S2":("S","S"),"BrCl":("Br","Cl"),"ClF":("Cl","F"),"IBr":("I","Br"),"Se2":("Se","Se"),"Te2":("Te","Te"),"BH":("B","H"),"LiH":("Li","H"),"NaH":("Na","H"),"NaCl":("Na","Cl"),"SiO":("Si","O"),"LiF":("Li","F"),"KCl":("K","Cl"),"B2":("B","B"),"Si2":("Si","Si")}
 res={}
 for k,f in FILES.items():
-    t=open(f"library/nist-blind27-text/{f}.txt").read().split("\n")
+    t=open(f"computations/data/nist-blind27-text/{f}.txt").read().split("\n")
     has=any("Constants of diatomic molecules" in l for l in t)
     end=([i for i,l in enumerate(t) if re.match(r"\s*Notes\s*$",l)] or [len(t)])[-1]
     xs=[i for i,l in enumerate(t[:end]) if re.match(r"\s*X\b",l) or re.match(r"\s*X\s*\d",l)]

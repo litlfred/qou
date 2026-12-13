@@ -1,6 +1,6 @@
 # q-spiral length rule: blind-set findings (issue 13793, PR 13854)
 
-Preregistration: 2026-12-12-qspiral-catalogue-preregistration.md (commit before any page was opened; predictions unchanged). Scope (a), Conditional only, nothing wired. Unit: Hartree length λ_C/α² (erratum applied). Pass = 15 % on r_e. Scorer: `computations/probes/diatomic_qspiral_blind27_score.py`; r_e parsed by `diatomic_qspiral_blind27_parse.py` from pdftotext of the owner's NIST PDFs (text in `library/nist-blind27-text/`), each r_e cross-checked against the printed B_e through r = sqrt(16.85763/(μ B_e)) with agreement 1e-7 to 2e-5 (a mis-read column would fail this). Output: 2026-12-12-qspiral-blind27-output.json.
+Preregistration: 2026-12-12-qspiral-catalogue-preregistration.md (commit before any page was opened; predictions unchanged). Scope (a), Conditional only, nothing wired. Unit: Hartree length λ_C/α² (erratum applied). Pass = 15 % on r_e. Scorer: `computations/probes/diatomic_qspiral_blind27_score.py`; r_e parsed by `diatomic_qspiral_blind27_parse.py` from pdftotext of the owner's NIST PDFs (text in `computations/data/nist-blind27-text/`), each r_e cross-checked against the printed B_e through r = sqrt(16.85763/(μ B_e)) with agreement 1e-7 to 2e-5 (a mis-read column would fail this). Output: 2026-12-12-qspiral-blind27-output.json.
 
 ## Result: 18 of 27 tested, 9 untested
 | stratum | tested | pass | fail | untested |

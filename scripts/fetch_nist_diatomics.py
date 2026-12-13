@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Download the 27 preregistered NIST WebBook 'Constants of diatomic molecules' pages (issue 13793).
 Stdlib only. Run locally (NIST is blocked in the agent container): ./scripts/fetch_nist_diatomics.sh
-Saves library/nist-webbook-<formula>/nist-webbook-<formula>-constants.html, then writes a manifest
-(sha256, bytes, status) to library/nist-webbook-blind27-manifest.tsv and prints failures."""
+Saves computations/data/nist-webbook-<formula>/nist-webbook-<formula>-constants.html, then writes a manifest
+(sha256, bytes, status) to computations/data/nist-webbook-blind27-manifest.tsv and prints failures."""
 import hashlib, os, re, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://webbook.nist.gov/cgi/cbook.cgi"
@@ -47,19 +47,19 @@ def main():
         c, h = page_for(f, cas)
         if h is None:
             rows.append((f, "-", 0, "", "FAILED_NO_PAGE")); bad.append(f); continue
-        d = os.path.join(ROOT, "library", f"nist-webbook-{f}"); os.makedirs(d, exist_ok=True)
+        d = os.path.join(ROOT, "computations", "data", f"nist-webbook-{f}"); os.makedirs(d, exist_ok=True)
         p = os.path.join(d, f"nist-webbook-{f}-constants.html")
         open(p, "w", encoding="utf-8").write(h)
         has = "Constants of diatomic molecules" in h
         status = "ok" if has else "NO_CONSTANTS_SECTION"
         if not has: bad.append(f + " (no constants section)")
         rows.append((f, c, len(h), hashlib.sha256(h.encode()).hexdigest()[:16], status))
-    m = os.path.join(ROOT, "library", "nist-webbook-blind27-manifest.tsv")
+    m = os.path.join(ROOT, "computations", "data", "nist-webbook-blind27-manifest.tsv")
     with open(m, "w") as fh:
         fh.write("formula\tcas_id\tbytes\tsha256_16\tstatus\n")
         for r in rows: fh.write("\t".join(map(str, r)) + "\n")
     print("\n" + open(m).read())
     print("PROBLEMS:" if bad else "All 27 pages saved with a constants section.")
     for b in bad: print("  -", b)
-    print(f"\nNext: git add library/nist-webbook-*/ library/nist-webbook-blind27-manifest.tsv && git commit -m 'NIST pages for q-spiral blind set' && git push")
+    print(f"\nNext: git add computations/data/nist-webbook-*/ computations/data/nist-webbook-blind27-manifest.tsv && git commit -m 'NIST pages for q-spiral blind set' && git push")
 if __name__ == "__main__": main()
