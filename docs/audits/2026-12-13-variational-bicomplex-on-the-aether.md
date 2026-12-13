@@ -199,6 +199,33 @@ algebraic core is **Lean**).
   keeps a projection up to the scalar `c` when `c` is invertible; only `c = 0`
   (no normalisable integral, the root-of-unity case) loses it, and there
   `E ∘ E = 0`.
+* **Normalisation relaxed to invertibility (owner card 2026-12-13, "Relax to
+  invertible").** The core field is now `haar_normalisable : IsIso (η then ∫)`,
+  i.e. `c = ∫ ∘ η` is invertible in `End(𝟙)`, in all three copies; the
+  `ModuleCat R` inhabitant satisfies it (`c = 𝟙`), and `toQUModelFromLegacy`
+  takes an `IsIso` hypothesis. A normalised integral is then derived, not
+  chosen. Proved in `HaarAveraging.lean`: `scalar_pass` (a scalar `s : 𝟙 ⟶ 𝟙`
+  passes through any point `η`), `rescale_left_invariant` (`s ∘ ∫` is again
+  left-invariant), `rescale_normalised` (`c⁻¹ ∘ ∫` sends `η` to `𝟙`),
+  `avg_rescaled_idem` (the averaging against `c⁻¹ ∘ ∫` is a projection), and
+  `avg_sq_zero` (preadditive case: `c = 0` gives `E ∘ E = 0`). All touched and
+  importing files compile; standard axioms only. The prose block
+  `haar-integral-hypotheses` speaks of a normalised integral, which remains
+  true as the derived rescaling.
+* **Archimedean reading, `∫ 1 > 0` (proved, `HaarPositivity.lean`).** On the
+  substrate side `End(𝟙)` has no order, so only invertibility can be stated.
+  After the wall, for a functional `φ` on a star algebra: positivity gives
+  `φ 1 ≥ 0` (`haar_unit_nonneg`), and positivity plus faithfulness gives
+  `φ 1 > 0` (`haar_unit_pos`). Positivity alone does not give strictness.
+* **Quantum pressure (checked; partial link, `HaarPressureLink.lean`).** The
+  discrete quantum pressure `Q_A = −(Δa)_A / a_A` has the same dichotomy:
+  rescaling the amplitude by the inverse of an invertible `c` leaves it unchanged
+  (`qp_normalise`, from `qp_smul`), and at a site where the amplitude is not a
+  unit it collapses to `0` (`qp_of_not_isUnit`). Not derived: that the
+  pressure amplitude at the vacuum is the Haar value `c`; the amplitude is an
+  input of `DiscreteQuantumPressure`. Classical cited fact, not formalised: an
+  integral with `∫(1)` invertible exists exactly for cosemisimple Hopf algebras
+  (Larson–Sweedler / Maschke type).
 * **Open**: identifying the averaging on `End(L)` with an `InnerAveraging`
   (image the inner derivations, `ad`-equivariance from comodule-naturality),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised

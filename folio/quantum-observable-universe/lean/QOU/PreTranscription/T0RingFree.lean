@@ -80,8 +80,9 @@ structure HopfHaarData (C : Type u) [Category.{v} C] [MonoidalCategory C] [Braid
   /-- Right Haar invariance `Δ ≫ (∫_A ▷ A) ≫ λ_A = ∫_A ≫ η`. -/
   haar_right_invariant :
     comul ≫ (haarIntegral ▷ obj) ≫ (λ_ obj).hom = haarIntegral ≫ unit
-  /-- Normalisation: the Haar integral of the unit is one, `∫_A ∘ η = 𝟙`. -/
-  haar_normalised : unit ≫ haarIntegral = 𝟙 (𝟙_ C)
+  /-- Normalisability: the Haar integral of the unit, `c = ∫_A ∘ η ∈ End(𝟙)`, is invertible.
+  Rescaling by `c⁻¹` then gives a normalised integral (owner card 2026-12-13). -/
+  haar_normalisable : IsIso (unit ≫ haarIntegral)
 
 namespace HopfHaarData
 
@@ -217,7 +218,7 @@ def unitHopfHaarDataOfUnitBraidingId (C : Type u) [Category.{v} C] [MonoidalCate
   antipode_haarIntegral := Category.id_comp _
   haar_left_invariant := by coherence
   haar_right_invariant := by coherence
-  haar_normalised := Category.id_comp _
+  haar_normalisable := by infer_instance
 
 /-- Stage `T0` finite-rank self-dual Frobenius object datum `(A_J, μ_J, λ_J, coev_J)` with left and
 right snake identities, requiring zero ground-ring or module structure. -/

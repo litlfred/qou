@@ -1,4 +1,5 @@
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+import Mathlib.CategoryTheory.Monoidal.Preadditive
 
 /-!
 # A normalised Haar integral gives an idempotent, natural averaging
@@ -13,6 +14,12 @@ built from the Haar integral with no ring, no braiding and no value of `q`.
 Normalisation is used once, in `avg_idem`. Without it, `avg_comp_avg` gives
 `E ∘ E = c · E` with `c = ∫ ∘ η`: a rescaled projection when `c` is invertible,
 and a square-zero map when `c = 0`, which is the root-of-unity case.
+
+The core asks only that `c` be invertible (owner card 2026-12-13). Then
+`∫′ = c⁻¹ ∘ ∫` is again left-invariant (`rescale_left_invariant`) and normalised
+(`rescale_normalised`), so the averaging against `∫′` is a projection
+(`avg_rescaled_idem`). When `c = 0` in a preadditive setting, `E ∘ E = 0`
+(`avg_sq_zero`).
 
 Every proof is complete and uses no axiom beyond Mathlib's.
 -/
@@ -92,6 +99,55 @@ theorem avg_comp_avg
         rw [key, show comul ≫ (A ◁ hi) ≫ (ρ_ A).hom ≫ hi =
           (comul ≫ (A ◁ hi) ≫ (ρ_ A).hom) ≫ hi by simp only [Category.assoc],
           hinv, Category.assoc]
+
+/-- A scalar `s : 𝟙 ⟶ 𝟙`, whiskered onto the unit and conjugated by the unitor, is `s`. -/
+theorem scalar_unit (s : 𝟙_ C ⟶ 𝟙_ C) :
+    (ρ_ (𝟙_ C)).inv ≫ (𝟙_ C ◁ s) ≫ (ρ_ (𝟙_ C)).hom = s := by
+  monoidal
+
+/-- A scalar passes through any point `η : 𝟙 ⟶ A`. -/
+theorem scalar_pass (s : 𝟙_ C ⟶ 𝟙_ C) :
+    unit ≫ (ρ_ A).inv ≫ (A ◁ s) ≫ (ρ_ A).hom = s ≫ unit := by
+  rw [← Category.assoc, rightUnitor_inv_naturality, Category.assoc,
+    ← whisker_exchange_assoc, rightUnitor_naturality]
+  exact (reassoc_of% (scalar_unit s)) unit
+
+/-- **Rescaling keeps left invariance.** If `∫` is left-invariant, so is `s ∘ ∫`
+for every scalar `s : 𝟙 ⟶ 𝟙`. -/
+theorem rescale_left_invariant (s : 𝟙_ C ⟶ 𝟙_ C)
+    (hinv : comul ≫ (A ◁ hi) ≫ (ρ_ A).hom = hi ≫ unit) :
+    comul ≫ (A ◁ (hi ≫ s)) ≫ (ρ_ A).hom = (hi ≫ s) ≫ unit := by
+  have h1 : comul ≫ (A ◁ hi) = hi ≫ unit ≫ (ρ_ A).inv := by
+    rw [← reassoc_of% hinv]; simp
+  rw [MonoidalCategory.whiskerLeft_comp]
+  simp only [Category.assoc]
+  rw [reassoc_of% h1, scalar_pass unit s]
+
+/-- **The rescaled integral is normalised.** If `c = ∫ ∘ η` is invertible, then
+`c⁻¹ ∘ ∫` sends `η` to the identity. -/
+theorem rescale_normalised [IsIso (unit ≫ hi)] :
+    unit ≫ (hi ≫ inv (unit ≫ hi)) = 𝟙 _ := by
+  rw [← Category.assoc, IsIso.hom_inv_id]
+
+/-- **Invertible normalisation suffices.** If `∫` is left-invariant and `c = ∫ ∘ η`
+is invertible, the averaging against `c⁻¹ ∘ ∫` is idempotent. -/
+theorem avg_rescaled_idem [IsIso (unit ≫ hi)]
+    (hcoassoc : δ ≫ (A ◁ δ) = δ ≫ (comul ▷ X) ≫ (α_ A A X).hom)
+    (hinv : comul ≫ (A ◁ hi) ≫ (ρ_ A).hom = hi ≫ unit) :
+    avg (hi ≫ inv (unit ≫ hi)) δ ≫ avg (hi ≫ inv (unit ≫ hi)) δ =
+      avg (hi ≫ inv (unit ≫ hi)) δ :=
+  avg_idem comul unit _ δ hcoassoc
+    (rescale_left_invariant comul unit hi _ hinv) (rescale_normalised unit hi)
+
+/-- **Vanishing normalisation gives a square-zero averaging.** In a preadditive
+monoidal category, if `∫ ∘ η = 0` then `E ∘ E = 0`. -/
+theorem avg_sq_zero [Preadditive C] [MonoidalPreadditive C]
+    (hcoassoc : δ ≫ (A ◁ δ) = δ ≫ (comul ▷ X) ≫ (α_ A A X).hom)
+    (hinv : comul ≫ (A ◁ hi) ≫ (ρ_ A).hom = hi ≫ unit)
+    (hzero : unit ≫ hi = 0) :
+    avg hi δ ≫ avg hi δ = 0 := by
+  rw [avg_comp_avg comul unit hi δ hcoassoc hinv, hzero, Limits.comp_zero,
+    MonoidalPreadditive.zero_whiskerRight, Limits.zero_comp, Limits.comp_zero]
 
 /-- **The averaging commutes with every comodule map.** -/
 theorem avg_natural {Y : C} (δY : Y ⟶ A ⊗ Y) (f : X ⟶ Y)

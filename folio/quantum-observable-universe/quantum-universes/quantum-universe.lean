@@ -59,8 +59,9 @@ structure HopfHaarData (C : Type u) [CategoryTheory.Category.{v} C]
     comul ≫ (obj ◁ haarIntegral) ≫ (ρ_ obj).hom = haarIntegral ≫ unit
   haar_right_invariant :
     comul ≫ (haarIntegral ▷ obj) ≫ (λ_ obj).hom = haarIntegral ≫ unit
-  /-- Normalisation: the Haar integral of the unit is one, `∫_A ∘ η = 𝟙`. -/
-  haar_normalised : unit ≫ haarIntegral = 𝟙 (𝟙_ C)
+  /-- Normalisability: the Haar integral of the unit, `c = ∫_A ∘ η ∈ End(𝟙)`, is invertible.
+  Rescaling by `c⁻¹` then gives a normalised integral (owner card 2026-12-13). -/
+  haar_normalisable : CategoryTheory.IsIso (unit ≫ haarIntegral)
 
 namespace HopfHaarData
 
