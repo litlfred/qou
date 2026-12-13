@@ -81,7 +81,14 @@ appears to be. This is a Reading.
   this is the Yekutieli non-abelian Stokes step (`yekutieli2010`), and
   `braids-and-knots/shaped-tetrahedra-qsc-and-nonabelian-stokes` is the
   nearest content block.
-- Not done: a Lean proof that Δ² is central with this eigenvalue for general n
-  (Lean has n = 3 `full_twist_three` and the classical symbols only), and a
-  check that Yekutieli's surface-ordered correction reduces to this Casimir
-  term in the braid setting.
+- Lean (owner "try lean proof"): `QOU/StandardModel/FullTwistScalar.lean`, no sorry.
+  - `full_twist_sym` and `full_twist_antisym` prove, for **every n**, that the
+    full twist acts on the symmetric channel by q^{n(n−1)} = q^{2C(n,2)} and
+    on the antisymmetric channel by (q⁻¹)^{n(n−1)}. Those are the exact defects
+    q^{±2C(n,2)} − 1 for the bosonic and fermionic channels.
+  - `full_twist_three_central` proves that on three strands the full twist is
+    the square of the half twist and commutes with both generators, using the
+    braid relation only.
+- Still not done: centrality and the q^{2c(λ)} scalar on the mixed channels for
+  general n (checked exactly for n ≤ 4 only), and a check that Yekutieli's
+  surface-ordered correction reduces to this Casimir term.
