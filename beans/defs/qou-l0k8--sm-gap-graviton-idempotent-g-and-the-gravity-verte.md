@@ -1,14 +1,14 @@
 ---
 # qou-l0k8
 title: 'SM gap: graviton idempotent g and the gravity vertex (rows 33-35)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:45Z
-updated_at: 2026-12-13T12:23:45Z
+updated_at: 2026-12-13T12:43:58Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -28,3 +28,7 @@ unowned
 
 ## Source
 PR 14062 §1e. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-13 thread 'Attack gravity gaps'
+Audit docs/audits/2026-12-13-gravity-gaps-graviton-idempotent.md (branch claude/project-thread-9j751k, commit b20d2f9f9e). l0k8: conditional construction QOU.Gravity.SymmetricResidualDuality (sorry-free, no instance), premise G-SD; A^(H) rank-one residual gives g = 0. 6lg3: stays premise S-cell; cosmological-constant reading fails at comparison by ~120 orders. cm42: N28 = one premise, nondegenerate solder form (Cartan condition); MacDowell-Mansouri is the next route. Open conjecture: do not close.
