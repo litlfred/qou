@@ -56,7 +56,13 @@ import sys
 import os
 import json as _json
 from pathlib import Path as _Path
-from mpmath import mp
+from mpmath import mp, mpf
+from qou_substrate.precision import set_compute_dps
+
+# Working precision for the whole producer.  Without this mp.dps is the
+# mpmath default (15), so every mpf below is a 53-bit value and serialises
+# as its binary64 expansion (the float64-padding ratchet).
+set_compute_dps()
 
 import sympy as sp
 from sympy import sqrt, Rational, simplify, expand, factor, Matrix, latex
@@ -75,6 +81,7 @@ from q_parameter import (
     S_SKEIN as S_SKEIN0, S_SKEIN_ERR,
     TWO_Q as TWO_Q0, TWO_Q_ERR,
     Q_INV as Q_INV0, Q_INV_ERR,
+    HBAR_Q_SQ_MP, VOL_4_1_MP, MASS_RATIO_MU_E_STR,
 )
 from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D z
 from q_parameter import Q_MP as Q0_MP  # noqa: E402 — mpf pin, not the f64 cast
@@ -253,25 +260,26 @@ for V in neutron_vols:
 
 # ── Topological mass formula: 𝔪(K) = Vol(K) / ℏ_q² ─────────────
 # Applied to the Borromean link for the nucleon mass scale.
-borromean_mass_ratio = VOL_BORROMEAN / HBAR_Q_SQ0  # in electron mass units
+borromean_mass_ratio = VOL_BORROMEAN / HBAR_Q_SQ_MP  # in electron mass units
 borromean_mass_MeV = borromean_mass_ratio * M_E_MEV
 
 # Error: δ(V/h²) = V/h² × sqrt((δV/V)² + (2δh/h)²)
 # where h = ℏ_q, δh/h = ½ δ(ℏ_q²)/ℏ_q²
 # δ(ℏ_q²)/ℏ_q² = sqrt((δV/V)² + (δR/R)²) from V/R
-_rel_hbar_sq = float(mp.sqrt(
-    (VOL_FIGURE_EIGHT_ERR / VOL_FIGURE_EIGHT)**2
-    + (MASS_RATIO_MU_E_ERR / MASS_RATIO_MU_E)**2
-))
-_rel_borromean = float(mp.sqrt(
+_MU_E_MP = mpf(MASS_RATIO_MU_E_STR)
+_rel_hbar_sq = mp.sqrt(
+    (mpf(VOL_FIGURE_EIGHT_ERR) / VOL_4_1_MP)**2
+    + (mpf(MASS_RATIO_MU_E_ERR) / _MU_E_MP)**2
+)
+_rel_borromean = mp.sqrt(
     (VOL_BORROMEAN_ERR / VOL_BORROMEAN)**2
     + _rel_hbar_sq**2
-))
+)
 borromean_mass_ratio_err = borromean_mass_ratio * _rel_borromean
-borromean_mass_MeV_err = float(mp.sqrt(
+borromean_mass_MeV_err = mp.sqrt(
     (borromean_mass_ratio_err * M_E_MEV)**2
     + (borromean_mass_ratio * M_E_MEV_ERR)**2
-))
+)
 
 # ── Skein polynomial ratio (for Q-value usage) ──────────────────
 skein_ratio_n_p = abs(P_n_num) / abs(P_p_num)
@@ -287,7 +295,7 @@ log_q_ratio = float(mp.log(skein_ratio_n_p) / mp.log(Q0))
 codata_ratio_n_p = M_N_MEV_VALIDATION / M_P_MEV_VALIDATION
 
 # Muon/electron mass ratio from topological formula (definitional)
-mu_e_from_vol = VOL_FIGURE_EIGHT / HBAR_Q_SQ0  # should be ≡ MASS_RATIO_MU_E
+mu_e_from_vol = VOL_4_1_MP / HBAR_Q_SQ_MP  # should be ≡ MASS_RATIO_MU_E
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -370,7 +378,7 @@ print(f"             ≈ {float(borromean_mass_MeV):.3f} MeV "
       f"± {float(borromean_mass_MeV_err):.3f}")
 print()
 print(f"  Figure-eight knot (Higgs field / muon mass mechanism):")
-print(f"    𝔪(4_1)  = Vol(4_1)/ℏ_q² = m_μ/m_e = {mu_e_from_vol:.6f} (definitional)")
+print(f"    𝔪(4_1)  = Vol(4_1)/ℏ_q² = m_μ/m_e = {mp.nstr(mu_e_from_vol, 12)} (definitional)")
 
 # ── Step 6: Mass ratio comparison ─────────────────────────────────
 
@@ -473,7 +481,7 @@ w.add_parameter("z_markov", markov_z(Q0_MP))
 # rule 1 it misses its 100× target by 963.6× and must be reported as a FAIL
 # in every accuracy artifact. What changes here is only that this witness now
 # tests a band on a known prediction instead of asserting a false identity.
-_mu_p_tension_ppb = (mu_e_from_vol - MASS_RATIO_MU_E) / MASS_RATIO_MU_E * 1e9
+_mu_p_tension_ppb = (mu_e_from_vol - _MU_E_MP) / _MU_E_MP * mpf(10) ** 9
 
 w.add_assertion(
     "μ–p substrate tension in band (PREDICTION at the proton pin, not an identity)",
@@ -599,7 +607,7 @@ w.add_assertion(
 # `HBAR_Q_SQ0` is `(1 - 1/Q)²` and that `M_E_MEV` is applied once — a
 # regression guard on the constants, which is strictly more than the previous
 # zero and strictly less than what the `source` field claims.
-_hbar_q_sq_from_q = (1 - 1 / Q0) ** 2
+_hbar_q_sq_from_q = (1 - 1 / Q0_MP) ** 2
 
 w.add_assertion(
     "𝔪(𝔅₃) ratio vs Vol/(1−1/q)² recomputed from q",
@@ -674,7 +682,7 @@ w.add_data("skein_ratio", {
 
 w.add_data("error_budget", {
     "q_relative_error": Q_ERR / Q0,
-    "CODATA_mass_ratio_rel_err": MASS_RATIO_MU_E_ERR / MASS_RATIO_MU_E,
+    "CODATA_mass_ratio_rel_err": mpf(MASS_RATIO_MU_E_ERR) / _MU_E_MP,
     "SnapPy_vol_rel_err": VOL_FIGURE_EIGHT_ERR / VOL_FIGURE_EIGHT,
     "dominant_uncertainty": "CODATA m_μ/m_e (2.2e-8 relative)",
     "P_p_rel_err": P_p_err / abs(P_p_num),
