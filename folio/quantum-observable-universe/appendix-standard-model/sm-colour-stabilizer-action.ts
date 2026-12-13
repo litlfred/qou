@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:sm-colour-stabilizer-action",
   title: "Colour stabilizer action on the state space",
   lean: {
-    ref: "qou:QOU.StandardModel.ColourBridge",
+    ref: "qou:QOU.StandardModel.JimboColour.ColourBridgeQ",
     validation: "not_checked",
   },
   uses: ["def:gauge-action-groupoid", "conj:sm-gauge-truncation"],
@@ -22,6 +22,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-13", body: "Owner card 2026-12-13 (Adopt both): the reference class is now `ColourBridgeQ` (`QOU/StandardModel/ColourBridge.lean`, namespace `JimboColour`). Its coproduct is Jimbo's, which commutes with the tower crossing at every q (`jimbo_coproduct_commutes_rCheck`); `sl₃(K)` is a proved instance (`colourBridgeQ_sl3`). Identifying colour with the octonion stabilizer is an Identification (owner card, Split the labels); the isomorphism su3 e ⊗ ℚ(i) ≅ sl₃ is provable and still open (bean `qou-z4wf`). The old q = 1 class `ColourBridge` is kept as the recorded negative.", see: "https://github.com/litlfred/qou/pull/14115" },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN (self-documented). Class asks only for an injective linear map g → End V; true whenever dim g ≤ (dim V)² (`colourStabilizerAction_of_finrank_le`). Braiding-compatible reading is false on the single-fibre space (Lean). Intended multi-fibre state space is not defined.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
