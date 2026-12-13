@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:36:01Z
-updated_at: 2026-12-13T12:47:57Z
+updated_at: 2026-12-13T13:02:02Z
 parent: qou-sm8w
 ---
 
@@ -19,3 +19,6 @@ Audit: docs/audits/2026-12-13-formc-two-loop-coefficient.md. Issue #14086. Relat
 Do not close while the conjecture is open (rule 13a).
 
 2026-12-13: H-resum reduces to one owner choice: (b1) massless first-order Bose line E=|p| [photon reading], (a1) transverse thermal circle, or (c1)+(c2). Fugacity half is corpus (def:reeb-thermal-circle). Not derivable from corpus definitions.
+
+
+2026-12-13 (owner ruling, card tap 12:48Z): the linear dispersion is DERIVED from the corpus Dirac zero modes (FormCMasslessBoseLine.lean, sorry-free). The DiracZeroModeLine class is inhabited at w = q^-1, and it is equivalent to FormCPinned. c2 stays Conditional. Open: (1) the slot identification, (2) Bose statistics, (3) the continuum plane (the lattice fails exactly, by doubling; row 34/PR 14091). No corpus statement for backscatter/frame coaction was found. PR 14088.
