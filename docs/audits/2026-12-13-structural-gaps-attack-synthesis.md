@@ -567,3 +567,14 @@ Preregistered at b987006c1; exact over every word via a pair search on the
 - **Lean, sorry-free.** Tensor closure of the centralizer; trace-monoid erasure
   as a homomorphism (E1-d).
 - E1 unchanged; the vacuum (Haag-type) route is the live one for the presheaf.
+
+### N43: every corpus U(1) checked (PR 14212, aaf890091, preregistered)
+
+The brane's own U(1)s feed the scalar channel or nothing: the Hopf/Reeb torus
+is Γ, and the total torus is trivial. The left Casimir is in the trace channel
+but is C-even and a function of l. With the strand gl(1) (only the writhe
+phase), this covers every U(1) the corpus provides on the spinor module. None
+is an identity-coupled, C-odd field with a non-exact time component. **N43 is
+now a modelling choice for the owner:** a vector half needs a new field, for
+example a gauged strand gl(1) with a dynamical time component, with its own
+coupling.
