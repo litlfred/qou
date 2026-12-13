@@ -40,4 +40,21 @@ At q₀ the scores cannot tell tr E (0.4973) from the Gibbs level average (0.494
 - **Two strands per bulk bond.** Excluded as a uniform doubling by `bulk_share_le_quarter_of_multiplicity`; survives only as the degree-dependent halving above, or as the loop factor of B3.
 
 ## Verdict
-The bulk value 1/[2] = tr(q − σ) is now a proved trace identity under convention D, with the open/closed pairing tr σ / tr E, and it instantiates A7. The element choice (closed edge ↔ turnback) and the ports-versus-loop question remain open, so the bulk share stays a Reading. Nothing is wired; a Conditional row using TL1 would need the owner's card. Bean: qou-rnv9 (gap).
+The bulk value 1/[2] = tr(q − σ) is now a proved trace identity under convention D, with the open/closed pairing tr σ / tr E, and it instantiates A7. The element choice (closed edge ↔ turnback) and the ports-versus-loop question remain open, so the bulk share stays a Reading. On the owner's card (option A) TL1 is wired as the Conditional row `binding_turnback_bulk_share`, never Derived. Bean: qou-rnv9 (gap).
+
+## Option C: photon wiring count (preregistered as addendum C before computing)
+- **W1 (Lean, `QOU/Nuclear/PhotonWiringShareQuantisation.lean`, lean-direct exit 0, no sorry).** If a share is k/4 (k wirings out of four) and equals the occupancy 3/d of a site of degree d > 3, then 3·4 = k·d, so d divides 12 (`dvd_twelve_of_wiring_share`, no axioms). Above degree 3 the compatible degrees are exactly 4, 6 and 12 (`wiring_compatible_degrees`).
+- **W2 (count, `wiring_degree_count.py`, witness `wiring-degree-count.witness.json`).** Site degrees in the evaluator complexes for A = 2..208 run 1 to 12. Degrees 5, 7, 8, 9, 10, 11 occur in every complex from A = 13 up (196 of 196), and the first one appears at A = 6. Share of bond-ends at a W-incompatible degree:
+
+| A band | bond-ends | incompatible | % |
+|---|---:|---:|---:|
+| 2–4 | 20 | 0 | 0.0 |
+| 5–12 | 314 | 147 | 46.8 |
+| 13–40 | 5092 | 3525 | 69.2 |
+| 41–100 | 34632 | 18262 | 52.7 |
+| 101–208 | 151152 | 68750 | 45.5 |
+
+Prediction held. Verdict, as fixed in the addendum: hypothesis W ("share = wirings/4") contradicts the proved occupancy on roughly half of all bond-ends, so it is not an occupancy rule. The ¼ at degree 12 is the degree ratio 3/12, and its match with one wiring out of four is a coincidence (scope a: W alone fails; the wiring class itself is untouched).
+
+## Option B: the loop factor [2] without ports
+Attempted, and it closes no gap. The algebra is already proved: tr E = [2]·tr(E/[2]) (`idempotent_trace_mul` with `trace_turnback_mul`). What is missing is a reason that a closed bulk edge carries the unnormalised turnback E rather than its idempotent E/[2] (or a port-weighted multiple). In Temperley–Lieb the two differ only by normalisation, and nothing in the corpus, the port count or the Markov trace picks one; the port count picks E/[2] by construction. So "the loop factor uses no ports" is the same statement as the class `ClosedEdgeCarriesTurnback`, not a separate derivation of it. Scope (a), negative: the question is restated, not answered. It stays in bean qou-rnv9.
