@@ -92,3 +92,12 @@ Results, exact in `Q(q)`, n = 3, 4, 5:
 Scope (a): C2 is chosen so that stability holds for photons inside `H_3`; it is not derived from
 any principle and the `(σ₁,σ₂)` value is a property of the criterion. No `a = α/2π`-type
 anomaly arises: `a(1) ≠ 0` for the outside vertex is a spin-like Pauli piece at the classical point.
+
+## Follow-up D: two-vertex candidates (2026-12-13, `PREREGISTRATION_D_two_vertex.md`)
+
+Producer `lepton_charge_channel_two_vertex_probe.py`, output `result_D.txt`, witness
+`lepton-charge-channel-two-vertex.witness.json`. Candidates fixed before the run, split C2.
+`V²` and `V³` (n=3): `F2 = 0`, `a = 0`. `V·V12` (n=4): `a(1) = −1/2`, `a(q₀) ≈ −0.322`.
+`V12·V` (n=4): `a(1) = 1`, `a(q₀) ≈ 0.659`. No candidate has `a(1) = 0` with `a ≠ 0`; the nonzero ones are
+O(1), not anomaly-sized, and no coupling constant exists in `H_n(q)` to make them small.
+Scope (a): four words, n ≤ 4. P1, P2 held.
