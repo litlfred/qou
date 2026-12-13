@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T16:46:11Z
-updated_at: 2026-12-13T17:41:19Z
+updated_at: 2026-12-13T18:17:18Z
 ---
 
 Thread 'Solve global inverse problem on aether filtrations', PR #14117. Proved: avg_idem, avg_natural, avg_rescaled_idem (HaarAveraging.lean); every_derivation_inner_of_averaging, h2_vanishes_of_averaging (HelmholtzFromComplement.lean). Open: build InnerAveraging (pi, inner, fix, equiv) from E on End(L) for the adjoint coaction: image of E consists of inner derivations, E fixes inner ones, ad-equivariance from comodule naturality. Literature: Reynolds operator / Weyl unitary trick; Hochschild-Mostow for Lie algebra cohomology of reductive actions. Preregistered: the image claim is expected to need semisimplicity (c invertible) and may fail for non-reductive coactions; a counterexample would be a scope-(a) negative.
@@ -16,3 +16,5 @@ Thread 'Solve global inverse problem on aether filtrations', PR #14117. Proved: 
 
 
 2026-12-13: card option 'Try to derive (a) first' tried. Negative (scope b): core has no Lie algebra / comodule L, so (a) is a definition, not derivable. Positive: actBy_tensorCoaction (PointDerivationLeibniz.lean, commit c30e8b685) — a counit tangent vector acts as x_M⊗id + id⊗x_N on tensor comodules. Open: dual comodule for End(L), (b), braided q≠1.
+
+2026-12-13: End(L) comodule built (EndComodule.lean, Antipode.lean); act_endComodule_eq_adActL discharges hev. (a) on End(L) reduces to (a) on L. Commit 920172488. (b) hard direction still cited.
