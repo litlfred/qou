@@ -25,7 +25,7 @@ Over any integral domain `K`, for a nonzero weighted-homogeneous `f` of weight `
   quotient below is the weight-`(m + e)` piece of `K[σ] ⧸ (f)`;
 * `finrank_quotient_add`, `finrank_quotient_add_ncard`: that piece has rank
   `N(m + e) − N(m)`, written additively, with `N` the monomial count;
-* `box_quotient_count`: for the wave operator, derivatives of a free scalar modulo the
+* `transSq_quotient_count`: for the wave operator, derivatives of a free scalar modulo the
   equation of motion number `N(k + 2) − N(k)` at each Lorentz weight;
 * `weyl_quotient_count`: derivatives of a Weyl spinor modulo its equation of motion number
   `N(U) + N(V) − N(A) − N(B)` at each weight.
@@ -130,14 +130,14 @@ theorem mem_range_mulMap_iff [IsRightCancelAdd M] (w : σ → M) {f : MvPolynomi
     exact (mem_weightedHomogeneousSubmodule _ _ _ _).1 g.2 |>.weightedHomogeneousComponent_same
 
 /-- **Scalar equation of motion, counted.** At degree `k + 2` and Lorentz weight `(a, b)`,
-the derivative monomials modulo `□ · (degree k)` number `N(k + 2) − N(k)`:
+the derivative monomials modulo `P² · (degree k)` number `N(k + 2) − N(k)`:
 `dim (quotient) + N(k, a, b) = N(k + 2, a, b)`, with `N` the monomial count. -/
-theorem box_quotient_count (k : ℕ) (a b : ℤ) :
+theorem transSq_quotient_count (k : ℕ) (a b : ℤ) :
     Module.finrank K (weightedHomogeneousSubmodule K wt ((k, (a, b)) + (2, (0, 0))) ⧸
-        LinearMap.range (mulMap wt (box_isWeightedHomogeneous (K := K)) (k, (a, b)))) +
+        LinearMap.range (mulMap wt (transSq_isWeightedHomogeneous (K := K)) (k, (a, b)))) +
       {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = (k, (a, b))}.ncard =
       {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = (k, (a, b)) + (2, (0, 0))}.ncard :=
-  finrank_quotient_add_ncard wt box_isWeightedHomogeneous box_ne_zero _
+  finrank_quotient_add_ncard wt transSq_isWeightedHomogeneous transSq_ne_zero _
     (wt_fibre_finite _) (wt_fibre_finite _)
 
 
