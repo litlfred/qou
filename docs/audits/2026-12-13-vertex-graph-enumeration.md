@@ -292,3 +292,13 @@ Preregistration `computations/probes/qx_gravity_enumeration/PREREGISTRATION.md` 
 | row 32 (three-nucleon force) | not produced: nucleons are not in the field list (at quark level it is a dimension-18 contact) |
 
 Reading. With q(x) and the metric added, rows 33 and 34 are members of a 75-class list, not the whole of it. The corpus's beyond-SM rows are therefore a selection from the allowed terms; the count alone does not say why these and not, for example, R H†H (non-minimal Higgs–curvature coupling) or φ F² (a q(x)-dependent gauge coupling). Derivatives acting on curvature are handled covariantly and their commutators (higher curvature) ignored at this order.
+
+## 15. Dimension-6 cut: where rows 30 and 31 sit (preregistered; matches the Warsaw basis)
+
+Preregistration `computations/probes/dim6_enumeration/PREREGISTRATION.md` (committed before the run). Run: `decorated_enumeration.py dim6_raw.json 12` (D = 6, one doublet, ν^c included), output `dim6_raw.json`, `dim6_raw.txt`; 60 s.
+
+- **D = 5:** L L H H once (row 30, Weinberg) and ν^c ν^c H†H; two derivative classes that the equations of motion remove.
+- **D = 6, non-derivative classes (EOM-independent): 55**, of which 40 without ν^c. These match the one-generation Warsaw basis (Grzadkowski–Iskrzynski–Misiak–Rosiek 2010) class by class: X³ (G³, W³, each with its dual), X²H² (8 real), H⁶ (1), ψ²H³ (3), ψ²XH (8), and the four-fermion operators, 25 baryon-number conserving (ll 1, qq 2, lq 2, ee, uu, dd, eu, ed 1 each, ud 2, le, lu, ld, qe 1 each, qu 2, qd 2, ledq 1, quqd 2, lequ 2) plus 4 baryon-number violating (duq, qqu, qqq, duu). The other 15 involve ν^c. The 30 derivative classes are not compared, since P5 imposes no EOM (Warsaw keeps 10 after EOM: H⁴D² 2, ψ²H²D 8).
+- **Row 31** (Pati–Salam contact (Q̄γ^μL)(L̄γ_μQ)) is, after a Fierz rearrangement, a combination of the two (L†L)(Q†Q) contractions (lq(1), lq(3)). It is one class among 55.
+
+Reading. The counting machinery is checked against the literature at D = 6. The corpus's rows 30 and 31 are each a correct member of the D = 5 and D = 6 lists, but the count does not select them: at D = 6 it also allows the four proton-decay operators and 50 others. Selecting row 31 is the corpus's threshold argument, which is outside the count.
