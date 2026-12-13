@@ -1884,6 +1884,8 @@ import QOU.MassTheory.XbotBottomEdgeLemmas
 import QOU.MassTheory.YLambdaNormalizationSign
 import QOU.MassTheory.YangMillsVacuumFlat
 import QOU.MassTheory.tau_leptonic_universality
+import QOU.MathlibExt.Comodule
+import QOU.MathlibExt.ConvolutionDual
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibInfra.ConfinementLayerTower

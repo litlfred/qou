@@ -266,6 +266,27 @@ algebraic core is **Lean**).
   `actBy_tensorCoaction`, sorry-free, standard axioms). So (a) on `L` gives the
   Leibniz action on every tensor power of `L`; passing to `End(L) ≅ L ⊗ L*`
   needs the dual comodule, which is not formalised here.
+* **Mathlib infrastructure (owner, 2026-12-13: "add all needed mathlib infra
+  properly").** Mathlib at our pin has coalgebras, bialgebras and Hopf algebras
+  but no convolution dual, no tangent Lie algebra and no comodules. Added, all
+  sorry-free with standard axioms:
+  - `QOU/MathlibExt/ConvolutionDual.lean`: the convolution algebra
+    `ConvDual K A` of a coalgebra (`Ring`, `Algebra K`, hence `LieAlgebra K`
+    by commutators), the product rule for tangent vectors
+    (`ConvDual.mul_apply_mul`), and the Lie subalgebra `tangentLie K A` of
+    tangent vectors at the counit (Sweedler §1.1; Waterhouse §12.2).
+  - `QOU/MathlibExt/Comodule.lean`: the class `Comodule K A M`, the action
+    `Comodule.act` of the dual, which reverses convolution (`act_mul`;
+    Montgomery Lemma 1.6.4), comodule maps commuting with every functional
+    (`IsHom.comm_act`), and the tensor product comodule over a bialgebra with
+    coassociativity and counitality proved (`tensorComodule`).
+  - `PointDerivationLeibniz.lean` restated on these classes:
+    `Comodule.act_tensor_of_mem_tangentLie` and `Comodule.act_end_eq_adActL`
+    (premise (a) on `End(L)` follows from (a) on `L` once evaluation is a
+    comodule map).
+  Still to build: the comodule structure on `End(L)` for finite free `L`, which
+  needs the antipode to reverse products and coproducts. Neither fact is in
+  Mathlib at our pin.
 * **Open**: stating (a) and (b) in the core (or deriving them),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
   Haar integral and this route does not apply.

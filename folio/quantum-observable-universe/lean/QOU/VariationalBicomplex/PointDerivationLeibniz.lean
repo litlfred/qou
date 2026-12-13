@@ -1,6 +1,8 @@
 import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Associator
 import QOU.VariationalBicomplex.CoactionBicommutant
+import QOU.VariationalBicomplex.HelmholtzFromComplement
+import QOU.MathlibExt.Comodule
 
 /-!
 # Tangent vectors at the counit act as derivations on tensor comodules
@@ -25,7 +27,7 @@ namespace QOU.VariationalBicomplex
 
 open TensorProduct
 
-variable {K A M N : Type*} [CommRing K] [CommRing A] [Bialgebra K A]
+variable {K A M N : Type*} [CommRing K] [Ring A] [Bialgebra K A]
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
 
 /-- The tensor coaction `m ⊗ n ↦ Σ a b ⊗ (m' ⊗ n')` of two comodules. -/
@@ -79,5 +81,80 @@ theorem actBy_tensorCoaction (δM : M →ₗ[K] A ⊗[K] M) (δN : N →ₗ[K] A
   have := leibniz_core x hx (δM m) (δN n)
   rw [em, en] at this
   simpa [actBy, tensorCoaction] using this
+
+/-- A comodule map between two comodules commutes with the action of every functional. -/
+theorem comodule_hom_comm_actBy (δM : M →ₗ[K] A ⊗[K] M) (δN : N →ₗ[K] A ⊗[K] N)
+    (φ : A →ₗ[K] K) (f : M →ₗ[K] N) (hf : δN ∘ₗ f = (LinearMap.lTensor A f) ∘ₗ δM) :
+    f ∘ₗ actBy δM φ = actBy δN φ ∘ₗ f := by
+  apply LinearMap.ext; intro m
+  have h := LinearMap.congr_fun hf m
+  simp only [LinearMap.comp_apply] at h
+  simp only [actBy, LinearMap.comp_apply, h]
+  induction δM m using TensorProduct.induction_on with
+  | zero => simp
+  | add t₁ t₂ h₁ h₂ => simp only [map_add, h₁, h₂]
+  | tmul a m => simp
+
+section EndAction
+
+variable {L : Type*} [LieRing L] [LieAlgebra K L]
+
+/-- **The infinitesimal action on `L` determines the one on `End(L)`.** If the
+coaction on `End(L)` makes evaluation `End(L) ⊗ L → L` a comodule map, and a
+tangent vector `x` at the counit acts on `L` as `ad y`, then it acts on `End(L)`
+as the commutator `[ad y, -]`. This discharges premise (a) on `End(L)` from
+premise (a) on `L`. -/
+theorem actBy_end_eq_adActL (δL : L →ₗ[K] A ⊗[K] L)
+    (δE : (L →ₗ[K] L) →ₗ[K] A ⊗[K] (L →ₗ[K] L)) (x : A →ₗ[K] K) (y : L)
+    (hx : ∀ a b, x (a * b) = Coalgebra.counit a * x b + x a * Coalgebra.counit b)
+    (hL : actBy δL Coalgebra.counit = LinearMap.id)
+    (hE : actBy δE Coalgebra.counit = LinearMap.id)
+    (hev : δL ∘ₗ TensorProduct.lift LinearMap.id =
+      (LinearMap.lTensor A (TensorProduct.lift LinearMap.id)) ∘ₗ tensorCoaction δE δL)
+    (hy : ∀ l, actBy δL x l = ⁅y, l⁆) (w : L →ₗ[K] L) :
+    actBy δE x w = adActL y w := by
+  apply LinearMap.ext; intro l
+  have h := LinearMap.congr_fun (comodule_hom_comm_actBy (tensorCoaction δE δL) δL x
+    (TensorProduct.lift LinearMap.id) hev) (w ⊗ₜ l)
+  rw [actBy_tensorCoaction δE δL x hx hE hL] at h
+  simp only [LinearMap.comp_apply, LinearMap.add_apply, TensorProduct.map_tmul,
+    LinearMap.id_apply, map_add, TensorProduct.lift.tmul, hy] at h
+  show actBy δE x w l = ⁅y, w l⁆ - w ⁅y, l⁆
+  rw [← h]; abel
+
+end EndAction
+
+/-! ### The same statements for comodules (`QOU.MathlibExt.Comodule`) -/
+
+section Classes
+
+open QOU.MathlibExt
+
+/-- **A tangent vector at the counit acts as a derivation on a tensor product of
+comodules.** For `x` in the tangent Lie algebra `tangentLie K A`, the action on
+`M ⊗ N` is `x_M ⊗ id + id ⊗ x_N`. -/
+theorem Comodule.act_tensor_of_mem_tangentLie [Comodule K A M] [Comodule K A N]
+    {x : ConvDual K A} (hx : x ∈ tangentLie K A) :
+    Comodule.act (M := M ⊗[K] N) x =
+      TensorProduct.map (Comodule.act x) LinearMap.id +
+        TensorProduct.map LinearMap.id (Comodule.act x) :=
+  actBy_tensorCoaction (Comodule.coact (K := K) (A := A)) (Comodule.coact (K := K) (A := A))
+    (ConvDual.toLinearMap x) hx (Comodule.counit_coact) (Comodule.counit_coact)
+
+variable {L : Type*} [LieRing L] [LieAlgebra K L]
+
+/-- **Premise (a) on `End(L)` from premise (a) on `L`, for comodules.** If
+evaluation `End(L) ⊗ L → L` is a comodule map and the tangent vector `x` acts on
+`L` as `ad y`, then `x` acts on `End(L)` as `[ad y, -]`. -/
+theorem Comodule.act_end_eq_adActL [Comodule K A L] [Comodule K A (L →ₗ[K] L)]
+    (hev : Comodule.IsHom (K := K) (A := A) (TensorProduct.lift (LinearMap.id :
+      (L →ₗ[K] L) →ₗ[K] L →ₗ[K] L)))
+    {x : ConvDual K A} (hx : x ∈ tangentLie K A) (y : L)
+    (hy : ∀ l, Comodule.act (M := L) x l = ⁅y, l⁆) (w : L →ₗ[K] L) :
+    Comodule.act x w = adActL y w :=
+  actBy_end_eq_adActL (Comodule.coact (K := K) (A := A)) (Comodule.coact (K := K) (A := A))
+    (ConvDual.toLinearMap x) y hx Comodule.counit_coact Comodule.counit_coact hev hy w
+
+end Classes
 
 end QOU.VariationalBicomplex
