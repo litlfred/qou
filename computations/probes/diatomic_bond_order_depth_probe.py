@@ -4,6 +4,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps()
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10); base = (q-1)**2/q/alpha; hq = (q-1)/q
@@ -29,4 +30,4 @@ for nm, f in forms.items():
     out[nm] = {m: mp.nstr(v, 4) for m, v in e.items()}
     print(nm, "pass", sum(abs(v) <= 15 for v in e.values()), "/15; rms13", mp.nstr(mp.sqrt(sum(v**2 for v in e13)/13), 4),
           {m: mp.nstr(v, 3) for m, v in e.items() if abs(v) > 15 or m in ("N2", "CO", "Li2", "Na2")})
-json.dump(out, open("docs/audits/diatomic/2026-12-12-bond-order-depth-output.json", "w"), indent=1)
+json.dump(out, open("docs/audits/diatomic/2026-12-12-bond-order-depth-output.json", "w"), indent=1, default=_mpf_strict_json_default)

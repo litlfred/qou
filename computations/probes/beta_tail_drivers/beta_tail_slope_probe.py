@@ -6,6 +6,7 @@ from mpmath import mp, mpf, nstr, sqrt
 import composite_beta_error_split_probe as P
 from qou_substrate.witness import atomic_write_json
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 rows, qn = P.load(); meas, bame = P.measured_set()
 T = []
 for (A, Z), r in rows.items():
@@ -28,6 +29,6 @@ out = dict(n_tail=len(tail), n_rest=len(rest), slope_c_MeV=nstr(c, 6), R2_out_ta
            rms_resid_tail=nstr(rms_t, 5), rms_resid_rest=nstr(rms_r, 5), rms_ratio=nstr(rms_t / rms_r, 5),
            mean_ddb_tail=nstr(mean_t, 5), mean_pred_tail=nstr(sum(c * t["x"] for t in tail) / len(tail), 5),
            P4_confirmed=bool(r2 > mpf("0.5")), P5_confirmed=bool(rms_t / rms_r < mpf("1.3")))
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-slope.witness.json"),
     q0_stamped(dict(description="Diagnostic leave-tail-out isospin slope vs the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "independent", 'producer reads no q0: closed-form AME/SEMF arithmetic only'))

@@ -9,6 +9,7 @@ from mpmath import mp, mpf
 import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 HERE = pathlib.Path(__file__).resolve().parent
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 q = q_at()  # proton pin, full precision (was a truncated literal)
 qn = lambda x: (q ** x - q ** -x) / (q - 1 / q)
 med = lambda v: (lambda s: s[len(s) // 2] if len(s) % 2 else (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2)(sorted(v))
@@ -31,4 +32,4 @@ out["A3_g_over_m_E0"] = [mp.nstr(x, 4) for x in g]; out["A3_spread"] = mp.nstr(m
 dq = [qn(T + 1) * qn(T + 2) ** 2 * qn(T + 3) / (qn(1) * qn(2) ** 2 * qn(3)) for T in Tb]
 out["A4_2_T_band"] = [mp.nstr(x, 4) for x in Tb]; out["A4_2_dim_q"] = [mp.nstr(x, 4) for x in dq]
 r = [a * b for a, b in zip(gE0, dq)]; out["A4_2_spread_g_times_dimq"] = mp.nstr(max(r) / min(r), 4)
-(HERE / "addenda34.result.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+(HERE / "addenda34.result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default)); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

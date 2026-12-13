@@ -6,6 +6,7 @@ from mpmath import mp, mpf, nstr
 import composite_beta_error_split_probe as P
 from qou_substrate.witness import atomic_write_json
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 rows, qn = P.load(); meas, bame = P.measured_set()
 T = []
 for (A, Z), r in rows.items():
@@ -32,6 +33,6 @@ for lo, hi in [(1, 20), (20, 60), (60, 150), (150, 400)]:
 out = dict(n=len(T), spearman_A_ddb_all=nstr(rho_all, 5), n_under_tail=len(under), spearman_A_ddb_underbound_tail=nstr(rho_u, 5), bands=bands)
 out["P12_confirmed"] = bool(abs(rho_all) < mpf("0.3"))
 out["P13_confirmed"] = bool(all(mpf(v["mean_ddb"]) < 0 for v in bands.values()))
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-extensive.witness.json"),
     q0_stamped(dict(description="Diagnostic A-dependence of the beta binding-difference error; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "independent", 'producer reads no q0: closed-form AME/SEMF arithmetic only'))

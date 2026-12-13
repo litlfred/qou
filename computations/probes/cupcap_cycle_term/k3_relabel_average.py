@@ -6,6 +6,7 @@ from pathlib import Path
 import sympy as sp
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate")); import codata_constants as _cc  # canonical AME2020 accessor
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]
 q = sp.symbols("q", positive=True); d = q + 1/q
 O = json.loads((HERE / "cycle_term.out.json").read_text())
@@ -32,4 +33,4 @@ bare = sp.N(-E0*sp.log((1/d**3).subs(q, q0)), 12); print("P0 bare:", bare, "MeV 
 for var in ("over","under"):
     print(f"P2 {var}: B(3He) - B(3H) = {out[f'3He_{var}_primary']-out[f'3H_{var}_primary']:+.4f} MeV (primary)")
     print(f"P1 {var}: primary vs uniform 3H {100*(out[f'3H_{var}_primary']/out[f'3H_{var}_uniform']-1):+.3f} %, 3He {100*(out[f'3He_{var}_primary']/out[f'3He_{var}_uniform']-1):+.3f} %")
-(HERE / "k3_relabel_average.out.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "k3_relabel_average.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

@@ -8,6 +8,7 @@ sys.path.insert(0, str(HERE.parent / "bond_word_cupcap"))
 import flint, bond_word_cupcap_probe as B
 from flint import arb, arb_mat
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate")); import codata_constants as _cc  # canonical AME2020 accessor
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 flint.ctx.prec = 200
 q = B.q; d = q + 1/q; h = q - 1/q; E0 = B.E0T
 AME = {2: Fraction(str(_cc.AME_B_DEUTERON_MEV_VALIDATION)), 3: Fraction(str(_cc.AME_B_TRITIUM_MEV_VALIDATION)), 4: Fraction(str(_cc.AME_B_HE4_MEV_VALIDATION))}  # AME2020, comparison only
@@ -42,4 +43,4 @@ for A in (2, 3, 4):
             Lb = float((-r.log()/d.log()).mid()); Bv = float((-E0*r.log()).mid())
             out[f"A{A}_{cell}_{var}"] = {"L_over_ln2": Lb, "B": Bv}
             print(f"A={A} cell P_({cell}) {var:5s} L/ln[2] = {Lb:.6f}  B = {Bv:.4f} MeV  AME {float(AME[A])}  ({float(100*(Fraction(Bv)-AME[A])/AME[A]):+.1f} %)", flush=True)
-(HERE / "spin_half_cells.out.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "spin_half_cells.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
