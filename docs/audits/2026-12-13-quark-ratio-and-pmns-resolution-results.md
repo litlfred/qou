@@ -239,3 +239,18 @@ The shift is −0.0049 for the strand-4 lifts and +0.0049 for the strand-3 lifts
 **Comparison, after the verdict (no arm chosen by it).** PDG: sin²θ₁₂ ≈ 0.307 ± 0.013, sin²θ₁₃ ≈ 0.022, sin²θ₂₃ ≈ 0.55 ± 0.02, δ near −90° but not settled. Interpolating to sin²θ₁₃ = 0.022: classical TM₁ 0.3183 (0.9σ); strand-4 lifts 0.3134 (0.5σ); strand-3 lifts 0.3233 (1.2σ). θ₂₃ = 45° is about 2σ from the current central value, which sits in the upper octant; that is the usual tension of μ–τ reflection.
 
 **Lean.** `QOU.StandardModel.MuTauReflection.conj_eigenvector`, `tau_entry_eq_star_mu_entry` and `mu_tau_moduli_equal` (`QOU/StandardModel/MuTauReflectionRows.lean`, sorry-free, stage T2): conjugation carries the ω-row to the ω̄-row, and for a real neutrino column the μ and τ moduli agree. The δ and θ₂₃ consequences and the deformed sum rule are numerical here.
+
+## P11 — the corpus CP image gives the P10b twist (preregistered, commit 7757706db)
+
+Probe: `computations/standard_model/pmns_cp_image_bar_lift_probe.py`. Witness: `pmns-cp-image-bar-lift.witness.json`.
+
+**All three checks pass at q₀, 1.5, 2 and 0.8, for i = 1, 2, 3:** σ_i(q⁻¹) = σ_i(q)⁻¹ in the seminormal (3,1) module, and t_i(q⁻¹) = t_i(q), both to ≤ 4e-51. The contrast check: σ_i(q⁻¹) − σ_i(q) has norm exactly |q − q⁻¹| = h, so the plain Hecke lift is not bar-invariant.
+
+**Result.** The corpus CP image is the bar involution (`massCP_eq_bar`, N32). On the q-hyperbolic lift it acts as the identity, because t = (σ − sinh λ)/cosh λ is bar-even. So the twist X = 1 of P10b is not a new choice: it is the corpus CP image restricted to the lift. Two consequences:
+
+- The q-hyperbolic normalisation is singled out a second way. It is the involutive lift (P8) and the bar-even lift (P11), and these are the same normalisation.
+- It also explains P10. A twist by t₁ or t₃ is not what the CP image does to the lift.
+
+**What stays an identification.** The CP image is semilinear: on the unit circle q⁻¹ = q̄, so the bar involution there is complex conjugation. At real q₀ the reading "the CP image acts on the mixing-matrix coefficients by complex conjugation" is the antilinear part of CP and is an identification, not derived here. With that reading, P10b's μ–τ reflection (θ₂₃ = 45°, |sin δ| = 1, the deformed TM₁ rule) follows from the corpus CP image with no further twist choice. The remaining named choices are the plain residual generator (t₃; t₁ gives no θ₁₃), the charged-lepton lift kind, and the angle θ₁₃.
+
+**Lean.** `QOU.StandardModel.QHyperbolicKlein.hecke_inverse` (σ(σ − h) = 1) and `qHyperbolic_bar_invariant` (the lift is unchanged under σ ↦ σ − h, sinh ↦ −sinh), sorry-free, stage T2. That the seminormal matrices satisfy σ(q⁻¹) = σ(q)⁻¹ entrywise is checked numerically, not restated.

@@ -60,6 +60,24 @@ theorem qHyperbolic_sq (q qi s c c' : R) (σ : A)
         have : c' * c' * (c * c) = 1 := by linear_combination (c * c' + 1) * hcc
         rw [this, map_one]
 
+/-- The Hecke inverse: `σ⁻¹ = σ - (q - q⁻¹)`. In the seminormal module this is also `σ(q⁻¹)`,
+so it is the image of `σ` under the bar involution (P11 probe). -/
+theorem hecke_inverse (q qi : R) (σ : A)
+    (hecke : σ * σ = algebraMap R A (q - qi) * σ + 1) :
+    σ * (σ - algebraMap R A (q - qi)) = 1 := by
+  rw [mul_sub, hecke, ← Algebra.commutes]
+  abel
+
+/-- **The q-hyperbolic lift is bar-invariant** (P11). The bar involution sends `σ` to
+`σ - (q - q⁻¹)` and `sinh λ` to `-sinh λ`, and fixes `cosh λ`; the lift
+`t = (σ - sinh λ)/cosh λ` is unchanged. So the corpus CP image (the bar involution) acts on
+every lifted residual generator as the identity: twist `X = 1`. -/
+theorem qHyperbolic_bar_invariant (q qi s c' : R) (σ : A) (hs : s + s = q - qi) :
+    algebraMap R A c' * ((σ - algebraMap R A (q - qi)) - algebraMap R A (-s)) =
+      algebraMap R A c' * (σ - algebraMap R A s) := by
+  rw [← hs, map_neg, map_add]
+  abel_nf
+
 end Involution
 
 section Orthogonality

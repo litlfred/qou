@@ -1,0 +1,48 @@
+"""P11 probe (preregistered: docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P11).
+
+Is the q-hyperbolic lift invariant under the bar involution (sigma -> sigma^-1, q -> 1/q)?
+Seminormal (3,1) module. mpmath 50 dps, proton q0 plus three other q.
+"""
+import json, sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+_ROOT = _HERE.parents[1]
+for _rel in ("tools/qou-substrate/python", "computations/substrate", "computations", "computations/standard_model"):
+    _p = str(_ROOT / _rel)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import mpmath as mp  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from pmns_theta13_hecke_deformation_probe import sigma  # noqa: E402
+from pmns_theta13_qhyperbolic_lift_probe import t  # noqa: E402
+
+DPS = 50
+set_compute_dps(DPS)
+
+
+def run():
+    q0 = q_at(DPS)
+    qs = {"q0": q0, "q=1.5": mp.mpf(3) / 2, "q=2": mp.mpf(2), "q=0.8": mp.mpf(4) / 5}
+    out = {"preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P11",
+           "q0": mp.nstr(q0, 30), "rows": []}
+    for name, q in qs.items():
+        h = q - 1 / q
+        for i in (1, 2, 3):
+            out["rows"].append({
+                "q": name, "i": i,
+                "sigma_bar_minus_inverse": mp.nstr(mp.mnorm(sigma(i, 1 / q) - sigma(i, q) ** -1, 1), 5),
+                "t_bar_minus_t": mp.nstr(mp.mnorm(t(i, 1 / q) - t(i, q), 1), 5),
+                "sigma_bar_minus_sigma": mp.nstr(mp.mnorm(sigma(i, 1 / q) - sigma(i, q), 1), 12),
+                "h": mp.nstr(abs(h), 12)})
+    with open(_HERE / "pmns-cp-image-bar-lift.witness.json", "w") as f:
+        json.dump(out, f, indent=1, sort_keys=True)
+        f.write("\n")
+    for r in out["rows"]:
+        print(r)
+
+
+if __name__ == "__main__":
+    run()
