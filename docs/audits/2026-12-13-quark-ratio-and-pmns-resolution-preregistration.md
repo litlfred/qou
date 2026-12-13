@@ -117,3 +117,22 @@ Owner, 17:20Z: *"keep exploring"*. P2–P6 show that neither the q-deformation n
 **Outcome rule.** Report both values. The PDG comparison comes after the verdict. A match within 10 % would be reported as a Conditional candidate. Otherwise the correction route is recorded as a scope-(a) negative.
 
 **Banned, as before:** sin θ₁₃ = λ_C/√2 with the measured λ_C.
+
+## P8 — the q-hyperbolic (involutive) lift (added 2026-12-13 18:50Z, before any run)
+
+Owner, 17:23Z: *"are we using q-hylberolics apporcipatey?"*. P2–P6 lift a transposition to the bare σ_i, whose eigenvalues are q and −q⁻¹. With λ = ln q, the q-hyperbolic normalisation used in the corpus is
+
+  t_i = (σ_i − sinh λ)/cosh λ,
+
+and the Hecke relation gives t_i² = 1. Checked at q₀: t_i is symmetric; t₁t₃ = t₃t₁; (t₁t₂)³ ≠ 1 (1-norm 0.019); the braid relation fails (0.026). It lives in the tanh coordinate o = tanh λ of the FGL audit (PR 12505).
+
+**Lift.** Each transposition becomes t_i, and each Z₃ generator the product of t's along its reduced word. Neutrino side: (i) the Klein pair (t₁, t₃), as in P2; (ii) the P4/P5 Gelfand–Tsetlin basis with G_ν = ⟨(12)⟩. Readout as before.
+
+**Structural expectation, stated before the run.** Products of involutions satisfy lift(reverse word) = lift(word)⁻¹. The reduced word of g⁻¹ is the reverse of the word for g ([1,2,3,2] and [2,3,2,1] for the P5 pair), so the two lifts are inverse matrices with the same eigenvectors. **So the orientation ambiguity of P5 should disappear.**
+
+**Questions, fixed in advance.**
+1. In setting (i), is the reactor entry single-valued over the eight Z₃ lifts?
+2. In setting (ii), do g and g⁻¹ give the same value?
+3. The value at q₀, reported; the PDG comparison comes after the verdict.
+
+**Outcome rules.** If question 2 passes, the orientation premise is removed and the value is reported as a candidate, Conditional on the P5 premises plus the q-hyperbolic lift. If question 1 fails, the subgroup choice still needs the P5 premises.
