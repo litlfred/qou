@@ -19,14 +19,13 @@
   ],
   "equations": 19,
   "modp": {
-    "verdict": "zero-dimensional, degree 4",
-    "degree": 4,
-    "seconds": 372.7
+    "verdict": "no result",
+    "degree": null,
+    "seconds": 48.4
   },
   "charzero": {
     "verdict": "zero-dimensional, degree 4",
     "degree": 4,
-    "seconds": 713.0
-  },
-  "degrees_agree": true
+    "seconds": 147.4
+  }
 }
