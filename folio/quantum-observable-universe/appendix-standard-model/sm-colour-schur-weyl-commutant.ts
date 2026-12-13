@@ -13,7 +13,7 @@ export default proposition({
   },
   provedIn: { cite: "fulton-harris1991", locator: "Lecture 6, §6.1 (Schur–Weyl duality)" },
   tracking: ["qou-apwi"],
-  cites: ["fulton-harris1991", "jimbo1986"],
+  cites: ["fulton-harris1991", "jimbo1986", "crampe-poulain-dandecy2020", "ariki-terasoma-yamada1993"],
   tags: ["appendix", "standard-model", "color", "schur-weyl"],
   authorNotes: [
     {
@@ -23,9 +23,10 @@ export default proposition({
         "Cited result (owner card 2026-12-13, 'Keep open, cite Jimbo bridge'). The commutant " +
         "direction is carried by the class `SchurWeylCommutant` (`QOU/StandardModel/ColourBridge.lean` " +
         "Part 5), which has no instance; `commutant_iff_mem_adjoin` derives the characterisation, " +
-        "the converse direction being proved. Formalising an instance is bean qou-apwi. The locator " +
-        "is section-level; the theorem number in Fulton–Harris and the corresponding statement in " +
-        "Jimbo 1986 were not checked against the texts, which are not held in library/.",
+        "the converse direction being proved. Formalising an instance is bean qou-apwi. The generic-q " +
+        "statement is checked against Crampé–Poulain d'Andecy Thm. 4.4 (library/arxiv-2001.11372v1, same Ř " +
+        "convention) and Ariki–Terasoma–Yamada §1 (library/arxiv-hep-th-9310078v1), both owner uploads " +
+        "2026-12-13; Jimbo 1986 is closed access and not held. The Fulton–Harris locator is section-level.",
     },
   ],
 });
