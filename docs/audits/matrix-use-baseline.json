@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33380,
+  "type": 33316,
   "literal": 1968
  },
  "files": {
@@ -1519,7 +1519,7 @@
    "literal": 4
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceTraces.lean": {
-   "type": 15,
+   "type": 12,
    "literal": 5
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
@@ -3598,6 +3598,9 @@
   "lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/Braiding.lean": {
    "type": 27
   },
+  "lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/BraidingVV.lean": {
+   "type": 5
+  },
   "lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/BraidingVV/BetainvVV.lean": {
    "type": 9
   },
@@ -3645,9 +3648,6 @@
   },
   "lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/BraidingVV/TVNeZero.lean": {
    "type": 2
-  },
-  "lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/BraidingVV.lean": {
-   "type": 5
   },
   "lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/Duals.lean": {
    "type": 55
@@ -3711,6 +3711,9 @@
    "literal": 3
   },
   "lean/QOU/Transcendental/FluidDynamics/GeometricDepletion.lean": {
+   "type": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/AdjugateJacInvFun.lean": {
@@ -3785,9 +3788,6 @@
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/PushVFDotPullPot.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/FluidDynamics/LogMeanChainRule.lean": {
    "type": 2
   },
@@ -3799,6 +3799,9 @@
   },
   "lean/QOU/Transcendental/HeckeTemperleyLieb/HoefsmitV21CosSymmetrizationReal.lean": {
    "type": 2
+  },
+  "lean/QOU/Transcendental/LiftingDescent/AnalyticChenKZODE.lean": {
+   "type": 28
   },
   "lean/QOU/Transcendental/LiftingDescent/AnalyticChenKZODE/ContinuousOn.lean": {
    "type": 1
@@ -3833,9 +3836,6 @@
   "lean/QOU/Transcendental/LiftingDescent/AnalyticChenKZODE/TendstoEulerOrderedProdIsFundSol.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/LiftingDescent/AnalyticChenKZODE.lean": {
-   "type": 28
-  },
   "lean/QOU/Transcendental/MassTheory/ArchimedeanTraceBridge.lean": {
    "type": 9
   },
@@ -3859,6 +3859,9 @@
   },
   "lean/QOU/Transcendental/MassTheory/BridgeAStokesAlgebraic.lean": {
    "type": 8
+  },
+  "lean/QOU/Transcendental/MassTheory/BridgeAStokesNBody.lean": {
+   "type": 2
   },
   "lean/QOU/Transcendental/MassTheory/BridgeAStokesNBody/LagrangianGaugeToKZOfStokes.lean": {
    "type": 8
@@ -3884,9 +3887,6 @@
   "lean/QOU/Transcendental/MassTheory/BridgeAStokesNBody/SpecialiseStrandBraid.lean": {
    "type": 2
   },
-  "lean/QOU/Transcendental/MassTheory/BridgeAStokesNBody.lean": {
-   "type": 2
-  },
   "lean/QOU/Transcendental/MassTheory/Fig8SmallStatements/LinIndepOfNoRelationDegOne.lean": {
    "type": 5
   },
@@ -3902,13 +3902,16 @@
   "lean/QOU/Transcendental/MassTheory/GeodesicFaceH3.lean": {
    "type": 5
   },
+  "lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDownstreamConjectures.lean": {
+   "type": 1
+  },
   "lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDownstreamConjectures/GpcAllThreeQouVolumesTranscendental.lean": {
    "type": 6
   },
   "lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDownstreamConjectures/GpcFourPeriodsQLinearIndependent.lean": {
    "type": 12
   },
-  "lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDownstreamConjectures.lean": {
+  "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal/HeckePairAllOddFailWindow.lean": {
@@ -3920,9 +3923,6 @@
   "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal/OrthPairOddFailExplicit.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/MassTheory/HyperbolicManifoldVolume/FundamentalDomainVolume.lean": {
    "type": 1
   },
@@ -3930,6 +3930,9 @@
    "type": 1
   },
   "lean/QOU/Transcendental/MassTheory/HyperbolicManifoldVolume/PreimageSmul.lean": {
+   "type": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicMobiusAction.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/MassTheory/HyperbolicMobiusAction/Diagonal.lean": {
@@ -3941,9 +3944,6 @@
    "literal": 1
   },
   "lean/QOU/Transcendental/MassTheory/HyperbolicMobiusAction/PoincareExt.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/HyperbolicMobiusAction.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeInversion.lean": {
@@ -3960,6 +3960,9 @@
   "lean/QOU/Transcendental/MassTheory/KZForcesConventionD.lean": {
    "type": 2
   },
+  "lean/QOU/Transcendental/MassTheory/KZMonodromyTower.lean": {
+   "type": 2
+  },
   "lean/QOU/Transcendental/MassTheory/KZMonodromyTower/ChiQInv.lean": {
    "type": 2
   },
@@ -3970,9 +3973,6 @@
    "type": 3
   },
   "lean/QOU/Transcendental/MassTheory/KZMonodromyTower/MapSmulPrime.lean": {
-   "type": 2
-  },
-  "lean/QOU/Transcendental/MassTheory/KZMonodromyTower.lean": {
    "type": 2
   },
   "lean/QOU/Transcendental/MassTheory/KZMonodromyTowerFamily.lean": {
@@ -3989,6 +3989,9 @@
   },
   "lean/QOU/Transcendental/MassTheory/KZPullbackGeneratorsKZ/KzGen3Eq.lean": {
    "type": 5
+  },
+  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare.lean": {
+   "type": 1
   },
   "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FigureEightConditions.lean": {
    "type": 3
@@ -4015,9 +4018,6 @@
   "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FiveTwoVolume.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/MassTheory/KnotComplementVolume/PlaceAtApplyOne.lean": {
    "type": 2
   },
@@ -4025,7 +4025,7 @@
    "type": 2
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssembly.lean": {
-   "type": 64
+   "type": 3
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssemblyGL.lean": {
    "type": 5
@@ -4172,6 +4172,9 @@
   "lean/QOU/Transcendental/StandardModel/Su3Su2U1Z6ComplexGroupIso.lean": {
    "type": 60
   },
+  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal.lean": {
+   "type": 1
+  },
   "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/EdMultiplierSelectsFree.lean": {
    "type": 1
   },
@@ -4221,9 +4224,6 @@
    "type": 1
   },
   "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/PeakMultiplierZero.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": {

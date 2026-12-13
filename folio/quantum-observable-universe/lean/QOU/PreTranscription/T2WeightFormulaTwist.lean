@@ -15,6 +15,8 @@ twist of a given object is this scalar) and proves two things from it:
 * `colourTwistValue_of_weightTwist`: `ColourTwistValue T W W' t` follows from `WeightTwist` for `W`
   of weight `ω₁` and `W'` of weight `ω₂`.
 
+**Concrete witness (PR 13751, not imported, unmerged).** `QOU.EightfoldWay.UqSl3.ribbon_twist` proves, for the explicit Jimbo braiding on `W ⊗ W` with `q = t³`, that the quantum partial trace (K_{2ρ}) of the normalised braiding is `t⁸ • 1`, and `ribbon_twist_inv` gives `t⁻⁸`. Convention-dependent (coproduct, pivotal). It is a matrix-model scalar, not an abstract `Twist C`; identifying that model with a `Twist C` on a braided monoidal category is **not done**, so `WeightTwist` has no instance.
+
 **Remains assumed** (the whole content): that `θ_W = t^8 • 𝟙` and `θ_{W'} = t^8 • 𝟙`.  No `sorry`.
 Scope (a), nothing wired.
 -/

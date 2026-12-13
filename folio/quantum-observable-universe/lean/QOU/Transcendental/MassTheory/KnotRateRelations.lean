@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge
+import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt
 
 /-!
 # Exact growth rates of the 4₁ and 5₂ towers, and what a relation with `π` would make them
