@@ -37,3 +37,5 @@ Reduced to one premise: the weak label on T(3,5) is a role, not a carrier. Lean 
 
 ## 2026-12-13 genus budget
 PR #14098 merged. PR #14156 (issue #14155): C1 and C2 reduce to one premise, the genus budget (genera {1..m} totalling -χ(Σ₄)=6), Lean EWEulerBudget.lean, sorry-free. Still open: the budget itself, C_sector, the W/Z slot label (the EM trace form can't select it; scope a).
+
+2026-12-13 17:40Z (held locally, PR after #14156 merges): braided restatements (BraidedCarrierSelection, BraidedRestatements, T2ChiralLoopRoot), Vol I remark rem:q-chiral-root-of-vacuum-loop (owner card "Yes, remark + Lean"), and WZMassFromLoop: the W/Z mass map 2P_m is a polynomial in the loop value d (h^2 = d^2 - 4), the same at both chiral roots, slot forced for d^2 != 4. The premise is restated through d; no root choice needed. Sector assignment stays named (mirror-even twist parts are all polynomials in d).
