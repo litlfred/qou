@@ -247,3 +247,32 @@ Ratio test (Addendum C rule, chirality average): `B(⁴He)/B(²H) = 2.000` again
 F's 2.2. Heavier nuclei are out of reach of this route, so the full ratio table is not rerun. Scope (a): the
 all-bond lexicographic word, alone, does not give the light-end binding. Nothing wired. Bond order was fixed
 in advance as lexicographic; other orders are untested.
+
+---
+
+## Result of the classical arms (top section; recorded after the run)
+
+`classical_arms_probe.py`, witness `classical-arms.witness.json`. Production weights: `b_pair` = 2.27828 MeV,
+`w_like_ratio` = 0.78810. Mirror placement. Every LP value certified (half-integral primal feasible as
+rationals; duals snapped to `(m a + n b)/2`, dual-feasible at 50 dps, zero gap). Error = B / AME − 1, with the
+arm's edge term replacing production's (face, tetrahedron, hinge, Coulomb and belt terms unchanged).
+
+| nuclide | prod | LP | ILP | M |
+|---|---|---|---|---|
+| ⁴He | −4.35 % | −4.35 % | −4.35 % | −4.35 % |
+| ¹²C | −10.57 % | −7.98 % | −7.98 % | −16.24 % |
+| ¹⁶O | −10.23 % | −6.43 % | −6.43 % | −14.76 % |
+| ⁴⁰Ca | −9.27 % | −5.87 % | −5.87 % | −13.94 % |
+| ⁵⁶Fe | −10.80 % | −7.86 % | −7.86 % | −15.58 % |
+| ¹²⁰Sn | −7.78 % | −5.38 % | −5.38 % | −11.60 % |
+| ²⁰⁸Pb | −2.58 % | −0.10 % | −0.10 % | −6.77 % |
+| ²³⁸U | +0.01 % | +2.38 % | +2.38 % | −3.85 % |
+| ¹³C | −7.96 % | −5.75 % | −6.18 % | −13.50 % |
+| ¹³N | −5.70 % | −3.43 % | −3.87 % | −11.43 % |
+
+E1 holds (⁴He: all arms equal). E2 holds (LP ≥ ILP; equal except at A = 13, a half-integral vertex).
+E4 holds (¹³C and ¹³N get identical edge terms in every arm; the remaining difference is Coulomb and belt).
+The derived occupancy (max-weight b-matching, P1 and P2 kept, P3 dropped) raises the edge term by 6–9 % and
+moves 7 of the 8 main rows toward AME (²³⁸U moves away). Mean |error| over the 8 main rows: production 6.95 %,
+LP 5.04 %. Reported, not selected; nothing wired. Wiring would be a Conditional row with a Lean class and the
+owner's call, and would need the full mass table rerun first.
