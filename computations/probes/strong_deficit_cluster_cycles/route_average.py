@@ -42,7 +42,7 @@ PERMS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]  # reduced words of S_3 on loc
 
 def letter_tensors(kind):
     if kind == "E":
-        return np.einsum("ab,cd->abcd", NET.u, NET.u)
+        return np.einsum("ab,cd->abcd", NET.cap, NET.cup)
     return NET.coef[kind] * NET.id4 - NET.e
 
 
@@ -102,7 +102,7 @@ def trace(edges, order, cells, bonded=True):
             a, b = cur[g], cur[g + 1]
             if kind == "E":
                 na, nb = next(cnt), next(cnt)
-                args += [NET.u, [a, b], NET.u, [na, nb]]
+                args += [NET.cap, [a, b], NET.cup, [na, nb]]
             else:
                 na, nb = next(cnt), next(cnt)
                 args += [letter_tensors(kind), [a, b, na, nb]]
