@@ -108,5 +108,21 @@ Bibliographic details are from memory and should be checked before any citation 
 
 * Lean: the connected-order inequality is elementary but not formalised; no Conditional class written
   (no toolchain run in this session). The dictionary class ↦ product is a Reading and would be a Conditional class if wired.
-* Explain the exact vanishing of all 32 zero-divisor pairs (observed, not proved).
+* Exact vanishing of the 32 zero-divisor pairs: explained, see §7.
 * Gaps: a Yukawa vertex word, a covariant-derivative word.
+
+## 7. Why the 32 pairs vanish exactly (added 2026-12-13, `zero_divisor_irreps.py`)
+
+Each departure D(w) was evaluated in the three irreducible representations of H₃
+(trivial T ↦ q, sign T ↦ −q⁻¹, the 2-dimensional one), exactly in Fractions at q = 2 and q = 3.
+In **all 32** pairs the pattern is the same: one factor vanishes on the trivial and sign
+representations and is invertible (rank 2) on the 2-dimensional one; the other factor is zero on
+the 2-dimensional one and nonzero on trivial or sign. 16 pairs have the 2-dimensional factor first
+and 16 have it second.
+
+So the two departures live in different Wedderburn blocks of the semisimple algebra H₃ (generic q),
+and a product of elements from different blocks is zero. The vanishing higher actions are exactly
+the **cross-block products**: a departure supported on the 2-dimensional (mixed-symmetry) block
+composed with one supported on the one-dimensional (symmetric / antisymmetric) blocks. No pair
+within one block vanished. Checked at two values of q, not proved for all q; the block argument
+holds wherever H₃ is semisimple (q² not a primitive 2nd or 3rd root of unity).
