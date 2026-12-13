@@ -31,6 +31,7 @@ mathematics; the QOU contribution would be the comparison with the catalogue, no
 | Weyl integration for SU(3) and SU(2)×U(1) on weight lists | **built (finite checks)** | `WeylSU3.lean`: six-term functional, `decide`-checked singlet counts (3⊗3̄, 3³, 8², 8³, Sym^n 8, Sym^n(H⊕H†)) |
 | Weyl integration for U(n), every n: orthogonality of alternants | **built (general)** | `WeylAlternant.ct_alt_mul_altConj`: CT[a_α ā_β] = n!·δ_αβ for strictly decreasing α, β, over any commutative ring. Classical (Weyl; Macdonald, *Symmetric functions*, I.3; Bump, *Lie groups*, ch. 22) |
 | Schur orthonormality and Molien–Weyl invariant count, U(n) | **built, Weyl character formula as hypothesis** | `ct_orthonormal_of_weyl` (n!·∫ s_λ s̄_μ = n!·δ), `ct_multiplicity` (CT[χ a_δ ā_δ] = n!·m_trivial given a decomposition of χ a_δ into alternants). Missing: the character formula itself (a_δ ∣ a_{λ+δ}), and the SU(n) restriction (det-trivial sector) |
+| Weight-list functional = Laurent constant term, U(n), all n | **built (general, no hypothesis beyond Weyl invariance)** | `ct_weyl_eq_signed_sum`: for Weyl-invariant χ, CT[χ a_δ ā_δ] = n!·Σ_τ sgn τ · χ(δ − δ∘τ⁻¹). At n = 3, δ = (2,1,0) the six shifts are those of `WeylSU3.haar3` |
 | Gauge-invariant ring of SU(3)xSU(2)xU(1) (non-abelian part) | missing | would follow from the two rows above; torus part is covered by the weight-zero count |
 | Operators with derivatives (Lorentz and equations-of-motion quotient) | missing | outside this pass |
 

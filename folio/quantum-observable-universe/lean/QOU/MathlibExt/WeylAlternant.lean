@@ -158,4 +158,61 @@ theorem ct_multiplicity {δ : Fin n → ℤ} (hδ : StrictAnti δ) (S : Finset (
   rw [Finset.sum_ite_eq']
   split_ifs <;> simp [mul_comm]
 
+/-! ### Molien–Weyl count in weight-list form, with no character formula
+
+For a Weyl-invariant `χ` (coefficients constant on `Sₙ`-orbits of exponents), the Weyl integral
+`(1/n!)·CT[χ · a_δ ā_δ]` equals the signed sum `∑_τ sgn τ · χ(δ - δ∘τ⁻¹)` of `n!` weight
+multiplicities.  For `n = 3`, `δ = (2,1,0)` the six shifts `δ - δ∘τ⁻¹` are `0`, the two simple
+roots, `2α₁+α₂`, `α₁+2α₂` and `2α₁+2α₂`: the six-term functional `haar3` of `WeylSU3.lean`. -/
+
+theorem coeff_mul_alt (g : Lau R n) (δ β : Fin n → ℤ) :
+    (g * alt R δ) β = ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * g (β - δ ∘ τ.symm) := by
+  rw [alt, Finset.mul_sum, Finsupp.finset_sum_apply]
+  refine Finset.sum_congr rfl fun τ _ => ?_
+  rw [mul_smul_comm, Finsupp.smul_apply, mono, AddMonoidAlgebra.mul_single_apply, mul_one,
+    smul_eq_mul, sub_eq_add_neg]
+
+theorem ct_mul_altConj (g : Lau R n) (δ : Fin n → ℤ) :
+    ct R (g * altConj R δ) = ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * g (δ ∘ τ.symm) := by
+  rw [ct, altConj, Finset.mul_sum, Finsupp.finset_sum_apply]
+  refine Finset.sum_congr rfl fun τ _ => ?_
+  rw [mul_smul_comm, Finsupp.smul_apply, mono, AddMonoidAlgebra.mul_single_apply, mul_one,
+    smul_eq_mul, zero_add, neg_neg]
+
+/-- `χ` is Weyl-invariant: its coefficients are constant on `Sₙ`-orbits of exponents. -/
+def WeylInvariant (χ : Lau R n) : Prop := ∀ (σ : Perm (Fin n)) (β : Fin n → ℤ), χ (β ∘ σ) = χ β
+
+theorem sign_cast_mul_self (σ : Perm (Fin n)) :
+    ((Perm.sign σ : ℤ) : R) * ((Perm.sign σ : ℤ) : R) = 1 := by
+  rw [← Int.cast_mul, ← Units.val_mul, Int.units_mul_self]; simp
+
+/-- For Weyl-invariant `χ`, the numerator `χ · a_δ` is alternating. -/
+theorem coeff_mul_alt_comp (χ : Lau R n) (hχ : WeylInvariant χ) (δ β : Fin n → ℤ)
+    (σ : Perm (Fin n)) :
+    (χ * alt R δ) (β ∘ σ.symm) = ((Perm.sign σ : ℤ) : R) * (χ * alt R δ) β := by
+  rw [coeff_mul_alt, coeff_mul_alt, Finset.mul_sum]
+  -- reindex `τ = σ * ρ`
+  rw [← Equiv.sum_comp (Equiv.mulLeft σ)]
+  refine Finset.sum_congr rfl fun ρ _ => ?_
+  have hw : β ∘ σ.symm - δ ∘ (Equiv.mulLeft σ ρ).symm = (β - δ ∘ ρ.symm) ∘ σ.symm := by
+    funext i; rfl
+  rw [hw, hχ σ.symm]
+  simp only [Equiv.coe_mulLeft, Perm.sign_mul, Units.val_mul, Int.cast_mul]
+  exact mul_assoc _ _ _
+
+/-- **Molien–Weyl count, weight-list form.**  For Weyl-invariant `χ`,
+`CT[χ · a_δ ā_δ] = n! · ∑_τ sgn τ · χ(δ - δ∘τ⁻¹)`.  No character formula and no decomposition
+is assumed. -/
+theorem ct_weyl_eq_signed_sum (χ : Lau R n) (hχ : WeylInvariant χ) (δ : Fin n → ℤ) :
+    ct R (χ * (alt R δ * altConj R δ)) =
+      (n.factorial : R) * ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * χ (δ - δ ∘ τ.symm) := by
+  rw [← mul_assoc, ct_mul_altConj]
+  have h : ∀ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * (χ * alt R δ) (δ ∘ τ.symm) =
+      (χ * alt R δ) δ := by
+    intro τ
+    rw [coeff_mul_alt_comp χ hχ, ← mul_assoc, sign_cast_mul_self, one_mul]
+  simp_rw [h]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, nsmul_eq_mul, coeff_mul_alt,
+    Fintype.card_fin]
+
 end Alternant
