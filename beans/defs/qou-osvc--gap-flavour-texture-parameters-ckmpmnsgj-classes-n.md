@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:35:57Z
-updated_at: 2026-12-13T17:21:33Z
+updated_at: 2026-12-13T17:24:47Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,5 @@ Conjectures remain open, so this bean stays in-progress.
 2026-12-13 18:00Z P5: (12)-equivariance forces G_e = <(124)> (fixes colour strand 3). The orientation of the generator is not forced: 0.00260 / 0.00394 at q0, both 6-8x below theta13. N57 = orientation premise, and q-deformation is not the main source of theta13. Stays in-progress.
 
 2026-12-13 18:40Z P6: the photon sign rule gives mirror γγ words of equal length, so the orientation is not fixed; values 0.0023 / 0.446. P7: charged-lepton corrections give 0.00233 (GJ) / 0.00242 (hbar_q^2/2Vol41), about 9x short. All data-free sources give O(0.002-0.004); theta13 stays N57 (an angle premise). Stays in-progress.
+
+2026-12-13 18:55Z P8 (owner q-hyperbolic question): the involutive lift t_i=(sigma_i - sinh l)/cosh l gives theta13 = 0 EXACTLY for all Z3 lifts, and the orientation ambiguity disappears. P2-P6 nonzero values were artefacts of the sigma normalisation. mu-tau stays exact; theta12 deforms (0.338/0.329). N57 = mu-tau breaking premise. Next formal step: Lean lemma that an involutive Klein lift forces the reactor entry to 0. Stays in-progress.
