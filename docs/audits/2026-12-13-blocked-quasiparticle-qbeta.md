@@ -36,3 +36,19 @@ The level spectrum carries `D_N = 11/500` (N50, relabelled a fit). The pairing s
 ## Literature
 
 Nilsson 1955; Gallagher and Moszkowski 1958; Möller, Nix, Myers and Swiatecki 1995 (FRDM: LN with blocking of the lowest quasiparticle); Satuła, Dobaczewski and Nazarewicz 1998; Ring and Schuck §6.3.5. These serve as comparison only.
+
+## Addendum: two-sided arms B3 / B4 (owner chose "Both sides microscopic", 2026-12-13)
+
+Preregistered in `computations/nuclear/PREREGISTRATION_two_sided_blocked_qbeta.md` (commit `66c7611e4`) before the run. Every species with M >= 3, even or odd, takes half the window-BCS three-point staggering in place of the smooth +-pu/2. Producer `computations/nuclear/two_sided_blocked_qbeta_probe.py`, witness `two-sided-blocked-qbeta.witness.json` (q0Anchor proton), 53 min, 13,418 staggerings.
+
+| Arm | 1,009 median \|dQ\| | median % | odd-A keV | ee->oo keV | oo->ee keV | binding median |
+|---|---|---|---|---|---|---|
+| B0 control | 444.540 keV | 9.595 % | 414.744 | 496.464 | 454.341 | 0.5605 % |
+| B3 two-sided, spherical | 558.521 keV | 12.712 % | 518.073 | 661.073 | 591.506 | 0.5799 % |
+| B4 two-sided, Nilsson | 484.900 keV | 12.438 % | 450.484 | 549.809 | 510.197 | 0.5767 % |
+
+P1, P2 and the 200 keV target all fail for both arms. The binding median rises by 0.019 / 0.016 pp, inside the 0.05 pp tolerance. Staggering/smooth medians over all parities: 1.318 (spherical) and 1.084 (deformed).
+
+Reading (scope a). Making both sides microscopic narrows the deformed loss (525 -> 485 keV) but does not beat the smooth cost. So one-sidedness was part of the B1/B2 loss, not all of it. The residual loss is the shell scatter of a constant-G window BCS on this model's own spectrum, which is larger than the scatter the measured Q values allow. This does not exclude blocking as an ingredient (no invariant forbids it). It says that this spectrum plus constant G, used alone, is too noisy.
+
+The other option on the card, signed Gallagher-Moszkowski / Nordheim odd-odd coupling, is already on record: `shared-alpha-octupole-and-gm-spin-qbeta.witness.json` arm_7 moves the 1,009 median from 434.5 to 436.0 keV (neutral). It was not re-run here.
