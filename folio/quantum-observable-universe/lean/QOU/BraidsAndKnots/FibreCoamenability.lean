@@ -1,0 +1,133 @@
+/-
+  N46 by coamenability: Kesten's criterion on the Catalan moments forces rank 2.
+
+  Setting. A rank-`n` fibre functor on the Temperley–Lieb category gives Banica's free
+  orthogonal quantum group `A_o(F)` with `F ∈ GL_n`, `n ≥ 2`. Its fusion rules are those of
+  `SU(2)` for every `n`, so the Haar moments of the fundamental character are
+  `h(χ^{2k}) = dim Hom(1, u^{⊗2k}) = Cat_k` (the number of non-crossing pairings), the same for
+  every `n` (Banica 1996). By the Kesten criterion of Skandalis, proved by Banica 1999 (see
+  Kyed 2008, Thm 4.3–4.4), the quantum group is coamenable iff `n ∈ σ(Re χ)`, i.e. iff
+  `n = ‖χ‖ = lim_k h(χ^{2k})^{1/2k}`. Since `‖χ‖ ≤ n` always, coamenability says the
+  dimension does not grow exponentially faster than the return moments.
+
+  Only the integral is used, no C*-structure (owner, 2026-12-13: "we just have the ∫_A").
+  The moments `∫_A χ^{2k}` are the dimensions of the invariants of `u^{⊗2k}`, i.e. of the
+  Temperley–Lieb hom-spaces `Hom(1, V^{⊗2k})`, which are `Cat_k`; that is algebra, not
+  analysis. Kesten's equivalence of the moment-rate condition with coamenability of the
+  C*-algebra is the one step that uses norms, and it is NOT used here: the moment-rate
+  condition below is taken as the definition (the algebraic Kesten form).
+
+  This file states that exponential-rate condition in exact arithmetic, with no limits:
+  `KestenCoamenable n :⇔ ∃ C m, ∀ k, n^{2k} ≤ C·(k+1)^m·Cat_k`, and proves
+  `KestenCoamenable n ↔ n ≤ 2` (`kestenCoamenable_iff_le_two`). With admissibility
+  (`n ≥ 2`, from `FibreRankMinimality.admissible_iff_two_le`) this gives `n = 2`
+  (`kestenCoamenable_iff_eq_two`), and it agrees with polynomial growth of the fibre ranks
+  (Banica–Vergnioux 2009, Prop 2.1 and Thm 4.1), `kestenCoamenable_iff_polyBounded`.
+
+  Status: the identification of the moments with `Cat_k` and Kesten's criterion are cited
+  inputs, not formalised here. Coamenability itself is a PRINCIPLE (a premise on the symmetry),
+  not a theorem; this file proves that the principle forces rank 2, not that it holds.
+  -- Ref: [banica1996] Banica, Théorie des représentations du groupe quantique compact libre
+  --   O(n), C. R. Acad. Sci. Paris 322 (1996) 241–244.
+  -- Ref: [banica1999] Banica, Representations of compact quantum groups and subfactors,
+  --   J. reine angew. Math. 509 (1999) 167–198.
+  -- Ref: [kyed2008] https://arxiv.org/abs/0704.1582 Thm 4.3, 4.4, §7.
+  -- Ref: [banicavergnioux2009] https://arxiv.org/abs/math/0611232 Prop 2.1, Thm 4.1.
+-/
+import QOU.BraidsAndKnots.FibreRankMinimality
+import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Choose.Bounds
+
+namespace QOU.BraidsAndKnots.FibreCoamenability
+
+open QOU.BraidsAndKnots.FibreRankGrowth QOU.BraidsAndKnots.FibreRankMinimality
+
+/-- **Kesten coamenability** for rank `n` with Catalan return moments: `n^{2k}` is at most a
+polynomial in `k` times `Cat_k`, i.e. `n` is not exponentially above `‖χ‖`. -/
+def KestenCoamenable (n : ℕ) : Prop :=
+  ∃ C m : ℕ, ∀ k, n ^ (2 * k) ≤ C * (k + 1) ^ m * catalan k
+
+/-- `Cat_k ≤ 4^k`. -/
+theorem catalan_le_four_pow (k : ℕ) : catalan k ≤ 4 ^ k := by
+  have h := succ_mul_catalan_eq_centralBinom k
+  have h2 : k.centralBinom ≤ 4 ^ k := by
+    rw [Nat.centralBinom_eq_two_mul_choose]
+    calc (2 * k).choose k ≤ 2 ^ (2 * k) := Nat.choose_le_two_pow _ _
+      _ = 4 ^ k := by rw [pow_mul]; norm_num
+  have h3 : catalan k ≤ (k + 1) * catalan k := Nat.le_mul_of_pos_left _ (Nat.succ_pos k)
+  omega
+
+/-- `4^k ≤ 2(k+1)²·Cat_k`. -/
+theorem four_pow_le_catalan (k : ℕ) : 4 ^ k ≤ 2 * (k + 1) ^ 2 * catalan k := by
+  have h1 := Nat.four_pow_le_two_mul_add_one_mul_central_binom k
+  have h2 := succ_mul_catalan_eq_centralBinom k
+  rw [Nat.centralBinom_eq_two_mul_choose] at h2
+  rw [← h2] at h1
+  calc 4 ^ k ≤ (2 * k + 1) * ((k + 1) * catalan k) := h1
+    _ ≤ 2 * (k + 1) ^ 2 * catalan k := by
+      have : (2 * k + 1) * (k + 1) ≤ 2 * (k + 1) ^ 2 := by nlinarith
+      calc (2 * k + 1) * ((k + 1) * catalan k) = ((2 * k + 1) * (k + 1)) * catalan k := by ring
+        _ ≤ 2 * (k + 1) ^ 2 * catalan k := Nat.mul_le_mul_right _ this
+
+/-- Every `n ≤ 2` is Kesten coamenable. -/
+theorem kestenCoamenable_of_le_two {n : ℕ} (hn : n ≤ 2) : KestenCoamenable n := by
+  refine ⟨2, 2, fun k => ?_⟩
+  calc n ^ (2 * k) ≤ 2 ^ (2 * k) := Nat.pow_le_pow_left hn _
+    _ = 4 ^ k := by rw [pow_mul]; norm_num
+    _ ≤ 2 * (k + 1) ^ 2 * catalan k := four_pow_le_catalan k
+
+/-- No `n ≥ 3` is Kesten coamenable: `n^{2k} ≥ 8^k = 2^k·4^k` outgrows `poly(k)·Cat_k`. -/
+theorem not_kestenCoamenable_of_three_le {n : ℕ} (hn : 3 ≤ n) : ¬ KestenCoamenable n := by
+  rintro ⟨C, m, h⟩
+  obtain ⟨k, hk⟩ := exists_poly_lt_two_pow C m
+  have h1 := h k
+  have h8 : 8 ^ k ≤ n ^ (2 * k) := by
+    rw [pow_mul]
+    exact Nat.pow_le_pow_left (by nlinarith) _
+  have h4 : C * (k + 1) ^ m * catalan k ≤ C * (k + 1) ^ m * 4 ^ k :=
+    Nat.mul_le_mul_left _ (catalan_le_four_pow k)
+  have hpos : 0 < 4 ^ k := by positivity
+  have hlt : C * (k + 1) ^ m * 4 ^ k < 2 ^ k * 4 ^ k := Nat.mul_lt_mul_of_pos_right hk hpos
+  have h84 : 8 ^ k = 2 ^ k * 4 ^ k := by rw [← mul_pow]; norm_num
+  omega
+
+/-- **Kesten coamenability holds exactly for `n ≤ 2`.** -/
+theorem kestenCoamenable_iff_le_two (n : ℕ) : KestenCoamenable n ↔ n ≤ 2 := by
+  refine ⟨fun h => ?_, kestenCoamenable_of_le_two⟩
+  by_contra hn
+  exact not_kestenCoamenable_of_three_le (by omega) h
+
+/-- **N46 from coamenability.** For an admissible rank (`n ≥ 2`, the Clebsch–Gordan ranks
+are non-negative), coamenability holds iff `n = 2`. -/
+theorem kestenCoamenable_iff_eq_two {n : ℕ} (hadm : Admissible (n : ℤ)) :
+    KestenCoamenable n ↔ n = 2 := by
+  have h2 : 2 ≤ n := by exact_mod_cast (admissible_iff_two_le _).mp hadm
+  rw [kestenCoamenable_iff_le_two]; omega
+
+/-- Coamenability and polynomial growth of the fibre ranks pick out the same rank
+(Banica–Vergnioux: polynomial growth implies coamenability; `A_o(n)`, `n ≥ 3`, has
+exponential growth). -/
+theorem kestenCoamenable_iff_polyBounded {n : ℕ} (hadm : Admissible (n : ℤ)) :
+    KestenCoamenable n ↔ PolyBounded (ranks (n : ℤ)) := by
+  rw [kestenCoamenable_iff_eq_two hadm,
+    polyBounded_iff_eq_two (ranks_fibreRanks _) (fun k => hadm k)]
+  omega
+
+/-- Rank 3 is admissible and not coamenable. -/
+theorem three_admissible_not_coamenable :
+    Admissible ((3 : ℕ) : ℤ) ∧ ¬ KestenCoamenable 3 :=
+  ⟨(admissible_iff_two_le _).mpr (by norm_num), not_kestenCoamenable_of_three_le le_rfl⟩
+
+/-- **The coamenability principle** as a conditional class (§3b-cond). It has NO instance:
+coamenability of the symmetry is a premise, a named principle that replaces N46. Downstream
+results that need only rank 2 take `[FibreKestenCoamenable n]` as a hypothesis. -/
+class FibreKestenCoamenable (n : ℕ) : Prop where
+  admissible : Admissible (n : ℤ)
+  kesten : KestenCoamenable n
+
+/-- **Rank 2, conditional on the coamenability principle.** -/
+theorem rank_eq_two (n : ℕ) [h : FibreKestenCoamenable n] : n = 2 :=
+  (kestenCoamenable_iff_eq_two h.admissible).mp h.kesten
+
+end QOU.BraidsAndKnots.FibreCoamenability

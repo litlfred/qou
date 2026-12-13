@@ -184,4 +184,23 @@ theorem normaliser_F1_central (h : R) (c : Fin 6 → R)
   constructor <;>
   · ext v i; fin_cases i <;> simp [elem, Module.End.mul_apply] <;> rw [k1, k3, k5] <;> ring
 
+/-- (N1 contrast for `PhotonSupportFromVertex`.) In the regular representation, `σ₁·V` has a nonzero `T₀₁₀` coordinate, so it is not in
+`F₁` (whose elements have coordinates 4 and 5 zero, `coord_F1`). -/
+theorem b_mul_V_not_mem_F1 [Nontrivial R] (h c₀ c₁ c₂ c₃ : R) :
+    heckeL1 h * modelV h
+      ≠ c₀ • (1 : M6 R) + c₁ • heckeL0 h + c₂ • heckeL1 h + c₃ • modelV h := by
+  intro hc
+  have e := coord_F1 h c₀ c₁ c₂ c₃ 5
+  rw [← hc] at e
+  simp [coord, te, vertex, Module.End.mul_apply] at e
+
+/-- In the regular representation, `V·σ₀` is not in `F₁`. -/
+theorem V_mul_a_not_mem_F1 [Nontrivial R] (h c₀ c₁ c₂ c₃ : R) :
+    modelV h * heckeL0 h
+      ≠ c₀ • (1 : M6 R) + c₁ • heckeL0 h + c₂ • heckeL1 h + c₃ • modelV h := by
+  intro hc
+  have e := coord_F1 h c₀ c₁ c₂ c₃ 5
+  rw [← hc] at e
+  simp [coord, te, vertex, Module.End.mul_apply] at e
+
 end QOU.HeckeH3Model
