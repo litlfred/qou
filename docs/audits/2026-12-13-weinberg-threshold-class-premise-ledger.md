@@ -22,7 +22,7 @@ nothing by itself (the existing `ℤ` witness shows this). The physics is in the
 |---|---|---|---|
 | A | One-loop beta coefficients for given matter content | Cited (textbook) | Machacek-Vaughn; cleared forms in `sm_and_lr_cleared30_beta_identities` |
 | B | `Tr(T3^2)/Tr(Q^2) = 3/8` on one generation | Derived (Lean) | `AnomalyFreeHyperchargeUniqueness`, `ElectroweakConditionalDischarge` §4 |
-| C | `alpha_1 = alpha_2` at `M_U` | **Identification** (proposed, owner card) | `boundary_crossing_unique`: the crossing scale is unique, so this can serve as the definition of `M_U` |
+| C | `alpha_1 = alpha_2` at `M_U` | **Identification** (owner ruling 2026-12-13 13:56Z) | `boundary_crossing_unique`: the crossing scale is unique, so this can serve as the definition of `M_U` |
 | D | `N_g = 3` | Conditional (S3 premise, beans qou-x4qm, qou-gen3) | gap register S3 |
 | E | `N_H = 2` below `M_R` (Type-B two-channel Higgs) | Named choice (#13260) | not derived here |
 | F | Left-right group above `M_R` and its scalar set (bidoublet / doublet D-parity / triplet) | Named choice | conjecture block says "remain open" |
@@ -59,3 +59,8 @@ therefore cannot be promoted to Derived with a matching value. The most it can b
 - The care the owner asked for: an identification must not carry predictive weight. Under this reading the
   3/8 boundary predicts nothing about `M_Z` until `M_U` is located by G, and G misses. So relabelling C
   as an identification does not make the M_Z comparison Derived. Proposed on an owner card; not applied.
+
+**Ruled 2026-12-13 13:56Z (owner card, option "Identification").** `alpha_1 = alpha_2` at `M_U` is a
+term definition of `M_U`, not a conditional premise. Consequence: the 3/8 value at `M_U` is Derived
+at a defined scale (`boundary_crossing_unique` makes the scale unique). The `M_Z` comparison of
+`sin^2 theta_W` stays Open, because locating `M_U` from the derived couplings misses (PR 13905).
