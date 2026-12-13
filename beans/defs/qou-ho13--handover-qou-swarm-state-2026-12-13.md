@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-13T23:11:59Z
+updated_at: 2026-12-13T23:28:37Z
 parent: qou-s028
 ---
 
@@ -37,24 +37,26 @@ Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue
 ## 3. Thread sections (generated from section files; do not hand-edit between the markers)
 
 <!-- section-files:begin -->
-<!-- file:section-aether-filtrations-inverse.md (modified 2026-12-13 23:05Z) -->
-#### Section: Solve global inverse problem on aether filtrations
+<!-- file:section-aether-filtrations-inverse.md (modified 2026-12-13 23:25Z) -->
+#### Section: aether filtrations, global inverse problem
 
-- Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX
-- Updated: 2026-12-13T23:05Z
+- Thread: "Solve global inverse problem on aether filtrations" (cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)
+- Updated: 2026-12-13T23:24Z
+- Status: clearing merge-queue strangler crossings on PR 14117 at source (owner card 23:12Z "Fix at source on 14117").
 
-#### Status
-- PR 14117 (issue 14116), branch claude/project-thread-8121fm, head 7688925f4. User gave the merge go. The merge steward is HOLDING it: strangler-ratchet-diff reports 37 new crossings, all from this branch.
-- Already fixed: two PreTranscription zone violations. The files were renamed to their true stage, T2CausalChiralitySheaf and T1RelationQuotientPresheaf.
-- Remaining crossings: 17 new T3/T4 modules (VariationalBicomplex, MathlibExt comodule files, Core TLBraidingQuadratic and VacuumLoopExtension, BringQuadric), 6 matrix uses, 2 field classes, 5 local-classical uses in T0 presheaf files, 4 MathlibExt QOU namespaces, and 5 paper blocks whose agreement is unreviewed.
-- Decision card in this thread: fix at source (recommended), split the PR, or override. No answer yet.
-- PR 14221, branch claude/project-thread-8121fm-followup, head 839551f0c. Stacked on 14117. Contains T0EvaluationUnique.lean: evaluation is the unique total-preserving restriction. It still references the old T0RelationQuotientPresheaf name and will need a rebase after the 14117 fix.
+#### PRs and branches
+- PR 14117 (issue 14116), branch claude/project-thread-8121fm, pushed head a729e96f4 (local +1: stdRep_faithful). Merge steward HOLDING on crossings.
+- PR 14221, branch claude/project-thread-8121fm-followup, head 839551f0c (T0EvaluationUnique). Needs rebase after 14117: file renames T0CausalChiralitySheaf->T2, T0RelationQuotientPresheaf->T1, and the new Decidable membership instance on resEval.
 
-#### Results today (Lean, sorry-free)
-Events form a presheaf of commutative monoids (multiset deletion). Free words glue only along nested covers, and for trace monoids along dependency-respecting covers (Projection Lemma). Scalars ignore order (Eckmann-Hilton). Restriction by evaluation is a presheaf and glues for invertible values. A deletion-stable relation with loop = delta forces delta = 1. Evaluation is the only total-preserving restriction. Audit: docs/audits/2026-12-13-vacuum-loop-extension-and-half-twist.md, sections 8e to 8j.
+#### Done this round
+- local-classical (5 files), mathlibext-namespace (4 files -> Coalgebra/HopfAlgebra), field-class (2 files), TLBraidingQuadratic off Matrix, agreement review: 3 of 5 blocks pass.
+
+#### Open questions (owner cards in thread)
+1. 17 new T3/T4 pre-transcription modules: admit / move to Transcendental / pull into a later PR (card cmsg_011bkBLBMGfXd4kzKFRJBWKu7eBgziwpYWfnNFUM1S2ViH). Three coordinate-Matrix files (BringQuadric, HelmholtzDegreeTwo, NormalisedInvariantTrace) ride with this.
+2. Narrow two statements (tl-braiding-quadratic item 4, vacuum-loop-extension items 1/4/6) (card cmsg_011bkBLBMGfXd4kzKFRJBWKuDfacCN4QNxyYoLWTTr6FZX).
 
 #### Next step
-Act on the card answer and clear the crossings. Then refreeze 14117, give the steward the SHA, and rebase 14221.
+Rerun scripts/strangler-ratchet-diff.py on the new head, act on the two cards, push, tell the steward.
 
 <!-- file:section-chiral-bits-torsor.md (modified 2026-12-13 23:08Z) -->
 #### Section: chiral bits / one-bit torsors (thread "Test whether three chiral choices are one bit")
@@ -220,12 +222,12 @@ Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS
 #### Handover received 2026-12-12 (from the 4ljd thread, PR 11832)
 `QOU/Core/HasseDavenportProduct` has a `classical` tactic that could not be verified (missing Mathlib oleans). When next touching that file: replace it with an explicit Decidable instance and run `scripts/local-classical-ratchet.py --check`; never raise the baseline. Not started.
 
-<!-- file:section-lean-verify-helper.md (modified 2026-12-13 23:00Z) -->
+<!-- file:section-lean-verify-helper.md (modified 2026-12-13 23:13Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
-- Updated at: 2026-12-13T22:58Z
+- Updated at: 2026-12-13T23:16Z
 - Status: answering merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) requests for lean-direct + #print axioms + KG check per PR head. All green so far, no sorryAx; ratchets not run by me.
-- Latest verified (PR: head): 14109 0cf3e6dd, 14111 7342e910, 14204 5b14c6d2, 14190 37fcda6f, 14193 f5fb3ae9, 14183 7d199745, 14187 247c58b7, 14214 a7a48db1, 14117 500eeabe, 14160 13c63720.
+- Latest verified (PR: head): 14225 40cab895, 14208 43ac4edb, 14204 e403da4c, 14207 7ab2e7d6, 14202 4e928f23, 14083 a6679137 (earlier: 14109, 14111, 14190, 14193, 14183, 14187, 14214, 14117, 14160).
 - Own branch: claude/project-thread-8plxkn (audit doc only). Own PR: 14048 (docs-only, A-operator linearity assertion diagnosis), issue 14047.
 - Beans: none claimed (no tracker access from this thread).
 - Open question for owner: apply the proposed fix for the A-operator probe assertion linearity_identity_exact_in_reduced_basis (use weight d_pn/(-H) instead of /2, then regenerate witness)? Diagnosis: not native; canonical bring_color_weighted pn offset differs from colour-blind by h*delta/4 = 7.19e-5.
@@ -292,12 +294,12 @@ Updated: 2026-12-13T23:00Z
 #### Next step
 - Report the sodium result to the owner; await calls on #14144.
 
-<!-- file:section-muger-centre.md (modified 2026-12-13 23:02Z) -->
+<!-- file:section-muger-centre.md (modified 2026-12-13 23:18Z) -->
 #### Müger centre / vacuum restriction (E1 + F2)
 
 - Thread: [Prove restriction via the Müger centre](#cmsg_011bkBLBMGfXd4kzKFRJBWKuG9VKoMM4GHDqjjhge95g75)
-- Updated: 2026-12-13T23:05Z
-- Status: work done; PR ready for the merge steward. All strangler ratchets are clean, KG-update passes, and the blind agreement review passed.
+- Updated: 2026-12-13T23:19Z
+- Status: idle, waiting on the merge steward. PR open, mergeable_state clean, no new comments. All strangler ratchets clean, KG-update passes, blind agreement review passed.
 - PR: https://github.com/litlfred/qou/pull/14208 (issue 14206), head 43ac4edb1, branch claude/project-thread-mphc4u
 - Results:
   - E1, scope (b): a multiplicative restriction End(X⊗X)→End X forces End X to be commutative, with no transparency hypothesis (`comm_of_restriction`). Concrete instance: ℚ² in ModuleCat ℚ.
@@ -359,10 +361,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-13 23:10Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-13 23:26Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-13 23:10Z.
+Updated 2026-12-13 23:27Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -393,11 +395,11 @@ After #14190 merges, restart the branch from main and open a follow-up PR with:
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
-<!-- file:section-n43-gamma0-grading.md (modified 2026-12-13 22:52Z) -->
+<!-- file:section-n43-gamma0-grading.md (modified 2026-12-13 23:12Z) -->
 #### Section: Find a γ0 grading for the N43 vector well
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCjWxRhcuWQkYNiwxpm66gg
-Updated: 2026-12-13 22:53Z
+Updated: 2026-12-13 23:12Z
 
 #### Status
 Work is done. The thread is waiting on the merge steward.
@@ -409,7 +411,7 @@ Work is done. The thread is waiting on the merge steward.
 - Owner ruling, card tap 22:22Z: "Leave N43 counted". Recorded in docs/coordination/owner-rulings.md.
 
 #### PRs
-- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 71b10af22a9ed6d8f5da9627d12ced0533d833cc. The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 22:53Z.
+- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 71b10af22a9ed6d8f5da9627d12ced0533d833cc. The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 23:12Z.
 
 #### Branches
 - claude/project-thread-c45men (qou)
@@ -423,19 +425,19 @@ Work is done. The thread is waiting on the merge steward.
 #### Next step
 - Confirm the merge of #14212 in the thread, then resolve it.
 
-<!-- file:section-n46-coamenability.md (modified 2026-12-13 22:55Z) -->
+<!-- file:section-n46-coamenability.md (modified 2026-12-13 23:12Z) -->
 #### Restate N46 as co-amenability (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMdSFfPzQCcUAxNXazdM9us)
-Updated 2026-12-13 22:55Z.
-- Status: PR https://github.com/litlfred/qou/pull/14217 (issue 14216), branch claude/project-thread-ldwtdp, pushed head a8298ac1988. Lean file QOU/BraidsAndKnots/FibreCoamenabilityBraided.lean, sorry-free, standard axioms. Proved: co-amenable <=> rank = FPdim (any rigid braided category); TL gives rank 2 (N46); SO(3)_q FPdim 3 proved, co-amenable on V2 <=> n = 2; sl3 colour sector outside MPS (B5 negative).
-- In progress (uncommitted): G2 section, FPdim V7 = 7 proved from the fusion graph, giving co-amenable <=> n = 7. Fixing 4 compile errors.
+Updated 2026-12-13 23:20Z.
+- Status: PR https://github.com/litlfred/qou/pull/14217 (issue 14216), branch claude/project-thread-ldwtdp, pushed head be3c4329862. Lean file QOU/BraidsAndKnots/FibreCoamenabilityBraided.lean, sorry-free, standard axioms. Proved: co-amenable <=> rank = FPdim (any rigid braided category); TL gives rank 2 (N46); SO(3)_q FPdim 3 proved, co-amenable on V2 <=> n = 2; sl3 colour sector outside MPS (B5 negative).
+- G2 done: FPdim V7 = 7 proved, co-amenable on V7 <=> n = 7 (commit be3c4329862).
 - Merge: handed to merge steward; needs owner tap.
 - Open questions: none for the user.
-- Next: finish G2, verify, push, comment PR, send PR number to synthesis thread.
+- Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-13 23:09Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-13 23:25Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-13T23:09Z
+Updated: 2026-12-13T23:25Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -534,10 +536,10 @@ Rows wired as Conditional Readings (Lean, sorry-free, lean-direct; no instances)
 3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
 4. Beans not mountable in this container; no bean claimed.
 
-<!-- file:section-strong-cp-colour.md (modified 2026-12-13 23:08Z) -->
+<!-- file:section-strong-cp-colour.md (modified 2026-12-13 23:24Z) -->
 #### Section: Fix strong-CP and colour-bridge classes
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuELju2fLMBeqZHNiJUR7G2a
-Updated: 2026-12-13 23:09Z
+Updated: 2026-12-13 23:24Z
 
 #### Status
 - PR 14214 MERGED 22:54Z.
@@ -560,11 +562,11 @@ Updated: 2026-12-13 23:09Z
 #### Next step
 - Wait for the steward to merge 14225; then resolve the thread (beans stay open).
 
-<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-13 23:08Z) -->
+<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-13 23:24Z) -->
 #### Section: structural-gaps-synthesis
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n ("Structural gaps synthesis")
-Updated: 2026-12-13T23:08Z
+Updated 2026-12-13 23:24Z
 
 #### Status
 The synthesis audit is written and kept current:
@@ -574,7 +576,7 @@ braided-monoidal axis (owner 21:27Z), and §11 records the result of every
 attack in both waves plus a status table.
 
 #### PRs and branch
-- PR 14200 (issue 14199), branch claude/project-thread-xcnsaw, head ce6777c0d. Docs only; clean, no CI runs. Awaiting the merge steward.
+- PR 14200 (issue 14199), branch claude/project-thread-xcnsaw, head 782f15adc. Docs only; clean, no CI runs. Awaiting the merge steward.
 - Results folded in: 14207 (E3 torsors, negative, plus addenda), 14208 (Müger centre: E1 no-go, F2/F1), 14212 (N43: C3, C1, F3, gl(1), every U(1)), 14217 (N46 co-amenability), 14219 (Bring theta, negative), 14220 (Haag duality), 14210 (knot-trace literature), 14197 (uploads literature).
 
 #### Beans
@@ -602,10 +604,10 @@ Fold in the vev-sign result when the q-order thread (cmsg_011bkBLBMGfXd4kzKFRJBW
 - Next step: once main's jsonld gate is fixed and 2662 merges, re-pin qou. If the user says yes, open a qou PR restoring en/beans.
 - Follow-ups not started: en/lean's bulk is about 243 MB of doc-gen4 signature data (folio-assistant-sci); translation-status repeats a 5 KB style on 1,089 pages.
 
-<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-13 23:08Z) -->
+<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-13 23:24Z) -->
 #### Section: Settle weak carrier and EM exponent
 
-Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 23:09Z.
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 23:24Z.
 
 #### Status
 - Work is done and waits on the owner's merge tap for PR 14160. No compute is running.
@@ -650,10 +652,10 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 
 - After the merge, reset the branch from main if more work comes.
 - Δρ: look for a derived custodial-breaking source (Furey–Hughes: f ≠ b, the Yukawa splitting).
 
-<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-13 23:09Z) -->
+<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-13 23:25Z) -->
 #### Section: Derive weak-mixing running period (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC
 
-Updated 2026-12-13 23:10Z.
+Updated 2026-12-13 23:26Z.
 
 #### PRs
 - PR 14202 (open, math, owner-approved): branch claude/project-thread-khcufq, head 4e928f23e. Issue 14201.
@@ -706,3 +708,4 @@ Updated 2026-12-13 23:10Z.
 
 - 2026-12-13 23:00Z: bean created from qou-cohd; pull_sections.py gained `--stale-hours` (backward compatible).
 - 2026-12-13T23:11:59Z: pulled section files.
+- 2026-12-13T23:28:37Z: pulled section files.
