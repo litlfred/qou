@@ -114,3 +114,25 @@ is diagonal (charge 0).
 excitation in the algebra; its self-conjugate content is the `ν`-fixed (charge 0) part, and
 the charged parts are twisted by `ν` exactly as by the mirror. Pass: F1–F4 proved in Lean.
 Fail: any of F1–F4 false. Even on a pass this does not show that `σ⁸` is the boson.
+
+## Frobenius results (`HiggsFrobeniusNakayama`, sorry-free)
+
+Owner (17:50Z): the dictionary's "Higgs field = 4₁" is *"not set in ston"*; no knot is assumed.
+
+- **F1 passes:** `τ(xy) = τ(ν(y)x)` with `ν(y) = K⁻¹ y K`. (The preregistration wrote
+  `K y K⁻¹`; that direction is false, checked in Lean. Only the orientation changes.)
+- **F2 passes, with the charge sign flipped from the preregistration:** `ν` scales the
+  charge `+1` entry by `q⁻²`, the charge `−1` entry by `q²`, the diagonal by 1. The weight
+  set `{q², 1, q⁻²}` is the Goldstone set, as predicted.
+- **F3 passes:** for `q⁴ ≠ 1`, `ν(y) = y` iff `y` is diagonal (charge 0).
+- **F4 passes:** `ν(1) = 1` and `τ ∘ ν = τ`.
+- **Extra:** the charge-0 part is the unit (`τ(1) = [2]`) plus one counit-traceless neutral
+  direction `diag(q⁻¹, −q)`; every diagonal matrix splits that way when `[2]` is invertible.
+
+**Field vs boson, as the structure gives it.** The field's vacuum is the Frobenius unit
+(the cup), read by the counit (the cap). The boson is a fluctuation along that same unit
+direction: `Φ = (v + h)·1`, so `v` and `h` share a direction and differ only as background
+versus ripple, which matches the Standard Model's radial mode. The three eaten Goldstones
+are the counit-traceless directions: two charged, which `ν` twists by `q^{±2}`, and one
+neutral, which `ν` fixes. No knot came out. 4₁ is not forced by this structure, and neither
+is `σ⁸`.
