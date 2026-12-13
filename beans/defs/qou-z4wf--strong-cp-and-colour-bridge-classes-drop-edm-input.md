@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:50:36Z
+updated_at: 2026-12-13T22:51:07Z
 parent: qou-4iop
 ---
 
@@ -103,3 +103,9 @@ Card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es: options 3 full tower H
 
 
 2026-12-13 T8 correction: the general level-N bridge (Ocneanu weight at z_N = Wenzl level-N weight) was ALREADY in the corpus as ocneanuWeight_wenzlZR (BraidKnotOctonion/OcneanuMarkovTraceEveryZ.lean), caught by blind review; my duplicate was dropped before any push. What is new: BraidKnotOctonion/OcneanuWeightColourPoint.lean, commutative ring with unit hypotheses: four-plus rows vanish at z_3 (only q and [3]_{q^2} units), (1,1,1) has a unit weight (plus q^2-1, q^4-1, q^6-1 units), and wenzlZR_succ. Strangler clean, result-completeness new 0, blind review pass.
+
+
+2026-12-13 BACKUPS PREREGISTERED (card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es, per 2026-12-06 backups rule):
+- Option 4 (keep sl2 only): nothing to run; the no-braid-compatible-colour-action result on the sl2 fibre already stands (PR 14214).
+- Option 1 (product sl2 x gl3), T9: prediction: the product crossing R2 (x) R3 on C^2 (x) C^3 has eigenvalues q^2, -1, q^-2 (three distinct for generic q), so it satisfies a cubic and NOT the quadratic Hecke relation; the product does not sit in the one Hecke tower and the coupling is extra data. Test: Lean, generic ring, exhibit eigenvectors or the cubic minimal relation.
+- Option 2 (gl6 on C^3 (x) C^2), T10: prediction: in the one-trace family this is the level-6 point z_6, which keeps shapes with <= 6 rows; at n = 3 it does NOT kill the colour singlet and does not separate colour from flavour without a new selection rule (scope-(a) note, from ocneanuWeight_wenzlZR + vanishing criterion).
