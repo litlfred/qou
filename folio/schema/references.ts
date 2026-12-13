@@ -4242,6 +4242,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "beliakova-blanchet-contreras2014-spin-modular" },
   { id: "le2000-integrality-splitting" },
   { id: "habiro2006-integral-form-sl2" },
+  { id: "goertz2025-surface-skein-tqft" },
+  { id: "freedman-nayak-walker-wang2008-picture-tqft" },
+  { id: "abramsky2009-temperley-lieb" },
+  { id: "gannon-negron2021-quantum-sl2-log-voa" },
+  { id: "alqady2026-drinfeld-center-tl" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
