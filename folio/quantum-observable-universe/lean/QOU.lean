@@ -1253,6 +1253,7 @@ import QOU.Core.UnitSphereInversion
 import QOU.Core.UniversalRMatrixPentagonBridge
 import QOU.Core.UniversalityVolumeBlindAlgebra
 import QOU.Core.UqSl2HochschildComplex
+import QOU.Core.VacuumLoopExtension
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
 import QOU.Core.WeakSpectralCompleteness

@@ -1,0 +1,175 @@
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.RingTheory.PowerBasis
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# The loop extension of the vacuum ring, without dividing by two
+
+Let `R` be a commutative ring (the vacuum ring `End(𝟙)`) and `d : R` the value
+of a loop. The loop quadratic `q² + d q + 1 = 0` is monic, so
+
+`S = R[X] / (X² + d X + 1)`
+
+is a free `R`-module with basis `{1, q}` over **every** commutative ring
+(`basis`). In it:
+
+* `q` is a unit with inverse `qInv = −q − d` (`q_mul_qInv`);
+* `q ↦ qInv` extends to an `R`-algebra involution `σ` (`mirror`,
+  `mirror_mirror`), the mirror of `q ↔ q⁻¹`;
+* `h := q − qInv = 2 q + d` satisfies `h² = d² − 4` (`h_sq`) and is
+  mirror-odd, `σ h = −h` (`mirror_h`).
+
+Nothing divides by `2`. Adjoining `h` instead, with `h² = d² − 4`, gives the
+same ring only when `2` is invertible: `q` lies in the `R`-span of `1` and `h`
+exactly when `2` has an inverse in `R` (`q_mem_span_one_h_iff`). Over `ℤ[d]`
+the span of `1, h` has index `2` in `S`.
+
+`QOU.Core.Braid.eigenpair_root` is the same ring written with `t = −d`.
+
+`prop:loop-parameter-lift` (`QOU.PreTranscription.T2LoopParameterLift.loop_parameter_lift`) already
+derives `q⁻¹ = −(q + d)` and `(2q + d)² = d² − 4` for a root `q` that is given
+inside a ring `S`. This file adds what that statement assumes: the ring exists
+over any `R`, it is free of rank `2`, it carries the mirror involution, and
+`span{1, h}` has index `2` unless `2` is a unit.
+
+Every proof is complete and uses no axiom beyond Mathlib's.
+-/
+
+namespace QOU.Core.VacuumLoopExtension
+
+open Polynomial
+
+variable {R : Type*} [CommRing R] (d : R)
+
+/-- The loop polynomial `X² + d X + 1`. -/
+noncomputable def loopPoly : R[X] := X ^ 2 + C d * X + 1
+
+theorem loopPoly_monic : (loopPoly d).Monic := by
+  unfold loopPoly; monicity!
+
+theorem loopPoly_natDegree [Nontrivial R] : (loopPoly d).natDegree = 2 := by
+  unfold loopPoly
+  rw [add_assoc, natDegree_add_eq_left_of_degree_lt]
+  · simp
+  · refine lt_of_le_of_lt (degree_add_le _ _) (max_lt ?_ ?_)
+    · exact lt_of_le_of_lt (degree_C_mul_X_le d) (by simp)
+    · exact lt_of_le_of_lt degree_one_le (by simp)
+
+/-- The loop extension `S = R[X] / (X² + d X + 1)`. -/
+abbrev Ext := AdjoinRoot (loopPoly d)
+
+/-- The root `q`. -/
+noncomputable def q : Ext d := AdjoinRoot.root (loopPoly d)
+
+/-- The inverse of `q`, written without division: `−q − d`. -/
+noncomputable def qInv : Ext d := -q d - AdjoinRoot.of (loopPoly d) d
+
+theorem q_sq : q d ^ 2 + AdjoinRoot.of (loopPoly d) d * q d + 1 = 0 := by
+  have h := AdjoinRoot.eval₂_root (loopPoly d)
+  simpa [loopPoly, q] using h
+
+/-- `q · q⁻¹ = 1`. -/
+theorem q_mul_qInv : q d * qInv d = 1 := by
+  unfold qInv; linear_combination -(q_sq d)
+
+theorem qInv_mul_q : qInv d * q d = 1 := by
+  rw [mul_comm, q_mul_qInv]
+
+/-- `q` is a unit of the loop extension. -/
+theorem isUnit_q : IsUnit (q d) := isUnit_of_mul_eq_one _ _ (q_mul_qInv d)
+
+/-- `q + q⁻¹ = −d`. -/
+theorem q_add_qInv : q d + qInv d = -AdjoinRoot.of (loopPoly d) d := by
+  unfold qInv; ring
+
+theorem qInv_sq : qInv d ^ 2 + AdjoinRoot.of (loopPoly d) d * qInv d + 1 = 0 := by
+  unfold qInv; linear_combination q_sq d
+
+/-- **The mirror involution** `σ : q ↦ q⁻¹`, an `R`-algebra map. -/
+noncomputable def mirror : Ext d →ₐ[R] Ext d :=
+  AdjoinRoot.liftHom (loopPoly d) (qInv d) (by
+    simpa [loopPoly, Polynomial.aeval_def, Algebra.algebraMap_eq_smul_one, Algebra.smul_def]
+      using qInv_sq d)
+
+theorem mirror_q : mirror d (q d) = qInv d := by
+  simp [mirror, q]
+
+theorem mirror_of (r : R) : mirror d (AdjoinRoot.of (loopPoly d) r) = AdjoinRoot.of _ r :=
+  (mirror d).commutes r
+
+theorem mirror_qInv : mirror d (qInv d) = q d := by
+  rw [qInv, map_sub, map_neg, mirror_q, mirror_of, qInv]; ring
+
+/-- `σ` is an involution. -/
+theorem mirror_mirror : (mirror d).comp (mirror d) = AlgHom.id R (Ext d) := by
+  apply AdjoinRoot.algHom_ext
+  change mirror d (mirror d (q d)) = q d
+  rw [mirror_q, mirror_qInv]
+
+/-- `h := q − q⁻¹`. -/
+noncomputable def h : Ext d := q d - qInv d
+
+theorem h_eq : h d = 2 * q d + AdjoinRoot.of (loopPoly d) d := by
+  unfold h qInv; ring
+
+/-- **`h² = d² − 4`**, over every commutative ring. -/
+theorem h_sq : h d ^ 2 = AdjoinRoot.of (loopPoly d) d ^ 2 - 4 := by
+  rw [h_eq]; linear_combination 4 * q_sq d
+
+/-- **`h` is mirror-odd:** `σ h = −h`. -/
+theorem mirror_h : mirror d (h d) = -h d := by
+  rw [h, map_sub, mirror_q, mirror_qInv]; ring
+
+/-! ### The basis `{1, q}` and the index-two phenomenon -/
+
+variable [Nontrivial R]
+
+/-- `S` is free over `R` with basis `{1, q}`. -/
+noncomputable def basis : Module.Basis (Fin 2) R (Ext d) :=
+  ((AdjoinRoot.powerBasis' (loopPoly_monic d)).basis).reindex
+    (finCongr (loopPoly_natDegree d))
+
+theorem basis_apply (i : Fin 2) : basis d i = q d ^ (i : ℕ) := by
+  simp only [basis, Module.Basis.reindex_apply, finCongr_symm, finCongr_apply,
+    PowerBasis.basis_eq_pow, AdjoinRoot.powerBasis'_gen]
+  rfl
+
+theorem basis_zero : basis d 0 = 1 := by simp [basis_apply]
+
+theorem basis_one : basis d 1 = q d := by simp [basis_apply]
+
+theorem coord_one_one : (basis d).coord 1 1 = 0 := by
+  conv_lhs => rw [← basis_zero d]
+  simp only [Module.Basis.coord_apply, Module.Basis.repr_self]
+  exact Finsupp.single_eq_of_ne (by decide)
+
+theorem coord_one_q : (basis d).coord 1 (q d) = 1 := by
+  conv_lhs => rw [← basis_one d]
+  simp only [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_eq_same]
+
+/-- **Adjoining `h` gives all of `S` exactly when `2` is invertible.** The root
+`q` is an `R`-combination of `1` and `h = q − q⁻¹` if and only if `2` has an
+inverse in `R`. -/
+theorem q_mem_span_one_h_iff :
+    (∃ a b : R, algebraMap R (Ext d) a + b • h d = q d) ↔ ∃ c : R, 2 * c = 1 := by
+  constructor
+  · rintro ⟨a, b, hab⟩
+    refine ⟨b, ?_⟩
+    have hd : AdjoinRoot.of (loopPoly d) d = algebraMap R (Ext d) d := rfl
+    have e : algebraMap R (Ext d) a + b • h d = (a + b * d) • (1 : Ext d) + (2 * b) • q d := by
+      rw [h_eq, hd]
+      simp only [Algebra.smul_def, map_add, map_mul, map_ofNat, mul_one]
+      ring
+    have := congrArg ((basis d).coord 1) (e.symm.trans hab)
+    rw [map_add, map_smul, map_smul, coord_one_one, coord_one_q] at this
+    simpa using this
+  · rintro ⟨c, hc⟩
+    refine ⟨-(c * d), c, ?_⟩
+    rw [h_eq, Algebra.smul_def, map_neg, map_mul]
+    have hc' : algebraMap R (Ext d) c * 2 = 1 := by
+      rw [← map_ofNat (algebraMap R (Ext d)) 2, ← map_mul, mul_comm, hc, map_one]
+    have hd : AdjoinRoot.of (loopPoly d) d = algebraMap R (Ext d) d := rfl
+    rw [hd]
+    linear_combination (q d) * hc'
+
+end QOU.Core.VacuumLoopExtension
