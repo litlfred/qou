@@ -128,3 +128,34 @@ non-quartet nucleons in light nuclei. That is a separate, unpreregistered observ
 
 Verdict: both scope (a). Nothing wired, no Lean class (none needed for a negative). Q6 is the first
 structural rule in this arc that halves the spike error without touching heavy nuclei.
+
+---
+
+## Addendum B: saturated quartets drop their outside bonds (Q6s, Q6s+). Both fail
+
+Owner card 2026-12-13 23:53Z ("Q6 plus non-quartet correction"). Preregistered in Addendum B
+(commit `91307c021`) before any number. Probe `saturated_quartet_probe.py`, output
+`saturated_quartet.out.txt`, witness `saturated-quartet.witness.json`. The probe rebuilds the
+production strong part term by term and asserts it equals `strong_contact_budget_mev` to 1e-30.
+
+| mean \|error\| % | spikes | flat 17–58 | primary A ≤ 16 | primary A ≥ 40 | Li6 | Li7 |
+|---|---|---|---|---|---|---|
+| production | 22.13 | 11.11 | 17.79 | 5.76 | +1.6 | −5.6 |
+| Q6 | 11.19 | 8.75 | 8.33 | 4.98 | +21.5 | +10.6 |
+| Q6s (outside bonds 1/2 → 0) | 23.76 | 15.75 | 21.53 | 8.82 | +8.8 | −5.0 |
+| Q6s+ (and coupled cells removed) | 48.80 | 29.42 | 51.21 | 17.15 | −27.2 | −41.3 |
+
+Both fail the bar. P-B1 held (He4 −6.28 %, no outside neighbour), P-B2 held for Q6s (Li6 +8.8 %,
+outside the predicted ±8 %, so P-B2 failed narrowly), P-B3 held (Ca40 −22.9 %, Ar36 −21.9 %),
+P-B4 held (no quartet from Fe56 up, nothing moves). The forecast "Q6s fails narrowly on Li6" was
+right on Li6 and wrong about the cost: everywhere else it loses far more than Q6 gains.
+
+Why: a promoted quartet member in C12 to Ar36 has degree up to 9, so it loses up to 6 outside bonds
+at share 1/2 (3 bond units) to gain 3 × 1/2 inside. The port lemma used here is exact only when the
+quartet is isolated (degree 3, He4). Inside production's contact budget a nucleon carries load up to
+6 > 3 ports, so "a quartet member has used its 3 ports" and "every contact keeps share 1/2" are two
+incompatible readings; mixing them costs binding. **Scope (a):** Wigner-saturation bookkeeping,
+alone, does not supply the non-quartet correction. The Li6 over-binding (production +1.6 % while
+He4 is −28.7 %) needs a different source; candidates not tested here: the deuteron-pair share
+(production 2H is exactly half the unbudgeted pair, `2026-12-05-light-nuclei-twist-test.md`) and the
+alpha–d separation, which AME puts at 1.47 MeV.
