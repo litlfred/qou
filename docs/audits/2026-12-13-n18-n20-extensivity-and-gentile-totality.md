@@ -191,8 +191,7 @@ mirror `q ↦ q⁻¹`. These are different operations, and identifying them woul
 **Resolved the same day (owner "go", 22:07Z): they are different bits.** `TwistTorsor.inv_twist_tensor_rev`:
 the inverse twist `θ⁻¹` (what the mirror produces) is a balancing twist for the *reversed* braiding
 `β_{Y,X}⁻¹`. `doubleBraiding_sq_of_inv_balanced`: if `θ⁻¹` were balancing for the *same* braiding, every
-double braiding would square to the identity. For `U_q(sl₂)` at `q` not a root of unity the double braiding
-on `V ⊗ V` has eigenvalues `q²`, `q⁻⁶` up to normalisation, not an involution, so the mirror is not a ratio
+double braiding would square to the identity. For `U_q(sl₂)` at `q` not a root of unity the double braiding on `V ⊗ V` has eigenvalues `q` and `q⁻³` (`θ_{V_λ}/θ_V²`), so its square has `q²`, `q⁻⁶`, not `1`, so the mirror is not a ratio
 of twists. Verdict: the orientation bit chooses the braiding (`β` or its reverse); the ribbon bit
 (Snyder–Tingley's `ℤ/2`) chooses the twist for a fixed braiding. They are independent, giving four
 combinations, and the polarisation of follow-ups 4–5 is tied to the orientation (braiding) bit, not to the
