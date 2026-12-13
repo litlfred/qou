@@ -2,7 +2,7 @@
 # qou-pj82
 $schema: bean/1.0.0
 title: 'GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -37,3 +37,6 @@ Owner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are groupe
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-13 — claimed (thread "Close three generations and V-A", session_0151ZZJzmcxryWV5VFeBpZU2)
+Taking S4 after S3. Finding from PR 14057 (colour-invariant H1 classes vanish): H1(Sigma_4) carries no generation information in the lepton sector, so a flavour basis cannot come from H1; it must come from the even-ladder / torus-link objects T(2,2k), k=1..3. Blocked-by qou-y7vg and qou-x4qm unchanged; no CKM probe will be run before a flavour basis is posed (a 3x3 unitary landing 13.0 degrees is a fit). First step: pose the flavour basis as three objects of one category from T(2,2k), formalize-first.
