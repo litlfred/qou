@@ -131,9 +131,9 @@ theorem classical_point_forces_lambda_eighth (v m twoLambda : R) (hv : v ≠ 0)
   · linear_combination h0
   · exact absurd h0 hv2
 
+omit [CharZero R] in
 /-- **Bogomol'nyi reading of the classical `2`.** If `2 m_H = v`, `2 m_W = g v` and `m_H = m_W`
 with `v ≠ 0`, then `g = 1`. -/
-omit [CharZero R] in
 theorem bogomolnyi_reading_forces_unit_coupling (v mH mW g : R) (hv : v ≠ 0)
     (hH : 2 * mH = v) (hW : 2 * mW = g * v) (hcrit : mH = mW) : g = 1 := by
   have : (g - 1) * v = 0 := by linear_combination -hW + hH - 2 * hcrit
