@@ -82,3 +82,9 @@ Files: probe [`weak_carrier_census.py`](../../computations/probes/sm_gap_odi6_ov
 
 **Not shown.** A selection principle for the triplet (C1 of the triplet block) and an instance of
 `EWHiggsTorusLinkTriplet`; both stay open.
+
+## Owner ruling (2026-12-13 12:45Z)
+
+Card tap, verbatim option: *"The 5 = V ⊕ W* (a = 3/4)"*. The trace form of the fundamental `5 = V ⊕ W*`
+normalises the Cartan factor, so `a = 3/4` per crossing. This is a named reading (N-table F8), not a
+derivation; no row reads `a`, so nothing moves. Recorded in `docs/coordination/owner-rulings.md`.
