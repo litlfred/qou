@@ -58,7 +58,6 @@ theorem seminormalVector_base_exists' (μ : YoungDiagram) :
                 (QOU.BraidKnot.JucysMurphy.jucysMurphy (k := k) (Specht.nOf μ) s) v
               = (QOU.BraidKnot.JucysMurphy.cellContent
                   ((QOU.BraidKnot.JucysMurphy.tableauCellEquiv μ T₀ s : ℕ × ℕ))) • v := by
-  classical
   have hbridge : QOU.BraidKnot.JucysMurphy.tableauCellEquiv μ (colSuperstandardSYT μ)
       = colSuperstandard μ := sytToTableau_colSuperstandardSYT μ
   refine ⟨colSuperstandardSYT μ, Specht.polytabloid (k := k) (colSuperstandard μ),
