@@ -10,8 +10,8 @@ Signed error = theory/experiment − 1, 8 mirror pairs.
 
 | law | theory above experiment in | A = 3 | A ≥ 11 |
 |---|---|---|---|
-| c = q0² (production) | 4 of 8 (A = 3, 7) | +0.76 % | **−16.7 % mean**, all negative |
-| L2 (FCC core + one cell) | 6 of 8 | +12.0 % | +0.6 … +13 % |
+| c = q0² (production) | 2 of 8 (A = 3, 7) | +0.76 % | **−16.7 % mean**, all negative |
+| L2 (FCC core + one cell) | 6 of 8 | +12.0 % | −1.7 … +13.5 % |
 | law H (two moments) | **8 of 8**, +0.8 … +18.6 % | +0.76 % | +0.96 … +13.5 % |
 
 * Law H and L2, the radius laws that fit the mirror splitting at 4.85 % and 7.8 % median, **overshoot** the measured splitting. The Nolen–Schiffer sign is theory *below* experiment. A CSB term of the literature sign (+≈7 % of the splitting) would make these laws worse, not better.
