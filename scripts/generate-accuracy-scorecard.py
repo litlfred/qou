@@ -139,7 +139,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running alpha_s(M_Z) = 0.11795 -0.045% & alpha_s(m_tau) = 0.3250, conditional)"),
     ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.13 GeV -0.68 sigma 2L H_3, conditional)"),
     ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog m_c = 1.2757 GeV +0.21%, m_b = 4.0966 GeV -2.07%, conditional)"),
-    ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM |V_ub| -0.15 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP +0.18 sigma, conditional)"),
+    ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM one declared arm (unframed): |V_ub| -3.41 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP -1.65 sigma, conditional)"),
     ("computations/standard_model/seesaw-pmns-weinberg-lock.witness.json", "§3.1a, §4 (Weinberg-locked M_R^(k=14) Type-I seesaw +0.80% & Bring-A_4 PMNS theta_13 = 8.48 deg -0.36 sigma, sin^2 theta_12 = 0.2978 -0.85 sigma, conditional)"),
     ("computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json", "§3.1a, §3.4a, §4 (chiral Kaplan-Manohar m_u/m_d +0.07 sigma / -0.23 sigma, Bring-Z_5 CKM alpha 84.60 deg -0.13 sigma, & 1L dim-5 Weinberg RG, conditional)"),
     ("computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json", "§3.2c, §3.3a, §4 (framing Thomas-Dirac spin-orbit magic shell & single-Yukawa 36+1 mirror Coulomb 2.51% / 2.36% med, conditional)"),
@@ -3067,8 +3067,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"kaon-to-pion row (one selected ingredient makes the estimate selected); also on "
         f"[`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md)"
     )
+    # Owner card 2026-12-13 ("Also fix scorecard CKM arm"): every scored CKM observable comes from ONE
+    # declared arm, arm 1 `common_2gev_tbm_unframed`, the arm that realises ComplexSkewCayleyJarlskogClass
+    # as stated. The q0-framed arm 2 adds a framing factor on the 2-3 step only, a discrete choice; it stays
+    # in the witness as a comparison arm. Preregistered in
+    # docs/audits/2026-12-13-flavour-texture-derivation-preregistration.md, Addendum A.
     ck_un = ckm3["candidate_arms"]["arms"][1]
-    ck_fr = ckm3["candidate_arms"]["arms"][2]
+    assert ck_un["arm_id"] == "common_2gev_tbm_unframed", ck_un["arm_id"]
+    ck_fr = ck_un
     vub_p = _m(ck_fr["pdg_2024_comparisons"]["V_ub"]["model"])
     vub_e = _m(ck_fr["pdg_2024_comparisons"]["V_ub"]["pdg_2024"])
     vub_u = _m(ck_fr["pdg_2024_comparisons"]["V_ub"]["pdg_unc"])
@@ -3126,9 +3132,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(vub_p, 6)}` | `{_fmt_fixed(vub_e, 6)} ± {_fmt_fixed(vub_u, 6)}` | "
             f"`{_fmt_rel_human(vub_rel)}` | `{_fmt_ppq(vub_rel)}` | **`{_fmt_fixed(vub_pull, 2, signed=True)}σ`** | "
             f"**[Conditional]({gl_rel})** on [`conj:common-scale-skew-cayley-ckm-texture`](folio/quantum-observable-universe/appendix-standard-model/common-scale-skew-cayley-ckm-texture.md): "
-            f"$q_0^{{1/2}}$-framed $J_{{\\mathrm{{CP}}}} = {_fmt_sci(jcp_p, 4)}$ (**`{_fmt_fixed(jcp_pull, 2, signed=True)}σ`**); unframed $\\lvert V_{{cb}}\\rvert = {_fmt_fixed(vcb_un, 5)}$ "
+            f"one declared arm, `common_2gev_tbm_unframed` (the $q_0$-framed arm is a comparison only): $J_{{\\mathrm{{CP}}}} = {_fmt_sci(jcp_p, 4)}$ (**`{_fmt_fixed(jcp_pull, 2, signed=True)}σ`**); $\\lvert V_{{cb}}\\rvert = {_fmt_fixed(vcb_un, 5)}$ "
             f"(**`{_fmt_fixed(vcb_un_pull, 2, signed=True)}σ`**), $\\delta_{{\\mathrm{{CKM}}}} = {_fmt_fixed(dckm_un, 2)}°$ (**`{_fmt_fixed(dckm_un_pull, 2, signed=True)}σ`**); "
-            f"Bring-$\\mathbb{{Z}}_5$ pentagon holonomy rotates unitarity-triangle $\\alpha$ to **`84.60°` (`-0.13σ`** vs `85.2 ± 4.8°`), $\\lvert\\bar\\theta_{{\\mathrm{{tree}}}}\\rvert < 10^{{-98}}$ (`0` fit, no arm selected) |"
+            f"Bring-$\\mathbb{{Z}}_5$ pentagon holonomy rotates unitarity-triangle $\\alpha$ to **`84.60°` (`-0.13σ`** vs `85.2 ± 4.8°`), $\\lvert\\bar\\theta_{{\\mathrm{{tree}}}}\\rvert < 10^{{-98}}$ (`0` fit) |"
         ),
         (
             f"| 3D Sylvester–Watson 6-emitter benchmark $Q_{{\\beta^-}}$ (`3H..210Bi`) | "
