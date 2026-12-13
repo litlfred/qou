@@ -67,17 +67,15 @@ theorem map_dprod (f : A →+* B) (s : ℕ → A) (j : ℕ) :
   | 0 => by simp
   | m + 1 => by rw [dprod_succ, dprod_succ, map_mul, map_dprod f s j m]; rfl
 
-open Classical in
 theorem words_map (f : A →+* B) (s : ℕ → A) :
-    ∀ n, (words s n).image f = words (f ∘ s) n
+    ∀ n, f '' (words s n : Set A) = (words (f ∘ s) n : Set B)
   | 0 => by simp [words.eq_def]
   | n + 1 => by
       rw [words.eq_def, words.eq_def]
-      simp only
-      rw [← words_map f s n, Finset.image_image₂_distrib (map_mul f),
-        Finset.image_image]
+      simp only [Finset.coe_image₂, Finset.coe_image]
+      rw [Set.image_image2_distrib (map_mul f), words_map f s n, Set.image_image]
       congr 1
-      refine Finset.image_congr fun j _ => ?_
+      refine Set.image_congr fun j _ => ?_
       exact map_dprod f s j _
 
 end Words
@@ -191,31 +189,30 @@ theorem span_wordsAB : Submodule.span R (wordsAB N a b : Set (Pres N a b)) = ⊤
 variable [Nontrivial R]
 
 omit [Nontrivial R] in
-open Classical in
 theorem image_wordsAB :
-    (wordsAB N a b).image (phi N a b : Pres N a b →+* PresK N a b)
-      = presWords (sq a b) (sqi a b) N := by
+    (phi N a b : Pres N a b →+* PresK N a b) '' (wordsAB N a b : Set (Pres N a b))
+      = (presWords (sq a b) (sqi a b) N : Set (PresK N a b)) := by
   rw [words_map, phi_comp_pgen]
 
-open Classical in
 theorem phi_injOn_words :
     Set.InjOn (phi N a b : Pres N a b →+* PresK N a b) (wordsAB N a b : Set (Pres N a b)) := by
-  rw [← Finset.card_image_iff]
+  have hfin : (wordsAB N a b : Set (Pres N a b)).Finite := Finset.finite_toSet _
+  apply Set.injOn_of_ncard_image_eq _ hfin
   have hK := card_words_pres (sq a b) (sqi a b) N
   have hle : (wordsAB N a b).card ≤ (N + 1).factorial := card_words_le (pgen N a b) N
-  have him := Finset.card_image_le (s := wordsAB N a b)
-    (f := (phi N a b : Pres N a b →+* PresK N a b))
-  rw [image_wordsAB] at him ⊢
+  have him := Set.ncard_image_le (f := (phi N a b : Pres N a b →+* PresK N a b)) hfin
+  rw [image_wordsAB, Set.ncard_coe_finset] at him ⊢
+  rw [Set.ncard_coe_finset] at him ⊢
   omega
 
-open Classical in
 /-- The images of the Jones words under `phi` are `R`-linearly independent. -/
 theorem phi_words_linearIndependent :
     LinearIndependent R (fun w : wordsAB N a b => phi N a b (w : Pres N a b)) := by
   let e : wordsAB N a b → presWords (sq a b) (sqi a b) N := fun w =>
     ⟨phi N a b w, by
-      rw [← image_wordsAB]
-      exact Finset.mem_image_of_mem _ w.2⟩
+      have h := image_wordsAB N a b ▸ Set.mem_image_of_mem
+        (phi N a b : Pres N a b →+* PresK N a b) (Finset.mem_coe.mpr w.2)
+      exact Finset.mem_coe.mp h⟩
   have he : Function.Injective e := fun x y hxy =>
     Subtype.ext (phi_injOn_words N a b x.2 y.2 (congrArg Subtype.val hxy))
   have hK : LinearIndependent (SplitRing a b) (fun w : wordsAB N a b => phi N a b w) :=
@@ -236,7 +233,6 @@ noncomputable def wordsBasisAB : Module.Basis (wordsAB N a b) R (Pres N a b) :=
 
 /-- **The base-change map is injective.** -/
 theorem phi_injective : Function.Injective (phi N a b) := by
-  classical
   have hR := phi_words_linearIndependent N a b
   show Function.Injective (phi N a b).toLinearMap
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
