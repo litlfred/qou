@@ -1,0 +1,55 @@
+# Preregistration: light quark ratios, quantum pressure, PMNS subgroup, θ₁₃, M_R
+
+Thread "Derive CKM and PMNS texture parameters". Owner cards 2026-12-13:
+"Also test quantum pressure" (16:48Z) and "Both PMNS tests + M_R" (16:49Z).
+Written before any probe in this file has run. Bean `qou-osvc`.
+Probes are scoped as audit plus witness. Any change to paper content waits for an owner card.
+
+## Literature first
+
+| topic | held source | what it settles |
+|---|---|---|
+| light quark ratios from chiral symmetry | `weinberg1977-quark-masses`, `gasser-leutwyler1982`, `kaplan-manohar1986` | At leading order, m_s/m̂ = 2 m_K²/m_π² − 1 and m_u/m_d come from meson masses plus a Dashen EM term. Kaplan–Manohar: chiral symmetry alone leaves one direction (m_u → m_u + α m_d m_s) unfixed. |
+| residual symmetry from geometry | `feruglio2017-modular-neutrinos`, `novichkov-penedo-petcov-titov2019-modular-a5`, `altarelli-feruglio2006`, `harrison2002` | In modular flavour models the residual group of a sector is the stabiliser of the point (modulus value) where that sector is evaluated. Z₃ arises at τ = ω and Z₂ at τ = i. Small departures from the fixed point generate θ₁₃. |
+| quantum pressure | corpus `prop:discrete-quantum-pressure`, `tower-quantum-pressure` | It is defined on tower induction graphs. No held source links it to quark masses (corpus grep of 2026-12-13: none). |
+| Majorana scale | corpus `conj:bring-a4-seesaw-pmns-weinberg-lock` | M_R is read at tower level k = 14. No corpus source links it to frame coaction or to a reflection term (grep for "backscatter" and for "coaction" together with M_R: none). |
+
+## Tests and decision rules (fixed now)
+
+**Q1. Light quark ratios from CAL-3 plus chirality.** Compute m_s/m̂ at leading order and the
+Leutwyler ellipse, using m_π (CAL-3) and the corpus m_K/m_π. List every input by status
+(Calibration / Selected N40 / choice).
+*Rule:* the ratio is reported as **Selected** if it uses N40. It is reported as **Derived**
+only if every input is CAL-1/2/3 or Derived. m_u/m_d is never called derived while the EM split
+ε_EM is a choice.
+
+**Q2. Quantum pressure.** First, look for a data-free assignment, already in the corpus, of
+quark flavours or generations to vertices of a tower graph.
+*Rule:* if no such assignment exists, the test is **not posable**. That is a scope-(a)
+negative for this route, and nothing is fitted. If an assignment exists, compute the
+discrete quantum pressure values at those vertices and report their ratios once. The comparison
+is boundary only, and no vertex is chosen after seeing the comparison.
+
+**P1. PMNS residual subgroup from Bring geometry.** On Bring's curve with Aut = S₅, take the
+loci the corpus already assigns to the charged-lepton sector and the neutrino sector. Compute
+their point stabilisers inside the generation S₄ (N55).
+*Rule:* N56 becomes **derived** iff the stabilisers are Z₃ and a Klein group with three
+distinct characters, with the loci fixed by the corpus and not by data. If the corpus assigns no
+loci, P1 is not posable and N56 stays a named choice.
+
+**P2. θ₁₃ from the q-deformation.** Deform the residual generators by the corpus q-deformation
+(h = q − q⁻¹, or a [n]_q factor already in the Lean) with no added parameter. Compute
+sin²θ₁₃ in closed form at q₀.
+*Rule:* N57 becomes **derived** only if the deformation is fixed before evaluation and contains
+no knob. Banned: sin θ₁₃ = λ_C/√2 and any form chosen for its match.
+
+**P3. M_R from a frame-coaction reflection.** Look in the corpus frame coaction for a component
+that maps a chirality to its conjugate (ν_R → ν_R^c), and read off its scale.
+*Rule:* if such a component exists and its scale is set by CAL-1/2/3 alone, compare with
+M_R^(k=14) and report the corresponding k. If no reflection component exists, the test is not
+posable and the level k = 14 stays a choice.
+
+## Out of scope
+
+Heavy quarks (Georgi–Jarlskog and Pendleton–Ross, handled in PR 14089). No scorecard rescore
+without an owner card.
