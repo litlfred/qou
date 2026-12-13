@@ -36,8 +36,20 @@ The `q`-free form `ColourBridgeQ` **is** instantiated by the octonion colour alg
 (`psi_bracket`, `psi_add`, `psi_smul`, `psi_injective`); its image is traceless
 (`colourSpan_le_slEnd`); and the `K`-Lie span of the image, `colourSpan i`, contains all four
 Chevalley vectors (`chevE0_mem` … `chevF1_mem`), each obtained as a root projection of one
-derivation under the adjoint action of a diagonal one. What is not shown: that `K³` here **is** the
-tower's 3-strand colour space. That is an identification (a choice of name), not a theorem.
+derivation under the adjoint action of a diagonal one. The span is all of `sl₃(K)`
+(`colourSpan_eq_slEnd`), and the `K`-extension of the action is faithful
+(`psi_basis_linearIndependent`).
+
+**Matching with the tower triplet.** The tower's 3-strand colour space is `Fin 3 → K`, the space
+`Ř(q, qi)` and the Chevalley vectors act on. Furey's triplet is matched to it by `tCoord`, under which
+the action contains those Chevalley vectors. The matching is unique up to a scalar: an endomorphism
+commuting with the four Chevalley vectors is scalar (`eq_smul_one_of_commute_chev`), so one commuting
+with every `psi i D` is scalar (`FureyIdeal.eq_smul_one_of_commute_psi`). The two complex structures
+`i` and `-i` (`+L_e`, `−L_e`) give inequivalent triplets: the only map intertwining them on the two
+Cartan derivations is `0` (`FureyIdeal.intertwine_conj_eq_zero`). The `-i` triplet is Furey's level-2
+triplet (`FureyIdeal.fock_neg_tIdx`, `FureyIdeal.extD_level2_expand`). So naming the tower triplet
+leaves exactly one choice: Furey's level-1 triplet (anti-down quarks, sign `+i`) or her level-2 triplet
+(up quarks, sign `-i`), arXiv:1611.09182 §6.8. That choice is an identification, not a theorem.
 
 Proved here:
 * `ColourBridge.q_eq_one_of_e01_mem` — if the image of `Φ` contains the root vector `E₀₁`, the
@@ -452,4 +464,72 @@ theorem kerEnd_poly_mem (S : LieSubalgebra R (Module.End R (Fin 3 → R))) (d : 
   funext a b
   ring
 
+/-- Every endomorphism of `R³` is the kernel endomorphism of its own matrix entries. -/
+theorem eq_kerEnd_self (f : Module.End R (Fin 3 → R)) :
+    f = kerEnd (fun a b => f (Pi.single b 1) a) := by
+  ext v c
+  fin_cases v <;> fin_cases c <;> simp [kerEnd_apply, Fin.sum_univ_three, Pi.single_apply]
+
+/-- **The Chevalley vectors generate `sl₃`.** A Lie subalgebra containing `E_i`, `F_i` contains
+every traceless endomorphism of `R³`. -/
+theorem slEnd_le_of_chev (S : LieSubalgebra R (Module.End R (Fin 3 → R)))
+    (hE : ∀ j, chevE j ∈ S) (hF : ∀ j, chevF j ∈ S) : slEnd R ≤ S := by
+  intro f hf
+  have ht : LinearMap.trace R (Fin 3 → R) f = 0 := hf
+  set k : Fin 3 → Fin 3 → R := fun a b => f (Pi.single b 1) a with hk
+  have hf' := eq_kerEnd_self f
+  rw [← hk] at hf'
+  rw [hf', trace_kerEnd, Fin.sum_univ_three] at ht
+  have hmem := S.add_mem (S.add_mem (S.add_mem (S.add_mem (S.add_mem (S.add_mem (S.add_mem
+    (S.smul_mem (k 0 1) (hE 0)) (S.smul_mem (k 1 0) (hF 0)))
+    (S.smul_mem (k 1 2) (hE 1))) (S.smul_mem (k 2 1) (hF 1)))
+    (S.smul_mem (k 0 2) (S.lie_mem (hE 0) (hE 1))))
+    (S.smul_mem (k 2 0) (S.lie_mem (hF 1) (hF 0))))
+    (S.smul_mem (k 0 0) (S.lie_mem (hE 0) (hF 0))))
+    (S.smul_mem (k 0 0 + k 1 1) (S.lie_mem (hE 1) (hF 1)))
+  simp only [chevE, chevF, kerEnd_lie, kerEnd_smul, kerEnd_add] at hmem
+  rw [hf']
+  convert hmem using 2
+  funext a b
+  have h22 : k 2 2 = -(k 0 0) - k 1 1 := by linear_combination ht
+  fin_cases a <;> fin_cases b <;> simp [eK, fK, kerMul, Fin.sum_univ_three, h22] <;> ring
+
+/-- **Schur's lemma for the vector representation.** An endomorphism of `R³` that commutes with
+the four Chevalley vectors `E₀, E₁, F₀, F₁` is the scalar `A e₀₀`. So a coordinatisation of a
+triplet in which a Lie action becomes the tower's Chevalley vectors is unique up to a scalar. -/
+theorem eq_smul_one_of_commute_chev (A : Module.End R (Fin 3 → R))
+    (hE : ∀ j, A ∘ₗ chevE j = chevE j ∘ₗ A) (hF : ∀ j, A ∘ₗ chevF j = chevF j ∘ₗ A) :
+    A = A (Pi.single 0 1) 0 • 1 := by
+  have hA := eq_kerEnd_self A
+  set k : Fin 3 → Fin 3 → R := fun a b => A (Pi.single b 1) a with hk
+  have key : ∀ l : Fin 3 → Fin 3 → R, A ∘ₗ kerEnd l = kerEnd l ∘ₗ A →
+      ∀ a b, kerMul k l a b = kerMul l k a b := by
+    intro l h a b
+    rw [hA, kerEnd_comp, kerEnd_comp] at h
+    exact congrFun (congrFun (kerEnd_injective h) a) b
+  have e0 := key _ (hE 0)
+  have e1 := key _ (hE 1)
+  have f0 := key _ (hF 0)
+  have f1 := key _ (hF 1)
+  have r : ∀ a b, k a b = if a = b then k 0 0 else 0 := by
+    have := fun a b => And.intro (e0 a b) (And.intro (e1 a b) (And.intro (f0 a b) (f1 a b)))
+    intro a b
+    have h01 := this 0 1
+    have h02 := this 0 2
+    have h12 := this 1 2
+    have h10 := this 1 0
+    have h00 := this 0 0
+    have h11 := this 1 1
+    have h21 := this 2 1
+    have h20 := this 2 0
+    have h22 := this 2 2
+    simp [kerMul, eK, fK] at h01 h02 h12 h10 h00 h11 h21 h20 h22
+    have d11 : k 1 1 = k 0 0 := h10.2
+    have d22 : k 2 2 = k 0 0 := h21.2.trans h10.2
+    fin_cases a <;> fin_cases b <;>
+      simp [h00.2, h01.2, h11.1, h11.2.2.2, h21.1, h20.1, d11, d22]
+  calc A = kerEnd k := hA
+    _ = k 0 0 • kerEnd (fun a b : Fin 3 => if a = b then (1 : R) else 0) := by
+      rw [kerEnd_smul]; congr 1; funext a b; rw [r a b]; split_ifs <;> simp
+    _ = A (Pi.single 0 1) 0 • 1 := by rw [kerEnd_one]
 end QOU.StandardModel.JimboColour

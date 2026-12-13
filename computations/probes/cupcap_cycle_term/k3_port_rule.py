@@ -6,6 +6,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bond_word_cupcap"))
 import flint, bond_word_cupcap_probe as B
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate")); import codata_constants as _cc  # canonical AME2020 accessor
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 flint.ctx.prec = 200
 q = B.q; two = q + 1/q; E0 = B.E0T
 def tbond(a, b, var):
@@ -19,7 +21,7 @@ def word(order, a, b, var, bonded=True):
         if bonded and k == 2: w += [("E", 5)] + tbond(a, b, var)
     return w
 rep = B.TwoRow(9)
-AME = {"3H": Fraction("8.481796284"), "3He": Fraction("7.718041308")}  # AME2020, comparison only
+AME = {"3H": Fraction(str(_cc.AME_B_TRITIUM_MEV_VALIDATION)), "3He": Fraction(str(_cc.AME_B_HE3_MEV_VALIDATION))}  # AME2020, comparison only
 def ratio(order, a, b, var):
     return rep.trace(word(order, a, b, var)) / rep.trace(word(order, a, b, var, False))
 def inv(p): return sum(1 for i in range(3) for j in range(i+1, 3) if p[i] > p[j])
@@ -46,4 +48,4 @@ print("per-order detail (over, strand-averaged L/ln[2]):")
 for order in ("ppn", "pnp", "npp", "pnn", "npn", "nnp"):
     rs = sum((ratio(order, a, b, "over") for a, b in itertools.product((0, 1), (7, 8))), flint.arb(0)) / 4
     print(" ", order, B.fmt(-rs.log()/two.log(), 10))
-(HERE / "k3_port_rule.out.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "k3_port_rule.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

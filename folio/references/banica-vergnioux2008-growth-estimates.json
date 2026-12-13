@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "banica-vergnioux2008-growth-estimates",
+  "type": "article",
+  "title": "Growth estimates for discrete quantum groups",
+  "author": [
+    {
+      "family": "Banica",
+      "given": "Teodor"
+    },
+    {
+      "family": "Vergnioux",
+      "given": "Roland"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0611232",
+  "note": "ACCESS: light ingest. arXiv:math/0611232v3 [math.OA], 17 Dec 2008, identified from the first page; journal venue not verified here. Open-access arXiv preprint; PDF held in litlfred/qou-private commit cb48742d2 (uploads/math-0611232v3.pdf), from the 2026-12-13 project uploads, not committed here."
+}
