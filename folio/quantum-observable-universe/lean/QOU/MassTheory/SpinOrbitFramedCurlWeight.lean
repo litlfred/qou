@@ -50,4 +50,40 @@ theorem kappa_qdim (q qi z : R) (hq : q * qi = 1) (hz : z * (q + qi) = q ^ 2) :
     ((q - 1) * (qi ^ 2 * z)) * (q + qi) = q - 1 := by
   rw [mul_assoc, framed_pos_curl_weight q qi z hq hz, mul_one]
 
+/-- **Conditional class (Reading, no instance).** The N43 spin-orbit weight `w` is the framed curl
+factor on the two-row fibre: `w = q⁻²·z`. The fields are the corpus fibre data (`q` a unit with
+inverse `qi`, `z·[2] = q²`) and the Reading `w_framed`; nothing downstream is stored here.
+
+Not derived, and the linearised braid monodromy does not support it: on `V_l ⊗ V_{1/2}` the
+monodromy `R₂₁R₁₂` is exactly `q^(4 L·S)` (probe `computations/probes/n43_braid_monodromy/`,
+`l = 1, 2, 3`), an integer multiple of `log q` per `L·S` with no `1/[2]`; `1/[2]` enters only as the
+normalised trace over the spin factor. Rows that use this weight are Conditional on this class. -/
+class SpinOrbitCurlWeightReading (R : Type*) [CommRing R] where
+  q : R
+  qi : R
+  z : R
+  w : R
+  unit : q * qi = 1
+  fibre : z * (q + qi) = q ^ 2
+  w_framed : w = qi ^ 2 * z
+
+namespace SpinOrbitCurlWeightReading
+
+variable {R : Type*} [CommRing R] [inst : SpinOrbitCurlWeightReading R]
+
+/-- Under the Reading, `w·[2] = 1`. -/
+theorem weight_mul_qdim : inst.w * (inst.q + inst.qi) = 1 := by
+  rw [inst.w_framed]; exact framed_pos_curl_weight _ _ _ inst.unit inst.fibre
+
+/-- Under the Reading, the spin-orbit coefficient `κ = (q − 1)·w` satisfies `κ·[2] = q − 1`. -/
+theorem kappa_mul_qdim : ((inst.q - 1) * inst.w) * (inst.q + inst.qi) = inst.q - 1 := by
+  rw [mul_assoc, weight_mul_qdim, mul_one]
+
+/-- Under the Reading (with `[2]` a unit) the weight is the same for a negative curl. -/
+theorem weight_sign_blind (hu : IsUnit (inst.q + inst.qi)) :
+    inst.w = inst.q ^ 2 * (inst.z - (inst.q - inst.qi)) := by
+  rw [inst.w_framed]; exact framed_curl_weight_sign_blind _ _ _ inst.unit inst.fibre hu
+
+end SpinOrbitCurlWeightReading
+
 end QOU.MassTheory.SpinOrbitFramedCurlWeight

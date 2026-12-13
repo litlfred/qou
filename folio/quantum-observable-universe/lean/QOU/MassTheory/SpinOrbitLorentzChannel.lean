@@ -128,4 +128,20 @@ theorem kinetic_ne_two_mul_raw (q : K) (hq : q ≠ 0) (h1 : q ≠ 1) (h2 : q * q
 
 end ClauseB
 
+section Monodromy
+
+variable {R : Type*} [CommRing R]
+
+/-- **The braid monodromy has no central (vector-type) part.** On `V_l ⊗ V_{1/2}` the monodromy
+`R₂₁R₁₂` has eigenvalue `q^(2l)` with multiplicity `2l + 2` (`j = l + 1/2`) and `q^(−2l−2)` with
+multiplicity `2l` (`j = l − 1/2`) (probe `n43_braid_monodromy`, exact for `l = 1, 2, 3`). The
+multiplicity-weighted exponent sum, i.e. the trace of `log M / log q`, is zero: `log M` is orthogonal
+to the identity under the trace form, so the monodromy is pure `L·S` and carries no spin-scalar
+(vector-channel) term. -/
+theorem monodromy_exponent_traceless (l : R) :
+    (2 * l + 2) * (2 * l) + (2 * l) * (-2 * l - 2) = 0 := by ring
+
+
+end Monodromy
+
 end QOU.MassTheory.SpinOrbitLorentzChannel
