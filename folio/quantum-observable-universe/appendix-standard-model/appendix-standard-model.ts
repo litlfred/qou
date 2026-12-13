@@ -43,6 +43,7 @@ export default chapter({
         "strand-twist-datum",
         "strand-twist-datum-remark",
         "sm-colour-stabilizer-action",
+        "sm-colour-triplet-identification",
         "su5-hypercharge-n3-gate",
         "neutral-lepton-fixes-charges",
         "fermi-pair-wedge",
