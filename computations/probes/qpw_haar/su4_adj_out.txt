@@ -1,8 +1,2 @@
 P8 Delta(D)=D(x)D: True
 monomials 735471
-ideal pivots 4845
-weight-0 unknowns 9351
-x 200 deg 4 rank 435 / 9351 1s
-x 400 deg 5 rank 774 / 9351 3s
-x 600 deg 5 rank 849 / 9351 7s
-x 800 deg 6 rank 1327 / 9351 13s
