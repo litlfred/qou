@@ -42,3 +42,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-13 — isogeny-degree set tested (scope-(a))
 Route-C ratio under the four entry-[j,j]=1 normalisations: 24.9997 (j=0), 25.0875, 25.1769, 25.2676; only j=0 is within 1e-4 of 25=5^2. All four sit near 8 pi=25.13 because the r_i spread is ~1%. Near-match is normalisation-specific; discrete set {5^m} stays support only. Prereg + result: docs/audits/2026-12-13-alpha-em-b2-isogeny-degree-set-prereg.md. Not closed.
+
+
+## 2026-12-13 — true Neron normalisation done (scope-(a))
+Minimal models E0=[1,0,1,-1,-2] (j=-25/2), E2=[1,0,1,-76,298] (j=-121945/32), 5-isogenous. Covolume ratio V2/V0 = 1/5 to 2.8e-136: Neron Hodge diagonal ratio is exactly 5 (the (1,5,5,5) gate), not 25. So 25=5^2 is not Neron-natural; route-C near-match stays an unexplained normalisation-specific observation. Probe computations/alpha_em_b2_neron_period_probe.py; audit docs/audits/2026-12-13-alpha-em-b2-neron-normalisation-prereg.md. Not closed.
