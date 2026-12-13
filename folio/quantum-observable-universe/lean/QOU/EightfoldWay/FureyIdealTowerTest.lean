@@ -1175,6 +1175,65 @@ theorem psi_basis_linearIndependent (hi : i * i = -1) {ι : Type*} [Fintype ι]
   rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, ← hP, hPeq, finrank_slEnd,
     ← Module.finrank_eq_card_basis b, h8]
 
+/-- **The matching with the tower triplet is unique up to a scalar.** An endomorphism of `K³`
+commuting with the whole colour action `psi i` is a scalar: the centraliser of the action is a Lie
+subalgebra containing `colourSpan i`, hence the Chevalley vectors, so Schur's lemma
+(`eq_smul_one_of_commute_chev`) applies. -/
+theorem eq_smul_one_of_commute_psi (hi : i * i = -1) (A : Module.End K (Fin 3 → K))
+    (h : ∀ D, A ∘ₗ psi i D = psi i D ∘ₗ A) : A = A (Pi.single 0 1) 0 • 1 := by
+  let S : LieSubalgebra K (Module.End K (Fin 3 → K)) :=
+    { carrier := {x | A ∘ₗ x = x ∘ₗ A}
+      add_mem' := fun {x y} hx hy => by
+        simp only [Set.mem_setOf_eq] at *
+        rw [LinearMap.comp_add, LinearMap.add_comp, hx, hy]
+      zero_mem' := by simp
+      smul_mem' := fun c x hx => by
+        simp only [Set.mem_setOf_eq] at *
+        rw [LinearMap.comp_smul, LinearMap.smul_comp, hx]
+      lie_mem' := fun {x y} hx hy => by
+        simp only [Set.mem_setOf_eq] at *
+        have hxy : A ∘ₗ (x ∘ₗ y) = (x ∘ₗ y) ∘ₗ A := by
+          rw [← LinearMap.comp_assoc, hx, LinearMap.comp_assoc, hy, LinearMap.comp_assoc]
+        have hyx : A ∘ₗ (y ∘ₗ x) = (y ∘ₗ x) ∘ₗ A := by
+          rw [← LinearMap.comp_assoc, hy, LinearMap.comp_assoc, hx, LinearMap.comp_assoc]
+        rw [Ring.lie_def, Module.End.mul_eq_comp, Module.End.mul_eq_comp, LinearMap.comp_sub,
+          LinearMap.sub_comp, hxy, hyx] }
+  have hle : colourSpan i ≤ S := by
+    rw [colourSpan, LieSubalgebra.lieSpan_le]
+    rintro _ ⟨D, rfl⟩
+    exact h D
+  refine eq_smul_one_of_commute_chev A (fun j => ?_) (fun j => ?_)
+  · exact hle (by fin_cases j; exacts [chevE0_mem hi, chevE1_mem hi])
+  · exact hle (by fin_cases j; exacts [chevF0_mem hi, chevF1_mem hi])
+
+/-- **The triplets for `i` and `-i` are inequivalent (3 versus 3̄).** A linear map intertwining the
+actions `psi i` and `psi (-i)` on the two Cartan derivations `octDer 7`, `octDer 10` is zero: their
+joint eigenvalues `(i,0), (-i,-i), (0,i)` and `(-i,0), (i,i), (0,-i)` never agree. -/
+theorem intertwine_conj_eq_zero (hi : i * i = -1) (A : Module.End K (Fin 3 → K))
+    (h7 : A ∘ₗ psi i ⟨octDer 7, octDer7_mem⟩ = psi (-i) ⟨octDer 7, octDer7_mem⟩ ∘ₗ A)
+    (h10 : A ∘ₗ psi i ⟨octDer 10, octDer10_mem⟩ = psi (-i) ⟨octDer 10, octDer10_mem⟩ ∘ₗ A) :
+    A = 0 := by
+  have hi' : -i * -i = -1 := by rw [neg_mul_neg]; exact hi
+  have hi0 : i ≠ 0 := by rintro rfl; simp at hi
+  have hneg : -i - i ≠ 0 := fun h => hi0 (by linear_combination -h / 2)
+  have hA := eq_kerEnd_self A
+  set k : Fin 3 → Fin 3 → K := fun a b => A (Pi.single b 1) a with hk
+  have key : ∀ l m : Fin 3 → Fin 3 → K, A ∘ₗ kerEnd l = kerEnd m ∘ₗ A →
+      ∀ a b, kerMul k l a b = kerMul m k a b := by
+    intro l m hlm a b
+    rw [hA, kerEnd_comp, kerEnd_comp] at hlm
+    exact congrFun (congrFun (kerEnd_injective hlm) a) b
+  have e7 := key _ _ (by have := h7; simp only [psi, tripK7 hi, tripK7 hi'] at this; exact this)
+  have e10 := key _ _ (by have := h10; simp only [psi, tripK10 hi, tripK10 hi'] at this; exact this)
+  have hz : ∀ a b, k a b = 0 := by
+    intro a b
+    have u := e7 a b
+    have v := e10 a b
+    simp [kerMul, dgK] at u v
+    have u' : k a b * (![i, -i, 0] b - ![-i, i, 0] a) = 0 := by rw [mul_sub, u]; ring
+    have v' : k a b * (![0, -i, i] b - ![0, i, -i] a) = 0 := by rw [mul_sub, v]; ring
+    fin_cases a <;> fin_cases b <;> simp [hi0, hneg] at u' v' ⊢ <;> first | exact u' | exact v'
+  rw [hA]; ext v c; simp [kerEnd_apply, hz]
 end Field
 
 end QOU.Eightfold.FureyIdeal
