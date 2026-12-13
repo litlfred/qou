@@ -32,6 +32,19 @@ inside a ring `S`. This file adds what that statement assumes: the ring exists
 over any `R`, it is free of rank `2`, it carries the mirror involution, and
 `span{1, h}` has index `2` unless `2` is a unit.
 
+`h = (q + 1)·ħ_q` exactly, with `ħ_q = 1 − q⁻¹`, and the mirror rescales
+`ħ_q` by `−q` (`h_eq_succ_mul_hbar`, `mirror_hbar_eq`). When `d² − 4 = r²` and
+`2r` is a unit, `e = (r + h)/(2r)` is an idempotent swapped with `1 − e` by the
+mirror (`splitIdem_sq`, `mirror_splitIdem`); this is the only place a division
+by `2` appears, and it is a hypothesis.
+
+The Hecke-side facts are already in the corpus and are not repeated here:
+`σ` has eigenvalues `q` and `−q⁻¹`
+(`QOU.PreTranscription.T2HeckeEigenvalues.character_eigenvalue`), and
+`σ ↦ σ⁻¹` carries the relation at `(q, q⁻¹)` to the relation at `(q⁻¹, q)`
+(`QOU.Core.NamedChoiceWave2Closures.n32_mirror_hecke_bar_isomorphism_and_n34_minimal_twelve`).
+That inversion is the mirror; it does not swap `σ`'s two eigenvalues.
+
 Every proof is complete and uses no axiom beyond Mathlib's.
 -/
 
@@ -121,6 +134,51 @@ theorem mirror_h : mirror d (h d) = -h d := by
   rw [h, map_sub, mirror_q, mirror_qInv]; ring
 
 /-! ### The basis `{1, q}` and the index-two phenomenon -/
+
+/-- `ħ_q = 1 − q⁻¹`, the substrate amplitude. -/
+noncomputable def hbar : Ext d := 1 - qInv d
+
+/-- `h = (q + 1)·ħ_q` exactly: no half-integer power of `q` enters. -/
+theorem h_eq_succ_mul_hbar : h d = (q d + 1) * hbar d := by
+  unfold h hbar
+  linear_combination (q_mul_qInv d)
+
+/-- The mirror sends `ħ_q` to `1 − q`. -/
+theorem mirror_hbar : mirror d (hbar d) = 1 - q d := by
+  simp [hbar, mirror_qInv]
+
+/-- The mirror rescales `ħ_q` by `−q`: `σ(ħ_q) = −q·ħ_q`. -/
+theorem mirror_hbar_eq : mirror d (hbar d) = -(q d * hbar d) := by
+  rw [mirror_hbar]; unfold hbar
+  linear_combination -(q_mul_qInv d)
+
+/-- **Splitting idempotent.** When `d² − 4 = r²` and `2r` has an inverse `u` in `R`, the element
+`e = u·(r + h)` is idempotent, and the mirror exchanges `e` and `1 − e`. So `S` splits as `R × R`
+exactly over a base where the discriminant is a square and `2r` is a unit. -/
+noncomputable def splitIdem (r u : R) : Ext d :=
+  AdjoinRoot.of (loopPoly d) u * (AdjoinRoot.of (loopPoly d) r + h d)
+
+theorem splitIdem_sq (r u : R) (hr : r ^ 2 = d ^ 2 - 4) (hu : u * (2 * r) = 1) :
+    splitIdem d r u * splitIdem d r u = splitIdem d r u := by
+  have hr' : AdjoinRoot.of (loopPoly d) r ^ 2 = h d ^ 2 := by
+    rw [h_sq, ← map_pow, hr, map_sub, map_pow, map_ofNat]
+  have hu' : AdjoinRoot.of (loopPoly d) u * (2 * AdjoinRoot.of (loopPoly d) r) = 1 := by
+    rw [← map_ofNat (AdjoinRoot.of (loopPoly d)) 2, ← map_mul, ← map_mul, hu, map_one]
+  unfold splitIdem
+  linear_combination -(AdjoinRoot.of (loopPoly d) u) ^ 2 * hr' +
+    (AdjoinRoot.of (loopPoly d) u * (AdjoinRoot.of (loopPoly d) r + h d)) * hu'
+
+theorem splitIdem_mul_one_sub (r u : R) (hr : r ^ 2 = d ^ 2 - 4) (hu : u * (2 * r) = 1) :
+    splitIdem d r u * (1 - splitIdem d r u) = 0 := by
+  rw [mul_sub, mul_one, splitIdem_sq d r u hr hu, sub_self]
+
+theorem mirror_splitIdem (r u : R) (hu : u * (2 * r) = 1) :
+    mirror d (splitIdem d r u) = 1 - splitIdem d r u := by
+  have hu' : AdjoinRoot.of (loopPoly d) u * (2 * AdjoinRoot.of (loopPoly d) r) = 1 := by
+    rw [← map_ofNat (AdjoinRoot.of (loopPoly d)) 2, ← map_mul, ← map_mul, hu, map_one]
+  unfold splitIdem
+  rw [map_mul, map_add, mirror_of, mirror_of, mirror_h]
+  linear_combination hu'
 
 variable [Nontrivial R]
 
