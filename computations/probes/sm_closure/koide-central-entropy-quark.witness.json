@@ -2,7 +2,7 @@
   "computation": "koide-central-entropy-quark-probe",
   "description": "Koide quotient Q for quark triples (comparison) vs the 2/3 that maximum central entropy would force",
   "scriptFile": "computations/probes/sm_closure/koide_central_entropy_quark_probe.py",
-  "scriptHash": "ef51d721ba79",
+  "scriptHash": "f4bfd996d77a",
   "comparison_boundary_inputs": {
     "quark_sets": {
       "pdg2024_mixed": {
@@ -45,17 +45,17 @@
     "rows": {
       "pdg2024_mixed": {
         "source": "PDG 2024 quark summary: u,d,s MSbar(2 GeV); c MSbar(m_c); b MSbar(m_b); t pole (direct)",
-        "Q_up": "0.848793547576055789957815471295431107199074919364994660604416",
-        "Q_down": "0.731287576827171472085160890274476265799141189632937516730016"
+        "Q_up": "0.848793547576055789957815471295431107199074919364993287886380",
+        "Q_down": "0.731287576827171472085160890274476265799141189632938465383764"
       },
       "huang_zhou_2021_mz": {
         "source": "Huang & Zhou, running masses at mu = M_Z, PRD 103 (2021) 035011, arXiv:2009.04851, Table",
-        "Q_up": "0.887569231318732778158780398436171010650395876457183146425157",
-        "Q_down": "0.748065054803140297852955860190383279493835368054361878828190"
+        "Q_up": "0.887569231318732778158780398436171010650395876457180444828593",
+        "Q_down": "0.748065054803140297852955860190383279493835368054360472548935"
       }
     },
-    "Q_leptons": "0.666664463402636702938278624889242458493304246196298838555982",
-    "two_thirds": "0.666666666666666666666666666666666666666666666666666221205882",
+    "Q_leptons": "0.666664463402636702938278624889242458493304246196297054213736",
+    "two_thirds": "0.666666666666666666666666666666666666666666666666666666666667",
     "P3_both_quark_Q_above_0p7_in_every_set": true,
     "sets_with_both_within_2pct_of_two_thirds": []
   },

@@ -5,10 +5,10 @@ QOU.Transcendental.MassTheory.KoideCentralEntropy) were universal, it would also
 up-type and down-type quark triples. Quark masses below are COMPARISON values only (literature), never
 inputs to a model quantity. Two common-scheme sets plus the traditional mixed set are evaluated.
 """
-import hashlib, json, os, sys
+import hashlib, os, sys
 from mpmath import mp, mpf, sqrt
 
-mp.dps = 50
+mp.dps = 70
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
@@ -54,4 +54,5 @@ out = {
 }
 path = os.path.join(HERE, "koide-central-entropy-quark.witness.json")
 atomic_write_json(path, q0_stamped(out, "proton"), indent=2)
-print(json.dumps(out["data"], indent=2))
+for k, v in out["data"].items():
+    print(k, v)
