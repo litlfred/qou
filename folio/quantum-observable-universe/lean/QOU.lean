@@ -1369,6 +1369,7 @@ import QOU.FluidDynamics.CrowInstabilityDispersion
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.DiscreteLichnerowicz
 import QOU.FluidDynamics.DiscreteQuantumPressure
+import QOU.FluidDynamics.KestenFusionGap
 import QOU.FluidDynamics.DiscreteWeylConjugation
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.FluidDynamics.EuclideanColeHopf

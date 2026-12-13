@@ -170,5 +170,60 @@ standard axioms only.
     Bose sum is then not `Li₃` beyond the continuum limit. The corpus row-34 statement (`|Q|` as the
     lattice Laplacian at imaginary momentum, PR 14091) is a statement of this lattice kind, so the
     exact `Li₃` needs the continuum plane. This is untested numerically here.
-  - Backscatter / frame coaction: no corpus statement was found that fixes the line's statistics or
-    its plane. Not used.
+  - ~~Backscatter / frame coaction: no corpus statement was found that fixes the line's statistics or
+    its plane. Not used.~~ **Corrected in addendum 3: this was a search failure.** The frame coaction
+    is a quantum-universe axiom, and the corpus already derives the connection from it.
+
+## Addendum 3 (2026-12-13, owner correction): the frame coaction is where the jet order comes from
+
+The owner (13:07Z, verbatim): *"frame coaction is where Dirac jet order comes from. it is part of
+QU axioms. if you didn't find that's a problem."* It was a search failure. Addendum 2 searched for
+"backscatter" and for statements fixing the line's statistics, and did not search the axioms
+chapter for the coaction itself. The statement is in the corpus:
+
+- **Axiom.** Every object `X` of a quantum universe carries a frame coaction
+  `δ_X : X → A ⊗ X` with counit `(ε ⊗ id) ∘ δ_X = id`
+  ([`def:quantum-universe`](../../folio/quantum-observable-universe/quantum-universes/quantum-universe.md)).
+- **The connection is its first-order jet**
+  ([`dirac-operator-origin-remark`](../../folio/quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.md)).
+  By the counit axiom, `δ_X − η ⊗ id` lands in `A⁺ ⊗ X`, `A⁺ = ker ε`. Composing with a
+  left-invariant first-order calculus `Λ¹ = A⁺/I` (Woronowicz 1989) gives `X → Λ¹ ⊗ X`, the
+  first-order jet of the coaction. On `A` itself it is the Maurer–Cartan form (Beggs–Majid). The
+  Dirac operator `D_∇ = q⁻¹N + (1 − q⁻¹)P` contracts this connection back to degree 0.
+
+**The dispersion, redone through the coaction.** Truncating the coaction at jet order 1 is what
+makes `D` first order. The plane-mode condition of `D²` is then quadratic in `E` and in `k` with
+no other terms, `E² = w²|k|²`, so `E = w|k|` for a decaying mode. A truncation at jet order 2 would
+add a second-order term to the symbol (the Schrödinger shape, `E ∝ |k|²`), which gives the
+`Li₂`-order sum that addendum 1 showed cannot reach `Δ_B₃`. So the jet order of the coaction is
+what sets the Mellin order `k = 2` of Form C. The `zero_mode` field of `DiracZeroModeLine` is the
+first-jet symbol. The Lean still takes it as a field; the step from the coaction's jet to the
+plane-wave symbol is not formalised.
+
+**Effect on the three remaining premises.**
+
+1. **Slot identification: not removed.** The coaction fixes the operator, not which loop sum
+   Form C's slot is.
+2. **Bose statistics: not removed.** The coaction is a comodule structure and says nothing about
+   symmetrisation. A candidate route, not done: the photon line's Fock space as the
+   `q`-symmetric algebra of the braiding's `q`-eigenspace. Its graded dimension equals the classical
+   one (PBW), and that would give the Bose sum `Σ 1/n · e^{−nE}`.
+3. **Continuum plane: sharpened to a named choice.** The calculus is `Λ¹ = A⁺/I`. For a continuous
+   aether with the classical cotangent ideal `I = (A⁺)²`, the first-jet symbol is linear in `k`.
+   For the group algebra of a lattice, the left-invariant calculus is a finite difference, so the
+   symbol is periodic (`2 cos k` for the path adjacency) and doubles. So premise 3 is the choice of
+   the aether algebra `A` and the ideal `I`. Row 34 / PR 14091 (`|Q|` as the lattice Laplacian at
+   imaginary momentum) is the lattice choice.
+
+**A Kesten reading of premise 3** (owner: *"write kesten in braided monoidal"*; new block
+[`prop:kesten-fusion-gap`](../../folio/quantum-observable-universe/fluid-dynamics/kesten-fusion-gap.md),
+Lean `QOU/FluidDynamics/KestenFusionGap.lean`, sorry-free). On the fusion half-line of `V₁`, every
+`ℓ²` (propagating, real-momentum) vector has Rayleigh quotient at most `2`, and `2` is attained in
+the limit. The categorical dimension `[2]_q` is the eigenvalue at imaginary momentum `−i ln q`. The
+gap `[2]_q − 2` is exactly the bulk quantum pressure `−Q`. So the lattice choice sees two
+different "dimensions" of the photon's carrier: `2` (the fibre-functor dimension, amenable, Banica
+Cor. 6.2) along propagating modes and `[2]_q` along Reeb amplitudes. The continuum plane is what
+makes the linear symbol exact; the Kesten gap measures how far the lattice is from it at `k = 0`.
+
+Status: `c₂` stays Conditional. Premises 1 and 2 are unchanged; premise 3 is now the named choice
+of `(A, I)`.
