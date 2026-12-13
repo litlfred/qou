@@ -2,8 +2,8 @@
 """How special is the electroweak vev fixed point? (bean qou-wk5c)
 
 Look-elsewhere test over 90 neighbouring choices of the Bring-Schwinger cubic.
-q0 is the exact rational from Q_50_DIGIT_STR; each cubic is solved with sympy
-nsolve at 50 bits of headroom (prec argument, no global precision setting).
+q0 is the exact rational from Q_50_DIGIT_STR; each cubic is solved in closed form
+(radicals via sympy roots) and only then evaluated; no root finder, no precision setting.
 CODATA values enter only the comparison column. Preregistration: PREREGISTRATION.md.
 """
 import itertools
@@ -31,10 +31,21 @@ def n_v(e, z, s, c):
     tree = q0 * qb(4) * qb(6) * qb(8) * d ** e + sp.Rational(z) / PI
     H = qb(2) / (8 * PI)
     hb = 1 - 1 / q0
+    if s == 0:
+        return tree.evalf(PREC)
+    # a * (1/a - tree + a s H (1 - c hb^2 a)) = 0, solved in closed form (radicals)
     a = sp.Symbol("a")
-    f = 1 / a - tree + a * s * H * (1 - c * hb ** 2 * a)
+    if c == 0:
+        # quadratic s H a^2 - tree a + 1 = 0: closed form, smaller root
+        A_, B_ = (s * H).evalf(PREC), tree.evalf(PREC)
+        root = (B_ - sp.sqrt(B_ ** 2 - 4 * A_)) / (2 * A_)
+        return (1 / root).evalf(PREC)
+    coeffs = [(x).evalf(PREC) for x in (-s * c * H * hb ** 2, s * H, -tree, sp.Integer(1))]
+    poly = sp.Poly(coeffs, a)
     guess = (1 / tree).evalf(PREC)
-    root = sp.nsolve(f, a, guess, prec=PREC)
+    cands = [r.evalf(PREC) for r in sp.roots(poly, multiple=True)]
+    real = [sp.re(r) for r in cands if abs(sp.im(r)) < sp.Rational(1, 10 ** 30)]
+    root = min(real, key=lambda r: abs(r - guess))
     return (1 / root).evalf(PREC)
 
 
