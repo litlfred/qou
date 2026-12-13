@@ -1,12 +1,11 @@
 ---
 # qou-zslg
-$schema: bean/1.0.0
 title: 'GAP: no computed proton decay width; tau_p >~ 10^34 yr is the experimental bound restated'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-22T10:47:46Z
-updated_at: 2026-11-22T12:08:27Z
+updated_at: 2026-12-13T03:01:46Z
 parent: qou-wxhi
 ---
 
@@ -28,3 +27,5 @@ Not started.
 
 
 2026-11-22 (PR #9013, merged with this tranche): the CS of the hydrogen capture-braid closure was computed for both electron placements, preregistered first. W_L and W_R both close to L12n2208, the Borromean rings plus the braid axis: Vol 12.17929927691584…, CS 0, and W_L ≅ W_R. So the placement is invisible to the closure, a scope-(a) negative. A capture-braid CS cannot supply a p/n or placement-dependent width term. Audit 2026-11-21-qbeta-energy-map-spectator §33.
+
+2026-12-13 (diatomic thread, claim): re-read. Corpus check: no new proton/neutron width derivation since PR 8955/9013 (grep docs/audits, beans, probes). Closure CS=0 for both nucleons stays the standing scope-(a) negative; D_beta is CAL-2 (calibration). Nothing new to run in-sample without a preregistered braid-decoration hypothesis. Left open (conjecture-tracking bean, not closed per owner 13a). Unclaiming to todo so a thread with a decoration lead can take it.
