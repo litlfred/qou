@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2505,
+      "count": 2506,
       "unit": "open beans"
     }
   },
@@ -24796,12 +24796,12 @@
       "title": "Settle conj:three-strand-port-cap: Three-strand port cap of the production binding",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-dtrs",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:45:35Z",
-      "updatedAt": "2026-12-07T23:45:35Z",
+      "updatedAt": "2026-12-13T21:33:02Z",
       "preview": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/three-strand-port-cap.ts` (conj:three-strand-port-cap, \"Three-strand port cap of the production binding\"). Lean carrier: `QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved re",
       "file": "beans/defs/qou-6ldx--settle-conjthree-strand-port-cap-three-strand-port.md",
       "page": "qou-6ldx/"
@@ -57903,6 +57903,21 @@
       "preview": "No ref() entry; the folio has an open conjecture explicitly in the depth-3 motivic programme at Q(zeta_5) and no registered source for the shuffle-relation machinery it proposes to use.\n\n**From the source**\n- Ch. 2; §1.2.3 — General families of double shuffle relations on Hodge and motivic correlators on the punctured projective line, together with the correlator-to-multiple-polylogarithm dictiona",
       "file": "beans/defs/qou-i93c--add-reference-for-outpdf-at-conjqou-infra-discharg.md",
       "page": "qou-i93c/"
+    },
+    {
+      "id": "qou-i9et",
+      "title": "Strong charge symmetry: formalise Schur block form for Jimbo rep; production placement not equivariant",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T21:33:02Z",
+      "updatedAt": "2026-12-13T21:37:36Z",
+      "preview": "conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every readout built from weight-space traces (EquivariantReadoutChargeSymmetric.lean). Open: (1) Schur's lemma block form 1 (x) M for H_n(q) on (C^2)^{(x)n} is numerical only (Dec 3 probe); (2) production strong part uses a classical preferred-sublattice placement, not covered. Owner call needed on how to record the conjecture",
+      "file": "beans/defs/qou-i9et--strong-charge-symmetry-formalise-schur-block-form.md",
+      "page": "qou-i9et/"
     },
     {
       "id": "qou-i9gk",
@@ -107611,7 +107626,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:29:44Z",
-      "updatedAt": "2026-12-13T20:47:02Z",
+      "updatedAt": "2026-12-13T21:18:23Z",
       "preview": "Ledger PR 14055 §3b found two class defects. (1) StrongCPNearestNeighborSU3Class carried the measured neutron-EDM limit (thetaNeutronEdmBound) as a class field: replaced by Jarlskog suppression |dtheta_loop| <= loopFactor*|J_CP| with loopFactor abstract; derived |J_CP|<=1 (jarlskogPlaquette12Cleared_sq_le) and theta_eff^2 <= loopFactor^2. EDM comparison stays in strong_cp_su3_audit.py. (2) ColourB",
       "file": "beans/defs/qou-z4wf--strong-cp-and-colour-bridge-classes-drop-edm-input.md",
       "page": "qou-z4wf/"
@@ -116187,8 +116202,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 583,
-    "openTotal": 2505,
+    "orphanOpen": 584,
+    "openTotal": 2506,
     "coveredOpen": 1908,
     "duplicateIds": 0
   }

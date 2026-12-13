@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "6a8056b570f2b9d4207c5e00746b45fb61abb02556236ef38b0d16f214608f5b",
+    "sha256": "49a4dca6568ec26f7994e10c82a55014b3ae9f96ea14e8e37633744259f23d71",
     "entries": 11919,
-    "bytes": 90959139
+    "bytes": 90973237
   },
   "scopes": [
     {
@@ -22,7 +22,7 @@
       "bytes": 20152993,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 55180342
+        "bytes": 55270064
       }
     },
     {
@@ -44,10 +44,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11235486,
+      "bytes": 11237834,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 33043099
+        "bytes": 33049699
       }
     },
     {
@@ -90,10 +90,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 414,
-      "bytes": 11303136,
+      "bytes": 11305501,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 33254427
+        "bytes": 33258042
       }
     },
     {
@@ -136,10 +136,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11219077,
+      "bytes": 11221425,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 33331552
+        "bytes": 33336143
       }
     },
     {
@@ -182,10 +182,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11226102,
+      "bytes": 11228446,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 33311058
+        "bytes": 33316519
       }
     },
     {
@@ -228,10 +228,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11298577,
+      "bytes": 11300931,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 33053696
+        "bytes": 33057904
       }
     },
     {
@@ -274,10 +274,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11174566,
+      "bytes": 11176905,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 32998805
+        "bytes": 33001974
       }
     },
     {

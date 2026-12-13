@@ -5701,7 +5701,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts",
-          "bytes": 6939,
+          "bytes": 6983,
           "size": "6.8 KB"
         },
         {
@@ -6886,8 +6886,23 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.ts",
-          "bytes": 5038,
-          "size": "4.9 KB"
+          "bytes": 5589,
+          "size": "5.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/sm-colour-triplet-identification.jsonld",
+          "bytes": 881,
+          "size": "881 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/sm-colour-triplet-identification.md",
+          "bytes": 2348,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/sm-colour-triplet-identification.ts",
+          "bytes": 1022,
+          "size": "1022 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-gating-objects.jsonld",
@@ -52596,8 +52611,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/FureyIdealTowerTest.lean",
-          "bytes": 58206,
-          "size": "56.8 KB"
+          "bytes": 63204,
+          "size": "61.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/FureyMinimalLeftIdeal.lean",
@@ -58220,6 +58235,16 @@
           "size": "5.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/SpinOrbitFramedCurlWeight.lean",
+          "bytes": 8091,
+          "size": "7.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/SpinOrbitLorentzChannel.lean",
+          "bytes": 9499,
+          "size": "9.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/StackedCrossingWritheFramingFlip.lean",
           "bytes": 3181,
           "size": "3.1 KB"
@@ -58373,6 +58398,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean",
           "bytes": 4776,
           "size": "4.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/ThricePuncturedLineHalf.lean",
+          "bytes": 4432,
+          "size": "4.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/TjonSimplexForm.lean",
@@ -63101,8 +63131,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean",
-          "bytes": 26317,
-          "size": "25.7 KB"
+          "bytes": 29193,
+          "size": "28.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ColourBridgeObstructions.lean",

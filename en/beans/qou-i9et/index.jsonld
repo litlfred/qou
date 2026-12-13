@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i9et",
+  "dcterms:title": "Strong charge symmetry: formalise Schur block form for Jimbo rep; production placement not equivariant",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T21:33:02Z",
+  "dcterms:modified": "2026-12-13T21:37:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i9et--strong-charge-symmetry-formalise-schur-block-form.md"
+  },
+  "dcterms:description": "conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every readout built from weight-space traces (EquivariantReadoutChargeSymmetric.lean). Open: (1) Schur's lemma block form 1 (x) M for H_n(q) on (C^2)^{(x)n} is numerical only (Dec 3 probe); (2) production strong part uses a classical preferred-sublattice placement, not covered. Owner call needed on how to record the conjecture status.\n\n\n2026-12-13 (PR 14202, 30b760f5f): Schur block form replaced by (H1) Delta(F) commutes with Hecke image and (H2) F^m: W_m -> W_-m bijective. Proved: intertwiner => equal weight traces => StrongChargeSymmetric; H1 on two strands (jimboR_comm_coprodE/F/KK). Open: H1 locality to n strands; H2 (q not a root of unity, Kassel VII). Keep open."
+}
