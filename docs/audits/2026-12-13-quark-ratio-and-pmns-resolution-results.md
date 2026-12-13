@@ -163,3 +163,19 @@ Comparison, after the verdict: PDG sin²θ₁₃ ≈ 0.0220. Both arms are about
 **A near-coincidence, flagged and not promoted.** The P6 γγ lift (0.00232846) and arm (a) (0.00233123) agree to 0.1 %. They come from unrelated constructions, a Hecke eigenbasis and the Cayley Cabibbo weight, and nothing on record links them. Read it as a coincidence until a mechanism is written down. Even if the two contributions added coherently, the combined sin²θ₁₃ ≈ 4 × 0.0023 ≈ 0.0093 would still be 2.4× short. That combination is not run as a test, because choosing how to combine them would be selection.
 
 **Where P2–P7 leave θ₁₃.** Every data-free source tried gives sin²θ₁₃ of order 0.002–0.004: the q-deformation, the γγ orientation and the charged-lepton corrections. The measured value is about 10× larger. In the flavour literature this gap is closed by giving up exact TBM, through TM₁/TM₂ with a free angle or a modular τ near, not at, a fixed point. In this model the free-angle version corresponds to N57 as an angle premise. That is where the derivation stops.
+
+## P8 — the q-hyperbolic (involutive) lift (preregistered 18:50Z)
+
+Probe: `computations/standard_model/pmns_theta13_qhyperbolic_lift_probe.py`. Witness: `pmns-theta13-qhyperbolic-lift.witness.json`.
+
+Checks at q₀: t_i² = 1 (defect 3e-51); t₁ and t₃ commute exactly; the lift of an order-3 element is *not* of order 3 (L³ − 1 has norm 0.024–0.048). Each such L has an eigenvalue 1 exactly and a complex pair of unit modulus, rotated slightly off ω.
+
+**The result reverses P2.**
+
+1. **Question 1 passes. The reactor entry is 0 for all eight Z₃ lifts, at every q tested.** At q₀ it is below 1e-101, which is the arithmetic floor. The nonzero θ₁₃ values of P2–P6 (0.0026, 0.0039, 0.0023) are **artefacts of the non-involutive σ_i normalisation**. A Hecke-lifted reflection with eigenvalues (q, −q⁻¹) is not a reflection, and the deformation leaked into the reactor entry through that.
+2. **Question 2 passes. The orientation premise is removed.** g and g⁻¹ give the same table: their lifts are inverse matrices, as expected for products of involutions.
+3. **What the q-hyperbolic lift does deform: the solar angle, not θ₁₃.** In setting (i) the μ–τ entries stay exactly ½ and θ₁₃ stays exactly 0, while the TBM ⅓ moves. For example, with the lift of g = (2,4,3,1), the second column of the first row is 0.33815 against ⅓; with (1,3,4,2) the corresponding entry is 0.32855. So it is again lift-dependent, now in θ₁₂.
+
+Comparison, after the verdict: PDG sin²θ₁₂ ≈ 0.307, sin²θ₁₃ ≈ 0.022. Neither solar value matches, and θ₁₃ = 0 is the clean prediction of this lift.
+
+**What this means for θ₁₃ (a reading).** With the q-hyperbolic normalisation, the residual Klein group stays exact and keeps μ–τ symmetry. Exact μ–τ symmetry forces θ₁₃ = 0 and θ₂₃ = 45°, whatever q. So q-deformation of the residual symmetry *cannot* produce θ₁₃ when it is done with involutions; θ₁₃ ≠ 0 needs μ–τ breaking. This sharpens N57 from "an angle premise" to "a μ–τ breaking premise". It also explains why every earlier nonzero value was small: each came from a normalisation artefact, not from physics. A sorry-free Lean statement of "involutive Klein lift ⇒ reactor entry 0" is the natural next formal step.
