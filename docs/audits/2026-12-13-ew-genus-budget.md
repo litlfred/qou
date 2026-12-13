@@ -44,3 +44,25 @@ Literature: Weinberg 1967 and the tree relation `m_W = m_Z cos θ_W`, which foll
 - `charged_slot_forced` and `mirror_excluded`: with exactly one charged slot, a mass map increasing in crossings, and the charged boson lighter, the charged slot is `σ₁⁴`.
 
 So the free label of `which_slot_is_W_free` is no longer free once the block's mass map is accepted. The remaining premise is that this mass map, increasing with twist, is the physical mass. The block already uses that map for `m_Z/m_W`, so it is the same choice rather than a new one. `which_slot_is_W_free` remains true as stated, because it uses no mass data.
+
+## The budget as a q-ILP (added 2026-12-13, at the owner's prompt "use vertex operator, quantum pressure/q-ILP?")
+
+Literature: Barvinok (2008), on the ILP optimum as the leading term of `Σ q^{-c·x}`, and Chapoton (arXiv:1301.1844). The corpus framing is `2026-12-04-q-ilp-partition-function.md`, where the owner's ruling A of 2026-12-04 makes the ILP pick the ground state.
+
+The equality premise "the genera total exactly −χ, as an initial segment" is replaced by an integer program:
+
+- **Capacity constraint (an inequality):** the distinct positive carrier genera satisfy `Σ g ≤ −χ(Σ₄) = 6`.
+- **Objective:** maximise the number of carriers.
+
+Lean (`EWEulerBudget.lean`, sorry-free):
+
+- `ilp_optimum`: at most 3 carriers fit, and 3 is reached only by `{1, 2, 3}`. The initial-segment condition is therefore derived, not assumed.
+- `ilp_optimal_level_unique`: the optimal level holds exactly one set. Its q-ILP weight is the single monomial `q^{-6}`, so this pick has no spread, unlike the reading-3 ILP of 2026-12-04.
+- `capacity_alone_not_enough`: without maximality, `{6}`, `{2,4}` and `{1,2}` are also feasible.
+
+The remaining premise is "the carrier set is the ILP ground state under the Bring capacity". This is one premise, and it is the same selection rule the corpus already uses for the reading-3 ILP.
+
+Not used, with reasons:
+
+- **Vertex operators.** No corpus object maps a vertex operator to carrier genus, so I found nothing to test there.
+- **Quantum pressure.** It could supply a cost that increases with genus. The ILP above only needs the count objective, so it does not need pressure.
