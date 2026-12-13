@@ -89,3 +89,28 @@ Neither test identifies a particle; both are readings.
 - **P2 passes.** The closed loop `[2]` is mirror-even and equals 2 at `q = 1`.
 - **The two readings disagree** about the vacuum scalar: P1 gives `h` (zero at `q = 1`),
   P2 gives `[2]` (2 at `q = 1`). Not resolved; neither is chosen.
+
+## Field vs boson through Frobenius duality: preregistration (~18:00Z)
+
+Owner (17:49Z): *"we need to claify Higgs field vs boson.  see it in frobenuis dual?"*
+
+**Literature.** `V ⊗ V* ≅ End(V)` is a Frobenius algebra with unit the cup (coevaluation),
+counit the cap (quantum trace), multiplication the middle cap (Kock 2004, ch. 2; Fuchs–
+Runkel–Schweigert, *TFT construction of RCFT correlators I*, hep-th/0204148, §3). With the
+quantum trace `τ(x) = tr(K x)`, the Frobenius form is not symmetric; it is twisted by the
+Nakayama automorphism `ν(y) = K y K⁻¹`: `τ(xy) = τ(ν(y) x)` (Kock 2004, Nakayama).
+
+**Model (rank 2).** `K = diag(q, q⁻¹)`, `End(V) = 2×2` matrices.
+
+**F1.** `τ(x y) = τ(ν(y) x)` for all `x, y`.
+**F2.** `ν` multiplies the charge-`c` matrix unit by `q^{2c}`: `E₁₂ ↦ q² E₁₂`,
+`E₂₁ ↦ q⁻² E₂₁`, diagonal fixed — the same weights as the Goldstone pieces `q², 1, q⁻²`.
+**F3.** For generic `q` (`q² ≠ 1`, so `q² ≠ q⁻²`... precisely `q⁴ ≠ 1`), `ν(y) = y` iff `y`
+is diagonal (charge 0).
+**F4.** The unit and counit are `ν`-invariant: `ν(1) = 1`, `τ ∘ ν = τ`.
+
+**Reading to test (not a ruling).** The Higgs **field** is the Frobenius structure itself
+(unit = cup, counit = cap: the condensate, fixed by `ν`). The Higgs **boson** is an
+excitation in the algebra; its self-conjugate content is the `ν`-fixed (charge 0) part, and
+the charged parts are twisted by `ν` exactly as by the mirror. Pass: F1–F4 proved in Lean.
+Fail: any of F1–F4 false. Even on a pass this does not show that `σ⁸` is the boson.
