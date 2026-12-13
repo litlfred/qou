@@ -21,11 +21,12 @@ polynomial form, that over `k = ℚ(d)` with `d` an indeterminate the three clas
 are independent: no non-empty product of them is a square. A product is a square in `ℚ(d)` iff it
 is `f² / g²` for polynomials `f, g` with `g ≠ 0`, so the statement is about `ℚ[X]`:
 
-* `sq_ne_C_mul_quadratic_mul_sq`: over any field, `f² ≠ c · (X − a)(X − b) · g²` when `c ≠ 0`,
+* `sq_ne_C_mul_quadratic_mul_sq`: over any integral domain, `f² ≠ c · (X − a)(X − b) · g²` when `c ≠ 0`,
   `a ≠ b`, `g ≠ 0` (the root multiplicity at `a` is even on the left and odd on the right). This
   covers the four products containing `d² − 4`.
-* `isSquare_of_sq_eq_C_mul_sq`: `f² = c · g²` with `g ≠ 0` forces `c` to be a square (compare
-  leading coefficients). With `−1`, `5`, `−5` not squares in `ℚ` this covers the other three.
+* `exists_sq_eq_mul_sq_of_sq_eq_C_mul_sq`: `f² = c · g²` with `g ≠ 0` gives `a² = c b²`,
+  `b ≠ 0`, in the coefficient ring (compare leading coefficients); over `ℚ` this makes `c` a
+  square. With `−1`, `5`, `−5` not squares in `ℚ` this covers the other three.
 * `quadraticClasses_independent`: the seven non-square statements together.
 
 Sorry-free; no empirical input. Used by the E3 one-bit torsor audit
@@ -42,7 +43,7 @@ namespace MathlibExt.QuadraticClassIndependence
 
 open Polynomial
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The root multiplicity at `a` separates `f²` from `c (X − a)(X − b) g²`. -/
 theorem sq_ne_C_mul_quadratic_mul_sq {a b c : K} (hab : a ≠ b) (hc : c ≠ 0)
@@ -69,15 +70,20 @@ theorem sq_ne_C_mul_quadratic_mul_sq {a b c : K} (hab : a ≠ b) (hc : c ≠ 0)
   rw [hb0] at hL
   omega
 
-/-- `f² = c g²` with `g ≠ 0` forces `c` to be a square. -/
-theorem isSquare_of_sq_eq_C_mul_sq {c : K} {f g : K[X]} (hg : g ≠ 0)
-    (h : f ^ 2 = C c * g ^ 2) : IsSquare c := by
+/-- `f² = c g²` with `g ≠ 0` gives `a² = c b²` in the coefficient ring with `b ≠ 0` (compare
+leading coefficients). Over a field this says `c` is a square. -/
+theorem exists_sq_eq_mul_sq_of_sq_eq_C_mul_sq {c : K} {f g : K[X]} (hg : g ≠ 0)
+    (h : f ^ 2 = C c * g ^ 2) : ∃ a b : K, b ≠ 0 ∧ a ^ 2 = c * b ^ 2 := by
   have hl := congrArg leadingCoeff h
   rw [leadingCoeff_pow, leadingCoeff_mul, leadingCoeff_C, leadingCoeff_pow] at hl
-  have hlg : leadingCoeff g ≠ 0 := leadingCoeff_ne_zero.mpr hg
-  refine ⟨leadingCoeff f / leadingCoeff g, ?_⟩
-  rw [div_mul_div_comm, ← pow_two, ← pow_two, hl, mul_div_assoc,
-    div_self (pow_ne_zero 2 hlg), mul_one]
+  exact ⟨leadingCoeff f, leadingCoeff g, leadingCoeff_ne_zero.mpr hg, hl⟩
+
+/-- Over `ℚ`, `a² = c b²` with `b ≠ 0` makes `c` a square. -/
+theorem isSquare_of_sq_eq_mul_sq_rat {a b c : ℚ} (hb : b ≠ 0) (h : a ^ 2 = c * b ^ 2) :
+    IsSquare c := by
+  refine ⟨a / b, ?_⟩
+  rw [div_mul_div_comm, ← pow_two, ← pow_two, h, mul_div_assoc,
+    div_self (pow_ne_zero 2 hb), mul_one]
 
 theorem not_isSquare_neg_one_rat : ¬ IsSquare (-1 : ℚ) := by
   rintro ⟨r, hr⟩; nlinarith [sq_nonneg r]
@@ -116,7 +122,8 @@ theorem quadraticClasses_independent (f g : ℚ[X]) (hg : g ≠ 0) :
       rcases hc with rfl | rfl | rfl | rfl <;> norm_num
     rw [X_sq_sub_four]
     exact sq_ne_C_mul_quadratic_mul_sq (by norm_num) hc0 hg
-  · have hs := isSquare_of_sq_eq_C_mul_sq hg h
+  · obtain ⟨a, b, hb, hab⟩ := exists_sq_eq_mul_sq_of_sq_eq_C_mul_sq hg h
+    have hs := isSquare_of_sq_eq_mul_sq_rat hb hab
     simp only [Finset.mem_insert, Finset.mem_singleton] at hc
     rcases hc with rfl | rfl | rfl
     · exact not_isSquare_neg_one_rat hs

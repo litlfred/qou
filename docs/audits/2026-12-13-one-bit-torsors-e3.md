@@ -109,7 +109,7 @@ No non-empty product of d² − 4, −1, 5 is a square in ℚ(d), so the Galois 
 of ℚ(d)(√(d² − 4), i, √5) over ℚ(d) is (ℤ/2)³ and no two of the three torsors are
 isomorphic. Lean: `MathlibExt/QuadraticClassIndependence.lean`,
 `quadraticClasses_independent` (sorry-free; axioms propext, Classical.choice,
-Quot.sound). The core lemma `sq_ne_C_mul_quadratic_mul_sq` works over any field:
+Quot.sound). The core lemma `sq_ne_C_mul_quadratic_mul_sq` works over any integral domain:
 the root multiplicity at a simple root of the discriminant is even on one side and
 odd on the other.
 
@@ -136,7 +136,7 @@ mirror braiding Ř⁻¹ satisfies (Ř − q⁻¹)(Ř + q) = 0. So:
 
 Since some group element fixes one bit pointwise and moves the other, neither bit
 is an equivariant image of the other (`no_equivariant_surjective_of_fixes`,
-`QOU/BringsSurface/OneBitTorsorsE3.lean`). This holds at every q with q² ≠ 1 and
+`MathlibExt/MirrorLiftSqrtNegOne.lean`). This holds at every q with q² ≠ 1 and
 W ≇ W*, including d = 0, where the Kummer classes over ℚ do merge. So the
 braided-monoidal separation is stronger than the field-theoretic one: **M and D
 are different operations on any ribbon category, and the corpus already has a
@@ -174,12 +174,15 @@ the orbits on H¹(X; ℤ/2)):
 
 ### A link that does exist: lifts of the mirror are the √−1 torsor
 
-`mirror_lift_iff` (Lean, generic `CommRing`): on the image of B₃ in SL(2), the
-elements of SL(2, R) conjugating S ↦ S⁻¹ and T ↦ T⁻¹ are exactly λ·J with
-λ² = −1. So the set of lifts of the mirror to SL(2) *is* the set of square roots of
-−1, the colour bit's torsor (class [−1]), equivariantly for the ±1 action. This
-sharpens `BringChiralityBits.mirror_is_J` and its mod-5 remark (the mirror becomes
-inner exactly when √−1 is chosen). It does **not** merge (a) and (b): the mirror's
+`mirror_lifts_iff` (Lean, `MathlibExt/MirrorLiftSqrtNegOne.lean`, any ring A,
+no matrices): if J is an involution with J S J = S⁻¹ and J T J = T⁻¹ (for the image
+of B₃ in SL(2, ℤ) this is `BringChiralityBits.mirror_is_J`), the elements g with
+g S = S⁻¹ g and g T = T⁻¹ g are exactly J z with z in the centraliser of S and T.
+For A = End(R²) that centraliser is the scalars (standard, not formalised here),
+and det(J z) = −z², so the lifts of the mirror to SL(2, R) are z·J with z² = −1:
+the set of square roots of −1, the colour bit's torsor (class [−1]). This sharpens
+`BringChiralityBits.mirror_is_J` and its mod-5 remark (the mirror becomes inner
+exactly when √−1 is chosen). It does **not** merge (a) and (b): the mirror's
 action on the Hecke root has class [d² − 4], its lifts have class [−1]. The mirror
 carries two different torsors.
 

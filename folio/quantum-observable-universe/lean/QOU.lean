@@ -750,7 +750,6 @@ import QOU.BringsSurface.TwistSignTorsor
 import QOU.BringsSurface.W12SeifertData
 import QOU.BringsSurface.WignerAxiom
 import QOU.BringsSurface.zeta5_residue_monodromy
-import QOU.BringsSurface.OneBitTorsorsE3
 import QOU.Chemistry.CoulsonBentRow2Hybridization
 import QOU.Confinement.AtomKnot
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
