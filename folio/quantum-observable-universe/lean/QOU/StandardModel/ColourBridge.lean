@@ -24,9 +24,20 @@ no evidence of a bridge. This file states the strengthening the audit proposes:
 * **Crossing compatibility.** For every `x`, the primitive coproduct `x ⊗ 1 + 1 ⊗ x` of `Φ x`
   commutes with Jimbo's crossing `Ř(q, q⁻¹)` on `K³ ⊗ K³`, the tower's level-3 colour channel.
 
-The intended instance is `g = su3 e ⊗ ℚ(i)`, `K = ℚ(i)`. It is **not provided**: providing it is
-the open derivation (`conj:sm-colour-stabilizer-action`). Complexification of `su3 e` is not yet
-formalised in the corpus, so the class is stated over an abstract `g`.
+The intended instance of `ColourBridge` is `g = su3 e ⊗ ℚ(i)`, `K = ℚ(i)`. It is **not provided**:
+the class carries the crossing field, which forces `q = 1` (`ColourBridge.q_eq_one_of_e01_mem`).
+Complexification of `su3 e` is not formalised in the corpus, so the classes are stated over an
+abstract `g`.
+
+The `q`-free form `ColourBridgeQ` **is** instantiated by the octonion colour algebra
+(`FureyIdeal.colourBridgeQ_octonion`, in `QOU.EightfoldWay.FureyIdealTowerTest`). Over any field `K ∋ i` with `i² = −1`
+(characteristic zero), `su3 e₁` acts on the Furey level-1 triplet `span_K(f₁, f₂, f₃) ≅ K³`
+(`FureyIdeal.psi`). The action is `ℚ`-linear, bracket-preserving and injective
+(`psi_bracket`, `psi_add`, `psi_smul`, `psi_injective`); its image is traceless
+(`colourSpan_le_slEnd`); and the `K`-Lie span of the image, `colourSpan i`, contains all four
+Chevalley vectors (`chevE0_mem` … `chevF1_mem`), each obtained as a root projection of one
+derivation under the adjoint action of a diagonal one. What is not shown: that `K³` here **is** the
+tower's 3-strand colour space. That is an identification (a choice of name), not a theorem.
 
 Proved here:
 * `ColourBridge.q_eq_one_of_e01_mem` — if the image of `Φ` contains the root vector `E₀₁`, the
@@ -373,9 +384,72 @@ theorem chevF_mem_slEnd (i : Fin 2) : chevF (R := R) i ∈ slEnd R := by
 endomorphisms is an injective Lie hom whose image contains every Chevalley vector. Through
 `ColourBridgeQ.tower_compatible`, `sl₃(K)` therefore pairs with the tower crossing `Ř(q, qi)` at every
 `q` with `q * qi = 1`. This is an instance of the class, not an identification of the octonion
-stabilizer `su3 e` with `sl₃`: that identification is a separate statement. -/
+stabilizer `su3 e` with `sl₃`; the octonion instance is `FureyIdeal.colourBridgeQ_octonion`. -/
 instance colourBridgeQ_sl3 (K : Type*) [CommRing K] : ColourBridgeQ K (slEnd K) :=
   ⟨⟨(slEnd K).incl, fun _ _ h => Subtype.ext h,
     fun i => ⟨⟨⟨chevE i, chevE_mem_slEnd i⟩, rfl⟩, ⟨⟨chevF i, chevF_mem_slEnd i⟩, rfl⟩⟩⟩⟩
+
+/-! ## Kernel calculus for the octonion bridge
+
+Brackets, sums, scalars and traces of kernel endomorphisms, and the root projection
+`kerEnd_poly_mem` used by `FureyIdeal.colourBridgeQ_octonion`. -/
+theorem kerEnd_apply {ι : Type*} [Fintype ι] (k : ι → ι → R) (v : ι → R) (a : ι) :
+    kerEnd k v a = ∑ b, k a b * v b := rfl
+
+theorem kerEnd_injective {ι : Type*} [Fintype ι] [DecidableEq ι] {k l : ι → ι → R}
+    (h : kerEnd k = kerEnd l) : k = l := by
+  funext a b
+  have := congrFun (LinearMap.congr_fun h (Pi.single b 1)) a
+  simpa [kerEnd_apply, Pi.single_apply] using this
+
+theorem kerEnd_lie (k l : Fin 3 → Fin 3 → R) :
+    ⁅kerEnd k, kerEnd l⁆ = kerEnd (fun a b => kerMul k l a b - kerMul l k a b) := by
+  rw [Ring.lie_def, Module.End.mul_eq_comp, Module.End.mul_eq_comp, kerEnd_comp, kerEnd_comp]
+  ext v a
+  simp [kerEnd_apply, sub_mul, Finset.sum_sub_distrib]
+
+theorem kerEnd_add (k l : Fin 3 → Fin 3 → R) :
+    kerEnd k + kerEnd l = kerEnd (fun a b => k a b + l a b) := by
+  ext v a
+  simp [kerEnd_apply, add_mul, Finset.sum_add_distrib]
+
+theorem kerEnd_smul (c : R) (k : Fin 3 → Fin 3 → R) :
+    c • kerEnd k = kerEnd (fun a b => c * k a b) := by
+  ext v a
+  simp [kerEnd_apply, Finset.mul_sum, mul_assoc]
+
+theorem trace_kerEnd (k : Fin 3 → Fin 3 → R) :
+    LinearMap.trace R (Fin 3 → R) (kerEnd k) = ∑ a, k a a := by
+  have h : kerEnd k = ∑ a, ∑ b, k a b •
+      (LinearMap.proj (R := R) (φ := fun _ : Fin 3 => R) b).smulRight (Pi.single a (1 : R)) := by
+    ext v c
+    fin_cases v <;> fin_cases c <;> simp [kerEnd_apply, Pi.single_apply, Fin.sum_univ_three]
+  rw [h]
+  simp [LinearMap.trace_smulRight, Fin.sum_univ_three]
+
+/-- Diagonal kernel. -/
+def dgK (d : Fin 3 → R) : Fin 3 → Fin 3 → R := fun a b => if a = b then d a else 0
+
+theorem kerEnd_lie_dgK (d : Fin 3 → R) (Y : Fin 3 → Fin 3 → R) :
+    ⁅kerEnd (dgK d), kerEnd Y⁆ = kerEnd (fun a b => (d a - d b) * Y a b) := by
+  rw [kerEnd_lie]
+  congr 1
+  funext a b
+  fin_cases a <;> fin_cases b <;> simp [kerMul, dgK, Fin.sum_univ_three] <;> ring
+
+theorem kerEnd_poly_mem (S : LieSubalgebra R (Module.End R (Fin 3 → R))) (d : Fin 3 → R)
+    (Y : Fin 3 → Fin 3 → R) (hA : kerEnd (dgK d) ∈ S) (hY : kerEnd Y ∈ S) (c₁ c₂ c₃ c₄ : R) :
+    kerEnd (fun a b => (c₁ * (d a - d b) + c₂ * (d a - d b) ^ 2 + c₃ * (d a - d b) ^ 3 +
+      c₄ * (d a - d b) ^ 4) * Y a b) ∈ S := by
+  have h1 := S.lie_mem hA hY
+  have h2 := S.lie_mem hA h1
+  have h3 := S.lie_mem hA h2
+  have h4 := S.lie_mem hA h3
+  have := S.add_mem (S.add_mem (S.add_mem (S.smul_mem c₁ h1) (S.smul_mem c₂ h2))
+    (S.smul_mem c₃ h3)) (S.smul_mem c₄ h4)
+  simp only [kerEnd_lie_dgK, kerEnd_smul, kerEnd_add] at this
+  convert this using 2
+  funext a b
+  ring
 
 end QOU.StandardModel.JimboColour
