@@ -133,5 +133,5 @@ Only the D2 ³H / ³He pair is informative (wired error below 1.49 %). The pair'
 
 **What this says.**
 1. The available data cannot separate the tower weights, except for the one exploratory D2 pair, which counts mildly against the TL weight 14/5.
-2. The two counts read off the hook block itself (paths and quantum dimension) both give `w₁ ≈ 2` and leave −0.35 %. Of everything tried in parts 1 to 5, they are the closest derived readings. They still need a functional that is not the Markov trace: part 4 showed the Markov trace forces `w_n = 1`. The gap `w₁ = 2.0` against the needed 2.4 is open (bean below).
+2. The two counts read off the hook block itself (paths and quantum dimension) both give `w₁ ≈ 2` and leave −0.35 %. Of everything tried in parts 1 to 5, they are the closest derived readings. They still need a functional that is not the Markov trace: part 4 showed the Markov trace forces `w_n = 1`. The gap `w₁ = 2.0` against the needed 2.4 is open (bean `qou-y3bm`, appended 2026-12-13).
 3. No new exact identity was used, so no Lean file was added for this part.
