@@ -514,7 +514,7 @@ stated as the absence of such a field.
 - **MPS.** Co-amenability forces rank = FPdim inside each category (3 for
   SO(3)_q, 7 for G₂) but never picks the category. The rank-3 survivor is the
   adjoint shadow of rank 2: a rank-n TL fibre has rank n² − 1 on V₂, and is
-  co-amenable there iff n = 2 (`adjoint_coamenable_iff`).
+  co-amenable there iff n = 2 (`adjoint_coamenable_iff`). (G₂)_q has FPdim 7 and is co-amenable iff n = 7: a separate category with its own forced rank, not a shadow of TL. PR 14217, head be3c4329862, standard axioms only.
 - **Where "why rank 2" now lives.** It moves from the functor to the category:
   why the generator is the TL object.
 - **B3.** The same theorem covers colour W with p = 3 once FPdim W = 3 is
