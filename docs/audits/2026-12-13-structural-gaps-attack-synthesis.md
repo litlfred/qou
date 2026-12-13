@@ -536,3 +536,19 @@ input a pair term needs.
   q^{1/2} per crossing. That is the writhe phase F3 already excludes.
 - Conclusion: a vector half needs a new field with its own coupling and radial
   profile, an added input of the same kind as g′. N43 stays counted.
+
+### E3 follow-up — braid mirror vs Bring's reflection (issue 14218; PR 14207, commit f093fb9bc): no, scope (a)
+
+Preregistered at b987006c1; exact over every word via a pair search on the
+720-triple orbit of τ_B.
+
+- The mirror induces a permutation M of the orbit. κ∘M = r_*∘κ holds on only
+  52 of 720 triples, and it fails already at the empty word, because κ(τ_B)
+  is not fixed by the reflection. None of the 120 relabellings τ′ works.
+- What holds: the reflection acts on walks as the change of triple
+  α = conjugation by c₀, on all 720 triples. α(τ_B) and Φ(τ_B) both lie in the
+  braid orbit of τ_B. In any group, Φ(a,b,c) = (c⁻¹,b⁻¹,a⁻¹) intertwines s₀
+  with s₁⁻¹ and s₁ with s₀⁻¹ (Lean).
+- So the identification lives on triples, but the atlas-dependent walk class
+  does not carry it. This route does not link the √−1 lift torsor to Bring's
+  orientation bit.
