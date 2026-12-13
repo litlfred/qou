@@ -29,7 +29,7 @@
     "sheaf",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf.descent_both_levels",
+  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.descent_both_levels",
   "text": "chirality-pullback.md",
   "provenance": "authored"
 }

@@ -1,4 +1,4 @@
-import QOU.PreTranscription.T0CausalChiralitySheaf
+import QOU.PreTranscription.T2CausalChiralitySheaf
 import Mathlib.Algebra.Group.Units.Hom
 
 /-!
@@ -29,7 +29,7 @@ set_option autoImplicit false
 namespace QOU.PreTranscription.T0ChiralityPullback
 
 open QOU.PreTranscription.T0PrefixCausalSite
-open QOU.PreTranscription.T0CausalChiralitySheaf
+open QOU.PreTranscription.T2CausalChiralitySheaf
 
 universe u v
 
@@ -108,7 +108,7 @@ end MonoidPresheaf
 
 end QOU.PreTranscription.T0ChiralityPullback
 
-namespace QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf
+namespace QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf
 
 open QOU.PreTranscription.T0PrefixCausalSite
 open QOU.PreTranscription.T0ChiralityPullback
@@ -158,4 +158,4 @@ theorem descent_both_levels (hG : V.toPresheaf.BinaryGluing) :
   ⟨V.chiralityDescent_of_ring_gluing hG,
     V.toMonoidPresheaf.units_binaryGluing (by rw [toMonoidPresheaf_toPresheaf]; exact hG)⟩
 
-end QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf
+end QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf

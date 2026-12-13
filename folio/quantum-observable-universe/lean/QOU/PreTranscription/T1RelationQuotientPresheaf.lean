@@ -25,7 +25,7 @@ So the QOU loop relation is not deletion-stable unless `δ = 1`. That is why res
 
 set_option autoImplicit false
 
-namespace QOU.PreTranscription.T0RelationQuotientPresheaf
+namespace QOU.PreTranscription.T1RelationQuotientPresheaf
 
 open QOU.PreTranscription.T0ChiralityPullback
 open QOU.PreTranscription.T0EventMultisetPresheaf
@@ -98,4 +98,4 @@ theorem deletionStable_loop_forces_trivial (hc : DeletionStable c) {ℓ d : E} (
   have e2 : del ({d} : Set E) ({d} : Multiset E) = {d} := by simp [del]
   rwa [e1, e2] at h
 
-end QOU.PreTranscription.T0RelationQuotientPresheaf
+end QOU.PreTranscription.T1RelationQuotientPresheaf

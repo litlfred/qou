@@ -35,7 +35,7 @@ export default definition({
       kind: "note",
       date: "2026-12-13",
       body:
-        "Condition 6 (causal chirality descent) added on the owner's instruction 2026-12-13 18:54Z, verbatim: \"do small QOU axiom change...  presheaf and roots on overlap\". Lean: (R) is the structure `QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf`, (G) the class `VacuumPresheaf.ChiralityDescent`; the torsor facts are `partner_ne`, `eq_or_partner`, `partner_res`. The core structure `QuantumObservableUniverse` carries no prefix lattice, so condition 6 is stated over a chosen vacuum presheaf and is not yet a field of that structure. PR 14117.",
+        "Condition 6 (causal chirality descent) added on the owner's instruction 2026-12-13 18:54Z, verbatim: \"do small QOU axiom change...  presheaf and roots on overlap\". Lean: (R) is the structure `QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf`, (G) the class `VacuumPresheaf.ChiralityDescent`; the torsor facts are `partner_ne`, `eq_or_partner`, `partner_res`. The core structure `QuantumObservableUniverse` carries no prefix lattice, so condition 6 is stated over a chosen vacuum presheaf and is not yet a field of that structure. PR 14117.",
     },
     {
       kind: "note",

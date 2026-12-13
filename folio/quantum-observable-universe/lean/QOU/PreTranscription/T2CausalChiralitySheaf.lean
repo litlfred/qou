@@ -30,7 +30,7 @@ their overlap. Where the overlap ring is a domain the only two choices are `u` a
 
 set_option autoImplicit false
 
-namespace QOU.PreTranscription.T0CausalChiralitySheaf
+namespace QOU.PreTranscription.T2CausalChiralitySheaf
 
 open QOU.PreTranscription.T0PrefixCausalSite
 
@@ -171,4 +171,4 @@ theorem eq_or_partner {a : α} [IsDomain (V.ring a)] (x y : V.Root a) :
 
 end VacuumPresheaf
 
-end QOU.PreTranscription.T0CausalChiralitySheaf
+end QOU.PreTranscription.T2CausalChiralitySheaf
