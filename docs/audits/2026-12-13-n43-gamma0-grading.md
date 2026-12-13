@@ -79,3 +79,34 @@ Neither exists in the corpus today.
   formalised.
 * `grading_unique` assumes a domain and a unit off-diagonal entry of `D`. The equivariant `D` has entry
   `[l + 1/2]`, a unit for generic `q`.
+
+## C1 backup: the photon's chiral vertex as a vector exchange (speculation tier)
+
+Requested by the synthesis thread after "attack all". Preregistration pushed before the run (commit
+76927e8a5): [`computations/probes/n43_chiral_vertex_vector/PREREGISTRATION.md`](../../computations/probes/n43_chiral_vertex_vector/PREREGISTRATION.md).
+Exact sympy, symbolic `q`; probe and witness are in the same directory. No Lean: every claim is an
+identity on explicit 2×2 matrices.
+
+**Setting.** `V^{⊗3} = V_{3/2} ⊕ V_{1/2} ⊗ M` in `Rep U_q(su(2))`. By quantum Schur–Weyl (Jimbo, cited),
+`H_3(q)` acts on the multiplicity space `M ≅ R²` by the `(2,1)` representation `ρ`. This has the same
+shape as the spinor object above, so G3 applies: the vector part of `ρ(x)` is `½ tr ρ(x)`, whichever
+involution on `M` is read as `Γ`. A radial two-nucleon exchange is not defined in the corpus (the braid
+algebra has no position variable), so only the channel structure is tested.
+
+| claim | outcome |
+|---|---|
+| V1: `½ tr ρ(σ₀σ₁⁻¹) = ½(χ(σ₀σ₁) − hχ(σ₀)) = −(1 + h²)/2`, nonzero for every `q` (`χ(σ₀σ₁) = −1`, `χ(σ₀) = h`) | holds |
+| V2: that vector part is mirror-even (`σ₀⁻¹σ₁` gives the same value) and bar-even | holds |
+| V3: `½ tr ρ(γ) = 1 + h(φ₀ + φ₁)/2 − φ₀₁(1 + h²)/2` | holds |
+| V4: the vector part does not depend on the Γ reading. The scalar part does: `∓ h[3]/(2[2])` for the readings "sign of `σ₀`" and "sign of `σ₁`" | holds |
+
+**Not preregistered, observed:** the scalar part is mirror-odd (`± → ∓` under `σ₀σ₁⁻¹ ↦ σ₀⁻¹σ₁`, in
+both readings), and it vanishes at `q = 1`.
+
+**Verdict (scope a, negative for C1 as a vector exchange).** The chiral vertex does carry an
+identity-coupled part, `−(1 + h²)/2`. That part is C-even, while a vector (ω-type) exchange is C-odd
+(Walecka sign template). The vertex's C-odd piece sits entirely in the Γ (scalar) channel and is order
+`h`. So, read through the γ⁰ grading, the chiral vertex has the opposite channel/parity pairing from a
+vector exchange. It does not supply the vector half of the well. Even a positive here would still have
+needed a radial profile from outside the braid algebra. The next alternative named by the synthesis is a
+radial writhe density (F3 of PR 14181).
