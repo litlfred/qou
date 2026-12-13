@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-13T22:05:42Z
+updated_at: 2026-12-13T22:58:47Z
 parent: qou-dtrs
 ---
 
@@ -27,3 +27,10 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 
 
 2026-12-13 later: Lean QOU/Nuclear/VacuumRingStrandCycle.lean (n=3 tree T=d, cycle T=-q^{-+3} d; sorry-free). Forest reading corrected: fails for repeated bonds (e^2 = d e gives 0). Forest-count model F B=eps(3A-1) scale-free vs AME: deuteron x6.6, heavy +12-17%; scope (a) negative, not wired. Open: cycle phases and arrangement sum.
+
+2026-12-13 23:15Z (thread Derive weak-mixing running period). Later results, all scope (a), not wired:
+- All-bond deuteron and 4He (tr(4He) = q^54 tr(2H)^2, ratio 2.0 vs AME 12.7).
+- Isospin-weight bound: ratio stays 2.2.
+- Classical LP occupancy: correction, the first comparison used the RETIRED capped rule. Against live production it helps A<=16 and is about 20 points worse for A>=40.
+- Hybrid low-coordination cap (Addendum F, owner go 22:56Z): F1 reaches only 4He; F2 overbinds A>=16; both fail the prereg.
+PR 14202 head 74d695651. Audit section 2c.
