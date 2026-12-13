@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T04:16:27Z
-updated_at: 2026-12-13T11:13:00Z
+updated_at: 2026-12-13T15:47:10Z
 ---
 
 2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.
@@ -15,3 +15,5 @@ updated_at: 2026-12-13T11:13:00Z
 Step 2: OqMatQdet.lean (qdet2, qdet3, qdet2_comm) pushed on PR 14012. Next: qdet3 centrality, coproduct, SU3FundamentalWeights.
 
 Step 3: SU3FundamentalWeights Conditional class pushed (PR 14012). Open: qdet3 centrality, coproduct, derive ratio q² from S²(u_ij)=q^{2(i-j)}u_ij + modularity.
+
+Step 4: OqMatCoprod.lean (PR 14140): cop_isFRT3 — coproduct matrix satisfies FRT for n=3 over a field (36 instances by one tactic). Next: Δ(qdet3)=qdet3⊗qdet3, centrality, quotient O_q(SL3).
