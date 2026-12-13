@@ -169,6 +169,28 @@ multiplicative across a mixed cable is the covariance condition above, a choice 
 Count unchanged. Scope limit: the channel-scalar case. A piece acting by a matrix on a channel
 multiplicity space is not covered.
 
+## Follow-up 6: the categorical lift (owner "try to work on braided monoidal for many... it is clearer/cleaner", then "go", 2026-12-13)
+
+**Cable gluing from the categorical trace.** `MixedCableTrace.lean`, in any preadditive pivotal monoidal
+category with finite biproducts, using only the right trace `MathlibExt.qTrRight`:
+`qTrRight_biproduct_map` (the trace is additive over a direct-sum cable), `biproduct_map_comp` (gluing is
+channel-wise composition), `qTrRight_glued_scalars` (pieces acting on channel `i` by closed diagrams `aᵢ`,
+`bᵢ` give glued trace `Σ dᵢ aᵢ bᵢ` with `dᵢ = tr(𝟙_{Fᵢ})`), `cable_two_mul_defect` (twice the gluing
+defect is the channel covariance with the channel dimensions as weights). So the formula assumed in
+follow-up 5 is now derived. No braiding is used.
+
+**Twists form a torsor.** `TwistTorsor.lean`, in any braided monoidal category with two balancing twists
+`θ`, `θ'` (`MathlibExt.BalancedCategory`): the ratio `ψ_X = θ'_X θ_X⁻¹` is natural with `ψ_𝟙 = 𝟙`
+(`ratio_naturality`, `ratio_unit`), monoidal, `ψ_{X⊗Y} = ψ_X ⊗ ψ_Y` (`ratio_tensor`), and, when both are
+ribbon, duality-compatible, `ψ_{Xᘁ} = (ψ_X)ᘁ` (`ratio_dual`). Literature: Snyder–Tingley 2009 (Thm 5.11)
+classify the ribbon elements of `U_q(g)` as `s(φ)X⁻²` with `φ` a character of `P/Q` of order at most 2:
+two for `sl₂`, one for `sl₃` (cited, not re-proved). **Not shown:** that the slot-level orientation bit of
+follow-ups 4–5 is this ribbon bit. The ribbon bit acts by a sign on odd weights; the orientation bit is the
+mirror `q ↦ q⁻¹`. These are different operations, and identifying them would need an argument not given here.
+
+All three files: lean-direct exit 0 with `-DautoImplicit=false`; axioms `propext, Classical.choice,
+Quot.sound`; strangler ratchet diff clean.
+
 ## Not shown
 
 The `t`-adic Gentile statement in Lean; a derivation of I1 on any module; a proof that the cost is a
