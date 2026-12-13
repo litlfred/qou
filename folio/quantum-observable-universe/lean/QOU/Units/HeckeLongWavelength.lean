@@ -31,6 +31,9 @@ vector `J` acts by `q^{2c}`, `c` the content of the box (Ram 1997, Thm 4.1; corp
 
 * `lap_eq`, `B_closed`, `eigen_expand`: the exact error term. The eigenvalue is an integer
   polynomial in `u = (q − q⁻¹)²`, `c² u + B_c u² + u³ r`, with `12 B_c = c²(c² − 1)`.
+* `eigen_closed_form`, `coeff_form`: every coefficient, for every content. The eigenvalue
+  is a sum of two Chebyshev-type sums `Σ C(n+j, 2j) uʲ`; the coefficient of `uᵏ` at content
+  `c` is `(c/k)·C(c+k−1, 2k−1)`, stated division-free.
 * `odd_symbol_eq_zero_iff` (over `ℝ`, archimedean) and `odd_symbol_zero_of_root`: the
   bar-odd symbol has one zero on the real line but recurs at roots of unity.
 
@@ -231,5 +234,128 @@ theorem odd_symbol_zero_of_root (q qi : R) (hq : q * qi = 1) (c : ℕ) (h4 : q ^
     q ^ (2 * c) - qi ^ (2 * c) = 0 := by
   have h1 : (q * qi) ^ (2 * c) = 1 := by rw [hq, one_pow]
   linear_combination qi ^ (2 * c) * h4 - q ^ (2 * c) * h1
+
+
+/-! ## Closed form of the exact error term (T7, every `c`) -/
+
+section ErrorClosedForm
+
+open Polynomial
+
+/-- Pascal form of the Chebyshev recursion for `C(c+j, 2j)`. -/
+theorem d_rec (c j : ℕ) :
+    ((c + 2 + (j + 1)).choose (2 * (j + 1)) : ℤ)
+      = ((c + 1 + j).choose (2 * j) : ℤ) + 2 * ((c + 1 + (j + 1)).choose (2 * (j + 1)))
+        - ((c + (j + 1)).choose (2 * (j + 1))) := by
+  have e1 : c + 2 + (j + 1) = (c + j + 1) + 1 + 1 := by ring
+  have e2 : c + 1 + (j + 1) = (c + j + 1) + 1 := by ring
+  have e3 : c + (j + 1) = c + j + 1 := by ring
+  have e4 : c + 1 + j = c + j + 1 := by ring
+  have f1 : 2 * (j + 1) = 2 * j + 1 + 1 := by ring
+  rw [e1, e2, e3, e4, f1, Nat.choose_succ_succ' (c + j + 1 + 1), Nat.choose_succ_succ' (c + j + 1),
+    Nat.choose_succ_succ' (c + j + 1) (2 * j + 1)]
+  push_cast; ring
+
+/-- Chebyshev-type polynomials `cheb 0 = 1`, `cheb 1 = 1 + X`, `cheb (c+2) = (X+2) cheb (c+1) − cheb c`. -/
+noncomputable def cheb : ℕ → ℤ[X]
+  | 0 => 1
+  | 1 => 1 + X
+  | (c + 2) => (X + C 2) * cheb (c + 1) - cheb c
+
+theorem coeff_shift (P : ℤ[X]) (j : ℕ) :
+    ((X + C 2) * P).coeff (j + 1) = P.coeff j + 2 * P.coeff (j + 1) := by
+  rw [add_mul, coeff_add, coeff_X_mul, coeff_C_mul]
+
+theorem coeff_shift0 (P : ℤ[X]) : ((X + C 2) * P).coeff 0 = 2 * P.coeff 0 := by
+  rw [add_mul, coeff_add, coeff_X_mul_zero, coeff_C_mul, zero_add]
+
+theorem coeff_cheb : ∀ c j : ℕ, (cheb c).coeff j = ((c + j).choose (2 * j) : ℤ)
+  | 0, j => by
+    rcases j with _ | j
+    · simp [cheb]
+    · rw [Nat.choose_eq_zero_of_lt (by omega)]; simp [cheb, coeff_one]
+  | 1, j => by
+    rcases j with _ | _ | j
+    · simp [cheb]
+    · simp [cheb, coeff_X, coeff_one]
+    · rw [Nat.choose_eq_zero_of_lt (by omega)]
+      simp [cheb, coeff_one, coeff_X]
+  | (c + 2), j => by
+    have h1 := coeff_cheb (c + 1)
+    have h0 := coeff_cheb c
+    show ((X + C 2) * cheb (c + 1) - cheb c).coeff j = _
+    rcases j with _ | j
+    · rw [coeff_sub, coeff_shift0, h1, h0]; simp
+    · rw [coeff_sub, coeff_shift, h1, h1, h0, d_rec]
+
+
+/-- Evaluation of `cheb c` in `R`. -/
+noncomputable def chebEval (u : R) (c : ℕ) : R := (cheb c).eval₂ (Int.castRingHom R) u
+
+theorem chebEval_rec (u : R) (c : ℕ) :
+    chebEval u (c + 2) = (u + 2) * chebEval u (c + 1) - chebEval u c := by
+  simp [chebEval, cheb, eval₂_mul, eval₂_add, eval₂_sub]
+
+theorem lap_eq_cheb_aux (u : R) : ∀ c : ℕ,
+    lap u (c + 1) = chebEval u (c + 1) + chebEval u c - 2 ∧
+    lap u (c + 2) = chebEval u (c + 2) + chebEval u (c + 1) - 2
+  | 0 => by
+    refine ⟨?_, ?_⟩
+    · simp [lap, chebEval, cheb]; ring
+    · rw [chebEval_rec]; simp [lap, chebEval, cheb]; ring
+  | (c + 1) => by
+    obtain ⟨_, h1⟩ := lap_eq_cheb_aux u c
+    refine ⟨h1, ?_⟩
+    obtain ⟨h0, _⟩ := lap_eq_cheb_aux u c
+    show (u + 2) * lap u (c + 2) - lap u (c + 1) + 2 * u = _
+    rw [h0, h1, chebEval_rec u (c + 1)]
+    linear_combination (-1 : R) * chebEval_rec u c
+
+theorem chebEval_sum (u : R) (c : ℕ) :
+    chebEval u c = ∑ j ∈ range (c + 1), (((c + j).choose (2 * j) : ℕ) : R) * u ^ j := by
+  have hdeg : (cheb c).natDegree < c + 1 := by
+    rw [Nat.lt_succ_iff, natDegree_le_iff_coeff_eq_zero]
+    intro N hN
+    rw [coeff_cheb, Nat.choose_eq_zero_of_lt (by omega)]; simp
+  rw [chebEval, eval₂_eq_sum_range' _ hdeg]
+  refine sum_congr rfl fun j _ => ?_
+  rw [coeff_cheb]; simp
+
+/-- **Closed form of the exact error term, every `c`.** With `u = (q − q⁻¹)²`, the
+Jucys–Murphy Laplacian eigenvalue of content `c + 1` is
+`Σ_{j ≤ c+1} C(c+1+j, 2j) u^j + Σ_{j ≤ c} C(c+j, 2j) u^j − 2`. The two constant terms cancel
+the `−2`, and the coefficient of `u^k`, `k ≥ 1`, is `C(c+1+k, 2k) + C(c+k, 2k)`, which equals
+`((c+1)/k) · C(c+k, 2k−1)` (the form checked by the probe, T7b). -/
+theorem eigen_closed_form (a b : R) (hab : a * b = 1) (c : ℕ) :
+    (a ^ (c + 1) - b ^ (c + 1)) ^ 2
+      = ∑ j ∈ range (c + 2), (((c + 1 + j).choose (2 * j) : ℕ) : R) * ((a - b) ^ 2) ^ j
+        + ∑ j ∈ range (c + 1), (((c + j).choose (2 * j) : ℕ) : R) * ((a - b) ^ 2) ^ j - 2 := by
+  rw [lap_eq a b hab, (lap_eq_cheb_aux _ c).1, chebEval_sum, chebEval_sum]
+
+/-- The coefficient of `u^(k+1)` in the closed form is `C(c+k+2, 2k+2) + C(c+k+1, 2k+2)`;
+times `k + 1` it is `(c+1) · C(c+k+1, 2k+1)`, i.e. the probe's `(c/k)·C(c+k−1, 2k−1)` at
+content `c + 1`. Division-free. -/
+theorem coeff_form (c k : ℕ) :
+    ((k + 1) * ((c + 1 + (k + 1)).choose (2 * (k + 1)) + (c + (k + 1)).choose (2 * (k + 1))) : ℤ)
+      = (c + 1) * ((c + 1 + k).choose (2 * k + 1)) := by
+  have e1 : c + 1 + (k + 1) = c + k + 1 + 1 := by ring
+  have e2 : 2 * (k + 1) = 2 * k + 1 + 1 := by ring
+  have e3 : c + (k + 1) = c + k + 1 := by ring
+  have e4 : c + 1 + k = c + k + 1 := by ring
+  rw [e1, e2, e3, e4, Nat.choose_succ_succ']
+  rcases le_or_gt k c with hkc | hkc
+  · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hkc
+    have key := Nat.choose_succ_right_eq (k + d + k + 1) (2 * k + 1)
+    have hsub : k + d + k + 1 - (2 * k + 1) = d := by omega
+    rw [hsub] at key
+    have key' : (((k + d + k + 1).choose (2 * k + 1 + 1) : ℕ) : ℤ) * (2 * k + 1 + 1)
+        = (((k + d + k + 1).choose (2 * k + 1) : ℕ) : ℤ) * d := by exact_mod_cast key
+    push_cast
+    linear_combination key'
+  · rw [Nat.choose_eq_zero_of_lt (by omega : c + k + 1 < 2 * k + 1),
+      Nat.choose_eq_zero_of_lt (by omega : c + k + 1 < 2 * k + 1 + 1)]
+    simp
+
+end ErrorClosedForm
 
 end QOU.Units.HeckeLongWavelength

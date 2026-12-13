@@ -47,7 +47,7 @@ The register therefore keeps N64 as one row, with a narrower text, unless the re
 ## 4. Not done
 
 - ~~T5 covers `n ≤ 5` by computation; the all-`n` algebra identity is not in Lean.~~ Closed in §6: proved for every `m`.
-- The general closed form `(c/k)·C(c+k−1, 2k−1)` of the error coefficients is checked by the probe for `c ≤ 20` only; Lean proves the `u` and `u²` coefficients (`eigen_expand`, `B_closed`) for every `c`.
+- ~~The general closed form `(c/k)·C(c+k−1, 2k−1)` is probe-only.~~ Closed in §7.
 - No four-dimensional action was built, and the reading of content as momentum (N65) was not derived.
 - A side observation for N66, not a claim: the bar-odd symbol `q^{2c} − q^{−2c}` vanishes only at `c = 0` for real `q > 1`, because content is an unbounded integer rather than a periodic momentum. Whether that bypasses the Nielsen–Ninomiya counting is untested and is passed to the N-table thread.
 
@@ -75,3 +75,13 @@ Setting: any ring `A`, a central `h`, generators with `s k · s k = 1 + h · s k
 - `laplacian_eq`: **`J m + J m⁻¹ − 2 = h² · D m² − h³ · D m · E m`** for every `m`.
 
 So the T5 statement (divisible by `h²`, leading term the square of the additive Jucys–Murphy element) holds for every strand count, not only `n ≤ 5`. No measured value enters.
+
+## 7. Addendum: every error coefficient, for every content (Lean)
+
+`HeckeLongWavelength.lean`, section `ErrorClosedForm`, sorry-free (lean-direct exit 0; axioms `propext, Classical.choice, Quot.sound`).
+
+- `coeff_cheb`: the polynomials `cheb 0 = 1`, `cheb 1 = 1 + X`, `cheb (c+2) = (X + 2)·cheb (c+1) − cheb c` have coefficients `C(c+j, 2j)`.
+- `eigen_closed_form`: for `a·b = 1` and `u = (a − b)²`, `(a^{c+1} − b^{c+1})² = Σ_{j≤c+1} C(c+1+j, 2j) uʲ + Σ_{j≤c} C(c+j, 2j) uʲ − 2`.
+- `coeff_form`: `(k+1)·[C(c+k+2, 2k+2) + C(c+k+1, 2k+2)] = (c+1)·C(c+k+1, 2k+1)`, so the coefficient of `u^{k}` at content `c` is `(c/k)·C(c+k−1, 2k−1)`, the T7b form, now for every `c` and `k`.
+
+The T7 exact error term is therefore proved in full; nothing in it is probe-only.
