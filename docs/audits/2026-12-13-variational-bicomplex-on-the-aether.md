@@ -240,6 +240,13 @@ algebraic core is **Lean**).
   `hbicomm`: every `G`-equivariant endomorphism of `End(L)` commutes with the
   adjoint action of `L`, i.e. the Lie action is the infinitesimal group action.
   `hbicomm` is NOT derived; it is what remains of the gap.
+* **Reduction of `hbicomm` (no new Lean; uses `avg_natural`).** `avg_natural`
+  never uses invariance or normalisation: for ANY functional `φ : A → 𝟙`, the
+  map `λ ∘ (φ ⊗ X) ∘ δ` commutes with every comodule map. So `hbicomm` follows
+  from two statements: (a) each `ad x` is the action of a functional on the
+  aether (the Lie algebra as tangent vectors at the counit, the standard
+  definition for coordinate Hopf algebras), and (b) the group-equivariant maps
+  in the Weyl step are comodule maps. Neither is stated in the core today.
 * **Open**: deriving `hbicomm` (`ad`-equivariance from comodule-naturality),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
   Haar integral and this route does not apply.
@@ -257,6 +264,20 @@ algebraic core is **Lean**).
   the axioms only see its invariant part. For compact connected `G` invariant
   and full cohomology agree (CE, **cited**), but the aether is not assumed to
   be a compact group.
+
+### 5b. N-table pass against the Haar results (owner "y", 2026-12-13)
+
+| Row | Effect of a normalised (or normalisable) invariant Haar state | Status |
+|---|---|---|
+| N18 (absorbs N15: scale `1/dim V₁`, arithmetic mean `[2]_q/2`) | A functional on `End(V)` that is invariant under the undeformed adjoint action and normalised is `trace/dim V` (`card_mul_phi_eq_trace`, `NormalisedInvariantTrace.lean`). On `K = diag(q, q⁻¹)` that is `[2]_q/2`. So the N15 scale is forced by normalisation plus classical invariance. The choice left is classical versus quantum invariance: the quantum-invariant normalised state is `tr_q/dim_q`, which gives `(q² + q⁻²)/[2]_q` instead (not formalised). | narrowed, not retired |
+| N20 (Molien colour measure) | Both families on the slot (Molien, and `d_q²/D²`) are normalised, so normalisation cannot select between them. | unaffected |
+| N44 (bulk Markov share `z_D`) | The Markov parameter is not fixed by `tr(1) = 1`; it comes from the cited Ocneanu–Jones premise. | unaffected |
+| N45 (sign and normalisation conventions) | Conventions rename quantities; a normalisable integral makes `∫ ∘ η = 1` a derived rescaling, which is consistent with the row being a convention. | consistent, no change |
+| N24 (tower sign) | Positivity of a state gives `∫ 1 ≥ 0`; it says nothing about the sign of the tower term. | unaffected |
+| N12, N32, others | No trace or state normalisation enters. | unaffected |
+
+No row retires. N18 is the only row the Haar results narrow, and the register
+change (if any) is the owner's call.
 
 ## 6. Gaps this can close, and how
 
