@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 
 /-!
 # Candidate vertex words for the Yukawa vertex and the covariant derivative
@@ -346,5 +347,109 @@ theorem centraliser_H2_in_H3 (h : K) (hh : h ≠ 0) (a b : A)
   module
 
 end TowerPremises
+
+/-! ## All strand counts: covariance and order `h` of the tower element
+
+`towerJM s k` is the strand `k + 1` passing once round strands `0, …, k` (`towerJM s 1 = J₂`).
+`towerJM_comm_old`: it commutes with every old generator `s i`, `i < k`, from the braid and
+far-commutation relations alone. `towerJM_eq_one_add_smul`: it is `1 + h • x` for every `k`. -/
+
+section AllStrands
+
+variable {A : Type*} [Ring A]
+
+/-- Tower (Jucys–Murphy) elements: `L 0 = s₀²`, `L (k+1) = s_{k+1} L k s_{k+1}`; `L k` is the strand
+`k + 1` passing once round strands `0, …, k` (so `L 1 = J₂`). -/
+def towerJM (s : ℕ → A) : ℕ → A
+  | 0 => s 0 * s 0
+  | k + 1 => s (k + 1) * towerJM s k * s (k + 1)
+
+theorem towerJM_comm_far (s : ℕ → A)
+    (far : ∀ i j, i + 2 ≤ j → s i * s j = s j * s i) :
+    ∀ j m, j + 2 ≤ m → towerJM s j * s m = s m * towerJM s j := by
+  intro j
+  induction j with
+  | zero =>
+    intro m hm
+    simp only [towerJM]
+    have h := far 0 m hm
+    calc s 0 * s 0 * s m = s 0 * (s 0 * s m) := by noncomm_ring
+      _ = s 0 * (s m * s 0) := by rw [h]
+      _ = (s 0 * s m) * s 0 := by noncomm_ring
+      _ = s m * (s 0 * s 0) := by rw [h]; noncomm_ring
+  | succ k ih =>
+    intro m hm
+    simp only [towerJM]
+    have h1 := far (k + 1) m hm
+    have h2 := ih m (by omega)
+    calc s (k + 1) * towerJM s k * s (k + 1) * s m
+        = s (k + 1) * towerJM s k * (s (k + 1) * s m) := by noncomm_ring
+      _ = s (k + 1) * (towerJM s k * s m) * s (k + 1) := by rw [h1]; noncomm_ring
+      _ = (s (k + 1) * s m) * towerJM s k * s (k + 1) := by rw [h2]; noncomm_ring
+      _ = s m * (s (k + 1) * towerJM s k * s (k + 1)) := by rw [h1]; noncomm_ring
+
+/-- Gauge covariance of the covariant-derivative word at every strand count: `L k` commutes with every
+generator `s i`, `i < k`, of the old level (braid and far-commutation relations only). -/
+theorem towerJM_comm_old (s : ℕ → A)
+    (braid : ∀ i, s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1))
+    (far : ∀ i j, i + 2 ≤ j → s i * s j = s j * s i) :
+    ∀ k i, i < k → towerJM s k * s i = s i * towerJM s k := by
+  intro k
+  induction k with
+  | zero => intro i hi; omega
+  | succ k ih =>
+    intro i hi
+    simp only [towerJM]
+    rcases Nat.lt_or_ge i k with hik | hik
+    · have h1 := far i (k + 1) (by omega)
+      have h2 := ih i hik
+      calc s (k + 1) * towerJM s k * s (k + 1) * s i
+          = s (k + 1) * towerJM s k * (s i * s (k + 1)) := by rw [h1]; noncomm_ring
+        _ = s (k + 1) * (towerJM s k * s i) * s (k + 1) := by noncomm_ring
+        _ = (s (k + 1) * s i) * towerJM s k * s (k + 1) := by rw [h2]; noncomm_ring
+        _ = s i * (s (k + 1) * towerJM s k * s (k + 1)) := by rw [← h1]; noncomm_ring
+    · have hik' : i = k := by omega
+      subst hik'
+      cases i with
+      | zero =>
+        simp only [towerJM]
+        have hb := braid 0
+        calc s 1 * (s 0 * s 0) * s 1 * s 0 = s 1 * s 0 * (s 0 * s 1 * s 0) := by noncomm_ring
+          _ = s 1 * s 0 * (s 1 * s 0 * s 1) := by rw [hb]
+          _ = (s 1 * s 0 * s 1) * s 0 * s 1 := by noncomm_ring
+          _ = (s 0 * s 1 * s 0) * s 0 * s 1 := by rw [hb]
+          _ = s 0 * (s 1 * (s 0 * s 0) * s 1) := by noncomm_ring
+      | succ j =>
+        -- L (j+2) s_{j+1} = s_{j+1} L (j+2), with L (j+1) = s_{j+1} L j s_{j+1}
+        simp only [towerJM]
+        have hb := braid (j + 1)
+        have hf := towerJM_comm_far s far j (j + 2) (by omega)
+        calc s (j + 1 + 1) * (s (j + 1) * towerJM s j * s (j + 1)) * s (j + 1 + 1) * s (j + 1)
+            = s (j + 2) * s (j + 1) * towerJM s j * (s (j + 1) * s (j + 2) * s (j + 1)) := by
+              noncomm_ring
+          _ = s (j + 2) * s (j + 1) * towerJM s j * (s (j + 2) * s (j + 1) * s (j + 2)) := by
+              rw [hb]
+          _ = s (j + 2) * s (j + 1) * (towerJM s j * s (j + 2)) * s (j + 1) * s (j + 2) := by
+              noncomm_ring
+          _ = (s (j + 2) * s (j + 1) * s (j + 2)) * towerJM s j * s (j + 1) * s (j + 2) := by
+              rw [hf]; noncomm_ring
+          _ = (s (j + 1) * s (j + 2) * s (j + 1)) * towerJM s j * s (j + 1) * s (j + 2) := by
+              rw [hb]
+          _ = s (j + 1) * (s (j + 1 + 1) * (s (j + 1) * towerJM s j * s (j + 1)) * s (j + 1 + 1)) := by
+              noncomm_ring
+
+/-- Every tower element departs from `1` at order `h`: `L k = 1 + h • x`. -/
+theorem towerJM_eq_one_add_smul {S : Type*} [CommRing S] [Algebra S A] (h : S) (s : ℕ → A)
+    (quad : ∀ i, s i * s i = 1 + h • s i) : ∀ k, ∃ x : A, towerJM s k = 1 + h • x := by
+  intro k
+  induction k with
+  | zero => exact ⟨s 0, by simp only [towerJM]; exact quad 0⟩
+  | succ k ih =>
+    obtain ⟨x, hx⟩ := ih
+    refine ⟨s (k + 1) + s (k + 1) * x * s (k + 1), ?_⟩
+    simp only [towerJM]
+    rw [hx, mul_add, add_mul, mul_one, quad, mul_smul_comm, smul_mul_assoc, smul_add, add_assoc]
+
+end AllStrands
 
 end QOU.StandardModel.YukawaCovariantVertexWords

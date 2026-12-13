@@ -174,4 +174,8 @@ the standard Mathlib ones (`propext`, `Classical.choice`, `Quot.sound`).
     framing of 2026-11-18, and is never a theorem. What is now derived is uniqueness inside that ansatz:
     D = (old-level central coefficient)·(J₂ − 1), and Yukawa = the grading-odd part of the Higgs word.
   * The Higgs word T(2,8) and the vertex counts remain choices.
-  * Only k = 3 is done; general k needs the Δ_k² = Δ_{k−1}²·J_k induction and the general centraliser.
+  * General k, now in Lean (section `AllStrands`):
+    * `towerJM_comm_old`: the tower element of every level commutes with all old generators, using braid
+      and far commutation only.
+    * `towerJM_eq_one_add_smul`: it departs from 1 at order h.
+  * Still open: the centraliser count beyond H₂ ⊂ H₃, and the basis hypothesis.
