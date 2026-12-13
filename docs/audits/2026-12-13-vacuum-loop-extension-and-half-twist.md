@@ -240,3 +240,10 @@ A QU has no addition, so End(1) is a commutative monoid; the furthest pullback o
 | root ↦ unit, partner ↦ inverse | links the levels | `rootUnit`, `rootUnit_partner`, `rootUnit_res`, `rootUnit_injective` |
 
 All sorry-free (axioms propext, Quot.sound). Attached to the Lean structures as extension structures `RingFreeQuantumUniverse.CausalVacuum` and `QUModel.CausalChirality` (`QOU/Core/QUModelCausalChirality.lean`; standard axioms incl. Classical.choice from ModuleCat). The prefix lattice and stage presheaf are data: the base structures carry no causal order.
+
+## 8d. Literature for §7–§8c (from the uploads survey, PR #14197)
+
+Source: `docs/audits/2026-12-13-uploads-25-papers-gap-literature.md` (sibling thread). Light ingest only.
+- **Covariance of skein gluing.** Goertz, surface skein TQFTs (arXiv 2511.19352), and Freedman–Nayak–Walker–Wang, picture TQFTs (0806.1926), glue skein modules covariantly. This supports the 2026-12-13 answer that a causal open-set filtration gives the copresheaf End(1_a) → End(1_b) for free, while the monoid presheaf of QU axiom (4) is an assumption. Diekert / Cartier–Foata (the trace-monoid case where restriction is free) were not uploaded, so that case is still unchecked.
+- **H¹ labels.** Beliakova–Blanchet–Contreras (1411.4232, Thm 3) refine quantum invariants by H¹(M; G) for a group G of invertible objects, splitting off a projective part and a linking-matrix part. Le (math/0004099) has the same splitting for all simple g. Both are modular (root of unity).
+- **Generic q₀.** TL at generic q is not modular. Alqady (2603.28970) embeds it in an ultraproduct of modular categories and describes its semisimple Drinfeld centre. A generic analogue of the H¹ refinement would therefore be G-graded / G-crossed (Turaev HQFT). The centre description is a candidate input for the HH₀ ⊗ Z pairing of §8b.
