@@ -1,7 +1,7 @@
 ---
 # qou-ov94
 title: 'SM gap: exponent a in the electromagnetic factor q^(a Q1 Q2) (N-table F8)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -31,3 +31,6 @@ Reduced to one premise. a = 1/tr_rep(Q^2) per crossing, the charge-line part of 
 
 ## 2026-12-13T12:46:49Z owner ruling
 Owner tapped "The 5 = V ⊕ W* (a = 3/4)" (card cmsg_011bkBLBMGfXd4kzKFRJBWKuP7vr5F3B6scF5hWUCeKnvR): a = 3/4 is a named reading (F8). Gap reduced to that named premise; bean can complete once PR 14098 merges.
+
+## Done 2026-12-13
+PR #14098 merged. Under the owner ruling, a = 1/tr_5(Q²) = 3/4 per crossing; this is a named reading (F8), not Derived.

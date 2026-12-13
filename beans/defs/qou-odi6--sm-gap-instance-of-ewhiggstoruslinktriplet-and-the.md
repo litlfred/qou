@@ -34,3 +34,6 @@ Reduced to one premise: the weak label on T(3,5) is a role, not a carrier. Lean 
 
 ## Owner ruling 2026-12-13 13:54Z
 "Keep 'weak' as a role label": T(3,5) is the saturating weak-vertex carrier as a role, not an EW gauge boson (N12, one-component closure). The triplet block's wording is now "saturating force carriers" (PR #14098, 85ee5f5e32). Still open: C1 selection, C_sector, and no instance of EWHiggsTorusLinkTriplet (named choices, N12).
+
+## 2026-12-13 genus budget
+PR #14098 merged. PR #14156 (issue #14155): C1 and C2 reduce to one premise, the genus budget (genera {1..m} totalling -χ(Σ₄)=6), Lean EWEulerBudget.lean, sorry-free. Still open: the budget itself, C_sector, the W/Z slot label (the EM trace form can't select it; scope a).
