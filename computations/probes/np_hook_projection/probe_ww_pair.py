@@ -68,6 +68,7 @@ two = q + 1 / q
 T = q**2 / (2 * q - 1)
 wired = me * sp.lambdify(q, two * q**2 * (tV3 / 3) * T, "mpmath")(q0)
 L = mp.log(q0)
+need_c2 = mp.log(TARGET / wired) / L**2  # preregistered target, derived, not typed in
 out = {"wired_MeV": mp.nstr(wired, 10), "need_c2": mp.nstr(mp.log(TARGET / wired) / L**2, 6), "rows": {}}
 hits = []
 for name, X in words.items():
@@ -87,7 +88,7 @@ for name, X in words.items():
         Fv = sp.lambdify(q, F, "mpmath")(q0)
         cell = wired * Fv
         rel = (cell / TARGET - 1) * 100
-        hit = c[0] == 0 and abs(float(c[1]) - 1.233) < 0.05 and abs(rel) < 0.1
+        hit = c[0] == 0 and abs(mp.mpf(str(sp.N(c[1], 40))) - need_c2) < mp.mpf(1) / 20 and abs(rel) < 0.1
         if hit:
             hits.append(f"{name}/{r}")
         res[r] = {"c1": str(c[0]), "c2": str(c[1]), "c3": str(c[2]),
