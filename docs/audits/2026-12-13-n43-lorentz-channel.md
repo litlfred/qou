@@ -81,3 +81,29 @@ premise 0.0549893. It tends to 1/2 as $q \to 1$. Not chosen by any comparison.
   natural one (spin-orbit is the twist of the spin ribbon, PR 11272), but nothing in the corpus forces it.
 
 Verdict: 1/[2] is a named candidate with a corpus meaning, $w = q^{-2}z_D$ on the two-row fibre; scope (a), N43 stays counted.
+
+## Non-abelian Stokes / braid linearisation, and where a vector term would live (owner 2026-12-13 19:11Z, 19:12Z)
+Preregistration (pushed before the run): `computations/probes/n43_braid_monodromy/PREREGISTRATION.md`. Probe and
+witness in that directory, exact sympy with $s = q^{1/2}$.
+
+* **B1 holds (l = 1, 2, 3).** The monodromy $M = R_{21}R_{12}$ on $V_l\otimes V_{1/2}$ (the holonomy of a small loop
+  around a crossing pair, which is what non-abelian Stokes integrates) has eigenvalue $q^{2l}$ on $j=l+\tfrac12$
+  (multiplicity $2l+2$) and $q^{-2l-2}$ on $j=l-\tfrac12$ (multiplicity $2l$), i.e. $M = q^{4L\cdot S}$ exactly.
+* **B2.** The linearised braid relation gives the $l\cdot s$ operator exactly, with weight 4 (in units of $\log q$)
+  per $L\cdot S$: an integer, no $1/[2]$, and the $\tfrac12$ of $S=\sigma/2$ is not deformed.
+* **B3.** $1/[2]$ is the normalised trace over the spin factor ($\dim_q V_{1/2} = q+q^{-1}$), not a coefficient of $L\cdot S$.
+* **Verdict on the curl-factor reading.** Not supported by the monodromy. It is kept as the Conditional class
+  `SpinOrbitCurlWeightReading` (no instance; `SpinOrbitFramedCurlWeight.lean`), from which
+  `kappa_mul_qdim` ($\kappa[2]=q-1$) and `weight_sign_blind` are derived.
+
+**Where the vector term has to live.** In the Dirac Hamiltonian the scalar $S$ multiplies $\beta$ and the vector $V$
+multiplies the identity (the $\gamma^0$ time component, entering as $E\to E-V$). Both commute with the spin rotation
+generators, so both are spin scalars, orthogonal to the $\mathfrak{su}(2)$ spin subalgebra in
+$\mathfrak u(2)=\mathfrak u(1)\oplus\mathfrak{su}(2)$ under the trace form. What separates them is $\beta$: $S$
+anticommutes with the odd (kinetic) part, $V$ commutes with everything. Corpus analogues:
+* The Reeb term $\hbar_q m\Gamma$ is $\beta$-type ($\Gamma$ plays $\beta$ on the even spinor module), so it is the scalar channel.
+* The monodromy has no central part: its exponents sum to zero with multiplicities (`monodromy_exponent_traceless`,
+  Lean), so $\log M$ is orthogonal to the identity. Linearised braiding supplies pure $L\cdot S$ and no vector channel.
+* The only central (spin-scalar, $\Gamma$-commuting) phase in the corpus braid structure is the framing/writhe
+  $U(1)$ factor ($\theta$, $q^{-Ne}$). Reading: it is the candidate carrier of $V$. The framed-trace reading strips
+  it ("framed traces see no writhe"), which would put the corpus in the one-channel case. Not derived.
