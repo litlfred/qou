@@ -486,3 +486,19 @@ Preregistered at 76927e8a5. On the spin-½ multiplicity space of V⊗V⊗V (the
   because the braid algebra has no position variable.
 - Remaining route for N43: a radial writhe density (F3 of PR 14181), now
   being attempted.
+
+### F3 of PR 14181 — radial writhe density (PR 14212, commit f963cba0b): excluded, scope (b)
+
+Preregistered at 1facbefd0. Two invariants:
+
+- **Naturality.** Any function of the ribbon twist is constant on each spin
+  block and commutes with the equivariant D and with Γ, so it supplies no
+  spin-orbit source (`natural_commutes_operator`, `natural_shift_sq`). Its
+  value q^{2l(l+1)} is an l(l+1)-type term, not l·s.
+- **Exactness.** A writhe phase χ(t, x), including t·w(r), gives V⁰ = ∂ₜχ
+  only together with A = −∇χ, with E = 0, so it is pure gauge.
+
+**N43 status after C3, C1, F3.** No corpus carrier for the vector half
+remains. A vector well would need an independent field whose time component
+is not the derivative of any phase. N43 stays counted; the gap is now sharply
+stated as the absence of such a field.
