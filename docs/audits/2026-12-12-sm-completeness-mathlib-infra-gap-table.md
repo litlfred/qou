@@ -28,6 +28,9 @@ mathematics; the QOU contribution would be the comparison with the catalogue, no
 | Molien series for non-diagonal group elements; `Sym^n` as an `FDRep` | missing | needs eigenvalue extraction or a splitting field |
 | Hilbert series as a `PowerSeries` equal to a product of `1/(1-t^d)` | **built** | `HilbertSeries.ncard_weight_eq_coeff_prod` (monomial count = coefficient of the product of geometric series, positive degrees) |
 | Weyl integration for SU(2), then SU(3) | **SU(2) built, SU(3) next** | no analytic integration: the Haar functional on class functions is stated algebraically as a constant term of `f·Δ` on Laurent polynomials over any commutative ring. Files: `WeylSU2.lean` (characters, telescoping, orthonormality `haar_chi_mul_chi`, built); SU(3) after it. Mathlib has no compact-Lie-group Haar integration of class functions. |
+| Weyl integration for SU(3) and SU(2)×U(1) on weight lists | **built (finite checks)** | `WeylSU3.lean`: six-term functional, `decide`-checked singlet counts (3⊗3̄, 3³, 8², 8³, Sym^n 8, Sym^n(H⊕H†)) |
+| Weyl integration for U(n), every n: orthogonality of alternants | **built (general)** | `WeylAlternant.ct_alt_mul_altConj`: CT[a_α ā_β] = n!·δ_αβ for strictly decreasing α, β, over any commutative ring. Classical (Weyl; Macdonald, *Symmetric functions*, I.3; Bump, *Lie groups*, ch. 22) |
+| Schur orthonormality and Molien–Weyl invariant count, U(n) | **built, Weyl character formula as hypothesis** | `ct_orthonormal_of_weyl` (n!·∫ s_λ s̄_μ = n!·δ), `ct_multiplicity` (CT[χ a_δ ā_δ] = n!·m_trivial given a decomposition of χ a_δ into alternants). Missing: the character formula itself (a_δ ∣ a_{λ+δ}), and the SU(n) restriction (det-trivial sector) |
 | Gauge-invariant ring of SU(3)xSU(2)xU(1) (non-abelian part) | missing | would follow from the two rows above; torus part is covered by the weight-zero count |
 | Operators with derivatives (Lorentz and equations-of-motion quotient) | missing | outside this pass |
 
