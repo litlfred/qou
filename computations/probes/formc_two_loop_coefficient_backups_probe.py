@@ -32,7 +32,6 @@ from q_parameter import q_at  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
 
 set_compute_dps(80)
-mp.mp.dps = max(mp.mp.dps, 80)
 
 
 def qb(n: int, q: mpf) -> mpf:
