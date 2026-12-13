@@ -19,17 +19,19 @@ the `ℓ²` norm of the fusion operator `N` and the dimension `d X`. The first n
 second, and amenability is equality.
 
 Everything is over a commutative ring, ordered where an inequality is stated; no field and
-no limit is used. This file proves the inequality half for every such category, the norm of the half-line
-`A_∞` (the fusion graph of `V₁` in `Rep U_q(sl₂)`), and the size of the gap there:
+no limit is used. This file proves finite-support inequalities behind the inequality half, the matching
+inequalities on the half-line `A_∞` (the fusion graph of `V₁` in `Rep U_q(sl₂)`), and the
+size of the gap there. The `ℓ²` norm statements themselves are not formalised:
 
-* `schur_rayleigh` (any category, any finite set of simples): every Rayleigh quotient of `N`
-  is at most `d X`. This is the Schur test with the positive eigenvector `d`.
+* `schur_rayleigh` (any category, any finite set of simples): for every vector of the form
+  `x = y · d`, `⟨x, N x⟩ ≤ d X · ‖x‖²`. This is the Schur test with the eigenvector `d`.
 * `path_rayleigh_le_two`, `path_rayleigh_const`: on the half-line every finitely supported
-  Rayleigh quotient is at most `2`, and the constant vector on `n + 1` vertices falls short of
-  `2` by exactly `2/(n+1)`, so the `ℓ²` norm of `A_∞` is `2`.
+  Rayleigh quotient is at most `2`, and the all-ones vector on `n + 1` vertices falls short of
+  `2` by a deficit of exactly `2` in `2‖x‖² - ⟨x, A x⟩`. The quotient `2 - 2/(n+1)`, the
+  limit and the `ℓ²` norm `2` are not formalised here.
 * `kesten_gap_mul`: generic ring, `q * qi = 1`: `q * ((q + qi) - 2) = (q - 1)^2`.
-  So the gap `[2]_q - 2` between the quantum dimension of `V₁` and the norm `2` is the
-  quantum pressure `-Q = [2]_q - 2` of `prop:discrete-quantum-pressure` (f).
+  The identification of the gap `[2]_q - 2` with the quantum pressure `-Q_n` is cited from
+  `prop:discrete-quantum-pressure` (f), not proved here.
 * `kesten_gap_pos`: ordered ring, `0 < q`, `q * qi = 1`, `q ≠ 1`: `2 < q + qi`.
 * `kesten_ratio_sq_add`: generic ring, `q * qi = 1`:
   `2^2 + (q - qi)^2 = (q + qi)^2`. With `ρ = 2/[2]_q` (Kesten's ratio) and
@@ -119,9 +121,9 @@ end Path
 
 section PathSharp
 
-/-- Sharpness, without a limit: the constant vector on `0, …, n` has `⟨x, A x⟩ = 2n` and
+/-- Sharpness, without a limit: the all-ones vector on `0, …, n` has `⟨x, A x⟩ = 2n` and
 `‖x‖² = n + 1`, so its deficit from `2` times `‖x‖²` is the constant `2`:
-`2 ‖x‖² - ⟨x, A x⟩ = 2`. The quotient is `2 - 2/(n+1)`, so the norm of the half-line is `2`. -/
+`2 ‖x‖² - ⟨x, A x⟩ = 2`. (The quotient `2 - 2/(n+1)` and the norm `2` of the half-line are not formalised.) -/
 theorem path_rayleigh_const {R : Type*} [CommRing R] (n : ℕ) :
     2 * (∑ _i ∈ range (n + 1), (1 : R) ^ 2) - ∑ _i ∈ range n, 2 * ((1 : R) * 1) = 2 := by
   simp [Finset.sum_const, Finset.card_range]; ring
@@ -155,11 +157,6 @@ theorem kesten_ratio_sq_add {R : Type*} [CommRing R] (q qi : R) (h : q * qi = 1)
     (2 : R) ^ 2 + (q - qi) ^ 2 = (q + qi) ^ 2 := by
   linear_combination (-4 : R) * h
 
-/-- The Kesten gap equals minus the bulk quantum pressure `Q_n = 2 - [2]_q`
-(`prop:discrete-quantum-pressure` (f)). -/
-theorem kesten_gap_eq_neg_pressure {R : Type*} [CommRing R] (q qi : R) :
-    (q + qi) - 2 = -(2 - (q + qi)) := by ring
-
 end Gap
 
 section Bundle
@@ -167,7 +164,7 @@ section Bundle
 /-- **`prop:kesten-fusion-gap`, parts (a)-(d) bundled.** Over an ordered commutative ring:
 (a) the Schur test: a symmetric non-negative `N` with a non-negative supersolution `d` has every
 Rayleigh quotient (on vectors `y * d`) at most `dX`; (b) the sharp half-line bound
-`⟨x, A x⟩ + x₀² + xₙ² ≤ 2 ‖x‖²` and the exact deficit `2` of the constant vector (the limit
+`⟨x, A x⟩ + x₀² + xₙ² ≤ 2 ‖x‖²` and the exact deficit `2` of the all-ones vector (the limit
 `2/(n+1) → 0` is left to the prose); (c) `q ([2]_q - 2) = (q - 1)^2`, positive for `0 < q ≠ 1`
 (that this gap is `-Q_n` is part (f) of `prop:discrete-quantum-pressure`, cited); (d) `2^2 + (q - qi)^2 = (q + qi)^2`. -/
 theorem kesten_fusion_gap {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
