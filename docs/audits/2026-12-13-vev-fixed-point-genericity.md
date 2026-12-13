@@ -1,0 +1,44 @@
+# How special is the electroweak vev fixed point? (bean qou-wk5c)
+
+Owner: "work vev conjecture" (2026-12-13). Preregistered in
+`computations/probes/vev_genericity/PREREGISTRATION.md` before the run. The
+measured G_F and m_p enter only the comparison column. N_v is compared with
+v_exp/m_p^exp, which keeps the fitted 12 of the proton chain out of the test.
+
+## Result
+
+| | ppb | σ (257 ppb) |
+|---|---|---|
+| corpus choice (e=1, z=1, s=+1, c=1) | −29.37 | −0.11 |
+| same but without the ℏ² cubic term (c=0) | −29.41 | −0.11 |
+| no loop term (s=0) | +1132 | +4.4 |
+| loop sign flipped (s=−1) | +2294 | +8.9 |
+| any other dressing exponent or zero-mode coefficient | ≥ 4×10⁵ in size | ≥ 1500 |
+
+By the preregistered rule, two variants land within 1σ. But they differ only in
+the ℏ²α correction inside the loop term, which moves N_v by 0.04 ppb. So:
+
+- **Dressing exponent e = 1 and zero mode z/π with z = 1 are sharply isolated.**
+  The 18 distinct tree choices spread over ±6.6×10⁶ ppb, so the chance that
+  one lands within ±1σ by luck is about 18 × 514 / 1.3×10⁷ ≈ 7×10⁻⁴. That
+  figure is for this family only. It cannot account for forms tried
+  historically and not recorded, so read it as an upper bound on the evidence.
+- **The loop sign s = +1 is chosen by the data at 4.4σ against no loop and 8.9σ
+  against the opposite sign.** Until it is derived, picking s = +1 is
+  selection against the target, i.e. a fit of one sign.
+- **The ℏ² cubic term is invisible at this precision** (0.04 ppb against σ =
+  257 ppb). Whatever fixes it cannot be tested by v_weak, so the "cubic" form
+  of the conjecture is not evidence for anything beyond its quadratic part.
+
+## What this means for the conjecture
+
+The three open choices are not equally open:
+1. The **dressing exponent** e = 1 is effectively forced within this family. It
+   still has to be reconciled with the exponent 2 used in m_Z/m_W.
+2. The **zero-mode coefficient** z = 1 is effectively forced (1/π = 2·G_EW/Area).
+3. The **loop sign** is the real gap: the data picks it, but nothing derives it.
+
+So the next derivation target is the sign of the Bring harmonic-form loop term.
+The ℏ² term should be recorded as unconstrained rather than claimed.
+
+Status: the conjecture stays **Conditional**; this probe is a Reading.
