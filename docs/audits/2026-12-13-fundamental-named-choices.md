@@ -115,3 +115,80 @@ scorecard file, so the relabel is passed to that thread.
 The input "writhe of the nucleon" is itself read off the inter-nucleon linked
 channel (pp +2, nn −2), not off the Borromean word, whose writhe is 0. That
 reading is part of the first identification.
+
+## N46 by coamenability, using only the integral ∫_A (added 13:15Z)
+
+Owner, 2026-12-13: "do so on coamenable", "but we don't have C*? we just have the ∫_A",
+"ok. go with that. see what we can make conditional on this in N table".
+
+### Literature
+
+- Banica (1996): the fusion rules of the free orthogonal quantum group `A_o(F)`, `F ∈ GL_n`,
+  are those of `SU(2)` for every `n ≥ 2`. So the moments of the fundamental character are
+  `∫_A χ^{2k} = dim Hom(1, u^{⊗2k}) = Cat_k` (non-crossing pairings), the same for all `n`.
+- Kesten–Skandalis criterion, proved by Banica (1999); stated in Kyed (2008, arXiv 0704.1582,
+  Thm 4.3–4.4): the quantum group is coamenable iff `n ∈ σ(Re χ)`, i.e. `‖χ‖ = n`. Kyed §7:
+  `A_o(2)` is coamenable (Banica 1999a, 5.1).
+- Banica–Vergnioux (2009, math/0611232): polynomial growth implies coamenability (Prop 2.1);
+  `A_o(n)`, `n ≥ 3`, has exponential growth (Thm 4.1).
+
+**Flag on ∫_A.** `‖χ‖ = lim (∫_A χ^{2k})^{1/2k}` and the equivalence with coamenability of the
+C*-algebra use norms. With only `∫_A`, the moment-rate condition is taken as the definition
+(the algebraic Kesten form); no analytic step is used. The moments themselves are algebraic:
+`∫_A` is the projection onto invariants, and the invariants of `V^{⊗2k}` are counted by the
+Temperley–Lieb hom-spaces (cited, not formalised here).
+
+### Lean (`QOU/BraidsAndKnots/FibreCoamenability.lean`, sorry-free, lean-direct exit 0)
+
+- `KestenCoamenable n :⇔ ∃ C m, ∀ k, n^{2k} ≤ C·(k+1)^m·Cat_k`, exact, no limits.
+- `kestenCoamenable_iff_le_two`: holds iff `n ≤ 2` (via `4^k ≤ 2(k+1)²Cat_k ≤ 2(k+1)²4^k`).
+- `kestenCoamenable_iff_eq_two`: with admissibility (`n ≥ 2`), iff `n = 2`.
+- `kestenCoamenable_iff_polyBounded`: same rank as N46's growth.
+- class `FibreKestenCoamenable n` (no instance) and `rank_eq_two`.
+
+### What becomes conditional on coamenability (`FibreCoamenabilityDischarge.lean`, sorry-free)
+
+| Result | Theorem | Needs only `n = 2`? |
+|---|---|---|
+| N46 growth itself | `polyBounded_of_coamenable` | yes; so every N46 result holds |
+| Clebsch–Gordan ranks `k + 1` | `ranks_of_coamenable` | yes |
+| `lem:volume-from-rigidity` | `volume_from_rigidity_of_coamenable` | yes |
+| `thm:su2-emergence`, rank half | `su2_emergence_rank_of_coamenable` | yes |
+| `dim g = n² − 1 = 3` | `gauge_dim_of_coamenable` | yes |
+| G9 `charge_Q` | `nucleon_charges_of_coamenable` | yes for the rank; N12 and N34 stay. General `n` gives `3(Y_W+Y_V) = 3 − n` (`baryon_hypercharge_general`) |
+
+Not wired here, with reason:
+- **sin²θ_W = 3/8 boundary**: needs `T₃ = ±1/2` on the doublet, which is the rank-two `SU(2)`
+  fundamental; it follows from `su2_emergence_rank_of_coamenable` plus the existing GUT trace
+  count, but no Lean file states the trace count as a function of `n`, so there is nothing to
+  rewire yet.
+- **Riemann–Roch rank factor, genus-chain step 1, Gibbs pivotal spectrum**: located the
+  Riemann–Roch file (`BringPrymRiemannRochGenerations.lean`); it takes no fibre-rank
+  hypothesis, so the factor 2 there is not the fibre rank. The other two are not checked here.
+
+### Status
+
+Coamenability is a principle (a premise on the symmetry), not Derived. It is equivalent, on
+admissible ranks, to N46's polynomial growth (both pick `n = 2`), so it does not reduce the
+number of named choices; it gives N46 a precedented name (Banica's coamenability, Kesten form)
+in terms of `∫_A` alone. Any register wording change goes to the owner on a card.
+
+### Categorical form (owner 13:05Z: "state ∫_A moment (Kesten) principle in categorical terms")
+
+`∫_A χ^{2k} = dim Hom(𝟙, V^{⊗2k})`, a count inside the braided category, and its growth rate
+is `FPdim V` (= 2 for Temperley–Lieb at every `q`, since the counts are `Cat_k`). A fibre functor
+of rank `n` always gives `dim Hom(𝟙, V^{⊗2k}) ≤ n^{2k}`, so `FPdim V ≤ n`. The principle is the
+reverse: **the fibre functor preserves Frobenius–Perron dimension, `dim F(V) = FPdim V`**.
+
+Lean: class `FibrePreservesFPdim n m` in `FibreCoamenability.lean` (fields: admissible; `m k`
+= the hom counts, equal to `Cat_k`; `m k ≤ n^{2k}`; and `n^{2k} ≤ C(k+1)^e·m k`), with
+`kesten_of_FPdim` (it is the Kesten form), `rank_eq_two_of_FPdim`, and non-vacuity
+`FPdim_hypotheses_satisfiable` at `n = 2`. Sorry-free.
+
+Literature: in a fusion category (finitely many simples) the dimension function of any fibre
+functor is a positive character of the Grothendieck ring, and FPdim is the only one, so every
+fibre functor preserves FPdim automatically (Etingof–Nikshych–Ostrik 2005 §8; EGNO 2015 §3.3,
+section numbers not checked against the text). Temperley–Lieb at generic `q` has infinitely
+many simples, the uniqueness fails (Bichon's ranks `n ≥ 2` are all positive characters), and
+the principle is the extra premise that singles out the FPdim one. So N46 reads: "the infinite
+TL category behaves like a fusion category in this one respect".

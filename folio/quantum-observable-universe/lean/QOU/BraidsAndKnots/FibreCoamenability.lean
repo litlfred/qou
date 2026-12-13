@@ -130,4 +130,43 @@ class FibreKestenCoamenable (n : ℕ) : Prop where
 theorem rank_eq_two (n : ℕ) [h : FibreKestenCoamenable n] : n = 2 :=
   (kestenCoamenable_iff_eq_two h.admissible).mp h.kesten
 
+/-- **The principle in categorical form: the fibre functor preserves Frobenius–Perron
+dimension.** `m k = dim Hom(𝟙, V^{⊗2k})` is a categorical count (for Temperley–Lieb it is
+`Cat_k` at every `q`, field `homs`), and `FPdim V = lim (m k)^{1/2k}`. A fibre functor `F` of
+rank `n` always has `m k ≤ n^{2k}` (the invariants are a subspace of `F(V)^{⊗2k}`, field
+`invariants_le`), i.e. `FPdim V ≤ n`. The principle is the reverse bound, stated without limits:
+`n^{2k}` is at most a polynomial in `k` times `m k` (field `fp`), i.e. `dim F(V) = FPdim V`.
+In a fusion category (finitely many simples) every fibre functor preserves FPdim
+(Etingof–Nikshych–Ostrik 2005, §8); Temperley–Lieb at generic `q` has infinitely many simples,
+and there the principle is a genuine premise. No instance. -/
+class FibrePreservesFPdim (n : ℕ) (m : ℕ → ℕ) : Prop where
+  admissible : Admissible (n : ℤ)
+  homs : ∀ k, m k = catalan k
+  invariants_le : ∀ k, m k ≤ n ^ (2 * k)
+  fp : ∃ C e : ℕ, ∀ k, n ^ (2 * k) ≤ C * (k + 1) ^ e * m k
+
+/-- The categorical principle is the Kesten form of coamenability. -/
+theorem kesten_of_FPdim (n : ℕ) (m : ℕ → ℕ) [h : FibrePreservesFPdim n m] :
+    FibreKestenCoamenable n where
+  admissible := h.admissible
+  kesten := by
+    obtain ⟨C, e, hfp⟩ := h.fp
+    exact ⟨C, e, fun k => by rw [← h.homs k]; exact hfp k⟩
+
+/-- **Rank 2 from "the fibre functor preserves FPdim".** -/
+theorem rank_eq_two_of_FPdim (n : ℕ) (m : ℕ → ℕ) [FibrePreservesFPdim n m] : n = 2 :=
+  haveI := kesten_of_FPdim n m
+  rank_eq_two n
+
+/-- Non-vacuity: rank 2 with the Catalan hom-counts satisfies every field. -/
+theorem FPdim_hypotheses_satisfiable : FibrePreservesFPdim 2 catalan where
+  admissible := (admissible_iff_two_le _).mpr (by norm_num)
+  homs := fun _ => rfl
+  invariants_le := fun k => by
+    calc catalan k ≤ 4 ^ k := catalan_le_four_pow k
+      _ = 2 ^ (2 * k) := by rw [pow_mul]; norm_num
+  fp := ⟨2, 2, fun k => by
+    calc 2 ^ (2 * k) = 4 ^ k := by rw [pow_mul]; norm_num
+      _ ≤ 2 * (k + 1) ^ 2 * catalan k := four_pow_le_catalan k⟩
+
 end QOU.BraidsAndKnots.FibreCoamenability
