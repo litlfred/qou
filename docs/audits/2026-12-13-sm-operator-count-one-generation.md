@@ -45,8 +45,7 @@ All agree. d=6 without derivatives: 73 (45 without field strengths).
 - The general theorem behind the functional is proved (`WeylAlternant.lean`).
 
 ## What this does not do
-Derivative operators (needs conformal characters and the equations-of-motion quotient), more
-than one generation, and the comparison with the 36-row catalogue. Completeness of the catalogue
+More than one generation, and the comparison with the 36-row catalogue. Completeness of the catalogue
 stays a hypothesis (`CatalogueIsInvariantBasis`); nothing here is Derived.
 
 ## Derivative classes: expected values (preregistered before the run)
@@ -61,3 +60,24 @@ Expected, one generation, conjugates counted separately:
   every other derivative class 0 (φ²D⁴, ψ²φD², ψ²D³, Xφ²D², X²D², Xψ²D, XφD³, φ³D³, …).
 - d=5: every derivative class 0.
 - d=6 total 73 + 2 + 9 = 84.
+
+## Derivative classes: result
+Script `computations/standard_model/sm_operator_count_derivatives.py` (Python, exact integers,
+an independent re-implementation of the Lean evaluation; 13 s). It reproduces the seven
+no-derivative classes above and every preregistered value:
+
+| Class | computed | expected |
+|---|---|---|
+| d=6 φ⁴D² | 2 | 2 |
+| d=6 ψ²φ²D | 9 | 9 |
+| d=6 φ²D⁴, ψ²φD², ψ²D³, Xφ²D², X²D², Xψ²D, XφD³, φ³D³, X²φD, Xφ³D, φ⁵D | 0 each | 0 |
+| d=5 ψ²φD, φ³D², XφD², φD⁴, Xφ²D, φ⁴D | 0 each | 0 |
+| **d=6 total** | **84** | **84** (Henning et al.) |
+
+Reported, not compared: d=4 φ²D² gives −1 and ψ²D gives −5. These are the known ΔH terms of
+Henning et al. §4 at d ≤ 4: the kinetic terms, which the conformal-character integrand
+subtracts and ΔH adds back. They are not a defect of the count.
+
+Status: evaluated, not kernel-checked. The equations-of-motion quotient and the
+integration-by-parts factor are used as stated in Henning et al. (a cited external result);
+QOU has no Lean proof of either.
