@@ -179,6 +179,56 @@ theorem Factored.degree_le_one {m : ℕ} {a : ℕ → R} (h : Factored m a) :
     simp only [mulQuad, shift]; push_cast; nlinarith
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- Pascal's rule as a series identity: multiplying the binomial row `m` by `1 + t` gives row `m + 1`. -/
+theorem mulLin_choose (m k : ℕ) :
+    mulLin (fun j => ((m.choose j : ℕ) : R)) k = (((m + 1).choose k : ℕ) : R) := by
+  cases k with
+  | zero => simp [mulLin, shift]
+  | succ j =>
+    simp only [mulLin, shift]
+    rw [Nat.choose_succ_succ']; push_cast; ring
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- At `c = 2` the quadratic factor is `(1 + t)²`. -/
+theorem mulQuad_two (a : ℕ → R) (k : ℕ) : mulQuad 2 a k = mulLin (mulLin a) k := by
+  rcases k with _ | _ | j
+  · simp [mulQuad, mulLin, shift]
+  · simp [mulQuad, mulLin, shift]; ring
+  · simp only [mulQuad, mulLin, shift]; ring
+
+/-- **Fibre dimension equal to the Hecke rank makes the exterior series
+classical.** If `dim Λ¹ = m`, every quadratic factor has `c = 2`, so
+`P₋(t) = (1 + t)^m` and `dim Λᵏ = C(m, k)`. Only then does the classical count
+`C(k, 3) = 1 ⇔ k = 3` (Bourbaki, `ColourVolumeFormStrandCount`) apply to the
+Hecke exterior powers. -/
+theorem Factored.choose_of_one_eq {m : ℕ} {a : ℕ → R} (h : Factored m a)
+    (h1 : a 1 = m) (k : ℕ) : a k = ((m.choose k : ℕ) : R) := by
+  induction h generalizing k with
+  | unit => simp [unitSeries] at h1 ⊢; rcases k with _ | k <;> simp
+  | @lin m a h ih =>
+    have h0 := h.mountain.zero
+    have ha1 : a 1 = m := by
+      simp only [mulLin, shift] at h1; push_cast at h1; linarith
+    rw [← mulLin_choose m k]
+    simp only [mulLin]
+    cases k with
+    | zero => simp [shift, ih ha1 0]
+    | succ j => simp only [shift]; rw [ih ha1 (j + 1), ih ha1 j]
+  | @quad m a c hc h ih =>
+    have h0 := h.mountain.zero
+    have hle := h.degree_le_one
+    simp only [mulQuad, shift] at h1; push_cast at h1
+    have ha1 : a 1 = m := by nlinarith
+    have hc2 : c = 2 := by nlinarith
+    subst hc2
+    have e : ∀ j, a j = ((m.choose j : ℕ) : R) := fun j => ih ha1 j
+    have hfun : a = fun j => ((m.choose j : ℕ) : R) := funext e
+    rw [mulQuad_two, hfun, show m + 2 = m + 1 + 1 from rfl]
+    have : mulLin (fun j => ((m.choose j : ℕ) : R)) = fun j => (((m + 1).choose j : ℕ) : R) :=
+      funext (mulLin_choose m)
+    rw [this, mulLin_choose]
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The Hecke-rank-three exterior series `1 + d t + d t² + t³` is
 `(1 + t)(1 + (d - 1) t + t²)`. -/
 theorem lambda_series_factor (d t : R) :
