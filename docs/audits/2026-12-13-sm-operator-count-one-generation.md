@@ -120,7 +120,7 @@ The exception set is exactly the preregistered one, {1, 2}. Scope: finitely many
 and a rank mod p bounds the rational rank only from above, so this is evidence for the
 claim, not a proof of it. The proof route (A_n is a normal toric ring, hence
 Cohen–Macaulay by Hochster 1972, so a dimension drop of 4 forces regularity) needs
-Cohen–Macaulayness, which Mathlib does not have.
+Cohen–Macaulayness, which Mathlib does not have; the direct proof in the update below avoids it.
 
 ### Lean status after the preregistered test (2026-12-13)
 
@@ -130,7 +130,7 @@ Cohen–Macaulayness, which Mathlib does not have.
 | total momenta regular on the mass shell, `n ≥ 3` | `totalMomentumRegular`, instance `TotalMomentumRegular K (k + 3)` (TotalMomentumProof.lean) | proved (2026-12-13); replaces the cited Hochster 1972 / Hochster–Roberts 1974 step |
 | exceptions `n = 1, 2` | `not_isRegularSeq_one`, `not_isRegularSeq_two` | proved |
 | mass shell `(P_1², …, P_n²)` is prime, every `n` | `massShell_isPrime` (MassShellPrime.lean) | proved: kernel of the spinor-helicity map, one particle at a time |
-| on-shell count with IBP, `(1 − t²)ⁿ ∏(1 − P_μ)` | `codim_onShell_ibp`, `codim_onShell_ibp_of_three_le` | proved; unconditional for `n ≥ 3` |
+| on-shell count with IBP, `(1 − t²)ⁿ ∏(1 − P_μ)` | `codim_onShell_ibp`, `codim_onShell_ibp_of_three_le` | proved; no regularity hypothesis for `n ≥ 3` (only `K` a domain) |
 
 So integration by parts for massless scalars rests on field content (see the update below). The two
 exceptions in the preregistration are machine-checked. Completeness of the SM basis stays a
@@ -142,8 +142,8 @@ prime, as the kernel of the spinor-helicity map (`massShell_isPrime`). (2) Solve
 momentum for the total momentum `y`; its quadric becomes `F = (y₀ − s₀)(y₃ − s₃) − (y₁ − s₁)(y₂ − s₂)`
 over the domain `T = A/massShell(n − 1)`, with `s` the other particles' total momentum. Over a
 domain, a variable is a nonzerodivisor modulo `F` and the earlier variables as soon as `F` with
-those variables set to zero is nonzero (`mem_span_of_mul_X_mem`). The four steps need `s₀ ≠ 0`
-and `s₀s₃ − s₁s₂ ≠ 0` in `T`; both hold at one on-shell point with null momenta `(1,0,0,0)` and
+that variable and the earlier ones set to zero is nonzero (`mem_span_of_mul_X_mem`). The four
+steps need `s₀ ≠ 0` and `s₀s₃ − s₁s₂ ≠ 0` in `T`; both hold at one on-shell point with null momenta `(1,0,0,0)` and
 `(0,0,0,1)` on two other particles. The second needs two other particles, which is where `n ≥ 3`
 comes from. Integration by parts for massless scalars now rests on field content alone. The
 Hochster papers stay cited in `TotalMomentum.lean` as the classical route, not as a premise.

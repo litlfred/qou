@@ -219,7 +219,8 @@ theorem solveZero_pSq_succ (j : Fin m) :
     solveZero (K := K) m (pSq (m + 1) j.succ) = C (pSq m j) := by
   simp [solveZero, splitZero_pSq_succ, shiftEquiv_C]
 
-/-- Two null momenta, `(1,0,0,0)` on particle `0` and `(0,0,0,1)` on particle `1`. -/
+/-- Two null momenta, `(1,0,0,0)` and `(0,0,0,1)`, on the first two of the `m` other particles
+(particles `1` and `2` of the full system). -/
 def twoNull (hm : 2 ≤ m) (p : Fin m × Fin 4) : K :=
   if p = (⟨0, by omega⟩, 0) ∨ p = (⟨1, by omega⟩, 3) then 1 else 0
 
@@ -350,8 +351,8 @@ theorem totalMomentumRegular [IsDomain K] (hm : 2 ≤ m) : TotalMomentumRegular 
 instance instTotalMomentumRegular [IsDomain K] (k : ℕ) : TotalMomentumRegular K (k + 3) :=
   totalMomentumRegular (m := k + 2) (by omega)
 
-/-- **The on-shell count with integration by parts, with no hypothesis**, for `n ≥ 3` massless
-scalars: `(1 − t²)ⁿ ∏_μ (1 − P_μ)` times the monomial count. -/
+/-- **The on-shell count with integration by parts, with no regularity hypothesis**, for
+`n ≥ 3` massless scalars: `(1 − t²)ⁿ ∏_μ (1 − P_μ)` times the monomial count. -/
 theorem codim_onShell_ibp_of_three_le [IsDomain K] (k : ℕ) :
     codim (wN (k + 3)) (seqIdeal (massShell (K := K) (k + 3)) (ptotSeq (k + 3))) =
       (ptotSeq (K := K) (k + 3)).foldl (fun c p => koszulStep p.2 c)
