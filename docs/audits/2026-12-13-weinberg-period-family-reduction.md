@@ -68,3 +68,29 @@ Not attempted here; recorded as the open step on bean qou-mr0u.
 **Side note (not changed).** `sm_orderedRing_rg_threshold_obstructions` takes `127 < invAEM` as an
 explicit hypothesis of an implication, so no measured value is inside the proof; part 2 only needs
 the weaker structural bound `10900 < 108 invAEM`. Tightening it is cosmetic and left for the owner.
+
+## Follow-up 2: colour-coupling check (preregistered, 2026-12-13)
+
+Preregistration: `computations/probes/PREREGISTRATION_weinberg_period_colour_consistency.md`.
+Probe: `computations/probes/weinberg_period_colour_consistency_probe.py` (mpmath, 60 dps).
+Inputs are the derived couplings of PR 13905: alpha_U^-1 (Kashaev 42.276, backup T_ew
+41.765) and its ten alpha_s(M_Z) arms.
+
+Under premise P-col (alpha_3 meets alpha_U at the same M_U, b3 = -7), the colour period is
+t_c = (alpha_U^-1 - alpha_s^-1)/7. Over all 20 arm pairs it lies in [4.7233, 4.8348].
+
+| candidate | t | vs envelope | alpha_s it implies (Kashaev / T_ew) |
+|---|---|---|---|
+| S Sweedler 4-hop | 0.92997 | outside | 0.0280 / 0.0284 |
+| G genus | 4 | outside | 0.0700 / 0.0726 |
+| F [2]^2 | 4.04371 | outside | 0.0716 / 0.0743 |
+| Q [4] | 4.10968 | outside | 0.0740 / 0.0769 |
+
+Reading, scope (a): no candidate, with P-col and these couplings, gives the colour period.
+This is mainly a statement about P-col, not about the candidates. The period that fits
+sin^2 theta_W (near 4.04) and the period that fits alpha_s (near 4.78) differ by about 17 %,
+which is the known one-loop non-unification of the SM gauge couplings (Amaldi, de Boer,
+Furstenau 1991; Langacker and Luo 1991). So a single-stage period cannot serve both
+couplings with SM matter alone. A second threshold (the two-stage class of S2) or extra
+coloured matter is needed, and the S1 candidates should be read as candidates for the
+electroweak period only. Nothing is selected or wired.
