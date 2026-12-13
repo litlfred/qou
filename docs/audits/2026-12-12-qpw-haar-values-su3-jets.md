@@ -73,3 +73,7 @@ Not done: measurability, k=3 (N=9), non-extremal weights, other mixed blocks, sy
 
 Preregistered in `nonextremal_PREREG.md`. All 81 pairs h(u_ij S(u_kl)) at q=2, N=4 (rank 715 of 715) equal δ_il δ_jk q^{2(j-1)}/(q⁴+q²+1); 0 mismatches (`su3_nonext.py`).
 The (2,1) highest-weight coefficient u_11² S(u_33) has degree 4, S of it degree 5, so h(cS(c)) needs N=9, not N=7 (~1e5 unknowns); infeasible in this Python solver, not run. Hand prediction if run: 1/7161 at q=2. (2,0) non-extremal deferred.
+
+## Candidate note (NOT a proof): symbolic-q shape of the k=1 weights
+
+Assume the Haar state is unique and satisfies the modular property h(xy) = h(y·σ(x)) with σ(u_ij) = q^{2(i-j)}-type scaling (this is the S² relation S²(u_ij) = q^{2(i-j)} u_ij, checked mod (D-1) at q=2, 5 only). Orthogonality gives h(u_ij S(u_kl)) = δ_il δ_jk w_j, and Σ_j u_ij S(u_jl) = δ_il forces Σ_j w_j = 1. Comparing h(u_jj S(u_jj)) with h(S(u_jj) u_jj) via the modular property relates consecutive w_j by a factor q² (what the exact data show at q=2,3,5), so w_j = q^{2(j-1)}/(1+q²+q⁴). The step "consecutive ratio is q²" is the part not derived symbolically here; it is stated as the candidate, supported only by exact fixed-q data. Needs a Lean/symbolic check (SU(3) Lean in PR 14012).
