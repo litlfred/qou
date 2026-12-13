@@ -13,7 +13,7 @@ S = {"H2": ("h2","H","H"), "HCl": ("hydrogen-chloride","H","Cl"), "HBr": ("hydro
      "F2": ("fluorine","F","F"), "Cl2": ("chlorine","Cl","Cl"), "Br2": ("bromine","Br","Br"), "I2": ("iodine","I","I"), "ICl": ("iodine-monochloride","I","Cl")}
 d = {}
 for m, (k, A, B) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     d[m] = dict(p=mp.mpf(per[A]+per[B])/2, r=mp.mpf(str(c["r_e"])), B=(mp.mpf(str(c["B_e"])) if "B_e" in c else None), mu=mass[A]*mass[B]/(mass[A]+mass[B]))
 pr = lambda m: C(d[m]["p"])
 res = {}

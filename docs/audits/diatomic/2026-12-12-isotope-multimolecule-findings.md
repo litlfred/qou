@@ -1,6 +1,6 @@
 # Findings: isotope and multi-molecule checks (issue #13793)
 
-Preregistration: `2026-12-12-isotope-multimolecule-preregistration.md` (committed first). Probe: `computations/probes/diatomic_isotope_multimolecule_probe.py`, output `2026-12-12-isotope-multimolecule-output.json`. Data: NIST WebBook X-state constants in `library/nist-webbook-*` (hand-transcribed from garbled text layouts; Kratzer check passes to 1 percent for all rows, so no gross transcription error).
+Preregistration: `2026-12-12-isotope-multimolecule-preregistration.md` (committed first). Probe: `computations/probes/diatomic_isotope_multimolecule_probe.py`, output `2026-12-12-isotope-multimolecule-output.json`. Data: NIST WebBook X-state constants in `computations/data/nist-webbook-*` (hand-transcribed from garbled text layouts; Kratzer check passes to 1 percent for all rows, so no gross transcription error).
 
 All results are scope (a). Nothing here derives r_e or k; nothing is wired into ACCURACY.
 
