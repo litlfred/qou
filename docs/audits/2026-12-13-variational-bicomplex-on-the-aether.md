@@ -111,17 +111,29 @@ algebraic core is **Lean**).
 
 ## 5. What the axioms do not give (open)
 
-* **Helmholtz, degree 2.** GMS Thm 21 at `n = 1` needs `H²(Y) = 0` (in the
-  invariant sector, `H²(𝔤) = 0`). Whitehead's second lemma gives this for
-  semisimple `𝔤` in characteristic 0. The axioms as stated give trivial centre
-  plus a non-degenerate invariant form, which does not imply semisimplicity
-  over a general ring, so `H² = 0` is not derived. It holds in the `SU(2)`
-  model. **Open.**
+* **Helmholtz, degree 2: refuted as a consequence of the axioms (scope b, counterexample).**
+  GMS Thm 21 at `n = 1` needs `H²(Y) = 0` (in the invariant sector,
+  `H²(𝔤) = 0`). The conjecture that observability plus duality give this is
+  stated as the Lean class `ObservabilityDualityGivesH2` and refuted by
+  `not_observabilityDualityGivesH2`
+  (`QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean`, standard axioms only).
+  The counterexample is `𝔤 = 𝔰𝔩₂(A)` with `A = ℚ[x,y]/(x², y²)`, twelve-dimensional
+  over `ℚ`. Its invariant non-degenerate form is `B(X,Y) = φ(tr XY)`, with `φ` the
+  `xy` coefficient. Its centre is trivial. Its 2-cocycle `ω(X,Y) = Σ c(Xᵢⱼ, Yⱼᵢ)`
+  comes from the cyclic cocycle `c = (x dy coefficient of f dg)`, which is nonzero
+  because `HC₁(A) ≠ 0` (Kassel–Loday). `ω` is not a coboundary: the pairs
+  `(x E₁₂, y E₂₁)` and `(y E₁₂, x E₂₁)` have the same bracket but give `ω = ±1`.
+  So Helmholtz exactness needs an extra hypothesis. Semisimplicity is one, by
+  Whitehead's second lemma (cited). It holds in the `SU(2)` model.
+  Still **open**: which QOU-native condition on a truncation (for example
+  cosemisimplicity of `A_{≤J}`) supplies it.
 * **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
   Chevalley–Eilenberg complex. I found no route from them to `H²` or `H⁴` of
   the bicomplex. A plausible link (Gysin / Serre for `Y` a principal bundle)
   is a direction, not a result. **Open.**
-* **`q ≠ 1`.** Item 1 of §4 is braided and holds at any `q`. Item 2 is the
+* **`q ≠ 1`.** The degree-1 categorical statement (§4 item 1) is proved for any
+  monoidal category with an exact pairing. It needs no symmetry and no value of
+  `q`, so this need is closed at the categorical level. Item 2 is the
   classical point. The quantum analogue (braided Lie algebra, quantum Killing
   form, `H¹` of the left-invariant complex of a bicovariant calculus) is
   **open**.

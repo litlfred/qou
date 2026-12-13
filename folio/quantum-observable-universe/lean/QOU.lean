@@ -3683,5 +3683,6 @@ import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.OneStateBAndQ
+import QOU.VariationalBicomplex.HelmholtzDegreeTwo
 import QOU.VariationalBicomplex.ObservabilityDualityH1
 import QOU.VariationalBicomplex.UniversalCalculusContraction
