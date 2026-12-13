@@ -3618,6 +3618,7 @@ import QOU.Transcendental.Realisation.CutArithmeticRealisation
 import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Transcendental.Realisation.CutOrderRealisation
 import QOU.Transcendental.Realisation.CutRealisation
+import QOU.Transcendental.Realisation.KestenNormRealisation
 import QOU.Transcendental.Realisation.MonomialAlgebraicRealisation
 import QOU.Transcendental.Realisation.PolynomialCutRealisation
 import QOU.Transcendental.Realisation.RealSqrt

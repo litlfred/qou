@@ -109,8 +109,61 @@
         "reviewed_at": "2026-12-13T13:48:59.574Z",
         "reviewed_sha": "15e08b777c8710b91452cfc91fe0fd446cf3859f",
         "evidence": "Read .md (27 lines) and KestenFusionGap.lean (191 lines) in full. (a) md L7-11 vs schur_rayleigh L59-63: same hypotheses (N>=0, symmetric, d>=0, supersolution on finite s) and same conclusion on vectors x=y*d; md L11 and proof L23 mark the y=x/d passage and the sup/l2-norm step as not formalised. (b) md L13-17 vs path_rayleigh_sharp L105-107 and path_rayleigh_const L127-128: inequality and all-ones deficit 2 match exactly; quotient 2n/(n+1), limit and norm=2 marked not formalised (L17, L23). (c) md L19 vs kesten_gap_mul L136-138 and kesten_gap_pos L142-143: identity under q*qi=1 and positivity for 0<q, q!=1 match (md says ordered field, Lean proves the more general ordered ring); identification with -Q_n cited from prop:discrete-quantum-pressure (f). (d) md L21 vs kesten_ratio_sq_add L156-157: ring identity matches; division by [2]_q^2 marked not formalised. L25 states only the bound 2 vs [2]_q from (b),(c), cites Kesten/Popa/Banica for amenable-iff-equal and says norm statements are not proved; L27 explicitly a reading. Bundle kesten_fusion_gap L170-187 carries all parts, no sorry/axiom, non-vacuous (real inequalities and identities). Docstrings: module doc L17-19 describes Kesten's theorem as background, L24/L40 say the l2 norm statements and the amenability equivalence are not formalised. Cosmetic only: path_rayleigh_le_two docstring L114 says 'Rayleigh quotient is at most 2' while the theorem is the division-free numerator<=2*denominator form, and bundle restricts iota to Type (L172) vs Type* in schur_rayleigh; neither is an overclaim."
+      },
+      {
+        "field_hash": {
+          "md": "91aa88b3dea6",
+          "ts": "20bca66c35ba",
+          "lean": "5dffcbbd938f",
+          "lean_statement": "c30f2f76f9fa"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13g",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T14:19:14.388Z",
+        "reviewed_sha": "59409eefaefd3a3412e26a8b250fb4fe0ef5df0b",
+        "evidence": "Review g: maths matches, Lean non-vacuous; lean.ref bundle omitted schur_abs_rayleigh, |.| and lower half-line bounds and the unit form of (d); module and bundle docstrings stale on the norm; md (a) did not state N >= 0.",
+        "notes": "Fixed: bundle carries schur_abs_rayleigh, path_abs_rayleigh_le_two, kesten_ratio_unit; docstrings point to KestenNormRealisation; md states N >= 0, symmetric, d positive invertible."
+      },
+      {
+        "field_hash": {
+          "md": "91aa88b3dea6",
+          "ts": "20bca66c35ba",
+          "lean": "5dffcbbd938f",
+          "lean_statement": "c30f2f76f9fa"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13h",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T14:19:15.650Z",
+        "reviewed_sha": "59409eefaefd3a3412e26a8b250fb4fe0ef5df0b",
+        "evidence": "Review h: path_rayleigh_const docstring still said quotient and norm 2 not formalised; fusionNorm_le needs non-empty S, md silent; conj:fibre-preserves-fpdim unresolved on this branch.",
+        "notes": "Fixed docstring and md (non-empty S). The conj block lands from sibling PR 14108, which merges first."
+      },
+      {
+        "field_hash": {
+          "md": "91aa88b3dea6",
+          "ts": "20bca66c35ba",
+          "lean": "5dffcbbd938f",
+          "lean_statement": "c30f2f76f9fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13i",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T14:19:16.873Z",
+        "reviewed_sha": "59409eefaefd3a3412e26a8b250fb4fe0ef5df0b",
+        "evidence": "Review i: both modules compile (lean-direct, autoImplicit false), axioms propext/choice/Quot.sound only. (a) schur_abs_rayleigh KFG:197, fusionCut_upper_dX KNR:121, fusionNorm_le KNR:162; (b) path_rayleigh_sharp KFG:113, path_abs_rayleigh_le_two KFG:181, halfLineCut_lower KNR:68, halfLineCut_located KNR:78, halfLineCut_contains_two KNR:90, halfLineNorm_eq_two KNR:157; (c) kesten_gap_mul/pos KFG:220,226, -Q_n cited from prop:discrete-quantum-pressure (f); (d) kesten_ratio_sq_add/unit KFG:240,247. Readings and the numerical-radius = operator-norm identification cited. KNR re-verified after rebuilding the KFG olean."
       }
     ]
   },
-  "updated_at": "2026-12-13T13:48:59.574Z"
+  "updated_at": "2026-12-13T14:19:16.873Z"
 }
