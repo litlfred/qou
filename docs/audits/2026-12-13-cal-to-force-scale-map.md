@@ -352,3 +352,23 @@ nothing about other routes, for example a dynamical gap equation (step 2).
 
 Choosing `n` by the measured F/Λ would be a fit. Any later test must fix `n` from corpus structure
 in writing before it runs, or report F/Λ as a function of `n`.
+
+### 12b. Steps 2 and 3 (owner "1 2 3")
+
+**Step 2, a gap equation in a q-variable.** The literature has q-deformed NJL gap equations
+(nucl-th/9902026, nucl-th/9905041, nucl-th/0012091, nucl-th/0509089). They deform the fermion
+operator algebra and compute f_π and the dynamical mass in that model, but they keep NJL's cutoff
+and coupling as fitted parameters, so they do not give F/Λ_QCD. A q-difference Schwinger–Dyson
+equation for QCD, or a Jackson-integral gap equation, was not found. The searches are listed in the
+preregistration. This is a negative about what was found, not a proof that none exists.
+
+**Step 3, preregistration.**
+[`computations/probes/lambda_fpi_jackson_pagels_stokar/PREREGISTRATION.md`](../../computations/probes/lambda_fpi_jackson_pagels_stokar/PREREGISTRATION.md)
+is written and marked **not runnable**. Consecutive powers of q₀ differ by 11 %, so a scan over the
+free integer n of §12a puts any target within about 5.5 % of some q₀ⁿ, and the test could not fail.
+It becomes a test only when n, the mass function Σ, n_f and the scheme matching are fixed in writing
+from corpus structure before any code. No code is written.
+
+**Where the route stands.** The q-families supply the lattice and the edges. They do not supply F/Λ.
+In this construction, the one number they could supply reduces to a free power of q₀. F/Λ stays open
+in bean qou-jpyb.
