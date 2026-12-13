@@ -71,3 +71,32 @@ take each observable from a different arm?
 Values of a_u, a_d, c_d, w₂₃, m_{D,i}, c₁₀ from q-numbers: proposing a
 q-formula and comparing it is selection against the target unless the formula
 is fixed first by structure. Not attempted unless T1–T3 supply one.
+
+## Addendum A (2026-12-13, before any rescoring): the single CKM scoring arm
+
+Owner card 2026-12-13 ("Also fix scorecard CKM arm") asks that all scored
+three-generation CKM observables come from ONE declared arm of
+`computations/standard_model/ckm_full_3gen_jarlskog_probe.py`. Until now the
+scorecard row took `|V_ub|` and `J_CP` from arm 2 (`common_2gev_tbm_q0_framed`)
+and `|V_cb|`, `delta_CKM` from arm 1 (`common_2gev_tbm_unframed`), i.e. the
+better-scoring arm per observable, while the row text said "no arm selected".
+
+**Declared arm: arm 1, `common_2gev_tbm_unframed`.** Reason, fixed before the
+rescore and independent of the pulls:
+
+1. It is the arm that realises `ComplexSkewCayleyJarlskogClass` as stated: the
+   common-scale nearest-neighbour steps `au, ad, cd, w23` with the
+   `[2]_{q0}[3]_{q0}` down norm and `[3]_{q0}` up norm, and nothing else.
+2. Arm 2 multiplies one step (the 2-3 down step, `z23`) by an extra `q0`
+   ribbon-framing factor. No Lean class or content block derives framing on
+   that step and not on the others; choosing the step is a discrete choice,
+   which the no-fitting rule counts as selection.
+3. Arm 0 (`pure_q0_hierarchical`) uses Hecke-step formulas for `au, ad, cd`
+   that are themselves chosen per step, and it is not the class the scorecard
+   row cites (`conj:common-scale-skew-cayley-ckm-texture`).
+
+Expected consequence, stated before rerunning (from the committed witness):
+`|V_ub|` -0.15 sigma -> -3.41 sigma, `J_CP` +0.18 sigma -> -1.65 sigma; `|V_cb|`
+(+0.09 sigma) and `delta_CKM` (-0.94 sigma) unchanged. Arm 2's numbers stay in
+the witness as a labelled comparison arm. The row text drops "no arm selected"
+and names the declared arm.
