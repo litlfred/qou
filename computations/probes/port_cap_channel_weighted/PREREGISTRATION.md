@@ -339,3 +339,22 @@ Lean class and an owner call before any Conditional row.
 
 Expectation recorded before running (degree census only, no binding computed): in this complex only He4 (all
 degree 3) and three isolated vertices (Fe56 ×2, Pb208 ×1) have degree ≤ 3, so F1 can move essentially only He4.
+
+### Addendum F — result (run 2026-12-13, `hybrid_cap_probe.py`, witness `hybrid-cap.witness.json`)
+
+Mean |error| %, with production's shell term (pre-shell in brackets):
+
+| arm | light A ≤ 16 | heavy A ≥ 40 |
+|---|---|---|
+| production | 17.79 (19.54) | 5.76 (6.39) |
+| F1 (primary) | 13.30 (15.05) | 5.76 (6.39) |
+| F2 (secondary) | 6.50 (4.37) | 13.90 (13.25) |
+
+- **F1** fully occupies bonds only in He4 (6 of 6 edges; no other nucleus has an edge with both ends of
+  degree ≤ 3). He4 −28.7 % → −6.3 %; every other row is identical to production. Heavy group is tied, not
+  better, so F1 **fails** the preregistered criterion. Scope (a): the derived threshold reaches only He4.
+- **F2** fixes the light end (C12 −20.4 → +1.3 %, C13/N13 → +4.5/+4.9 %) but overbinds every A ≥ 16
+  (O16 +15.6 %, Pb208 +17.6 %, U238 +20.6 %, with shell). **Fails.** Scope (a).
+- Nothing wired. Shape of the miss: a rule whose occupancy depends on coordination alone either touches only
+  He4 (F1) or raises every nucleus (F2); the needed change falls from ~+20 points at A = 12 to ~0 at A ≥ 40,
+  which neither degree-local rule produces.
