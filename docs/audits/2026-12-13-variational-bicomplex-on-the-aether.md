@@ -139,8 +139,37 @@ algebraic core is **Lean**).
   infinitesimal symmetry of the adjoint that preserves the Haar pairing is inner.
   That is the missing condition, stated natively. The counterexample above has an
   outer Haar-skew derivation. A semisimple truncation has none, which recovers
-  Whitehead. Still **open**: a categorical (braided, `q ≠ 1`) version, and
-  whether a QOU axiom forces it.
+  Whitehead. Still **open**: a categorical (braided, `q ≠ 1`) version.
+* **Frame coaction: an outer skew derivation is an unabsorbable central charge (proved).**
+  `skewDerivation_splits_iff_inner`
+  (`QOU/VariationalBicomplex/CentralCharge.lean`, standard axioms only). A
+  Haar-skew derivation `D` gives the cocycle `ω(x, y) = B(Dx, y)` and a central
+  extension `L ⊕ R` with a central charge `(0, 1)`. The extension splits, so the
+  charge can be absorbed by a change of frame, exactly when `D` is inner
+  (`splits_iff_coboundary` for a general cocycle). So an outer skew derivation is
+  visible in the frame coaction as a central charge no change of frame removes.
+  Every central extension has a centre, so the content is the splitting
+  statement, not the existence of a centre.
+* **Rigidity alone does not force inner skew derivations (counterexample).**
+  The `𝔰𝔩₂(ℚ[x,y]/(x²,y²))` model above is rigid (finite-dimensional with a
+  non-degenerate invariant pairing) and has trivial centre, yet carries an
+  outer skew derivation.
+* **A normalised Haar integral supplies it, through a complement (proved, plus cited chain).**
+  `inner_of_observable_of_complement`
+  (`QOU/VariationalBicomplex/HelmholtzFromComplement.lean`, any commutative
+  ring, standard axioms only). If the inner derivations have a complement `W`
+  stable under `[ad x, ·]`, then with observability every derivation that splits
+  as inner plus an element of `W` is inner. The step is `[ad x, w] = ad(−w x)`,
+  inner and in `W`, hence zero, so `w x` is central, so `w x = 0`. Complete
+  reducibility supplies `W`. At the classical point the chain is: a normalised
+  Haar integral holds exactly for a cosemisimple aether (Sweedler, **cited**, as in
+  `haar-integral-hypotheses`), cosemisimple means linearly reductive, which gives
+  a reductive Lie algebra; with trivial centre it is semisimple, so every
+  derivation is inner (Zassenhaus, **cited**) and `H² = 0` (Whitehead). The
+  corpus truncations are Peter–Weyl subcoalgebras, so they sit in this setting.
+  **Open**: deriving the complement `W` in Lean from the QOU Haar axiom itself,
+  and the braided `q ≠ 1` version. At a root of unity there is no normalised
+  Haar integral and this route does not apply.
 * **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
   Chevalley–Eilenberg complex. I found no route from them to `H²` or `H⁴` of
   the bicomplex. A plausible link (Gysin / Serre for `Y` a principal bundle)
@@ -167,7 +196,8 @@ algebraic core is **Lean**).
 
 ## 7. Paper wording
 
-No content block is changed by this PR. Any wording (for instance a remark
-after the QOU axioms saying that observability with self-duality is exactly the
-vanishing of the degree-1 variational obstruction on each truncation) goes to
-the owner as a decision card first.
+One content block is added, on the owner's card tap "Add the remark"
+(2026-12-13, recorded in `docs/coordination/owner-rulings.md`):
+`rem:observability-duality-degree-one`. Any further wording, for instance on
+the normalised-Haar route to Helmholtz, goes to the owner as a decision card
+first.
