@@ -1,13 +1,13 @@
 ---
 # qou-051k
 title: 'SM gap (named choice N32): derive or justify "antiparticles at q^-1"'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:53Z
-updated_at: 2026-12-13T12:23:53Z
+updated_at: 2026-12-13T12:30:38Z
 parent: qou-4iop
 ---
 
@@ -25,3 +25,5 @@ unowned
 
 ## Source
 PR 14055 §5. Epic qou-4iop, milestone qou-htfv.
+
+Claimed 2026-12-13 by thread 'Close fundamental named choices' (branch claude/project-thread-vlnc31). Attempting derivation or reduction; register wording edits go through the 'Close the N-table choices' thread.
