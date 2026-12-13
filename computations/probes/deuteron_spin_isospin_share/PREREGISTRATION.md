@@ -67,3 +67,34 @@ Lean semantics and not from the number, (ii) that every reading is applied to **
 
 P1 falsified if any A = 3, 4 edge sum moves under R1 by more than 1e-30 relative. P2 falsified if R1 lands
 outside [−50 %, −40 %]. P3 falsified if R2 leaves every A = 3, 4 nucleus within 20 points of production.
+
+## Erratum (2026-12-13, after the first run, before any result was read as a result)
+
+The Inputs section writes `n_t = C(A,2)/2 + S(S+1) − 3A/4`. That expression is `n_t − n_s` (the pair sum
+of the spin exchange), not `n_t`. The values the same bullet lists (²H 1/0, A = 3 3/2 each, ⁴He 3 each)
+are the correct ones and are what the predictions use. The first run coded the misstated formula and
+printed `n_t = 0` for A = 3, 4, contradicting the listed values; the code was corrected to
+`n_t = (C(A,2) + (n_t − n_s))/2` with an assertion against the listed values, and rerun. No reading,
+prediction or criterion was changed.
+
+## Result (run 2026-12-13; `probe.py`, output `probe.out.txt` / `probe.out.json`, mpmath 50 dps)
+
+`b_pair = 2.2782802 MeV`, `r = 0.78809744`, `V₁₀/w_pn = (4 − r)/3 = 1.0706342`, `V₀₁/w_pn = r`.
+
+| Nucleus (AME MeV) | R0 production | R1 channel weight, share 1/2 | R2 contact fraction, share 1 | R3 share 1, unpolarised |
+|---|---|---|---|---|
+| ²H (2.2246) | 1.1391, −48.79 % | 1.2196, **−45.18 %** | 2.4392, +9.65 % | 2.2783, +2.41 % |
+| ³H (8.4818) | 5.9564, −29.78 % | 5.9564, −29.78 % | 9.1324, +7.67 % | 9.1324, +7.67 % |
+| ³He (7.7180) | 5.1868, −32.80 % | 5.1868, −32.80 % | 8.3628, +8.35 % | 8.3628, +8.35 % |
+| ⁴He (28.2957) | 20.1673, −28.73 % | 20.1673, −28.73 % | 26.5194, −6.28 % | 26.5194, −6.28 % |
+
+* **P1 confirmed.** Under R1 the A = 3, 4 edge sums are unchanged (exact identity, asserted on rational
+  stand-ins; the mpmath values agree to all printed digits). The channel split moves only the deuteron.
+* **P2 confirmed.** R1 gives ²H −45.18 %: the spin–isospin split raises the deuteron's weight by the factor
+  1.0706, not 2. It does not derive share 1.
+* **P3 falsified.** R2 doubles the A = 3, 4 edge parts as predicted, but that *improves* them (production
+  under-binds all three by about 30 %): ³H +7.67 %, ³He +8.35 %, ⁴He −6.28 %. My prediction assumed the
+  doubling would over-bind; it does not.
+* **Pass criterion: no reading passes.** R1 fails (c) (−45 %). R2 fails (a) (it re-reads the share as a
+  contact-state fraction, a new object, and that count gives 1/4, not the committed 1/2, for a free like
+  pair) and (c) (+9.65 %). R3 is not a reading. So the +2.4 % stays a choice (scope a).
