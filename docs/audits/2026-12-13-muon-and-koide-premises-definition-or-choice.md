@@ -114,3 +114,22 @@ Preregistration: `docs/preregistrations/2026-12-13-koide-equipartition-central-e
 turns the premise into an extremum principle, but not into a derivation. It cannot hold for every
 charged triple, so it would need a reason that singles out leptons (no colour, for instance), and none
 is derived. K-b stays a conditional premise; the τ row stays Conditional.
+
+## Addendum: the quark and neutrino blockers, sorted the same way
+
+Read from beans qou-ha6c, qou-37y0, qou-qneo, qou-b1k4 and qou-qydm on 2026-12-13. Nothing new was
+computed for these rows.
+
+| Row | Blocker | Kind |
+|---|---|---|
+| m_d − m_u | the electromagnetic coupling k in δ_QCD = Δ_pn + E_EM; back-solving k from Δ_pn would be a fit | conditional premise (underived magnitude) |
+| m_d − m_u | quark charges +2/3, −1/3 (bean qou-ha6c: "asserted, not derived") | term definition (identification), unless a charge functional on the quark words is defined |
+| m_u + m_d | source is m_π², and m_π is CAL-3 | calibration, not a premise |
+| m_s, m_c | the map from Hecke content to a hyperbolic braid at H₃(q) (gap 4-C) | missing construction, neither a choice nor a definition |
+| m_b, m_t | no carrier; the k = 6, 8 rung bracket is guaranteed by `ScaleLadderCoverage` | no premise yet; any rung match is a selection |
+| m_ν scale | Sweedler exponent k = 14 and seesaw constant c = 4 | selections (`2026-12-13-neutrino-seesaw-exponent-sensitivity.md`) |
+
+On the hop count: the corpus Lean fixes k = 8 (4 hops) and k = 12 (6 hops). k = 14 would need a
+structural count of 7 hops. Per the covering lemma, a numerical hit from a candidate integer
+carries little evidence, so a count chosen after seeing that 14 works would be a selection. No
+structural argument for 7 was found. k stays a named choice.
