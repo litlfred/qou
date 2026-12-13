@@ -255,7 +255,7 @@ w.set_description(
     "double-magic nuclei converge to unknot."
 )
 w.set_content_block("prop:confined-knot-binding")
-w.add_parameter("q", Q)
+w.add_parameter("q", Q_50_DIGIT_STR)
 w.add_parameter("reference_knots", list(REFS.keys()))
 
 for name, Z, N in ATOMS:

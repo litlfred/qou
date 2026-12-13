@@ -1,15 +1,15 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:06:57.747578+00:00",
-  "commitSha": "bdb36170aee889530b4a2a78637a1f04a279799b",
+  "computedAt": "2026-12-12T19:16:42.655770+00:00",
+  "commitSha": "13b419b8c689c402a30055a89e5d246bfd368077",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 14,
   "computation": "intermediate-knot-detection",
   "scriptFile": "intermediate_knot_detection.py",
-  "scriptHash": "ba0c034404c2",
-  "scriptCommitSha": "bdb36170aee889530b4a2a78637a1f04a279799b",
+  "scriptHash": "1b52faf9b82c",
+  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -18,14 +18,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -36,7 +34,7 @@
   "description": "Intermediate knot detection during atom NF construction. At each step (nucleon addition), the NF is compared against reference knot signatures via cosine similarity. LP dual shadow prices (tightest Frobenius constraint) tracked per step. Finding: Z=N nuclei show trefoil/hopf alternation; double-magic nuclei converge to unknot.",
   "contentBlock": "prop:confined-knot-binding",
   "parameters": {
-    "q": 1.1099785827513808,
+    "q": "1.1099785827513808075916690956107688798744991218736",
     "reference_knots": [
       "unknot",
       "trefoil",

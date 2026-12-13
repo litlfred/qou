@@ -91,10 +91,10 @@ class ShellAtCell(nst.ShellTerm):
             self._hw[A] = float(hw)  # float64-intentional
         return self._hw[A]
 
-    def _grid(self, A):
+    def _grid(self, A, k=1):
         R = nst.LAM * self.c * A ** (1.0 / 3.0)
         Rb = R + 8 * nst.LAM
-        n = int(Rb * nst.NGRID_PER_FM)
+        n = int(Rb * nst.NGRID_PER_FM * k)
         h = Rb / (n + 1)
         return R, h, h * __import__("numpy").arange(1, n + 1)
 

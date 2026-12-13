@@ -13,7 +13,7 @@ S = {"H2": ("h2","H","H"), "HCl": ("hydrogen-chloride","H","Cl"), "N2": ("nitrog
      "ICl": ("iodine-monochloride","I","Cl"), "Li2": ("lithium-dimer","Li","Li"), "Na2": ("disodium","Na","Na")}
 d = {}
 for m, (k, A, B) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     d[m] = (per[A], per[B], mp.mpf(str(c["r_e"]))/a0)
 def lbar(p, w):
     ws = [w(l) for l in range(p)]
