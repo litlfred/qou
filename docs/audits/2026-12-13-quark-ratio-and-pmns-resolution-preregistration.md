@@ -92,3 +92,16 @@ Setting as in P4: strands 1,2,3 are colour, 4 is weak, and G_ν = ⟨(12)⟩. Th
 3. Report both values. The PDG comparison is filled in only after the verdict.
 
 **Outcome rules.** If question 1 yields a unique mixing subgroup, the subgroup choice in N57 is derived from the premises. If question 2 then fails, what remains is the orientation of the generator, which is recorded as a named premise. If question 1 fails, N57 stays as it is.
+
+## P6 — does the photon sign rule fix the orientation of the generator? (added 2026-12-13 18:20Z, before any run)
+
+Owner, 17:13Z, on the orientation left open by P5: *"the allowed choices of sign. all sign choices follow from that"*. The allowed signs are those of the ruled photon vertex: reading A (owner ruling 2026-11-22), with $V_i = \sigma_i\sigma_{i+1}^{-1}$ at strands $(i,i+1)$. The γγ rule (bean `qou-ales`; `GammaGammaWordSelection.lean`) says canonical braid words are products of these vertices.
+
+**Lift.** Each generator $g$ of the P5 subgroup ⟨(1 2 4)⟩ is lifted to the Hecke image of the **shortest** γγ word whose underlying permutation is $g$. "Shortest" reads the minimal-cost clause of `SDPSelected` with crossing count as the cost. That is a reading, and it is stated as such. The readout is the same as P4/P5.
+
+**Questions, fixed in advance.**
+1. Do $g$ and $g^{-1}$ have different shortest γγ lengths? If one is strictly shorter, the photon sign rule picks the orientation.
+2. Do all shortest γγ words for the chosen generator give the same Hecke element?
+3. What is the reactor entry at q₀ for that lift? The comparison with PDG comes after the verdict.
+
+**Outcome rules.** If question 1 shows the lengths equal, the sign rule does not orient the generator and N57 stays. If question 2 fails, report the spread. A single value is reported as a candidate, Conditional on the premises listed in P5 plus the minimal-length reading.
