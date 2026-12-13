@@ -161,6 +161,48 @@ A class that could carry the mirror has to be braid-invariant to begin with. One
 class of the Hurwitz cover itself, the 720-sheeted orbit over the braid group, rather than of
 an atlas walk on Bring. That is a new construction and needs the owner's call.
 
+## 4. Preregistration II: braid monodromy on the Hurwitz cover (owner chose "build it", 2026-12-13)
+
+Committed before any computation for this part.
+
+**Object.** Let S ⊂ B₃ be the stabiliser of τ_B. Its index is 720, the orbit size. Each β ∈ S
+gives a Hurwitz automorphism φ_β of the free group on x₀, x₁, x₂. It fixes x₀x₁x₂ and satisfies
+τ_B∘φ_β = τ_B, so it lifts to the (2,4,5) cover X → P¹ with monodromy τ_B, which is Bring's
+surface. That gives ρ: S → GL(H₁(X; F₂)). This is the braid-monodromy representation on the
+Hurwitz cover. Unlike the atlas walk, it is functorial in β by construction.
+
+Concretely, X has these cells:
+- vertices S₅;
+- edges (v, i) from v to v·τᵢ, where i = 0, 1, 2;
+- 2-cells: the 120 lifts of x₀x₁x₂, plus the puncture fillings x₀², x₁⁴, x₂⁵ (60 + 30 + 24).
+
+A check that must pass: χ = −6, so dim H₁ = 8.
+
+A move s from t to s·t gives a chain map C(X_{s·t}) → C(X_t), sending the edge (v, i) to the
+lift at v of φ_s(xᵢ). Composing these along a loop of the orbit's Schreier graph gives ρ on the
+Schreier generators of S.
+
+**Mirror.** m(σᵢ) = σᵢ⁻¹ preserves S (§2b: M fixes τ_B). So ρ(m γ) is defined.
+
+**Bring's reflection on X.** Take g = c₀, which satisfies g τ₀ g⁻¹ = τ₀⁻¹ and g τ₁ g⁻¹ = τ₁⁻¹.
+Set R₀: vertex v ↦ g v g⁻¹, and send the edge (v, i) to the lift at R₀(v) of ψ(xᵢ), where
+ψ(x₀) = x₀⁻¹, ψ(x₁) = x₁⁻¹ and ψ(x₂) = x₁x₀. Deck maps L_k commute with ρ, so every
+anticonformal map L_k R₀ gives the same conjugation.
+
+**Predictions.**
+- **P5:** dim H₁ = 8, and ρ commutes with the deck group S₅. *Holds.*
+- **P6 (the link):** ρ(m γ) = R₀ ρ(γ) R₀⁻¹ for every Schreier generator γ. *Prediction:
+  holds.* Complex conjugation on a Hurwitz space acts on braid monodromy through the
+  anticonformal involution of the fibre (Fried–Völklein 1991).
+- **P7 (control):** ρ(m γ) = ρ(γ) for every γ. *Prediction: fails.* If both P6 and P7 hold,
+  the mirror does not distinguish orientation here, and that is reported as such.
+- **P8 (non-vacuity):** the size of the image ρ(S), by closure up to 10⁶ elements.
+  If the image is trivial, P6 is vacuous.
+
+**Answer rule.** "Yes, the mirror acts as Bring's reflection on the Hurwitz cover" iff P6
+holds, P7 fails, and P8 is nontrivial. Then the mirror's action on H₁(X; F₂) is
+conjugation by R₀, which swaps the two size-5 S₅-orbits (the orientation bit, E3 §2).
+
 ## 3. What this does not exclude
 
 - A different walk construction, for instance one that symmetrises over the turn
