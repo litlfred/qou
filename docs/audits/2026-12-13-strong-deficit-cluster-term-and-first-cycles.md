@@ -188,6 +188,40 @@ Attack 1 does not change: `c̄₃` is +0.63 / +0.65 (`q^{+2ℓ}`) and +0.62 / +0
 A. For `q^{−2ℓ}` `c̄₄` has no real value (negative nnnn ratio), so only the `n_tet = 0` arm exists,
 and with the same `c̄₃` it overshoots the same way.
 
+### How far P1 can go with averaged cells (the bulk cap)
+
+Under P1 a nucleon has at most three bonds, so it lies in at most three triangles and the bond
+graph has `t ≤ A` triangles, with equality only for disjoint K₄ clusters. On averaged cells the
+reading is additive over cycles to the size measured here: a bond reads 1, a triangle about +0.64,
+and longer cycles about 0. Checked exactly on the prism (2 triangles, 3 squares: 10.20 against
+9 + 2·0.64) and on the truncated tetrahedron, a connected cubic ¹²C graph with 4 triangles and 4
+hexagons (bare 18.0; with cells 20.54 to 20.58 on three labellings, against 18 + 4·0.64). So the
+most a P1 nucleus reads is its best split into disjoint K₄ clusters. `p1_bulk_cap.py` finds that
+best split (it may put the nucleons in pppp + nnnn clusters when that reads more, which is
+generous):
+
+| nucleus | B/A cap, positive lift | B/A cap, negative lift | AME B/A | gap (positive / negative) |
+|---|---|---|---|---|
+| ¹²C | 6.70 | 6.33 | 7.68 | −12.8 % / −17.6 % |
+| ¹⁶O | 6.88 | 6.40 | 7.98 | −13.7 % / −19.8 % |
+| ⁴⁰Ca | 6.88 | 6.40 | 8.55 | −19.5 % / −25.2 % |
+| ⁵⁶Fe | 6.92 | 6.43 | 8.79 | −21.3 % / −26.8 % |
+| ¹²⁰Sn | 7.05 | 6.51 | 8.50 | −17.1 % / −23.5 % |
+| ²⁰⁸Pb | 7.11 | 6.54 | 7.87 | −9.7 % / −16.8 % |
+
+MeV per nucleon, `E₀ ln[2]_q = 2.9532388 MeV` per bond, Coulomb not subtracted (so the strong-only
+gap is larger). Scope (a), on the route-average Reading.
+
+So with averaged cells, port rule P1 caps binding near 7 MeV per nucleon. The bulk needs about
+8.5. Past ⁶Li the network has no room left to grow: every port is used, alpha clusters cannot
+bond to each other, and the only gain left is +0.64 per triangle, at most one triangle per
+nucleon. The bands overshoot (above) because the production complex has far more triangles per
+nucleon than P1 allows. Both results point the same way: **P1 itself, one bond per quark strand,
+is what limits heavier nuclei**, not the cluster coefficients. Two side facts: the neutron-rich
+clusters read the most binding (nnnn 10.84 against ppnn 8.59), the same inverted isospin order
+the corpus already records (`qou-kj4v`); and the cap would need a Lean count of triangles
+(`t ≤ A` for maximum degree 3), which is elementary but not written here.
+
 **K₃,₃ (the other cubic 6-vertex graph).** Bare cells read exactly 9.0 on the new evaluator (160 s; it is not planar, about 3e8 operations in 60-digit mpmath). The route-averaged cell run needs 40 such traces with heavier cells, so it was not run here. The prism is the P1 graph with the α + d shape (two triangles joined), so it is the one reported.
 
 ## Strand-route dependence of cell terms (new caution)
@@ -209,4 +243,6 @@ term under P1. The candidates left are cell terms (production's faces/tetrahedra
 ppnn does not survive; averaged cells add +2.4 to +2.6 bonds on ⁴He. Open: (i) derive the lift
 and the average (they are Readings now); (ii) the bulk overshoot of the averaged triangle term (+0.64 bond per triangle
 against the few hundredths the bands allow), which says the averaged cell coupling is too strong
-once a nucleon sits in many triangles; (iii) heavier nuclei, which the new evaluator makes cheap (cost follows the bond graph).
+once a nucleon sits in many triangles; (iii) the bulk cap: with averaged cells P1 stops near 7 MeV per nucleon, so the next
+question is how a nucleon carries more than three bonds (relaxing P1, e.g. a quark strand with
+two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test.
