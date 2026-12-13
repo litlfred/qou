@@ -43,3 +43,17 @@ Prior attempts read first: beans `qou-rpt1`, `qou-myxi` (2026-11-20).
 Nothing numeric. v_weak (G7) and the m_H row stay Conditional. What moves is the labelling: the triplet
 assignment should be shown as a term definition, and the remaining choices are channel V₁ (reducible to R_dom),
 λ = 1/8, and the prefactor q·[2]/2. Proposed N-table text is in PR #14095; adding it needs the owner.
+
+## Addendum (13:10Z): does the Higgs bidoublet vacuum (PR #14105) derive the V₁ part of N60?
+
+`def:higgs-bidoublet-vacuum` (owner-approved) puts the vacuum point on X_H = A ⊗ A* as the coevaluation; its
+residual r = id − t⁻¹ηε is the traceless part sl(V) of End A, of trace [2]² − 1 = [3]_q. So **"[3]_q is the trace of
+the vacuum residual" now follows from a definition**, not from the dominant-channel rule R_dom.
+
+What it does not do: N60 needs "the Higgs mass reads the N18 mean on the residual". That is still a rule (call it
+R_res); it replaces R_dom with a better-grounded one but does not remove it. And it sharpens, not resolves, the
+custodial point: in the 2×2-matrix reading the bidoublet itself adopts, the vacuum direction η is where the radial
+h fluctuates (the singlet), and the residual sl(V) is the triplet of eaten Goldstones. So the residual is the
+Goldstone channel, and the Higgs mass reading the Goldstone channel is exactly the choice N60 names.
+
+Verdict: N60's V₁ part is **reduced** (from R_dom to R_res, with [3]_q now definitional), **not derived**. N60 stays.
