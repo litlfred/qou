@@ -3,7 +3,8 @@ import sys, os
 sys.path[:0] = [os.path.join(os.path.dirname(__file__), p) for p in ("../..", "../../substrate")]
 import mpmath as mp
 from q_parameter import Q_MP as q
-mp.mp.dps = 30
+from _precision import set_compute_dps
+set_compute_dps(30)
 h = q - 1/q; z = q**3/(q**2+1); mu = q + 1/q; f = lambda e: q**(-2*e)
 cells = {
  "path sigma1 sigma2 (tree, e=2)": z*z,

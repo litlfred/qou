@@ -6,7 +6,8 @@ import mpmath as mp
 from math import factorial
 from q_parameter import Q_MP as Q0
 from wedderburn_jones_markov import y_lambda_at
-mp.mp.dps = 40
+from _precision import set_compute_dps
+set_compute_dps(40)
 def flam(l):
     lc = [sum(1 for r in l if r > j) for j in range(l[0])]; p = 1
     for i, r in enumerate(l):
