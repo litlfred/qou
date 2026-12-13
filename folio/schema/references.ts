@@ -3691,6 +3691,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "weyl1923" },
   { id: "henning-lu-melia-murayama2017a" },
   { id: "henning-lu-melia-murayama2017b" },
+  { id: "hochster1972" },
+  { id: "hochster-roberts1974" },
   { id: "anderson1992-bicomplex" },
   { id: "giachetta-mangiarotti-sardanashvily2000" },
   { id: "barnich-brandt-henneaux2000" },
