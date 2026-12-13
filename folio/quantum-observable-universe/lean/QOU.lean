@@ -2079,6 +2079,7 @@ import QOU.Nuclear.NPCurrentLoopUnit
 import QOU.Nuclear.NPFramingFreeUnit
 import QOU.Nuclear.NPSplitR2Structure
 import QOU.Nuclear.NPU1UnitCovariance
+import QOU.Nuclear.NPHookProjection
 import QOU.Nuclear.NeumannZagierCuspParity
 import QOU.Nuclear.NeutronAntineutrinoFraming
 import QOU.Nuclear.NeutronCellHandedness
