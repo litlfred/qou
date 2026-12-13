@@ -208,3 +208,34 @@ All sorry-free, lean-direct exit 0, standard axioms only (two of them use no axi
 | t₁, t₃ commute for any colour and weak parameters | P9 | `…FlavourMuTau.commute_of_scalar_on_blocks` |
 
 **Not restated in Lean, and why.** (1) The numbers sin²θ₁₃ ≈ 0.0023–0.0039 (P2–P7) and the deformed solar entries (P8) are values of specific 3×3 matrices at q₀; proving them would need certified interval arithmetic, which this corpus does not have. (2) "Every order-3 R-matrix lift is nilpotent" (P2b) and "H3 holds for the admissible lifts" (P9) are checked exactly in the witnesses but not proved symbolically. Both would need the explicit seminormal (3,1) matrices, which use square roots; that is an archimedean statement (§7c) and is left for a follow-up. (3) The readings marked "a reading" stay readings.
+
+## P10 — CP twist with X = t₃ or t₁ (preregistered, commit 740b996a4)
+
+Probe: `computations/standard_model/pmns_mutau_reflection_probe.py` (no arguments). Witness: `pmns-mutau-reflection.witness.json`.
+
+**Result: negative for this twist.** Arm A cannot reach any θ₁₃ (its rotation stays inside a column pair that leaves the reactor entry at 0). Arm B reaches the whole grid, but μ–τ is broken (max ||U_μi|² − |U_τi|²| = 0.20–0.47), sin δ = 0 to the arithmetic floor, and θ₂₃ moves (sin²θ₂₃ 0.26–0.40 or 0.60–0.74). The reason, found after the run: X = t₁ or t₃ does not satisfy the generalised-CP consistency condition with the charged-lepton lift. A twist must map G_e to itself under conjugation, and these do not. This is a scope-(a) negative about the inconsistent twist, not about μ–τ reflection.
+
+## P10b — consistent CP (X = 1) gives exact μ–τ reflection (preregistered, commit fd11b5036)
+
+Probe: same script with arguments `A' B'`. Witness: `pmns-mutau-reflection-consistent-cp.witness.json`. mpmath 50 dps, proton q₀.
+
+**Structural checks pass.** With the plain generator t₃ and CP = plain conjugation (arm B′), every admissible lift on the whole grid gives max ||U_μi|² − |U_τi|²| ≤ 3e-51, sin²θ₂₃ = ½ exactly, and |sin δ| = 1 (sign +1 for one orientation of g, −1 for the other). Arm A′ (plain t₁) cannot reach θ₁₃: its rotation pair leaves the reactor column untouched. At q → 1, arm B′ reproduces the classical TM₁ sum rule sin²θ₁₂ = 1 − 2/(3cos²θ₁₃) to all printed digits.
+
+**The data-free output: a q₀-deformed TM₁ sum rule.** At q₀ the rule shifts by a nearly constant amount, with opposite signs for the two kinds of charged-lepton lift:
+
+| sin²θ₁₃ | classical TM₁ | G_e fixes weak strand 4 | G_e fixes colour strand 3 (the P5 group) |
+|---|---|---|---|
+| 0.005 | 0.32998 | 0.32517 | 0.33483 |
+| 0.010 | 0.32660 | 0.32176 | 0.33147 |
+| 0.015 | 0.32318 | 0.31832 | 0.32808 |
+| 0.020 | 0.31973 | 0.31484 | 0.32465 |
+| 0.025 | 0.31624 | 0.31133 | 0.32118 |
+| 0.030 | 0.31271 | 0.30778 | 0.31769 |
+
+The shift is −0.0049 for the strand-4 lifts and +0.0049 for the strand-3 lifts.
+
+**What is derived and what is not.** Given CP = plain conjugation and t₃ as the plain residual generator, the following are forced: θ₂₃ = 45°, |sin δ| = 1, and one sin²θ₁₂ for each sin²θ₁₃. θ₁₃ itself is the rotation angle, which no residual symmetry fixes, so it stays a named angle. N57 therefore narrows again, to **one real angle**, with δ, θ₂₃ and the θ₁₂–θ₁₃ correlation following. Two choices stay named: the plain generator (t₃, not t₁; t₁ gives no θ₁₃) and which charged-lepton lift. P5 forced the strand-3 group in the Gelfand–Tsetlin setting; in this Klein setting both kinds are admissible.
+
+**Comparison, after the verdict (no arm chosen by it).** PDG: sin²θ₁₂ ≈ 0.307 ± 0.013, sin²θ₁₃ ≈ 0.022, sin²θ₂₃ ≈ 0.55 ± 0.02, δ near −90° but not settled. Interpolating to sin²θ₁₃ = 0.022: classical TM₁ 0.3183 (0.9σ); strand-4 lifts 0.3134 (0.5σ); strand-3 lifts 0.3233 (1.2σ). θ₂₃ = 45° is about 2σ from the current central value, which sits in the upper octant; that is the usual tension of μ–τ reflection.
+
+**Lean.** `QOU.StandardModel.MuTauReflection.conj_eigenvector`, `tau_entry_eq_star_mu_entry` and `mu_tau_moduli_equal` (`QOU/StandardModel/MuTauReflectionRows.lean`, sorry-free, stage T2): conjugation carries the ω-row to the ω̄-row, and for a real neutrino column the μ and τ moduli agree. The δ and θ₂₃ consequences and the deformed sum rule are numerical here.
