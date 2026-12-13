@@ -41,6 +41,9 @@ intertwining half of `q`-Schur–Weyl.
 * Yang–Baxter / far commutation of the `Ř_{i,i+1}` on `V^{⊗n}` for general `n` (only `n = 3`
   exists, in `RMatrixSl2`), hence no `H_n(q) → End(V^{⊗n})` for general `n` here.
 * The *double-commutant* half of Schur–Weyl (that the `Ř_i` generate the full commutant).
+  This is now proved elsewhere: `QuantumSl2SchurWeyl.range_jimbo_eq_commutant_sl2Gens` (the
+  Hecke image is the commutant of `E, F, K, K⁻¹` on `V^{⊗(m+1)}`) and
+  `commutant_strandBraid_eq_adjoin_sl2Gens` (the converse), for `q` not a root of unity.
 
 -- Ref: [jimbo1986] Jimbo, "A q-difference analogue of U(g) and the Yang-Baxter equation"
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII (`U_q(sl₂)`) and VIII
