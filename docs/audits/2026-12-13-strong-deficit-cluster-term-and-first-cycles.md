@@ -277,7 +277,7 @@ Probe: [`two_bond_strands.py`](../../computations/probes/strong_deficit_cluster_
 output `two_bond_strands.out.{txt,json}` (142 s). Cup-cap bonds, route-averaged positive-lift cells.
 
 **K5, 40 random port layouts** (each nucleon's four neighbours on three strands, at most two per
-strand). Bare is 10.0 bonds for every layout. With pnpnp cells, 20 of 40 layouts give a negative
+strand). With pnpnp cells, 20 of 40 layouts give a negative
 trace ratio (no readout). The other 20 spread from 5.16 to 14.32 bonds. So on two-bond strands the
 cell term is set by the layout, not by the graph, and no layout rule is in sight.
 
@@ -305,6 +305,38 @@ bridge binds the two alphas by 2.95 MeV, so it goes the wrong way for the 8Be �
 closer total for k = 1 (53.9 MeV vs AME 56.5) only reflects each alpha being 2.8 MeV short.
 Scope (a).
 
+## Layout average for two-bond strands (added after the preregistered runs)
+
+Probe: [`layout_average.py`](../../computations/probes/strong_deficit_cluster_cycles/layout_average.py),
+output `layout_average.out.{txt,json}` (27 min). By analogy with the route average, average the
+bonded trace over port layouts; the free trace is layout-independent, so the readout uses the mean
+ratio. It is a Reading. It is exact where the layout set is small, otherwise a seeded sample of 120,
+with the standard error given.
+
+**Correction.** The previous section said K5 reads 10.0 bonds without cells for every layout. That
+was not measured (only the P1-like and i mod 3 layouts had been read bare). Measured over 120 sampled
+layouts, 11 give a negative ratio even without cells.
+
+| K5, 120 sampled layouts | mean ratio ± s.e. | readout of the mean | negative layouts |
+|---|---|---|---|
+| no cells | 8.78e-4 ± 1.49e-4 | 10.07 | 11 |
+| pnpnp cells | 7.05e-4 ± 4.23e-4 | 10.39 | 55 |
+| ppnnp cells | 6.94e-4 ± 4.25e-4 | 10.41 | 53 |
+
+The standard error is about 60 % of the mean with cells, so the sign of the averaged ratio is
+settled only at about 1.7 σ and the readout is not determined. Averaging does not stabilise K5.
+
+| 8Be, ppnn ppnn cells, k bonds between the alphas | layouts | readout |
+|---|---|---|
+| 1 | 9, exact | 18.254 (53.91 MeV) |
+| 2 | 81, exact | 18.815 (55.56 MeV) |
+| 3 | 120 sampled | 20.30 (s.e. larger than the mean) |
+| 4 | 120 sampled | mean ratio negative |
+
+The exact k = 2 average reads 55.56 MeV against AME 56.50 (−1.7 %). That is again because the two
+alphas are short: relative to two same-model alphas the inter-alpha term is +4.61 MeV, against
+−0.092 MeV observed. The layout average makes the inter-alpha term larger, not smaller.
+
 ## Strand-route dependence of cell terms (new caution)
 
 With a different P1 strand assignment for K₄ (bonds to earlier partners on a nucleon's lowest
@@ -326,4 +358,4 @@ and the average (they are Readings now); (ii) the bulk overshoot of the averaged
 against the few hundredths the bands allow), which says the averaged cell coupling is too strong
 once a nucleon sits in many triangles; (iii) the bulk cap: with averaged cells P1 stops near 7 MeV per nucleon, so the next
 question is how a nucleon carries more than three bonds (relaxing P1, e.g. a quark strand with
-two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test. Tested since (section on other bond types): no other bond type and no q-ILP average helps; a strand with two bonds stays additive bare, but K5 with cells has no readout. Then (two-bond strands section): K5 cells are layout-dominated (half the layouts negative); a bond between alpha clusters adds exactly one bond, which overbinds 8Be relative to two alphas. Open: a derived layout rule for two-bond strands, and why the inter-alpha term should be near zero.
+two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test. Tested since (section on other bond types): no other bond type and no q-ILP average helps; a strand with two bonds stays additive bare, but K5 with cells has no readout. Then (two-bond strands section): K5 cells are layout-dominated (half the layouts negative); a bond between alpha clusters adds exactly one bond, which overbinds 8Be relative to two alphas. Open: a derived layout rule for two-bond strands, and why the inter-alpha term should be near zero. The layout average (next section) does not close either: K5 stays undetermined, and the inter-alpha term grows to +4.6 MeV at two bonds.
