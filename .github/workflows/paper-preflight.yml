@@ -17,10 +17,10 @@
 # days (1959 undefined citations, 680 undefined references) and no PR showed
 # anything.
 #
-# A pull_request trigger, against the 2026-06-30 dispatch-only directive and
-# the 2026-12-05 CI ruling (QA after merge): adding it is the owner's call
-# (issue #14147). Whether a red run blocks a merge is a separate call; until
-# the owner makes it, the merge steward reads it as a report.
+# A pull_request trigger by owner ruling 2026-12-13 (card "A: PR check, blocks
+# new breakage", docs/coordination/owner-rulings.md): the fourth merge-queue
+# block. The merge steward does not merge a PR whose run is red
+# (skills/local/qou-merge-workflow.md). It is not a GitHub required check.
 name: Paper preflight
 
 on:

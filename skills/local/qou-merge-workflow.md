@@ -52,6 +52,16 @@ workflow WAY TOO SLOW"*). Recorded in
   `Strangler-admit:` line) means **do not merge**: send it back to the PR's
   thread. Exit 3 is UNKNOWN, never a pass. The backlog never blocks; the commit
   hook and PR checks stay warnings. See [`strangler-guard`](strangler-guard.md).
+- **Fourth merge-queue block: the paper preflight** (owner card 2026-12-13,
+  *"A: PR check, blocks new breakage"*; issue #14147). A PR touching `folio/`,
+  `references.bib` or the paper build scripts runs `Paper preflight`
+  (`.github/workflows/paper-preflight.yml`: `scripts/paper-preflight.sh --base
+  <PR base>`, a few minutes, no TeX). Red means the PR itself adds
+  `references.bib` drift, a `\cite` key with no entry, or a `\ref`/`\hyperref`
+  target with no `\label`: **do not merge**; send it back with the listed keys.
+  What main already has is printed as carried and never blocks. No run (the PR
+  touches none of those paths) is a pass. When Actions cannot run, the steward
+  runs the script by hand. It is not a GitHub required status check.
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
   `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
@@ -59,8 +69,14 @@ workflow WAY TOO SLOW"*). Recorded in
   `scripts/publish-main-local.sh --deploy` when Actions cannot run). A
   post-merge failure becomes a bean and a follow-up PR, never a revert by
   default.
-- **No GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`, no
-  Actions merge-guard callers, no required status checks.
+- **No other GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`,
+  no Actions merge-guard callers, no required status checks. The one PR
+  workflow the steward reads is `Paper preflight` (above).
+- **A failed or stale publish opens an issue by itself:** `publish-health.yml`
+  opens "Publish failing on main: <workflow>" (label `publish-alert`) when Paper
+  PDF or Site publish fails on main, and "Live site lags main" when the site or
+  the default PDF is more than 6 h behind. The merge steward treats an open
+  `publish-alert` issue as its next post-merge job.
 - **This supersedes** the Phase 1b / Phase 4 "verification gate" in §Branch +
   PR workflow rule 10 and in `prepare-merge-auto`, wherever they make the
   listed checks pre-merge. Those checks still run; they run after.
