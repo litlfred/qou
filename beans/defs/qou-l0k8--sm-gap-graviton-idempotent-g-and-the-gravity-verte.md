@@ -8,7 +8,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:45Z
-updated_at: 2026-12-13T12:52:43Z
+updated_at: 2026-12-13T12:59:36Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -35,3 +35,5 @@ Audit docs/audits/2026-12-13-gravity-gaps-graviton-idempotent.md (branch claude/
 
 
 2026-12-13 (fbd5574758): graviton derived on End V (rank 2, trace form) via InvolutionModel.frame_graviton_ne_zero; remaining premise: frame object = two-vacuum residual. Keep open.
+
+2026-12-13 (bf03cc12a9, PR 14105): End V is the two-vacuum object itself (vacuum id, copoint tr), residual sl(V). bidoublet_graviton_ne_zero sorry-free; graviton spin 2, rank 5. Gap sharpened to premise G-BD: two-vacuum object = bidoublet End(A^(H)). Stays open (rule 13a): G-BD not in the corpus.
