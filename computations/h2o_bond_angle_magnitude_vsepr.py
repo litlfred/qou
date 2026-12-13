@@ -122,6 +122,7 @@ def main() -> None:
     ctrl_ok = abs(th_ctrl - theta0) < 0.05
     narrows = th1 < theta0
 
+    from qou_substrate.precision import f64_repr_strings
     w = WitnessBuilder("h2o-bond-angle-magnitude-vsepr", engine="python")
     w.set_description(
         "H₂O H–O–H angle magnitude via trace-weighted VSEPR (points-on-a-"
@@ -143,8 +144,8 @@ def main() -> None:
     w.add_data("phi_LL_coulomb_n1_deg", preds[1.0][1])
     w.add_data("theta_pred_n2_deg", preds[2.0][0])
     w.add_data("theta_pred_n6_deg", preds[6.0][0])
-    w.add_data("narrowing_pred_n1_deg", theta0 - preds[1.0][0])
-    w.add_data("narrowing_observed_deg", theta0 - theta_obs)
+    w.add_data("narrowing_pred_n1_deg", f64_repr_strings(float(theta0 - preds[1.0][0])))
+    w.add_data("narrowing_observed_deg", f64_repr_strings(float(theta0 - theta_obs)))
     w.add_assertion(
         "model self-validates: equal weights ⇒ tetrahedral 109.47°",
         computed=bool(ctrl_ok), expected=True,
