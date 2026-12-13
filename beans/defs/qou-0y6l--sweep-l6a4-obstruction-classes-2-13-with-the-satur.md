@@ -237,3 +237,13 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-13 — msolve install recipe, sweep preregistered and started (thread "Follow up framed-trace energy results")
+Owner asked "Install msolve". Reproducible in a fresh Ubuntu container (verified, msolve 0.11.0, test GB over F_32003 correct):
+
+    apt-get update && apt-get install -y libgmp-dev libmpfr-dev libflint-dev autoconf automake libtool build-essential
+    git clone --depth 1 https://github.com/algebraic-solving/msolve.git /tmp/msolve-src && cd /tmp/msolve-src
+    ./autogen.sh && ./configure --prefix=/usr/local && make -j4 && make install && ldconfig   # ldconfig is required (libneogb.so)
+    pip install snappy mpmath sympy
+
+msolve input format: variable list line, then characteristic line, then comma-separated polynomials. Sweep plan and predictions: computations/ptolemy/sweep_2026_12_13/PREREGISTRATION.md (class 1 control, then 2-13, 1200 s cap each, 3 threads). Stays todo; a timeout is "no verdict".
