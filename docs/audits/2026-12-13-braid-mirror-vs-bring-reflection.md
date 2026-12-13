@@ -277,6 +277,33 @@ image of the full twist. Here the question is whether the finite orbit shows the
   square root of the reflection implements the mirror.
 - Otherwise the answer is no, scope (a), for this orbit.
 
+## 8. Results III: the mirror is outer on the orbit's braid group
+
+Probe: `finite_orbit_torsor_probe.py` (sympy Schreier–Sims, exact; about 35 s).
+
+| Fact | Result |
+|---|---|
+| F1: \|G_O\| | 1 119 744 000 000 = 2¹⁵·3⁷·5⁶; transitive; S₀ and S₁ have order 40, and S₀S₁ has order 3 (the full twist acts trivially) |
+| F1: \|Z(G_O)\| | 1 |
+| F1: \|C\| | 120, a group of order 120 |
+| F1: α | α ∈ C, as expected, and α ∉ G_O; α has order 2 |
+| F1: M | M ∉ G_O |
+| F2: is the mirror inner? | **no**: none of the 120 elements of T = M·C lies in G_O |
+| F3, F4 | not applicable (no implementers) |
+
+**Answer by the rule in §7: no zJ-shaped √−1 torsor on the finite orbit, and no link to the
+orientation bit (scope (a)).**
+
+What the computation does show is that the mirror is an **outer** automorphism of G_O. It is
+not inner even after correcting by any element of the deck group C, and C contains Bring's
+reflection α. In the SL(2) picture of E3 the mirror becomes inner once √−1 is chosen. On the
+finite orbit there is no such element to choose: G_O has trivial centre, so there is no
+"−1" for a square root to land on. The full twist, which plays the role of −1 in SL(2),
+acts trivially on triples.
+
+So the √−1 torsor of E3 lives in the linear (SL(2), Hecke) picture. Bring's triangle-cover
+data do not see it: not the walk classes (§2c), not homology (§5), not the finite orbit (§8).
+
 ## 6. What this does not exclude
 
 - A different walk construction, for instance one that symmetrises over the turn
