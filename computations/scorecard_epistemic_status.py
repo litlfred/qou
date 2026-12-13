@@ -118,8 +118,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                     "in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence "
                     "equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 "
                     "move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)"),
-    "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
-                       "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
+    "m_tau_over_m_e": ("Conditional", KOIDE_FIBRE_PROP, "canonical module trace",
+                       "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
                        "emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at "
                        "proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)"),
@@ -270,8 +270,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                              "linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the "
                              "folded-Yukawa shell term (class ShellTerm)"),
     # Table 3.3a
-    "charge_Q": ("Derived", U1, "c is NOT a free knob",
-                 "Q = writhe/2 with the fixed coupling c = 1/2"),
+    "charge_Q": ("Conditional", U1, "c is NOT a free knob",
+                 "Q = writhe/2 with the fixed coupling c = 1/2; conditional: the basis witness reports match_Q false (the writhe matches I_3, not Q); the hypercharge route (CartanMaxwellContinuumLimit) rests on N34, N46, N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
     # 2026-11-28: the three classes this row used to name no longer gate it (audit
     # docs/audits/2026-11-28-form-b-alpha-premise-status.md). ArchimedeanLimit is proved
     # on (0,1), the only range used (archimedeanLimit_Ioo); BlochSuslinUniqueness is
@@ -447,50 +447,50 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                         "9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
                         "and FccGamowTellerSelectionClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
-    "bbn_mass5_gap": ("Derived", COLLISION_NET, "tait_a5_excess == 0",
+    "bbn_mass5_gap": ("Conditional", COLLISION_NET, "tait_a5_excess == 0",
                       "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), "
-                      "predicting unbound 5He and 5Li with zero parameters"),
-    "bbn_mass8_gap": ("Derived", COLLISION_NET, "tait_a8_excess == 0",
+                      "predicting unbound 5He and 5Li with zero parameters; conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "bbn_mass8_gap": ("Conditional", COLLISION_NET, "tait_a8_excess == 0",
                       "proper 3-edge-colouring bond cap gives n_Tait(8) = 2 n_Tait(4) (0 excess bonds), "
-                      "predicting unbound 8Be threshold before repulsive Coulomb shift"),
-    "fusion_li6_sign": ("Derived", COLLISION_NET, "tait_a6_excess == 2",
-                        "sign/topological excess (+2 bonds over 4He + d) derived; MeV bond-energy unit open"),
-    "fusion_12rxn_signs": ("Derived", COLLISION_NET, "n_tait_exo_match == 9",
+                      "predicting unbound 8Be threshold before repulsive Coulomb shift; conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "fusion_li6_sign": ("Conditional", COLLISION_NET, "tait_a6_excess == 2",
+                        "sign/topological excess (+2 bonds over 4He + d) derived; MeV bond-energy unit open; conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "fusion_12rxn_signs": ("Conditional", COLLISION_NET, "n_tait_exo_match == 9",
                            "9/12 exothermic signs derived from parameter-free T3 bond count (0 false positives, "
-                           "3 saturated-graph Q=0 ties requiring per-channel bond splitting)"),
+                           "3 saturated-graph Q=0 ties requiring per-channel bond splitting); conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
     "dd_mirror_split_fcc": ("Conditional", COLLISION_NET, "dq_dd_qou_fcc_mev",
                             "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t "
                             "derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"),
     "dd_mirror_split_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                    "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio derived; MeV magnitude "
                                    "evaluated conditionally on WatsonFccThomsonBlobCoulombClass (d_Bor = 8 G_q hbar c / m_p + q_0^{-2} blob)"),
-    "nn_scatt_sign_dichotomy": ("Derived", COLLISION_NET, "nn_scattering_length_dichotomy",
+    "nn_scatt_sign_dichotomy": ("Conditional", COLLISION_NET, "nn_scattering_length_dichotomy",
                                 "opposite signs a_t > 0 (confined bridge-rewrite bound state) vs a_s < 0 "
-                                "(Pauli-blocked sub-saddle virtual state) derived; fm scale open"),
-    "nn_1s0_rebound_sign": ("Derived", CUSHION_LEAN, "theorem resolvent_convex",
+                                "(Pauli-blocked sub-saddle virtual state) derived; fm scale open; conditional: a_t > 0 is assumed (Category6Cal3PionScaleMap.lean:144) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "nn_1s0_rebound_sign": ("Conditional", CUSHION_LEAN, "theorem resolvent_convex",
                             "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip "
-                            "derived from resolvent_convex; laboratory MeV crossover open"),
-    "high_energy_folding_rebound": ("Derived", FOLDING_REBOUND_LEAN, "theorem qTetrahedron_hinge_yekutieli_stokes",
+                            "derived from resolvent_convex; laboratory MeV crossover open; conditional: rests on the ansatz choice in ElectricalCollisionSaddle (lines 730, 747); resolvent_convex does not state the sign flip [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "high_energy_folding_rebound": ("Conditional", FOLDING_REBOUND_LEAN, "theorem qTetrahedron_hinge_yekutieli_stokes",
                                     "q-tetrahedron hinge-fold non-abelian Yekutieli Stokes energy "
                                     "DeltaE_hinge(q) = 128(q - q^-1)^2/(q + q^-1)^4, directional stiffening "
                                     "(S_perp = 3/2, S_wing = 4/3, S_par = 1), and two-stage fold-then-rebound "
-                                    "dichotomy e_fold^2 = 1 - DeltaE_fold/E_cm derived; MeV fold unit open"),
-    "proton_polarizability_signs": ("Derived", COLLISION_NET, "proton_polarizabilities",
+                                    "dichotomy e_fold^2 = 1 - DeltaE_fold/E_cm derived; MeV fold unit open; conditional on the folding choices in ElectricalFoldingRebound.lean (line 1061) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "proton_polarizability_signs": ("Conditional", COLLISION_NET, "proton_polarizabilities",
                                     "positivity of inward graph electric compliance -R'(0) > 0 and Tellegen gyrator "
-                                    "inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open"),
+                                    "inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open; conditional on hypotheses in Category6Cal3PionScaleMap.lean:226 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
     "be8_wkb_width": ("Conditional", COLLISION_NET, "be8_quasibound_resonance_width",
                       "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} "
                       "conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1"),
-    "network_cycle_rank_jump": ("Derived", CUSHION_LEAN, "theorem cushion_oneport_nogo",
+    "network_cycle_rank_jump": ("Conditional", CUSHION_LEAN, "theorem cushion_oneport_nogo",
                                 "passive Kirchhoff concavity ceiling (<=2, <=3) and non-abelian TL cycle-rank "
-                                "amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open"),
-    "deconfinement_thresholds": ("Derived", COLLISION_NET, "q_N_nucleon_deconfinement_exact",
+                                "amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open; conditional: the passive no-go cushion_oneport_nogo is proved; the TL cycle-rank amplification is not [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "deconfinement_thresholds": ("Conditional", COLLISION_NET, "q_N_nucleon_deconfinement_exact",
                                  "single-nucleon Reading-3 deconfinement edge q_N (h^2 = sqrt(3)-1), golden QGP "
                                  "degeneration q_gold = phi^{-2}, and universal electron chi_(2,1)(Delta_3)=0 "
-                                 "derived; thermal q_eff(T) thermometer scale open"),
-    "ew_cartan_sin2tw_boundary": ("Derived", COLLISION_NET, "electroweak_cartan_projection",
+                                 "derived; thermal q_eff(T) thermometer scale open; conditional on hypotheses in Category6Cal3PionScaleMap.lean:296 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "ew_cartan_sin2tw_boundary": ("Conditional", COLLISION_NET, "electroweak_cartan_projection",
                                   "unification-boundary Cartan/hypercharge trace ratio sin^2(theta_W) = 3/8 "
-                                  "derived on post-tau module trace tr_R; network RG running to M_Z open"),
+                                  "derived on post-tau module trace tr_R; network RG running to M_Z open; conditional on the unification hypothesis alpha_1 = alpha_2 and named choices N34, N46 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
 }
 
 
@@ -585,6 +585,20 @@ NOT_YET: dict[str, str] = {
     "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
+    # 2026-12-13 owner card: the 13 former Derived rows, with the hypothesis each still needs.
+    "m_tau_over_m_e": "the Koide balance hbal (Lean hypothesis of koide_fibre_generation_weight; class UntwistedYukawaProjectorBridge, no instance)",
+    "charge_Q": "the charge reading Q = writhe/2 (the writhe matches I_3, not Q) and named choices N34, N46, N37",
+    "bbn_mass5_gap": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))",
+    "bbn_mass8_gap": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))",
+    "fusion_li6_sign": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))",
+    "fusion_12rxn_signs": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))",
+    "nn_scatt_sign_dichotomy": "the sign a_t > 0 (assumed in Category6Cal3PionScaleMap)",
+    "nn_1s0_rebound_sign": "the collision-saddle ansatz (ElectricalCollisionSaddle)",
+    "high_energy_folding_rebound": "the fold choices of ElectricalFoldingRebound",
+    "proton_polarizability_signs": "the hypotheses of the Category-6 polarizability statement",
+    "network_cycle_rank_jump": "the TL cycle-rank amplification step (the passive no-go is proved)",
+    "deconfinement_thresholds": "the hypotheses of the Category-6 deconfinement statement",
+    "ew_cartan_sin2tw_boundary": "the unification hypothesis alpha_1 = alpha_2 and named choices N34, N46",
 }
 
 # Mass and binding conditionals inventory (owner, 2026-12-07 07:51Z: "update accuracy.md w' all

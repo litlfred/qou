@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-12T10:09:25.150650+00:00",
-  "commitSha": "946758e925c6aaea8e34941ac3056d6b16719eb0",
+  "computedAt": "2026-12-13T12:46:13.383140+00:00",
+  "commitSha": "5138cc61c6e481635d94554e924121a2010b3bf2",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f0d5b5968d12",
-  "scriptCommitSha": "56405cb206a270a45ffa190569b6f82e682a40b5",
+  "scriptHash": "d444780d964d",
+  "scriptCommitSha": "450545b11b0107118d6c9ba46681fc320f9d376f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,7 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "clarabel": "0.11.1",
     "cvxpy": "1.9.4"
   },
@@ -183,12 +183,14 @@
         "name": "muon mass with Type-B boundary pole"
       },
       "m_tau_over_m_e": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
-        "gloss": "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
+        "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
+        "conjectures": [],
+        "conjecture_missing": "the Koide balance hbal (Lean hypothesis of koide_fibre_generation_weight; class UntwistedYukawaProjectorBridge, no instance)",
         "depends_on": [
           {
             "row": "m_e",
@@ -977,12 +979,14 @@
         "name": "nuclear rest masses"
       },
       "charge_Q": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/u1-hypercharge-assignment.witness.json",
         "basis_excerpt": "c is NOT a free knob",
-        "gloss": "Q = writhe/2 with the fixed coupling c = 1/2"
+        "gloss": "Q = writhe/2 with the fixed coupling c = 1/2; conditional: the basis witness reports match_Q false (the writhe matches I_3, not Q); the hypercharge route (CartanMaxwellContinuumLimit) rests on N34, N46, N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the charge reading Q = writhe/2 (the writhe matches I_3, not Q) and named choices N34, N46, N37"
       },
       "alpha_form_b": {
         "status": "Conditional",
@@ -2015,36 +2019,44 @@
         ]
       },
       "bbn_mass5_gap": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "tait_a5_excess == 0",
-        "gloss": "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), predicting unbound 5He and 5Li with zero parameters"
+        "gloss": "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), predicting unbound 5He and 5Li with zero parameters; conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))"
       },
       "bbn_mass8_gap": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "tait_a8_excess == 0",
-        "gloss": "proper 3-edge-colouring bond cap gives n_Tait(8) = 2 n_Tait(4) (0 excess bonds), predicting unbound 8Be threshold before repulsive Coulomb shift"
+        "gloss": "proper 3-edge-colouring bond cap gives n_Tait(8) = 2 n_Tait(4) (0 excess bonds), predicting unbound 8Be threshold before repulsive Coulomb shift; conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))"
       },
       "fusion_li6_sign": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "tait_a6_excess == 2",
-        "gloss": "sign/topological excess (+2 bonds over 4He + d) derived; MeV bond-energy unit open"
+        "gloss": "sign/topological excess (+2 bonds over 4He + d) derived; MeV bond-energy unit open; conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))"
       },
       "fusion_12rxn_signs": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "n_tait_exo_match == 9",
-        "gloss": "9/12 exothermic signs derived from parameter-free T3 bond count (0 false positives, 3 saturated-graph Q=0 ties requiring per-channel bond splitting)"
+        "gloss": "9/12 exothermic signs derived from parameter-free T3 bond count (0 false positives, 3 saturated-graph Q=0 ties requiring per-channel bond splitting); conditional on the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2)) (ToricConicOpt.FusionResonance) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the Tait-cap bond-count choice nTait = min(C(A,2), 3 floor(A/2))"
       },
       "dd_mirror_split_fcc": {
         "status": "Conditional",
@@ -2079,36 +2091,44 @@
         ]
       },
       "nn_scatt_sign_dichotomy": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "nn_scattering_length_dichotomy",
-        "gloss": "opposite signs a_t > 0 (confined bridge-rewrite bound state) vs a_s < 0 (Pauli-blocked sub-saddle virtual state) derived; fm scale open"
+        "gloss": "opposite signs a_t > 0 (confined bridge-rewrite bound state) vs a_s < 0 (Pauli-blocked sub-saddle virtual state) derived; fm scale open; conditional: a_t > 0 is assumed (Category6Cal3PionScaleMap.lean:144) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the sign a_t > 0 (assumed in Category6Cal3PionScaleMap)"
       },
       "nn_1s0_rebound_sign": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean",
         "basis_excerpt": "theorem resolvent_convex",
-        "gloss": "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip derived from resolvent_convex; laboratory MeV crossover open"
+        "gloss": "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip derived from resolvent_convex; laboratory MeV crossover open; conditional: rests on the ansatz choice in ElectricalCollisionSaddle (lines 730, 747); resolvent_convex does not state the sign flip [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the collision-saddle ansatz (ElectricalCollisionSaddle)"
       },
       "high_energy_folding_rebound": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean",
         "basis_excerpt": "theorem qTetrahedron_hinge_yekutieli_stokes",
-        "gloss": "q-tetrahedron hinge-fold non-abelian Yekutieli Stokes energy DeltaE_hinge(q) = 128(q - q^-1)^2/(q + q^-1)^4, directional stiffening (S_perp = 3/2, S_wing = 4/3, S_par = 1), and two-stage fold-then-rebound dichotomy e_fold^2 = 1 - DeltaE_fold/E_cm derived; MeV fold unit open"
+        "gloss": "q-tetrahedron hinge-fold non-abelian Yekutieli Stokes energy DeltaE_hinge(q) = 128(q - q^-1)^2/(q + q^-1)^4, directional stiffening (S_perp = 3/2, S_wing = 4/3, S_par = 1), and two-stage fold-then-rebound dichotomy e_fold^2 = 1 - DeltaE_fold/E_cm derived; MeV fold unit open; conditional on the folding choices in ElectricalFoldingRebound.lean (line 1061) [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the fold choices of ElectricalFoldingRebound"
       },
       "proton_polarizability_signs": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "proton_polarizabilities",
-        "gloss": "positivity of inward graph electric compliance -R'(0) > 0 and Tellegen gyrator inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open"
+        "gloss": "positivity of inward graph electric compliance -R'(0) > 0 and Tellegen gyrator inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open; conditional on hypotheses in Category6Cal3PionScaleMap.lean:226 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the hypotheses of the Category-6 polarizability statement"
       },
       "be8_wkb_width": {
         "status": "Conditional",
@@ -2141,38 +2161,58 @@
         "name": "beryllium-8 width"
       },
       "network_cycle_rank_jump": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean",
         "basis_excerpt": "theorem cushion_oneport_nogo",
-        "gloss": "passive Kirchhoff concavity ceiling (<=2, <=3) and non-abelian TL cycle-rank amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open"
+        "gloss": "passive Kirchhoff concavity ceiling (<=2, <=3) and non-abelian TL cycle-rank amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open; conditional: the passive no-go cushion_oneport_nogo is proved; the TL cycle-rank amplification is not [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the TL cycle-rank amplification step (the passive no-go is proved)"
       },
       "deconfinement_thresholds": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "q_N_nucleon_deconfinement_exact",
-        "gloss": "single-nucleon Reading-3 deconfinement edge q_N (h^2 = sqrt(3)-1), golden QGP degeneration q_gold = phi^{-2}, and universal electron chi_(2,1)(Delta_3)=0 derived; thermal q_eff(T) thermometer scale open"
+        "gloss": "single-nucleon Reading-3 deconfinement edge q_N (h^2 = sqrt(3)-1), golden QGP degeneration q_gold = phi^{-2}, and universal electron chi_(2,1)(Delta_3)=0 derived; thermal q_eff(T) thermometer scale open; conditional on hypotheses in Category6Cal3PionScaleMap.lean:296 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the hypotheses of the Category-6 deconfinement statement"
       },
       "ew_cartan_sin2tw_boundary": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "electroweak_cartan_projection",
-        "gloss": "unification-boundary Cartan/hypercharge trace ratio sin^2(theta_W) = 3/8 derived on post-tau module trace tr_R; network RG running to M_Z open"
+        "gloss": "unification-boundary Cartan/hypercharge trace ratio sin^2(theta_W) = 3/8 derived on post-tau module trace tr_R; network RG running to M_Z open; conditional on the unification hypothesis alpha_1 = alpha_2 and named choices N34, N46 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "conjectures": [],
+        "conjecture_missing": "the unification hypothesis alpha_1 = alpha_2 and named choices N34, N46"
       }
     },
     "counts": {
       "Calibration": 3,
-      "Derived": 13,
+      "Derived": 0,
       "Selected": 5,
-      "Conditional": 58,
+      "Conditional": 71,
       "Unclassified": 8
     },
-    "conditional_without_paper_conjecture": [],
+    "conditional_without_paper_conjecture": [
+      "m_tau_over_m_e",
+      "charge_Q",
+      "bbn_mass5_gap",
+      "bbn_mass8_gap",
+      "fusion_li6_sign",
+      "fusion_12rxn_signs",
+      "nn_scatt_sign_dichotomy",
+      "nn_1s0_rebound_sign",
+      "high_energy_folding_rebound",
+      "proton_polarizability_signs",
+      "network_cycle_rank_jump",
+      "deconfinement_thresholds",
+      "ew_cartan_sin2tw_boundary"
+    ],
     "mass_binding_inventory": {
       "source": "docs/audits/2026-12-07-mass-binding-conditionals-inventory.md (PR #12784), as of 2026-12-07",
       "items": {
