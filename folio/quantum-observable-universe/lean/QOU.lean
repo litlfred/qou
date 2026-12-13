@@ -1812,6 +1812,7 @@ import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin
+import QOU.MassTheory.ProtonTwelveYukawaTraceless
 import QOU.MassTheory.QBetaProxyHReduction
 import QOU.MassTheory.QDiffProlongationBaseOperator
 import QOU.MassTheory.QEhrhartSegment
