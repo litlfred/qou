@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:02:39Z
+updated_at: 2026-12-13T22:10:37Z
 parent: qou-4iop
 ---
 
@@ -88,3 +88,8 @@ Expected: T6, T7 hold. What this does NOT show: that the Lie algebra itself (rat
 - T6 PROVED: Jimbo coproducts of E_i,F_i,K_i commute with both crossings on V^{⊗3}, all nonzero q (jimbo_three_strand_commutes); at q=1 su(3) via Furey acts injectively, bracket-preserving, commuting (colour_three_strand).
 - T7 PROVED (general): braided monoidal, n strands, skew-primitive (sig_comm_skewPow[_braided]).
 - Still OPEN: V^{⊗3} = three-strand Hecke state space (owner reading); commutant half (Jimbo Schur–Weyl). Bean stays open.
+
+
+## 2026-12-13 22:04Z owner card: Keep open, cite Jimbo bridge
+- Lean Part 5: class SchurWeylCommutant (no instance) + commutant_iff_mem_adjoin (derived iff). Block prop:sm-colour-schur-weyl-commutant (case c, Fulton–Harris L6 §6.1). Formalisation bean qou-apwi.
+- Owner asked which state space: V=K^3 is U_q(gl3) vector rep; framework fibre is U_q(sl2) K^2; convention D kills the (1,1,1) = colour-singlet Λ^3 channel, so (K^3)^{⊗3} is not the observable (GNS, two-row) state space. Tension offered to owner as a possible question block.
