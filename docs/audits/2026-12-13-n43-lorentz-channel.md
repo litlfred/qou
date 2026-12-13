@@ -127,3 +127,26 @@ only `w ≠ 0`, so it excludes every `l`-independent spin-orbit weight read off 
 `1/[2]`. The two sides agree at first and second order in `log q` and first differ at third order, so a
 constant weight survives only as a leading-order statement. N43's ½ therefore stays the Lorentz-split
 choice of the well.
+
+## Framing phase as the vector channel (preregistered `computations/probes/n43_framing_phase/`)
+
+The framing/writhe U(1) phase was the one corpus candidate named for a vector (V) channel. It was
+tested in Lean (`SpinOrbitLorentzChannel.lean`, sorry-free; axioms at most `propext`,
+`Classical.choice`, `Quot.sound`):
+
+- F1, `framingGauge_sq` and `framingGauge_cross`: a unit `u` that commutes with `Γ` and with the well
+  `M` (the framing phase, constant or position-dependent) conjugates the operator. The Reeb cross term
+  becomes `u·[D, M]Γ·u⁻¹`, so the spin-orbit spectrum is unchanged. A gauge phase is isospectral.
+- F2, `centralShift_sq`: a constant central shift `V` gives `(X + V)² = X² + 2VX + V²`, and the Reeb
+  cross term `a[D, M]Γ` is unchanged. A constant framing rate shifts energies only.
+- F3 (open, not adopted): a V channel needs a central term that does not commute with `D`, which here
+  means a writhe rate that depends on radius. The corpus defines no such writhe density, so this stays a
+  Reading.
+
+Verdict: the framing phase is excluded as the V channel in both its static (gauge) and constant forms.
+This is a scope-(b) exclusion; the invariants are isospectrality and centrality. N43's ½ remains the
+Lorentz-split choice, now with no corpus carrier left for the vector half.
+
+Note: the bean `qou-nr43` update could not be pushed. `branch-store.ts push --id beans` fails on an
+unrelated platform validator, `library-section-map.json` (family `folio-library-section-map/v1` is not
+listed by kind `library`). The update is recorded in this audit instead.
