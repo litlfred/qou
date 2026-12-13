@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:36:01Z
-updated_at: 2026-12-13T14:28:50Z
+updated_at: 2026-12-13T14:39:13Z
 parent: qou-sm8w
 ---
 
@@ -26,3 +26,5 @@ Do not close while the conjecture is open (rule 13a).
 2026-12-13 (later): frame coaction found in the QU axioms (dirac-operator-origin-remark: connection = first-order jet of the coaction via Woronowicz Λ¹ = A⁺/I); jet order 1 makes D first order, so E = w|k|. Premises: (1) slot identification and (2) Bose statistics remain; (3) continuum plane sharpened to the choice of (A, I). New block prop:kesten-fusion-gap (Lean QOU.FluidDynamics.KestenFusionGap, sorry-free): Schur bound, sharp half-line bound, gap [2]_q − 2 = (q−1)²/q > 0, equal to −Q_n (cited, part f of discrete quantum pressure); blind review pass. Form C Lean split one archimedean step per module; all 13 strangler ratchets clean. PR 14088 merges after 14108. c₂ stays Conditional.
 
 2026-12-13 14:35Z: Kesten norm formalised (owner "formalize all"). Located cut with rate 2/(n+1), real supremum = 2 (QOU/Transcendental/Realisation/KestenNormRealisation.lean); Schur for every vector, ring-first. Commit 3cfe5e3ccf9, PR 14088. Still cited: numerical radius = operator norm; amenability equivalence; conj:fibre-preserves-fpdim stays open (PR 14108).
+
+2026-12-13 14:50Z (owner 'work tractable', N-table item F7): non-graph source recorded in audit Addendum 4 (commit 6c540969e42). Delta_B3's x^2 log x is the Bose-Einstein integral log term (Robinson 1951; DLMF 25.12), from the double pole of Gamma(s) zeta(s+3) at s=-2, which exists only for the infinite Bose sum. The corpus source is the massless Bose line (FormCMasslessBoseLine, conditional on DiracZeroModeLine). Status: no-finite-graph proved; source identified; Delta_B3 Conditional on premises (1) slot identification, (2) Bose statistics. Bean stays open.
