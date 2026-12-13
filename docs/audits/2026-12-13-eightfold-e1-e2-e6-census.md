@@ -32,3 +32,18 @@ Full-text grep of `library/*/sections` and `*/ocr` (2026-12-13): held and releva
 Rank-3 fusion reading (scope-(a), argument only, no probe run): finite-rank fusion categories need q a root of unity, while q_0 is real and above 1, so the Ostrik-style rank-3 classification does not apply to the framework's fibre. At generic q the Hecke quotient with a 2-dimensional End(V x V) is, per PR 12550, parameterised by a free N (z_N = q^N/[N]_q), so "dim V = 3" is exactly one free parameter and E1 is the question of why N = 3. This repeats the corpus reduction and does not close E1. A classification with a cited invariant would need the Tuba-Wenzl or Wenzl result fetched first.
 
 E6 braid side: not yet attempted. Next step is a preregistered test of whether the twist or chirality grading separates a generation from its mirror, using the existing chirality-markers ruling.
+
+## Round 2 (Opus takeover, 2026-12-13): preregistration, written and committed before the probe exists
+
+Literature read first. `library/0603022v2` (Bilson-Thompson, Markopoulou, Smolin, *Quantum gravity and the standard model*, pp. 7-8) is the prior art for the twist reading the corpus uses (`TwistChargeAnomalyReduction.lean`, `Q = T/3`): three-strand braids with single twists split as `V3 = V3^L ⊕ V3^R`, parity maps one to the other, and the rule "no mixed signs of twist" leaves 15 states per side, identified with the 15 left-handed Weyl fields of one generation, "with no place for a right-handed neutrino". Their SU(2)xU(1) action is put in by hand ("acting in the standard way"). Corpus markers used here: crossing reversal is the antiparticle and `T3` is a strand weight (two-marker ruling 2026-12-03, `WeakIsospinT3Grading.lean`); antiparticle is the CP image, dual weights plus mirror (ruling 2026-12-07).
+
+E6 braid-side test. A *generation* is a set of left-handed (LH) Weyl fields; its *mirror* is the set of LH fields in the conjugate representations. Predictions:
+
+- P-E6c (count): strand twists in {-1,0,1}^3 with no mixed signs give exactly 15 patterns per braid handedness; the multiset of `Q = T/3` over them equals the LH charge multiset of one SM generation.
+- P-E6d (charge blindness): that multiset is invariant under `Q -> -Q`, and the LH charge multiset of the mirror generation equals the generation's. So electric charge (strand twist) cannot tell a generation from its mirror; they differ only in the `(T3, Y)` labels.
+- P-E6e (room): each handedness has exactly one neutral pattern. So one level of 15 states cannot hold a generation plus its mirror (30 LH fields) or a generation plus a vector-like `5 + 5bar` (17 LH fields, two of them neutral). Exclusion at a level then holds exactly when the `T3` assignment on that level is the generation one, never the mirror one; the twist data does not fix which.
+- P-E6f (module twist): the ribbon twist `theta_lambda = q^(<lambda, lambda + 2 rho>)` takes the same value on an sl3 weight and its dual (checked on the fundamental, adjoint, symmetric square and antisymmetric square), so the module twist cannot separate a state from its charge-conjugate either.
+
+E1 restatement. In the type-A Hecke family at generic real `q > 1`:
+
+- P-E1b: `dim_q Λ²V = [N][N-1]/[2]` equals `dim_q V* = [N]` iff `N = 3`; equivalently `Λ²V ≅ V*` (diquark = antiquark) holds only at `N = 3`. Prediction: true for all integer `N >= 2` checked symbolically, so E1 is equivalent to deriving "the antisymmetric two-quark channel is the antiquark" on the braid side. This restates E1; it does not close it.
