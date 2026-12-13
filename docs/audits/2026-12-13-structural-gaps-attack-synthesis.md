@@ -451,3 +451,23 @@ Preregistered; all three predictions held.
   (N26).
 - **Alvarez-Gaumé–Moore–Vafa 1986** is held (cited by the α-EM probes), so E4
   is no longer blocked on literature.
+
+### C3 — γ⁰ grading for N43 (PR 14212, issue 14211)
+
+- **The grading exists and is unique up to sign.** It is the corpus chirality
+  Γ: it commutes with U_q(su₂) on S_l = V_l ⊗ (1 ⊕ 1), lies outside the span
+  of the spin action, and the commutant is M₂ (exact, l = 1/2…3/2;
+  Dąbrowski–Sitarz math/0209048 confirms the two-copy spinor space).
+- **Braided form.** An even potential is uniquely V·1 + S·Γ, with
+  V = ½·trace (vector) and S = ½·supertrace (scalar, the categorical trace of
+  the super category). Lean: `SpinOrbitGammaZeroGrading.lean`, generic ring,
+  sorry-free.
+- **Why N43 stays counted.** The corpus Reeb lift mΓ and every radial profile
+  M ⊗ Γ have zero trace, so the corpus potential lives only in the scalar
+  channel. The vector half is missing because no identity-coupled radial
+  potential is built. The grading is not what is missing.
+- **Balance.** s = −k means the well sits on one chirality summand
+  (W = 2V·P₋). The factor 2 is an exact rank ratio, not [2]_q.
+- **What would move N43:** C1 (the chiral vertex as a vector exchange) or a
+  radial writhe density, either of which supplies a trace part. C1 moves from
+  backup to the next attack.
