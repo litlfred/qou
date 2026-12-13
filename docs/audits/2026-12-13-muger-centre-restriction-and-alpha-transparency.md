@@ -74,9 +74,18 @@ on the vacuum stabiliser, with no transparency hypothesis. That is the Haag-type
 now with a proof in the general setting; it is not the trace-monoid freeness. Trace-monoid
 freeness comes from unique factorization of words, not from the braiding.
 
-Not done: closure of the centralizer under `⊗` (needs the hexagons), the trace-monoid erasure
-lemma (E1-d, standard), and a Lean instance exhibiting a symmetric category with
-non-commutative `End X` (standard, e.g. `ModuleCat k`).
+Added after the owner's "go" (both sorry-free, axioms `propext`, `Quot.sound`, and
+`Classical.choice` for the first only):
+
+- `transparent_tensor_right`: if `X` is transparent to `Y` and to `Z`, it is transparent to
+  `Y ⊗ Z` (from the hexagons). So the centralizer of `X` is closed under `⊗`.
+- `TraceMonoid.erase` (E1-d): erasing the letters outside a subset is a monoid homomorphism
+  of the trace monoid (`TraceMonoid.lift` from `Con.conGen_le`, with `erase_of_mem` and
+  `erase_of_not_mem`). This is the trace-monoid restriction, and it comes from the
+  presentation, not from a braiding.
+
+Still not done: a Lean instance of a symmetric category with non-commutative `End X`
+(standard, e.g. `ModuleCat k`).
 
 ## F2: double braiding of the α word
 
@@ -128,14 +137,45 @@ between the alphas, not from braiding them, so this does not explain #14195's +4
 
 ## F1
 
-Not run. The Mayer sign wall is preregistered (`b₃ = −φᵀ₃ < 0` for every bond triple inside
-`(0,1)`; a two-bond chain needs exactly one bond above 1). Choosing an attractive bond for the
-sign would be selection against the target.
+Preregistered before running (`PREREGISTRATION.md`, Follow-ups). Script
+`f1_conflict_ursell.py`, exact rational arithmetic. The connected 3-bond term is
+`b₃ = −φᵀ₃`, where `φᵀ₃` is the coefficient of `z₁z₂z₃` in `log Z` for the hard-core gas on
+the bonds' conflict graph:
+
+| conflict graph | `φᵀ₃` | `b₃` |
+|---|---|---|
+| none (P1: the α strands are disjoint) | 0 | 0 |
+| path (bonds sharing a nucleon in a chain) | 1 | −1 |
+| triangle | 2 | −2 |
+
+Verdict, as forecast: under P1 the correction is exactly zero, and the nucleon-sharing
+variants give a negative three-bond term. Nothing here gives the positive term the deficit
+needs, and choosing an attractive bond to flip the sign would be selection against the target
+(the wall of `UrsellPartitionFunctionB3` and `b3corpus_chain_pos_iff` stands).
+
+## F2b and F2c (sharper F2)
+
+Preregistered before running; script `alpha_followups.py`.
+
+**F2b, per labelling** (pass needed `|δ| < 0.05` in all 18 labellings; forecast fail).
+Fails: max `|δ| = 0.129` (`negative_ppnn`, `δ(α,n)`). `δ(α,α)` stays at or below 0.032 in
+every labelling, while `δ(α,N)` reaches −0.123 (`positive_nnpp`) and +0.129. So the
+uniform-average result above was partly an average over signs: the α is nearly transparent to
+itself, not to a nucleon.
+
+**F2c, q scan** (bonded α, no lift, uniform average; forecast `δ ∝ ln²q`).
+
+| q | ln q | `δ(α,α)` | `δ/ln²q` |
+|---|---|---|---|
+| q₀^½ | 0.0522 | 0.00028 | 0.10 |
+| q₀ | 0.1043 | 0.00141 | 0.13 |
+| q₀² | 0.2087 | 0.990 | 22.7 |
+
+Quadratic in `ln q` up to q₀, then it breaks. Near-transparency of α to α is a small-`ln q`
+effect, not a structural property of the α word.
 
 ## Follow-ups
 
 - E2 wording: state the causal presheaf as the vacuum-stabiliser restriction (owner decision;
   any paper wording goes to the owner on a card).
-- F2: the negative-lift miss is 0.002 to 0.006 above the line; the honest statement is
-  "nearly transparent, not transparent". A sharper test would score the two-alpha word with the
-  double braiding inserted against the same word without it, per labelling.
+- Lean: a symmetric category with non-commutative `End X` as an explicit instance of the no-go.

@@ -1,4 +1,6 @@
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import Mathlib.Algebra.FreeMonoid.Basic
+import Mathlib.GroupTheory.Congruence.Hom
 
 /-!
 # Transparency, restriction and the double braiding in a braided monoidal category
@@ -80,6 +82,12 @@ theorem transparent_unit_left (X : C) : Transparent (𝟙_ C) X := by
   unfold Transparent doubleBraiding
   rw [braiding_tensorUnit_left, braiding_tensorUnit_right]
   simp
+
+/-- The centralizer is closed under `⊗` (Müger, Rem. 4.4.3), from the hexagon identities. -/
+theorem transparent_tensor_right {X Y Z : C} (hY : Transparent X Y) (hZ : Transparent X Z) :
+    Transparent X (Y ⊗ Z) := by
+  rw [transparent_iff_over_eq_under] at hY hZ ⊢
+  rw [braiding_tensor_right_hom, braiding_tensor_left_inv, hY, hZ]
 
 /-- E1-a: conjugating an operator across the crossing over and under gives the same result,
 `X ◁ g`, for every pair of objects (naturality of the braiding). -/
@@ -203,5 +211,52 @@ theorem vacuumRestrict_doubleBraiding (hv : η ≫ ε = 𝟙 _) :
   rw [← Category.assoc, vacIn_doubleBraiding, vacIn_vacOut hv]
 
 end Vacuum
+
+/-! ## E1-d: the trace-monoid case
+
+Letters `a, b` with `I a b` commute. Erasing the letters outside `Γ` is a monoid endomorphism of
+the trace monoid (Cartier–Foata, Diekert), with no hypothesis on `I` or `Γ`: restriction is free
+here because a trace factors into letters, which `End(X ⊗ Y)` of a braided category does not. -/
+
+section TraceMonoid
+
+variable {α : Type*} (I : α → α → Prop)
+
+/-- The commutation relation `ab ~ ba` for independent letters. -/
+def commRel : FreeMonoid α → FreeMonoid α → Prop :=
+  fun x y => ∃ a b, I a b ∧ x = FreeMonoid.of a * FreeMonoid.of b ∧
+    y = FreeMonoid.of b * FreeMonoid.of a
+
+/-- The trace monoid (free partially commutative monoid) of `(α, I)`. -/
+abbrev TraceMonoid := (conGen (commRel I)).Quotient
+
+/-- Any letter assignment into a monoid that sends independent letters to commuting elements
+descends to the trace monoid. -/
+def TraceMonoid.lift {M : Type*} [Monoid M] (φ : α → M)
+    (hφ : ∀ a b, I a b → φ a * φ b = φ b * φ a) : TraceMonoid I →* M :=
+  (conGen (commRel I)).lift (FreeMonoid.lift φ) (by
+    apply Con.conGen_le
+    rintro x y ⟨a, b, hab, rfl, rfl⟩
+    simp [Con.ker_rel, hφ a b hab])
+
+/-- Restriction in the trace-monoid case: erasing the letters outside `Γ`. -/
+def TraceMonoid.erase (Γ : Set α) [DecidablePred (· ∈ Γ)] : TraceMonoid I →* TraceMonoid I :=
+  TraceMonoid.lift I (fun a => if a ∈ Γ then ((FreeMonoid.of a : FreeMonoid α) : TraceMonoid I)
+    else 1) (by
+    intro a b hab
+    by_cases ha : a ∈ Γ <;> by_cases hb : b ∈ Γ <;> simp only [ha, hb, if_true, if_false,
+      one_mul, mul_one]
+    rw [← Con.coe_mul, ← Con.coe_mul]
+    exact (Con.eq _).2 (ConGen.Rel.of _ _ ⟨a, b, hab, rfl, rfl⟩))
+
+theorem TraceMonoid.erase_of_mem (Γ : Set α) [DecidablePred (· ∈ Γ)] {a : α} (ha : a ∈ Γ) :
+    TraceMonoid.erase I Γ (FreeMonoid.of a : TraceMonoid I) = (FreeMonoid.of a : TraceMonoid I) := by
+  simp [TraceMonoid.erase, TraceMonoid.lift, ha]
+
+theorem TraceMonoid.erase_of_not_mem (Γ : Set α) [DecidablePred (· ∈ Γ)] {a : α} (ha : a ∉ Γ) :
+    TraceMonoid.erase I Γ (FreeMonoid.of a : TraceMonoid I) = 1 := by
+  simp [TraceMonoid.erase, TraceMonoid.lift, ha]
+
+end TraceMonoid
 
 end MathlibExt.MugerCentre
