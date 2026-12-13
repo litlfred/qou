@@ -38,3 +38,20 @@ mpmath at 50 dps or more. Zeros are bracketed by sign changes on a fine grid in 
 bisection to 1e-40. The series `₁φ₁` is summed until terms fall below 1e-60. No float64.
 
 Nothing is tuned after the run. The test is scored once.
+
+## Result (2026-12-13, scored once, appended after the run)
+
+Producer `hahn_exton_zero_ratio_probe.py`, witness `hahn-exton-zero-ratio.witness.json`,
+mpmath 120 dps (zeros stable to 2e-121 against a 180-dps rerun).
+
+- `Q = q₀⁻² = 0.811653754…`, `ν = 1/2`: zeros 0.3190, 0.6352, 0.9455, 1.2466, 1.5346, 1.8053.
+- **j₂/j₁ = 1.99104**, against r_ρ = 1.8897 ± 0.032: miss 0.1013 = 3.2σ.
+- **Z1 FAILS** (allowed 0.064).
+- **Z2 passes, but only just**: 0.1013 < 0.1103. The q-deformation moves the ratio from the
+  Bessel value 2 to 1.991, which is 8% of the gap to ρ. This is not evidence for the reading.
+- Z3: the ratios fall 1.991, 1.489, 1.318, 1.231, 1.176 toward `Q^{-1/2} = q₀ = 1.10998`,
+  the geometric tail, as expected.
+- Z4 (not judged): `ν = 3/2` gives 1.709. `Q = q₀⁻¹`, `ν = 1/2` gives 1.998.
+
+Verdict: a scope-(a) negative. At this base, the Hahn–Exton zero ratio is the classical bag ratio
+plus a 0.5% correction. It does not reproduce the ρ radial spacing.
