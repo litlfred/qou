@@ -3692,6 +3692,7 @@ import QOU.VariationalBicomplex.HelmholtzDegreeTwo
 import QOU.VariationalBicomplex.HelmholtzFromComplement
 import QOU.VariationalBicomplex.HelmholtzSkewDerivations
 import QOU.VariationalBicomplex.NormalisedInvariantTrace
+import QOU.VariationalBicomplex.PointDerivationLeibniz
 import QOU.VariationalBicomplex.ObservabilityDualityH1
 import QOU.VariationalBicomplex.UniversalCalculusContraction
 import QOU.VariationalBicomplex.WeylAveraging

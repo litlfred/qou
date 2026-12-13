@@ -253,6 +253,19 @@ algebraic core is **Lean**).
   with `hbicomm` replaced by (a) and (b). (b) is the cited identification of
   rational `G`-modules with `O(G)`-comodules; (a) is the definition of the Lie
   algebra as tangent vectors at the counit. Neither is stated in the core.
+* **Trying to derive (a) (2026-12-13, card option "Try to derive (a) first").**
+  Negative, scope (b): the ring-free core (`RingFreeQuantumUniverse`, its
+  `HopfHaarData`) holds a Hopf object with a Haar integral and no Lie algebra and
+  no comodule `L`, so no core axiom mentions `ad x` and (a) cannot follow from
+  them. (a) is the definition of the Lie algebra of the aether as tangent vectors
+  at the counit (Hochschild, *Basic theory of algebraic groups and Lie algebras*,
+  Ch. 4; Waterhouse, *Introduction to affine group schemes*, §12). What does
+  follow is that (a) propagates along tensor products: a functional `x` with
+  `x(ab) = ε(a)x(b) + x(a)ε(b)` acts on the tensor comodule `M ⊗ N` as
+  `x_M ⊗ id + id ⊗ x_N` (`PointDerivationLeibniz.lean`,
+  `actBy_tensorCoaction`, sorry-free, standard axioms). So (a) on `L` gives the
+  Leibniz action on every tensor power of `L`; passing to `End(L) ≅ L ⊗ L*`
+  needs the dual comodule, which is not formalised here.
 * **Open**: stating (a) and (b) in the core (or deriving them),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
   Haar integral and this route does not apply.
