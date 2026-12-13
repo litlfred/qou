@@ -17,6 +17,7 @@ for _rel in ("tools/qou-substrate/python", "computations/substrate", "computatio
 import itertools  # noqa: E402
 import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import sigma, reduced_word, order3  # noqa: E402
 from pmns_trimaximal_gt_basis_probe import DPS  # noqa: E402
 
@@ -69,7 +70,7 @@ def reactor(M, q):
 
 
 def run():
-    mp.mp.dps = DPS
+    set_compute_dps(DPS)
     q0 = q_at(DPS)
     q1 = mp.mpf(1) + mp.mpf(10) ** -20
     conv = check_convention()

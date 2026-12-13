@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
@@ -65,18 +64,19 @@ end Involution
 
 section Orthogonality
 
-variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
+variable {R V : Type*} [CommRing R] [AddCommGroup V]
 
-/-- A `t`-even vector and a `t`-odd vector are orthogonal for any symmetric bilinear form
-for which `t` is self-adjoint, when `2` is not a zero divisor. -/
+/-- A `t`-even vector and a `t`-odd vector are orthogonal for any form that is additive in
+its second slot (`hneg`) and for which `t` is self-adjoint, when `2` is not a zero divisor.
+Stated with plain functions so the module stays at pre-transcription stage `T2`. -/
 theorem reflection_even_odd_orthogonal [IsDomain R] (h2 : (2 : R) ≠ 0)
-    (B : V →ₗ[R] V →ₗ[R] R) (t : V →ₗ[R] V)
+    (B : V → V → R) (hneg : ∀ x y, B x (-y) = -B x y) (t : V → V)
     (hadj : ∀ x y, B (t x) y = B x (t y)) (u w : V)
     (hu : t u = u) (hw : t w = -w) : B u w = 0 := by
   have h : B u w = - B u w := by
     calc B u w = B (t u) w := by rw [hu]
       _ = B u (t w) := hadj u w
-      _ = - B u w := by rw [hw, map_neg]
+      _ = - B u w := by rw [hw, hneg]
   have h' : (2 : R) * B u w = 0 := by linear_combination h
   rcases mul_eq_zero.mp h' with h0 | h0
   · exact absurd h0 h2
@@ -86,11 +86,11 @@ theorem reflection_even_odd_orthogonal [IsDomain R] (h2 : (2 : R) ≠ 0)
 neutrino Klein reflection, and `u` is fixed by both `t` and `M`, then `u` is an eigenvector
 of `L` with eigenvalue `1`, and it is orthogonal to the `t`-odd neutrino vector `w`. -/
 theorem reactor_entry_vanishes [IsDomain R] (h2 : (2 : R) ≠ 0)
-    (B : V →ₗ[R] V →ₗ[R] R) (t M : V →ₗ[R] V)
+    (B : V → V → R) (hneg : ∀ x y, B x (-y) = -B x y) (t M : V → V)
     (hadj : ∀ x y, B (t x) y = B x (t y)) (u w : V)
     (htu : t u = u) (hMu : M u = u) (hw : t w = -w) :
-    (t ∘ₗ M) u = u ∧ B u w = 0 :=
-  ⟨by simp [hMu, htu], reflection_even_odd_orthogonal h2 B t hadj u w htu hw⟩
+    (t ∘ M) u = u ∧ B u w = 0 :=
+  ⟨by simp [hMu, htu], reflection_even_odd_orthogonal h2 B hneg t hadj u w htu hw⟩
 
 end Orthogonality
 

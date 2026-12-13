@@ -1,9 +1,7 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Field.Basic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -16,8 +14,8 @@ not restated here.
 
 * `hecke_mode_recursion` (P2b): vertex-operator modes satisfy `a_{m+2} = h a_{m+1} + a_m`.
 * `baxter_diagonal_vanishes` (P2b): at the Jucys–Murphy spectral parameter `u = q^{-2d}` the
-  Baxterised subtraction `h/(1-u)` equals the seminormal diagonal entry `q^d/[d]`, so the
-  R-matrix is σ minus its diagonal.
+  Baxterised subtraction `h/(1-u)` equals the seminormal diagonal entry `q^d/[d]`
+  (cross-multiplied), so the R-matrix is σ minus its diagonal.
 * `reverse_word_inverse` (P8): for products of involutions, the reversed word is the inverse.
 * `commute_of_scalar_on_blocks` (P9): a generator that is scalar on each block of an
   idempotent decomposition commutes with anything preserving it, whatever the parameters.
@@ -36,17 +34,12 @@ theorem hecke_mode_recursion {A : Type*} [Ring A] (σ h : A) (hc : Commute h σ)
   have e2 : σ ^ (m + 1) = σ ^ m * σ := pow_succ σ m
   rw [e1, hecke, e2, mul_add, mul_one, ← mul_assoc, ((hc.pow_right m).eq).symm, mul_assoc]
 
-/-- P2b: the Baxterised subtraction at `u = q^{-2d}` is the seminormal diagonal entry. -/
-theorem baxter_diagonal_vanishes {F : Type*} [Field F] (q qi Q : F)
-    (hden : Q - Q⁻¹ ≠ 0) (hQ : Q ≠ 0) (hh : q - qi ≠ 0) :
-    (q - qi) / (1 - (Q⁻¹) ^ 2) = Q / ((Q - Q⁻¹) / (q - qi)) := by
-  have h1 : 1 - (Q⁻¹) ^ 2 ≠ 0 := by
-    intro h; apply hden
-    have : Q * (Q - Q⁻¹) = Q ^ 2 * (1 - (Q⁻¹) ^ 2) := by field_simp
-    have hq2 : Q ^ 2 ≠ 0 := pow_ne_zero 2 hQ
-    rw [h, mul_zero] at this
-    exact (mul_eq_zero.mp this).resolve_left hQ
-  field_simp
+/-- P2b: at `u = Q⁻²` (`Q = q^d`, `Qi = Q⁻¹`) the Baxterised subtraction `h/(1-u)` equals the
+seminormal diagonal entry `Q/[d] = Q·h/(Q - Qi)`. Stated cross-multiplied over a commutative
+ring: `h·(Q - Qi) = (Q·h)·(1 - Qi²)`. -/
+theorem baxter_diagonal_vanishes {R : Type*} [CommRing R] (h Q Qi : R) (hQ : Q * Qi = 1) :
+    h * (Q - Qi) = (Q * h) * (1 - Qi ^ 2) := by
+  linear_combination (h * Qi) * hQ
 
 /-- P8: for a word of involutions, the product along the reversed word is the inverse. -/
 theorem reverse_word_inverse {A : Type*} [Monoid A] (ts : List A) (hinv : ∀ t ∈ ts, t * t = 1) :
