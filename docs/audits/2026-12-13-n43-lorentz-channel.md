@@ -150,3 +150,30 @@ Lorentz-split choice, now with no corpus carrier left for the vector half.
 Note: the bean `qou-nr43` update could not be pushed. `branch-store.ts push --id beans` fails on an
 unrelated platform validator, `library-section-map.json` (family `folio-library-section-map/v1` is not
 listed by kind `library`). The update is recorded in this audit instead.
+
+## The thrice-punctured line X = P¹∖{0,1,∞} over ℤ and over R (owner 2026-12-13; prereg `computations/probes/n43_thrice_punctured/`)
+
+Literature: Kim, arXiv math/0409456 (a unipotent-π₁, p-adic proof that X(ℤ[S⁻¹]) is finite);
+Dan-Cohen–Wewers, arXiv 1209.0276 (depth two, p-adic log and Li₂) and 1311.7008. Abstracts were read;
+the full texts are not ingested. Prior work in this repo: §13 of
+`2026-12-12-basis-free-confinement-level-literature-and-statement.md`.
+
+Proved in `ThricePuncturedLineHalf.lean` (sorry-free; axioms at most `propext`, `Classical.choice`,
+`Quot.sound`), with X(R) = {u : u, 1 − u units}:
+- K1, `no_int_points`: X(ℤ) is empty.
+- K2, `one_sub_mem` and `inv_mem`: X(R) is stable under the S₃ generators.
+- K3, `neg_one_mem_iff`, `two_mem`, `half_mem`: −1 ∈ X(R) iff 2 is a unit, and then 2, ½ ∈ X(R).
+  ℤ[½] is the smallest such ring, with X(ℤ[½]) = {−1, 2, ½}. That last equality is elementary and is
+  cited, not proved in Lean.
+- K4, `neg_qsq_mem` and `framed_weight_eq`: if q and [2] are units then −q² ∈ X(R), and the corpus
+  framed weight q⁻²z_D equals q·(1 + q²)⁻¹, i.e. q times the S₃-image (1 − u)⁻¹ of u = −q². At q = 1 this
+  is the point ½.
+- K5 (cited): the local KZ monodromy at 0 on V_l ⊗ V_½ is R₂₁R₁₂ (Drinfeld–Kohno), which we computed as
+  exactly q^(4L·S). Over ℤ the integral object is the R-matrix over ℤ[q^(±1/2)]. The KZ associator Φ_KZ
+  needs ℚ (ζ(2) and higher MZVs), so it has no integral form to use here.
+
+Limit (what is possible). Over ℤ there are no points, and the ½ does not exist. Over any R the ½ exists
+exactly when X has the point −1 (equivalently 2, or ½), and its q-deformation 1/[2] exists exactly when
+X has the point −q². This locates N43's ½ arithmetically. It does not derive it: Kim's method decides
+which points exist, not which weight a physical term carries, and the braid monodromy (the Betti/étale
+local monodromy) carries no ½. Scope (a).
