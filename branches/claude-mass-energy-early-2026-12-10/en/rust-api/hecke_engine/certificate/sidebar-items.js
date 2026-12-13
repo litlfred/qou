@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"struct":["EngineInfo","IsotopeInfo","MarkovTraceD","SparsePoly","StrandInfo","WitnessCertificate"]};

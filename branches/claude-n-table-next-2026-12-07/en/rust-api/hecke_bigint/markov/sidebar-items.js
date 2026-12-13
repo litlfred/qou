@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["add_into","eval_conv_d","exact_terms","h","mul_s","self_check","trace_of_elem","word_tw","zp_add_scaled"],"struct":["Tracer"],"type":["Tw","ZPoly"]};
