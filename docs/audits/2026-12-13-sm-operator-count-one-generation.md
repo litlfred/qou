@@ -48,3 +48,16 @@ All agree. d=6 without derivatives: 73 (45 without field strengths).
 Derivative operators (needs conformal characters and the equations-of-motion quotient), more
 than one generation, and the comparison with the 36-row catalogue. Completeness of the catalogue
 stays a hypothesis (`CatalogueIsInvariantBasis`); nothing here is Derived.
+
+## Derivative classes: expected values (preregistered before the run)
+Method: Henning et al. §3–4. Single-particle modules are conformal characters with the
+equations of motion removed: at derivative order k a scalar carries Lorentz rep (k/2, k/2), a
+left-handed fermion ((k+1)/2, k/2), a left-handed field strength ((k+2)/2, k/2) (right-handed
+fields swap l and r). Integration by parts is the factor 1/P = ∏_v (1 − D x_v) over the four
+weights v of the vector rep. ΔH corrections are nonzero only at d ≤ 4, so d = 5, 6 are compared
+and d = 4 derivative classes are reported but not compared.
+Expected, one generation, conjugates counted separately:
+- d=6: φ⁴D² 2 (Q_H□, Q_HD); ψ²φ²D 9 (seven Hermitian + Q_Hud and its conjugate);
+  every other derivative class 0 (φ²D⁴, ψ²φD², ψ²D³, Xφ²D², X²D², Xψ²D, XφD³, φ³D³, …).
+- d=5: every derivative class 0.
+- d=6 total 73 + 2 + 9 = 84.
