@@ -65,6 +65,7 @@ from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — certifie
 from pyhecke.gram import z, nf_of_word, nf_tr
 from q_parameter import HA as h  # h = q − q⁻¹
 from witness_base import WitnessBuilder
+from qou_substrate.precision import f64_repr_strings  # 53-bit angles: record them as such, not mpf-padded
 from experimental_constants import ANGLE_H2O_HOH_DEG, ANGLE_H2O_TETRAHEDRAL_DEG
 
 W_BOND = float(nf_tr(nf_of_word((0,))))      # z
