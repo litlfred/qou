@@ -23,6 +23,7 @@ from pmns_theta13_qhyperbolic_lift_probe import t, lift  # noqa: E402
 
 DPS = 50
 set_compute_dps(DPS)
+FIXED = (3, 4)
 GRID = ["0.005", "0.010", "0.015", "0.020", "0.025", "0.030"]
 
 
@@ -105,12 +106,16 @@ def run():
     q1 = mp.mpf(1) + mp.mpf(10) ** -20
     out = {"preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P10",
            "q0": mp.nstr(q0, 30), "grid_sin2_th13": GRID, "rows": []}
-    for arm in (sys.argv[1:] or ["A", "B"]):
+    global FIXED
+    arms_in = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--p12" in sys.argv:
+        FIXED = (1, 2)
+    for arm in (arms_in or ["A", "B"]):
         for p in itertools.permutations((1, 2, 3, 4)):
             if not order3(p):
                 continue
             fixed = [x for x, y in zip((1, 2, 3, 4), p) if x == y][0]
-            if fixed not in (3, 4):
+            if fixed not in FIXED:
                 continue
             for qname, q in (("q0", q0), ("q_to_1", q1)):
                 lab = labels(p, q, arm)
@@ -128,10 +133,15 @@ def run():
                                           "tm2_classical": mp.nstr(1 / (3 * (1 - mp.mpf(g))), 12),
                                           "tm1_classical": mp.nstr(1 - 2 / (3 * (1 - mp.mpf(g))), 12)})
                 out["rows"].append(row)
-    arms = sys.argv[1:] or ["A", "B"]
-    if arms != ["A", "B"]:
+    arms = arms_in or ["A", "B"]
+    if "--p12" in sys.argv:
+        out["preregistration"] = out["preregistration"].replace("#P10", "#P12")
+        name = "pmns-mutau-reflection-p12-lifts.witness.json"
+    elif arms != ["A", "B"]:
         out["preregistration"] += "b"
-    name = "pmns-mutau-reflection.witness.json" if arms == ["A", "B"] else "pmns-mutau-reflection-consistent-cp.witness.json"
+        name = "pmns-mutau-reflection-consistent-cp.witness.json"
+    else:
+        name = "pmns-mutau-reflection.witness.json"
     with open(_HERE / name, "w") as f:
         json.dump(out, f, indent=1, sort_keys=True)
         f.write("\n")

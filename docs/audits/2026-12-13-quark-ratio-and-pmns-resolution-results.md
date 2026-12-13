@@ -254,3 +254,17 @@ Probe: `computations/standard_model/pmns_cp_image_bar_lift_probe.py`. Witness: `
 **What stays an identification.** The CP image is semilinear: on the unit circle q⁻¹ = q̄, so the bar involution there is complex conjugation. At real q₀ the reading "the CP image acts on the mixing-matrix coefficients by complex conjugation" is the antilinear part of CP and is an identification, not derived here. With that reading, P10b's μ–τ reflection (θ₂₃ = 45°, |sin δ| = 1, the deformed TM₁ rule) follows from the corpus CP image with no further twist choice. The remaining named choices are the plain residual generator (t₃; t₁ gives no θ₁₃), the charged-lepton lift kind, and the angle θ₁₃.
 
 **Lean.** `QOU.StandardModel.QHyperbolicKlein.hecke_inverse` (σ(σ − h) = 1) and `qHyperbolic_bar_invariant` (the lift is unchanged under σ ↦ σ − h, sinh ↦ −sinh), sorry-free, stage T2. That the seminormal matrices satisfy σ(q⁻¹) = σ(q)⁻¹ entrywise is checked numerically, not restated.
+
+## P12 — the remaining named choices (preregistered, commit 966c687b5)
+
+Probe: `pmns_mutau_reflection_probe.py B' --p12`. Witness: `pmns-mutau-reflection-p12-lifts.witness.json`. Lean: `QOU.StandardModel.FlavourMuTau.only_sigma3_moves_weak_strand`, `forced_charged_lepton_subgroup_t3` (finite S₄ checks, sorry-free).
+
+**(a) Plain generator.** Of σ₁, σ₂, σ₃ only σ₃ moves the weak strand (Lean). Under the reading "the colourless neutrino sector's residual symmetry acts through the weak strand", the plain generator is t₃. That matches the only plain generator that can reach θ₁₃ (P10b arm B′). The reading stays a reading.
+
+**(b) Charged-lepton Z₃: a negative, and a sharp one.** The P5 premise applied with G_ν = ⟨(34)⟩ forces G_e to fix colour strand 1 or 2 (Lean). With exactly those four lifts, the CP rotation **cannot reach any θ₁₃** on the grid, at q₀ or q → 1. The reactor entry stays at 1e-101 or below. Together with P10b arm A′ (plain t₁, where the P5 premise selects the strand-3 lifts, also unreachable): **for either plain generator, the P5 equivariance premise and θ₁₃ ≠ 0 are incompatible in this setup.** So the lift kinds that do give θ₁₃ in P10b (fixing strand 3 or 4, with plain t₃) are exactly the ones where G_e is *not* normalised by the plain neutrino generator. This matches the literature: in S₄ trimaximal models G_e = ⟨T⟩ and G_ν = ⟨S⟩ do not normalise each other. Reading: P5's equivariance premise has to be dropped for θ₁₃ ≠ 0, and with it P5's derivation of G_e. The choice between the strand-3 and strand-4 lifts (sum-rule shift +0.0049 or −0.0049) stays named.
+
+**(c) Size of θ₁₃.** Not tested, as preregistered: no mechanism on record. Stays a named angle.
+
+**(d) Antilinear part of CP.** Unchanged: an identification at real q₀.
+
+**Net state of N57 after P8–P12.** Derived: θ₂₃ = 45°, |sin δ| = 1 and a deformed TM₁ sum rule, from the corpus CP image (P11) and plain t₃. Named: the size of θ₁₃; the G_e lift kind (strand 3 or 4); the weak-strand reading for t₃; the antilinear identification. Also found: the P5 premise cannot coexist with θ₁₃ ≠ 0.

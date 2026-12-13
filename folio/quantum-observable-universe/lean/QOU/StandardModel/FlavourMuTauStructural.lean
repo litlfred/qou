@@ -86,4 +86,20 @@ theorem forced_charged_lepton_subgroup :
       c 3 ≠ 3 → c 2 = 2 := by
   decide
 
+open Equiv in
+/-- P12 (a): of the three adjacent transpositions, only `swap 2 3` (σ₃) moves the weak strand. -/
+theorem only_sigma3_moves_weak_strand :
+    swap (0 : Fin 4) 1 3 = 3 ∧ swap (1 : Fin 4) 2 3 = 3 ∧ swap (2 : Fin 4) 3 3 ≠ 3 := by
+  decide
+
+open Equiv in
+/-- P12 (b): with neutrino generator `swap 2 3` (strands 3, 4), the P5 premise (subgroup
+invariant up to inversion, moves the weak strand) forces the order-3 element to fix colour
+strand 1 or 2 (indices 0, 1). -/
+theorem forced_charged_lepton_subgroup_t3 :
+    ∀ c : Perm (Fin 4), c ^ 3 = 1 → c ≠ 1 →
+      (swap 2 3 * c * swap 2 3 = c ∨ swap 2 3 * c * swap 2 3 = c ^ 2) →
+      c 3 ≠ 3 → c 0 = 0 ∨ c 1 = 1 := by
+  decide
+
 end QOU.StandardModel.FlavourMuTau
