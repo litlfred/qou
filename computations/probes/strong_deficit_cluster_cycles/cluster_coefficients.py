@@ -15,6 +15,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bond_word_cupcap"))
 import flint  # noqa: E402
+import mpmath as mp  # noqa: E402
+sys.path.insert(0, str(HERE.parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 import bond_word_cupcap_probe as B  # noqa: E402
 from two_row_sparse import TwoRowSparse  # noqa: E402
 
@@ -81,7 +86,7 @@ def labelled_avg(ref, fn):
         for p in perms:
             w = q ** (2 * inv(p)) if arm == "primary" else flint.arb(1)
             num += w * vals["".join(ref[i] for i in p)]; den += w
-        out[arm] = float((-(num / den).log() / LN2).mid())
+        out[arm] = mp.mpf((-(num / den).log() / LN2).mid().str(40, radius=False))
     return out
 
 
@@ -91,12 +96,12 @@ def main():
     for a, b in itertools.product((0, 1), (7, 8)):
         for var in ("over", "under"):
             v = L(R9, k3_word("111", a, b, var), k3_word("111", a, b, var, False))
-            res["P0"][f"K3 a={a} b={b} {var}"] = float(v.mid())
+            res["P0"][f"K3 a={a} b={b} {var}"] = v.mid().str(15, radius=False)
     for var in ("over", "under"):
         v = L(R12, k4_word("1111", var), k4_word("1111", var, False))
-        res["P0"][f"K4 {var}"] = float(v.mid())
+        res["P0"][f"K4 {var}"] = v.mid().str(15, radius=False)
     for k, v in res["P0"].items():
-        print("P0", k, f"{v:.15f}", flush=True)
+        print("P0", k, v, flush=True)
 
     def k3_ratio(var):
         def f(order):
@@ -113,11 +118,11 @@ def main():
         for comp in ("ppp", "ppn", "pnn", "nnn"):
             a = labelled_avg(comp, k3_ratio(var))
             res["K3"][f"{comp} {var}"] = {k: v - 3 for k, v in a.items()}
-            print("c3", comp, var, {k: round(v - 3, 6) for k, v in a.items()}, flush=True)
+            print("c3", comp, var, {k: mp.nstr(v - 3, 6) for k, v in a.items()}, flush=True)
         for comp in ("pppp", "pppn", "ppnn", "pnnn", "nnnn"):
             a = labelled_avg(comp, k4_ratio(var))
             res["K4"][f"{comp} {var}"] = {k: v - 6 for k, v in a.items()}
-            print("L4-6", comp, var, {k: round(v - 6, 6) for k, v in a.items()}, flush=True)
+            print("L4-6", comp, var, {k: mp.nstr(v - 6, 6) for k, v in a.items()}, flush=True)
 
     # Moebius: c4 = (L4 - 6) - sum over the 4 faces of c3(face composition)
     summ = {}
@@ -132,9 +137,13 @@ def main():
             w4 = {"pppp": 1, "pppn": 4, "ppnn": 6, "pnnn": 4, "nnnn": 1}
             cb3 = sum(w3[c] * c3[c] for c in w3) / 8
             cb4 = sum(w4[c] * c4[c] for c in w4) / 16
-            summ[f"{var} {arm}"] = {"c3": c3, "c4": c4, "c3bar": cb3, "c4bar": cb4}
-            print("SUMMARY", var, arm, f"c3bar={cb3:+.6f} c4bar={cb4:+.6f}", flush=True)
+            n = lambda x: mp.nstr(x, 15)  # noqa: E731
+            summ[f"{var} {arm}"] = {"c3": {k: n(v) for k, v in c3.items()}, "c4": {k: n(v) for k, v in c4.items()},
+                                    "c3bar": n(cb3), "c4bar": n(cb4)}
+            print("SUMMARY", var, arm, f"c3bar={mp.nstr(cb3, 6)} c4bar={mp.nstr(cb4, 6)}", flush=True)
     res["summary"] = summ
+    for blk in ("K3", "K4"):
+        res[blk] = {k: {a: mp.nstr(x, 15) for a, x in d.items()} for k, d in res[blk].items()}
     (HERE / "cluster_coefficients.out.json").write_text(json.dumps(res, indent=1) + "\n")
 
 

@@ -79,10 +79,10 @@ def L(rep, g, order, var, procs):
     if tf is None:
         tf = rep.trace([], processes=procs)
     ratio = tb / tf
-    v = float((-ratio.log() / LN2).mid()) if ratio > 0 else None
+    v = (-ratio.log() / LN2).str(15, radius=False) if ratio > 0 else None
     print(f"{g:6s} {order} {var:5s} tau ratio = {flint.arb(ratio).str(12)}  L/ln[2] = {v}   ({time.time() - t:.0f} s)",
           flush=True)
-    return {"ratio": float(ratio.mid()), "L_over_ln2": v}
+    return {"ratio": ratio.str(15, radius=False), "L_over_ln2": v}
 
 
 def main():

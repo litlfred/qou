@@ -4,5 +4,5 @@ K4 ppnn none uniform {'ratio': '-0.0669920624716726', 'L_over_ln2': None} primar
 K4 ppnn positive uniform {'ratio': '0.00247471689837767', 'L_over_ln2': '8.59117379139'} primary {'ratio': '0.00248050589280701', 'L_over_ln2': '8.58782911982'} (2 s)
 K4 ppnn negative uniform {'ratio': '0.00287941891505797', 'L_over_ln2': '8.37435921847'} primary {'ratio': '0.00287280705064546', 'L_over_ln2': '8.37765001876'} (2 s)
 prism pppnnn none uniform {'ratio': '-0.00836152680342454', 'L_over_ln2': None} primary {'ratio': '-0.00776777836921521', 'L_over_ln2': None} (9 s)
-prism pppnnn positive uniform {'ratio': '0.000806725538184134', 'L_over_ln2': '10.1957093512'} primary {'ratio': '0.000807366006462763', 'L_over_ln2': '10.1945733394'} (8 s)
+prism pppnnn positive uniform {'ratio': '0.000806725538184134', 'L_over_ln2': '10.1957093512'} primary {'ratio': '0.000807366006462763', 'L_over_ln2': '10.1945733394'} (9 s)
 prism pppnnn negative uniform {'ratio': '0.000820781169880776', 'L_over_ln2': '10.1709834736'} primary {'ratio': '0.000817533059851291', 'L_over_ln2': '10.1766595396'} (9 s)

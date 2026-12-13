@@ -13,31 +13,37 @@ tensor), so it CUTS the two wires; a bond network under port rule P1 therefore b
 network whose contraction cost is set by the bond graph, not by 2^n or by the two-row block
 dimension (13260 at n = 18). The contraction order is chosen by opt_einsum on shapes only.
 
-Arithmetic: mpmath at DPS digits (no float64). validate() compares with the sparse two-row
+Arithmetic: mpmath at 60 digits (qou_substrate.precision) (no float64). validate() compares with the sparse two-row
 engine of PR #13807 on 9- and 12-strand words.
 """
 from __future__ import annotations
 
 import itertools
+import os
+import sys
 
-import mpmath as mp
+_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
+sys.path[:0] = [os.path.join(_R, "tools", "qou-substrate", "python")]
+import mpmath as mp  # noqa: E402
 import numpy as np
-import opt_einsum as oe
+import opt_einsum as oe  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-DPS = 60
-mp.mp.dps = DPS
+set_compute_dps(60)
 
 
 class SpinNetwork:
     def __init__(self, q):
         self.q = mp.mpf(q)
         q = self.q
-        s = mp.sqrt(q)
         self.two = q + 1 / q
-        u = np.zeros((2, 2), dtype=object); u[:, :] = mp.mpf(0)
-        u[0, 1] = s; u[1, 0] = -1 / s
-        self.u = u
-        e = np.einsum("ab,cd->abcd", u, u)
+        # cap and cup with no square root: cap (x) cup = u (x) u entrywise (q, -1, -1, 1/q)
+        cap = np.zeros((2, 2), dtype=object); cap[:, :] = mp.mpf(0)
+        cap[0, 1] = q; cap[1, 0] = mp.mpf(-1)
+        cup = np.zeros((2, 2), dtype=object); cup[:, :] = mp.mpf(0)
+        cup[0, 1] = mp.mpf(1); cup[1, 0] = -1 / q
+        self.cap, self.cup = cap, cup
+        e = np.einsum("ab,cd->abcd", cap, cup)
         idt = np.zeros((2, 2, 2, 2), dtype=object); idt[:, :, :, :] = mp.mpf(0)
         for a, b in itertools.product(range(2), range(2)):
             idt[a, b, a, b] = mp.mpf(1)
@@ -59,7 +65,7 @@ class SpinNetwork:
             na, nb = next(cnt), next(cnt)
             if kind == "E":
                 ops += [(a, b), (na, nb)]
-                tens += [self.u, self.u]
+                tens += [self.cap, self.cup]
             else:
                 c = self.coef[kind]
                 ops.append((a, b, na, nb))

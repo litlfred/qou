@@ -84,10 +84,11 @@ for arm_name, cf in coef.items():
         acc[band]["resolved"].append(rp((s3 + s4) / ne))
     out = {}
     for b in BANDS:
-        out[f"{b[0]}-{b[1]}"] = {k: float(median(v)) - 1 for k, v in acc[b].items()} | {"n": len(acc[b]["obs"])}
+        out[f"{b[0]}-{b[1]}"] = {k: mp.nstr(median(v) - 1, 15) for k, v in acc[b].items()} | {"n": len(acc[b]["obs"])}
     res[arm_name] = out
     print(arm_name, "  (median R - 1 by band)")
     print(f"  {'band':8s} {'n':>5s} {'observed':>9s} {'pre n_tet=0':>12s} {'pre n_t/4':>10s} {'tet count':>10s} {'resolved':>9s}")
     for bk, v in out.items():
-        print(f"  {bk:8s} {v['n']:5d} {v['obs']:+9.4f} {v['pre0']:+12.4f} {v['pre4']:+10.4f} {v['tetcount']:+10.4f} {v['resolved']:+9.4f}")
+        f = lambda k: mp.nstr(mp.mpf(v[k]), 4)  # noqa: E731
+        print(f"  {bk:8s} {v['n']:5d} {f('obs'):>9s} {f('pre0'):>12s} {f('pre4'):>10s} {f('tetcount'):>10s} {f('resolved'):>9s}")
 json.dump(res, open(os.path.join(HERE, OUT), "w"), indent=1)
