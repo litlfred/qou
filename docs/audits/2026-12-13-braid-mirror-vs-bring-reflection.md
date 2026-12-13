@@ -135,6 +135,32 @@ in §2 is not equivariant for it, so the orientation bit in H₁ stays unlinked.
 need a class map κ′ with κ′∘Φ = (reflection)_*∘κ′. Building that is a new construction, not
 a test of the existing one.
 
+## 2c. Why the walk class cannot see the mirror (post hoc)
+
+Probe: `walk_class_decomposition_probe.py` (output `.out.txt`). Each row counts the triples t
+in the orbit of τ_B where the class set of f(t) equals the action applied to the class set of t.
+
+| Map f | Compared with | Equal | Sets meet |
+|---|---|---|---|
+| one Hurwitz move (any of the four) | identity | 92 / 720 | 182 |
+| Δ | identity | 84 / 720 | 180 |
+| Φ | identity | 0 / 720 | 96 |
+| conj(flipA·c₀) | left translation | 0 / 720 | 72 |
+| α | α_* | **720 / 720** | 720 |
+
+So the walk class is **not a braid invariant**: a single generator changes it on 628 of the
+720 triples. It is a function of the triple that depends on the optimal-walk atlas. It also
+does not follow conjugation, because the walk is based at the identity dart. The only symmetry
+it carries exactly is α, which keeps the base dart and the move costs.
+
+So the question "does the mirror act as the reflection on the walk" is not well posed for
+this κ: no braid operation, mirror or not, acts on it. The union of class sets over the whole
+orbit (206 of the 256 classes) is α-invariant and not r-invariant.
+
+A class that could carry the mirror has to be braid-invariant to begin with. One option is a
+class of the Hurwitz cover itself, the 720-sheeted orbit over the braid group, rather than of
+an atlas walk on Bring. That is a new construction and needs the owner's call.
+
 ## 3. What this does not exclude
 
 - A different walk construction, for instance one that symmetrises over the turn
