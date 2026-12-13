@@ -17,3 +17,11 @@ Reading: the +0.83 % at a = 1/2 is not explained by a closed form on this menu; 
 * Fixed here: `surface_width_probe.py` (and its witness), plus the new probe.
 * **Not changed here** (listed for the owner of each): `coulomb_alpha_one_radius_probe.py:75`, `skin_probe.py:35`, `one_radius_law_probe.py:103,120`. Their recorded medians (law H 4.85 %) should be re-checked; I did not rerun them.
 * Cause (which commit flipped the default) not isolated: `git log -S` shows only the latest commit touching the file.
+
+## 3. Recheck of the other three probes (coordinator request)
+| probe | old committed witness | after `cell="one"` | verdict |
+|---|---|---|---|
+| `one_radius_law_probe` (law H) | H 14.90 %, L2 12.52 %, H1 false | **H 4.848 %**, L2 7.784 %, H1 true | drift in the witness only; the bean's 4.85 % was right and is reproduced |
+| `skin_probe` | L2 12.52 %, T1 7.45 %, T3 6.52 %, K1 true, K4 false | L2 7.784 %, T1 16.27 %, T3 17.80 %, **K1 false, K4 true** | the recorded skin result flips: T3 is worse than L2, so the FCC-core + skin lead fails on the mirror median |
+| `coulomb_alpha_one_radius_probe` | dEC_c1 0.7696, err +0.76 %, c_req 1.0076 | not changed | **unresolved**: `cell="one"` now gives 0.9482 there, so the old "c = 1" number matches today's `q0sq` cell, not `one`. The probe's meaning of "production c = 1" needs the owner; I left its code and witness as committed. |
+Fixed here: law H and skin (code + witnesses). The c_req = 1.0076 and the α-touching claims built on that witness are unverified until the third is settled.
