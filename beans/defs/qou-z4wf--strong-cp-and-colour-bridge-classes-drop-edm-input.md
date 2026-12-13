@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:31:34Z
+updated_at: 2026-12-13T22:50:36Z
 parent: qou-4iop
 ---
 
@@ -100,3 +100,6 @@ Card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es: options 3 full tower H
 
 
 2026-12-13 T8 RESULT (preregistered above): HELD. lean/HeckeTemperleyLieb/OcneanuWeightLevelR.lean, sorry-free, generic field, axioms propext/choice/Quot.sound. ocneanuWeight q (q^(2N+1)/[N+1]_{q^2}) mu = wenzlWeight (N+1) (q^2) mu for every N, mu (q≠0, bracket≠0); row-cap iff under genericity; at N=3 (z3 = q^5/(1+q^2+q^4)) shapes with ≥4 rows vanish (no genericity) and (1,1,1) is nonzero (q^2 not a root of unity). Block prop:sm-colour-homfly-level-three (blind review pass). Local commit on local/homfly-level-r; follow-up PR after #14214 merges (steward asked us to freeze 14214). The level-N = U_q(gl_N) quotient reading stays cited (Wenzl 1988, Orellana, Crampé–Poulain d'Andecy Thm 4.4). conj:sm-colour-stabilizer-action stays OPEN. Next: backups 1, 2, 4 of card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es.
+
+
+2026-12-13 T8 correction: the general level-N bridge (Ocneanu weight at z_N = Wenzl level-N weight) was ALREADY in the corpus as ocneanuWeight_wenzlZR (BraidKnotOctonion/OcneanuMarkovTraceEveryZ.lean), caught by blind review; my duplicate was dropped before any push. What is new: BraidKnotOctonion/OcneanuWeightColourPoint.lean, commutative ring with unit hypotheses: four-plus rows vanish at z_3 (only q and [3]_{q^2} units), (1,1,1) has a unit weight (plus q^2-1, q^4-1, q^6-1 units), and wenzlZR_succ. Strangler clean, result-completeness new 0, blind review pass.
