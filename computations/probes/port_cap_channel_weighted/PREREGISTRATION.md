@@ -196,3 +196,21 @@ term, so it fails at the light end (the deuteron by a factor 6.6), and it oversh
 because it has no Coulomb or asymmetry term. It does not beat the production binding, so by the rule fixed
 above nothing is wired and no Lean class is added. Scope (a): model F alone. The cycle phases `−q^{∓3}` and
 any sum over bond arrangements, which F drops, are untested.
+
+---
+
+## Addendum D (2026-12-13, before this test runs): cycle phases with every available bond
+
+Model F dropped the cycle bonds. Test whether they only contribute phases. Every available bond (all strand
+pairs between neighbouring nucleons, one bond each), in lexicographic order of (lower strand, higher strand),
+band chirality ±, `L = −ln tr`.
+
+- **D1 deuteron**: 6 strands, 9 bonds (K₃,₃), rank `r = 5`, cycle bonds `c = 4`. Exact in `ℤ[q, q⁻¹]`.
+- **D2 ⁴He** (tetrahedron, 12 strands, 54 bonds, `r = 11`, `c = 43`), standard modules mod two primes, only
+  if it runs within the time limit.
+
+Prediction P (from the triangle only): `tr = (−1)^c · q^{∓3c} · d^{−r}`. If P holds, the chirality-averaged
+real part of `L` is exactly `r ln d`, so the cycle phases cancel between the two chiralities and model F stands
+as the chirality-symmetric answer (and keeps failing at the deuteron). If P fails, the actual trace is reported
+and its `L/ln d` at `q₀` is compared with model F's `r`. No AME number enters beyond the Addendum C ratio test,
+which is rerun on whatever `L` comes out, with the same no-wiring rule.
