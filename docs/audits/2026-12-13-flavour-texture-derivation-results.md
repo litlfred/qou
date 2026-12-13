@@ -1,0 +1,101 @@
+# Flavour texture parameters: results (2026-12-13)
+
+Preregistration: [`2026-12-13-flavour-texture-derivation-preregistration.md`](2026-12-13-flavour-texture-derivation-preregistration.md)
+(commit `25fa1211c`, before any compute). Probe:
+[`computations/standard_model/flavour_residual_symmetry_bring_probe.py`](../../computations/standard_model/flavour_residual_symmetry_bring_probe.py),
+witness `flavour-residual-symmetry-bring.witness.json`. Exact arithmetic (sympy,
+algebraic numbers), no measured value read, `selected = none`.
+
+## Summary
+
+| Parameter (class) | Verdict | Why |
+|---|---|---|
+| Generation group (`BringA4SeesawPMNSClass`, "Bring-A₄") | **named premise** | Aut(Bring) = S₅ acts on H⁰(K) as the 4-dim irrep V₄⊗sign. No 3-dim summand exists for S₅ or A₅. A 3-dim summand appears only after choosing a point stabiliser S₄ ⊂ S₅ (then H⁰(K) = sign ⊕ 3′, 3′ the octahedral rotation rep). The choice of the fifth point is the premise. |
+| Tri-bimaximal pattern (same) | **named premise** | In S₄ on 3′ there are four residual-symmetry PMNS patterns (below). TBM is one of them; the choice G_e = Z₃ over Z₄ is a premise. Preregistered rule: not unique ⇒ not derived. |
+| Reactor correction (t₁, t₂) | **free on this route** | Every non-degenerate pattern has θ₁₃ = 0 or the fully democratic row; θ₁₃ ≠ 0 needs a symmetry-breaking input. Matches the literature (residual S₄ gives θ₁₃ = 0). |
+| CKM steps a_u, a_d, c_d, w₂₃ (`ComplexSkewCayleyJarlskogClass`) | **not reachable by residual symmetry**, scope (a) | Quark residual pairs in the same S₄ give only V = 1 (up to permutation) or large mixing (4/9, 1/3, 1/4 moduli). No small hierarchical CKM. |
+| φ₁ = π/2, z₁₃ = 0 | **named premises** (already proved consequences, not derivations) | The Lean proves J is maximal at φ₁ = π/2; choosing the maximum is a selection principle. z₁₃ = 0 is the nearest-neighbour texture. |
+| y_μ = 3 y_s, y_d = 3 y_e (`HeavyQuarkGeorgiJarlskogBridgeClass`) | **leading order only; the second follows from the first** | See T4. |
+| y_b = y_τ, y_t = g_U, c₁₀ | **named premises** (not attacked here) | Minimal 5̄ Higgs; top-gauge unification; c₁₀ is logged across four arms ([3]², 9, [3]²−1, [3]) in `heavy_quark_unification_rg_probe.py`. |
+| m_{D,i}, M_R | not attacked | M_R is the shared k = 14 threshold (ledger §3b.3). |
+
+## T1. The group on H⁰(Σ₄, K)
+
+The canonical map of the genus-4 Bring curve is its embedding in the hyperplane
+{Σx = 0} ≅ P³, so H⁰(K) ≅ V₄ ⊗ χ for a character χ of S₅. The transposition
+(12) has exactly 6 fixed points on the curve: on x₁ = x₂ = a the resultant
+eliminating x₅ is 36(4a³ + 3a²y + 2ay² + y³)², the cubic has discriminant −200,
+and each root gives two distinct points (gcd of degree 2). The −1 eigenspace has
+no curve points. Eichler: tr((12) | H⁰(K)) = 1 − 6/2 = **−2** = χ_{V₄⊗sign}.
+Cross-check: the 3-cycle acts freely, trace 1 on both candidates;
+Riemann–Hurwitz 6 = 2(2·1 − 2) + 6.
+
+Restrictions: A₅ → 4-dim irreducible (so golden-ratio mixing, which needs the
+3 of A₅, is **not** available on this route); S₄ (point stabiliser) → sign ⊕ 3′;
+A₄ → 1 ⊕ 3.
+
+## T2. PMNS patterns in S₄ on 3′ (and on 3; identical)
+
+G_e cyclic with three distinct eigenvalues (types (3,1), (4)); G_ν one of the 4
+Klein subgroups with three distinct characters. Moduli |U|² up to permutation:
+
+| G_e | pattern | name |
+|---|---|---|
+| Z₃ | (2/3, 1/3, 0; 1/6, 1/3, 1/2; 1/6, 1/3, 1/2) | tri-bimaximal |
+| Z₃ | all 1/3 | democratic (trimaximal both ways) |
+| Z₄ | (1/2, 1/2, 0; 1/4, 1/4, 1/2; 1/4, 1/4, 1/2) | bimaximal |
+| Z₄ | (1, 0, 0; 0, 1/2, 1/2; 0, 1/2, 1/2) | one angle zero |
+
+Four patterns, so the decision rule gives **named premise**. Comparison
+boundary only (not used above): none of the four has sin²θ₁₃ ≈ 0.022, so the
+charged-lepton correction (t₁, t₂) carries θ₁₃ on any choice.
+
+## T3. CKM patterns in the same group
+
+Four patterns: identity/permutation, (1/9, 4/9, 4/9 circulant), (1/3, ½ ± √3/6
+mix), bimaximal. Preregistered rule: no pattern other than the identity has all
+off-diagonal moduli below 1/2, so the hierarchical CKM is not a residual-symmetry
+output here. Scope (a): this route, this group. It does not exclude a CKM
+from symmetry breaking.
+
+## T4. Georgi–Jarlskog exactness
+
+For M_d = [[0, A], [A, B]], M_e = [[0, A], [A, −3B]], ε = A/B:
+
+- exact: det M_e = det M_d (so m_e m_μ = m_d m_s), tr M_e = −3 tr M_d;
+- m_μ/m_s = (3 + √(9 + 4ε²))/(1 + √(1 + 4ε²)) = 3 − 8ε²/3 + O(ε⁴), equal to 3 only at ε = 0;
+- m_d/m_e = m_μ/m_s **exactly** (from the determinant).
+
+Consequences for `HeavyQuarkGeorgiJarlskogBridgeClass`: (i) the field
+`down_three_electron_eq` is implied by `muon_three_strange_eq` together with the
+texture's determinant equality, so the class carries one redundant field; (ii)
+read literally (exact equalities) both fields hold in the 1–2 texture only with a
+massless first generation. The honest exact content is trace −3 and equal
+determinants; "= 3" is a leading-order statement in ε².
+
+## T5. Arm reporting
+
+`ckm-full-3gen-jarlskog.witness.json` has five arms, `selected = none`. The
+scorecard row (§3.4a) takes |V_ub| and J_CP from `common_2gev_tbm_q0_framed`
+(−0.15σ, +0.18σ; the unframed arm gives −3.41σ, −1.65σ) and |V_cb|, δ_CKM from
+`common_2gev_tbm_unframed` (+0.09σ; the framed arm gives +1.78σ). Taking each
+observable from the arm that scores best is selection against the target at
+the reporting layer. Not changed here: it moves a scored row, so it waits on
+the owner. The scored arms also take a_u, a_d from measured 2 GeV quark masses
+(√(m_u/m_c)/2, √(m_d/m_s)/2), so the CKM row is conditional on measured quark
+masses, not only on the class.
+
+## Literature
+
+Lam 2008 (S₄ minimal for TBM residual symmetry); Altarelli–Feruglio 2006 (A₄,
+`altarelli-feruglio2006`); Harrison–Perkins–Scott 2002 (`harrison2002`);
+Everett–Stuart 2009 (A₅ golden ratio); Georgi–Jarlskog 1979
+(`georgi-jarlskog1979`). Not ingested (arxiv blocked); the residual-symmetry
+enumeration here is recomputed, not quoted.
+
+## Proposed N-table rows (not applied)
+
+- **N-flavour-1** choice of point stabiliser S₄ ⊂ Aut(Bring) (generation 3′).
+- **N-flavour-2** charged-lepton residual subgroup G_e = Z₃ (TBM) vs Z₄ (BM).
+- **N-flavour-3** reactor correction (t₁, t₂), free.
+- **N-flavour-4** CKM nearest-neighbour steps and φ₁ = π/2 (maximal-J principle).
