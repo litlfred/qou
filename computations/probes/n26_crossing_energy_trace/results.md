@@ -27,3 +27,13 @@ general bound.
   replacement.
 - The writhe channel `p − m` is already invariant under cancelling pairs and conjugation (Lean,
   `writhe_part_invariant`).
+
+## Homogeneous words: top coefficient (preregistration-homogeneous-top.md, 2026-12-13)
+
+H1 held on 150/150 random homogeneous words (n ≤ 5, length ≤ 8): the coefficient of
+z^{k−(n−1)} in the Ocneanu trace is ∏ t_i, with t_i = a (generator i positive),
+(−1)^{c_i−1} a⁻¹ (negative, c_i letters), a − a⁻¹ (absent). It is never zero, so MFW is sharp,
+d = p + m, on every sampled homogeneous word. This reproduces Cromwell's Murasugi-sum product
+formula (Cromwell 1989). H2 held: on 60/60 non-homogeneous words the formula fails (there the
+top coefficient is 0 in every sampled case or differs). Scope: a finite exact check, not a proof.
+Lean status: positive words proved (`positive_word_sharp`); mixed-sign homogeneous not proved.
