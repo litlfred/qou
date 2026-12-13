@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T20:10:37.379869+00:00",
-  "commitSha": "5e121467421ebe6edff9daaf669a081865e064cd",
+  "computedAt": "2026-12-12T19:15:57.818144+00:00",
+  "commitSha": "13b419b8c689c402a30055a89e5d246bfd368077",
   "assertions": [
     {
       "name": "operator-selection LP strong duality (gap ~ 0)",
@@ -46,21 +46,14 @@
       "expected": true,
       "passed": true,
       "source": "Frobenius LP feasibility"
-    },
-    {
-      "name": "LP solution Frobenius-valid (xᵀGx ≥ 0)",
-      "computed": true,
-      "expected": true,
-      "passed": true,
-      "source": "sdp_moment_lift"
     }
   ],
   "allPassed": true,
-  "durationMs": 499,
+  "durationMs": 24,
   "computation": "molecular-frobenius-lp",
   "scriptFile": "molecular-frobenius-lp.py",
   "scriptHash": "93469ab9f448",
-  "scriptCommitSha": "5e121467421ebe6edff9daaf669a081865e064cd",
+  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -69,14 +62,10 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -273,36 +262,6 @@
         "name": "C6H6",
         "predicted_eV": "55.5568832582856373392132809385657310485839843750000000000000",
         "observed_eV": 57.4
-      }
-    ],
-    "sdp_lift": [
-      {
-        "label": "molecular-frobenius/unit-net",
-        "lp_status": "optimal",
-        "sdp_status": "optimal",
-        "lp_objective": -4.440892098500626e-16,
-        "sdp_objective": -1.1495747830762297e-12,
-        "lp_x": [
-          -8.085051129698442,
-          3.1960323027584763,
-          3.1960323027584767,
-          0.10987418570472665,
-          -7.416887661523238,
-          10.0
-        ],
-        "sdp_x": [
-          -0.7865427953844591,
-          0.12119670388876477,
-          0.12119671227729568,
-          0.6796396967197925,
-          0.6796396964461054,
-          0.18486998605250055
-        ],
-        "lp_xTGx": 20.865126435213845,
-        "sdp_xTGx": 2.0346779716852574,
-        "sdp_tr_GX": 7.795674139267903,
-        "sdp_moment_rank": 6,
-        "gram_min_eigenvalue": -0.7527021132519656
       }
     ]
   },

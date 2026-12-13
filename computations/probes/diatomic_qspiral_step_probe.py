@@ -13,7 +13,7 @@ S = {"H2": ("h2","H","H"), "HCl": ("hydrogen-chloride","H","Cl"), "N2": ("nitrog
      "Br2": ("bromine","Br","Br"), "I2": ("iodine","I","I")}
 d = {}
 for m, (k, A, B) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     d[m] = (mp.mpf(per[A]+per[B])/2, mp.mpf(str(c["r_e"]))/a0)
 maps = {}
 for nm, s in dict(q=q, r=r, q2=q**2, r2=r**2).items(): maps["geo_"+nm] = lambda p, s=s: s**(p-1)

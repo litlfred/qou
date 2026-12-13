@@ -18,7 +18,7 @@ P = dict(H2=(1,1,1,"h2"), HCl=(1,3,1,"hydrogen-chloride"), N2=(2,2,3,"nitrogen")
 G = {"g1": lambda a, b: mp.mpf(1), "g2": lambda a, b: mp.mpf(a+b)/2, "g3": lambda a, b: q**(mp.mpf(a+b)/2-1)}
 rho = {}
 for m, (a, b, n, k) in P.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     rho[m] = mp.mpf(str(c["r_e"]))/a0
 out = {"lambda_C_A": _F(lamC_A), "Q": _F(Q), "rho": {m: _F(v) for m, v in rho.items()}, "maps": {}}
 for ln, Lv in L.items():
