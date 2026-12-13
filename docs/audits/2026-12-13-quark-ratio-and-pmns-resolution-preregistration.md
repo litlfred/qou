@@ -136,3 +136,21 @@ and the Hecke relation gives t_i² = 1. Checked at q₀: t_i is symmetric; t₁t
 3. The value at q₀, reported; the PDG comparison comes after the verdict.
 
 **Outcome rules.** If question 2 passes, the orientation premise is removed and the value is reported as a candidate, Conditional on the P5 premises plus the q-hyperbolic lift. If question 1 fails, the subgroup choice still needs the P5 premises.
+
+## P9 — μ–τ breaking from a separate weak braid parameter (preregistered 2026-12-13, before any run)
+
+**Owner prompt:** "work μ–τ". P8 plus the Lean lemma `QOU.StandardModel.QHyperbolicKlein.reactor_entry_vanishes` show the reactor entry is zero whenever (H1) the ν generator is an involution, (H2) it is self-adjoint for the form, and (H3) the charged-lepton lift fixes the common +1 vector. So μ–τ breaking needs one of H1–H3 to fail. This test looks at the one corpus source that is not a convention: the weak braid parameter, which the corpus leaves unstated (N30: colour braid parameter q = t³, weak parameter unstated).
+
+**Setup.** As P8 setting (ii) (Gelfand–Tsetlin basis, G_ν = ⟨(12)⟩ lifted by t₁) and setting (i) (Klein pair t₁, t₃). Generators σ₁, σ₂ act on colour strands (1,2,3); σ₃ joins colour strand 3 to weak strand 4. Arms:
+
+| arm | σ₁, σ₂ at | σ₃ at | meaning |
+|---|---|---|---|
+| control | q₀ | q₀ | must reproduce P8 (reactor 0) |
+| W | q₀ | q₀^{1/3} | q₀ is the colour parameter t³; weak is t |
+| C | q₀³ | q₀ | q₀ is the weak t; colour is t³ |
+
+Same eight order-3 G_e lifts as P8. Lifts t_i built with each generator's own parameter. Not a Hecke representation once parameters differ; that is recorded, not hidden.
+
+**Reported for every arm and lift:** reactor entry |U_e3|², the μ–τ asymmetry |U_μ3|² − |U_τ3|², whether t₁t₃ commute, whether H3 holds (‖M u − u‖).
+
+**No pass/fail against data.** Nothing is selected by agreement with PDG; all arms and lifts are reported. If W or C gives a nonzero reactor, it is a candidate source conditional on N30 (a named choice), not a derivation. mpmath 50 dps, proton q₀.
