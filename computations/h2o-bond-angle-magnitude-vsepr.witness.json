@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:05:49.724924+00:00",
-  "commitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
+  "computedAt": "2026-12-13T02:58:19.524738+00:00",
+  "commitSha": "1114d591a1e6cf28672c0380e7eb644c7430510b",
   "assertions": [
     {
       "name": "model self-validates: equal weights ⇒ tetrahedral 109.47°",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "h2o-bond-angle-magnitude-vsepr",
   "scriptFile": "h2o_bond_angle_magnitude_vsepr.py",
-  "scriptHash": "14794344423a",
-  "scriptCommitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
+  "scriptHash": "0374bbedba64",
+  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,11 +36,9 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -63,8 +61,8 @@
     "phi_LL_coulomb_n1_deg": 112.2840057563353,
     "theta_pred_n2_deg": 107.04894342031066,
     "theta_pred_n6_deg": 107.85187268770528,
-    "narrowing_pred_n1_deg": "2.76477886425744090459488688793499022722244262695312500000000",
-    "narrowing_observed_deg": "4.97119999999999961914909363258630037307739257812500000000000",
+    "narrowing_pred_n1_deg": "2.764778864257441",
+    "narrowing_observed_deg": "4.9712",
     "finding": "Trace-weighted VSEPR (Coulomb, no fit) predicts θ_HOH ≈ 106.71° — narrowing ≈2.8° vs observed 5.0°. Right sign + order of magnitude; the 10% q-exact trace asymmetry under-predicts the full shift by ~2×. The residual is honest (not fitted): closing it would require a tuned kernel/asymmetry, forbidden by the no-magnitude-fit rule. Self-validates at equal weights (109.47°)."
   }
 }
