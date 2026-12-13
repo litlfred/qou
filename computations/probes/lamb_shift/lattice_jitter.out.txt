@@ -1,0 +1,5 @@
+<x^2>_q = 0.6902248674  (q->1 limit diverges as log)
+IR/UV ratio ([2]+2)/([2]-2) = 368.078  ln = 5.90829
+Z that matches ln(1/(Z a)^2)=that ln: 7.1427
+Z^4 O/C = 3.1605  data 2.786
+H 1S shift cm^-1 0.270892  C VI/H data 723.54  Z^4 1296
