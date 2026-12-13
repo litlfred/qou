@@ -284,9 +284,25 @@ algebraic core is **Lean**).
     `Comodule.act_tensor_of_mem_tangentLie` and `Comodule.act_end_eq_adActL`
     (premise (a) on `End(L)` follows from (a) on `L` once evaluation is a
     comodule map).
-  Still to build: the comodule structure on `End(L)` for finite free `L`, which
-  needs the antipode to reverse products and coproducts. Neither fact is in
-  Mathlib at our pin.
+  - `QOU/MathlibExt/Antipode.lean`: the antipode reverses products,
+    `S (a b) = S b · S a` (`antipode_mul_rev`), and coproducts,
+    `Δ ∘ S = (S ⊗ S) ∘ τ ∘ Δ` (`comul_antipode`), via the convolution product
+    `cv f g = μ ∘ (f ⊗ g) ∘ Δ` (Sweedler Prop. 4.0.1; Kassel Thm. III.3.4).
+    Neither was in Mathlib at our pin.
+  - `QOU/MathlibExt/EndComodule.lean`: for `L` free of finite rank with basis
+    `b`, `δ (b k) = Σ i, c k i ⊗ b i`, the matrix coefficients satisfy
+    `Δ (c k i) = Σ j, c k j ⊗ c j i` and `ε (c k i) = δ_{k i}`; the coaction
+    `δ_E (E k l) = Σ i j, S (c j l) · c k i ⊗ E i j` makes `End(L)` a comodule
+    (`endComodule`) and evaluation `L ⊗ End(L) → L` a comodule map
+    (`eval_comm`). No commutativity of `A` is used. With `End(L)` on the left
+    of the evaluation one would need the inverse antipode, which a general Hopf
+    algebra lacks, so the order `L ⊗ End(L)` is the one that works.
+  - `QOU/VariationalBicomplex/EndComoduleAction.lean`:
+    `act_endComodule_eq_adActL` discharges the evaluation hypothesis. For a
+    finite free comodule `L` over a Hopf algebra, a tangent vector at the
+    counit that acts on `L` as `ad y` acts on `End(L)` as `[ad y, -]`, with no
+    further hypothesis. Premise (a) on `End(L)` therefore reduces to premise
+    (a) on `L`, which is the definition of `Lie(G)`.
 * **Open**: stating (a) and (b) in the core (or deriving them),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
   Haar integral and this route does not apply.

@@ -1884,8 +1884,10 @@ import QOU.MassTheory.XbotBottomEdgeLemmas
 import QOU.MassTheory.YLambdaNormalizationSign
 import QOU.MassTheory.YangMillsVacuumFlat
 import QOU.MassTheory.tau_leptonic_universality
+import QOU.MathlibExt.Antipode
 import QOU.MathlibExt.Comodule
 import QOU.MathlibExt.ConvolutionDual
+import QOU.MathlibExt.EndComodule
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibInfra.ConfinementLayerTower
@@ -3695,6 +3697,7 @@ import QOU.VariationalBicomplex.HelmholtzFromComplement
 import QOU.VariationalBicomplex.HelmholtzSkewDerivations
 import QOU.VariationalBicomplex.NormalisedInvariantTrace
 import QOU.VariationalBicomplex.PointDerivationLeibniz
+import QOU.VariationalBicomplex.EndComoduleAction
 import QOU.VariationalBicomplex.ObservabilityDualityH1
 import QOU.VariationalBicomplex.UniversalCalculusContraction
 import QOU.VariationalBicomplex.WeylAveraging
