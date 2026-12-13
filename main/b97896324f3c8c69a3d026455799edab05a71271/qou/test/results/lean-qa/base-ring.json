@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 8.9,
+  "output_sha256": "8c766381721a6cf0e99a7b8353085cb5adc8210db1877277aa45194e08a141ba",
+  "output_head": "NEW  BraidKnotOctonion/OcneanuWeightRowColumn.lean  field-class: 0 -> 1\nSTALE BraidKnotOctonion/HeckeWedderburnGeneral.lean  field-class: 6 -> 4  (run --shrink)\nSTALE BraidKnotOctonion/JimboActionKernel.lean  field-tactic: 3 -> 2  (run --shrink)\nSTALE BraidKnotOctonion/TLKernelConvention.lean  field-class: 4 -> 3  (run --shrink)\nSTALE BraidKnotOctonion/TraceQuotGeneric.lean  field-class: 7 -> 6  (run --shrink)\nSTALE HeckeTemperleyLieb/OcneanuWeightMarkovCorner.lean  field-tactic: 4 -> 1  (run --shrink)\nSTALE HeckeTemperleyLieb/QHeatKernelModeSet.lean  field-class: 1 -> 0  (run --shrink)\nSTALE HeckeTemperleyLieb/QHeatKernelRecursion.lean  field-class: 1 -> 0  (run --shrink)\nSTALE HeckeTemperleyLieb/QHeatKernelRecursion.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE HeckeTemperleyLieb/QJucysMurphyEigen.lean  field-tactic: 2 -> 0  (run --shrink)\nalgebraic side: 1483 files (baseline 1201, field-bound exceptions 290); totals {'field-class': 3066, 'field-tactic': 2702}; grew 1, stale 9",
+  "counts": {
+    "fail": 1
+  }
+}

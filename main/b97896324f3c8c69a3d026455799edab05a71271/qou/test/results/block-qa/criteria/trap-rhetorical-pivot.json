@@ -1,0 +1,17 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-rhetorical-pivot",
+ "family": "one-voice",
+ "commit": "b97896324f3c8c69a3d026455799edab05a71271",
+ "counts": {
+  "pass": 3332,
+  "fail": 7
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 62,
+  "agent:pass": 2947,
+  "script:pass": 385,
+  "agent:fail": 7
+ }
+}

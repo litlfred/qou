@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 87.3,
+  "output_sha256": "3075e140283eb099e223c5001139dfe0f669c9e0eba99ba06db98c37824614ac",
+  "output_head": "GREW   QOU/Transcendental/Zeta/WeilPositivity.lean  0 -> 3\nDRAINED QOU/Transcendental/MassTheory/ArchimedeanLimitEndpoints.lean  9 -> 6  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/ComplexDilogReflectionExt.lean  13 -> 10  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/DilogPartBAEAssembly.lean  9 -> 5  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge.lean  20 -> 7  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean  14 -> 11  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/HyperbolicMetric.lean  42 -> 9  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/KZHolonomy/ArtinGeneration.lean  36 -> 30  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/KZHolonomy/ConfRegions.lean  19 -> 7  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/KZHolonomy/LocalMonodromy.lean  39 -> 11  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/KohnoAssembly.lean  43 -> 1  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/NZVolumeInteriorMax.lean  21 -> 15  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/SegmentCollisionDatum.lean  10 -> 5  (lower the baseline)\nper-theorem debt: 5095 (baseline 5106), grew 35, drained 12, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-lean-compiles",
+ "family": "proof-integrity",
+ "commit": "b97896324f3c8c69a3d026455799edab05a71271",
+ "counts": {
+  "pass": 104
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 1077,
+  "script:pass": 104
+ }
+}

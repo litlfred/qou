@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-conditional-class-banner",
+ "family": "proof-integrity",
+ "commit": "b97896324f3c8c69a3d026455799edab05a71271",
+ "counts": {
+  "pass": 666
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 665,
+  "script:n/a": 76,
+  "agent:pass": 1
+ }
+}
