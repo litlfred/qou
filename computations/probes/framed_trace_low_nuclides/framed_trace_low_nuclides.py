@@ -15,7 +15,8 @@ from q_parameter import Q_50_DIGIT_STR
 from _li_2_q_util import flavor_split_leading
 import mass_binding_dashboard as D
 
-mp.mp.dps = 60
+from _precision import set_compute_dps
+set_compute_dps(60)
 q = mp.mpf(str(Q_50_DIGIT_STR))
 h = q - 1 / q
 delta = flavor_split_leading(q)
@@ -55,7 +56,7 @@ def framed(word, N):
         dtag = dp / cp
         scal *= cp
         _EXTRA.append(dtag)
-        new.append((1.0, float(dtag), g))
+        new.append((1.0, float(dtag), g))  # float64-ok: dtag is an integer-valued template tag keying the d-template table, not a computed quantity
     return scal, new
 
 
