@@ -2,7 +2,7 @@
 # qou-frso
 $schema: bean/1.0.0
 title: 'Framing spin-orbit: the 2l+1 shape is derived, the scale is not'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -142,3 +142,6 @@ Claimed by the kaon-selection thread (session https://claude.ai/code/session_015
 
 ## 2026-12-13 - released
 Released by the kaon-selection thread: the memory-migration thread has claimed this bean (collision noted by the coordinator).
+
+## 2026-12-13 - claimed
+Claimed by the memory-migration thread (session https://claude.ai/code/session_0151ZZJyCab2SUpmfe9FPccN), with the kaon thread's release above. First step: literature on the factor 1/2 in f = (q-1)omega/2 (Dirac RMF spin-orbit strength, pseudospin), then a preregistered probe.
