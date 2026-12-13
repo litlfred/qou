@@ -71,3 +71,39 @@ braided models as such; Haag duality can still hold for a simple (or isotypic) c
 Consequence for the QU presheaf: on open objects, the axiom to adopt is "Haag duality for
 complements whose endomorphism algebra is a factor", matching algebraic QFT, where local algebras
 are factors. Whether the QU complements are factors is not checked.
+
+## Do the QU models satisfy Haag duality? (negative on open objects, scope (a))
+
+The QU structure (`quantum-universes/quantum-universe.lean`) is a balanced braided category with a
+Hopf–Haar aether object `A`; the standard models are Hecke / Temperley–Lieb categories
+(Rep U_q(sl₂) at generic q, Peter–Weyl truncations `A_{≤J}`).
+
+Lean (sorry-free, general braided monoidal category):
+
+- `haagDual_unit_left_iff_factor`: Haag duality for the empty region `𝟙` with complement `Y` is
+  exactly the factor condition, "every central `z ∈ End Y` is a scalar from `End 𝟙`".
+- `braiding_commutesWithComplement`, `haagDual_self_braiding_local`: if `End X` whiskers the same
+  on both sides (e.g. `End X` = scalars, `X` simple), the braiding `β_{X,X}` lies in the
+  commutant of the complement, so Haag duality on `X ⊗ X` forces `β_{X,X} = f ▷ X`.
+
+Model instances (hand arguments from standard representation theory, NOT Lean-checked):
+
+1. **Complement = aether `A_{≤J}`, J ≥ 1/2.** `A_{≤J} = ⊕_{j≤J} V_j ⊗ V_j*` has one isotypic
+   projection per `j`; each is central in `End A` and none but 0, 1 is a scalar. By
+   `haagDual_unit_left_iff_factor`, Haag duality fails already for the vacuum region.
+2. **Region = complement = fundamental `V = V_{1/2}`.** `End V = k` (Schur), so
+   `haagDual_self_braiding_local` applies: Haag duality would make `β_{V,V}` a scalar. But on
+   `V ⊗ V = V_0 ⊕ V_1` the braiding has the two Hecke eigenvalues `q` and `−q⁻¹` (Kassel,
+   *Quantum Groups*, VIII; the corpus Hecke relation `(σ − q)(σ + q⁻¹) = 0`), distinct for
+   `q² ≠ −1`. So Haag duality fails. The cause is fusion: `End(X ⊗ Y)` is larger than
+   `End X ⊗ End Y`, and the braiding is the extra element.
+
+Reading: in a non-trivially braided QU model, a region and its complement do not factorise, so
+Haag duality on open objects fails for the aether complement and for simple complements alike.
+This matches the gauge-theory literature, where the algebra of a region has a centre and Haag
+duality fails (Casini–Huerta–Rosabal, arXiv:1312.1183, *Remarks on entanglement entropy for gauge
+fields*, not held in the library). So E2 restates the presheaf axiom correctly in standard form,
+but the QU models do not satisfy that form on open objects. Restriction on the closed sector
+End(𝟙_a) stays free (commutative, aether thread #14117); on open objects it needs a choice of
+centre (an "electric/magnetic centre" choice in the gauge-theory language), which is a new named
+choice, not a derivation.

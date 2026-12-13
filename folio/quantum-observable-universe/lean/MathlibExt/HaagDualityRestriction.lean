@@ -213,6 +213,26 @@ theorem haagDual_factor {η : 𝟙_ C ⟶ Y} {ε : Y ⟶ 𝟙_ C} (hv : η ≫ �
   rw [vacuumRestrict_whiskerLeft] at h
   exact h.symm
 
+/-- **Vacuum region.** Haag duality for the empty region `𝟙` with complement `Y` is exactly the
+factor condition: every central `z ∈ End Y` is a scalar from `End 𝟙`. -/
+theorem haagDual_unit_left_iff_factor (Y : C) :
+    HaagDual (𝟙_ C) Y ↔
+      ∀ z : Y ⟶ Y, (∀ g : Y ⟶ Y, z ≫ g = g ≫ z) → ∃ c : 𝟙_ C ⟶ 𝟙_ C, 𝟙_ C ◁ z = c ▷ Y := by
+  constructor
+  · intro hH z hz
+    exact haagDual_central hH hz
+  · intro h F hF
+    set z := (λ_ Y).inv ≫ F ≫ (λ_ Y).hom with hzdef
+    have hFz : F = 𝟙_ C ◁ z := by rw [id_whiskerLeft, hzdef]; simp
+    have hz : ∀ g : Y ⟶ Y, z ≫ g = g ≫ z := by
+      intro g
+      have e := hF g
+      rw [id_whiskerLeft] at e
+      have e2 := congrArg (fun k => (λ_ Y).inv ≫ k ≫ (λ_ Y).hom) e
+      simpa [hzdef, Category.assoc] using e2
+    obtain ⟨c, hc⟩ := h z hz
+    exact ⟨c, hFz.trans hc⟩
+
 end Factor
 
 /-! ## P5: the presheaf law -/
@@ -322,6 +342,23 @@ theorem haagDual_iff_left_under (X Y : C) : HaagDual X Y ↔ HaagDualLeft Y X :=
       simp only [Iso.symm_hom]
       rw [← cancel_mono (β_ Y X).hom]
       simp [braiding_naturality_right])
+
+/-- **The braiding lies in the commutant of the complement** when `X`'s endomorphisms whisker the
+same on both sides (for example when `End X` consists of scalars from `End 𝟙`, as for a simple
+object over an algebraically closed field). -/
+theorem braiding_commutesWithComplement {X : C} (hsc : ∀ g : X ⟶ X, X ◁ g = g ▷ X) :
+    CommutesWithComplement (β_ X X).hom := by
+  intro g
+  rw [braiding_naturality_right, hsc g]
+
+/-- **Haag duality makes the self-braiding local.** If `X ⊗ X` satisfies Haag duality and
+`End X` whiskers the same on both sides, the braiding `β_{X,X}` is an operator on the first factor
+alone: `β_{X,X} = f ▷ X`. In a Hecke-type model, where `β` on `V ⊗ V` has two distinct
+eigenvalues `q` and `-q⁻¹` while `f ▷ V` is a scalar for simple `V`, this is impossible, so Haag
+duality fails there. -/
+theorem haagDual_self_braiding_local {X : C} (hH : HaagDual X X)
+    (hsc : ∀ g : X ⟶ X, X ◁ g = g ▷ X) : ∃ f : X ⟶ X, (β_ X X).hom = f ▷ X :=
+  hH _ (braiding_commutesWithComplement hsc)
 
 end Braided
 
