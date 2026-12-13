@@ -124,3 +124,24 @@ does not survive as a chiral-limit reading.
 = the physical point, F_pi = m_p hbar_q, then F = F_pi/(1 + y l4bar) with lattice l4bar)
 gives F about 86.7 MeV against FLAG's F about 86.2 MeV. That uses the lattice l4bar and was
 seen after the run, so it is a hypothesis for a new preregistration, not a result.
+
+## 7. Length scales under the force-scale reading (owner 14:09Z)
+
+Owner: *"does this help break apart the length issues? needed three length scales"* (with
+the diatomic-spectra work, where the H2 bond length needed lambda_C and alpha, and the
+nuclear length lambda-bar_pi was 3.7e4 too small; /mnt/project-files/diatomic-spectra/
+causal-distance-findings.md).
+
+| force | length | value | calibration under the reading |
+|---|---|---|---|
+| electromagnetic | lambda_C = hbar/(m_e c); Bohr a0 = lambda_C/alpha | 386 fm; 52 918 fm | CAL-1 (with alpha) |
+| strong (hadron core) | hbar c/F or hbar c/Lambda_QCD | about 2.1 fm; about 0.6 fm | CAL-2 (m_p, q0), if f_pi = hbar_q m_p |
+| chiral (nuclear force range) | lambda-bar_pi = hbar/(m_pi c) | 1.41 fm | CAL-3 (m_pi) |
+| weak | hbar c/M_W | 2.5e-3 fm | CAL-2 (G_F) |
+
+What it does: it says which calibration owns which length, and the 2-dim group separates
+the two nuclear lengths (core 1/F and range 1/m_pi) that a single q-direction mixes. It
+explains the diatomic result: molecular lengths sit on the EM row, so a nuclear length can
+only reach them through alpha. What it does not do: derive any new ratio. The molecular
+factor g(period, bond order) stays open, and every cross-row ratio is a coupling (alpha,
+m_pi/F, ...), so the open question becomes those couplings.
