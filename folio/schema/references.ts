@@ -4247,6 +4247,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abramsky2009-temperley-lieb" },
   { id: "gannon-negron2021-quantum-sl2-log-voa" },
   { id: "alqady2026-drinfeld-center-tl" },
+  { id: "phung-ho-hai2003-homological-determinant" },
+  { id: "gurevich-saponov2012-braided-algebras" },
+  { id: "banica-vergnioux2008-growth-estimates" },
+  { id: "kyed2008-l2-betti-coamenable" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
