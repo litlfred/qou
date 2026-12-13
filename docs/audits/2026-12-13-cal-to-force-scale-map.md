@@ -145,3 +145,24 @@ explains the diatomic result: molecular lengths sit on the EM row, so a nuclear 
 only reach them through alpha. What it does not do: derive any new ratio. The molecular
 factor g(period, bond order) stays open, and every cross-row ratio is a coupling (alpha,
 m_pi/F, ...), so the open question becomes those couplings.
+
+## 8. What Lean proves over CommRing R (owner 14:14Z)
+
+`QOU/StandardModel/CouplingGroupLaws.lean` (sorry-free; axioms propext, Quot.sound,
+Classical.choice only; lean-direct exit 0), division-free over any commutative ring:
+
+- `oneLoop_compose`: one-loop running a -> a/(1 + b t a), in cleared form, composes by
+  adding log-steps; it is the Möbius action of the unipotent [[1,0],[bt,1]], i.e. the
+  additive group on 1/a.
+- `boost_mul`, `boostMul_assoc`: the hyperbolic formal group law F = (x+y)/(1+xy) of the
+  coordinate o is the product of boost matrices [[1,x],[x,1]]. Running and q-rapidity are
+  two one-parameter subgroups of GL_2(R).
+- `hecke_roots`, `o_is_trace_over_gap`, `o_cayley`: with q a unit, the crossing's Hecke
+  eigenvalues q and -q^-1 satisfy x^2 = h x + 1, and o = h/[2] is their sum over their gap,
+  with Cayley form (1+o)/(1-o) = q^2. So the formal-group coordinate is braid data.
+
+Not provable, and not claimed: that alpha, m_pi/F or any other measured coupling equals one
+of these expressions. That is an identification or a conditional premise. What Lean adds is
+that the *structure* of running (a group law) and the *coordinates* (braid eigenvalues) are
+ring-level facts, so a future identification "coupling = braid-coordinate expression" would
+transport the running law with it.
