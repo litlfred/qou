@@ -471,7 +471,12 @@ for name in ["H-H", "C-H", "C-O", "C-C", "O-H"]:
             "frobenius_passes": True,
         })
 
-w.add_data("molecules", [{"name": n, "predicted_eV": p, "observed_eV": o}
+# `p` is an mpf built from float64 kernel values (numpy TR_M, float q0): it is a
+# 53-bit quantity, so record it as such (shortest round-trip string) instead of
+# letting the mpf pad it out to 60 digits that were never computed.
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
+w.add_data("molecules", [{"name": n, "predicted_eV": f64_repr_strings(float(p)),
+                          "observed_eV": o}
                           for n, p, o in molecules])
 
 for name, pred, obs in molecules:

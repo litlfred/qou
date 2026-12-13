@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-12T19:15:57.818144+00:00",
-  "commitSha": "13b419b8c689c402a30055a89e5d246bfd368077",
+  "computedAt": "2026-12-13T03:04:07.382844+00:00",
+  "commitSha": "bb13d727e36f375a94bca71678f0e508157a9c6e",
   "assertions": [
     {
       "name": "operator-selection LP strong duality (gap ~ 0)",
@@ -49,11 +49,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 21,
   "computation": "molecular-frobenius-lp",
   "scriptFile": "molecular-frobenius-lp.py",
-  "scriptHash": "93469ab9f448",
-  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
+  "scriptHash": "72a06cca36cf",
+  "scriptCommitSha": "660134ceac4c3ad3284202e177d83106f5d88e8a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -63,6 +63,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -240,27 +241,27 @@
     "molecules": [
       {
         "name": "H2",
-        "predicted_eV": "8.80229922140752840675759216537699103355407714843750000000000",
+        "predicted_eV": "8.802299221407528",
         "observed_eV": 4.478
       },
       {
         "name": "CO",
-        "predicted_eV": "10.0925582006716272331914296955801546573638916015625000000000",
+        "predicted_eV": "10.092558200671627",
         "observed_eV": 11.09
       },
       {
         "name": "CO2",
-        "predicted_eV": "13.4567442675621702363741860608570277690887451171875000000000",
+        "predicted_eV": "13.45674426756217",
         "observed_eV": 16.56
       },
       {
         "name": "CH4",
-        "predicted_eV": "15.3359237142897715244771461584605276584625244140625000000000",
+        "predicted_eV": "15.335923714289772",
         "observed_eV": 17.9
       },
       {
         "name": "C6H6",
-        "predicted_eV": "55.5568832582856373392132809385657310485839843750000000000000",
+        "predicted_eV": "55.55688325828564",
         "observed_eV": 57.4
       }
     ]
