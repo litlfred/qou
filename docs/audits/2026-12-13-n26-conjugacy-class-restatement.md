@@ -26,7 +26,7 @@ Lean: [`QOU/StandardModel/PureBraidConjugacyClass.lean`](../../folio/quantum-obs
 labellings `s : Fin n → L` through its permutation `π`, with diagonal entry 1 exactly when
 `s ∘ π = s`. With at least two labels, every labelling survives iff `π = 1`
 (`forall_fixed_iff`), equivalently the trace of the label action is `|L|^n` iff `π = 1`
-(`trace_eq_card_pow_iff`). With rank two (N46) "the `n` constituents carry independent labels" is
+(`fixedCount_eq_card_pow_iff`). With rank two (N46) "the `n` constituents carry independent labels" is
 the same statement as "the word on `n` strands is pure". Example: the electron word `σ₀σ₁σ₀`
 keeps 4 of its 8 labellings (`electron_word_fixed_labellings`).
 

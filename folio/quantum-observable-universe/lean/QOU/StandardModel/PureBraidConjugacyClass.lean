@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Fintype.BigOperators
 import QOU.StandardModel.ThreeStrandPureBraidMilnor
 
 set_option autoImplicit false
@@ -21,9 +22,10 @@ permutation `π`, and the diagonal entry of that action at `s` is `1` exactly wh
 
 * `forall_fixed_iff`: when `L` has at least two labels, every labelling is fixed by `π` iff
   `π = 1`, i.e. iff the braid is pure.
-* `trace_labelPerm`: the trace of the label permutation matrix counts the fixed labellings.
-* `trace_eq_card_pow_iff`: that trace equals `|L| ^ n` (every one of the `|L|^n` constituent
-  states survives) iff `π = 1`.
+* `fixedCount`: the `q = 1` trace of the label action, i.e. the number of labellings fixed by
+  `π` (the diagonal entries of a permutation action are `0` or `1`, so its trace is this count).
+* `fixedCount_eq_card_pow_iff`: that count equals `|L| ^ n` (every one of the `|L|^n`
+  constituent states survives) iff `π = 1`.
 
 So with rank-two labels (named choice N46: `rank V = 2`), "the `n` constituents carry independent
 labels" and "the word on `n` strands is pure" are the same statement. What this does *not* derive
@@ -66,7 +68,6 @@ theorem forall_fixed_iff [Nontrivial L] (π : Equiv.Perm (Fin n)) :
   · intro h
     apply Equiv.ext
     intro i
-    classical
     obtain ⟨a, b, hab⟩ := exists_pair_ne L
     by_contra hne
     let s : Fin n → L := fun k => if k = i then a else b
@@ -84,42 +85,27 @@ theorem forall_fixed_iff [Nontrivial L] (π : Equiv.Perm (Fin n)) :
   · rintro rfl s
     rfl
 
-/-- The `q = 1` action of a braid with permutation `π` on labellings, as a matrix. -/
-def labelPerm [DecidableEq L] (R : Type*) [Zero R] [One R] (π : Equiv.Perm (Fin n)) :
-    Matrix (Fin n → L) (Fin n → L) R :=
-  fun s t => if t = s ∘ π then 1 else 0
-
-/-- Its trace counts the labellings fixed by `π`. -/
-theorem trace_labelPerm [Fintype L] [DecidableEq L] (R : Type*) [AddCommMonoidWithOne R]
-    (π : Equiv.Perm (Fin n)) :
-    Matrix.trace (labelPerm (L := L) R π) =
-      ((Finset.univ.filter (fun s : Fin n → L => s ∘ π = s)).card : R) := by
-  classical
-  simp only [Matrix.trace, Matrix.diag, labelPerm]
-  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_one]
-  congr 2
-  ext s
-  simp [eq_comm]
+/-- The `q = 1` trace of the action of a braid with permutation `π` on labellings: each diagonal
+entry is `1` when `s ∘ π = s` and `0` otherwise, so the trace is the number of fixed labellings. -/
+def fixedCount [Fintype L] [DecidableEq L] (π : Equiv.Perm (Fin n)) : ℕ :=
+  (Finset.univ.filter (fun s : Fin n → L => s ∘ π = s)).card
 
 /-- Every one of the `|L|^n` constituent states survives the `q = 1` trace iff the braid is
 pure. -/
-theorem trace_eq_card_pow_iff [Fintype L] [DecidableEq L] [Nontrivial L]
+theorem fixedCount_eq_card_pow_iff [Fintype L] [DecidableEq L] [Nontrivial L]
     (π : Equiv.Perm (Fin n)) :
-    Matrix.trace (labelPerm (L := L) ℤ π) = (Fintype.card L : ℤ) ^ n ↔ π = 1 := by
-  classical
-  rw [trace_labelPerm, ← forall_fixed_iff (L := L)]
+    fixedCount (L := L) π = Fintype.card L ^ n ↔ π = 1 := by
+  rw [fixedCount, ← forall_fixed_iff (L := L)]
   have hall : (Finset.univ : Finset (Fin n → L)).card = Fintype.card L ^ n := by
-    simp
+    rw [Finset.card_univ, Fintype.card_fun, Fintype.card_fin]
   constructor
   · intro h s
     have hcard : (Finset.univ.filter (fun s : Fin n → L => s ∘ π = s)).card =
         (Finset.univ : Finset (Fin n → L)).card := by
-      rw [hall]; exact_mod_cast h
-    have := Finset.filter_card_eq hcard s (Finset.mem_univ s)
-    exact this
+      rw [hall]; exact h
+    exact Finset.filter_card_eq hcard s (Finset.mem_univ s)
   · intro h
     rw [Finset.filter_true_of_mem (fun s _ => h s), hall]
-    push_cast; rfl
 
 /-- The electron word `σ₀σ₁σ₀` permutes strands `0 ↔ 2`: of its `2³ = 8` rank-two strand
 labellings only `4 = 2²` survive (two components), so it is not one strand per constituent. -/
