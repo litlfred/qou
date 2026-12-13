@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jpyb",
+  "dcterms:title": "CAL_i <-> gauge force scale Lambda_i: test whether CAL-3 (m_pi) sets alpha_s",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T13:59:56Z",
+  "dcterms:modified": "2026-12-13T14:09:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jpyb--cal-i-gauge-force-scale-lambda-i-test-whether-cal.md"
+  },
+  "dcterms:description": "Owner 2026-12-13 13:58Z, thread 'Derive weak-mixing running period': 'CAL 123 should be pretty directly associated to alpha_i's...'; 13:59Z 'go'. Corpus today: alpha_EM (Bring-Schwinger at q0), sin2 via 3/8 at M_U, alpha_s via Lambda_QCD=(q0^2+2)m_p/[3]^2 all ride on CAL-2; m_pi (CAL-3) not used for alpha_s. CAL-1 is a unit and couplings are dimensionless, so map via dimensional-transmutation scales Lambda_i. Plan: literature first, preregister, test an m_pi route to alpha_s with no fitting, report every arm. Intuition seed, not a premise. Related: qou-mr0u.\n\n2026-12-13: literature-first audit docs/audits/2026-12-13-cal-to-force-scale-map.md (PR 14065). Lattice QCD sets alpha_s from f_pi (Bruno et al. PRL 119 102001); m_pi alone excluded by GMOR. Missing: a framework-derived Lambda/f_pi; no probe run (would be selection). Stays open.\n\n2026-12-13 14:1xZ: FGL reading (owner 14:02Z) preregistered and run, commit 5318269f4: f_pi/m_p = hbar_q gives 92.97 MeV (+0.83% physical, +8% chiral), best of 10 rows, near-match not Derived; m_pi unit all >60% off; Lambda3_corpus/f_pi = 3.52 vs lattice ~3.70. If adopted, f_pi rides on CAL-2, so CAL-3's independent content would be m_pi and G_F. Open.\n\n2026-12-13: 2-dim chiral reading (owner card 14:09Z) preregistered + Lean group law (sorry-free) + probe, commit a909d4663: all 5 q-coordinates as chiral-limit F are negative (need l4bar<0). Post-hoc observation (not preregistered): q-coordinate as PHYSICAL f_pi with lattice l4bar gives F~86.7 vs FLAG 86.2. Open; l4bar not derived."
+}

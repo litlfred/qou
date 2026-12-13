@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/d465bb0cfdef06f8bc98190f09f6e0862f1ab1e8",
-  "sourceCommitSha": "d465bb0cfdef06f8bc98190f09f6e0862f1ab1e8",
-  "sourceTree": "ac669dbac1ef3d8898957166a781648843ae3d4d",
-  "sourceCommitAt": "2026-12-13T13:18:28+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/f82c8075abcc96eeba80b68830f7b33093fc2a62",
+  "sourceCommitSha": "f82c8075abcc96eeba80b68830f7b33093fc2a62",
+  "sourceTree": "ae7ef0edcfff71ecc18894799c0d9d268d594599",
+  "sourceCommitAt": "2026-12-13T15:02:48+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -15943,7 +15943,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 15273,
+      "fileCount": 15282,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {

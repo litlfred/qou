@@ -19,8 +19,9 @@
   "dcterms:title": "GAP: flavour texture parameters (CKM/PMNS/GJ classes) need named premises",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:35:57Z",
-  "dcterms:modified": "2026-12-13T12:35:57Z",
+  "dcterms:modified": "2026-12-13T13:05:28Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -29,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-osvc--gap-flavour-texture-parameters-ckmpmnsgj-classes-n.md"
   },
-  "dcterms:description": "Thread 'Derive CKM and PMNS texture parameters'. Issue #14087, PR #14089. Results (exact probe, preregistered): H0(K) of Bring = V4 x sign of S5; 3-dim generation space needs a point stabiliser S4 (premise). In S4 on 3': four PMNS residual patterns (TBM, democratic, BM, one-zero), TBM not unique => G_e=Z3 premise; theta13=0 => (t1,t2) free. No hierarchical CKM from residual pairs (scope a). GJ factor 3 leading order only (m_mu/m_s = 3 - 8eps^2/3); y_d=3y_e redundant given texture det. Scorecard CKM row mixes arms per observable (owner call). Open: Lean consolidation of GJ class (drop redundant field, exact trace/det fields), N-table rows N-flavour-1..4, scorecard arm fix — all need owner OK. Stays open: underlying conjectures open."
+  "dcterms:description": "Thread 'Derive CKM and PMNS texture parameters'. Issue #14087, PR #14089. Results (exact probe, preregistered): H0(K) of Bring = V4 x sign of S5; 3-dim generation space needs a point stabiliser S4 (premise). In S4 on 3': four PMNS residual patterns (TBM, democratic, BM, one-zero), TBM not unique => G_e=Z3 premise; theta13=0 => (t1,t2) free. No hierarchical CKM from residual pairs (scope a). GJ factor 3 leading order only (m_mu/m_s = 3 - 8eps^2/3); y_d=3y_e redundant given texture det. Scorecard CKM row mixes arms per observable (owner call). Open: Lean consolidation of GJ class (drop redundant field, exact trace/det fields), N-table rows N-flavour-1..4, scorecard arm fix — all need owner OK. Stays open: underlying conjectures open.\n\n2026-12-13 13:2xZ: owner card 'Also fix scorecard CKM arm' applied on PR #14089 (single unframed CKM arm, GJ determinant reciprocity, N55-N58 admitted). Strangler diff clean (13 ratchets), lean-direct exit 0, KG PASS. Identification vs choice + conditional->derived tables in docs/audits/2026-12-13-flavour-texture-derivation-results.md: v_ud_cayley and g_A are identifications (trivial instance); CKM, PMNS, heavy-quark rows cannot be Derived by proof, they rest on N55-N58 and other premises. Stays open: premises are named, not derived."
 }
 </script>
 <style>
@@ -1184,13 +1185,13 @@ details.bb-more > .bb-log-list {
     <span class="bb-pill is-id">qou-osvc</span>
     <span class="bb-pill is-type is-task">story</span>
     <span class="bb-pill is-status is-in-progress">in progress</span>
-    
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>GAP: flavour texture parameters (CKM/PMNS/GJ classes) need named premises</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-13T12:35:57Z">2026-12-13 12:35 UTC</time></span>
-      <span>Updated <time datetime="2026-12-13T12:35:57Z">2026-12-13 12:35 UTC</time></span>
+      <span>Updated <time datetime="2026-12-13T13:05:28Z">2026-12-13 13:05 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-osvc--gap-flavour-texture-parameters-ckmpmnsgj-classes-n.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-osvc--gap-flavour-texture-parameters-ckmpmnsgj-classes-n.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1202,10 +1203,10 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Id</th><td><code>qou-osvc</code></td></tr>
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
-      <tr><th scope="row">Priority</th><td>—</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-4iop/">EPIC: SM closure, every gap derived, instantiated or named</a> <a href="../qou-4iop/"><code>qou-4iop</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-13T12:35:57Z">2026-12-13 12:35 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T12:35:57Z">2026-12-13 12:35 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T13:05:28Z">2026-12-13 13:05 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1220,6 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Thread 'Derive CKM and PMNS texture parameters'. <a href="https://github.com/litlfred/qou/issues/14087">Issue #14087</a>, <a href="https://github.com/litlfred/qou/pull/14089">PR #14089</a>. Results (exact probe, preregistered): H0(K) of Bring = V4 x sign of S5; 3-dim generation space needs a point stabiliser S4 (premise). In S4 on 3': four PMNS residual patterns (TBM, democratic, BM, one-zero), TBM not unique => G_e=Z3 premise; theta13=0 => (t1,t2) free. No hierarchical CKM from residual pairs (scope a). GJ factor 3 leading order only (m_mu/m_s = 3 - 8eps^2/3); y_d=3y_e redundant given texture det. Scorecard CKM row mixes arms per observable (owner call). Open: Lean consolidation of GJ class (drop redundant field, exact trace/det fields), N-table rows N-flavour-1..4, scorecard arm fix — all need owner OK. Stays open: underlying conjectures open.</p>
+<p>2026-12-13 13:2xZ: owner card 'Also fix scorecard CKM arm' applied on <a href="https://github.com/litlfred/qou/pull/14089">PR #14089</a> (single unframed CKM arm, GJ determinant reciprocity, N55-N58 admitted). Strangler diff clean (13 ratchets), lean-direct exit 0, KG PASS. Identification vs choice + conditional->derived tables in docs/audits/2026-12-13-flavour-texture-derivation-results.md: v_ud_cayley and g_A are identifications (trivial instance); CKM, PMNS, heavy-quark rows cannot be Derived by proof, they rest on N55-N58 and other premises. Stays open: premises are named, not derived.</p>
 
 
 </section>

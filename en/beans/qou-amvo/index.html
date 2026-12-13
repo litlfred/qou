@@ -19,8 +19,9 @@
   "dcterms:title": "GAP: Form C two-loop defect needs an all-orders resummation premise (H-resum)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:36:01Z",
-  "dcterms:modified": "2026-12-13T12:36:01Z",
+  "dcterms:modified": "2026-12-13T14:28:50Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sm8w/",
     "dcterms:identifier": "qou-sm8w",
@@ -29,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-amvo--gap-form-c-two-loop-defect-needs-an-all-orders-res.md"
   },
-  "dcterms:description": "GAP, open. The Form C two-loop defect delta = zeta(3) - Li3(q^-2) (FormCPinned) needs an all-orders resummation premise (H-resum).\n\nProved (Lean, unconditional, PR #14088): QOU.Archimedean.FormCDefectGerm.no_second_order_germ_log. delta has no second-order germ at q = 1, so no finite sum of terms analytic at q = 1 (finite graph, Habiro evaluation) equals it.\n\nOpen: which infinite sum produces delta. Candidates: the thermal winding sum (H-rate), Mellin order 2 (H-mellin), the planar CS genus-0 sum (Gopakumar-Vafa hep-th/9811131 3.1). A second free choice: Form C drops the polynomial part (pi^2/6)t - t^3/12; backup B1 keeps it.\nBackups (reported only): C -0.024 ppb, B1 -0.448 ppb, B2 (Zagier L3) -0.338 ppb.\nAudit: docs/audits/2026-12-13-formc-two-loop-coefficient.md. Issue #14086. Related: qou-aemx, qou-l4t2.\nDo not close while the conjecture is open (rule 13a)."
+  "dcterms:description": "GAP, open. The Form C two-loop defect delta = zeta(3) - Li3(q^-2) (FormCPinned) needs an all-orders resummation premise (H-resum).\n\nProved (Lean, unconditional, PR #14088): QOU.Archimedean.FormCDefectGerm.no_second_order_germ_log. delta has no second-order germ at q = 1, so no finite sum of terms analytic at q = 1 (finite graph, Habiro evaluation) equals it.\n\nOpen: which infinite sum produces delta. Candidates: the thermal winding sum (H-rate), Mellin order 2 (H-mellin), the planar CS genus-0 sum (Gopakumar-Vafa hep-th/9811131 3.1). A second free choice: Form C drops the polynomial part (pi^2/6)t - t^3/12; backup B1 keeps it.\nBackups (reported only): C -0.024 ppb, B1 -0.448 ppb, B2 (Zagier L3) -0.338 ppb.\nAudit: docs/audits/2026-12-13-formc-two-loop-coefficient.md. Issue #14086. Related: qou-aemx, qou-l4t2.\nDo not close while the conjecture is open (rule 13a).\n\n2026-12-13: H-resum reduces to one owner choice: (b1) massless first-order Bose line E=|p| [photon reading], (a1) transverse thermal circle, or (c1)+(c2). Fugacity half is corpus (def:reeb-thermal-circle). Not derivable from corpus definitions.\n\n\n2026-12-13 (owner ruling, card tap 12:48Z): the linear dispersion is DERIVED from the corpus Dirac zero modes (FormCMasslessBoseLine.lean, sorry-free). The DiracZeroModeLine class is inhabited at w = q^-1, and it is equivalent to FormCPinned. c2 stays Conditional. Open: (1) the slot identification, (2) Bose statistics, (3) the continuum plane (the lattice fails exactly, by doubling; row 34/PR 14091). No corpus statement for backscatter/frame coaction was found. PR 14088.\n\n2026-12-13 (later): frame coaction found in the QU axioms (dirac-operator-origin-remark: connection = first-order jet of the coaction via Woronowicz Λ¹ = A⁺/I); jet order 1 makes D first order, so E = w|k|. Premises: (1) slot identification and (2) Bose statistics remain; (3) continuum plane sharpened to the choice of (A, I). New block prop:kesten-fusion-gap (Lean QOU.FluidDynamics.KestenFusionGap, sorry-free): Schur bound, sharp half-line bound, gap [2]_q − 2 = (q−1)²/q > 0, equal to −Q_n (cited, part f of discrete quantum pressure); blind review pass. Form C Lean split one archimedean step per module; all 13 strangler ratchets clean. PR 14088 merges after 14108. c₂ stays Conditional.\n\n2026-12-13 14:35Z: Kesten norm formalised (owner \"formalize all\"). Located cut with rate 2/(n+1), real supremum = 2 (QOU/Transcendental/Realisation/KestenNormRealisation.lean); Schur for every vector, ring-first. Commit 3cfe5e3ccf9, PR 14088. Still cited: numerical radius = operator norm; amenability equivalence; conj:fibre-preserves-fpdim stays open (PR 14108)."
 }
 </script>
 <style>
@@ -1184,13 +1185,13 @@ details.bb-more > .bb-log-list {
     <span class="bb-pill is-id">qou-amvo</span>
     <span class="bb-pill is-type is-task">story</span>
     <span class="bb-pill is-status is-todo">todo</span>
-    
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>GAP: Form C two-loop defect needs an all-orders resummation premise (H-resum)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-13T12:36:01Z">2026-12-13 12:36 UTC</time></span>
-      <span>Updated <time datetime="2026-12-13T12:36:01Z">2026-12-13 12:36 UTC</time></span>
+      <span>Updated <time datetime="2026-12-13T14:28:50Z">2026-12-13 14:28 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-amvo--gap-form-c-two-loop-defect-needs-an-all-orders-res.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-amvo--gap-form-c-two-loop-defect-needs-an-all-orders-res.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1202,10 +1203,10 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Id</th><td><code>qou-amvo</code></td></tr>
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
-      <tr><th scope="row">Priority</th><td>—</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-sm8w/">EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</a> <a href="../qou-sm8w/"><code>qou-sm8w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-13T12:36:01Z">2026-12-13 12:36 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T12:36:01Z">2026-12-13 12:36 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T14:28:50Z">2026-12-13 14:28 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1225,6 +1226,10 @@ details.bb-more > .bb-log-list {
 Backups (reported only): C -0.024 ppb, B1 -0.448 ppb, B2 (Zagier L3) -0.338 ppb.
 Audit: docs/audits/2026-12-13-formc-two-loop-coefficient.md. <a href="https://github.com/litlfred/qou/issues/14086">Issue #14086</a>. Related: <a href="../qou-aemx/">qou-aemx</a>, <a href="../qou-l4t2/">qou-l4t2</a>.
 Do not close while the conjecture is open (rule 13a).</p>
+<p>2026-12-13: H-resum reduces to one owner choice: (b1) massless first-order Bose line E=|p| [photon reading], (a1) transverse thermal circle, or (c1)+(c2). Fugacity half is corpus (def:reeb-thermal-circle). Not derivable from corpus definitions.</p>
+<p>2026-12-13 (owner ruling, card tap 12:48Z): the linear dispersion is DERIVED from the corpus Dirac zero modes (FormCMasslessBoseLine.lean, sorry-free). The DiracZeroModeLine class is inhabited at w = q^-1, and it is equivalent to FormCPinned. c2 stays Conditional. Open: (1) the slot identification, (2) Bose statistics, (3) the continuum plane (the lattice fails exactly, by doubling; row 34/<a href="https://github.com/litlfred/qou/pull/14091">PR 14091</a>). No corpus statement for backscatter/frame coaction was found. <a href="https://github.com/litlfred/qou/pull/14088">PR 14088</a>.</p>
+<p>2026-12-13 (later): frame coaction found in the QU axioms (dirac-operator-origin-remark: connection = first-order jet of the coaction via Woronowicz Λ¹ = A⁺/I); jet order 1 makes D first order, so E = w|k|. Premises: (1) slot identification and (2) Bose statistics remain; (3) continuum plane sharpened to the choice of (A, I). New block prop:kesten-fusion-gap (Lean QOU.FluidDynamics.KestenFusionGap, sorry-free): Schur bound, sharp half-line bound, gap [2]_q − 2 = (q−1)²/q > 0, equal to −Q_n (cited, part f of discrete quantum pressure); blind review pass. Form C Lean split one archimedean step per module; all 13 strangler ratchets clean. <a href="https://github.com/litlfred/qou/pull/14088">PR 14088</a> merges after 14108. c₂ stays Conditional.</p>
+<p>2026-12-13 14:35Z: Kesten norm formalised (owner "formalize all"). Located cut with rate 2/(n+1), real supremum = 2 (QOU/Transcendental/Realisation/KestenNormRealisation.lean); Schur for every vector, ring-first. Commit 3cfe5e3ccf9, <a href="https://github.com/litlfred/qou/pull/14088">PR 14088</a>. Still cited: numerical radius = operator norm; amenability equivalence; conj:fibre-preserves-fpdim stays open (<a href="https://github.com/litlfred/qou/pull/14108">PR 14108</a>).</p>
 
 
 </section>
