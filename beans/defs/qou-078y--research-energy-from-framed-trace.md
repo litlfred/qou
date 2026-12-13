@@ -158,3 +158,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - PR 13873: framed column on 2H..7Li, Conditional, raw default. PR 13893: production trace is tr(1)=1; framed bond letter = 1/[2] exactly, so framed binding on tree bond graphs is alpha(A-1)ln[2], word-blind (derived). 3-strand triangle framed trace is 1.4944x the tree value (cycles are word-sensitive).
 - PR 13972 (exploration, scope a): cyclic A=3 word, framed 3H 8.364 / 3He 8.153 MeV vs AME 8.482 / 7.718; confounded with bond count, word constructed not derived.
 - Open: derived rule for which bond graph a nucleus has; negative kink (theta^-2 expected, owned by the 13853 thread). Do not close.
+
+## 2026-12-13 later: A=4 parked
+- Complete graph K_4 for 4He (12 strands) is blocked on memory: non-fast character path and the fast path both hit MemoryError at n=12 in a 16 GB container (probe `framed_complete_graph.py`, PR 13972). A=3 done (3H 8.364, 3He 8.153 MeV framed). Next: a slimmer A=4 word (fewer conjugations, labelled exploration) or a larger machine. The k4-parallel-streaming patch targets another probe and does not apply.
+- Bond-graph question: no derived rule in the corpus (docs/audits/2026-12-13-which-bond-graph-literature-map-and-complete-graph.md). Bean stays open.
