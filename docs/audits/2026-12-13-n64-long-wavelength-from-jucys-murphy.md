@@ -151,3 +151,5 @@ All four give an isotropic `k²` term. They differ at `k⁴`:
 - **F₄ has only `(k²)²`, so it is rotation-invariant through `k⁴`, first broken at `k⁶`.**
 
 F₄ contains the ruled hypercubic group, adding the reflection in `(1,1,1,1)/2`. This is the body-centred hypercubic lattice that Celmaster (1982) proposed for exactly this reason. Choosing F₄ would extend the ruling rather than replace it. It would push the first rotation-breaking artefact from `a²k⁴` to `a⁴k⁶`.
+
+**Ruling (2026-12-13, card tap "Keep hypercubic"):** the point group stays hypercubic, and F₄ is recorded as the upgrade path.
