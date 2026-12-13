@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:35:57Z
-updated_at: 2026-12-13T17:11:40Z
+updated_at: 2026-12-13T17:12:56Z
 parent: qou-4iop
 ---
 
@@ -22,3 +22,5 @@ Thread 'Derive CKM and PMNS texture parameters'. Issue #14087, PR #14089. Result
 - Also: P3 (M_R) and Q2 (quantum pressure) are not posable; Q1 m_s/mhat = 2[3][4]-1 = 24.02 is Selected via N40.
 - T2/T4 Lean is over CommRing; the strangler check is clean.
 Conjectures remain open, so this bean stays in-progress.
+
+2026-12-13 18:00Z P5: (12)-equivariance forces G_e = <(124)> (fixes colour strand 3). The orientation of the generator is not forced: 0.00260 / 0.00394 at q0, both 6-8x below theta13. N57 = orientation premise, and q-deformation is not the main source of theta13. Stays in-progress.
