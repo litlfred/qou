@@ -44,6 +44,8 @@ export default chapter({
         "strand-twist-datum-remark",
         "sm-colour-stabilizer-action",
         "sm-colour-triplet-identification",
+        "skew-primitive-braid-commutation",
+        "sm-colour-three-strand-action",
         "su5-hypercharge-n3-gate",
         "neutral-lepton-fixes-charges",
         "fermi-pair-wedge",
