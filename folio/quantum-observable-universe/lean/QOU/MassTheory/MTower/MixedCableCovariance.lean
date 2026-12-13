@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import MathlibExt.PivotalDuality
 
 /-!
 # QOU.MassTheory.MTower.MixedCableCovariance
@@ -25,6 +26,12 @@ Two pieces glued along a cable whose object is a sum of simple channels `i ∈ �
 * `glued_ge_of_similarly_ordered` (ordered ring): with nonnegative weights and similarly ordered
   profiles, `(∑ w)(∑ w a b) ≥ (∑ w a)(∑ w b)` (Chebyshev's sum inequality), so the log cost is
   superadditive across such a cable, never subadditive.
+
+* `cat_two_mul_defect_eq`, `cat_glued_mul_of_const`: the same statements in any preadditive
+  monoidal category, with weights and channel values the closed diagrams `End (𝟙_ C)` (the
+  categorical dimensions of the channels and the pieces' closed values in each channel). No braiding
+  is needed: the scalars commute by Eckmann–Hilton (`MathlibExt.endUnitCommRing`), so the statement
+  holds in every braided monoidal category a fortiori.
 
 Literature: Chebyshev's sum inequality (Hardy–Littlewood–Pólya, *Inequalities*, §2.17); the
 identity is Lagrange's. No `sorry`, no axiom, no measured input.
@@ -106,5 +113,30 @@ theorem glued_ge_of_similarly_ordered (hw : ∀ i ∈ s, 0 ≤ w i)
   linarith
 
 end Ordered
+
+section Categorical
+
+open CategoryTheory MonoidalCategory
+
+universe v u
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
+  {ι : Type*} (s : Finset ι) (w a b : ι → End (𝟙_ C))
+
+/-- **The gluing identity in a monoidal category.** For channel weights `w i` (the categorical
+dimensions of the simple summands of the cable) and the closed values `a i`, `b i` of the two
+pieces in channel `i`, all closed diagrams in `End (𝟙_ C)`, twice the gluing defect is the weighted
+covariance. The scalars commute by Eckmann–Hilton, so no braiding is used. -/
+theorem cat_two_mul_defect_eq :
+    2 * defect s w a b = ∑ i ∈ s, ∑ j ∈ s, w i * w j * (a i - a j) * (b i - b j) :=
+  two_mul_defect_eq s w a b
+
+/-- In a monoidal category, a piece whose closed value is the same in every channel glues
+multiplicatively across the cable. -/
+theorem cat_glued_mul_of_const (c : End (𝟙_ C)) (ha : ∀ i ∈ s, a i = c) :
+    (∑ i ∈ s, w i) * (∑ i ∈ s, w i * a i * b i) = (∑ i ∈ s, w i * a i) * (∑ i ∈ s, w i * b i) :=
+  glued_mul_of_const s w a b c ha
+
+end Categorical
 
 end QOU.MTower.MixedCableCovariance
