@@ -166,9 +166,10 @@ section Bundle
 
 /-- **`prop:kesten-fusion-gap`, parts (a)-(d) bundled.** Over an ordered commutative ring:
 (a) the Schur test: a symmetric non-negative `N` with a non-negative supersolution `d` has every
-Rayleigh quotient (on vectors `y * d`) at most `dX`; (b) the half-line bound `≤ 2` and the exact
-deficit `2` of the constant vector; (c) `q ([2]_q - 2) = (q - 1)^2`, positive for `0 < q ≠ 1`,
-equal to minus the bulk pressure; (d) `2^2 + (q - qi)^2 = (q + qi)^2`. -/
+Rayleigh quotient (on vectors `y * d`) at most `dX`; (b) the sharp half-line bound
+`⟨x, A x⟩ + x₀² + xₙ² ≤ 2 ‖x‖²` and the exact deficit `2` of the constant vector (the limit
+`2/(n+1) → 0` is left to the prose); (c) `q ([2]_q - 2) = (q - 1)^2`, positive for `0 < q ≠ 1`
+(that this gap is `-Q_n` is part (f) of `prop:discrete-quantum-pressure`, cited); (d) `2^2 + (q - qi)^2 = (q + qi)^2`. -/
 theorem kesten_fusion_gap {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi : R) (h : q * qi = 1) :
     (∀ {ι : Type} (s : Finset ι) (N : ι → ι → R) (d y : ι → R) (dX : R),
@@ -177,17 +178,16 @@ theorem kesten_fusion_gap {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrde
         ∑ a ∈ s, ∑ b ∈ s, N a b * ((y a * d a) * (y b * d b))
           ≤ dX * ∑ a ∈ s, (y a * d a) ^ 2) ∧
     (∀ (x : ℕ → R) (n : ℕ),
-        ∑ i ∈ range n, 2 * (x i * x (i + 1)) ≤ 2 * ∑ i ∈ range (n + 1), x i ^ 2) ∧
+        ∑ i ∈ range n, 2 * (x i * x (i + 1)) + x 0 ^ 2 + x n ^ 2
+          ≤ 2 * ∑ i ∈ range (n + 1), x i ^ 2) ∧
     (∀ n : ℕ,
         2 * (∑ _i ∈ range (n + 1), (1 : R) ^ 2) - ∑ _i ∈ range n, 2 * ((1 : R) * 1) = 2) ∧
     q * ((q + qi) - 2) = (q - 1) ^ 2 ∧
     (0 < q → q ≠ 1 → 2 < q + qi) ∧
-    (q + qi) - 2 = -(2 - (q + qi)) ∧
     (2 : R) ^ 2 + (q - qi) ^ 2 = (q + qi) ^ 2 :=
   ⟨fun s N d y dX hN hsym hd hsup => schur_rayleigh s N d y dX hN hsym hd hsup,
-    path_rayleigh_le_two, path_rayleigh_const, kesten_gap_mul q qi h,
-    fun hq h1 => kesten_gap_pos q qi hq h h1, kesten_gap_eq_neg_pressure q qi,
-    kesten_ratio_sq_add q qi h⟩
+    path_rayleigh_sharp, path_rayleigh_const, kesten_gap_mul q qi h,
+    fun hq h1 => kesten_gap_pos q qi hq h h1, kesten_ratio_sq_add q qi h⟩
 
 end Bundle
 

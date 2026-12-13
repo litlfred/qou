@@ -12,7 +12,7 @@
   ],
   "label": "prop:kesten-fusion-gap",
   "kind": "proposition",
-  "title": "A Kesten gap for fusion graphs, and the quantum pressure as its size",
+  "title": "The Kesten gap of the fusion half-line is the quantum pressure",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
     "papers/quantum-observable-universe/blocks/rem-fusion-graph-reeb-laplacian"

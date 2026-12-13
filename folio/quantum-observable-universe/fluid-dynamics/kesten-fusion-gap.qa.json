@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e2a9d2ab509a",
+          "ts": "fa4ccd5c5dbc",
+          "lean": "6d17ccdac233",
+          "lean_statement": "e561c61139ad"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kesten-blind-review-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T13:38:15.096Z",
+        "reviewed_sha": "0eb38d3a79e345668b6c063487e410ae875feb73",
+        "severity": "major",
+        "evidence": "Lean compiles (lean-direct exit 0, no sorry). Three mismatches vs kesten_fusion_gap (KestenFusionGap.lean:172-190). (1) Part (a): md:7 'Then for every vector $x$ on $S$' but Lean :177 quantifies only vectors of form y a * d a over an ordered ring with hd: 0 <= d. Reduction to all x needs d_A>0 and y=x/d (a field); md:23 'Write $x_A = y_A d_A$ ... No division is needed' hides that step; Lean docstring :54 says it, prose does not. Bundle does not prove the all-x form. (2) Part (b): md:15 displays the sharp form with '+ x_0^2 + x_n^2'; the lean.ref bundle (:179-180) carries only path_rayleigh_le_two (no boundary terms); the sharp form is path_rayleigh_sharp (:103), not in the bundle. 'norm exactly 2' rests on the limit 2/(n+1)->0, not stated in Lean (only the constant deficit identity :126). (3) Part (c) 'The gap equals -Q_n' (md:19): Lean conjunct :185 '(q + qi) - 2 = -(2 - (q + qi))' is a ring tautology with no link to prop:discrete-quantum-pressure's Q_n; the real content is cited from part (f) there, so it is a citation, not a Lean proof.",
+        "notes": "To clear: (a) state in md that the inequality is proved for x = y d, and add one sentence (or a Lean corollary over a field with d>0, y = x/d) giving every x; (b) put path_rayleigh_sharp in the bundle or drop boundary terms from md:15, and say the limit step is prose-only; (c) drop the tautology conjunct or mark the -Q_n identification as cited from prop:discrete-quantum-pressure (f). Amenable-iff-equality is correctly marked cited. Narrative proof is explanatory; otherwise faithful. (d) matches."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T13:38:15.096Z"
+}
