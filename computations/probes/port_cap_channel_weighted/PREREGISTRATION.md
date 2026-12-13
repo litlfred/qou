@@ -276,3 +276,20 @@ The derived occupancy (max-weight b-matching, P1 and P2 kept, P3 dropped) raises
 moves 7 of the 8 main rows toward AME (²³⁸U moves away). Mean |error| over the 8 main rows: production 6.95 %,
 LP 5.04 %. Reported, not selected; nothing wired. Wiring would be a Conditional row with a Lean class and the
 owner's call, and would need the full mass table rerun first.
+
+---
+
+## Addendum E (2026-12-13): option 2, isospin weights in the vacuum ring — a bound before any model is built
+
+Owner card "1 and 2". Before choosing an isospin model, a bound that any channel-weighted forest count must
+obey. Give each bond a weight `w_T` (production: unlike `a`, like `a·0.788`). The best forest is then a
+max-weight spanning forest of the strand graph. For ²H every bond is unlike: `B ∝ 5a`. For ⁴He (tetrahedron,
+2p + 2n under the mirror placement) the four unlike nucleon edges form a 4-cycle that already connects all 12
+strands, so the max-weight forest uses unlike bonds only: `B ∝ 11a`. The ratio stays `11/5 = 2.2` for **every**
+choice with `w_unlike ≥ w_like`, against AME 12.72.
+
+So isospin weighting cannot fix the light-end ratio inside the forest picture. Something has to change the
+deuteron itself (fewer than 5 effective bonds, or a weaker pn bond in the two-body system). The exact all-bond
+trace (Addendum D) already gives the deuteron 2.93 effective bonds on average and ⁴He exactly twice that, so it
+does not help either. No new probe is run for option 2 until a model that changes the two-body count is named;
+an isospin strand per nucleon (a second TL factor) is one candidate, and it is a modelling choice for the owner.
