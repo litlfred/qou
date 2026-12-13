@@ -186,7 +186,7 @@ That every edge changes the cycle count by exactly 1 is a theorem (multiplying b
 
 ## 8. Completeness: where the strand bound P3 can come from (owner, 13:26Z: *"how do completeness?"*)
 
-Lean: `QOU/StandardModel/VertexGraphCompleteness.lean`, `lean -DautoImplicit=false -s 65536` exit 0, axioms only `propext`, `Classical.choice`, `Quot.sound`. Literature first: Baez–Huerta, *The algebra of grand unified theories* (arXiv:0904.1556, ingested at `library/arxiv-0904.1556v2/`), for matter as an exterior algebra; Egorov–Kyed / Banica–Vergnioux for the FPdim/Kesten criterion as cited in PR 14108.
+Lean: `QOU/StandardModel/VertexGraphCompleteness.lean`, `lean -DautoImplicit=false -s 65536` exit 0, axioms only `propext`, `Classical.choice`, `Quot.sound`. Literature first: Baez–Huerta, *The algebra of grand unified theories* (arXiv:0904.1556, ingested at `library/arxiv-0904.1556v2/`), for matter as an exterior algebra; Kyed (2008) and Banica–Vergnioux (2009) for the FPdim/Kesten criterion as cited in PR 14108.
 
 | Route tried | Result | Lean |
 |---|---|---|
