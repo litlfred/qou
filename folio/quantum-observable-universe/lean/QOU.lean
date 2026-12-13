@@ -2426,6 +2426,7 @@ import QOU.StandardModel.EvenLeptonLadderS5Equivariance
 import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FlavourResidualS4Patterns
 import QOU.StandardModel.QHyperbolicKleinReactorZero
+import QOU.StandardModel.FlavourMuTauStructural
 import QOU.StandardModel.FormLadderAnchorDominance
 import QOU.StandardModel.FormLadderAnchorDominanceChecks
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
