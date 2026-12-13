@@ -160,3 +160,33 @@ written or checked in Lean.
 (6b), and nothing internal can make it spin (6a). The live candidate is the Kähler–Dirac
 spinor (6c), at the price of P-chiral. Literature to ingest for 6c: Kähler 1962, Becher and
 Joos 1982, Rabin 1982. For item D1 (charge quantum per strand): Wen 1992, Fröhlich and Zee 1991.
+
+## 7. The 3D Kähler–Dirac split, proved (owner card tap 2026-12-13 16:21Z, "Prove the 3D split in Lean")
+
+Lean: `MathlibExt/Electrical/KahlerDiracSpin.lean`, lean-direct exit 0, axioms `propext,
+Classical.choice, Quot.sound`. It contains no matrices (the matrix-use ratchet). Each operator
+is a signed bit-flip on cochains `c : Fin 8 → A`, over any commutative ring `A`.
+
+| Statement | Lean | Meaning |
+|---|---|---|
+| `Lᵢ Lⱼ + Lⱼ Lᵢ = 2δᵢⱼ` | `Lop_clifford` | left Kähler product by `e_i` (the spin action) is a Clifford action |
+| `Rᵢ Rⱼ + Rⱼ Rᵢ = 2δᵢⱼ` | `Rop_clifford` | right product (the taste action) is too |
+| `Lᵢ Rⱼ = Rⱼ Lᵢ` | `Lop_Rop_comm` | spin and taste commute |
+| `(Lᵢ Lⱼ)² = −1`, `i ≠ j` | `σL_pair_sq` (sign form) | rotation Casimir `S² = −¼ Σ (LᵢLⱼ)² = 3/4` on every component |
+
+So all eight cochain components of a 3-cube are spin one-half under the left action. The count
+8 = 2 × 4 (four copies of the 2-dimensional irreducible) follows from the dimension of the
+spin-½ irreducible. That last step is standard and is not formalised.
+
+**What this does and does not establish.**
+- It establishes a spin-½ doublet built from cochains alone, **independent of the weak
+  doublet**. This is the second doublet that §6b says conductance needs.
+- It does **not** show that the corpus's odd Dirac operator on a 3-dimensional complex
+  factors as `Σᵢ Lᵢ ∂ᵢ`. `thm:cellular-dirac-bridge` is stated for 2-dimensional complexes,
+  and on a lattice the identification holds only up to the taste-mixing terms of Becher–Joos.
+- The four tastes are the doubling the premise P-chiral names, and they are not removed here.
+- Whether the left action is the **spatial** rotation group is still a reading. It is the
+  rotation group of the cube's own coordinate axes, which is the natural candidate.
+
+Next steps, not started: extend `thm:cellular-dirac-bridge` to 3-dimensional complexes; ingest
+Kähler 1962, Becher–Joos 1982 and Rabin 1982 (needs arxiv.org or journal access).
