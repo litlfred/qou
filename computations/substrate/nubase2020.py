@@ -105,5 +105,4 @@ def half_life_uncertainty_seconds(A: int, Z: int, state: str = "0") -> mp.mpf:
 
 
 if __name__ == "__main__":
-    mp.mp.dps = 30
-    print("226Ra", half_life_quoted(226, 88), half_life_seconds(226, 88))
+    print("226Ra", half_life_quoted(226, 88), mp.nstr(half_life_seconds(226, 88), 20))
