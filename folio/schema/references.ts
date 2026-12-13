@@ -2462,6 +2462,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hikami-kirillov2003" },
   { id: "murakami2000yokota" },
   { id: "etingof-nikshych-ostrik2002" },
+  { id: "kim2005-motivic-siegel" },
+  { id: "serot-walecka1997-qhd" },
+  { id: "morrison-peters-snyder2010-d2n" },
+  { id: "etingof-kazhdan1996-quantization-i" },
+  { id: "hitchin1997-special-lagrangian" },
 
   // ── Johansson 2001 (discrete OPE ensembles / Plancherel edge + Bessel bounds) ──
   { id: "johansson2001" },
