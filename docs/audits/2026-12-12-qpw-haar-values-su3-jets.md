@@ -58,3 +58,13 @@ Handoff file for the bean updates: `/mnt/project-files/handoff/section-peter-wey
 
 ### Higher SU(3) blocks, H1 on the (k,0) blocks (2026-12-13; `blocks_PREREG.md`, `su3_blocks.py`, `su3_blocks_out.txt`)
 Predictions written before the run (hand arithmetic at q=2): h(u₁₁^k S(u₁₁)^k) = q^{-2k}/dim_q(k,0), dim_q(k,0) = [k+1][k+2]/[2], and q^{+2k}/dim_q for u₃₃. Modular solver, N=6 and N=7, q=2: k=1 → 1/21 and 16/21; k=2 → 1/357 and 256/357. All four equal the preregistered values after rational reconstruction, at both degrees (so the result does not depend on the truncation degree once 3k ≤ N). This is H1 for the highest- and lowest-weight coefficients of the blocks (1,0) and (2,0) (dimension 3 and 6). Not done: k=3 (needs N=9, ~10⁵ unknowns), non-extremal weights, mixed blocks (a,b) with a,b>0, symbolic q.
+
+## Mixed block (1,1) and q=5 check (exact fixed-q, mod-p rank; not a symbolic-q proof)
+
+Preregistered in `computations/probes/qpw_haar/mixed_PREREG.md` before running (`su3_mixed.py`, output `su3_mixed_out.txt`).
+
+- S²(u_ii) − u_ii reduces to {} modulo (D−1) for i=1,2,3 (q=5 N=4 and q=2 N=6), so the S² assumption used for the mixed-block prediction holds.
+- q=5, N=4, k=1: h(u_ii S(u_ii)) = 1/651, 25/651, 625/651, matching 1/(q⁴+q²+1), q²/(…), q⁴/(…).
+- q=2, N=6 (rank 5005 of 5005): c = u_11 S(u_33), h(c S(c)) = 1/425 = q⁻⁴/dim_q(1,1) with dim_q(1,1)=[2][4]=425/16. Matches the preregistered prediction.
+
+Not done: measurability, k=3 (N=9), non-extremal weights, other mixed blocks, symbolic q, ħ-jets of SL3 solves. Precision gates and KG check were not run in this container (origin/main unfetchable).
