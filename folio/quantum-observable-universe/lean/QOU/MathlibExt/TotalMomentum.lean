@@ -27,8 +27,8 @@ Henning–Lu–Melia–Murayama run the same argument for the Lorentz-invariant 
 Hochster–Roberts as their ref. [69].
 Neither Cohen–Macaulay rings nor either Hochster theorem is in Mathlib.
 
-The hypothesis is false for one particle (`not_isRegularSeq_one`): these exceptions are the
-`ΔH` terms of Henning–Lu–Melia–Murayama.
+The hypothesis is false for one and for two particles (`not_isRegularSeq_one`,
+`not_isRegularSeq_two`): these exceptions are the `ΔH` terms of Henning–Lu–Melia–Murayama.
 
 Tier A (`MathlibExt`) staging file; no `QOU.*` physics import and no physical input.
 -/
@@ -127,7 +127,8 @@ theorem isWeightedHomogeneousIdeal_massShell (n : ℕ) :
 
 /-- **Total-momentum regularity (named hypothesis, no instance).** The four total momenta form
 a regular sequence modulo the `n`-particle mass shell.  Expected for `n ≥ 3` (Hochster 1972 plus
-a dimension count, see the module docstring); false for `n = 1` (`not_isRegularSeq_one`). -/
+a dimension count, see the module docstring); false for `n = 1, 2`
+(`not_isRegularSeq_one`, `not_isRegularSeq_two`). -/
 class TotalMomentumRegular (K : Type*) [CommRing K] [IsDomain K] (n : ℕ) : Prop where
   regular : IsRegularSeq (wN n) (massShell (K := K) n) (ptotSeq n)
 
@@ -172,6 +173,72 @@ theorem not_isRegularSeq_one :
       · rw [Ideal.span_le]
         rintro _ rfl
         simp [RingHom.mem_ker, hX, x]
+    intro h
+    have := hle h
+    simp [RingHom.mem_ker, x] at this
+  exact hnot (hreg _ hmem)
+
+omit [IsDomain K] in
+theorem seqIdeal_le {σ G : Type*} [AddCommGroup G] {I : Ideal (MvPolynomial σ K)} :
+    ∀ (l : List (MvPolynomial σ K × G)) {J : Ideal (MvPolynomial σ K)},
+      J ≤ I → (∀ p ∈ l, p.1 ∈ I) → seqIdeal J l ≤ I
+  | [], _, hJ, _ => hJ
+  | p :: l, _, hJ, hl =>
+    seqIdeal_le l (sup_le hJ ((Ideal.span_singleton_le_iff_mem _).2 (hl p List.mem_cons_self)))
+      fun q hq => hl q (List.mem_cons_of_mem _ hq)
+
+omit [IsDomain K] in
+theorem le_seqIdeal {σ G : Type*} [AddCommGroup G] :
+    ∀ (l : List (MvPolynomial σ K × G)) (J : Ideal (MvPolynomial σ K)), J ≤ seqIdeal J l
+  | [], _ => le_rfl
+  | _ :: l, _ => le_sup_left.trans (le_seqIdeal l _)
+
+omit [IsDomain K] in
+theorem mem_seqIdeal {σ G : Type*} [AddCommGroup G] :
+    ∀ (l : List (MvPolynomial σ K × G)) (J : Ideal (MvPolynomial σ K)) {p}, p ∈ l →
+      p.1 ∈ seqIdeal J l
+  | q :: l, J, p, hp => by
+    rcases List.mem_cons.1 hp with rfl | hp
+    · exact le_seqIdeal l _ (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))
+    · exact mem_seqIdeal l _ hp
+
+/-- **Two particles are an exception.** After `P₀, P₁, P₂`, the component `P₃` is a zero
+divisor: `P_{1,0} P₃ = P_1² − P_2² + P_{2,3} P₀ + P_{1,2} P₁ − P_{2,1} P₂`, while `P_{1,0}` is
+not in the ideal (particles indexed from `0` in Lean). -/
+theorem not_isRegularSeq_two :
+    ¬ IsRegularSeq (wN 2) (massShell (K := K) 2) (ptotSeq 2) := by
+  rintro ⟨-, -, -, -, -, -, -, -, -, -, -, hreg, -⟩
+  set J : Ideal (MvPolynomial (Fin 2 × Fin 4) K) :=
+    massShell 2 ⊔ Ideal.span {ptot 2 0} ⊔ Ideal.span {ptot 2 1} ⊔ Ideal.span {ptot 2 2} with hJ
+  have hMS : massShell (K := K) 2 ≤ J := le_sup_left.trans (le_sup_left.trans le_sup_left)
+  have hq : ∀ i : Fin 2, pSq (K := K) 2 i ∈ J := fun i =>
+    hMS (mem_seqIdeal (pSqSeq 2) ⊥ (p := (pSq 2 i, (2, (0, 0))))
+      (List.mem_map.2 ⟨i, List.mem_finRange i, rfl⟩))
+  have h0 : ptot (K := K) 2 0 ∈ J :=
+    Ideal.mem_sup_left (Ideal.mem_sup_left (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)))
+  have h1 : ptot (K := K) 2 1 ∈ J :=
+    Ideal.mem_sup_left (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))
+  have h2 : ptot (K := K) 2 2 ∈ J := Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)
+  have hmem : X (0, 0) * ptot (K := K) 2 3 ∈ J := by
+    have e : X (0, 0) * ptot (K := K) 2 3 = pSq 2 0 - pSq 2 1 + X (1, 3) * ptot 2 0 +
+        X (0, 2) * ptot 2 1 - X (1, 1) * ptot 2 2 := by
+      simp only [pSq, ptot, Fin.sum_univ_two]; ring
+    rw [e]
+    exact J.sub_mem (J.add_mem (J.add_mem (J.sub_mem (hq 0) (hq 1)) (J.mul_mem_left _ h0))
+      (J.mul_mem_left _ h1)) (J.mul_mem_left _ h2)
+  have hnot : (X (0, 0) : MvPolynomial (Fin 2 × Fin 4) K) ∉ J := by
+    let x : Fin 2 × Fin 4 → K := fun p =>
+      if p = (0, 0) then 1 else if p = (1, 0) then -1 else 0
+    have hle : J ≤ RingHom.ker (eval x) := by
+      refine sup_le (sup_le (sup_le ?_ ?_) ?_) ?_
+      · refine seqIdeal_le _ bot_le ?_
+        intro p hp
+        obtain ⟨i, -, rfl⟩ := List.mem_map.1 hp
+        fin_cases i <;> simp [RingHom.mem_ker, pSq, x]
+      all_goals
+        rw [Ideal.span_le]
+        rintro _ rfl
+        simp [RingHom.mem_ker, ptot, Fin.sum_univ_two, x]
     intro h
     have := hle h
     simp [RingHom.mem_ker, x] at this

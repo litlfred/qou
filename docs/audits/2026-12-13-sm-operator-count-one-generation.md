@@ -121,3 +121,17 @@ and a rank mod p bounds the rational rank only from above, so this is evidence f
 claim, not a proof of it. The proof route (A_n is a normal toric ring, hence
 Cohen–Macaulay by Hochster 1972, so a dimension drop of 4 forces regularity) needs
 Cohen–Macaulayness, which Mathlib does not have.
+
+### Lean status after the preregistered test (2026-12-13)
+
+| step | Lean | status |
+|---|---|---|
+| mass-shell quadrics `P_1², …, P_n²` regular, every `n` | `isRegularSeq_pSqSeq` (MassShellRegular.lean) | proved |
+| total momenta regular on the mass shell, `n ≥ 3` | `TotalMomentumRegular` (TotalMomentum.lean) | named hypothesis, no instance; Hochster 1972 / Hochster–Roberts 1974, HLMM §5.4.1 |
+| exceptions `n = 1, 2` | `not_isRegularSeq_one`, `not_isRegularSeq_two` | proved |
+| on-shell count with IBP, `(1 − t²)ⁿ ∏(1 − P_μ)` | `codim_onShell_ibp` | proved, conditional on `TotalMomentumRegular` |
+
+So integration by parts for massless scalars now rests on field content plus one named, cited
+theorem (Cohen–Macaulayness of the on-shell ring), instead of two cited steps. The two
+exceptions in the preregistration are machine-checked. Completeness of the SM basis stays a
+hypothesis class; nothing here is a Derived row.
