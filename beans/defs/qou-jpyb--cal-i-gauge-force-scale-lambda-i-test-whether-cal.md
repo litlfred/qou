@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T13:59:56Z
-updated_at: 2026-12-13T14:39:56Z
+updated_at: 2026-12-13T16:09:04Z
 ---
 
 Owner 2026-12-13 13:58Z, thread 'Derive weak-mixing running period': 'CAL 123 should be pretty directly associated to alpha_i's...'; 13:59Z 'go'. Corpus today: alpha_EM (Bring-Schwinger at q0), sin2 via 3/8 at M_U, alpha_s via Lambda_QCD=(q0^2+2)m_p/[3]^2 all ride on CAL-2; m_pi (CAL-3) not used for alpha_s. CAL-1 is a unit and couplings are dimensionless, so map via dimensional-transmutation scales Lambda_i. Plan: literature first, preregister, test an m_pi route to alpha_s with no fitting, report every arm. Intuition seed, not a premise. Related: qou-mr0u.
@@ -17,3 +17,5 @@ Owner 2026-12-13 13:58Z, thread 'Derive weak-mixing running period': 'CAL 123 sh
 2026-12-13: 2-dim chiral reading (owner card 14:09Z) preregistered + Lean group law (sorry-free) + probe, commit a909d4663: all 5 q-coordinates as chiral-limit F are negative (need l4bar<0). Post-hoc observation (not preregistered): q-coordinate as PHYSICAL f_pi with lattice l4bar gives F~86.7 vs FLAG 86.2. Open; l4bar not derived.
 
 2026-12-13: two-loop Lambda invariant proved in Lean (TwoLoopRunningInvariant.lean, commit 11c501243). The flow is additive in u = 1/alpha, corrected by the G_m log. It does not derive b0, b1, Lambda or Lambda/f_pi; the strong leg still needs a derived Lambda/f_pi.
+
+2026-12-13: b0, b1 from the corpus colour group (StrongBetaCoefficients.lean, PR 14065 commit 5c261e279): b0=7, b1=26 at N=3, n_f=6 (n_f via generation count, identification tier); AF iff n_f<=16, b1<0 iff n_f>=9. Lambda/f_pi still open: nonperturbative pure number of chiral QCD; needs new corpus structure.
