@@ -46,9 +46,10 @@ the action contains those Chevalley vectors. The matching is unique up to a scal
 commuting with the four Chevalley vectors is scalar (`eq_smul_one_of_commute_chev`), so one commuting
 with every `psi i D` is scalar (`FureyIdeal.eq_smul_one_of_commute_psi`). The two complex structures
 `i` and `-i` (`+L_e`, `−L_e`) give inequivalent triplets: the only map intertwining them on the two
-Cartan derivations is `0` (`FureyIdeal.intertwine_conj_eq_zero`). So naming Furey's triplet the tower
-triplet leaves exactly one choice, the sign of `i` (3 versus 3̄). That choice is an identification,
-not a theorem.
+Cartan derivations is `0` (`FureyIdeal.intertwine_conj_eq_zero`). The `-i` triplet is Furey's level-2
+triplet (`FureyIdeal.fock_neg_tIdx`, `FureyIdeal.extD_level2_expand`). So naming the tower triplet
+leaves exactly one choice: Furey's level-1 triplet (anti-down quarks, sign `+i`) or her level-2 triplet
+(up quarks, sign `-i`), arXiv:1611.09182 §6.8. That choice is an identification, not a theorem.
 
 Proved here:
 * `ColourBridge.q_eq_one_of_e01_mem` — if the image of `Φ` contains the root vector `E₀₁`, the

@@ -1234,6 +1234,31 @@ theorem intertwine_conj_eq_zero (hi : i * i = -1) (A : Module.End K (Fin 3 → K
     have v' : k a b * (![0, -i, i] b - ![0, i, -i] a) = 0 := by rw [mul_sub, v]; ring
     fin_cases a <;> fin_cases b <;> simp [hi0, hneg] at u' v' ⊢ <;> first | exact u' | exact v'
   rw [hA]; ext v c; simp [kerEnd_apply, hz]
+/-- Furey's level-2 Fock indices `4, 5, 6`: the up-quark triplet (charge `2/3`), arXiv:1611.09182 §6.8. -/
+def t2Idx : Fin 3 → Fin 8 := ![4, 5, 6]
+
+/-- **The `-i` level-1 triplet is the `+i` level-2 triplet.** Each level-1 Fock vector built
+with `-i` is `-i/2` times the level-2 Fock vector built with `i`. -/
+theorem fock_neg_tIdx (hi : i * i = -1) (b : Fin 3) :
+    (fock (-i) (tIdx b) : Fin 8 → K) = (-i / 2) • fock i (t2Idx b) := by
+  funext m
+  fin_cases b <;> fin_cases m <;> simp [fock, tIdx, t2Idx] <;> ring_nf <;> simp [sq, hi]
+
+/-- **`psi (-i)` is the colour action on Furey's up-quark triplet.** In the basis
+`fock i 4, fock i 5, fock i 6` of level 2, `su3 e₁` acts by the kernel `tripK (-i)`. With
+`intertwine_conj_eq_zero`, the level-1 (anti-down) and level-2 (up) triplets are inequivalent:
+3̄ versus 3. -/
+theorem extD_level2_expand (hi : i * i = -1) {D : Der𝕆} (hD : D ∈ su3 stdIm) (b : Fin 3) :
+    extD D.1 (fock i (t2Idx b) : Fin 8 → K) =
+      ∑ a, tripK (-i) D.1 a b • fock i (t2Idx a) := by
+  have hi' : -i * -i = -1 := by rw [neg_mul_neg]; exact hi
+  have hc : (-i / 2 : K) ≠ 0 := by
+    have : i ≠ 0 := by rintro rfl; simp at hi
+    simpa [neg_div, div_eq_zero_iff] using this
+  have h := extD_fock_expand (i := -i) hi' hD b
+  simp only [fock_neg_tIdx hi, map_smul, smul_comm (tripK (-i) D.1 _ b) (-i / 2 : K),
+    ← Finset.smul_sum] at h
+  exact smul_right_injective _ hc h
 end Field
 
 end QOU.Eightfold.FureyIdeal
