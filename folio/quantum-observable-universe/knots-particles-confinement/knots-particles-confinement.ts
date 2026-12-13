@@ -270,6 +270,8 @@ export default chapter({
         "higgs-chiral-difference",
         "higgs-chiral-difference-proof",
         "higgs-field-boson-frobenius-reading",
+        "ew-trace-ladder-order",
+        "ew-trace-ladder-order-proof",
         "g-action-on-substrate",
         "g-action-on-substrate-table1-data",
         "g-action-on-substrate-table2-data",
