@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:42:54Z
-updated_at: 2026-12-13T02:42:42Z
+updated_at: 2026-12-13T02:49:22Z
 parent: qou-cdx1
 ---
 
@@ -138,3 +138,5 @@ are core machinery, not probes.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8360, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 Claimed by diatomic thread 2026-12-13 (owner: keep draining beans).
+
+Diatomic thread 2026-12-13: preregistered tests T1/T2 negative. R=5.3477 not a simple D/C factor; D-frame standard-channel weight y(3,1)+y(2,1,1)=0.186 vs required divisor 0.781. Producer docstring still says C form. docs/audits/diatomic/2026-12-13-h2-binding-convention-d-findings.md (PR 13868). Still open: derive conversion factor from D-frame H_4 channels; frame note on block awaits owner.
