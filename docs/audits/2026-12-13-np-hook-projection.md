@@ -83,3 +83,25 @@ Preregistration `PREREGISTRATION-ww-pair.md` (commit `5b0f1c392`); probe `probe_
 * Connected I1: `ℓ, ℓ², ℓ³` coefficients all zero (classical permutation is the identity, part-2 argument); cells −3.8 % to +1.0 % from fourth order on.
 * Bare I2: first order zero (writhe 0), `ℓ²` coefficient `k²` exactly (4, 16, 36): far above the 1.23 needed; cells +2.4 % to +46 %.
 So a W pair cannot supply the remainder either: it is second order with the right sign, but 13× too large, and no derived reading scales it down.
+
+## Part 4: tower level weights from all strands, at finite orders (owner 15:40Z *"use all strands and try tower level weights... do at finite orders? something natural?"*)
+
+Preregistration `PREREGISTRATION-tower-allstrands.md` (commit `cb3ad4d62`); probe `probe_tower_allstrands.py`, output `result_tower_allstrands.json` (mpmath at compute precision, proton pin).
+Reading: level `n` of the jet tower is the core on `3 + n` strands (`H₃ ⊂ H_{3+n}`); `w_n` = size at `3 + n` strands over size at 3. Target needs `w₁ ≈ 2.40`.
+
+| reading | `w₁` | cell vs target, `N = 1 / 2 / 3 / 5 / ∞` |
+|---|---|---|
+| A0 Markov conditional expectation (derived) | 1 | −1.343 / −1.333 / −1.333 / −1.333 / −1.333 % |
+| A1 dim `H_{3+n}` `(n+3)!/3!` | 4 | +1.53 / +1.72 / +1.73 / +1.73 / diverges |
+| A1q `[n+3]!/[3]!` | 4.110 | +1.64 / +1.84 / +1.85 / +1.86 / diverges |
+| A2 dim `TL_{3+n}` `C_{n+3}/C₃` | 2.8 | +0.384 / +0.463 / +0.465 / +0.465 / +0.465 % |
+| A2q q-Catalan | 3.179 | +0.75 / +0.86 / +0.86 / +0.86 / diverges |
+| A3 one-flip weight space `(n+3)/3` | 1.333 | −1.02 / −1.01 / −1.01 / −1.01 / −1.01 % |
+| A3q `[n+3]/[3]` | 1.350 | −1.01 / −0.99 / −0.99 / −0.99 / −0.99 % |
+
+**Hits: 0 of 32; decoy rate 0.** Finite order barely matters: by `N = 2` every reading is within 0.1 % of its limit (`x = 0.0098`), so only `w₁` decides, as 2026-12-12 found.
+
+**What this says.**
+1. **The Markov reading derives the wired unit weight (A0).** The Markov trace is invariant under adding strands, so the conditional expectation of `ι^n(V³)` is `V³`'s own value at every level: `w_n = 1` exactly. Under convention D the unit-weight tower is therefore not an assumption but the Markov answer, and a non-unit weight needs a functional that is not the Markov trace.
+2. **The size weights bracket the target but none hits.** `w₁` must be about 2.40. The weight-space count gives 4/3 (too small), the Temperley–Lieb count (the natural one under convention D) gives 14/5 (+0.47 %, too large), the Hecke count gives 4 (+1.7 %). The target sits between the TL and weight-space counts, and no algebra or module in the tower has `w₁ = 2.4`.
+3. **Finite truncation cannot help.** Truncating lowers `T` and moves every reading toward its `N = 1` value. It changes A2 from +0.47 % to +0.38 %. The truncation order is not derived, and choosing it for a hit would be a fit.
