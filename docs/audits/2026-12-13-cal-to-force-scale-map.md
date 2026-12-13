@@ -315,3 +315,40 @@ but as it stands it would produce a reading, not a derivation.
    q-lattice or in quantum-group gauge theory. Only if one exists does I1 become derivable.
 3. Only after 1 and 2: preregister a single Jackson–Pagels–Stokar evaluation with I1, I2, n_f and
    the q₀ power fixed in writing before the run. The measured F/Λ is used only to score.
+
+### 12a. Step 1 done: the q-Mehler–Heine limit (owner "1 2 3", 2026-12-13 17:20Z)
+
+**Sources.** Koornwinder–Swarttouw 1992 (arXiv:1208.2521) and Morita 2011 (arXiv:1105.1998) were
+already in `library/` (`arxiv-1208.2521v1`, `arxiv-1105.1998v3`) but have no row in
+`library/INDEX.md`. The tier-1 grep missed them because the index is stale, the trap the
+corpus-grep checklist warns about. Koelink–Swarttouw 1994 on the q-Bessel zeros and q-Lommel
+polynomials (arXiv:math/9703215) is newly ingested as `library/arxiv-math-9703215v1`. Koelink 1994
+(Duke) is not on arXiv and is not held. The limit itself is in Koornwinder–Swarttouw, so the
+Duke paper is not needed for this step.
+
+**The limit.** Koornwinder–Swarttouw Proposition A.1, for `0 < q < 1`:
+`lim_{n→∞} ₂φ₁(q⁻ⁿ, qⁿ⁺¹ab; qa; q, qⁿx) = ₁φ₁(0; qa; q, x)`, uniformly on compact sets. This takes the
+little q-Jacobi polynomials to the Hahn–Exton q-Bessel function. At `q₀ > 1` it applies with
+`p = q₀⁻¹ ∈ (0, 1)`.
+
+**Lean.** [`QOU/SpecialFunctions/QMehlerHeineTerm.lean`](../../folio/quantum-observable-universe/lean/QOU/SpecialFunctions/QMehlerHeineTerm.lean)
+proves, over any field, the exact termwise identity on which the proof rests. For `k ≤ n`:
+`(q⁻ⁿ;q)ₖ (qⁿ⁺¹ab;q)ₖ (qⁿx)ᵏ = (-1)ᵏ q^{k(k-1)/2} xᵏ ∏_{j<k}(1 − q^{n−j})(1 − q^{n+1+j}ab)`. It also
+proves that the `₂φ₁` term vanishes for `k > n`. The theorems are `term_identity`, `qPoch_inv_pow_mul`
+and `qPoch_inv_pow_eq_zero`. Lean-direct exits 0, with axioms `propext, Classical.choice, Quot.sound`
+and no `sorry`. The analytic limit stays cited.
+
+**What it does to the route.** The limit rescales `x ↦ qⁿx`, which shifts the lattice index
+`k ↦ n + k`. The hard edge `x = 1` of the little q-Jacobi lattice sits at index `n`, so in q-Bessel
+coordinates it is at `x = q⁻ⁿ`, and it goes to infinity as `n → ∞`. The limiting orthogonality is
+Koornwinder–Swarttouw (2.11), a sum over all `k ∈ ℤ`, and it is invariant under the shift
+`k ↦ k + 1`. So the limit object carries no length.
+
+The consequence: a finite ratio between the hard-edge scale and the q-Bessel scale exists only at a
+finite `n`, where it is `q^{±n}`. Identification I2 therefore cannot become a theorem that fixes a
+number. It reduces to choosing the integer `n`, which is the same free power of `q₀` as hazard H1.
+**I2 and H1 are one free integer, not two.** The scope is this construction. The statement says
+nothing about other routes, for example a dynamical gap equation (step 2).
+
+Choosing `n` by the measured F/Λ would be a fit. Any later test must fix `n` from corpus structure
+in writing before it runs, or report F/Λ as a function of `n`.
