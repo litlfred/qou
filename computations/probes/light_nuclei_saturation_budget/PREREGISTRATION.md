@@ -59,3 +59,51 @@ I expect the other light nuclei to gain too. For heavy nuclei I expect a surface
 Pb208 and U238 by a few points, and so a fail on the "no row worse by 2 points" clause. If it fails,
 nothing is wired. If it passes, it is a Conditional candidate only, needing a Lean class and an owner
 card before any wiring.
+
+---
+
+# Addendum A (2026-12-13, committed before any number of these rules): the flat piece and the spikes
+
+Coordinator, relaying the owner's standing "try the other options as backups" rule: attack the flat
+10 to 14 % piece first, then an N = Z quartet term against the spikes with a fixed saturation limit.
+Base for both: the production assembly above (contact budget, shell after), same placement.
+
+## Rule C2 (flat piece): cell-pair second neighbours
+
+Literature/corpus: `docs/audits/2026-12-07-strong-second-neighbour.md` tested second-neighbour pairs
+on the older ROW base (pass, but the tail did not converge, P4 failed) and named a structural cut-off
+that was *not* preregistered there: in the FCC Delaunay complex (tetrahedra and octahedra) the pairs
+that share a cell are exactly nearest neighbours (cell edges) and second neighbours (octahedron
+diagonals, distance √2 d); third neighbours share no cell. It asked for a preregistered test on
+something its table did not fix. This is that test, on the contact-budget production (a different
+base) and on the flat piece.
+
+C2 adds, for every pair of sites at squared lattice distance 4 (octahedron diagonals),
+y₂ · (1/2) · w, with w = a (unlike) or a · w_like (like), y₂ = e^{−3(√2−1)}/√2 (one-density Yukawa
+ratio, `OneDensity`, nothing new). No third neighbours.
+
+Predictions: P-C1 the flat band (A = 17 to 58 in the two lists) moves up by 4 to 9 points;
+P-C2 the heavy primaries (A ≥ 90) move up by 4 to 9 points too (C2 is roughly extensive), so U238
+goes over-bound by several points; P-C3 light A ≤ 16 moves by less than 4 points.
+
+Bar C2: pass if the flat-band mean |error| (shell on) drops by at least 3 points and no heavy
+primary (Sn120, Pb208, U238) gets worse by more than 2 points. Forecast: fails on U238.
+
+## Rule Q6 (spikes): N = Z quartets under the saturation limit 6
+
+Literature: Wigner SU(4) quartet, all six pairs fully bound; Hafstad–Teller alpha model.
+
+A quartet is a complete tetrahedron of the production complex with exactly 2 protons and 2 neutrons
+(the tetrahedra production already counts). **Saturation limit, fixed here:** a nucleon belongs to at
+most one quartet (vertex-disjoint quartets), and a quartet may be promoted only if every member keeps
+load ≤ 6 (production's bulk load) after its 3 quartet edges go to share 1 and its other edges stay at
+1/2, i.e. 3 + (deg − 3)/2 ≤ 6, deg ≤ 9. Q6 promotes a maximum vertex-disjoint set of eligible
+quartets (exact ILP), raising their 6 edges from share 1/2 to 1. Tested on the production base (not
+on C2) so the two effects read separately.
+
+Predictions: P-Q1 He4 → −6.3 % (one quartet, deg 3); P-Q2 C12, N14, B11 move up by 5 to 15 points;
+P-Q3 Li6 gets over-bound (it has a pnpn tetrahedron but no deficit); P-Q4 heavy nuclei gain a
+surface-sized term (quartets only where deg ≤ 9) and overbind Pb208/U238 by 2 to 6 points.
+
+Bar Q6: pass if the spike mean |error| (He4, B11, C12, N14) drops by at least 5 points, Li6 stays
+within 5 %, and no heavy primary gets worse by more than 2 points. Forecast: fails on Li6 or U238.
