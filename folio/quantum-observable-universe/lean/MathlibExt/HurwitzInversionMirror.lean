@@ -19,7 +19,10 @@ dessin it gives the complex-conjugate dessin (Jones–Wolfart 2016 §§2–3). W
   so `Φ` preserves the condition `a b c = 1`.
 
 So `Φ` intertwines a braid `β` with `σ₀ ↦ σ₁⁻¹, σ₁ ↦ σ₀⁻¹` applied to `β`: the braid mirror
-followed by the swap `σ₀ ↔ σ₁` (which is conjugation by the half twist). The probe shows that
+followed by the swap `σ₀ ↔ σ₁` (which is conjugation by the half twist). Composing with the half
+twist `Δ` removes the swap: `deltaPhi_s0`, `deltaPhi_s1` say that `Δ ∘ Φ` intertwines each
+generator with its inverse, i.e. the braid mirror itself. On Bring's orbit the probe finds that
+the mirror's permutation is exactly `conj (flipA · c₀) ∘ Δ ∘ Φ`. The probe shows that
 this exact identity on triples does **not** pass to the mod-2 walk classes on Bring's surface:
 the walk class is not equivariant under the reflection (scope (a), for that construction).
 
@@ -82,5 +85,18 @@ theorem phi_prod (t : G × G × G) : prod3 (phi t) = (prod3 t)⁻¹ := by
 
 theorem phi_prod_eq_one {t : G × G × G} (h : prod3 t = 1) : prod3 (phi t) = 1 := by
   rw [phi_prod, h, inv_one]
+
+/-- The half twist `Δ = σ₀ σ₁ σ₀`, acting as `s0` first, then `s1`, then `s0`. -/
+def delta (t : G × G × G) : G × G × G := s0 (s1 (s0 t))
+
+/-- `Δ ∘ Φ` intertwines `σ₀` with `σ₀⁻¹`: the braid mirror. -/
+theorem deltaPhi_s0 (t : G × G × G) : delta (phi (s0 t)) = s0Inv (delta (phi t)) := by
+  obtain ⟨a, b, c⟩ := t
+  simp [delta, phi, s0, s1, s0Inv, mul_assoc]
+
+/-- `Δ ∘ Φ` intertwines `σ₁` with `σ₁⁻¹`: the braid mirror. -/
+theorem deltaPhi_s1 (t : G × G × G) : delta (phi (s1 t)) = s1Inv (delta (phi t)) := by
+  obtain ⟨a, b, c⟩ := t
+  simp [delta, phi, s1, s1Inv, s0, mul_assoc]
 
 end MathlibExt.HurwitzInversionMirror

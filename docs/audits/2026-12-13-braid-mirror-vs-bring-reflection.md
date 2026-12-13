@@ -109,6 +109,32 @@ So the identification the coordinator asked about exists one level up, on triple
 mod-2 walk class, which depends on the optimal-walk atlas, does not carry it. This does not
 link the √−1 torsor of the mirror's lifts (E3) to Bring's orientation bit.
 
+## 2b. Triple level (post hoc, not preregistered)
+
+Run after the answer above, on the owner's "continue". The mirror's permutation M of the
+720-triple orbit was compared with 600 structured maps. Each map is conjugation by one of the
+120 darts h, composed with one of: nothing, α, Φ, Δ∘Φ, or Δ∘α (Δ is the half twist).
+Exactly one map matches on every triple:
+
+  **M = conj(flipA·c₀) ∘ Δ ∘ Φ**,  with flipA·c₀ = (1, 0, 4, 3, 2).
+
+Lean (`deltaPhi_s0`, `deltaPhi_s1`, any group): Δ∘Φ intertwines each generator with its
+inverse, so it is the braid mirror on triples. Conjugation commutes with the Hurwitz action.
+The probe's search only fixes which h lands on τ_B.
+
+Further facts about M:
+- M is an involution with 32 fixed triples.
+- M commutes with α.
+- No map of the form conj ∘ α, or conj ∘ Δ ∘ α, matches. So on triples the mirror is the
+  complex-conjugate dessin (inversion Φ) up to the half twist and one inner conjugation by an
+  element that contains c₀. It is not Bring's reflection α.
+
+Reading: the mirror is an anticonformal operation on the cover (inversion of monodromy is
+complex conjugation, Jones–Wolfart), which is the expected half of a yes. But the walk class
+in §2 is not equivariant for it, so the orientation bit in H₁ stays unlinked. A link would
+need a class map κ′ with κ′∘Φ = (reflection)_*∘κ′. Building that is a new construction, not
+a test of the existing one.
+
 ## 3. What this does not exclude
 
 - A different walk construction, for instance one that symmetrises over the turn
