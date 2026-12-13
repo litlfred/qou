@@ -7,7 +7,7 @@ priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:37Z
-updated_at: 2026-12-13T12:29:18Z
+updated_at: 2026-12-13T12:36:37Z
 parent: qou-4iop
 ---
 
@@ -28,3 +28,6 @@ PR 14065 audit, item 4. Epic qou-4iop, milestone qou-htfv.
 
 
 2026-12-13: re-id'd from qou-ar4v, which collided with an existing bean (W1 route 3). The old qou-ar4v is restored to todo.
+
+
+2026-12-13: parametric replacements written and verified (lean -DautoImplicit=false exit 0, axioms propext/Classical.choice/Quot.sound): rg_unification_invA3_gt_of_window, rg_weinberg_sinSq_gt_of_window, sm_orderedRing_rg_threshold_obstructions_derived. Derived thresholds: alpha_EM^-1 > 2834000/23862 (alpha_s<1/13) and >= 10900/108 (sin^2 > 33/100, 0<t<1). Patch parked at /mnt/project-files/sm-closure/qou-r127-parametric-rg-bounds.patch pending owner card (add-alongside vs rewrite-in-place incl. two Sweedler theorems vs leave).
