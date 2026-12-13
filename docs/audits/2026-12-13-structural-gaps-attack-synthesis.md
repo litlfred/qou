@@ -502,3 +502,24 @@ Preregistered at 1facbefd0. Two invariants:
 remains. A vector well would need an independent field whose time component
 is not the derivative of any phase. N43 stays counted; the gap is now sharply
 stated as the absence of such a field.
+
+### A1 + B3 + B5 — N46 as co-amenability (issue 14216, branch claude/project-thread-ldwtdp)
+
+- **One theorem, any rigid braided category** (`FibreCoamenabilityBraided.lean`,
+  sorry-free, lean-direct). For a generator X with integer data
+  m_k = dim Hom(1, X^{⊗pk}) and FPdim X = d (stated limit-free), a faithful
+  fibre functor is co-amenable iff its rank equals FPdim X
+  (`coamenable_iff_eq_FPdim`); in general d ≤ n. The TL instance (p = 2,
+  Cat_k proved, d = 2) is N46.
+- **MPS.** Co-amenability forces rank = FPdim inside each category (3 for
+  SO(3)_q, 7 for G₂) but never picks the category. The rank-3 survivor is the
+  adjoint shadow of rank 2: a rank-n TL fibre has rank n² − 1 on V₂, and is
+  co-amenable there iff n = 2 (`adjoint_coamenable_iff`).
+- **Where "why rank 2" now lives.** It moves from the functor to the category:
+  why the generator is the TL object.
+- **B3.** The same theorem covers colour W with p = 3 once FPdim W = 3 is
+  supplied (PR 14174 data, not proved here).
+- **B5: negative, scope (a), cited.** Classical colour W is not self-dual, and
+  the self-dual adjoint 8 has two trivalent invariants (f, d), more than one,
+  so MPS does not narrow colour rank to {3, 7}.
+- N-count unchanged.
