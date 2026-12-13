@@ -184,6 +184,22 @@ That every edge changes the cycle count by exactly 1 is a theorem (multiplying b
 
 **Classes that cover no row:** none can be said to, since none covers a row uniquely; equivalently, all of them cover only the cubic shape. The decoration (N30, N34–N37) is what would split one class pair into rows; it is the blocker, as in section 3.
 
+## 8. Completeness: where the strand bound P3 can come from (owner, 13:26Z: *"how do completeness?"*)
+
+Lean: `QOU/StandardModel/VertexGraphCompleteness.lean`, `lean -DautoImplicit=false -s 65536` exit 0, axioms only `propext`, `Classical.choice`, `Quot.sound`. Literature first: Baez–Huerta, *The algebra of grand unified theories* (arXiv:0904.1556, ingested at `library/arxiv-0904.1556v2/`), for matter as an exterior algebra; Egorov–Kyed / Banica–Vergnioux for the FPdim/Kesten criterion as cited in PR 14108.
+
+| Route tried | Result | Lean |
+|---|---|---|
+| Finiteness of each Hecke algebra H_n(q) | **No bound.** Each H_n is finite (n! basis), but new vertex classes appear at every n (§5b), so finiteness at fixed n does not bound n | §5b counts |
+| FPdim / Kesten principle (PR 14108) | **No bound.** It fixes the fibre rank (n = 2), not the strand count of a term. The invariants Hom(1, V^{⊗2k}) number C_k ≥ 1 for **every** k, so invariant terms exist at every even strand count | `invariant_count_pos` |
+| Matter = Λ(V ⊕ W*) (named choice N35, already in the corpus: `window_complete`, character-completeness audit 2026-12-05) | **Bound on field content, not on terms.** The k-strand antisymmetric piece has dimension C(5,k), zero for k > 5, and splits as Σ C(3,a)C(2,k−a): every matter multiplet lives on ≤ 5 strands | `exterior_rank_vanishes`, `exterior_split`, `exterior_total` |
+| Power-counting cut (term mass dimension ≤ D) | **Bound on terms, conditional.** With each field of dimension ≥ 1 and on ≤ s strands, a term has ≤ D fields and ≤ D·s strands (D = 4, s = 3: N = 12; D = 6: N = 18) | `strands_le_of_powerCounting`, premise class `PowerCountingCut` (**no instance**) |
+| Candidate "strand count = 2 × mass dimension" (would give the cut with no s) | **Fails.** Holds for the electron (3 strands, dimension 3/2) and W, Z, H (2 strands, dimension 1), fails for the photon (3 strands, dimension 1) and the quark strand (1 strand, dimension 3/2) | none (negative) |
+
+**Do V and W under fusion give exactly the SM multiplets?** Tensor powers (fusion) of V and W reach every irreducible of SU(3) × SU(2), so fusion alone gives infinitely many, not the SM list. The **antisymmetric** (Hecke sign-channel) part Λ(V ⊕ W*) is finite and, with the grading hypercharge, gives exactly one generation; that is already in the corpus as Theorem W (`window_complete`, Derived given N34–N37 and the hypercharge assignment), and it fails for a wider charge window (`window_not_complete_wider`). Not re-derived here.
+
+**Answer to "how do completeness".** Completeness = (i) matter is Λ(V ⊕ W*) (N35, bounds each field to ≤ 5 strands), plus (ii) a power-counting cut (bounds the number of fields per term), plus (iii) the decoration that splits a class pair into rows (N30, N34–N37, §7). (i) and (iii) are named choices already on the register; (ii) is new to this thread and is the one premise not on the register. With all three, the term list at strand count ≤ N is a finite labelled enumeration that a script can check against the 27 SM operator rows. Without (ii), no strand bound follows from the braid relations, the Hecke quotient or FPdim (row 2 above): this is a structural negative, the same status completeness has in the SM, where gauge invariance allows every dimension and the list is closed by power counting.
+
 ## 6. Next steps (proposals, not done)
 
 1. ~~Compile the class~~ done (5c). The counting theorems (n!, n!(n−1), up = down) for general n are still to be compiled.
