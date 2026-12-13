@@ -61,3 +61,19 @@ Adding these to the N register edits `intro-named-choices` (paper content), so i
 - No continuum action was constructed for any row; no Wilson-plaquette expansion was formalised.
 - The K_L -> mu e rate for M_4C was not computed; the literature bound is quoted from memory.
 - The ledger's claim "fibre rank 2 Derived" for row 2 was not re-checked.
+
+## 5. Addendum: K_L -> mu e at the row-31 scale (comparison, scope (a))
+
+Not preregistered as a separate test; it carries out T4's "not computed here". Probe `kl_mue_probe.py`, output `kl_mue_probe.out.txt`. Every measured number is a comparison input (PDG 2024; BNL E871 limit BR < 4.7e-12 at 90 % CL).
+
+Method, leading order: vector-like SU(4) current, Fierz to the chirally enhanced pseudoscalar operator (coefficient 1) plus the axial one (1/2, relative sign not fixed, both reported), g_4 = g_s(M) at one loop, pseudoscalar coefficient run to 2 GeV with the one-loop quark-mass factor (2.465), natural generation assignment (d with e, s with mu, no lepton-quark mixing).
+
+| k | M (GeV) | BR(K_L -> mu e) | vs limit |
+|---|---|---|---|
+| 6 | 5.84e5 | 1.23e-9 | excluded, 260x over |
+| 7 | 2.517e6 | 3.2e-12 to 3.3e-12 | allowed, 0.68 to 0.70 of the limit |
+| 8 | 1.08e7 | 9.0e-15 | allowed |
+
+Lower bound on M at this order: 2.29e6 to 2.31e6 GeV, consistent in order with the literature figure (Valencia-Willenbrock, order 10^3 TeV, from memory).
+
+Reading: k = 6, the lower end of the corpus's quark-mass bracket, is excluded by K_L -> mu e; k = 7 passes with a factor 1.4 to spare and predicts a rate just below the present limit. This is a test independent of the quark masses that selected k, so it is a genuine comparison, but at leading order: the QCD running, the unknown lepton-quark mixing (which can suppress the rate) and the axial sign each move the rate at the factor-2 level, so "just below the limit" means within a factor of a few. Nothing is wired; k stays a selected integer.
