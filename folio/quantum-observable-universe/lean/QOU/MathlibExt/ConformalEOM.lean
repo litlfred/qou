@@ -108,4 +108,47 @@ theorem wt_fibre_finite (m : ℕ × (ℤ × ℤ)) :
   QOU.MathlibExt.WeightedMonomialInvariants.finite_fiber_of_pos_degree
     (fun _ => 1) (fun _ => Nat.one_pos) lorentz m.1 m.2
 
+
+/-! ### The Weyl (Dirac) operator
+
+For a right-handed Weyl spinor `χ̄` (components of right weight `±1`), the equation of motion
+`σ·P χ̄ = 0` is a left-handed spinor.  Its derivatives `P^k (σ·P χ̄)` are a pair `(a, b)` of left
+weight differing by 2, mapped into the derivatives of `χ̄` by
+`(a, b) ↦ (P₀ a + P₂ b, P₁ a + P₃ b)`.  This 2×2 operator of linear forms has "determinant" `□`,
+which makes it injective.  The left-handed spinor is the mirror image (swap left and right). -/
+
+/-- The Weyl operator on the two spinor components, in light-cone momenta. -/
+noncomputable def weyl (a b : MvPolynomial (Fin 4) K) :
+    MvPolynomial (Fin 4) K × MvPolynomial (Fin 4) K :=
+  (X 0 * a + X 2 * b, X 1 * a + X 3 * b)
+
+omit [IsDomain K] in
+theorem box_mul_fst (a b : MvPolynomial (Fin 4) K) :
+    box * a = X 3 * (weyl a b).1 - X 2 * (weyl a b).2 := by
+  simp only [weyl, box]; ring
+
+omit [IsDomain K] in
+theorem box_mul_snd (a b : MvPolynomial (Fin 4) K) :
+    box * b = X 0 * (weyl a b).2 - X 1 * (weyl a b).1 := by
+  simp only [weyl, box]; ring
+
+/-- The Weyl operator has trivial kernel: no nonzero combination of the relations vanishes. -/
+theorem weyl_eq_zero {a b : MvPolynomial (Fin 4) K} (h : weyl a b = 0) : a = 0 ∧ b = 0 := by
+  have h1 : (weyl a b).1 = 0 := by rw [h]; rfl
+  have h2 : (weyl a b).2 = 0 := by rw [h]; rfl
+  have ha : box * a = 0 := by rw [box_mul_fst, h1, h2]; ring
+  have hb : box * b = 0 := by rw [box_mul_snd, h1, h2]; ring
+  exact ⟨(mul_eq_zero.1 ha).resolve_left box_ne_zero, (mul_eq_zero.1 hb).resolve_left box_ne_zero⟩
+
+omit [IsDomain K] in
+theorem weyl_sub (a b a' b' : MvPolynomial (Fin 4) K) :
+    weyl (a - a') (b - b') = weyl a b - weyl a' b' := by
+  simp only [weyl, Prod.mk_sub_mk]; congr 1 <;> ring
+
+/-- The Weyl operator is injective. -/
+theorem weyl_injective {a b a' b' : MvPolynomial (Fin 4) K} (h : weyl a b = weyl a' b') :
+    a = a' ∧ b = b' := by
+  have := weyl_eq_zero (a := a - a') (b := b - b') (by rw [weyl_sub, h, sub_self])
+  exact ⟨sub_eq_zero.1 this.1, sub_eq_zero.1 this.2⟩
+
 end ConformalEOM

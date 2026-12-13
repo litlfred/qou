@@ -6,6 +6,8 @@ import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Finiteness.Finsupp
+import Mathlib.RingTheory.Finiteness.Prod
+import Mathlib.LinearAlgebra.FreeModule.Basic
 import QOU.MathlibExt.ConformalEOM
 
 /-!
@@ -24,7 +26,9 @@ Over any integral domain `K`, for a nonzero weighted-homogeneous `f` of weight `
 * `finrank_quotient_add`, `finrank_quotient_add_ncard`: that piece has rank
   `N(m + e) − N(m)`, written additively, with `N` the monomial count;
 * `box_quotient_count`: for the wave operator, derivatives of a free scalar modulo the
-  equation of motion number `N(k + 2) − N(k)` at each Lorentz weight.
+  equation of motion number `N(k + 2) − N(k)` at each Lorentz weight;
+* `weyl_quotient_count`: derivatives of a Weyl spinor modulo its equation of motion number
+  `N(U) + N(V) − N(A) − N(B)` at each weight.
 -/
 
 set_option autoImplicit false
@@ -68,6 +72,16 @@ theorem finite_of_fibre (w : σ → M) (m : M)
   haveI : Module.Finite K (Finsupp.supported K K S) :=
     Module.Finite.equiv (Finsupp.supportedEquivFinsupp (M := K) (R := K) S).symm
   exact Module.Finite.equiv (R := K) (M := Finsupp.supported K K S) (LinearEquiv.ofEq _ _
+    (weightedHomogeneousSubmodule_eq_finsupp_supported (R := K) w m).symm)
+
+omit [IsDomain K] in
+/-- A weighted piece is a free module (it is spanned by its monomials). -/
+theorem free_of_fibre (w : σ → M) (m : M) :
+    Module.Free K (weightedHomogeneousSubmodule K w m) := by
+  let S : Set (σ →₀ ℕ) := {d | Finsupp.weight w d = m}
+  haveI : Module.Free K (Finsupp.supported K K S) :=
+    Module.Free.of_equiv (Finsupp.supportedEquivFinsupp (M := K) (R := K) S).symm
+  exact Module.Free.of_equiv (R := K) (M := Finsupp.supported K K S) (LinearEquiv.ofEq _ _
     (weightedHomogeneousSubmodule_eq_finsupp_supported (R := K) w m).symm)
 
 /-- **The `∂`-quotient count.** Modulo `f · (weight m)`, the weight-`(m + e)` piece has rank
@@ -125,5 +139,109 @@ theorem box_quotient_count (k : ℕ) (a b : ℤ) :
       {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = (k, (a, b)) + (2, (0, 0))}.ncard :=
   finrank_quotient_add_ncard wt box_isWeightedHomogeneous box_ne_zero _
     (wt_fibre_finite _) (wt_fibre_finite _)
+
+
+/-! ### The Weyl operator, counted -/
+
+/-- Rank-nullity for an injective map: the quotient of the target by the image has rank
+`rank(target) − rank(source)`. -/
+theorem finrank_quotient_range_add {V W : Type*} [AddCommGroup V] [Module K V] [AddCommGroup W]
+    [Module K W] [Module.Finite K W] (f : V →ₗ[K] W) (hf : Function.Injective f) :
+    Module.finrank K (W ⧸ LinearMap.range f) + Module.finrank K V = Module.finrank K W := by
+  rw [← LinearMap.finrank_range_of_inj hf]
+  exact Submodule.finrank_quotient_add_finrank _
+
+omit [IsDomain K] in
+theorem isWeightedHomogeneous_cast {w : σ → M} {p : MvPolynomial σ K} {m m' : M}
+    (h : IsWeightedHomogeneous w p m) (e : m = m') : IsWeightedHomogeneous w p m' := e ▸ h
+
+/-- Weights of the two left-handed spinor components and of the two right-handed images. -/
+def wA (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k, (x, y))
+/-- Weight of the second spinor component. -/
+def wB (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k, (x + 2, y))
+/-- Weight of the first image component. -/
+def wU (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 1, (x + 1, y + 1))
+/-- Weight of the second image component. -/
+def wV (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 1, (x + 1, y - 1))
+
+omit [IsDomain K] in
+theorem weyl_fst_mem (k : ℕ) (x y : ℤ) {a b : MvPolynomial (Fin 4) K}
+    (ha : IsWeightedHomogeneous wt a (wA k x y)) (hb : IsWeightedHomogeneous wt b (wB k x y)) :
+    IsWeightedHomogeneous wt (X 0 * a + X 2 * b) (wU k x y) := by
+  refine IsWeightedHomogeneous.add ?_ ?_
+  · exact isWeightedHomogeneous_cast ((isWeightedHomogeneous_X K wt 0).mul ha)
+      (Prod.ext (by simp [wt, wA, wU]; omega)
+        (Prod.ext (by simp [wt, lorentz, wA, wU]; omega)
+          (by simp [wt, lorentz, wA, wU]; omega)))
+  · exact isWeightedHomogeneous_cast ((isWeightedHomogeneous_X K wt 2).mul hb)
+      (Prod.ext (by simp [wt, wB, wU]; omega)
+        (Prod.ext (by simp [wt, lorentz, wB, wU]; omega)
+          (by simp [wt, lorentz, wB, wU]; omega)))
+
+omit [IsDomain K] in
+theorem weyl_snd_mem (k : ℕ) (x y : ℤ) {a b : MvPolynomial (Fin 4) K}
+    (ha : IsWeightedHomogeneous wt a (wA k x y)) (hb : IsWeightedHomogeneous wt b (wB k x y)) :
+    IsWeightedHomogeneous wt (X 1 * a + X 3 * b) (wV k x y) := by
+  refine IsWeightedHomogeneous.add ?_ ?_
+  · exact isWeightedHomogeneous_cast ((isWeightedHomogeneous_X K wt 1).mul ha)
+      (Prod.ext (by simp [wt, wA, wV]; omega)
+        (Prod.ext (by simp [wt, lorentz, wA, wV]; omega)
+          (by simp [wt, lorentz, wA, wV]; omega)))
+  · exact isWeightedHomogeneous_cast ((isWeightedHomogeneous_X K wt 3).mul hb)
+      (Prod.ext (by simp [wt, wB, wV]; omega)
+        (Prod.ext (by simp [wt, lorentz, wB, wV]; omega)
+          (by simp [wt, lorentz, wB, wV]; omega)))
+
+/-- The Weyl operator between weighted pieces. -/
+noncomputable def weylMap (k : ℕ) (x y : ℤ) :
+    (weightedHomogeneousSubmodule K wt (wA k x y) × weightedHomogeneousSubmodule K wt (wB k x y))
+      →ₗ[K]
+    (weightedHomogeneousSubmodule K wt (wU k x y) × weightedHomogeneousSubmodule K wt (wV k x y))
+    where
+  toFun p :=
+    (⟨X 0 * (p.1 : MvPolynomial (Fin 4) K) + X 2 * (p.2 : MvPolynomial (Fin 4) K),
+      weyl_fst_mem k x y p.1.2 p.2.2⟩,
+    ⟨X 1 * (p.1 : MvPolynomial (Fin 4) K) + X 3 * (p.2 : MvPolynomial (Fin 4) K),
+      weyl_snd_mem k x y p.1.2 p.2.2⟩)
+  map_add' p q := by
+    refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_) <;>
+      simp only [Prod.fst_add, Prod.snd_add, Submodule.coe_add, Prod.mk_add_mk] <;> ring
+  map_smul' c p := by
+    refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_) <;>
+      simp only [Prod.smul_fst, Prod.smul_snd, Submodule.coe_smul, RingHom.id_apply,
+        Prod.smul_mk, smul_eq_C_mul] <;> ring
+
+theorem weylMap_injective (k : ℕ) (x y : ℤ) : Function.Injective (weylMap (K := K) k x y) := by
+  intro p q h
+  have h1 := congrArg (fun r => (r.1 : MvPolynomial (Fin 4) K)) h
+  have h2 := congrArg (fun r => (r.2 : MvPolynomial (Fin 4) K)) h
+  have hw : weyl (p.1 : MvPolynomial (Fin 4) K) p.2 = weyl q.1 q.2 := Prod.ext h1 h2
+  obtain ⟨e1, e2⟩ := weyl_injective hw
+  exact Prod.ext (Subtype.ext e1) (Subtype.ext e2)
+
+/-- **Weyl-fermion equation of motion, counted.** At each weight, the derivatives of a
+right-handed spinor modulo the derivatives of its equation of motion `σ·P χ̄ = 0` have rank
+`N(U) + N(V) − N(A) − N(B)`, written additively (`U, V` the spinor components, `A, B` the
+relation components). The left-handed spinor is the mirror case. -/
+theorem weyl_quotient_count (k : ℕ) (x y : ℤ) :
+    Module.finrank K ((weightedHomogeneousSubmodule K wt (wU k x y) ×
+        weightedHomogeneousSubmodule K wt (wV k x y)) ⧸ LinearMap.range (weylMap (K := K) k x y)) +
+      ({d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wA k x y}.ncard +
+        {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wB k x y}.ncard) =
+      {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wU k x y}.ncard +
+        {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wV k x y}.ncard := by
+  haveI := finite_of_fibre (K := K) wt (wA k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wB k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wU k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wV k x y) (wt_fibre_finite _)
+  haveI := free_of_fibre (K := K) wt (wA k x y)
+  haveI := free_of_fibre (K := K) wt (wB k x y)
+  haveI := free_of_fibre (K := K) wt (wU k x y)
+  haveI := free_of_fibre (K := K) wt (wV k x y)
+  have h := finrank_quotient_range_add _ (weylMap_injective (K := K) k x y)
+  rw [Module.finrank_prod, Module.finrank_prod] at h
+  simp only [QOU.MathlibExt.WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
+    K wt _ (wt_fibre_finite _)] at h
+  exact h
 
 end ConformalEOM
