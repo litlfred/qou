@@ -14,7 +14,7 @@ Let `X` be a self-dual object of a semisimple rigid (braided) monoidal category,
 multiplicities `N a b` (the multiplicity of the simple `b` in `a ⊗ X`) and a positive dimension
 function `d` with `∑ b, N a b * d b = d X * d a`. Self-duality of `X` makes `N` symmetric by
 Frobenius reciprocity. Kesten's theorem for groups (Kesten 1959), its subfactor form (Popa 1994)
-and its compact-quantum-group form (Banica 1999, Thm 6.1 and Prop 6.1) compare two numbers:
+and its compact-quantum-group form (Banica 1998, Thm 6.1 and Cor 6.2) compare two numbers:
 the `ℓ²` norm of the fusion operator `N` and the dimension `d X`. The first never exceeds the
 second, and amenability is equality.
 
