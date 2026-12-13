@@ -125,8 +125,22 @@ algebraic core is **Lean**).
   `(x E₁₂, y E₂₁)` and `(y E₁₂, x E₂₁)` have the same bracket but give `ω = ±1`.
   So Helmholtz exactness needs an extra hypothesis. Semisimplicity is one, by
   Whitehead's second lemma (cited). It holds in the `SU(2)` model.
-  Still **open**: which QOU-native condition on a truncation (for example
-  cosemisimplicity of `A_{≤J}`) supplies it.
+  Whether a QOU axiom supplies it is settled by the next item.
+* **Helmholtz, degree 2: the exact condition (proved).**
+  `h2_vanishes_iff_skew_derivations_inner`
+  (`QOU/VariationalBicomplex/HelmholtzSkewDerivations.lean`, any commutative
+  ring, standard axioms only) proves the following. For a symmetric, invariant,
+  non-degenerate `B`, every alternating 2-cocycle is a coboundary if and only if
+  every `B`-skew derivation is inner. The correspondence is `ω(x, y) = B(Dx, y)`.
+  This is Medina–Revoy (1985, Ann. Sci. ÉNS 18) for quadratic Lie algebras,
+  **cited** and re-proved here.
+
+  In QOU terms, Helmholtz exactness holds on a truncation exactly when every
+  infinitesimal symmetry of the adjoint that preserves the Haar pairing is inner.
+  That is the missing condition, stated natively. The counterexample above has an
+  outer Haar-skew derivation. A semisimple truncation has none, which recovers
+  Whitehead. Still **open**: a categorical (braided, `q ≠ 1`) version, and
+  whether a QOU axiom forces it.
 * **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
   Chevalley–Eilenberg complex. I found no route from them to `H²` or `H⁴` of
   the bicomplex. A plausible link (Gysin / Serre for `Y` a principal bundle)
