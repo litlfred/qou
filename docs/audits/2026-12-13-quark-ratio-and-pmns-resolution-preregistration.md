@@ -184,3 +184,17 @@ K is complex conjugation. The real angle θ is not fixed by the residual symmetr
 **Setup.** G_ν = Z₂ × CP with the plain generator t₁ (arm A′) or t₃ (arm B′) and CP = K. CP-invariant ν columns are real, so the freedom is a real rotation cos θ·e + sin θ·e′ inside the plain generator's +1 eigenspace; the third column is its −1 vector. Same G_e lifts, same grid and same reported quantities as P10, at q₀ and q → 1.
 
 **Predictions (from the literature, to be checked):** ||U_μi|² − |U_τi|²| at the arithmetic floor; |sin δ| = 1; at q → 1 the classical TM sum rule. The q₀ sum rule is the data-free output. PDG comparison only after the run.
+
+## P11 — does the corpus CP image fix the P10b twist? (preregistered 2026-12-13, before any run)
+
+**Owner:** "keep going". **Corpus first.** The CP image is on record as the bar involution: mirror word plus dual weights, acting on the mass as q ↦ q⁻¹ (`AntiparticleCPImageMass.massCP_eq_bar`; owner card 2026-12-07, N32 reinstated as the 1/q readout; `docs/audits/2026-12-07-antiparticle-cp-image.md`). The Kazhdan–Lusztig bar involution sends σ_i ↦ σ_i⁻¹ and q ↦ q⁻¹.
+
+**Question.** P10b took CP = plain complex conjugation (twist X = 1) because it is the twist consistent with the real G_e lifts. Is X = 1 what the corpus CP image gives on the involutive lift, or is it a further choice?
+
+**Checks (exact up to arithmetic, at q₀ and three other q):**
+1. In the seminormal (3,1) module, σ_i(q⁻¹) = σ_i(q)⁻¹ for i = 1, 2, 3.
+2. The q-hyperbolic lift is bar-invariant: t_i(q⁻¹) = t_i(q).
+3. Hence every lifted G_e and G_ν element is bar-invariant, so the bar part of the CP image acts on the lift as X = 1.
+4. Contrast: the plain Hecke lift is not bar-invariant; report ‖σ_i(q⁻¹) − σ_i(q)‖ = h.
+
+**Outcome rule.** If 1–3 hold, the twist X = 1 used in P10b is the corpus CP image restricted to the lift, not a new choice. What remains an identification is the antilinear part: that the CP image acts on the coefficients of the mixing matrix by complex conjugation (it coincides with q ↦ q⁻¹ only on the unit circle). If 2 fails, X = 1 stays a named choice. No data enter.
