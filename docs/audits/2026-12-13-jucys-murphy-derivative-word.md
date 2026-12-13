@@ -62,6 +62,12 @@ is sorry-free, depends only on the axiom propext, and was checked with
   This gives order ≥ 1 for every `J_m`.
 * `j2_departure`, `j3_departure`: the explicit departures `hT₁` and `h(T₂ + T₂T₁T₂)`.
 
+* `JucysMurphyClassical.jm_leading_symbol` (added on owner "lean prove all"): at h = 0 the recursion
+  `X_{m+1} = T_m + T_m X_m T_m` gives exactly the additive JM element `Σ_{i≤m} (i, m+1)` in the integer
+  group algebra of permutations, for every m. So the leading symbol is proved, not only checked for m ≤ 5.
+* Not in Lean: that each of the 30 tested products has a nonzero leading-symbol product. That is an exact
+  finite computation in Z[S₄] done by the probe.
+
 Together with `ConnectedHOrder.prod_hpow_mul`, this gives connected order ≥ number of factors
 for any product of JM and vertex words.
 
