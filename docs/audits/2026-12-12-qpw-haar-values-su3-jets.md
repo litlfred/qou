@@ -77,3 +77,7 @@ The (2,1) highest-weight coefficient u_11² S(u_33) has degree 4, S of it degree
 ## Candidate note (NOT a proof): symbolic-q shape of the k=1 weights
 
 Assume the Haar state is unique and satisfies the modular property h(xy) = h(y·σ(x)) with σ(u_ij) = q^{2(i-j)}-type scaling (this is the S² relation S²(u_ij) = q^{2(i-j)} u_ij, checked mod (D-1) at q=2, 5 only). Orthogonality gives h(u_ij S(u_kl)) = δ_il δ_jk w_j, and Σ_j u_ij S(u_jl) = δ_il forces Σ_j w_j = 1. Comparing h(u_jj S(u_jj)) with h(S(u_jj) u_jj) via the modular property relates consecutive w_j by a factor q² (what the exact data show at q=2,3,5), so w_j = q^{2(j-1)}/(1+q²+q⁴). The step "consecutive ratio is q²" is the part not derived symbolically here; it is stated as the candidate, supported only by exact fixed-q data. Needs a Lean/symbolic check (SU(3) Lean in PR 14012).
+
+## Weight-0 solver and the (2,1) block (fixed q=2, exact, mod-p rank)
+
+`su3_w0.py`: grade by r−c ∈ Z³ (D has weight 0, so the ideal (D−1) is homogeneous). The Haar state is supported on weight 0, so only weight-0 monomials are unknowns and only weight-0 x give equations. Full rank is required (unique state). Sanity: (1,1) at q=2, N=6 now 325 unknowns, 1.6 s, gives 1/425 (was 5005 unknowns). (2,1) at q=2, N=9: 1760 unknowns, rank 1760, 100 s, h(cS(c)) = 1/7161 for c = u_11² S(u_33), equal to the prediction q⁻⁶/([3][5]) written before running (`nonextremal_PREREG.md` (A)). Output `su3_w0_21_out.txt`. Fixed-q data, not symbolic.
