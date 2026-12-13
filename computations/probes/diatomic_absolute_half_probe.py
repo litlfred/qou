@@ -8,6 +8,7 @@ import _path_bridge  # noqa: F401
 from q_parameter import Q_MP
 from meson_em_sinh_closed_form import _alpha_em_inv_derived
 import coulomb_energy as ce
+from codata_constants import M_E_MEV  # canonical CODATA m_e (was a truncated literal)
 src = open(os.path.join(H, "diatomic_spectral_transform_probe.py")).read().split("out = {}")[0]
 src = src.replace("__file__", repr(os.path.abspath(__file__)))
 exec(src)
@@ -21,7 +22,7 @@ for nm, al in (("alpha_CODATA", alpha), ("alpha_derived", a_der)):
     e = {m: (b*Cf(p)-rho*(alpha/al))/(rho*(alpha/al))*100 for m, (p, rho) in d.items()}
     res[nm] = sum(abs(v) <= 15 for v in e.values())
     print("T1", nm, res[nm], "/13")
-U = (q-1)**2/q * ce.HBAR_C_MEV_FM / mp.mpf("0.51099895")
+U = (q-1)**2/q * ce.HBAR_C_MEV_FM / M_E_MEV
 print("U fm", mp.nstr(U, 6))
 R = {"He4": "1.6755", "C12": "2.4702", "O16": "2.6991", "Ca40": "3.4776", "Pb208": "5.5012"}
 hits = {}

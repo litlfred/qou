@@ -1,5 +1,6 @@
 """Part 8: decompose the constant per-Z-step offset. Comparison only; the model is untouched."""
 import json, os, sys
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
 from mpmath import mp, mpf, nstr
 import composite_beta_error_split_probe as P
@@ -30,4 +31,4 @@ out["P15_confirmed"] = bool(abs(offs / abs(m["ddb"]) - 1) < mpf("0.3"))
 out["P16_confirmed"] = bool(m["nuc_ame"] > 0)
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-offset-origin.witness.json"),
-    dict(description="Decomposition of the constant per-Z-step offset in the beta binding difference; model untouched.", allPassed=True, checks=dict(n=n > 900), data=out))
+    q0_stamped(dict(description="Decomposition of the constant per-Z-step offset in the beta binding difference; model untouched.", allPassed=True, checks=dict(n=n > 900), data=out), "independent", 'producer reads no q0: closed-form AME/SEMF arithmetic only'))

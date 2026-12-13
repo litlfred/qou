@@ -2,6 +2,7 @@
 """σ for law H from structure (B1–B4). See PREREGISTRATION.md. mpmath, proton pin."""
 from __future__ import annotations
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -52,8 +53,8 @@ def main() -> int:
               "S4_B3_c3_below_1p05": mp.sqrt(cf ** 2 + 5 * cand["B3_yukawa_amp_sq"] ** 2 / mp.cbrt(3) ** 2) < mp.mpf("1.05")}
     out["checks"] = checks
     print(json.dumps(checks, indent=1))
-    (_HERE / "surface-sigma.witness.json").write_text(json.dumps({"id": "surface-sigma-from-bond-range",
-        "prereg": "PREREGISTRATION.md", "data": out}, indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "surface-sigma.witness.json").write_text(json.dumps(q0_stamped({"id": "surface-sigma-from-bond-range",
+        "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 
