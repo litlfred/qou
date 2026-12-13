@@ -129,9 +129,17 @@ Cohen–Macaulayness, which Mathlib does not have.
 | mass-shell quadrics `P_1², …, P_n²` regular, every `n` | `isRegularSeq_pSqSeq` (MassShellRegular.lean) | proved |
 | total momenta regular on the mass shell, `n ≥ 3` | `TotalMomentumRegular` (TotalMomentum.lean) | named hypothesis, no instance; Hochster 1972 / Hochster–Roberts 1974, HLMM §5.4.1 |
 | exceptions `n = 1, 2` | `not_isRegularSeq_one`, `not_isRegularSeq_two` | proved |
+| mass shell `(P_1², …, P_n²)` is prime, every `n` | `massShell_isPrime` (MassShellPrime.lean) | proved: kernel of the spinor-helicity map, one particle at a time |
 | on-shell count with IBP, `(1 − t²)ⁿ ∏(1 − P_μ)` | `codim_onShell_ibp` | proved, conditional on `TotalMomentumRegular` |
 
 So integration by parts for massless scalars now rests on field content plus one named, cited
 theorem (Cohen–Macaulayness of the on-shell ring), instead of two cited steps. The two
 exceptions in the preregistration are machine-checked. Completeness of the SM basis stays a
 hypothesis class; nothing here is a Derived row.
+
+Route to replace the Hochster citation by a proof (no Buchberger criterion in Mathlib, so not
+the Gröbner route): (1) the mass shell is prime, done above; (2) solve the last particle's
+momentum for the total momentum and show the four components are nonzerodivisors one at a time.
+That needs three quantities to be nonzero in the domain `R/massShell(n − 1)`; the last one, the
+invariant mass `Q(s) = s₀s₃ − s₁s₂` of the other particles, is nonzero only when `n − 1 ≥ 2`,
+which is where `n ≥ 3` comes from.
