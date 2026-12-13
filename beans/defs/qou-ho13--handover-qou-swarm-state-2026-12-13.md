@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-13T23:28:37Z
+updated_at: 2026-12-13T23:44:25Z
 parent: qou-s028
 ---
 
@@ -37,26 +37,25 @@ Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue
 ## 3. Thread sections (generated from section files; do not hand-edit between the markers)
 
 <!-- section-files:begin -->
-<!-- file:section-aether-filtrations-inverse.md (modified 2026-12-13 23:25Z) -->
+<!-- file:section-aether-filtrations-inverse.md (modified 2026-12-13 23:43Z) -->
 #### Section: aether filtrations, global inverse problem
 
 - Thread: "Solve global inverse problem on aether filtrations" (cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)
-- Updated: 2026-12-13T23:24Z
+- Updated: 2026-12-13T23:43Z
 - Status: clearing merge-queue strangler crossings on PR 14117 at source (owner card 23:12Z "Fix at source on 14117").
 
 #### PRs and branches
-- PR 14117 (issue 14116), branch claude/project-thread-8121fm, pushed head a729e96f4 (local +1: stdRep_faithful). Merge steward HOLDING on crossings.
+- PR 14117 (issue 14116), branch claude/project-thread-8121fm, head 55dd8a6f4. strangler-ratchet-diff: 23 crossings, 21 covered by owner-approved admits in PR body (pre-transcription 17, matrix-use 4), 2 agreement:stale waiting for the merge steward to record independent reviewer passes (PR comment 7682739408).
 - PR 14221, branch claude/project-thread-8121fm-followup, head 839551f0c (T0EvaluationUnique). Needs rebase after 14117: file renames T0CausalChiralitySheaf->T2, T0RelationQuotientPresheaf->T1, and the new Decidable membership instance on resEval.
 
 #### Done this round
 - local-classical (5 files), mathlibext-namespace (4 files -> Coalgebra/HopfAlgebra), field-class (2 files), TLBraidingQuadratic off Matrix, agreement review: 3 of 5 blocks pass.
 
-#### Open questions (owner cards in thread)
-1. 17 new T3/T4 pre-transcription modules: admit / move to Transcendental / pull into a later PR (card cmsg_011bkBLBMGfXd4kzKFRJBWKu7eBgziwpYWfnNFUM1S2ViH). Three coordinate-Matrix files (BringQuadric, HelmholtzDegreeTwo, NormalisedInvariantTrace) ride with this.
-2. Narrow two statements (tl-braiding-quadratic item 4, vacuum-loop-extension items 1/4/6) (card cmsg_011bkBLBMGfXd4kzKFRJBWKuDfacCN4QNxyYoLWTTr6FZX).
+#### Open questions
+None for the owner. Both cards answered 23:34Z (admit; narrow statements).
 
 #### Next step
-Rerun scripts/strangler-ratchet-diff.py on the new head, act on the two cards, push, tell the steward.
+Wait for the steward's two QA entries, then the merge; afterwards rebase PR 14221 (renames + Decidable membership instance).
 
 <!-- file:section-chiral-bits-torsor.md (modified 2026-12-13 23:08Z) -->
 #### Section: chiral bits / one-bit torsors (thread "Test whether three chiral choices are one bit")
@@ -361,10 +360,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-13 23:26Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-13 23:42Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-13 23:27Z.
+Updated 2026-12-13 23:42Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -395,11 +394,11 @@ After #14190 merges, restart the branch from main and open a follow-up PR with:
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
-<!-- file:section-n43-gamma0-grading.md (modified 2026-12-13 23:12Z) -->
+<!-- file:section-n43-gamma0-grading.md (modified 2026-12-13 23:29Z) -->
 #### Section: Find a γ0 grading for the N43 vector well
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCjWxRhcuWQkYNiwxpm66gg
-Updated: 2026-12-13 23:12Z
+Updated: 2026-12-13 23:29Z
 
 #### Status
 Work is done. The thread is waiting on the merge steward.
@@ -411,7 +410,7 @@ Work is done. The thread is waiting on the merge steward.
 - Owner ruling, card tap 22:22Z: "Leave N43 counted". Recorded in docs/coordination/owner-rulings.md.
 
 #### PRs
-- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 71b10af22a9ed6d8f5da9627d12ced0533d833cc. The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 23:12Z.
+- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 8fd180d0a (main merged in 23:29Z to clear an owner-rulings append conflict). The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 23:29Z.
 
 #### Branches
 - claude/project-thread-c45men (qou)
@@ -434,10 +433,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-13 23:25Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-13 23:41Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-13T23:25Z
+Updated: 2026-12-13T23:41Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -536,10 +535,10 @@ Rows wired as Conditional Readings (Lean, sorry-free, lean-direct; no instances)
 3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
 4. Beans not mountable in this container; no bean claimed.
 
-<!-- file:section-strong-cp-colour.md (modified 2026-12-13 23:24Z) -->
+<!-- file:section-strong-cp-colour.md (modified 2026-12-13 23:40Z) -->
 #### Section: Fix strong-CP and colour-bridge classes
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuELju2fLMBeqZHNiJUR7G2a
-Updated: 2026-12-13 23:24Z
+Updated: 2026-12-13 23:40Z
 
 #### Status
 - PR 14214 MERGED 22:54Z.
@@ -562,11 +561,11 @@ Updated: 2026-12-13 23:24Z
 #### Next step
 - Wait for the steward to merge 14225; then resolve the thread (beans stay open).
 
-<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-13 23:24Z) -->
+<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-13 23:40Z) -->
 #### Section: structural-gaps-synthesis
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n ("Structural gaps synthesis")
-Updated 2026-12-13 23:24Z
+Updated 2026-12-13 23:40Z
 
 #### Status
 The synthesis audit is written and kept current:
@@ -604,10 +603,10 @@ Fold in the vev-sign result when the q-order thread (cmsg_011bkBLBMGfXd4kzKFRJBW
 - Next step: once main's jsonld gate is fixed and 2662 merges, re-pin qou. If the user says yes, open a qou PR restoring en/beans.
 - Follow-ups not started: en/lean's bulk is about 243 MB of doc-gen4 signature data (folio-assistant-sci); translation-status repeats a 5 KB style on 1,089 pages.
 
-<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-13 23:24Z) -->
+<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-13 23:40Z) -->
 #### Section: Settle weak carrier and EM exponent
 
-Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 23:24Z.
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 23:40Z.
 
 #### Status
 - Work is done and waits on the owner's merge tap for PR 14160. No compute is running.
@@ -652,10 +651,10 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 
 - After the merge, reset the branch from main if more work comes.
 - Δρ: look for a derived custodial-breaking source (Furey–Hughes: f ≠ b, the Yukawa splitting).
 
-<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-13 23:25Z) -->
+<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-13 23:41Z) -->
 #### Section: Derive weak-mixing running period (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC
 
-Updated 2026-12-13 23:26Z.
+Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 
 #### PRs
 - PR 14202 (open, math, owner-approved): branch claude/project-thread-khcufq, head 4e928f23e. Issue 14201.
@@ -709,3 +708,4 @@ Updated 2026-12-13 23:26Z.
 - 2026-12-13 23:00Z: bean created from qou-cohd; pull_sections.py gained `--stale-hours` (backward compatible).
 - 2026-12-13T23:11:59Z: pulled section files.
 - 2026-12-13T23:28:37Z: pulled section files.
+- 2026-12-13T23:44:25Z: pulled section files.
