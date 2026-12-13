@@ -18,7 +18,7 @@ S = {"H2": ("h2","H","H",1), "HCl": ("hydrogen-chloride","H","Cl",1), "N2": ("ni
      "Br2": ("bromine","Br","Br",1), "I2": ("iodine","I","I",1)}
 d = {}
 for m, (k, A, B, n) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     d[m] = dict(n=mp.mpf(n), pb=mp.mpf(per[A]+per[B])/2, rho=mp.mpf(str(c["r_e"]))/a0, kap=mu(M[A], M[B])*amu*(mp.mpf(str(c["omega_e"]))/Eh)**2)
 k0 = d["H2"]["kap"]
 out = {"length": {}, "kappa": {}}
