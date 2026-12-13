@@ -110,3 +110,20 @@ Normalising the intertwiner (arm N) changes none of this. The outcome rule for q
 | an abstract isomorphism $H_4(q)\cong\mathbb C S_4$ at generic $q$ (Lusztig) | not run: it would reproduce the $q=1$ tables, so θ₁₃ = 0 by construction |
 
 If this trichotomy holds, a residual-symmetry θ₁₃ cannot come from the $q$-deformation alone. It would need a second ingredient, for example an explicitly broken residual group, as in the TM₁/TM₂ literature on trimaximal mixing. Stating and proving the trichotomy in Lean is open.
+
+## P4 — the trimaximal angle when the generation strand is weak (preregistered 17:40Z)
+
+Probe: `computations/standard_model/pmns_trimaximal_gt_basis_probe.py`. Witness: `pmns-trimaximal-gt-basis.witness.json`.
+
+- **The structural expectation holds.** $\sigma_1$ has eigenvalue multiplicities (1,2) at q₀ and is exactly diagonal in the seminormal basis (largest off-diagonal entry 0). So the Hecke eigenvalues leave the trimaximal angle free, and only the Gelfand–Tsetlin basis fixes it.
+- **Question 1 fails: the result still depends on the Z₃ lift.** The eight lifts give six reactor values at q₀: 0, 0.00260, 0.00394, 0.0844, 0.108 and 0.147. At $q\to1$ they fall into three patterns:
+
+| G_e (the strand it fixes) | pattern at q→1 | reactor entry at q₀ |
+|---|---|---|
+| colour 3-cycle, fixes the weak strand 4 | block diagonal, 1/2–1/2 | 0 at every q |
+| fixes colour strand 3 | (0, 8/9, 1/9) first row | 0.00260 / 0.00394 (the same values as P2) |
+| fixes colour strand 1 or 2 | (2/3, 2/9, 1/9) first row | 0.108 / 0.147 / 0.0844 |
+
+Comparison only, after the verdict: PDG sin²θ₁₃ ≈ 0.022 matches no row. **N57 stays.**
+
+**What P2, P2b and P4 localise.** The ambiguity sits in the **charged-lepton Z₃ lift**, not in the neutrino group. The rows that fix strand 3 reproduce P2's two values exactly, even though the neutrino side changed from a Hecke Klein pair to a GT basis. The only Z₃ that respects the colour/weak split is the colour 3-cycle that fixes the weak strand, and it gives θ₁₃ = 0 at every q. So the split cannot be the extra ingredient. Any nonzero θ₁₃ from this machinery needs a Z₃ that mixes colour and weak strands, and nothing in Bring or A₄ data picks one; picking one is a named premise. This sharpens N57: what remains to derive is now the charged-lepton residual generator, not "θ₁₃" in general.
