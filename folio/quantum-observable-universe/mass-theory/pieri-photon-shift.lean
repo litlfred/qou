@@ -1,6 +1,7 @@
 import Mathlib.Data.Finset.Basic
 import QOU.StandardModel.Photon
 import BraidKnotOctonion.PieriSupport
+import HeckeTemperleyLieb.YoungLatticeUpOperator
 
 
 /-!
@@ -40,7 +41,7 @@ namespace QOU.Photon
     box added, the seminormal representation of `a · y` at `μ` vanishes. So the
     support of `a · y` lies in `{μ ⊃ λ, |μ| = |λ| + 1}`, the three-row shape
     included. This is case 2 of the content block before the restriction to
-    `V_□^{⊗(n+1)}`; it holds for every `m` and every `λ`.
+    `V_{1/2}^{⊗(n+1)}`; it holds for every `m` and every `λ`.
 
     Proved in `QOU/SchurWeyl/PieriSupport.lean` from the seminormal branching
     `compress_seminormalRep_heckeIncl`. It replaces the earlier statement over an
@@ -76,5 +77,140 @@ theorem commute_photon_of_commute {R A : Type*} [CommRing R] [Ring A] [Algebra R
     exact (Algebra.commute_algebraMap_right r e).mul_right hx
   unfold photon
   exact (((Commute.one_right e).add_right (hs _ h0)).add_right (hs _ h1)).add_right (hs _ hv)
+
+/-! ## The photon inside `H_{m+1}(q)`, and the three support theorems
+
+The theorems below close the three gaps a blind review found on 2026-12-13
+(issue #14121): the photon itself is named in every support statement, case 1
+has its own support theorem, and the two-row containment `λ ± □` is proved.
+The photon on the generator pair `(σ_i, σ_{i+1})` is `QOU.Photon.photon` with
+`σ₀ = σ_i` and `σ₁ = σ_{i+1}` as a unit (`Hecke.σUnit`, inverse
+`σ_{i+1} − (q − q⁻¹)`). -/
+
+open QOU.SchurWeyl QOU.Mathlib
+
+/-- `q · q⁻¹ = 1` for `q ≠ 0`: the hypothesis `Hecke.σUnit` asks for. -/
+theorem q_mul_inv_eq_one {q : ℝ} (hq0 : q ≠ 0) : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+
+/-- **The photon on the generator pair `(σ_i, σ_{i+1})` of `H_{m+1}(q)`**:
+    `γ(φ) = 𝟙 + φ₀σ_i + φ₁σ_{i+1} + φ₀₁σ_iσ_{i+1}⁻¹`, with `i + 1 < m`
+    (`Hecke ℝ q q⁻¹ m` has the `m` generators `σ_0, …, σ_{m-1}`). -/
+noncomputable def heckePhoton {q : ℝ} (hq0 : q ≠ 0) (m : ℕ) (i : ℕ) (hi : i + 1 < m)
+    (c : Colour ℝ) : Hecke ℝ q q⁻¹ m :=
+  photon (Hecke.σ ℝ q q⁻¹ m ⟨i, by omega⟩)
+    (Hecke.σUnit ℝ q q⁻¹ m (q_mul_inv_eq_one hq0) ⟨i + 1, hi⟩) c
+
+/-- **Case 1: the photon does not move the support (gap 2 of #14121).** If `β`
+    is supported on the block `λ` of `H_{m+1}(q)` and the photon's generators
+    lie inside `H_{m+1}(q)`, then `γ · β` is still supported on `λ` alone. A
+    block is a two-sided ideal, so this holds for any left factor; it is the
+    statement `γ e_λ β = e_λ γ β` of the narrative proof, read through the
+    seminormal representations. -/
+-- Ref: [ram1997] Hecke algebra branching rule
+theorem photon_supportedOn_same_level {q : ℝ} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
+    (β : Hecke ℝ q q⁻¹ m) (hβ : SeminormalRep.SupportedOn hq0 hq2 m lam β)
+    (i : ℕ) (hi : i + 1 < m) (c : Colour ℝ) :
+    SeminormalRep.SupportedOn hq0 hq2 m lam (heckePhoton hq0 m i hi c * β) :=
+  SeminormalRep.supportedOn_mul_left hq0 hq2 m lam β hβ _
+
+/-- **Case 2 for the photon (gap 3 of #14121).** Read `β ∈ H_{m+1}(q)` in
+    `H_{m+2}(q)` and multiply by a photon whose generators reach the new strand.
+    The seminormal matrix of `γ · β` vanishes on every `μ ⊢ m + 2` that is not
+    `λ` plus one box. -/
+-- Ref: [ram1997] Hecke algebra branching rule
+theorem photon_pieri_support {q : ℝ} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
+    (β : Hecke ℝ q q⁻¹ m) (hβ : SeminormalRep.SupportedOn hq0 hq2 m lam β)
+    (i : ℕ) (hi : i + 1 < m + 1) (c : Colour ℝ)
+    (μ : YoungDiagram) (hN : μ.cells.card = m + 2)
+    (hμ : ∀ (c : ℕ × ℕ) (hc : IsCornerCell μ c), eraseCorner μ c hc ≠ lam) :
+    SeminormalRep.seminormalRep q hq0 hq2 (m + 1) hN
+      (heckePhoton hq0 (m + 1) i hi c * HeckeInclusion.heckeIncl ℝ q q⁻¹ m β) = 0 :=
+  SeminormalRep.pieri_support hq0 hq2 m lam β hβ _ μ hN hμ
+
+/-- **Adding one box to a diagram with at most two rows.** If removing a corner
+    of `μ` leaves `λ`, and `λ` has at most two rows (`λ.rowLen 2 = 0`), then the
+    box sits in row `0`, `1` or `2`: `μ` agrees with `λ` in every row except
+    one row `a ≤ 2`, where it is one longer. -/
+theorem rows_of_eraseCorner_eq_twoRow (μ lam : YoungDiagram) (hlam : lam.rowLen 2 = 0)
+    (c : ℕ × ℕ) (hc : IsCornerCell μ c) (he : eraseCorner μ c hc = lam) :
+    c.1 ≤ 2 ∧ μ.rowLen c.1 = lam.rowLen c.1 + 1 ∧
+      ∀ j, j ≠ c.1 → μ.rowLen j = lam.rowLen j := by
+  obtain ⟨a, b⟩ := c
+  have hrow : ∀ j, lam.rowLen j = if j = a then μ.rowLen j - 1 else μ.rowLen j := by
+    intro j; rw [← he]; exact rowLen_eraseCorner μ a b hc j
+  have hb : μ.rowLen a = b + 1 := ((corner_iff μ a b).mp hc).1
+  have ha : a ≤ 2 := by
+    by_contra h
+    push_neg at h
+    have h2 := hrow 2
+    rw [if_neg (by omega)] at h2
+    have hanti : μ.rowLen a ≤ μ.rowLen 2 := μ.rowLen_anti 2 a (by omega)
+    omega
+  refine ⟨ha, ?_, ?_⟩
+  · have h := hrow a
+    rw [if_pos rfl] at h
+    simp only
+    omega
+  · intro j hj
+    have h := hrow j
+    rw [if_neg hj] at h
+    exact h.symm
+
+/-- **The two-row containment `λ ± □` (gap 1 of #14121).** Let `λ` have at most
+    two rows and `β ∈ H_{m+1}(q)` be supported on `λ`. If the photon product
+    `γ · β ∈ H_{m+2}(q)` acts nontrivially on a two-row shape `μ ⊢ m + 2`, then
+    `μ` is `λ + □ = (λ₁ + 1, λ₂)` or `λ − □ = (λ₁, λ₂ + 1)`.
+
+    The restriction to two-row `μ` is the hypothesis `μ.rowLen 2 = 0`. That the
+    three-row component acts by zero on `V_{1/2}^{⊗(n+1)}` is Jimbo's q-Schur–Weyl
+    duality: the image of `H_n(q)` in `End(V^{⊗n})`, `dim V = 2`, is the sum of
+    the blocks with at most two rows. It is cited, not formalised here. -/
+-- Ref: [jimbo1986] q-Schur–Weyl duality for U_q(gl_N) and H_n(q)
+theorem photon_pieri_twoRow {q : ℝ} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
+    (hlam : lam.rowLen 2 = 0)
+    (β : Hecke ℝ q q⁻¹ m) (hβ : SeminormalRep.SupportedOn hq0 hq2 m lam β)
+    (i : ℕ) (hi : i + 1 < m + 1) (c : Colour ℝ)
+    (μ : YoungDiagram) (hN : μ.cells.card = m + 2) (hμ2 : μ.rowLen 2 = 0)
+    (hne : SeminormalRep.seminormalRep q hq0 hq2 (m + 1) hN
+      (heckePhoton hq0 (m + 1) i hi c * HeckeInclusion.heckeIncl ℝ q q⁻¹ m β) ≠ 0) :
+    (μ.rowLen 0 = lam.rowLen 0 + 1 ∧ μ.rowLen 1 = lam.rowLen 1) ∨
+      (μ.rowLen 0 = lam.rowLen 0 ∧ μ.rowLen 1 = lam.rowLen 1 + 1) := by
+  obtain ⟨⟨a, b⟩, hc, he⟩ :=
+    SeminormalRep.exists_corner_of_pieri_ne_zero hq0 hq2 m lam β hβ _ μ hN hne
+  obtain ⟨ha, hup, hrest⟩ := rows_of_eraseCorner_eq_twoRow μ lam hlam (a, b) hc he
+  simp only at ha hup hrest
+  have h2 : a ≠ 2 := by
+    rintro rfl
+    omega
+  have ha01 : a = 0 ∨ a = 1 := by omega
+  rcases ha01 with rfl | rfl
+  · exact Or.inl ⟨hup, hrest 1 (by omega)⟩
+  · exact Or.inr ⟨hrest 0 (by omega), hup⟩
+
+/-- **The three-row component is the single shape `(λ₁, λ₂, 1)`.** Without the
+    two-row restriction, the only extra shape the photon can reach from a
+    two-row `λ` is `λ` with one box in a new third row. -/
+-- Ref: [fulton1997] Young Tableaux, Ch. 2
+theorem photon_pieri_threeRow {q : ℝ} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
+    (hlam : lam.rowLen 2 = 0)
+    (β : Hecke ℝ q q⁻¹ m) (hβ : SeminormalRep.SupportedOn hq0 hq2 m lam β)
+    (i : ℕ) (hi : i + 1 < m + 1) (c : Colour ℝ)
+    (μ : YoungDiagram) (hN : μ.cells.card = m + 2) (hμ2 : μ.rowLen 2 ≠ 0)
+    (hne : SeminormalRep.seminormalRep q hq0 hq2 (m + 1) hN
+      (heckePhoton hq0 (m + 1) i hi c * HeckeInclusion.heckeIncl ℝ q q⁻¹ m β) ≠ 0) :
+    μ.rowLen 0 = lam.rowLen 0 ∧ μ.rowLen 1 = lam.rowLen 1 ∧ μ.rowLen 2 = 1 := by
+  obtain ⟨⟨a, b⟩, hc, he⟩ :=
+    SeminormalRep.exists_corner_of_pieri_ne_zero hq0 hq2 m lam β hβ _ μ hN hne
+  obtain ⟨ha, hup, hrest⟩ := rows_of_eraseCorner_eq_twoRow μ lam hlam (a, b) hc he
+  simp only at ha hup hrest
+  have ha2 : a = 2 := by
+    by_contra h
+    exact hμ2 (by rw [hrest 2 (Ne.symm h)]; exact hlam)
+  subst ha2
+  exact ⟨hrest 0 (by omega), hrest 1 (by omega), by omega⟩
 
 end QOU.Photon
