@@ -225,6 +225,9 @@ dimq=lambda n:(q**n-q**-n)/(q-q**-1)
 spec=os.environ.get("BLOCK","11")
 if spec=="11":
     c=mulw({((0,0),):F(1)},Sletter(2,2)); Sc=mulw({((2,2),):F(1)},Sletter(0,0)); pred=q**-4/(dimq(2)*dimq(4))
+elif spec=="30":
+    u=lambda:{((0,0),):F(1)}
+    c=mulw(mulw(u(),u()),u()); S1=Sletter(0,0); Sc=mulw(mulw(S1,S1),S1); pred=q**-6/(dimq(4)*dimq(5)/dimq(2))
 else:
     c=mulw(mulw({((0,0),):F(1)},{((0,0),):F(1)}),Sletter(2,2))
     Sc=mulw(mulw({((2,2),):F(1)},Sletter(0,0)),Sletter(0,0)); pred=q**-6/(dimq(3)*dimq(5))

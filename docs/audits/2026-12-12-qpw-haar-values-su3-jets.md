@@ -81,3 +81,6 @@ Assume the Haar state is unique and satisfies the modular property h(xy) = h(y·
 ## Weight-0 solver and the (2,1) block (fixed q=2, exact, mod-p rank)
 
 `su3_w0.py`: grade by r−c ∈ Z³ (D has weight 0, so the ideal (D−1) is homogeneous). The Haar state is supported on weight 0, so only weight-0 monomials are unknowns and only weight-0 x give equations. Full rank is required (unique state). Sanity: (1,1) at q=2, N=6 now 325 unknowns, 1.6 s, gives 1/425 (was 5005 unknowns). (2,1) at q=2, N=9: 1760 unknowns, rank 1760, 100 s, h(cS(c)) = 1/7161 for c = u_11² S(u_33), equal to the prediction q⁻⁶/([3][5]) written before running (`nonextremal_PREREG.md` (A)). Output `su3_w0_21_out.txt`. Fixed-q data, not symbolic.
+
+## Block (3,0), q=2, N=9
+Preregistered in `k3_PREREG.md`: c = u_11³, h(cS(c)) = 1/5797 = q⁻⁶/dim_q(3,0). Weight-0 solver, rank 1760 of 1760: result 1/5797, match (`su3_w0_30_out.txt`). Fixed q only.
