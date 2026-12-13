@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:59:34Z
+updated_at: 2026-12-13T22:59:55Z
 parent: qou-4iop
 ---
 
@@ -112,3 +112,7 @@ Card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es: options 3 full tower H
 
 
 2026-12-13 23:00Z T9 (backup, option 1 product sl2 x gl3): HELD as predicted. Lean HeckeTemperleyLieb/ProductCrossingCubic.lean (sorry-free, CommRing): prod_crossing_cubic, product_not_monic_quadratic, product_not_hecke. Joint-strand crossing R2 (x) R3 is cubic, eigenvalues q^2,-1,q^-2; not Hecke when q^4-1 is a unit. Scope (a): product category with extra coupling data, or a product of two traces on H_n (x) H_n, not excluded. Block prop:sm-colour-product-crossing-not-hecke; blind review fixed. Local branch local/homfly-level-r, goes in the follow-up PR.
+
+
+2026-12-13 23:05Z T10 (backup, option 2 gl6 on colour x flavour): HELD, no new Lean needed. The gl6 point is level r=6, z6 = wenzlZR q 6. By ocneanuWeight_wenzlZR (ring bridge) and wenzlWeight_eq_zero_iff / wenzlWeight_ne_zero_of_le_rows (WenzlWeightLevelR.lean, field, generic q), the weight vanishes exactly on shapes with more than 6 rows. Every shape of n <= 6 has at most 6 rows, so at three strands the gl6 trace keeps all of (3), (2,1), (1,1,1): it separates nothing, and picking out colour or flavour would need a new selection rule (the coideal of D2 option 1). Scope (a): not a refutation of the gl6 route, a statement that the trace alone does not supply the split.
+Backup 4 (keep sl2 only): already proved in PR 14214 (no braid-compatible colour action at the two-row point); nothing to run.
