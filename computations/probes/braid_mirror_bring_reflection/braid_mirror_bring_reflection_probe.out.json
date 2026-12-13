@@ -1,0 +1,116 @@
+{
+ "c0": [
+  0,
+  1,
+  4,
+  3,
+  2
+ ],
+ "dimH1": 8,
+ "orbit_tauB_size": 720,
+ "class_set_sizes_on_orbit": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  7,
+  8,
+  24
+ ],
+ "P1_prereg_r": {
+  "holds": false,
+  "pairs": 1,
+  "counterexample_word": []
+ },
+ "P1_posthoc_alpha": {
+  "holds": true,
+  "pairs": 720,
+  "counterexample_word": null
+ },
+ "alpha_commutes_with_hurwitz": true,
+ "P2": {
+  "holds_all_words": false,
+  "holds_len_le_8": false,
+  "counterexample_word": []
+ },
+ "P2_posthoc_alpha": {
+  "holds_all_words": false,
+  "counterexample_word": []
+ },
+ "P3_candidates": 120,
+ "P3_prereg_r": {
+  "n_working": 0,
+  "working": []
+ },
+ "P3_posthoc_alpha": {
+  "n_working": 0,
+  "working": []
+ },
+ "P3_posthoc_no_reflection": {
+  "n_working": 0
+ },
+ "P4_identity_on_all_triples": true,
+ "P4_Phi_tauB_in_orbit": true,
+ "P4_Phi_tauB_in_orbit_up_to_conj": true,
+ "P4_alpha_tauB_in_orbit": true,
+ "P4_alpha_tauB_in_orbit_up_to_conj": true,
+ "P4_posthoc_Phi_vs_r": {
+  "holds": false,
+  "counterexample_word": []
+ },
+ "P4_posthoc_Phi_same_sets": {
+  "holds": false,
+  "counterexample_word": []
+ },
+ "answer_yes": false,
+ "descriptive_posthoc": {
+  "kappa_tauB": [
+   4407089445865
+  ],
+  "r_kappa_tauB": [
+   17662266739471
+  ],
+  "alpha_kappa_tauB": [
+   17667383689233
+  ],
+  "P2_pairs_r": {
+   "pairs": 720,
+   "sets_equal": 52,
+   "sets_meet": 172
+  },
+  "P2_pairs_alpha": {
+   "pairs": 720,
+   "sets_equal": 108,
+   "sets_meet": 180
+  },
+  "P3_best_r": {
+   "sets_equal": 52,
+   "tau_prime": [
+    [
+     1,
+     0,
+     2,
+     3,
+     4
+    ],
+    [
+     0,
+     4,
+     1,
+     2,
+     3
+    ],
+    [
+     2,
+     0,
+     3,
+     4,
+     1
+    ]
+   ],
+   "pairs": 720
+  },
+  "orbit_sq": 518400
+ }
+}
