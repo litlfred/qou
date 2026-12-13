@@ -34,7 +34,7 @@ export default definition({
     {
       kind: "note",
       date: "2026-12-13",
-      body: "Axiom (4) causal vacuum presheaf and model condition (3) causal chirality descent added on the owner's card \"QU site, QU-model axioms\" and instruction \"pullback as far as you can on each.  lean prove all\" (2026-12-13). Lean: `QOU.PreTranscription.T0ChiralityPullback.MonoidPresheaf` (QU level), `QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf` with `ChiralityDescent` (model level), linked by `toMonoidPresheaf`, `rootUnit`, `descent_both_levels`. Neither is yet a field of the Lean QU structures. PR 14117.",
+      body: "Axiom (4) causal vacuum presheaf and model condition (3) causal chirality descent added on the owner's card \"QU site, QU-model axioms\" and instruction \"pullback as far as you can on each.  lean prove all\" (2026-12-13). Lean: `QOU.PreTranscription.T0ChiralityPullback.MonoidPresheaf` (QU level), `QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf` with `ChiralityDescent` (model level), linked by `toMonoidPresheaf`, `rootUnit`, `descent_both_levels`. Attached to the Lean structures as extensions (existing instances untouched): `RingFreeQuantumUniverse.CausalVacuum` (axiom 4) and `QUModel.CausalChirality` (condition 3), with `unitsMap_res`, `ofRingGluing` in `QOU/Core/QUModelCausalChirality.lean`. PR 14117.",
     },
     {
       kind: "status",

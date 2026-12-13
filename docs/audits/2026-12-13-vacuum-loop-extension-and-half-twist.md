@@ -239,4 +239,4 @@ A QU has no addition, so End(1) is a commutative monoid; the furthest pullback o
 | roots and their gluing (G) | QU model | `ChiralityDescent`, `roots_binaryGluing` |
 | root ↦ unit, partner ↦ inverse | links the levels | `rootUnit`, `rootUnit_partner`, `rootUnit_res`, `rootUnit_injective` |
 
-All sorry-free (axioms propext, Quot.sound). Not yet fields of the Lean QU / QUModel structures.
+All sorry-free (axioms propext, Quot.sound). Attached to the Lean structures as extension structures `RingFreeQuantumUniverse.CausalVacuum` and `QUModel.CausalChirality` (`QOU/Core/QUModelCausalChirality.lean`; standard axioms incl. Classical.choice from ModuleCat). The prefix lattice and stage presheaf are data: the base structures carry no causal order.
