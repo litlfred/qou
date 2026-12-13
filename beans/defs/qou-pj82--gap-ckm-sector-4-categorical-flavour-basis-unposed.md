@@ -1,6 +1,5 @@
 ---
 # qou-pj82
-$schema: bean/1.0.0
 title: 'GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object'
 status: in-progress
 type: task
@@ -10,12 +9,11 @@ tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-07-31T20:15:07Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-13T12:28:25Z
 parent: qou-20sx
 blocked_by:
     - qou-y7vg
     - qou-x4qm
-pr: 8232
 ---
 
 ## 🔥 Roast (2026-09-03, qou-bsu0)
@@ -40,3 +38,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed o
 
 ## 2026-12-13 — claimed (thread "Close three generations and V-A", session_0151ZZJzmcxryWV5VFeBpZU2)
 Taking S4 after S3. Finding from PR 14057 (colour-invariant H1 classes vanish): H1(Sigma_4) carries no generation information in the lepton sector, so a flavour basis cannot come from H1; it must come from the even-ladder / torus-link objects T(2,2k), k=1..3. Blocked-by qou-y7vg and qou-x4qm unchanged; no CKM probe will be run before a flavour basis is posed (a 3x3 unitary landing 13.0 degrees is a fit). First step: pose the flavour basis as three objects of one category from T(2,2k), formalize-first.
+
+2026-12-13 (qou-zjf8, PR #14074): the row this bean tracks is now scored Conditional in the scorecard witness; read the bean's 'Derived' wording as superseded. Status left unchanged.

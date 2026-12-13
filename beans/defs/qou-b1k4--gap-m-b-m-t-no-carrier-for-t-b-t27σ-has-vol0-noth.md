@@ -1,6 +1,5 @@
 ---
 # qou-b1k4
-$schema: bean/1.0.0
 title: 'GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order'
 status: todo
 type: task
@@ -10,12 +9,11 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-03T08:31:18Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-13T12:28:26Z
 parent: qou-8lxd
 blocked_by:
     - qou-qpj9
     - qou-x4qm
-pr: 8232
 ---
 
 Per-term bean for the bottom and top masses (session qou-ggdk, bean qou-bsu0). The dictionary assigns b = T(2,7)^σ (`unmapped-torus-knots.md`) and reassigns the top's T_{3,4} slot to "Hopf² colour binding; 'top quark' label deprecated" (`knot-formula-table-table2-data.md:13`); `signedWrithe .top = 7` survives only in `MesonOperatorSelectionT3.lean`. Gate: qou-qpj9 (4-C) for b; for t additionally qou-x4qm (a carrier presupposes the generation structure). Sibling of the m_s/m_c bean.
@@ -35,3 +33,5 @@ Tower status [reading: qou-ggdk]: no attack of either kind exists; by constructi
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+2026-12-13 (qou-zjf8, PR #14074): the row this bean tracks is now scored Conditional in the scorecard witness; read the bean's 'Derived' wording as superseded. Status left unchanged.
