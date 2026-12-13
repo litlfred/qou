@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:51:07Z
+updated_at: 2026-12-13T22:59:34Z
 parent: qou-4iop
 ---
 
@@ -109,3 +109,6 @@ Card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es: options 3 full tower H
 - Option 4 (keep sl2 only): nothing to run; the no-braid-compatible-colour-action result on the sl2 fibre already stands (PR 14214).
 - Option 1 (product sl2 x gl3), T9: prediction: the product crossing R2 (x) R3 on C^2 (x) C^3 has eigenvalues q^2, -1, q^-2 (three distinct for generic q), so it satisfies a cubic and NOT the quadratic Hecke relation; the product does not sit in the one Hecke tower and the coupling is extra data. Test: Lean, generic ring, exhibit eigenvectors or the cubic minimal relation.
 - Option 2 (gl6 on C^3 (x) C^2), T10: prediction: in the one-trace family this is the level-6 point z_6, which keeps shapes with <= 6 rows; at n = 3 it does NOT kill the colour singlet and does not separate colour from flavour without a new selection rule (scope-(a) note, from ocneanuWeight_wenzlZR + vanishing criterion).
+
+
+2026-12-13 23:00Z T9 (backup, option 1 product sl2 x gl3): HELD as predicted. Lean HeckeTemperleyLieb/ProductCrossingCubic.lean (sorry-free, CommRing): prod_crossing_cubic, product_not_monic_quadratic, product_not_hecke. Joint-strand crossing R2 (x) R3 is cubic, eigenvalues q^2,-1,q^-2; not Hecke when q^4-1 is a unit. Scope (a): product category with extra coupling data, or a product of two traces on H_n (x) H_n, not excluded. Block prop:sm-colour-product-crossing-not-hecke; blind review fixed. Local branch local/homfly-level-r, goes in the follow-up PR.
