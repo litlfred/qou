@@ -145,7 +145,6 @@ noncomputable def _root_.QOU.BraidKnot.StandardYoungTableau.toMathlib
         omega
       zeros' := by intro i j hij; rw [if_neg hij] }
   bijOn := by
-    classical
     have hmapsTo : Set.MapsTo (fun c : ℕ × ℕ => if (c.1, c.2) ∈ μ then S.entry c.1 c.2 + 1 else 0)
         (μ.cells : Set (ℕ × ℕ)) (Set.Icc 1 μ.cells.card) := by
       intro c hc

@@ -233,7 +233,6 @@ theorem cellContent_succ' (T : StandardYoungTableau μ) (k : ℕ) :
 theorem genMat_conj_jmDiagValR_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q)
     (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) :
     genMat q k hk hkn * jmDiagValR q k * genMat q k hk hkn = jmDiagValR q (k + 1) := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   ext T' T
@@ -456,7 +455,6 @@ over the cells, and in particular is independent of `T`. -/
 theorem sum_cellOf_range {M : Type*} [AddCommMonoid M] (T : StandardYoungTableau μ) {n : ℕ}
     (hN : μ.cells.card = n + 1) (f : ℕ × ℕ → M) :
     ∑ k ∈ Finset.range (n + 1), f (cellOf T (k + 1)) = ∑ c ∈ μ.cells, f c := by
-  classical
   refine Finset.sum_nbij' (fun k => cellOf T (k + 1)) (fun c => T.entry c.1 c.2 - 1)
     (fun k hk => ?_) (fun c hc => ?_) (fun k hk => ?_) (fun c hc => ?_) (fun k _ => rfl)
   · rw [Finset.mem_range] at hk
@@ -483,7 +481,6 @@ theorem seminormalRepOf_barSymJMSum {K : Type*} [CommRing K] (q qi : K) (hqi : q
     seminormalRepOf q qi hqi hq2 n hN (barSymJMSum K q qi n)
       = (∑ c ∈ μ.cells, (rzpow q (2 * cellContent c) + rzpow q (-(2 * cellContent c))))
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   rw [barSymJMSum, map_sum]
   have hterm : ∀ k ∈ Finset.range (n + 1),
       seminormalRepOf q qi hqi hq2 n hN (qJM K q qi n k + qJMInv K q qi n k)
