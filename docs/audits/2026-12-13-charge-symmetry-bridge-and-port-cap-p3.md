@@ -68,6 +68,20 @@ This is a statement about computed model quantities, not about data. Scope (a): 
 uniform share is not derived as is; it does not exclude a cap of this form in a closure that
 weights channels.
 
+## 2b. Vacuum-ring rework of the port cap (scope (a))
+
+Owner asked to redo the occupancy question in the braided monoidal picture: bonds as Temperley–Lieb cup–caps
+`e = q − σ` in the vacuum ring, binding as `L = −ln tr` of the closed diagram. Preregistered in
+`computations/probes/port_cap_channel_weighted/PREREGISTRATION.md` (Addenda A and B), exact in `ℤ[q, q⁻¹]`.
+
+- Star with one centre nucleon and `k` neighbours: `L(k) = k ln[2]_q` for `k = 1..4`. No saturation at the
+  fourth bond, so the vacuum-ring trace does not produce a cap of 3 per nucleon.
+- Three nucleons, three bonds: a strand **tree** gives `3 ln d` exactly; a repeated bond gives 0 exactly
+  (`e² = d e`); a strand **cycle** gives `tr = −q^{∓3} d^{-2}`. So the closing bond adds no `1/d`, and brings
+  a sign and a factor `q^{∓3}` that looks like a framing curl.
+- Reading, not proved: the trace counts a spanning forest of the strand graph. Any saturation comes from strand
+  cycles. Nothing is wired and no binding number changes.
+
 ## 3. Linear spectral measure: unchanged
 
 The argument `q⁻¹` is derived; the prefactor needs the unit `I₀² = q⁴·E₀`
