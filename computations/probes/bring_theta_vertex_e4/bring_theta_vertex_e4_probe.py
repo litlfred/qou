@@ -279,6 +279,20 @@ for name, rho in lattices.items():
     T3[name] = {"rank_frobenius": dim_frob, "rank_character": str(ip),
                 "cocycle_space_dim": len(Zc), "coboundary_dim": rank_Q(Bc) if Bc else 0}
 out["T3"] = T3
+
+# ---------------- T8 (Addendum 2) ----------------
+A5 = [g for g in G if sign(g) == 1]
+assert len(A5) == 60
+triv_mult_A5 = Fraction(sum(chiH1[g] for g in A5), 60)
+a5_norm_zero = True
+for z in Z1:
+    w = [0] * Ec
+    for g in A5:
+        w = [a + b for a, b in zip(w, act_edge_vec(g, z))]
+    if rank_Q(B1 + [w]) != rkB1: a5_norm_zero = False; break
+out["T8"] = {"trivial_multiplicity_H1_restricted_A5": str(triv_mult_A5),
+             "A5_norm_kills_H1": a5_norm_zero,
+             "H1_A5_inner_product_with_itself": str(Fraction(sum(chiH1[g] ** 2 for g in A5), 60))}
 # consistency: T3 Z_chi ranks agree with T2 (Hom into a lattice = 0 iff rank 0)
 out["T3_matches_T2"] = (T3["Z_trivial"]["rank_frobenius"] == 0) and (T3["Z_sgn"]["rank_frobenius"] == 0)
 classes = {}
