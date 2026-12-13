@@ -105,3 +105,22 @@ Fixed layout above; no other layout is tried before reporting.
 
 Comparison with the classical arms (G, LP, ILP, M) is reported for the same star graphs. No AME number
 enters this addendum's test.
+
+---
+
+## Addendum B (2026-12-13, after Addendum A's star result, before this test runs)
+
+Star result (Addendum A): `L(k) = k·ln[2]_q` exactly for `k = 1, …, 4`, both band chiralities
+(`k ≤ 3` by full expansion in `ℤ[q, q⁻¹]`, `k = 4` by standard modules mod two primes). No saturation at
+`k = 4` although bond 4 reuses a centre strand. Reading offered: a bond that brings a fresh strand is a
+Markov stabilisation (factor `1/d`), whatever else it crosses.
+
+Test of that reading. Three nucleons (9 strands), three bonds, both chiralities:
+
+- **T-tree** strand graph is a tree although the nucleon graph is a triangle: bonds 0–3, 4–6, 7–1.
+  Prediction `L = 3 ln d`.
+- **T-cycle** strand graph is a triangle: bonds 0–3, 3–6, 6–0 (band from the lower to the higher strand).
+  Prediction: fewer than 3 independent bonds; the rank reading predicts `L = 2 ln d`, but a cycle bond
+  need not be exactly neutral. Either outcome is reported.
+- **T-repeat** the same bond twice (0–3, 0–3): `e² = d·e`, so `L = ln d − ln d + ln d`; exact prediction
+  `tr(e e) = d·tr(e)`, i.e. `L = 0`.
