@@ -1,6 +1,7 @@
 import QOU.EightfoldWay.FureyMinimalLeftIdeal
 import Mathlib.LinearAlgebra.Basis.Bilinear
 import QOU.StandardModel.ColourBridge
+import QOU.Core.OctonionSU3RankSix
 
 set_option maxHeartbeats 8000000
 
@@ -1106,6 +1107,73 @@ instance colourBridgeQ_octonion [Fact (i * i = -1)] : ColourBridgeQ K (colourSpa
     fin_cases j
     · exact ⟨⟨⟨_, chevE0_mem hi⟩, rfl⟩, ⟨⟨_, chevF0_mem hi⟩, rfl⟩⟩
     · exact ⟨⟨⟨_, chevE1_mem hi⟩, rfl⟩, ⟨⟨_, chevF1_mem hi⟩, rfl⟩⟩⟩⟩
+
+/-- **The colour span is all of `sl₃(K)`.** -/
+theorem colourSpan_eq_slEnd (hi : i * i = -1) : colourSpan i = slEnd K :=
+  le_antisymm colourSpan_le_slEnd (slEnd_le_of_chev _
+    (fun j => by fin_cases j; exacts [chevE0_mem hi, chevE1_mem hi])
+    (fun j => by fin_cases j; exacts [chevF0_mem hi, chevF1_mem hi]))
+
+/-- `sl₃(K)` has dimension `8`. -/
+theorem finrank_slEnd :
+    Module.finrank K (slEnd K).toSubmodule = 8 := by
+  have hsurj : Function.Surjective (LinearMap.trace K (Fin 3 → K)) := by
+    intro c
+    refine ⟨(c / 3) • LinearMap.id, ?_⟩
+    rw [map_smul, LinearMap.trace_id]
+    simp
+  have hker : (slEnd K).toSubmodule = LinearMap.ker (LinearMap.trace K (Fin 3 → K)) := by
+    ext f; rfl
+  have h := LinearMap.finrank_range_add_finrank_ker (LinearMap.trace K (Fin 3 → K))
+  rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self,
+    Module.finrank_linearMap, Module.finrank_fin_fun] at h
+  norm_num at h
+  rw [hker]
+  exact Nat.add_left_cancel (h.trans (by norm_num : (9 : ℕ) = 1 + 8))
+
+theorem psi_sum {ι : Type*} (s : Finset ι) (f : ι → ↥(su3 stdIm)) :
+    psi i (∑ k ∈ s, f k) = ∑ k ∈ s, psi i (f k) :=
+  map_sum (AddMonoidHom.mk' (psi i) psi_add) f s
+
+/-- **The `K`-extension of the triplet action is faithful.** The images of a `ℚ`-basis of `su3 e₁`
+are `K`-linearly independent, so `K ⊗ su3 e₁ ≅ sl₃(K)`. -/
+theorem psi_basis_linearIndependent (hi : i * i = -1) {ι : Type*} [Fintype ι]
+    (b : Module.Basis ι ℚ ↥(su3 stdIm)) : LinearIndependent K (fun k => psi i (b k)) := by
+  set P := Submodule.span K (Set.range (fun k => psi i (b k))) with hP
+  have hrange : ∀ D, psi i D ∈ P := by
+    intro D
+    rw [← b.sum_repr D, psi_sum]
+    refine Submodule.sum_mem _ fun k _ => ?_
+    rw [psi_smul]
+    exact P.smul_mem _ (Submodule.subset_span ⟨k, rfl⟩)
+  let PL : LieSubalgebra K (Module.End K (Fin 3 → K)) :=
+    { P with
+      lie_mem' := by
+        intro x y hx hy
+        induction hx using Submodule.span_induction with
+        | mem x hx =>
+          induction hy using Submodule.span_induction with
+          | mem y hy =>
+            obtain ⟨k, rfl⟩ := hx; obtain ⟨l, rfl⟩ := hy
+            rw [← psi_bracket hi]; exact hrange _
+          | zero => simp
+          | add y z _ _ h1 h2 => rw [lie_add]; exact P.add_mem h1 h2
+          | smul c y _ h => rw [lie_smul]; exact P.smul_mem c h
+        | zero => simp
+        | add x z _ _ h1 h2 => rw [add_lie]; exact P.add_mem h1 h2
+        | smul c x _ h => rw [smul_lie]; exact P.smul_mem c h }
+  have hle : slEnd K ≤ PL := by
+    rw [← colourSpan_eq_slEnd hi, colourSpan, LieSubalgebra.lieSpan_le]
+    rintro _ ⟨D, rfl⟩; exact hrange D
+  have hge : P ≤ (slEnd K).toSubmodule := by
+    rw [hP, Submodule.span_le]
+    rintro _ ⟨k, rfl⟩; exact psi_mem_slEnd _
+  have hPeq : P = (slEnd K).toSubmodule := le_antisymm hge (fun x hx => hle hx)
+  have h8 : Module.finrank ℚ ↥(su3 stdIm) = 8 := by
+    have : stdIm = (Pi.single 1 1 : Fin 8 → ℚ) := by funext k; fin_cases k <;> simp [stdIm]
+    rw [this]; exact finrank_su3_e1
+  rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, ← hP, hPeq, finrank_slEnd,
+    ← Module.finrank_eq_card_basis b, h8]
 
 end Field
 

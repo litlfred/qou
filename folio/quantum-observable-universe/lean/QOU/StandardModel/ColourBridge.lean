@@ -452,4 +452,34 @@ theorem kerEnd_poly_mem (S : LieSubalgebra R (Module.End R (Fin 3 → R))) (d : 
   funext a b
   ring
 
+/-- Every endomorphism of `R³` is the kernel endomorphism of its own matrix entries. -/
+theorem eq_kerEnd_self (f : Module.End R (Fin 3 → R)) :
+    f = kerEnd (fun a b => f (Pi.single b 1) a) := by
+  ext v c
+  fin_cases v <;> fin_cases c <;> simp [kerEnd_apply, Fin.sum_univ_three, Pi.single_apply]
+
+/-- **The Chevalley vectors generate `sl₃`.** A Lie subalgebra containing `E_i`, `F_i` contains
+every traceless endomorphism of `R³`. -/
+theorem slEnd_le_of_chev (S : LieSubalgebra R (Module.End R (Fin 3 → R)))
+    (hE : ∀ j, chevE j ∈ S) (hF : ∀ j, chevF j ∈ S) : slEnd R ≤ S := by
+  intro f hf
+  have ht : LinearMap.trace R (Fin 3 → R) f = 0 := hf
+  set k : Fin 3 → Fin 3 → R := fun a b => f (Pi.single b 1) a with hk
+  have hf' := eq_kerEnd_self f
+  rw [← hk] at hf'
+  rw [hf', trace_kerEnd, Fin.sum_univ_three] at ht
+  have hmem := S.add_mem (S.add_mem (S.add_mem (S.add_mem (S.add_mem (S.add_mem (S.add_mem
+    (S.smul_mem (k 0 1) (hE 0)) (S.smul_mem (k 1 0) (hF 0)))
+    (S.smul_mem (k 1 2) (hE 1))) (S.smul_mem (k 2 1) (hF 1)))
+    (S.smul_mem (k 0 2) (S.lie_mem (hE 0) (hE 1))))
+    (S.smul_mem (k 2 0) (S.lie_mem (hF 1) (hF 0))))
+    (S.smul_mem (k 0 0) (S.lie_mem (hE 0) (hF 0))))
+    (S.smul_mem (k 0 0 + k 1 1) (S.lie_mem (hE 1) (hF 1)))
+  simp only [chevE, chevF, kerEnd_lie, kerEnd_smul, kerEnd_add] at hmem
+  rw [hf']
+  convert hmem using 2
+  funext a b
+  have h22 : k 2 2 = -(k 0 0) - k 1 1 := by linear_combination ht
+  fin_cases a <;> fin_cases b <;> simp [eK, fK, kerMul, Fin.sum_univ_three, h22] <;> ring
+
 end QOU.StandardModel.JimboColour
