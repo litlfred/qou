@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # SM-36: second-doublet term types as closed-diagram weights (Reading)
@@ -73,5 +74,25 @@ theorem mixing_weights_agree : TermType.massMixing.slots = TermType.kineticMixin
 no crossing). -/
 theorem yukawa_weight (q : R) : termNum q 0 1 = w21Num q := by
   simp [termNum]
+
+section Orthogonality
+
+variable {A : Type*} [Ring A]
+
+/-- Schur-type selection: if `e` and `f` are orthogonal idempotents (the blocks `(3)` and
+`(1³)` of `H₃(q)`), `e₂₁ = 1 - e - f` is the remaining block, and `x` commutes with `e`
+(central), then `e · x · e₂₁ = 0`. Two-slot terms (mass mixing, and kinetic mixing with any
+covariant-derivative factor `x`) contract both slots on the same strands, so their coefficient
+`tr(e · x · e₂₁)` vanishes. The idempotent hypotheses are premises of the Reading that the slots
+are the blocks `(3)` and `(2,1)`; they are checked exactly at `q = 2` in
+`computations/probes/h2_selection`. -/
+theorem mixing_vanishes (e f x : A) (he : e * e = e) (hef : e * f = 0) (hx : e * x = x * e) :
+    e * x * (1 - e - f) = 0 := by
+  have h1 : e * x * e = e * x := by rw [hx, mul_assoc, he, ← hx]
+  have h2 : e * x * f = 0 := by rw [hx, mul_assoc, hef, mul_zero]
+  calc e * x * (1 - e - f) = e * x - e * x * e - e * x * f := by noncomm_ring
+    _ = 0 := by rw [h1, h2]; simp
+
+end Orthogonality
 
 end QOU.StandardModel.Sm36SecondDoublet
