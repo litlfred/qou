@@ -102,4 +102,50 @@ theorem window_and_total_force_triplet :
     ∀ s ∈ (Icc 1 3 : Finset ℕ).powerset, ∑ g ∈ s, g = negEuler → s = {1, 2, 3} := by
   decide
 
+/-! ## The budget as an integer linear program (q-ILP reading)
+
+Replace the equality "the genera total `-χ`" by an inequality, the capacity
+constraint `Σ g ≤ -χ(Σ₄) = 6`, and select carriers as the optimum of an
+integer program: take as many distinct carriers of positive genus as the
+capacity admits. The initial-segment condition is then no longer assumed: the
+unique optimum is `{1, 2, 3}`. In the q-ILP reading (the generating function
+`Σ_S q^{-cost(S)}` over feasible sets, whose leading term is the ILP optimum),
+the optimal level contains exactly one set, so the q-weighted count at that
+level is the single monomial `q^{-6}` and the optimum carries no spread at
+any `q`. -/
+
+/-- Any set of distinct positive genera within the capacity lies in `[1, 6]`. -/
+theorem subset_Icc_of_capacity {S : Finset ℕ} (h0 : ∀ g ∈ S, 1 ≤ g)
+    (hcap : ∑ g ∈ S, g ≤ negEuler) : S ⊆ Icc 1 6 := by
+  intro g hg
+  have hle : g ≤ ∑ x ∈ S, x := Finset.single_le_sum (f := fun x => x) (fun _ _ => Nat.zero_le _) hg
+  rw [negEuler_eq] at hcap
+  exact Finset.mem_Icc.mpr ⟨h0 g hg, by omega⟩
+
+/-- Exhaustive form over the 64 subsets of `[1, 6]`. -/
+theorem capacity_table :
+    ∀ S ∈ (Icc 1 6 : Finset ℕ).powerset, ∑ g ∈ S, g ≤ negEuler →
+      S.card ≤ 3 ∧ (S.card = 3 → S = {1, 2, 3}) := by
+  decide
+
+/-- **ILP optimum.** Distinct positive genera with total at most `-χ(Σ₄)`
+    number at most three, and three is reached only by `{1, 2, 3}`. -/
+theorem ilp_optimum {S : Finset ℕ} (h0 : ∀ g ∈ S, 1 ≤ g)
+    (hcap : ∑ g ∈ S, g ≤ negEuler) :
+    S.card ≤ 3 ∧ (S.card = 3 → S = {1, 2, 3}) :=
+  capacity_table S (Finset.mem_powerset.mpr (subset_Icc_of_capacity h0 hcap)) hcap
+
+/-- The optimal level of the q-ILP is a single set: exactly one feasible set
+    of genera has three elements. -/
+theorem ilp_optimal_level_unique :
+    (((Icc 1 6 : Finset ℕ).powerset.filter
+        (fun S => ∑ g ∈ S, g ≤ negEuler ∧ S.card = 3)).card = 1) := by
+  decide
+
+/-- **Maximality is needed.** Without it, the capacity admits other carrier
+    sets, e.g. `{6}`, `{2, 4}`, `{1, 2}`. -/
+theorem capacity_alone_not_enough :
+    ∑ g ∈ ({6} : Finset ℕ), g ≤ negEuler ∧ ∑ g ∈ ({2, 4} : Finset ℕ), g ≤ negEuler ∧
+    ∑ g ∈ ({1, 2} : Finset ℕ), g ≤ negEuler := by decide
+
 end QOU.StandardModel.EWEulerBudget
