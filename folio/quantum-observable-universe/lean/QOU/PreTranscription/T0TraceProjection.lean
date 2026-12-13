@@ -33,11 +33,11 @@ namespace QOU.PreTranscription.T0TraceProjection
 
 open QOU.PreTranscription.T0TraceGluing
 
-attribute [local instance 10000] Classical.propDecidable
+-- Equality and stage membership are decided by hypotheses, not by classical logic.
 
 universe u
 
-variable {E : Type u} (I : E → E → Prop)
+variable {E : Type u} [DecidableEq E] (I : E → E → Prop)
 
 /-- One swap of adjacent independent events. -/
 inductive Step : List E → List E → Prop
@@ -93,15 +93,19 @@ theorem proj_eq_of_traceEq (hsymm : Symmetric I) {l l' : List E} (h : TraceEq I 
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
+omit [DecidableEq E] in
 theorem traceEq_refl (l : List E) : TraceEq I l l := Relation.EqvGen.refl l
 
+omit [DecidableEq E] in
 theorem traceEq_symm {l l' : List E} (h : TraceEq I l l') : TraceEq I l' l :=
   Relation.EqvGen.symm _ _ h
 
+omit [DecidableEq E] in
 theorem traceEq_trans {l l' l'' : List E} (h : TraceEq I l l') (h' : TraceEq I l' l'') :
     TraceEq I l l'' :=
   Relation.EqvGen.trans _ _ _ h h'
 
+omit [DecidableEq E] in
 /-- Trace equivalence is stable under putting an event in front. -/
 theorem traceEq_cons (x : E) {l l' : List E} (h : TraceEq I l l') :
     TraceEq I (x :: l) (x :: l') := by
@@ -114,6 +118,7 @@ theorem traceEq_cons (x : E) {l l' : List E} (h : TraceEq I l l') :
   | symm _ _ _ ih => exact traceEq_symm ih
   | trans _ _ _ _ _ ih₁ ih₂ => exact traceEq_trans ih₁ ih₂
 
+omit [DecidableEq E] in
 /-- An event independent of everything before it moves to the front. -/
 theorem traceEq_move (hsymm : Symmetric I) (x : E) (v : List E) :
     ∀ u : List E, (∀ z ∈ u, I x z) → TraceEq I (u ++ x :: v) (x :: (u ++ v)) := by
@@ -193,6 +198,8 @@ theorem traceEq_of_proj_eq (hsymm : Symmetric I) (hirr : ∀ z, ¬ I z z) :
     exact traceEq_trans (traceEq_cons x htail) (traceEq_symm hmove)
 
 /-! ### Gluing along a cover -/
+
+variable [∀ (a : Set E) (x : E), Decidable (x ∈ a)]
 
 /-- Keeping the events of `a` first does not change a projection whose letters lie in `a`. -/
 theorem proj_keep {a : Set E} {s t : E} {l : List E}

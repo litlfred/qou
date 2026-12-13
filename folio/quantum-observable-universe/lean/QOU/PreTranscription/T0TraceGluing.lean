@@ -37,11 +37,11 @@ namespace QOU.PreTranscription.T0TraceGluing
 open QOU.PreTranscription.T0PrefixCausalSite
 open CategoryTheory MonoidalCategory
 
-attribute [local instance 10000] Classical.propDecidable
+-- Membership in each stage is decided by a hypothesis, not by classical logic.
 
 universe u v w
 
-variable {E : Type u}
+variable {E : Type u} [∀ (a : Set E) (x : E), Decidable (x ∈ a)]
 
 /-- Words (histories) all of whose events lie in `a`. -/
 def Words (a : Set E) : Type u := {l : List E // ∀ x ∈ l, x ∈ a}
@@ -219,6 +219,7 @@ instance endUnitCommMonoid : CommMonoid (End (𝟙_ C)) :=
   { (inferInstance : Monoid (End (𝟙_ C))) with
     mul_comm := fun s t => QOU.PreTranscription.T0CentreWeights.endUnit_comm t s }
 
+omit [(a : Set E) → (x : E) → Decidable (x ∈ a)] in
 /-- **A word and any rearrangement of it give the same scalar.** -/
 theorem scalar_prod_perm (ev : E → End (𝟙_ C)) {l₁ l₂ : List E} (h : l₁.Perm l₂) :
     (l₁.map ev).prod = (l₂.map ev).prod :=
@@ -228,10 +229,12 @@ theorem scalar_prod_perm (ev : E → End (𝟙_ C)) {l₁ l₂ : List E} (h : l�
 noncomputable def scalarRealise (ev : E → End (𝟙_ C)) (m : Multiset E) : End (𝟙_ C) :=
   (m.map ev).prod
 
+omit [(a : Set E) → (x : E) → Decidable (x ∈ a)] in
 theorem scalarRealise_coe (ev : E → End (𝟙_ C)) (l : List E) :
     scalarRealise ev (l : Multiset E) = (l.map ev).prod := by
   simp [scalarRealise]
 
+omit [(a : Set E) → (x : E) → Decidable (x ∈ a)] in
 /-- **The two glues `xy` and `yx` have the same scalar**, so the non-uniqueness of
 `wordUniqueGlue_iff` is invisible in the vacuum. -/
 theorem scalar_glues_agree (ev : E → End (𝟙_ C)) (x y : E) :

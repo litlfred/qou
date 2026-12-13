@@ -30,11 +30,11 @@ namespace QOU.PreTranscription.T1RelationQuotientPresheaf
 open QOU.PreTranscription.T0ChiralityPullback
 open QOU.PreTranscription.T0EventMultisetPresheaf
 
-attribute [local instance 10000] Classical.propDecidable
+-- Membership in each stage is decided by a hypothesis, not by classical logic.
 
 universe u
 
-variable {E : Type u}
+variable {E : Type u} [∀ (a : Set E) (x : E), Decidable (x ∈ a)]
 
 /-- A relation (congruence) on closed diagrams, written multiplicatively. -/
 abbrev Rel (E : Type u) := Con (Multiplicative (Multiset E))
