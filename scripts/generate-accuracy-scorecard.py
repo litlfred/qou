@@ -96,6 +96,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/strong_light_pauli/strong-light-pauli.witness.json", "§3.2c (one-density + octahedral + TF + Pauli-ladder row, conditional)"),
     ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
     ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
+    ("computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json", "§3.2c (full bond share on A<=4 row, conditional)"),
     ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
@@ -1636,6 +1637,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(oc['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(oc['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(oc_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(oc_pl['mean_abs_pct']), 1)}%`; with the Pauli ladder added the same share gives `{_fmt_fixed(_m(oc_w['L1E|all']['mean_abs_pct']), 2)}%`) | "
         f"`{_fmt_ppq(_m(oc['mean_abs_pct']) / HUNDRED)}` | {_st('binding_one_cell_edge_share')} |"
+    )
+
+    fb_w = loaded["computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json"]
+    fb_e = {r["nuclide"]: _fmt_fixed(_m(r["err_pct"]), 2, signed=True) for r in fb_w["rows"]}
+    binding_3d_band_rows.append(
+        f"| Full bond share on $A \\le 4$ (comparison column): bond share $1$ on every edge, the proved three-strand occupancy $\\min(1, 3/d)$ at degree $\\le 3$, unpolarised pair weight; the scored rows and the bulk $1/2$ are unchanged (²H `{fb_e['2H']}%`, ³H `{fb_e['3H']}%`, ³He `{fb_e['3He']}%`, ⁴He `{fb_e['4He']}%`; production on the same four `{_fmt_fixed(_m(fb_w['mean_abs_pct_production']), 2)}%`) | `{int(fb_w['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(fb_w['mean_abs_pct']), 2)}%` mean | "
+        f"`{_fmt_ppq(_m(fb_w['mean_abs_pct']) / HUNDRED)}` | {_st('binding_light_full_bond_share')} |"
     )
 
     um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]

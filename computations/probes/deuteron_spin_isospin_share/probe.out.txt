@@ -19,3 +19,4 @@ b_pair 2.2782802  r 0.78809744  V10/w_pn 1.0706342  R1 s_u 0.53531709  R2 s_u 1.
    R1_channel_weight_share_half     edge=   6.3520672 B=   20.167308 err=  -28.727 %
    R2_contact_fraction_share_one    edge=   12.704134 B=   26.519375 err=  -6.2776 %
    R3_share_one_unpolarised         edge=   12.704134 B=   26.519375 err=  -6.2776 %
+light full-bond share (cap3Strand): mean |err| 6.1793 % vs production 35.023 %
