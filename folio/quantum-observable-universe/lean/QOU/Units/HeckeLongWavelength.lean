@@ -358,4 +358,12 @@ theorem coeff_form (c k : ℕ) :
 
 end ErrorClosedForm
 
+
+/-! ## Bar symmetry is not forced by positivity (T10)
+
+The rate of `(J − 1)²` is `f(z) = (z − 1)²` with `z = q^{2c}`: a square, zero at the vacuum,
+and not bar-symmetric. At `z = 2`, clearing the denominator of `f(1/2)` by `4`:
+`4·f(2) = 4` while `4·f(1/2) = (1 − 2)² = 1`. -/
+theorem unsym_example : (4 : ℤ) * (2 - 1) ^ 2 ≠ (1 - 2) ^ 2 := by norm_num
+
 end QOU.Units.HeckeLongWavelength

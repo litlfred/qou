@@ -17,7 +17,8 @@ the identity (on the relevant subspace).
 * `even_signed_perm_inv_scalar`, `prod_quartic_flip` (T16): D₄ (even sign changes) already forces
   isotropy, and carries the extra quartic `k₀k₁k₂k₃` that the hypercubic group excludes.
 
-Generic: a field of characteristic zero. No measured value enters.
+Generic: a commutative ring; the sign-flip results take `2`-cancellation as a named hypothesis
+(`h2 : ∀ x : R, 2 * x = 0 → x = 0`, true in any ring of characteristic zero without zero divisors). No measured value enters.
 Preregistration: `computations/probes/n64_long_wavelength/PREREGISTRATION-4.md`.
 -/
 
@@ -25,13 +26,13 @@ namespace QOU.Units.IsotropyFromPointGroup
 
 open Equiv Finset
 
-variable {R : Type*} [Field R] {n : ℕ}
+variable {R : Type*} [CommRing R] {n : ℕ}
 
 /-- Invariance of a form under all permutations of the directions. -/
 def PermInv (g : Fin n → Fin n → R) : Prop :=
   ∀ σ : Perm (Fin n), ∀ i j, g (σ i) (σ j) = g i j
 
-omit [Field R] in
+omit [CommRing R] in
 theorem perm_inv_eq (hn : 2 ≤ n) (g : Fin n → Fin n → R) (hg : PermInv g) (i j : Fin n) :
     g i j = if i = j then g ⟨0, by omega⟩ ⟨0, by omega⟩ else g ⟨0, by omega⟩ ⟨1, by omega⟩ := by
   set o : Fin n := ⟨0, by omega⟩
@@ -59,14 +60,14 @@ theorem perm_inv_eq (hn : 2 ≤ n) (g : Fin n → Fin n → R) (hg : PermInv g) 
 theorem allOnes_perm_inv : PermInv (fun _ _ : Fin n => (1 : R)) := fun _ _ _ => rfl
 
 /-- **T12.** For `n ≥ 2` the all-ones form is not a multiple of the identity. -/
-theorem allOnes_not_scalar (hn : 2 ≤ n) :
+theorem allOnes_not_scalar [Nontrivial R] (hn : 2 ≤ n) :
     ¬ ∃ a : R, ∀ i j : Fin n, (1 : R) = if i = j then a else 0 := by
   rintro ⟨a, ha⟩
   have := ha ⟨0, by omega⟩ ⟨1, by omega⟩
   simp [Fin.ext_iff] at this
 
 /-- **T13.** A form invariant under permutations and under each sign flip is scalar. -/
-theorem signed_perm_inv_scalar [CharZero R] (hn : 2 ≤ n) (g : Fin n → Fin n → R)
+theorem signed_perm_inv_scalar (h2 : ∀ x : R, 2 * x = 0 → x = 0) (hn : 2 ≤ n) (g : Fin n → Fin n → R)
     (hg : PermInv g) (hsign : ∀ (ε : Fin n → R), (∀ i, ε i = 1 ∨ ε i = -1) →
       ∀ i j, ε i * ε j * g i j = g i j) (i j : Fin n) :
     g i j = if i = j then g ⟨0, by omega⟩ ⟨0, by omega⟩ else 0 := by
@@ -79,8 +80,7 @@ theorem signed_perm_inv_scalar [CharZero R] (hn : 2 ≤ n) (g : Fin n → Fin n 
     have := hsign (fun k => if k = o then -1 else 1)
       (fun k => by by_cases hk : k = o <;> simp [hk]) o l
     simp only [if_neg hol.symm, if_true, mul_one, neg_mul, one_mul] at this
-    have h2 : (2 : R) * g o l = 0 := by linear_combination -this
-    exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
+    exact h2 _ (by linear_combination -this)
 
 /-- **T14.** On the sum-zero subspace a permutation-invariant form is a multiple of the dot
 product. -/
@@ -104,7 +104,7 @@ theorem perm_inv_on_sum_zero (hn : 2 ≤ n) (g : Fin n → Fin n → R) (hg : Pe
 
 /-- **T16 (D₄).** Even sign changes suffice: a form invariant under permutations and under
 every sign pattern with an even number of flips is scalar, for `n ≥ 3`. -/
-theorem even_signed_perm_inv_scalar [CharZero R] (hn : 3 ≤ n) (g : Fin n → Fin n → R)
+theorem even_signed_perm_inv_scalar (h2 : ∀ x : R, 2 * x = 0 → x = 0) (hn : 3 ≤ n) (g : Fin n → Fin n → R)
     (hg : PermInv g) (hsign : ∀ a b : Fin n, a ≠ b →
       ∀ i j, (if i = a ∨ i = b then -1 else 1) * (if j = a ∨ j = b then -1 else 1) * g i j
         = g i j) (i j : Fin n) :
@@ -120,8 +120,7 @@ theorem even_signed_perm_inv_scalar [CharZero R] (hn : 3 ≤ n) (g : Fin n → F
     have hlm : l ≠ m := by simp [l, m, Fin.ext_iff]
     have := hsign o m hom o l
     simp only [true_or, if_true, hlo, hlm, or_self, if_false, mul_one, neg_mul, one_mul] at this
-    have h2 : (2 : R) * g o l = 0 := by linear_combination -this
-    exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
+    exact h2 _ (by linear_combination -this)
 
 /-- **T16 (D₄ versus B₄ at `k⁴`).** The product `k₀k₁k₂k₃` is unchanged by flipping two signs
 and changes sign under one flip: it is a D₄ quartic invariant that the hypercubic group kills. -/
@@ -129,4 +128,6 @@ theorem prod_quartic_flip (k : Fin 4 → R) :
     (-k 0) * (-k 1) * k 2 * k 3 = k 0 * k 1 * k 2 * k 3 ∧
       (-k 0) * k 1 * k 2 * k 3 = -(k 0 * k 1 * k 2 * k 3) := ⟨by ring, by ring⟩
 
+
 end QOU.Units.IsotropyFromPointGroup
+
