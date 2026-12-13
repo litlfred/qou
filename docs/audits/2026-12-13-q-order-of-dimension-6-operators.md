@@ -39,7 +39,7 @@ Order of a product: plain ord₊(xy) ≥ min(ord x, ord y, 1), never additive in
 Connected part: C(g₁,…,g_k) = Σ_S (−1)^{k−|S|} ∏_j (g_j if j∈S else T_{π(g_j)}) = ∏_j D(g_j).
 val_h(C) ≥ Σ_j ord(g_j) because Z[h] valuations add on products; equality iff ∏_j L_j ≠ 0 in Z[S_n],
 L_j the coefficient of h^{ord(g_j)} in D(g_j) at h = 0. (Elementary; checked on every product below,
-0 failures. Not yet in Lean.)
+0 failures; Lean: `ConnectedHOrder.prod_hpow_mul`.)
 
 ## 2. Words (exact, `h_order_results.json`)
 
@@ -106,8 +106,12 @@ Bibliographic details are from memory and should be checked before any citation 
 
 ## 6. Open items
 
-* Lean: the connected-order inequality is elementary but not formalised; no Conditional class written
-  (no toolchain run in this session). The dictionary class ↦ product is a Reading and would be a Conditional class if wired.
+* Lean (added 2026-12-13, owner "add lean"): `QOU/StandardModel/ConnectedHOrder.lean`, generic ring with
+  central h, sorry-free, `lean -DautoImplicit=false -s 65536` exit 0, axioms at most `propext`.
+  Proves: the inclusion–exclusion connected part equals the product of departures (two and three factors),
+  the product of `h^vᵢ·Eᵢ` is `h^(Σvᵢ)·ΠEᵢ` (connected order ≥ sum over generators), cross-block products
+  vanish, and the departures of σ⁻¹, σ², σ⁴ are `-h`, `h·T`, `h·(2T + h + h²T)` (order 1). The H_n
+  algebra itself is not built in Lean; the Warsaw dictionary stays a Reading.
 * Exact vanishing of the 32 zero-divisor pairs: explained, see §7.
 * Gaps: a Yukawa vertex word, a covariant-derivative word.
 
