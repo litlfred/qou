@@ -13,3 +13,7 @@ Epic for issue #13793 / #13867. PRs 13794 (merged), 13851, 13868. Scope (a), Con
 Unit erratum: bond rule unit is lambda_C/alpha^2 = hbar c/E_h (Hartree length), not lambda_C. No conclusion changes. docs/audits/diatomic/2026-12-12-unit-label-erratum.md
 
 Unit erratum: rule unit is lambda_C/alpha^2 = hbar c/E_h; no conclusion changes. See docs/audits/diatomic/.
+
+
+## 2026-12-13 — Unit erratum
+Bond rule unit is lambda_C/alpha^2 = hbar c/E_h; no conclusion changes. Two-channel W and GS count notes as in qou-m6pc / qou-80vo.

@@ -16,3 +16,7 @@ Filtration weights F1/F2 on Tait edges: G*A max/min 6.2-6.6, not flat; negative 
 Cable-strand average on Tait: uniform scale leaves G*A shape unchanged; interface-only bracketed by F1/E1. Negative.
 
 Negative results recorded (filtration, cable-strand, pressure weights); PR 13868.
+
+
+## 2026-12-13 — Negative results recorded
+Filtration, cable-strand and pressure weights negative; PR #13868 (open). Status left as is until it merges.

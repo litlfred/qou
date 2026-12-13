@@ -16,3 +16,7 @@ Node spacing is in lattice steps; needs the calibrated length per sector. Unit l
 Extra 1/alpha: k=2 is an energy-set length choice (E_h=m v^2), not derived; P/alpha=1.493 vs 3/2 is a labelled observation (chance 2.5%). PR 13868.
 
 Extra 1/alpha: k=2 is an energy-set length choice, not derived; P/alpha=1.493 vs 3/2 labelled observation. Unit erratum: Hartree length.
+
+
+## 2026-12-13 — Extra 1/alpha
+k=2 is an energy-set length choice, not derived; P/alpha=1.493 vs 3/2 is a labelled observation (chance 2.5%).

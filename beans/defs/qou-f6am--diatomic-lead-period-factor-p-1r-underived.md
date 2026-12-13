@@ -19,3 +19,7 @@ q-Bessel/lattice dispersion: half-wave 30.08 steps = pi/ln q, no period factor; 
 Measured unit-free ratios in X2, M2 and HX series: no shell-depth profile s(p) among 10 candidates passes all three; q-spiral q^(p-1) is among the worst; Z^(1/3) passes halogens only. A derived W(V) is still the missing piece. Scope (a).
 
 q-Bessel/lattice dispersion half-wave 30.08 steps = pi/ln q, no period factor; negative (PR 13868).
+
+
+## 2026-12-13 — Negative
+q-Bessel/lattice dispersion half-wave 30.08 steps = pi/ln q, no period factor (PR #13868, open).

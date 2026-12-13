@@ -14,3 +14,7 @@ After PR 13851 merges: remark citing ReebPressureFusionGraph.qint_lap, qint_reeb
 Remark PR opened: https://github.com/litlfred/qou/pull/13880
 
 Merged: PR 13880.
+
+
+## 2026-12-13 — Merged
+PR #13880 merged.

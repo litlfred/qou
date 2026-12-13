@@ -12,3 +12,7 @@ parent: qou-mib7
 Bond order n alone does not separate bond lengths (bond-order findings). Needs a word per molecule beyond crossing count (InChI map PR 13822); blind set reserved for catalogue thread (PR 13854).
 
 Not runnable in-sample: word per molecule depends only on bond order. PR 13868.
+
+
+## 2026-12-13 — Not runnable in-sample
+Word per molecule depends only on bond order. PR #13868.

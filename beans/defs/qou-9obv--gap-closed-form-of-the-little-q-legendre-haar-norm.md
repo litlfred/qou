@@ -36,3 +36,7 @@ Possible routes: a three-term recurrence or a Christoffel–Darboux identity for
 
 ## 2026-11-28 — closed
 #9947 merged as afb7a37806. The norm closed form is proved (H_eq_prod). Follow-up PR #9951 adds coupling_raise_sq and corrects one slip: the SQUARE of the normalised coupling decays like q^{-4r}, and the amplitude like q^{-2r}. The open conjectures live in qou-pa7n and qou-q3dc, which stay open.
+
+
+## 2026-12-13 — Follow-up from Haar computation
+Related Haar values h(a^k d^k)=q^-k/[k+1] on O_q(SU(2)) proved in PR #14010 (merged). Status unchanged; open conjectures live in qou-pa7n, qou-q3dc.
