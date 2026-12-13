@@ -408,6 +408,7 @@ import MathlibExt.MapGenusNonneg
 import MathlibExt.MonoidalCalcVar
 import MathlibExt.MotivicPeriodFiltration
 import MathlibExt.MugerCentre
+import MathlibExt.MugerCentreExample
 import MathlibExt.MultipleZeta
 import MathlibExt.MvGenWronskian
 import MathlibExt.MvPolynomialHeight

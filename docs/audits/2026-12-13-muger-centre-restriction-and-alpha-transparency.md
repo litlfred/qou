@@ -84,8 +84,10 @@ Added after the owner's "go" (both sorry-free, axioms `propext`, `Quot.sound`, a
   `erase_of_not_mem`). This is the trace-monoid restriction, and it comes from the
   presentation, not from a braiding.
 
-Still not done: a Lean instance of a symmetric category with non-commutative `End X`
-(standard, e.g. `ModuleCat k`).
+- `MugerCentreExample.lean`: in any symmetric category every pair of objects is transparent
+  (`transparent_of_symmetric`); in `ModuleCat ℚ`, `V = ℚ²` is transparent to itself yet has
+  non-commuting endomorphisms, so `V ⊗ V` admits no multiplicative restriction to `V`
+  (`no_restriction_V`, sorry-free). The no-go has a concrete instance.
 
 ## F2: double braiding of the α word
 
@@ -178,4 +180,3 @@ effect, not a structural property of the α word.
 
 - E2 wording: state the causal presheaf as the vacuum-stabiliser restriction (owner decision;
   any paper wording goes to the owner on a card).
-- Lean: a symmetric category with non-commutative `End X` as an explicit instance of the no-go.
