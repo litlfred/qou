@@ -1,0 +1,27 @@
+---
+# qou-zf7h
+title: 'SM gap: instance of ComplexSkewCayleyJarlskogClass and the CKM texture parameters a_u, a_d, c_d, w_23 (N-table F9)'
+status: todo
+type: task
+priority: high
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:34Z
+updated_at: 2026-12-13T12:23:34Z
+parent: qou-4iop
+---
+
+## Gap
+The CKM matrix is asserted to be a nearest-neighbour complex skew-Cayley rotation with one common scale; the four texture parameters are free.
+
+## Lean class / file
+folio/quantum-observable-universe/lean/QOU/StandardModel/ComplexSkewCayleyJarlskog.lean : ComplexSkewCayleyJarlskogClass (no instance)
+
+## What would discharge it
+Derive the texture parameters from the generation bridge (qou-juq8) and flavour basis (qou-pj82), then instantiate. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Derive CKM and PMNS texture parameters](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCcZ739hBRBozRPVB7VWyad)
+
+## Source
+PR 14055 §3b CKM; PR 14071 F9. Epic qou-4iop, milestone qou-htfv.

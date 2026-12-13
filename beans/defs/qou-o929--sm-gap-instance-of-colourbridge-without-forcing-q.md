@@ -1,0 +1,27 @@
+---
+# qou-o929
+title: 'SM gap: instance of ColourBridge without forcing q = 1'
+status: todo
+type: task
+priority: critical
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:32Z
+updated_at: 2026-12-13T12:23:32Z
+parent: qou-4iop
+---
+
+## Gap
+alpha_s needs the stabiliser of the 3-strand colour submodule to act as SU(3). Warning from the ledger thread: the class as stated forces q = 1 if E01 lies in the image, so an instance at generic q may be impossible as written.
+
+## Lean class / file
+folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean : ColourBridge (no instance)
+
+## What would discharge it
+Restate the class so that it is consistent at q != 1 (or prove the q = 1 obstruction as a scope-(b) theorem), then instantiate from a construction of the SU(3) action (see qou-ni4b, qou-8p1x). Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Fix strong-CP and colour-bridge classes](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuELju2fLMBeqZHNiJUR7G2a)
+
+## Source
+PR 14055 §3b alpha_s, G1, G15. Epic qou-4iop, milestone qou-htfv.

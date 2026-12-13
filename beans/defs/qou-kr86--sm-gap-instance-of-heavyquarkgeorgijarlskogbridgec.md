@@ -1,0 +1,27 @@
+---
+# qou-kr86
+title: 'SM gap: instance of HeavyQuarkGeorgiJarlskogBridgeClass and the coefficient c10 (N-table F11)'
+status: todo
+type: task
+priority: high
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:34Z
+updated_at: 2026-12-13T12:23:34Z
+parent: qou-4iop
+---
+
+## Gap
+m_b, m_s, m_d, m_c, m_t rest on y_b = y_tau and the Georgi-Jarlskog Clebsch across Sweedler thresholds, with the coefficient c10 not derived. No named conjecture backs the down-type rows (ledger C4).
+
+## Lean class / file
+folio/quantum-observable-universe/lean/QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean : HeavyQuarkGeorgiJarlskogBridgeClass (no instance)
+
+## What would discharge it
+Derive c10 and the Clebsch from the Lambda^even K^5 content; state the conjecture by name for the down-type rows; instantiate. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Derive quark and neutrino masses (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDTg7b9RXUs7KL1sARBPDEc)
+
+## Source
+PR 14055 §3b; PR 14071 F11. Epic qou-4iop, milestone qou-htfv.

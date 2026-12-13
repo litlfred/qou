@@ -1,0 +1,27 @@
+---
+# qou-zazc
+title: 'SM gap: instance of BringA4SeesawPMNSClass'
+status: todo
+type: task
+priority: high
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:34Z
+updated_at: 2026-12-13T12:23:34Z
+parent: qou-4iop
+---
+
+## Gap
+m_nu2, m_nu3 and the four PMNS parameters rest on a Type-I seesaw with M_R pinned to the B-L Weinberg threshold and a Bring-A4 flavour basis.
+
+## Lean class / file
+folio/quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNS.lean : BringA4SeesawPMNSClass (no instance)
+
+## What would discharge it
+Instantiate once k (F2), the factor 4 (F3) and the PMNS generator pair (F10) are derived or named. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Derive quark and neutrino masses (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDTg7b9RXUs7KL1sARBPDEc)
+
+## Source
+PR 14055 §3b m_nu, PMNS. Epic qou-4iop, milestone qou-htfv.

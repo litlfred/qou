@@ -1,0 +1,27 @@
+---
+# qou-bcuu
+title: 'SM gap: the factor 4 in m_nu2/m_nu3 = 4 h0^2 (N-table F3)'
+status: todo
+type: task
+priority: normal
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:35Z
+updated_at: 2026-12-13T12:23:35Z
+parent: qou-4iop
+---
+
+## Gap
+The ratio uses a balanced Hecke four-hop generation step; the 4 is not derived.
+
+## Lean class / file
+bring-a4-seesaw-pmns-comparison block
+
+## What would discharge it
+Derive the hop count from the generation bridge, or name it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Derive quark and neutrino masses (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDTg7b9RXUs7KL1sARBPDEc)
+
+## Source
+PR 14071 F3. Epic qou-4iop, milestone qou-htfv.

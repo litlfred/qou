@@ -1,0 +1,27 @@
+---
+# qou-50aa
+title: 'SM gap (rows 31, 32, 35): scale origins of the Pati-Salam d=6 contact, the 3N cumulant, and an observable for the chiral pressure'
+status: todo
+type: task
+priority: low
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:49Z
+updated_at: 2026-12-13T12:23:49Z
+parent: qou-4iop
+---
+
+## Gap
+Row 31 scale has no origin (only the Super-K bound); row 32 scale is Conditional; row 35 has four closed-form numbers and no observable.
+
+## Lean class / file
+folio/quantum-observable-universe/lean/QOU/StandardModel/PostLandingSmClassDischarges.lean, MiyazawaMagneticMecAndTwoStageBottomRG.lean
+
+## What would discharge it
+Derive each scale or name it in the N-table. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+unowned
+
+## Source
+PR 14055 §4 rows 31, 32, 35. Epic qou-4iop, milestone qou-htfv.

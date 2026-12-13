@@ -1,0 +1,27 @@
+---
+# qou-odi6
+title: 'SM gap: instance of EWHiggsTorusLinkTriplet, and the weak carrier reading T(2,4) versus T(3,5) (ledger C6)'
+status: todo
+type: task
+priority: high
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:32Z
+updated_at: 2026-12-13T12:23:32Z
+parent: qou-4iop
+---
+
+## Gap
+The weak and Higgs carriers are asserted to be T(2,4), T(2,6), T(2,8) (N12). The forces table gives T(3,5) for the weak force; the two have different Hecke traces and no identity relates them.
+
+## Lean class / file
+knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean : EWHiggsTorusLinkTriplet (dependent on EWSelectionPrinciple, EWSectorAssignment; no instance)
+
+## What would discharge it
+Derive the selection principle that picks the triplet, and state which object is the boson and which the force carrier; or name the reading in the N-table. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+unowned
+
+## Source
+PR 14055 §3b, §7 C6; PR 14062 §3c. Epic qou-4iop, milestone qou-htfv.

@@ -1,0 +1,27 @@
+---
+# qou-cedi
+title: 'SM gap (row 34): connect euler to the row-34 statement and give the quantum-pressure profile an instance'
+status: todo
+type: task
+priority: normal
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:48Z
+updated_at: 2026-12-13T12:23:48Z
+parent: qou-4iop
+---
+
+## Gap
+The real operator euler lives in TransferChannelAndQuantumPressureCalculus.lean, which the completeness file does not import; the profile is Conditional.
+
+## Lean class / file
+folio/quantum-observable-universe/lean/QOU/StandardModel/TransferChannelAndQuantumPressureCalculus.lean
+
+## What would discharge it
+Import and restate row 34 on euler; instantiate the profile. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Wire SM-36 rows to real operators](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuPvi5qfCvLafU9oXy1Vj3T4)
+
+## Source
+PR 14055 §4 row 34. Epic qou-4iop, milestone qou-htfv.

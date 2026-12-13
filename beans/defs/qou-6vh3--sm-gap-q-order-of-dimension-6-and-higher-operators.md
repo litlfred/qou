@@ -1,0 +1,27 @@
+---
+# qou-6vh3
+title: 'SM gap: q-order of dimension-6 and higher operators'
+status: todo
+type: task
+priority: normal
+tags:
+    - sm-closure
+created_at: 2026-12-13T12:23:50Z
+updated_at: 2026-12-13T12:23:50Z
+parent: qou-4iop
+---
+
+## Gap
+Which q-order each d >= 6 operator class enters at, and whether the 59 Warsaw-basis classes map onto catalogue rows.
+
+## Lean class / file
+none yet
+
+## What would discharge it
+Preregistered computation of the q-order per class; record mismatches. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Assess q-order of dimension 6+ operators (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)
+
+## Source
+coordinator brief; PR 14055 §0. Epic qou-4iop, milestone qou-htfv.
