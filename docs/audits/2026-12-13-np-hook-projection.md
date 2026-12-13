@@ -105,3 +105,33 @@ Reading: level `n` of the jet tower is the core on `3 + n` strands (`H₃ ⊂ H_
 1. **The Markov reading derives the wired unit weight (A0).** The Markov trace is invariant under adding strands, so the conditional expectation of `ι^n(V³)` is `V³`'s own value at every level: `w_n = 1` exactly. Under convention D the unit-weight tower is therefore not an assumption but the Markov answer, and a non-unit weight needs a functional that is not the Markov trace.
 2. **The size weights bracket the target but none hits.** `w₁` must be about 2.40. The weight-space count gives 4/3 (too small), the Temperley–Lieb count (the natural one under convention D) gives 14/5 (+0.47 %, too large), the Hecke count gives 4 (+1.7 %). The target sits between the TL and weight-space counts, and no algebra or module in the tower has `w₁ = 2.4`.
 3. **Finite truncation cannot help.** Truncating lowers `T` and moves every reading toward its `N = 1` value. It changes A2 from +0.47 % to +0.38 %. The truncation order is not derived, and choosing it for a hit would be a fit.
+
+## Part 5: discriminator for 4/3 and 14/5, and a third count (owner 16:06Z, options A and C)
+
+Preregistration `PREREGISTRATION-discriminator-thirdcount.md` (commit `6be7965ec`); probe `probe_discriminator_thirdcount.py`, output `result_discriminator_thirdcount.json` (mpmath at compute precision, proton pin; AME, PDG and CODATA are comparison values only).
+
+**A. Discriminator.** The tower `1/(1 − ħ_q²)` also sits in `qbeta_e0.canonical`, and the electron word is on 3 strands too, so a weight that is a mechanism multiplies every E₀ consumer by `r_w = T_w/T_wired`: `r = 1.00330` (A3 one-flip) and `1.01823` (A2 TL). The effect to resolve is their 1.49 % gap. Q_β, m_n, m_n − m_p, τ_n and the composite β⁻ rows are the same cell and add no information.
+
+| E₀ consumer (signed error vs AME / PDG) | wired | A3 (4/3) | A2 (14/5) |
+|---|---|---|---|
+| D1 log-free binding ²H / ³H / ³He / ⁴He | +38 / −15 / −31 / −67 % | +39 / −15 / −31 / −67 % | +41 / −14 / −30 / −66 % |
+| D2 charge-symmetric + Coulomb, ²H / ⁴He | +28.6 / −42.4 % | +29.0 / −42.2 % | +31.0 / −41.3 % |
+| **D2 ³H** | **+1.20 %** | +1.54 % | **+3.05 %** |
+| **D2 ³He** | **−1.07 %** | −0.70 % | +0.96 % |
+| D3 meson `m_π = net·E₀` | −95.1 % | −95.1 % | −95.0 % |
+
+Only the D2 ³H / ³He pair is informative (wired error below 1.49 %). The pair's errors have opposite signs, so a common factor helps one and hurts the other. The sum of |error| is 2.27 % wired, 2.24 % A3 and **4.01 % A2**: the TL weight pushes ³H from +1.2 % to +3.0 %, while the one-flip weight is neutral. That counts against 14/5 as a mechanism, but weakly, because D2 is an exploratory complete-graph model (scope a), not a scored row. No other consumer can tell the weights apart: they are tens of percent off.
+
+**C. Third count from structure alone.** Fixed before scoring: C1 counts the Bratteli paths from the (2,1) block in the two-row (TL) Young lattice, `w_n = 1, 2, 3, 6, 10, 20, …` (ways the hook block of this PR extends to `3 + n` strands); C2 is the quantum-dimension growth `[2]^n` of (2,1) ⊗ V^{⊗n}.
+
+| reading | `w₁` | cell vs target, `N = 1 / 2 / 3 / 5 / ∞` |
+|---|---|---|
+| C1 Bratteli paths from (2,1) | 2 | −0.384 / −0.355 / −0.355 / −0.355 / −0.355 % |
+| C2 `[2]^n` | 2.011 | −0.373 / −0.335 / −0.334 / −0.334 / −0.334 % |
+
+**Hits: 0 of 10; decoy rate 0.** Both land where the preregistration predicted (about −0.35 %). They cut the cell's error from −1.33 % to −0.35 %, but they miss the 0.1 % pass rule and are not adopted. Post hoc, not preregistered: on the D2 pair they give ³H +2.2 % and ³He +0.03 % (sum 2.24 %, the same as wired), so D2 does not count against them.
+
+**What this says.**
+1. The available data cannot separate the tower weights, except for the one exploratory D2 pair, which counts mildly against the TL weight 14/5.
+2. The two counts read off the hook block itself (paths and quantum dimension) both give `w₁ ≈ 2` and leave −0.35 %. Of everything tried in parts 1 to 5, they are the closest derived readings. They still need a functional that is not the Markov trace: part 4 showed the Markov trace forces `w_n = 1`. The gap `w₁ = 2.0` against the needed 2.4 is open (bean below).
+3. No new exact identity was used, so no Lean file was added for this part.
