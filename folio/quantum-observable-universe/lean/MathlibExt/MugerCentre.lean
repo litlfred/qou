@@ -210,6 +210,19 @@ theorem vacuumRestrict_doubleBraiding (hv : η ≫ ε = 𝟙 _) :
   unfold vacuumRestrict
   rw [← Category.assoc, vacIn_doubleBraiding, vacIn_vacOut hv]
 
+/-- **Vacuum restriction** (bundled). With a split vacuum `η ≫ ε = 𝟙` on `Y`, the vacuum
+expectation `End(X ⊗ Y) → End X` retracts whiskering, is an `End X`-bimodule map, is
+multiplicative on the vacuum stabiliser, and sends the double braiding to `𝟙`. -/
+theorem vacuum_restriction (hv : η ≫ ε = 𝟙 _) :
+    (∀ f : X ⟶ X, vacuumRestrict η ε (f ▷ Y) = f) ∧
+    (∀ (f g : X ⟶ X) (F : X ⊗ Y ⟶ X ⊗ Y),
+      vacuumRestrict η ε ((f ▷ Y) ≫ F ≫ (g ▷ Y)) = f ≫ vacuumRestrict η ε F ≫ g) ∧
+    (∀ F G : X ⊗ Y ⟶ X ⊗ Y, StabilisesVacuum (η := η) F →
+      vacuumRestrict η ε (F ≫ G) = vacuumRestrict η ε F ≫ vacuumRestrict η ε G) ∧
+    vacuumRestrict η ε (doubleBraiding X Y) = 𝟙 X :=
+  ⟨vacuumRestrict_whiskerRight hv, vacuumRestrict_bimodule,
+    fun _ G hF => vacuumRestrict_comp hv hF G, vacuumRestrict_doubleBraiding hv⟩
+
 end Vacuum
 
 /-! ## E1-d: the trace-monoid case
