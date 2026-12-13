@@ -1,0 +1,59 @@
+# N46 as co-amenability in a general braided category, and the Morrison–Peters–Snyder survivors
+
+Date: 2026-12-13. Preregistration: `2026-12-13-n46-coamenability-braided-preregistration.md`
+(commit af1f9001b, before any Lean ran). Synthesis attack A1 (PR 14200), with B3 and B5 in
+passing. Lean: `QOU/BraidsAndKnots/FibreCoamenabilityBraided.lean`.
+
+## Result in one line
+
+For any generator X of any rigid braided category, a faithful fibre functor is co-amenable
+exactly when its rank equals FPdim(X). So N46 restated as co-amenability says "the fibre functor
+preserves Frobenius–Perron dimension", and the number 2 comes from the category (Temperley–Lieb,
+FPdim V = 2), not from the functor. N46 stays a premise; the N-count does not fall.
+
+## Literature
+
+Kyed 2008 Thm 4.3–4.4 (Kesten criterion); Neshveyev–Tuset 2014 §2.7 (co-amenability and the
+dimension function); EGNO 2015 §3.3 (FPdim as growth rate); Bichon 2003 (TL fibre functors of
+every rank n ≥ 2); Banica–Vergnioux 2009 Prop 2.1; Morrison–Peters–Snyder 2017 (arXiv
+1501.06869), as read in PR 14197. All held as references. Prior corpus work, not repeated:
+PR 14108 (`FibreCoamenability.lean`, TL Kesten ⇔ n = 2), PR 14188 (`FibreGrowthWeakPremises.lean`).
+
+## Predictions against outcome
+
+| | Prediction | Outcome |
+|---|---|---|
+| P1 | Co-amenable ⇔ n = d, from the two inequalities alone, for any period p ≥ 1 | **Confirmed.** `coamenable_iff_eq_FPdim`; also `le_rank_of_FPdim` (d ≤ n always). The only new arithmetic is an exponential-gap lemma via Bernoulli, `2a^a ≤ (a+1)^a`. |
+| P2 | TL instance gives N46 | **Confirmed.** `tl_FPdim` (Catalan bounds proved), `tl_coamenable_iff_eq_two`, `tl_three_not_coamenable`. |
+| P3 | Rank-3 survivor is the adjoint shadow of rank 2 | **Confirmed.** `adjoint_coamenable_iff`: a rank-n TL fibre has rank n² − 1 on V₂; co-amenable there (FPdim V₂ = 3) iff n = 2. |
+| P4 | MPS does not narrow the TL rank | **Confirmed.** `survivor_rank`: in any category with generator FPdim d, co-amenability forces rank d (3 for SO(3)_q, 7 for (G₂)_q). It never chooses the category. Agrees with the N46 thread's 21:26Z finding. |
+| P5 | Colour sector is outside MPS | **Confirmed for the classical sl₃ case (cited, not formalised).** W is not self-dual (3 ⊗ 3 = 3̄ ⊕ 6 has no invariant), and the self-dual adjoint 8 has two invariant trivalent tensors (f and d), above the MPS bound of 1. So MPS does not narrow the colour rank to {3, 7}. For a general Hecke symmetry with Λ³W ≅ 𝟙, self-duality of W is not settled here. |
+
+## What this changes
+
+- **The question moves from the functor to the category.** Under co-amenability, "why rank 2"
+  becomes "why the generating object is the TL object (FPdim 2, no trivalent vertex)". That is a
+  categorical datum, which the owner's braided-monoidal framing makes visible.
+- **The rank-3 "survivor" is not a rival.** SO(3)_q is the even part of TL; its rank 3 = 2² − 1 is
+  what rank 2 restricts to. Only (G₂)_q (rank 7) is a separate category.
+- **B3 in the same theorem.** The colour object W (p = 3, invariants in W^{⊗3k}) is covered by
+  `coamenable_iff_eq_FPdim` once its FPdim data are supplied: co-amenable ⇔ dim W = FPdim W.
+  FPdim W = 3 is the Hecke-rank data of PR 14174, not proved here.
+
+## Inputs taken as hypotheses (cited, not formalised)
+
+- FPdim data of V₂ (counts with growth 3^k, Riordan type) and of the (G₂)_q generator (growth 7^k).
+- Faithfulness of the fibre functor (`InvariantsFit`).
+- Co-amenability itself: a premise, no instance.
+
+## Verification
+
+- `scripts/lean-verify.sh` (lean-direct, `-DautoImplicit=false -s 65536`): exit 0, sorry-free.
+- `#print axioms` on the three main theorems: propext, Classical.choice, Quot.sound only.
+- `scripts/strangler-ratchet-diff.py --base origin/main`: clean on all 13 ratchets.
+- Over ℕ: no q, no reals, no C*-algebras, no measured values.
+
+## Scope
+
+Scope (a) throughout: a restatement and a narrowing of where the question lives. Nothing here
+derives N46, and no register row changes without the N-table thread.
