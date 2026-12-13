@@ -261,3 +261,22 @@ Gap: in End(V) = V ⊗ V* the adjoint pieces carry W⁺, W³, W⁻ (charges +1, 
 - With one pairing for both factors it gives the equal-coupling angle, deformed by q. The measured angle therefore needs a separate hypercharge normalisation, a second coupling.
 - That normalisation is a named choice, not derived. The mirror swaps the two vev orientations, so which component carries the vev is a mirror choice.
 - Scope (a), this construction only.
+
+## Δρ push: can doublet splitting close the 170 ppm?
+
+**Literature.** For a scalar doublet with split masses, the one-loop contribution is Δρ = (G_F / 8√2π²) F(m₁², m₂²), where F(x, y) = (x+y)/2 − xy/(x−y)·ln(x/y). This is the Veltman formula; the 2HDM form is due to Grimus, Lavoura, Ogreid and Osland (2008). The sign is fixed by convexity, F ≥ 0. Since m_W/m_Z = cos θ·√ρ, we have δ ln(m_Z/m_W) = −δρ/2.
+
+**Preregistered test.**
+- Sign: the model's ratio is 170.3 ppm *high*, so a closing source needs δρ > 0. Doublet splitting has the right sign.
+- Size: the required δρ is 3.41e-4.
+
+**Result (mpmath, 30 digits).**
+- The required splitting function is F = 3260.7 GeV².
+- That needs an H± versus A/H splitting of Δm = 70.09, 69.98 and 69.95 GeV at base masses 200, 400 and 800 GeV.
+- The required splitting is close to independent of the overall mass scale.
+
+**Reading (scope a).**
+- A second doublet can absorb the gap with a splitting of about 70 GeV.
+- Nothing in the model fixes that splitting. Choosing Δm to hit the measured ratio is a fit, so it is not used.
+- The gap is also 1.02σ against PDG 2024, 0.7σ against ATLAS and 0.5σ against CMS. It is therefore not yet evidence of a missing term.
+- The useful outcome is a target for a derived splitting. If the second doublet is adopted and its mass ratios ever come from traces, the test is whether they give Δm ≈ 70 GeV. That is a prediction, not a fit.
