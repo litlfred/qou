@@ -293,3 +293,22 @@ deuteron itself (fewer than 5 effective bonds, or a weaker pn bond in the two-bo
 trace (Addendum D) already gives the deuteron 2.93 effective bonds on average and ⁴He exactly twice that, so it
 does not help either. No new probe is run for option 2 until a model that changes the two-body count is named;
 an isospin strand per nucleon (a second TL factor) is one candidate, and it is a modelling choice for the owner.
+
+### Correction to the classical-arms result (2026-12-13, before any wiring)
+
+The table above compares against `evaluate()["b_pred_belt_occ_MeV"]`, the **retired** port-capped rule. The live
+production row (`mass_table_comprehensive.py`) uses the contact-dependent bond budget (`strong_contact_budget_mev`:
+bonds keep share 1/2 at every contact, no port cap) with the corpus Coulomb and the shell term. Against that,
+replacing the budget's edge term `½·Σ w_e` by the certified LP value (`live_production_comparison.py`), pre-shell:
+
+| nuclide | live prod | LP | | nuclide | live prod | LP |
+|---|---|---|---|---|---|---|
+| ⁴He | −28.7 % | −6.3 % | | ¹²⁰Sn | −6.3 % | −22.2 % |
+| ¹²C | −20.4 % | −13.9 % | | ²⁰⁸Pb | −3.6 % | −23.4 % |
+| ¹⁶O | −16.5 % | −13.5 % | | ²³⁸U | +0.2 % | −21.9 % |
+| ⁴⁰Ca | −10.8 % | −17.2 % | | ¹³C / ¹³N | −15.9 / −16.2 % | −11.1 / −11.2 % |
+| ⁵⁶Fe | −11.1 % | −20.6 % | | | | |
+
+So the LP occupancy (at most 3 bonds per nucleon) binds light nuclei better and heavy nuclei far worse: in the
+bulk it allows 1.5 bonds per nucleon against the budget rule's 3 pair-weights. It is **not** wired. The earlier
+"6.95 % → 5.04 %" is a comparison with a retired rule and must not be quoted as an improvement over production.
