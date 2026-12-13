@@ -523,3 +523,16 @@ stated as the absence of such a field.
   the self-dual adjoint 8 has two trivalent invariants (f, d), more than one,
   so MPS does not narrow colour rank to {3, 7}.
 - N-count unchanged.
+
+### Building the vector field: central gl(1) (PR 14212, commit e7e28299b): scope (a)
+
+Preregistered. Candidate: the central gl(1) of U_q(gl₂), i.e. strand number N
+with baryon number B = N/3, which `coulomb-charge.md` already names as the
+input a pair term needs.
+
+- It has the shape of an ω carrier: C-odd, in the trace channel (scalar part
+  0), and isoscalar (the same q^{9/2} in every nucleon sector).
+- The braid data realise it only as the Hecke vs sl₂ normalisation, one scalar
+  q^{1/2} per crossing. That is the writhe phase F3 already excludes.
+- Conclusion: a vector half needs a new field with its own coupling and radial
+  profile, an added input of the same kind as g′. N43 stays counted.
