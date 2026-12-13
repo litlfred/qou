@@ -87,6 +87,7 @@ from experimental_constants import (
     rel_err, prop_power, prop_power_rel,
 )
 from witness_base import WitnessBuilder
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 
 
@@ -449,7 +450,7 @@ w.add_parameter("s_skein", S_SKEIN0)
 # straight into the witness.  Calling `markov_z` rather than re-spelling z
 # inline is deliberate: every convention detector in this repo keys on how z
 # is WRITTEN, so a private inline spelling is how a site goes blind.
-w.add_parameter("z_markov", markov_z(Q0_MP))
+w.add_parameter("z_markov", f64_repr_strings(float(markov_z(Q0_MP))))  # float64 by construction: Q0 enters via float
 
 # ── Assertions: Fundamental constants ────────────────────────────
 # `q₀ = 1/(1 - ℏ_q)` below IS definitional and stays at 1e-15.

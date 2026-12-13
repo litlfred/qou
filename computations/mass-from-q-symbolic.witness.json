@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-11T17:42:26.737826+00:00",
-  "commitSha": "df5a6fa7f9d79dd7b4cb3675b199989313842e05",
+  "computedAt": "2026-12-13T02:58:07.169259+00:00",
+  "commitSha": "1114d591a1e6cf28672c0380e7eb644c7430510b",
   "assertions": [
     {
       "name": "μ–p substrate tension in band (PREDICTION at the proton pin, not an identity)",
@@ -66,11 +66,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 19,
   "computation": "mass-from-q-symbolic",
   "scriptFile": "mass-from-q-symbolic.py",
-  "scriptHash": "a9b9f20a4296",
-  "scriptCommitSha": "df5a6fa7f9d79dd7b4cb3675b199989313842e05",
+  "scriptHash": "7f8093c6850f",
+  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -83,7 +83,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -103,7 +104,7 @@
     "HA": 0.20906029879563937,
     "E_×": 0.10453014939781968,
     "s_skein": 0.10438805825918152,
-    "z_markov": "0.612688037146465247495541461830725893378257751464843750000000"
+    "z_markov": "0.6126880371464652"
   },
   "data": {
     "P_proton_q0": {
