@@ -42,3 +42,36 @@ Exact facts (Lean):
 ## Where this leaves the remainder
 
 Add to the excluded list of ACCURACY §5.1 row 4: the (2,1) hook projection of the core (fourth order). The cell's second order is still exactly `3/2 ℓ²` from `[2]/2` and the tower, against the data's `≈ 2.73 ℓ²`. A positive source must be a piece that is not a trace on a central block: an off-diagonal (non-central) element, or a non-unit level weight of the tower (bean `qou-y3bm`).
+
+## Part 2: every vertex word, and the R-matrix (owner 15:35Z *"we know all the vertex operators... check them all"*, *"check R matrix"*)
+
+Preregistration (pushed before any number): `PREREGISTRATION-vertex-sweep.md`, commit `62226743d`.
+Probe `probe_vertex_sweep.py`, output `result_vertex_sweep.json` (sympy exact on the Jimbo weight space; proton pin).
+Words: all of `Particles/Words.lean` (neutrino, electron, positron, muon, tau, W±, Z, Higgs, π±; two-strand words on `σ₀` and on `σ₁`), the gluon/vertex `V`, and the two ruled photons `1 + qhV`, `1 − q⁻¹hV`.
+Readings: **I1** connected insertion `3·tr(V³X)/(tr V³·tr X)`; **I2** bare insertion `tr(V³X)/tr V³` over its `q = 1` value. 39 readings.
+
+**Hits: 0 of 39.** No reading has zero first order and `ℓ²` coefficient near `+1.23`.
+
+| word | I1 `ℓ, ℓ², ℓ³` coeff. | I1 cell vs target | I2 `ℓ, ℓ²` coeff. |
+|---|---|---|---|
+| neutrino `1` | 0, 0, 0 | −1.33 % | 0, 0 |
+| electron / positron | 0, 0, 0 | −1.14 % (4th order) | ±3, 0 |
+| muon | 0, 0, −24 | −4.51 % | −3, 0 |
+| tau | 0, 0, −48 | −7.88 % | −3, 8 |
+| photon `1 + qhV` | 0, 0, −8 | −2.31 % | 0, 0 |
+| photon `1 − q⁻¹hV` | 0, 0, +8 | −0.55 % | 0, 0 |
+| W±, Z, Higgs, π± (either strand) | 0, 0, 0 | −1.82 % to −0.78 % (4th order) | `±2w/3`, `(2w/3)²` (`w` = writhe) |
+| gluon/vertex `V` | 0, −2, 0 | undefined at `q = 1` (`tr V → 0`) | — |
+
+**Why the connected reading is empty at second order (proved invariant, scope b).** On `H₃`, `V³ = 1 + h²(V − V²)` (checked exactly on the Jimbo model). So `tr(V³X) = tr X + h²·tr((V − V²)X)`, and the `h²` coefficient of I1 is `[χ(cX) − χ(c⁻¹X)]/χ(X)` at `q = 1`, with `c` the 3-cycle and `χ` the permutation character of the weight space (`χ(c) = χ(c⁻¹) = 0`). For every word whose classical permutation is `1` or a transposition (all the particle words and both photons), `cX` and `c⁻¹X` are conjugate, so the coefficient is zero. Only a 3-cycle class could carry it, and there `tr X → 0` and the reading is undefined. The one 3-cycle word, `V`, has coefficient `−2` (wrong sign).
+
+**The bare reading is excluded by order counting.** Every chiral word moves the first order (coefficient proportional to writhe), which is already right. The writhe-zero words (neutrino, photons) have zero `ℓ` and `ℓ²` coefficients.
+
+**R-matrix: no freedom at second order.**
+* RM1 full `U_q(sl₂)` braiding `Ř = q^{−1/2}σ`: `V³` identical (writhe 0, the scalar cancels). Exact.
+* RM2 opposite braiding: trace identical (`t` palindromic). Exact.
+* RM3 Drinfeld twist / associator: trace-invariant (`trace_twist_invariant`, 2026-12-08).
+* RM4 pivotal trace: `K^{⊗3}` is scalar on the weight space, cancels per state. Exact.
+* RM5 spectral dressing `σ ↦ σ + d`: the first-order coefficient is `−18d³(d² + 2)/((d² − 1)(d⁶ + 6d⁴ + 3d² − 1))`, nonzero for every `d ≠ 0`, so any constant spectral shift breaks the first order that is already right. Only `d = 0` (the wired cell) survives. `d` is not fixed by the corpus for this cell; tuning it would be a fit.
+
+**Standing after both parts.** Every central projection, every particle-word insertion and every R-matrix gauge or normalisation leaves the cell's second order at exactly `3/2 ℓ²`. The missing `≈ 1.23 ℓ²` is not a vertex operator or R-matrix effect in either reading. What remains is a non-unit tower level weight (bean `qou-y3bm`) or a piece outside the trace-on-weight-space form of the cell.
