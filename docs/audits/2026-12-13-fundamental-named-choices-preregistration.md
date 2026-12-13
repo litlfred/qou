@@ -1,0 +1,21 @@
+# Preregistration: fundamental named choices N1, N46, N26, N5, N32 (2026-12-13)
+
+Thread "Close fundamental named choices", epic `qou-4iop`, beans `qou-pe7z` (N1), `qou-916b` (N46), `qou-p9vd` (N26), `qou-mqag` (N5), `qou-051k` (N32). Written before any new computation or Lean in this thread.
+
+## What was already on record (read first)
+
+- N1: `PhotonSupportAndMinimalNeutral.lean` (no single crossing is neutral; the neutral two-letter words are the four `σ_i^ε σ_j^{-ε}`), `PhotonVertexConjugacyGauge.lean` (the four are conjugate in `B₃`), the 2026-12-05 attack-vectors audit (photon span = `H_{σ₀}·H_{σ₁}`, the Bruhat interval below `σ₀σ₁`).
+- N46: `FibreRankGrowth.lean` (`polyBounded_iff_eq_two`, `two_le_of_nonneg`, `rank_three_not_polyBounded`); Bichon 2003 (fibre functors in every rank `n ≥ 2`).
+- N32: `docs/audits/2026-12-07-antiparticle-cp-image.md` (CP image mass is the bar image; dual weights inert), `2026-12-12-z-n-twist-over-dimension-and-n32.md` (antiparticle = mirror, not dual).
+- N26, N5: 2026-12-05 attack-vectors audit (N5 recurrence never truncates; N26 as first worded fails on its own table), census 2026-12-12 (genus shift `m = g + 1` is a new pairing premise).
+
+## Claims to test, with what counts as success or failure
+
+1. **N46 as a minimality principle (Lean).** Among Clebsch–Gordan rank data with non-negative ranks, polynomial growth holds exactly when the fibre rank is the least rank that occurs. Success: a sorry-free Lean equivalence over `ℤ`, no `q`, no measured value. Failure: the equivalence needs a further hypothesis; then I report which one. Either way N46 stays a choice (Bichon: every rank `n ≥ 2` satisfies the axioms); the result can only restate it.
+2. **N46 as published mathematics.** Look for a published notion that N46 is. Candidate: polynomial growth of the discrete dual in the sense of Banica–Vergnioux (growth estimates for discrete quantum groups), with free orthogonal quantum groups `A_o(n)`, `n ≥ 3`, of exponential growth. Success: a precise citation and a stated gap (their setting is a compact quantum group with a `*`-structure; ours is algebraic). Failure: no exact match.
+3. **N1 up to the conjugacy gauge.** Combine the two existing Lean files into one statement: every shortest non-trivial neutral word of `B₃` is conjugate to `V`. Success: sorry-free corollary. This does not retire N1: what stays chosen is that a photon is `1` plus the Bruhat interval below the vertex.
+4. **N32 and CPT.** Check whether time reversal (word reversal) together with the dual weights can compensate the mirror at fixed `q`. Prediction: no; word reversal preserves the trace (`markov_reverse`), so the CPT image has the bar mass, and N32 stays a premise. Record only.
+5. **N5 pairing `m = g + 1`.** Test whether a rule from the corpus picks this pairing: lepton word times the meson `σ₀²`, and exponent conservation in the decays `W → ℓ ν̄`. Prediction: exponent counting does not match (`2g + 2 ≠ 2g − 1`), so a scope (a) negative. Record only.
+6. **N26.** No new attack planned beyond a status line; the pure-braid rule has no outside source (2026-12-05 dependency audit).
+
+No register row is edited in this thread; wording changes go to the thread "Close the N-table choices" through the coordinator, and any change to a row is put to the owner on a card.
