@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-80vo--diatomic-lead-gs-absorption-count-per-molecule.md"
   },
-  "dcterms:description": "Bond order n alone does not separate bond lengths (bond-order findings). Needs a word per molecule beyond crossing count (InChI map PR 13822); blind set reserved for catalogue thread (PR 13854).\n\nNot runnable in-sample: word per molecule depends only on bond order. PR 13868."
+  "dcterms:description": "Bond order n alone does not separate bond lengths (bond-order findings). Needs a word per molecule beyond crossing count (InChI map PR 13822); blind set reserved for catalogue thread (PR 13854).\n\nNot runnable in-sample: word per molecule depends only on bond order. PR 13868.\n\n\n## 2026-12-13 — Not runnable in-sample\nWord per molecule depends only on bond order. PR #13868."
 }

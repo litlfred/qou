@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8sx5--diatomic-lead-follow-on-paper-remark-for-fusion-gr.md"
   },
-  "dcterms:description": "After PR 13851 merges: remark citing ReebPressureFusionGraph.qint_lap, qint_reeb; recovers classical second-difference Laplacian; narrows where a bond length can live, does not fix it. Owner 2026-12-12.\n\nRemark PR opened: https://github.com/litlfred/qou/pull/13880\n\nMerged: PR 13880."
+  "dcterms:description": "After PR 13851 merges: remark citing ReebPressureFusionGraph.qint_lap, qint_reeb; recovers classical second-difference Laplacian; narrows where a bond length can live, does not fix it. Owner 2026-12-12.\n\nRemark PR opened: https://github.com/litlfred/qou/pull/13880\n\nMerged: PR 13880.\n\n\n## 2026-12-13 — Merged\nPR #13880 merged."
 }

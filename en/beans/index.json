@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2426,
+      "count": 2427,
       "unit": "open beans"
     }
   },
@@ -26877,6 +26877,21 @@
       "page": "qou-7l3e/"
     },
     {
+      "id": "qou-7l5v",
+      "title": "O_q(SL3): minimal definition + PBW normal form in Lean (base for SU(3) Haar rows)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T04:16:27Z",
+      "updatedAt": "2026-12-13T04:30:47Z",
+      "preview": "2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.\n\n2026-12-13 queued from Peter-Weyl thread: class SU3FundamentalWeights (w_{j+1}/w_j = q^2, h(u_ij S(u_kl)) = delta_il delta_jk w_j) as a named Conditional hypothesis; derive ratio from S^2(u_ij)=q^{2(i-j)}u_ij plus mo",
+      "file": "beans/defs/qou-7l5v--o-qsl3-minimal-definition-pbw-normal-form-in-lean.md",
+      "page": "qou-7l5v/"
+    },
+    {
       "id": "qou-7l7j",
       "title": "Prove Specht.specht_isSimple",
       "status": "completed",
@@ -28039,7 +28054,7 @@
       "blockedBy": [],
       "createdAt": "2026-12-12T17:13:57Z",
       "updatedAt": "2026-12-13T02:42:30Z",
-      "preview": "Bond order n alone does not separate bond lengths (bond-order findings). Needs a word per molecule beyond crossing count (InChI map PR 13822); blind set reserved for catalogue thread (PR 13854).\n\nNot runnable in-sample: word per molecule depends only on bond order. PR 13868.",
+      "preview": "Bond order n alone does not separate bond lengths (bond-order findings). Needs a word per molecule beyond crossing count (InChI map PR 13822); blind set reserved for catalogue thread (PR 13854).\n\nNot runnable in-sample: word per molecule depends only on bond order. PR 13868.\n\n\n## 2026-12-13 — Not runnable in-sample\nWord per molecule depends only on bond order. PR #13868.",
       "file": "beans/defs/qou-80vo--diatomic-lead-gs-absorption-count-per-molecule.md",
       "page": "qou-80vo/"
     },
@@ -30207,7 +30222,7 @@
       "blockedBy": [],
       "createdAt": "2026-12-12T17:13:57Z",
       "updatedAt": "2026-12-13T02:42:30Z",
-      "preview": "After PR 13851 merges: remark citing ReebPressureFusionGraph.qint_lap, qint_reeb; recovers classical second-difference Laplacian; narrows where a bond length can live, does not fix it. Owner 2026-12-12.\n\nRemark PR opened: https://github.com/litlfred/qou/pull/13880\n\nMerged: PR 13880.",
+      "preview": "After PR 13851 merges: remark citing ReebPressureFusionGraph.qint_lap, qint_reeb; recovers classical second-difference Laplacian; narrows where a bond length can live, does not fix it. Owner 2026-12-12.\n\nRemark PR opened: https://github.com/litlfred/qou/pull/13880\n\nMerged: PR 13880.\n\n\n## 2026-12-13 — Merged\nPR #13880 merged.",
       "file": "beans/defs/qou-8sx5--diatomic-lead-follow-on-paper-remark-for-fusion-gr.md",
       "page": "qou-8sx5/"
     },
@@ -114337,8 +114352,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 573,
-    "openTotal": 2426,
+    "orphanOpen": 574,
+    "openTotal": 2427,
     "coveredOpen": 1840,
     "duplicateIds": 0
   }

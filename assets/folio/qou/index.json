@@ -41809,7 +41809,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/RingZpow.lean",
-          "bytes": 3091,
+          "bytes": 3069,
           "size": "3.0 KB"
         },
         {
@@ -45124,8 +45124,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 186085,
-          "size": "181.7 KB"
+          "bytes": 186536,
+          "size": "182.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -62643,6 +62643,11 @@
           "size": "9.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2OqSl2NormalOrder.lean",
+          "bytes": 2481,
+          "size": "2.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2SchurWeylK.lean",
           "bytes": 1986,
           "size": "1.9 KB"
@@ -74119,8 +74124,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax.lean",
-          "bytes": 49809,
-          "size": "48.6 KB"
+          "bytes": 25139,
+          "size": "24.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax/RaBetaBorderFormulas.lean",
+          "bytes": 3665,
+          "size": "3.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax/RaClassUnconditionalNeZero.lean",
+          "bytes": 2523,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax/RaExistsIsVolMax.lean",
+          "bytes": 2642,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax/RaExistsPosGlue.lean",
+          "bytes": 3050,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax/RaGlueRows.lean",
+          "bytes": 5198,
+          "size": "5.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax/RaPosOfDichotomy.lean",
+          "bytes": 16089,
+          "size": "15.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NahmRegulator.lean",
