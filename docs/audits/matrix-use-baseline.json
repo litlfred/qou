@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33316,
+  "type": 33298,
   "literal": 1968
  },
  "files": {
@@ -1394,9 +1394,6 @@
   },
   "lean/QOU/BraidsAndKnots/FrobeniusSelfDualityForcesLPDualExtraction.lean": {
    "type": 12
-  },
-  "lean/QOU/BraidsAndKnots/FuchsianFormal.lean": {
-   "type": 18
   },
   "lean/QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
    "type": 12

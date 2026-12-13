@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic
 
 /-!
@@ -245,39 +245,33 @@ section GLn
 
 variable (K : Type*) [Field K] (n : ℕ)
 
-/-- The permutation matrix of `σ`: column `j` is the basis vector `e_{σ j}`. -/
-def permMat {ι : Type*} [DecidableEq ι] (σ : ι → ι) : Matrix ι ι K :=
-  Matrix.of fun i j => if σ j = i then 1 else 0
+/-- The permutation operator of `σ` on `V = ι → K`: `(permEnd σ v) i = v (σ i)`. For an
+involution `σ` this sends the basis vector `e_j` to `e_{σ j}`, so it is the permutation matrix of
+`σ` without choosing a matrix form. -/
+def permEnd {ι : Type*} (σ : ι → ι) : Module.End K (ι → K) :=
+  LinearMap.funLeft K K σ
 
-theorem permMat_mul {ι : Type*} [Fintype ι] [DecidableEq ι] (σ τ : ι → ι) :
-    permMat K σ * permMat K τ = permMat K (σ ∘ τ) := by
-  ext i j
-  simp [permMat, Matrix.mul_apply, Finset.sum_ite_eq', eq_comm]
+theorem permEnd_mul_self {ι : Type*} (σ : ι → ι) (hσ : ∀ x, σ (σ x) = x) :
+    permEnd K σ * permEnd K σ = 1 := by
+  refine LinearMap.ext fun v => ?_
+  funext i
+  simp [permEnd, Module.End.mul_apply, LinearMap.funLeft_apply, hσ]
 
-theorem permMat_mul_self {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → ι)
-    (hσ : ∀ x, σ (σ x) = x) : permMat K σ * permMat K σ = 1 := by
-  rw [permMat_mul]
-  ext i j
-  simp [permMat, Matrix.one_apply, hσ, eq_comm]
+/-- The flip on `V ⊗ V`, `V = K^n`, with `V ⊗ V = K^{n × n}` (functions on `Fin n × Fin n`). -/
+def flip2 : Module.End K (Fin n × Fin n → K) := permEnd K Prod.swap
 
-theorem single_apply' {ι : Type*} [DecidableEq ι] (a b i j : ι) :
-    (Matrix.single a b (1 : K) : Matrix ι ι K) i j = if a = i ∧ b = j then 1 else 0 := rfl
-
-/-- The flip on `V ⊗ V`, `V = K^n`, as a matrix indexed by `Fin n × Fin n`. -/
-def flip2 : Matrix (Fin n × Fin n) (Fin n × Fin n) K := permMat K Prod.swap
-
-/-- The `𝔤𝔩_n` Casimir `Ω = ∑_{a,b} E_{ab} ⊗ E_{ba}` (trace form) on `V ⊗ V`. -/
-def casimir2 : Matrix (Fin n × Fin n) (Fin n × Fin n) K :=
+/-- The `𝔤𝔩_n` Casimir `Ω = ∑_{a,b} E_{ab} ⊗ E_{ba}` (trace form) on `V ⊗ V`. The operator
+`E_{ab} ⊗ E_{ba}` sends `v` to `v(b,a) • e_{(a,b)}`, a rank-one operator. -/
+def casimir2 : Module.End K (Fin n × Fin n → K) :=
   ∑ a : Fin n, ∑ b : Fin n,
-    Matrix.kroneckerMap (· * ·) (Matrix.single a b (1 : K)) (Matrix.single b a (1 : K))
+    LinearMap.smulRight (LinearMap.proj (b, a)) (Pi.single (a, b) (1 : K))
 
 /-- **The `𝔤𝔩_n` Casimir on `V ⊗ V` is the flip.** -/
 theorem casimir_eq_flip : casimir2 K n = flip2 K n := by
-  ext ⟨i, j⟩ ⟨k, l⟩
-  simp only [casimir2, flip2, permMat, Matrix.sum_apply, Matrix.kroneckerMap_apply,
-    single_apply', Matrix.of_apply, Prod.swap_prod_mk, Prod.mk.injEq]
-  by_cases h1 : l = i <;> by_cases h2 : k = j <;>
-    (simp [h1, h2, ite_and, eq_comm]; try exact fun h => h1 h.symm)
+  refine LinearMap.ext fun v => ?_
+  funext ⟨i, j⟩
+  simp [casimir2, flip2, permEnd, LinearMap.funLeft_apply, LinearMap.sum_apply,
+    Finset.sum_apply, Pi.single_apply, ite_and, Finset.sum_ite_eq]
 
 /-- The flip of the first two factors of `V^{⊗3}`. -/
 def swap12 (x : Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n := (x.2.1, x.1, x.2.2)
@@ -286,14 +280,14 @@ def swap12 (x : Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n := (x.2.1, x.
 def swap23 (x : Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n := (x.1, x.2.2, x.2.1)
 
 /-- `P₁₂` and `P₂₃` on `V^{⊗3}`. -/
-def P12 : Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K := permMat K (swap12 n)
-def P23 : Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K := permMat K (swap23 n)
+def P12 : Module.End K (Fin n × Fin n × Fin n → K) := permEnd K (swap12 n)
+def P23 : Module.End K (Fin n × Fin n × Fin n → K) := permEnd K (swap23 n)
 
 theorem P12_mul_self : P12 K n * P12 K n = 1 :=
-  permMat_mul_self K _ fun _ => rfl
+  permEnd_mul_self K _ fun _ => rfl
 
 theorem P23_mul_self : P23 K n * P23 K n = 1 :=
-  permMat_mul_self K _ fun _ => rfl
+  permEnd_mul_self K _ fun _ => rfl
 
 /-- The coefficient sequence of `z · (A/z + B/(z−1)) = A − B ∑_{k≥1} z^k` at `z = 0`. -/
 def kzM0 {R : Type*} [Ring R] (A B : R) : ℕ → R
@@ -304,9 +298,9 @@ def kzM0 {R : Type*} [Ring R] (A B : R) : ℕ → R
 (residue `A = ℏ P₁₂`) **and at `z = 1`** (residue `B = ℏ P₂₃`, after `w = 1 − z`, which swaps
 the roles of `A` and `B`), whenever `ℏ` is not rational. -/
 theorem kz_formal_solutions [CharZero K] (ℏ : K) (hℏ : ∀ r : ℚ, (r : K) ≠ ℏ) :
-    (∃! H : ℕ → Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K,
+    (∃! H : ℕ → Module.End K (Fin n × Fin n × Fin n → K),
         H 0 = 1 ∧ IsFormalGauge (kzM0 (ℏ • P12 K n) (ℏ • P23 K n)) H) ∧
-    (∃! H : ℕ → Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K,
+    (∃! H : ℕ → Module.End K (Fin n × Fin n × Fin n → K),
         H 0 = 1 ∧ IsFormalGauge (kzM0 (ℏ • P23 K n) (ℏ • P12 K n)) H) :=
   ⟨exists_unique_formalGauge _
       (nonResonant_smul_involution_of_irrational (K := K) _ (P12_mul_self K n) ℏ hℏ),
