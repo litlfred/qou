@@ -17,6 +17,13 @@
     "dcterms:identifier": "qou-wxhi",
     "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
   },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ku91--tension-current-q0-vs-derived-mass-chart-electron-weight.md"
   },

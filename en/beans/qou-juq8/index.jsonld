@@ -17,6 +17,13 @@
     "dcterms:identifier": "qou-5vkl",
     "dcterms:title": "Stability"
   },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-juq8--epic-generation-bridge-instance-of-equivariantgene.md"
   },

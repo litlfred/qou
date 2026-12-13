@@ -17,6 +17,13 @@
     "dcterms:identifier": "qou-sm8w",
     "dcterms:title": "EPIC: Post-Landing Standard Model (26-Param & Lagrangian) + Eightfold Way Structural Gap Closure"
   },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gen3--worker-pkg-three-generations-ckm-pmns-textures-and.md"
   },

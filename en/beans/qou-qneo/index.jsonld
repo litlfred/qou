@@ -24,6 +24,13 @@
       "dcterms:title": "GAP: define canonical meson flux-tube threading braid (J/ψ underived)"
     }
   ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qneo--gap-m-s-m-c-nt-separates-sc-the-mass-needs-the-con.md"
   },

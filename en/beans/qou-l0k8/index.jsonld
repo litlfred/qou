@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l0k8",
+  "dcterms:title": "SM gap: graviton idempotent g and the gravity vertex (rows 33-35)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:45Z",
+  "dcterms:modified": "2026-12-13T12:23:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-bukc/",
+      "dcterms:identifier": "qou-bukc",
+      "dcterms:title": "Forces table complete"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l0k8--sm-gap-graviton-idempotent-g-and-the-gravity-verte.md"
+  },
+  "dcterms:description": "## Gap\ndef:graviton is conjectural: no idempotent g orthogonal to e (x) e is constructed; no Newton-constant comparison.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/TransferChannelAndQuantumPressureCalculus.lean (calculus only)\n\n## What would discharge it\nConstruct g in End(X (x) X), or record the obstruction. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14062 §1e. Epic qou-4iop, milestone qou-htfv."
+}

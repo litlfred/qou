@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-odi6",
+  "dcterms:title": "SM gap: instance of EWHiggsTorusLinkTriplet, and the weak carrier reading T(2,4) versus T(3,5) (ledger C6)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-13T12:23:32Z",
+  "dcterms:modified": "2026-12-13T12:31:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-odi6--sm-gap-instance-of-ewhiggstoruslinktriplet-and-the.md"
+  },
+  "dcterms:description": "## Gap\nThe weak and Higgs carriers are asserted to be T(2,4), T(2,6), T(2,8) (N12). The forces table gives T(3,5) for the weak force; the two have different Hecke traces and no identity relates them.\n\n## Lean class / file\nknots-particles-confinement/electroweak-higgs-torus-link-triplet.lean : EWHiggsTorusLinkTriplet (dependent on EWSelectionPrinciple, EWSectorAssignment; no instance)\n\n## What would discharge it\nDerive the selection principle that picks the triplet, and state which object is the boson and which the force carrier; or name the reading in the N-table. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nthread \"Settle weak carrier and EM exponent\" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW), claimed 2026-12-13, branch claude/project-thread-corfiw\n\n## Source\nPR 14055 §3b, §7 C6; PR 14062 §3c. Epic qou-4iop, milestone qou-htfv."
+}

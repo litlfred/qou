@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6pq2",
+  "dcterms:title": "SM gap: Higgs self-coupling vertex words H H H and H H H H",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:43Z",
+  "dcterms:modified": "2026-12-13T12:23:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-bukc/",
+      "dcterms:identifier": "qou-bukc",
+      "dcterms:title": "Forces table complete"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6pq2--sm-gap-higgs-self-coupling-vertex-words-h-h-h-and.md"
+  },
+  "dcterms:description": "## Gap\nCouplings are Conditional via the Higgs class; no vertex word.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/HiggsPlancherelAndSpectralTrace.lean\n\n## What would discharge it\nBuild the words after c-higgs. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14062 §1c. Epic qou-4iop, milestone qou-htfv."
+}

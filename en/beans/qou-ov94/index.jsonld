@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ov94",
+  "dcterms:title": "SM gap: exponent a in the electromagnetic factor q^(a Q1 Q2) (N-table F8)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-13T12:23:37Z",
+  "dcterms:modified": "2026-12-13T12:31:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ov94--sm-gap-exponent-a-in-the-electromagnetic-factor-qa.md"
+  },
+  "dcterms:description": "## Gap\nThree readings give a = 1, 8, 2; replacing T3 by Q gives non-integer exponents. The obstruction is identifying electric charge with a Cartan weight (HyperchargeInputs, no instance). Test T1 negative (scope a).\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/HyperchargeInputs (class, no instance); probe computations/probes/forces_catalogue_gaps/t1_em_exponent.py\n\n## What would discharge it\nInstantiate HyperchargeInputs, then derive a; or name a. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nthread \"Settle weak carrier and EM exponent\" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW), claimed 2026-12-13, branch claude/project-thread-corfiw\n\n## Source\nPR 14062 §4 T1; PR 14071 F8. Epic qou-4iop, milestone qou-htfv."
+}

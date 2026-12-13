@@ -19,6 +19,11 @@
   },
   "dcterms:isRequiredBy": [
     {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    },
+    {
       "@id": "../qou-jk6g/",
       "dcterms:identifier": "qou-jk6g",
       "dcterms:title": "V3: L at braid/framing level + check L=0 on a single quark"

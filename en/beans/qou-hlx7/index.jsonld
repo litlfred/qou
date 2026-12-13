@@ -29,6 +29,13 @@
       "dcterms:title": "Convention-D chirality remark + corner sl2 persistence (n>=4): exclusive at n=4 only, weighted [3]_q:1"
     }
   ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hlx7--left-only-weak-coupling-source.md"
   },

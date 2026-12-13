@@ -17,6 +17,13 @@
     "dcterms:identifier": "qou-bukc",
     "dcterms:title": "Forces table complete"
   },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7kxf--weak--vertex-exponent-2-and-w-z-contact-range.md"
   },

@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "0be933812f28129b763acd134333cd1661d2e62da127642f3d4675827af1e767",
+    "sha256": "3ed9dda4a54cdaf5574adc35f2810ee6b62c1944142e7c89ec4cc869ff4d3ae8",
     "entries": 11919,
     "bytes": 90931828
   },

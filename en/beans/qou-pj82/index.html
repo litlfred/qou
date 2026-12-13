@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-pj82",
   "dcterms:title": "GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-31T20:15:07Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-13T12:28:25Z",
   "dcterms:isPartOf": {
     "@id": "../qou-20sx/",
     "dcterms:identifier": "qou-20sx",
@@ -39,10 +39,17 @@
       "dcterms:title": "T3g: non-neutral Tannakian / gerbe -- inter-universe flavour"
     }
   ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pj82--gap-ckm-sector-4-categorical-flavour-basis-unposed.md"
   },
-  "dcterms:description": "## 🔥 Roast (2026-09-03, qou-bsu0)\n\n(i) Needs a flavour basis — three generations as distinct objects of one category — and a mixing operator between mass and weak eigenstates. The corpus has neither; CKM is unposed (`sm-params-ckm.md`).\n(ii) Excluded: nothing CKM-specific has been tested. Upstream: N = 2 cannot host the flavour multiplets (scope-b, `RowCapObstruction.lean`); eight N = 3 routes excluded with named invariants (`eightfold-n3-surface.md`, `OctonionicSu3RankObstruction.lean`); the H¹(base, Aut^⊗)/band formulation imports symmetric Tannakian duality the braiding provably lacks (`double_braiding_eq_one_iff`); the generation count is open (`qou-x4qm`).\n(iii) Trap: a 3×3 unitary built from q-brackets or cos/sin(ln q₀) landing θ₁₂ = 13.0° — four targets against free integer slots is a fit; amphicheiral ⇒ δ_CP = 0 (`cp-violation-spectral-form.md`) is a constraint, not a derivation.\n(iv) Next: not near-term; blocked on 4-A (`qou-y7vg`, stalled at \"name the base\") and generations.\n(v) Forecast: nothing before an N = 3 construction; a refutation of 4-A would honestly move CKM to \"imported\".\nTower status [reading: qou-ggdk]: no attack at any order; under the ruling a mixing matrix is an operator on the flavour Wedderburn blocks of the full tower, not a number at q₀ — no formulation exists.\n\n## 2026-10-10 — reparented under qou-20sx\n\nOwner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are grouped under `qou-20sx`, the electroweak front's node, instead of directly under the epic `qou-8lxd`. Only the parent changed. Status, scope and body are untouched.\n\n## Implementation Note (PR #8232)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/HeavyQuarkDoubletObstructionFreezeOutTruncationWeinbergBlockNormCkmParameterCountAndNeutrinoZeroVolume.lean` and `computations/probes/heavy_quark_doublet_obstruction_freeze_out_truncation_weinberg_block_norm_ckm_parameter_count_and_neutrino_zero_volume_probe.py` (witness `computations/probes/heavy-quark-doublet-obstruction-freeze-out-truncation-weinberg-block-norm-ckm-parameter-count-and-neutrino-zero-volume.witness.json`, `5c9df8778eb7e1128541cebe1318fc29ba5b5b7e`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+  "dcterms:description": "## 🔥 Roast (2026-09-03, qou-bsu0)\n\n(i) Needs a flavour basis — three generations as distinct objects of one category — and a mixing operator between mass and weak eigenstates. The corpus has neither; CKM is unposed (`sm-params-ckm.md`).\n(ii) Excluded: nothing CKM-specific has been tested. Upstream: N = 2 cannot host the flavour multiplets (scope-b, `RowCapObstruction.lean`); eight N = 3 routes excluded with named invariants (`eightfold-n3-surface.md`, `OctonionicSu3RankObstruction.lean`); the H¹(base, Aut^⊗)/band formulation imports symmetric Tannakian duality the braiding provably lacks (`double_braiding_eq_one_iff`); the generation count is open (`qou-x4qm`).\n(iii) Trap: a 3×3 unitary built from q-brackets or cos/sin(ln q₀) landing θ₁₂ = 13.0° — four targets against free integer slots is a fit; amphicheiral ⇒ δ_CP = 0 (`cp-violation-spectral-form.md`) is a constraint, not a derivation.\n(iv) Next: not near-term; blocked on 4-A (`qou-y7vg`, stalled at \"name the base\") and generations.\n(v) Forecast: nothing before an N = 3 construction; a refutation of 4-A would honestly move CKM to \"imported\".\nTower status [reading: qou-ggdk]: no attack at any order; under the ruling a mixing matrix is an operator on the flavour Wedderburn blocks of the full tower, not a number at q₀ — no formulation exists.\n\n## 2026-10-10 — reparented under qou-20sx\n\nOwner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are grouped under `qou-20sx`, the electroweak front's node, instead of directly under the epic `qou-8lxd`. Only the parent changed. Status, scope and body are untouched.\n\n## Implementation Note (PR #8232)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/HeavyQuarkDoubletObstructionFreezeOutTruncationWeinbergBlockNormCkmParameterCountAndNeutrinoZeroVolume.lean` and `computations/probes/heavy_quark_doublet_obstruction_freeze_out_truncation_weinberg_block_norm_ckm_parameter_count_and_neutrino_zero_volume_probe.py` (witness `computations/probes/heavy-quark-doublet-obstruction-freeze-out-truncation-weinberg-block-norm-ckm-parameter-count-and-neutrino-zero-volume.witness.json`, `5c9df8778eb7e1128541cebe1318fc29ba5b5b7e`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-12-13 — claimed (thread \"Close three generations and V-A\", session_0151ZZJzmcxryWV5VFeBpZU2)\nTaking S4 after S3. Finding from PR 14057 (colour-invariant H1 classes vanish): H1(Sigma_4) carries no generation information in the lepton sector, so a flavour basis cannot come from H1; it must come from the even-ladder / torus-link objects T(2,2k), k=1..3. Blocked-by qou-y7vg and qou-x4qm unchanged; no CKM probe will be run before a flavour basis is posed (a 3x3 unitary landing 13.0 degrees is a fit). First step: pose the flavour basis as three objects of one category from T(2,2k), formalize-first.\n\n2026-12-13 (qou-zjf8, PR #14074): the row this bean tracks is now scored Conditional in the scorecard witness; read the bean's 'Derived' wording as superseded. Status left unchanged."
 }
 </script>
 <style>
@@ -1196,14 +1203,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-pj82</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-07-31T20:15:07Z">2026-07-31 20:15 UTC</time></span>
-      <span>Updated <time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></span>
+      <span>Updated <time datetime="2026-12-13T12:28:25Z">2026-12-13 12:28 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pj82--gap-ckm-sector-4-categorical-flavour-basis-unposed.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pj82--gap-ckm-sector-4-categorical-flavour-basis-unposed.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1213,19 +1220,19 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-pj82</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <a href="../qou-20sx/"><code>qou-20sx</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-31T20:15:07Z">2026-07-31 20:15 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T12:28:25Z">2026-12-13 12:28 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
-    <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
+    <h2 class="fa-workplan-panel-title">Dependencies (3)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-x4qm/">GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS</a> <a href="../qou-x4qm/"><code>qou-x4qm</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-y7vg/">T3g: non-neutral Tannakian / gerbe -- inter-universe flavour</a> <a href="../qou-y7vg/"><code>qou-y7vg</code></a></li></ul></td></tr>
-      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4iop/">EPIC: SM closure, every gap derived, instantiated or named</a> <a href="../qou-4iop/"><code>qou-4iop</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1247,6 +1254,9 @@ Tower status [reading: <a href="../qou-ggdk/">qou-ggdk</a>]: no attack at any or
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
 <p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8232">#8232</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-12-13 — claimed (thread "Close three generations and V-A", session_0151ZZJzmcxryWV5VFeBpZU2)</h2>
+<p>Taking S4 after S3. Finding from <a href="https://github.com/litlfred/qou/pull/14057">PR 14057</a> (colour-invariant H1 classes vanish): H1(Sigma_4) carries no generation information in the lepton sector, so a flavour basis cannot come from H1; it must come from the even-ladder / torus-link objects T(2,2k), k=1..3. Blocked-by <a href="../qou-y7vg/">qou-y7vg</a> and <a href="../qou-x4qm/">qou-x4qm</a> unchanged; no CKM probe will be run before a flavour basis is posed (a 3x3 unitary landing 13.0 degrees is a fit). First step: pose the flavour basis as three objects of one category from T(2,2k), formalize-first.</p>
+<p>2026-12-13 (<a href="../qou-zjf8/">qou-zjf8</a>, <a href="https://github.com/litlfred/qou/pull/14074">PR #14074</a>): the row this bean tracks is now scored Conditional in the scorecard witness; read the bean's 'Derived' wording as superseded. Status left unchanged.</p>
 
 
 </section>

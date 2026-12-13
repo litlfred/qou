@@ -19,6 +19,11 @@
   },
   "dcterms:isRequiredBy": [
     {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    },
+    {
       "@id": "../qou-5iaz/",
       "dcterms:identifier": "qou-5iaz",
       "dcterms:title": "GAP: alpha_s — no coupling extraction; blocked on SU(3) action (see qou-ni4b)"

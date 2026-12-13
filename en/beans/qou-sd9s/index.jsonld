@@ -16,6 +16,13 @@
     "dcterms:identifier": "qou-dtrs",
     "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
   },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sd9s--settle-conjmuon-lepton-relation-lepton-relation-fo.md"
   },

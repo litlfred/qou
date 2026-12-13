@@ -19,6 +19,11 @@
   },
   "dcterms:isRequiredBy": [
     {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    },
+    {
       "@id": "../qou-wyy9/",
       "dcterms:identifier": "qou-wyy9",
       "dcterms:title": "G1-opt3 (flavour Cartan): flavour SU(3)/SU(4) eightfold-way weight lattice from the Bring/icosahedral SUBSTRATE geometry (qou-d7h1 #4600; Elliott SU(3) q=1 corner). S,C = weights in the framework's own geometry. Framework-native, harder."

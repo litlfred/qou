@@ -17,6 +17,13 @@
     "dcterms:identifier": "qou-3l2l",
     "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
   },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mk34--gap-derive-the-meson-fusion-pair-3-4-for-m-km-pi.md"
   },

@@ -31,6 +31,11 @@
   ],
   "dcterms:isRequiredBy": [
     {
+      "@id": "../qou-4iop/",
+      "dcterms:identifier": "qou-4iop",
+      "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+    },
+    {
       "@id": "../qou-b1k4/",
       "dcterms:identifier": "qou-b1k4",
       "dcterms:title": "GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order"

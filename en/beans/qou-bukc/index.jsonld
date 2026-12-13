@@ -17,6 +17,68 @@
     "dcterms:identifier": "qou-s028",
     "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
   },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-4b84/",
+      "dcterms:identifier": "qou-4b84",
+      "dcterms:title": "SM gap: gamma-Z mixing has no object"
+    },
+    {
+      "@id": "../qou-5e3y/",
+      "dcterms:identifier": "qou-5e3y",
+      "dcterms:title": "SM gap: fused vertex words for g g g and g g g g"
+    },
+    {
+      "@id": "../qou-6pq2/",
+      "dcterms:identifier": "qou-6pq2",
+      "dcterms:title": "SM gap: Higgs self-coupling vertex words H H H and H H H H"
+    },
+    {
+      "@id": "../qou-79ra/",
+      "dcterms:identifier": "qou-79ra",
+      "dcterms:title": "SM gap: flavour-changing neutral currents (tree-level absence, GIM)"
+    },
+    {
+      "@id": "../qou-cr2v/",
+      "dcterms:identifier": "qou-cr2v",
+      "dcterms:title": "SM gap: triple gauge vertices W W gamma and W W Z"
+    },
+    {
+      "@id": "../qou-cyna/",
+      "dcterms:identifier": "qou-cyna",
+      "dcterms:title": "SM gap: neutrino neutral current nu nu Z"
+    },
+    {
+      "@id": "../qou-faa1/",
+      "dcterms:identifier": "qou-faa1",
+      "dcterms:title": "SM gap: neutral-current vertex word for f f Z, with the vector/axial split"
+    },
+    {
+      "@id": "../qou-huev/",
+      "dcterms:identifier": "qou-huev",
+      "dcterms:title": "SM gap: Higgs-gauge vertex words H W W, H Z Z, H H W W, H H Z Z and the custodial relation rho = 1"
+    },
+    {
+      "@id": "../qou-l0k8/",
+      "dcterms:identifier": "qou-l0k8",
+      "dcterms:title": "SM gap: graviton idempotent g and the gravity vertex (rows 33-35)"
+    },
+    {
+      "@id": "../qou-seko/",
+      "dcterms:identifier": "qou-seko",
+      "dcterms:title": "SM gap: charged-current vertex word for f f' W, the exponent 2 and the contact range"
+    },
+    {
+      "@id": "../qou-v1me/",
+      "dcterms:identifier": "qou-v1me",
+      "dcterms:title": "SM gap: four electroweak quartic vertices WWWW, WWgammagamma, WWgammaZ, WWZZ"
+    },
+    {
+      "@id": "../qou-zefj/",
+      "dcterms:identifier": "qou-zefj",
+      "dcterms:title": "SM gap: Yukawa vertex word f f H (three families)"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bukc--forces-table-complete.md"
   },
