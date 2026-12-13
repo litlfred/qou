@@ -79,6 +79,21 @@ selects exclusion" outside the two-letter alphabet.
 Default if nothing is decided: the register keeps its current wording, and this audit plus the Lean
 file record the scope.
 
+## Follow-up: aligning Verma and Jimbo (owner request 2026-12-13 19:19Z, "try... and can we align w/ Verma and Jimbo?")
+
+Lean: [`QOU/MassTheory/MTower/VermaJimboSlotAlignment.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/VermaJimboSlotAlignment.lean).
+
+The 2026-12-05 reading I1 asked the Verma module `M(−ρ)` to do two jobs: supply the level weights `q^{−(2m+1)}` and supply the braiding. It fails at the second (its `R`-matrix has `v_m ⊗ v_m` as an eigenvector only at `m = 0`). The alignment splits the jobs:
+
+- **Weights from Verma.** The `K`-weights of `M(−ρ)` act on pair states as the diagonal grading `D ⊗ D` (`vermaWeight`, `gradePair`).
+- **Braiding from Jimbo.** The levels are labels of the `gl_n` fundamental with Jimbo's braiding (`HeckeSignChannelIsFermi.braid`).
+- `braid_gradePair`: the grading commutes with the braiding, for any weights, over any commutative ring. So both channels are preserved (`gradePair_isSign`, `gradePair_isSym`).
+- `verma_graded_sign_same_level_vanishes`: with the Verma weights and the cited exclusion principle (`−q⁻¹` channel), no two strands share a level. `verma_exclusion_slot`: the graded count of allowed occupations is the exclusion slot `Π(1 + x q^{−(2m+1)})`.
+
+All four: lean-direct exit 0 with `-DautoImplicit=false`; `#print axioms` = `propext, Classical.choice, Quot.sound`.
+
+**Reading.** The two structures are compatible: the Verma weights are a symmetry of Jimbo's pair channels, so the exclusion slot with the Verma weights follows from the cited exclusion principle once the slot levels are a weight basis of a matter strand's space (I1′). Only the Verma module's `K`-weights are used, not its `E`, `F` action or its own `R`-matrix; those do not align (finite `gl_n` fundamental against an infinite Verma). I1′ remains an identification, so the count is unchanged; if adopted, N20's fugacity half is a theorem and N20 narrows to its `q` half (the orientation). Finitely many levels; the infinite slot is the `t`-adic limit (not in Lean).
+
 ## Not shown
 
 The `t`-adic Gentile statement in Lean; a derivation of I1 on any module; a proof that the cost is a
