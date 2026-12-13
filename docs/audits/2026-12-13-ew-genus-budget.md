@@ -1,0 +1,34 @@
+# Electroweak selection and enumeration from one genus budget (2026-12-13)
+
+Thread "Settle weak carrier and EM exponent", bean qou-odi6, issue #14097.
+
+## Question
+
+The triplet block `electroweak-higgs-torus-link-triplet` rests on two named premises about which links are carriers.
+
+- **C1 (selection):** carriers have genus `0 < g < 4`.
+- **C2 (enumeration):** the carriers are exactly `k ∈ {2, 3, 4}`. The forward inclusion is proved; the reverse inclusion (all three genera are carriers) is the conjectural part.
+
+Can either be derived, or can the two be reduced to fewer premises?
+
+## Literature and corpus
+
+- `Core/NamedChoiceWave2Closures.lean` (`n12_yukawa_higgs_doublet_and_bring_subsaturating_window`) runs the other way. It assumes the window `g < 4` and three strictly increasing genera, and proves that the sum is `1 + 2 + 3 = 6 = -χ(Σ₄)`.
+- `ElectroweakConditionalDischarge.lean` (`ewSeifertSum`) records `6 = -χ` as a fact about the chosen triplet.
+- No source we hold derives a set of carrier genera from an Euler-characteristic budget. This is a modelling premise, not a cited result.
+
+## Result
+
+`QOU/StandardModel/EWEulerBudget.lean` is sorry-free. Axioms: `propext`, `Classical.choice`, `Quot.sound`. It takes the corpus identity in the converse direction. Assume one premise, the **genus budget**: the carrier genera are an initial segment `{1, …, m}` whose total is `-χ(Σ₄) = 6`. From it:
+
+- `segSum_eq_six_iff`: `m = 3` is the only solution.
+- `window_of_budget`: every carrier has `0 < g < 4`. This is C1's window, and the upper bound `g < 4` is now derived rather than assumed.
+- `enumeration_of_budget`: carriers are exactly `k ∈ {2, 3, 4}`, with **both** inclusions. This includes C2's reverse inclusion.
+- `other_genus_sets_total_six`: `{2,4}`, `{1,5}` and `{6}` also total 6. So the initial-segment condition is needed.
+- `window_and_total_force_triplet`: the strict window plus the total also forces `{1, 2, 3}`, without assuming that there are three carriers.
+
+## Status
+
+This is a reduction, not a derivation. C1 and C2 together become one named premise, the genus budget, so the selection lattice goes from two primary/dependent premises to one. The budget is not Derived. It is a choice that ties the carrier genera to Bring's Euler characteristic. The block already uses this identity for the zero-mode shift, but there it is used in the forward direction.
+
+Not changed: the triplet block and its Lean classes. Rewiring `EWSelectionPrinciple` to carry the budget is a math content change and waits on the owner. Also still open: C_sector, and the W/Z charged-slot label. The ruled EM trace form does not settle the slot label. The Cartan factor `q^{a Q₁Q₂}` depends on the component charges, not on the twist `k`, so it gives the same answer on `σ₁⁴` and `σ₃⁶`. This is a scope-(a) negative: that tool cannot select the neutral slot.
