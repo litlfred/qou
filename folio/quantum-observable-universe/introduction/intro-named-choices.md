@@ -60,7 +60,7 @@ Each named choice below is adopted rather than derived; its full statement is in
 | ID | Free factor | Where it sits | Status |
 |---|---|---|---|
 | F1 | Vacuum-expectation complexity $N_v^{\mathrm{tree}}(q) = q\,([2]_q/2)\,[4]_q[6]_q[8]_q$ and the fixed-point equation $T_{\mathrm{EW}} = N_v^{\mathrm{tree}} + p^{-1}$ | `ElectroweakVevFixedPointClassP` (Lean, no instance) | Open |
-| F2 | Seesaw exponent $k = 14$ in $M_R^{(k)} = M_Z(q_0^2-1)^{-k}$, which also brackets $m_t$; the value $k = 12$ is excluded by the cosmological mass bound | `bring-a4-seesaw-pmns-comparison` | Fit (selected against a measured bound) |
+| F2 | Seesaw exponent $k = 14$ in $M_R^{(k)} = M_Z(q_0^2-1)^{-k}$, which also brackets $m_t$; $k = 14$ was picked from the menu $\{\text{Markov}^2, 12, 14, 15\}$ in `weinberg_two_stage_chiral_threshold_probe.py` because, paired with $\Lambda_{\mathrm{EWB}}$, it puts $\sin^2\theta_W$ at $0.23114$ (PR 14065, bean qou-mr0u); the seesaw block separately excludes $k = 12$ by the cosmological mass bound | `bring-a4-seesaw-pmns-comparison`, the Weinberg threshold probe | Fit (selected against $\sin^2\theta_W$, and against a cosmological bound) |
 | F3 | The factor $4$ in $m_{\nu_2}/m_{\nu_3} = 4h_0^2$ (balanced Hecke four-hop generation step) | same block | Open |
 | F4 | Higgs prefactor $1/6$ in $m_H = [3]_q v/6$ (conditional identification $6m_H^{(0)} = [3]_{q_0}v$) | `sm-params-higgs-mass` | Open |
 | F5 | Weinberg period coefficient $c \in \{0, 1, 5/2\}$ and the Sweedler backup | PR 14065, *PR only* | Open |
