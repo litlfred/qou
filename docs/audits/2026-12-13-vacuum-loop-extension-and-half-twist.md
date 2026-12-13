@@ -82,3 +82,52 @@ The loop-value rename `d → δ` collides with three existing uses of `δ`:
 - the Kronecker delta.
 
 The sweep waits until PR #14160 merges; that PR uses `d` in four Higgs/EW blocks and five Lean docstrings, and its thread agreed to this order.
+
+## 4. Gap A: braidings on Temperley–Lieb over any ring (third review)
+
+`QOU/Core/TLBraidingQuadratic.lean`, sorry-free.
+
+Let `e₁, e₂` satisfy `eᵢ² = δeᵢ`, `e₁e₂e₁ = e₁` and `e₂e₁e₂ = e₂`, and set `σᵢ = α + βeᵢ`.
+
+- The R-III defect is `σ₁σ₂σ₁ − σ₂σ₁σ₂ = β(α² + δαβ + β²)(e₁ − e₂)`. This identity holds in every algebra.
+- Suppose `β` is a unit and `e₁ − e₂` has no torsion. Then R-III holds iff `u = α/β` solves `u² + δu + 1 = 0`.
+- The standard 2×2 representation `e₁ = [[δ,1],[0,0]]`, `e₂ = [[0,0],[1,δ]]` works over every commutative ring and has no such torsion, so there the iff holds with no extra hypothesis.
+- R-II holds with an explicit inverse: `(u + e)(u⁻¹ + e) = 1`, where `u⁻¹ = −u − δ`.
+- `σ − σ⁻¹ = u − u⁻¹ = h` and `h² = δ² − 4`.
+  - Over a reduced ring with a faithful algebra, `σ = σ⁻¹` iff `δ² = 4`.
+  - In general, `σ = σ⁻¹` implies `δ² = 4`, and `δ² = 4` only gives `(σ − σ⁻¹)² = 0`.
+- For real `q > 1`, the discriminant equals `(q − q⁻¹)²`, which is positive. So the extension splits over ℝ.
+  - It is a square in ℚ(q₀). It is a rational square only if `q₀` is rational, so the relay's wording "rational square" is not right as stated.
+
+Corrections to the review's algebra:
+
+- The review writes `S = R[q]/(q² − δq + 1)` with `[2]_q = δ`. With the loop `δ = −A² − A⁻²` that Kauffman and Gannon–Negron use, the root satisfies `u² + δu + 1 = 0`. The review's `+δ` loop belongs to the rescaled idempotent `−e`.
+- "Étale iff chirality is non-degenerate" needs care. Étale means `δ² − 4` is a unit, while `σ ≠ σ⁻¹` only needs `δ² − 4 ≠ 0` (over a reduced ring). The two agree over a field.
+
+Literature, checked against the PDFs:
+
+- The paper cited as "Negron 2021" is Gannon–Negron, arXiv 2104.12821.
+  - Its §6.1, Lemma 6.1, writes `c = af + b` and solves the half-braiding equation with `coev`.
+  - It gets `ab = 1` and `d = −(a² + a⁻²)`, with four solutions `±ζ^{±1/2}`, over ℂ.
+  - Our result works over any ring and leaves `β` free (it is a rescaling). The `±` in their answer is the overall sign.
+- Morrison–Peters–Snyder 1501.06869 (trivalent categories) does classify the braidings of their trivalent categories (§8). ✓
+- Alqady 2603.28970: over ℂ at generic `q`, the functor `TL ⊠ TL^rev ⊠ Rep(ℤ/2) → Z(TL)` induced by the braiding and the ℤ/2-grading is a monoidal equivalence.
+  - It is braided only after the braiding is twisted by a bicharacter. The review leaves this twist out.
+
+## 5. End(1) is not ℤ[δ] in general; components and gluing
+
+- `ℤ[δ]` is End(1) only for the free Temperley–Lieb category on one self-dual generator. More generators give more closed-diagram scalars: several loops, and theta and tetrahedral values.
+- When `1 = ⊕ 1ᵢ` splits by orthogonal idempotents, End(1) is the product `∏ End(1ᵢ)`.
+  - ENO, "On fusion categories" (math/0203060), §2.4: in a multi-fusion category every simple object lies in exactly one `C_{ij}`.
+  - The category is indecomposable exactly when the `C_{ij}` link the components. Indecomposable then forces all the `C_{ij}` to have the same global dimension, which is a compatibility condition.
+
+`QOU/Core/ComponentChirality.lean`, sorry-free:
+
+- Over `A₁ × A₂`, a root is a pair of roots, one per factor (`root_prod_iff`). So chirality is chosen one component at a time.
+- Over a connected domain the only roots are `u` and `u'`, so a choice is a single sign.
+- A ring map from `A₁ × A₂` to a domain kills one of the two factors. So when two components merge at a later filtration stage `B`, the maps run `B → A₁` and `B → A₂`.
+- Gluing rule (`mixed_chirality_obstruction`): if a root of `B` restricts to `u` on one component and to `u'` on the other, then `h = 2u + δ` vanishes on one of the two. Away from the ramified locus, components that later merge must carry the same chirality.
+  - This is the ℤ/2-torsor descent condition: a family of signs glues exactly when it is constant on each connected piece of the limit.
+  - It is a statement about compatible root choices. It does not compute the limit of End(1).
+
+Not yet done: the corpus does not compute its own filtration-limit End(1), so whether it is connected is open. A standard observation, not formalised here: a braiding forces `C_{ij} = 0` for `i ≠ j`. For `X ∈ C_{ij}` we have `1_i ⊗ X = X` but `X ⊗ 1_i = 0`. So a braided multi-fusion category is a direct sum over its unit components.
