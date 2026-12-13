@@ -53,3 +53,26 @@ scale, which is the scale of the 12.
 A derived map from the electroweak scale to m_e (an electron Yukawa strength), or a Higgs-sector
 object whose trace is a nonzero q-independent integer on the proton word. Neither exists in the
 corpus today (bean `qou-2k68`, electron mass origin, stays open).
+
+## Follow-up (owner "try"): the 12 as a Yukawa self-energy ratio
+
+Preregistered in `computations/probes/proton_twelve_higgs/PREREGISTRATION-2.md` (commit d9dedecf2,
+before computing). The ratio R = E(β_Bor)/E(e) of Yukawa self-energies (the pairing Y_i·Ȳ_i inserted
+on each crossing, convention-D trace) cancels both the m_e scale and the underived h², so it is the
+one normalisation-free way an electron Yukawa could produce the 12. Probe `probe2.py` →
+`probe2.out.json`.
+
+Result, exact:
+
+R(q) = (q²+1)(q⁴−q²+1)(q⁸−2q⁶−2q²+1) / (2q⁷) = −2 + 0·(q−1) − (q−1)² + …
+
+- **Rule 1 fails:** R(1) = −2, not 6 or 12.
+- **Rule 2 fails:** the (q−1)² coefficient is −1, i.e. order 1, not ≲ 0.01.
+- **The Higgs word drops out.** R is the same for σ⁴, σ⁶, σ⁸ and for σ⁻ᵏ in Ȳ: the middle word only
+  contributes a common scalar that cancels between proton and electron. So whatever the ratio is, it
+  is not about the Higgs; it is a property of the chirality projectors on the two words.
+- Selection guard: 0 of 6 cells hit.
+
+Verdict unchanged: negative, scope (a) for this definition (another definition of the self-energy
+could differ; this one was fixed before looking, and the Higgs-independence says changing the Higgs
+word cannot help).
