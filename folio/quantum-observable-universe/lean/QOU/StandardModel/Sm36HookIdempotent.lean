@@ -3,6 +3,8 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # SM-36 rows 28-29: the (2,1)-hook idempotent of `H₃(q)`
@@ -16,8 +18,14 @@ antisymmetriser `Alt = Σ_w (−qi)^{ℓ(w)} s_w` satisfy `a·Sym = q·Sym` and 
 `K Sym = K Alt = 0` and `K² = P P' K`, i.e. `K/(P P')` is the central idempotent of the
 two-dimensional block. Nothing here is measured or assumed beyond the relations.
 
-Scope: this is an element of `H₃(q)` only. Rows 28-29 (`higgsHook21 isMix`) are assigned `K` for
-both values of `isMix`: the flag's meaning is not fixed by the table, so no distinction is claimed.
+Also proved: `K` commutes with both generators (central in `H₃(q)`), and `K ≠ 0`, exhibited on
+the 2-dimensional representation `a = [[q,1],[0,−qi]]`, `b = [[−qi,0],[1,q]]` (`rep2`, a
+representation for generic `q`), at `q = 2` over `ℚ`.
+
+Scope: this is an element of `H₃(q)` only. Rows 28-29 (`higgsHook21 isMix`) are assigned the same
+`K`: the table distinguishes them only by the operator built on the hook (second-Higgs kinetic and
+mass versus reflection portal and equipartition), not by a different idempotent, so as elements of
+`H₃(q)` they coincide; the `isMix` flag is not interpreted here.
 The SM-36 rows 28-36 are a sample of dimension-6 classes, not a basis (one-generation
 Hilbert-series count: 38 independent four-fermion operators against one row); a row wired here is
 one operator and does not cover its class.
@@ -81,6 +89,27 @@ theorem b_sym : D.b * sym D = D.q • sym D := by
     rw [hb, ← mul_assoc, ← mul_assoc, h2]; simp [add_mul, mul_assoc]
   have e4 : D.b * D.b = 1 + (D.q - D.qi) • D.b := h2
   simp only [mul_add, mul_smul_comm, mul_one, e1, e2, e3, e4, smul_add, smul_smul]
+  match_scalars <;> first | ring1 | linear_combination (-1 : S) * D.inv | linear_combination (-D.q) * D.inv | linear_combination (-D.q ^ 2) * D.inv
+
+theorem sym_a : sym D * D.a = D.q • sym D := by
+  have h1 := D.rela
+  unfold sym
+  have e1 : D.b * D.a * D.a = D.b + (D.q - D.qi) • (D.b * D.a) := by
+    rw [mul_assoc, h1]; simp [mul_add]
+  have e2 : D.a * D.b * D.a * D.a = D.a * D.b + (D.q - D.qi) • (D.a * D.b * D.a) := by
+    rw [mul_assoc _ D.a D.a, h1]; simp [mul_add, mul_assoc]
+  simp only [add_mul, smul_mul_assoc, one_mul, h1, e1, e2, smul_add, smul_smul]
+  match_scalars <;> first | ring1 | linear_combination (-1 : S) * D.inv | linear_combination (-D.q) * D.inv | linear_combination (-D.q ^ 2) * D.inv
+
+theorem sym_b : sym D * D.b = D.q • sym D := by
+  have h2 := D.relb; have hb := D.braid
+  unfold sym
+  have e1 : D.a * D.b * D.b = D.a + (D.q - D.qi) • (D.a * D.b) := by
+    rw [mul_assoc, h2]; simp [mul_add]
+  have e2 : D.b * D.a * D.b = D.a * D.b * D.a := hb.symm
+  have e3 : D.a * D.b * D.a * D.b = D.b * D.a + (D.q - D.qi) • (D.a * D.b * D.a) := by
+    rw [hb, mul_assoc _ D.b D.b, h2]; simp [mul_add, mul_assoc, hb]
+  simp only [add_mul, smul_mul_assoc, one_mul, h2, e1, e2, e3, smul_add, smul_smul]
   match_scalars <;> first | ring1 | linear_combination (-1 : S) * D.inv | linear_combination (-D.q) * D.inv | linear_combination (-D.q ^ 2) * D.inv
 
 theorem a_alt : D.a * alt D = (-D.qi) • alt D := a_sym D.swap
@@ -155,6 +184,20 @@ theorem hook_sq : hook D * hook D = (pSym D * pAlt D) • hook D := by
   rw [e, mul_sub, mul_sub, mul_smul_comm, mul_smul_comm, mul_smul_comm, h1, h2, mul_one]
   simp
 
+theorem alt_a : alt D * D.a = (-D.qi) • alt D := sym_a D.swap
+theorem alt_b : alt D * D.b = (-D.qi) • alt D := sym_b D.swap
+
+/-- `hook` commutes with both generators, hence is central in `H₃(q)`. -/
+theorem hook_comm_a : D.a * hook D = hook D * D.a := by
+  unfold hook
+  simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, a_sym, a_alt,
+    sym_a, alt_a]
+
+theorem hook_comm_b : D.b * hook D = hook D * D.b := by
+  unfold hook
+  simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, b_sym, b_alt,
+    sym_b, alt_b]
+
 /-- Rows 28-29: both `higgsHook21` rows are assigned the hook element (the `isMix` flag is
 not interpreted). -/
 def rowHook (c : QouOperatorClass) : Option A :=
@@ -164,5 +207,43 @@ def rowHook (c : QouOperatorClass) : Option A :=
 
 theorem row28_hook : rowHook D .typeBSecondHiggsKineticAndMass = some (hook D) := rfl
 theorem row29_hook : rowHook D .typeBReflectionPortalAndEquipartition = some (hook D) := rfl
+
+
+/-! ## Non-vanishing: the two-dimensional (2,1) representation -/
+
+section TwoDim
+
+variable (q qi : S) (hinv : qi * q = 1)
+
+/-- The two-dimensional representation: `a = [[q,1],[0,-qi]]`, `b = [[-qi,0],[1,q]]`. -/
+def rep2 : H3Data S (Matrix (Fin 2) (Fin 2) S) where
+  q := q
+  qi := qi
+  a := !![q, 1; 0, -qi]
+  b := !![-qi, 0; 1, q]
+  inv := hinv
+  rela := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+      first | ring1 | linear_combination hinv | linear_combination (-1 : S) * hinv | linear_combination (2 : S) * hinv | linear_combination (-2 : S) * hinv
+  relb := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+      first | ring1 | linear_combination hinv | linear_combination (-1 : S) * hinv | linear_combination (2 : S) * hinv | linear_combination (-2 : S) * hinv
+  braid := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hinv | linear_combination (-1 : S) * hinv | linear_combination (q + qi) * hinv | linear_combination (-(q + qi)) * hinv
+
+
+/-- In the 2-dimensional representation at `q = 2`, `qi = 1/2` over `ℚ`, `Sym` and `Alt` vanish
+and the hook element is the nonzero scalar `(105 · 105/64) · 1`: `K ≠ 0`. -/
+theorem hook_two_dim_ne_zero :
+    hook (rep2 (2 : ℚ) (1 / 2) (by norm_num)) ≠ 0 := by
+  intro h
+  have h00 := congrFun (congrFun h 0) 0
+  simp [hook, sym, alt, H3Data.swap, pSym, pAlt, rep2, Matrix.mul_apply, Fin.sum_univ_two] at h00
+  norm_num at h00
+
+end TwoDim
 
 end QOU.StandardModel.Sm36HookIdempotent
