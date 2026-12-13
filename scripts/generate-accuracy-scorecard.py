@@ -119,7 +119,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json", "§3.2c, §3.4b, §4 (radial-star one-cell edge share + pion-sphere Fermi kinetic + Kramers self-consistent 2,542 binding & 1,009 Q_beta rows, conditional)"),
     ("computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json", "§3.5a–b, §4 (radial-star self-consistent 1,051-emitter Q_alpha & Froman prolate Lambda_FCC quadrupole WKB rows, conditional)"),
     ("computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json", "§3.2c, §3.4b, §4 (five-class dihedral half-twist edge-share framing & pion-sphere Pauli-ladder unification rows, conditional)"),
-    ("computations/probes/muon-type-b-discharge-verify.witness.json", "§2, §3.1a, §4 (TypeBMuonEquipartitionDischarge [Derived] m_mu & Koide R2a-R1 closure)"),
+    ("computations/probes/muon-type-b-discharge-verify.witness.json", "§2, §3.1a, §4 (TypeBMuonEquipartitionDischarge [Conditional] m_mu & Koide R2a-R1 closure)"),
     ("computations/eightfold_way/cottingham-inelastic-polarizability.witness.json", "§3.1a, §3.4a, §4 (inelastic Cottingham + Breit-Darwin Delta m_np +35.4 eV, conditional)"),
     ("computations/nuclear/deuteron-triton-coupled-tensor.witness.json", "§3.2a, §4 (coupled 3S1-3D1 G=diag(8,1) deuteron -1.87% & Hall-Post K_3, conditional)"),
     ("computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json", "§3.2a, §3.7a, §4 (Fujita-Miyazawa 3N 4He +0.073% & 12-reaction BBN/fuel 1.07%-1.48%, conditional)"),
@@ -4187,7 +4187,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| **1. Mass** (Elementary & Hadrons) | $m_\\mu, m_\\mu^{{\\mathrm{{TypeB}}}}, m_\\tau/m_e, m_K/m_\\pi, m_K, m_n, \\Delta m_{{np}}$ (+ 3 pins) | `7` (+3 pins) | "
             f"`81.1 ppm` (`136 ppb` excl. $m_n, m_\\tau$) | `{_fmt_fixed(elem_med_ppm, 1)} ppm` (`-1.025 ppb` $m_\\mu^{{\\mathrm{{TypeB}}}}$, `+211 ppb` bare $m_\\mu$) | `1.03e+06` to `4.86e+11` | "
             f"**`4 / 7`** ($m_\\mu^{{\\mathrm{{TypeB}}}}, m_K/m_\\pi, m_K, m_\\tau/m_e$) | **`4 / 7`** ($m_\\mu^{{\\mathrm{{TypeB}}}}, m_K/m_\\pi, m_K, m_\\tau/m_e$) | "
-            f"**High** on derived $m_\\mu^{{\\mathrm{{TypeB}}}}$ (`{_fmt_fixed(mmu_tb_ppb, 3, signed=True)} ppb`, `{_fmt_fixed(mmu_tb_pull, 3, signed=True)}σ`), derived $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24), & selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`); $m_n$ (`{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored, `+0.038 ppm` Cottingham companion) | "
+            f"**High** on conditional $m_\\mu^{{\\mathrm{{TypeB}}}}$ (`{_fmt_fixed(mmu_tb_ppb, 3, signed=True)} ppb`, `{_fmt_fixed(mmu_tb_pull, 3, signed=True)}σ`), derived $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24), & selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`); $m_n$ (`{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored, `+0.038 ppm` Cottingham companion) | "
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | {_group(cat1_pairs)} |"
         ),
         (
