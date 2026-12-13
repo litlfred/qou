@@ -16,6 +16,9 @@ This producer moves the label out of the renderer. Each row gets exactly one of
                  a fit by AGENTS.md "NO FITTING", even with no continuous parameter
     Conditional  derived given a named, unproved hypothesis (a section-3b-cond class,
                  a conjecture, or an inherited conditional input)
+    Identification  every open field only names a physics term as a model object or cites
+                 a published result: no number, scale or selection is chosen and no Lean
+                 premise is left to discharge (owner card 2026-12-13, flavour thread)
     Unclassified no corpus artefact decides it yet; shown as a visible gap
 
 and a BASIS: a repository file plus a verbatim excerpt that must occur in it. The
@@ -41,7 +44,7 @@ sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 
-STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Unclassified")
+STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Identification", "Unclassified")
 
 # Two-axis vocabulary (owner card "Two axes", 2026-11-29; litlfred/folio-assistant-sci#253):
 # the label above is the DERIVATION axis (how the value was made). The AGREEMENT axis (how
@@ -397,9 +400,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                  "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
-    "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
-                 "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, "
-                 "conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"),
+    "g_a_zero": ("Identification", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
+                 "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter; "
+                 "identification: the class field only defines g_A^(0) as this expression, so a trivial instance exists; "
+                 "the factor 5/3 is cited [owner card 2026-12-13, flavour thread, PR 14089 audit]"),
     "g_a_shared_g": ("Conditional", "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
                      "class SharedGWithinLargeNcBand",
                      "g_A = G(q_0) d with the magnetic row's G = 3 - 4/[3]_{q_0} and d = [3]/[2]^2; no fitted parameter, "
@@ -410,7 +414,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                   "conditional on SharedSpinIsospinElement (no instance); shares G with g_A, and both_close_iff shows one G cannot close both rows"),
     "v_ud_cayley": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
                     "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; "
-                    "no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"),
+                    "no fitted parameter; the class fields cabibbo_ud_cayley, cabibbo_us_cayley are identifications "
+                    "(they define V_ud, V_us as Cayley expressions), but the coefficient 4 in the Cayley form is a named "
+                    "choice, so the row stays conditional on it; misses the data by +17.2 sigma [PR 14089 audit]"),
     "gamma_p_kms": ("Conditional", WEAK_KMS_LEAN, "proton_groundState_exact_stability",
                     "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; "
                     "conditional on B = 1 baryon-number superselection, which "
@@ -562,7 +568,6 @@ CONJECTURES: dict[str, list[str]] = {
                            "conj:nine-strand-electron-anchor"],
     "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
     "v_weak": ["conj:electroweak-vev-fixed-point"],
-    "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
     "mu_p_mu_n": ["conj:shared-spin-isospin-element"],
     "g_a_shared_g": ["conj:shared-g-within-large-nc-band"],

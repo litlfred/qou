@@ -190,3 +190,14 @@ last two rows.
 `ew_cartan_sin2tw_boundary`, so the 3/8 Cartan ratio holds at a defined scale. The row stays
 Conditional on N34 and N46, which belong to other threads. It becomes Derived only once the
 Lean bar is met. The sin²θ_W comparison at M_Z remains open.
+
+**Identification becomes a row status (owner card "Both", flavour thread, 16:44Z).** The
+scorecard gains a sixth status, **Identification**: computed with no fitted parameter, every
+field either an identification or a citation, nothing left for a proof to establish.
+`g_a_zero` is the first such row (its class field only defines g_A^(0); the 5/3 is cited).
+`v_ud_cayley` stays Conditional: its two class fields are identifications, but the
+coefficient 4 in the Cayley form is a named choice, and by the rule of this section one
+non-identification field keeps the row Conditional. Counts: Conditional 70, Identification 1.
+The SKOS concept `estimate-status/identification` still has to be added to the
+folio-assistant-sci scheme (`glossary/estimate-status.glossary.json`); this session cannot
+reach that repository.

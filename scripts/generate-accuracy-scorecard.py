@@ -4168,7 +4168,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             names = seen.setdefault(_status(rid), [])
             if lbl not in names:
                 names.append(lbl)
-        order = ["Derived", "Selected", "Conditional", "Unclassified", "Calibration"]
+        order = ["Derived", "Identification", "Selected", "Conditional", "Unclassified", "Calibration"]
         return "; ".join(f"{k} ({', '.join(seen[k])})" for k in order if k in seen)
 
     nuc_m_1s = sum(1 for x in nuclide_records if x["m_pull"] <= mpf(1))

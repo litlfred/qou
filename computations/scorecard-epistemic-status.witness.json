@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-13T13:56:58.912521+00:00",
-  "commitSha": "d5f605f06c878ef3d4cc8096a580e8ea3ed6bc7c",
+  "computedAt": "2026-12-13T16:47:52.982644+00:00",
+  "commitSha": "9cfba5533d14dcceb8bc3142e1ef2bf420d00171",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "c19291f808ab",
-  "scriptCommitSha": "d5f605f06c878ef3d4cc8096a580e8ea3ed6bc7c",
+  "scriptHash": "a39b99a90a91",
+  "scriptCommitSha": "9cfba5533d14dcceb8bc3142e1ef2bf420d00171",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,6 +47,7 @@
       "Derived",
       "Selected",
       "Conditional",
+      "Identification",
       "Unclassified"
     ],
     "vocabulary": {
@@ -57,6 +58,7 @@
         "derived",
         "selected",
         "conditional",
+        "identification",
         "unclassified"
       ],
       "agreements": [
@@ -1548,20 +1550,12 @@
         "name": "electroweak scale"
       },
       "g_a_zero": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "status": "Identification",
+        "derivation_status": "identification",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/identification",
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
         "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
-        "gloss": "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)",
-        "conjectures": [
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          }
-        ],
+        "gloss": "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter; identification: the class field only defines g_A^(0) as this expression, so a trivial instance exists; the factor 5/3 is cited [owner card 2026-12-13, flavour thread, PR 14089 audit]",
         "name": "nucleon axial coupling"
       },
       "g_a_shared_g": {
@@ -1611,7 +1605,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
         "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
-        "gloss": "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass",
+        "gloss": "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; no fitted parameter; the class fields cabibbo_ud_cayley, cabibbo_us_cayley are identifications (they define V_ud, V_us as Cayley expressions), but the coefficient 4 in the Cayley form is a named choice, so the row stays conditional on it; misses the data by +17.2 sigma [PR 14089 audit]",
         "conjectures": [
           {
             "label": "conj:weak-axial-cabibbo-cayley",
@@ -2195,7 +2189,8 @@
       "Calibration": 3,
       "Derived": 0,
       "Selected": 5,
-      "Conditional": 71,
+      "Conditional": 70,
+      "Identification": 1,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [

@@ -1,11 +1,12 @@
 A value the model computes and sets beside a measured value carries two statuses: how the value was made, and how well it agrees with the measurement. The two are independent. A close agreement says nothing about how a value was made, and a value made from the inputs alone may still disagree with measurement.
 
-*How the value was made.* Exactly one of the following holds, checked in this order; the short words calibration, selected, unclassified, conditional and derived name them in tables.
+*How the value was made.* Exactly one of the following holds, checked in this order; the short words calibration, selected, unclassified, conditional, identification and derived name them in tables.
 
 - :defterm[Calibration estimate]{#estimate-status-calibration}: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction.
 - :defterm[Selected estimate]{#estimate-status-selected}: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected.
 - :defterm[Unclassified estimate]{#estimate-status-unclassified}: nothing in the corpus decides the status yet. The gap is shown, not filled.
 - :defterm[Conditional estimate]{#estimate-status-conditional}: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis.
+- :defterm[Identification estimate]{#estimate-status-identification}: the value is computed from the inputs, and every field it rests on either names a physics term as a model object or cites a published result. No number, scale, integer or selection is chosen, and no hypothesis is left that a proof could establish or refute. Whether the identification is the right one is decided only by the comparison with measurement.
 - :defterm[Derived estimate]{#estimate-status-derived}: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.
 
 *How well it agrees.* Write $r = f - y$ for the residual of the model value $f$ against the measured value $y$, and $u$ for the combined standard uncertainty, the root sum of squares of the measurement's standard uncertainty, the uncertainty propagated from the inputs, and any model uncertainty. The pull is $r/u$.

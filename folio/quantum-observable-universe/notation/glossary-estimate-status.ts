@@ -10,6 +10,7 @@ export default remark({
     "estimate-status-conditional",
     "estimate-status-selected",
     "estimate-status-unclassified",
+    "estimate-status-identification",
     "estimate-status-by-construction",
     "estimate-status-within-1-sigma",
     "estimate-status-within-3-sigma",
