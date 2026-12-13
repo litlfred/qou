@@ -607,3 +607,14 @@ automatically even and pure. On even words the walk class still fails (26 of
 360 pairs). **Conclusion for E3:** the orientation link can come only from the
 finite orbit, where the mirror is conj(flipA·c₀)∘Δ∘Φ, or from a four-point
 Hurwitz space, which would change the object.
+
+Final addendum (PR 14207, commit 7ab2e7d6f; preregistered at 6fbc83aa6). The
+image of B₃ on the 720 triples, G_O, has order 2¹⁵·3⁷·5⁶, is transitive, and
+has trivial centre; the full twist acts trivially. The mirror is outer on G_O:
+none of the 120 permutations M·c (c in the deck group, which contains Bring's
+reflection α) lies in G_O. So the orbit carries no λJ-shaped √−1 torsor and
+no link to the orientation bit (scope (a)). **Reading:** the √−1 torsor needs a
+central −1, which the full twist supplies in SL(2) but which acts trivially on
+triples. Bring's triangle-cover data therefore do not see it, whether through
+walk classes, homology (forced by rigidity) or the finite orbit. **E3 is
+closed as a negative on every route tried.**
