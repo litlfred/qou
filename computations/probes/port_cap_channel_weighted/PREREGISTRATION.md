@@ -186,3 +186,13 @@ correction and should miss the surface energy (large errors at small A, small er
 scale-free ratio errors beat the production binding's on the same set. If it does not, nothing is wired and
 the result is recorded as a scope-(a) negative for model F alone; the cycle phases and the arrangement sum
 that F ignores remain untested.
+
+### Addendum C result (recorded after the run)
+
+`forest_count_binding_test.py`, witness `forest-count-binding.witness.json`. Model ratio over AME ratio, minus 1,
+all against ⁵⁶Fe: ²H **+5.63**, ⁴He +0.146, ¹²C +0.119, ¹⁶O +0.086, ⁴⁰Ca +0.025, ²⁰⁸Pb +0.122, ²³⁸U +0.167.
+`B(⁴He)/B(²H)` = 11/5 = 2.2 against AME 12.72. As expected: model F is a volume term with almost no surface
+term, so it fails at the light end (the deuteron by a factor 6.6), and it overshoots heavy nuclei by 12–17 %
+because it has no Coulomb or asymmetry term. It does not beat the production binding, so by the rule fixed
+above nothing is wired and no Lean class is added. Scope (a): model F alone. The cycle phases `−q^{∓3}` and
+any sum over bond arrangements, which F drops, are untested.
