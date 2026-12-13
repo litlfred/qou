@@ -435,3 +435,19 @@ Preregistered; all three predictions held.
   row is a negative; the surviving link is the mirror's two torsors (√−1 and
   d² − 4), which ties colour to the chiral root through the mirror's lifts,
   not through an isomorphism.
+
+### Literature added from the knot-trace uploads (PR 14210)
+
+- **Earnshaw–Sobociński 2023**: Mazurkiewicz traces are exactly symmetric
+  monoidal languages over monoidal distributed alphabets, so a trace monoid
+  has a string-diagram reading in a free *symmetric* monoidal category. This
+  adds a row to §8b for gap E. The trace-monoid case of the presheaf sits in
+  the symmetric world, and the open part is the gap between symmetric and
+  braided. That fits PR 14208's no-go: restriction cannot come from
+  transparency alone.
+- **Diekert–Métivier 1997**, Projection Lemma: a gluing tool for the presheaf
+  (Haag-type route, E2). Sent to the aether thread.
+- **González-Meneses–Manchón 2013**: the MFW equality case for positive braids
+  (N26).
+- **Alvarez-Gaumé–Moore–Vafa 1986** is held (cited by the α-EM probes), so E4
+  is no longer blocked on literature.
