@@ -1,0 +1,51 @@
+# N64: the long-wavelength error order, derived from the Jucys–Murphy Laplacian
+
+**Date:** 2026-12-13. **Issue:** #14178. **Register row:** N64 in `introduction/intro-named-choices.md` (not edited here).
+**Scope:** the four Lean theorems are exact and Derived as stated (algebra over any commutative ring). The reading of content as lattice momentum is the existing N65 Reading. Nothing is wired, no number in the paper moves, no content block is edited.
+**Preregistration:** [`computations/probes/n64_long_wavelength/PREREGISTRATION.md`](../../computations/probes/n64_long_wavelength/PREREGISTRATION.md), committed alone first (`2ead2d680`). Not blind.
+**Probe:** `computations/probes/n64_long_wavelength/n64_probe.py`, output `n64_probe.out.txt`, `n64_results.json` (exact sympy in `H_n(q)`, `n ≤ 5`; mpmath only in T6, at the proton pin string).
+**Lean:** [`QOU/Units/HeckeLongWavelength.lean`](../../folio/quantum-observable-universe/lean/QOU/Units/HeckeLongWavelength.lean), imports Mathlib only, ring-first, no fractions. `lean -DautoImplicit=false -s 65536` exit 0, no `sorry`; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for every theorem.
+
+## Summary
+
+N64 asserts three things: there is no limit `a → 0` at fixed `q₀`; the four-dimensional actions are read as long-wavelength effective actions; and the error is of order `(a/ξ)²`. The first is a fact (continuum audit, T2). This audit derives the third from the Hecke algebra and says exactly what it rests on.
+
+1. **The lattice Laplacian is an element of the Hecke algebra.** For the multiplicative Jucys–Murphy element `J` and its inverse, `J + J⁻¹ − 2 = (J − 1)(1 − J⁻¹)` (Lean `laplacian_factor`): a forward difference times a backward difference, the shape of `2 − z − z⁻¹` with `z = J`. This element is the summand of the corpus q-heat kernel generator `barSymJMSum` (`QHeatKernelRate.heatRate_block`), so it is not a new choice.
+2. **Its leading term is the classical Casimir square, times `h²`.** In `H_n(q)`, `n ≤ 5`, every `m`: all coefficients of `J_m + J_m⁻¹ − 2` in the `T_w` basis are divisible by `h² = (q − q⁻¹)²`, and the quotient at `q = 1` is exactly `L_m²`, with `L_m = Σ_{i<m} (i m)` the additive Jucys–Murphy element (probe T5, 10 of 10 cases). This is an identity in the algebra, not only per block.
+3. **There is no first-order artefact.** On a seminormal vector the eigenvalue is `(q^c − q^{−c})² = h² [c]_q²`. Lean `qint_departure_dvd`: `(q − 1)²` divides `P_n − n q^{n−1}`, where `P_n = q^{n−1}[n]_q`; the first-order terms cancel by the reflection `j ↦ n − 1 − j`. Lean `bracket_departure_dvd`: the cleared eigenvalue departs from its leading term `c²(q² − 1)² q^{2(c−1)}` by a multiple of `(q − 1)⁴`, i.e. at relative order two. With the N65 Reading `q₀ = e^{a/ξ}` this is the stated `(a/ξ)²`.
+4. **Bar symmetry is what does it.** The un-symmetrised derivative `(J − 1)/(q² − 1)` has eigenvalue `P_c`, and `P_c − c = (q − 1) Q_c` with `Q_c(1) = c(c − 1)`, nonzero for `c ≥ 2` (Lean `unsym_first_order`, `unsymQ_at_one_ne_zero`). So the Hecke relation alone does not give second order; the bar-symmetric form does. This is the Hecke version of Symanzik's statement that a reflection-symmetric lattice action has no `O(a)` term.
+5. **Size at the proton pin (T6, comparison layer only).** `λ = ln q₀ = 0.104341`. The relative artefact `(q^c − q^{−c})²/(2cλ)² − 1` is `3.634e-3, 1.460e-2, 3.309e-2, 5.943e-2` for `c = 1..4`, each within 2.4 % of `c²λ²/3`. The un-symmetrised form gives `0, 0.116, 0.250, 0.405`, tracking `(c − 1)λ`. Under momentum `θ = 2c` this is the `(λθ)²/12` of N65.
+
+## 1. Literature first
+
+- Jucys (1974) and Murphy (1981, 1992) introduced the additive elements; Dipper and James (1987) the Hecke analogues. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group* (1999, held as `library/hecke-alg`), ch. 3 and its notes (p. 35): the multiplicative `L_k = T_{k−1}…T_1T_1…T_{k−1}`.
+- Ram (1997), Thm 4.1: seminormal eigenvalue `q^{2c}`; proved in the corpus (`QJucysMurphyEigen`).
+- Okounkov and Vershik (1996): the classical `Σ L_k²` is central with block eigenvalue `Σ_{cells} c²`.
+- Symanzik (1983), Lüscher and Weisz (1985): improvement programme; reflection-symmetric (`z ↔ z⁻¹`) lattice actions start at `O(a²)`. Named from memory: arxiv.org is blocked in this container, so these were not re-read. Symanzik is cited in held lattice-EFT documents (for example `library/klein-few-body-systems-in-lattice-effective-field-theory-the`).
+- Corpus: `QJucysMurphy` (`qJM`, `qJMInv`, `barSymJMSum`, `cosh_eq_sq_bracket_add_two`), `QHeatKernelRate` (block eigenvalue `Σ (q^c − q^{−c})²`, bar parity, vacuum uniqueness), continuum audit `2026-12-13-continuum-limits-and-scale-origins.md` (T2, T7), `LatticeIsotropy.lean`, PR 14068 and 14168 (Jucys–Murphy as the derivative, departure at `h¹`).
+
+## 2. Results by test (predictions in brackets)
+
+| Test | Prediction | Result |
+|---|---|---|
+| T1 Laplacian factor | holds | held (Lean, any ring) |
+| T2 `(q−1)² ∣ P_n − n q^{n−1}` | holds | held (Lean, all `n`; probe `c ≤ 8`) |
+| T3 `(q−1)⁴` departure | holds | held (Lean, all `c`) |
+| T4 un-symmetrised first order | holds | held (Lean; `Q_c(1) = 0, 2, 6, …, 56` for `c = 1..8`) |
+| T5 algebra identity `h² L_m²` | holds | held, 10 of 10 (`n ≤ 5`) |
+| T6 size at the pin | `c = 1` about 3.6e-3 | `3.634e-3` |
+
+## 3. What this does to N64 (proposal; the register is not edited here)
+
+The error-order clause of N64 is Derived, given two things already in the corpus: the bar-symmetric generator (the q-heat kernel's own) and the N65 Reading. What remains chosen in N64 narrows to two premises:
+
+- **(P-bar) reflection symmetry of the kinetic term:** the four-dimensional kinetic terms are the bar-symmetric Jucys–Murphy Laplacian, not a one-sided difference. For the gauge and Hodge rows this is the corpus generator; for the fermion rows (5–10) a first-derivative term is bar-odd (`J − J⁻¹`), and its relative departure `[2c]_q/2c − 1` is also second order (T2 at `n = 2c`), but which fermion operator is used is N66's choice.
+- **(P-iso) isotropy of the `k²` term in four dimensions:** the momentum directions carry a point group acting irreducibly (hypercubic or `D₄`), so the leading quadratic form is `|k|²` by Schur's lemma. The anisotropy then starts at `a²k⁴` (`LatticeIsotropy.lean`), inside the derived error, so it adds no new order. Which lattice the strands live on is not fixed by the braid relations.
+
+The register therefore keeps N64 as one row, with a narrower text, unless the register owner folds P-bar into the existing heat-kernel convention.
+
+## 4. Not done
+
+- T5 covers `n ≤ 5` by computation; the all-`n` algebra identity is not in Lean (the per-block statement is, via `bracket_departure_dvd` and the corpus eigenvalue theorem).
+- No four-dimensional action was built, and the reading of content as momentum (N65) was not derived.
+- A side observation for N66, not a claim: the bar-odd symbol `q^{2c} − q^{−2c}` vanishes only at `c = 0` for real `q > 1`, because content is an unbounded integer rather than a periodic momentum. Whether that bypasses the Nielsen–Ninomiya counting is untested and is passed to the N-table thread.
