@@ -11,4 +11,4 @@ $$
 3. *$r$ is multiplicative on the vacuum stabiliser: if $F \circ \iota = \iota \circ h$ for some $h \in \mathrm{End}(X)$, then $r(G \circ F) = r(G) \circ r(F)$ for every $G$.*
 4. *The double braiding restricts to the identity: $r(\beta_{Y,X} \circ \beta_{X,Y}) = \mathrm{id}_X$, for all $X$ and $Y$.*
 
-No transparency hypothesis and no linear structure is used. This is the general form of the restriction maps of the causal presheaf: restriction is the expectation onto the vacuum sector, as in the algebraic approach of Haag and Kastler, and it exists in every braided monoidal category with a split vacuum.
+No transparency hypothesis and no linear structure is used.
