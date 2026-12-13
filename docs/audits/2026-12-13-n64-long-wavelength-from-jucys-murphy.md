@@ -101,3 +101,17 @@ Lean: `folio/quantum-observable-universe/lean/QOU/Units/HeckeKineticPositivity.l
 **What stays open.** P-bar itself is not forced by positivity (T10). It follows from invariance under an involution acting as `J ↦ J⁻¹`; the corpus candidate for that involution is the Reeb/chart-swap reflection of `conj:os-reflection-positivity-from-reeb`, still a conjecture. So P-bar reduces to that conjecture, or stays a stated choice.
 
 **Scope caution.** T9 quantifies over all `q > 0`, i.e. over lattice spacings, with `f` independent of `q`. At one fixed `q₀` the contents give a discrete set of `z`, and positivity there does not force anything. The error clause is a statement about the family in `a`, which is where T9 applies.
+
+## 9. Addendum: is P-iso forced? (T12–T14, preregistered in `PREREGISTRATION-4.md`)
+
+Lean: `folio/quantum-observable-universe/lean/QOU/Units/IsotropyFromPointGroup.lean`, sorry-free (lean-direct exit 0; axioms `propext, Classical.choice, Quot.sound`). Generic field, characteristic zero where a sign flip is used.
+
+| Test | Prediction | Result |
+|---|---|---|
+| T12 permutations alone (`perm_inv_eq`, `allOnes_perm_inv`, `allOnes_not_scalar`) | do not force isotropy | confirmed: invariant forms are `a·I + b·(J − I)`, and `J` is invariant and not scalar |
+| T13 signed permutations (`signed_perm_inv_scalar`) | force `g = a·I` | confirmed |
+| T14 `S₅` on the sum-zero hyperplane (`perm_inv_on_sum_zero`) | force a multiple of the dot product | confirmed, for every `n ≥ 2` |
+
+**What this does to N64.** The braid group's natural action on four directions is by permutations, and that alone leaves an anisotropic `b·(Σ k)²` term free. P-iso holds once the lattice point group acts irreducibly on vectors: the hypercubic group (permutations plus one reflection per axis) or `S₅` on the `A₄` hyperplane. So P-iso reduces to the choice of 4D point group, which the corpus does not yet fix. The per-axis reflection in the hypercubic case is the per-direction form of the bar reflection, so if the bar reflection is adopted per direction (§8), permutation symmetry plus that reflection gives P-iso.
+
+**Literature.** This is Schur's lemma applied to the vector representation, and the standard lattice-gauge statement that hypercubic symmetry restores rotation invariance at order `k²` (first broken at `k⁴` by `Σ k_μ⁴`). New here is only the check that permutations alone are not enough.
