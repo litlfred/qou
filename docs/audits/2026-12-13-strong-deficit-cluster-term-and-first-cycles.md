@@ -159,6 +159,35 @@ gives one far too large. The same averaged cells put ⁴He and ⁶Li within 6–
 light nuclei and the bulk pull the average in opposite directions; the triangle term
 (≈ +0.64 bond) is what overshoots in the bulk, where every nucleon sits in many triangles.
 
+### q-weighted route average (owner ask, 2026-12-13: "q-strand weighted, like weak vertex averages")
+
+Same average, but each permutation braid `β_w` is weighted by `q^{±2ℓ(w)}/[3]_{q^{±2}}!`. That is the
+weak-vertex Gibbs weight per crossing (`qilp_weight_is_gibbs_up` in
+`QOU/Nuclear/VertexAverageIdentities.lean`), the primary labelling weight, and the relabelling
+weight of PR #11852. Script `route_average_qweighted.py` (a Reading, not preregistered).
+
+| weight | lift | ⁴He (K₄), uniform | ⁶Li (prism), uniform |
+|---|---|---|---|
+| flat (above) | positive | 25.37 MeV, −10.3 % | 30.11 MeV, −5.9 % |
+| `q^{+2ℓ}` | positive | 24.18 MeV, −14.6 % | 29.04 MeV, −9.2 % |
+| `q^{+2ℓ}` | negative | 23.89 MeV, −15.6 % | 28.99 MeV, −9.4 % |
+| `q^{−2ℓ}` | positive | 29.16 MeV, +3.1 % | 31.61 MeV, −1.2 % |
+| `q^{−2ℓ}` | negative | 27.27 MeV, −3.6 % | 31.45 MeV, −1.7 % |
+
+**The `q^{−2ℓ}` rows are not a result.** Under that weight the neutron-rich K₄ clusters lose
+their readout: the averaged trace ratio of nnnn is negative on both lifts (−0.00158, −0.00061)
+and pnnn is negative on the positive lift. The ⁴He ppnn ratio is falling toward that sign change
+(0.00101 against 0.00247 flat), and `L = −ln(ratio)/ln[2]` grows without bound as a ratio nears
+zero. So the closeness to AME comes from sitting near a sign change, and choosing this arm because
+it lands near AME would be selection against the target. The `q^{+2ℓ}` weight, which matches the
+primary labelling and the weak-vertex Gibbs convention, moves both nuclei away from AME (−15 %,
+−9 %) and keeps every cluster ratio positive.
+
+Attack 1 does not change: `c̄₃` is +0.63 / +0.65 (`q^{+2ℓ}`) and +0.62 / +0.65 (`q^{−2ℓ}`). For
+`q^{+2ℓ}` the band `R − 1` is +0.24 … +0.35 against observed +0.093 … +0.026, still rising with
+A. For `q^{−2ℓ}` `c̄₄` has no real value (negative nnnn ratio), so only the `n_tet = 0` arm exists,
+and with the same `c̄₃` it overshoots the same way.
+
 **K₃,₃ (the other cubic 6-vertex graph).** Bare cells read exactly 9.0 on the new evaluator (160 s; it is not planar, about 3e8 operations in 60-digit mpmath). The route-averaged cell run needs 40 such traces with heavier cells, so it was not run here. The prism is the P1 graph with the α + d shape (two triangles joined), so it is the one reported.
 
 ## Strand-route dependence of cell terms (new caution)

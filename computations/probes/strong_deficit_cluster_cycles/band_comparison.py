@@ -50,6 +50,9 @@ res = {}
 for arm_name, cf in coef.items():
     if not arm_name.endswith("uniform"):
         continue
+    if "j" in str(cf["c4bar"]):  # a K4 cluster ratio is negative: no real c4, arm has no readout
+        print(arm_name, "  skipped: c4bar is not real (a K4 trace ratio is negative)")
+        continue
     c3b, c4b = F(cf["c3bar"]), F(cf["c4bar"])
     c3, c4 = {k: F(v) for k, v in cf["c3"].items()}, {k: F(v) for k, v in cf["c4"].items()}
     acc = {b: {"obs": [], "pre0": [], "pre4": [], "tetcount": [], "resolved": []} for b in BANDS}
