@@ -88,3 +88,14 @@ Files: probe [`weak_carrier_census.py`](../../computations/probes/sm_gap_odi6_ov
 Card tap, verbatim option: *"The 5 = V ⊕ W* (a = 3/4)"*. The trace form of the fundamental `5 = V ⊕ W*`
 normalises the Cartan factor, so `a = 3/4` per crossing. This is a named reading (N-table F8), not a
 derivation; no row reads `a`, so nothing moves. Recorded in `docs/coordination/owner-rulings.md`.
+
+## Consistency of the ruling with the other channels (2026-12-13, after the ruling)
+
+The trace form of the `5 = V ⊕ W*` restricts to the trace form of `V` on the `V` block and to that of `W*`
+on the colour block. So a Cartan generator supported on one block has the same norm on either domain:
+weak isospin `T₃` (norm 1/2 on `V` and on the `5`, `t3_norm_domain_independent`) and the colour Cartan
+generators (`colour_norm_domain_independent`). The weak reading at `z_2` and the colour exponents of
+catalogue test T2 (computed on `W` of rank 3) therefore do not move under the ruling. Only the charge `Q`,
+which spans both blocks, sees the domain (`charge_norm_domain_dependent`). So the ruling adds no tension
+with the 2026-12-12 "each channel at its own fundamental" reading: the EM channel's own fundamental is the
+`5`, the smallest representation on which `Q` acts with the corpus charges.

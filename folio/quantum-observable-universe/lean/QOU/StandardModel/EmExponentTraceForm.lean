@@ -123,6 +123,24 @@ theorem a_depends_on_domain :
     (qV 1 ^ 2 * form q5 q5 ≠ q5 1 ^ 2 * form qV qV) ∧
     (q5 1 ^ 2 * form qGen qGen ≠ qGen 13 ^ 2 * form q5 q5) := by decide
 
+/-- `2T₃` on `V` alone. -/
+def tV : Fin 2 → ℤ := ![1, -1]
+
+/-- **Block generators do not see the domain.** `T₃` lives on the `V` block, so its norm is the same
+on `V` and on the `5`: the weak-isospin component of the Cartan factor is domain-independent. -/
+theorem t3_norm_domain_independent : form t5 t5 = form tV tV := by decide
+
+/-- A colour Cartan generator (`diag(1, -1, 0)` on the `W*` block, scaled) has the same norm on the `5`
+as on the rank-3 block alone, so the colour exponents (catalogue test T2, computed on `W` of rank 3) do
+not move when the domain is the `5`. -/
+theorem colour_norm_domain_independent :
+    form (![0, 0, 1, -1, 0] : Fin 5 → ℤ) ![0, 0, 1, -1, 0]
+      = form (![1, -1, 0] : Fin 3 → ℤ) ![1, -1, 0] := by decide
+
+/-- **Only the charge sees the domain.** `Q` spans both blocks, so its norm on the `5` differs from its
+norm on `V` (`9 tr Q²`: `12` against `9`); that difference is the whole content of the ruling. -/
+theorem charge_norm_domain_dependent : form q5 q5 ≠ form qV qV := by decide
+
 end Fundamental
 
 end QOU.StandardModel.EmExponentTraceForm
