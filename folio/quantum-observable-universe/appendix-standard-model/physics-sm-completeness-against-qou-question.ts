@@ -16,11 +16,14 @@ export default conjecture({
     "def:gauge-action-groupoid",
     "conj:gauge-hecke-realization",
     "conj:sm-gauge-truncation",
+    "prop:balanced-writhe-neutral-state-low-strands",
   ],
   cites: [
     "minkowski1977",
     "lohitsiri-tong2020-hypercharge-flt",
     "pdg2024",
+    "bharathram-birman-brendle2026",
+    "magnus-peluso1969",
   ],
   computation: {
     engine: "mpmath",

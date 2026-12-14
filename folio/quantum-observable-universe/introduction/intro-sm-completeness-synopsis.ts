@@ -28,6 +28,7 @@ export default prose({
     "tbl:intro-sm-26-parameters",
     "app:standard-model",
     "prop:qou-flat-d4-operator-exhaustion",
+    "prop:balanced-writhe-neutral-state-low-strands",
     "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
     "thm:qou-operator-exhaustion-vs-physics-sm",
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
@@ -56,6 +57,7 @@ export default prose({
     "thm:post-landing-sm-class-discharges",
   ],
   cites: [
+    "magnus-peluso1969",
     "codata2022",
     "pdg2024",
     "madelung1927",

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-balanced-writhe-neutral-state-low-strands",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:balanced-writhe-neutral-state-low-strands",
+  "kind": "proof",
+  "title": "Proof that no balanced-writhe neutral state exists on two or three strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-balanced-writhe-neutral-state-low-strands",
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package",
+  "text": "balanced-writhe-neutral-state-low-strands-proof.md",
+  "provenance": "authored"
+}

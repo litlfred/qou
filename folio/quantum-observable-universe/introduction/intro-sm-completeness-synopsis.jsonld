@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
     "papers/quantum-observable-universe/blocks/app-standard-model",
     "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/prop-balanced-writhe-neutral-state-low-strands",
     "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
     "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
     "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
@@ -45,6 +46,7 @@
     "papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges"
   ],
   "cites": [
+    "references/magnus-peluso1969",
     "references/codata2022",
     "references/pdg2024",
     "references/madelung1927",

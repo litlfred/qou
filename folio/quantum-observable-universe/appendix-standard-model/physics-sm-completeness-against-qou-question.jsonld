@@ -20,12 +20,15 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
-    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation",
+    "papers/quantum-observable-universe/blocks/prop-balanced-writhe-neutral-state-low-strands"
   ],
   "cites": [
     "references/minkowski1977",
     "references/lohitsiri-tong2020-hypercharge-flt",
-    "references/pdg2024"
+    "references/pdg2024",
+    "references/bharathram-birman-brendle2026",
+    "references/magnus-peluso1969"
   ],
   "tags": [
     "appendix",

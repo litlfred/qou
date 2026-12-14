@@ -3761,6 +3761,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "vanrietvelde-hohn-giroud-castro-ruiz2020" },
   { id: "toen-vaquie2009" },
   { id: "bigelow1999" },
+  { id: "magnus-peluso1969" },
+  { id: "bharathram-birman-brendle2026" },
   { id: "cooper-long1997" },
   // Electrical networks, Kramers/Bovier metastability, & reactance (collision open issues, 2026-12-01)
   { id: "doyle-snell1984" },
