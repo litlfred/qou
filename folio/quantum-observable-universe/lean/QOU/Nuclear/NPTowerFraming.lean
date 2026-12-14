@@ -30,3 +30,21 @@ theorem hbar_pow_even {q qi : R} (hq : q * qi = 1) (k : ℕ) :
   rw [hbar_sq hq, mul_pow]
 
 end QOU.Nuclear.NPTowerFraming
+
+namespace QOU.Nuclear.NPTowerFraming
+
+variable {R : Type*} [CommRing R]
+
+/-- **The braid's Galois-paired diagonal inverts the tower.** With `q(1 − ħ) = 1`, the diagonal
+`D(q, q⁻¹) = 1 − ħ²` of the ħ-jets of the braid eigenvalue `q` and its bar image `q⁻¹ = 1 − ħ` is the inverse of
+the tower `T = D(q, q)` (probe F1, F2). -/
+theorem tower_mul_bar_diagonal {H T : R} (hT : T * (1 - H ^ 2) = 1) : T * ((1 - H) * (1 + H)) = 1 := by
+  linear_combination hT
+
+/-- **The framing-free tower is Fibonacci in ħ.** If `q(1 − ħ) = 1` and `T_sym(3 − q − q⁻¹) = 1` with
+`q⁻¹ = 1 − ħ`, then `T_sym(1 − ħ − ħ²) = 1 − ħ`. -/
+theorem tsym_fibonacci {q H Ts : R} (hq : q * (1 - H) = 1)
+    (hTs : Ts * ((1 + 1 + 1) - q - (1 - H)) = 1) : Ts * (1 - H - H ^ 2) = 1 - H := by
+  linear_combination (1 - H) * hTs + Ts * hq
+
+end QOU.Nuclear.NPTowerFraming

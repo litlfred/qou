@@ -34,3 +34,28 @@ In the C3 cell [2]q²(t/3)T:
 So premise N comes down to how the ħ-tower is framed. The framing-free tower T_sym is a candidate
 reading. It moves the n–p cell by +0.11 percentage points but does not close the gap. It changes a
 production number, so adopting it is the owner's call. Nothing is changed here.
+
+## Part 2: the tower's framing, from the braid (owner card 21:08Z "Probe the tower's framing first")
+
+- Preregistration: `PREREGISTRATION-tower-framing.md` (commit 800102456).
+- Probe: `probe_tower_framing.py`. Result: `result_tower_framing.json`.
+- Lean: `tower_mul_bar_diagonal` and `tsym_fibonacci` in `NPTowerFraming.lean`. Axioms are propext
+  and Quot.sound.
+
+All preregistered predictions held (F1–F5). The Hecke eigenvalues of the braiding are q and −q⁻¹.
+With their bar images, written in the ħ-jet coordinate (q = Σħ^n, q⁻¹ = 1 − ħ), they give 16 jet
+diagonals D(x, y) = Σ c_n(x)c_n(y)ħ^{2n}:
+
+- D(q, q) = T, the corpus tower. Self-pairing the eigenvalue q gives the framing q^{−n} per level.
+- D(q, q⁻¹) = 1 − ħ² = T⁻¹. Pairing the eigenvalue with its Galois image gives exactly the
+  inverse of the tower.
+- Every diagonal that involves a bar image is a polynomial of degree ≤ 2 in ħ. Only D(±q, ±q) is
+  an infinite tower.
+- None of the 16 equals ±T_sym. T_sym = (1 − ħ)/(1 − ħ − ħ²) has Fibonacci jet coefficients, which
+  no product of braid-eigenvalue jets produces.
+
+**Verdict.** The braid gives T, with its framing q^{−n} per level. The framing-free T_sym has no
+braid origin among these pairings, so it is not supported, and premise N stays with the corpus T.
+What remains open in N is the reason the tower is the self-pairing D(q, q) of the eigenvalue q,
+rather than its Galois pairing D(q, q⁻¹), which is T⁻¹. That is the same "mode and pairing" datum
+as D1/D2 in the 2026-12-04 audit, now stated in braid terms.
