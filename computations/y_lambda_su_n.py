@@ -178,13 +178,40 @@ def schur_principal(shape: tuple[int, ...], N: int | float,
     return num / den
 
 
-def y_lambda_su_n(n: int, q: "mp.mpf", N: int | float) -> dict:
+def partitions_capped(n: int, N, max_rows: int | None) -> list[tuple[int, ...]]:
+    """Partitions of `n`, or only those with at most `max_rows` rows.
+
+    The cap is exact only where every dropped weight is exactly 0: by
+    hook-content, s_λ(1, q, …, q^{N-1}) = 0 for an integer `N` and a shape with
+    more than `N` rows (the cell `(N+1, 1)` gives `[N + (−N)]_q = [0]_q`). So
+    `max_rows` must be at least `N`, and `N` must be an integer; anything else
+    raises rather than dropping a nonzero weight.
+    """
+    if max_rows is None:
+        return partitions_of(n)
+    if int(N) != N or max_rows < N:
+        raise ValueError(
+            f"max_rows={max_rows} is exact only for an integer N <= max_rows; "
+            f"got N={N}")
+    if max_rows == 2:
+        return [(n - k, k) if k else (n,) for k in range(n // 2 + 1)] if n else [()]
+    return [sh for sh in partitions_of(n) if len(sh) <= max_rows]
+
+
+def y_lambda_su_n(n: int, q: "mp.mpf", N: int | float,
+                  max_rows: int | None = None) -> dict:
     """`{λ: y_λ}` for the SU(N) Markov trace on `H_n(q)`.
 
     Normalised so `Σ_λ y_λ f^λ = 1`, i.e. `tr_M(1) = 1` — the same
     normalisation `y_lambda_at` uses, so the two are directly comparable.
+
+    `max_rows` (opt-in, default `None` = every partition): return only the
+    shapes with at most that many rows. The omitted weights are exactly 0 and
+    add nothing to the normalisation, so the returned values are unchanged
+    (`partitions_capped`; preregistration
+    `probes/two_row_y_lambda/PREREGISTRATION.md`).
     """
-    shapes = partitions_of(n)
+    shapes = partitions_capped(n, N, max_rows)
     s = {sh: schur_principal(sh, N, q) for sh in shapes}
     Z = mp.fsum(s[sh] * f_lambda(sh) for sh in shapes)
     if Z == 0:
@@ -233,15 +260,17 @@ def schur_principal_sym(shape: tuple[int, ...], N: int, q):
     return sp.cancel(num / den)
 
 
-def y_lambda_su_n_symbolic(n: int, q, N: int = 2) -> dict:
+def y_lambda_su_n_symbolic(n: int, q, N: int = 2,
+                           max_rows: int | None = None) -> dict:
     """`{λ: y_λ}` for the SU(N) Markov trace on `H_n(q)`, EXACT in `q`.
 
     Symbolic twin of `y_lambda_su_n`, same normalisation `Σ_λ y_λ f^λ = 1`.
     `N = 2` is registry convention **D**; at that value `z_from_weights` returns
     `q³/(q²+1)` identically, which the self-test checks symbolically.
+    `max_rows` as in `y_lambda_su_n`.
     """
     import sympy as sp
-    shapes = partitions_of(n)
+    shapes = partitions_capped(n, N, max_rows)
     s = {sh: schur_principal_sym(sh, N, q) for sh in shapes}
     Z = sp.cancel(sp.together(sum(s[sh] * f_lambda(sh) for sh in shapes)))
     if Z == 0:

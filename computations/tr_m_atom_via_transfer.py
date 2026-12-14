@@ -156,7 +156,8 @@ def tr_m_atom_zn(Z: int, N: int, *, m_pp: int = 1, m_pn: int = 1,
     # would regress the validated 50-dps χ). A custom q is threaded to
     # BOTH y_λ and χ so the trace is evaluated consistently at that q.
     y_q = Q0 if q is None else q
-    y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, y_q).items()}
+    y = {tuple(k): mp.mpf(str(v))
+         for k, v in y_lambda_at(n, y_q, max_rows=max_rows).items()}
     # The cap is decided from the weights actually in hand, not assumed.
     two_row = all(v == 0 for lam, v in y.items() if len(lam) > 2)
     if max_rows is not None and any(

@@ -4,6 +4,7 @@ export default proof({
   label: "prf:depth-2-identification-bloch-suslin",
   title: "Argument for the depth-2 identification (Bloch–Suslin)",
   uses: ["conj:depth-2-identification-bloch-suslin"],
+  cites: ["suslin1991"],
   authorNotes: [
     {
       kind: "note",

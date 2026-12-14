@@ -32,7 +32,7 @@ formula; Mathlib has only the ungraded `FDRep.average_char_eq_finrank_invariants
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.WeightedMonomialInvariants
+namespace WeightedMonomialInvariants
 
 open MvPolynomial
 
@@ -44,7 +44,6 @@ theorem finrank_weightedHomogeneousSubmodule_eq_ncard
     (hfin : {d : σ →₀ ℕ | Finsupp.weight w d = m}.Finite) :
     Module.finrank R (weightedHomogeneousSubmodule R w m) =
       {d : σ →₀ ℕ | Finsupp.weight w d = m}.ncard := by
-  classical
   haveI : Fintype {d : σ →₀ ℕ | Finsupp.weight w d = m} := hfin.fintype
   rw [weightedHomogeneousSubmodule_eq_finsupp_supported]
   have h := (Finsupp.supportedEquivFinsupp (M := R) (R := R)
@@ -64,7 +63,6 @@ theorem finrank_eq_ncard_of_catalogue
 theorem finite_fiber_of_pos_degree {A : Type*} [AddCommMonoid A] [Finite σ]
     (deg : σ → ℕ) (hdeg : ∀ i, 0 < deg i) (ch : σ → A) (n : ℕ) (a : A) :
     {d : σ →₀ ℕ | Finsupp.weight (fun i => ((deg i, ch i) : ℕ × A)) d = (n, a)}.Finite := by
-  classical
   haveI := Fintype.ofFinite σ
   have hsub : {d : σ →₀ ℕ | Finsupp.weight (fun i => ((deg i, ch i) : ℕ × A)) d = (n, a)} ⊆
       (fun f : σ → ℕ => Finsupp.equivFunOnFinite.symm f) '' (Set.pi Set.univ fun _ => Set.Iic n) := by
@@ -125,5 +123,5 @@ theorem toy_neutral_degree_two :
     subst h
     simp
 
-end QOU.MathlibExt.WeightedMonomialInvariants
+end WeightedMonomialInvariants
 
