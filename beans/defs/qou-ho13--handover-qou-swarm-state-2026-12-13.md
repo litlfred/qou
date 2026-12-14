@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T04:03:26Z
+updated_at: 2026-12-14T04:19:44Z
 parent: qou-s028
 ---
 
@@ -245,10 +245,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 03:18Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 04:09Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T03:18Z — EPW running on NC Na chain (/tmp/na/ncchain), coarse q unfolding ~60%; crash cause was my nosym nscf.
+Updated: 2026-12-14T04:09Z — EPW fine-grid step running on NC Na chain (/tmp/na/ncchain); crash cause was my nosym nscf.
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -408,10 +408,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 03:59Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 04:15Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T03:59Z
+Updated: 2026-12-14T04:15Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -717,3 +717,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T03:31:35Z: pulled section files.
 - 2026-12-14T03:47:34Z: pulled section files.
 - 2026-12-14T04:03:26Z: pulled section files.
+- 2026-12-14T04:19:44Z: pulled section files.
