@@ -395,3 +395,16 @@ symbol: $|\mathrm{dem}|$.** In prose, *deficit-free*, *deficit closure*, and
 (as in [Li-6: post-magic operator transition](#ex:li6-derived-nf) and
 [O-16: doubly magic at $Z = N = 8$](#ex:o16-derived-nf)), whereas the mathematical
 symbol is always $|\mathrm{dem}|$ and never $|\mathrm{def}|$.
+
+## Translation generators $P_\mu$ and the mass-shell quadric $P^2$
+
+The four-momentum of a free field is written $P_\mu$ and called the
+*translation generators*; in light-cone coordinates
+$P_{\alpha\dot\alpha}$ has entries $P_0, P_1, P_2, P_3$. The wave operator is the
+mass-shell quadric
+$P^2 = \det P_{\alpha\dot\alpha} = P_0P_3 - P_1P_2$, never $\square$.
+
+| Symbol | Paper use | Avoided use | Resolution |
+|--------|-----------|-------------|------------|
+| $\square$ | **Young-diagram cell** ($d_\square$, $c(\square)$, $h(\square)$) | d'Alembertian | Write the wave operator as $P^2$ (Lean `transSq`) |
+| $P_\mu$ | **Translation generators** (four-momentum of a free field) | — | Distinct from the braid q-momentum $p_q(\beta)$ of [the q-momentum](#def:q-momentum), which is a braid exponent sum |
