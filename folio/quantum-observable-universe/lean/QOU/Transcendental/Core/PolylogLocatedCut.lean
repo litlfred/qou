@@ -59,14 +59,4 @@ theorem realPolylog_convergesTo_of_abs_lt {x : ℝ} (hx : |x| < 1) (s : ℕ) :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, realTerm s x k) (realPolylog s x) :=
   convergesTo_tsum_of_abs_le_geometric (abs_nonneg x) hx (realTerm_abs_le_pow hx s)
 
-theorem abs_term_re_le (s : ℕ) (z : ℂ) (k : ℕ) : |(term s z k).re| ≤ realTerm s ‖z‖ k :=
-  (Complex.abs_re_le_norm _).trans (norm_term s z k).le
-
-theorem abs_term_im_le (s : ℕ) (z : ℂ) (k : ℕ) : |(term s z k).im| ≤ realTerm s ‖z‖ k :=
-  (Complex.abs_im_le_norm _).trans (norm_term s z k).le
-
-theorem realTerm_norm_eq_abs (s : ℕ) (z : ℂ) (k : ℕ) :
-    realTerm s ‖z‖ k = |realTerm s ‖z‖ k| :=
-  (abs_of_nonneg (realTerm_nonneg (norm_nonneg z) s k)).symm
-
 end QOU.Transcendental.PolylogLocatedCut

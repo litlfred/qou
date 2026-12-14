@@ -52,7 +52,6 @@ open Complex
 
 /-! ### Definitions -/
 
-
 /-- The polylogarithm of natural weight `s`: `Li_s(z) = ∑_{n ≥ 1} zⁿ / nˢ`,
 indexed from `n = 0` with numerator `z^(n+1)`. -/
 noncomputable def polylog (s : ℕ) (z : ℂ) : ℂ :=
@@ -65,16 +64,7 @@ noncomputable def realPolylog (s : ℕ) (x : ℝ) : ℝ :=
 /-- `Li_s z` is the sum of its terms `term s z n`. -/
 theorem polylog_eq_tsum_term (s : ℕ) (z : ℂ) : polylog s z = ∑' n, term s z n := rfl
 
-/-! ### Elementary term estimates -/
-
-
-/-- The norm of a complex term is the real term at `‖z‖`:
-`‖z^(n+1)/(n+1)^s‖ = ‖z‖^(n+1)/(n+1)^s`. -/
-theorem norm_term (s : ℕ) (z : ℂ) (n : ℕ) : ‖term s z n‖ = realTerm s ‖z‖ n := by
-  rw [term, realTerm, norm_div, norm_pow, norm_pow, Complex.norm_natCast]
-
 /-! ### Power series and analyticity -/
-
 
 /-- Every coefficient of `Li_s` has norm at most `1`. -/
 theorem norm_coeff_le_one (s n : ℕ) : ‖coeff s n‖ ≤ 1 := by

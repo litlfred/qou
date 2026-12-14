@@ -8,7 +8,7 @@ $$
 $$
 This is a polynomial identity in $h$: it uses no division and no sign information, so it holds over any commutative ring containing $h$. It is the structural core of the proposition: the change in net coefficient from proton to neutron is proportional to the proton's own coefficient.
 
-**Step 2: removing the absolute value.** The $Q$-value uses $|\mathrm{net}(n) - \mathrm{net}(p)|$, so we need the sign of $-h\,\mathrm{net}(p)$. In the aether regime $q > 1$ we have $0 < h < 2$. Then $h > 0$, and $\mathrm{net}(p) = 1 - \tfrac h2 > 0$ because $h < 2$. Hence $-h\,\mathrm{net}(p) < 0$ and
+**Step 2: removing the absolute value.** The $Q$-value uses $|\mathrm{net}(n) - \mathrm{net}(p)|$, so the sign of $-h\,\mathrm{net}(p)$ is needed. In the aether regime $q > 1$ one has $0 < h < 2$. Then $h > 0$, and $\mathrm{net}(p) = 1 - \tfrac h2 > 0$ because $h < 2$. Hence $-h\,\mathrm{net}(p) < 0$ and
 $$
 |\mathrm{net}(n) - \mathrm{net}(p)| = h\,\mathrm{net}(p).
 $$
@@ -20,7 +20,7 @@ $$
 $$
 This agrees with the closed form $\mathfrak{Q}_\beta = m_e(2-h)h/(2q(q-1))$ of [the symbolic $Q$-value](#prop:neutron-qvalue-symbolic), since $h\,\mathrm{net}(p) = h(2-h)/2$.
 
-**Step 4: the binding dressing.** Since $h > 0$ we may divide Step 3 by $h$, getting $\mathfrak{E}_0\,\mathrm{net}(p) = \mathfrak{Q}_\beta/h$. Here $\mathfrak{E}_0$ is well defined because $q > 1$ makes $q(q-1) \neq 0$. Multiplying by an arbitrary $\Delta\mathrm{tr}$ gives
+**Step 4: the binding dressing.** Since $h > 0$, Step 3 may be divided by $h$, giving $\mathfrak{E}_0\,\mathrm{net}(p) = \mathfrak{Q}_\beta/h$. Here $\mathfrak{E}_0$ is well defined because $q > 1$ makes $q(q-1) \neq 0$. Multiplying by an arbitrary $\Delta\mathrm{tr}$ gives
 $$
 \mathfrak{E}_0\cdot\mathrm{net}(p)\cdot\Delta\mathrm{tr} = \mathfrak{Q}_\beta\cdot\frac{\Delta\mathrm{tr}}{h},
 $$

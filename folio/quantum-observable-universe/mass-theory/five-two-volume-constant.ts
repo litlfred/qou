@@ -22,6 +22,8 @@ export default proposition({
   ],
   cites: ["thurston1978", "neumann-zagier1985", "culler2024", "ohtsuki2016", "riley1972", "ratcliffe"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status: \"The volume conjecture for $5_2$ \\cite{ohtsuki2016} is not formalised.\"" },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"The formalisation proves the edge equations at $y_1$; it does not state the converse.\"" },
     {
       kind: "note",
       date: "2026-12-07",
