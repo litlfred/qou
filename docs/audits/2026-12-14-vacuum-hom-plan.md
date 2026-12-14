@@ -21,3 +21,22 @@ Clebsch–Gordan multiplicity of V₀.
 | H4 | Assemble `finrank K (𝟙 ⟶ X) = 2` in `Karoubi (TLCat K δ)` | open |
 
 No measured value enters.
+
+## H2 in detail (surveyed 2026-12-14 against main)
+
+Available on main: `TLRect.TLDiagram n m` (balanced words; a diagram is determined by its
+boundary matching, `ext_partner`); `Cup N`, `Cap N`, `Cap_comp_Cup = Uₙ`, `Cup_comp_Cap` (one loop);
+the Karoubi monoidal structure (`KaroubiTLBraided`); `jw_mul_mul_jw` (`p_n x p_n = ε(x) p_n`, so
+`p_n Uᵢ = 0`); `TLRectBridge.finrank_eq_catalan`.
+
+Steps:
+- H2a (combinatorial, general): in a non-crossing perfect matching of `0 → N` every arc encloses
+  an innermost arc joining two adjacent points; so a matching with an arc inside a block has an
+  arc joining two adjacent points of that block. Statement on `partner` of a `TLDiagram 0 N`.
+- H2b: a diagram `d : 0 → N` with an arc joining adjacent `i, i+1` factors as `d' ≫ Cupᵢ`
+  (whiskered cup), via `comp_eq_some`.
+- H2c: `Cupᵢ ≫ (p_a ⊗ …)` is `0` when `i, i+1` lie in one block: from `p_n Uᵢ = 0` and
+  `Uᵢ = Capᵢ ≫ Cupᵢ`, composing with `Cupᵢ` gives `δ · (Cupᵢ ≫ p) = 0`, and `δ` is a unit.
+- H2d: the two admissible diagrams (from H1) written as `TLDiagram 0 16`; the matchings with no
+  intra-block adjacent arc are exactly these two (H1's count connected to `partner`).
+- H2e: spanning, `Hom(𝟙, X) = span {d₁ ≫ P, d₂ ≫ P}`, so `finrank ≤ 2`.
