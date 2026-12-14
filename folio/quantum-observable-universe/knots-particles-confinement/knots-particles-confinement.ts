@@ -402,6 +402,7 @@ export default chapter({
         "gamma-gamma-endpoint-selection-proof",
         "live-blocks-audible",
         "twist-block-constraints",
+        "classical-closure-order",
       ],
     }),
 
