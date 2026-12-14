@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T09:46:39Z
+updated_at: 2026-12-14T10:02:35Z
 parent: qou-s028
 ---
 
@@ -70,6 +70,29 @@ None for the owner. Both cards answered 23:34Z (admit; narrow statements).
 
 #### Next step
 Wait for the steward's two QA entries, then the merge; afterwards rebase PR 14221 (renames + Decidable membership instance).
+
+<!-- file:section-bring-theta-abelian-n6.md (modified 2026-12-14 10:01Z) -->
+#### Bring theta, abelian images n ≥ 6 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7)
+
+Updated 2026-12-14T10:25Z.
+
+- **Status:** PR litlfred/qou#14234 open (issue #14233), head b83a10931, owner tapped "Open the PR" 09:59Z. Waiting on merge steward.
+- **Result:** A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 (scope b; a V4 summand needs an orbit of ≥ 5 canonical reduction curves with disjoint insides of ≥ 2 punctures). For n ≥ 10 a non-trivial one exists, rank 4 (five 2-strand tubes, sum-zero twist lattice), checked exactly on the Artin action of B_10. It is A5- but not S5-equivariant.
+- **Files:** `docs/audits/2026-12-14-bring-theta-abelian-images.md`; `computations/probes/bring_theta_abelian_n6/` (preregistration commit `44b90d91c`, probe, output); Lean `MathlibExt/A5OrbitBound.lean` (sorry-free, lean-direct exit 0, axioms propext/choice/Quot.sound only).
+- **Bean:** qou-60sp stays open (non-abelian case; S5-equivariant abelian at n ≥ 10 unsettled).
+- **Siblings:** n = 4 δ² thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj; non-abelian n ≥ 5 thread depends on this abelian n ≤ 9 result.
+
+<!-- file:section-bring-theta-reducible-n5.md (modified 2026-12-14 10:01Z) -->
+#### Bring theta, non-abelian images with reducible/periodic centraliser, n ≥ 5 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)
+
+Updated 2026-12-14T10:40Z.
+
+- **Status:** result done and pushed on branch `claude/project-thread-t97dl7` (head `78af05236`, stacked on PR 14219's branch). No PR yet: waiting on the owner's math-PR card in this thread.
+- **Result:** every A5-equivariant map π1(Bring) → B_n is trivial for n ≤ 9, any image (scope b; induction on the canonical reduction system, exponent sum on periodic braids, Δ(2,5,5) has no nontrivial map to a group of order prime to 5). For n ≥ 10 a nontrivial abelian one exists (exact check on B_10). Non-abelian examples by induction from point stabilisers: n = 60 (C3 orbit, genus-2 quotient), n = 90, n = 180.
+- **Open:** non-abelian images for 10 ≤ n ≤ 59.
+- **Files:** `docs/audits/2026-12-14-e4-reducible-centralisers.md`; `computations/probes/bring_theta_vertex_e4_reducible/` (preregistration commit `e15398702`, n = 10 probe + output); Lean `MathlibExt/EquivariantReducibleImages.lean` (sorry-free, lean-direct exit 0, axioms propext/choice/Quot.sound only).
+- **Bean:** qou-60sp stays open.
+- **Siblings:** abelian thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7 (branch u6aw74, cited); n = 4 thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj.
 
 <!-- file:section-chiral-bits-torsor.md (modified 2026-12-14 01:02Z) -->
 #### Section: chiral bits / one-bit torsors (thread "Test whether three chiral choices are one bit")
@@ -164,10 +187,10 @@ Updated: 2026-12-06T18:50Z
 - Sibling: reduced-mass thread PR 13813 (ShellChainInertiaU).
 - Open: name clash tau (electron trace here vs localisation coefficient in PR 11298); Roberts-Grant primary paper.
 
-<!-- file:section-e4-bring-theta.md (modified 2026-12-14 09:35Z) -->
+<!-- file:section-e4-bring-theta.md (modified 2026-12-14 09:58Z) -->
 #### E4: Bring H1 / theta indexing of braid words (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj)
 
-Updated 2026-12-14T09:55Z.
+Updated 2026-12-14T09:58Z.
 
 - **Status:** work is done and pushed. The PR is open and ready for review. The thread is idle and waiting on review or merge.
 - **PR:** litlfred/qou#14219, head `ba716d966` on branch `claude/project-thread-wjooh0`. Issue #14215. CI: the dispatch check was skipped; no failures. Merge goes through the merge steward (rebase-merge).
@@ -183,7 +206,8 @@ Updated 2026-12-14T09:55Z.
 - **Addendum 3 (new):** for every n ≥ 3, including 5 and 6, there is no A5-equivariant map whose image has centraliser Z(B_n). The exponent sum detects all torsion in B_n/Z, and Ab Δ(2,5,5) = ℤ/5. Lean is sorry-free.
 - **Addendum 4 (new):** abelian equivariant images vanish for n ≤ 5. A non-abelian image has no pseudo-Anosov in its centraliser. The §6 rank claim is corrected.
 - **Open questions:** non-abelian images with a periodic or reducible centraliser (n ≥ 4; for n = 4 only p ~ δ²), and abelian images for n ≥ 6.
-- **Next step:** n = 4 with p ~ δ². Show the b_δ can be chosen to centralise p, then induct through B_2(D*) ⊂ B_3.
+- **Next step:** this thread is standing down on n = 4. Its δ² case is covered by the sibling thread "Close Bring theta reducible centralisers, n ≥ 5" (cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB), whose induction covers n ≤ 9. Abelian images for n ≥ 6 are with the thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7. Both cite §6–§8 of PR 14219. Remaining work here: review their results, and add the cited references to folio/references.
+- **Sibling result (abelian thread):** branch claude/project-thread-u6aw74, head ce6b62202, docs/audits/2026-12-14-bring-theta-abelian-images.md. Abelian images vanish for n ≤ 9 and exist at n = 10, rank 4. The n = 10 example is A5- but not S5-equivariant. That PR is waiting on the owner's card.
 
 <!-- file:section-haag-duality-e2.md (modified 2026-12-13 23:05Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
@@ -352,7 +376,7 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 09:46Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 10:00Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
 Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no further timed refreshes until then.
@@ -381,7 +405,7 @@ Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no 
 - The Cromwell 1989 bibliography metadata is unverified: doi.org is blocked from the sandbox.
 
 #### Next step
-Owner chose option A (full build in stages), card 09:22Z. Finding: the corpus already had stages 1-3 (HeckeTemperleyLieb strong_exchange; SeminormalRep.ocneanuMarkovTraceColimit, the Ocneanu trace at every z). My stage-1 file duplicated strong_exchange and is in the Recycle Bin (fsh-guts 641f43ae5). Stage 4 done: QOU/StandardModel/MFWOcneanuInstance.lean makes the genuine Ocneanu trace a model of the MFW axioms (a = z, delta = 1, Hecke parameter q - q^-1), sorry-free. PR #14230 (repurposed), branch claude/project-thread-z5xvy2.
+Owner chose option A (full build in stages), card 09:22Z. Finding: the corpus already had stages 1-3 (HeckeTemperleyLieb strong_exchange; SeminormalRep.ocneanuMarkovTraceColimit, the Ocneanu trace at every z). My stage-1 file duplicated strong_exchange and is in the Recycle Bin (fsh-guts 641f43ae5). Stage 4 done: QOU/StandardModel/MFWOcneanuInstance.lean (generic ring) makes the colimit trace of any Markov trace family, hence the Ocneanu trace, a model of the MFW axioms (a = z, delta = 1), sorry-free, ratchet clean. Waiting on the merge steward. PR #14230 (repurposed), branch claude/project-thread-z5xvy2.
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
@@ -760,3 +784,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T09:35:27Z keeper: added §2b (state 2026-12-14 per owner request) and pulled section files.
 - 2026-12-14T09:44:04Z keeper: added Bring swarm threads to §2b.
 - 2026-12-14T09:46:39Z keeper: pulled section files (15-min cycle).
+- 2026-12-14T10:02:35Z keeper: pulled section files (15-min cycle).
