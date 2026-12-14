@@ -285,3 +285,24 @@ Normalisation check: ∫ρ reproduces A to 10⁻⁵ on every shell. Production's
   a reading (κ_ss for the kinetic half) with a derivation (κ_k from the site-sum density), and it moves Q_β by 7.6
   points. About +1.0 MeV in (N−Z)²/A is still missing. The virial half (κ_ss and the D(D+4) shape) is still the
   reading the owner labelled on 2026-12-11. The local-density caveat of arm K applies.
+
+## 15. Arm F2: surface softening of the virial half (addendum 11, owner card 23:12Z)
+
+`fermi-split.json` now also carries the ∫ρ² fit. The contact isovector reading gives **κ_v = 2.354** on the Y½
+profile (relative fit rms 1.3 %) and 0.574 on Y4. F1 was rerun with the extended script and is unchanged.
+
+| Arm | κ (kinetic, virial) | Binding | Q_α | Q_β (1009 / 1013) | κ_S | Three-term residual (vol, surf, asym); rms |
+|---|---|---|---|---|---|---|
+| O1 | 2.03, 2.03 | 2.33 % | 47.8 % | 25.4 / 25.5 % | 0.086 | −0.30, +2.33, +1.56; 1.97 MeV |
+| F1 | 1.60, 2.03 | 2.11 % | 46.5 % | 17.8 / 18.0 % | 0.051 | −0.30, +2.28, +0.98; 1.98 MeV |
+| F2 | 1.60, 2.35 | 2.28 % | 47.6 % | 23.1 / 23.2 % | 0.076 | −0.31, +2.34, +1.41; 1.96 MeV |
+
+* The predictions held: κ_v = 2.35 lies in [1.6, 2.4] and above κ_k. Because it is above 2.03, the virial half softens
+  and the residual rises again, from 0.98 to 1.41. **F2 fails.**
+* **Reading.** The two derived surface factors bracket production's κ_ss: 1.60 for the kinetic half and 2.35 for a
+  contact potential half. Production's 2.03 sits between them. With both derived, the scores come back almost to O1.
+  So surface softening is not where the missing symmetry stiffness is. It must be in the **bulk** size of the
+  potential half, the "potential = kinetic" virial equality. The residual asks for about 1.4 MeV more there (about 11 %
+  of a_kin).
+* F1 stays the best arm (Q_β 17.8 %). Its κ_k is derived, but it pairs that κ_k with an underived κ_ss on the other
+  half.
