@@ -48,3 +48,18 @@ and the lemma is equivalent to **End_H(W) = k** for the three-dimensional W.
 
 Steps 3–4 are the substantive part. Each is a finite computation in the eight-generator
 presentation, of the same kind as the normaliser collapse above.
+
+## Literature (2026-12-14)
+
+No algebraic classification of the Hopf quotients of O_q(SL₂) at generic q was found. The nearest
+source is arXiv:1912.03113 (§8.1). It lists such a classification as an open question, and
+classifies only the coideal subalgebras of U_q(sl₂), citing Vocke. Podleś (1995) is compact and
+C*-algebraic. The target lemma is therefore new work, not a transcription of a published proof.
+
+## Why degree two is not enough
+
+Restricted to the degree-two coefficients, the kernel of π is a coideal of the matrix coalgebra
+C_V ⊗ C_V. The possible quotients there include the binary dihedral pattern (the subalgebra
+k ⊕ (k ⊕ M₂) ⊂ k ⊕ M₃). That pattern is excluded only by a degree-three identity, the b·(ad − da)
+computation above. So the proof must use associativity in degree three, not the coalgebra
+structure alone.
