@@ -23,6 +23,9 @@
 
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic
 
 namespace QOU.BraidKnot
 
@@ -310,3 +313,124 @@ theorem figure_eight_hoefsmit_trace (q : ℝ) (hq : 1 < q) :
   ring
 
 end QOU.BraidKnot
+
+/-! ## The Hoefsmit form of `H₃(q)`, checked against the Hecke and braid relations
+
+For every partition of `3` the Hoefsmit matrices are written out on the standard
+tableaux and the defining relations of `H₃(q)` are proved, over any commutative ring in
+which `q` and `1 + q²` are units and `a₋₂ a₂ + 1` has a square root `b`
+(`real_instance` shows such data exist over `ℝ`). Ring-first: `qi = q⁻¹` and
+`u = (1 + q²)⁻¹` are carried with their defining equations, so no division appears.
+The general-`λ` statement is cited (Hoefsmit 1974, Thm. 2.3.1; Ram 1997, Thms. 3.22–3.23).
+-/
+
+set_option autoImplicit false
+
+namespace QOU.BraidKnot
+namespace HoefsmitH3
+
+variable {R : Type*} [CommRing R]
+
+/-- In any `2 × 2` block of the rational seminormal form the off-diagonal entries
+`q⁻¹ + a_ρ` and `q⁻¹ + a_{−ρ}` multiply to `a_ρ a_{−ρ} + 1`, given only
+`a_ρ + a_{−ρ} = q − q⁻¹`; this is what lets a rescaling of `v_{sᵢ s}` make the block
+symmetric with `b² = a_ρ a_{−ρ} + 1`. -/
+theorem offdiag_product {q qi a a' : R} (hq : q * qi = 1) (htr : a + a' = q - qi) :
+    (qi + a) * (qi + a') = a * a' + 1 := by
+  linear_combination qi * htr + hq
+
+/-- Hoefsmit diagonal entry at axial distance `ρ = −2`: `a₋₂ = −q⁻¹ (1 + q²)⁻¹`
+(`qi = q⁻¹`, `u = (1 + q²)⁻¹`). -/
+def aNeg2 (qi u : R) : R := -qi * u
+
+/-- Hoefsmit diagonal entry at axial distance `ρ = +2`: `a₂ = q³ (1 + q²)⁻¹`. -/
+def aPos2 (q u : R) : R := q ^ 3 * u
+
+/-- `ρ_{(2,1)}(σ₁)` on the standard tableaux `s = [[1,2],[3]]`, `t = [[1,3],[2]]`:
+`1, 2` share a row in `s` (entry `q`) and a column in `t` (entry `−q⁻¹`). -/
+def sigma1 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, -qi]
+
+/-- `ρ_{(2,1)}(σ₂)`: `t = s₂ s` is the swap of `2, 3`; the axial distance
+`c(3) − c(2)` is `−2` in `s` and `+2` in `t`; `b` is the off-diagonal entry. -/
+def sigma2 (q qi u b : R) : Matrix (Fin 2) (Fin 2) R := !![aNeg2 qi u, b; b, aPos2 q u]
+
+section
+variable {q qi u b : R} (hq : q * qi = 1) (hu : u * (1 + q ^ 2) = 1)
+include hq hu
+
+/-- The two diagonal entries are Hoefsmit's `a_ρ = (q − q⁻¹)/(1 − q^{−2ρ})` at `ρ = ∓2`,
+in division-free form `a_ρ · (1 − q^{−2ρ}) = q − q⁻¹`. -/
+theorem entries_hoefsmit :
+    aNeg2 qi u * (1 - q ^ 4) = q - qi ∧ aPos2 q u * (1 - qi ^ 4) = q - qi := by
+  unfold aNeg2 aPos2
+  constructor
+  · linear_combination (-qi * (1 - q ^ 2)) * hu + q * hq
+  · linear_combination (q - qi) * hu + q * u * hq
+      - qi * u * (q ^ 2 * qi ^ 2 + q * qi + 1) * hq
+
+/-- Trace of the `2 × 2` block: `a₋₂ + a₂ = q − q⁻¹`. -/
+theorem trace_block : aNeg2 qi u + aPos2 q u = q - qi := by
+  unfold aNeg2 aPos2; linear_combination (q - qi) * hu + q * u * hq
+
+omit hu in
+/-- Hecke relation for `σ₁`. -/
+theorem hecke_sigma1 : sigma1 q qi * sigma1 q qi = (q - qi) • sigma1 q qi + 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sigma1, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hq
+
+variable (hb : b ^ 2 = aNeg2 qi u * aPos2 q u + 1)
+include hb
+
+/-- Hecke relation for `σ₂`. -/
+theorem hecke_sigma2 :
+    sigma2 q qi u b * sigma2 q qi u b = (q - qi) • sigma2 q qi u b + 1 := by
+  have htr := trace_block hq hu
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sigma2, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination hb + aNeg2 qi u * htr
+  · linear_combination b * htr
+  · linear_combination b * htr
+  · linear_combination hb + aPos2 q u * htr
+
+/-- **Braid relation** `σ₁σ₂σ₁ = σ₂σ₁σ₂` in the Hoefsmit form of `(2,1)`. -/
+theorem braid :
+    sigma1 q qi * sigma2 q qi u b * sigma1 q qi
+      = sigma2 q qi u b * sigma1 q qi * sigma2 q qi u b := by
+  have htr := trace_block hq hu
+  have haq : aNeg2 qi u * (1 + q ^ 2) = -qi := by
+    unfold aNeg2; linear_combination (-qi) * hu
+  have hcq : aPos2 q u * qi = aNeg2 qi u * q + 1 := by
+    unfold aNeg2 aPos2; linear_combination (q * qi) * hu + hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sigma1, sigma2, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination qi * hb + aNeg2 qi u * hcq + haq
+  · linear_combination b * hcq - b * hq
+  · linear_combination b * hcq - b * hq
+  · linear_combination -q * hb + aPos2 q u * hcq + qi * hcq + htr + aNeg2 qi u * hq
+
+end
+
+/-- The one-dimensional Hoefsmit representations of `H₃` (shapes `(3)` and `(1,1,1)`):
+`σᵢ ↦ q` and `σᵢ ↦ −q⁻¹` satisfy the Hecke quadratic (the braid relation is automatic
+for scalars). -/
+theorem hecke_one_dim {q qi : R} (hq : q * qi = 1) :
+    q * q = (q - qi) * q + 1 ∧ (-qi) * (-qi) = (q - qi) * (-qi) + 1 := by
+  constructor <;> linear_combination hq
+
+/-- The hypotheses are satisfiable for every real `q ≠ 0`: with `qi = q⁻¹`,
+`u = (1 + q²)⁻¹`, the radicand `a₋₂ a₂ + 1 = (q⁴ + q² + 1)/(1 + q²)²` is positive, so the
+off-diagonal entry `b` exists. -/
+theorem real_instance (q : ℝ) (hq0 : q ≠ 0) :
+    q * q⁻¹ = 1 ∧ (1 + q ^ 2)⁻¹ * (1 + q ^ 2) = 1 ∧
+      ∃ b : ℝ, b ^ 2 = aNeg2 q⁻¹ (1 + q ^ 2)⁻¹ * aPos2 q (1 + q ^ 2)⁻¹ + 1 := by
+  have h1 : (1 + q ^ 2) ≠ 0 := by positivity
+  refine ⟨mul_inv_cancel₀ hq0, inv_mul_cancel₀ h1, ?_⟩
+  have hval : aNeg2 q⁻¹ (1 + q ^ 2)⁻¹ * aPos2 q (1 + q ^ 2)⁻¹ + 1
+      = (q ^ 4 + q ^ 2 + 1) / (1 + q ^ 2) ^ 2 := by
+    unfold aNeg2 aPos2; field_simp; ring
+  refine ⟨Real.sqrt ((q ^ 4 + q ^ 2 + 1) / (1 + q ^ 2) ^ 2), ?_⟩
+  rw [hval, Real.sq_sqrt (by positivity)]
+
+end HoefsmitH3
+end QOU.BraidKnot
+

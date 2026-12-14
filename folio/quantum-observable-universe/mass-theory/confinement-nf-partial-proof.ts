@@ -37,9 +37,10 @@ export default proposition({
   provedIn: {
     cite: "schrijver1986theory",
     locator:
-      "Ch. 7, §7.2 (finite-dimensional LP strong duality, giving T_3), §7.4 (complementary slackness) and §7.9 (Goldman–Tucker strict complementarity, giving T_1)",
+      "Ch. 7: Corollary 7.1g (duality theorem of linear programming, giving T_3) and §7.9 (complementary slackness); the strict complementary slackness theorem of Goldman and Tucker, giving T_1, is in the same chapter",
   },
-  lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality" },
+  tracking: ["qou-wsyv"],
+  lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_2_shift_decomposition_of_zero_gap" },
   tags: [
     "lp-duality",
     "complementary-slackness",
@@ -55,6 +56,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-14",
+      body: "Cited result (case (c)) with its block-specific step proved. Parts 1 ($T_3$, LP strong duality) and 2 ($T_1$, via Goldman–Tucker strict complementarity) are classical and cited (`provedIn` schrijver1986theory); the locator was corrected from \"§7.2 / §7.4 / §7.9\" to Corollary 7.1g (duality theorem) and §7.9 (complementary slackness), the two numbers checked against a set of lecture notes that cite Schrijver by them; the section of the strict form is given at chapter level because it could not be checked. Standard-form LP strong duality is already machine-checked as `QOU.Optimization.lp_strong_duality_uncond`; specialising it to this program and formalising Goldman–Tucker needs a tracking bean. Part 3 ($T_2$) is proved in Lean: `lean.ref` moved from `theorem_3_strong_duality` (a projection of the class `HasFiniteLPDuality`, which carries the cited theorem) to `QOU.BraidKnot.ConfinementNFPartial.theorem_2_shift_decomposition_of_zero_gap`, with the corollary `theorem_2_shift_decomposition_of_lpDuality` for a library LP; axioms `propext`, `Classical.choice`, `Quot.sound`. The old vacuous `theorem_2_shift_decomposition` and its uninhabited class `HasBranchingBlockLemma` stay in the file, flagged by `hasBranchingBlockLemma_isEmpty`.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

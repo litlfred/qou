@@ -1,4 +1,4 @@
-*Let $n$ be the Hecke strand count at :refterm[confinement level]{#confinement-level} $\ell$. Let $(\pi_\lambda)_{\lambda \vdash k, k \le n}$ be the central idempotents projecting onto the Wedderburn blocks of $H_n(q)$. Let $T$ be the cost operator. The confined operator at $q$ is the solution $\Phi^* \succeq 0$ of the primal matrix program:*
+*Let $n$ be the Hecke strand count at :refterm[confinement level]{#confinement-level} $\ell$. Let $(\pi_\lambda)_{\lambda \vdash k, k \le n}$ be the central idempotents projecting onto the Wedderburn blocks of $H_n(q)$. Let $T$ be the cost operator. Realise the program in a real matrix model of dimension $N \ge 1$: $\Phi$, $T$ and the $\pi_\lambda$ are real $N \times N$ matrices, $T$ is symmetric, each $\pi_\lambda$ is positive semi-definite, and $n_{\mathrm{target}} > 0$. The confined operator at $q$ is a solution $\Phi^* \succeq 0$ of the primal matrix program:*
 
 $$
   \min_{\Phi \succeq 0} \quad \langle T, \Phi \rangle
@@ -23,8 +23,11 @@ $$
   \;\preceq\; 0,
 $$
 
-*with one $2 \times 2$ multiplier $Z_i$ per adjacent pair. The primal optimum is attained whenever the program is feasible. If moreover the program is strictly feasible (there is $\Phi_0 \succ 0$ with $\mathrm{tr}(\Phi_0) = n_{\mathrm{target}}$ satisfying items 1 and 2 strictly), then strong duality holds, the dual is attained, and complementary slackness applies as the matrix equation $\Phi^*\bigl(T - y_0^* I - \sum_\lambda y_\lambda^* \pi_\lambda - \sum_i P_i Z_i^* P_i^{\top}\bigr) = 0$.*
+*with one $2 \times 2$ multiplier $Z_i \succeq 0$ per adjacent pair. Then both programs attain their optima: there are a primal optimum $\Phi^*$ and a dual optimum of the form $(y_0^*,\, y_\lambda^* = 0,\, Z_i^* = 0)$ such that*
 
-*Since every principal submatrix of a positive semi-definite matrix is positive semi-definite, item 2 is implied by $\Phi \succeq 0$; dropping it leaves the primal optimum unchanged, and the dual may then be taken with all $Z_i = 0$.*
+1. *(Strong duality) $\langle T, \Phi^* \rangle = n_{\mathrm{target}}\, y_0^*$;*
+2. *(Complementary slackness) $\Phi^*\bigl(T - y_0^* I - \sum_\lambda y_\lambda^* \pi_\lambda - \sum_i P_i Z_i^* P_i^{\top}\bigr) = \Phi^*\,(T - y_0^* I) = 0$.*
+
+*Items 1 and 2 of the primal are implied by $\Phi \succeq 0$: the trace pairing of two positive semi-definite matrices is non-negative, and every compression $P_i^{\top}\Phi P_i$ of a positive semi-definite matrix is positive semi-definite. Dropping them leaves the primal optimum unchanged.*
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.

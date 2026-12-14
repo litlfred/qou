@@ -135,4 +135,109 @@ theorem realConfinementSDP_slater {N : ℕ} {Λ : Type} [Fintype Λ]
   rw [Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul,
     div_mul_cancel₀ _ hNpos.ne']
 
+/-! ## The statement of `prop:confinement-sdp`, proved
+
+`confinement_sdp_optimal_pair` is the declaration the block names. It proves the whole statement
+over `ℝ` from the data alone: no field of `ConfinementSDPData` is used. The general strong-duality
+theorem it rests on is `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality` (two-sided
+Slater, proved in `QOU.Core.SDPStrongDuality` with the real separation step
+`slaterSeparation_real`). Added here: the adjacent-pair constraints (item 2) on the primal side,
+the multipliers `Z_i` on the dual side, and complementary slackness as a matrix equation. -/
+
+open Matrix
+
+/-- A real positive semidefinite matrix is a Gram matrix `Bᴴ B`: take `B = D^{1/2} Uᴴ` from the
+spectral decomposition `X = U D Uᴴ`, the eigenvalues in `D` being non-negative. -/
+theorem exists_eq_conjTranspose_mul_self_of_posSemidef {N : ℕ} {X : Matrix (Fin N) (Fin N) ℝ}
+    (hX : X.PosSemidef) : ∃ B : Matrix (Fin N) (Fin N) ℝ, X = Bᴴ * B := by
+  set U : Matrix (Fin N) (Fin N) ℝ := (hX.1.eigenvectorUnitary : Matrix (Fin N) (Fin N) ℝ)
+  set d : Fin N → ℝ := fun i => Real.sqrt (hX.1.eigenvalues i)
+  refine ⟨Matrix.diagonal d * star U, ?_⟩
+  have hdd : Matrix.diagonal d * Matrix.diagonal d =
+      Matrix.diagonal (RCLike.ofReal ∘ hX.1.eigenvalues) := by
+    rw [Matrix.diagonal_mul_diagonal]
+    congr 1
+    funext i
+    simp only [d, Function.comp_apply, RCLike.ofReal_real_eq_id, id]
+    exact Real.mul_self_sqrt (hX.eigenvalues_nonneg i)
+  have hdT : (Matrix.diagonal d)ᴴ = Matrix.diagonal d := by simp
+  conv_lhs => rw [hX.1.spectral_theorem]
+  rw [Matrix.conjTranspose_mul, hdT, star_eq_conjTranspose, Matrix.conjTranspose_conjTranspose,
+    ← hdd]
+  simp only [Matrix.mul_assoc]
+
+/-- **Zero trace pairing of two PSD matrices forces a zero product.** With `X = Bᴴ B` and
+`S = Cᴴ C`, `tr(S X) = tr((C Bᴴ)ᴴ (C Bᴴ))` is the squared Frobenius norm of `C Bᴴ`; it vanishes
+only if `C Bᴴ = 0`, and then `X S = Bᴴ (C Bᴴ)ᴴ C = 0`. -/
+theorem mul_eq_zero_of_trace_mul_eq_zero {N : ℕ} {S X : Matrix (Fin N) (Fin N) ℝ}
+    (hS : S.PosSemidef) (hX : X.PosSemidef) (h : (S * X).trace = 0) : X * S = 0 := by
+  obtain ⟨B, rfl⟩ := exists_eq_conjTranspose_mul_self_of_posSemidef hX
+  obtain ⟨C, rfl⟩ := exists_eq_conjTranspose_mul_self_of_posSemidef hS
+  have h2 : ((C * Bᴴ)ᴴ * (C * Bᴴ)).trace = 0 := by
+    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, ← h]
+    rw [show B * Cᴴ * (C * Bᴴ) = B * (Cᴴ * C * Bᴴ) by noncomm_ring, Matrix.trace_mul_comm]
+    noncomm_ring
+  have hCB : C * Bᴴ = 0 := Matrix.trace_conjTranspose_mul_self_eq_zero_iff.mp h2
+  have hBC : B * Cᴴ = 0 := by
+    have := congrArg Matrix.conjTranspose hCB
+    simpa [Matrix.conjTranspose_mul] using this
+  calc Bᴴ * B * (Cᴴ * C) = Bᴴ * (B * Cᴴ) * C := by noncomm_ring
+    _ = 0 := by rw [hBC]; simp
+
+/-- **`prop:confinement-sdp` over `ℝ`.** For a symmetric cost `T`, positive semidefinite block
+projections `π_λ`, any family of `N × 2` matrices `P_i` (the adjacent-pair selections),
+`n_target > 0` and `N > 0`, there are `Φs` and `y₀` such that
+
+* `Φs` is primal feasible (items 1–3 of the statement) and minimises `⟨T, Φ⟩` over the primal
+  feasible set;
+* `(y₀, y_λ = 0, Z_i = 0)` is dual feasible and maximises `n_target · y` over every dual-feasible
+  `(y, y_λ ≥ 0, Z_i ⪰ 0)`;
+* the optimal values agree, `⟨T, Φs⟩ = n_target · y₀`;
+* complementary slackness holds as the matrix equation `Φs (T - y₀ I) = 0`. -/
+-- Ref: [boyd-vandenberghe-2004] §5.2, §5.9; [leitner2026] prop:confinement-sdp
+theorem confinement_sdp_optimal_pair {N : ℕ} {Λ ι : Type} [Fintype Λ] [Fintype ι]
+    (T : Matrix (Fin N) (Fin N) ℝ) (hT : T.IsHermitian)
+    (π : Λ → Matrix (Fin N) (Fin N) ℝ) (hπ : ∀ l, (π l).PosSemidef)
+    (P : ι → Matrix (Fin N) (Fin 2) ℝ)
+    (nT : ℝ) (hn : 0 < nT) (hN : 0 < N) :
+    ∃ (Φs : Matrix (Fin N) (Fin N) ℝ) (y₀ : ℝ),
+      (Φs.PosSemidef ∧ (∀ l, 0 ≤ QOU.Mathlib.SDPDuality.traceInner (π l) Φs) ∧
+        (∀ i, ((P i)ᴴ * Φs * P i).PosSemidef) ∧ Φs.trace = nT) ∧
+      (∀ Φ : Matrix (Fin N) (Fin N) ℝ, Φ.PosSemidef →
+        (∀ l, 0 ≤ QOU.Mathlib.SDPDuality.traceInner (π l) Φ) →
+        (∀ i, ((P i)ᴴ * Φ * P i).PosSemidef) → Φ.trace = nT →
+        QOU.Mathlib.SDPDuality.traceInner T Φs ≤ QOU.Mathlib.SDPDuality.traceInner T Φ) ∧
+      (T - y₀ • (1 : Matrix (Fin N) (Fin N) ℝ)).PosSemidef ∧
+      (∀ (y : ℝ) (yl : Λ → ℝ) (Z : ι → Matrix (Fin 2) (Fin 2) ℝ),
+        (∀ l, 0 ≤ yl l) → (∀ i, (Z i).PosSemidef) →
+        (T - y • (1 : Matrix (Fin N) (Fin N) ℝ) - ∑ l, yl l • π l -
+          ∑ i, P i * Z i * (P i)ᴴ).PosSemidef →
+        nT * y ≤ nT * y₀) ∧
+      QOU.Mathlib.SDPDuality.traceInner T Φs = nT * y₀ ∧
+      Φs * (T - y₀ • (1 : Matrix (Fin N) (Fin N) ℝ)) = 0 := by
+  obtain ⟨Φs, y₀, hΦ, hπΦ, htr, hopt, hdual, hdopt, heq⟩ :=
+    QOU.Mathlib.SDPStrongDuality.confinement_strong_duality T hT π hπ nT hn hN
+  refine ⟨Φs, y₀, ⟨hΦ, hπΦ, fun i => hΦ.conjTranspose_mul_mul_same (P i), htr⟩,
+    fun Φ hΦ' hl _ htr' => hopt Φ hΦ' hl htr', hdual, ?_, heq, ?_⟩
+  · intro y yl Z hyl hZ hS
+    have hR : (∑ i, P i * Z i * (P i)ᴴ).PosSemidef := by
+      classical
+      refine Finset.sum_induction _ (fun M : Matrix (Fin N) (Fin N) ℝ => M.PosSemidef)
+        (fun _ _ ha hb => ha.add hb) Matrix.PosSemidef.zero fun i _ => ?_
+      exact (hZ i).mul_mul_conjTranspose_same (P i)
+    have hsum := hS.add hR
+    rw [sub_add_cancel] at hsum
+    exact hdopt y yl hyl hsum
+  · apply mul_eq_zero_of_trace_mul_eq_zero hdual hΦ
+    have h1 : QOU.Mathlib.SDPDuality.traceInner (T - y₀ • (1 : Matrix (Fin N) (Fin N) ℝ)) Φs =
+        QOU.Mathlib.SDPDuality.traceInner T Φs - y₀ * Φs.trace := by
+      rw [QOU.Mathlib.SDPDuality.traceInner_sub_left,
+        QOU.Mathlib.SDPDuality.traceInner_smul_left]
+      simp [QOU.Mathlib.SDPDuality.traceInner]
+    have h2 := h1
+    rw [heq, htr] at h2
+    have : QOU.Mathlib.SDPDuality.traceInner (T - y₀ • (1 : Matrix (Fin N) (Fin N) ℝ)) Φs = 0 := by
+      rw [h2]; ring
+    exact this
+
 end QOU.ParticleInteractions

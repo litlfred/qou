@@ -132,4 +132,43 @@ theorem hasBranchingBlockLemma_isEmpty (lp : OperatorSelectionLP)
   have h := bbl.shift_decomp_bound (lp.duality_gap hyp.x hyp.y₀ hyp.w + 1) 0 0
   linarith
 
+/-! ## Part 3 of `prop:confinement-nf-partial-proof`, proved
+
+`theorem_2_shift_decomposition` above is vacuous (`hasBranchingBlockLemma_isEmpty`). Part 3 of
+the statement is the implication below: the Sub-lemma 2.1 decomposition with its residual bound,
+together with a vanishing duality gap, gives the decomposition with no residual. Every input is
+an explicit hypothesis about named quantities; none of them is the conclusion. The vanishing gap
+is part 1 of the statement (LP strong duality, cited to Schrijver); the corollary
+`theorem_2_shift_decomposition_of_lpDuality` supplies it from the certified optimal pair of a
+library LP. -/
+
+/-- **Part 3 (`T₂`): the shift decomposition.** If `shift = α + Δ_struct + Δ_resid` with
+`|Δ_resid| ≤ gap` (Sub-lemma 2.1) and `gap = 0` (strong duality, part 1), then
+`Δ_resid = 0` and `shift = α + Δ_struct`. -/
+theorem theorem_2_shift_decomposition_of_zero_gap
+    (shift alphaShift deltaStruct deltaResid gap : ℝ)
+    (hdecomp : shift = alphaShift + deltaStruct + deltaResid)
+    (hresid : |deltaResid| ≤ gap) (hgap : gap = 0) :
+    deltaResid = 0 ∧ shift = alphaShift + deltaStruct := by
+  have h0 : deltaResid = 0 := abs_nonpos_iff.mp (hgap ▸ hresid)
+  exact ⟨h0, by rw [hdecomp, h0, add_zero]⟩
+
+/-- Part 3 with the gap of a library LP at its certified optimal pair, which
+`strong_duality` sets to zero. -/
+theorem theorem_2_shift_decomposition_of_lpDuality
+    (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp]
+    (shift alphaShift deltaStruct deltaResid : ℝ)
+    (hdecomp : shift = alphaShift + deltaStruct + deltaResid)
+    (hresid : |deltaResid| ≤ lp.duality_gap hyp.x hyp.y₀ hyp.w) :
+    shift = alphaShift + deltaStruct :=
+  (theorem_2_shift_decomposition_of_zero_gap shift alphaShift deltaStruct deltaResid _
+    hdecomp hresid (strong_duality lp)).2
+
+/-- The hypotheses of `theorem_2_shift_decomposition_of_zero_gap` are satisfiable with a
+non-zero shift, so the theorem is not vacuous. -/
+example : ∃ shift alphaShift deltaStruct deltaResid gap : ℝ,
+    shift = alphaShift + deltaStruct + deltaResid ∧ |deltaResid| ≤ gap ∧ gap = 0 ∧
+      shift ≠ 0 :=
+  ⟨2, 1, 1, 0, 0, by norm_num, by norm_num, rfl, by norm_num⟩
+
 end QOU.BraidKnot.ConfinementNFPartial

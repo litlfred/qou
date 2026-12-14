@@ -14,6 +14,7 @@ export default proposition({
     locator:
       "Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}, giving ribbon-twist eigenvalue q^{2κ_λ/n}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV",
   },
+  tracking: ["qou-lpa6"],
   proofs: ["prf:chirality-writhe-ribbon-derivation"],
   computation: {
     engine: "mpmath",

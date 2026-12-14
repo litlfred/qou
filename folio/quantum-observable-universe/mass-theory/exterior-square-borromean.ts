@@ -19,6 +19,7 @@ export default proposition({
     locator:
       "Lecture 3, §3.2, Prop. 3.12 (each exterior power Λ^k V of the standard representation V of S_d is irreducible) and Lecture 4, Ex. 4.6 (Λ^k V is the hook representation V_{(d-k,1^k)}); with C^d = 1 ⊕ V this gives Λ²C^10 ≅ V_{(9,1)} ⊕ V_{(8,1,1)}",
   },
+  tracking: ["qou-oarv"],
   uses: [
     "rem:borromean-baryon-interpretation",
     "prop:spectral-sequence-collapse",
