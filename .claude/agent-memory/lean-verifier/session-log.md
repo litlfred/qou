@@ -662,3 +662,13 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - TRAP: a class gaining a factor (`radCorr`) in its rate-law field broke an internal `have hrhs_pos : 0 < …` whose TYPE lacked the new factor while its proof term already had it (mul_pos mismatch + downstream linarith fail). Fix was the `have` type only.
 - STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
 - 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.
+
+## 2026-12-14 — fresh container, no elan; `CalibrationLengths.lean` (Mathlib-only)
+
+- STABLE: repo at `/home/claude/qou` here (older entries say `/home/user/qou`). `scripts/setup-lean-toolchain.sh`
+  alone does the whole job on a bare container: elan bootstrap from GitHub, toolchain zip, override, then
+  `lean-cache-restore.sh` (base + mathlib-gap + lean-direct-refresh addons). Then `source scripts/lean-direct-env.sh`.
+- BASELINE (re-measure): `time ./scripts/setup-lean-toolchain.sh` = **7m03s** wall, reported 3697 mathlib + 3465 QOU oleans.
+  3-Mathlib-import file lean-direct **5.8 s** first run.
+- BASELINE (re-measure): `time python3 scripts/strangler-ratchet-diff.py` = **10m43s** (runs every ratchet on tree AND base) —
+  not a "quick" check; run it in the background from the start.
