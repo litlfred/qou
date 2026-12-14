@@ -95,4 +95,49 @@ theorem jacksonDiff_sq_monomial (p : R) (m : ℕ) (x : R) :
   rw [← one_sub_pow_eq, mul_pow]
   ring
 
+/-! ### The cone identity is lattice Stokes
+
+For any `G : ℕ → ℕ → M`, the mixed second difference summed over the square `[0,N)²` is the
+signed sum of `G` at the four corners: the discrete Stokes theorem on a square, whose
+boundary is the four corners with alternating orientation. The cone identity is the case
+`G a b = F (p^(a+b))`. -/
+
+/-- **Lattice Stokes on a square.** -/
+theorem lattice_stokes_square (G : ℕ → ℕ → M) (N : ℕ) :
+    ∑ a ∈ range N, ∑ b ∈ range N,
+        (G a b - G (a + 1) b - G a (b + 1) + G (a + 1) (b + 1)) =
+      G 0 0 - G N 0 - G 0 N + G N N := by
+  have inner : ∀ a : ℕ, ∑ b ∈ range N,
+      (G a b - G (a + 1) b - G a (b + 1) + G (a + 1) (b + 1)) =
+      (G a 0 - G (a + 1) 0) - (G a N - G (a + 1) N) := by
+    intro a
+    have h := Finset.sum_range_sub' (fun b => G a b - G (a + 1) b) N
+    rw [← h]
+    refine Finset.sum_congr rfl (fun b _ => ?_)
+    abel
+  rw [Finset.sum_congr rfl (fun a _ => inner a), Finset.sum_sub_distrib,
+    Finset.sum_range_sub' (fun a => G a 0) N, Finset.sum_range_sub' (fun a => G a N) N]
+  abel
+
+/-- The summand of the cone sum is the mixed second difference of `G a b = F (p^(a+b))`. -/
+theorem cone_summand_eq_mixed_difference (p : R) (F : R → M) (a b : ℕ) :
+    jacksonDiff p (jacksonDiff p F) (p ^ (a + b)) =
+      F (p ^ (a + b)) - F (p ^ (a + 1 + b)) - F (p ^ (a + (b + 1))) +
+        F (p ^ (a + 1 + (b + 1))) := by
+  have e1 : p * p ^ (a + b) = p ^ (a + 1 + b) := by ring
+  have e2 : p * (p * p ^ (a + b)) = p ^ (a + 1 + (b + 1)) := by ring
+  have e3 : p ^ (a + (b + 1)) = p ^ (a + 1 + b) := by ring
+  show F (p ^ (a + b)) - F (p * p ^ (a + b)) -
+      (F (p * p ^ (a + b)) - F (p * (p * p ^ (a + b)))) = _
+  rw [e2, e1, e3]
+  abel
+
+/-- **The cone identity, as lattice Stokes.** -/
+theorem cone_double_telescope_eq_stokes (p : R) (F : R → M) (N : ℕ) :
+    ∑ a ∈ range N, ∑ b ∈ range N, jacksonDiff p (jacksonDiff p F) (p ^ (a + b)) =
+      F (p ^ 0) - F (p ^ N) - F (p ^ N) + F (p ^ (N + N)) := by
+  simp only [cone_summand_eq_mixed_difference]
+  have := lattice_stokes_square (fun a b => F (p ^ (a + b))) N
+  simpa only [add_zero, zero_add] using this
+
 end QOU.MassTheory.ConeJacksonVolume
