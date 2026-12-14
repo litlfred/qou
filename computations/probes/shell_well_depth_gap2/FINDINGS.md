@@ -57,3 +57,35 @@ P6 (heavy RMS lowered by less than 0.5 MeV): MISSED in the good direction, lower
    is not the same test as one at c_fcc.
 6. The C/D = 2 negative result of the single-ribbon reading is untouched: this route gets l²
    from the well's shape, not from q.
+
+## Addendum H: the same test at the FCC packing density c_fcc = 0.8292
+
+Preregistered as addendum H (424cedff4) before any run; probe `shell_well_depth_cfcc_probe.py`,
+output `result-cfcc.json`, log `run-cfcc.log`. Radius, E_F (now 35.03 MeV) and ħω taken at c_fcc;
+Yukawa range kept at λ̄_π/2; depth E_F(c) + B_pre(c)/A with the Coulomb term moved to c_fcc.
+
+| arm | A = 40 | A = 100 | A = 208 |
+|---|---|---|---|
+| H2a, c_fcc Coulomb in B_pre (V₀/E_F) | 2 (1.199) | 5 (1.182) | **6** (1.179) |
+| H2b, production Coulomb in B_pre (V₀/E_F) | 2 (1.218) | 5 (1.218) | **6** (1.216) |
+| bound states | 20 | 58 | 112 |
+| H2c, every isobar at A = 208 (V₀/E_F 1.065 to 1.202, 61 isobars) | | | 6 to 6 |
+
+A = 208, H2a closures: 2, 8, 14, 20, 28, 50, 82. The well binds 112 states, so 126 is out of
+reach at any of these depths. h = 1/10 and 1/20 agree at A = 40 and 100.
+
+Heavy RMS (H2e, production `ShellTerm` at c_fcc, D1 basis refitted): heavy band 11.80 → 11.02 MeV
+(−0.77, against −1.07 at c = 1); light band 4.27 → 7.61 MeV (+3.34, against +0.28 at c = 1).
+²⁰⁸Pb shell gain 12.42 MeV (10.50 at c = 1).
+
+Predictions: Q1 (H2a at most 6 at A = 208): held. Q2 (H2b 7 of 7): MISSED, 6; the lost closure
+is not a Coulomb effect but the smaller well. Q3 (smaller heavy RMS gain than at c = 1): held.
+
+Reading. In units of the well's own radius, moving c from 1 to c_fcc changes only the edge: the
+bond range λ̄_π/2 is fixed, so relative to the radius the edge is 1/c ≈ 1.21 times more diffuse
+(μ = 2c), and the well binds 112 rather than 138 states. The 7/7 of G2 therefore depends on
+c = 1 as much as on the depth rule: at the density gap 3 prefers, the derived depth rule gives
+6 of 7 and a much worse light band. Gap 2 and gap 3 are not separable on this route; a joint
+change (the compensating terms of gap 3 route 4, and a sibling thread's finding that the model's
+B/A is 0.9 to 1.1 MeV short in the bulk on the site sum) is needed before either is scored alone.
+No depth, range, C or c was changed after the run.
