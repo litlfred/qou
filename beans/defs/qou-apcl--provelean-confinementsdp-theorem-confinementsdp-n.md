@@ -1,8 +1,7 @@
 ---
 # qou-apcl
-$schema: bean/1.0.0
 title: 'PROVE(lean): ConfinementSDP — theorem ConfinementSDP (n : ℕ) [HasConfinementSDPData n] (h : slaterStrict n) [HasConfinem [cited boyd-vandenberghe-2004,manuscript]'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -13,7 +12,7 @@ tags:
     - cite-boyd-vandenberghe-2004
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:05Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-14T23:46:41Z
 parent: qou-l2vh
 ---
 
@@ -51,3 +50,9 @@ bean being touched. Third independent instance of the same defect class found in
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-14 — reconciled (scrapped) in the milestone-backlog drain (qou-sfms, batch A)
+Superseded: the typeclass-backed theorem ConfinementSDP was retired on 2026-12-07 (see folio/quantum-observable-universe/lean/QOU/Confinement/ConfinementSDP.lean §2 and its note at line ~153; the refutation and the retired text are on the fsh-guts branch cat/cat-harness/fsh-guts). There is no longer a statement of this form to prove.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

@@ -1,8 +1,7 @@
 ---
 # qou-ygyx
-$schema: bean/1.0.0
 title: 'PROVE(lean): operator_selection_lp — theorem operator_selection_lp [ctx : OperatorSelectionLpContext] : OperatorSelectionLpCont [cited bertsimas1997,manuscript]'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -13,7 +12,7 @@ tags:
     - cite-bertsimas1997
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:07Z
-updated_at: 2026-11-29T10:23:56Z
+updated_at: 2026-12-14T23:46:42Z
 parent: qou-l2vh
 ---
 
@@ -57,3 +56,9 @@ only the Next-step verdict is being corrected.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Evidence: folio/quantum-observable-universe/lean/QOU/Confinement/operator_selection_lp.lean proves operator_selection_lp sorry-free (primal feasibility, optimality and strong duality) over a class carrying only LP data; the earlier false statement is documented there (bean qou-k4ul).
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

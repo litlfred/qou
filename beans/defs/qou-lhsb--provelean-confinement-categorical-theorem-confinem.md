@@ -1,8 +1,7 @@
 ---
 # qou-lhsb
-$schema: bean/1.0.0
 title: 'PROVE(lean): confinement_categorical — theorem confinement_categorical [ctx : ConfinementCategoricalContext] : ctx.E_infinity_00  [cited manuscript]'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -12,7 +11,7 @@ tags:
     - repo-infra
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:09Z
-updated_at: 2026-11-29T10:25:33Z
+updated_at: 2026-12-14T23:46:20Z
 parent: qou-l2vh
 ---
 
@@ -37,3 +36,9 @@ parent: qou-l2vh
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (scrapped) in the milestone-backlog drain (qou-sfms, batch A)
+Superseded by qou-mtc9 (completed): the ConfinementCategoricalContext encoding this bean targeted (unconstrained data + sorry) was deleted. folio/quantum-observable-universe/lean/QOU/MassTheory/confinement_categorical.lean now proves the algebraic content (centre projector, trace factorisation through the Wedderburn blocks, observables fixed by pi_Z) sorry-free from QOU.SchurWeyl.AnyChar.heckeWedderburnF. The HH^k spectral-sequence reading is recorded there as not formalised (no Hochschild cohomology in Mathlib).
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

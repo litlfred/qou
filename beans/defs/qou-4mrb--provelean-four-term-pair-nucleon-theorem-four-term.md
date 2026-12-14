@@ -1,8 +1,7 @@
 ---
 # qou-4mrb
-$schema: bean/1.0.0
 title: 'PROVE(lean): four_term_pair_nucleon — theorem four_term_pair_nucleon [ctx : FourTermPairNucleonContext] : (∀ φ₀ φ₁ φ₀₁ : ℝ, ctx. [cited jones1987,manuscript]'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -13,7 +12,7 @@ tags:
     - cite-jones1987
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:07Z
-updated_at: 2026-11-29T10:26:50Z
+updated_at: 2026-12-14T23:46:21Z
 parent: qou-l2vh
 ---
 
@@ -37,3 +36,9 @@ parent: qou-l2vh
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Evidence: folio/quantum-observable-universe/lean/QOU/Confinement/four_term_pair_nucleon.lean has 0 sorry. After the qou-uot9 restructure, four_term_pair_nucleon is derived from trace conjugation-invariance (trace_conj_of_mul_eq_one) and the Table 2/3 six-channel NF sums instead of projected from class fields, and canonicalFourTermPairNucleonContext shows the class is inhabited. The NF values themselves are recorded data (conjecture carrier), as the file's docstring says.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

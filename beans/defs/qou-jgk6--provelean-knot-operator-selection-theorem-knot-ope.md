@@ -1,8 +1,7 @@
 ---
 # qou-jgk6
-$schema: bean/1.0.0
 title: 'PROVE(lean): knot_operator_selection — theorem knot_operator_selection [ctx : KnotOperatorSelectionContext] : ctx.tr_Phi = (Finse [cited manuscript,wenzl1990]'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -13,7 +12,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-01T23:31:01Z
-updated_at: 2026-11-29T10:26:34Z
+updated_at: 2026-12-14T23:46:21Z
 parent: qou-l2vh
 ---
 
@@ -37,3 +36,9 @@ parent: qou-l2vh
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (scrapped) in the milestone-backlog drain (qou-sfms, batch A)
+Superseded: the context-class statement was a self-assuming projection, and the free-data conjunction is refutable (n_partitions := 0, tr_Phi := 1 gives 1 = 0, checked lean-direct). folio/quantum-observable-universe/lean/QOU/MassTheory/knot_operator_selection.lean now states the four-part claim as a Prop-valued definition over caller-supplied data and asserts none of it (disposition 3). There is no sorry left to discharge.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).
