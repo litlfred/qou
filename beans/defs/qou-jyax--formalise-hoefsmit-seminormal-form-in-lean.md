@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-14T16:55:05Z
+updated_at: 2026-12-14T17:41:19Z
 parent: qou-pcit
 ---
 
@@ -22,3 +22,6 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 
 
 2026-12-14: claimed by thread 'Add more sibling to proof drain' on branch claude/formalize-cited-1214 (owner: "Do the formalizations").
+
+
+2026-12-14: Hecke, braid and far-commutation relations of the seminormal form proved for every λ (QOU/BraidsAndKnots/SeminormalGeneral.lean). Remaining: irreducibility, pairwise non-isomorphism and completeness (Ram 1997 Thm 3.23).

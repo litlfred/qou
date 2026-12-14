@@ -1,14 +1,14 @@
 ---
 # qou-lpa6
 title: Formalise in Lean the cited result prop:chirality-writhe-ribbon-derivation (provedIn mathas1999)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-14T16:55:05Z
+updated_at: 2026-12-14T17:41:19Z
 parent: qou-pcit
 ---
 
@@ -25,3 +25,6 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 
 
 2026-12-14: claimed by thread 'Add more sibling to proof drain' on branch claude/formalize-cited-1214 (owner: "Do the formalizations").
+
+
+2026-12-14: full twist acts by q^{2κ_λ} proved for every shape (QOU/BraidsAndKnots/SeminormalFullTwist.lean). The block's remaining cited input (seminormal modules are the irreducibles) is tracked by qou-jyax.
