@@ -29,3 +29,9 @@ Reason written before running: E1 and E2 are strictly decreasing in χ_(2,1)(V^k
 ## Outcome rule
 
 SUPPORTED iff the control passes and P2 and P3 hold for both E1 and E2. REFUTED iff the control passes and P2 or P3 fails for either. P1 is reported either way. No accuracy target is used.
+
+## Result (2026-12-14, after the preregistration was pushed)
+
+**SUPPORTED** (`run.log`). The control passed. For E1 and E2, at the pin and at q = 1.01, 1.05, 1.1, 1.15, the ILP optimum over k = 1..12 is k = 3 alone (P2), and the local minima on k = 0..12 are exactly {0, 3, 6, 9, 12} (P3). P1: the writhe of every V^k is 0, so E0 selects nothing. At the pin, E1(V^{3j}) = 3.0324, 3.0368, 3.0499, 3.0720, 3.1033 for j = 0..4, against 7.9 to 19.2 on the unconfined powers.
+
+Reading: on the one-particle system, the twist-exponent cost reproduces the crossing-count optimum and the Lagrangian height's minima, with no word length and no multiplier μ*. The two costs are strictly decreasing in χ_(2,1), so this is the reason stated in the preregistration and not a coincidence of the window. Scope (a): only the one-particle system was tested; the bonded two- and three-particle systems were not.
