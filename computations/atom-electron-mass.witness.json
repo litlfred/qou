@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-14T20:31:01.713377+00:00",
-  "commitSha": "4724c66ffeaa10d0978de1e17750c19f5301a281",
+  "computedAt": "2026-12-14T19:58:40.682356+00:00",
+  "commitSha": "0e05a6bc6fa926c505527fd49055d711b67db90c",
   "assertions": [
     {
       "name": "h_shell_binding_equals_rydberg",
@@ -67,7 +67,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 25,
   "computation": "atom-electron-mass",
   "scriptFile": "atom_electron_mass.py",
   "scriptHash": "0b4deb33cfec",
