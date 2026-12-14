@@ -240,13 +240,15 @@ Open item 4 asked to formalise the two inputs of §3 against Mathlib (pin `f897e
 | the degree of a loop at `1` in `S¹` (end point of its lift, over `2π`) is a homotopy invariant | [`degree_eq_of_homotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/CircleDegree.lean) |
 | every loop homotopic to the full rotation of `n` points of `ℂ` has discriminant degree `n(n − 1)` | [`rotation_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationDegree.lean) |
 | for `n ≥ 2` the full rotation is not null-homotopic: a nontrivial central element of `π₁(UConf n ℂ)` | [`fullRotation_not_nullhomotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationNontrivial.lean) |
+| the half-twist `σᵢ` (points `i`, `i+1` of `0, …, n−1` exchanged counterclockwise) is a loop in `UConf n ℂ` with discriminant degree `1` | [`halfTwist_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/HalfTwist.lean), algebra in [`HalfTwistPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/HalfTwistPositions.lean) |
 
 Reading: with Chow's theorem (`Z(B_n) = ⟨Δ²⟩`, cited) and the cited `π₁(UConf_n ℂ) ≅ B_n`, the
 centrality line already places the rotation loop in `⟨Δ²⟩`. The discriminant phase
 `UConf_n ℂ → S¹` sends the rotation loop to a loop of degree `n(n − 1)` (now proved), which is
 the exponent sum of `Δ² = (σ₁⋯σ_{n−1})^n`; since each `σᵢ` has degree one, the rotation loop is
-`Δ²` itself and not a higher power. What stays cited in that step is only the identification
-`π₁ ≅ B_n` and the degree of a half-twist (which needs the half-twist loops, item 5 below). A cluster
+`Δ²` itself and not a higher power. Both degrees are now proved (`rotation_degree`,
+`halfTwist_degree`); what stays cited in that step is the identification `π₁ ≅ B_n` (with
+`σᵢ ↦ halfTwist`) and Chow's theorem. A cluster
 of `k + 1` points far from the others is the same statement in a small disc, pushed into
 `UConf_n` by an embedding; only the `k + 1 = n` case is written here.
 
