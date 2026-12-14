@@ -1,6 +1,5 @@
 ---
 # qou-phir
-$schema: bean/1.0.0
 title: 'B2: Iwahori–Hecke algebra H_n(q) as field-algebra (via Mathlib Coxeter T_w basis / quadratic+braid rels) + cell/Specht modules'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:21:38Z
-updated_at: 2026-11-29T10:24:59Z
+updated_at: 2026-12-14T23:55:39Z
 parent: qou-k4oq
 ---
 
@@ -1311,3 +1310,6 @@ Mathas' proof, in four bricks:
 Brick 3 is the one with real mathematical content; 1, 2 and 4 are plumbing over existing lemmas.
 
 - 2026-12-11: PR #13015 merged by the owner (Thm 1.11 support, Young bridge, Cor 3.8, Garnir-belt probe on main). Next: Lemma 3.12 algebra half per issue #13014.
+
+
+- 2026-12-14 23:59Z (batch-B drain): PR #14416 (merged 22:50Z, independent agreement review) proves Mathas 3.14 and the Murphy basis over any commutative ring with q invertible (`BraidKnotOctonion/MurphySpanning.lean`, `MurphyBasis.lean`, prop:murphy-basis). What this bean still tracks: sl₃ faithfulness ker ρ₃ = ⟨Alt₄⟩ over a general ring (#14408 proved the ordered-field case; issue #13014 step 4). Not closed.
