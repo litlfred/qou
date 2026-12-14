@@ -27,16 +27,25 @@ relation. The steps are below, each marked as proved or cited.
    and $\sigma_1 \mapsto L^{-1}$ sends $V$ to the Arnold cat map
    $RL = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, and
    sends $g$ to $R^{2}(RL)R^{-2}$. Both have trace $3$.
-3. **The bundle's volume (maximisation proved, three facts cited).** The
+3. **The bundle's volume (maximisation proved, two facts cited).** The
    two-tetrahedron triangulation of the figure-eight complement has a
    volume functional whose unique strict maximum is the regular angle
    structure, with value $6\Lambda(\pi/3) = 2\,\mathrm{Cl}_2(\pi/3)
-   \approx 2.02988$. That is proved. Three topological facts are cited:
-   conjugate monodromies give diffeomorphic bundles; the layered
-   triangulation of the $RL$ bundle is the figure-eight gluing; and the
-   Casson–Rivin theorem, that the maximal angle structure is the complete
-   hyperbolic structure. Under these citations, the bundle of $\rho(g)$ has
-   volume $2\,\mathrm{Cl}_2(\pi/3) = \mathrm{Vol}(4_1)$.
+   \approx 2.02988$. That is proved. Two topological facts are also
+   proved. First, conjugate monodromies give homeomorphic bundles: if
+   $B = PAP^{-1}$, the action of $P$ on the punctured torus carries the
+   gluing by $A$ to the gluing by $B$, so it induces a homeomorphism of
+   the mapping tori. Second, the layered triangulation of the word $RL$
+   is the figure-eight gluing. Each letter flips one edge of a Farey
+   triangle and adds one tetrahedron, so $RL$ gives two tetrahedra, and
+   counting which of their edges lie on which edge of the bundle gives
+   the same two edge equations as the figure-eight triangulation, after
+   relabelling the angles of each tetrahedron. Two facts remain cited:
+   that this layered complex is an ideal triangulation of the bundle
+   \cite{gueritaud2006}, and the Casson–Rivin theorem, that the maximal
+   angle structure is the complete hyperbolic structure. Under these two
+   citations, the bundle of $\rho(g)$ has volume
+   $2\,\mathrm{Cl}_2(\pi/3) = \mathrm{Vol}(4_1)$.
 
 **The reverse connector $g^{-1}$.** The braid $g^{-1} = e\mu^{-1}$ turns
 the muon back into the electron. It is conjugate to $V^{-1}$ in $B_3$, and
