@@ -11,7 +11,6 @@ from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = 20  # quadrature of a slowly converging q-product; reported to 8 digits
 
 
 def fb(n):
