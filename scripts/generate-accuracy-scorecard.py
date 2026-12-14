@@ -2303,13 +2303,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| 3D $q$-Tetrahedral Simplicial (`mass-table`, Casimir) | {_fb_cell(b2_3d_mt, b2_ame)} | {_fb_cell(b3_3d_mt, b3h_ame)} | "
             f"`—` (omitted) | {_fb_cell(b4_3d_cas, b4_ame)} | `{_fmt_fixed(b3_3d_mt / b2_3d_mt, 3)}` | `{_fmt_fixed(b4_3d_cas / b2_3d_mt, 3)}` |"
         ),
-        (
-            f"| Ruled trace pipeline ($K_A$ γγ $V^3$ bonds, tower $E_0$ in convention U-1, $p=n$ cell) | "
-            f"{_fb_cell(b2_gg, b2_ame)} | {_fb_cell(b3_gg, b3h_ame)} | "
-            f"{_fb_cell(b3_gg, b3he_ame)} | {_fb_cell(b4_gg, b4_ame)} | "
-            f"`{_fmt_fixed(ruled_r3, 3)}` (`{_fmt_fixed((ruled_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
-            f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
-        ),
+        # Ruled trace pipeline row removed (owner card 2026-12-14, "Remove the ruled-trace deuteron
+        # row (-99.7%) as dead too?" -> "Yes, drop it"); its conjecture and witness stay.
         # Colour-fidelity tower (backup, retired 2026-12-04) removed: owner 2026-12-14.
         (
             f"| 3D $K_A$ Plaquette Exact (`M3a`, $E_{{\\mathrm{{osc}}}}$) | {_fb_cell(b2_m3a, b2_ame)} | "
@@ -4683,10 +4678,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$0.23122$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
             f"{_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#conj:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
         ),
-        _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
-        _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
+        # Owner card 2026-12-14 ("Make the counit-skein value the headline deuteron row?" ->
+        # "Yes, headline it as conditional"): the counit skein leads, marked conditional on its
+        # conjectures; the selected K_A plaquette value follows.
         _bind_row("Deuteron binding, counit skein through $\\sigma^3$ (MeV)", b2_skein, b2_ame, 5,
                   "deuteron_counit_skein", 1, 1),
+        _bind_row("Deuteron binding, $K_A$ plaquette (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
         (
             f"| Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV) | ${_fmt_fixed(wf_3he_cont, 4)}$ | "
