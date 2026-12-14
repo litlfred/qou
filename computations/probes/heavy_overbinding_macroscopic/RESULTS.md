@@ -300,3 +300,20 @@ Over 2,150 bulk nuclides, Spearman ρ(β₂, β*) = 0.53. 12 % of β* values sit
 - **P16c holds.** F* rare earths are at +11.8 MeV, compared with +10.3 under F.
 - **P16d holds.** R* Pb Q_α is +0.70 MeV.
 - **Reading.** The two deformation sources disagree materially. Using the shell's own zero-stiffness preference makes everything worse, because β* maximises the shell binding with nothing to oppose it. A consistent deformed-shell treatment therefore needs a **stiffness**: a macroscopic deformation energy minimised together with δE(β) (Brack et al. 1972). The corpus has no derived surface or Coulomb stiffness (`DeformedShellQuadrupole.lean` §1; `bw-mass-decomposition-dictionary`). That missing derivation, not the damping function or the well, is what blocks the deformed-shell route.
+
+## T17: q-deformed spin–orbit (Addendum 14), and the corrected T14/T15 reading
+
+`t17_q_spin_orbit.py`, witness `t17-q-spin-orbit.json`. κ = (q₀ − 1)/2 = 0.0550.
+
+| Spectrum | 10 largest gaps | Magic hits |
+|---|---|---|
+| Raychev eq. 48 at q₀ | 2, 106, 8, 58, 34, 154, 132, 178, 90, 18 | 2, 8 |
+| Control: oscillator + C·ℓ·s, no q-terms | 2, 8, 20, 40, 70, 112, 168, 6, 144, 94 | 2, 8, 20 |
+
+- **P17a holds.** At q₀ the q-deformed spin–orbit does not repair the cluster-like ordering.
+- **P17b fails.** The control gives only 2, 8 and 20; the others are oscillator closures 40, 70, 112, 168. Spin–orbit alone at the corpus strength does not make 28 and above in an oscillator. It needs an l² flattening as well, as in Nilsson's μ term or a realistic well.
+- **Corrected joint reading for T14, T15 and T17.** This replaces the earlier "five times too weak" line, which was wrong.
+  - The corpus C is 70–85 % of the Nilsson spin–orbit strength.
+  - In the folded-Yukawa well, C already produces 28, 50, 82 and 126.
+  - What fails in the q-native spectra is the size of the q-induced l(l + 1) term at q₀: τ = 0.104, about 5× the τ ≈ 0.022 that Raychev et al. matched near ²⁰⁸Pb. In the q-Bessel well, the cause is instead the geometric spacing of the Hahn–Exton zeros.
+  - So a q-native shell model at q₀ fails on its central potential, not on spin–orbit. No other τ is tried here, because that would be a fit.
