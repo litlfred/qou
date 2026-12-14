@@ -1,15 +1,15 @@
 {
   "engine": "python+sympy (exact in q, z free)",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:06:22.556587+00:00",
-  "commitSha": "224800183f1a72a20811c1207fd9644fa9a88ef4",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-11T18:26:15.533641+00:00",
+  "commitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "qbeta-d-frame-bridge-generic-z",
   "scriptFile": "qbeta_d_frame_bridge_generic_z.py",
-  "scriptHash": "796f2243b9f2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "3c6d918dd6a0",
+  "scriptCommitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +17,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -32,29 +31,37 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_d_frame_bridge_generic_z.py"
   },
-  "description": "The Q_beta bridge phase alpha = (z-1)h/2 is GENERIC in z, not a convention-C specialisation. z enters only via the Markov trace functional and the E_0/z normalisation; the transfer matrices are z-free. So the D re-derivation target is the RESUMMATION FORM and the ladder, not the phase formula.",
+  "description": "Q_beta bridge with z free under the second-row readout Vhat = z*M21 + M22: Q^A/Q^B = z^2 + O(w) at q = 1+w, so the bridge 1 + (z-1)h/2 holds for no fixed z other than 1; at z_D the limit is 1/4 (PR #13554). The earlier 'alpha generic in z' conclusion rested on the retired first-column readout.",
+  "readout": "second row: Vhat = z*M_21 + M_22 (CorrectedReadout.readout)",
   "where_z_enters": {
     "transfer_matrices_are_z_free": true,
     "T_pp": "[[q - 1/q, 1], [1, 0]]",
     "T_nn": "[[0, 1], [1, -q + 1/q]]",
     "T_mix": "[[q/2 - 1/(2*q), 1], [1, -q/2 + 1/(2*q)]]",
     "Delta_beta": "[[(q**2 - 1)/(2*q), 0], [0, (q**2 - 1)/(2*q)]]",
-    "trace_functional": "Vhat = z*M_11 + M_21   (z-linear)",
+    "trace_functional": "Vhat = z*M_21 + M_22   (z-linear)",
     "normalisation": "Q^B = ln(Vhat_dau/Vhat_par) * E_0/z"
   },
   "generic_z_bridge": {
-    "Vhat_pp": "q*z + 1 - z/q",
-    "Vhat_nn": "1",
-    "QB_over_E0": "log(q*z + 1 - z/q)/z",
+    "Vhat_pp": "z",
+    "Vhat_nn": "-q + z + 1/q",
+    "QB_over_E0": "log(z/(-q + z + 1/q))/z",
     "QA_over_E0": "(q**2 - 1)*(-q**2 + 2*q + 1)/(2*q**2)",
-    "expansion_about_q_eq_1": {
-      "w^0": "1",
-      "w^1": "z - 1",
-      "w^2": "-z**2/3 - 3*z/2 + 1/2",
-      "w^3": "z**3/3 + 2*z**2/3 + 3*z/2 - 1/2"
+    "expansion_about_q_eq_1_z_fixed": {
+      "w^0": "z**2",
+      "w^1": "-z*(z + 1)",
+      "w^2": "(3*z**2 + 9*z - 2)/6"
     },
-    "first_order_matches_corpus_(z-1)": true,
-    "second_and_third_order_are_new": "the corpus records 1 + (z-1)h/2 + O(h^2) only; w^2 and w^3 above are the exact generic-z continuation"
+    "leading_term_is_1": false,
+    "first_order_matches_corpus_(z-1)": false,
+    "expansion_about_q_eq_1_z_D": {
+      "w^0": "1/4",
+      "w^1": "1/4",
+      "w^2": "-5/24"
+    },
+    "ratio_at_q0_z_D": "0.274819859889456372",
+    "QB_over_E0_at_q0_z_D": "0.681199657858349265",
+    "QA_over_E0_at_q0": "0.187207194529377164"
   },
   "phases_at_proton_pin": {
     "C": {
@@ -69,10 +76,9 @@
     }
   },
   "scope": {
-    "bridge_term": "generic in z -> z_D substitution legitimate",
-    "cos_resummation": "justified by alpha bar-odd (qou-cds1 Step 4); bar(alpha)/alpha = -1 under C, non-constant under D -> FAILS",
-    "ck_ladder": "C-frame -> FAILS under D",
-    "guard_is_correct_for_the_ladder": "qbeta_utils.py's KeyError cites decayLadder_zC_threeRow_ne_zero and eigenphase_bar_defect_of_fullBar, which are about the ladder and the bar defect, not about the bridge coefficient. Nothing here asks for the guard to be loosened; it withholds z/alpha unless a convention is NAMED, and already serves D.",
+    "bridge_term": "not an output of the bridge under the second-row readout for any fixed z != 1",
+    "phase_values": "alpha_C, alpha_D are the corpus formula (z-1)h/2 at q0, formula values only, not wired",
+    "guard_is_correct_for_the_ladder": "qbeta_utils.py's KeyError (decayLadder_zC_threeRow_ne_zero, eigenphase_bar_defect_of_fullBar) is unaffected and stays.",
     "no_ck_wired": true
   },
   "context": {
@@ -82,7 +88,8 @@
     "prior": [
       "qbeta_d_frame_ladder_bar_weight_prune.py",
       "qbeta_trm_identity_normalisation_under_d.py"
-    ]
+    ],
+    "ruling": "owner 2026-12-11, PR #13554 (second-row readout)"
   },
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138"

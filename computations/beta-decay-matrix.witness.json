@@ -1,12 +1,14 @@
 {
   "computation": "beta-decay-matrix",
   "description": "Beta decay as matrix-valued polynomial in q",
-  "timestamp": "2026-08-24T10:50:48.413177+00:00",
+  "timestamp": "2026-12-11T18:26:15.817033+00:00",
   "parameters": {
     "q": 1.1099785827513808,
     "hecke_coeff": 0.20906029879563937,
     "skein_amplitude": 0.10438805825918152,
-    "markov_z": 0.4993203341836945,
+    "markov_z": 0.6126880371464652,
+    "markov_z_convention": "D: z = q^3/(q^2+1)",
+    "readout": "second row: Vhat = z*M21 + M22 (CorrectedReadout.readout)",
     "hbar_q2": 0.009817186454275078
   },
   "crossing_coefficients": {
@@ -85,22 +87,41 @@
       "crossings": 2,
       "parent_type": "mix \u00d7 mix",
       "daughter_type": "pp \u00d7 mix",
-      "V_par": 0.5047761838462848,
-      "V_dau": 0.6147621829066948,
-      "log_ratio": 0.19712036783158607
+      "V_par": 1.0109265521331305,
+      "V_dau": 1.0640443720571768,
+      "log_ratio": 0.05120980444270347
     },
     "sigma_1": {
       "crossings": 1,
       "parent_type": "nn",
       "daughter_type": "mix",
-      "V_par": 1.0,
-      "V_dau": 1.0521940291295908,
-      "log_ratio": 0.05087753564497223
+      "V_par": 0.4036277383508259,
+      "V_dau": 0.5081578877486456,
+      "log_ratio": 0.2302991884952323
     },
-    "P_par": 0.5047761838462848,
-    "P_dau": 0.6468490981890976,
-    "ratio": 1.28145724558605,
-    "ln_ratio": 0.2479979034765583,
-    "Q_q_hecke_units": 25.261606737494834
-  }
+    "P_par": 0.40803799787629375,
+    "P_dau": 0.5407025405754089,
+    "ratio": 1.3251279130610172,
+    "ln_ratio": 0.2815089929379356,
+    "Q_q_hecke_units": 28.675119317444278,
+    "sigma_0_readout_order_free": true,
+    "closed_forms_match": true,
+    "closed_forms": {
+      "V0_par": "1 + h^2/4",
+      "V0_dau": "1 + z h/2",
+      "V1_par": "z - h = 1/(q(q^2+1))",
+      "V1_dau": "z - h/2",
+      "P_par": "(q^2+1)/(4q^3)  (= P_n)",
+      "P_dau": "(q^4+1)(q^4+q^2+2)/(4q(q^2+1)^2)  (= P_p)"
+    }
+  },
+  "scriptFile": "beta-decay-matrix.py",
+  "scriptHash": "75af982c153c",
+  "scriptCommitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
+  "commitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
+  "engine": "python",
+  "computedAt": "2026-12-11T18:26:15.822927+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
