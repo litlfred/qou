@@ -196,3 +196,10 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   projector; bending. Not proved: a free Catalan basis of Hom_comod over a general ring (over a
   domain it follows with `rhoF_faithful`), the coend/`coaction` form, a Mathlib comodule
   category, roots of unity, M9, M10.
+- **M9a: done (issue #14252).** `HeckeTemperleyLieb/KaroubiTLEquivalence.lean`: `TPComod K p`
+  (tensor powers of K² with O_p(SU(2))-comodule maps, a K-linear category), `rhoC` (full;
+  faithful over a domain; bijective on objects), `tlEquivComod : TLCat K δ ≌ TPComod K p`,
+  `karoubiEquiv` (an equivalence lifts to Karoubi envelopes, written by hand), and
+  `karoubiTLEquivComod : Karoubi (TLCat K δ) ≌ Karoubi (TPComod K p)`, with every [k] a unit and
+  K a domain. Not proved: a functor into an actual comodule-module category (the corpus has none),
+  M9b (every finite comodule is such a summand: needs a bi-invariant Haar functional), M10.
