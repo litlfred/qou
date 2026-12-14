@@ -14,7 +14,7 @@ export default definition({
   examples: ["ex:weight-decomposition-def-su2"],
   tags: ["weight", "decomposition"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/weight-decomposition-0.svg", blockIndex: 0, hash: "4118388b90dd" },
+    { mime: "image/svg+xml", url: "rendered/weight-decomposition-0.svg", blockIndex: 0, hash: "43cbf0afa71b" },
   ],
 
 });

@@ -11,7 +11,7 @@ export default definition({
   examples: ["ex:involutive-structure-example", "ex:dagger-su2"],
   tags: ["category-theory", "involutive"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/involutive-structure-0.svg", blockIndex: 0, hash: "2f4b328e0484" },
+    { mime: "image/svg+xml", url: "rendered/involutive-structure-0.svg", blockIndex: 0, hash: "da85a3329a1e" },
     { mime: "image/svg+xml", url: "rendered/involutive-structure-1.svg", blockIndex: 1, hash: "da7c73b14216" },
   ],
 
