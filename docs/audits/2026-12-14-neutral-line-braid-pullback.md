@@ -23,4 +23,15 @@ Analysis only. No measured value enters. Predictions are written before any prob
 
 ## Results
 
-(Filled in after the probes run.)
+Preregistration commit: `b14e604469`. Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/NeutralLineRibbonTwist.lean` (ring-free, over any group; sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`).
+
+| Claim | Prediction | Outcome |
+|---|---|---|
+| P1 | already proved | Confirmed: `NeutralLineNotHecke.label_charge_constant`. |
+| P2 | already proved | Confirmed: `NeutralLineNotHecke.degree_eq_zero_of_quadratic`. |
+| P3 | true | Proved: `emTwist_trivial_iff`, `neutral_iff_trivial_twist`. |
+| P4 | true | Proved: `root_of_unity_twist_at_five`. |
+| P5 | recorded | Confirmed. `eightfold-open-problems.md` item 2 and `flavor-charge-assignments.md` both say passing the battery means choosing `t` with `Σ tᵢ = 3Q`, which is always possible. The latter also records a derived-twist repair, tested and refuted. |
+| P6 | negative | Confirmed. The only zero-twist strands in the Lean are the enumerated `nuSurvivorTwist` and the identity framed word. Nothing derives an untwisted `V` strand. |
+
+**What this shows.** Braid words and Hecke relations do not see the label charges at all (P1, P2). The ribbon twist is the first braid-level object that does see them. It sees `Q²`, and at generic `q` it sees it exactly. So the neutral line pulls back to a clean ribbon statement: *one `V` strand carries trivial electromagnetic twist* (P3). At a root of unity even that fails to separate winding 1 from winding 5 (P4), so generic `q` is needed. The statement is a restatement, not a derivation. To derive it, the framework would have to force an untwisted `V` strand, for example the neutrino strand, from the braid words. The corpus has no such fact (P5, P6), and that open question is the same one `eightfold-open-problems.md` item 2 already names.
