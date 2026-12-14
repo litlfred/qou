@@ -219,6 +219,10 @@ def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
     ``derived_masses.q_beta_scored_mev`` (default "per-state"); Lean
     ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``. Still conditional on C1-C3
     (``QOU.Nuclear.DecayConjectures``, classes with no instance).
+
+    Galois reading (owner card 2026-12-14 "PR and write it into the paper", rem:np-split-galois-pairing):
+    this functional is exactly -(q - 1/q) t/3, the odd half of the nucleon weight-sector pair (q^-1 t, q t)
+    divided by 3 (Lean QOU.Nuclear.NPSplitGaloisPairing; probe np_c3_proof/probe_split_options_1_4.py, R7).
     """
     q2: mpf = q ** 2
     poly: mpf = (
