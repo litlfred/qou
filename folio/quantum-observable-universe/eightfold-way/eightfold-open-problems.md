@@ -423,7 +423,7 @@ Gell-Mann--Nishijima relation.
    the $\mathfrak{gl}_3$ braiding datum on $W$, the ratio is $z_3$.
    The weight $w_{(1^3)}$ is the column cap at $z_2$ (with $N = 2$)
    and the colour singlet at $z_3$.  An exact check at $q = 3/2$ confirms all three for
-   $n \le 4$ ([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-colour-antisymmetriser-n30-factor.md)).
+   $n \le 4$.
    *Open:* an object inside the :refterm[aether]{#aether} carrying this $\mathfrak{gl}_3$ braiding datum, which is
    what constructing the rank-$3$ object $W_3$ at the $r = 3$ level now
    means.
