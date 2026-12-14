@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:49:15Z
+updated_at: 2026-12-14T23:50:11Z
 parent: qou-swrm
 ---
 
@@ -45,3 +45,6 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 
 - 2026-12-15 00:55Z batch A (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqg6tKj6nz4jbxST43avuJLdy): 21 reconciled so far (13 completed, 8 scrapped as superseded; evidence in each bean), 509 still todo. PRs 0, cards 0. Finding: 26 batch-A beans wait on the gamma-gamma nucleon word / bond letter (PR #7876 closed unmerged; owner bond-letter decision qou-tjsm open); 7 cited-sorry 'PROVE(lean)' beans were already superseded by in-file restatements.
+
+
+- 2026-12-14 23:50Z batch B final: before 526 open (513 todo + 13 open); after 514 open, 12 completed (the 10 in the earlier batch-B line + qou-w1tz wiring verified on main, qou-xuic literature check: the e₂ residue is not in Gorbounov–Talalaev 2019 or Bychkov–Kazakov–Talalaev 2021), 0 scrapped. qou-vyij handed to thread 'Validate the Lean build and slim its site HTML'. PRs 0, cards 0. Not attempted: qou-8s7o (57-axiom External bucket re-check, large), qou-si72; the rest of the batch is Lean/math work that needs an owner card per item. (The earlier batch-B line stamped 23:58Z was written at 23:46Z.)
