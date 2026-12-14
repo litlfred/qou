@@ -215,3 +215,21 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   from cup and cap), `kaufBraided_one_one`, non-symmetry `braiding_sq_ne_id_rat`; also
   `ExactPairing (obj 1) (obj 1)`, `MonoidalPreadditive`, `MonoidalLinear`. Not proved: ribbon /
   pivotal / full rigid structure, braided Karoubi, the braided fibre functor (R-matrix), p_n ↦ V_n.
+- **Correction.** The corpus already has a bi-invariant Haar functional:
+  `QOU/FluidDynamics/q_ns_haar_coproduct_invariance.lean` (`haarState_leftInvOp`,
+  `haarState_leftConv`, ring-first, `IsUnit (q^n − 1)`). Earlier lines here saying "only torus
+  invariance" are out of date.
+- **M9b: done for finite free comodules.** `CompactQuantumMetrics/OqSU2HaarBiinvariant.lean`:
+  antipode `antipodeOp` with `sL_coprod`/`sR_coprod`, corepresentations `IsCorep`, averaging
+  `avg` (`avg_isCoMap`, `avg_comp`, `avg_id`), spanning `mem_span_words`, and
+  `exists_tpowSum_summand_haar` / `exists_tpow_retract_haar` (every finite free comodule is a
+  comodule retract of a finite sum of tensor powers). `HeckeTemperleyLieb/KaroubiTLCosemisimple.lean`:
+  `exists_tl_idempotent` (the splitting idempotent has TL blocks: essential surjectivity for
+  finite free comodules). Not proved: projective non-free comodules, uniqueness of the
+  decomposition, an additive-envelope equivalence as a Mathlib `≌` (no biproducts on TLCat).
+- **M10: done except p_n ↦ V_n.** `KaroubiTLBraided.lean` (Karoubi of a braided monoidal category
+  is braided monoidal, `karoubiKaufBraided`), `TLRectFibreMonoidal.lean` (`TPComod` monoidal, ρ
+  strict monoidal, `karoubiMap ρ` monoidal), `TLRectFibreBraided.lean` (R-matrix braiding `brLin`
+  from the R-form, `brLin_one_one_eq`: ρ(Kauffman crossing) = R-matrix braiding at q = s⁻²,
+  `tpBraided`, `rhoSBraided`, `karoubiTLEquivComodBraided`: the Karoubi equivalence is braided
+  monoidal; non-symmetry over ℚ). Not proved: trace ρ(p_n) = n+1 and quantum trace [n+1].
