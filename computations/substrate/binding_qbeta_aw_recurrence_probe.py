@@ -104,8 +104,8 @@ def acquire(q0: mp.mpf, qi: mp.mpf, E0: mp.mpf):
         rows: dict[str, dict] = {}
         for name, Z, N in ISOTOPES_BASE:
             t0 = time.time()
-            ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS)
-            tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS)
+            ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS, max_rows=2)
+            tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS, max_rows=2)
             ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
             rows[name] = {
                 "B_q0": E0 * mp.log(tf0 / ta0),
@@ -126,8 +126,8 @@ def acquire(q0: mp.mpf, qi: mp.mpf, E0: mp.mpf):
                 continue
             try:
                 t0 = time.time()
-                ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS)
-                tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS)
+                ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS, max_rows=2)
+                tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS, max_rows=2)
                 ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
                 rows[name] = {
                     "B_q0": E0 * mp.log(tf0 / ta0),

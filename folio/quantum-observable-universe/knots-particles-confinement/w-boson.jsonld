@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "W boson",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-antiparticle"
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
   ],
   "tags": [
     "w-boson",

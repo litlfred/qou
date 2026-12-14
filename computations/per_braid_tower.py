@@ -112,7 +112,7 @@ def deuteron_tower_ball(prec: int = 400) -> dict:
         E0 = _qbeta_e0.order_zero_scaled(me, q)
         z = q ** 3 / (q ** 2 + 1)
         z2 = z * z
-        ta, tf, _, _ = tr_m_atom_zn(1, 1, q=q)
+        ta, tf, _, _ = tr_m_atom_zn(1, 1, q=q, max_rows=2)
         dtr = tf - ta
         raw = {"B_can0_MeV": E0 * dtr, "E0_MeV": E0, "z2": z2,
                "tr_M_free": tf, "tr_M_atom": ta, "Delta_tr": dtr}
@@ -137,7 +137,7 @@ def deuteron_tower(dps: int = 50) -> dict:
 def _deuteron_tower_mpf(dps: int) -> dict:
     q, qi, me, E0, z = _consts(dps)
     z2 = z * z
-    ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=dps)
+    ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=dps, max_rows=2)
     ta, tf = mp.mpf(ta), mp.mpf(tf)
     dtr = tf - ta
     B0 = E0 * dtr

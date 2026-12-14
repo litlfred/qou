@@ -111,7 +111,7 @@ def _q0():
 
 def _trace_L(Z, N, q=None, dps=50):
     from tr_m_atom_via_transfer import tr_m_atom_zn
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=dps, q=q)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=dps, q=q, max_rows=2)
     return mp.log(mp.mpf(tf) / mp.mpf(ta))
 
 
@@ -119,7 +119,7 @@ def _trace_ta_tf(Z, N, dps=50):
     """Raw (tr_atom, tr_free): atom = bound braid (inter-nucleon crossings on),
     free = GB components (tr_p^Z·tr_n^N)."""
     from tr_m_atom_via_transfer import tr_m_atom_zn
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=dps)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=dps, max_rows=2)
     return mp.mpf(ta), mp.mpf(tf)
 
 

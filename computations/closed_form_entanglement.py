@@ -42,10 +42,10 @@ SEQUENCE = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "3He", "4He", "6Li", "7
 
 def _subtraces(q):
     """1- and 2-nucleon sub-traces + bond logs at q (n ≤ 6, fast, A-independent)."""
-    trp = mp.mpf(tr_m_atom_zn(1, 0, q=q)[0])
-    trn = mp.mpf(tr_m_atom_zn(0, 1, q=q)[0])
+    trp = mp.mpf(tr_m_atom_zn(1, 0, q=q, max_rows=2)[0])
+    trn = mp.mpf(tr_m_atom_zn(0, 1, q=q, max_rows=2)[0])
     def L(Z, N):
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q, max_rows=2)
         return mp.log(mp.mpf(tf) / mp.mpf(ta))
     return trp, trn, {"pp": L(2, 0), "pn": L(1, 1), "nn": L(0, 2)}
 
@@ -76,7 +76,7 @@ def main() -> int:
         # validation vs exact p(3A) trace where feasible (n=3A ≤ 21)
         exact_s, drel_s = "—", "—"
         if 3 * (Z + N) <= 21:
-            ex = mp.mpf(tr_m_atom_zn(Z, N, q=q0)[0])
+            ex = mp.mpf(tr_m_atom_zn(Z, N, q=q0, max_rows=2)[0])
             drel = abs(ta0 - ex) / abs(ex)
             exact_s = mp.nstr(ex, 8); drel_s = mp.nstr(drel, 3)
         print(f"| {name} | {Z+N} | {float(retained):.3f} | {float(emitted):.3f} "
