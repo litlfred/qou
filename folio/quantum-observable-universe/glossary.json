@@ -3762,7 +3762,7 @@
       "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-entropy",
       "kind": "definition",
-      "lean": "qou:QOU.Information.quantumEntropy"
+      "lean": "qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp"
     },
     {
       "slug": "quantum-flatness",

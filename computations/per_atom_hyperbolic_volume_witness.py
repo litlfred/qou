@@ -47,6 +47,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 # Canonical atom-knot atlas (recursive-atom-knot-atlas.md §"Detailed entries")
 # Each entry: (knot_name, snappy_identifier, braid_word_or_None)
@@ -63,7 +67,7 @@ ATLAS = {
 def compute_vol(snappy_id: str, atom: str) -> float:
     """Compute Vol(K) via rigorous per-crossing Q-CLT functional."""
     # Map atom string to Z, N
-    zn_map = {"p": (1, 0), "n": (0, 1), "D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    zn_map = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "D", "T", "3He", "4He")}
     if atom not in zn_map:
         raise ValueError(f"Unknown atom {atom}")
     Z, N = zn_map[atom]
