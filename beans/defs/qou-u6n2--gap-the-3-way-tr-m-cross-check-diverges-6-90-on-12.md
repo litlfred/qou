@@ -1,15 +1,14 @@
 ---
 # qou-u6n2
-$schema: bean/1.0.0
 title: 'GAP: the 3-way tr_M cross-check diverges 6-90% on 12/12 pairs -- likely a CONVENTION mismatch presented as a precision failure'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T22:04:11Z
-updated_at: 2026-11-27T14:18:48Z
+updated_at: 2026-12-14T23:48:11Z
 parent: qou-9nnz
 ---
 
@@ -206,3 +205,9 @@ scope difference. Nothing about the tr_M compute was wrong.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8391, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Answered by its own 2026-08-24 CLOSED entry: every part of the 12-of-12 divergence is accounted for (loader bug #5729, a stale witness, an anchor straddle #5732, and a scope difference documented at the source). Nothing about the tr_M compute was wrong, and no open item follows that entry.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).
