@@ -3,6 +3,7 @@
 Half-lives are comparison data only (sources: rn_ra_probe.py, th_probe.py; 210Po/212Po NUBASE2020)."""
 from __future__ import annotations
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -12,6 +13,8 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations",
            _ROOT / "computations" / "probes" / "coulomb_alpha_one_radius", _HERE):
     sys.path.insert(0, str(_p))
 import coulomb_alpha_one_radius_probe as P  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(P.WORK_DPS)  # explicit: do not rely on the imported module having raised dps
 mp = P.mp
 
 HL = {"210Po": (84, 210, mp.mpf("138.3763") * 86400, 1), "212Po": (84, 212, mp.mpf("294.4e-9"), 1),
@@ -54,9 +57,9 @@ def main() -> int:
     checks = {"P1_N128_within_0p21": all(abs(mp.mpf(v)) <= mp.mpf("0.21") for v in out["N128"].values()),
               "P2_N126_within_0p21": all(abs(mp.mpf(v)) <= mp.mpf("0.21") for v in out["N126"].values())}
     print(json.dumps(checks))
-    (_HERE / "proton-side.witness.json").write_text(json.dumps({"id": "alpha-qs-proton-side",
+    (_HERE / "proton-side.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-qs-proton-side",
         "prereg": "PREREGISTRATION-proton-side.md", "S_req": {k: mp.nstr(v, 10) for k, v in sreq.items()},
-        "data": out, "checks": checks}, indent=1) + "\n")
+        "data": out, "checks": checks}, "proton"), indent=1) + "\n")
     return 0
 
 
