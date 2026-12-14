@@ -5,20 +5,21 @@ import QOU.MassTheory.BridgeASl3Tower
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 
 /-!
-# `Alt₄` acts by a nonzero scalar on every seminormal block with at least four rows
+# The sign character, the column-superstandard tableau, and `Alt₄` at every level
 
 Let `μ` have at least four rows and let `T` be its column-superstandard standard tableau, so
 `1, 2, 3, 4` fill the first column. In the seminormal representation each of `σ₀, σ₁, σ₂` acts
 on the basis vector `v_T` by `−q⁻¹` (same-column eigenvalue), so the four-strand
 `q`-antisymmetriser `Alt₄` acts on `v_T` by its value under the sign character,
-`χ(Alt₄) = Σ_{w ∈ S₄} q^{−2ℓ(w)}`. This file proves that, ring-first where it can:
+`χ(Alt₄) = Σ_{w ∈ S₄} q^{−2ℓ(w)}`. This file holds the ring-level, basis-free half; the
+coordinate statement on the seminormal matrix unit is in `BraidKnotOctonion.Sl3AltBlockUnits`.
 
 * `signChar`: the sign character `H₄(q) → R`, `σᵢ ↦ −qi`; `signChar_alt4` computes
   `χ(Alt₄) = (1 + qi²)(1 + qi² + qi⁴)(1 + qi² + qi⁴ + qi⁶)`.
 * `mul_eigen_of_gen`: if every generator acts on `E` by `−qi`, every `x` acts by `χ(x)`.
 * `label_firstCol`: in the column-superstandard filling the cell `(i, 0)` carries label `i`.
-* **`seminormalRep_altAt_mul_single`**: `ρ_μ(Alt₄) · E_{TT} = χ(Alt₄) · E_{TT}` on every
-  `μ ⊢ m + 4` with `(3, 0) ∈ μ`.
+* `colSYT`: the column-superstandard tableau, with `1, …, k` down the first column.
+* `iota`: the inclusion `H₄(q) → H_{m+4}(q)`, sending `Alt₄` to `altAt`.
 -/
 
 set_option autoImplicit false
@@ -130,44 +131,6 @@ theorem cellOf_colSYT {i : ℕ} (h : (i, 0) ∈ μ) : TableauCells.cellOf (colSY
 
 end FirstColumn
 
-section Block
-
-variable {K : Type*} [Field K] (q : K) {μ : YoungDiagram}
-
-/-- **Same-column eigenvalue on the basis matrix unit.** If labels `k` and `k + 1` sit at
-`(k − 1, 0)` and `(k, 0)`, the seminormal generator acts on `E_{TT}` by `−q⁻¹`. -/
-theorem genMat_mul_single_colSYT (hq0 : q ≠ 0) (hq21 : q ^ 2 ≠ 1) (k : ℕ) (hk : 1 ≤ k)
-    (hkn : k + 1 ≤ μ.cells.card) (h : (k, 0) ∈ μ) :
-    SeminormalRep.genMat q k hk hkn * Matrix.single (colSYT μ) (colSYT μ) (1 : K)
-      = (-q⁻¹) • Matrix.single (colSYT μ) (colSYT μ) 1 := by
-  have h0 : (k - 1, 0) ∈ μ := μ.up_left_mem (Nat.sub_le k 1) (le_refl 0) h
-  have c1 : TableauCells.cellOf (colSYT μ) k = (k - 1, 0) := by
-    have := cellOf_colSYT (μ := μ) h0
-    rwa [Nat.sub_add_cancel hk] at this
-  have c2 : TableauCells.cellOf (colSYT μ) (k + 1) = (k, 0) := cellOf_colSYT h
-  have hax : TableauCells.axialDist (colSYT μ) k = -1 := by
-    refine TableauCells.axialDist_of_sameCol (colSYT μ) h0 h ?_ ?_
-    · rw [colSYT_entry_firstCol h0]; omega
-    · rw [colSYT_entry_firstCol h]
-  have hna : ¬ TableauCells.SwapAdmissible (colSYT μ) k := by
-    rintro ⟨_, hc⟩; exact hc (by rw [c1, c2])
-  ext a b
-  by_cases hb : b = colSYT μ
-  · subst hb
-    rw [Matrix.mul_single_apply_same, mul_one, Matrix.smul_apply, smul_eq_mul]
-    by_cases ha : a = colSYT μ
-    · subst ha
-      rw [SeminormalRep.genMat_diag, hax, Seminormal.seminormalParam_neg_one q hq0 hq21,
-        Matrix.single_apply_same, mul_one]
-    · rw [SeminormalRep.genMat_of_not_admissible q k hk hkn ha hna]
-      rw [Matrix.single_apply_of_ne _ _ _ _ _ (fun hh => ha hh.1.symm), mul_zero]
-  · rw [Matrix.mul_apply, Matrix.smul_apply,
-      Matrix.single_apply_of_ne _ _ _ _ _ (fun hh => hb hh.2.symm), smul_zero]
-    exact Finset.sum_eq_zero fun c _ => by
-      rw [Matrix.single_apply_of_ne _ _ _ _ _ (fun hh => hb hh.2.symm), mul_zero]
-
-end Block
-
 
 section Iota
 
@@ -193,28 +156,5 @@ theorem iota_σ (m : ℕ) (i : Fin 3) :
 
 end Iota
 
-section BlockAlt
-
-variable {K : Type*} [Field K] (q : K) {μ : YoungDiagram}
-
-/-- **`Alt₄` on a block with at least four rows.** With `T` the column-superstandard tableau,
-`ρ_μ(Alt₄) · E_{TT} = χ(Alt₄) · E_{TT}`, `χ(Alt₄) = (1 + q⁻²)(1 + q⁻² + q⁻⁴)(1 + q⁻² + q⁻⁴ + q⁻⁶)`. -/
-theorem seminormalRep_altAt_mul_single (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (m : ℕ) (hN : μ.cells.card = m + 3 + 1) (h3 : (3, 0) ∈ μ) :
-    SeminormalRep.seminormalRep q hq0 hq2 (m + 3) hN (altAt K q q⁻¹ m)
-        * Matrix.single (colSYT μ) (colSYT μ) (1 : K)
-      = ((1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 + q⁻¹ ^ 6))
-          • Matrix.single (colSYT μ) (colSYT μ) 1 := by
-  have hq21 : q ^ 2 ≠ 1 := hq2 2 (by norm_num)
-  rw [← iota_alt4, ← signChar_alt4 K q q⁻¹]
-  refine mul_eigen_of_gen K q q⁻¹ 3
-    ((SeminormalRep.seminormalRep q hq0 hq2 (m + 3) hN).comp (iota K q q⁻¹ m)) _ ?_ _
-  intro i
-  rw [AlgHom.comp_apply, iota_σ, SeminormalRep.seminormalRep_σ]
-  have hi : (i : ℕ) + 1 ≤ 3 := by omega
-  exact genMat_mul_single_colSYT q hq0 hq21 ((i : ℕ) + 1) (by omega) (by omega)
-    (μ.up_left_mem hi (le_refl 0) h3)
-
-end BlockAlt
 
 end HeckeTemperleyLieb.Sl3AltFirstColumn
