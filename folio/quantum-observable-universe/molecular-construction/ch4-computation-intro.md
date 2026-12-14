@@ -1,1 +1,3 @@
 Methane raises the coordination number from two to four. Methane $CH_4$ as a :refterm[molecular braid]{#benzene-molecular-braid} joins a central carbon to four hydrogens by four shared trefoils on the molecular strand set. Among all ways of arranging the four bond strands, the LP cost is conjectured to be minimised by the $S_4$-symmetric strand orderings. This $S_4$ symmetry is read as the $109.5^\circ$ tetrahedral bond angle. The same $\Phi_1$ minimisation conjectured to give linear $CO_2$ would then select the tetrahedral geometry of $CH_4$.
+
+Standard identifier (InChIKey): `VNWKTOKETHGBQD-UHFFFAOYSA-N`. See [`rem:molecular-identifier-map`](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.
