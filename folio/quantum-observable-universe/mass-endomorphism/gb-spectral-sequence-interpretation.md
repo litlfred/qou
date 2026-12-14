@@ -1,4 +1,4 @@
-**Open formalization requirements.**
+**Open requirements.**
 
 Standard Hochschild-complex theory yields $d \circ d = 0$ and $E_\infty$ convergence. The open requirements are:
 
