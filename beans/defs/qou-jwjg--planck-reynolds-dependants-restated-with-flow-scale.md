@@ -2,11 +2,11 @@
 # qou-jwjg
 $schema: bean/1.0.0
 title: 'Planck-Reynolds dependants: restate with flow scale Re(N) = 2N (single chart)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T22:16:47Z
-updated_at: 2026-12-07T22:16:47Z
+updated_at: 2026-12-14T16:36:27Z
 parent: qou-0nqs
 ---
 
@@ -19,3 +19,5 @@ Owner, 2026-12-07: chose the q-connection chart (card 21:39Z), then "Bean them, 
 Old text in fsh-guts at 809a877a5e and 73a9b8f19.
 
 Done when: the owner has reviewed the drafts on #13091 and the PR has merged, or the owner has rejected them.
+
+2026-12-14: merged in PR #13091 (merge commit c20aface1e), on the owner's "Merge all clean and ready" (2026-12-14).
