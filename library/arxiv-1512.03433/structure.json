@@ -1,0 +1,68 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1512.03433",
+ "source": {
+  "file": "JHEP082017016.pdf",
+  "sha256": "9ae028cb3781625a6c77b94ebd67c72b04d773ebe1b657f73faeee3a25d76b4d",
+  "bytes": 472330,
+  "pages": 25,
+  "text_source": "embedded",
+  "extractor": "pdftotext"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1512.03433"
+  },
+  "doi": "10.1007/JHEP08(2017)016",
+  "title": "2, 84, 30, 993, 560, 15456, 11962, 261485, ...: Higher dimension operators in the SM EFT",
+  "authors_raw": "Brian Henning, Xiaochuan Lu, Tom Melia, Hitoshi Murayama",
+  "year": 2017
+ },
+ "toc": [],
+ "sections": [
+  {
+   "id": "sec-000-pages-1-5",
+   "title": "pages 1-5",
+   "pages": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "sec-001-pages-6-10",
+   "title": "pages 6-10",
+   "pages": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "sec-002-pages-11-15",
+   "title": "pages 11-15",
+   "pages": [
+    11,
+    15
+   ]
+  },
+  {
+   "id": "sec-003-pages-16-20",
+   "title": "pages 16-20",
+   "pages": [
+    16,
+    20
+   ]
+  },
+  {
+   "id": "sec-004-pages-21-25",
+   "title": "pages 21-25",
+   "pages": [
+    21,
+    25
+   ]
+  }
+ ],
+ "provenance": {
+  "kind": "agent",
+  "note": "Manual ingest 2026-12-13 from an owner upload; the folio-assistant pdf-structure.py pipeline was not available in this container. Sections are split by page (or by 120-line chunk for supplied text), not by heading. No candidates.json; re-run the full pipeline when available."
+ }
+}

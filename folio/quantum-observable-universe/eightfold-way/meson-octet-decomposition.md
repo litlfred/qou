@@ -5,7 +5,7 @@ and $8 = (\dim V)^2 - 1$ at $\dim V = 3$: the flavor singlet and the octet.
 That the octet is irreducible, so that the splitting is
 $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$
 into irreducibles, is the classical decomposition of $\mathrm{SU}(3)$
-representation theory \cite{fulton-harris1991}, cited and not proved here.*
+representation theory \cite{fulton-harris1991}, cited; its Lean statement is pending.*
 
 > **Scope.** The machine-checked part is the idempotent algebra of the
 > splitting, valid in any $k$-linear category, together with $[3]_q \neq 0$

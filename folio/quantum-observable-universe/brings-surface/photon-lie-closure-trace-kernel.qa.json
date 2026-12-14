@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0b395db573d8",
+          "ts": "0b9ca33964a1",
+          "lean": "83f2e471edb5",
+          "lean_statement": "dde67670c5d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-14247",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:04:33.642Z",
+        "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
+        "evidence": "Statement = PhotonLieClosure.lean: smallest bracket-closed submodule = gW_bracket_closed (:143) + gW_le_of_bracket_closed (:153) using D_from_W (:66, the md's sigma0 sigma1 sigma0 = h^2 sigma0 + sigma1 + hV - [sigma0,V]); five independent = gW_basis_independent (:167); membership iff c_e=0 = elem_mem_gW_iff (:179); 1 notin = one_not_mem_gW (:200, [Nontrivial R]). Proof's coordinates and the combination (a+h(c+d))sigma0+b sigma1+(c+d)V-dC+eD match comb (:56); the ten brackets are br_01..br_CD (:84-112). Works in regular model HeckeH3Model (faithful), as the md says. Any CommRing R, any h: same generality as md. Trace reading (c_e = canonical symmetrising trace) is cited to geckpfeiffer2000, and Lean header says so explicitly. Non-vacuous: real coordinate computations, sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "0b395db573d8",
+          "ts": "c48b2ec70bc6",
+          "lean": "4f2e66f3bc06",
+          "lean_statement": "697c92f00d1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-14247",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:19:36.332Z",
+        "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
+        "evidence": "QOU.StandardModel.PhotonLieClosure.{D_from_W, gW_bracket_closed, gW_le_of_bracket_closed, gW_basis_independent, elem_mem_gW_iff, one_not_mem_gW} in HeckeH3Model.lean; any commutative ring R, any h, as in the .md.",
+        "notes": "Mechanical change after the independent pass by agent:independent-reviewer-14247 (same session): Lean moved to stage T2 for the pre-transcription ratchet (LinearMap τ replaced by additive, R-homogeneous τ; Lie-closure section moved into the tracked module HeckeH3Model.lean, same namespace and statements). Statements and .md unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T14:19:36.332Z"
+}
