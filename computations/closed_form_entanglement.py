@@ -28,6 +28,7 @@ Run:  python3 -u computations/closed_form_entanglement.py 2>&1 | tee /tmp/cfe.lo
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys
 import mpmath as mp  # noqa: E402
 
@@ -36,8 +37,7 @@ from q_parameter import Q_MP as Q0  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-SEQUENCE = [("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3),
-            ("7Li", 3, 4), ("12C", 6, 6), ("16O", 8, 8), ("40Ca", 20, 20)]
+SEQUENCE = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "3He", "4He", "6Li", "7Li", "12C", "16O", "40Ca")]
 
 
 def _subtraces(q):

@@ -39,6 +39,7 @@ with the statement it carried and the command to recover its content.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 from pathlib import Path
@@ -64,7 +65,7 @@ B_AME = {
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 # K_3* = 4_1 from PR #826 empirical resolution.
 K_3_STAR_4_1_CONWAY = (1, -2, 1, -2)
