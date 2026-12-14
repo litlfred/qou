@@ -3736,3 +3736,4 @@ import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
 import QOU.MassTheory.BridgeAFusionSemisimple
+import QOU.MassTheory.BridgeAFusionTLBraided
