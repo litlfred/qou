@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:electroweak-vev-tree-factor-pointer",
-  title: "Where the tree factor of the electroweak fixed point is chosen",
+  title: "Choice of the tree factor at the electroweak fixed point",
   interprets: "conj:electroweak-vev-fixed-point",
   tags: ["electroweak", "higgs-vev"],
   uses: [
