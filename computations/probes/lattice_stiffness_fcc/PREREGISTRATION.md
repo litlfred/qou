@@ -93,3 +93,12 @@ For each functional F and each (A, n): F̄(β) = the mean over offsets. Then:
 
 No measured nuclear value (no AME, no B(E2), no β₂ table) enters any number here; nothing is tuned; no result is
 compared with data. a_vol and a_surf are production's own model numbers. No Lean, no content block, nothing wired.
+
+## Addendum 1 (2026-12-14, before any deformation result was computed)
+
+* B_arm4 is not invariant under every FCC translation: its proton fill is pinned to the hole (1/2, 1/2, 1/2) and
+  to the p/n sublattice classes, and a translation by (1, 0, 1) swaps those classes. So all 64 offsets are
+  computed for every functional; none is merged as "the same cluster translated".
+* Gate G0 also checks that the selection rule at u = (1/2, 1/2, 1/2), β = 0 returns production's own site sets at
+  its closed shells (G0b). G0 and G0b passed: a_vol = 14.760050, a_surf = 15.926586.
+* Runtime arithmetic for B_arm4 is mpmath at 30 digits (production uses 95); the gate agrees to the quoted digits.

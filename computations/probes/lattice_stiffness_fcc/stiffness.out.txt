@@ -1,0 +1,3 @@
+G0: a_vol = 14.760050, a_surf = 15.926586 (production 14.76 / 15.93)
+G0b: deformed-cluster selection at the hole, beta = 0, equals production's closed shells: True
+G0 PASS; y(A) = 11.00516, 11.15993, 11.64689, 12.01730, 12.04381, 12.28834, 12.19739, 12.53324
