@@ -12,4 +12,4 @@ The quantities that measure how far a construction sits from classical calculus 
 
 This formal group moves the parameter, not an element of an algebra. Once $q$ is the eigenvalue of a braiding on its $q$-symmetric summand, multiplying $q$ changes the braiding itself, so $\widehat{\mathbb{G}}_m$ acts on a family of braided categories. A tangent direction inside the endomorphism algebra of one fixed object, for one fixed braiding, is a different kind of object, and is not a coordinate on this group.
 
-The coordinate $\hbar_q$ is not fixed by the bar involution $q \leftrightarrow q^{-1}$. The bar-invariant coordinate at the classical point is $\delta - 2$, where $\delta = q + q^{-1}$: it satisfies $q(\delta - 2) = (q - 1)^2$, so the classical point is $\delta = 2$ and $\delta - 2$ vanishes there to second order.
+The coordinate $\hbar_q$ is not fixed by the bar involution $q \leftrightarrow q^{-1}$. A bar-invariant coordinate at the classical point is $\delta - 2$, where $\delta = q + q^{-1}$: it satisfies $q(\delta - 2) = (q - 1)^2$, so the classical point is $\delta = 2$ and $\delta - 2$ vanishes there to second order.
