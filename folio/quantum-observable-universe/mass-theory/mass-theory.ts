@@ -953,6 +953,8 @@ export default chapter({
         "molecular-bond-binding-from-trefoil-insertion",
         "molecular-bond-binding-from-trefoil-insertion-proof",
         "milnor-total-curvature-bridge",
+        "canonical-nuclear-word-components",
+        "canonical-nuclear-word-components-proof",
         "canonical-closure-torus-chain",
         "canonical-closure-torus-chain-proof",
         "torus-knot-seifert-alexander",
