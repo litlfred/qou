@@ -2332,6 +2332,7 @@ import QOU.Observations.H2RuledElectronBond
 import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.L2_100x_SharedRoot
+import QOU.Observations.LayeredTriangulation
 import QOU.Observations.LeptonChargeClassTrace
 import QOU.Observations.LeptonColouredBurau
 import QOU.Observations.LeptonFareyWords
@@ -2343,6 +2344,7 @@ import QOU.Observations.LeptonTwoColourTorus
 import QOU.Observations.LeptonUniversalityLadder
 import QOU.Observations.LeptonWordsCatMap
 import QOU.Observations.LocalInfinitesimalJetAndHaloRigidity
+import QOU.Observations.MappingTorus
 import QOU.Observations.MassReadingForced
 import QOU.Observations.MesonElectronMassCoincidence
 import QOU.Observations.MesonElectronSeparatingInvariants
@@ -3613,6 +3615,9 @@ import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.E0PlanckReading
 import QOU.Transcendental.Observations.EnergyScaleMap
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
+import QOU.Transcendental.Observations.LayeredRLComplete
+import QOU.Transcendental.Observations.LayeredRLSliceMax
+import QOU.Transcendental.Observations.MappingTorusHomeomorph
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
 import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QVolumeCarrier
