@@ -14,6 +14,8 @@ export default conjecture({
     "def:standard-part-functor",
     "conj:hoefsmit-scattering-pipeline",
     "def:quantum-planck-constant",
+    "conj:root-of-unity-truncation",
+    "prop:discrete-quantum-pressure",
   ],
   cites: [
     "casimir1948",

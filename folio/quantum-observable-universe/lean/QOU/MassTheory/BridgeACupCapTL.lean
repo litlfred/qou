@@ -23,7 +23,9 @@ So the cup-caps generate a quotient of the Temperley–Lieb algebra `TL_{n+2}(d)
 `crossE_eq_skein` puts every crossing in the same form, and `loopValue_cupCap` applies
 `loopValue_of_braid` for every `n`: the braid relation forces `d = q + t` with `q = −a b⁻¹`,
 `t = −b a⁻¹`, `q t = 1`, and every crossing is `(−b)(q − Eᵢ)`, the Hecke generator `heckeGen`
-of `BridgeAP1FromAether` up to the scalar `−b`.
+of `BridgeAP1FromAether` up to the scalar `−b`. `loopValue_cupCap_of_fusion` derives the
+Kauffman form from the fusion rule `End(V ⊗ V) ≃ₐ K × K` (`span_of_algEquiv_prod`), given that
+the two Schur scalars of `e`, and those of `β`, differ by units.
 
 No measured value; `K` any commutative ring; no field, no fraction, no square root.
 
@@ -198,6 +200,31 @@ theorem cupCapN_far (n i j : ℕ) (hij : i + 2 ≤ j) (hj : j ≤ n) :
 
 end Monoidal
 
+/-! ## The Kauffman form from the fusion rule -/
+
+section Span
+
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
+
+/-- **In a split two-dimensional algebra, `1` and `x` span** as soon as the two Schur scalars of
+`x` differ by a unit: `c = a • 1 + b • x` with `b = (c₁ − c₂) u⁻¹`, `a = c₁ − b x₁`, where
+`u = x₁ − x₂`. If also `c₁ − c₂` is a unit, so is `b`. No field, no fraction. -/
+theorem span_of_algEquiv_prod (φ : A ≃ₐ[K] K × K) (x c : A) (u : Kˣ)
+    (hu : (φ x).1 - (φ x).2 = u) (v : Kˣ) (hv : (φ c).1 - (φ c).2 = v) :
+    c = ((φ c).1 - ((v * u⁻¹ : Kˣ) : K) * (φ x).1) • (1 : A) + ((v * u⁻¹ : Kˣ) : K) • x := by
+  apply φ.injective
+  have hinv : (u : K) * ↑u⁻¹ = 1 := u.mul_inv
+  rw [map_add, map_smul, map_smul, map_one]
+  ext
+  · simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_one, smul_eq_mul, mul_one]; ring
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_one, smul_eq_mul, mul_one, Units.val_mul]
+    have h2 : (φ x).2 = (φ x).1 - u := by rw [← hu]; ring
+    have h3 : (φ c).2 = (φ c).1 - v := by rw [← hv]; ring
+    rw [h2, h3]
+    linear_combination (v : K) * hinv
+
+end Span
+
 /-! ## Linear case: the loop value, `Eᵢ² = d Eᵢ`, and the forced loop value -/
 
 section Linear
@@ -279,6 +306,23 @@ theorem loopValue_cupCap (d a : K) (b : Kˣ) (hloop : η_ V V ≫ ε_ V V = d �
   rw [← crossE_eq_skein V a b hskein, ← crossE_eq_skein V a b hskein]
   simp only [End.mul_def]
   exact crossN_braid V n i hi
+
+/-- **The loop value is forced by the fusion rule, every `n`.** Given `End(V ⊗ V) ≃ₐ K × K`
+(the fusion rule with Schur), with the two Schur scalars of the cup-cap differing by a unit `u`
+and those of the braiding by a unit `v`, the braiding is of Kauffman form `a + b e` with `b`
+a unit, so `loopValue_cupCap` applies: on `V^{⊗(n+2)}` the loop value is `d = q + t`, `q t = 1`. -/
+theorem loopValue_cupCap_of_fusion (d : K) (hloop : η_ V V ≫ ε_ V V = d • 𝟙 (𝟙_ C))
+    (φ : End (V ⊗ V) ≃ₐ[K] K × K) (u v : Kˣ)
+    (hu : (φ (cupCapE V)).1 - (φ (cupCapE V)).2 = u)
+    (hv : (φ (braidEnd V)).1 - (φ (braidEnd V)).2 = v) (n i : ℕ) (hi : i + 1 ≤ n)
+    (hfaith : ∀ k : K, k • (cupCapNE V n i - cupCapNE V n (i + 1)) = 0 → k = 0) :
+    ∃ (a : K) (b : Kˣ), braidEnd V = a • 1 + (b : K) • cupCapE V ∧
+      ∃ ha : IsUnit a, (-a * ↑b⁻¹) * (-(b : K) * ↑ha.unit⁻¹) = 1 ∧
+        d = -a * ↑b⁻¹ + -(b : K) * ↑ha.unit⁻¹ ∧
+        ∀ E : End (tpow V (n + 1)),
+          a • (1 : End (tpow V (n + 1))) + (b : K) • E = (-(b : K)) • ((-a * ↑b⁻¹) • 1 - E) := by
+  have hs := span_of_algEquiv_prod φ (cupCapE V) (braidEnd V) u hu v hv
+  exact ⟨_, v * u⁻¹, hs, loopValue_cupCap V d _ (v * u⁻¹) hloop hs n i hi hfaith⟩
 
 end Linear
 

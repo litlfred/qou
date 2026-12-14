@@ -162,6 +162,8 @@ All in `QOU.MassTheory.BridgeACupCapTL`. `V` self-dual: Mathlib's `ExactPairing 
 | in a `K`-linear category with loop value `η ≫ ε = d • 𝟙`: `Eᵢ² = d Eᵢ` | `cupCap_sq`, `cupCapN_sq` |
 | with a Kauffman-form braiding `β_{V,V} = a + b e`, every crossing is `a + b Eᵢ` | `crossE_eq_skein` |
 | **the loop value is forced, every `n`:** `b` a unit and `Eᵢ − Eᵢ₊₁` faithful on scalars ⟹ `a` a unit, `qt = 1`, `d = q + t`, every crossing `= (−b)(q − Eᵢ)`, `q = −ab⁻¹`, `t = −ba⁻¹` | `loopValue_cupCap` |
+| in `A ≃ₐ K × K`, if the Schur scalars of `x` differ by a unit `u` and those of `c` by a unit `v`, then `c = a + bx` with `b = vu⁻¹` a unit (no fraction) | `span_of_algEquiv_prod` |
+| **the Kauffman form from the fusion rule:** `End(V ⊗ V) ≃ₐ K × K`, with the Schur scalars of `e` and of `β` each differing by a unit, gives `β = a + be`, `b` a unit, and the conclusions of `loopValue_cupCap` for every `n` | `loopValue_cupCap_of_fusion` |
 
 Axioms: `propext, Quot.sound` for `cupCapN_far`, `cupCapN_sq`; `propext, Classical.choice,
 Quot.sound` for the rest. No braiding is used for the TL relations themselves; the braiding enters
@@ -257,9 +259,9 @@ topology.
 
 *Updated by §2b and §2c.* The identification below now follows, for every `n`, from the fusion
 rule `V ⊗ V = two simple summands, each once` with semisimplicity (Schur), the hypothesis
-`thm:su2-emergence` already uses. What remains: that hypothesis; the Kauffman form `β_{V,V} = a + b e` of the braiding
-(a hypothesis of §2e; it follows from the fusion rule once `1, e` span `End(V ⊗ V)`, not done in
-Lean); and the `𝔰𝔩₃` tower. The Temperley–Lieb relations of the cup-caps on `V^{⊗n}` are now
+`thm:su2-emergence` already uses. What remains: that hypothesis; that the two Schur scalars of the
+cup-cap, and those of the braiding, differ by units (hypotheses of `loopValue_cupCap_of_fusion`,
+§2e; from them the Kauffman form `β = a + b e` is proved); and the `𝔰𝔩₃` tower. The Temperley–Lieb relations of the cup-caps on `V^{⊗n}` are now
 proved from rigidity for every `n` (§2e). The
 earlier wording follows.
 
@@ -329,5 +331,6 @@ P1 as given) and no statement identifying the action's `n`-body sector with the 
 * No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
   hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
 * Topology of `Conf_n`: the identification `π₁(Conf_n/S_n) = B_n` and "rotation = `Δ²` exactly" stay cited; centrality of the rotation loop, `IsCoveringMap Circle.exp`, the degree, the rotation's degree `n(n − 1)` and its nontriviality are proved (§3b), and §3b lists the remaining Mathlib gaps.
-* That `1, e` span `End(V ⊗ V)` under the fusion rule, which would discharge the Kauffman-form
-  hypothesis of `loopValue_cupCap` (§2e); the TL relations themselves are proved there.
+* That the Schur scalars of `e` and of `β` on `End(V ⊗ V) ≃ K × K` differ by units, the two
+  remaining hypotheses of `loopValue_cupCap_of_fusion` (§2e), is not derived; the TL relations and
+  the Kauffman form are proved there.
