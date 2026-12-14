@@ -427,6 +427,9 @@ export default chapter({
         "internal-coend-reflection-equation-algebra",
         "aether-coend-growth-and-tl-trace",
         "aether-coend-growth-and-tl-trace-proof",
+        "vacuum-restriction-braided",
+        "vacuum-restriction-braided-proof",
+        "transparency-does-not-give-restriction",
       ],
     }),
 

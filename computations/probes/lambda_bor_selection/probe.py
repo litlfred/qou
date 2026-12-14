@@ -1,7 +1,8 @@
 from mpmath import mp, mpf, catalan as G, clsin, pi, zeta, log, e
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
-q = mpf('1.10997858275138080759166909561076887987449912187357873607281424')
+from qou_substrate.constants import q_at
+q = q_at()  # proton pin, full precision
 need = 12 - mpf('11.99955223542')
 T = (q*q-1)**5*(q**4+q*q+1)/(q*q*(q*q+1)**3)
 V41 = 2*clsin(2, pi/3)

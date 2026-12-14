@@ -1,4 +1,4 @@
-*In any QOU built on :refterm[Bring's surface]{#brings-surface} with EM/strong sector $\{T_{2,9}, T_{3,5}\}$, the standard-model electroweak gauge bosons $W^\pm, Z$ and the Higgs scalar $H$ correspond to the three even-twist $2$-component torus links of the sub-saturating complement:*
+*In any QOU built on :refterm[Bring's surface]{#brings-surface} with saturating force carriers $\{T_{2,9}, T_{3,5}\}$, the standard-model electroweak gauge bosons $W^\pm, Z$ and the Higgs scalar $H$ correspond to the three even-twist $2$-component torus links of the sub-saturating complement:*
 
 $$
   W^{\pm} \;\longleftrightarrow\; T(2,4),
