@@ -1,0 +1,89 @@
+# Preregistration: the binding slope across the α step
+
+Thread "Derive the binding slope across the α step", 2026-12-14. Written and pushed before any
+stage below runs. Producer: `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`
+on main at `2da3d7240`, arm `arm_4_combined_ln_shared_hf_pauli_y1` (production). Diagnostic only:
+nothing is fitted, nothing is wired, no arm is selected, no paper block or Lean file changes, and no
+measured value enters any proof.
+
+## Question
+
+Production Q_α has a median error of 18.44 % on 1,051 emitters while the binding median is 0.556 %.
+Q_α = B(Z−2,N−2) + B(⁴He) − B(Z,N) + ΔB_e (TFSD electrons) is a small difference of two large
+bindings. Which term's α-step difference, ΔT = T(Z,N) − T(Z−2,N−2), is wrong, in particular
+across N = 126 and Z = 82? And can the α-step difference be written as one object (the difference
+taken before the trace) rather than as the difference of two separately evaluated bindings?
+
+## Method
+
+All stages run the producer's own source through `exec` with read-only hooks (the pattern of
+`shell_well_depth_gap2/bulk_arms_terms.py`, PR 14440). The producer's witness is never written.
+
+### Stage D: term-by-term decomposition (diagnostic)
+
+Hook arm_4's bulk sum to record, per (Z,N), the nine terms: volume `A a_vol`, surface
+`−a_surf A^{2/3}`, symmetry `e_sym`, shell `sh_d`, deformation `db_def`, octupole `b_oct`,
+pairing `dpair`, Pauli blocking `−pauli_blk`, Coulomb `−E_C`; and, for nuclei outside the bulk
+phase, the single light-map value (bucket `light`). For every emitter, with
+r = Q_pred − Q_AME and c_t = T_t(Z−2,N−2) + T_t(⁴He) − T_t(Z,N) (⁴He is light, so it enters only
+the `light` bucket), report:
+
+- D1. Identity: Σ_t c_t + ΔB_e = Q_pred to |diff| < 10⁻²⁰ MeV, else the stage is void.
+- D2. The constant offset δB_α = B_pred(⁴He) − B_AME(⁴He), which shifts every Q_α equally.
+- D3. Medians of r, Q_AME, Q_pred and every c_t in mass bands A < 150, 150 ≤ A ≤ 209, A ≥ 210.
+- D4. Closure jumps. N126: parents N ∈ {127,…,130} ("above") against N ∈ {121,…,126}
+  ("below"), restricted to 80 ≤ Z ≤ 92. Z82: parents Z ∈ {83,…,86} against Z ∈ {77,…,82},
+  restricted to 100 ≤ N ≤ 140. For each set report median r, Q_AME, Q_pred and c_t, and the jump
+  J = median(above) − median(below) of each. The term share of the model jump is J(c_t)/J(Q_pred).
+- D5. One-at-a-time removal: the 1,051 median |r|/Q_AME with c_t set to 0 for one term t at a
+  time (shell, deformation, octupole, pairing, Pauli), all others held. Diagnostic of where the
+  slope sits; no arm is chosen from it.
+
+Expectation written now: the shell term carries most of the N126 model jump; the deformation term
+moves Q_α in the direction PR 14423 reported (compensating); δB_α is a few MeV at most.
+
+### Stage T: the difference before the trace
+
+T0 (statement, no run). For a Markov trace on the tower H_{A−4} ⊂ H_A with trace-preserving
+conditional expectation E_{A−4}, tr_A = tr_{A−4} ∘ E_{A−4}, so for operators X_A, X_{A−4} whose
+traces are the bindings,
+ΔB = tr_{A−4}(E_{A−4}(X_A) − X_{A−4}).
+The α step is then one trace of one operator, the α-insertion operator, and not the difference of
+two traces. For a binding written as a sum of local simplex weights on the FCC complex (the
+producer's incident-star polynomial model) the insertion operator is the sum, over simplices σ, of
+w_A(σ) − w_{A−4}(σ): the simplices incident to the four added sites plus the re-dressing of
+existing simplices whose caps or shares change.
+
+T1 (bulk step, run). The producer's heavy bulk is `A a_vol − a_surf A^{2/3}` with (a_vol, a_surf)
+from a two-parameter least-squares line through Y(A)/A at the eight closed FCC shells
+(68, …, 312), Y = structural trace at Z = A/2. Its α step is
+S_reg(A) = 4 a_vol − a_surf (A^{2/3} − (A−4)^{2/3}).
+The direct step is S_dir(A) = Y(A) − Y(A−4), Y evaluated by the producer's own functions
+(`build_tfcg_oct_complex`, `precompute_incident_star_polynomials`, `eval_poly_continuous` at A/2,
+plus `w_oct · oct_caps_sum`) on the same FCC filling order, for every A ≡ 0 mod 4 with
+148 ≤ A ≤ 268, at 30 dps (checked against 85 dps at A = 180 and 216). Report S_dir − S_reg per A,
+its mean, spread, and where it peaks against the FCC geometric shells. This is the structural
+trace's own α slope; S_reg is the smooth slope arm_4 actually uses.
+
+T2 (shared-midpoint α difference, run). The producer already computes Q_β with a shared-core
+Hellmann–Feynman difference (`eval_q_beta_neutral`: shape-dependent terms at the midpoint shape);
+its unified Q_β median 9.67 % beats the two-mass subtraction 11.99 % on the same 1,013
+transitions. Port that construction to the α step, with no new constant: for each shape-dependent
+term written T = (y/2) c β² (quadrupole and hexadecapole Bohr–Wheeler terms, arm_4's gain sign),
+use the exact identity
+T_f − T_i = (y/2)[(c_f − c_i)(β̄² + δβ²/4) + (c_f + c_i) β̄ δβ]
+and drop the last bracket (dE/dβ = 0 at the equilibrium shape); evaluate the shell damping
+exp(−θ²) once at the midpoint θ̄² for both nuclei; keep every other term's exact difference. Report
+the 1,051 median, the three band medians, and the N126 and Z82 jumps of D4. Secondary row, also
+reported: the same with the Bohr–Wheeler cost sign (the open sign question of PR 14423).
+
+### Stage S (conditional, written now, run only after D and T are reported to the owner)
+
+A derived correction to whichever term D4 names as carrying the wrong slope, from QOU structure
+only, will get its own addendum here before it runs.
+
+## Scoring and reporting
+
+Scores against AME2020 (`computations/data/ame2020.json`) are reported, never fed back. Every
+number in RESULTS.md is printed by a script in this folder. Deviations from this text are listed
+in RESULTS.md beside the frozen method.
