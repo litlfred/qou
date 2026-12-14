@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "clarity-defterm-bold",
+ "family": "statement",
+ "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "counts": {
+  "pass": 228
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 228,
+  "script:n/a": 36
+ }
+}

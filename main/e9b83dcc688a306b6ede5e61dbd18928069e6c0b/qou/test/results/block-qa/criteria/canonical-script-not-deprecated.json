@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "canonical-script-not-deprecated",
+ "family": "other",
+ "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "counts": {
+  "pass": 3395,
+  "fail": 11
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3395,
+  "script:fail": 11,
+  "script:n/a": 2
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "accuracy-scorecard",
+  "node": "Task_Staleness",
+  "title": "Observational accuracy scorecard drift & witness gate",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 10.1,
+  "output_sha256": "17aeac5c7ddf620938f9936cb707f9563b48983497a68e21461a249e9228d940",
+  "output_head": "PASS accuracy-scorecard: ACCURACY.md and the accuracy-dashboard block byte-identical to 80-dps render (102 upstream inputs verified, 0 hygiene leaks, README.md linked, 10.1s)",
+  "counts": {
+    "pass": 1
+  }
+}

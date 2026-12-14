@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "dak-companion-present",
+ "family": "other",
+ "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 823
+ }
+}

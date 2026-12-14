@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "sibling-library-divergence",
+  "title": "Content-block siblings redeclaring a library name",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-sibling-library-divergence-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 37.2,
+  "output_sha256": "c095ba9eb217e6400a43be6134cb2fa6b1e7216bae0e92c08c0636382c6c9ba5",
+  "output_head": "sibling .lean files scanned : 1039\nlibrary .lean files scanned : 9476\nlibrary declarations indexed: 125702\n     0  divergent-axiom\n   345  divergent\n   212  duplicate\n  by epistemic risk (worst first):\n   212  duplicate\n   129  same kind (def), text differs\n    70  same kind (structure), text differs\n    69  same kind (theorem), text differs\n    48  same kind (abbrev), text differs\n    11  same kind (class), text differs\n     8  kind mismatch def vs theorem",
+  "counts": {
+    "warn": 1
+  }
+}

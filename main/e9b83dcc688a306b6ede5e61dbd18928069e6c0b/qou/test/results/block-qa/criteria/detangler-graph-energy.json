@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "detangler-graph-energy",
+ "family": "other",
+ "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "counts": {
+  "pass": 3312,
+  "warn": 71
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3312,
+  "script:warn": 71,
+  "script:n/a": 25
+ }
+}
