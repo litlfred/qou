@@ -104,7 +104,7 @@ ring-first, braiding-carrying form, with the crossings and the cluster factoriza
 back that block's Lean reference (owner's call; not applied).
 
 **`𝔰𝔩₃`.** Part 1 covers the colour fundamental: `V ⊗ V = S²V ⊕ Λ²V` is two summands, so the
-three-strand colour braid action is two-parameter Hecke with cluster factorization. Not reached:
+three-strand colour braid action is two-parameter Hecke with cluster factorization. Reached in §2f:
 the `𝔰𝔩₃` analogue of §2, a tower with a Markov trace whose quotient is the `A₂` web (Kuperberg)
 relations, and the Markov weights the colour rows would use.
 
@@ -168,6 +168,34 @@ Quot.sound` for the rest. No braiding is used for the TL relations themselves; t
 only in `crossE_eq_skein` and `loopValue_cupCap`. So for every `n` the cup-caps of the category
 generate a quotient of `TL_{n+2}(d)` in `End(V^{⊗(n+2)})`, and the crossings are `heckeGen q t`
 of §2 up to the scalar `−b`.
+
+## 2f. Proved: the `𝔰𝔩₃` tower with a Markov trace
+
+The structural part is in [`QOU.MassTheory.BridgeASl3Tower`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeASl3Tower.lean)
+(stage T2: no module, no matrix); the Jimbo realisation and the trace are in the thin coordinate file
+[`HeckeTemperleyLieb.Sl3JimboTower`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Sl3JimboTower.lean)
+(T4, `Matrix`, because the corpus's only `𝔰𝔩₃` realisation, `jimboHeckeHom`, is a matrix one). All over a commutative ring `R` with `q qi = 1`, on the Iwahori–Hecke algebras `H_n(q)` and the
+Jimbo representation `ρ₃` on `(R³)^{⊗n}` already in `GeneralNOcneanuMarkovTraceTower`. `q̄ = −qi`.
+
+| Statement | Lean |
+|---|---|
+| the four-strand `q`-antisymmetriser `Alt₄ = Σ_{w∈S₄} q̄^{ℓ(w)} T_w`, written over `S₄/S_{1,2,3}` and over `S₄/S_{0,1,2}`; the two agree (twelve braid-word identities) | `alt4`, `alt4'`, `alt4_eq` |
+| each `Fᵢ = 1 + q̄σᵢ` is a right factor of `Alt₄`, so `Alt₄(σᵢ + qi) = 0`, `i = 0, 1, 2` | `alt4_factor`, `alt4_absorb` |
+| in any `R`-algebra with a separating family of three-colour columns on which `σᵢ` acts as `q` (equal neighbours) or `a·u c + u(swapᵢ c)`, `Alt₄` maps to `0`: equal neighbours die on `Fᵢ`, zero columns survive adjacent swaps, four strands in three colours reach equal neighbours in at most two swaps; no `[2]` is cancelled | `alt4_eq_zero_of_columns`, `adjEq_within_two_swaps` |
+| **`ρ₃(Alt₄) = 0`** (the Jimbo columns satisfy those hypotheses) | `jimbo_alt4_eq_zero` |
+| the `A₂` quotient tower `H_{m+4}/⟨Alt₄⟩`, its inclusion, and `ρ₃` through it | `A2Quot`, `a2Embed`, `a2Lift`, `a2Jimbo` |
+| **Markov trace on it:** `τ̄(1) = (1+q²+q⁴)^{m+4}`, `τ̄(xy) = τ̄(yx)`, `τ̄(ι x) = (1+q²+q⁴)τ̄(x)`, `τ̄(ι x·σ) = q⁵τ̄(x)`, `τ̄(ι x·σ⁻¹) = qi τ̄(x)` | `a2Trace`, `a2Trace_axioms` |
+| colour weights `1, q², q⁴`; loop value `1+q²+q⁴ = q²[3]`; normalised parameters `[3]z₊ = q³`, `[3]z₋ = qi³` (the `𝔰𝔩_N` parameter of `tr_alt_slN` at `N = 3`) | `qDimPoly_three_eq_qint`, `markov_params_sl3` |
+| block weights: `Λ²` gets `[2]e₂(1,q²,q⁴)`, `S²` gets `[2]h₂(1,q²,q⁴)`, the four-box column gets `0` | `twoStrand_block_weights`, `ocneanuRankTrace_alt4` |
+
+Axioms: `propext, Classical.choice, Quot.sound`; no `sorry`, no `native_decide`, no field.
+
+**Cited, not formalised.** `ker ρ₃ = ⟨Alt₄⟩`, so `A2Quot` is the image of `H_n` in
+`End((R³)^{⊗n})`, and that image is Kuperberg's `A₂` web algebra on upward strands (Kuperberg,
+CMP 180, 1996; Härterich, Arch. Math. 72, 1999; Du–Parshall–Scott, CMP 195, 1998). The block
+weight `s_λ(1,q²,q⁴)` for every diagram with at most three rows (Wenzl, Invent. Math. 92, 1988)
+is proved only for at most two boxes and the four-box column. A uniqueness statement like
+`markov_weights_unique` for the three-row Bratteli diagram is not attempted.
 
 ## 3. Cited, not formalised
 
@@ -276,8 +304,8 @@ Everything after that line is proved (§2) or cited topology (§3). There are tw
 **Scope.** §2 covers the `𝔰𝔩₂` sector, where the producers' weights are `[j+1]`
 (`markov_fn = qint(j+1)` in `tetrahedral_3d_simplicial_binding.py`, Tier 1 of #13161 §6). The
 colour sector (`𝔰𝔩₃`, three-row Hecke) is not a TL quotient. §2b reaches its Hecke type and
-cluster factorization; the tower with Markov trace needs the `A₂` web relations in place of TL,
-which is not done.
+cluster factorization; §2f builds the tower `H_n/⟨Alt₄⟩` with its Markov trace, the `A₂`
+analogue of TL, and cites its identification with Kuperberg's web algebra.
 
 **What P1 does not need.** No value of `q`, no measured quantity, and no Sugawara relation. The
 Sugawara/Ward-identity gap of #13161 §4(b) concerns deriving the eigenvalues from a connection
@@ -316,7 +344,8 @@ P1 as given) and no statement identifying the action's `n`-body sector with the 
 ## 7. Not done
 
 * No content block, ACCURACY.md, computation or bean status changed.
-* `𝔰𝔩₃` colour tower and Markov weights (§2b reaches only its Hecke type).
+* `𝔰𝔩₃` colour tower: built in §2f (quotient, Markov trace, colour weights); `ker ρ₃ = ⟨Alt₄⟩`,
+  the web-algebra identification and the general three-row block weights are cited.
 * No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
   hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
 * Topology of `Conf_n`: the identification `π₁(Conf_n/S_n) = B_n` and "rotation = `Δ²` exactly" stay cited; centrality of the rotation loop and the discriminant degree are proved (§3b), and §3b lists the five Mathlib gaps.

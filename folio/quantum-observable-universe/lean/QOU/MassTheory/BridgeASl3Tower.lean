@@ -1,46 +1,37 @@
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 
 /-!
-# Bridge A, colour sector: the `𝔰𝔩₃` (`A₂`) quotient of the Hecke tower and its Markov trace
+# Bridge A, colour sector: the `𝔰𝔩₃` (`A₂`) quotient of the Hecke tower
 
-Audit: `docs/audits/2026-12-08-bridge-a-p1-from-aether.md` §2d (bean `qou-xp08`). The `𝔰𝔩₂`
-analogue is `QOU.MassTheory.BridgeAP1FromAether` (the Temperley–Lieb tower at `δ = q + t`).
-`BridgeAHeckeNStrand.crossN_quad` gives the Hecke type of the colour fundamental; this file
-supplies the tower side. Pure algebra over a commutative ring `R` with `q qi = 1`: no field, no
-division, no measured value.
+Audit: `docs/audits/2026-12-08-bridge-a-p1-from-aether.md` §2f (bean `qou-xp08`). The `𝔰𝔩₂`
+analogue is `QOU.MassTheory.BridgeAP1FromAether`. Pure algebra over a commutative ring `R` with
+`q qi = 1` (stage T2): no field, no division, no module, no coordinate matrix. The coordinate
+realisation (the Jimbo representation on `(R³)^{⊗n}`) and the Markov trace read through it are in
+`HeckeTemperleyLieb.Sl3JimboTower`.
 
 **Results.**
 
 * `alt4`, `alt4'`, `alt4_eq`: the four-strand `q`-antisymmetriser `Alt₄ = Σ_{w ∈ S₄} q̄^{ℓ(w)} T_w`
   (`q̄ = −qi`) as two coset expansions, over `S₄/S_{1,2,3}` and over `S₄/S_{0,1,2}`, which agree
   by twelve braid-word identities (`w1` … `w12`).
-* `alt4_factor`, `alt4_absorb`: every adjacent pair `Fᵢ = 1 + q̄ σᵢ` is a right factor of `Alt₄`,
-  so `Alt₄ (σᵢ + qi) = 0` for `i = 0, 1, 2`.
-* **`jimbo_alt4_eq_zero`**: the Jimbo representation of `H₄(q)` on `(R³)^{⊗4}`
-  (`GeneralNOcneanuMarkovTraceTower.jimboHeckeHom`, `d = 3`) kills `Alt₄`. A column with two equal
-  neighbouring colours dies on a factor `Fᵢ`; zero columns are stable under adjacent swaps by
-  absorption; and four strands in three colours reach two equal neighbours in at most two swaps
-  (`adjEq_within_two_swaps`, by `decide`). No cancellation of `[2]` is used.
-* `A2Quot R q qi m = H_{m+4}(q)/⟨Alt₄⟩`, the **`A₂` quotient tower**, with `a2Embed` (the tower
-  inclusion descends), `a2Jimbo` (the representation factors through it) and **`a2Trace`**, the
-  rank-3 Ocneanu trace read on the quotient. `a2Trace_axioms`: `τ̄(1) = (1+q²+q⁴)^{m+4}`,
-  `τ̄(xy) = τ̄(yx)`, `τ̄(ι x) = (1+q²+q⁴) τ̄(x)`, `τ̄(ι x · σ_last) = q⁵ τ̄(x)`,
-  `τ̄(ι x · σ_last⁻¹) = qi τ̄(x)`.
-* **Markov weights of the colour rows.** The three colours carry weights `1, q², q⁴`
-  (`strandWeight`), the loop value is `1 + q² + q⁴ = q²[3]` (`qDimPoly_three_eq_qint`), and the
-  normalised Markov parameters satisfy `[3] z₊ = q³`, `[3] z₋ = qi³` (`markov_params_sl3`): the
-  `𝔰𝔩_N` parameter `[N] z = q^N` of `ColourWeightFromTrace.tr_alt_slN` at `N = 3`. The two-strand
-  blocks have weights `[2]·e₂(1,q²,q⁴)` and `[2]·h₂(1,q²,q⁴)` (`twoStrand_block_weights`), and
-  the four-row column has weight zero (`ocneanuRankTrace_alt4`).
+* `alt4_factor`, `alt4_absorb`: every `Fᵢ = 1 + q̄σᵢ` is a right factor of `Alt₄`, so
+  `Alt₄(σᵢ + qi) = 0`, `i = 0, 1, 2`.
+* **`alt4_eq_zero_of_columns`**: in any `R`-algebra `A`, a map `ρ : H₄ → A` kills `Alt₄` as soon
+  as `A` has a separating family of "columns" `u c`, indexed by colourings of four strands in three
+  colours, on which `ρ(σᵢ)` acts by `q` when strands `i, i+1` share a colour and by
+  `a · u c + u (swapᵢ c)` otherwise. Equal neighbours die on a factor `Fᵢ`; zero columns survive
+  adjacent swaps by absorption; and four strands in three colours reach equal neighbours in at
+  most two swaps (`adjEq_within_two_swaps`, by `decide`). No `[2]` is cancelled.
+* `A2Quot R q qi m = H_{m+4}(q)/⟨Alt₄⟩`, the **`A₂` quotient tower**; the inclusion descends
+  (`a2Embed`), and every algebra map killing `Alt₄` factors through it (`a2Lift`).
+* Weights: `1 + q² + q⁴ = q²[3]` (`qDimPoly_three_eq_qint`), `[3] z₊ = q³`, `[3] z₋ = qi³`
+  (`markov_params_sl3`), and the two-strand block weights `[2]e₂`, `[2]h₂` at `(1, q², q⁴)`
+  (`twoStrand_block_weights`).
 
-**Not proved here (cited).** That `ker(ρ₃) = ⟨Alt₄⟩`, so that `A2Quot` is exactly the image of
-`H_n` in `End((R³)^{⊗n})`, and that this image is Kuperberg's `A₂` web algebra on `n` upward
-strands, with the web relations (loop `[3]`, bigon `[2]`, square) corresponding to the Hecke
-relations plus `Alt₄ = 0`: Kuperberg, *Spiders for rank 2 Lie algebras*, CMP 180 (1996);
-Härterich, *Murphy bases of generalized Temperley–Lieb algebras*, Arch. Math. 72 (1999);
-Du–Parshall–Scott, *Quantum Weyl reciprocity and tilting modules*, CMP 195 (1998). Nor the block
-weights `s_λ(1, q², q⁴)` for every Young diagram with at most three rows (Wenzl, Invent. Math. 92
-(1988); proved here for at most two boxes and the four-box column).
+**Cited, not proved.** `ker ρ₃ = ⟨Alt₄⟩` and the identification of `A2Quot` with Kuperberg's `A₂`
+web algebra (Kuperberg, CMP 180 (1996); Härterich, Arch. Math. 72 (1999); Du–Parshall–Scott,
+CMP 195 (1998)); the block weights `s_λ(1, q², q⁴)` for every diagram with at most three rows
+(Wenzl, Invent. Math. 92 (1988)).
 -/
 
 set_option autoImplicit false
@@ -269,9 +260,9 @@ theorem alt4_absorb (hqi : q * qi = 1) (i : Fin 3) : alt4 q qi * (s i + qi • 1
 
 end Absorb
 
-section JimboColumns
+section Swaps
 
-variable {R : Type*} [CommRing R] (q qi : R) {n d : ℕ}
+variable {n d : ℕ}
 
 /-- Swap the colours of strands `k, k+1`. -/
 def swapAt (k : Fin n) (c : ColorConfig n d) : ColorConfig n d :=
@@ -295,76 +286,13 @@ theorem swapAt_of_eq (k : Fin n) (c : ColorConfig n d) (h : c k.castSucc = c k.s
     swapAt k c = c := by
   unfold swapAt; rw [← h]; nth_rewrite 2 [h]; exact updatePair_self k c
 
-/-- Right multiplication by a Jimbo generator, entrywise: a sum over the two-strand states. -/
-theorem mul_jimboGen_apply (k : Fin n) (X : Matrix (ColorConfig n d) (ColorConfig n d) R)
-    (r c : ColorConfig n d) :
-    (X * jimboGen R q qi d n k) r c =
-      ∑ p : Fin d × Fin d, X r (updatePair k c p) *
-        jimboLocal2 R q qi d p (c k.castSucc, c k.succ) := by
-  rw [Matrix.mul_apply]
-  let emb : (Fin d × Fin d) ↪ ColorConfig n d :=
-    ⟨updatePair k c, fun p p' h => by
-      rw [← updatePair_pair k c p, ← updatePair_pair k c p', h]⟩
-  have hsub : ∀ u ∈ (Finset.univ : Finset (ColorConfig n d)), u ∉ Finset.univ.map emb →
-      X r u * jimboGen R q qi d n k u c = 0 := by
-    intro u _ hu
-    have hnot : ¬ AgreeOffPair k u c := fun h => hu (Finset.mem_map.mpr
-      ⟨(u k.castSucc, u k.succ), Finset.mem_univ _,
-        eq_updatePair_of_agreeOffPair k (fun m h1 h2 => (h m h1 h2).symm)⟩)
-    simp only [jimboGen, liftLocal2AlgHom, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-      OneHom.coe_mk, Matrix.of_apply]
-    simp [hnot]
-  rw [← Finset.sum_subset (Finset.subset_univ _) hsub, Finset.sum_map]
-  refine Finset.sum_congr rfl fun p _ => ?_
-  have hag : AgreeOffPair k (updatePair k c p) c := fun m h1 h2 =>
-    (agreeOffPair_updatePair k c p m h1 h2).symm
-  simp only [emb, Function.Embedding.coeFn_mk, jimboGen, liftLocal2AlgHom, AlgHom.coe_mk,
-    RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, Matrix.of_apply]
-  simp [hag, updatePair_pair]
-
-theorem mul_jimboGen_apply_of_eq (k : Fin n) (X : Matrix (ColorConfig n d) (ColorConfig n d) R)
-    (r c : ColorConfig n d) (h : c k.castSucc = c k.succ) :
-    (X * jimboGen R q qi d n k) r c = q * X r c := by
-  rw [mul_jimboGen_apply, Fintype.sum_eq_single (c k.castSucc, c k.succ)]
-  · rw [updatePair_self]
-    simp [jimboLocal2, h, mul_comm]
-  · intro p hp
-    have : jimboLocal2 R q qi d p (c k.castSucc, c k.succ) = 0 := by
-      simp only [jimboLocal2, Matrix.of_apply]
-      rw [if_neg (Ne.symm hp), if_neg]
-      intro hs
-      apply hp
-      rcases p with ⟨a, b⟩
-      simp only [Prod.swap_prod_mk, Prod.mk.injEq] at hs
-      rw [← hs.1, ← hs.2, h]
-    rw [this, mul_zero]
-
-theorem mul_jimboGen_apply_of_ne (k : Fin n) (X : Matrix (ColorConfig n d) (ColorConfig n d) R)
-    (r c : ColorConfig n d) (h : c k.castSucc ≠ c k.succ) :
-    (X * jimboGen R q qi d n k) r c =
-      jimboDiag q qi (c k.castSucc) (c k.succ) * X r c + X r (swapAt k c) := by
-  have hne : (c k.castSucc, c k.succ) ≠ (c k.succ, c k.castSucc) := by
-    intro he; exact h (Prod.mk.inj he).1
-  rw [mul_jimboGen_apply, Fintype.sum_eq_add _ _ hne]
-  · rw [updatePair_self]
-    simp only [jimboLocal2, Matrix.of_apply, if_true, swapAt]
-    rw [if_neg hne, if_pos (by simp)]
-    ring
-  · intro p ⟨h1, h2⟩
-    have : jimboLocal2 R q qi d p (c k.castSucc, c k.succ) = 0 := by
-      simp only [jimboLocal2, Matrix.of_apply]
-      rw [if_neg (Ne.symm h1), if_neg]
-      intro hs
-      apply h2
-      rw [← Prod.swap_swap p, ← hs]; rfl
-    rw [this, mul_zero]
-
-
-end JimboColumns
+end Swaps
 
 section Vanishing
 
 variable {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
+
+local notation "s" => Hecke.σ R q qi 3
 
 /-- A configuration of four strands in three colours with two equal neighbours. -/
 def AdjEq (c : ColorConfig 3 3) : Prop := ∃ k : Fin 3, c k.castSucc = c k.succ
@@ -382,68 +310,52 @@ theorem adjEq_within_two_swaps (c : ColorConfig 3 3) :
     ext m; fin_cases m <;> rfl
   rw [hc]; exact key _ _ _ _
 
-theorem jimbo_col_zero_of_factor (Y : Hecke R q qi 3) (i : Fin 3) (r c : ColorConfig 3 3)
-    (hc : c i.castSucc = c i.succ) :
-    jimboHeckeHom R hqi 3 3 (Y * F q qi i) r c = 0 := by
+/-- **`Alt₄` dies in any algebra with a separating family of three-colour columns.** -/
+theorem alt4_eq_zero_of_columns (hqi : q * qi = 1) {A : Type*} [Ring A] [Algebra R A]
+    (ρ : Hecke R q qi 3 →ₐ[R] A) (u : ColorConfig 3 3 → A) (a : Fin 3 → ColorConfig 3 3 → R)
+    (h_eq : ∀ i c, c i.castSucc = c i.succ → ρ (s i) * u c = q • u c)
+    (h_ne : ∀ i c, c i.castSucc ≠ c i.succ → ρ (s i) * u c = a i c • u c + u (swapAt i c))
+    (h_sep : ∀ x : A, (∀ c, x * u c = 0) → x = 0) :
+    ρ (alt4 q qi) = 0 := by
   have hq : qi * q = 1 := by rw [mul_comm]; exact hqi
-  unfold F
-  rw [map_mul, map_sub, map_one, map_smul, jimboHeckeHom_σ, Matrix.mul_sub, Matrix.mul_one,
-    Matrix.mul_smul, Matrix.sub_apply, Matrix.smul_apply, mul_jimboGen_apply_of_eq q qi i _ r c hc,
-    smul_eq_mul, ← mul_assoc, hq, one_mul, sub_self]
-
-/-- `ρ₃(Alt₄)` vanishes on every column with two equal neighbours. -/
-theorem jimbo_alt4_adj (r c : ColorConfig 3 3) (h : AdjEq c) :
-    jimboHeckeHom R hqi 3 3 (alt4 q qi) r c = 0 := by
-  obtain ⟨i, hi⟩ := h
-  obtain ⟨Y, hY⟩ := alt4_factor (q := q) (qi := qi) i
-  rw [hY]
-  exact jimbo_col_zero_of_factor hqi Y i r c hi
-
-/-- Zero columns of `ρ₃(Alt₄)` are stable under adjacent swaps (right absorption). -/
-theorem jimbo_alt4_swap (r c : ColorConfig 3 3) (i : Fin 3)
-    (h : jimboHeckeHom R hqi 3 3 (alt4 q qi) r c = 0) :
-    jimboHeckeHom R hqi 3 3 (alt4 q qi) r (swapAt i c) = 0 := by
-  by_cases he : c i.castSucc = c i.succ
-  · rw [swapAt_of_eq i c he]; exact h
-  have habs := congrArg (fun x => jimboHeckeHom R hqi 3 3 x r c) (alt4_absorb hqi i)
-  simp only [map_mul, map_add, map_smul, map_one, jimboHeckeHom_σ, map_zero, Matrix.mul_add,
-    Matrix.mul_smul, Matrix.mul_one, Matrix.add_apply, Matrix.smul_apply, Matrix.zero_apply,
-    smul_eq_mul] at habs
-  rw [mul_jimboGen_apply_of_ne q qi i _ r c he, h] at habs
-  simpa using habs
-
-/-- **The `𝔰𝔩₃` Jimbo representation kills the four-strand `q`-antisymmetriser:**
-`ρ₃(Alt₄) = 0` on `(R³)^{⊗4}`, over any commutative ring with `q qi = 1`. -/
-theorem jimbo_alt4_eq_zero : jimboHeckeHom R hqi 3 3 (alt4 q qi) = 0 := by
-  ext r c
-  rw [Matrix.zero_apply]
+  -- equal neighbours die on a right factor `Fᵢ`
+  have adj0 : ∀ c, AdjEq c → ρ (alt4 q qi) * u c = 0 := by
+    rintro c ⟨i, hi⟩
+    obtain ⟨Y, hY⟩ := alt4_factor (q := q) (qi := qi) i
+    rw [hY, map_mul, mul_assoc]
+    unfold F
+    rw [map_sub, map_one, map_smul, sub_mul, one_mul, smul_mul_assoc, h_eq i c hi, smul_smul, hq,
+      one_smul, sub_self, mul_zero]
+  -- zero columns survive adjacent swaps (right absorption)
+  have sw : ∀ c i, ρ (alt4 q qi) * u c = 0 → ρ (alt4 q qi) * u (swapAt i c) = 0 := by
+    intro c i h
+    by_cases he : c i.castSucc = c i.succ
+    · rw [swapAt_of_eq i c he]; exact h
+    have habs := congrArg (fun x => x * u c) (congrArg ρ (alt4_absorb hqi i))
+    simp only [map_mul, map_add, map_smul, map_one, map_zero, zero_mul, add_mul, mul_assoc,
+      smul_mul_assoc, one_mul, h_ne i c he, mul_add, mul_smul_comm, h, smul_zero,
+      zero_add, add_zero] at habs
+    exact habs
+  apply h_sep
+  intro c
   rcases adjEq_within_two_swaps c with h | ⟨i, h⟩ | ⟨i, j, h⟩
-  · exact jimbo_alt4_adj hqi r c h
-  · have := jimbo_alt4_swap hqi r _ i (jimbo_alt4_adj hqi r _ h)
-    rwa [swapAt_swapAt] at this
-  · have h1 := jimbo_alt4_swap hqi r _ j (jimbo_alt4_adj hqi r _ h)
+  · exact adj0 c h
+  · have := sw _ i (adj0 _ h); rwa [swapAt_swapAt] at this
+  · have h1 := sw _ j (adj0 _ h)
     rw [swapAt_swapAt] at h1
-    have h2 := jimbo_alt4_swap hqi r _ i h1
+    have h2 := sw _ i h1
     rwa [swapAt_swapAt] at h2
 
 end Vanishing
 
 section Tower
 
-variable (R : Type*) [CommRing R] {q qi : R} (hqi : q * qi = 1)
+variable (R : Type*) [CommRing R] {q qi : R}
 
 /-- The four-strand antisymmetriser on strands `0, 1, 2, 3` of `H_{m+4}`, carried up the tower. -/
 noncomputable def altAt (q qi : R) : (m : ℕ) → Hecke R q qi (m + 3)
   | 0 => alt4 q qi
   | m + 1 => heckeEmbed R q qi (m + 3) (altAt q qi m)
-
-/-- `ρ₃` kills the antisymmetriser at every level of the tower. -/
-theorem jimbo_altAt_eq_zero (m : ℕ) : jimboHeckeHom R hqi 3 (m + 3) (altAt R q qi m) = 0 := by
-  induction m with
-  | zero => exact jimbo_alt4_eq_zero hqi
-  | succ m ih =>
-    show jimboHeckeHom R hqi 3 (m + 3 + 1) (heckeEmbed R q qi (m + 3) (altAt R q qi m)) = 0
-    rw [jimboHeckeHom_embed, ih, map_zero]
 
 /-- The relation `Alt₄ = 0` on `H_{m+4}`. -/
 inductive A2Rel (q qi : R) (m : ℕ) : Hecke R q qi (m + 3) → Hecke R q qi (m + 3) → Prop
@@ -477,58 +389,16 @@ noncomputable def a2Embed (m : ℕ) : A2Quot R q qi m →ₐ[R] A2Quot R q qi (m
   rw [RingQuot.liftAlgHom_mkAlgHom_apply]
   rfl
 
-/-- The Jimbo representation factors through the `A₂` quotient. -/
-noncomputable def a2Jimbo (m : ℕ) :
-    A2Quot R q qi m →ₐ[R] Matrix (ColorConfig (m + 3) 3) (ColorConfig (m + 3) 3) R :=
-  RingQuot.liftAlgHom R ⟨jimboHeckeHom R hqi 3 (m + 3), by
-    rintro _ _ ⟨⟩
-    rw [jimbo_altAt_eq_zero R hqi, map_zero]⟩
+/-- Every algebra map that kills `Alt₄` factors through the `A₂` quotient. -/
+noncomputable def a2Lift {A : Type*} [Ring A] [Algebra R A] (m : ℕ)
+    (ρ : Hecke R q qi (m + 3) →ₐ[R] A) (hρ : ρ (altAt R q qi m) = 0) : A2Quot R q qi m →ₐ[R] A :=
+  RingQuot.liftAlgHom R ⟨ρ, by rintro _ _ ⟨⟩; rw [hρ, map_zero]⟩
 
-@[simp] theorem a2Jimbo_toA2 (m : ℕ) (x : Hecke R q qi (m + 3)) :
-    a2Jimbo R hqi m (toA2 R q qi m x) = jimboHeckeHom R hqi 3 (m + 3) x := by
-  unfold a2Jimbo toA2
+@[simp] theorem a2Lift_toA2 {A : Type*} [Ring A] [Algebra R A] (m : ℕ)
+    (ρ : Hecke R q qi (m + 3) →ₐ[R] A) (hρ : ρ (altAt R q qi m) = 0) (x : Hecke R q qi (m + 3)) :
+    a2Lift R m ρ hρ (toA2 R q qi m x) = ρ x := by
+  unfold a2Lift toA2
   rw [RingQuot.liftAlgHom_mkAlgHom_apply]
-
-/-- **The Markov trace on the `A₂` tower:** `τ̄(x) = tr(D · ρ̄₃(x))`, `D = diag(q^{2c})`. -/
-noncomputable def a2Trace (m : ℕ) : A2Quot R q qi m →ₗ[R] R where
-  toFun x := (weightDiagMatrix q (m + 3) 3 * a2Jimbo R hqi m x).trace
-  map_add' x y := by rw [map_add, Matrix.mul_add, Matrix.trace_add]
-  map_smul' r x := by rw [map_smul, Matrix.mul_smul, Matrix.trace_smul, RingHom.id_apply]
-
-/-- The `A₂` trace is the Ocneanu trace of rank 3 read on the quotient. -/
-@[simp] theorem a2Trace_toA2 (m : ℕ) (x : Hecke R q qi (m + 3)) :
-    a2Trace R hqi m (toA2 R q qi m x) = ocneanuRankTrace R hqi 3 (m + 3) x := by
-  simp only [a2Trace, LinearMap.coe_mk, AddHom.coe_mk, a2Jimbo_toA2]
-  rfl
-
-/-- The trace of `Alt₄` is zero: the weight of the four-row column vanishes. -/
-theorem ocneanuRankTrace_alt4 : ocneanuRankTrace R hqi 3 3 (alt4 q qi) = 0 := by
-  rw [ocneanuRankTrace_apply, jimbo_alt4_eq_zero hqi]; simp
-
-/-- **Markov trace axioms on the `A₂` tower** (rank 3, unnormalised): normalisation, trace
-property, stabilisation under the inclusion, and both Markov moves, with loop value
-`1 + q² + q⁴ = q²[3]` and Markov parameters `q⁵`, `qi`. -/
-theorem a2Trace_axioms (m : ℕ) (x y : A2Quot R q qi m) :
-    a2Trace R hqi m 1 = qDimPoly q 3 ^ (m + 4) ∧
-      a2Trace R hqi m (x * y) = a2Trace R hqi m (y * x) ∧
-      a2Trace R hqi (m + 1) (a2Embed R m x) = qDimPoly q 3 * a2Trace R hqi m x ∧
-      a2Trace R hqi (m + 1)
-          (a2Embed R m x * toA2 R q qi (m + 1) (Hecke.σ R q qi (m + 3 + 1) (Fin.last (m + 3)))) =
-        q ^ 5 * a2Trace R hqi m x ∧
-      a2Trace R hqi (m + 1)
-          (a2Embed R m x * toA2 R q qi (m + 1) (Hecke.σInv R q qi (m + 3 + 1) (Fin.last (m + 3)))) =
-        qi * a2Trace R hqi m x := by
-  obtain ⟨x, rfl⟩ := toA2_surjective R m x
-  obtain ⟨y, rfl⟩ := toA2_surjective R m y
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rw [← map_one (toA2 R q qi m), a2Trace_toA2, ocneanuRankTrace_one]
-  · rw [← map_mul, ← map_mul, a2Trace_toA2, a2Trace_toA2, ocneanuRankTrace_symm]
-  · rw [a2Embed_toA2, a2Trace_toA2, a2Trace_toA2]
-    exact ocneanuRankTrace_embed R hqi 3 (m + 3) x
-  · rw [a2Embed_toA2, ← map_mul, a2Trace_toA2, a2Trace_toA2]
-    exact ocneanuRankTrace_markov_pos R hqi (by norm_num) (m + 3) x
-  · rw [a2Embed_toA2, ← map_mul, a2Trace_toA2, a2Trace_toA2]
-    exact ocneanuRankTrace_markov_neg R hqi (by norm_num) (m + 3) x
 
 end Tower
 
@@ -579,4 +449,3 @@ theorem twoStrand_block_weights :
 end Weights
 
 end QOU.MassTheory.BridgeASl3Tower
-
