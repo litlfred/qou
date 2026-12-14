@@ -13,6 +13,7 @@ export default definition({
   rendered: [
     { mime: "image/svg+xml", url: "rendered/involutive-structure-0.svg", blockIndex: 0, hash: "da85a3329a1e" },
     { mime: "image/svg+xml", url: "rendered/involutive-structure-1.svg", blockIndex: 1, hash: "da7c73b14216" },
+    { mime: "image/svg+xml", url: "rendered/involutive-structure-2.svg", blockIndex: 2, hash: "a28d10b3f9e3" },
   ],
 
 });
