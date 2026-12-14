@@ -19,8 +19,8 @@ conditional-class exception) — Mathlib does not yet ship an
 LP-duality library; when it does, populate the class instance and
 the rest of the file is unchanged.  Theorem T2 reduces to
 **Sub-lemma 2.1** (Hecke-branching block-decomposition of ρ_λ(I)),
-which is proved categorically in
-docs/audits/2026-05-04-sub-lemma-2-1-categorical-proof.md.  The
+which is taken as a hypothesis here (an argument is sketched in
+docs/audits/2026-05-04-sub-lemma-2-1-categorical-proof.md).  The
 Lean formalisation of Sub-lemma 2.1 itself is left as the
 `HasBranchingBlockLemma` class hypothesis (same §3b-cond pattern).
 
@@ -56,23 +56,23 @@ namespace QOU.BraidKnot.ConfinementNFPartial
 
 open QOU.BraidKnot
 
-/-- Strong duality for the certified optimal pair (Schrijver §7.2).  A projection
+/-- Strong duality for the certified optimal pair (Schrijver Cor. 7.1g).  A projection
 of the hypothesis `[HasFiniteLPDuality lp]`. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.2
+-- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, Cor. 7.1g
 theorem strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
     lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=
   HasFiniteLPDuality.theorem_3_via_class lp
 
 /-- Theorem 3 of the partial proof: the duality gap of the operator-selection LP is
 zero at its certified optimum.  Conditional on `[HasFiniteLPDuality lp]`. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.2
+-- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, Cor. 7.1g
 theorem theorem_3_strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
     lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=
   strong_duality lp
 
-/-- Complementary slackness (Schrijver §7.4): at the certified optimum a constraint
+/-- Complementary slackness (Schrijver §7.9): at the certified optimum a constraint
 with positive shadow price is tight.  Proved from feasibility and zero gap. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.4
+-- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.9
 theorem complementary_slackness (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp]
     (lam : lp.Λ) (h : lam ∈ lp.active_set hyp.y) : lp.tight hyp.x lam :=
   HasFiniteLPDuality.complementary_slackness lp lam h
@@ -94,7 +94,7 @@ here it is encoded as a class so Theorem 2 can take it as a
 hypothesis (AGENTS.md §3b-cond pattern). -/
 class HasBranchingBlockLemma (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
     Type where
-  /-- The pole-order bound that Sub-lemma 2.1 establishes:
+  /-- The pole-order bound that Sub-lemma 2.1 asserts (a hypothesis):
   for any `λ`, the q=0 pole order of `χ^λ(β)` is bounded by the
   max over (μ, ν) in the LR branching of (per-component pole orders
   + interface contribution).  Stated abstractly as a real inequality;
@@ -131,5 +131,44 @@ theorem hasBranchingBlockLemma_isEmpty (lp : OperatorSelectionLP)
   refine ⟨fun bbl => ?_⟩
   have h := bbl.shift_decomp_bound (lp.duality_gap hyp.x hyp.y₀ hyp.w + 1) 0 0
   linarith
+
+/-! ## Part 3 of `prop:confinement-nf-partial-proof`, proved
+
+`theorem_2_shift_decomposition` above is vacuous (`hasBranchingBlockLemma_isEmpty`). Part 3 of
+the statement is the implication below: the Sub-lemma 2.1 decomposition with its residual bound,
+together with a vanishing duality gap, gives the decomposition with no residual. Every input is
+an explicit hypothesis about named quantities; none of them is the conclusion. The vanishing gap
+is part 1 of the statement (LP strong duality, cited to Schrijver); the corollary
+`theorem_2_shift_decomposition_of_lpDuality` supplies it from the certified optimal pair of a
+library LP. -/
+
+/-- **Part 3 (`T₂`): the shift decomposition.** If `shift = α + Δ_struct + Δ_resid` with
+`|Δ_resid| ≤ gap` (Sub-lemma 2.1) and `gap = 0` (strong duality, part 1), then
+`Δ_resid = 0` and `shift = α + Δ_struct`. -/
+theorem theorem_2_shift_decomposition_of_zero_gap
+    (shift alphaShift deltaStruct deltaResid gap : ℝ)
+    (hdecomp : shift = alphaShift + deltaStruct + deltaResid)
+    (hresid : |deltaResid| ≤ gap) (hgap : gap = 0) :
+    deltaResid = 0 ∧ shift = alphaShift + deltaStruct := by
+  have h0 : deltaResid = 0 := abs_nonpos_iff.mp (hgap ▸ hresid)
+  exact ⟨h0, by rw [hdecomp, h0, add_zero]⟩
+
+/-- Part 3 with the gap of a library LP at its certified optimal pair, which
+`strong_duality` sets to zero. -/
+theorem theorem_2_shift_decomposition_of_lpDuality
+    (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp]
+    (shift alphaShift deltaStruct deltaResid : ℝ)
+    (hdecomp : shift = alphaShift + deltaStruct + deltaResid)
+    (hresid : |deltaResid| ≤ lp.duality_gap hyp.x hyp.y₀ hyp.w) :
+    shift = alphaShift + deltaStruct :=
+  (theorem_2_shift_decomposition_of_zero_gap shift alphaShift deltaStruct deltaResid _
+    hdecomp hresid (strong_duality lp)).2
+
+/-- The hypotheses of `theorem_2_shift_decomposition_of_zero_gap` are satisfiable with a
+non-zero shift, so the theorem is not vacuous. -/
+example : ∃ shift alphaShift deltaStruct deltaResid gap : ℝ,
+    shift = alphaShift + deltaStruct + deltaResid ∧ |deltaResid| ≤ gap ∧ gap = 0 ∧
+      shift ≠ 0 :=
+  ⟨2, 1, 1, 0, 0, by norm_num, by norm_num, rfl, by norm_num⟩
 
 end QOU.BraidKnot.ConfinementNFPartial

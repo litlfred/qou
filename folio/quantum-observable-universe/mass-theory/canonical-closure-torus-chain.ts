@@ -19,11 +19,6 @@ export default conjecture({
   tracking: ["qou-72du"],
   title:
     "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
-  lean: {
-    ref: "qou:QOU.Mass.TorusKnotPages.curvature_floor",
-    sorryFree: true,
-    validation: "not_checked",
-  },
   uses: [
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
@@ -39,10 +34,10 @@ export default conjecture({
     "bridge-number",
     "total-curvature",
     "fary-milnor",
-    "lean-formalised",
     "draft",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-14", body: "Kept as a conjecture (case (b), tracked by qou-72du). The manifest no longer carries `lean: { ref: \"qou:QOU.Mass.TorusKnotPages.curvature_floor\", sorryFree: true, validation: \"not_checked\" }` or the tag `lean-formalised`: `curvature_floor` (in `BraidKnotOctonion/TorusKnotPages.lean`, unchanged) takes $\\mu = A+1$, $A$ knotted components and $\\mu + \\#\\text{knotted} \\le b$ as hypotheses and concludes $2A+1 \\le b$ by `omega`, so it formalises none of the chain form, the component count, the connected-sum decomposition, the bridge number or the curvature infimum. A Lean reference returns when the chain form and the component count are proved on a formal canonical word (qou-72du, item i)." },
     { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 1 and 4), tracked by qou-72du. The Lean-proved part, the unimodular Seifert form and the continuant of $T(2, 2g+1)$, is kept as prop:torus-knot-seifert-alexander. What remains open here: the chain form and exponent table (argued block by block, checked for $A \\le 12$, not formalised), and the topological steps, which rest on prop:closed-braid-connected-sum and prop:milnor-total-curvature-bridge, whose locators in birman1974 and milnor1950 could not be checked against the sources in two drain rounds. `curvature_floor` is the arithmetic step from $\\mu = A+1$ and $A$ knotted components to $b \\ge 2A+1$ only." },
     {
       kind: "note",
