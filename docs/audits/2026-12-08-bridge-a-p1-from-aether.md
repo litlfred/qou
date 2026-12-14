@@ -241,6 +241,7 @@ Open item 4 asked to formalise the two inputs of §3 against Mathlib (pin `f897e
 | every loop homotopic to the full rotation of `n` points of `ℂ` has discriminant degree `n(n − 1)` | [`rotation_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationDegree.lean) |
 | for `n ≥ 2` the full rotation is not null-homotopic: a nontrivial central element of `π₁(UConf n ℂ)` | [`fullRotation_not_nullhomotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationNontrivial.lean) |
 | the half-twist `σᵢ` (points `i`, `i+1` of `0, …, n−1` exchanged counterclockwise) is a loop in `UConf n ℂ` with discriminant degree `1` | [`halfTwist_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/HalfTwist.lean), algebra in [`HalfTwistPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/HalfTwistPositions.lean) |
+| far commutation: for `i + 2 ≤ k`, `σᵢ ⬝ σₖ ≃ σₖ ⬝ σᵢ` rel end points (square of two independent twists) | [`halfTwist_far_comm`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/FarCommute.lean), algebra in [`TwoTwistPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/TwoTwistPositions.lean) |
 
 Reading: with Chow's theorem (`Z(B_n) = ⟨Δ²⟩`, cited) and the cited `π₁(UConf_n ℂ) ≅ B_n`, the
 centrality line already places the rotation loop in `⟨Δ²⟩`. The discriminant phase
