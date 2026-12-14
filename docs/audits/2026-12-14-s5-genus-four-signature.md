@@ -110,10 +110,21 @@ All four stages hold as preregistered. Lean, sorry-free, axioms `propext`, `Clas
 
 | Stage | Lean | Statement |
 |---|---|---|
-| S1 | `QOU/BringsSurface/HopfTraceThreeTerm.lean`, `hopf_trace` | `tr C⁰ − tr C¹ + tr C² = tr H⁰ − tr H¹ + tr H²` for a three-term complex over a field |
-| S2, S3 | `QOU/BringsSurface/HypermapCochainTrace.lean`, `trace_H1` | connected hypermap: `tr(h | H¹) = 2 − (fixed σ-, τ-, στ-cycles) + fixed darts` |
-| S4 | `QOU/BringsSurface/S5H1Character.lean`, `card_fixedOver_eq_fc`, `sum_list_fc` | fixed lifted cycles over a branch value with monodromy `m` = `fixCount m (ord m) g`; the product-one list meets every cell once |
-| capstone | `S5H1Character.free_hypermap_H1_character` | connected free `S₅`-hypermap of genus 4: `tr(g | H¹(−; ℚ)) = 2ψ(g)` for every `g`, so `dim H¹ = 8` |
+| S1 | `QOU/Core/HopfTraceFormula.lean`, `HopfTrace.hopf_trace` | `tr C⁰ − tr C¹ + tr C² = tr H⁰ − tr H¹ + tr H²` for a three-term complex over a commutative ring, the chain modules and homology finite free |
+| S2, S3 | `QOU/BringsSurface/BringH1Standard.lean` (section `HypermapCochain`), `trace_H1` | connected hypermap: `tr(h | H¹) = 2 − (fixed σ-, τ-, στ-cycles) + fixed darts` |
+| S4 | `QOU/BringsSurface/S5H1Character.lean`, `card_fixedOver_eq_fc`, `sum_list_fc`, `free_hypermap_lefschetz` | fixed lifted cycles over a branch value with monodromy `m` = `fixCount m (ord m) g`; the product-one list meets every cell once |
+| capstone | `HypermapCochain.free_hypermap_H1_character` (any commutative ring, finite free boundaries, cycles and `H¹`) and `free_hypermap_H1_character_rat` | connected free `S₅`-hypermap of genus 4: `tr(g | H¹) = 2ψ(g)` for every `g`; over `ℚ`, `dim H¹ = 8` |
+
+Ring-first restatement (owner, 2026-12-14: "Then restate.   Not an exception."). The first push
+stated S1 to S3 over a field in two new files. They are retired to fsh-guts
+(`retired-lean/BringsSurface/`). The Hopf trace now lives in the existing module
+`QOU/Core/HopfTraceFormula.lean`, restated over a commutative ring: the quotient splitting comes
+from projectivity of a free module, and the trace of a permutation pullback is its fixed-point count
+with no matrix. That module drops from stage 4 to stage 3 and loses its base-ring exception and its
+matrix uses. The cochain complex and `trace_H1` sit in the existing module `BringH1Standard`. The
+counting identity (S4 plus Riemann–Hurwitz) is `S5H1Character.free_hypermap_lefschetz`, with no
+linear algebra; the cycle bookkeeping is the new ring-free file `HypermapCycles.lean`. No
+strangler exception is used.
 
 The S4 mechanism: over a base cycle through `e`, the sheets `(a, e)` and `(b, e)` lie on one lifted
 cycle iff `a⁻¹b ∈ ⟨m⟩` (`sameCycle_lift_iff`). Lifted cycles over that base cycle are the cosets

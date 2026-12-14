@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33286,
+  "type": 33284,
   "literal": 1954
  },
  "files": {
@@ -2083,9 +2083,6 @@
   },
   "lean/QOU/Core/HeckeDiracCovarianceObstructions.lean": {
    "type": 6
-  },
-  "lean/QOU/Core/HopfTraceFormula.lean": {
-   "type": 2
   },
   "lean/QOU/Core/HyperbolicVolumeAndPeriodConjectureBridge.lean": {
    "type": 6

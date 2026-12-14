@@ -1304,7 +1304,7 @@
    "stage": 4
   },
   "QOU/Core/HopfTraceFormula.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
    "stage": 4
