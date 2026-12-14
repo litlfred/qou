@@ -11,7 +11,7 @@ The physical observable: ratio of Markov-traced generator volumes.
 The beta-decay matrix element squared is proportional to the product
 of |V_i^par / V_i^dau|^2 over affected generators i ≤ p.
 
-LaTeX label: `prop:trace-ratio-observable`
+LaTeX label: `conj:trace-ratio-observable`
 
 ## References
 - [leitner2026] Ch. 7, §trace-ratio-observable

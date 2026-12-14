@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Trace ratio computational results and the half-life formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-trace-ratio-observable"
+    "papers/quantum-observable-universe/blocks/conj-trace-ratio-observable"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-trace-ratio-observable",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-trace-ratio-observable",
   "tags": [
     "markov-trace",
     "half-life",
