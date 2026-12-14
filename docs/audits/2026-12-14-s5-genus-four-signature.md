@@ -102,3 +102,27 @@ Stages, each a sorry-free Lean statement:
 
 Prediction: all four hold. If S3 or S4 fails, that is a negative result and is reported as one.
 Not claimed: anything about the analytic curve (only cellular cohomology), G2.
+
+### Addendum 1 — results (2026-12-14)
+
+All four stages hold as preregistered. Lean, sorry-free, axioms `propext`, `Classical.choice`,
+`Quot.sound` only; no `classical` tactic, no `native_decide`, no measured value.
+
+| Stage | Lean | Statement |
+|---|---|---|
+| S1 | `QOU/BringsSurface/HopfTraceThreeTerm.lean`, `hopf_trace` | `tr C⁰ − tr C¹ + tr C² = tr H⁰ − tr H¹ + tr H²` for a three-term complex over a field |
+| S2, S3 | `QOU/BringsSurface/HypermapCochainTrace.lean`, `trace_H1` | connected hypermap: `tr(h | H¹) = 2 − (fixed σ-, τ-, στ-cycles) + fixed darts` |
+| S4 | `QOU/BringsSurface/S5H1Character.lean`, `card_fixedOver_eq_fc`, `sum_list_fc` | fixed lifted cycles over a branch value with monodromy `m` = `fixCount m (ord m) g`; the product-one list meets every cell once |
+| capstone | `S5H1Character.free_hypermap_H1_character` | connected free `S₅`-hypermap of genus 4: `tr(g | H¹(−; ℚ)) = 2ψ(g)` for every `g`, so `dim H¹ = 8` |
+
+The S4 mechanism: over a base cycle through `e`, the sheets `(a, e)` and `(b, e)` lie on one lifted
+cycle iff `a⁻¹b ∈ ⟨m⟩` (`sameCycle_lift_iff`). Lifted cycles over that base cycle are the cosets
+`a⟨m⟩`, and `g` fixes `a⟨m⟩` iff `a⁻¹ga ∈ ⟨m⟩`. Counting the `a` and dividing by `|⟨m⟩| = ord m`
+gives `fixCount`. Since `ψ` has norm one (`psi_norm`), the `H¹` character is twice an irreducible
+character, which is the Chevalley–Weil decomposition `H¹ ≅ 2·(W ⊗ sgn)` at the level of characters.
+
+What this closes and what it does not. For map surfaces (a free `S₅`-hypermap of genus 4), G3's
+content, the `S₅`-character of `H¹`, is now a theorem; it does not need `H¹` irreducibility as a
+hypothesis. Still open: the analytic route from a Riemann surface with `S₅` action to a hypermap
+(`qou-gu23`, Riemann existence / triangulation), and G2 (the `S₅` symmetry of the base, named a
+choice by the owner ruling of 2026-12-03). Beans `qou-w8es`, `qou-gu23`, `qou-qhcr` stay open.
