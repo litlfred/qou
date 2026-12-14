@@ -3,100 +3,102 @@ Copyright (c) 2026 QOU authors. Released under CC BY 4.0.
 
 # Strand tree versus strand cycle in the vacuum ring, smallest case (three strands)
 
-Bonds are Temperley–Lieb cup–caps `e = q − σ` (owner ruling 2026-12-07). The Markov trace on
-`TL₃` with loop value `d = q + q⁻¹` is the weighted sum over standard modules
-`tr(X) = d⁻³ · ([4]_q · χ₃(X) + [2]_q · χ₁(X))`
+Bonds are Temperley–Lieb cup–caps `e = q − σ` (owner ruling 2026-12-07), so the braid generator
+is `σ₁ = q − e₁` and its inverse is `σ₁⁻¹ = q⁻¹ − e₁`. We work in any `R`-algebra `A` that carries
+two cup–caps `e₀, e₁` with the Temperley–Lieb relations used below, loop value `d = q + q⁻¹`
 [Goodman–de la Harpe–Jones, *Coxeter graphs and towers of algebras*, §2.8; Jones 1983].
-Here `χ₃` is the one-dimensional module (every `eᵢ` acts by `0`) and `χ₁` the two-dimensional
-link-state module, written out below.
 
-We prove, ring-first over any commutative ring with `q * qi = 1`:
+We prove, ring-first and basis-free:
 
-* the two matrices satisfy the `TL₃` relations with loop value `d`;
-* the strand **tree** `e₀ e₁` has trace numerator `T = d` (so `tr = d⁻²`);
-* the strand **cycle** `e₀ e₁ (σ₁ e₀ σ₁⁻¹)` has `T = −qi³ · d` (so `tr = −q⁻³ d⁻²`), and its mirror
-  `e₀ e₁ (σ₁⁻¹ e₀ σ₁)` has `T = −q³ · d`.
+* `σ₁ σ₁⁻¹ = 1` from `e₁² = d e₁` and `q q⁻¹ = 1`;
+* the strand **cycle** `e₀ e₁ (σ₁ e₀ σ₁⁻¹)` reduces to `q⁻¹ e₀ e₁ − q⁻² e₀`, and its mirror
+  `e₀ e₁ (σ₁⁻¹ e₀ σ₁)` to `q e₀ e₁ − q² e₀`;
+* for any additive, `R`-homogeneous trace `τ` with the Markov property `τ(e₀) = d τ(e₀ e₁)`, the cycle has
+  `τ = −q⁻³ τ(e₀ e₁)` and the mirror `τ = −q³ τ(e₀ e₁)`, where `e₀ e₁` is the strand **tree**.
 
-So closing the cycle adds no factor `d⁻¹`; it multiplies by `−q^{∓3}`. This is the `n = 3` case of the
-nine-strand probe `computations/probes/port_cap_channel_weighted/tl_strand_graph_test.py`.
-It is a finite check, not the general rule for strand graphs, which stays open.
+So closing the cycle adds no factor `d⁻¹`; it multiplies the tree by `−q^{∓3}`. This is the
+`n = 3` case of the nine-strand probe
+`computations/probes/port_cap_channel_weighted/tl_strand_graph_test.py`. It is a finite check,
+not the general rule for strand graphs, which stays open.
 -/
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 namespace QOU.Nuclear.VacuumRingStrandCycle
 
-open Matrix
-
-variable {R : Type*} [CommRing R] (q qi : R)
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+variable (q qi : R) (e₀ e₁ : A)
 
 /-- Loop value `d = [2]_q`. -/
 def loopD : R := q + qi
 
-/-- `e₀` on the link-state module `W₁` (basis: cup at `01`, cup at `12`). -/
-def E0 : Matrix (Fin 2) (Fin 2) R := !![q + qi, 1; 0, 0]
+/-- `σ₁ = q − e₁`. -/
+def sig : A := q • (1 : A) - e₁
 
-/-- `e₁` on `W₁`. -/
-def E1 : Matrix (Fin 2) (Fin 2) R := !![0, 0; 1, q + qi]
+/-- `σ₁⁻¹ = q⁻¹ − e₁`. -/
+def sigInv : A := qi • (1 : A) - e₁
 
-/-- `σ₁ = q − e₁`, written out (see `S1_eq`). -/
-def S1 : Matrix (Fin 2) (Fin 2) R := !![q, 0; -1, -qi]
+theorem sig_mul_sigInv (hq : q * qi = 1) (h1 : e₁ * e₁ = loopD q qi • e₁) :
+    sig q e₁ * sigInv qi e₁ = 1 := by
+  simp only [sig, sigInv, sub_mul, mul_sub, one_mul, mul_one,
+    smul_mul_assoc, mul_smul_comm, h1, loopD, add_smul]
+  rw [smul_sub, smul_smul, mul_comm qi q, hq, one_smul]
+  abel
 
-/-- `σ₁⁻¹ = q⁻¹ − e₁`, written out (see `S1inv_eq`). -/
-def S1inv : Matrix (Fin 2) (Fin 2) R := !![qi, 0; -1, -q]
+/-- `e₁ σ₁ = −q⁻¹ e₁`. -/
+theorem e1_sig (h1 : e₁ * e₁ = loopD q qi • e₁) :
+    e₁ * sig q e₁ = -(qi • e₁) := by
+  simp only [sig, mul_sub, mul_smul_comm, mul_one, h1, loopD, add_smul]
+  abel
 
-theorem S1_eq : S1 q qi = q • (1 : Matrix (Fin 2) (Fin 2) R) - E1 q qi := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [S1, E1]
+/-- `e₁ σ₁⁻¹ = −q e₁`. -/
+theorem e1_sigInv (h1 : e₁ * e₁ = loopD q qi • e₁) :
+    e₁ * sigInv qi e₁ = -(q • e₁) := by
+  simp only [sigInv, mul_sub, mul_smul_comm, mul_one, h1, loopD, add_smul]
+  abel
 
-theorem S1inv_eq : S1inv q qi = qi • (1 : Matrix (Fin 2) (Fin 2) R) - E1 q qi := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [S1inv, E1]
+/-- The strand cycle, positive band, reduces to `q⁻¹ e₀ e₁ − q⁻² e₀`. -/
+theorem cycle_pos (h1 : e₁ * e₁ = loopD q qi • e₁)
+    (h010 : e₀ * e₁ * e₀ = e₀) :
+    e₀ * e₁ * (sig q e₁ * e₀ * sigInv qi e₁) = qi • (e₀ * e₁) - (qi * qi) • e₀ := by
+  have h : e₀ * e₁ * (sig q e₁ * e₀ * sigInv qi e₁)
+      = e₀ * (e₁ * sig q e₁) * e₀ * sigInv qi e₁ := by simp only [mul_assoc]
+  rw [h, e1_sig q qi e₁ h1]
+  simp only [mul_neg, neg_mul, mul_smul_comm, smul_mul_assoc, h010, sigInv,
+    mul_smul, sub_eq_add_neg]
+  simp only [mul_add, mul_smul_comm, mul_one, mul_neg, smul_add, smul_neg, smul_smul]
+  abel
 
-theorem E0_sq : E0 q qi * E0 q qi = loopD q qi • E0 q qi := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [E0, loopD, Matrix.mul_apply, Fin.sum_univ_two]
+/-- The strand cycle, negative band, reduces to `q e₀ e₁ − q² e₀`. -/
+theorem cycle_neg (h1 : e₁ * e₁ = loopD q qi • e₁)
+    (h010 : e₀ * e₁ * e₀ = e₀) :
+    e₀ * e₁ * (sigInv qi e₁ * e₀ * sig q e₁) = q • (e₀ * e₁) - (q * q) • e₀ := by
+  have h : e₀ * e₁ * (sigInv qi e₁ * e₀ * sig q e₁)
+      = e₀ * (e₁ * sigInv qi e₁) * e₀ * sig q e₁ := by simp only [mul_assoc]
+  rw [h, e1_sigInv q qi e₁ h1]
+  simp only [mul_neg, neg_mul, mul_smul_comm, smul_mul_assoc, h010, sig,
+    mul_smul, sub_eq_add_neg]
+  simp only [mul_add, mul_smul_comm, mul_one, mul_neg, smul_add, smul_neg, smul_smul]
+  abel
 
-theorem E1_sq : E1 q qi * E1 q qi = loopD q qi • E1 q qi := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [E1, loopD, Matrix.mul_apply, Fin.sum_univ_two]
+/-- Markov trace of the cycle, positive band: `τ = −q⁻³ τ(e₀ e₁)`. -/
+theorem trace_cycle_pos (τ : A →+ R) (hτ : ∀ (c : R) (x : A), τ (c • x) = c * τ x)
+    (hq : q * qi = 1)
+    (h1 : e₁ * e₁ = loopD q qi • e₁) (h010 : e₀ * e₁ * e₀ = e₀)
+    (hM : τ e₀ = loopD q qi * τ (e₀ * e₁)) :
+    τ (e₀ * e₁ * (sig q e₁ * e₀ * sigInv qi e₁)) = -(qi ^ 3) * τ (e₀ * e₁) := by
+  rw [cycle_pos q qi e₀ e₁ h1 h010, map_sub, hτ, hτ, hM, loopD]
+  linear_combination (-(qi * τ (e₀ * e₁))) * hq
 
-theorem E0_E1_E0 : E0 q qi * E1 q qi * E0 q qi = E0 q qi := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [E0, E1, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem E1_E0_E1 : E1 q qi * E0 q qi * E1 q qi = E1 q qi := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [E0, E1, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem S1_mul_S1inv (hq : q * qi = 1) : S1 q qi * S1inv q qi = 1 := by
-  rw [Matrix.one_fin_two]
-  simp [S1, S1inv, hq, mul_comm qi q]
-
-/-- Markov-trace numerator `T` of a word that contains a cup–cap, so `χ₃ = 0`:
-`T = [2]_q · χ₁`, and `tr = T / d³`. -/
-def traceNum (X : Matrix (Fin 2) (Fin 2) R) : R := loopD q qi * X.trace
-
-/-- Strand tree: `T(e₀ e₁) = d`. -/
-theorem traceNum_tree : traceNum q qi (E0 q qi * E1 q qi) = loopD q qi := by
-  simp [traceNum, E0, E1, loopD, Matrix.trace_fin_two]
-
-/-- Strand cycle, positive band: `T(e₀ e₁ σ₁ e₀ σ₁⁻¹) = −qi³ · d`. -/
-theorem traceNum_cycle_pos (hq : q * qi = 1) :
-    traceNum q qi (E0 q qi * E1 q qi * (S1 q qi * E0 q qi * S1inv q qi)) =
-      -(qi ^ 3) * loopD q qi := by
-  simp only [traceNum, E0, E1, S1, S1inv, loopD, Matrix.trace_fin_two, Matrix.mul_fin_two,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
-  linear_combination (-qi * (q + qi)) * hq
-
-/-- Strand cycle, negative band: `T(e₀ e₁ σ₁⁻¹ e₀ σ₁) = −q³ · d`. -/
-theorem traceNum_cycle_neg (hq : q * qi = 1) :
-    traceNum q qi (E0 q qi * E1 q qi * (S1inv q qi * E0 q qi * S1 q qi)) =
-      -(q ^ 3) * loopD q qi := by
-  simp only [traceNum, E0, E1, S1, S1inv, loopD, Matrix.trace_fin_two, Matrix.mul_fin_two,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
-  linear_combination (-q * (q + qi)) * hq
+/-- Markov trace of the cycle, negative band: `τ = −q³ τ(e₀ e₁)`. -/
+theorem trace_cycle_neg (τ : A →+ R) (hτ : ∀ (c : R) (x : A), τ (c • x) = c * τ x)
+    (hq : q * qi = 1)
+    (h1 : e₁ * e₁ = loopD q qi • e₁) (h010 : e₀ * e₁ * e₀ = e₀)
+    (hM : τ e₀ = loopD q qi * τ (e₀ * e₁)) :
+    τ (e₀ * e₁ * (sigInv qi e₁ * e₀ * sig q e₁)) = -(q ^ 3) * τ (e₀ * e₁) := by
+  rw [cycle_neg q qi e₀ e₁ h1 h010, map_sub, hτ, hτ, hM, loopD]
+  linear_combination (-(q * τ (e₀ * e₁))) * hq
 
 end QOU.Nuclear.VacuumRingStrandCycle
