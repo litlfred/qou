@@ -46,3 +46,9 @@ The cost is E1 of the group word in H₆: Σ_λ y_λ χ_λ(w) e_λ / Σ_λ y_λ 
 - **P5.** The confined states that are local minima of E1 under ±1 moves are exactly (3,3;1), (3,6;1), (6,3;1) and (6,6;1), the corpus's metastable set under the Lagrangian height.
 
 I expect P4 with moderate confidence and P5 with low confidence: the bond word mixes the H₆ blocks, and I have no argument written in advance for the ordering among them. Each prediction is reported separately as SUPPORTED or REFUTED. No accuracy target is used.
+
+## Part 2 result (2026-12-14, after the part-2 preregistration was pushed)
+
+**P4 REFUTED, P5 REFUTED** (`run-two-particle.log`). The control passed on the H₆ live blocks (6), (5,1), (4,2), (3,3). The particle selection is unchanged: the confined states are the same twelve, with k_i ∈ {3, 6}. The bond power is not. E1 selects (3, 3; 2), with E1 = 15.098, over (3, 3; 1) at 21.569 and (3, 3; 3) at 24.778. Its confined local minima are (3,3;2), (3,6;2), (6,3;2) and (6,6;2): the corpus's metastable set with m = 1 replaced by m = 2.
+
+Reading: the twist-exponent cost agrees with the crossing count on which particles are confined. It disagrees on the bond: it prefers the doubled bond m = 2, where the crossing count prefers m = 1 (and the Lagrangian height sends m = 2, 3 down to m = 1 at zero energy). So adopting this cost would change the bond selection in the bonded systems, and through it any binding value built on m = 1. Nothing has been changed; this is scope (a).
