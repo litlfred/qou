@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62287ad44570",
+          "ts": "cb8014ce3125",
+          "lean": "0d6521fa817e",
+          "lean_statement": "eb42a94a60bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:08:02.171Z",
+        "reviewed_sha": "40c6047ed0f80a463c3ca2be7dc911982d9f9647",
+        "evidence": "response_hears_bar takes q a root of x²−δx+1, zδ=q², z'δ=(δ−q)² (=q⁻², since q⁻¹=δ−q), and equal responses at (δ,q,z) and (δ,δ−q,z'), where h at δ−q is δ−2q=−h; it concludes 2(2q−δ)=0 ∧ (2q−δ)δ=0, i.e. 2h=0 and hδ=0, as stated, via the narrative's steps (z=z', 2hz=0, z unit, hz'−hz). Observation, not drift: δ is always a unit here (z·δ(δ−q)²=1), so hδ=0 already forces h=0; the 'whenever 2 or δ is a unit' hedge is unnecessary in both views."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "62287ad44570",
+          "ts": "cb8014ce3125",
+          "lean": "0d6521fa817e",
+          "lean_statement": "eb42a94a60bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:08:06.285Z",
+        "reviewed_sha": "40c6047ed0f80a463c3ca2be7dc911982d9f9647",
+        "evidence": "This is a genuine implication with no sorry, axiom or trivial body; the hypotheses are satisfiable (q=1, δ=2, z=z'=1/2 over ℚ), and the conclusion is derived from coefficient comparison plus the unit z. It is not true by rfl or by construction."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T17:08:06.285Z"
+}
