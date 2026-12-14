@@ -1776,6 +1776,23 @@
         "reviewed_at": "2026-12-11T15:34:13.106Z",
         "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
         "evidence": "Items 1-4 (one-loop-prefactor-provenance.md) = conjuncts of lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorProvenance.lean one_loop_prefactor_provenance (twoPointExponent def matches p_12; item 3 saddle formulas are explicit hypotheses with k=c*sqrt(|cot|/2); item 4 theta in (pi/2,pi)); Lean item 1 is more general (A,c ≠0). Compiled, axioms standard. Proof explains cancellation of the Hessian and the one-variable saddle; no numerics. Literature/van der Veen/Whitehead material moved to rem:one-loop-prefactor-provenance-context."
+      },
+      {
+        "field_hash": {
+          "md": "f874ce564daa",
+          "ts": "7b752c9ddef4",
+          "lean": "0542363fa777",
+          "lean_statement": "49e2def637f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:23.842Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2407,5 +2424,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:34:13.106Z"
+  "updated_at": "2026-12-14T17:04:23.842Z"
 }

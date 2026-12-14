@@ -88,8 +88,25 @@
         "reviewed_at": "2026-12-08T01:05:27.361Z",
         "reviewed_sha": "270a998f6036f3bef0db085ec5eef73c3a5c0188",
         "evidence": "Lean high-energy-impact-folding-rebound.lean:26-284 (25-clause conjunction, sorry-free per LEAN_VERIFY_NO_SORRY=1 lean-verify exit 0; cone QOU.Core.ElectricalFoldingRebound up to date) covers every numbered claim at the .md's generality: item 1 Yekutieli hinge relation in any [Group G] (H1 = K_R_v1*H2*K_L^-1); wing frustration identity for any bilinear B over CommRing R (more general than 'bilinear-form-preserving', identity holds for all B); K4 fold (1,2,2) conductances; Stokes bound '(1/4)*frobNormSq(1 - H1*H2^T) <= hingeFoldEnergy' for all IsOrthMatrix transports with '0 < hingeFoldEnergy' when H1 != H2 (lines 92-101); Cayley closed form 128*h^2/[2]_q^4 > 0 for 1<q and =0 at t=0. Item 2: kite cyclic product, ring telescoping u_r=1-K_r and commutator, Kron apex with 3*dinv=1 giving 3*starMesh=4, 4w=1, KCL agreement for psi harmonic at v0 (lines 130-143), apex bound (1/12)||I-K_base||^2 <= apexFoldEnergy (def = 1/4 sum). Item 3: Dirichlet pullback over CommRing, pleat preserves Connected/Liouville, effRes/effCond monotone under N.Liouville + surjective pi (matches 'finite Liouville network' hypothesis), anisotropy 8/3->4, 2->8/3, 2->2, chiral q-tet closed forms and S_perp(q)>3/2, peak-force iff for S>1, E_cm>0. Item 4: Hecke T^2 = stepTwo•T+1 in R-algebra; foldRestitutionSq (def 1-dE/E) =0 at threshold, in (0,1) above, reboundKinetic+dE=E, open channel 0; staircase with StrictMono positive thresholds. Item 5: tail holonomy (holonomy = List.prod) =1, tracial star-ring invariance, series-tail cancellation, two-kite composition iff, amphichiral offset clauses with Invertible 2, equatorial KCL/zero current for arbitrary c_eq, bipyramid kite products = H_eq and lens formula L12 = b12(g+2^-1 g+1)(g-1^-1 g-2)b12^-1, effCond 3/[2]_q and (3+[2]_q)/[2]_q, ratio > 5/3. Narrative proof explains each step (cancellations, completion of squares, parallelogram + orthogonal invariance, Kron harmonic substitution, Thomson push-forward), not a Lean list. Remark is framed as a model reading ('decided by this model, not proved here'; 'a reading, not part of the statement'), no proof claim. Minor, non-blocking: Euler-count parenthetical is checked only as integer arithmetic '(5:Z)-9+7-2=1 and 5-10+9-3=1' (cell counts not derived from a complex); the S=3/2 -> 3, S=4/3 -> 4 threshold specialisations are left as arithmetic instances of the proved iff. No measured values in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "e936bdeee50e",
+          "ts": "693e885e22c1",
+          "lean": "43c93357e19f",
+          "lean_statement": "9ea7ff6b3f60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:25.373Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-08T01:05:27.361Z"
+  "updated_at": "2026-12-14T17:04:25.373Z"
 }
