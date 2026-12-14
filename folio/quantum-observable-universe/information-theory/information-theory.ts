@@ -305,7 +305,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: Planck time and the computational horizon",
       label: "sec:info-complements",
       blocks: [
         "planck-time-interpretation",

@@ -406,7 +406,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: Hecke elements and normal form of the proton and neutron",
       label: "sec:kpc-zadachi",
       blocks: [
         "nucleon-hecke-element-examples",
@@ -416,7 +416,7 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: quarks, hadrons and binding knots",
       label: "sec:kpc-complements",
       blocks: [
         "two-particle-sufficiency",
