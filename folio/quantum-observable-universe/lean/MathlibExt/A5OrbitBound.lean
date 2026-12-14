@@ -101,4 +101,12 @@ theorem ten_le_of_five_disjoint_pairs {n : ℕ} (s : Fin 5 → Finset (Fin n))
     10 ≤ n :=
   card_le_of_pairwise_disjoint s hdisj hcard
 
+/-- Five pairwise disjoint subsets of `Fin n`, each with at least three elements,
+force `n ≥ 15`: five components carrying a pseudo-Anosov (each needs at least three
+punctures inside its outer curve) need at least fifteen strands. -/
+theorem fifteen_le_of_five_disjoint_triples {n : ℕ} (s : Fin 5 → Finset (Fin n))
+    (hdisj : Pairwise (Function.onFun Disjoint s)) (hcard : ∀ i, 3 ≤ (s i).card) :
+    15 ≤ n :=
+  card_le_of_pairwise_disjoint s hdisj hcard
+
 end QOU.MathlibExt.A5OrbitBound

@@ -13,8 +13,11 @@ Bean `qou-60sp` (open conjecture; not closed by this note). Follows §8 of
 - **n ≥ 10: a non-trivial one exists**, with free abelian image of rank 4. It is
   checked exactly on the faithful Artin action of B_10.
 
-So the bound n ≥ 10 is sharp for rank-4 abelian images. Abelian images of rank 8
-(the full 2·V4) are not settled here; §4 gives a candidate at n = 15.
+So the bound n ≥ 10 is sharp for rank-4 abelian images. §7 (Addendum 1) adds:
+
+- **With the full S5 symmetry, abelian images are trivial for n ≤ 14 and exist (rank 4)
+  for n ≥ 15.**
+- **A5, rank 8 (all of H1): impossible for n ≤ 14, exists for n ≥ 15.**
 
 ## 0. Preregistration
 
@@ -129,9 +132,7 @@ and let c_j = σ_{2j}σ_{2j−1}σ_{2j+1}σ_{2j} be the 2-cable of σ_j ∈ B_5.
   f(δkδ⁻¹) = ψ(a·[k]) = a·ψ([k]) = b_δ f(k) b_δ⁻¹. Any two choices of b_δ differ by an
   element acting trivially on G, that is by an element of C(G).
 
-For n > 10 add untouched strands. For rank 8 a candidate is n = 15: tubes of three
-strands, with the tube twists and the twists about one pair inside each tube giving
-2·ℤ⁵ and 2·V4 in the sum-zero part. That candidate is not checked here.
+For n > 10 add untouched strands. Rank 8 is treated in §7.
 
 Exact check (Artin action on F_10, words in reduced form, no floats):
 [`abelian_n10_construction_probe.py`](../../computations/probes/bring_theta_abelian_n6/abelian_n10_construction_probe.py),
@@ -158,6 +159,7 @@ sorry-free, lean-direct (see the PR for the run):
 - `perm_hom_eq_one`: A5 acts trivially on at most four points;
 - `index_ge_five_of_ne_top`: proper subgroups of A5 have index ≥ 5;
 - `ten_le_of_five_disjoint_pairs`: five disjoint subsets of size ≥ 2 of Fin n need n ≥ 10.
+- `fifteen_le_of_five_disjoint_triples`: five disjoint subsets of size ≥ 3 need n ≥ 15 (§7).
 
 The mapping-class-group steps (pure subgroups, canonical reduction systems, the
 cutting sequence, pseudo-Anosov centralisers) are cited, not formalised.
@@ -172,14 +174,78 @@ cutting sequence, pseudo-Anosov centralisers) are cited, not formalised.
 | n = 3 | excluded (E4 §6) |
 | abelian image, n ≤ 9 | **excluded (this note)** |
 | abelian image, n ≥ 10 | **exists, rank 4 (this note)** |
+| abelian, S5-equivariant, n ≤ 14 | **excluded (§7)** |
+| abelian, S5-equivariant, n ≥ 15 | **exists, rank 4 (§7)** |
+| abelian, A5, rank 8 | **needs n ≥ 15; exists at 15 (§7)** |
+| abelian, S5, rank 8 | open |
 | non-abelian, reducible centraliser, n ≥ 4 | open (other threads) |
 
-The bean stays open: the S5-equivariant non-abelian question is not settled, and the
-existence of an abelian image for n ≥ 10 means the "no braid labelling" reading of E4
-§6 holds only below ten strands. Whether an S5- (not only A5-) equivariant abelian
-image exists at n = 10 is a further question: S5 acts on ℤ⁵ by permutations, but the
-odd elements must act on H1 compatibly, and H1 ⊗ ℚ as an S5-module is 2·(2,1³), the
-sign twist of the standard module. In the construction of §4 the odd elements would have to act on G by minus a
-permutation, which conjugation cannot do on twists, so that construction is A5- but not
-S5-equivariant. Other configurations (for example pseudo-Anosov components that odd
-elements invert) are not excluded by this remark. Noted, not proved.
+The bean stays open: the non-abelian question is not settled, and abelian images exist
+from 10 strands (A5) or 15 strands (S5) on, so the "no braid labelling" reading of
+E4 §6 holds for abelian images only below those counts.
+
+## 7. Addendum 1: the full S5 symmetry, and rank 8 (owner: "Keep working")
+
+Preregistered in Addendum 1 of the preregistration (commit `e10e6d69a`) before any
+compute. All predictions held. Probe:
+[`s5_and_rank8_probe.py`](../../computations/probes/bring_theta_abelian_n6/s5_and_rank8_probe.py),
+output [`.out.json`](../../computations/probes/bring_theta_abelian_n6/s5_and_rank8_probe.out.json)
+(exact; all 156 subgroups of S5; Artin action of B_15).
+
+**S5 setting.** Bring's full symmetry is S5, with orbifold group Δ(2,4,5), and
+H1(X; ℚ) = 2·(2,1³) as an S5-module, where (2,1³) = sgn ⊗ (standard) (E4 T3). The §3
+argument runs unchanged with F → S5 and (2,1³) in place of V4: a copy of (2,1³) in
+Ind_{F_x}^F χ needs a linear character of H = π(F_x) ⊂ S5 occurring in (2,1³)|H.
+
+**S1 (exact).** Subgroups of S5 of index ≤ 7 are S5, A5, five conjugates of S4 and six of
+F20. None has a fixed vector in (2,1³). The S4 restriction does contain the sign
+character, once; F20 and A5 contain no linear character at all.
+
+**S2: S5-equivariant abelian images are trivial for n ≤ 14.**
+
+- Twist parts carry the trivial character. A twist orbit of curves with k = 2 has at most
+  7 curves when n ≤ 14, so its stabiliser image has index ≤ 7, and S1 says it carries no
+  (2,1³). Orbits with k ≥ 3 need n ≥ 15.
+- Pseudo-Anosov component lines may carry a sign. But a component supporting a
+  pseudo-Anosov is a sphere with at least four holes: its outer curve plus at least three
+  punctures or inner discs. So its outer curve encloses k ≥ 3 punctures, and five
+  disjoint such discs need n ≥ 15 (Lean, `fifteen_le_of_five_disjoint_triples`).
+- The root component is fixed by all of F, and S5 has no linear character in (2,1³).
+
+Note what this changes from §3: for A5 the five 2-strand tube twists carry V4, but for
+S5 the same orbit (stabiliser S4) carries only sgn + (2,1,1) ⊗ sgn and no (2,1³). The odd
+elements would have to act on a twist by −1, and conjugation cannot do that.
+
+**S3: a rank-4 S5-equivariant abelian image at n = 15.** Five 3-strand tubes. In tube i
+let φ_i = σ_aσ_b⁻¹, the pseudo-Anosov σ₁σ₂⁻¹ of B_3. The half twist Δ₃ = σ₁σ₂σ₁
+conjugates φ to φ⁻¹. Lift the transposition s_j to ℓ_j = (3-cable of σ_j) · (Δ₃ in every
+tube). Then ℓ_j φ_i ℓ_j⁻¹ = φ_{s_j(i)}⁻¹, so S5 acts on ⟨φ_i⟩ ≅ ℤ⁵ by sgn ⊗ permutation,
+and the sum-zero part G is (2,1³). As in §4, ⟨φ_i⟩ ∩ Z(B_15) = 1 (every φ_i keeps x_1
+in ⟨x_1, x_2, x_3⟩), and Hom_{S5}(H1(X; ℚ), (2,1³)) has dimension 2. So
+f = ψ ∘ (K → H1) with b_δ = ℓ-words for the image of δ in S5 is S5-equivariant and
+non-trivial.
+
+| check (B_15, exact) | result |
+|---|---|
+| φ_i commute, and commute with the tube twists | pass |
+| ℓ_j φ_i ℓ_j⁻¹ = φ_{s_j(i)}⁻¹ | pass |
+| ℓ_j T_i ℓ_j⁻¹ = T_{s_j(i)} (T_i = Δ₃² of tube i) | pass |
+| Δ₃ φ Δ₃⁻¹ = φ⁻¹ in B_3 | pass |
+| G ∩ Z(B_15) = 1 (x_1 test, as in §4) | pass |
+
+**A1: A5, rank 8.** An image of rank 8 needs two copies of V4.
+
+- For n ≤ 14: a twist orbit of k = 2 curves has stabiliser image A4 or D10 (index ≤ 7),
+  and the probe shows each carries at most one V4 (A4: once; D10: none, for every ±1
+  character). Components inside 2-strand discs are pants and carry nothing. Two such
+  orbits have disjoint discs (a 2-puncture disc cannot contain another one plus more), so
+  they need n ≥ 20. Any orbit with k ≥ 3 needs n ≥ 15. So rank 8 is impossible for
+  n ≤ 14.
+- At n = 15: use the tube twists T_i and the φ_i together, both sum-zero. Even lifts act
+  on both by permutation (each ℓ_jℓ_k inserts Δ₃² per tube, which is central in B_3), so
+  G ≅ 2·V4. This is A5- but not S5-equivariant, since odd lifts invert the φ_i and fix
+  the T_i.
+
+Not settled: S5-equivariant images of rank 8. Two copies of (2,1³) would need two
+orbits of pseudo-Anosov components, or twist orbits of size ≥ 8, so n is large; no
+bound or example is given here.
