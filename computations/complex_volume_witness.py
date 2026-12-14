@@ -82,7 +82,7 @@ def complex_volume(Z: int, N: int):
     linear-defect form E₀·(tr_free−tr_atom) (binding_canonical, Q_β-scaled)
     is retained as `re_linear_MeV` for comparison — it under-predicts 5–40×
     and is NOT used for the polar quantities."""
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
     # bar-involution conjugate trace: tr̆_M = tr_M(q₀⁻¹). The principled
     # mass-modulus is the BAR-NORM ‖tr_M‖² = tr_M(q₀)·tr_M(q₀⁻¹) (bar-even,
     # the cosh / binding channel), NOT the usual |tr_M(q₀)|² = tr_M(q₀)².
@@ -115,7 +115,7 @@ def complex_volume(Z: int, N: int):
     mass_mod_bar = None
     try:
         q_inv = mp.mpf(1) / mp.mpf(Q0)
-        ta_i, _, _, _ = tr_m_atom_zn(Z, N, q=q_inv, dps=50)
+        ta_i, _, _, _ = tr_m_atom_zn(Z, N, q=q_inv, dps=50, max_rows=2)
         bar_prod = ta * ta_i
         mass_mod_bar = mp.sqrt(bar_prod) if bar_prod > 0 else None
     except Exception:

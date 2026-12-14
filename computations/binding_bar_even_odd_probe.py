@@ -71,8 +71,8 @@ def main() -> int:
 
     rows = []
     for name, Z, N in ISOTOPES:
-        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=50)
-        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50)
+        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
+        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50, max_rows=2)
         ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
         B0 = E0 * mp.log(tf0 / ta0)
         Bi = E0 * mp.log(tfi / tai)
@@ -108,8 +108,8 @@ def main() -> int:
     print("|---|--:|:-:|--:|")
     bar_ratio_rows = []
     for name, Z, N, *_ in rows:
-        ta0, _, _, _ = tr_m_atom_zn(Z, N, dps=50)
-        tai, _, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50)
+        ta0, _, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
+        tai, _, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50, max_rows=2)
         ratio = mp.mpf(str(tai)) / mp.mpf(str(ta0))
         neg = ratio < 0
         kpow = mp.log(abs(ratio)) / mp.log(q0)
