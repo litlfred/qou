@@ -43,6 +43,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D z
 from q_parameter import Q_MP  # noqa: E402 — experimental (proton) pin
@@ -164,7 +165,7 @@ def main() -> int:
     from math import comb
     M_P = mp.mpf("938.27208943")
     M_N = mp.mpf("939.56542194")
-    NUC = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    NUC = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
     AME_B = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
              "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
 
