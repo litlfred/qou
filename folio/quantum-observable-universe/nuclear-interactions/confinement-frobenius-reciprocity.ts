@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:confinement-frobenius-reciprocity",
   uses: ["prop:confinement-operator-selection", "conj:mass-coefficient-shadow-price"],
   renamedFrom: ["prop:confinement-frobenius-reciprocity"],
-  lean: { ref: "qou:QOU.Confinement.confinement_frobenius_reciprocity", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Confinement.confinement_frobenius_reciprocity", validation: "leanok" },
   title:
     "Confinement Frobenius reciprocity: bound-state observables as $G^{-1}$-weighted dual pairings",
   tags: [

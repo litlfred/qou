@@ -28,7 +28,7 @@ export default conjecture({
   ],
   label: "conj:per-nucleon-shift-additive-linearity",
   renamedFrom: ["prop:per-nucleon-shift-additive-linearity"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity", validation: "not_checked" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity", validation: "leanok" },
   title:
     "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",
   uses: ["prop:alpha-shift-torus-knot"],
