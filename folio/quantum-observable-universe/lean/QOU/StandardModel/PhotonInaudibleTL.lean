@@ -81,29 +81,31 @@ theorem adjoin_mul_antisym (H : HeckeH3Rel (q - qi) a b) (hq : q * qi = 1) {y : 
     exact ⟨d * c, by rw [mul_assoc, hd, mul_smul_comm, hc, smul_smul]⟩
 
 /-- Under convention D (`z δ = q²`, `δ = q + q⁻¹`) the Markov values kill `e`. -/
-theorem trace_antisym_eq_zero (t : A →ₗ[R] R) {z : R} (hq : q * qi = 1)
-    (hz : z * (q + qi) = q ^ 2)
+theorem trace_antisym_eq_zero (t : A →+ R) {z : R} (hq : q * qi = 1)
+    (hz : z * (q + qi) = q ^ 2) (hsmul : ∀ (r : R) (u : A), t (r • u) = r * t u)
     (h1 : t 1 = 1) (ha : t a = z) (hb : t b = z) (hab : t (a * b) = z ^ 2)
     (hba : t (b * a) = z ^ 2) (haba : t (a * b * a) = ((q - qi) * z + 1) * z) :
     t (antisym qi a b) = 0 := by
   unfold antisym
-  simp only [map_sub, map_add, map_smul, h1, ha, hb, hab, hba, haba, smul_eq_mul]
+  simp only [map_sub, map_add, hsmul, h1, ha, hb, hab, hba, haba]
   linear_combination (qi ^ 3 * z - qi ^ 2) * hz +
     (q * qi ^ 2 * z - q * qi - 2 * qi ^ 2 * z ^ 2 + 2 * qi * z - 1) * hq
 
 /-- **The photons cannot hear the antisymmetriser.** -/
-theorem photons_cannot_hear_antisym (H : HeckeH3Rel (q - qi) a b) (t : A →ₗ[R] R) {z : R}
+theorem photons_cannot_hear_antisym (H : HeckeH3Rel (q - qi) a b) (t : A →+ R) {z : R}
     (hq : q * qi = 1) (hz : z * (q + qi) = q ^ 2)
+    (hsmul : ∀ (r : R) (u : A), t (r • u) = r * t u)
     (h1 : t 1 = 1) (ha : t a = z) (hb : t b = z) (hab : t (a * b) = z ^ 2)
     (hba : t (b * a) = z ^ 2) (haba : t (a * b * a) = ((q - qi) * z + 1) * z)
     {y : A} (hy : y ∈ Algebra.adjoin R ({a, b} : Set A)) :
     t (y * antisym qi a b) = 0 := by
   obtain ⟨c, hc⟩ := adjoin_mul_antisym H hq hy
-  rw [hc, map_smul, trace_antisym_eq_zero t hq hz h1 ha hb hab hba haba, smul_zero]
+  rw [hc, hsmul, trace_antisym_eq_zero t hq hz hsmul h1 ha hb hab hba haba, mul_zero]
 
 /-- **The trace factors through `TL₃ = H₃ / (e)`.** -/
-theorem trace_factors_through_TL (H : HeckeH3Rel (q - qi) a b) (t : A →ₗ[R] R) {z : R}
+theorem trace_factors_through_TL (H : HeckeH3Rel (q - qi) a b) (t : A →+ R) {z : R}
     (hq : q * qi = 1) (hz : z * (q + qi) = q ^ 2)
+    (hsmul : ∀ (r : R) (u : A), t (r • u) = r * t u)
     (h1 : t 1 = 1) (ha : t a = z) (hb : t b = z) (hab : t (a * b) = z ^ 2)
     (hba : t (b * a) = z ^ 2) (haba : t (a * b * a) = ((q - qi) * z + 1) * z)
     (hcyc : ∀ u v : A, t (u * v) = t (v * u))
@@ -111,6 +113,6 @@ theorem trace_factors_through_TL (H : HeckeH3Rel (q - qi) a b) (t : A →ₗ[R] 
     (hy : y ∈ Algebra.adjoin R ({a, b} : Set A)) :
     t (x * antisym qi a b * y) = 0 := by
   rw [hcyc, ← mul_assoc]
-  exact photons_cannot_hear_antisym H t hq hz h1 ha hb hab hba haba (Subalgebra.mul_mem _ hy hx)
+  exact photons_cannot_hear_antisym H t hq hz hsmul h1 ha hb hab hba haba (Subalgebra.mul_mem _ hy hx)
 
 end QOU.PhotonInaudibleTL
