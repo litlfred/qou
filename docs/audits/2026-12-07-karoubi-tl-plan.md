@@ -207,5 +207,11 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   TL diagrams, planar), `tensD_comp` (interchange, loops add), `tensD_assoc`, `tensL` (bilinear
   tensor of morphisms), `MonoidalCategory (TLCat K δ)` (strict up to `eqToIso` on ℕ). Kauffman
   crossing `kauf = A·𝟙 + A⁻¹·U` with δ = −(A² + A⁻²): invertible (`kaufIso`), braid relation
-  (`kauf_braid`), not symmetric (`kauf_sq_ne_id_rat`). Not proved: a `BraidedCategory` instance
-  (β_{n,m}, naturality, hexagons), a monoidal Karoubi, ρ monoidal, p_n ↦ V_n.
+  (`kauf_braid`), not symmetric (`kauf_sq_ne_id_rat`). The `BraidedCategory` instance is in the
+  next bullet. Not proved here: a monoidal Karoubi, ρ monoidal, p_n ↦ V_n.
+- **M10 part 2: done.** `HeckeTemperleyLieb/TLRectBraided.lean`: `kaufBraided : BraidedCategory
+  (TLCat K δ)` with the Kauffman braiding (β_{n,m} = `brIso`, hexagons `hexF_all`/`hexR_all`,
+  naturality for all morphisms `natL_all`/`natR_all` via `generated`: every morphism is built
+  from cup and cap), `kaufBraided_one_one`, non-symmetry `braiding_sq_ne_id_rat`; also
+  `ExactPairing (obj 1) (obj 1)`, `MonoidalPreadditive`, `MonoidalLinear`. Not proved: ribbon /
+  pivotal / full rigid structure, braided Karoubi, the braided fibre functor (R-matrix), p_n ↦ V_n.
