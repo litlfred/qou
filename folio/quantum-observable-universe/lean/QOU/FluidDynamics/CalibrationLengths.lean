@@ -27,7 +27,10 @@ CAL-1 (`m_e`) and CAL-3 (`m_π`) are masses, so each gives one length; CAL-2 fix
   defining equation is polynomial and `f_β = 1 + (3/2) ħ_q + O(ħ_q²)` with explicit remainder.
 * `braid_scaling_eq`, `hecke_rescale`: rescaling generators, the braid relation forces equal
   scalings and the Hecke relation forces `λ² = 1` (where `1, σ` are independent): no free scale.
-* `hecke_sign_swaps_h`: the surviving sign `σ ↦ −σ` sends `h ↦ −h`, i.e. `q ↦ −q⁻¹`.
+* `hecke_sign_swaps_h`: the surviving sign `σ ↦ −σ` sends `h ↦ −h`; the eigenvalues
+  `(q, −q⁻¹)` go to `(−q, q⁻¹)`, i.e. `q ↦ −q`.
+* `thermalTime_sq_mul_reebPressure`: `τ² P = q` for `τ = 1/ħ_q`, `P = q + q⁻¹ − 2`.
+* `calibration_lengths_statement`: the bundled statement of `prop:calibration-lengths`.
 -/
 
 set_option autoImplicit false
@@ -122,8 +125,8 @@ theorem hecke_rescale {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' l : R)
     _ = (h' * l) • s + 1 - 1 - (l ^ 2 * h) • s := by rw [hl]
     _ = (l * h') • s - (l ^ 2 * h) • s := by rw [mul_comm h' l]; abel
 
-/-- The surviving sign `σ ↦ −σ` is the eigenvalue swap: it sends `h` to `−h` (`q ↦ −q⁻¹`),
-wherever `s` is torsion-free over `R` in the sense `c • s = 0 → c = 0`. -/
+/-- The surviving sign `σ ↦ −σ` sends `h` to `−h`: the eigenvalues `(q, −q⁻¹)` become
+`(−q, q⁻¹)`, i.e. `q ↦ −q`, wherever `s` is torsion-free over `R` in the sense `c • s = 0 → c = 0`. -/
 theorem hecke_sign_swaps_h {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' : R)
     (hs : s * s = h • s + 1) (hl : ((-1 : R) • s) * ((-1 : R) • s) = h' • ((-1 : R) • s) + 1)
     (hfree : ∀ c : R, c • s = 0 → c = 0) : h' = -h := by
@@ -131,5 +134,62 @@ theorem hecke_sign_swaps_h {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' : R)
   have : (-1 * h' - (-1) ^ 2 * h) • s = 0 := by rw [← e]; norm_num
   have := hfree _ this
   linear_combination -this
+
+/-- **Statement of `prop:calibration-lengths`.** With `q q⁻¹ = 1`, `h q = q² − 1`,
+`z(q²+1) = q³` (convention D), `t = h² − 2hz` (twice `tr_M^{z_D}(Δ_S)`), `f` the CAL-2 length
+ratio at `q` and `g` the same at `q⁻¹`:
+(o) two masses give one length family; (i) the trace identity; (ii) `f − 1` has the factor
+`q − 1`; (iii) first order `3/2` in `x = ħ_q`; (iv) bar weight 3; (v) `f · t = −2q(q − 1)` up to the nonvanishing factor. -/
+theorem calibration_lengths_statement (q qi h z t f g : R) (hq : q * qi = 1)
+    (hh : h * q = q ^ 2 - 1) (hz : z * (q ^ 2 + 1) = q ^ 3) (ht : t = h ^ 2 - 2 * h * z)
+    (hf : f * ((q + 1) * (q ^ 4 + 1)) = 2 * q ^ 3 * (q ^ 2 + 1))
+    (hg : g * ((qi + 1) * (qi ^ 4 + 1)) = 2 * qi ^ 3 * (qi ^ 2 + 1))
+    (x : R) (hx : q * (1 - x) = 1) :
+    (∀ a b d e : ℤ, (a + d + e = 0 ∧ 2 * a + b = 1 ∧ -a - b = 0) ↔
+        (a = 1 ∧ b = -1 ∧ d + e = -1)) ∧
+    q ^ 2 * (q ^ 2 + 1) * t = -((q ^ 2 - 1) * (q ^ 4 + 1)) ∧
+      (f - 1) * ((q + 1) * (q ^ 4 + 1)) = (q - 1) * (q ^ 4 + 2 * q ^ 2 + 2 * q + 1) ∧
+      (2 * f - (2 + 3 * x)) * ((2 - x) * ((1 - x) ^ 4 + 1)) =
+        x ^ 2 * (3 * x ^ 4 - 16 * x ^ 3 + 30 * x ^ 2 - 20 * x + 2) ∧
+      (q ^ 3 * g - f) * ((q + 1) * (q ^ 4 + 1)) = 0 ∧
+      q ^ 2 * (q ^ 2 + 1) * ((q + 1) * (q ^ 4 + 1)) * (f * t + 2 * q * (q - 1)) = 0 := by
+  have htr : q ^ 2 * (q ^ 2 + 1) * t = -((q ^ 2 - 1) * (q ^ 4 + 1)) := by
+    rw [ht]; exact trace_zD_delta_short q h z hh hz
+  exact ⟨length_exponents_two_masses, htr, calTwo_sub_one q f hf, calTwo_first_order x f (calTwo_hbar_form q x f hx hf),
+    calTwo_bar q qi f g hq hf hg, calTwo_mul_trace q f t hf htr⟩
+
+/-! ## Thermal time and the Reeb pressure
+
+With quantum temperature `T_q = ħ_q` (`def:quantum-pressure`), the thermal time is `τ = 1/T_q`.
+The Reeb pressure is `P = q + q⁻¹ − 2 = q ħ_q²`. Then `τ² P = q`: time is fixed by the
+pressure as a pure number, with no unit.
+-/
+
+theorem thermalTime_sq_mul_reebPressure (q qi b P t : R) (hq : q * qi = 1)
+    (hb : b * q = q - 1) (hP : P = q + qi - 2) (ht : t * b = 1) : t ^ 2 * P = q := by
+  linear_combination t ^ 2 * hP + (-(t ^ 2) * (q - 2) + t ^ 2 * b ^ 2 * q) * hq
+    - t ^ 2 * qi * (2 * b * q - (b * q - (q - 1))) * hb + q * (t * b + 1) * ht
+
+/-- The unit rescalings `(μ, λ, θ)` of mass, length and time (a cocharacter of `𝔾_m³`, written
+by integer weights) that fix both `ħ = M L² T⁻¹` and `c = L T⁻¹` are exactly `(−l, l, l)`: one
+`𝔾_m` survives, acting with weight `−1` on energies and `+1` on lengths. -/
+theorem residual_unit_torus (m l t : ℤ) :
+    (m + 2 * l - t = 0 ∧ l - t = 0) ↔ (m = -l ∧ t = l) := by
+  omega
+
+/-- **Statement of `prop:no-free-scale`.** (i) one residual unit `𝔾_m`; (ii) the braid relation
+forces equal generator scalings; (iii) the Hecke relation under the sign `σ ↦ −σ` sends
+`h ↦ −h`; (iv) thermal time and Reeb pressure satisfy `τ² P = q`. -/
+theorem no_free_scale_statement {A : Type*} [Ring A] [Algebra R A]
+    (l₀ l₁ : R) (hu : IsUnit (l₀ * l₁)) (hb : l₀ * l₁ * l₀ = l₁ * l₀ * l₁)
+    (s : A) (h h' : R) (hs : s * s = h • s + 1)
+    (hl : ((-1 : R) • s) * ((-1 : R) • s) = h' • ((-1 : R) • s) + 1)
+    (hfree : ∀ c : R, c • s = 0 → c = 0)
+    (q qi b P t : R) (hq : q * qi = 1) (hbq : b * q = q - 1) (hP : P = q + qi - 2)
+    (ht : t * b = 1) :
+    (∀ m l n : ℤ, (m + 2 * l - n = 0 ∧ l - n = 0) ↔ (m = -l ∧ n = l)) ∧
+      l₀ = l₁ ∧ h' = -h ∧ t ^ 2 * P = q :=
+  ⟨residual_unit_torus, braid_scaling_eq l₀ l₁ hu hb,
+    hecke_sign_swaps_h s h h' hs hl hfree, thermalTime_sq_mul_reebPressure q qi b P t hq hbq hP ht⟩
 
 end QOU.FluidDynamics.CalibrationLengths
