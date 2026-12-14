@@ -920,6 +920,8 @@ import QOU.Core.ConjectureCutForms
 import QOU.Core.ContactSpectralFunctionalRealAlgebra
 import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.ConfigurationDiscriminant
+import QOU.Core.HalfTwistPositions
+import QOU.Core.TwoTwistPositions
 import QOU.Core.ConvolutionFlowFibre
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.CoordinationSurfaceDeficit
@@ -2718,6 +2720,8 @@ import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleCovering
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleDegree
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationDegree
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationNontrivial
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.HalfTwist
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FarCommute
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
