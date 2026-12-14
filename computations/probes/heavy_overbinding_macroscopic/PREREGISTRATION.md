@@ -112,3 +112,17 @@ The part due to damping is D(N) = S_sh(N) − S_sh⁰(N). The net is D_net(N) = 
 - If both hold, the N-dependent excess of the Z = 82 step comes from Hg and Po being damped while Pb is not. If P7a fails, the damping is not the cause, and the step amplitude or the N-shell cross term is next.
 
 Diagnostic only. No θ or shell parameter is changed or selected.
+
+## Addendum 5 (written 2026-12-14, after T7 and before T8 is run): the symmetry term and the isobar intercepts
+
+**Known before writing.** From T4 and T5: κ_S ≈ 0.112, and it does not move with the Coulomb radius. The κ_C·E_C term alone at A > 208 is about 0.135 × 808 ≈ 109 MeV. That is far above the +30 MeV median overbinding, so the isobar intercepts α_A must be strongly negative. Neither α_A nor any split of the symmetry term has been computed.
+
+**T8a. Split the symmetry halves.** Production E_sym = a_eff·[D² + D(D+4)]/A. Here D² is the derived kinetic half and D(D+4) = 4T(T+2) is the Reading half. Refit the T4 regression with three regressors: E_C, E_D2 = E_sym·D/(2(D+2)) and E_D4 = E_sym·(D+4)/(2(D+2)). Inputs and A-selection are the same as T4.
+- **P8a.** If the Reading half is the defect, κ_4 ≥ 0.1 and |κ_2| < 0.05.
+- **P8b.** κ_C stays within ±0.03 of 0.135.
+
+**T8b. Isobar intercepts.** Report α_A from the T4 fit against A, and the median α_A for A 100–150, 151–208 and > 208.
+- **P8c.** α_A is negative and grows in magnitude with A. The median α_A for A > 208 is ≤ −60 MeV.
+- If P8c holds, the Z-independent part of the model (volume, surface, extrapolation) underbinds the heavy nuclei by tens of MeV. A Coulomb term that is too weak in Z then hides this. The +30 MeV overbinding is the small difference of two large errors.
+
+Diagnostic only. No coefficient is selected.

@@ -99,3 +99,24 @@ Verdicts:
 - **P6a holds as written.** The Pb median moves 3.7 MeV toward zero. But the same correction moves the median over all 1,051 parents by +3.5 MeV and makes it worse (0.77 → 2.80 MeV). So the isobar slope does not carry over to the Q_α direction (ΔZ = 2, ΔA = 4) as a whole. Measured against the other parents, Pb is still about 3 MeV too low after the correction. The slope does not explain the Pb failure; something specific to Z = 82 does.
 - **P6b: inconclusive under the fixed rule.** The median S is 1.43 MeV, just under the 1.5 MeV threshold and above the 1 MeV "not too strong" bound.
 - **Post hoc, not preregistered.** S is not flat. It rises from about 0 at N = 104 to 2.6 MeV at N = 116–118 and falls to 0.5 at N = 124. That is the same N window where the Pb Q_α residual is worst (¹⁹⁶⁻²⁰²Pb). The Z = 82 step is too strong by up to about 2.6 MeV in mid-shell N, and about right near N = 104 and N = 126. Because the excess depends on N at fixed Z, the next place to look is the deformation damping exp(−θ²) applied to the Z shell term in Hg and Po against Pb, not the shell amplitude 15·E_td itself.
+
+## T7: shell damping exp(−θ²) (Addendum 4)
+
+`t7_shell_damping.py`, witness `t7-shell-damping.json`. Spike quantities in MeV (Z = 82 minus the mean of Z = 80 and 84, at fixed N):
+
+| N | θ² Hg | θ² Pb | θ² Po | S_sh⁰ undamped | D (damping) | S_def | D_net | T6 spike S |
+|---|---|---|---|---|---|---|---|---|
+| 104 | — | — | — | 1.95 | 0.13 | −0.44 | −0.32 | −0.13 |
+| 108 | 0.54 | 0.068 | 0.37 | 1.95 | 0.68 | −0.46 | 0.22 | 0.84 |
+| 112 | 0.47 | 0.027 | 0.29 | 1.95 | 1.42 | −0.44 | 0.98 | 1.78 |
+| 116 | 0.36 | 0.004 | 0.19 | 1.95 | 1.87 | −0.36 | 1.51 | 2.65 |
+| 118 | 0.29 | 0.001 | 0.14 | 1.95 | 1.81 | −0.30 | 1.51 | 2.57 |
+| 120 | 0.21 | 0.000 | 0.09 | 1.95 | 1.52 | −0.22 | 1.30 | 2.17 |
+| 124 | 0.035 | 0.000 | 0.011 | 1.95 | 0.31 | −0.04 | 0.27 | 0.51 |
+
+(Every N is in the witness.)
+
+- **P7a holds.** Pearson r(D_net, S) = 0.991 over the 11 values of N.
+- **P7b fails narrowly.** The median D_net over N = 112–120 is 1.30 MeV, against a threshold of 1.5.
+- **Reading.** The N profile of the excess Z = 82 step is the damping profile. Hg and Po are damped by exp(−θ²) with θ² = 0.2–0.5, while Pb has θ² ≈ 0. The undamped step S_sh⁰ is flat at 1.95 MeV. The deformation back-binding S_def returns only about 0.3–0.45 MeV of what the damping removes.
+- **Post hoc, not preregistered.** S ≈ 1.7·D_net across N. So the damping accounts for the shape of the excess and about 60 % of its size. Either θ² in Hg and Po is too large, or the damped shell energy is not returned through db_def. The model does not tell which of the two, and no parameter is chosen here.
