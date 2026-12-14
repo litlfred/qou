@@ -243,3 +243,25 @@ gives an edge length `a` and a step duration `c`; `Δ_q ↦ Δ_q/a²`, `∂_s �
 
 Out of scope: whether `def:q-heat-equation` is meant to be the Nelson flow at all. It may be an independent
 definition, in which case only its time-unit clause is a chart statement. Any wording change is owner-gated.
+
+## 12. Results of §11 (probe `heat_chart.py`, 14/14 checks)
+
+One implementation fix after the first run, disclosed: sympy could not decide `Ne(...)` with `q` only
+positive, so the probe writes `q = 1 + ε` with `ε > 0`. This matches the registered "generic `q > 1`"; no
+expected value changed.
+
+1. **The Madelung and Hamilton–Jacobi blocks are written in K4** (H1–H3). In K4 the kinetic coefficient is
+   `ℏ_q²/2`, so `m = 1` (rest energy `m c_q² = 1`), `v = ∇_A S` and `Q_q = −(ℏ_q²/2)Δ_q√ρ/√ρ`, exactly as the
+   blocks write them. In lattice units (K1) they would need `m = ℏ_q`. Nelson's `D = ℏ_q/2 = ν_q` (H2).
+   Applied on this branch: one "The chart" paragraph in `rem:madelung-fluid` and one sentence in
+   `rem:hamilton-jacobi-phase`. No equation changed.
+2. **`def:q-heat-equation` is not the Nelson flow in any chart** (H4–H5). The Nelson (Euclidean) flow has
+   coefficient `D`: `½` (K1), `1/(2ℏ_q)` (K2), `ℏ_q/2` (K4, K5). The block's coefficient 1 with "t in units
+   of `t_P`" matches K2 only at `q = 2` and K4/K5 never. Either the block is an independent definition (then
+   its `t_P` clause is the only chart statement in it), or it is meant to be the Nelson flow (then it reads
+   `∂_t u = −ν_q Δ_q u` in the q-connection chart). Owner-gated; not edited. Downstream:
+   `obs:brane-tower-q-laplacian-decay` evaluates the resolvent at `s = ℏ_q^{-2}`, which depends on the
+   normalisation.
+3. Side observation, not edited: `rem:schrodinger-jet-coaction` writes `Ĥ_q = −½ℏ_q Δ_q + V_q`, while
+   `obs:brane-tower-q-laplacian-decay` takes `Δ_q ≥ 0`. With a non-negative `Δ_q`, the kinetic term needs a
+   plus sign.

@@ -12,7 +12,7 @@ $$
   =  0,
 $$
 
-where $V$ is the external potential (curvature of the $\mathrm{SU}(2)$ connection) and $Q_q = -(\hbar_q^2/2)\Delta_q\sqrt{\rho}/\sqrt{\rho}$ is the [Madelung quantum potential](#rem:madelung-fluid). This constitutes the Hamilton--Jacobi equation for a classical particle in the potential $V + Q_q$. The term $Q_q$ completely absorbs the quantum correction.
+where $V$ is the external potential (curvature of the $\mathrm{SU}(2)$ connection) and $Q_q = -(\hbar_q^2/2)\Delta_q\sqrt{\rho}/\sqrt{\rho}$ is the [Madelung quantum potential](#rem:madelung-fluid). This constitutes the Hamilton--Jacobi equation for a classical particle in the potential $V + Q_q$. The kinetic term is $\frac{1}{2}\lVert\nabla_A S\rVert^2$ with no mass because the equation is read in the chart of the [Madelung split](#rem:madelung-fluid), where the mass parameter is $m = 1$. The term $Q_q$ completely absorbs the quantum correction.
 
 **Classical trajectories.**
 The characteristics of the Hamilton--Jacobi equation define the classical trajectories
