@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T01:37:49Z
+updated_at: 2026-12-14T01:54:40Z
 parent: qou-s028
 ---
 
@@ -245,10 +245,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 01:16Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 01:40Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T01:16Z — EPW retry: rebuilding QE 7.4.1 from source (no bounds check) to run norm-conserving Na chain
+Updated: 2026-12-14T01:40Z — EPW crash root-caused (gmapsym sized nsym=1, filled with 48) and patched; EPW running on norm-conserving Na chain in /tmp/na/ncchain
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -336,10 +336,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 01:30Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 01:46Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-14 01:31Z.
+Updated 2026-12-14 01:46Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -352,7 +352,7 @@ Updated 2026-12-14 01:31Z.
 
 #### PRs
 - #14190 (issue #14189) MERGED 2026-12-14 00:33Z. Branch claude/project-thread-z5xvy2 restarted from main (b37aa221f).
-- #14229 (issue #14228) OPEN: algebraic Cromwell proof. Also carries MFWScalarModel.lean (one-dimensional consistency model, f757aa569). Ratchet clean, KG PASS; awaiting the merge steward.
+- #14229 (issue #14228) MERGED 01:37Z (branch restarted from main): algebraic Cromwell proof. Also carries MFWScalarModel.lean (one-dimensional consistency model, f757aa569). Ratchet clean, KG PASS; awaiting the merge steward.
 
 #### Branch
 - claude/project-thread-z5xvy2.
@@ -369,14 +369,14 @@ Owner option 3: a concrete Hecke tower with an Ocneanu trace in Lean. Scoped 01:
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
-<!-- file:section-n43-gamma0-grading.md (modified 2026-12-14 00:48Z) -->
+<!-- file:section-n43-gamma0-grading.md (modified 2026-12-14 01:38Z) -->
 #### Section: Find a γ0 grading for the N43 vector well
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCjWxRhcuWQkYNiwxpm66gg
-Updated: 2026-12-14 00:55Z
+Updated: 2026-12-14 01:38Z
 
 #### Status
-Work is done. The thread is waiting on the merge steward.
+Work is done. PR 14212 MERGED 2026-12-14 01:37Z. Thread resolved.
 - C3: the γ⁰ grading exists, is unique up to sign, and is Γ. The corpus potential sits entirely in the scalar channel.
 - C1: negative. The chiral vertex's vector part is C-even.
 - F3: the writhe density is excluded as a vector carrier, scope (b): the twist is natural and the writhe phase is pure gauge.
@@ -385,7 +385,7 @@ Work is done. The thread is waiting on the merge steward.
 - Owner ruling, card tap 22:22Z: "Leave N43 counted". Recorded in docs/coordination/owner-rulings.md.
 
 #### PRs
-- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 1ddbfb577 (Lean file restated at pre-transcription T2 to clear the merge steward hold; ratchets clean). The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 00:55Z 12-14; new head sent to the merge steward via the coordinator.
+- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 1ddbfb577 (Lean file restated at pre-transcription T2 to clear the merge steward hold; ratchets clean). The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. MERGED 01:37Z 12-14.
 
 #### Branches
 - claude/project-thread-c45men (qou)
@@ -408,10 +408,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 01:35Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 01:51Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T01:34Z
+Updated: 2026-12-14T01:51Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -708,3 +708,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T01:05:29Z: pulled section files.
 - 2026-12-14T01:21:26Z: pulled section files.
 - 2026-12-14T01:37:49Z: pulled section files.
+- 2026-12-14T01:54:40Z: pulled section files.
