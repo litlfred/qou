@@ -141,6 +141,33 @@ def layeredExp (w : List Letter) (k i : ℕ) (j : Fin 3) : ℕ :=
 def allEdgesAssigned (w : List Letter) : Bool :=
   (layer w State.init).1.all (fun t => t.edges.all (fun e => (edgeOf w e.1).isSome))
 
+/-! ### Face pairings
+
+The two bottom faces of a flip tetrahedron are the two triangles of the punctured-torus
+triangulation `{a, b, a + b}`, and its two top faces are the triangles of `{a, b, b − a}`. In a
+punctured torus both triangles of a triangulation carry all three of its slopes, so the face
+pairing of the layered complex (the top of `Δᵢ` onto the bottom of `Δᵢ₊₁`, and the top of the last
+onto the image under the closing map `M` of the bottom of the first) identifies edges of equal
+slope, and the edges of the complex are the slope classes modulo `M`. -/
+
+/-- The slopes of the bottom triangulation of a flip tetrahedron, `{a, b, a + b}`. -/
+def FlipTet.bottom (t : FlipTet) : List Vec := [canon t.a, canon t.b, canon (t.a + t.b)]
+
+/-- The slopes of the top triangulation of a flip tetrahedron, `{a, b, b − a}`. -/
+def FlipTet.top (t : FlipTet) : List Vec := [canon t.a, canon t.b, canon (t.b - t.a)]
+
+/-- The face pairings of the layering of `w` match: the top triangulation of each tetrahedron is
+the bottom triangulation of the next, and the top of the last is `M` applied to the bottom of the
+first. -/
+def facesMatch (w : List Letter) : Bool :=
+  let ts := (layer w State.init).1
+  let M := monodromy w
+  match ts.head?, ts.getLast? with
+  | some t0, some tl =>
+    (List.zip ts ts.tail).all (fun p => p.1.top.isPerm p.2.bottom) &&
+      tl.top.isPerm (t0.bottom.map (fun v => canon (act M v)))
+  | _, _ => false
+
 /-! ### The word `RL` -/
 
 /-- The word `RL`. -/
@@ -169,6 +196,11 @@ theorem RL_isConj_LR : IsConj RL LR :=
   isConj_iff.mpr ⟨R⁻¹, by simp only [LR, RL, inv_inv]; group⟩
 
 theorem layer_RL_allEdgesAssigned : allEdgesAssigned wRL = true := by decide
+
+/-- **The face pairings of the `RL` layering match** (the top of `Δ₀` is the bottom of `Δ₁`, and
+the top of `Δ₁` is `M` applied to the bottom of `Δ₀`), so its edges are the slope classes used by
+`edgeOf`. -/
+theorem layer_RL_facesMatch : facesMatch wRL = true := by decide
 
 /-- The edge exponents of `RL`: edge `0` (slope orbit of `(1,2)`) has `(2, 0, 1)` in both
 tetrahedra, edge `1` (orbit of `(2,3)`) has `(0, 2, 1)` in both. -/

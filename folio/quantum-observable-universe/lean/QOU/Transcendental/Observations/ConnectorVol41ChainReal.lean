@@ -96,7 +96,9 @@ structure PuncturedTorusBundleCitations (M : Type*) where
   bundle_RL_fig8 : bundle RL = fig8
   /-- (C3) Cited result, narrowed: the Floyd–Hatcher layered complex of the word `RL` is an
   ideal triangulation of the bundle of its closing map `LR`. Its gluing data is not cited: it is
-  computed by `layeredExp` and proved to be the `m004` gluing (`layeredExp_RL_relabel`).
+  computed by `layeredExp` and proved to be the `m004` gluing (`layeredExp_RL_relabel`), and
+  its face pairings are checked (`layer_RL_facesMatch`), so the edge classes are the slope
+  classes. What is cited is that the face-paired complex is homeomorphic to the bundle.
   Locator: [gueritaud2006] §3.2, p. 1243-1244. -/
   triangulates_layered_RL : Triangulates layeredRLGluingData (bundle LR)
   /-- Cited result (Casson–Rivin): a positive angle structure maximising the volume functional is
