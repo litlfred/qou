@@ -1,0 +1,196 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-hep-th-0002245v3",
+ "source": {
+  "file": "0002245v3.pdf.txt",
+  "sha256": "be719287c2bcfc8555e829d69d832efca816b5edfc875248677150f2769a4774",
+  "bytes": 386215,
+  "pages": null,
+  "text_source": "supplied-text",
+  "extractor": "none (text supplied by the owner)"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "hep-th/0002245"
+  },
+  "doi": "10.1016/S0370-1573(00)00049-1",
+  "title": "Local BRST cohomology in gauge theories",
+  "authors_raw": "Glenn Barnich, Friedemann Brandt, Marc Henneaux",
+  "year": 2000
+ },
+ "toc": [],
+ "sections": [
+  {
+   "id": "sec-000-chunks-1-5",
+   "title": "chunk of 120 liness 1-5",
+   "pages": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "sec-001-chunks-6-10",
+   "title": "chunk of 120 liness 6-10",
+   "pages": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "sec-002-chunks-11-15",
+   "title": "chunk of 120 liness 11-15",
+   "pages": [
+    11,
+    15
+   ]
+  },
+  {
+   "id": "sec-003-chunks-16-20",
+   "title": "chunk of 120 liness 16-20",
+   "pages": [
+    16,
+    20
+   ]
+  },
+  {
+   "id": "sec-004-chunks-21-25",
+   "title": "chunk of 120 liness 21-25",
+   "pages": [
+    21,
+    25
+   ]
+  },
+  {
+   "id": "sec-005-chunks-26-30",
+   "title": "chunk of 120 liness 26-30",
+   "pages": [
+    26,
+    30
+   ]
+  },
+  {
+   "id": "sec-006-chunks-31-35",
+   "title": "chunk of 120 liness 31-35",
+   "pages": [
+    31,
+    35
+   ]
+  },
+  {
+   "id": "sec-007-chunks-36-40",
+   "title": "chunk of 120 liness 36-40",
+   "pages": [
+    36,
+    40
+   ]
+  },
+  {
+   "id": "sec-008-chunks-41-45",
+   "title": "chunk of 120 liness 41-45",
+   "pages": [
+    41,
+    45
+   ]
+  },
+  {
+   "id": "sec-009-chunks-46-50",
+   "title": "chunk of 120 liness 46-50",
+   "pages": [
+    46,
+    50
+   ]
+  },
+  {
+   "id": "sec-010-chunks-51-55",
+   "title": "chunk of 120 liness 51-55",
+   "pages": [
+    51,
+    55
+   ]
+  },
+  {
+   "id": "sec-011-chunks-56-60",
+   "title": "chunk of 120 liness 56-60",
+   "pages": [
+    56,
+    60
+   ]
+  },
+  {
+   "id": "sec-012-chunks-61-65",
+   "title": "chunk of 120 liness 61-65",
+   "pages": [
+    61,
+    65
+   ]
+  },
+  {
+   "id": "sec-013-chunks-66-70",
+   "title": "chunk of 120 liness 66-70",
+   "pages": [
+    66,
+    70
+   ]
+  },
+  {
+   "id": "sec-014-chunks-71-75",
+   "title": "chunk of 120 liness 71-75",
+   "pages": [
+    71,
+    75
+   ]
+  },
+  {
+   "id": "sec-015-chunks-76-80",
+   "title": "chunk of 120 liness 76-80",
+   "pages": [
+    76,
+    80
+   ]
+  },
+  {
+   "id": "sec-016-chunks-81-85",
+   "title": "chunk of 120 liness 81-85",
+   "pages": [
+    81,
+    85
+   ]
+  },
+  {
+   "id": "sec-017-chunks-86-90",
+   "title": "chunk of 120 liness 86-90",
+   "pages": [
+    86,
+    90
+   ]
+  },
+  {
+   "id": "sec-018-chunks-91-95",
+   "title": "chunk of 120 liness 91-95",
+   "pages": [
+    91,
+    95
+   ]
+  },
+  {
+   "id": "sec-019-chunks-96-100",
+   "title": "chunk of 120 liness 96-100",
+   "pages": [
+    96,
+    100
+   ]
+  },
+  {
+   "id": "sec-020-chunks-101-101",
+   "title": "chunk of 120 liness 101-101",
+   "pages": [
+    101,
+    101
+   ]
+  }
+ ],
+ "provenance": {
+  "kind": "agent",
+  "note": "Manual ingest 2026-12-13 from an owner upload; the folio-assistant pdf-structure.py pipeline was not available in this container. Sections are split by page (or by 120-line chunk for supplied text), not by heading. No candidates.json; re-run the full pipeline when available."
+ }
+}

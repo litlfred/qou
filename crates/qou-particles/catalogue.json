@@ -1,0 +1,763 @@
+{
+ "$comment": "The particle catalogue: every particle, nucleus, atom and molecule definition of the paper, with the structural data its Lean definition fixes. Source of crates/qou-particles/src/generated.rs and tools/qou-substrate/python/qou_substrate/_particles_generated.py (scripts/gen-particle-catalogue.py; --check). A braid letter i > 0 is sigma_{i-1}, i < 0 its inverse (Lean BraidCrossing gen = |i| - 1, positive = i > 0). Charges are exact rationals [num, den] read from Lean. 'comparison' lists data-refs to measured values: comparison only, never an input. 'elementSymbols' are the IUPAC element symbols indexed by Z = 0..118 (Z = 0 is the bare neutron 'n'); nomenclature, not data.",
+ "particles": [
+  {
+   "id": "electron",
+   "label": "def:electron-knot",
+   "symbol": "e⁻",
+   "kind": "lepton",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.electronWord",
+    "qou:QOU.StandardModel.Particles.StrandWeight.charge_electron"
+   ],
+   "word": {
+    "strands": 3,
+    "letters": [
+     1,
+     2,
+     1
+    ]
+   },
+   "charge": [
+    -1,
+    1
+   ],
+   "antiparticle": "positron",
+   "generation": 0,
+   "comparison": [
+    "qou.library.codata-2022.electron-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "positron",
+   "label": "def:positron-knot",
+   "symbol": "e⁺",
+   "kind": "lepton",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.electronTimeReversedWord",
+    "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
+   ],
+   "word": {
+    "strands": 3,
+    "letters": [
+     -1,
+     -2,
+     -1
+    ]
+   },
+   "charge": [
+    1,
+    1
+   ],
+   "antiparticle": "electron",
+   "generation": 0,
+   "comparison": [
+    "qou.library.codata-2022.electron-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "muon",
+   "label": "def:muon",
+   "symbol": "μ⁻",
+   "kind": "lepton",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.muonWord"
+   ],
+   "word": {
+    "strands": 3,
+    "letters": [
+     1,
+     1,
+     1,
+     1,
+     -2
+    ]
+   },
+   "charge": null,
+   "antiparticle": null,
+   "generation": 1,
+   "comparison": [
+    "qou.library.codata-2022.muon-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "tau",
+   "label": "def:tau-lepton",
+   "symbol": "τ⁻",
+   "kind": "lepton",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.tauWord"
+   ],
+   "word": {
+    "strands": 3,
+    "letters": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     -2
+    ]
+   },
+   "charge": null,
+   "antiparticle": null,
+   "generation": 2,
+   "comparison": [
+    "qou.library.pdg-2024.tau-mass"
+   ]
+  },
+  {
+   "id": "neutrino",
+   "label": "def:neutrino-knot",
+   "symbol": "ν",
+   "kind": "lepton",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.Lepton.word"
+   ],
+   "word": {
+    "strands": 2,
+    "letters": [
+     1
+    ]
+   },
+   "charge": [
+    0,
+    1
+   ],
+   "antiparticle": "antineutrino",
+   "generation": null,
+   "comparison": []
+  },
+  {
+   "id": "antineutrino",
+   "label": "def:antineutrino-knot",
+   "symbol": "ν̄",
+   "kind": "lepton",
+   "leanData": [
+    "qou:QOU.Archimedean.Antineutrino"
+   ],
+   "word": null,
+   "charge": null,
+   "antiparticle": "neutrino",
+   "generation": null,
+   "comparison": []
+  },
+  {
+   "id": "up-quark",
+   "label": "def:up-quark",
+   "symbol": "u",
+   "kind": "quark",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.upQuark",
+    "qou:QOU.StandardModel.Particles.StrandWeight.charge_upQuark"
+   ],
+   "word": null,
+   "charge": [
+    2,
+    3
+   ],
+   "antiparticle": null,
+   "generation": 0,
+   "isospinWeight": 1,
+   "comparison": []
+  },
+  {
+   "id": "down-quark",
+   "label": "def:down-quark",
+   "symbol": "d",
+   "kind": "quark",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.downQuark",
+    "qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark"
+   ],
+   "word": null,
+   "charge": [
+    -1,
+    3
+   ],
+   "antiparticle": null,
+   "generation": 0,
+   "isospinWeight": -1,
+   "comparison": []
+  },
+  {
+   "id": "strange-quark",
+   "label": "def:strange-quark",
+   "symbol": "s",
+   "kind": "quark",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.strangeQuark"
+   ],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": 1,
+   "isospinWeight": -1,
+   "comparison": []
+  },
+  {
+   "id": "photon",
+   "label": "def:photon",
+   "symbol": "γ",
+   "kind": "gauge-boson",
+   "leanData": [
+    "qou:QOU.Photon.photon"
+   ],
+   "element": "1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹",
+   "word": null,
+   "charge": null,
+   "antiparticle": "photon",
+   "generation": null,
+   "comparison": []
+  },
+  {
+   "id": "gluon",
+   "label": "def:gluon",
+   "symbol": "g",
+   "kind": "gauge-boson",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.IsGluon"
+   ],
+   "element": "a common ad-eigenvector of the Jucys–Murphy elements on the (3,1) block of H₄(q)",
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": []
+  },
+  {
+   "id": "w-boson",
+   "label": "def:w-boson",
+   "symbol": "W⁺",
+   "kind": "gauge-boson",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.wBosonWord"
+   ],
+   "word": {
+    "strands": 2,
+    "letters": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.pdg-2024.w-mass"
+   ]
+  },
+  {
+   "id": "z-boson",
+   "label": "def:z-boson",
+   "symbol": "Z",
+   "kind": "gauge-boson",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.zBosonWord"
+   ],
+   "word": {
+    "strands": 2,
+    "letters": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.pdg-2024.z-mass"
+   ]
+  },
+  {
+   "id": "higgs-boson",
+   "label": "def:higgs-boson",
+   "symbol": "H",
+   "kind": "scalar-boson",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.higgsBosonWord"
+   ],
+   "word": {
+    "strands": 2,
+    "letters": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.pdg-2024.h-mass"
+   ]
+  },
+  {
+   "id": "pion-plus",
+   "label": "def:pion",
+   "symbol": "π⁺",
+   "kind": "meson",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.pionPlus",
+    "qou:QOU.StandardModel.Particles.pionPlusWord"
+   ],
+   "word": {
+    "strands": 2,
+    "letters": [
+     1,
+     1
+    ]
+   },
+   "content": [
+    "up-quark",
+    "anti:down-quark"
+   ],
+   "charge": null,
+   "antiparticle": "pion-minus",
+   "generation": null,
+   "comparison": [
+    "qou.library.pdg-2024.pi-pm-mass"
+   ]
+  },
+  {
+   "id": "pion-minus",
+   "label": "def:pion",
+   "symbol": "π⁻",
+   "kind": "meson",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.pionMinus",
+    "qou:QOU.StandardModel.Particles.pionTimeReversedWord"
+   ],
+   "word": {
+    "strands": 2,
+    "letters": [
+     -1,
+     -1
+    ]
+   },
+   "content": [
+    "down-quark",
+    "anti:up-quark"
+   ],
+   "charge": null,
+   "antiparticle": "pion-plus",
+   "generation": null,
+   "comparison": [
+    "qou.library.pdg-2024.pi-pm-mass"
+   ]
+  },
+  {
+   "id": "kaon-plus",
+   "label": "def:kaon",
+   "symbol": "K⁺",
+   "kind": "meson",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.kaonPlus"
+   ],
+   "word": {
+    "strands": 2,
+    "letters": [
+     1,
+     1
+    ]
+   },
+   "content": [
+    "up-quark",
+    "anti:strange-quark"
+   ],
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.pdg-2024.k-pm-mass"
+   ]
+  },
+  {
+   "id": "proton",
+   "label": "def:categorical-proton",
+   "symbol": "p",
+   "kind": "baryon",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.protonContent",
+    "qou:QOU.BraidKnot.borromeanBraidWord3"
+   ],
+   "word": {
+    "strands": 3,
+    "letters": [
+     1,
+     -2,
+     1,
+     -2,
+     1,
+     -2
+    ]
+   },
+   "content": [
+    "up-quark",
+    "up-quark",
+    "down-quark"
+   ],
+   "isospinWeight": 1,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.codata-2022.proton-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "neutron",
+   "label": "def:categorical-neutron",
+   "symbol": "n",
+   "kind": "baryon",
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.neutronContent",
+    "qou:QOU.BraidKnot.borromeanBraidWord3"
+   ],
+   "word": {
+    "strands": 3,
+    "letters": [
+     1,
+     -2,
+     1,
+     -2,
+     1,
+     -2
+    ]
+   },
+   "content": [
+    "up-quark",
+    "down-quark",
+    "down-quark"
+   ],
+   "isospinWeight": -1,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "deuteron",
+   "label": "def:deuteron",
+   "symbol": "d",
+   "kind": "nucleus",
+   "nuclide": [
+    1,
+    1
+   ],
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.deuteron"
+   ],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.codata-2022.deuteron-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "triton",
+   "label": "def:triton",
+   "symbol": "t",
+   "kind": "nucleus",
+   "nuclide": [
+    1,
+    2
+   ],
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.triton"
+   ],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.codata-2022.triton-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "helion",
+   "label": "def:helion",
+   "symbol": "h",
+   "kind": "nucleus",
+   "nuclide": [
+    2,
+    1
+   ],
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.helion"
+   ],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.codata-2022.helion-mass-energy-equivalent-in-mev"
+   ]
+  },
+  {
+   "id": "alpha-particle",
+   "label": "def:alpha-particle",
+   "symbol": "α",
+   "kind": "nucleus",
+   "nuclide": [
+    2,
+    2
+   ],
+   "leanData": [
+    "qou:QOU.StandardModel.Particles.alphaParticle"
+   ],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [
+    "qou.library.codata-2022.alpha-particle-mass-energy-equivalent-in-mev"
+   ]
+  }
+ ],
+ "families": [
+  {
+   "label": "def:lepton",
+   "kind": "lepton"
+  },
+  {
+   "label": "def:quark",
+   "kind": "quark"
+  },
+  {
+   "label": "def:antiparticle",
+   "kind": "operation"
+  },
+  {
+   "label": "def:borromean-quark",
+   "kind": "quark"
+  },
+  {
+   "label": "def:hadron",
+   "kind": "hadron"
+  },
+  {
+   "label": "def:borromean-baryon",
+   "kind": "baryon"
+  },
+  {
+   "label": "def:nucleon-hecke-element",
+   "kind": "baryon"
+  },
+  {
+   "label": "def:categorical-meson",
+   "kind": "meson"
+  },
+  {
+   "label": "def:hopf-diquark",
+   "kind": "hadron"
+  },
+  {
+   "label": "def:localized-hadron",
+   "kind": "hadron"
+  },
+  {
+   "label": "def:nuclide",
+   "kind": "nucleus"
+  },
+  {
+   "label": "def:stable-nucleus",
+   "kind": "nucleus"
+  },
+  {
+   "label": "def:isotope-knot",
+   "kind": "nucleus"
+  },
+  {
+   "label": "def:atom-knot",
+   "kind": "atom"
+  },
+  {
+   "label": "def:atomic-braid",
+   "kind": "atom"
+  },
+  {
+   "label": "def:derived-atom",
+   "kind": "atom"
+  },
+  {
+   "label": "def:stable-atom",
+   "kind": "atom"
+  },
+  {
+   "label": "def:unstable-atom",
+   "kind": "atom"
+  },
+  {
+   "label": "def:molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:h2-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:h2o-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:co-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:co2-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:ch4-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:benzene-molecular-braid",
+   "kind": "molecule"
+  }
+ ],
+ "elementSymbols": [
+  "n",
+  "H",
+  "He",
+  "Li",
+  "Be",
+  "B",
+  "C",
+  "N",
+  "O",
+  "F",
+  "Ne",
+  "Na",
+  "Mg",
+  "Al",
+  "Si",
+  "P",
+  "S",
+  "Cl",
+  "Ar",
+  "K",
+  "Ca",
+  "Sc",
+  "Ti",
+  "V",
+  "Cr",
+  "Mn",
+  "Fe",
+  "Co",
+  "Ni",
+  "Cu",
+  "Zn",
+  "Ga",
+  "Ge",
+  "As",
+  "Se",
+  "Br",
+  "Kr",
+  "Rb",
+  "Sr",
+  "Y",
+  "Zr",
+  "Nb",
+  "Mo",
+  "Tc",
+  "Ru",
+  "Rh",
+  "Pd",
+  "Ag",
+  "Cd",
+  "In",
+  "Sn",
+  "Sb",
+  "Te",
+  "I",
+  "Xe",
+  "Cs",
+  "Ba",
+  "La",
+  "Ce",
+  "Pr",
+  "Nd",
+  "Pm",
+  "Sm",
+  "Eu",
+  "Gd",
+  "Tb",
+  "Dy",
+  "Ho",
+  "Er",
+  "Tm",
+  "Yb",
+  "Lu",
+  "Hf",
+  "Ta",
+  "W",
+  "Re",
+  "Os",
+  "Ir",
+  "Pt",
+  "Au",
+  "Hg",
+  "Tl",
+  "Pb",
+  "Bi",
+  "Po",
+  "At",
+  "Rn",
+  "Fr",
+  "Ra",
+  "Ac",
+  "Th",
+  "Pa",
+  "U",
+  "Np",
+  "Pu",
+  "Am",
+  "Cm",
+  "Bk",
+  "Cf",
+  "Es",
+  "Fm",
+  "Md",
+  "No",
+  "Lr",
+  "Rf",
+  "Db",
+  "Sg",
+  "Bh",
+  "Hs",
+  "Mt",
+  "Ds",
+  "Rg",
+  "Cn",
+  "Nh",
+  "Fl",
+  "Mc",
+  "Lv",
+  "Ts",
+  "Og"
+ ],
+ "lightNuclei": [
+  "2H",
+  "3H",
+  "3He",
+  "4He"
+ ]
+}

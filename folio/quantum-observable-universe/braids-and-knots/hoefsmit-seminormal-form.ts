@@ -4,29 +4,29 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "Hoefsmit's seminormal matrix representation of $H_n(R,q)$ on standard Young tableaux is cited (`provedIn`) to Hoefsmit Ch. 2, Thm. 2.2.14 (and Wenzl §2); the Lean declaration `hoefsmit_seminormal_form` verifies the matrix-entry case split under `HoefsmitSeminormalContext`.",
+      date: "2026-12-14",
+      body: "Part (i), the general-$\\lambda$ seminormal representation and its irreducibility, is cited (`provedIn`) to Ram 1997 §3, Thms. 3.22–3.23 (verified 2026-12-14 against arXiv:math/9511223v1) and to Hoefsmit's thesis §2.3, Thm. (2.3.1) (verified 2026-12-14 against the UBC thesis text; Thm. (2.2.14) there is the type-$B_n$ result). Parts (ii) and (iii) are proved in the Lean sibling, namespace `QOU.BraidKnot.HoefsmitH3` and `QOU.Mass.HoefsmitAlgebraic.hoefsmitBlock_quadratic_and_intertwine`: `entries_hoefsmit`, `hoefsmit_block_trace`, `trace_block`, `hecke_sigma1`, `hecke_sigma2`, `braid`, `hecke_one_dim`, with `real_instance` showing the hypotheses are met over $\\mathbb{R}$. A Lean formalisation of the general-$\\lambda$ representation needs standard-tableau and content infrastructure not in Mathlib.",
     },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration hoefsmit_seminormal_form proves the case description of the matrix entries for the matrices supplied by the context class HoefsmitSeminormalContext; that the Hoefsmit formulas for $a_\\rho$ and $b$ define a representation of $H_n(R,q)$ on standard tableaux is not formalised." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:hoefsmit-seminormal-form",
   title:
-    "Hoefsmit seminormal matrices as $R$-matrix evaluations in $H_n(q)$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_seminormal_form",
-    validation: "leanok",
+    "Hoefsmit's seminormal representations of $H_n(q)$, checked on $H_3(q)$",
+  lean: { ref: "qou:QOU.BraidKnot.HoefsmitH3.braid",
+    validation: "not_checked",
   },
   uses: [
   ],
-  cites: ["hoefsmit1974", "wenzl1988",
+  cites: ["hoefsmit1974", "ram1997", "wenzl1988", "jimbo1986",
     "rutherford1948",
     "young1901",
   ],
   provedIn: {
-    cite: "hoefsmit1974",
+    cite: "ram1997",
     locator:
-      "Ch. 2, Thm. 2.2.14 (seminormal matrix representation of Iwahori–Hecke algebras of type A on standard Young tableaux; see also wenzl1988, §2)",
+      "§3 (Type A_{n-1}, the symmetric group S_n; Iwahori–Hecke algebras), Thm. 3.22 (Hoefsmit's seminormal action T_i v_L = (T_i)_{LL} v_L + (q^{-1} + (T_i)_{LL}) v_{s_i L}, with (T_i)_{LL} from (3.21)) and Thm. 3.23 (the V^λ, |λ| = n, are a complete set of non-isomorphic irreducibles); arXiv:math/9511223v1 numbering. Original source: hoefsmit1974, §2.3, Thm. (2.3.1). Cited for part (i) only; parts (ii) and (iii) are proved in the Lean sibling.",
   },
+  tracking: ["qou-jyax"],
   tags: [
     "hoefsmit",
     "seminormal",
