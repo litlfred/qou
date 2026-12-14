@@ -425,3 +425,28 @@ stiffness in m*/m ≈ 0.7 (arXiv:1112.2936). Comparison only.
   Neither has a corpus derivation, and choosing either would be a fit.
 
 The well-depth and α-step threads have the per-nucleus witnesses (`B_model_MeV_by_Z_N` in each `arm-*.json`).
+
+## 20. Literature on the exchange mixture x₀ (owner, 23:58Z: "keep searching")
+
+* **Kaplan and Savage, "The Spin-Flavor Dependence of Nuclear Forces from Large-N QCD" (arXiv:hep-ph/9509371).**
+  * In large-N_c QCD the NN potential is SU(4) (Wigner) spin–flavour symmetric up to corrections of order 1/N_c².
+  * The two-flavour contact Lagrangian has C_T = 0 at leading order, leaving only the SU(4)-symmetric C_S(N†N)².
+  * Their fit to scattering data gives C_T/C_S ≈ 5 %, "consistent with … a 1/N² effect with N = 3". This is a fitted
+    value and is for comparison only.
+* **Mehen, Stewart and Wise, "Wigner symmetry in the limit of large scattering lengths" (arXiv:hep-ph/9902370).**
+  * When both S-wave scattering lengths are large, the leading contact couplings in the two channels become equal
+    (C₀(¹S₀)/C₀(³S₁) → 1).
+  * The breaking scales with 1/a(¹S₀) − 1/a(³S₁).
+
+**Reading for this probe.**
+* SU(4) symmetry of the contact force is the statement that x₀ = 0 (equal ¹S₀ and ³S₁ strengths), which is arm L1. So
+  the literature *derives* L1's mixture at leading order in 1/N_c, independently of the corpus.
+* The corpus spin reading of the bond letter (x₀ = 0.39, arm L2) breaks SU(4) by about 40 %, far beyond 1/N_c² ≈ 11 %.
+  That is a second reason, independent of the Q_β failure, to set L2 aside.
+* The x₀ that the residual brackets (about 0.06) is the size of a 1/N_c² correction. In the t₀, x₀ form,
+  (1 − x₀)/(1 + x₀) = (C_S − 3C_T)/(C_S + C_T). With the fitted C_T/C_S = 0.05 this gives x₀ ≈ 0.10, the same order.
+  That number comes from fitted data, so it is comparison only. It enters nothing.
+* **What would close it, without fitting:** a corpus derivation of the SU(4)-breaking contact C_T/C_S, meaning the
+  spin–isospin splitting of the s-wave bond at order 1/N_c². The corpus has none (its spin reading of the letter is the
+  only spin-resolved bond, and it is too large). The new open item is therefore a corpus account of the size of the
+  SU(4) breaking. The Lane potential itself is settled at leading order.
