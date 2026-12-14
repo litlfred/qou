@@ -1,0 +1,2 @@
+main a = ln q0 / 2: max rel dev 0.000452972 at n = 40; first n above 4.4e-6: 4
+secondary a = ln q0: max rel dev 0.00297707 at n = 40; first n above 4.4e-6: 3
