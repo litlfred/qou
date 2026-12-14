@@ -34,14 +34,31 @@ rigidity.
 | Benedetti–Petronio, *Lectures on Hyperbolic Geometry*, E.6 | second proof of the gluing theorem |
 
 Mathlib (pin `f897ebcf`) has the hyperbolic **plane** (`UpperHalfPlane`, its metric and
-the `SL(2,ℝ)` action) but no hyperbolic 3-space, no `PSL(2,ℂ)` action on it, and no
-hyperbolic volume. The corpus already has, sorry-free:
+the `SL(2,ℝ)` action) but no hyperbolic 3-space.
+
+**Correction (2026-12-14, after a fuller corpus grep).** The first version of this plan said
+the corpus has no `ℍ³`. That was wrong: the corpus already has most of the geometric layer,
+sorry-free, under `QOU/Core/` and `QOU/Transcendental/MassTheory/`:
+
+| Plan item | Already in the corpus |
+|---|---|
+| H1 `ℍ³` and the `SL(2,ℂ)` action | `QOU/Core/QuaternionPoincareExtension.lean` (ring-first Poincaré extension, Bruhat induction `det_one_induction`, composition law, generators), `HyperbolicMobiusAction*` |
+| H3 volume measure and its invariance | `HyperbolicVolumeMeasure`, `HyperbolicVolumeInversion`, `HyperbolicMobiusAction/*` (`hypVolume_poincareExt_image`) |
+| H4 ideal tetrahedron volume | `HyperbolicVolumeFubini/*`, `OrthoschemeTiling.hypVolume_chimney_inscribedTriangle` (Milnor), `IdealTetVolumeChimneyBridge` (`= D(z)`), `GeodesicFaceH3`, `IdealBoundaryGeodesicPlane`, `IdealTetFromVertices/*` |
+| H5 `ℍ³/Γ` and its volume | `HyperbolicManifoldVolume*` (`quotientVolume` = Mathlib covolume, independence of the domain, `= Σ Λ = Σ D(zᵢ)`), `HyperbolicQuotient` |
+| hypotheses of Poincaré's theorem | `IdealPoincarePolyhedron.lean` (`PlacedIdealGluing`, `Conditions`: edges, cusps, connectedness), proved for the Riley gluings `D41`, `D52` in `KnotComplementPoincare/*` |
+
+What is **not** proved is the conclusion: the named class `IdealPoincarePolyhedron`
+(Poincaré's polyhedron theorem, ideal tetrahedral form). `Vol(4₁)` and `Vol(5₂)` on main are
+conditional on it (`quotientVolume_figureEight_of_poincare`,
+`fiveTwoTriangulation_of_poincare`).
+
+Also already in the corpus:
 
 * `IdealTetrahedron`, `IdealTriangulation`, the edge parameters `z, z′, z″` and both forms of
   the gluing equations (`QOU/Transcendental/BraidKnotOctonion/IdealTriangulation.lean`);
 * `D(z) = Λ(α)+Λ(β)+Λ(γ)` and Kummer's identity (`MathlibExt/BlochWignerLobachevsky.lean`,
-  `KummerRadial`): the **analytic** factor. The **geometric** factor, that `Λ(α)+Λ(β)+Λ(γ)` is
-  the volume of a region of `ℍ³`, is a definition today, not a theorem;
+  `KummerRadial`): the **analytic** factor. The geometric factor is proved by `HypVolumeChimney` (above);
 * the angle polytope, strict concavity and the m004 maximum (`RivinAffineSlice*`,
   `AngleStructureUniqueness`, `M004AngleStructure`);
 * the critical-point half of Casson–Rivin for the edge equations
@@ -64,41 +81,44 @@ flags metric, measure and limit APIs anywhere outside `QOU/Transcendental/`):
 Every module: BP001–BP008 lint, zero `sorry`, zero `axiom`, zero `QOU.*` model imports, no
 measured value anywhere. A paper block is added only on an owner card.
 
-## 4. Milestones
+## 4. Milestones (revised 2026-12-14)
 
-One PR per milestone; each is useful on its own. Sizes are rough Lean line counts.
+**Done.** A1+A3 (PR #14426): ring-first shapes, brackets, cross-ratio, fourth vertex,
+3-transitivity, the edge equation as closure of the development. H1, H3, H4, H5: already in
+the corpus (§2). The plan's H2 (the distance function) is not needed for any target below
+and is dropped unless a later step needs it.
 
-### Layer A: algebra (no analysis)
+**Priority** (owner decision in the batch-B drain thread, 2026-12-14 23:57Z, relayed to this
+thread): make `Vol(4₁)` and `Vol(5₂)` unconditional by proving `IdealPoincarePolyhedron`.
+This is the plan's H6, aimed at the existing class rather than a new statement. Its
+conclusion (`AEDisjoint` pieces whose union is an `IsFundamentalDomain` for the pairing group,
+for `hypVolume`) is exactly what H5's `quotientVolume` consumes, so the class is not
+reshaped. The proof is general (every `PlacedIdealGluing` satisfying `Conditions`), so it
+discharges `D41` and `D52` through the existing wiring at once. A proof for the two domains
+only would still need the global step P4, so it saves little.
 
 | # | Content | Size |
 |---|---|---|
-| **A1** | Shape algebra over `CommRing R`: a shape is `z` with `z` and `1 − z` units; `z′`, `z″`; `z z′ z″ = −1`; the 3-cycle and orientation reversal; edge parameters of all 12 vertex orderings (Klein four acts trivially). Cross-ratio of four distinct points of `ℙ¹(K)` and its `PGL(2,K)`-invariance. | 400 |
-| **A2** | Gluing data with **cusp rows**: the cusp triangulation of each vertex link, holonomy of a normal curve as a monomial in the shapes, completeness equations. The Neumann–Zagier symplectic identity for edge and cusp rows together, extending `GluingData`. | 600 |
-| **A3** | Möbius action of `SL(2,K)` on `ℙ¹(K)` (via Mathlib's `OnePoint`/`Projectivization`, checked on the pin), 3-transitivity, the "fourth vertex from three vertices and a shape" lemma, generation of `SL(2,K)` by upper-triangular matrices and `w`. Algebraic developing map: a solution of the edge equations gives a holonomy representation of the face-pairing groupoid into `PGL(2,K)`. | 700 |
+| **P1** | Face step: a pairing carries its face onto the partner face with the two tetrahedra on opposite sides (from `pair_vertex` and the odd vertex maps), so near an interior face point the two meet only along the face. | 600 |
+| **P2** | Edge step: around an edge, the `N` translates met in the cycle fill a neighbourhood of each interior edge point and overlap only in faces (angle sum `2π`, cycle holonomy `1`; uses A3's development around an edge). | 1000 |
+| **P3** | Cusp step: at each ideal vertex the cusp condition makes the stabiliser parabolic with a lattice of translations (`HorizontalTranslationGroup`), and a horoball neighbourhood is tiled by its translates of the truncated cusp pieces. | 1200 |
+| **P4** | Global step (Ratcliffe §11.2, Epstein–Petronio): the translates `γ·Tᵢ` (`γ` in the pairing group) are locally finite. They cover a set that is open (P1–P3) and closed in the connected `ℍ³`, so they cover all of it. Distinct translates overlap in null sets, because the glued complex covers the simply connected `ℍ³` and so is one-sheeted. This is the hard step; Mathlib's `IsCoveringMap` and path lifting are checked first. | 2500 |
+| **P5** | `instance : IdealPoincarePolyhedron`, which makes `Vol(4₁)` and `Vol(5₂)` unconditional on main. Update beans qou-5gai, qou-8mtd, qou-b84o, qou-w3eg, qou-ct0m, qou-p494, qou-sd8y, qou-1vu3, qou-w61k. | 200 |
 
-### Layer H: geometry and analysis
+**Then, towards C5.**
 
 | # | Content | Size |
 |---|---|---|
-| **H1** | Bruhat generation of `SL(2, K)` by upper-triangular elements and `S` (moved here from A3: it is needed only for the `ℍ³` action, and is matrix-bound). Upper half-space `ℍ³ = ℂ × ℝ_{>0}` (quaternion picture `z + t j`); Poincaré extension of the `SL(2,ℂ)` action, kernel `±1`, so `PSL(2,ℂ)` acts; extension to the sphere at infinity `ℂ̂` agreeing with A3. | 600 |
-| **H2** | The metric `cosh d = 1 + (|z−w|² + (s−t)²)/(2st)`: metric space axioms (template: Mathlib's `UpperHalfPlane.Metric` proof, which goes through in dimension 3), `PSL(2,ℂ)` acts by isometries (checked on the generators of A3), geodesics, completeness and properness of `ℍ³`. | 900 |
-| **H3** | The volume measure `t⁻³ dx dy dt` and its `PSL(2,ℂ)`-invariance (change of variables, on generators). | 500 |
-| **H4** | **Ideal tetrahedron volume:** the convex hull of `0, 1, ∞, z` has measure `Λ(α)+Λ(β)+Λ(γ)` (Milnor's computation: integrate `t⁻³` over the prism above the hemisphere, split the base triangle at its circumcentre into six right triangles). Turns `IdealTetrahedron.volume` from a definition into a theorem. | 1200 |
-| **H5** | Complete hyperbolic 3-manifolds as quotients `ℍ³/Γ` for `Γ ≤ PSL(2,ℂ)` discrete, acting freely and properly discontinuously; volume as the measure of a fundamental domain (Mathlib `IsFundamentalDomain`, quotient measure), independent of the domain. | 800 |
-| **H6** | **Thurston's gluing theorem**, in Purcell's form: an ideal triangulation of `M` with shapes in the upper half plane satisfying the edge equations (product 1, angle sum `2π`) and the completeness equations gives a developing map `M̃ → ℍ³` that is a homeomorphism, so `M ≅ ℍ³/Γ`, and `vol = Σ D(zᵢ)`. Split H6a (local homeomorphism near edges and faces) and H6b (cusps: completeness ⇒ Euclidean cusp tori ⇒ horoball neighbourhoods ⇒ covering ⇒ homeomorphism, since `ℍ³` is simply connected). | 2500 |
-| **H7** | **Casson–Rivin:** an interior maximiser of the volume functional on the angle polytope satisfies the edge equations (existing `NZVolumeCritical`) **and** the completeness equations (new, via the cusp rows of A2), hence by H6 gives the complete structure with volume equal to the maximum. | 700 |
-| **H8** | Wire it in: give `HyperbolicVolumeBridge` its first instance and turn the `casson_rivin` field of `PuncturedTorusBundleCitations` into a theorem, with `vol` the volume of the structure from H6 (see D3). | 300 |
+| **A2** | Cusp rows of the gluing matrix, completeness equations, the Neumann–Zagier identity with cusp rows, and the face-pairing holonomy. | 600 |
+| **G** | Thurston's gluing theorem, via P. An abstract ideal triangulation with shapes solving the edge and completeness equations is placed in `ℍ³`, developing with A3's fourth vertex. The placement satisfies `Conditions`, and P then gives `M ≅ ℍ³/Γ` with `vol = Σ D(zᵢ)`. | 1200 |
+| **H7** | Casson–Rivin: an interior maximiser satisfies the edge equations (`NZVolumeCritical`) and the completeness equations (A2), so G gives the complete structure, with volume equal to the maximum. | 700 |
+| **H8** | Wire it in: an instance of `HyperbolicVolumeBridge`, and the `casson_rivin` field of `PuncturedTorusBundleCitations` becomes a theorem (D3). | 300 |
 
-Dependencies: A1 → A2 → A3; A3 → H1 → H2 → H3 → H4; H2, H3 → H5; A2, A3, H4, H5 → H6; H6 + A2 → H7 → H8.
-H4 does not need H5–H6 and can run in parallel with them.
-
-**Status.** A1+A3 chosen by the owner (2026-12-14) and done in PR #14426: basis-free
-(`Module.End R (R × R)`, no `Matrix`), ring-first; the field appears only in the `OnePoint K`
-bridge. The full face-pairing holonomy moves to A2.
+Dependencies: P1, P2, P3 → P4 → P5; A2 + P → G → H7 → H8.
 
 ## 5. Decisions for the owner
 
-* **D0, first math PR.** Recommended: **A1 + A3** (algebra only; it reuses and generalises the
+* **D0, first math PR.** Chosen: **A1 + A3** (done, #14426). Was recommended: (algebra only; it reuses and generalises the
   corpus's `z, z′, z″` and touches no strangler). Alternatives: H1 + H2 (the space and its
   metric first), or H4 (the volume formula first, the largest single gain).
 * **D1, route.** (a) general theory, milestones in the order above; (b) an m004 vertical slice
