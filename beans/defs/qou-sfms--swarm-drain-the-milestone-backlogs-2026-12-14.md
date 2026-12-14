@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:34:08Z
+updated_at: 2026-12-14T23:35:09Z
 parent: qou-swrm
 ---
 
@@ -33,3 +33,5 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 ## Log
 - 2026-12-14 23:45Z created; batches computed.
+
+- 2026-12-14 23:35Z wave 1 started: A cmsg_01H9cBvdoT3vcjHkS7QAyTqg6tKj6nz4jbxST43avuJLdy, C cmsg_01H9cBvdoT3vcjHkS7QAyTqgXVD9VhVXMz5YKFphAU5uPt, D cmsg_01H9cBvdoT3vcjHkS7QAyTqgWKRdyFKcwcKM6hWNgmjs99. Wave 2 (B, E) held until one finishes.
