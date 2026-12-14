@@ -12,7 +12,7 @@
   ],
   "label": "rem:dirac-operator-origin",
   "kind": "remark",
-  "title": "Where the Dirac operator comes from",
+  "title": "Origin of the Dirac operator",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",

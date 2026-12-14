@@ -74,7 +74,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
+          "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -98,9 +98,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-05",
-              "ref": "962654f2406b7613ae2635e8fd85ed201060bb31",
-              "evidence": "litlfred 2026-12-05T09:02Z tapped \"Yes, repin qou again\" on the card \"Repin qou again for tools 2635 and sci 280, landed after your tap?\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMKgw7LXmqGvoQiXagqTh68s) in the project thread \"Land the platform chain\". Brings cat-harness-tools #2635 and folio-assistant-sci #280."
+              "on": "2026-12-14",
+              "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
+              "evidence": "litlfred 2026-12-14T16:26Z tapped \"Yes, re-pin and merge #13049\" on the card \"Re-pin sci and cat-harness-tools in qou so #13049 can merge?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgHSpRiN9zPnTRsMFuaK4FRS) in the project thread \"Finish the cat-harness migration\". Brings folio-assistant-sci #293 (qou PDF skill forks become overlays), the Lean strangler skills and #301 (their slash commands)."
             }
           }
         }
@@ -111,7 +111,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
+          "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +132,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-11",
-              "ref": "7f4768554ce0bc25959b35f235f02162d28ce2c2",
-              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) and \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings folio-assistant-core #968 and #970 (feedback kinds, block-suggestion)."
+              "on": "2026-12-14",
+              "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
+              "evidence": "litlfred 2026-12-14T20:23Z tapped \"Yes, re-pin after 977 merges\" on the card \"Re-pin qou to core once PR 977 merges, so the bibliography page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgSJJPjABpCgzKnf1vCHNEUH) in the project thread \"Finish the library ingests blocking the site\", then 20:26Z \"Merge core PR 977\". Then 20:37Z tapped \"Merge 979, 980 and re-pin qou\" on the card \"Merge core PRs 979 and 980 and re-pin qou so the glossary page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgW8v6TmpiriEzCC3wLJhSz9). Brings folio-assistant-core #977 (the bibliography duplicate-key check is scoped to its layer, so qou and folio-assistant-sci may both hold codata-2022), #979 (a term defined in a table row is given that row) and #980 (a layer glossary page past 400 A-Z terms is split by first letter)."
             }
           }
         }
@@ -145,7 +145,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc",
+          "ref": "a53a9177518f8c30e3464f961165b0a2657ebe75",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +160,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-11",
-              "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc",
-              "evidence": "litlfred 2026-12-11 tapped \"Merge the three, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMXaTaF6bPU2YJPkmLd4gQrT) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness #1500 (regenerated feedback-panel script) and #1502 (lint fix, tapped \"Merge and add to the re-pin\")."
+              "on": "2026-12-14",
+              "ref": "a53a9177518f8c30e3464f961165b0a2657ebe75",
+              "evidence": "litlfred 2026-12-14T16:36Z tapped \"Yes, all four to main\" on the card \"Also move qou's core and cat-harness pins to main in this re-pin?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJXoCdBuLGmNJQWwodDUJgF) in the project thread \"Finish the cat-harness migration\". Brings cat-harness #1494 (swarm manager handover duties) and the code strangulation process and skill."
             }
           }
         }
@@ -173,7 +173,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "581b09996ae8e55a802f3248e97e64cea38bacae",
+          "ref": "425f07262c425f695761cfa15760ad280d27f0dc",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -191,9 +191,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-11",
-              "ref": "581b09996ae8e55a802f3248e97e64cea38bacae",
-              "evidence": "litlfred 2026-12-11 tapped \"Merge them, then re-pin\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6MGPP8ZCXizmixzgmNhsEC) in the project thread \"Fix the site's feedback panel with issue templates\". Brings cat-harness-tools #2657 (the suggest editor files through the block-suggestion form) and #2659 (lint fix, tapped \"Merge and add to the re-pin\")."
+              "on": "2026-12-14",
+              "ref": "425f07262c425f695761cfa15760ad280d27f0dc",
+              "evidence": "litlfred 2026-12-14T16:26Z tapped \"Yes, re-pin and merge #13049\" on the card \"Re-pin sci and cat-harness-tools in qou so #13049 can merge?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgHSpRiN9zPnTRsMFuaK4FRS) in the project thread \"Finish the cat-harness migration\". Brings cat-harness-tools #2648 (detangler-no-xchapter-fwd implemented, archimedean-wall retired), #2649 (git output buffer) and #2661/#2662."
             }
           }
         }

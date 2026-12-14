@@ -48,7 +48,7 @@ is a section of $\Omega^1(A_n)$ paired with its Frobenius dual. The
 expected mechanism is that this pairing multiplies the operator norm by
 at most $\hbar_q^{-1}$ per level while the Markov normalisation absorbs
 one factor of $\hbar_q^{-1}$, so that the net norm stays at the level-$0$
-value; this cancellation is not derived here, which is why it is a
+value; this cancellation is pending, which is why it is a
 hypothesis.
 
 A sharper closed form,

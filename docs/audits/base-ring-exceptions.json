@@ -145,6 +145,16 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (84 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/Sl3AltBlockUnits.lean": {
+   "field-class": 1,
+   "pr": "branch claude/sl3-faithful-1797280418 (owner card 2026-12-14)",
+   "reason": "Owner card 2026-12-14 (\"Admit thin file, open PR, merge\"): sl3 faithfulness ker rho_3 = <Alt4>. Thin coordinate file over AnyChar.heckeWedderburnF and seminormalRep, both defined only over a field (the seminormal coefficients divide by quantum integers; the split H_n(q) = prod End(S_lambda) fails over Z[q,q^-1] and at roots of unity). The ring-level half is in HeckeTemperleyLieb/Sl3AltFirstColumn.lean."
+  },
+  "BraidKnotOctonion/Sl3JimboFaithful.lean": {
+   "field-class": 1,
+   "pr": "branch claude/sl3-faithful-1797280418 (owner card 2026-12-14)",
+   "reason": "Owner card 2026-12-14 (\"Admit thin file, open PR, merge\"): sl3 faithfulness ker rho_3 = <Alt4>. Over a linearly ordered field: it consumes JimboGL.jimbo_eq_zero_iff_wenzl (positivity of the weighted trace) and SeminormalRep.eq_wenzlWtrace_of_markov, both field-bound; the general-ring statement is open and needs the Murphy basis (bean qou-phir)."
+  },
   "BraidKnotOctonion/TLKernelThreshold.lean": {
    "field-class": 1,
    "field-tactic": 7,
@@ -240,17 +250,6 @@
    "field-class": 3,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (15 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "HeckeTemperleyLieb/QHeatKernelModeSet.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize HPow K ℤ ?m.12). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "HeckeTemperleyLieb/QHeatKernelRecursion.lean": {
-   "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
    "field-class": 4,

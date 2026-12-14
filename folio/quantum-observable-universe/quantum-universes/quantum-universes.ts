@@ -61,6 +61,7 @@ export default chapter({
         "ribbon-twist-jets-from-braiding",
         "coend-ribbon-functional",
         "frame-vs-framing",
+        "q-chiral-root-of-vacuum-loop",
       ],
     }),
 

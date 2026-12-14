@@ -1280,6 +1280,23 @@
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "Narrowed statement (floor(n/2)+1 two-row partitions; no map from them onto an infinite set is surjective; Schur-Weyl labelling [jimbo1986] and infinitude of T(2,k) [rolfsen] granted as cited inputs) matches knot_particle_correspondence (.lean:88-90): card_twoRowPartitions proved by explicit bijection j<->(n-j,j) (.lean:61-81), non-surjection via Finite.of_surjective. Markov-trace weighting paragraph is outside the statement and marked cited, Lean pending. No sorry/axiom; compiles. Narrative proof explains the size mismatch and how the inputs connect.",
         "notes": "Lean content is thin (pigeonhole) but it is exactly what the narrowed statement claims."
+      },
+      {
+        "field_hash": {
+          "md": "8b16c88ba083",
+          "ts": "5a17c762257c",
+          "lean": "5b0992419cf9",
+          "lean_statement": "5a1cb771b3d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:18.621Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2517,6 +2534,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:38:36.870Z",
+  "updated_at": "2026-12-14T17:04:18.621Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

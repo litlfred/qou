@@ -8,5 +8,5 @@ export default proof({
     "def:lp-duality-hypothesis-class",
     "prop:alpha-shift-torus-knot",
   ],
-  cites: ["schrijver1986theory", "macdonald1995"],
+  cites: ["schrijver1986theory", "goldman-tucker1956", "macdonald1995"],
 });

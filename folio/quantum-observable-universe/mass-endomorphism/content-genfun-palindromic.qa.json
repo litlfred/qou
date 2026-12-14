@@ -1719,6 +1719,42 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean proves only the n=4 instance (C4 palindromic, first moment 0). General n needs f^(lambda')=f^lambda via transpose of standard tableaux, and C_n(1)=I(n) needs RSK; neither is instantiated."
+      },
+      {
+        "field_hash": {
+          "md": "60c215822c2f",
+          "ts": "d38fe948c887",
+          "lean": "c1b0e00a7233",
+          "lean_statement": "1a506918a7d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:28:21.592Z",
+        "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
+        "evidence": "content-genfun-palindromic.lean:48 content_transpose, :104 numSYT_transpose (IsStd :60 = injective + strictly increasing in componentwise cell order = SYT), :160 C_palindromic, :168 first_moment_zero, :213 C_sub_C_one_sq_dvd over any CommRing with q:Rˣ; compiles, axioms propext/choice/Quot.sound only; no hypothesis carries the conclusion. Proof.md steps match Lean (q^m(q^-m-1+m(q-1)) = -X_m + m(q-1)(q^m-1) checked). C_n(1)=I(n) cited, marked in statement and provedIn (Stanley EC2 Cor 7.13.9).",
+        "notes": "Pass. Minor: .ts 2026-11-20 note is stale (says Lean records only n=4); .jsonld leanRef still C4_palindromic (regenerate)."
+      },
+      {
+        "field_hash": {
+          "md": "60c215822c2f",
+          "ts": "c72aa739aa45",
+          "lean": "be0e8623e6af",
+          "lean_statement": "fa6af625db2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:formalize-cited-indep-review-2026-12-14a",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T16:57:20.485Z",
+        "reviewed_sha": "8f52faea2e8650a1197d1ee9483e2136a185ff02",
+        "evidence": "content-genfun-palindromic.lean:76 IsStd (injective, strictly increasing in componentwise order) with numSYT=stdCount mu |mu| faithfully counts SYT; :61 content = sum (j-i); :172 C over SizeN n with q a unit; :999 content_genfun_palindromic bundles C_palindromic, first_moment_zero, C_sub_C_one_sq_dvd, C_one (numInvolutions = #{s : s*s=1}); C_one via recurrence totalSYT_succ_succ (numSYT_branch, card_addRows, up_down_ne, sum_up_numSYT) mirroring proof.md facts 1-3; compiled, standard axioms only",
+        "notes": "Pass: all four claims proved for all n, narrative explains each step; RSK only in Remarks."
       }
     ]
   },
@@ -1728,6 +1764,6 @@
     "lean": "7594948a8d7c",
     "lean_statement": "d7066e7e693c"
   },
-  "updated_at": "2026-12-07T18:59:48.548Z",
+  "updated_at": "2026-12-14T16:57:20.485Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -57,6 +57,7 @@ compute_tr_m_via_branching.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import argparse
 import json
 import sys
@@ -556,7 +557,7 @@ def compute_tr_m_via_branching(
                  else mp.mpf(str(q_val)))
         try:
             tr_atom_mp, _tr_free, _chi, _wall = tr_m_atom_zn(
-                Z, N, dps=mp.mp.dps, q=q_arg)
+                Z, N, dps=mp.mp.dps, q=q_arg, max_rows=2)
         except ValueError as e:
             # CORRECTED 2026-08-23 (bean `qou-e58e`): this comment used to
             # say the word is "q0-baked" and can only re-lift at q0. That is
@@ -717,11 +718,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    label_to_ZN = {
-        "p": (1, 0), "n": (0, 1), "D": (1, 1), "T": (1, 2),
-        "3He": (2, 1), "4He": (2, 2),
-        "5Li": (3, 2), "6Li": (3, 3), "7Li": (3, 4),
-    }
+    label_to_ZN = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "D", "T", "3He", "4He", "5Li", "6Li", "7Li")}
 
     print("=" * 80)
     print("  Operator-valued Wenzl branching combiner")
