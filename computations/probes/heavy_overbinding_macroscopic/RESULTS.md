@@ -212,3 +212,22 @@ None of these is a production candidate without an owner card. Items 1 and 2 are
 - **P11b holds.** κ_C = 0.140 with the [3,2,1] shape included.
 - **P11c holds as written, but M4 is degenerate.** In M4 the correlations are C~L′ 0.99, C~L 0.96 and L~L′ 0.96. So κ_C = 0.72 and κ_L = 172 MeV are not physical. The lower rms (0.775) comes from four collinear regressors that make an A-dependent Z-slope flexible, not from any term. It is not evidence for either shape.
 - **Reading.** The model's own [3,2,1] channel, with shape (Z − N)(A − 1), is not the missing linear term. It also has zero Markov weight under convention D. The about 12·|N − Z|/A term remains unaccounted for in the corpus; the literature reads it as isovector np pairing (Neergård; Bentley–Frauendorf).
+
+## T12: bracketing the shell damping (Addendum 9)
+
+`t12_damping_bracket.py D0|D1|D2` (raw dumps `t12-D*-raw.json`), scored by `t12_score.py` into `t12-damping-bracket.json`.
+
+| Arm | Binding median | Q_α 1051 | Q_β 1009 | Pb Q_α (N 108–122) | Z = 82 spike S | Rare earths ΔB | Actinides ΔB |
+|---|---|---|---|---|---|---|---|
+| D0 exp(−θ²), production | 0.556 % | 18.44 % | 9.63 % | −3.43 MeV | 1.43 | +7.6 | +30.1 |
+| D1 exp(−θ²/2) | 0.528 % | 19.37 % | 9.94 % | −2.52 | 0.95 | +6.1 | +28.1 |
+| D2 undamped | 0.511 % | 20.28 % | 10.52 % | −1.25 | 0.35 | +3.8 | +25.6 |
+
+- **P12a holds.** D2 brings S to 0.35 MeV and Pb Q_α to −1.25 MeV.
+- **P12b fails, and the direction is reversed.** Undamping makes rare earths (−3.8 MeV) and actinides (−4.5 MeV) *less* overbound, and the binding median improves (0.556 → 0.511 %). The reason is that the production shell table is negative at mid-shell (amp·(1 − 6f(1 − f)) = −amp/2 at f = ½). In deformed mid-shell nuclei the damping was suppressing an anti-binding term, not a binding one.
+- **P12c holds.** D1 lies between D0 and D2 on every column.
+- **Reading.** The damping exponent is pulled two ways:
+  - Absolute binding, the Pb Q_α and the Z = 82 spike all want less damping.
+  - The decay medians want more: Q_α worsens from 18.4 to 20.3 %, and Q_β from 9.6 to 10.5 %.
+
+  No single exponent satisfies both, so a deformed-shape shell energy (Strutinsky at the deformed spectrum) remains the derivation to build. A tuned exponent would be a fit, and none is selected.
