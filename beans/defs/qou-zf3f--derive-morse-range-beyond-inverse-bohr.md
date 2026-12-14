@@ -8,7 +8,7 @@ priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T21:15:00Z
-updated_at: 2026-12-14T20:25:00Z
+updated_at: 2026-12-14T20:40:00Z
 parent: qou-zfe3
 ---
 
@@ -19,3 +19,6 @@ Preregistration rule: see milestone qou-zfm0.
 
 ## Progress 2026-12-14 (PR litlfred/qou#14376, negative)
 Preregistered (908cb29d0, pushed before scoring) a = g(pbar)/a0 with four frozen period rules, r_e not an input, 12 NIST molecules. Every rule passes only H2/HD/D2 (a a0 = 1.008 to 1.017, errors -1.5 to -3.3 %), so a = 1/a0 (R22) holds for the H family only. Needed a a0: period 2 (N2, O2, F2, CO, NO) 1.23 to 1.33; Cl2, Br2, I2 0.88, 0.84, 0.80; HCl 0.93. Not monotone in mean period, and F2 (single bond) is in the high group, so neither period nor bond order alone fixes it. Lead seen after scoring, untested: per-atom width with a near-constant per-period factor (x0.95), combined geometrically (HCl near the H/Cl geometric mean). Needs new molecules with w_e x_e and a fresh preregistration. Findings: docs/audits/diatomic/2026-12-14-morse-range-period-findings.md.
+
+## Progress 2026-12-14b (PR litlfred/qou#14376, held-out test)
+Preregistered (59b1baf85) per-atom width g_X = q^{-(p_X-1)/2}, a = sqrt(g_A g_B)/a0, scope H and periods 3-5. Held out: HBr +14.4% (pass), ICl +7.0% (pass), HI +23.3% (fail at 15%); Li2/Na2 fail +490% as predicted (alkali range about 2.6 a0). In-sample in scope all within 5%; first-row p-block all -40 to -49%. Lead seen after scoring: in hydrogen halides the width tracks the heavy atom alone (HI g_obs 0.812 = g_I); needs its own preregistration and new molecules. Findings: docs/audits/diatomic/2026-12-14-morse-atom-width-findings.md.
