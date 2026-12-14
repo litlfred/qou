@@ -59,3 +59,23 @@ A Coulomb term about 13.5 % too weak matches a Coulomb radius about 12 % too lar
 **Caveat.** At fixed A, both terms are quadratics in Z, so κ_C and κ_S are correlated. The robust statement is that the parabola's curvature is about 12 % too small. How that shortfall splits between Coulomb and symmetry is less certain than the standard errors suggest.
 
 Both κ values are diagnostics. They are not candidate coefficients.
+
+## T5: Coulomb radius arms (Addendum 2), comparison only
+
+Run on the production producer source at this branch (main merged at dbe20d9d36a); `t5_coulomb_arms.py C0..C3`, witnesses `t5-C*.json`. Only r₀ = c·λ̄_π changed. Nothing is wired.
+
+| Arm | c | Binding median (2,548) | Signed ΔB A 57–150 | A 151–208 | A > 208 | Q_α 1051 | Q_β 1009 | κ_C (± se) | κ_S |
+|---|---|---|---|---|---|---|---|---|---|
+| C0 production | 1 | 0.556 % | +1.9 MeV | +16.2 | +30.1 | 18.4 % | 9.63 % | +0.135 ± 0.003 | 0.112 |
+| C1 one-density cell | 0.829 | 6.18 % | −49.0 | −101.4 | −130.6 | 104 % | 48.2 % | −0.051 ± 0.003 | 0.113 |
+| C2 q₀² (ruled 2026-12-04) | 1.232 | 6.47 % | +49.9 | +125.5 | +179.4 | 124 % | 48.5 % | +0.390 ± 0.004 | 0.111 |
+| C3 (3/2)^(1/3) | 1.145 | 4.48 % | +34.2 | +89.6 | +130.1 | 88 % | 32.9 % | +0.294 ± 0.003 | 0.112 |
+
+Verdicts:
+- **P5a holds.** C0 reproduces production (0.5560 %, Q_β 9.6272 %).
+- **P5b holds.** Every c ≠ 1 is worse by a factor 8 to 12 (estimates 6.5, 6.7, 4.6 %).
+- **P5c holds.** C1 flips A > 208 to −131 MeV; C2 and C3 give +179 and +130 MeV.
+- **P5d holds.** κ_C is −0.051, +0.390, +0.294 (predicted −0.06, +0.40, +0.30).
+- **P5e holds.** Q_β worsens in every arm. Q_α (reported only) goes from 18 % to 88–124 %; under C2 some WKB benchmark emitters get Q_α < 0, so their half-life is reported as NaN (the WKB benchmark is not scored in T5).
+
+**Reading (as fixed in the addendum).** No single c fixes both the level and the shape. The isobar slope asks for c ≈ 0.88; the overall level asks for c ≈ 1. Neither the one-density cell value nor the ruled q₀² is consistent with production's other terms: with every other term held, both are an order of magnitude worse than c = 1. So production's c = 1 is held in place by compensation from another Z-independent term, and κ_S ≈ 0.11 does not move with c. The next suspects are the symmetry term (both halves) and the Z = 82 shell step. A Coulomb rewire on its own is not a candidate.
