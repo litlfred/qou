@@ -5,3 +5,4 @@ Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-iden
 | Date | Original path | Source commit | Reason | Owner words | Status |
 |---|---|---|---|---|---|
 | 2026-12-14 | `folio/quantum-observable-universe/lean/QOU/MassTheory/DeuteronBindingDressing.lean` | e181fe951 | N26 full rework in characters: the net-coefficient dressing theorems (Delta net = -h net(p)) are replaced by QOU.MassTheory.NucleonCharacterChannels; no remaining importer or content-block ref | Full rework in characters (card tap 2026-12-14 10:44Z) | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/lean/QOU/Confinement/neutron_qvalue_symbolic.lean` | e181fe951 | BorromeanQuark net class and Form A theorems (net_p, net_n,  Δnet ·E₀) retired: net is not a character; Q_β is restated through y_λ χ_λ (NucleonCharacterChannels.lean). Only the z_D section is kept. | Full rework in characters (card 2026-12-14 10:44Z) | kept |
