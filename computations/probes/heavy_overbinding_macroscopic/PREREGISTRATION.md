@@ -167,3 +167,42 @@ Report the rms, every κ with its se, the correlation between κ_C and κ_L in M
 - Exactly one of P9a and P9b, or neither, can hold. If neither holds, the data cannot tell the two apart, and that is reported as the result.
 
 Diagnostic only. No coefficient is selected and nothing is wired.
+
+## Addendum 7 (written 2026-12-14, after T9 and before T10 is run): bulk vertex hunt at the one-density Coulomb radius
+
+Owner card tap 16:13Z: "All three, in this order". Owner, 16:13Z, verbatim: *"If there's a previous ruling that needs to be relaxed that can be explored, but we need to understand the downstream impacts"*.
+
+### The ruling this explores relaxing, and what depends on it
+
+The ruling of 2026-12-04 (owner-rulings rows 137 and 142) set c = q₀², with the Z(Z−1) count, Conditional on `CellFibreSteps`. T10 uses c_fcc = 0.829 as a **comparison column only**. The ruling's own text says it was "not blind, since a comparison had pointed near c ≈ q₀^2.07".
+
+What depends on c = q₀² today:
+
+| Consumer | What it does with c | Effect if c were relaxed to c_fcc |
+|---|---|---|
+| `conj:coulomb-cell-fibre-steps` (observations) | States c = q² from two meridian steps | The step-count hypothesis would be refuted for the nuclear radius. The proved parts stay: step holonomy q, composition, and the 1/c scaling. |
+| Lean `QOU/Nuclear/CoulombCellFibreSteps.lean`, `CoulombCellPionEigenvalue.lean`, `CoulombCellGammaGammaVertex.lean`, `QOU/Core/PressureRadiusGrowth.lean` | The theorems are generic in c; the conjecture carrier names q² | The carrier statement would change. Proofs that are generic in c are unaffected (to be checked by lean-direct before any change). |
+| `computations/coulomb_energy.py` (`cell="q0sq"` default) and its callers: `mass_table_comprehensive.py` (old tetrahedral arm, ACCURACY §2 rows), `mirror_nuclei_coulomb_systematics.py`, `mass_binding_dashboard.py`, `charge_symmetric_coulomb_binding.py`, and about 15 other scripts | The radius default | Every number that reads the default would move. ACCURACY §2 rows that score the old arm would change. |
+| Production `arm_4` (`lipkin_nogami_shared_core_qbeta_qalpha_probe.py`) | **Uses c = 1 already, not q₀²**, through its own `ec_single_yukawa(…, r0_pi_fm)` | So production is not on the 2026-12-04 ruling today. That inconsistency exists regardless of T10. |
+| `droplet-isobaric-and-davies-nix-slope` (mirror benchmark) | Already uses r₀^FCC = 1.172 fm; reports the 36 mirror pairs at 2.66 % | Consistent with c_fcc. Inconsistent with q₀², which it reports at 23 % on the uniform ball. |
+
+**Observations already in hand that point at c:**
+- the mirror displacement energies favour c_fcc = 0.83;
+- the arm_4 isobar slope, c ≈ 0.88 (T4, T9);
+- the arm_4 level, c ≈ 1 (T5);
+- the old tetrahedral arm comparison, c ≈ q₀^2.07 ≈ 1.24.
+
+Four observables pull c four ways. That alone says c is absorbing errors from other terms, and T10 asks which.
+
+### T10
+
+Run the production source once, with the bulk Coulomb radius set to c_fcc·λ̄_π (as T5 C1), and with read-only hooks. No production number changes.
+
+1. **The gap.** On the arm_4 binding residuals under c_fcc, over measured bulk nuclides with A ≥ 57, fit dB = g_v·A + g_s·A^(2/3) by least squares. This is comparison with AME only, to measure the gap, and is never a coefficient. Report g_v, g_s and their standard errors.
+2. **The vertex classes.** At each of the eight heavy shells, recompute the model's own y(A) with one vertex weight set to zero at a time: b_pair, b_like, w_face, w_tet, w_hinge, and w_oct (the oct caps). Each class contribution is y_full − y_without. Fit each class contribution two-term in u = A^(−1/3), as production does. Its intercept v_k is that class's per-nucleon bulk contribution. Check linearity: the class contributions should sum to y_full within 1 %, otherwise report the cross terms.
+3. **The candidates, fixed now: 12 in total.** These are |v_k| and |v_k|/2 for the six classes. The first reads as "a class is counted once too few". The second reads as "a class carries a missing factor ½ or 2", for example a share or orientation double count. No other multipliers are tried.
+
+**Predictions:**
+- **P10a.** Under c_fcc, g_v < 0 and |g_v| is between 0.3 and 0.7 MeV per nucleon (estimate 0.5 from T5 C1).
+- **P10b.** At least one of the 12 candidates lies within 2·se(g_v) of |g_v|. If more than 2 do, the test does not single anything out, and that is reported as the result (look-elsewhere).
+- If P10b holds for exactly one or two candidates, they are named as **leads for a derivation**, not as a fix. Wiring one would need a derivation and an owner card.
