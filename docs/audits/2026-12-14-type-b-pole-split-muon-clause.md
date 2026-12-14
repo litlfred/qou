@@ -4,7 +4,7 @@ Thread "Prove the muon Higgs pole split". Subject: clause 2 of
 [`conj:type-b-higgs-pole-split`](../../folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md),
 the per-quark counterterm δk = −(1/3)·tr_M(P₁)·8G that replaces 12 by 12 − δk in the proton pin.
 Preregistration and scripts: [`computations/probes/muon_type_b_pole_audit/`](../../computations/probes/muon_type_b_pole_audit/)
-(`PREREG.md`, written before T1 and T2 ran; `hecke.py`, exact sympy H₄(q); `t2.py`; output `t2.out.txt`).
+(`PREREG.md`, written before T1 and T2 ran; `hecke.py`, exact sympy H₄(q); output `t2.out.txt`. The T2 comparison script re-solves the transcendental pin numerically, so it stays outside the exact-compute scope at `/mnt/project-files/muon-type-b-pole-2026-12-14/t2.py`).
 Lean: `trM4_poleSplitP₁_factorizes` in
 [`QOU/Nuclear/TypeBHiggsPoleSplit.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean).
 Nothing is wired and no number moves. CODATA 2022 enters only the comparison in T2.
