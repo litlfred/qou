@@ -3470,6 +3470,7 @@ import QOU.Transcendental.MathlibExt.RothIndexGap
 import QOU.Transcendental.MathlibExt.RothIntegerChain
 import QOU.Transcendental.MathlibExt.RothNormalisation
 import QOU.Transcendental.MathlibExt.RothSiegelBound
+import QOU.Transcendental.MathlibExt.RothSiegelBound.HboundOfCeilLe
 import QOU.Transcendental.MathlibExt.RpowAlgebra
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SinCubeBounds
