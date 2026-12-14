@@ -38,6 +38,10 @@ import mpmath
 
 sys.path.insert(0, str(Path(__file__).parent))
 from mass_endomorphism import q0 as q0_f, qi0 as qi_f, z_mark, HA as h
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
 mpmath.mp.dps = 50
@@ -301,13 +305,7 @@ if __name__ == "__main__":
 
     # Atom-level shell contributions
     print("Atom-level shell contributions (for each shell within atom):")
-    ATOMS = [
-        ("D",    1,  1),
-        ("4He",  2,  2),
-        ("8Be",  4,  4),
-        ("16O",  8,  8),
-        ("40Ca", 20, 20),
-    ]
+    ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "4He", "8Be", "16O", "40Ca")]
     print(f"  {'Atom':>6} {'A':>3} {'A_magic':>8} {'pos':>5} "
           f"{'y_shell_abs':>16} {'σ·y':>16}")
     print("  " + "-" * 70)

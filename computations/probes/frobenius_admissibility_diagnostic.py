@@ -69,6 +69,10 @@ for _p in ("tools/pyhecke/python", "tools/qou-substrate/python",
 from mpmath import mp  # noqa: E402
 from pyhecke.constants import pn_interface_offset  # noqa: E402
 from qou_substrate import q_at, set_compute_dps  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 WORK_DPS = 100
 set_compute_dps(WORK_DPS)
@@ -82,19 +86,7 @@ HALF = ONE / TWO
 NF_NAMES: list[str] = ["γ", "σ₀", "σ₁", "L₊", "L₋", "e⁻"]
 NF_BASIS: list[tuple[int, ...]] = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
 
-SAMPLE: list[tuple[int, int, str]] = [
-    (1, 0, "p"),
-    (0, 1, "n"),
-    (1, 1, "2H"),
-    (1, 2, "3H"),
-    (2, 1, "3He"),
-    (2, 2, "4He"),
-    (6, 6, "12C"),
-    (8, 8, "16O"),
-    (20, 20, "40Ca"),
-    (26, 30, "56Fe"),
-    (82, 126, "208Pb"),
-]
+SAMPLE: list[tuple[int, int, str]] = [(*_nuclide(_lab).zn, _lab) for _lab in ("p", "n", "2H", "3H", "3He", "4He", "12C", "16O", "40Ca", "56Fe", "208Pb")]
 
 
 def hm_right_mp(nf: list[mp.mpf], c: mp.mpf, d: mp.mpf, gen: int, h: mp.mpf) -> list[mp.mpf]:

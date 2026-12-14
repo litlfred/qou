@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "34f20ea22493",
+          "ts": "8b4783434324",
+          "lean": "b1d100c75703",
+          "lean_statement": "c26bbdce3748"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-14247",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:04:32.816Z",
+        "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
+        "evidence": "Item 1: delta_conj_photon (PhotonGaugeBlindReadout.lean:84) via PhotonVertexConjugacyGauge.delta_conj_s0/s1/vertex (:68,:72,:76); 'sigma1 sigma0^-1 not in W' = HeckeH3Model.mirror_not_mem_W (HeckeH3Model.lean:147): heckeL1*(heckeL0-h) = sigma1 sigma0^-1, nonmembership read on coordinate 4 = T_10 = sigma1 sigma0, exactly the md's argument, [Nontrivial R] matches 'over a nontrivial ring'. Item 2: trace_conj_unit (:44), trace_s0_eq_s1 (:102), trace_vertex_gauge (:110, three equalities = four vertices one value, via vertex_isConj_flip/mirror/rotate), trace_photon_swap (:130), trace_photon_vertex_gauge (:140, mirror vertex; other two follow by linearity from :110). Hypotheses identical (R-algebra A, HeckeH3Rel, R-linear cyclic tau). Non-vacuous, sorry-free. Closing paragraph is interpretive, links prop:photon-response-determines-q for the Markov response."
+      },
+      {
+        "field_hash": {
+          "md": "34f20ea22493",
+          "ts": "8b4783434324",
+          "lean": "91249195fb77",
+          "lean_statement": "6183cbbe16f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-14247",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:19:32.775Z",
+        "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
+        "evidence": "delta_conj_photon, trace_s0_eq_s1, trace_vertex_gauge, trace_photon_swap, trace_photon_vertex_gauge (PhotonGaugeBlindReadout.lean); mirror_not_mem_W (HeckeH3Model.lean:147). τ hypotheses: cyclic, additive, R-homogeneous = the .md's R-linear cyclic τ.",
+        "notes": "Mechanical change after the independent pass by agent:independent-reviewer-14247 (same session): Lean moved to stage T2 for the pre-transcription ratchet (LinearMap τ replaced by additive, R-homogeneous τ; Lie-closure section moved into the tracked module HeckeH3Model.lean, same namespace and statements). Statements and .md unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T14:19:32.775Z"
+}

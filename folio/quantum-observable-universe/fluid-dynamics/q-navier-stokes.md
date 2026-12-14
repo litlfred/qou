@@ -30,7 +30,7 @@ where:
 - $\boldsymbol{\sigma}_q = (1-q^{-1})\rho \bigl(d_q v + (d_q v)^\dagger - \tfrac{2}{3}(\delta_q v)\mathrm{id}_A\bigr) \in \Omega^2(A)$ supplies the viscous stress,
 - and the dagger $(-)^\dagger$ signals the [Frobenius pairing](#def:frobenius-pairing).
 
-The kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) = \hbar_q/2$ stems exclusively from the [aether parameter](#def:aether-parameter); it is an induced parameter, not an independent physical constant.
+The kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) = \hbar_q/2$ is measured in units with $c_q = 1$. It is not an independent constant. Take the viscosity to be Nelson's diffusion constant $D = \hbar/(2m)$, and read the [$q$-Schrödinger equation](#rem:schrodinger-jet-coaction) in the chart of the [$q$-connection](#ex:q-connection). There one step advances the Reeb phase by $\hbar_q$ and reaches the adjacent fibre with weight $q^{-1}$, so light crosses one edge per step, at $c_q = 1/(q-1)$ edges per unit of Reeb phase. In that chart $\nu = \hbar_q c_q^2/2$, which is $\hbar_q/2$ in units with $c_q = 1$. The factor $\tfrac12$ is Nelson's $D\,m/\hbar = \tfrac12$, which holds in every normalisation; the factor $\hbar_q$ is fixed by the chart.
 
 **Incompressibility.**
 The constraint $\delta_q v = 0$ ($v \in \ker(\delta_q|_{\Omega^1})$) stands in for the classical $\nabla \cdot v = 0$. The [observability condition](#def:quantum-observable-universe) $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ prevents trivial gauge modes from fulfilling this constraint.
