@@ -20,9 +20,7 @@
     "chirality",
     "frobenius",
     "self-pairing",
-    "writhe",
     "amphichiral",
-    "borromean",
     "categorical"
   ],
   "leanRef": "qou:QOU.BraidKnot.ChiralityFrobenius.chirality_amphichiral_via_qInt3",

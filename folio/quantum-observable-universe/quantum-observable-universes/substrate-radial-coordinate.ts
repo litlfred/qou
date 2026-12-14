@@ -18,6 +18,6 @@ export default proposition({
     "def:fermion-boson-decomposition",
     "def:quantum-planck-constant",
     "ex:q-reeb-flow",
-    "prop:reeb-u1-chart-swap",
+    "conj:reeb-u1-chart-swap",
   ],
 });

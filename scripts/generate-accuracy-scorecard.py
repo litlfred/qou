@@ -96,6 +96,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/strong_light_pauli/strong-light-pauli.witness.json", "§3.2c (one-density + octahedral + TF + Pauli-ladder row, conditional)"),
     ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
     ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
+    ("computations/probes/bulk_share_turnback_trace/bulk-share-turnback-trace.witness.json", "§3.2c (turnback bulk share row, conditional)"),
+    ("computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json", "§3.2c (full bond share on A<=4 row, conditional)"),
     ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
@@ -128,6 +130,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/otsuka-monopole-tensor-pf.witness.json", "§3.2c, §4 (Otsuka monopole tensor A=17-56 1.21% med & 56Fe +0.27%, conditional)"),
     ("computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Davies-Nix 1/r Coulomb + droplet skin 0.65% med binding, 19.9% med Q_beta, & heavy Q_alpha 159.4% -> 16.4%, conditional)"),
     ("computations/chemistry/row2-coulson-bent.witness.json", "§3.3b, §4 (row-2 Coulson-Bent rehybridization NH3 -0.017 deg, H2O -0.041 deg, conditional)"),
+    ("computations/probes/diatomic-re-conditional-rows.witness.json", "§3.3b, §4 (diatomic r_e from the one-sided shell sum, ratio and absolute Conditional rows)"),
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
     ("computations/nuclear/bcs-alpha-preformation.witness.json", "§3.5a, §4 (zero-fit BCS Kramers pair alpha-preformation 0.068 dex med on 6 emitters / 0.076 dex across 12 emitters, conditional)"),
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
@@ -1003,8 +1006,12 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         if e.get("atomic_mass_unc_micro_u") is not None and not e.get("atomic_mass_estimated"):
             m_rel.append(_m(e["atomic_mass_unc_micro_u"]) / _m(e["atomic_mass_micro_u"]))
     b_med, m_med = _median(b_rel), _median(m_rel)
-    rows.append(f"| Binding energy $B$, nuclei $A \\ge 2$ (`{len(b_rel)}` measured), median | — | `5.43%` production ([other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `{_e(b_med, 3)}` | AME2020 |")
-    rows.append(f"| Atomic mass, nuclei (`{len(m_rel)}` measured), median | — | `0.058%` production | `{_e(m_med, 3)}` | AME2020 |")
+    # Production cells read the production arm's witness (owner ruling 2026-12-10), not typed numbers.
+    _pa = json.loads((root / PRODUCTION_NUCLEAR_ARM[0]).read_text(encoding="utf-8"))["data"]["ablation_arms"][PRODUCTION_NUCLEAR_ARM[1]]
+    _pb = _fmt_fixed(_m(_pa["binding_2548_median_pct"]), 3)
+    _pm = _fmt_rel_human(_m(_pa["rest_mass_2548_median_pct"]) / 100, signed=False)
+    rows.append(f"| Binding energy $B$, nuclei $A \\ge 2$ (`{len(b_rel)}` measured), median | — | `{_pb}%` production arm ({_PROD_WITNESS_LINK}; [other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `{_e(b_med, 3)}` | AME2020 |")
+    rows.append(f"| Nuclear rest mass, nuclei (`{len(m_rel)}` measured), median | — | `{_pm}` production arm ({_PROD_WITNESS_LINK}) | `{_e(m_med, 3)}` | AME2020 |")
     names = {"2-16": "Very low-$A$ ($2\\text{--}16$)", "17-56": "Low/mid-$A$ ($17\\text{--}56$)", "57-150": "High-$A$ ($57\\text{--}150$)", ">=151": "Very high-$A$ ($\\ge 151$)"}
     for k, lab in names.items():
         r = ef["bands"][k]
@@ -1140,6 +1147,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dndq = loaded["computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json"]["data"]
     r2cb = loaded["computations/chemistry/row2-coulson-bent.witness.json"]["data"]
     mlvh = loaded["computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json"]["data"]
+    dre = loaded["computations/probes/diatomic-re-conditional-rows.witness.json"]["data"]
     bcsa = loaded["computations/nuclear/bcs-alpha-preformation.witness.json"]["data"]
     acdb = loaded["computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json"]["data"]
     cbhq = loaded["computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"]["data"]
@@ -1634,6 +1642,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(oc['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(oc['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(oc_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(oc_pl['mean_abs_pct']), 1)}%`; with the Pauli ladder added the same share gives `{_fmt_fixed(_m(oc_w['L1E|all']['mean_abs_pct']), 2)}%`) | "
         f"`{_fmt_ppq(_m(oc['mean_abs_pct']) / HUNDRED)}` | {_st('binding_one_cell_edge_share')} |"
+    )
+
+    fb_w = loaded["computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json"]
+    fb_e = {r["nuclide"]: _fmt_fixed(_m(r["err_pct"]), 2, signed=True) for r in fb_w["rows"]}
+    binding_3d_band_rows.append(
+        f"| Full bond share on $A \\le 4$ (comparison column): bond share $1$ on every edge, the proved three-strand occupancy $\\min(1, 3/d)$ at degree $\\le 3$, unpolarised pair weight; the scored rows and the bulk $1/2$ are unchanged (²H `{fb_e['2H']}%`, ³H `{fb_e['3H']}%`, ³He `{fb_e['3He']}%`, ⁴He `{fb_e['4He']}%`; production on the same four `{_fmt_fixed(_m(fb_w['mean_abs_pct_production']), 2)}%`) | `{int(fb_w['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(fb_w['mean_abs_pct']), 2)}%` mean | "
+        f"`{_fmt_ppq(_m(fb_w['mean_abs_pct']) / HUNDRED)}` | {_st('binding_light_full_bond_share')} |"
+    )
+
+    tb_w = loaded["computations/probes/bulk_share_turnback_trace/bulk-share-turnback-trace.witness.json"]
+    tb, tb_l, tb_c = tb_w["TL1|all"], tb_w["TL1|light A<=20"], tb_w["L1|all"]
+    binding_3d_band_rows.append(
+        f"| Turnback bulk share: bond share $\\mathrm{{tr}}\\,\\sigma$ (the Markov parameter) on edges in at most one tetrahedron and $\\mathrm{{tr}}(q - \\sigma) = 1/[2]_q$ (the trace of the turnback, `{_fmt_fixed(_m(tb_w['tr_E_at_q0']), 4)}` at $q_0$, $\\tfrac12$ at $q = 1$) on the others, no ladder (all $A \\ge 2$; same set and conventions as the one-cell row, which gives `{_fmt_fixed(_m(tb_c['mean_abs_pct']), 2)}%`; the trace values are proved, the element assignment is a reading) | `{int(tb['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(tb['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(tb['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ `{_fmt_fixed(_m(tb_l['mean_abs_pct']), 1)}%`) | "
+        f"`{_fmt_ppq(_m(tb['mean_abs_pct']) / HUNDRED)}` | {_st('binding_turnback_bulk_share')} |"
     )
 
     um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]
@@ -2408,7 +2433,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
-            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
+            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and for a vertex satisfying the Hecke quadratic $-h^2$ is minus the Reeb pressure at $q^2$ (`ReebPressureBraided`; identity only, not a derivation of the loop factor, and the ruled photon vertex $\\sigma_0\\sigma_1^{{-1}}$ does not satisfy that quadratic), and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
@@ -2624,6 +2649,26 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(tr_lv_pred, 4)} kJ/mol` | `{_fmt_fixed(tr_lv_exp, 4)} kJ/mol` | "
         f"`{_fmt_fixed(tr_lv_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(tr_lv_rf)}` | "
         f"`{_fmt_ppq(tr_lv_rf)}` | `{_fmt_fixed(tr_lv_pl, 2, signed=True)}σ` |"
+    )
+    _dre_cls = "`ForwardHitResponse`, `StepRatioRule`, `QFrameComptonReading` (`QOU/FluidDynamics/ReebSpectralTransform.lean`, no instance)"
+    _dre_cls_ratio = "`ForwardHitResponse`, `StepRatioRule` (`QOU/FluidDynamics/ReebSpectralTransform.lean`, no instance)"
+    _dre_rr = {k: _m(v) for k, v in dre["ratio_rel_err"].items()}
+    _dre_worst = dre["worst_ratio"]
+    mol_rows.append(
+        f"| Diatomic $r_e(\\mathrm{{AB}})/r_e(\\mathrm{{H_2}})$ (one-sided shell sum $C(p)$, unit-free ratio) | "
+        f"**[Conditional]({gl_rel})** on {_dre_cls_ratio}: needs only the forward-hit response, the unit cancels; selection caveat: the pass is in a narrow window of the profile slope and the rule was developed on these molecules; alkali dimers fail about $2\\times$ and are not scored; $\\kappa$ not wired; not Derived | "
+        f"`{dre['ratio_n_within_15']} / {dre['ratio_n_total']}` within 15 % (series ratios `{dre['series_n_within_15']} / {dre['series_n_total']}`) | "
+        f"NIST WebBook $r_e$ | worst `{_dre_worst}` `{_fmt_fixed(_dre_rr[_dre_worst] * HUNDRED, 1, signed=True)}%` | "
+        f"`{_fmt_fixed(abs(_dre_rr[_dre_worst]), 4)}` | n/a | n/a |"
+    )
+    _dre_ar = {k: _m(v) for k, v in dre["absolute_rel_err"].items()}
+    _dre_aw = max(_dre_ar, key=lambda k: abs(_dre_ar[k]))
+    mol_rows.append(
+        f"| Diatomic $r_e$ absolute (one-sided shell sum $C(p)$ with $r_e = |Q|\\,C(p)\\,L_H$, $|Q| = (q-1)^2/q$, $L_H = \\hbar c/E_h = \\lambda_C/\\alpha^2$) | "
+        f"**[Conditional]({gl_rel})** on {_dre_cls} and Reading R-C (the unit $L_H$ is the Hartree length $\\lambda_C/\\alpha^2 = a_0/\\alpha$, not the Compton length $\\lambda_C$, and is not derived; $\\alpha$ and $a_0$ enter as unit inputs); selection caveat: `10` of the `13` are in-sample, held-out HBr, HI, ICl; the pass sits in a narrow window of the slope; alkali dimers fail about $2\\times$ (Li$_2$ `-53 %`, Na$_2$ `-45 %`); not Derived | "
+        f"`{dre['absolute_in_sample_within_15']} / {dre['absolute_in_sample_total']}` in-sample, `{dre['absolute_held_out_within_15']} / {dre['absolute_held_out_total']}` held-out within 15 % | "
+        f"NIST WebBook $r_e$ | worst `{_dre_aw}` `{_fmt_fixed(_dre_ar[_dre_aw] * HUNDRED, 1, signed=True)}%` | "
+        f"`{_fmt_fixed(abs(_dre_ar[_dre_aw]), 4)}` | n/a | n/a |"
     )
     oc_conj = "[`conj:organic-gb-confinement-toolbox-hypothesis`](folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-conjecture.md)"
     oc_b1 = octb["oc1_tl4_catalan_and_b1_hybridization"]["arm_A1_tl4_jones_wenzl"]
@@ -4185,7 +4230,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N); shell closures open |"
         ),
         (
-            f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "
+            f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`), diatomic $r_e$ (`2`) | `24` | "
             f"`0` ($Q$), `-0.365 ppb` (Form B) / `-0.024 ppb` (Form C), `+0.725 ppb` ($R_\\infty$) | `0.20%` (across non-exact) | "
             f"`0` ($Q$), `{_fmt_ppq(alpha_fc_ppb / TEN_9)}` (Form C), `{_fmt_ppq(alpha_fb_ppb / TEN_9)}` (Form B) | "
             f"`{3 + mol_1s} / 22` ($Q$, Form C $\\alpha_{{\\mathrm{{EM}}}}$, Form C $R_\\infty$, $\\mathrm{{CH_4, CO_2}}$) | `{5 + mol_3s} / 22` (+ Form B $\\alpha_{{\\mathrm{{EM}}}} \\& R_\\infty$) | "

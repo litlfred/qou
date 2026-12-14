@@ -110,6 +110,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref BraidKnotOctonion.TrMHopfSigma1SqClosedForm (lean/BraidKnotOctonion/TrMHopfSigma1SqClosedForm.lean:35) is a class with a free scalar field 'trM_sigma1_sq : K' and field 'closed_form : trM_sigma1_sq = (q ^ 4 + 1) / (q ^ 2 + 1)'; the canonical instance sets trM_sigma1_sq := (q^4+1)/(q^2+1) with closed_form := rfl, and trm_hopf_sigma1_sq_eq_tower is rfl against MarkovTraceTower, whose canonical instance likewise defines 'trM_sigma1_sq := fun _ => (q ^ 4 + 1) / (q ^ 2 + 1)' (HnMarkovTrace.lean:110). No Hecke-algebra element sigma_1^2 or Markov trace on H_n appears: the step tr_M(sigma_1^2) = (q-q^-1) z + 1 from the quadratic relation and Markov axioms is never derived; only the rational identity (q^4+1)/(q^2+1) = (q-q^-1) q^3/(q^2+1) + 1 is proved. The [2]_{q^2}/[2]_q form, n-independence (assumed as a field), and the epsilon-expansion claims are not formalised. Definitional laundering: vacuous.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "07bdfffda3b5",
+          "ts": "4b864476af4e",
+          "lean": "0d50ab7ee095",
+          "lean_statement": "5e345e9c579d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:31:50.438Z",
+        "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
+        "evidence": "trM_sigma_sq_of_quadratic gives tr(sigma^2) = (q - q^-1) z + 1; trM_sigma1_sq_closed_form gives (q^2 + 1) tr(sigma^2) = q^4 + 1 from (q^2 + 1) z = q^3 and q q^-1 = 1, the fraction-free form of the boxed identity; the fraction form is stated 'wherever q^2 + 1 is invertible'. Narrative is the same computation over a common denominator, and says why n does not enter. Compiled rc=0, axioms propext, Quot.sound."
       }
     ],
     "proof-statement-integrity": [
@@ -2742,6 +2759,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:32.649Z",
+  "updated_at": "2026-12-11T14:31:50.438Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -17,6 +17,7 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import sys
 import math
 import numpy as np
+from qou_substrate.precision import f64_repr_strings
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -255,12 +256,13 @@ w.set_description(
     "double-magic nuclei converge to unknot."
 )
 w.set_content_block("prop:confined-knot-binding")
-w.add_parameter("q", Q)
+w.add_parameter("q", Q_50_DIGIT_STR)
 w.add_parameter("reference_knots", list(REFS.keys()))
 
 for name, Z, N in ATOMS:
     steps = all_results[name]
-    w.add_data(name, steps)
+    # float64 by construction (numpy kernel): record at the 53 bits computed
+    w.add_data(name, f64_repr_strings(steps))
     final = steps[-1]
     # DEMOTED, and NOT converted to a per-atom cos_sim threshold (bean
     # qou-3e5m). My own triage proposed lifting `cos_sim > 0.7` out of this

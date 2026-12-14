@@ -21,6 +21,7 @@ sys.path.insert(0, str(_ROOT / "computations" / "probes" / "coulomb_site_sum_all
 import lattice_strand_sum_probe as L  # noqa: E402
 from site_sum_all_mirror_probe import measured  # noqa: E402
 from codata_constants import _ame_binding_mev  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 P = L.P
 mp = P.mp
@@ -223,7 +224,7 @@ def main() -> int:
                   H3_correction_decreases=h3)
     print("median |err| A>=7:", {k: mp.nstr(100 * v, 4) for k, v in m.items()})
     print("relative correction |H+/U - 1| by A:", [mp.nstr(c, 4) for c in corr])
-    print(json.dumps({k: bool(v) for k, v in checks.items()}, indent=1))
+    print(json.dumps({k: bool(v) for k, v in checks.items()}, indent=1, default=_mpf_strict_json_default))
     out = {"id": "coulomb-hecke-isospin-trace", "prereg": "PREREGISTRATION.md", "q0_anchor": "proton",
            "d_fm": mp.nstr(d, 30), "a_fm": mp.nstr(a_half, 30),
            "rows": [{"A": r["A"], "Z_light": r["Z"], "ame_split_mev": mp.nstr(r["split"], 15),
@@ -232,7 +233,7 @@ def main() -> int:
                      "max_rel_dev_w": {str(k): mp.nstr(v, 10) for k, v in r["maxdev"].items()}} for r in rows],
            "median_abs_err_A7plus": {k: mp.nstr(v, 10) for k, v in m.items()},
            "checks": {k: bool(v) for k, v in checks.items()}}
-    (_HERE / "witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (_HERE / "witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
     return 0
 
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beliakova-blanchet-contreras2014-spin-modular",
+  "type": "article",
+  "title": "Spin modular categories",
+  "author": [
+    {
+      "family": "Beliakova",
+      "given": "Anna"
+    },
+    {
+      "family": "Blanchet",
+      "given": "Christian"
+    },
+    {
+      "family": "Contreras",
+      "given": "Eva"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1411.4232",
+  "note": "ACCESS: light ingest. arXiv:1411.4232v1 [math.GT], 16 Nov 2014, identified from the first page; journal venue (Quantum Topology, 2017) recalled, not verified here. Refinements of quantum 3-manifold invariants by cohomology classes and spin structures. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 873ba3173 (uploads/1411.4232v1.pdf), not committed here."
+}
