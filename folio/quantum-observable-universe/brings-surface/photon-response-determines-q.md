@@ -10,7 +10,7 @@ $$
   (p - q)\,[4]_q = 0, \qquad [4]_q = \delta\,(\delta^2 - 2).
 $$
 
-*Over an integral domain, $p = q$ or $[4]_q = 0$; since $q^4 + 1 = q^2(\delta^2 - 2)$, the second case is $q^4 = -1$.*
+*Here $\delta$ is a unit, since $z\,\delta\,(\delta - q)^2 = 1$. So over an integral domain, $p = q$ or $[4]_q = 0$; since $q^4 + 1 = q^2(\delta^2 - 2)$, the second case is $q^4 = -1$.*
 
 **Proof.** The response is a polynomial in the three photon weights, so equal responses have equal coefficients. The Markov rules give $\mathrm{tr}_M(\sigma_i) = z$ and $\mathrm{tr}_M(\sigma_0\sigma_1^{-1}) = \mathrm{tr}_M\bigl(\sigma_0(\sigma_1 - h)\bigr) = z^2 - hz$, which is the displayed formula. The coefficient of $\varphi_0$ then says $z' = z$, and the coefficient of $\varphi_{01}$ says $z(h' - h) = 0$, where $h' = 2p - \varepsilon$. No division is needed to cancel $z$: it is a unit, because $z \cdot \delta(\delta - q)^2 = q^2 (\delta - q)^2 = 1$. So $h' = h$, that is $\varepsilon = \delta + 2a$ with $a = p - q$.
 

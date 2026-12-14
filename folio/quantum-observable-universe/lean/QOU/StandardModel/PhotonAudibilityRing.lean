@@ -22,8 +22,8 @@ The one-photon Markov-trace response is `1 + z(φ₀ + φ₁) + z(z − h)φ₀�
   (`response_determines_q_qInt4`). Over a domain: `p = q` or `[4]_q = 0`, which is the field
   statement's exception `q⁴ = −1` (`q4_add_one_eq`).
 * `response_hears_bar` — the bar involution `q ↦ q⁻¹ = δ − q` fixes `δ`. If the response at `q`
-  equals the response at `q⁻¹` then `2h = 0` and `hδ = 0`: the response tells `q` from `q⁻¹`
-  unless `h` is killed by `2` and by `δ`.
+  equals the response at `q⁻¹` then `h = 0`, so `q = q⁻¹`: the response tells `q` from `q⁻¹`
+  except at the self-dual points.
 
 Ring-first: no field, no division, no `classical`, no `sorry`, no axioms.
 
@@ -96,22 +96,21 @@ theorem response_determines_q_qInt4 {q δ p ε z z' : k}
   linear_combination δ * response_determines_q hq hp hz hz' hresp
 
 /-- **The response hears the bar involution.** The bar involution fixes `δ` and sends `q` to
-`δ − q`; if the two responses agree, then `2h = 0` and `hδ = 0`, with `h = 2q − δ`. -/
+`δ − q`; if the two responses agree, then `h = 2q − δ = 0`, so `q = q⁻¹`. (`δ` is a unit here,
+with inverse `z (δ − q)²`, so `h δ = 0` already forces `h = 0`.) -/
 theorem response_hears_bar {q δ z z' : k}
     (hq : q ^ 2 - δ * q + 1 = 0) (hz : z * δ = q ^ 2) (hz' : z' * δ = (δ - q) ^ 2)
     (hresp : ∀ φ₀ φ₁ φ₀₁ : k,
       response δ q z φ₀ φ₁ φ₀₁ = response δ (δ - q) z' φ₀ φ₁ φ₀₁) :
-    2 * (2 * q - δ) = 0 ∧ (2 * q - δ) * δ = 0 := by
+    2 * q - δ = 0 ∧ q = δ - q := by
   have h100 := hresp 1 0 0
-  have h001 := hresp 0 0 1
-  simp only [response] at h100 h001
+  simp only [response] at h100
   have hzz : z = z' := by linear_combination h100
   subst hzz
-  have hzh : z * (2 * (2 * q - δ)) = 0 := by linear_combination -h001
+  have hhd : (2 * q - δ) * δ = 0 := by linear_combination hz' - hz
   have hu := z_isUnit hq hz
-  have h2 : 2 * (2 * q - δ) = 0 := by
-    linear_combination (δ * (δ - q) ^ 2) * hzh - (2 * (2 * q - δ)) * hu
-  refine ⟨h2, ?_⟩
-  linear_combination hz' - hz
+  have hh : 2 * q - δ = 0 := by
+    linear_combination (z * (δ - q) ^ 2) * hhd - (2 * q - δ) * hu
+  exact ⟨hh, by linear_combination hh⟩
 
 end QOU.PhotonAudibilityRing
