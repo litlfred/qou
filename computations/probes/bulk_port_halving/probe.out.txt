@@ -1,0 +1,8 @@
+totals_over_A_2_to_430 {'open|te<=1': 19758, 'open|te>=2': 1796, 'pair|te<=1': 507, 'single|te<=1': 122705, 'single|te>=2': 292934}
+edges 437700
+P4a_pair_subset_of_te_le1 True
+P4a_reproduces_one_cell_classes False
+single_but_te_le1 122705
+te_ge2_but_not_single 1796
+edges_classified_alike 293441
+P4b_open_edges 21554
