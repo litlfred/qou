@@ -270,3 +270,30 @@ expected value changed.
 independent definition with a formal time parameter; only the clause "`t` … in units of the Planck step
 `t_P(q) = q/(q − 1)`" is removed. The old text is in fsh-guts at 407cd7237a. The Lean `QOU.QHeatEquation` never
 used `t_P`, so nothing downstream moves.
+
+## 13. Can the Dirichlet form fix the chart? Pre-registration (coordinator relay of the owner's "Work all open gaps", 2026-12-14 17:15Z)
+
+Written and committed before `computations/probes/nu_q_which_half/dirichlet_chart.py` runs. The expected values
+were worked out by hand; the probe checks them and does not choose them.
+
+**Setting.** The Dirichlet form of `prop:quantum-pressure-boundary-pairing` (a) is
+`E_q(K) = Σ κ_e w_e² (dK)_e²`, with `w = 1` on vertical (Reeb) edges and `w = q⁻¹` on horizontal ones. The chart
+question (§7) is to fix an edge length `a` and a step duration `c`. Two ways to ask the Dirichlet form for them:
+
+- **(i) Spatial form only.** `E_q` restricted to one time slice, as in the kinetic term `½ℏ_q Δ_q` of
+  `rem:schrodinger-jet-coaction`.
+- **(ii) Space–time form.** `E_q` on the whole jet lattice (horizontal and Reeb edges), read as a Euclidean
+  action. Its isotropic chart is the one in which every edge has the same conductance per unit length², so
+  `a/c = w_horizontal / w_vertical`.
+
+| # | check | expected |
+|---|---|---|
+| G1 | (i) Rescaling time `s ↦ λ s` leaves the spatial `E_q` unchanged | holds for every `λ`: the spatial form cannot fix `c`; it fixes only `a² = q⁻²` (the R5 conductance) |
+| G2 | (ii) The isotropic chart of the space–time form has `a/c = q⁻¹` | this is K3′ (`a = q⁻¹`, `c = 1`), `ν = q⁻²/2` |
+| G3 | K3′ in units where its own light speed `q⁻¹` is 1 | `ν = ½`, the lattice value K1 |
+| G4 | ν(K3) / ν(K3′) | `1/ℏ_q = t_P`: the owner's chart and the Dirichlet chart differ by exactly one Planck step per Reeb step |
+| G5 | The light speed of K3′ equals `c_q = 1/(q−1)` for some `q > 1` | no (`q⁻¹ = 1/(q−1)` has no solution) |
+
+Expected verdict, stated before the run: the Dirichlet form does not derive the q-connection chart K3. It fixes the
+spatial weight. Read as a space–time action, it picks K3′, which contradicts the owner's 2026-12-07 choice by the
+factor `t_P`. Whatever the run shows, the choice goes to the owner as a ruling card.
