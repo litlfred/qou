@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-12T16:05:00Z
+updated_at: 2026-12-14T16:35:00Z
 parent: qou-n4r9
 ---
 
@@ -55,3 +55,6 @@ Part 1 (QA to qa-reports) landed in #7518. Part 2 had slipped (5 README sections
 
 ## 2026-12-12 progress
 - 2026-12-08: #12959 (README regenerated) merged. README part closes when cat-harness-tools#2649 (git-refs buffer) merges; part 4 layout norms stays an owner call.
+
+## 2026-12-14
+- README part done: #12959 and cat-harness-tools#2649 merged (qou picks up #2649 at the next re-pin). Part 4 (layout norms) stays an owner call.

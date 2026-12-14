@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T10:33:43Z
-updated_at: 2026-12-07T19:10:00Z
+updated_at: 2026-12-14T16:35:00Z
 parent: qou-5vkl
 ---
 
@@ -330,3 +330,6 @@ STUB_CRITERIA (computations/ab_methodology_metrics.py): left as is. The two proo
 
 ## 2026-12-07 — detangler-archimedean-wall retired (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, owner card 2026-12-07 "Yes, all of them")
 Second commit on cat-harness-tools#2648 removes the checker, its dispatch entry and DETANGLER_ARCHIMEDEAN_WALL; tests pin it stays retired with the axis opened. Both 89wq stubs are resolved once #2648 merges and qou re-pins. Close then.
+
+## 2026-12-14
+- cat-harness-tools#2648 merged (xchapter-fwd implemented, archimedean-wall retired). Closes when qou re-pins cat-harness-tools past 425f072.

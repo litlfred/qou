@@ -2,14 +2,14 @@
 # qou-bnq7
 $schema: bean/1.0.0
 title: '[REST S-REST-4] Route uploads/ out'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - rest
 created_at: 2026-10-04T16:35:59Z
-updated_at: 2026-12-12T16:05:00Z
+updated_at: 2026-12-14T16:35:00Z
 parent: qou-n4r9
 ---
 
@@ -47,3 +47,6 @@ None of the 10 files removed in a0fbe79bf0 were in qou-private (checked by path 
 
 ## 2026-12-12 progress
 - 2026-12-10: #12948 (PDF list in qou) merged. Waiting on qou-private#9 (the PDFs themselves) before close.
+
+## 2026-12-14 done
+- qou-private#9 (the 10 agentic PDFs) merged, and #12948 (the list in qou) merged on 2026-12-10. Closed.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-07T19:10:00Z
+updated_at: 2026-12-14T16:35:00Z
 parent: qou-n4r9
 ---
 
@@ -56,3 +56,6 @@ Only P1 and Q1 done. Open: P2 (RENDER_TARGETS.paper, registerLatexRenderTools ou
 
 ## 2026-12-07 — Q3 PRs open (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, owner card 2026-12-07 "Yes, all of them")
 litlfred/folio-assistant-sci#293 takes the generic hunks of qou's build-pdf and latex-build-cache forks; qou#13049 turns the six forks into short qou overlays (originals in fsh-guts/deprecated/skill-forks-feso-q3/) and regenerates .claude/commands/build-pdf.md. Merge sci first and re-pin. Open: P2, P5, Q2, Q4.
+
+## 2026-12-14
+- folio-assistant-sci#293 merged. Q3 closes when qou re-pins sci past 93bfcc8 and #13049 merges.
