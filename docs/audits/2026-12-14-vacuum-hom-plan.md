@@ -30,13 +30,14 @@ the Karoubi monoidal structure (`KaroubiTLBraided`); `jw_mul_mul_jw` (`p_n x p_n
 `p_n Uᵢ = 0`); `TLRectBridge.finrank_eq_catalan`.
 
 Steps:
-- H2a (combinatorial, general): in a non-crossing perfect matching of `0 → N` every arc encloses
-  an innermost arc joining two adjacent points; so a matching with an arc inside a block has an
-  arc joining two adjacent points of that block. Statement on `partner` of a `TLDiagram 0 N`.
-- H2b: a diagram `d : 0 → N` with an arc joining adjacent `i, i+1` factors as `d' ≫ Cupᵢ`
-  (whiskered cup), via `comp_eq_some`.
-- H2c: `Cupᵢ ≫ (p_a ⊗ …)` is `0` when `i, i+1` lie in one block: from `p_n Uᵢ = 0` and
-  `Uᵢ = Capᵢ ≫ Cupᵢ`, composing with `Cupᵢ` gives `δ · (Cupᵢ ≫ p) = 0`, and `δ` is a unit.
+- H2a (combinatorial, general) **done**: the general lemma "an innermost arc is adjacent" was
+  already on main (`TLRect.exists_adj`, `TLRectGenerators.lean`); `block_adj_of_arc` and
+  `diagram_block_adj_of_arc` (`ElectroweakVacuumCount.lean`) restrict it to a block.
+- H2b **not needed**: main's `comp_U_right_loop` already gives `d ≫ Uᵢ = δ · d` when the top
+  points `i, i+1` of `d` are joined, so no factorisation through a cup is required.
+- H2c: `Uᵢ ≫ (p_a ⊗ …) = 0` when `i, i+1` lie in one block (the generator is a whiskered block
+  generator, `tensL` interchange, and `p_n eⱼ = 0`). Then `δ · (d ≫ P) = d ≫ Uᵢ ≫ P = 0`, and `δ`
+  is a unit, as in main's `hom_jwR_eq_zero`.
 - H2d: the two admissible diagrams (from H1) written as `TLDiagram 0 16`; the matchings with no
   intra-block adjacent arc are exactly these two (H1's count connected to `partner`).
 - H2e: spanning, `Hom(𝟙, X) = span {d₁ ≫ P, d₂ ≫ P}`, so `finrank ≤ 2`.

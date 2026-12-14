@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import HeckeTemperleyLieb.TLRectGenerators
 
 /-!
 # `QOU.StandardModel.ElectroweakVacuumCount` — admissible planar matchings of the carrier object
@@ -54,5 +55,33 @@ theorem three_carrier_admissible_zero : admissibleCount 15 (blockLabels [3, 5, 7
 theorem admissible_small :
     admissibleCount 2 (blockLabels [1, 1]) = 1 ∧ admissibleCount 4 (blockLabels [1, 1, 1, 1]) = 2 := by
   decide
+
+/-! ### H2a: an arc inside a block forces an adjacent arc inside that block
+
+The general fact, *an innermost arc is adjacent*, is on main as
+`QOU.HeckeTemperleyLieb.TLRect.exists_adj`: inside an arc `(p, π p)` of a non-crossing matching the
+partner of `p + 1` lies strictly inside, so the arc at `p + 1` is shorter, and strong induction on the
+arc length ends at an arc `(P, P + 1)`. Since that arc lies inside `[p, π p]`, it lies in any block
+containing both ends of the original arc. -/
+
+open RTL.Assoc in
+/-- **H2a.** If an arc of a non-crossing fixed-point-free involution of `[0, T)` has both ends in
+the block `[lo, hi)`, then some arc joins two adjacent points of that block. -/
+theorem block_adj_of_arc {T : ℕ} {π : ℕ → ℕ} (hI : IsInvol T π) (hX : NonCross T π)
+    {lo hi p : ℕ} (hp : p < T) (hlt : p < π p) (hlo : lo ≤ p) (hhi : π p < hi) :
+    ∃ P, lo ≤ P ∧ P + 1 < hi ∧ π P = P + 1 := by
+  obtain ⟨P, h1, h2, h3⟩ :=
+    QOU.HeckeTemperleyLieb.TLRect.exists_adj hI hX (π p - p) p hp hlt rfl
+  exact ⟨P, by omega, by omega, h3⟩
+
+open RTL RTL.Assoc in
+/-- **H2a for diagrams.** For a Temperley–Lieb diagram `d : 0 → N` (a planar matching of `N`
+points), an arc with both ends in `[lo, hi)` forces an arc `(P, P + 1)` inside `[lo, hi)`. -/
+theorem diagram_block_adj_of_arc {N : ℕ} (d : RTL.TLDiagram 0 N) {lo hi p : ℕ} (hp : p < N)
+    (hlt : p < partner d.w p) (hlo : lo ≤ p) (hhi : partner d.w p < hi) :
+    ∃ P, lo ≤ P ∧ P + 1 < hi ∧ partner d.w P = P + 1 := by
+  have hI := QOU.HeckeTemperleyLieb.TLRect.isInvol_d d
+  have hX := QOU.HeckeTemperleyLieb.TLRect.nonCross_d d
+  exact block_adj_of_arc hI hX (by omega) hlt hlo hhi
 
 end QOU.StandardModel.ElectroweakVacuumCount
