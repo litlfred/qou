@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T09:13:46Z
+updated_at: 2026-12-14T09:35:27Z
 parent: qou-s028
 ---
 
@@ -33,6 +33,15 @@ Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue
 - Cite Cromwell, and also try options 2 and 3.
 - Haag vacuum route goes into the paper.
 - The Hurwitz-cover test (approved).
+
+## 2b. Current state 2026-12-14 ~09:35Z (from the coordinator; the owner asked "Make sure handover document updated")
+
+- **SM-conditional tractability survey**: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVES2kZ7FqUpBxwgH22j5j, working rows 2, 1 and 4, in that order.
+- **Conductance (EPW)**: negative result, −30 % to −37 % (scope a). The 32³ run is in progress. PR 14135 has gone to the merge steward; PR 14144 is held until the owner says OK.
+- **Bring theta**: the reducible case is underway (see section e4-bring-theta below).
+- **Weak-mixing tower**: rewrite in progress (see section weak-mixing-port-cap below).
+- **N26 Ocneanu scope**: the decision card is still open and waits on the owner.
+- **PR 14223** (the section-pull script): still with the merge steward.
 
 ## 3. Thread sections (generated from section files; do not hand-edit between the markers)
 
@@ -245,10 +254,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 06:25Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 09:34Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T06:25Z — EPW done; 20^3: 3.35 (-29.8 %), 24^3: 3.02 (-36.8 %); fails 25 % bar. Idle, waiting on owner.
+Updated: 2026-12-14T09:35Z — PR 14135 handed to merge steward on owner "Merge"; EPW 32^3 convergence run started (/tmp/na/ncchain/epw_r32.out, ~3 h). 14144 still draft, waiting on owner.
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -740,3 +749,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T08:40:40Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T08:56:46Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T09:13:46Z keeper: pulled section files (15-min cycle).
+- 2026-12-14T09:35:27Z keeper: added §2b (state 2026-12-14 per owner request) and pulled section files.
