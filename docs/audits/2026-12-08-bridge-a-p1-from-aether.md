@@ -171,6 +171,16 @@ only in `crossE_eq_skein` and `loopValue_cupCap`. So for every `n` the cup-caps 
 generate a quotient of `TL_{n+2}(d)` in `End(V^{⊗(n+2)})`, and the crossings are `heckeGen q t`
 of §2 up to the scalar `−b`.
 
+**Instance: the TL category.** `QOU.MassTheory.BridgeACupCapTLInstance` checks that the
+hypotheses of `loopValue_cupCap` hold in the braided TL category of PR #14263 (`TLCat K δ` with
+`kaufBraided A hδ`, `δ = −(A² + A⁻²)`, one strand self-dual), over any commutative ring:
+`tl_loop` (`η ≫ ε = δ`), `tl_cupCap` (`e = U₀`), `tl_skein` (`β = A + A⁻¹e`), `tl_faithful`
+(`E₀ ≠ E₁` as diagrams), and `tl_loopValue` applies the theorem, returning `q = −A²`, `t = −A⁻²`,
+`δ = q + t`, the Kauffman loop value. Non-vacuity over `ℚ` at `A = 2`. Axioms: `propext,
+Classical.choice, Quot.sound`. So the hypotheses of §2e are consistent and met by a concrete
+category; what the instance does not give is `Rep U_q(𝔰𝔩₂)` itself, which needs the monoidal
+functor of #14263's M10.
+
 ## 3. Cited, not formalised
 
 | Input | Use | Source |
