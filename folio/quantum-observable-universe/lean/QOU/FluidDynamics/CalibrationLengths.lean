@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Tactic.Abel
 
 /-!
 # The three calibration lengths (audit 2026-12-14, issue #14248)
@@ -21,6 +23,10 @@ CAL-1 (`m_e`) and CAL-3 (`m_π`) are masses, so each gives one length; CAL-2 fix
 * `calTwo_bar`: `f(q⁻¹) = q⁻³ f(q)` (bar weight 3), in ring form.
 * `calTwo_mul_trace`: `f · (h² − 2hz) = −2q(q−1)` up to the factor `q²(q²+1)(q+1)(q⁴+1)`; that
   is `f_β · |tr| = q(q − 1) = f_ε`, so the width length is `ħc/ε` divided by one Markov trace.
+* `calTwo_hbar_form`, `calTwo_first_order`: on `Ĝ_m` (coordinate `ħ_q`, `q(1 − ħ_q) = 1`) the
+  defining equation is polynomial and `f_β = 1 + (3/2) ħ_q + O(ħ_q²)` with explicit remainder.
+* `braid_scaling_eq`, `hecke_rescale`: rescaling generators, the braid relation forces equal
+  scalings and the Hecke relation forces `λ² = 1` (where `1, σ` are independent): no free scale.
 -/
 
 set_option autoImplicit false
@@ -66,5 +72,53 @@ theorem calTwo_mul_trace (q f t : R)
     (ht : q ^ 2 * (q ^ 2 + 1) * t = -((q ^ 2 - 1) * (q ^ 4 + 1))) :
     q ^ 2 * (q ^ 2 + 1) * ((q + 1) * (q ^ 4 + 1)) * (f * t + 2 * q * (q - 1)) = 0 := by
   linear_combination q ^ 2 * (q ^ 2 + 1) * t * hf + 2 * q ^ 3 * (q ^ 2 + 1) * ht
+
+/-! ## The formal group `Ĝ_m` at the classical point
+
+Coordinate `x = ħ_q = 1 − q⁻¹`, i.e. `q (1 − x) = 1`, group law `x ⊕ x' = x + x' − x x'`
+(`hbar_mul` on main). In this coordinate the defining equation of `f_β` is polynomial, and the
+first-order statement `f_β = 1 + (3/2) x + O(x²)` holds with an explicit remainder.
+-/
+
+/-- `f_β` in the `ħ_q` coordinate: `f (2 − x)((1 − x)⁴ + 1) = 2((1 − x)² + 1)`. -/
+theorem calTwo_hbar_form (q x f : R) (hq : q * (1 - x) = 1)
+    (hf : f * ((q + 1) * (q ^ 4 + 1)) = 2 * q ^ 3 * (q ^ 2 + 1)) :
+    f * ((2 - x) * ((1 - x) ^ 4 + 1)) = 2 * ((1 - x) ^ 2 + 1) := by
+  linear_combination (1 - x) ^ 5 * hf + (-f * q ^ 4 * x ^ 4 + 4 * f * q ^ 4 * x ^ 3 - 6 * f * q ^ 4 * x ^ 2 + 4 * f * q ^ 4 * x - f * q ^ 4 - f * q ^ 3 * x ^ 4 + 5 * f * q ^ 3 * x ^ 3 - 9 * f * q ^ 3 * x ^ 2 + 7 * f * q ^ 3 * x - 2 * f * q ^ 3 + f * q ^ 2 * x ^ 3 - 4 * f * q ^ 2 * x ^ 2 + 5 * f * q ^ 2 * x - 2 * f * q ^ 2 - f * q * x ^ 2 + 3 * f * q * x - 2 * f * q - f * x ^ 4 + 4 * f * x ^ 3 - 6 * f * x ^ 2 + 5 * f * x - 3 * f + 2 * q ^ 4 * x ^ 4 - 8 * q ^ 4 * x ^ 3 + 12 * q ^ 4 * x ^ 2 - 8 * q ^ 4 * x + 2 * q ^ 4 - 2 * q ^ 3 * x ^ 3 + 6 * q ^ 3 * x ^ 2 - 6 * q ^ 3 * x + 2 * q ^ 3 + 2 * q ^ 2 * x ^ 4 - 8 * q ^ 2 * x ^ 3 + 14 * q ^ 2 * x ^ 2 - 12 * q ^ 2 * x + 4 * q ^ 2 - 2 * q * x ^ 3 + 6 * q * x ^ 2 - 8 * q * x + 4 * q + 2 * x ^ 2 - 4 * x + 4) * hq
+
+/-- First order on `Ĝ_m`: `(2 f − (2 + 3x)) · (2 − x)((1 − x)⁴ + 1) = x² · r(x)`, so
+`f = 1 + (3/2) x + O(x²)` wherever `2` and the denominator are units. -/
+theorem calTwo_first_order (x f : R)
+    (hx : f * ((2 - x) * ((1 - x) ^ 4 + 1)) = 2 * ((1 - x) ^ 2 + 1)) :
+    (2 * f - (2 + 3 * x)) * ((2 - x) * ((1 - x) ^ 4 + 1)) =
+      x ^ 2 * (3 * x ^ 4 - 16 * x ^ 3 + 30 * x ^ 2 - 20 * x + 2) := by
+  linear_combination 2 * hx
+
+/-! ## No free scale on the generators
+
+Rescale each generator, `σᵢ ↦ λᵢ σᵢ`. The braid relation forces `λ₀ = λ₁`, and the Hecke
+relation then forces `λ² = 1` wherever `1` and `σ` are independent: the algebra carries no free
+scale, so a unit can enter only through the readout.
+-/
+
+/-- Braid relation on scalars: `λ₀ λ₁ λ₀ = λ₁ λ₀ λ₁` with `λ₀ λ₁` a unit gives `λ₀ = λ₁`. -/
+theorem braid_scaling_eq (l₀ l₁ : R) (hu : IsUnit (l₀ * l₁))
+    (hb : l₀ * l₁ * l₀ = l₁ * l₀ * l₁) : l₀ = l₁ := by
+  have h : l₀ * l₁ * (l₀ - l₁) = 0 := by linear_combination hb
+  have h2 : l₀ - l₁ = 0 := (hu.mul_right_eq_zero).mp h
+  exact sub_eq_zero.mp h2
+
+/-- Hecke relation under rescaling: if `s² = h s + 1` and `(λ s)² = h' (λ s) + 1` then
+`(λ² − 1) • 1 = (λ h' − λ² h) • s`. -/
+theorem hecke_rescale {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' l : R)
+    (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1) :
+    (l ^ 2 - 1) • (1 : A) = (l * h' - l ^ 2 * h) • s := by
+  have e : (l • s) * (l • s) = (l ^ 2) • (s * s) := by
+    rw [smul_mul_smul_comm, sq]
+  rw [e, hs, smul_add, smul_smul, smul_smul] at hl
+  rw [sub_smul, sub_smul, one_smul]
+  calc (l ^ 2) • (1 : A) - 1 = (l ^ 2 * h) • s + (l ^ 2) • (1 : A) - 1 - (l ^ 2 * h) • s := by abel
+    _ = (h' * l) • s + 1 - 1 - (l ^ 2 * h) • s := by rw [hl]
+    _ = (l * h') • s - (l ^ 2 * h) • s := by rw [mul_comm h' l]; abel
 
 end QOU.FluidDynamics.CalibrationLengths
