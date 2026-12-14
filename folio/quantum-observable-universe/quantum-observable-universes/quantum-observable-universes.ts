@@ -161,6 +161,7 @@ export default chapter({
         "fundamental-object-simple",
         "fusion-rule-semisimple",
         "fusion-rule-semisimple-proof",
+        "fusion-from-simple-fundamental-object",
         "q-generic-ground-ring",
         "loop-parameter-lift",
         "loop-parameter-lift-proof",

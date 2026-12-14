@@ -15,14 +15,9 @@
   "title": "Proof of the fusion rule with semisimplicity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fusion-rule-semisimple",
-    "papers/quantum-observable-universe/blocks/conj-fundamental-object-simple",
     "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
-    "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
-  ],
-  "cites": [
-    "references/podles1995"
   ],
   "text": "fusion-rule-semisimple-proof.md",
   "provenance": "authored"

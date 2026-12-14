@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
-    "papers/quantum-observable-universe/blocks/conj-fundamental-object-simple"
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-fusion-rule-semisimple"

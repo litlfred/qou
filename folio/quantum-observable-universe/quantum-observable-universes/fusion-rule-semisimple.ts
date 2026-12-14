@@ -11,14 +11,14 @@ export default proposition({
   uses: [
     "def:quantum-observable-universe",
     "def:fundamental-object",
-    "conj:fundamental-object-simple",
+    "def:quantum-gauge-group",
   ],
   tags: ["fusion", "temperley-lieb", "semisimple", "conditional"],
   authorNotes: [
     {
       kind: "note",
       date: "2026-12-14",
-      body: "Lean: fusion_of_monoidal_fibre (HeckeTemperleyLieb/TLRectFibreFusion.lean) with the algebra part in QOU/MassTheory/BridgeAFusionSemisimple.lean and BridgeAFusionFreeness.lean; sorry-free, axioms propext/Classical.choice/Quot.sound. The Lean takes as hypothesis that the transcribed endomorphisms are comodule maps for the coend Hopf algebra; the step from N68 to that hypothesis is the cited Podleś classification and is not formalised. The statement mentions neither q nor a quantum group (owner ruling 2026-12-14).",
+      body: "Lean: fusion_of_monoidal_fibre (HeckeTemperleyLieb/TLRectFibreFusion.lean) with the algebra part in QOU/MassTheory/BridgeAFusionSemisimple.lean and BridgeAFusionFreeness.lean; sorry-free, axioms propext/Classical.choice/Quot.sound. The statement assumes, as the Lean does, that the transcribed endomorphisms are comodule maps for the coend Hopf algebra (owner card 2026-12-14, 'Split: proved prop + tracked conjecture'; owner 'fix 14406'). The step from N68 to that hypothesis is conj:fusion-from-simple-fundamental-object, bean qou-6amf.",
     },
   ],
 });
