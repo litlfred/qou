@@ -253,3 +253,25 @@ Whatever the outcome, convention D gives [3,2,1] zero Markov weight. So a positi
 - **P12c.** D1 lands between D0 and D2 on S and on Pb Q_α.
 
 If P12a and P12b both hold, a deformed-shell term must keep shell binding near Pb while still removing it in mid-shell deformed nuclei. That is the job of a Strutinsky correction at the deformed shape, not of a single damping exponent. Diagnostic only.
+
+## Addendum 10 (written 2026-12-14, after T12 and before T13 is scored): the deformed folded-Yukawa shell energy at arm_4's shape
+
+Owner card tap 16:28Z: "Run T13, both arms". Plan: `docs/audits/2026-12-14-deformed-shell-energy-plan.md`.
+
+**Inputs, extracted before writing (no scoring).** Pass 1 (`t13_pass1_betas.py`) records arm_4's β₂^eff for all 2,477 nuclides the producer evaluates. The values range from 0 to 0.555. The deformed well and its shell energy δE_n(β) (Kruppa–Strutinsky, γ = 1.2ħω) are the D18 code, unchanged (`shell_coulomb_attribution/deformed_well_probe.py`). They are evaluated on β ∈ {0, 0.05, …, 0.55} and interpolated linearly in β. The well needs the D18 depth table, which covers A = 16–270; outside it, the production term is kept, and the count of such nuclides is reported. Levels are float64, as in D18, so the result is diagnostic only.
+
+**Arms (each one producer run):**
+- **D0.** Production, sh_d = (sh(Z) + sh(N))·exp(−θ²).
+- **R (ratio).** sh_d = (sh(Z) + sh(N))·R, with R = [δE_Z(β) + δE_N(β)] / [δE_Z(0) + δE_N(0)]. If |δE_Z(0) + δE_N(0)| < 0.5 MeV, R = 1 (fixed now), and the count is reported. In the Q_β midpoint term, exp_mid is replaced by ½(R_i + R_f).
+- **F (full).** sh_d = −[δE_Z(β) + δE_N(β)]. In Q_β, (sh_raw_f − sh_raw_i)·exp_mid is replaced by −[δE(f; β_f) − δE(i; β_i)].
+
+Everything else is unchanged, including the octupole factor and the Pauli damping.
+
+**Scored as T12:** binding median, Q_α 1051, Q_β 1009, Pb Q_α (N 108–122), the Z = 82 spike S, and the rare-earth and actinide signed ΔB.
+
+**Predictions:**
+- **P13a.** R brings Pb Q_α within ±1.5 MeV of zero and S below 0.7 MeV. Pb is nearly spherical (R ≈ 1), while Hg and Po get the well's deformed ratio in place of exp(−θ²).
+- **P13b.** R keeps the decay medians within 0.5 points of D0: Q_α ≤ 18.94 % and Q_β ≤ 10.13 %.
+- **P13c.** F has a worse binding median than D0. Its spherical baseline is not the one arm_4's macroscopic part was built with, so this is a baseline mismatch, not a verdict on deformation.
+
+If P13a and P13b both hold, the deformed-shape shell ratio does what no damping exponent could (T12). It would then be a lead for the Lean class of plan step 3, not a fix. Diagnostic only.
