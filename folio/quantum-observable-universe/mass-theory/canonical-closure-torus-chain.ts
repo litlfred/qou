@@ -1,42 +1,40 @@
 import { conjecture } from "../../schema/builders";
 
 /**
- * The canonical atomic word, once its averaged letters are resolved to a
- * crossing sign, is a chain form — each generator once, in order, as a single
- * power — so its closure is a linear connected sum of (2, odd)-torus knots
- * with one unknot, of bridge number exactly 2A+1, and Milnor's infimum of
- * total curvature over its isotopy class is 2π(2A+1).
+ * The canonical nuclear word (live Borromean-core ordering), with all its
+ * averaged letters resolved to one crossing sign, closes to a connected sum of
+ * A hyperbolic two-component nucleon links of bridge number 3, so mu = A+1,
+ * b = 2A+1 and Milnor's infimum of total curvature is 2pi(2A+1).
  *
- * Restated as a conjecture 2026-12-11 (bean qou-72du); the Seifert-form algebra is
- * prop:torus-knot-seifert-alexander. Exponent bookkeeping and the Seifert-form algebra are in
- * `lean/QOU/Mass/TorusKnotPages.lean` (sorry-free). The two topological
- * facts — composite closed braids, and removing a T(2,±1) band — and Milnor's
- * theorem are classical and cited; the chain form itself is verified exactly
- * for A ≤ 12 by `the_canonical_closure_is_a_chain_of_torus_links_probe.py`.
+ * Restated on the live word 2026-12-14 (owner card, issue #14291, bean qou-72du).
+ * mu = A+1 is prop:canonical-nuclear-word-components (Lean, sorry-free). The
+ * nucleon links and their bridge numbers are checked by
+ * `torus_chain_live_word_probe.py` (preregistered); the topological steps are cited.
  */
 export default conjecture({
   label: "conj:canonical-closure-torus-chain",
   tracking: ["qou-72du"],
   title:
-    "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
+    "The canonical closure is a chain of $A$ three-bridge nucleon links: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
   uses: [
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
+    "prop:canonical-nuclear-word-components",
     "prop:closed-braid-connected-sum",
     "prop:milnor-total-curvature-bridge",
-    "prop:torus-knot-seifert-alexander",
   ],
   cites: ["milnor1950", "birman1974"],
   tags: [
     "mass-theory",
     "knot-theory",
-    "torus-knots",
     "bridge-number",
+    "hyperbolic-links",
     "total-curvature",
     "fary-milnor",
     "draft",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-14", body: "Restated on the live canonical word (owner card 2026-12-14, verbatim \"Live Borromean word (Rec.)\", issue #14291). The earlier statement, a chain form with (2,odd)-torus-knot components, holds only for the grouped intra ordering superseded by the 2026-09-05 Borromean ruling (bean qou-hu1f); on the live word generator 3k recurs after 3k+1 in every block, checked for 12 isotopes with A <= 12 on both branches by the preregistered `torus_chain_live_word_probe.py`. The conclusions mu = A+1, b = 2A+1 and 2pi(2A+1) survive by a different route. mu = A+1 is now proved (prop:canonical-nuclear-word-components). Open: the locator of the shared-strand decomposition in birman1974; a checked source for bridge additivity of links (Schubert 1954 is for knots; Doll, Math. Ann. 294, 1992, is the candidate); Milnor's theorem for links; the nucleon-link identifications are SnapPy computations. The Seifert-form block prop:torus-knot-seifert-alexander is no longer used here, since no component is a (2,odd) torus knot." },
     { kind: "status", date: "2026-12-14", body: "Kept as a conjecture (case (b), tracked by qou-72du). The manifest no longer carries `lean: { ref: \"qou:QOU.Mass.TorusKnotPages.curvature_floor\", sorryFree: true, validation: \"not_checked\" }` or the tag `lean-formalised`: `curvature_floor` (in `BraidKnotOctonion/TorusKnotPages.lean`, unchanged) takes $\\mu = A+1$, $A$ knotted components and $\\mu + \\#\\text{knotted} \\le b$ as hypotheses and concludes $2A+1 \\le b$ by `omega`, so it formalises none of the chain form, the component count, the connected-sum decomposition, the bridge number or the curvature infimum. A Lean reference returns when the chain form and the component count are proved on a formal canonical word (qou-72du, item i)." },
     { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 1 and 4), tracked by qou-72du. The Lean-proved part, the unimodular Seifert form and the continuant of $T(2, 2g+1)$, is kept as prop:torus-knot-seifert-alexander. What remains open here: the chain form and exponent table (argued block by block, checked for $A \\le 12$, not formalised), and the topological steps, which rest on prop:closed-braid-connected-sum and prop:milnor-total-curvature-bridge, whose locators in birman1974 and milnor1950 could not be checked against the sources in two drain rounds. `curvature_floor` is the arithmetic step from $\\mu = A+1$ and $A$ knotted components to $b \\ge 2A+1$ only." },
     {

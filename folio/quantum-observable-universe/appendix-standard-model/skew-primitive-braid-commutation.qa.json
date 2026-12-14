@@ -19,8 +19,25 @@
         "reviewed_sha": "6b1e14922f76c0d0f9333274c028ce3ed602c05d",
         "evidence": "Blind re-review after fixes: statement matches the Lean (hypotheses and conclusion), Lean non-vacuous, narrative proof explains each step.",
         "notes": "First blind pass (a7f5934a) gave warn; index range, base case, K_i at q=1, F_i decomposition and uses[] were fixed before this pass."
+      },
+      {
+        "field_hash": {
+          "md": "d8bf5c56d6b2",
+          "ts": "56f7eeb52b92",
+          "lean": "86812ed2d295",
+          "lean_statement": "8ecedac5be09"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:03:55.017Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-13T21:58:02.315Z"
+  "updated_at": "2026-12-14T17:03:55.017Z"
 }

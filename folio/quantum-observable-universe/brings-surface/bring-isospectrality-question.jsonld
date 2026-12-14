@@ -15,6 +15,7 @@
   "title": "Spectral rigidity of Bring's surface (open)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-photon-response-determines-q",
+    "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel",
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",

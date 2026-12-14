@@ -29,7 +29,7 @@
     "hecke",
     "decomposition"
   ],
-  "leanRef": "qou:QOU.FeynmanEigenbasis.card_twoRowPartitions",
+  "leanRef": "qou:QOU.FeynmanEigenbasis.decomposition_proved_part",
   "text": "feynman-eigenbasis-decomposition.md",
   "leanSource": "feynman-eigenbasis-decomposition.lean",
   "provenance": "authored"

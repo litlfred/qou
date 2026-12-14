@@ -6,18 +6,18 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-14",
-      body: "Proved elsewhere: the decomposition is cited to Fulton–Harris (Prop. 3.12 and Ex. 4.6). The Lean reference checks only the dimension count $9 + 36 = \\binom{10}{2}$.",
+      body: "Proved in Lean (QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10, no sorry, standard axioms only): over $\\mathbb{C}$, $\\Lambda^2(\\mathbb{C}^{10}) = \\operatorname{grad}(V_{\\mathrm{std}}) \\oplus \\Lambda^2 V_{\\mathrm{std}}$ as $S_{10}$-stable subspaces, $\\operatorname{grad}$ injective and equivariant, both summands irreducible, of dimensions 9 and 36 (irreducibility proved for every $n$ in characteristic 0). $\\Lambda^2$ is modelled as alternating 2-tensors, shown equal to the span of wedges. Still cited (Fulton–Harris Ex. 4.6, tracked in qou-oarv): the partition labels $(9,1)$ and $(8,1,1)$, since Mathlib has no Specht modules.",
     },
   ],
   title: "$45 = \\dim \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
   lean: {
-    ref: "qou:QOU.WedderburnMass.exterior_square_decomposition",
+    ref: "qou:QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10",
   },
   cites: ["fulton-harris1991"],
   provedIn: {
     cite: "fulton-harris1991",
     locator:
-      "Lecture 3, §3.2, Prop. 3.12 (each exterior power Λ^k V of the standard representation V of S_d is irreducible) and Lecture 4, Ex. 4.6 (Λ^k V is the hook representation V_{(d-k,1^k)}); with C^d = 1 ⊕ V this gives Λ²C^10 ≅ V_{(9,1)} ⊕ V_{(8,1,1)}",
+      "Lecture 4, Ex. 4.6 (Λ^k V of the standard representation V of S_d is the Specht module of the hook (d-k,1^k)); cited only for the partition labels V_std = V_{(9,1)} and Λ²V_std = V_{(8,1,1)}. The decomposition, irreducibility and dimensions are proved in Lean (lean.ref); Prop. 3.12 (irreducibility of Λ^k V) is the classical source for the irreducibility.",
   },
   tracking: ["qou-oarv"],
   uses: [

@@ -31,8 +31,7 @@
   "defines": [
     "neutrino-knot"
   ],
-  "leanRef": "qou:QOU.Archimedean.Neutrino",
+  "leanRef": "qou:QOU.StandardModel.Particles.neutrinoWord",
   "text": "neutrino-knot.md",
-  "leanSource": "neutrino-knot.lean",
   "provenance": "authored"
 }
