@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4014ae7abfff",
+          "ts": "06f814863eb7",
+          "lean": "38b9abccdd34",
+          "lean_statement": "aa661bb7be01"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:14.374Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "minor",
+        "evidence": "Class B: statement (md:1-14) asserts three things (log extensive, linear defect -alpha(1-x)(1-y) vanishing only at x=1 or y=1, ceiling) but lean.ref resolves only to lean/QOU/Nuclear/InterfaceScalar.lean:219 linearForm_extensivity_defect ':= by ring' (the defect identity). logForm_extensive (:212), linearForm_not_extensive (:225), linearForm_ceiling (:235) exist but are outside the ref. Also md:40-43 cites measured values ('alpha ≈ 4.19 MeV', 'against their measured values') in the result body; log is an abstract OrderedLogComparison, not ln."
+      },
+      {
+        "field_hash": {
+          "md": "4014ae7abfff",
+          "ts": "6f7e420a91ab",
+          "lean": "8742f5e16906",
+          "lean_statement": "a0a6b5ae2017"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.040Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "Nuclear/InterfaceScalar.lean:575-587 package states log extensivity (for any OrderedLogComparison, Real.log instance in Transcendental/Nuclear/InterfaceScalarReal.lean:22), linear defect -a(1-x)(1-y), nonvanishing for a!=0,x!=1,y!=1, and ceiling a(tf-ta)<a*tf; matches md items and proof at equal-or-greater generality"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.040Z",
+  "source_hashes": null
+}

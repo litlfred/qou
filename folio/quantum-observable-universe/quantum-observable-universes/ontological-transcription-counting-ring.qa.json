@@ -1,0 +1,74 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "404454c5a626",
+          "ts": "5f4a141c2a39",
+          "lean": "002b99d1527d",
+          "lean_statement": "311b699054ff"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:16.653Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "lean/QOU/Core/OntologicalTranscriptionAndCountingTower.lean:556 'theorem distinguishable_mono ... ¬ IndistinguishableIn P (T.spec N) x y' — lean.ref covers only the permanent-separation clause of item 3; items 1, 2, 4 and the Pi_{N,M} clauses are separate decls in the same module (transcription_naturality, quantumUniverseVacuum_faithful, dyadic_blind_at_k_resolved_at_succ, jet_blind_at_N_resolved_at_succ, modelRefinementMap_*, excludesBenchmark_mono, ObservableAccuracyTower.distinguishable_of_intervalsSeparatedAt).",
+        "notes": "distinguishable_mono faithfully states item 3's 'x not~_{R_M} y => x not~_{R_N} y for N>=M' over ConstructiveCountingTower (coherent spec, proj), proved via indistinguishable_antitone, same induction as the narrative; no sorry/axiom in the module (grep). Proposed fix: add one conjunction theorem bundling items 1-4 from the existing decls and point lean.ref at it (or at the module)."
+      },
+      {
+        "field_hash": {
+          "md": "404454c5a626",
+          "ts": "6c956b964597"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:02.148Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "notes": "ontological_transcription_counting_ring has one conjunct per item (naturality + base-change surjection + vacuum faithfulness; dyadic and jet blindness; antitone indistinguishability, surjective/functorial/non-injective refinement maps, dyadic and jet strict refinement; width, benchmark exclusion, separation and distinct classes) over the same AetherProcess/ConstructiveCountingTower/ObservableAccuracyTower data as the statement; sorry-free; proof explains via ring-hom functoriality and quotients."
+      },
+      {
+        "field_hash": {
+          "md": "5020209959d6",
+          "ts": "5776a2ad1343"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:53.261Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Re-review after the End_C(1) → End_{D_R}(1_R) fix (#13390, owner card 2026-12-10). The Lean QuantumUniverse (QOU.Core.CategoricalFoundations) has C R-linear with unitEndEquiv R ≃ End(𝟙_C), i.e. the narrative's R-linear D_R, so quantumUniverseVacuum_faithful is about End_{D_R}(1_R): the fix brings the narrative into line with the Lean. Rest of the statement unchanged; the 2026-12-08 conjunct-by-conjunct pass (ontological_transcription_counting_ring) still applies."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "5020209959d6",
+          "ts": "5776a2ad1343"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:55.906Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Genuine categorical identities proved from Mathlib monoidal/rigid API; no True/sorry/axiom; compiled v4.24.0 single-threaded, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T23:51:55.906Z"
+}

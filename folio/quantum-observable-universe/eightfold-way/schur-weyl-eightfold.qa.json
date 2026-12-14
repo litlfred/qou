@@ -1705,8 +1705,46 @@
         "reviewed_at": "2026-09-03T09:01:41.379Z",
         "reviewed_sha": "44cf9583178048fd8c21fbe415611bb40fd08ef5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d5ccaed0598e",
+          "ts": "fd749c22b54e",
+          "lean": "6b99794195cd",
+          "lean_statement": "48bace0b9fcf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:45.656Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Headline (.md:1-4) asserts the 10, 8, 1 multiplets 'are the quantum Schur--Weyl partners of the Hecke algebra H_3(q) acting on V^{⊗3}'. Ref: 'theorem weyl_dim_alt_eq_zero_iff (N) : weylDimAlt N = 0 ↔ N < 3 := by unfold weylDimAlt; exact Nat.choose_eq_zero_iff' with 'def weylDimAlt (N) := N.choose 3' (:92) — one Mathlib lemma on a definition that encodes the cited hook-content value. The body's 'Pending' section is honest ('standard mathematics, with a proved arithmetic instance --- not proved'), but the italic statement itself is unscoped and the duality, the hook-content formula and the row cap are cited. Body also claims 'the N = 2 half of the duality is proved' (backed by BraidKnotOctonion/JimboActionKernel.lean) and that the GG triple's complex type 'is now proved rather than cited' (.md:131, backed by QOU/StandardModel/OctonionColourTripletComplexType.lean) — both real, but neither cited by name, and the second contradicts color-su3-from-g2-proof.md:77. Proof explains mechanism (row cap) well; dimension formulas check (2*C(N+1,3) = (N-1)N(N+1)/3).",
+        "notes": "Proposed fix: Add to the italic statement: 'conditional on quantum Schur--Weyl duality and the hook-content formula (cited); what is proved is the row-cap arithmetic (dim V_(1^3) = C(N,3) vanishes iff N < 3; channel sums at N = 2, 3)'. Or formalise dim V_(1^3) = finrank (exterior power ⋀^3 of K^N) = C(N,3) so the ref is not definitional. Harmonise the GG complex-type status with color-su3-from-g2."
+      },
+      {
+        "field_hash": {
+          "md": "c5d4c5b70cb7",
+          "ts": "9b4dded5dab5",
+          "lean": "6b99794195cd",
+          "lean_statement": "48bace0b9fcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:03:10.820Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. The statement now carries its conditions and cites (.md:1-8: dim V = 3, jimbo1986, fulton1997). It says what is proved: 'the row-cap arithmetic: dim V_(1^3) = C(N,3) vanishes iff N < 3, and the channel sums close at N = 2 and N = 3'. Matches weyl_dim_alt_eq_zero_iff (:101), decuplet_forces_three (:162), singlet_forces_three (:178) and schur_weyl_cube_split_two_three (:135) on weylDimSym/Mixed/Alt (:84-92). These equal the hook-content values C(N+2,3), (N-1)N(N+1)/3 and C(N,3), checked by hand: 10, 8, 1 at N = 3 and 4, 2, 0 at N = 2. The 'Pending' paragraph is honest about the tier. The N = 2 J"
+      }
     ]
   },
-  "updated_at": "2026-09-03T09:01:41.379Z",
+  "updated_at": "2026-12-08T00:03:10.820Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

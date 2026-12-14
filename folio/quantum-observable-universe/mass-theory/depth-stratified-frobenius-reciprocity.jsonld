@@ -15,7 +15,7 @@
   "title": "Frobenius-reciprocity ideal restriction at low curvature-rank",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-lr-tensor-character-bridge",
-    "papers/quantum-observable-universe/blocks/prop-chirality-from-frobenius-self-pairing",
+    "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing",
     "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
   ],
   "cites": [

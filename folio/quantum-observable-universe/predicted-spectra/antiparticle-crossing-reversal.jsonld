@@ -30,7 +30,7 @@
     "antiparticle",
     "crossing-energy"
   ],
-  "leanRef": "qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_of_words",
+  "leanRef": "qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_items_1_3",
   "text": "antiparticle-crossing-reversal.md",
   "leanSource": "antiparticle-crossing-reversal.lean",
   "provenance": "authored"

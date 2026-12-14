@@ -1,4 +1,4 @@
-The QOU framework requires exactly three calibration inputs from experiment: the leptonic mass scale $m_e$ (CAL-1), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ (CAL-2), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (CAL-3). Their numerical proxies are $m_e$, the ratio $m_\mu/m_e$ (which pins $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the first cohomology $H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})$ ([sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading)). All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the CAL-2 proxy, validating the framework-derived hadronic energy scale $\mathfrak{E}_0$.
+The QOU framework requires exactly three calibration inputs from experiment: the leptonic mass scale $m_e$ (CAL-1), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ (CAL-2), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (CAL-3). Their numerical proxies are $m_e$, the ratio $m_\mu/m_e$ (which pins $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the sign-twisted first cohomology $H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the CAL-2 proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale $\mathfrak{E}_0$ ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)).
 
 ## The three inputs
 
@@ -11,8 +11,9 @@ The QOU framework requires exactly three calibration inputs from experiment: the
 > **CAL-2 cross-check (not a separate input).** The free-neutron
 > $\beta$-decay Q-value $\mathfrak{Q}_\beta(n) = \hbar/P_{\mathrm{skew}}^{\beta}
 > = 0.78233355931 \pm 0.00000038$ MeV is the **proxy for CAL-2**. The
-> hadronic energy scale $\mathfrak{E}_0$ is framework-derived from
-> $(m_e, q_0)$; $\mathfrak{Q}_\beta$ computed from $q_0$ is scored at
+> candidate hadronic energy scale $\mathfrak{E}_0$ (backup to the Convention U-1
+> class unit $m_e/f$; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
+> is built from $(m_e, q_0)$ with no fourth calibration input; $\mathfrak{Q}_\beta$ computed from $q_0$ is scored at
 > $0.3254$ MeV ($-58.40\%$), the $T^3$ weight split of the Markov trace at
 > $z = q_0^3/(q_0^2+1)$ on the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$
 > ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)).
@@ -66,13 +67,12 @@ $m_e(\text{MeV}) / m_e(\text{natural}) \approx 4.57 \times 10^{-3}$ MeV.
 
 **CAL-2 realization — the hadronic energy scale $\mathfrak{E}_0$ and
 the $\mathfrak{Q}_\beta$ cross-check.** (CAL-3 proper is the meson scale
-$m_\pi$; see below.) The leptonic inputs ($m_e$, $q_0$) give a
-framework-derived hadronic scale in two forms — the single-Planck-tick value
+$m_\pi$; see below.) Under Convention U-1 ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)), the leptonic inputs ($m_e$, $q_0$) define a
+candidate backup hadronic scale in two forms — the order-zero value
 $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV and the tower-summed
 $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2)
-\approx 4.228$ MeV ([beta-decay energy scale](../nuclear-interactions/beta-decay-energy-scale.md)
-§"tower-summed form"). The free neutron $\beta$-decay Q-value
-calibrates $\mathfrak{E}_0$:
+\approx 4.228$ MeV ([beta-decay energy scale](../nuclear-interactions/beta-decay-energy-scale.md)). The free neutron $\beta$-decay Q-value
+provides a cross-check ratio for $\mathfrak{E}_0$:
 
 $$
   \mathfrak{E}_0^{(\text{cal})}
@@ -90,9 +90,10 @@ where $\Delta(\mathrm{net}) = h(h-2)/2$ is the symbolic NF
 difference between neutron and proton.
 The free neutron is the simplest hadronic decay — one
 crossing change ($\mathfrak{d} \to \mathfrak{u}$) inside
-one nucleon, no nuclear environment. Once $\mathfrak{E}_0$ is fixed,
+one nucleon, no nuclear environment. Once $\mathfrak{E}_0$ is chosen under Convention U-1, every $\mathfrak{E}_0$-scaled decay amplitude is determined without introducing a fourth empirical parameter.
+
 **$\mathfrak{Q}_\beta$ cross-check gap.**
-With the tower form $\mathfrak{E}_0^{\text{full}}$ active, the framework-derived value overshoots the calibrated value by $+1.75\%$. The geometric series direction does not close the $\mathfrak{Q}_\beta$ residual; it widens it. This leaves an explicit residual requiring categorical-derivation review.
+With the tower form $\mathfrak{E}_0^{\text{full}}$ active, the candidate backup value overshoots the typed-crossings cross-check ratio ($4.155$ MeV) by $+1.75\%$ ($+1.16\%$ against the untyped $4.179$ MeV ratio). The geometric series direction does not close the $\mathfrak{Q}_\beta$ residual; it widens it. This leaves an explicit residual requiring categorical-derivation review.
 
 **Fitting constraint.**
 The relation $\mathfrak{Q}_\beta = |\Delta(\mathrm{net})| \cdot \mathfrak{E}_0$ constitutes an ansatz. The unweighted $\mathrm{net}$ sum differs structurally from the Markov-trace weighted sums of the mass tower. Until resolved by direct per-braid computation, the $\mathfrak{Q}_\beta$-from-$q_0$ reproduction remains an unclosed cross-check.
@@ -137,8 +138,9 @@ all but three real parameters:
    orthogonal class ($\mathrm{Vol}(\mathrm{Hopf})=0$) genuinely
    independent of $(m_e, q_0)$ — the charged-pion mass $m_\pi$ fixes
    it (SDP-validated). The hadronic $\beta$-decay scale $\mathfrak{E}_0$
-   is *derived* from $(m_e, q_0)$ and cross-checked by
-   $\mathfrak{Q}_\beta$ (the CAL-2 proxy), so it is not the third
+   (backup to the Convention U-1 class unit $m_e/f$) is built from
+   $(m_e, q_0)$ with zero new empirical inputs and cross-checked by
+   $\mathfrak{Q}_\beta$ (the CAL-2 proxy), so it is not a fourth
    independent input. The three inputs correspond to the three
    physical sectors: shape ($q$, via $P_{\mathrm{skew}}^{\beta}$/CAL-2),
    leptonic size ($m_e$/CAL-1), meson scale ($m_\pi$/CAL-3).

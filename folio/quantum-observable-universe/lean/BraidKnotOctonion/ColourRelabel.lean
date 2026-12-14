@@ -67,9 +67,9 @@ theorem braid_commuting_fixes_singlet (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠
     (h12 : ∀ w, R12 q (Φ w) = Φ (R12 q w)) (h23 : ∀ w, R23 q (Φ w) = Φ (R23 q w)) :
     Φ (eps q) = fun a b c => Φ (eps q) 0 1 2 * eps q a b c := by
   have hs12 : R12 q (eps q) = (-q⁻¹) • eps q := by
-    rw [R12_eps q hq]; funext a b c; simp
+    rw [R12_eps q (isUnit_iff_ne_zero.mpr hq)]; funext a b c; simp [Ring.inverse_eq_inv]
   have hs23 : R23 q (eps q) = (-q⁻¹) • eps q := by
-    rw [R23_eps q hq]; funext a b c; simp
+    rw [R23_eps q (isUnit_iff_ne_zero.mpr hq)]; funext a b c; simp [Ring.inverse_eq_inv]
   apply singlet_unique q hq h2
   · rw [h12, hs12, map_smul]; funext a b c; simp
   · rw [h23, hs23, map_smul]; funext a b c; simp

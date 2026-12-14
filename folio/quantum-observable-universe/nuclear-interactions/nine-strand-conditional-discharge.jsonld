@@ -43,7 +43,7 @@
     "kirchhoff",
     "schwinger"
   ],
-  "leanRef": "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_package",
+  "leanRef": "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_full_package",
   "text": "nine-strand-conditional-discharge.md",
   "leanSource": "nine-strand-conditional-discharge.lean",
   "provenance": "authored"

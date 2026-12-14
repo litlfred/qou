@@ -1,0 +1,3 @@
+Truncating the Habiro expansion at strand count $n$ leaves a rational tail denominator $D(n)$ whose factors remain purely cyclotomic for $2 \le n \le 5$ and acquire non-cyclotomic polynomial divisors beginning at $n = 6$. That algebraic phase transition places a sharp keystone threshold at five strands.
+
+Above the containment threshold, removing any single component from a Brunnian channel collapses the multi-strand multiplier to its unsigned coordinate sum. The resulting jet-filtration binding grows extensively with particle count while geometric lower bounds rule out naive linear level-selection laws across the brane tower.

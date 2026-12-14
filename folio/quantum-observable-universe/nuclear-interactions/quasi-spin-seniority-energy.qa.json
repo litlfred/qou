@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1fe857114dae",
+          "ts": "7f6665786a6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:24:31.156Z",
+        "reviewed_sha": "5ea16ab3d2ea0fc1ec1dcf4e82eb8b2a229bda24",
+        "evidence": "Statement = number_iterate (N S+^k phi = (v+2k) S+^k phi) and pairing_eigen (-G S+ S- S+^k phi = E_v(k) S+^k phi, E_v(k) = pairingEnergy = -G k (Omega - v - k + 1)) over a commutative ring R and an R-algebra E, hypotheses exactly the two quasi-spin relations, S- phi = 0 and N phi = v phi. Narrative Steps 1-3 are the three Lean lemmas (number_iterate, lower_iterate_succ, pairing_eigen); Step 2 coefficient re-derived by hand: k(Omega-v-k+1) + (Omega-v-2k) = (k+1)(Omega-v-k). Matches Racah with [S+,S-] = N - Omega. Module compiled lean-direct rc=0, 0 sorry, standard axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:24:31.156Z"
+}

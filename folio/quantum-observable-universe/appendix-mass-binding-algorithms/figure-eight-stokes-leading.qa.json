@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d48532ab37ac",
+          "ts": "21e0bc68bc01",
+          "lean": "5aca3bf9e5c5",
+          "lean_statement": "8342775133a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:42:46.042Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Read statement, proof and Lean QCalculus.FigureEightStokesQSeries.figureEight_stokes_leading. Lean definitions of G^j_m (exponent n(n-1)/2+kn = n(n+1)/2+mn with m=k-1), E1, W_{-1} and both sandwiches match the statement; the bundled theorem gives W(0), det=2, 2S+(0), 2S-(0) over any CommRing and the halved form under IsLeftRegular 2 (= 2 not a zero divisor). Rechecked Steps 2-4 by hand. lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:42:46.042Z"
+}

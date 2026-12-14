@@ -1,6 +1,5 @@
-The projections are constructed from the torus averaging operator: for
-each weight $\lambda$ of the $T$-action, the $\lambda$-isotypic
-projector $e_\lambda$ is idempotent, and
-$\mathrm{wt}_0 = e_0$, $\mathrm{wt}_{\neq 0} = \mathrm{id} - e_0$.
+**Proof.** Once $\Omega^k(A)$ is graded by weight, as the [weight decomposition](#def:weight-decomposition) provides, the weight-zero projector is "take the weight-zero component and put it back", and everything follows from the single fact that doing this twice changes nothing. The complementary projector is defined as what is left over, so its properties are formal consequences.
 
-With the weights in hand the construction needs no averaging: on $\Omega^k(A) = \bigoplus_{\lambda \in \mathbb{Z}} \Omega^k(A)_\lambda$, $\mathrm{wt}_0$ is the projection onto the weight-$0$ summand. The Lean theorem `weight_decomposition_exists` proves, over any ring, that $\mathrm{wt}_0$ and $\mathrm{wt}_{\neq 0} = \mathrm{id} - \mathrm{wt}_0$ are idempotent, sum to the identity and annihilate each other.
+*$\mathrm{wt}_0$ is idempotent.* On a form $\alpha = \sum_\lambda \alpha_\lambda$, the projector $\mathrm{wt}_0$ extracts the component $\alpha_0$ and includes it back as a form of pure weight zero. Applied again, it extracts the weight-zero component of $\alpha_0$, which is $\alpha_0$ itself. A linear map on a direct sum is determined by its values on each summand, so it suffices to check this on each $\Omega^k(A)_\lambda$, where both sides are the inclusion for $\lambda = 0$ and zero otherwise.
+
+*The complement.* With $\mathrm{wt}_{\neq 0} = \mathrm{id} - \mathrm{wt}_0$, the sum $\mathrm{wt}_0 + \mathrm{wt}_{\neq 0}$ is $\mathrm{id}$ by definition. Expanding, $(\mathrm{id} - \mathrm{wt}_0)^2 = \mathrm{id} - 2\,\mathrm{wt}_0 + \mathrm{wt}_0^2 = \mathrm{id} - \mathrm{wt}_0$, and $\mathrm{wt}_0(\mathrm{id} - \mathrm{wt}_0) = \mathrm{wt}_0 - \mathrm{wt}_0^2 = 0$, both by the idempotency of $\mathrm{wt}_0$. $\square$

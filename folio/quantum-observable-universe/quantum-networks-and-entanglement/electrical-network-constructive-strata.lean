@@ -7,7 +7,7 @@ import MathlibExt.Electrical.ConstructiveStrataClassification
 /-!
 # Content-Block Formalisation: `prop:electrical-network-constructive-strata`
 
-Packages the four constructive base-ring strata of discrete electrical network theory from
+Packages the three constructive base-ring strata of discrete electrical network theory from
 `MathlibExt.Electrical.ConstructiveStrataClassification` (`0 sorry`, `0` custom axioms,
 `0` `ℝ`/`ℂ` imports):
 
@@ -22,8 +22,6 @@ Packages the four constructive base-ring strata of discrete electrical network t
 3. **Stratum 3 (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`):** nonvanishing of
    `kirchhoffTreePoly` and exact equality `effResComp (ringNetOfNetwork N) r a b = N.effRes a b`
    between computable Cramer/adjugate effective resistance and harmonic-existence `Network.effRes`.
-4. **Stratum 4 census (`discrete_electrical_needs_zero_real_completion`):** Dedekind/Archimedean
-   real completion is confined to the infinite-exhaustion real-limit bridge.
 
 -- Ref: [biggs1993] N. Biggs, Algebraic Graph Theory, 2nd ed. (1993), Ch. 4 & 6.
 -- Ref: [doyle-snell1984] P. G. Doyle, J. L. Snell, Random Walks and Electric Networks (1984).
@@ -81,14 +79,12 @@ theorem electrical_network_constructive_strata.{u} :
         clearedReboundForce ρ κ α β 0 < 0 ∧
         (∀ {y : R}, 0 ≤ y → κ * α < ρ * y → 0 < clearedReboundForce ρ κ α β y) ∧
         0 < (κ_in - κ_out) * D_sat)) ∧
-    ((∀ {V K : Type u} [Fintype V] [DecidableEq V]
+    (∀ {V K : Type u} [Fintype V] [DecidableEq V]
          [Field K] [LinearOrder K] [IsStrictOrderedRing K]
          (N : Network V K),
         N.Liouville → ∀ r a b : V,
           kirchhoffTreePoly (ringNetOfNetwork N) r ≠ 0 ∧
           effResComp (ringNetOfNetwork N) r a b = N.effRes a b) ∧
-      (∀ m : ElectricalModule,
-        m ≠ .realLimits ↔ (electricalModuleStratum m).1 ≠ .realArchimedeanBridge)) ∧
     -- Supplementary clauses of items 1 and 2: Laplacian sum, tree polynomial on `K₂` and `K₃`,
     -- energy positivity, and harmonic constancy on connected networks.
     ((∀ {V R : Type u} [Fintype V] [DecidableEq V] [CommRing R] (N : RingNet V R) (φ : V → R),
@@ -113,7 +109,7 @@ theorem electrical_network_constructive_strata.{u} :
          (N : OrdRingNetwork V R) (φ : V → R),
         0 ≤ ∑ x, φ x * N.toRingNet.lap φ x ∧
         (N.Connected → N.toRingNet.lap φ = 0 → ∀ x y : V, φ x = φ y))) := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, discrete_electrical_needs_zero_real_completion⟩,
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_,
     ⟨fun N φ => N.sum_lap φ, fun c => kirchhoffTreePoly_K2 c,
       fun x y z => kirchhoffTreePoly_K3_eq_kennelly_sum x y z, ?_⟩⟩
   · intro V G _ φ p n hp

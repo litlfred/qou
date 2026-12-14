@@ -6,8 +6,10 @@ export default proposition({
   title: "The Temperley–Lieb Bratteli walk: weights, the Markov trace at the first step, and recurrent reversals",
   uses: ["prop:q-step-identities"],
   proofs: ["prf:tl-bratteli-walk"],
+  cites: ["mathlib2020"],
   tags: ["temperley-lieb", "bratteli", "markov-trace", "random-walk"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (standing rule 2026-12-11). Items 1-3 and the uniform bound behind item 4 are in tl_bratteli_walk. Item 4's almost-sure reversal applies Levy's conditional Borel-Cantelli lemma (cited, mathlib2020) to that bound; Lean-formalisation bean qou-lkpr covers building the walk as a process and the almost-sure statement. Rule 3: old item 5 (three-strand block count; Lean only 1^2 + 2^2 = catalan 3) moved to new rem:tl-bratteli-walk-three-strands. The tl3_dim conjunct of the bundle now goes beyond the statement." },
     {
       kind: "status",
       date: "2026-11-30",

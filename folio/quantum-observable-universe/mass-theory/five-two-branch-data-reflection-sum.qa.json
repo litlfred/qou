@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1663ea349008",
+          "ts": "ae9add38b7c5",
+          "lean": "098056e05c8e",
+          "lean_statement": "b92d6a6907d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:19.678Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Item 1 (2 log y − 3 log(1−y) ∈ 2πiℤ when y² = (1−y)³, y, 1−y ≠ 0) is exp_branch_eq_one / branch_data_of_cubic; item 2 (for any Li with the reflection identity and integers ε_j, the stated sum) is sum_reflection_of_branch with hypotheses hrefl and hbranch exactly as stated. Inline proof: exp of the branch combination is y²/(1−y)³ = 1; solve for log(1−y_j) and sum the reflection identity. Sorry-free (the word occurs only in comments).",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:19.678Z"
+}

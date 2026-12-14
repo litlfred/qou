@@ -1,1 +1,1 @@
-The $q$-resolvent $R_q(s)$ is the unique morphism satisfying $(s + \widehat{\Delta_q}) \circ R_q(s) = \mathrm{id}$.
+Suppose $s + \widehat{\Delta_q}$ is invertible in $\mathrm{End}_{\mathbf{C}}(A)$. Then the $q$-resolvent $R_q(s) = (s + \widehat{\Delta_q})^{-1}$ is the unique morphism $R$ satisfying $(s + \widehat{\Delta_q}) \circ R = \mathrm{id}$.

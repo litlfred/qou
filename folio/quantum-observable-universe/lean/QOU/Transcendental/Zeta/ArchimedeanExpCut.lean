@@ -27,10 +27,11 @@ evaluation of a divided-power series, T3 geometric/measure step); speculations r
 `rem:rh-adelic-split`.
 
 Sorry-free, axiom-free.
+
+The other archimedean statements of this file are one per module in the `ArchimedeanExpCut/` chain; import `QOU.Transcendental.Zeta.ArchimedeanExpCut.ExpMemDpCut` for all of them.
 -/
 
 namespace QOU.Transcendental.Zeta.ArchimedeanExpCut
-
 open QOU.Core.LawvereCut QOU.Core.BracketCut
 open Filter Topology
 open scoped Nat
@@ -72,15 +73,5 @@ theorem dpCut_contains_of_hasSum (c : ℕ → ℝ) (C x : ℝ) (hc : ∀ j, |c j
     have h3 := abs_le.mp h1
     constructor <;> linarith [h3.1, h3.2]
   exact isClosed_Icc.mem_of_tendsto hlim hmem
-
-/-- **`e^x` as a located cut.** For real `x` and `2|x| ≤ n₀ + 2`, `Real.exp x` lies in the
-divided-power cut of `Σ x^j / j!` (coefficients `1`, bound `1`), which is located. -/
-theorem exp_mem_dpCut (x : ℝ) (n₀ : ℕ) (hx : 2 * |x| ≤ n₀ + 2) :
-    (dpCut (fun _ => (1 : ℝ)) 1 x (fun _ => by simp) n₀ hx).Contains (Real.exp x) ∧
-      (dpCut (fun _ => (1 : ℝ)) 1 x (fun _ => by simp) n₀ hx).Located := by
-  refine ⟨dpCut_contains_of_hasSum _ _ _ _ _ _ ?_, located_dpCut _ _ _ _ _ _⟩
-  have h := NormedSpace.expSeries_div_hasSum_exp ℝ x
-  rw [← Real.exp_eq_exp_ℝ] at h
-  simpa using h
 
 end QOU.Transcendental.Zeta.ArchimedeanExpCut

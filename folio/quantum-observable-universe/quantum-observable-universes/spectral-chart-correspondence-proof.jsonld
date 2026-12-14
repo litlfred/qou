@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof of the spectral chart correspondence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spectral-chart-correspondence",
-    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+    "papers/quantum-observable-universe/blocks/prop-spectral-chart-correspondence"
   ],
   "text": "spectral-chart-correspondence-proof.md",
   "provenance": "authored"

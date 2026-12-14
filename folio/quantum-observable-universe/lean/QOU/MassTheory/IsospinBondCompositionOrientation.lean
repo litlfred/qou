@@ -164,8 +164,8 @@ theorem s2_bond_comm_entry (q : K) (hq : q ≠ 0) :
       -((q ^ 2 - 1) ^ 2 * (q ^ 4 + 1)) / q ^ 5 := by
   rw [bond_eq q hq]
   simp [s2m]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 theorem s2_bond_comm_ne_zero (q : K) (hq : q ≠ 0) (h2 : q ^ 2 ≠ 1) (h4 : q ^ 4 + 1 ≠ 0) :
     s2m q * (s2m q * s3inv q) ^ 3 - (s2m q * s3inv q) ^ 3 * s2m q ≠ 0 := by

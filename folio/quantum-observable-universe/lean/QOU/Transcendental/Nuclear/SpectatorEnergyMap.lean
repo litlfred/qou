@@ -50,20 +50,25 @@ yet"), from an idle strand, and from the choice of global normalisation `[2]³`.
 The algebra (`SpectatorInvariant`, `epsP`, `epsN`, `trace_kron`, `spectator_of_additive`, …) is in
 `QOU.Core.SpectatorEnergyMap`, over an ordered commutative ring.
 
+## Readings retired to the cut layer (per-theorem strangler, batch 7)
+
+Seven real-parameter readings were retired to the Recycle Bin (fsh-guts,
+`retired-lean/transcendental-per-theorem`). Their content lives on as follows.
+* `log_spectatorInvariant` (`c·log + d` satisfies S), `common_factor_log_cell` (a common factor
+  `T` drops out of the log cell), `grouplike_weight` (`log(qⁱqʲ) = log qⁱ + log qʲ`) and
+  `cell_eq_eigen_gap` (`log(q·q) = 2 log q`) are each the additivity of the logarithm on a
+  product. On cuts that is one statement: `QOU.Core.LogCutMulPos.logCut_mulPos` (and
+  `logComp_mul_agree` for polynomial arguments), at any located real argument.
+* `routeT_cell` (the cell is `2·e0·log q` under `E = −k_BT_q·log ε`) and `routeD_cell` (the cell is
+  `2` in dictionary units) are `log_cell` at `c = −e0 q` and `c = −1/log q`. Likewise
+  `routeD_converted_eq_routeT` is `dictionary_unit` multiplied by `2`.
+
 Archimedean step: T1 eq_log_of_spectatorInvariant
 -/
 
 namespace QOU.QBeta.SpectatorEnergyMap
 
 open Real
-
-/-- Every logarithmic map is spectator invariant. -/
-theorem log_spectatorInvariant (c d : ℝ) :
-    SpectatorInvariant (fun x => c * Real.log x + d) := by
-  intro l x y hl hx hy
-  simp only
-  rw [Real.log_mul hl.ne' hx.ne', Real.log_mul hl.ne' hy.ne']
-  ring
 
 /-- **Spectator invariance plus continuity forces the logarithm.** -/
 theorem eq_log_of_spectatorInvariant (Φ : ℝ → ℝ) (hS : SpectatorInvariant Φ)
@@ -198,23 +203,6 @@ theorem kT_eq_e0 (q : ℝ) (hq : 1 < q) : (1 / (q - 1)) ^ 2 * ((q - 1) / q) = e0
   have h0 : q ≠ 0 := by linarith
   field_simp
 
-/-- **Route T cell.** The free-energy map `E = −k_B T_q·log ε` gives `2·(E₀/m_e)·log q`. -/
-theorem routeT_cell (q t D : ℝ) (hq : 1 < q) (ht : 0 < t) (hD : 0 < D) :
-    (-(e0 q) * Real.log (epsN q t D)) - (-(e0 q) * Real.log (epsP q t D))
-      = 2 * e0 q * Real.log q := by
-  have := log_cell (-(e0 q)) 0 q t D (by linarith) ht hD
-  simp only [add_zero] at this
-  rw [this]; ring
-
-/-- **Route D cell.** In the `β = ln q` dictionary's units the cell is exactly `2`. -/
-theorem routeD_cell (q t D : ℝ) (hq : 1 < q) (ht : 0 < t) (hD : 0 < D) :
-    (-Real.log (epsN q t D) / Real.log q) - (-Real.log (epsP q t D) / Real.log q) = 2 := by
-  have hl : Real.log q ≠ 0 := (Real.log_pos hq).ne'
-  have := log_cell (-1) 0 q t D (by linarith) ht hD
-  simp only [add_zero, neg_one_mul] at this
-  rw [← sub_div, this]
-  field_simp
-
 /-- **The two corpus temperatures disagree.** For `1 < q < 2` the dictionary's inverse temperature
 `ln q` is strictly below `def:quantum-temperature`'s `β_q = 1/ℏ_q = q/(q−1)`. -/
 theorem dictionary_beta_lt_quantum_beta (q : ℝ) (hq : 1 < q) (hq2 : q < 2) :
@@ -252,12 +240,6 @@ theorem dictionary_unit (q : ℝ) (hq : 1 < q) :
   have h0 : q ≠ 0 := by linarith
   field_simp
 
-/-- **Reconciled: route D, converted to the natural unit, is route T.** -/
-theorem routeD_converted_eq_routeT (q : ℝ) (hq : 1 < q) :
-    2 * (Real.log q / (1 / ((q - 1) / q)) * (1 / (q - 1)) ^ 2) = 2 * e0 q * Real.log q := by
-  rw [dictionary_unit q hq]
-  ring
-
 /-! ## S is not an extra axiom (owner: "should follow from QOU, no hidden symmetry axioms")
 
 S follows from two things the corpus already has:
@@ -272,13 +254,6 @@ S follows from two things the corpus already has:
 consequence, and together with continuity it is equivalent to additivity
 (`eq_log_of_spectatorInvariant`). The one assumption left is that a continuous ε → energy map
 exists at all, which is the question being asked. -/
-
-/-- **The grouplike weight has an additive exponent.** On a tensor pair of `K`-eigenvectors with
-weights `q^i`, `q^j`, the weight is `q^(i+j)`: `log_q` of a grouplike element is primitive. -/
-theorem grouplike_weight (q : ℝ) (hq : 0 < q) (i j : ℤ) :
-    Real.log (q ^ i * q ^ j) = (i + j) * Real.log q := by
-  rw [Real.log_mul (zpow_pos hq i).ne' (zpow_pos hq j).ne', Real.log_zpow, Real.log_zpow]
-  ring
 
 /-! ## The Gibbs reading on T³ sectors (the step named in §10)
 
@@ -308,25 +283,5 @@ theorem qd2_is_partition (q : ℝ) (hq : 0 < q) :
 In the Gibbs reading a common factor of the partition function is a spectator. The tower
 factor `T = 1/(1 − ℏ_q²)` and the shared lepton factor `L` both multiply `ε_n` and `ε_p`
 alike, so neither enters the cell. -/
-
-/-- **A common positive factor (tower `T`, shared lepton `L`, or their product) drops out of
-the log cell.** The cell stays `−2c·log q`. -/
-theorem common_factor_log_cell (c d q t D T : ℝ) (hq : 0 < q) (ht : 0 < t) (hD : 0 < D)
-    (hT : 0 < T) :
-    (c * Real.log (T * epsN q t D) + d) - (c * Real.log (T * epsP q t D) + d)
-      = -2 * c * Real.log q := by
-  have hP : 0 < epsP q t D := by unfold epsP; rw [Ring.inverse_eq_inv']; positivity
-  have hN : 0 < epsN q t D := by unfold epsN; simp only [Ring.inverse_eq_inv']; positivity
-  rw [Real.log_mul hT.ne' hN.ne', Real.log_mul hT.ne' hP.ne']
-  have := log_cell c d q t D hq ht hD
-  linarith
-
-/-- **The cell is the free-energy gap of the two eigen-channels of one crossing.** The Hecke
-generator has eigenvalues `q` and `−q⁻¹`; their ratio has size `q / q⁻¹ = q²`, and
-`−2c·log q = −c·log (q / q⁻¹)`. -/
-theorem cell_eq_eigen_gap (c q : ℝ) (hq : 0 < q) :
-    -2 * c * Real.log q = -c * Real.log (q / q⁻¹) := by
-  rw [Real.log_div hq.ne' (inv_ne_zero hq.ne'), Real.log_inv]
-  ring
 
 end QOU.QBeta.SpectatorEnergyMap

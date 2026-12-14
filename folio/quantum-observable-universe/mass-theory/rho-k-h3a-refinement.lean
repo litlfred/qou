@@ -199,4 +199,51 @@ theorem rho_k_refinement_degenerate (h : inst.atomData.abs_tr_M = 0) :
   rw [h, mul_zero] at hc
   exact hc.symm
 
+/-- Vanishing of `Δ_λ` on the carried partition list `Λ` suffices for the
+    correction sum over `Λ` to vanish. -/
+theorem blockCorrectionSum_eq_zero_of_mem {A : ℕ}
+    (data : RhoKAtomData A) (Δ : BlockBindingFraction A)
+    (partitions : List (List ℕ))
+    (hmem : ∀ lam ∈ partitions, Δ.delta lam = 0) :
+    blockCorrectionSum data Δ partitions = 0 := by
+  unfold blockCorrectionSum
+  induction partitions with
+  | nil => rfl
+  | cons lam rest ih =>
+    have hhead : Δ.delta lam = 0 := hmem lam List.mem_cons_self
+    have htail : ∀ l ∈ rest, Δ.delta l = 0 :=
+      fun l hl => hmem l (List.mem_cons_of_mem lam hl)
+    simp [hhead, ih htail]
+
+/-- Additive decomposition form `ρ_K = ρ_K^LO + S / |tr_M|` matching the
+    displayed formula of `prop:rho-k-h3a-refinement`. -/
+theorem rho_k_eq_LO_add_div (h : 0 < inst.atomData.abs_tr_M) :
+    inst.atomData.rho_K =
+      inst.atomData.rho_K_LO +
+        blockCorrectionSum inst.atomData inst.blocks inst.partitions
+          / inst.atomData.abs_tr_M := by
+  have hr := rho_k_h3a_refinement Z N h
+  linarith
+
+/-- Leading-order collapse when `Δ_λ = 0` for every `λ ∈ Λ` (the carried
+    partition list), matching the hypothesis stated in the prose. -/
+theorem rho_k_eq_LO_of_mem_partitions (h : 0 < inst.atomData.abs_tr_M)
+    (hmem : ∀ lam ∈ inst.partitions, inst.blocks.delta lam = 0) :
+    inst.atomData.rho_K = inst.atomData.rho_K_LO := by
+  have hr := rho_k_h3a_refinement Z N h
+  rw [blockCorrectionSum_eq_zero_of_mem _ _ _ hmem, zero_div, sub_eq_zero] at hr
+  exact hr
+
+/-- At a degenerate anchor (`|tr_M| = 0`), once the correction sum vanishes,
+    `RefinementConsistent` holds for **every** value `r : ℝ` of `ρ_K`, leaving
+    `ρ_K` completely unconstrained. -/
+theorem refinementConsistent_at_zero_unconstrained {A : ℕ}
+    (data : RhoKAtomData A) (Δ : BlockBindingFraction A)
+    (partitions : List (List ℕ))
+    (ht : data.abs_tr_M = 0)
+    (hs : blockCorrectionSum data Δ partitions = 0) (r : ℝ) :
+    RefinementConsistent { data with rho_K := r } Δ partitions := by
+  unfold RefinementConsistent blockCorrectionSum at *
+  simp [ht, hs]
+
 end QOU.BraidKnot

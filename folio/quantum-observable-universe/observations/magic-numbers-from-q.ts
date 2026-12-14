@@ -14,10 +14,15 @@ export default conjecture({
   ],
   lean: {
     ref: "qou:QOU.AtomicMass.magic_numbers_from_q",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-5zjp: what proves, refutes or supersedes this conjecture.",
+    },
     {
       kind: "deprecated",
       date: "2026-11-28",

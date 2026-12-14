@@ -4,10 +4,11 @@ export default proposition({
   label: "prop:confinement-sdp",
   title:
     "Confinement as semidefinite program with matrix Frobenius positivity",
-  lean: { ref: "qou:QOU.Mathlib.SDPStrongDuality.confinement_strong_duality",
+  lean: { ref: "qou:QOU.ParticleInteractions.confinement_sdp_optimal_pair",
     validation: "not_checked",
   },
   uses: ["prop:confinement-lp", "rem:hecke-algebra-from-braiding"],
+  cites: ["boyd-vandenberghe-2004"],
   tags: [
     "semidefinite-programming",
     "confinement",
@@ -19,6 +20,16 @@ export default proposition({
     "spectral-gap",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-14",
+      body: "Proved here (case (a)). Statement narrowed to the real matrix model it is proved in: $T$ symmetric, $\\pi_\\lambda$ positive semi-definite, $n_{\\mathrm{target}} > 0$; the Slater hypothesis is dropped because it always holds there. `lean.ref` moved from `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality` to `QOU.ParticleInteractions.confinement_sdp_optimal_pair` (sibling `confinement-sdp.lean`), which proves the full statement (items 1-3 on the primal side, the $Z_i$ multipliers, strong duality, and complementary slackness as the matrix equation $\\Phi^*(T - y_0^* I) = 0$) from the data alone; axioms `propext`, `Classical.choice`, `Quot.sound`. It does not use `ConfinementSDPData` or its `strong_duality` field. The declaration is basis-free (strangler `matrix-to-end`, owner 2026-12-12): $\Phi$, $T$, $\pi_\lambda$ are `Module.End ℝ (EuclideanSpace ℝ (Fin N))`, the pairing is `LinearMap.trace`, the $P_i$ are linear maps $\mathbb{R}^2 \to \mathbb{R}^N$ with adjoint for transpose, and it is the instance of `confinement_sdp_optimal_pair_of_finrank` (any real inner-product space of dimension $N \ge 1$). The proof is direct and spectral (a unit eigenvector for the least eigenvalue of $T$ gives the primal optimum, and pairing the dual slack with it bounds every dual point), so it no longer rests on the general conic-duality theorem `confinement_strong_duality`. The `provedIn` field (Boyd-Vandenberghe §5.9) is removed because the statement is machine-checked here; Boyd-Vandenberghe stays in `cites` and in the narrative proof's remark. Superseded statement sentence, verbatim: \"The primal optimum is attained whenever the program is feasible. If moreover the program is strictly feasible (there is $\\Phi_0 \\succ 0$ with $\\mathrm{tr}(\\Phi_0) = n_{\\mathrm{target}}$ satisfying items 1 and 2 strictly), then strong duality holds, the dual is attained, and complementary slackness applies as the matrix equation [...]\"",
+    },
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "General SDP conic duality, Slater strong duality, and matrix complementary slackness are cited (`provedIn`) to Boyd–Vandenberghe §5.9; `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality` machine-checks the strong-duality specialisation over $\\mathbb{R}$.",
+    },
     {
       kind: "note",
       date: "2026-12-07",

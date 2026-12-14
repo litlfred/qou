@@ -24,10 +24,12 @@ noncomputable def riemannXi (s : ℂ) : ℂ := (s * (s - 1) * completedRiemannZe
 theorem riemannXi_eq {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
     riemannXi s = s * (s - 1) * completedRiemannZeta s / 2 := by
   have h1 : (1 : ℂ) - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hs1)
-  have h2 : s - 1 ≠ 0 := sub_ne_zero.mpr hs1
   rw [riemannXi, completedRiemannZeta_eq]
-  field_simp
-  ring
+  congr 1
+  rw [one_div, one_div]
+  have e1 := mul_inv_cancel₀ hs0
+  have e2 := mul_inv_cancel₀ h1
+  linear_combination (s - 1) * e1 - s * e2
 
 /-- `ξ(0) = ξ(1) = 1/2`. -/
 theorem riemannXi_zero : riemannXi 0 = 1 / 2 := by simp [riemannXi]

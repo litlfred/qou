@@ -1268,6 +1268,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] `lean.ref` `QOU.YekutieliLifting` is a `structure` whose fields are the lifting criterion (`lift_of_vanishing`, `no_lift_of_nonzero`) and `persistence`; nothing is proved about the brane tower. `perpetual_obstruction` is an induction on the `persistence` field (honestly re-scoped 2026-11-15). S↔P: Step 2 says lift automorphisms are \"parameterised by the abelian sheaf 𝓑 of quantum characteristic classes\", conflating the band 𝓑 with classes (which are elements of H²(𝓑), not sections of 𝓑); Step 3 says the obstruction cocycle \"classifies the 𝓑-torsor structure on the set of lifts\", but torsors are classified in H¹; together with the gerbe language this is the same H² vs H³ degree question as prop:quantum-characteristic-classes-exists. The md's closing paragraph (H²(M,𝒪^×) ≅ H³(M,ℤ) = 0 on a closed surface, via the exponential sequence with H²(M,𝒪) = H³(M,𝒪) = 0) is correct, and it …"
+      },
+      {
+        "field_hash": {
+          "md": "df98aa86ad0e",
+          "ts": "34fb18171da1",
+          "lean": "9c30ddc1df51",
+          "lean_statement": "1ed37e8b5662"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-snrz-drain-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:42.164Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read statement, prf:yekutieli-lifting and yekutieli-lifting.lean. lift_iff is the group-level criterion (obstructionClass = 1 iff a lift exists) for a tower of central extensions; perpetual_obstruction and no_lift_of_persistent are the persistence induction with persistence as hypothesis, as the statement says. The gerbe-level form rests on the cited [yekutieli2010, Thm 4.17]; the gerbe hypothesis and the vanishing of H^2(M,O^x) on a closed surface are argued in the narrative and named there as not formalised."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2531,6 +2548,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.724Z",
+  "updated_at": "2026-12-08T00:06:42.164Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -6,4 +6,7 @@ export default remark({
   tags: ["glossary", "linear-algebra"],
   uses: [],
   defines: ["vector-space"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): ; Mathlib states this as a module over $K$." },
+  ],
 });

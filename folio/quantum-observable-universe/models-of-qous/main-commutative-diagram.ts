@@ -2,12 +2,12 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:main-commutative-diagram",
-  lean: { ref: "qou:QOU.diagram_commutes",
+  lean: { ref: "qou:QOU.main_commutative_diagram_square",
     validation: "not_checked",
   },
   title: "Main Commutative Diagram",
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration diagram_commutes chains three equalities that are fields of its input structure, one for each edge of the diagram; none of the edges is derived." },
+    { kind: "note", date: "2026-12-11", body: "The Lean declaration `main_commutative_diagram_square` states the diagram in the sense of the statement: the corners are types, the lower-right corner is a family of solution spaces indexed by the aether value, and from hypothesis 1 (the datum $q$ satisfies the coupling on every Levi form the top row produces) and hypothesis 2 (every transported section solves the transport equation at $q$) it derives that the left-bottom image of each jet lies in the solution space the top-right path selects. The older scalar `diagram_commutes` stays in the file and is no longer the linked declaration." },
     {
       kind: "note",
       date: "2026-08-23",

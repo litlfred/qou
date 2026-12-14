@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "82a04880266c",
+          "ts": "10c082ea2128",
+          "lean": "49b2af68b332",
+          "lean_statement": "3902561107fe"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:55.748Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "minor",
+        "evidence": "Class B (scope): lean.ref DeltaLambdaExponentKeystone.lean:259 mirror_baseline_cancels matches the .md 'Consequently' clause exactly (any AddCommGroup, arbitrary β, ζ, additive form as hypothesis). The .md's first assertion, bar-even statistics mirror-invariant and 'the bar-odd writhe is the unique distinguishing crossing statistic', is only in sibling decls (crossing_sum_mirror_invariant, averaged_count_mirror_invariant, atomWrithe_mirror_difference, :226-247) outside the ref, and 'unique' is formalised nowhere. Also: Lean docstring :213-222 carries measured splits (−1.34, −1.77)."
+      },
+      {
+        "field_hash": {
+          "md": "82a04880266c",
+          "ts": "efccd5907fed",
+          "lean": "8eb0f04ff7f3",
+          "lean_statement": "f48a6a8c9cdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.895Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "mirror-baseline-cancellation.lean mirror_baseline_cancellation_complete proves crossing-statistic formulas, mirror-invariance of both bar-even statistics, writhe mirror difference 4(Z-N), uniqueness of writhe (∃! i : Fin 3) and affine mirror-difference characterization over [CommRing R], and mirror_baseline_cancels over [AddCommGroup K] (0 sorry).",
+        "notes": "Created co-located complete bundle including uniqueness of writhe and repointed lean.ref."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T06:01:02.895Z"
+}

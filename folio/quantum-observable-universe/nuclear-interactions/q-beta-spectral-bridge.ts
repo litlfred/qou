@@ -4,23 +4,24 @@ export default conjecture({
   label: "conj:q-beta-spectral-bridge",
   renamedFrom: ["prop:q-beta-spectral-bridge"],
   lean: {
-    ref: "qou:QOU.Interactions.q_beta_spectral_bridge",
+    ref: "qou:QOU.Interactions.CorrectedReadout.bridge_refuted",
     validation: "not_checked",
   },
   title:
     "$\\mathfrak{Q}_\\beta$ spectral bridge: Form A (NF counit) and Form B (transfer-matrix log-ratio) are the same observable in different bases",
-  uses: ["prop:neutron-qvalue-symbolic"],
+  uses: ["prop:neutron-qvalue-symbolic", "prop:skein-polynomial-transfer-matrix"],
   cites: [
     "wenzl1988",
     "jones1985",
   ],
   computation: {
     engine: "mpmath",
-    script: "computations/gram-matrix-dual.py",
-    witness: "computations/gram-matrix-dual.witness.json",
+    script: "computations/q_beta_spectral_bridge_witness.py",
+    witness: "computations/q-beta-spectral-bridge.witness.json",
     status: "verified",
   },
   tags: [
+    "refuted",
     "q-beta",
     "spectral-bridge",
     "basis-change",
@@ -30,6 +31,7 @@ export default conjecture({
     "prediction",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "**Refuted as stated** (scope-limited negative: this pair of normalisations, not the ingredients). Owner ruling: Carl's own tap 2026-12-11 17:39Z, decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMCL1pX2jehr9BHtNUL5CeNP \"PR: new readout, D z, mark refuted\". The skein transfer matrix is read off its second row (prop:skein-polynomial-transfer-matrix, Lean SkeinTransfer.chain_readout, PR #13511); the first-column readout counted one crossing too many. Then V̂(pp)=z, V̂(nn)=z−h=1/(q(q²+1)), V̂(mix)=z−h/2, V_pp/V_nn=q⁴, Form B = 4 ln q·E₀/z, and A/B = z h(2−h)/(8 ln q) → 1/4 as q → 1, against the conjectured → 1 (Lean QOU.Interactions.CorrectedReadout.bridge_refuted). At q₀: A/B = 0.2748 vs conjectured 0.9595; Q_β^B = 2.851 MeV. No renormalisation of Form B adopted. Preregistered re-derivation: thread \"Re-derive the q-β spectral bridge\"." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: ALREADY-DEMOTED (2026-11-21), residual defect. Lean proves only rational identities in (h, z). The \"O(h²)\" expansion is evaluated at fixed q₀ (h ≈ 0.21), where an order symbol states nothing.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",

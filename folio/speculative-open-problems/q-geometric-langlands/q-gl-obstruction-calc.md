@@ -8,8 +8,10 @@ Hypothesis (H-tr) fails for the objects it names. An Euler class lives in $H^2(-
 Then:
 
 1. The **intrinsic $q$-curvature** $\mathcal{F}_q^{\mathrm{intr}} = \Theta^{-1}(\kappa_0) \in HH^2(\mathcal{U}_q, \mathrm{Ad})$ is non-zero whenever $\kappa_0 \neq 0$.
-2. A $q$-connection $\nabla_q$ is $q$-flat ([q-flat connection](#def:q-flat-connection)) when its connection-dependent curvature $\mathcal{F}_q^{\mathrm{conn}}$ vanishes. This condition does not involve $\kappa_0$, so $q$-flat connections can exist when $\kappa_0 \neq 0$; they then carry the intrinsic curvature of item 1. Lifting a $q$-flat connection through the [brane](quantum-observable-universe:rem:glossary-brane) tower to level $n$ requires $\kappa_0 \equiv 0 \pmod n$, that is, $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$.
+2. A $q$-connection $\nabla_q$ is $q$-flat ([q-flat connection](#def:q-flat-connection)) when its connection-dependent curvature $\mathcal{F}_q^{\mathrm{conn}}$ vanishes. This condition does not involve $\kappa_0$, so $q$-flat connections can exist when $\kappa_0 \neq 0$; they then carry the intrinsic curvature of item 1.
 3. At Kummer level $n$, the class $\kappa_0 \bmod n \in H^2(\mathcal{S}, \mathbb{G}_m)/n$ vanishes if and only if $n \mid \chi(A)$. Thus $q$-flat $G_q$-connections lift to level $n$ only when $n$ divides $|\chi(A)|$.
-4. For $\chi(A) \neq 0$, the condition $\kappa_0 \not\equiv 0 \pmod n$ holds at a density-$1$ set of Kummer levels $n \in \mathbb{Z}_{>0}$; this is the perpetual obstruction. The $q$-local systems exist as objects with intrinsic curvature, but their brane tower lifts are obstructed at cofinitely many levels.
+4. For $\chi(A) \neq 0$ and every $N$, there is a Kummer level $n > N$ with $n \nmid \chi(A)$ and $\kappa_0 \not\equiv 0 \pmod n$; this is the perpetual obstruction.
+
+The source also states that lifting a $q$-flat connection through the [brane](quantum-observable-universe:rem:glossary-brane) tower to level $n$ requires $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$, and that the obstruction holds at a density-$1$ set (cofinitely many) of levels; neither is proved here.
 
 The reduction is taken in $H^2(\mathcal{S}, \mathbb{G}_m)/n$, not in $H^2(\mathcal{S}, \mu_n)$: the Kummer sequence embeds $H^2(\mathcal{S}, \mathbb{G}_m)/n$ in $H^3(\mathcal{S}, \mu_n)$.

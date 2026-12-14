@@ -13,6 +13,7 @@ export default conjecture({
     "prop:three-halves-structural-factor",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj04 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "deprecated",
       date: "2026-11-28",

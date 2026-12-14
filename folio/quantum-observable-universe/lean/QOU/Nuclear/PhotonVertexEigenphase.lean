@@ -25,7 +25,7 @@ scored Q_β base is `V³` (`docs/audits/2026-11-20-qbeta-flavour-weight-split.md
 computes the trace and determinant of `V` and `V³` on the two-dimensional Hecke block
 `V_(2,1)`, using only the Hecke relation and the four character values that define that block.
 
-Results (generic `[Field R]`, `h = q − q⁻¹`):
+Results (generic `[CommRing R]`, `h = q − q⁻¹`):
 
 * `det_vertex`         : det V = 1.
 * `trace_vertex`       : tr V = −(1 + h²).
@@ -49,7 +49,7 @@ namespace QOU.QBeta.PhotonVertexEigenphase
 
 open Matrix
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Cayley–Hamilton for 2×2 matrices of determinant one, at the third power. -/
 theorem trace_cube_of_det_one (M : Matrix (Fin 2) (Fin 2) R) (hM : M.det = 1) :

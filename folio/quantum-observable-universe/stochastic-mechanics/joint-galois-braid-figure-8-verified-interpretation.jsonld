@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-joint-galois-braid-figure-8-verified",
     "papers/quantum-observable-universe/blocks/conj-joint-galois-braid-action",
-    "papers/quantum-observable-universe/blocks/prop-b1-figure-8-row-theorem"
+    "papers/quantum-observable-universe/blocks/conj-b1-figure-8-row-theorem"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-joint-galois-braid-figure-8-verified",
   "text": "joint-galois-braid-figure-8-verified-interpretation.md",

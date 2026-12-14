@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "rem:np-discrepancy-resolution",
-    "prop:chirality-from-frobenius-self-pairing",
+    "conj:chirality-from-frobenius-self-pairing",
     "prop:pair-graph-regime-trichotomy",
   ],
   tags: [
@@ -22,6 +22,7 @@ export default conjecture({
     "chirality",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-dnoz." },
     {
       kind: "deprecated",
       date: "2026-11-28",

@@ -24,6 +24,7 @@ export default remark({
     "benchmark",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): WatsonFccThomsonBlobCoulombClass, prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb" },
     {
       kind: "status",
       date: "2026-12-02",

@@ -15,6 +15,23 @@ export class MeshEngine {
         wasm.__wbg_meshengine_free(ptr, 0);
     }
     /**
+     * JSON `{"m2": r, "hbar": r | null, "nu": r | null, "k": k, "levels": n, "tail": b}` for
+     * the aether (`m2` is the forced shunt), or `{}` for any other mesh.
+     * @returns {string}
+     */
+    aether_info_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.meshengine_aether_info_json(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
      * Residues of the amplitude.
      * @returns {Uint32Array}
      */
@@ -82,11 +99,51 @@ export class MeshEngine {
         return v1;
     }
     /**
+     * Residues of the field-sum pressure `P = (L + m^2)^{-1} J` of the configuration; empty
+     * when `L + m^2` has no unit-pivot inverse in this ring.
+     * @returns {Uint32Array}
+     */
+    field_sum() {
+        const ret = wasm.meshengine_field_sum(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * The same configuration over the rationals, with q the integer last given to `set_q`:
+     * JSON `{"P": ["p/q", ...], "Q": ["p/q" | null, ...]}`, or `{"error": ...}`. Only for the
+     * aether with at most 64 levels.
+     * @returns {string}
+     */
+    field_sum_exact_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.meshengine_field_sum_exact_json(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
      * Foster's sum and `2 (|V| - 1)` as residues; empty when the Green function is not found.
      * @returns {Uint32Array}
      */
     foster() {
         const ret = wasm.meshengine_foster(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * Residues of `(L + m^2) a` for the current amplitude: the sources it would need. For
+     * empty aether this is zero in the bulk and non-zero only on the walls.
+     * @returns {Uint32Array}
+     */
+    implied_sources() {
+        const ret = wasm.meshengine_implied_sources(this.__wbg_ptr);
         var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
         wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
         return v1;
@@ -99,7 +156,8 @@ export class MeshEngine {
         return ret !== 0;
     }
     /**
-     * Kron-eliminate the last vertex (star-mesh). Returns `false` if its degree is not a unit.
+     * Kron-eliminate the last vertex (star-mesh; with a shunt or sources, the Schur complement
+     * of `L + m^2` and the effective charges). Returns `false` if the pivot is not a unit.
      * The amplitude loses that vertex.
      * @returns {boolean}
      */
@@ -157,6 +215,25 @@ export class MeshEngine {
         this.__wbg_ptr = ret[0] >>> 0;
         MeshEngineFinalization.register(this, this.__wbg_ptr, this);
         return this;
+    }
+    /**
+     * What an observer keeping only the first `keep` levels sees: Kron-reduce with the
+     * sources and solve. JSON `{"reduced": [...], "full": [...], "agree": bool,
+     * "shunt": [...], "charges": [...]}` (residues); `{"error": ...}` when a pivot is not a unit.
+     * @param {number} keep
+     * @returns {string}
+     */
+    observer_json(keep) {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.meshengine_observer_json(this.__wbg_ptr, keep);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
     }
     /**
      * Potential residues when a unit current enters at `source` and leaves at `sink`
@@ -221,6 +298,23 @@ export class MeshEngine {
         }
     }
     /**
+     * Set the amplitude to the quantum dimensions `[n + 1]` (empty aether). `false` when q is
+     * not a unit. Resets the step counter.
+     * @returns {boolean}
+     */
+    set_empty_aether() {
+        const ret = wasm.meshengine_set_empty_aether(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * Set the amplitude to the field-sum pressure. `false` when it does not exist here.
+     * @returns {boolean}
+     */
+    set_field_sum() {
+        const ret = wasm.meshengine_set_field_sum(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
      * Set q (reduced mod N). Returns `false` when q is not a unit (the pressure step is then
      * undefined).
      * @param {bigint} q
@@ -231,7 +325,8 @@ export class MeshEngine {
         return ret !== 0;
     }
     /**
-     * `"pressure"` or `"reemission"`.
+     * `"pressure"`, `"reemission"` or `"fieldsum"` (relax to the configuration's field-sum
+     * pressure at rate `nu_q = hbar_q / 2`).
      * @param {string} rule
      */
     set_rule(rule) {
@@ -241,6 +336,39 @@ export class MeshEngine {
         if (ret[1]) {
             throw takeFromExternrefTable0(ret[0]);
         }
+    }
+    /**
+     * Set the particle sources `J` (values reduced mod N).
+     * @param {BigInt64Array} j
+     */
+    set_sources(j) {
+        const ptr0 = passArray64ToWasm0(j, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.meshengine_set_sources(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Residues of the shunt to ground at each vertex (the forced aether shunt
+     * `[k+1] - (k+1)`, plus `hbar_q` on the last vertex when the tail is kept).
+     * @returns {Uint32Array}
+     */
+    shunt() {
+        const ret = wasm.meshengine_shunt(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * Residues of the particle sources `J`.
+     * @returns {Uint32Array}
+     */
+    sources() {
+        const ret = wasm.meshengine_sources(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
     }
     /**
      * Advance `count` steps. Returns the number taken (fewer only if q is not a unit).

@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1089",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "strangle-coev: route the mass-tower slot function by rate (67 -> 65)",
+  "decides": "Should PR #13515 land: strangle-coev: route the mass-tower slot function by rate (67 -> 65)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13515",
+      "url": "https://github.com/litlfred/qou/pull/13515"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:58:59Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:58:59Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "strangle-coev: route the mass-tower slot function by rate (67 -> 65)",
+  "createdAt": "2026-12-11T15:58:59Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13515",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13515",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

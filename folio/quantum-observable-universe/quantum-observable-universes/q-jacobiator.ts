@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-jacobiator",
-  lean: { ref: "qou:QOU.QJacobiator.q_jacobiator",
+  lean: { ref: "qou:QOU.QJacobiator.q_jacobiator_statement",
     validation: "not_checked",
   },
   title: "Jacobiator of the q-Lie bracket",
@@ -13,6 +13,11 @@ export default proposition({
     { mime: "image/svg+xml", url: "rendered/q-jacobiator-0.svg", blockIndex: 0, hash: "1aac21e2c547" },
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-08",
+      body: "The Lean reference q_jacobiator_statement bundles qbr_antisymm, the formula q_jacobiator, jac_zero_of_leibniz, and the Darboux witness darboux_jac_ne_zero (derivations of K[x, y, z], Θ = dz − y dx, ξ = ∂_z, U = zV, V = ∂_x + y∂_z, W = ∂_y; Jac_q evaluated on x is −q⁻¹(1 − q⁻¹)), with not_leibniz applied to it. The statement now names the Darboux model; extending non-vanishing to every point of a contact manifold by the Darboux theorem is a marked remark (cited geiges2008).",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

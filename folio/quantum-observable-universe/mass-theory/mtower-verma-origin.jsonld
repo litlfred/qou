@@ -12,7 +12,7 @@
   ],
   "label": "prop:mtower-verma-origin",
   "kind": "proposition",
-  "title": "Premise $P_f$ and the Verma log-determinant form of the radial factor, from slot additivity and totality on the base ring",
+  "title": "Premise $P_f$ from slot additivity, for either statistic",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
@@ -23,7 +23,7 @@
     "verma-module",
     "conditional"
   ],
-  "leanRef": "qou:QOU.MTower.SlotBarCovariance.slot_coeff_bar_invariant_any_statistic",
+  "leanRef": "qou:QOU.MassTheory.Backing.MtowerVermaOrigin.mtower_verma_origin",
   "text": "mtower-verma-origin.md",
   "provenance": "authored"
 }

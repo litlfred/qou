@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f524ed40900",
+          "ts": "733664382a94",
+          "lean": "f182d3828f1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T23:50:53.560Z",
+        "reviewed_sha": "7ca8b98388c041620f808a64ac8c13a55f3fef6c",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:equatorial-polar-kinetic-and-simplicial-hodge / prf:equatorial-polar-kinetic-and-simplicial-hodge and equatorial_polar_kinetic_and_simplicial_hodge_package in QOU/FluidDynamics/EquatorialPolarKineticAndSimplicialHodge.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T23:50:53.560Z"
+}

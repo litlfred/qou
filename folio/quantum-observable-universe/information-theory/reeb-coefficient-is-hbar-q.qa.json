@@ -1559,7 +1559,24 @@
         "reviewed_at": "2026-08-24T19:30:15.862Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e6b55681fef7",
+          "ts": "cedf033a5924"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:55.356Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.QBeta.GramSignature.reeb_coefficient_eq_hbar_q and dirac_coefficients_convex (QOU/Nuclear/GramSignature.lean:341,354, sorry-free): 1 - q^-1 = (q - 1)/q for q != 0 and q^-1 + (1 - q^-1) = 1."
+      }
     ]
   },
-  "updated_at": "2026-08-24T19:30:15.862Z"
+  "updated_at": "2026-12-09T23:26:55.356Z"
 }

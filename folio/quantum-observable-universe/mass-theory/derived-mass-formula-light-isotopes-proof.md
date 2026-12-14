@@ -1,5 +1,5 @@
 The Wedderburn 3-term correction is the paper's
-[Wedderburn mass formula](#thm:wedderburn-mass-formula) with $\alpha = m_e \cdot 8G$ from
+[three-invariant atomic mass](#rem:wedderburn-functional-atomic-reading) with $\alpha = m_e \cdot 8G$ from
 [binding scale](#conj:binding-scale-catalan).
 The functionals $\Phi_1, \Phi_2, \Phi_3$ are evaluated using only
 inter-nucleon generators of the :refterm[atomic braid]{#atomic-braid}: this convention isolates

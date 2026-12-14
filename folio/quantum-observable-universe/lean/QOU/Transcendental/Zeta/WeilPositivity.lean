@@ -46,10 +46,13 @@ unique); that is not used.
 This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are cited
 equivalences turning RH into a positivity or growth statement. Archimedean step: T2 (the
 Mellin transform and the zeros of `ξ` live at the real place).
+
+Archimedean step: T1 differentiable_riemannXi
+
+The other archimedean statements of this file are one per module in the `WeilPositivity/` chain; import `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity` for all of them.
 -/
 
 namespace QOU.Transcendental.Zeta.Weil
-
 open Complex ComplexConjugate
 open scoped ComplexOrder
 
@@ -118,18 +121,6 @@ theorem re_half_of_xi_eq_zero (hRH : RiemannHypothesis) {ρ : ℂ} (h : riemannX
     exact hζ rfl
   · exact h1
 
-/-- **RH ⇒ Weil positivity.** Every term is `mult(ρ) |ĝ(ρ)|² ≥ 0`. -/
-theorem weilPositivity_of_RH (hRH : RiemannHypothesis) : WeilPositivity := by
-  intro g _ W hW
-  refine HasSum.nonneg (fun ρ => ?_) hW
-  by_cases hρ : riemannXi ρ = 0
-  · rw [weilTerm, one_sub_conj_of_re_half (re_half_of_xi_eq_zero hRH hρ), mul_conj]
-    have : ((zeroMult ρ : ℂ) * ((normSq (mellin g ρ) : ℝ) : ℂ)) =
-        (((zeroMult ρ : ℝ) * normSq (mellin g ρ) : ℝ) : ℂ) := by push_cast; ring
-    rw [this]
-    exact Complex.zero_le_real.mpr (mul_nonneg (Nat.cast_nonneg _) (normSq_nonneg _))
-  · simp [weilTerm, zeroMult_eq_zero hρ]
-
 /-- **Weil's criterion, converse half (cited, not formalised).** Positivity of Weil's
 functional implies the Riemann hypothesis.
 Refs: A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Comm.
@@ -140,9 +131,5 @@ Math. 27 (2021), arXiv:2006.13771. -/
 class WeilCriterion : Prop where
   /-- Weil positivity implies RH. -/
   rh_of_positivity : WeilPositivity → RiemannHypothesis
-
-/-- **Weil's criterion:** under the cited converse, RH is equivalent to Weil positivity. -/
-theorem rh_iff_weilPositivity [WeilCriterion] : RiemannHypothesis ↔ WeilPositivity :=
-  ⟨weilPositivity_of_RH, WeilCriterion.rh_of_positivity⟩
 
 end QOU.Transcendental.Zeta.Weil

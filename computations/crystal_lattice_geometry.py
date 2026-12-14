@@ -164,6 +164,10 @@ class BraidGeometry:
                     s += w[i] * w[j] / d ** kernel
             return s
 
+        exact = self._vsepr_exact(n_bond, n_lone, double_bonds, kernel)
+        if exact is not None:
+            return exact
+
         from scipy.optimize import minimize
         rng = np.random.default_rng(seed)
         best = None
@@ -181,6 +185,31 @@ class BraidGeometry:
         light = np.argsort(w[:n_bond])[:2]
         i, j = int(light[0]), int(light[1])
         return float(np.degrees(np.arccos(np.clip(np.dot(p[i], p[j]), -1, 1))))
+
+    def _vsepr_exact(self, n_bond: int, n_lone: int, double_bonds: int,
+                     kernel: float) -> Optional[float]:
+        """Certified stationary angle for the symmetric domain sets (was the
+        random-restart Nelder–Mead below; agrees with it to its xatol).
+
+        AX₄ is the regular tetrahedron, arccos(−1/3). AX₃E (C3v), AX₂E₂ (C2v)
+        and the planar AX₂Y (C₂H₄) reduce to one or two angles; see
+        vsepr_c2v_stationary. Other sets keep the numerical minimiser."""
+        from vsepr_c2v_stationary import (  # noqa: E402
+            c2v_vsepr_bond_angle_deg, c3v_vsepr_bond_angle_deg,
+            planar3_vsepr_bond_angle_deg, tetrahedral_angle_deg)
+        from mpmath import mp
+        q = mp.mpf(self.q)
+        if (n_bond, n_lone, double_bonds) == (4, 0, 0):
+            th = tetrahedral_angle_deg()
+        elif (n_bond, n_lone, double_bonds) == (3, 1, 0):
+            th = c3v_vsepr_bond_angle_deg(q, q ** 3, kernel)
+        elif (n_bond, n_lone, double_bonds) == (2, 2, 0):
+            th = c2v_vsepr_bond_angle_deg(q, q ** 3, kernel)
+        elif (n_bond, n_lone, double_bonds) == (3, 0, 1):
+            th = planar3_vsepr_bond_angle_deg(q, q ** 2, kernel)
+        else:
+            return None
+        return float(th)  # float64-ok: BraidGeometry reports float64 degrees
 
     def predict_angle(self, n_bond: int, n_lone: int, shell_n: int = 2,
                       double_bonds: int = 0) -> dict:

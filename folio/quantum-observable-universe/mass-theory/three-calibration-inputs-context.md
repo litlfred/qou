@@ -16,8 +16,7 @@ $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 \hbar/P_{\mathrm{skew}}^{\beta}$. $m_\mathfrak{e}$ sets the unit, so the
 (dimensionless) modulus $q_0$ is pinned by the ratio $m_\mu/m_\mathfrak{e}$
 — the ideal proxy for CAL-2. The computed values take the numerical pin on
-the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead
-([which pin the numbers use](#rem:epistemic-status-of-calibrations)).
+the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead.
 
 $\mathfrak{Q}_\beta$ is the measured proxy for CAL-2, a calibration cross-check
 ([calibration inputs](#rem:calibration-inputs)). Because the modulus is overdetermined,
@@ -42,14 +41,16 @@ $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderbur
 - $q_0$ is a canonical constant *only* via CAL-2; downstream compute
   must carry $q_0$ symbolically as long as possible and substitute
   the CAL-2 exact algebraic values at the final reporting step.
-- $\mathfrak{E}_0$ has two framework-derived forms and one CODATA \cite{codata2022}
-  cross-check, all related by the brane-tower correction $1/(1-\hbar_q^2)$:
+- $\mathfrak{E}_0$ has two Convention U-1 candidate backup forms (built from
+  $(m_e, q_0)$ with no fourth empirical input; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
+  and one CODATA \cite{codata2022}
+  cross-check, with the two candidate forms related by the full-tower factor $1/(1-\hbar_q^2)$:
     - $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV
-      (single Planck-tick, CAL-1 + CAL-2 only),
+      (order-zero backup, CAL-1 + CAL-2 only),
     - $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2) \approx 4.228$ MeV
-      (tower-summed, CAL-1 + CAL-2 only),
+      (tower-summed backup, CAL-1 + CAL-2 only),
     - $\mathfrak{E}_0^{(\text{cal})} = \mathfrak{Q}_\beta(n)/|\Delta(\mathrm{net})| \approx 4.155$ MeV
-      (CAL-3 cross-check via CODATA).
+      (CAL-2 cross-check via CODATA).
   See the [notation register](../notation/notation-register.md) energy
   row and the [collisions note](../notation/notation-collisions.md)
   for the convention $\mathfrak{E}_0 \neq \mathfrak{Q}_\beta(n)$ (they differ by
@@ -75,7 +76,8 @@ The framework forbids:
   it may not be supplemented by independent fits to $m_e$, $m_\mu$,
   $m_\tau$, or any other mass.
 - *A second hadronic scale*. $m_{\pi^{\pm}}$ is the CAL-3 proxy; the
-  hadronic energy scale $\mathfrak{E}_0$ is derived from CAL-1 + CAL-2,
+  candidate hadronic energy scale $\mathfrak{E}_0$ is formed from CAL-1 + CAL-2
+  under Convention U-1 without a fourth empirical input,
   and $\mathfrak{Q}_\beta(n)$ is the CAL-2 proxy — neither is an
   independent fourth input. Proton mass, neutron mass,
   and all nuclear binding energies must be derived from

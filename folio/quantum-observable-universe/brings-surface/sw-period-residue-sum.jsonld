@@ -14,16 +14,17 @@
   "kind": "proposition",
   "title": "The Seiberg–Witten period is an algebraic residue sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation",
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-sw-period-residue-sum"
   ],
   "cites": [
-    "references/donagi1997"
+    "references/donagi1997",
+    "references/forster1981",
+    "references/ahlfors1979"
   ],
-  "leanRef": "qou:QOU.Brings.period_eq_zero_of_total_residue_vanishes",
   "text": "sw-period-residue-sum.md",
   "leanSource": "sw-period-residue-sum.lean",
   "provenance": "authored"

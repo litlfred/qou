@@ -18,7 +18,7 @@ export default remark({
     "adjoint-character",
   ],
   lean: { ref: "qou:QOU.MassTheory.gram_weighted_qvalue",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:typed-garside-element", "prop:frobenius-gram-matrix", "def:transfer-matrix-operator"],
 });

@@ -12,7 +12,7 @@ $$
 
 where $\hbar_q = (q-1)/q$. At the aether $q_0 \approx 1.110$, $\hbar_q^2 \approx 9.8 \times 10^{-3}$, meaning each new rung tightens the prediction by approximately $100\times$ (see [Table](#tbl:categorical-chain-convergence-mechanisms-table-data)).
 
-The truncation depth this gives for free-neutron $\beta$-decay is recorded in [this remark](#rem:categorical-chain-convergence-mechanisms-neutron-truncation).
+The truncation depth this bound yields for free-neutron $\beta$-decay at $1\,\mathrm{ppb}$ is evaluated immediately after the convergence table.
 
 ## Mechanism 2: Inter-knot locality
 

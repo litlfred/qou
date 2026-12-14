@@ -905,6 +905,16 @@ theorem surviving_generations_eq_three_five_seven_of_hypothesis
     have hz := (ctx.fundamentalGen_iff_zero_threeKnotWidth 9 hadm.2.2.2).mp h9
     linarith
 
+/-- **Refutation of `CompositeT29DecayExclusionHypothesis` on Bounded/Subadditive Towers:**
+Any model whose single-braid energy satisfies `E(9) ≤ 3 · E(3)` (including the bounded
+colour-fidelity slot tower `ProtonTowerBound`) contradicts `energy_t29_superadditive`. Together
+with the corpus transition to the `N5` Whitehead connector ladder (`MuonN5ConnectorAndFrechet`),
+this formally retires `CompositeT29DecayExclusionHypothesis`. -/
+theorem not_compositeT29DecayExclusion_of_subadditive
+    (ctx : CompositeT29DecayExclusionHypothesis K)
+    (hsub : ctx.energyMap 9 ≤ 3 * ctx.energyMap 3) : False :=
+  not_lt_of_ge hsub ctx.energy_t29_superadditive
+
 end ResolventThresholdInstability
 
 end QOU.StandardModel.CompositeT29ThresholdInstability

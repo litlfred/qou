@@ -285,7 +285,7 @@ noncomputable def kummerSurfaceData_tet (n : ℕ) [NeZero n] :
 omit [IsTopologicalGroup G] [DiscreteTopology G] in
 /-- The 2-cocycle with value `g` on the oriented face `(1,2,3)` and `1` elsewhere,
 when no point of `X` lies in all four sets. -/
-noncomputable def faceCocycle (hE : ∀ x : X, ∃ m : Fin 4, x ∉ U m) (g : G) :
+def faceCocycle (hE : ∀ x : X, ∃ m : Fin 4, x ∉ U m) (g : G) :
     TwoCocycle U (contPresheaf X G) where
   ev i j k T _ _ _ := (ContinuousMap.const T (g ^ tri i j k) : C(T, G))
   ev_precomp _ _ _ _ _ _ _ _ _ := rfl

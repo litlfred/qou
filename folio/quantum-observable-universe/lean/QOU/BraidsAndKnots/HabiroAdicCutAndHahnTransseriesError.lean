@@ -211,13 +211,10 @@ variable {R : Type*} [CommRing R]
 /-- **Formal `< M` truncation of a Hahn series** `f : HahnSeries Γ R` over any linearly ordered
 abelian group `Γ`: keeps all monomials of exponent `g < M` and zeroes `g ≥ M`. -/
 noncomputable def hahnTruncLt (f : HahnSeries Γ R) (M : Γ) : HahnSeries Γ R where
-  coeff g := by
-    classical
-    exact if g < M then f.coeff g else 0
+  coeff g := if g < M then f.coeff g else 0
   isPWO_support' := by
     refine f.isPWO_support.mono fun g hg => ?_
     simp only [Function.mem_support] at hg ⊢
-    classical
     by_cases hlt : g < M
     · rwa [if_pos hlt] at hg
     · rw [if_neg hlt] at hg
@@ -230,13 +227,11 @@ noncomputable def hahnRemGe (f : HahnSeries Γ R) (M : Γ) : HahnSeries Γ R :=
 omit [AddCommGroup Γ] in
 theorem coeff_hahnTruncLt_of_lt (f : HahnSeries Γ R) {g M : Γ} (h : g < M) :
     (hahnTruncLt f M).coeff g = f.coeff g := by
-  classical
   simp [hahnTruncLt, h]
 
 omit [AddCommGroup Γ] in
 theorem coeff_hahnTruncLt_of_ge (f : HahnSeries Γ R) {g M : Γ} (h : M ≤ g) :
     (hahnTruncLt f M).coeff g = 0 := by
-  classical
   simp [hahnTruncLt, not_lt.mpr h]
 
 omit [AddCommGroup Γ] in

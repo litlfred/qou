@@ -38,14 +38,28 @@ in the $\omega$-realisation (§6.2 of the same reference).
 | 0 | $\exp_q$, scalars | algebraic numbers |
 | 1 | $\log_q$ | $\log\alpha$, $\alpha \in \overline{\mathbb{Q}}$ (Baker class) |
 | 2 | $\mathrm{Li}_2^q$ | hyperbolic 3-mfld volumes (Bloch–Wigner regulator) |
-| $n$ | $\mathrm{Li}_n^q$ | weight-$n$ multiple polylogs (Goncharov motivic) |
+| $n$ | $\mathrm{Li}_n^q$ | weight-$n$ classical polylogs; all weight-$n$ multiple polylogs only for $n \leq 3$ |
+
+The index $n$ in this table is the weight of the period, not its depth in the
+filtration $D$ above: $\mathrm{Li}_n$ has weight $n$ and depth $1$. The last row
+is exhaustive only up to weight $3$. Every multiple polylogarithm of weight $2$
+is a combination of $\mathrm{Li}_2$ values and products of logarithms, for
+example $\mathrm{Li}_{1,1}$ in terms of $\mathrm{Li}_2$; in weight $3$,
+$\mathrm{Li}_{2,1}$ and $\mathrm{Li}_{1,1,1}$ reduce to $\mathrm{Li}_3$ modulo
+products \cite[§1.1, §3.1, Prop. 1]{gangl2016-weight4} \cite[p. 309]{lewin1981}
+\cite{goncharov1995}. In weight $4$ this stops: not every multiple
+polylogarithm reduces to $\mathrm{Li}_4$, and a depth-$2$ function such as
+$\mathrm{Li}_{3,1}$ is needed \cite[§3.3, Thm. 17]{gangl2016-weight4}. So for
+$n \geq 4$ the grouplikes $\mathrm{Li}_k^q$, $k \leq n$, can reach at most the
+part of the weight-$n$ periods spanned by classical polylogarithms and their
+products.
 
 ### Structural content of the statement
 
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
 into algebra. The categorical analog already in this paper —
-[Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique),
+[Uniqueness of the categorical Laplace transform](#conj:categorical-laplace-unique) (conjectured),
 [`q-resolvent`](#def:q-resolvent) — does exactly this for $\mathcal{H}_q$.
 What it does *not* yet pin down is **which algebraic relations on
 $\mathcal{H}_q$ survive $\tau_{\mathrm{arch}}$ and which do not**. The
@@ -95,8 +109,8 @@ period theory:
 1. **Inclusion $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$:**
    reduces to showing $\tau_{\mathrm{arch}}$ commutes with iterated
    integration; for the categorical Laplace transform this is the
-   monoidality result already proved
-   ([Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique)).
+   [monoidality conjecture](#conj:categorical-laplace-monoidal)
+   (with the [uniqueness conjecture](#conj:categorical-laplace-unique)).
 2. **Sharpness ($\mathcal{P}_n / \mathcal{P}_{n-1}$ non-trivial in
    image):** depth-2 case is the Bloch–Wigner regulator
    \cite{bloch2000,suslin1991} realised by hyperbolic 3-manifolds.

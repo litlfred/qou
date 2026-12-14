@@ -68,6 +68,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Open conjecture, tracked by bean qou-5b08 (prove, cite as proved elsewhere, refute, or retire with the owner's consent).",
+    },
+    {
       kind: "caveat",
       date: "2026-11-28",
       body: "**Vacuous Lean.** The `canonical` instance sets every field to 0; two `def`s return `True`. After unfolding α := 1/(q[9][10]) the claim is χ^{dressed}_{(2,2)} = h·(dim_q V_{(2,2)})², which is precise once the dressed character is defined; it is not stated in Lean. Residual items (CAL-1) are by design.",

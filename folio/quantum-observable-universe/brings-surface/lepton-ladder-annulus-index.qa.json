@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4d45592a2327",
+          "ts": "96a04c581b40"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:02:26.136Z",
+        "reviewed_sha": "a1d151509226b3fcc7b4c19523186a72597b047b",
+        "evidence": "H4 is LadderSpanHypothesis (Seifert profile of each ladder link = Alexander-span profile). ladder_genIndex_of_span gives indices 0, 1, 2 for e, mu, tau from the span profiles (0,0), (1,0), (1,1) computed by decide (ladder_genIndex), which is the narrative proof. The least-crossing remarks are cited from Rolfsen and stated as not proved here.",
+        "notes": "Narrative–Lean review for PR #10137 (2026-12-11)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:02:26.136Z"
+}

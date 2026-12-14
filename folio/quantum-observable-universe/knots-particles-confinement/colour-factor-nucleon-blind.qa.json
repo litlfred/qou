@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "77e606b10854",
+          "ts": "f19490f2a72c",
+          "lean": "2eb95373b6a3",
+          "lean_statement": "27344e1dda9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:51.772Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "colour-factor-nucleon-blind.lean:24-30 states all three items over any Field R, q ≠ 0, q^2+1 ≠ 0, arbitrary C : Fin 4 → Matrix m m R, every x : FreeAlgebra R (Fin 4): 'Pc q * rhoAc C q x = rhoBc C q x * Pc q' (Pc = 1 ⊗ₖ P q), trace((M ⊗ₖ 1) * rhoBc) = trace((M ⊗ₖ 1) * rhoAc) for all M, and 'q ^ 2 * tauNc C Kc q x = tauPc C Kc q x'. rhoAc/rhoBc are FreeAlgebra.lift of C i ⊗ₖ genA/genB (ColourTensorNucleonBlind.lean:59-66), genA/genB the concrete W_p/W_n letters (Nuclear/NucleonSplitSingleElement.lean:82-87). Sorry-free. Narrative proof (intertwining on generators, closure, trace cyclicity, scalar weights) is the Lean argument."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:51.772Z"
+}

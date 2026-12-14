@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1039",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "bean qou-ifuw: formalise (I)/(P) for the Markov trace on H_n",
+  "decides": "Should PR #13454 land: bean qou-ifuw: formalise (I)/(P) for the Markov trace on H_n?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13454",
+      "url": "https://github.com/litlfred/qou/pull/13454"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:41:06Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:41:06Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "bean qou-ifuw: formalise (I)/(P) for the Markov trace on H_n",
+  "createdAt": "2026-12-11T14:41:06Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13454",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13454",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

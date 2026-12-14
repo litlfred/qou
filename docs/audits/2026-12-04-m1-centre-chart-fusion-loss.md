@@ -375,6 +375,49 @@ A u₃ at this point needs three more pieces, each a modelling choice to be sett
 words at complex q (their coefficients are polynomials in h, which becomes imaginary), the centre chart on complex
 traces (Σ[J+1]|t_J|²/d_J), and the slot function f at |q| = 1.
 
+**u₃ at the unitary point, and where it stops** (`computations/probes/mtower/m1_unitary_q_u3_probe.py`, output
+`.K6.out.txt`; shadow only, q₀ unchanged, nothing wired). The three pieces above are read off the production formulas with
+no new choice: each nucleon letter keeps its exact coefficient class d/h ∈ {0, −1, −½}, i.e. (α, β) ∈ {(1,0), (0,1), (½,½)},
+in the engine form αBσ + (β/B)σ⁻¹ with B·s_k = 1/θ_k (θ_k the ribbon curl on V_k ⊗ V_k; checked equal to the engine's
+framing at real q₀ for k = 1..3, and the nucleon traces match the engine to 1e-40); the chart is the E_Z†E_Z form; f is
+the defining series Σ(−1)ⁿ⁻¹xⁿ/(n[n]_q). Results (U-1 units, tower weights τ_k = [k+1]/[2]ᵏ):
+
+| k | ³H x(split) | ³H x(+Bor) | ³H u₃ cum | ³He u₃ cum |
+|---|---|---|---|---|
+| 1 | 0.4137 | 0.3542 | 0.0503 | 0.0527 |
+| 2 | 0.1891 | 0.0397 | 0.1561 | 0.1494 |
+| 3 | 0.0575 | 3.7e-4 | 0.1839 | 0.1651 |
+| 4 | −6.3e-4 | −1.3e-4 | (invalid) | (invalid) |
+
+At k ≥ 4 the chart goes negative. Reason (exact): the trinucleon lives on 9 cables of colour k, so the channels run up
+to J = 9k and the chart uses [J+1]_q = sin((J+1)θ)/sin θ, which is positive only for J+1 < π/θ = 30.11. At k = 3 the top
+channel has [28] > 0; at k = 4 it reaches [37] < 0. So at a unitary q that is not a root of unity, the Plancherel weights
+are not a positive measure past J+1 = 30, the chart is not a fidelity, and data processing fails. This is the standard
+fact that a unitary (positive) braided category at |q| = 1 exists only at roots of unity, after truncation to level ℓ
+(Wenzl; Turaev, *Quantum invariants*, ch. XI). Through k = 3 the reading is valid: u₃ ≈ 0.184 (³H) and 0.165 (³He) U-1
+units, but not converged (the k = 3 term is still 0.028), and the tail beyond k = 3 cannot be read in this chart.
+Datum left open: a positive state at |q| = 1 for all colours, which needs a truncation (a root of unity and a level).
+Picking one is a master-parameter question, not a probe choice.
+
+**The cycle-closing cell factor: the `q²` residue is a skein change of basis** (Lean
+`QOU/MassTheory/ClosingCellCrossingSkein.lean`, sorry-free, axioms `propext`, `Quot.sound`; Carl's card 2026-12-11
+"Cycle-closing cell factor"). The Dec 6 audits (`2026-12-06-edge-share-markov-property.md`,
+`2026-12-06-edge-share-closing-handle.md`, `2026-12-06-edge-share-final-derivation-attempt.md`) derive one z_D step per
+added strand. For a triangle that closes an existing cycle they leave open which object supplies the factor
+z_D·[2] = q² by which the production weight exceeds the disc (cup-cap) value τ(e) = 1/[2]. That factor does not come
+from framing. The Hecke generator and the Temperley–Lieb cap satisfy σ = q·1 − e, so for any trace with τ1 = 1 and
+τ(e)[2] = 1: τ(σ) = q²τ(e) (`trace_crossing_eq_qsq_trace_cap`, which is q[2] − 1 = q²), τ(σ)(q²+1) = q³ (`trace_crossing_zD`)
+and τ(e) = q − τ(σ) (`trace_cap_eq_split_sub_crossing`). So "one Markov step per closing triangle" is "one crossing per
+closing triangle", and the disc reading is the cap. In the basis {1, σ} of the connected-channel rule that Carl wired for
+the deuteron (`DeuteronConwaySkeinJet.connected_part_cube`), a crossing is entirely connected (weight z_D), while a cap
+is the split term q·1 minus one crossing, so its connected part is −z_D. The trace alone does not fix which letter a closing cell
+carries. The owner ruling of 2026-12-07 (`docs/coordination/owner-rulings.md`, N11 merged into N35/N36) does: the bond
+word is the cup–cap e = q − σ. So under the ruled bond word a cycle-closing cell carries caps, not a crossing, and the
+production per-triangle z_D is the crossing reading. The two differ by exactly the q² above. The exact cycle term with
+the ruled cup–cap word is computed in PR #13472 (`docs/audits/2026-12-11-cupcap-cycle-term.md`, Lean
+`QOU/Nuclear/CupCapCycleTerm.lean`): trees are additive, the triangle reduces to Y = e₁ + e₂ − q e₂e₁ − q⁻¹e₁e₂ on the
+middle nucleon, and the ⁴He 4-cycle closes into a Hopf link. No number is compared and nothing is wired.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a

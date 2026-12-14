@@ -19,7 +19,7 @@ The Lean library file [`MathlibExt/ClausenFunctionMathlibFiller.lean`](../lean/M
 
 See [Table 1](#tbl:clausen-function-mathlib-filler-table1-data).
 
-This construction unconditionalizes the Bloch-Wigner values in the $\alpha_{\text{EM}}$ chain. Explicit Lean carriers replace opaque references. The framework references $\mathrm{Cl}_2$, $\mathrm{Vol}(4_1)$, and $\mathrm{Vol}(\mathcal{B}_3)$ via these carriers in [`em-coupling-bring-zero-mode`](#prop:em-coupling-bring-zero-mode), [`figure-8-archimedean-illustration`](../mass-theory/figure-8-archimedean-illustration.md), [`bring-hyperbolic-knot-bloch-decomposition`](#conj:bring-hyperbolic-knot-bloch-decomposition), and [`binding-scale-catalan`](../mass-theory/binding-scale-catalan.md).
+This construction makes the Bloch-Wigner values used in the $\alpha_{\text{EM}}$ chain explicit: Lean carriers replace opaque references. It does not make the chain unconditional, since the chain runs through the conjectured [additive Bring zero-mode form](#conj:em-coupling-bring-zero-mode). The framework references $\mathrm{Cl}_2$, $\mathrm{Vol}(4_1)$, and $\mathrm{Vol}(\mathcal{B}_3)$ via these carriers in [`em-coupling-bring-zero-mode`](#conj:em-coupling-bring-zero-mode), [`figure-8-archimedean-illustration`](../mass-theory/figure-8-archimedean-illustration.md), [`bring-hyperbolic-knot-bloch-decomposition`](#conj:bring-hyperbolic-knot-bloch-decomposition), and [`binding-scale-catalan`](../mass-theory/binding-scale-catalan.md).
 
 ## Mathlib gaps
 

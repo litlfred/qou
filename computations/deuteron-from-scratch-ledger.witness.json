@@ -1,12 +1,12 @@
 {
   "engine": "mpmath+sympy+rust",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T03:16:41.217944+00:00",
-  "commitSha": "f49e5ff605b1505a27bfed102a02ad8246693c43",
+  "computedAt": "2026-12-11T19:52:52.184976+00:00",
+  "commitSha": "3d8a0c7b721939d313d9060dea4de412690d6933",
   "assertions": [
     {
       "name": "q0_pin_roundtrip",
-      "computed": "1.9157060790354574961775496483679794122683411059196e-50",
+      "computed": "1.9157060790354574961787061161203283494452846497847e-50",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-45",
@@ -21,7 +21,7 @@
     },
     {
       "name": "m_p_over_m_e_proton_anchor_ratio_roundtrip",
-      "computed": "1.4140677641127732641980437715676712753773647567594e-70",
+      "computed": "0.0",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-40",
@@ -36,11 +36,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 12,
   "computation": "deuteron-from-scratch-ledger",
   "scriptFile": "deuteron_from_scratch_ledger.py",
-  "scriptHash": "be0949e53eba",
-  "scriptCommitSha": "0f848035adcaaec4bd58e7437499b04527afcf3a",
+  "scriptHash": "b385d5d8138a",
+  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,10 +52,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -75,7 +76,7 @@
       "q_proton_anchor": "1.1099785827513808075916690956107688798744991218736",
       "q_muon_anchor": "1.109978595642739046681795129380001752700065561029",
       "q_pinned_witness": "1.1099785827513808075916690956107688798744991218736",
-      "pin_roundtrip_reldiff": "1.9157060790354574961775496483679794122683411059196e-50",
+      "pin_roundtrip_reldiff": "1.9157060790354574961787061161203283494452846497847e-50",
       "anchor_tension_rel": "0.000000011614060342619785788004692467102689086750024366954",
       "anchor_tension_ppb": "11.614060342619785788004692467102689086750024366954",
       "pin_note": "RAW proton pin (owner ruling 2026-07-03; fitted habiro tower stripped — the exact c₄ is pin-offset-linear per PR #3280, so a dressed pin merely reparametrizes the μ–p tension)"
@@ -106,10 +107,10 @@
         "Q_beta_MeV": "0.78280471358260160805",
         "F_Bor": "4.4691387357675225294",
         "err_m_mu_ppb": "211.16491436049166475084812516003121071591714662931",
-        "err_m_p_bare_ppb": "-0.0028517875211288858512709942541554941966446339590975",
+        "err_m_p_bare_ppb": "-0.0028517875211288858512709942541554941966446339590976",
         "err_m_p_pin46_ppb": "242.24165893947739853720717572282527265249030157531",
         "err_m_p_habiro_prod_ppb": "242.4170765431391371319086342750287164771679431021",
-        "err_m_p_ppb": "-0.0028517875211288858512709942541554941966446339590975",
+        "err_m_p_ppb": "-0.0028517875211288858512709942541554941966446339590976",
         "err_m_n_ppb": "501.45693513938128246173630597823415154042823590714"
       },
       "muon_anchor": {
@@ -133,13 +134,13 @@
     },
     "S3_trace": {
       "transfer": {
-        "tr_atom": "0.15196833920423160759266569775106614127124096465525",
-        "tr_free": "0.29901501718464007670216042677098383227494947439701",
+        "tr_atom": "0.15196833920423160759266569775106614127124096465526",
+        "tr_free": "0.29901501718464007670216042677098383227494947439702",
         "Delta_tr": "0.14704667798040846910949472901991769100370850974176",
-        "ratio_atom_over_free": "0.50822978937673896257799579765589360389830839091655"
+        "ratio_atom_over_free": "0.50822978937673896257799579765589360389830839091657"
       },
       "closed_form": {
-        "tau_p_H3": "0.62932840220292191816534574677848592760021940063434",
+        "tau_p_H3": "0.62932840220292191816534574677848592760021940063433",
         "tau_n_H3": "0.47513351715568221250609023267500579955840763470872",
         "tr_free": "0.299015017184640076702160426770983832274949474397",
         "tr_atom_bring_color_weighted": "0.15196833920423160759266569775106614127124096465525",
@@ -147,7 +148,7 @@
         "ratio_bring_color_weighted": "0.50822978937673896257799579765589360389830839091656",
         "ratio_chi_lambda_braid": "0.61268803714646525159582986394589924802630839154506"
       },
-      "route_ratio_gap_rel": "0.20553350069823201801687063429113896871065996433945",
+      "route_ratio_gap_rel": "0.20553350069823201801687063429113896871065996433941",
       "note": "the two routes are DIFFERENT trace normalizations on different canonical braid-word families (fine-Bratteli transfer / Z_N word vs colour-weighted atom word + Wenzl χ_λ) — NOT expected equal. Each is exact on its own reference (the Phase-5q closed form is verified as an exact-ℚ identity, PROBE-1 2026-07-02; the transfer path is the production binding object). The atom/free ratio gap recorded here is the route-choice error source; the finer Jones-vs-Wenzl convention-D spread is 1.955e-4 (trace-convention registry, 2026-07-02 addendum)"
     },
     "S4_sdp": {
@@ -173,35 +174,35 @@
     "S5_binding_routes": {
       "R1_tower_level0_E0_dtr": {
         "B_MeV": "0.61553465356035403321",
-        "err_rel_pct": "-72.330126495657713705675351565549136385340180463401",
-        "ratio_AME_over_pred": "3.6140389288121179264611891538475066824679205143274",
+        "err_rel_pct": "-72.330126495657713705675351565549136385340180463407",
+        "ratio_AME_over_pred": "3.6140389288121179264611891538475066824679205143282",
         "tier": "derived (E₀ = m_e/(q₀(q₀−1)), Markov Δtr; convention: transfer)",
         "error_source": "uniform E₀ where a per-λ weight (Δ_λ / FR projector) belongs; +12% overbind is the scalar-collapse signature"
       },
       "R1b_tower_with_pair_negarg": {
         "B_MeV": "0.8240868233180832527",
-        "err_rel_pct": "-62.955167469591003733517950425450849798006073186129",
-        "ratio_AME_over_pred": "2.6994318281210473179233367663084926024525617313",
+        "err_rel_pct": "-62.955167469591003733517950425450849798006073186136",
+        "ratio_AME_over_pred": "2.6994318281210473179233367663084926024525617313005",
         "tier": "derived (adds z²·(−Li₂^q(−·)) pair term, sign derived)",
         "error_source": "tower ADDS binding — the +33% shows the gap is not a truncation error of the tower"
       },
       "R2_borromean_level0": {
-        "B_MeV": "1.6326497653157163775",
-        "err_rel_pct": "-26.60817352543986430027863691831980752965876886374",
-        "ratio_AME_over_pred": "1.3625495481388935811136874603171883099472988012739",
+        "B_MeV": "1.7552866369360361779",
+        "err_rel_pct": "-21.09532919559614913448434906242063374248003726362",
+        "ratio_AME_over_pred": "1.2673520969105769385087819240313456078554273809483",
         "tier": "derived (Lean-proved τ(β_Bor) closed form; converges ∀Z)",
         "error_source": "same uniform-E₀ / missing per-λ weight as R1, on the Borromean nucleon trace"
       },
       "R2b_borromean_tower": {
-        "B_MeV": "2.0835313657168981626",
-        "err_rel_pct": "-6.3398803003975263741736545614847973799326992546444",
-        "ratio_AME_over_pred": "1.0676902861189108116010797969992636224472234423765",
+        "B_MeV": "2.2400363149366235872",
+        "err_rel_pct": "0.69542164834760085863521510824515306495505081090672",
+        "ratio_AME_over_pred": "0.99309381065232360899515218226785016560810746495608",
         "tier": "derived (R2 + Li₂^q pair term)",
         "error_source": "as R2; pair term adds binding"
       },
       "R3_me_vol62": {
         "B_MeV": "2.2488207979013090648",
-        "err_rel_pct": "1.0903068607852202718422347724642210999774117601376",
+        "err_rel_pct": "1.09030686078522027184223477246422109997741176014",
         "ratio_AME_over_pred": "0.98921452615346476653145940343703147036933846842397",
         "tier": "derived shape (scale)·m_e·Vol(link) with ρ=1; 6₂ assignment is the one FIXED link assignment in the corpus",
         "error_source": "link-volume route: error is the Kashaev linearization (tr ~ exp(Vol)) + the ρ-scale rule not yet derived for A>2"
@@ -209,7 +210,7 @@
       "R4_diag_Qbeta_dtr": {
         "B_MeV": "0.11503952891212266302",
         "err_rel_pct": "-94.828675859944169653174230955876844568684249797568",
-        "ratio_AME_over_pred": "19.337407072479580801607300866630552804583322961598",
+        "ratio_AME_over_pred": "19.337407072479580801607300866630552804583322961597",
         "tier": "DIAGNOSTIC (Q_β scale, self-labeled wrong-scale)",
         "error_source": "scale mismatch: Q_β = ℏ/P_skew^β vs the E₀ family; the residual B_AME/B_pred IS the Δ_λ(D) object probed symbolically (P1)"
       },
@@ -229,33 +230,33 @@
         "routes": {
           "R1_tower_level0_E0_dtr": {
             "m_D_MeV": "1877.2224478653607423",
-            "err_m_D_ppm": "858.12100500337627106566384476121665332994788536409",
+            "err_m_D_ppm": "858.12100500337627106566384476121665332994788536416",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "1.6090315464396459667892213526583769324201794096078"
+            "error_from_binding_MeV": "1.609031546439645966789221352658376932420179409608"
           },
           "R1b_tower_with_pair_negarg": {
             "m_D_MeV": "1877.0138956956030131",
-            "err_m_D_ppm": "746.92953007050880810803163639477187481997229359191",
+            "err_m_D_ppm": "746.92953007050880810803163639477187481997229359199",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "1.4004793766819167472965783960973358022192113780459"
+            "error_from_binding_MeV": "1.400479376681916747296578396097335802219211378046"
           },
           "R2_borromean_level0": {
-            "m_D_MeV": "1876.20533275360538",
-            "err_m_D_ppm": "315.83688691452273937959612573472375065362547273063",
+            "m_D_MeV": "1876.0826958819850602",
+            "err_m_D_ppm": "250.45192998764473662485735996392250138583584528967",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "0.59191643468428362254986506270566404620984394747887"
+            "error_from_binding_MeV": "0.46927956306396382214733137353262632006100595071389"
           },
           "R2b_borromean_tower": {
-            "m_D_MeV": "1875.7544511532041982",
-            "err_m_D_ppm": "75.445285010121410354906325448601804764957308781482",
+            "m_D_MeV": "1875.5979462039844727",
+            "err_m_D_ppm": "-7.9967437074429294284605595964702790565384507813889",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "0.14103483428310183735595264867954902065246841036647"
+            "error_from_binding_MeV": "-0.015470114936623587212108776595315088221254105532257"
           },
           "R3_me_vol62": {
             "m_D_MeV": "1875.5891617210197873",
-            "err_m_D_ppm": "-12.680270225055803736513330834712549485159108503812",
+            "err_m_D_ppm": "-12.68027022505580373651333083471254948515910850381",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "-0.024254597901309064762950472072885969683365709650847"
+            "error_from_binding_MeV": "-0.024254597901309064762950472072885969683365709651"
           },
           "R4_diag_Qbeta_dtr": {
             "m_D_MeV": "1877.7229429900089737",
@@ -276,33 +277,33 @@
         "routes": {
           "R1_tower_level0_E0_dtr": {
             "m_D_MeV": "1877.2219902508995662",
-            "err_m_D_ppm": "857.87702371587451135160492608334468826913254783208",
+            "err_m_D_ppm": "857.87702371587451135160492608334468826913254783215",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "1.6090315464396459667892213526583769324201794096078"
+            "error_from_binding_MeV": "1.609031546439645966789221352658376932420179409608"
           },
           "R1b_tower_with_pair_negarg": {
             "m_D_MeV": "1877.013438081141837",
-            "err_m_D_ppm": "746.6855487830070483939727177168999097591569560599",
+            "err_m_D_ppm": "746.68554878300704839397271771689990975915695605998",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "1.4004793766819167472965783960973358022192113780459"
+            "error_from_binding_MeV": "1.400479376681916747296578396097335802219211378046"
           },
           "R2_borromean_level0": {
-            "m_D_MeV": "1876.2048751391442039",
-            "err_m_D_ppm": "315.59290562702097966553720705685178559281013519862",
+            "m_D_MeV": "1876.0822382675238841",
+            "err_m_D_ppm": "250.20794870014297691079844128605053632502050775766",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "0.59191643468428362254986506270566404620984394747887"
+            "error_from_binding_MeV": "0.46927956306396382214733137353262632006100595071389"
           },
           "R2b_borromean_tower": {
-            "m_D_MeV": "1875.7539935387430221",
-            "err_m_D_ppm": "75.201303722619650640847406770729839704141971249469",
+            "m_D_MeV": "1875.5974885895232967",
+            "err_m_D_ppm": "-8.2407249949446891425194782743422441173537883134017",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "0.14103483428310183735595264867954902065246841036647"
+            "error_from_binding_MeV": "-0.015470114936623587212108776595315088221254105532257"
           },
           "R3_me_vol62": {
             "m_D_MeV": "1875.5887041065586112",
-            "err_m_D_ppm": "-12.924251512557563450572249512584514545974446035824",
+            "err_m_D_ppm": "-12.9242515125575634505722495125845145459744460358",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "-0.024254597901309064762950472072885969683365709650847"
+            "error_from_binding_MeV": "-0.024254597901309064762950472072885969683365709651"
           },
           "R4_diag_Qbeta_dtr": {
             "m_D_MeV": "1877.7224853755477976",
@@ -320,7 +321,41 @@
       },
       "m_D_AME_MeV": "1875.612945"
     },
-    "S2_codata_mev_conversion_inconsistency_ppb": "-0.0028517875211288858512709942541554941966446339590975"
+    "S2_codata_mev_conversion_inconsistency_ppb": "-0.0028517875211288858512709942541554941966446339590976",
+    "uncertified_digit_findings": [
+      {
+        "digits_requested": 50,
+        "digits_certified": 48,
+        "value": "1.09030686078522027184223477246422109997741176014"
+      },
+      {
+        "digits_requested": 50,
+        "digits_certified": 49,
+        "value": "-12.68027022505580373651333083471254948515910850381"
+      },
+      {
+        "digits_requested": 50,
+        "digits_certified": 47,
+        "value": "-0.024254597901309064762950472072885969683365709651"
+      },
+      {
+        "digits_requested": 50,
+        "digits_certified": 48,
+        "value": "-12.9242515125575634505722495125845145459744460358"
+      },
+      {
+        "digits_requested": 50,
+        "digits_certified": 47,
+        "value": "-0.024254597901309064762950472072885969683365709651"
+      },
+      {
+        "field": "m_p_over_m_e_proton_anchor_ratio_roundtrip",
+        "digits_requested": 50,
+        "digits_certified": 0,
+        "value": "0.0",
+        "ball_radius_upper": "9.24e-119"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

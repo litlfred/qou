@@ -23,7 +23,7 @@ export default definition({
     "def:aether-parameter",
     "def:quantum-planck-constant",
     "prop:meson-scale-independence",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
     "def:categorical-action",
   ],
   cites: [

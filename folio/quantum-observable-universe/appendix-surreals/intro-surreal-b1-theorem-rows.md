@@ -1,0 +1,1 @@
+Specializing the depth correspondence to individual knot families separates non-real hyperbolic shape parameters from torus-knot Chern--Simons invariants. Along the figure-eight, torus-knot, Borromean, and twist-knot rows, Bloch--Suslin $K_3$ regulators and asymptotic volume identities reduce the depth-two correspondence to explicit per-family hypotheses.

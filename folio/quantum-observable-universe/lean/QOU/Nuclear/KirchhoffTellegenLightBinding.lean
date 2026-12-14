@@ -152,30 +152,6 @@ theorem dineutron_binding_neg {q E : K} {L : K → K}
     rwa [hL1] at h
   exact mul_neg_of_pos_of_neg hE hLneg
 
-/-- Rational enclosure of `chiNn(q)` on the proton-anchored interval
-`1109978 ≤ 10⁶ q ≤ 1109979` (denominators cleared, §7c):
-`99458 < 10⁵ chiNn(q) < 99459`. -/
-theorem chiNn_proton_bracket {q : K}
-    (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
-    (hu : IsUnit q) (hsum : IsUnit (q + inv q)) :
-    (99458 : K) < 100000 * chiNn q ∧ 100000 * chiNn q < 99459 := by
-  have hqpos : 0 < q := by linarith
-  have eq := Ring.mul_inverse_cancel _ hu
-  have hqi := inv_pos_of_unit hqpos hu
-  have hqi_hi : (1109978 : K) * inv q ≤ 1000000 := by
-    nlinarith [mul_le_mul_of_nonneg_right hlo hqi.le]
-  have hqi_lo : (1000000 : K) ≤ 1109979 * inv q := by
-    nlinarith [mul_le_mul_of_nonneg_right hhi hqi.le]
-  have hs_hi : 99458 * (q + inv q) < 200000 := by linarith
-  have hs_lo : 200000 < 99459 * (q + inv q) := by linarith
-  have hspos : 0 < q + inv q := by linarith
-  have his := inv_pos_of_unit hspos hsum
-  have es := Ring.mul_inverse_cancel _ hsum
-  unfold chiNn
-  refine ⟨?_, ?_⟩
-  · nlinarith [mul_lt_mul_of_pos_right hs_hi his]
-  · nlinarith [mul_lt_mul_of_pos_right hs_lo his]
-
 end DineutronReciprocal
 
 /-! ## §2. Deuteron (`A = 2`, `S = 1, T = 0` Tellegen Gyrator Port) -/
@@ -660,37 +636,6 @@ theorem det_closedTriangleK3LaplacianGyratorMat {R : Type*} [CommRing R]
   simp [closedTriangleK3LaplacianGyratorMat, Matrix.det_fin_three]
   ring
 
-/-- **Gershgorin Strict Diagonal Dominance for FCC Coordination `deg(v) ≤ 12`
-(`gershgorin_fcc_deg12_pos_def`).**
-Over any strict ordered commutative ring `K`, on the proton-anchored interval
-`1109978 ≤ 10⁶ q ≤ 1109979` (denominators cleared; `q`, `q + q⁻¹` units, §7c):
-1. `-1 < 24 δχ_{nn}(q)` and `δχ_{nn}(q) < 0` (`|δχ_{nn}(q)| < 1 / 24`), and
-2. For every vertex degree `d ≤ 12` in a 3D close-packed lattice (`deg(v) ≤ 12`), the symmetric
-   Kirchhoff diagonal entry `1 + d · δχ_{nn}(q)` strictly dominates the off-diagonal `ℓ¹` radius
-   `d · (-δχ_{nn}(q))`:
-   `0 < (1 + d · δχ_{nn}(q)) - d · (-δχ_{nn}(q)) = 1 + 2 d · δχ_{nn}(q)`, guaranteeing Gershgorin
-   strict positive-definiteness of the symmetric part `(L + Lᵀ) / 2` (and hence `det L > 0`). -/
-theorem gershgorin_fcc_deg12_pos_def
-    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
-    (hu : IsUnit q) (hsum : IsUnit (q + Ring.inverse q))
-    {d : ℕ} (hd : d ≤ 12) :
-    -1 < 24 * deltaChiNn q ∧
-      deltaChiNn q < 0 ∧
-      0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q) := by
-  rcases chiNn_proton_bracket hlo hhi hu hsum with ⟨hchi_lo, hchi_hi⟩
-  unfold deltaChiNn
-  have hneg : chiNn q - 1 < 0 := by linarith
-  have hgt : -1 < 24 * (chiNn q - 1) := by linarith
-  refine ⟨hgt, hneg, ?_⟩
-  have hd_le : (d : K) ≤ 12 := by exact_mod_cast hd
-  have hd_nonneg : (0 : K) ≤ (d : K) := Nat.cast_nonneg d
-  have hprod : 2 * (d : K) * (1 - chiNn q) ≤ 24 * (1 - chiNn q) := by
-    have h1pos : 0 < 1 - chiNn q := by linarith
-    nlinarith
-  have h24 : 24 * (1 - chiNn q) < 1 := by linarith
-  linarith
-
 /-- **Gershgorin Strict Diagonal Dominance for FCC Coordination, symbolic in `q`
 (`gershgorin_fcc_deg12_pos_def_of_twoQ_lt`).**
 Over any strict ordered commutative ring `K`, for every unit `q > 0` with `q ≠ 1`, `q + q⁻¹` a unit
@@ -729,5 +674,69 @@ theorem gershgorin_fcc_deg12_pos_def_of_twoQ_lt
   linarith
 
 end LaplacianTellegenMatrices
+
+section Statement
+
+/-- **Proposition `prop:kirchhoff-tellegen-ckm-light-binding`, items 1–3** (resolving
+declaration). Item 1 over a linearly ordered commutative ring `K` with `q > 0`, `q ≠ 1` and
+`q`, `q + q⁻¹`, `q² + 1` units; items 2 and 3 over every commutative ring `R`, with the
+ordered consequences over `K`. The conditional light-binding signs are not part of the
+statement (`rem:kirchhoff-tellegen-light-binding-signs`). -/
+theorem kirchhoff_tellegen_light_binding_items
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] :
+    -- item 1: dineutron and Gershgorin
+    (∀ q : K, 0 < q → q ≠ 1 → IsUnit q → IsUnit (q + Ring.inverse q) → IsUnit (q ^ 2 + 1) →
+      (0 < chiNn q ∧ chiNn q < 1) ∧
+      deltaChiNn q = -(q - 1) ^ 2 * Ring.inverse (q ^ 2 + 1) ∧
+      deltaChiNn q < 0 ∧
+      (dineutronLaplacianMat (deltaChiNn q)).det = 1 + 2 * deltaChiNn q ∧
+      (dineutronLaplacianMat (deltaChiNn q)).det < 1 ∧
+      (23 * (q + Ring.inverse q) < 48 → ∀ d : ℕ, d ≤ 12 →
+        -1 < 24 * deltaChiNn q ∧ deltaChiNn q < 0 ∧
+        0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q))) ∧
+    -- item 2: deuteron gyrator
+    (∀ (R : Type) [CommRing R] (g δ : R) (x : Fin 2 → R),
+      (deuteronGyrator g)ᵀ = -deuteronGyrator g ∧
+      x 0 * (deuteronGyrator g *ᵥ x) 0 + x 1 * (deuteronGyrator g *ᵥ x) 1 = 0 ∧
+      (1 + deuteronGyrator g).det = 1 + g ^ 2 ∧
+      (deuteronLaplacianGyratorMat δ g).det = 1 + 2 * δ + g ^ 2) ∧
+    (∀ g δ : K, g ≠ 0 → 0 ≤ δ → 1 < (deuteronLaplacianGyratorMat δ g).det) ∧
+    -- item 3: P₃ versus K₃, and K₄
+    (∀ (R : Type) [CommRing R] (g12 g23 δ g δnn gTri g01 g02 g03 g13 : R),
+      (1 + openChainP3Gyrator g12 g23).det = 1 + g12 ^ 2 + g23 ^ 2 ∧
+      (1 + deuteronGyrator g12).det * (1 + deuteronGyrator g23).det -
+        (1 + openChainP3Gyrator g12 g23).det = g12 ^ 2 * g23 ^ 2 ∧
+      (openChainP3LaplacianGyratorMat δ g).det - (deuteronLaplacianGyratorMat δ g).det ^ 2
+        = -(δ + g ^ 2) ^ 2 ∧
+      (closedTriangleK3LaplacianGyratorMat δ δnn gTri).det
+        = (1 + 2 * δnn + δ) * (1 + 3 * δ) + 3 * gTri ^ 2 ∧
+      (1 + 2 * ((2 : R) * g ^ 2)) - (1 + g ^ 2) ^ 2 = g ^ 2 * (2 - g ^ 2) ∧
+      (1 + tetrahedralK4Gyrator g01 g02 g03 g12 g13 g23).det =
+        1 + (g01 ^ 2 + g02 ^ 2 + g03 ^ 2 + g12 ^ 2 + g13 ^ 2 + g23 ^ 2) +
+          tetrahedralK4Pfaffian g01 g02 g03 g12 g13 g23 ^ 2) ∧
+    (∀ g : K, 0 < g ^ 2 → g ^ 2 < 2 → 0 < g ^ 2 * (2 - g ^ 2)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro q hq hne hu hsum hq2
+    have hchi := chiNn_pos_and_lt_one hq hu hsum hne
+    have hneg : deltaChiNn q < 0 := by unfold deltaChiNn; linarith [hchi.2]
+    have hdet := det_dineutronLaplacianMat (deltaChiNn q)
+    refine ⟨hchi, deltaChiNn_eq_neg_sq_div hu hsum hq2, hneg, hdet, by rw [hdet]; linarith,
+      fun hlt d hd => gershgorin_fcc_deg12_pos_def_of_twoQ_lt hq hne hu hsum hlt hd⟩
+  · intro R _ g δ x
+    exact ⟨deuteronGyrator_transpose g, deuteronGyrator_zero_work g x,
+      det_one_add_deuteronGyrator g, det_deuteronLaplacianGyratorMat δ g⟩
+  · intro g δ hg hδ
+    rw [det_deuteronLaplacianGyratorMat]
+    have : 0 < g ^ 2 := by positivity
+    linarith
+  · intro R _ g12 g23 δ g δnn gTri g01 g02 g03 g13
+    obtain ⟨h1, h2⟩ := det_openChainP3LaplacianGyrator_sub_sq δ g
+    exact ⟨det_one_add_openChainP3Gyrator g12 g23, openChainP3_submultiplicative_deficit g12 g23,
+      h1.trans h2, det_closedTriangleK3LaplacianGyratorMat δ δnn gTri,
+      quadrature_cheek_k3_excess g, det_one_add_tetrahedralK4Gyrator g01 g02 g03 g12 g13 g23⟩
+  · intro g h0 h2
+    exact mul_pos h0 (by linarith)
+
+end Statement
 
 end QOU.Nuclear.KirchhoffTellegenLightBinding

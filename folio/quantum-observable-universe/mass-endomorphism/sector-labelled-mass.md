@@ -6,7 +6,7 @@ $$
 
 with $F_{\mathrm{colour}}$ the colour factor of the labelled mass (N30). On a sector $K^{\otimes 3}$ is the scalar $q^{3}$, $q$, $q^{-1}$ or $q^{-3}$, so $\mathfrak{m}_{uud}(\beta) = F\,q^{-1}\operatorname{tr}_{W_p}(\beta)/[2]_q^3$ and $\mathfrak{m}_{udd}(\beta) = F\,q\operatorname{tr}_{W_n}(\beta)/[2]_q^3$. The four sector masses sum to the mass, so this definition stands beside the [mass](#def:mass-identity) and changes no particle's mass and not $q_0$.
 
-**Per-state sector mass and the β-decay functional**. A particle's mass is an expectation in its own states, so a sector is normalised by its own size, not by the whole space:
+**Per-state sector mass and the β-decay functional**. A particle's mass is an expectation in its own states, and every state of its sector has equal weight: the sector mass is the tracial state of the whole sector algebra $\operatorname{End}(W_s)$, not only of the braid image in it, which for a nucleon sector is the block sum $(3) \oplus (2,1)$ and leaves one weight per block free. A normalised trace on a full matrix algebra is unique, so a sector is normalised by its own size, not by the whole space:
 
 $$
   \widehat{\mathfrak m}_s(\beta) = F_{\mathrm{colour}}(\beta)\,\frac{\operatorname{Tr}_s\!\bigl(K^{\otimes 3}\beta\bigr)}{\dim W_s} = \frac{[2]_q^{3}}{\dim W_s}\,\mathfrak m_s(\beta).

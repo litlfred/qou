@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import mpmath as mp
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
@@ -83,14 +84,9 @@ def main() -> int:
 
     # Li_2^q for single-gen (descended-dropped Li_2^q canonical convention)
     def li2q(z_arg, max_terms=500):
-        s = mp.mpf(0)
-        for n in range(1, max_terms + 1):
-            qint = (q0**n - q0**(-n)) / h
-            t = z_arg**n / (n * qint)
-            s += t
-            if mp.fabs(t) < mp.mpf(10)**(-50):
-                break
-        return s
+        # Was a local loop stopping at |t| < 1e-50; now the certified series
+        # (h = q0 - 1/q0 above).
+        return _li_2_q_cert(z_arg, q0)
 
     m_e = -li2q(-mp.fabs(V_e))
     m_mu = -li2q(-mp.fabs(V_mu))

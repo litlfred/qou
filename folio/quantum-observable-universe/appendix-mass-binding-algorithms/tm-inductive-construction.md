@@ -26,7 +26,7 @@ $$
   P_{\mathcal{N}'}(q) = \left( \prod_{i=0}^{A-2} \hat{V}_i'(q) \right) \cdot \hat{V}_{A-1}'(q)
 $$
 
-where $\hat{V}_i'(q) = z \cdot (M_i')_{11} + (M_i')_{21}$.
+where $\hat{V}_i'(q) = z \cdot (M_i')_{21} + (M_i')_{22}$, the second row of $M_i'$.
 
 **Rule 4: Crossing count grows by $A$.** Adding the $(A+1)$-th nucleon creates $A$ new crossings. The total crossing count goes from $\binom{A}{2}$ to $\binom{A+1}{2}$.
 

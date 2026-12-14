@@ -1,6 +1,6 @@
 {
   "computation": "ew-higgs-sdp-probe",
-  "computedAt": "2026-11-20T19:11:15.463731+00:00",
+  "computedAt": "2026-12-10T19:38:10.474349+00:00",
   "purpose": "Exploratory probe of the joint-tower SDP infrastructure on candidate EW/Higgs torus-knot identifications. Maps to the three remaining paths (α non-Bring genus-2; β T_{3,5} double-duty; γ non-torus) per docs/audits/2026-05-02-nv-frob-filter-conjectures.md NV-1 §Bring-surface inventory.",
   "q_0_numeric": "1.10997858275138080759166909561076887987449912187360000000000",
   "q_0_numeric_h3_solver": "float64 q_0_NUMERIC of joint_tower_sdp_solver_v2 (H_3 entries only; not changed here)",
@@ -2277,9 +2277,9 @@
     "deferred": 0
   },
   "scriptFile": "ew_higgs_sdp_probe.py",
-  "scriptHash": "a00e24da05aa",
-  "scriptCommitSha": "cd3b5cac19b6ffd06ab36947924cf3dc95a660bb",
-  "commitSha": "b91ed56e1a514f3657f0aa3c83bcdf9eb7c54e68",
+  "scriptHash": "0636189c944e",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

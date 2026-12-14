@@ -1,0 +1,126 @@
+{
+ "bean": "qou-wlkl",
+ "source": "PR #14160 @ 9501519caf, readings P1/P2",
+ "claim1_Y1": {
+  "D+(Y1) == h*1": true,
+  "D-(Y1) == h*1": true,
+  "Y1 == h*1": true
+ },
+ "products": [
+  {
+   "class": "psi^2 H^3",
+   "reading": "tree; same strands",
+   "strands": 3,
+   "factors": [
+    "Y1(0,1)",
+    "H(0,1)"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "connected_ord": 2,
+   "connected_ord_without_yukawa": 1,
+   "claim3_C_equals_h_times_rest": true,
+   "leading_symbol_product_nonzero": true,
+   "claim1_prev": "pass"
+  },
+  {
+   "class": "psi^2 H^3",
+   "reading": "tree; shared strand",
+   "strands": 3,
+   "factors": [
+    "Y1(0,1)",
+    "H(1,2)"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "connected_ord": 2,
+   "connected_ord_without_yukawa": 1,
+   "claim3_C_equals_h_times_rest": true,
+   "leading_symbol_product_nonzero": true,
+   "claim1_prev": "pass"
+  },
+  {
+   "class": "psi^2 H^3",
+   "reading": "tree; disjoint",
+   "strands": 4,
+   "factors": [
+    "Y1(0,1)",
+    "H(2,3)"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "connected_ord": 2,
+   "connected_ord_without_yukawa": 1,
+   "claim3_C_equals_h_times_rest": true,
+   "leading_symbol_product_nonzero": true,
+   "claim1_prev": "pass"
+  },
+  {
+   "class": "psi^2 X H",
+   "reading": "loop; same strands",
+   "strands": 3,
+   "factors": [
+    "Y1(0,1)",
+    "V",
+    "H(0,1)"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "connected_ord": 3,
+   "connected_ord_without_yukawa": 2,
+   "claim3_C_equals_h_times_rest": true,
+   "leading_symbol_product_nonzero": true,
+   "claim1_prev": "pass"
+  },
+  {
+   "class": "psi^2 X H",
+   "reading": "loop; shared strand",
+   "strands": 3,
+   "factors": [
+    "Y1(1,2)",
+    "V",
+    "H(0,1)"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "connected_ord": 3,
+   "connected_ord_without_yukawa": 2,
+   "claim3_C_equals_h_times_rest": true,
+   "leading_symbol_product_nonzero": true,
+   "claim1_prev": "pass"
+  },
+  {
+   "class": "psi^2 X H",
+   "reading": "loop; Y disjoint",
+   "strands": 4,
+   "factors": [
+    "Y1(2,3)",
+    "V",
+    "H(0,1)"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "connected_ord": 3,
+   "connected_ord_without_yukawa": 2,
+   "claim3_C_equals_h_times_rest": true,
+   "leading_symbol_product_nonzero": true,
+   "claim1_prev": "pass"
+  }
+ ],
+ "failures": 0
+}

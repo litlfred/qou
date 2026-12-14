@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cima-garcia-ross-wogen2010",
+  "type": "article-journal",
+  "title": "Truncated Toeplitz operators: spatial isomorphism, unitary equivalence, and similarity",
+  "author": [
+    {
+      "family": "Cima",
+      "given": "Joseph A."
+    },
+    {
+      "family": "Garcia",
+      "given": "Stephan Ramon"
+    },
+    {
+      "family": "Ross",
+      "given": "William T."
+    },
+    {
+      "family": "Wogen",
+      "given": "Warren R."
+    }
+  ],
+  "container-title": "Indiana University Mathematics Journal",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "volume": "59",
+  "issue": "2",
+  "page": "595-620",
+  "DOI": "10.1512/iumj.2010.59.4097",
+  "URL": "https://doi.org/10.1512/iumj.2010.59.4097"
+}

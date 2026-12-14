@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "abc7281b8d2c",
+          "ts": "44465b8ed41e",
+          "lean": "06435672637c",
+          "lean_statement": "5a49d619e6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:14.074Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "notes": "Compared the displayed identity hbar_{qq'} = hbar_q + hbar_{q'} - hbar_q hbar_{q'} for units of a field with QOU.PhotonDiscussionChecks.hbar_mul (Transcendental/StandardModel/PhotonDiscussionChecks.lean:66): 1 - (q*q')^-1 = (1-q^-1)+(1-q'^-1)-(1-q^-1)(1-q'^-1) over any Field K, proved by mul_inv; ring, sorry-free (slightly more general: no unit hypothesis needed). Narrative proof (1-hbar multiplicative, expand) is the Lean argument. Notes: the trailing logarithm clause -log(1-hbar_q)=log q is not formalised (immediate from 1-hbar_q=q^-1); the decl is algebraic yet sits in a Transcendental module; uses field inverse rather than ring-first form. Proof is terse."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:53:14.074Z"
+}

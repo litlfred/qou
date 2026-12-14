@@ -440,4 +440,56 @@ theorem fock_coulomb_eigenvalue {K' : Type*} [CommRing K'] [LinearOrder K']
   refine ⟨(inv_eq (by linear_combination h2)).symm, ?_⟩
   rw [inv_eq (b := ω ^ 2) (by linear_combination (ω * n + 1) * h2)]
 
+/-- **Statement of `prop:rydberg-scale-balance`.**  Let `J : Fin 3 → R` in a `k`-algebra `R`
+(for instance `R = End(V_j)`) have Casimir `Σ J_a² = C = j(j+1)`, and let `n = 2j + 1`.
+With `A_a = mulLeft J_a`, `B_a = mulRight J_a`, `L = A + B`, `M = A − B`:
+
+1. `L · M = 0`;
+2. `L² + M² + 1 = n²` (as `(4C + 1) • 1`), and `4C + 1 = n²` is the ring identity
+   `4 j(j+1) + 1 = (2j+1)²`;
+3. for `τ > 0` and `K = τ n²` (the scalar of `τ (L² + M² + 1)`), every scale `s > 0` has
+   `K/s² − κ/s ≥ −κ²/(4τ n²)`;
+4. the value `−κ²/(4τ n²)` is attained at `s = 2K/κ`.
+
+This holds for every `n ≥ 1`, even `n` included. -/
+theorem rydberg_scale_balance_statement
+    {k R : Type*} [CommRing k] [Ring R] [Algebra k R]
+    {K' : Type*} [CommRing K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (J : Fin 3 → R) (j : k) (n : ℕ) (hjn : 2 * j + 1 = (n : k))
+    (hJ : ∑ a, J a * J a = algebraMap k R (j * (j + 1)))
+    (τ κ : K') (hτ : 0 < τ) (h2 : IsUnit (2 : K')) (hτu : IsUnit τ) (hκu : IsUnit κ)
+    (hnu : IsUnit (n : K')) :
+    (∑ a, (LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+        * (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a)) = 0)
+    ∧ (∑ a, ((LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+          * (LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+        + (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a))
+          * (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a))) + 1
+        = ((n : k) ^ 2) • (1 : Module.End k R))
+    ∧ 4 * (j * (j + 1)) + 1 = (n : k) ^ 2
+    ∧ (∀ s : K', 0 < s → IsUnit s →
+        -κ ^ 2 * Ring.inverse (4 * τ * (n : K') ^ 2) ≤ scaleEnergy (τ * (n : K') ^ 2) κ s)
+    ∧ scaleEnergy (τ * (n : K') ^ 2) κ (2 * (τ * (n : K') ^ 2) * Ring.inverse κ)
+        = -κ ^ 2 * Ring.inverse (4 * τ * (n : K') ^ 2) := by
+  obtain ⟨h1, h3⟩ := selfSquare_End_pauli J (j * (j + 1)) hJ
+  have hring : 4 * (j * (j + 1)) + 1 = (n : k) ^ 2 := by
+    rw [← hjn]; ring
+  have hK : IsUnit (τ * (n : K') ^ 2) := hτu.mul (hnu.pow 2)
+  have h4K : IsUnit (4 * (τ * (n : K') ^ 2)) := by
+    have : (4 : K') = 2 * 2 := by norm_num
+    rw [this]; exact (h2.mul h2).mul hK
+  have hnpos : (0 : K') < (n : K') ^ 2 := by
+    rcases (sq_nonneg (n : K')).lt_or_eq with h | h
+    · exact h
+    · exfalso
+      have := (hnu.pow 2)
+      rw [← h] at this
+      exact not_isUnit_zero this
+  refine ⟨h1, ?_, hring, ?_, ?_⟩
+  · rw [h3, ← hring, add_smul, one_smul]
+  · intro s _ hsu
+    have := scaleEnergy_ge (τ * (n : K') ^ 2) κ s (mul_pos hτ hnpos) h4K hsu
+    rwa [← mul_assoc] at this
+  · rw [scaleEnergy_at_min _ _ h2 hK hκu, mul_assoc]
+
 end QOU.Observations.RydbergContentLadder

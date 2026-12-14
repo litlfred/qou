@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dirac1939",
+  "type": "article-journal",
+  "title": "A new notation for quantum mechanics",
+  "author": [
+    {
+      "family": "Dirac",
+      "given": "P. A. M."
+    }
+  ],
+  "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1939
+      ]
+    ]
+  },
+  "volume": "35",
+  "issue": "3",
+  "page": "416-418",
+  "DOI": "10.1017/S0305004100021162",
+  "URL": "https://doi.org/10.1017/S0305004100021162"
+}

@@ -1264,6 +1264,62 @@
         "severity": "major",
         "evidence": "Lean proves `J·ħ_q = J·(1−q⁻¹)` by `rfl`, which takes the value as a definition. Neither the q→1 nor the q→∞ limit is encoded.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "ca58f62361ad",
+          "ts": "2b76b3aeac59",
+          "lean": "5b5dce335bde",
+          "lean_statement": "7ab0e0f675ff"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:55.098Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "heisenberg-commutator-prop.md:3-4 'As q → 1, [X,P]_q → 0 ... As q → ∞, [X,P]_q → J' vs heisenberg-commutator-prop.lean:87-89 'theorem heisenberg_commutator (J : R) (q : Rˣ) : J * hbarQ q = J * (1 - ((q⁻¹ : Rˣ) : R)) := by rfl' and :95 'theorem hbarQ_maximal_uncertainty : hbarOfInv (0 : R) = 1'",
+        "notes": "Class A: the lean.ref is rfl of the definition of hbarQ, carrying none of the two numbered claims. The limit claims appear only as separate evaluations ħ(1)=0 and (1−u)|_{u=0}=1, which mention neither the commutator J·ħ nor any limit (no Tendsto, no statement that the limit equals the evaluation). The narrative proof is a clear explanation and honestly says the limits are replaced by evaluations, but the .md states limits of the commutator and the lean.ref theorem is definitional."
+      },
+      {
+        "field_hash": {
+          "md": "95738c5164ec",
+          "ts": "2b76b3aeac59",
+          "lean": "5b5dce335bde",
+          "lean_statement": "7ab0e0f675ff"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:58.220Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "severity": "major",
+        "evidence": "heisenberg-commutator-prop.lean:87-89 'theorem heisenberg_commutator (J : R) (q : Rˣ) : J * hbarQ q = J * (1 - ((q⁻¹ : Rˣ) : R)) := by rfl'; proof .md: 'no computation is involved beyond unfolding the definition of $\\hbar_q$'",
+        "notes": "The relation is rfl: X̂, P̂ and the q-deformed commutator are not modelled, so '[X,P]_q = J ħ_q' is the definition of ħ_q times J; items 1-2 are 1-1=0 and 1-0=1. The narrative honestly says so, which confirms the statement is definitional. Fix: formalise X̂, P̂ as operators on a fibre module with the q-commutator from def:q-deformed-commutator and prove the relation, or demote the block to a remark on ħ_q's endpoint values."
+      },
+      {
+        "field_hash": {
+          "md": "4a280aa62f05",
+          "ts": "217f33f76bf9",
+          "lean": "2cb9d99a4b71",
+          "lean_statement": "0c4693cc7e0d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:08:32.823Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "severity": "minor",
+        "notes": "Compared .md operator relation P X - q^-1 X P = J hbar_q Id on R[x] (X = mult by x, P = J D_u, D_u f = (f(x)-f(ux))/x), its u-form for every u, and items 1-2 with heisenberg-commutator-prop.lean: jacksonStep + X_mul_jacksonStep (exact division by monic X), momOp linearity, qHeisenberg_relation_inv (L151, genuine computation cancelling x via isRegular_X), qHeisenberg_relation (lean.ref, L176, q : R units), qHeisenberg_classical, qHeisenberg_maximal (u = 0). Statement, generality (CommRing R, J in R) and limits match; no sorry/axiom. Minor: the file still carries the old rfl theorem heisenberg_commutator (L88-90) with a stale docstring (J^2 = -Id); it is not the lean.ref but should be retired to fsh-guts. Proof .md explains the cancellation of the dilated terms."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2434,6 +2490,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:14.373Z",
+  "updated_at": "2026-12-08T01:08:32.823Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
