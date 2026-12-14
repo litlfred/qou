@@ -3724,10 +3724,6 @@ import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.AssociatorChargeReflection
 import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.MassTheory.BridgeAAssembly
-import QOU.MassTheory.BridgeAP1FromAether
-import QOU.MassTheory.BridgeAHeckeTypeFromFusion
-import QOU.MassTheory.BridgeAHeckeNStrand
-import QOU.MassTheory.BridgeAFusionSemisimple
 import QOU.MassTheory.BridgeAAssemblyModel
 import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
@@ -3739,3 +3735,4 @@ import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
+import QOU.MassTheory.BridgeAFusionSemisimple
