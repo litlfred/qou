@@ -17,7 +17,8 @@
  *       "sibling session", "swarm", "witness file", "probe script", ISO dates. These belong in authorNotes.
  *   Q5 intro jargon           a specialist term in an introduction that is neither a :refterm nor a link.
  *       An index block (`meta.indexType`, a reference list such as the definition index) is not an
- *       introduction for Q5.
+ *       introduction for Q5. A term glossed in a parenthesis where it stands counts as explained, and
+ *       "Kron" does not match "Kronheimer" (2026-12-14 jargon audit, owner default 3).
  *
  * Fenced chapters (authors-note) and code-by-design chapters are exempt, as in the voice-leak audit. Inline
  * code and fenced code are skipped. A hit is a candidate for review, not a verdict.
@@ -27,7 +28,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
-import { CODE_BY_DESIGN, FENCED_CHAPTERS, readingOrder } from "./voice-leak-audit";
+import { CODE_BY_DESIGN, FENCED_CHAPTERS, INTRO_NAME_RE, readingOrder } from "./voice-leak-audit";
 
 export type QaClass = "Q1" | "Q2" | "Q3" | "Q4" | "Q5";
 export interface QaHit { cls: QaClass; sub: string; line: number; text: string }
@@ -67,6 +68,30 @@ const JARGON = [
   "cohomolog", "Frobenius", "Markov trace", "Kron", "Plancherel", "Molien", "Bratteli", "Littlewood–Richardson",
 ];
 
+/**
+ * Where a term occurs. "Kron" (Kron reduction, Kron–Schur) is not the start of "Kronheimer" or "Kronecker";
+ * the other terms keep their substring match ("cohomolog" is a stem on purpose).
+ */
+function termRe(j: string): RegExp {
+  const esc = j.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(j === "Kron" ? `${esc}(?![a-z])` : esc, "g");
+}
+/**
+ * The term is glossed in plain words where it stands: within two words of it comes a parenthesis holding
+ * at least three words of prose, e.g. "Kron reduction (the Schur complement that eliminates interior
+ * vertices)" or "cohomological scope ($H^2(\Sigma, \cdot) = 0$ on a one-dimensional curve)". An acronym
+ * such as "(GPMT)", a bare formula or a pointer such as "(cited premise, former N13)" is not a gloss. 2026-12-14 jargon audit, owner default 3.
+ */
+function glossedAt(line: string, j: string): boolean {
+  for (const m of line.matchAll(termRe(j))) {
+    const rest = line.slice(m.index! + m[0].length);
+    const g = /^[\p{L}’'–-]*(?:\s+[\p{L}][\p{L}’'–-]*){0,2}\s+\(((?:[^()]|\([^()]*\))*)\)/u.exec(rest);
+    if (!g || /^\s*(?:cited|see|cf\b|former|from|item|eq)/i.test(g[1]!)) continue; // a pointer, not a gloss
+    if ((g[1]!.replace(/\$[^$]*\$/g, " ").match(/\p{L}{2,}/gu) ?? []).length >= 3) return true;
+  }
+  return false;
+}
+
 function prose(src: string): string[] {
   // blank out fenced code and inline code; keep line numbers
   let fenced = false;
@@ -101,8 +126,9 @@ export function scanBlock(md: string, opts: { title?: string; intro?: boolean })
     const lines = prose(md);
     const linkedText = lines.map((l) => (l.match(/:(?:ref|def)term\[[^\]]*\]|\[[^\]]*\]\(#[^)]*\)/g) ?? []).join(" ")).join(" ");
     for (const j of JARGON) {
-      if (linkedText.includes(j)) continue;
-      const i = lines.findIndex((l) => stripLinked(l.replace(/\$[^$]*\$/g, " ")).includes(j));
+      if (termRe(j).test(linkedText)) continue;
+      if (lines.some((l) => glossedAt(l, j))) continue;
+      const i = lines.findIndex((l) => termRe(j).test(stripLinked(l.replace(/\$[^$]*\$/g, " "))));
       if (i >= 0) hits.push({ cls: "Q5", sub: "intro-jargon", line: i + 1, text: j });
     }
   }
@@ -128,7 +154,7 @@ export async function audit(paperDir = PAPER, classes = new Set<QaClass>(["Q1", 
     // An index block (`meta.indexType`, e.g. notation/definition-index) opens its section but is a
     // reference list of every definition, not an introduction a reader reads: its rows name the terms
     // they index, so Q5 flagged each one (bean qou-wwb2). It is not an introduction for Q5.
-    const intro = (!!b.intro || /-intro$|^intro-|^intro$/.test(b.name)) && !isIndexBlock(tsSrc);
+    const intro = (!!b.intro || INTRO_NAME_RE.test(b.name)) && !isIndexBlock(tsSrc);
     const hits = scanBlock(readFileSync(b.md, "utf8"), { title, intro }).filter((h) => classes.has(h.cls));
     if (hits.length) out.push({ file: relative(process.cwd(), b.md), chapter: b.chapter, hits });
   }

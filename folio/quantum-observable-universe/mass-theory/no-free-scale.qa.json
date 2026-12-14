@@ -75,6 +75,22 @@
         "reviewed_at": "2026-12-14T14:35:28.486Z",
         "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
         "notes": "Reviewed at c54b30ddcf5; compiles clean; #print axioms no_free_scale_statement = [propext, Classical.choice, Quot.sound]. Items: (1) torus iff (-n,n,n) and energy weight -n+2n-2n=-n; (2) braid rigidity in a separate algebra B with sigma0 sigma1 sigma0 torsion-free and l0 l1 unit; (3) (l^2-1).1=(l h'-l^2 h).s, under independence l^2=1 and l h'=l^2 h, under no-zero-divisors l=+-1 and l=-1 -> h'=-h and h'(-q)=(-q)^2-1 (i.e. -q is a root of x^2-h'x-1, other root q^-1); (4) t^2 P = q from tb=1, bq=q-1, P=q+qi-2. Hypotheses jointly satisfiable (R=A=B=R, q=2, s=q); nested independence/no-zero-div branches satisfiable in R[s]/(s^2-hs-1) over a field. Advisory: weight l on lengths is not a separate conjunct (it is the definition of the residual element's L-weight)."
+      },
+      {
+        "field_hash": {
+          "md": "c0dc91d886ba",
+          "ts": "23392ca3376f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14457",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:05.601Z",
+        "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
+        "evidence": "Statement item 1: 'after the [Planck normalisation]' becomes 'once hbar and c are fixed (the Planck normalisation)'; the same condition, now stated inline. Conclusion unchanged.",
+        "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ],
     "proof-substantive": [
@@ -358,5 +374,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:35:34.470Z"
+  "updated_at": "2026-12-14T23:09:05.601Z"
 }

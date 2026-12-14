@@ -19,4 +19,4 @@ The confined nucleon NF depends only on $q_0$ and the quark types. It is indepen
 
 ## Consistency check against the net target
 
-This check is a comparison with physical data and is not part of the proof of the selection. Among the candidate operators, the topologically selected $\mathcal{B}_3$ has the smallest $|\Delta\mathrm{net}|$, and it confines. The cost-minimising channel $L_+$ gives $\mathrm{net} \approx 1.22$, which is far from the proton target. The identity leaves the quark demand profile unchanged.
+This check is a comparison with physical data and is not part of the proof of the selection, which uses no physical input ([the link-theoretic form](#rem:confinement-operator-selection-topological)). Among the candidate operators, the topologically selected $\mathcal{B}_3$ has the smallest $|\Delta\mathrm{net}|$, and it confines. The cost-minimising channel $L_+$ gives $\mathrm{net} \approx 1.22$, which is far from the proton target. The identity leaves the quark demand profile unchanged.

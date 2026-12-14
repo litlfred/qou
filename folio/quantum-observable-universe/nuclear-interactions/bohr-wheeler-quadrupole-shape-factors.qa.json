@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "aeaa1a298bbc",
+          "ts": "e1874348f582",
+          "lean": "b6642208c9bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14435",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T22:27:27.040Z",
+        "reviewed_sha": "ebd25b1e3fc8c67e3266d870fc19a82491ff8e15",
+        "evidence": "Independent review (reviewer is not the PR author). Hypotheses: statement works modulo b^3 with r = R0(1 + c b^2 + b P), P = 3x^2 - 1; Lean works over a CommRing with b^3 = 0 and any PolarMean (15 I = 30a0 + 10a2 + 6a4), and T3 even_quartic_integral shows the real interval integral over [-1,1] is one (realPolarMean). Item 1: volume_integrand_jet + P_mean + volume_b2_eq_zero_iff (IsDomain, CharZero) give the b^2 coefficient vanishes iff 5c+4=0; narrative 5 int(3c+3P^2) = 6(5c+4) is the same identity divided by 3. Item 2: surface_sqrt_jet/surface_integrand_jet (truncated square root, w = 36x^2(1-x^2)), surface_b0 (60), surface_b1 (0), surface_b2 (24(5c+4)+96), surface_shape_factor (5*96 = 8*60, i.e. 8/5); narrative 40c+16+48 = 8(5c+4)+32 is the same up to the factor 3. Item 3: conditional in both: the statement says 'Suppose that ...' and the proof says 'The cited decomposition'; Lean marks coulombJet15 'Premise (cited, not proved here)' with Ref jackson1999 §3.6 and bohr-wheeler1939 eq. (10); coulombJet15_jet expands it to 1 + 5b<P> + b^2(5c + 4<P^2>), coulomb_shape_factor gives 15(5c + 2 int P^2) = -12, i.e. -4/5 (with <.> = (1/2) int, linked in the docstring since 1/2 is not in the ring). Premise checked by hand: ball R^5/15, ball-layer (R^4/3)<h> + <h^2>/6, l=2 layer <h^2>/10. Item 4: deformation_energy_b2 (5 dE = 4(2Es - Ec) b^2), bridge bwDeformationEnergy_from_shape_factors / _two_mul at alpha = 2b, and the existing bwDeformationEnergy_pos_iff (alpha != 0, ordered field) for 'resists exactly when Ec < 2Es'. No measured value enters any proof. No sorry or axiom in the diff.",
+        "notes": "Non-blocking: the narrative proof's 'That expression was previously only cited in the corpus' is a sentence about the corpus's own history (rule: the paper keeps no history of its own construction); suggest dropping it. Items 3's two lemmas are joined by the docstring identity <.> = (1/2) int rather than by one composed theorem; acceptable ring-first."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T22:27:27.040Z"
+}

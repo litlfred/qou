@@ -36,8 +36,26 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "qbeta-convention-d-bar-parity.lean qbeta_convention_d_bar_parity_complete bundles all 6 Item-1 clauses (including z_D(q^-1)=z_D-h and z_C bar-invariance), direct alphaDRawNum qi bar-even defect + bar-odd projection + (q^2-1)^3 gap + cumulant rung mixing + anchor swing, actual H_3(q) trM character expansion by u=zeta_cov, and 3-block (z_C) -> 2-block (z_D) positivity/collapse for s > 1 (0 R, 0 sorry).",
         "notes": "Extended co-located bundle with untruncated clauses and H_3(q) character support collapse; repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "2c70896bdb46",
+          "ts": "bfa4f2a91851",
+          "lean": "671064dd2941",
+          "lean_statement": "069c83031701"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14456",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:58.687Z",
+        "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
+        "evidence": "Notation only: the symmetric comparison expression s/(1+s^2), defined in place in item 1, is renamed z_C -> z_sym throughout the statement; its definition and every relation are unchanged.",
+        "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-10T06:01:02.926Z"
+  "updated_at": "2026-12-14T23:09:58.687Z"
 }

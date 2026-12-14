@@ -36,8 +36,24 @@
         "reviewed_at": "2026-12-14T21:12:23.405Z",
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Changes are in the remark after the proof (five-two-branch-data-reflection-sum.md:29,36): 'The formalisation proves only that such integers exist, not their values, and takes the equivalence ... from a separate algebraic lemma' became 'Only the existence of such integers is proved, not their values, and the equivalence ... is taken from a separate algebraic lemma'; 'the instantiation is not formalised here' became 'the result is not instantiated at that carrier'. Both scope caveats remain in mathematical words; originals in .ts authorNotes. Statement and proof unchanged and match FiveTwo.sum_reflection_of_branch (lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule/SumReflectionOfBranch.lean:33: abstract Li with reflection for all z, branch data 2log y_j - 3log(1-y_j) = 2 pi i eps_j, solve for log(1-y_j), substitute, sum over Fin 3), exactly the narrative's item-2 steps."
+      },
+      {
+        "field_hash": {
+          "md": "a82e5de7cc88",
+          "ts": "82982f0e116b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14457",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:02.056Z",
+        "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
+        "evidence": "Only change: the forward link on 'sum rule for the 5_2 saddle values' is removed; the sentence still says this identity does not by itself give that rule. Statement unchanged.",
+        "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-14T21:12:23.405Z"
+  "updated_at": "2026-12-14T23:09:02.056Z"
 }

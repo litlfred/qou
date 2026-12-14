@@ -1,4 +1,4 @@
-Taking a formal adjoint is linear in the operator and reverses the order of a composite. The $q$-exterior derivative is a linear combination of two operators, $d$ and the composite $\varTheta \wedge \mathcal{L}_\xi$, with scalar coefficients $q^{-1}$ and $1 - q^{-1}$, so its adjoint is the same combination of their adjoints. This is the replacement rule of the [Reeb decomposition](#ex:reeb-decomposition) made precise.
+Taking a formal adjoint is linear in the operator and reverses the order of a composite. The $q$-exterior derivative is a linear combination of two operators, $d$ and the composite $\varTheta \wedge \mathcal{L}_\xi$, with scalar coefficients $q^{-1}$ and $1 - q^{-1}$, so its adjoint is the same combination of their adjoints.
 
 *The three adjoint pairs.* With respect to the Tanaka–Webster pairing on compactly supported forms, the codifferential $\delta$ is the formal adjoint of $d$, the contraction $\iota_\xi$ is the formal adjoint of $\varTheta \wedge (\cdot)$, and $\mathcal{L}_\xi^*$ is by definition the formal adjoint of $\mathcal{L}_\xi$.
 
