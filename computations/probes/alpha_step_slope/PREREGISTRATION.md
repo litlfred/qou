@@ -87,3 +87,20 @@ only, will get its own addendum here before it runs.
 Scores against AME2020 (`computations/data/ame2020.json`) are reported, never fed back. Every
 number in RESULTS.md is printed by a script in this folder. Deviations from this text are listed
 in RESULTS.md beside the frozen method.
+
+## Addendum 1 (2026-12-14, after D, T1, T2 ran; before A1 runs)
+
+D4 names the shell term as the carrier of the closure jumps, but the largest median error sits in
+150 ≤ A ≤ 209, where the shell step is small. To locate the slope error there, without adopting
+anything:
+
+- A1a. Binding residuals δB = B_pred − B_AME of parent and daughter; per band the medians of δB_p,
+  δB_d and δB_p − δB_d (the binding residual's own α slope).
+- A1b. Per band and per term t ∈ {surf, sym, coul, shell, defo}: the Spearman correlation of r with
+  c_t, and the single scale s_t ∈ [0, 2] (grid 0.01) minimising Σ |Q_AME − Q_pred − (s_t − 1) c_t|.
+  A diagnostic of which term's step is out of scale; no s_t is adopted or wired, and none enters a
+  proof.
+
+Deviation already incurred: T1 ran at the producer's 85 dps instead of 30 dps (no 30/85 check was
+needed). D1's identity is evaluated in mpf; an earlier float evaluation gave 3.7 × 10⁻¹³ MeV, which
+is float rounding, not a failure of the identity.
