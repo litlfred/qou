@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T01:05:29Z
+updated_at: 2026-12-14T01:21:26Z
 parent: qou-s028
 ---
 
@@ -245,10 +245,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 00:59Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 01:16Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T00:59Z
+Updated: 2026-12-14T01:16Z — EPW retry: rebuilding QE 7.4.1 from source (no bounds check) to run norm-conserving Na chain
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -336,10 +336,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 00:57Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 01:14Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-14 00:57Z.
+Updated 2026-12-14 01:20Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -365,7 +365,7 @@ Updated 2026-12-14 00:57Z.
 - The Cromwell 1989 bibliography metadata is unverified: doi.org is blocked from the sandbox.
 
 #### Next step
-Owner option 3: a concrete Hecke tower with an Ocneanu trace in Lean. This is large: it needs a basis of H_n and a proof that the trace is well defined.
+Owner option 3: a concrete Hecke tower with an Ocneanu trace in Lean. Scoped 01:20Z. Mathlib has the Coxeter length function but no exchange condition and no Hecke algebra. A full build has three stages: (1) the exchange condition; (2) the Hecke algebra of a Coxeter group, with associativity; (3) the type-A tower and the existence of the Ocneanu trace. That is likely several thousand lines over several sessions. A scope card for the owner is posted in the thread; while it waits I am building the cheap one-dimensional model, which proves the framework is consistent.
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
@@ -408,10 +408,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 01:02Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 01:18Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T01:02Z
+Updated: 2026-12-14T01:18Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -429,7 +429,7 @@ Updated: 2026-12-14T01:02Z
 - PR 14183: https://github.com/litlfred/qou/pull/14183
   - head 7d199745128ff43d1a7e094865617f280921383a
   - mergeable/clean, checks green
-  - with the merge steward
+  - in the merge steward's queue, behind 14212, 14229, 14083, 14217 and others
 
 #### Branch
 - claude/project-thread-p0vu4y
@@ -706,3 +706,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T00:32:47Z: pulled section files.
 - 2026-12-14T00:48:51Z: pulled section files.
 - 2026-12-14T01:05:29Z: pulled section files.
+- 2026-12-14T01:21:26Z: pulled section files.
