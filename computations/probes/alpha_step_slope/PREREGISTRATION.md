@@ -104,3 +104,40 @@ anything:
 Deviation already incurred: T1 ran at the producer's 85 dps instead of 30 dps (no 30/85 check was
 needed). D1's identity is evaluated in mpf; an earlier float evaluation gave 3.7 × 10⁻¹³ MeV, which
 is float rounding, not a failure of the identity.
+
+## Addendum 2: stage S1, the shell step as one trace (2026-12-14, owner card "Derive the shell step"; before S1 runs)
+
+**Literature.** In the Strutinsky shell-correction method (Strutinsky, Nucl. Phys. A95 (1967) 420;
+Brack et al., Rev. Mod. Phys. 44 (1972) 320; Bohr–Mottelson vol. II §6A) the shell energy is
+δE(M) = Σ_{k ≤ M} e_k − Ẽ(M), with Ẽ the energy of the smoothed level density g̃ filled to the
+smooth Fermi level λ̃(M). Since dẼ/dM = λ̃, the two-nucleon difference is
+δE(M) − δE(M−2) = (e_{M−1} + e_M) − ∫_{M−2}^{M} λ̃(m) dm: the energies of the removed orbitals minus
+the smooth chemical potential, the shell part of a two-nucleon separation energy. This is the
+difference taken before the trace: one trace over the removed orbitals, not two full sums.
+
+**Construction (no new constant).** Spectrum: the producer's spherical Nilsson centroids
+`unit_doublets_98` (e0_unit at (1, C_K(q₀), D_N = 11/500), chamber order, Kramers doublets),
+scaled by ħω = `hw_bm_pref` · Ā^{−1/3} at the shared midpoint Ā = A − 2 of parent and daughter.
+The same spectrum for protons and neutrons, as in the producer. Smoothing: the producer's own
+Gaussian, width γ = ħω, order 0 (as in its Strutinsky LN table). λ̃ by bisection on the monotone
+smooth number equation (certified bracket). Per species τ, the α step's shell part is
+Δ_τ = Σ_{removed} e_k − ∫ λ̃ (identity checked against δE(M) − δE(M−2) to 10⁻³⁰ MeV), and
+c_shell^S1 = Δ_p + Δ_n replaces arm_4's shell-table step c_shell.
+
+**Weights (owner question 2026-12-14, "are you doing proper q-weighting?").** Occupation counts are
+Pauli counts and stay integer, so λ̃ always comes from the unweighted number equation.
+- Row S1-o (primary): ordinary trace, each state weight 1.
+- Row S1-q: quantum-trace reading. Each state of a level with 2j+1 = d states is weighted by
+  [d]_{q₀}/d, the multiplet average of the quantum trace (Σ_m q^{2m} = [2j+1]_q), in both the
+  removed sum and the smoothed energy moment. q₀ is the producer's pin `q_at`.
+  If the owner's card picks "ordinary only", S1-q is not run; if it picks "q-weighted as primary",
+  S1-q is read as primary and S1-o as comparison. Rows are frozen here either way.
+
+**Rows reported.** For S1-o and S1-q: (i) shell step replaced, every other arm_4 term held;
+(ii) shell step replaced and arm_4's deformation step also removed (it compensated the old shell
+step). Each: 1,051 median, the three band medians, the N126 and Z82 jumps of D4 (model and AME), and
+in 150–209 the Spearman correlation and ℓ1-best scale of the new shell step (diagnostic, not adopted).
+
+**Expectation written now.** The closure jumps come out the right size from the 126 and 82 gaps;
+150–209 (deformed rare earths) does not improve much, because a spherical spectrum misplaces the
+deformed levels there. If so, the next step is the deformed Nilsson spectrum at arm_4's β₂.
