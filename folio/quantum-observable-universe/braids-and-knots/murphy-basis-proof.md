@@ -11,8 +11,8 @@ endomorphism of a finitely generated module over a commutative ring, and such a 
 always injective (Vasconcelos; over a field this is the rank count). So spanning gives
 independence for free, over any $R$.
 
-**The shape of the spanning argument.** Order the partitions of $n$ lexicographically. We
-prove, by downward induction in this order, that for every $\mu \vdash n$ and all
+**The shape of the spanning argument.** Order the partitions of $n$ lexicographically. It
+is proved, by downward induction in this order, that for every $\mu \vdash n$ and all
 $a, b \in H_n$,
 
 $$
@@ -87,10 +87,3 @@ the $d(\mathfrak t)$ of row-standard tableaux, so these elements are
 $T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak t)}$ with $\mathfrak s$, $\mathfrak t$ row
 standard, and the previous move applies. By the induction hypothesis
 $I_{>\mu} \subseteq \mathcal M_{>\mu}$, which proves $(\ast)$ and with it the theorem.
-
-In the Lean: Step 1 is `MurphySpanningRight.xComp_mul_Tw_mem_spanStd_sup`; Step 2 is
-`GarnirCompositionSort.exists_garnirMatch` with `CompositionIdeal.exists_xComp_swap`; the
-three moves of Step 3 are `MurphySpanning.left_mem`, `MurphySpanning.rowStd_mem`, and
-Lemma 3.9 (`CompositionDoubleCoset.mul_xComp_mul_mem`) inside
-`MurphySpanning.mul_xComp_mul_mem_spanMurphy`; the counting argument is
-`MurphyBasis.linearIndependent_murphyStarFamily`.
