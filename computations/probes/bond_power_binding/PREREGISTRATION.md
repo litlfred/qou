@@ -52,3 +52,24 @@ Each of P1 to P4 is reported SUPPORTED or REFUTED separately, on the stated sign
 ## Disclosure
 
 Before this file was written, one feasibility call (`chi_all_lambda_any` on the Model I words for ²H and ⁴He at m = 1, 2, Fraction q) was run to check that exact characters return in under a second. No trace, binding or ratio was evaluated from it.
+
+## Result (2026-12-14, after the preregistration was pushed as `7dd14ad064d`)
+
+Run: `python3 computations/probes/bond_power_binding/bond_power_binding_probe.py` (`run.log`, 74 s CPU). All three controls passed: C1 exactly; C2 to 1e-40 at ²H and ⁴He; C3 **exactly** (rational equality) at ²H and ⁴He for both m = 1 and m = 2, so in Model I the bonded/free trace ratio is ∏_bonds (a_m z + b_m) at m = 2 as at m = 1. α = E₀ (tower) = 4.22748 MeV.
+
+| model | nucleus | m | tr_bonded / tr_free | B_log (MeV) | B_can⁰ (MeV) | B_AME (MeV, comparison only) |
+|---|---|---|---|---|---|---|
+| I | ²H | 1 | 0.508230 | +2.8613 | +0.62164 | 2.2245662 |
+| I | ²H | 2 | 1.010999 | −0.046247 | −0.013904 | 2.2245662 |
+| I | ⁴He | 1 | 0.125684 | +8.7677 | +0.33047 | 28.295662 |
+| I | ⁴He | 2 | 1.044259 | −0.18308 | −0.016729 | 28.295662 |
+| II | A = 2 | 1 | 0.247282 | +5.9068 | +3.1730 | (²H) 2.2245662 |
+| II | A = 2 | 2 | 1.032898 | −0.13684 | −0.13868 | (²H) 2.2245662 |
+| II | A = 4 | 1 | 0.015121 | +17.720 | +4.1397 | (⁴He) 28.295662 |
+| II | A = 4 | 2 | 1.101978 | −0.41052 | −0.42864 | (⁴He) 28.295662 |
+
+Mass shift M(m = 2) − M(m = 1) = −ΔB: Model I ²H +2.907 MeV (log) / +0.636 (can⁰), ⁴He +8.951 / +0.347; Model II A = 2 +6.044 / +3.312, A = 4 +18.131 / +4.568.
+
+**P1 SUPPORTED, P2 SUPPORTED, P3 SUPPORTED, P4 SUPPORTED.** In both readings the twist-exponent bond power m = 2 removes the binding: the bonded trace returns to (slightly above) the free trace, so every form turns slightly negative (unbound by 0.01 to 0.4 MeV). In Model II the m = 2 sign, left uncommitted, came out negative as well. Model I m = 1 reproduces the dashboard's `B_sym_exact` (2.861 / 8.768 MeV).
+
+Reading: at m = 1 the bond is a crossing that does not close up and the trace drops; at m = 2 it closes up to near the identity (X² ≈ 1 + d² for p-n; B² → 1 at q = 1), which is why the twist cost prefers it and also why it binds nothing. So the twist-exponent selection and binding pull in opposite directions: under either model, adopting m = 2 moves ²H from +2.86 (or +5.9) MeV to about −0.05 (or −0.14) MeV against the measured +2.22 MeV. Nothing has been wired; the m = 1 production default is unchanged. Model choices (which bond word; the A = 4 extrapolation of the ILP's m = 2; omitting the writhe normalisation) are stated above and are not derived.
