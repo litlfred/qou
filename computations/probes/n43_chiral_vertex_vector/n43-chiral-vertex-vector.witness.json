@@ -1,0 +1,42 @@
+{
+ "description": "N43 C1: chiral vertex vector channel; exact sympy, symbolic q; preregistered V1-V4",
+ "rho_sigma0": "Matrix([[q, 0], [0, -1/q]])",
+ "rho_sigma1": "Matrix([[-1/(q**3 + q), 1], [(q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1), q**3/(q**2 + 1)]])",
+ "V1": {
+  "chi_sigma0": "q - 1/q",
+  "chi_sigma0sigma1": "-1",
+  "vector_part": "(-q**4 + q**2 - 1)/(2*q**2)",
+  "holds": true
+ },
+ "V2": {
+  "vector_part_mirror": "(-q**4 + q**2 - 1)/(2*q**2)",
+  "vector_part_bar_of_mirror": "(-q**4 + q**2 - 1)/(2*q**2)",
+  "mirror_even": true,
+  "bar_even": true,
+  "holds": true
+ },
+ "V3": {
+  "half_trace_photon": "phi0*q/2 - phi0/(2*q) - phi01*q**2/2 + phi01/2 - phi01/(2*q**2) + phi1*q/2 - phi1/(2*q) + 1",
+  "holds": true
+ },
+ "V4": {
+  "reading_sign_sigma0": {
+   "vector": "(-q**4 + q**2 - 1)/(2*q**2)",
+   "scalar": "-(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(2*q**2*(q**2 + 1))"
+  },
+  "reading_sign_sigma1": {
+   "vector": "(-q**4 + q**2 - 1)/(2*q**2)",
+   "scalar": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(2*q**2*(q**2 + 1))"
+  },
+  "vector_reading_independent": true,
+  "scalar_differs": true,
+  "holds": true,
+  "scalar_mirror": {
+   "reading_sign_sigma0": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(2*q**2*(q**2 + 1))",
+   "reading_sign_sigma1": "-(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(2*q**2*(q**2 + 1))"
+  }
+ },
+ "all_hold": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
