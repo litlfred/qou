@@ -18,8 +18,78 @@
         "reviewed_at": "2026-12-09T23:27:22.532Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Added co-located photon-response-determines-q.lean (verified exit 0, sorry-free) proving both photon_markov_trace_eq (tr_M gamma = 1 + z*(phi0 + phi1) + z*(z - h)*phi01 over [CommRing R] from QOU.Mass.PhotonTraceLemmas.photon_eq_straight) and photon_response_determines_q (equality of response functions on K^3 at z = q^3/(q^2+1) forces p = q or q^4 + 1 = 0 via QOU.PhotonJet.audible_q)."
+      },
+      {
+        "field_hash": {
+          "md": "112110c40141",
+          "ts": "6812cbbdca06",
+          "lean": "8835c6a74a83",
+          "lean_statement": "6ac26a3c7da6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:07:56.862Z",
+        "reviewed_sha": "40c6047ed0f80a463c3ca2be7dc911982d9f9647",
+        "evidence": "Lean part 1 (photon_markov_trace_eq) gives tr γ = 1 + z(φ0+φ1) + z(z−h)φ01 for any algebra with HeckeH3Rel (σ²=hσ+1, so σ1⁻¹=σ1−h) and a trace with Markov values 1,z,z,z² (more general than H3(q), same formula); part 2 has the same hypotheses (q,p roots, zδ=q², z'ε=p², equal response with h=2q−δ) and conclusion (p−q)·qIntSym q (δ−q) 4 = 0, where qIntSym q (δ−q) 4 = q³+q+q⁻¹+q⁻³ = [4]_q, and its proof follows the narrative (z=z', z unit, h'=h, a(δ²−2)=0, times δ). The integral-domain gloss (p=q or q⁴=−1) is not in the bundled theorem; its ingredients qInt4_eq and q4_add_one_eq are, and it also needs δ to be a unit (it is, since zδ=q²), which the narrative does not say."
+      },
+      {
+        "field_hash": {
+          "md": "877e64a81c69",
+          "ts": "6812cbbdca06",
+          "lean": "8835c6a74a83",
+          "lean_statement": "6ac26a3c7da6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:13:11.636Z",
+        "reviewed_sha": "a2e8bdb65cf01873d2e8081cd5eea111236f32c5",
+        "evidence": "The bundled photon_response_determines_q states the trace formula and (p−q)·[4]_q=0 under q²−δq+1=0, p²−εp+1=0, zδ=q², z'ε=p², as the .md does; the added sentence 'δ is a unit since zδ(δ−q)²=1' is exactly z_isUnit (z·(δ·(δ−q)²)=1), used in the cone, and it correctly justifies reading [4]_q=0 as δ²=2, i.e. q⁴=−1. The domain dichotomy and q⁴+1=q²(δ²−2) (q4_add_one_eq) remain remarks outside the bundled statement, as before."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "112110c40141",
+          "ts": "6812cbbdca06",
+          "lean": "8835c6a74a83",
+          "lean_statement": "6ac26a3c7da6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:07:56.898Z",
+        "reviewed_sha": "40c6047ed0f80a463c3ca2be7dc911982d9f9647",
+        "evidence": "Both conjuncts are real implications proved by rewriting and linear_combination, with no sorry, axiom, True or Nonempty; the hypotheses can be satisfied (take p=q over ℚ(q)), and the conclusion is a nontrivial ring identity that fails without the equal-response hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "877e64a81c69",
+          "ts": "6812cbbdca06",
+          "lean": "8835c6a74a83",
+          "lean_statement": "6ac26a3c7da6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:13:11.665Z",
+        "reviewed_sha": "a2e8bdb65cf01873d2e8081cd5eea111236f32c5",
+        "evidence": "Sorry- and axiom-free ring-level proof: coefficient comparison gives z'=z and z(h'−h)=0, cancelled via the unit identity z·δ(δ−q)²=1 with no division, then linear_combination yields (p−q)(δ²−2)=0 and [4]_q=δ(δ²−2); hypotheses are satisfiable (p=q) and the conclusion is non-trivial. The narrative explains each step rather than listing Lean facts."
       }
     ]
   },
-  "updated_at": "2026-12-09T23:27:22.532Z"
+  "updated_at": "2026-12-14T17:13:11.665Z"
 }
