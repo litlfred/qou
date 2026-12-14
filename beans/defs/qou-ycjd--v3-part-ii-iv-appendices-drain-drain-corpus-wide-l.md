@@ -1,6 +1,5 @@
 ---
 # qou-ycjd
-$schema: bean/1.0.0
 title: 'V3 [Part II-IV & Appendices Drain]: Drain Corpus-Wide L1 (671), L2 (2,513) & L3 (1,135) Fourth-Wall & Voice Leaks Outside Ch 1-2'
 status: todo
 type: task
@@ -11,7 +10,7 @@ tags:
     - exposition
     - compute-accuracy
 created_at: 2026-11-19T08:35:24Z
-updated_at: 2026-11-29T10:26:48Z
+updated_at: 2026-12-14T23:48:59Z
 parent: qou-d4kh
 ---
 
@@ -114,3 +113,5 @@ STILL OPEN (192, each needs the block's later result; the ratchet on #8637 stays
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Status 2026-12-14 (milestone drain qou-sfms, batch C): bun folio/pipeline/voice-leak-audit.ts on main @ba19585 (2026-12-14). Corpus-wide L1-L3 outside Part I is now L1 4, L2 8, L3 4 (braids-and-knots, mass-theory, notation, nuclear-interactions). Left todo until those reach zero.

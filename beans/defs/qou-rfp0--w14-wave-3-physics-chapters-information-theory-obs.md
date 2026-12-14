@@ -1,6 +1,5 @@
 ---
 # qou-rfp0
-$schema: bean/1.0.0
 title: 'W14 wave 3: physics chapters (information-theory, observations, lifting-and-descent, knots-particles-confinement, nuclear-interactions, fluid-dynamics, brings-surface, braids-and-knots, eightfold-way)'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - voice-audit
     - fourth-wall-lean
 created_at: 2026-11-20T17:30:00Z
-updated_at: 2026-11-20T17:30:00Z
+updated_at: 2026-12-14T23:48:58Z
 parent: qou-d4kh
 ---
 
@@ -20,3 +19,5 @@ How (house style, set by PRs #8577, #8584, #8588): restate every "the Lean sibli
 Counts (W14b stack; re-measure on W14 #8566/#8569 once merged, which already cover part of this) are failing hits of `voice-leak-audit.ts` measured 2026-11-20 on branch `claude/voice-leak-wave-mass-theory-2026-11-20` (main 423c7a0a7 + step-1 link-text fix + mass-theory waves A/B); re-measure before starting.
 
 Created by W14b (https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws).
+
+Status 2026-12-14 (milestone drain qou-sfms, batch C): bun folio/pipeline/voice-leak-audit.ts on main @ba19585 (2026-12-14). Remaining L1-L3 in this wave's chapters: braids-and-knots L1 1, L2 8, L3 1; nuclear-interactions L1 1, L3 3; every other chapter of the wave is at zero. Left todo until those reach zero.
