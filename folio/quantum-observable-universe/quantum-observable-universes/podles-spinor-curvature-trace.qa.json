@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f4bc0df60c9",
+          "ts": "16c9b4a7f355",
+          "lean": "2430369c8fb8",
+          "lean_statement": "5b1069fc410c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-lichnerowicz-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:28:47.055Z",
+        "reviewed_sha": "1af30a8563353ce4aedb86779d2c0b3f39d6cca0",
+        "evidence": "sympy: r/4 - q^2/s = P/(4q^7 s), trace 1, r(1)=2, P(1)=0, P(2)=18437; lean-verify exit 0 sorry-free; 5 conjuncts map to items 1,3(x2),4,2; hypotheses satisfiable (q=qi=1,s=2,si=1/2 over Q)",
+        "notes": "Item 2 'only when q^4=1' = conjunct 5 (only-if direction, as stated). Nit: proof.md line 11 says 'four algebraic claims' while Lean has five conjuncts (item 3 split into identity + polynomial facts)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T17:28:47.055Z"
+}
