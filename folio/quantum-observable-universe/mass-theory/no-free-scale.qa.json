@@ -58,6 +58,23 @@
         "severity": "minor",
         "evidence": "HEAD f35e20c3b07; compiles, standard axioms. Round-2 defects fixed (no global IsDomain; lambda^2=1 conjunct; h tied to q via h q = q^2-1; readings moved out). Remaining Class C hypothesis drift: no_free_scale_statement takes hind (1 and s independent over R) as a global hypothesis, so the item-3 identity (lambda^2-1).1 = (lambda h' - lambda^2 h) sigma, which no-free-scale.md states with no independence assumption ('If sigma^2 = ... then ...'; independence enters only in the next sentence), is proved in the bundle only for independent 1, s. Secondary: braid data s0, s1 share the algebra A with the Hecke element s, so item 2 is proved only in algebras that also contain such an s (recoverable by base change, but not as stated). All other items agree: item 1 conjuncts 1-2, item 2 conjunct 3, item 3 conjuncts 4-6 (h' = -h and h'(-q) = (-q)^2-1 encode q -> -q), item 4 conjunct 7 (checked: P = q^-1(q-1)^2 = q hbar_q^2).",
         "notes": "Fix (Lean only, statement unchanged; verified to compile in /tmp with standard axioms): in no_free_scale_statement use {A B : Type*} [Ring A] [Algebra R A] [Ring B] [Algebra R B] with s0 s1 : B; delete the hypothesis hind; replace conjuncts 5-6 by ((∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0) → (l ^ 2 = 1 ∧ l * h' = l ^ 2 * h) ∧ ((∀ a c : R, a * c = 0 → a = 0 ∨ c = 0) → (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h ∧ h' * (-q) = (-q) ^ 2 - 1))); proof: refine ⟨residual_unit_torus, fun n => by ring, braid_rescale_eq s₀ s₁ l₀ l₁ hb hl₀₁ hfree hu, hecke_rescale s h h' l hs hl, fun hind => ⟨hecke_rescale_rigid s h h' l hs hl hind, fun hdom => ?_⟩, thermalTime_sq_mul_reebPressure q qi b P t hq hbq hP ht⟩ then the existing four-line tail."
+      },
+      {
+        "field_hash": {
+          "md": "82f18b4e16d3",
+          "ts": "7f38424aeb2a",
+          "lean": "9623dc968916",
+          "lean_statement": "07fc7d24cd6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-4-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:28.486Z",
+        "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
+        "notes": "Reviewed at c54b30ddcf5; compiles clean; #print axioms no_free_scale_statement = [propext, Classical.choice, Quot.sound]. Items: (1) torus iff (-n,n,n) and energy weight -n+2n-2n=-n; (2) braid rigidity in a separate algebra B with sigma0 sigma1 sigma0 torsion-free and l0 l1 unit; (3) (l^2-1).1=(l h'-l^2 h).s, under independence l^2=1 and l h'=l^2 h, under no-zero-divisors l=+-1 and l=-1 -> h'=-h and h'(-q)=(-q)^2-1 (i.e. -q is a root of x^2-h'x-1, other root q^-1); (4) t^2 P = q from tb=1, bq=q-1, P=q+qi-2. Hypotheses jointly satisfiable (R=A=B=R, q=2, s=q); nested independence/no-zero-div branches satisfiable in R[s]/(s^2-hs-1) over a field. Advisory: weight l on lengths is not a separate conjunct (it is the definition of the residual element's L-weight)."
       }
     ],
     "proof-substantive": [
@@ -111,6 +128,23 @@
         "reviewed_at": "2026-12-14T14:32:42.660Z",
         "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
         "evidence": "Conjuncts discharged by omega, smul algebra with torsion-freeness and unit cancellation, independence, no-zero-divisor case split and linear_combination; no sorry; standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "82f18b4e16d3",
+          "ts": "7f38424aeb2a",
+          "lean": "9623dc968916",
+          "lean_statement": "07fc7d24cd6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-4-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:30.052Z",
+        "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
+        "notes": "Reviewed at c54b30ddcf5; compiles clean; #print axioms no_free_scale_statement = [propext, Classical.choice, Quot.sound]. Items: (1) torus iff (-n,n,n) and energy weight -n+2n-2n=-n; (2) braid rigidity in a separate algebra B with sigma0 sigma1 sigma0 torsion-free and l0 l1 unit; (3) (l^2-1).1=(l h'-l^2 h).s, under independence l^2=1 and l h'=l^2 h, under no-zero-divisors l=+-1 and l=-1 -> h'=-h and h'(-q)=(-q)^2-1 (i.e. -q is a root of x^2-h'x-1, other root q^-1); (4) t^2 P = q from tb=1, bq=q-1, P=q+qi-2. Hypotheses jointly satisfiable (R=A=B=R, q=2, s=q); nested independence/no-zero-div branches satisfiable in R[s]/(s^2-hs-1) over a field. Advisory: weight l on lengths is not a separate conjunct (it is the definition of the residual element's L-weight)."
       }
     ],
     "da-vacuous": [
@@ -164,6 +198,23 @@
         "reviewed_at": "2026-12-14T14:32:43.567Z",
         "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
         "evidence": "Hypotheses jointly satisfiable: R = Q, A = Q[X]/(X^2 - hX - 1) with s = X (1, s independent), s0 = s1 = 1, l0 = l1 = 1, l = 1, h' = h, q = 2, qi = 1/2, h = 3/2, b = 1/2, t = 2, P = 1/2."
+      },
+      {
+        "field_hash": {
+          "md": "82f18b4e16d3",
+          "ts": "7f38424aeb2a",
+          "lean": "9623dc968916",
+          "lean_statement": "07fc7d24cd6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-4-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:31.560Z",
+        "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
+        "notes": "Reviewed at c54b30ddcf5; compiles clean; #print axioms no_free_scale_statement = [propext, Classical.choice, Quot.sound]. Items: (1) torus iff (-n,n,n) and energy weight -n+2n-2n=-n; (2) braid rigidity in a separate algebra B with sigma0 sigma1 sigma0 torsion-free and l0 l1 unit; (3) (l^2-1).1=(l h'-l^2 h).s, under independence l^2=1 and l h'=l^2 h, under no-zero-divisors l=+-1 and l=-1 -> h'=-h and h'(-q)=(-q)^2-1 (i.e. -q is a root of x^2-h'x-1, other root q^-1); (4) t^2 P = q from tb=1, bq=q-1, P=q+qi-2. Hypotheses jointly satisfiable (R=A=B=R, q=2, s=q); nested independence/no-zero-div branches satisfiable in R[s]/(s^2-hs-1) over a field. Advisory: weight l on lengths is not a separate conjunct (it is the definition of the residual element's L-weight)."
       }
     ],
     "proof-no-trivial-true": [
@@ -217,6 +268,23 @@
         "reviewed_at": "2026-12-14T14:32:44.379Z",
         "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
         "evidence": "No True conclusion; the conjunct ∀ n, -n + 2n - 2n = -n is the energy-weight arithmetic the statement asserts, not a stand-in for a stronger claim."
+      },
+      {
+        "field_hash": {
+          "md": "82f18b4e16d3",
+          "ts": "7f38424aeb2a",
+          "lean": "9623dc968916",
+          "lean_statement": "07fc7d24cd6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-4-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:33.062Z",
+        "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
+        "notes": "Reviewed at c54b30ddcf5; compiles clean; #print axioms no_free_scale_statement = [propext, Classical.choice, Quot.sound]. Items: (1) torus iff (-n,n,n) and energy weight -n+2n-2n=-n; (2) braid rigidity in a separate algebra B with sigma0 sigma1 sigma0 torsion-free and l0 l1 unit; (3) (l^2-1).1=(l h'-l^2 h).s, under independence l^2=1 and l h'=l^2 h, under no-zero-divisors l=+-1 and l=-1 -> h'=-h and h'(-q)=(-q)^2-1 (i.e. -q is a root of x^2-h'x-1, other root q^-1); (4) t^2 P = q from tb=1, bq=q-1, P=q+qi-2. Hypotheses jointly satisfiable (R=A=B=R, q=2, s=q); nested independence/no-zero-div branches satisfiable in R[s]/(s^2-hs-1) over a field. Advisory: weight l on lengths is not a separate conjunct (it is the definition of the residual element's L-weight)."
       }
     ],
     "lean-no-definitional-laundering": [
@@ -270,8 +338,25 @@
         "reviewed_at": "2026-12-14T14:32:45.211Z",
         "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
         "evidence": "No definitions; tau, P, hbar_q, h carried as data with defining equations; lambda0 = lambda1, lambda^2 = 1, lambda = ±1, h' = -h and tau^2 P = q are derived."
+      },
+      {
+        "field_hash": {
+          "md": "82f18b4e16d3",
+          "ts": "7f38424aeb2a",
+          "lean": "9623dc968916",
+          "lean_statement": "07fc7d24cd6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-4-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:34.470Z",
+        "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
+        "notes": "Reviewed at c54b30ddcf5; compiles clean; #print axioms no_free_scale_statement = [propext, Classical.choice, Quot.sound]. Items: (1) torus iff (-n,n,n) and energy weight -n+2n-2n=-n; (2) braid rigidity in a separate algebra B with sigma0 sigma1 sigma0 torsion-free and l0 l1 unit; (3) (l^2-1).1=(l h'-l^2 h).s, under independence l^2=1 and l h'=l^2 h, under no-zero-divisors l=+-1 and l=-1 -> h'=-h and h'(-q)=(-q)^2-1 (i.e. -q is a root of x^2-h'x-1, other root q^-1); (4) t^2 P = q from tb=1, bq=q-1, P=q+qi-2. Hypotheses jointly satisfiable (R=A=B=R, q=2, s=q); nested independence/no-zero-div branches satisfiable in R[s]/(s^2-hs-1) over a field. Advisory: weight l on lengths is not a separate conjunct (it is the definition of the residual element's L-weight)."
       }
     ]
   },
-  "updated_at": "2026-12-14T14:32:45.211Z"
+  "updated_at": "2026-12-14T14:35:34.470Z"
 }
