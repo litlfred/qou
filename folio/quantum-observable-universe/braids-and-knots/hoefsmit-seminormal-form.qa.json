@@ -1160,6 +1160,78 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref does not resolve; actual decl QOU.BraidKnot.hoefsmit_seminormal_form restates the matrix-entry definition carried by a Context class field (repMatrix_def), and nothing about the Hecke or braid relations is proved. A general-lambda seminormal representation needs SYT/content infrastructure not in Mathlib."
+      },
+      {
+        "field_hash": {
+          "md": "5f1676acfbea",
+          "ts": "9adb6ebd5224",
+          "lean": "7014b787c13e",
+          "lean_statement": "cd2d17ab4ca7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:28:21.648Z",
+        "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
+        "evidence": "hoefsmit-seminormal-form.md:48 (and title, .ts:14) asserts 'These matrices are the explicit R-matrix evaluations that dictate topological crossings' - neither proved, nor in provedIn (which covers part (i) only), nor marked; it is also only true for l(lambda)<=dim V. Parts (i)-(iii) otherwise sound: (iii) HoefsmitH3.braid/hecke_sigma1/2/hecke_one_dim/entries_hoefsmit/real_instance compile with standard axioms, hypotheses q*qi=1,u(1+q^2)=1,b^2=aa'+1 do not carry the conclusion; (ii) via hoefsmit_block_trace (general rho) + offdiag_product + HoefsmitOrth42 hoefsmitBlock_quadratic_and_intertwine. Lean :292-298 figure_eight_hoefsmit_trace docstring claims a trace but proves only 2-[3]=-1-h^2; header :11 'Pre-Archimedean stub' stale.",
+        "notes": "Fix: move the R-matrix sentence out of the statement into Remarks (cite jimbo1986, restrict to l(lambda)<=2), retitle; fix figure_eight docstring; status note should name hoefsmit_block_trace+offdiag_product for (ii) (trace_block is rho=2 only)."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "82ca75cde97a",
+          "lean": "620c14d328fb",
+          "lean_statement": "cd2d17ab4ca7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:33:04.651Z",
+        "reviewed_sha": "dfc83932883eadee6bfe8ec1ca2a298e3a6ff6ad",
+        "evidence": "hoefsmit-seminormal-form.lean:2 header title still 'Hoefsmit seminormal matrices as R-matrix evaluations in H_n(q)'; hoefsmit-seminormal-form-proof.ts:5 proof title same R-matrix claim, which neither statement nor proof establishes; .lean:4-5 asserts general-λ representation without marking it cited. Statement (i) cited (Ram Thms 3.22-3.23, Hoefsmit 2.3.1), (ii) offdiag_product:336 + HoefsmitOrth42 hoefsmitBlock_quadratic_and_intertwine, (iii) HoefsmitH3.braid:394/hecke_sigma1/2/real_instance all compile, std axioms; figure_eight docstring fixed.",
+        "notes": "Math is right; R-matrix overclaim survives in Lean header and proof title."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "82ca75cde97a",
+          "lean": "fae937c9b4ed",
+          "lean_statement": "cd2d17ab4ca7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14d",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:02.472Z",
+        "reviewed_sha": "87100febc2362665c59eb9c84e98d1e60f012c92",
+        "evidence": ".lean:1-8 header 'checked on H_3(q)', general-lambda 'cited ... not formalised here' (no R-matrix claim); .lean:323 general-lambda cited Hoefsmit Thm 2.3.1 / Ram 3.22-3.23; proof.ts:95 title no 'R-matrix evaluations'; proof.md:99-103 part (i) 'We use it as cited'; proof.md:158 R-matrix remark limited to l(lambda)<=2, :184-185 likewise; .lean:337-431 offdiag_product, entries_hoefsmit, trace_block, hecke_sigma1/2, braid, real_instance match proof.md (ii)-(iii)",
+        "notes": "Prior defects fixed; (i) cited via provedIn, (ii)-(iii) proved in ring-first Lean consistent with narrative. Nit: statement (i) writes H_n(R,q) without defining R."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "82ca75cde97a",
+          "lean": "1527bf689c62",
+          "lean_statement": "c3882ec87a16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14e",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:53:22.212Z",
+        "reviewed_sha": "156644415cb344c47af7f75aabcb03a74a090aaa",
+        "evidence": "hoefsmit-seminormal-form.lean:349-357 sigma1/sigma2 as Module.End R (R x R) with (x,y)->(qx,-q^-1 y) and (a_-2 x + b y, b x + a_2 y), exactly the md (iii) matrices on basis (v_s,v_t); hecke_sigma1 l.385, hecke_sigma2 l.396, braid l.405, hecke_one_dim, real_instance (b exists over R); (ii) via offdiag_product l.335, hoefsmit_block_trace l.213, hoefsmit_block_det l.121 and QOU.Mass.HoefsmitAlgebraic.hoefsmitBlock_quadratic_and_intertwine; (i) cited via provedIn ram1997/hoefsmit1974. Compiles; braid axioms propext, Quot.sound only. Hypotheses q*qi=1, u(1+q^2)=1, b^2=a_-2 a_2+1 do not carry the conclusion. Narrative explains trace/det/Cayley-Hamilton and the braid scalar identities.",
+        "notes": "End rewrite faithful; ring-first, general over CommRing; pass."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2143,6 +2215,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:44:51.974Z",
+  "updated_at": "2026-12-14T14:53:22.212Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

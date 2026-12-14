@@ -21,7 +21,7 @@ the list cannot silently break the pointers.
 | No object of the single-fibre category reaches $\dim W = 3$ through the $\mathrm{Sym}^2$ gate | **proved**, and at *object* level rather than only for irreducible summands: the Frobenius--Schur count forces a passing $W$ to be a sum of pairwise *distinct* even-dimensional irreps, so $\dim W$ is even, and $3$ is odd | item *The $N = 3$ problem* |
 | Inequivalent fibre functors of the single-fibre category | **standard** \cite{bichon2003}: they exist at every dimension $n \ge 2$ and are real at $q_0$; and **proved** that none of them supplies a one-dimensional summand of $V^{\otimes 3}$ --- the spin-$0$ object is absent by Clebsch--Gordan parity, so the fusion rules, which every fibre functor preserves, exclude $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$ at every $n$ | item *The $N = 3$ problem* |
 | Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
-| Hypercharge $Y$ and split-bundle $F = V_2 \oplus W_3^*$ coupling | **conditionally coupled** to $N = 3$: single-fibre writhe map falsified ($p$, $n$ share $Y = +1$); on $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$), tracelessness $2y_2 + 3y_3 = 0 \iff y_3 = -\tfrac{2}{3}y_2$ is **proved** (fixing doublet $y_2 + y_3 = +\tfrac{1}{3}$, Killing Weinberg ratio $3/8$, and separating $\bar u = -\tfrac{2}{3}$ from $d = -\tfrac{1}{3}$); and, given the postulated $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe), the hypercharge generator is **unique up to scale**: a traceless operator on $V \oplus W^*$ commuting with $\mathfrak{sl}(V)$ and $\mathfrak{sl}(W^*)$ is a multiple of $\mathrm{diag}(3,3,-2,-2,-2)$, tracelessness coming from $\Lambda^5 F \cong \Lambda^2 V \otimes \Lambda^3 W^* \cong \mathbf{1}$; **open**: categorical construction of $W_3$, the scale, and the crossing-invariant route | [flavour charges](#rem:flavor-charge-assignments), item *Hypercharge $Y$* |
+| Hypercharge $Y$ and split-bundle $F = V_2 \oplus W_3^*$ coupling | **derived up to one premise**, given the colour datum $W$ of :refterm[N34]{#named-choice-n34}: single-fibre writhe map falsified ($p$, $n$ share $Y = +1$); on $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$), tracelessness $2y_2 + 3y_3 = 0 \iff y_3 = -\tfrac{2}{3}y_2$ is **proved** (fixing doublet $y_2 + y_3 = +\tfrac{1}{3}$, Killing Weinberg ratio $3/8$, and separating $\bar u = -\tfrac{2}{3}$ from $d = -\tfrac{1}{3}$); and, given the postulated $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe), the hypercharge generator is **unique up to scale**: a traceless operator on $V \oplus W^*$ commuting with $\mathfrak{sl}(V)$ and $\mathfrak{sl}(W^*)$ is a multiple of $\mathrm{diag}(3,3,-2,-2,-2)$, tracelessness coming from $\Lambda^5 F \cong \Lambda^2 V \otimes \Lambda^3 W^* \cong \mathbf{1}$; the scale is fixed by one neutral line of $V$, part of :refterm[N12]{#named-choice-n12} ([neutral lepton fixes charges](#prop:neutral-lepton-fixes-charges)), so $Y$ is **derived up to that premise**; no second crossing invariant is needed | [flavour charges](#rem:flavor-charge-assignments), item *Hypercharge $Y$* |
 | Baryon octet weight degeneracy and $H_3(q)$ $S^{(2,1)}$ diquark split | **proved** (exclusion + operator split), **open** (scale): weight-only formulas give $m_\Lambda = m_{\Sigma^0}$ (excluded at $77\;\mathrm{MeV}$), while internal $S^{(2,1)}$ diquark projectors $P_\Lambda, P_{\Sigma^0}$ give $\mathrm{tr}(P_\Lambda V^3) - \mathrm{tr}(P_{\Sigma^0} V^3) = (q - q^{-1})^3(q^2 + q^{-2})[3]_q/[2]_q \neq 0$ ($31.5\;\mathrm{MeV}$ at $q_0$ vs empirical $77.0\;\mathrm{MeV}$) | [baryon octet](#prop:baryon-octet-decomposition) |
 | Ordered 3-strand gluon clasp $\beta_{\mathrm{clasp}}(n_1, n_2)$ on neutral mesons | **proved** (invariants), **open** (absolute mass scale): $\mathrm{SL}_2(\mathbb{Z})$ trace $2n_1n_2 + n_1 + n_2 + 3 \ge 27 > 2$ across $\{3,5,7\}^2$, separating $\bar D^0 = (-5,+3)$ from $K^0 = (+3,-5)$ in both $z_2$ and $z_3$ Markov traces | [meson mass splitting](#rem:meson-mass-splitting), [dictionary supplement](#rem:dictionary-flavor-layer) |
 | $\mathrm{PSL}(2,7) \cong \mathrm{GL}(3,\mathbb{F}_2)$, order $168$, irreps $\{1,3,\bar 3,6,7,8\}$ | standard; machine-verified numerically | [colour from $G_2$](#prop:color-su3-from-g2) |
@@ -175,8 +175,19 @@ Gell-Mann--Nishijima relation.
    The writhe-to-isospin map $w \mapsto I_3$ is derived.  The
    hypercharge $Y$ is not: the writhe map is falsified as a $Y$
    assignment (:refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} share $Y = +1$ while their writhes
-   differ).  *Open:* identify a second crossing invariant
-   independent of the writhe.
+   differ).  It is derived instead from the determinant: an abelian
+   charge on $V \oplus W^*$ that commutes with $\mathfrak{sl}(V)$ and
+   $\mathfrak{sl}(W^*)$ and preserves
+   $\Lambda^5(V \oplus W^*) \cong \mathbf{1}$ is fixed up to one scale,
+   and one neutral line of $V$, part of :refterm[N12]{#named-choice-n12},
+   fixes the scale ([neutral lepton fixes charges](#prop:neutral-lepton-fixes-charges)).
+   That neutral line is the one premise left, and it is not a statement
+   about $H_3(q)$: the line charges lie in the centre of
+   $\mathfrak{gl}(V)$, which commutes with $H_n(q)$.  No second crossing
+   invariant is needed.  A class asking for one identifies none: any
+   witness $B$ satisfies $a w + b B = 2Q - w$, and there is no witness
+   on states that include a single quark, since $2Q = \tfrac43$ is not
+   an integer.
    Combinatorial count: of $10{,}000$ helon-style
    assignments, $4$ survive
  --- but that ratio
@@ -198,10 +209,8 @@ Gell-Mann--Nishijima relation.
    $n \le 8$ yields both quark charges
 ; scope-(a) for
    that reading only.
-   The derivation gap is therefore the entire content: whether the
-   twist multisets are forced by the categorical braid words (not
-   just consistent with them) is the open content of the hypercharge
-   conjecture, and nothing else in the battery constrains anything.
+   Whether the twist multisets are forced by the categorical braid
+   words stays open, but it is no longer a route to $Y$.
    In the split-bundle framing $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$)
    of the Standard Model appendix and
    [the flavour-charges remark](#rem:flavor-charge-assignments),
@@ -209,9 +218,9 @@ Gell-Mann--Nishijima relation.
    $y_3 = -\tfrac{2}{3}y_2$, pinning the exterior-pair doublet hypercharge
    $y_2 + y_3 = +\tfrac{1}{3}$ at $y_2 = 1$ with Killing Weinberg ratio
    $3/8$, and separating $\bar u$ ($-\tfrac{2}{3}$) from $d$ ($-\tfrac{1}{3}$)
-   despite their shared crossing sign $-1$.  Hypercharge is thus reduced
-   conditionally to the same missing object as item 1: constructing $W_3$
-   in the multi-fibre groupoid.
+   despite their shared crossing sign $-1$.  With $W$ the colour datum of
+   :refterm[N34]{#named-choice-n34}, this is the same determinant
+   statement.
 
 3. **Continuous $G_2$ completion.**
    The discrete skeleton of $\mathrm{SU}(3)_{\mathrm{c}} \subset G_2 =

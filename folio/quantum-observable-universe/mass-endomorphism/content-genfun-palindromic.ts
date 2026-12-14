@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:content-genfun-palindromic",
   lean: {
-    ref: "qou:QOU.Mass.ContentGenfun.C4_palindromic",
+    ref: "qou:QOU.Mass.ContentGenfun.C_palindromic",
   },
   title:
     "The content generating function $C_n(q) = \\sum_\\lambda f^\\lambda q^{\\mathrm{content}(\\lambda)}$ is palindromic and bar-even",
@@ -14,16 +14,16 @@ export default proposition({
   provedIn: {
     cite: "stanley1999",
     locator:
-      "Ch. 7, §7.13, Cor. 7.13.9 (RSK involution count Σ_{λ⊢n} f^λ = I(n)) and §7.2 (conjugate-partition bijection SYT(λ) ↔ SYT(λ') giving f^{λ'} = f^λ and content(λ') = −content(λ))",
+      "Ch. 7, §7.13 (Symmetry of the RSK algorithm), Cor. 7.13.9: the number of SYT of size n equals the number of involutions of S_n, i.e. C_n(1) = Σ_{λ⊢n} f^λ = I(n). Cited for this identity only; palindromy and bar-evenness are proved in the Lean sibling.",
   },
+  tracking: ["qou-16oq"],
   proofs: ["prf:content-genfun-palindromic"],
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "The RSK involution identity $\\sum_{\\lambda\\vdash n} f^\\lambda = I(n)$ and transposition symmetry $f^{\\lambda'} = f^\\lambda$, $\\mathrm{content}(\\lambda') = -\\mathrm{content}(\\lambda)$ are cited (`provedIn`) to Stanley Ch. 7, Cor. 7.13.9; `AntiInvolutionPalindrome` proves palindromicity from any content-negating involution and `C4_palindromic` checks $n = 4$.",
+      date: "2026-12-14",
+      body: "Proved for every $n$ in the Lean sibling over Mathlib `YoungDiagram`s: `content_transpose` ($\\mathrm{content}(\\lambda') = -\\mathrm{content}(\\lambda)$), `numSYT_transpose` ($f^{\\lambda'} = f^\\lambda$, with $f^\\lambda$ the number of standard fillings), `C_palindromic`, `first_moment_zero` and `C_sub_C_one_sq_dvd` ($(q-1)^2 \\mid C_n(q) - C_n(1)$, $q$ a unit of any commutative ring). Only $C_n(1) = I(n)$ (RSK) is cited, `provedIn` Stanley EC2 Cor. 7.13.9 (verified 2026-12-14 against the Ch. 7 text: §7.13 'Symmetry of the RSK algorithm').",
     },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration C4_palindromic proves $C_4(q) = C_4(q^{-1})$ for the $n = 4$ case only; palindromicity for all $n \\ge 1$ and the second-order deviation $C_n(q) - C_n(1) = O((q-1)^2)$ are not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): which is proved for\nevery $n$ in the library module `AntiInvolutionPalindrome`\n(`palindromic_sum_of_antiInvolution` for the palindromy, and\n`first_moment_zero_of_antiInvolution`, $\\sum_\\lambda f^\\lambda\\,\\mathrm{content}(\\lambda) = 0$,\nfor the vanishing linear term). The Lean sibling here records the fully machine-checked\n$n=4$ instance, $C_4(q) = q^6 + 3q^2 + 2 + 3q^{-2} + q^{-6}$." },
   ],
 });

@@ -21,6 +21,7 @@ Tier: shape-probe; verdict scope-(a) either way; nothing wired.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 import time
@@ -43,7 +44,7 @@ from q_parameter import Q as Q0  # noqa: E402
 COMPUTE_DPS = 70
 DPS = 50
 WITNESS_IN = Path(__file__).with_name("binding-bar-even-odd-probe.witness.json")
-ISOTOPES = {"2H": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}  # iso -> (Z, N)
+ISOTOPES = {_lab: _nuclide(_lab).zn for _lab in ("2H", "3H", "3He", "4He")}  # iso -> (Z, N)
 
 
 def dim_q_numeric(lam: tuple[int, ...], q0: mp.mpf) -> mp.mpf:
