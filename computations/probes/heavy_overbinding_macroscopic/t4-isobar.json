@@ -1,0 +1,11 @@
+{
+ "n_nuclides": 1671,
+ "n_isobar_chains": 153,
+ "kappa_C": 0.13531088340758135,
+ "kappa_C_se": 0.002965335047194133,
+ "kappa_S": 0.11211843509018271,
+ "kappa_S_se": 0.003316159103636444,
+ "share_of_A_gt_208_median_from_kappa_C": 3.6350076459351977,
+ "share_from_kappa_S": 0.7543018992878936,
+ "rms_resid_MeV": 1.1090980331502849
+}

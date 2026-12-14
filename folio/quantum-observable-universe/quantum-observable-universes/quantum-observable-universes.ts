@@ -158,6 +158,10 @@ export default chapter({
         "hilbert-series-vertex-weight",
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
+        "fundamental-object-simple",
+        "fusion-rule-semisimple",
+        "fusion-rule-semisimple-proof",
+        "fusion-from-simple-fundamental-object",
         "q-generic-ground-ring",
         "loop-parameter-lift",
         "loop-parameter-lift-proof",
@@ -648,7 +652,7 @@ export default chapter({
     // Reidemeister invariance (braids-and-knots) and shell/skein content
     // (archimedean-universe). They belong in the Descartes chapter.
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs",
       label: "sec:qou-zadachi",
       blocks: [
         "frobenius-su2",

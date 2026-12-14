@@ -105,7 +105,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: Kron reductions and Huygens $q$-geodesics",
       label: "sec:quantum-networks-complements",
       blocks: [
         "facet-stellar-area-split-reading",

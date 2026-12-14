@@ -108,7 +108,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: trefoil crossing energy and building-block $q$-momenta",
       label: "sec:climax-zadachi",
       blocks: [
         "crossing-energy-trefoil",
@@ -116,7 +116,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: crossing weights and the three energy terms",
       label: "sec:climax-complements",
       blocks: [
         "non-self-intersection-interpretation",
