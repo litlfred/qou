@@ -83,7 +83,6 @@ The framework's real pin `q₀` corresponds to `L = ln q₀`. -/
 section Assembly
 
 
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 
 /-- The KZ coupling along the segment: `κ(t) = t / (2πi)`, purely imaginary. -/
