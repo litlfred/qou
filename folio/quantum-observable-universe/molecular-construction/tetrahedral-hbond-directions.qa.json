@@ -1298,6 +1298,24 @@
         "reviewed_at": "2026-12-07T18:51:19.236Z",
         "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
         "notes": "lean.ref now QOU.Molecular.tetrahedral_hbond_directions (sibling .lean, sorry-free, axioms propext/Classical.choice/Quot.sound). Proves for the indexed family tetraDir : Fin 4 -> R^3 of the four even-parity cube vertices: sum zero, squared length 3 for every i, dot -1 for every pair i != j, cos = dot/(sqrt*sqrt) = -1/3 for every pair, pairwise squared distance 8; plus the coordinate-free fact cos_eq_neg_third_of_sum_zero (four unit vectors in a real inner product space with zero sum and a common pairwise inner product c force c = -1/3). Resolves the 2026-11-15/11-21 fail (single instances only). Residual, not a Lean defect: the statement prose still mentions the measured H-O-H angle ~104.5 deg and arccos(-1/3) ~ 109.47 deg; neither enters the theorem (owner decision on wording)."
+      },
+      {
+        "field_hash": {
+          "md": "ff30a1fc0e6a",
+          "ts": "997eb360777b",
+          "lean": "7c082475b9db",
+          "lean_statement": "94dab12aabd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:04:12.282Z",
+        "reviewed_sha": "2481b5ddb8efaee24a05ba20c66d2ab52a0cadd5",
+        "evidence": "Wording fix only: the measured H–O–H angle (≈104.5°) is removed from the statement, leaving θ₀ as the symmetric reference angle. The four exact facts (balanced sum, squared length 3, pairwise dot −1, cos θ₀ = −1/3) are unchanged and are what tetrahedral_hbond_directions proves.",
+        "notes": "Re-review after the PR #13151 wording fix (2026-12-11)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2522,6 +2540,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:51:19.236Z",
+  "updated_at": "2026-12-11T19:04:12.282Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
