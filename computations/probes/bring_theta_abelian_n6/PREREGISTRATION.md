@@ -57,3 +57,34 @@ five pairwise disjoint subsets of Fin n with ≥ 2 elements each force n ≥ 10.
 
 Failure modes that would falsify P1: an orbit of size < 5 carrying V4, or the twist
 part not being a permutation module (an orientation sign). Either is reported as is.
+
+## Addendum 1 (2026-12-14, owner: "Keep working"), written before any compute
+
+Two follow-ups. Same setting, but now also with the full symmetry: S5-equivariance,
+orbifold group Δ(2,4,5), with H1(X; ℚ) = 2·(2,1³) as an S5-module (E4 audit T3).
+
+S5 argument to test: in step 5 of the audit, (2,1³) ⊂ Ind_{F_x}^F χ needs a linear
+character χ' of H = π(F_x) ⊂ S5 occurring in (2,1³)|H. Twist orbits have χ = 1;
+pseudo-Anosov component lines may have χ = ±1, but a component supporting a
+pseudo-Anosov has at least four holes, so its outer curve encloses k ≥ 3 punctures.
+
+Predictions:
+
+S1. Every subgroup H ⊂ S5 of index ≤ 7 (S5, A5, S4, F20) has (2,1³)^H = 0. So twist
+    orbits of size ≤ 7 carry no (2,1³), and with k ≥ 2 that covers every twist orbit
+    for n ≤ 14. Exact check: enumerate all subgroups of S5, character inner products.
+S2. Hence S5-equivariant abelian images are trivial for n ≤ 14 (five disjoint insides of
+    ≥ 3 punctures need n ≥ 15).
+S3. At n = 15 a rank-4 S5-equivariant abelian image exists: five 3-strand tubes,
+    φ_i = σ_aσ_b⁻¹ (the pseudo-Anosov σ₁σ₂⁻¹ in tube i), G = sum-zero part of ⟨φ_i⟩,
+    lift of s_j = 3-cable of σ_j times the half twist Δ₃ in every tube. Exact checks on
+    the Artin action of B_15: the φ_i commute; ℓ_j φ_i ℓ_j⁻¹ = φ_{s_j(i)}⁻¹ (so S5 acts
+    by sgn ⊗ permutation, and the sum-zero part is (2,1³)); G ∩ Z(B_15) = 1.
+A1. A5, rank 8 (the whole of H1): impossible for n ≤ 14, exists at n = 15 (tube
+    twists plus the φ_i, both sum-zero, 2·V4). Check: each A5 orbit of size 5 carries
+    at most one V4 from twists and one from component lines, and component lines need
+    k ≥ 3; orbits of size 6..9 carry no V4 (exact character check over subgroups of A5
+    of index 6..9, with linear characters ±1); a V4 from an orbit of size ≥ 10 needs
+    n ≥ 20. For n = 15: φ_i commute with all tube twists T_i; even lifts act on both
+    by permutation.
+Not attempted: S5 rank 8.
