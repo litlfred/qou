@@ -24,7 +24,8 @@ from codata_constants import M_E_MEV, M_P_MEV_VALIDATION as M_P_MEV  # noqa: E40
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from ame_2020_binding_energies import _binding_mev_exact  # noqa: E402
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 NUCLIDES = [("He4", 2, 2), ("C12", 6, 6), ("O16", 8, 8), ("Ca40", 20, 20), ("Fe56", 26, 30),
             ("Sn120", 50, 70), ("Pb208", 82, 126), ("U238", 92, 146), ("C13", 6, 7), ("N13", 7, 6)]
 CAP = 3

@@ -1,7 +1,8 @@
 import sys, json
 sys.path.insert(0, 'probes/port_cap_channel_weighted')
 import mpmath as mp
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 from q_parameter import q_at
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator

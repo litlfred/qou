@@ -28,7 +28,8 @@ COMP = HERE.parents[1]
 sys.path[:0] = [str(COMP / "substrate"), str(COMP)]
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 Q0 = mp.mpf(Q_50_DIGIT_STR)
 
 # ---- Laurent polynomials in q: dict exponent -> int ----
