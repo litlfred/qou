@@ -16,7 +16,7 @@ Clebsch–Gordan multiplicity of V₀.
 | | Statement | Status |
 |---|---|---|
 | H1 | Admissible matchings for blocks (1,3,5,7) number 2; for (3,5,7) none | proved, `ElectroweakVacuumCount.lean` (`decide`) |
-| H2 | Spanning: Hom(𝟙, X) is spanned by admissible matchings followed by p₁⊗p₃⊗p₅⊗p₇ (planar-matching basis of `TLRect` + cap-killing p_n e_i = 0) | open |
+| H2 | Spanning: Hom(𝟙, X) is spanned by admissible matchings followed by p₁⊗p₃⊗p₅⊗p₇ (planar-matching basis of `TLRect` + cap-killing p_n e_i = 0) | proved, `carrier_hom_span` (`ElectroweakVacuumHom.lean`) |
 | H3 | Independence at generic q: the 2×2 Gram matrix of the two morphisms (theta-net evaluations) has unit determinant | open |
 | H4 | Assemble `finrank K (𝟙 ⟶ X) = 2` in `Karoubi (TLCat K δ)` | open |
 
@@ -39,11 +39,13 @@ Steps:
   generator with identity strands beside it (`tensD_id_U`, `tensD_U_id`); `U_jw_zero`,
   `U_tensL_left_zero`, `U_tensL_right_zero` give `Uᵢ ≫ (p_a ⊗ …) = 0`; `cup_comp_zero` gives
   `d ≫ P = 0` for a diagram with that cup (`δ (d ≫ P) = d ≫ Uᵢ ≫ P`, `δ` a unit).
-- H2d plan (in boundary positions the blocks are `[0,7)`, `[7,12)`, `[12,15)`, `[15,16)`): every
+- H2d **done**: `carrier_matching` (`ElectroweakVacuumCount.lean`). In boundary positions the blocks are `[0,7)`, `[7,12)`, `[12,15)`, `[15,16)`): every
   point of the 7-block goes right, with decreasing partners; so exactly 7 points of `[7,16)` go
   left (a bijection, counted with `Finset.card`) and 2 are matched to each other; by `inside_iff`
   every point between them is too, so they are adjacent, and in different blocks: `(11,12)` or
   `(14,15)`. The decreasing partners are then forced, which gives the two diagrams.
 - H2d: the two admissible diagrams (from H1) written as `TLDiagram 0 16`; the matchings with no
   intra-block adjacent arc are exactly these two (H1's count connected to `partner`).
-- H2e: spanning, `Hom(𝟙, X) = span {d₁ ≫ P, d₂ ≫ P}`, so `finrank ≤ 2`.
+- H2e **done**: `carrier_hom_span`: for every `f : 𝟙 ⟶ V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇` in
+  `Karoubi (TLCat K δ)`, `f = c₁ (d₁ ≫ P) + c₂ (d₂ ≫ P)` (`carrierD1`, `carrierD2`; every other
+  diagram is killed, `carrier_dg_zero`). So the Hom space has at most two generators.
