@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-11T15:57:21.659378+00:00",
-  "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-14T21:05:16.332926+00:00",
+  "commitSha": "56c22f51ee903ea2dc2a9ac9fe59b926d3b59ca4",
   "assertions": [
     {
       "name": "proton_pin_roundtrip_80dps",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 6,
   "computation": "master-atlas-80dps",
   "scriptFile": "master_atlas_jacobian_80dps.py",
-  "scriptHash": "ff4d3b92032d",
-  "scriptCommitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+  "scriptHash": "ea2b9fea6eac",
+  "scriptCommitSha": "f517f7836e33e089b572e4e59176635633acc45c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 80,
