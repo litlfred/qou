@@ -22,6 +22,7 @@ def w_positron : BraidWord 3 := [⟨0, false⟩, ⟨1, false⟩, ⟨0, false⟩]
 theorem w_positron_writhe : BraidWord.writhe w_positron = -3 := by decide
 theorem w_positron_components : components w_positron = 2 := by decide
 theorem w_positron_linking : linkingSum w_positron = -2 := by decide
+theorem w_positron_eq_positronWord : w_positron = positronWord := rfl
 
 /-- muon: closure T(2,4). -/
 def w_muon : BraidWord 3 := [⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨1, false⟩]
@@ -44,12 +45,14 @@ def w_neutrino : BraidWord 2 := [⟨0, true⟩]
 
 theorem w_neutrino_writhe : BraidWord.writhe w_neutrino = 1 := by decide
 theorem w_neutrino_components : components w_neutrino = 1 := by decide
+theorem w_neutrino_eq_neutrinoWord : w_neutrino = neutrinoWord := rfl
 
 /-- antineutrino: closure unknot. -/
 def w_antineutrino : BraidWord 2 := [⟨0, false⟩]
 
 theorem w_antineutrino_writhe : BraidWord.writhe w_antineutrino = -1 := by decide
 theorem w_antineutrino_components : components w_antineutrino = 1 := by decide
+theorem w_antineutrino_eq_antineutrinoWord : w_antineutrino = antineutrinoWord := rfl
 
 /-- W boson: closure T(2,4). -/
 def w_w_boson : BraidWord 2 := [⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩]
@@ -87,6 +90,7 @@ def w_higgs_field : BraidWord 3 := [⟨0, true⟩, ⟨1, false⟩, ⟨0, true⟩
 
 theorem w_higgs_field_writhe : BraidWord.writhe w_higgs_field = 0 := by decide
 theorem w_higgs_field_components : components w_higgs_field = 1 := by decide
+theorem w_higgs_field_eq_higgsFieldWord : w_higgs_field = higgsFieldWord := rfl
 
 /-- pion π⁺: closure T(2,2). -/
 def w_pion_plus : BraidWord 2 := [⟨0, true⟩, ⟨0, true⟩]

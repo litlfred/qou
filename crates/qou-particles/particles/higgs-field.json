@@ -23,6 +23,9 @@
    "key": "Higgs"
   },
   "block": "rem:knot-particle-dictionary",
-  "order": 11
+  "order": 11,
+  "lean": [
+   "QOU.StandardModel.Particles.higgsFieldWord"
+  ]
  }
 }

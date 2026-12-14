@@ -5,6 +5,7 @@
  "symbol": "ν̄",
  "kind": "lepton",
  "leanData": [
+  "qou:QOU.StandardModel.Particles.antineutrinoWord",
   "qou:QOU.Archimedean.Antineutrino"
  ],
  "word": {
@@ -32,7 +33,9 @@
   },
   "antiparticleOf": "neutrino",
   "block": "def:antineutrino-knot",
-  "lean": [],
+  "lean": [
+   "QOU.StandardModel.Particles.antineutrinoWord"
+  ],
   "order": 5
  },
  "labels": [

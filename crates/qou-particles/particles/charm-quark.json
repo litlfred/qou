@@ -4,7 +4,9 @@
  "label": "def:quark",
  "symbol": "c",
  "kind": "quark",
- "leanData": [],
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.charmQuark"
+ ],
  "word": null,
  "charge": null,
  "antiparticle": null,

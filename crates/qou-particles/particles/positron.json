@@ -5,6 +5,7 @@
  "symbol": "e⁺",
  "kind": "lepton",
  "leanData": [
+  "qou:QOU.StandardModel.Particles.positronWord",
   "qou:QOU.StandardModel.Particles.electronTimeReversedWord",
   "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
  ],
@@ -42,6 +43,7 @@
   "antiparticleOf": "electron",
   "block": "def:positron-knot",
   "lean": [
+   "QOU.StandardModel.Particles.positronWord",
    "QOU.StandardModel.Particles.antiparticleCP"
   ],
   "order": 1

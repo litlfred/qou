@@ -36,8 +36,25 @@
         "reviewed_at": "2026-12-08T00:33:36.663Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "QOU/Core/Suq2NetworkElectrodynamics.lean:679 suq2_network_electrodynamics_full: item1 Tellegen sum = -sum phi I_v, orthogonality, boundary KCL under CartanWeightConserving, Clebsch-Gordan iff (exists k<=min, j3+2k=j1+j2) <-> triangle+parity; item2 sl2 ~= R^3 (Nonempty LinearEquiv), bracket trace 0, tr(X[X,Y])=tr(Y[X,Y])=0, Jacobi, [X,Y]^2 scalar identity, hat3 commutator = hat3 cross3, orthogonality, Lagrange, Jimbo Rcheck Hecke relation, R-R^-1=(q-q^-1)I4, quantum trace with weights ![q^2,1,1,qinv^2] = (q+qinv)(q^2+qinv^2)stepTwo, mirror negation, 0<q-q^-1 for q>1; item3 2*capMat = stepBwd*sigma_x + G_(1+qinv) over R and field form, i^T G i=0, capacitive load v0=(gamma^2 C)s i0, symmetric coupler -(alpha^2 C) s i0, L_eff>0 and omega0^2>0; item4 completeGraphCycleRank(A+1)=A(A-1)/2 via cycleRank, TL weight recursion, [2]_q>2, Bernoulli bound, K4 strict superadditivity and >8. Cited input (V1 = adjoint, Jimbo braiding) and TL loop rule are stated as cited, not proved. Narrative explains each computation. lean-verify sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "b454d229e802",
+          "ts": "73178f8a4756",
+          "lean": "c5bf42a3b56a",
+          "lean_statement": "f7c955fe35a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:26.147Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:58.000Z"
+  "updated_at": "2026-12-14T17:04:26.147Z"
 }

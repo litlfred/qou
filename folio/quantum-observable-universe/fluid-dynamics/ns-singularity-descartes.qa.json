@@ -102,6 +102,23 @@
         "reviewed_at": "2026-12-08T00:27:54.334Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "Theorem narrowed to 'For n ≥ 1, n divides χ(S) = -6 iff n ∈ {1,2,3,6}'; QOU/FluidDynamics/ns_singularity_descartes.lean:33 descartes_kummer_root_levels '(n : ℤ) ∣ -6 ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 6' with hn : 0 < n; proof bounds n ≤ 6 then interval_cases, matching the narrative prf (bound then check 1..6). Remark items 1-3 say 'cited, not proved here'. No sorry/axiom. Minor: the title 'Topology of the Reeb bundle' is broader than the arithmetic theorem; the statement itself is accurate."
+      },
+      {
+        "field_hash": {
+          "md": "119f1695d42a",
+          "ts": "5927bf1b2124",
+          "lean": "89e687aaeccd",
+          "lean_statement": "090e9eba6d0f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:09.553Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ],
     "proof-statement-integrity": [
@@ -2154,6 +2171,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:58.000Z",
+  "updated_at": "2026-12-14T17:04:09.553Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
