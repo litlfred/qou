@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T10:18:42Z
+updated_at: 2026-12-14T10:51:48Z
 parent: qou-s028
 ---
 
@@ -71,16 +71,15 @@ None for the owner. Both cards answered 23:34Z (admit; narrow statements).
 #### Next step
 Wait for the steward's two QA entries, then the merge; afterwards rebase PR 14221 (renames + Decidable membership instance).
 
-<!-- file:section-bring-surface-gaps.md (modified 2026-12-14 10:15Z) -->
+<!-- file:section-bring-surface-gaps.md (modified 2026-12-14 10:51Z) -->
 #### Bring surface gaps G2, G3, gu23 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYX4vGWrUqZKuPUpdjvfLhg)
 
-Updated 2026-12-14.
+Updated 2026-12-14 10:50Z.
 
-- **Status:** branch `claude/project-thread-7a4kfc`, head bb9185f59, pushed. No PR yet: math PR waits on the owner's card (2026-12-07 ruling).
-- **Result:** every connected free S5-hypermap of genus 4 has signature (0;2,4,5): a transposition, a 4-cycle and a 5-cycle with product one, generating S5. Its cellular Lefschetz count is 2ψ(g), ψ = character of W⊗sgn, Σψ² = 120. This removes the signature assumption from ChevalleyWeilS5 for map surfaces.
-- **Files:** `folio/quantum-observable-universe/lean/QOU/BringsSurface/S5GenusFourSignature.lean` (sorry-free, lean-verify exit 0, axioms propext/choice/Quot.sound, no classical tactic, ratchets clean, KG PASS); `docs/audits/2026-12-14-s5-genus-four-signature.md` (preregistration + results).
-- **Beans (all stay open):** qou-w8es (Lefschetz count = H¹ trace for a general hypermap), qou-gu23 (analytic backup), qou-khmu (G2 unchanged), parent qou-qhcr.
-- **Owner cards** in /mnt/project-files/bring-gaps/ were already answered 2026-12-03 (owner-rulings rows 142-144).
+- **Status:** PR https://github.com/litlfred/qou/pull/14236, branch `claude/project-thread-7a4kfc`, head d2f71bf59. Owner approved the math PR (card 10:16Z, "Open it and attack the H1 bridge"). NOT ready to merge: strangler base-ring field-class and pre-transcription NEW-module crossings on the three H¹ files await an owner card in the thread.
+- **Results:** (1) every connected free S5-hypermap of genus 4 has signature (0;2,4,5); (2) for such a hypermap, tr(g | H¹(−;ℚ)) = 2ψ(g) for every g, dim H¹ = 8, ψ = character of W⊗sgn (norm 1). Character-level Chevalley–Weil H¹ = 2(W⊗sgn), derived for map surfaces.
+- **Files (lean/QOU/BringsSurface/):** S5GenusFourSignature.lean, HopfTraceThreeTerm.lean, HypermapCochainTrace.lean, S5H1Character.lean (all sorry-free, axioms propext/choice/Quot.sound, no classical). Audit: docs/audits/2026-12-14-s5-genus-four-signature.md (preregistration, Addendum 1 + results).
+- **Beans (all stay open):** qou-w8es, qou-gu23 (Riemann surface → hypermap), qou-khmu (G2, owner-named choice), parent qou-qhcr.
 
 <!-- file:section-bring-theta-abelian-n6.md (modified 2026-12-14 10:08Z) -->
 #### Bring theta, abelian images n ≥ 6 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7)
@@ -387,7 +386,7 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 10:12Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 10:39Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
 Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no further timed refreshes until then.
@@ -418,9 +417,14 @@ Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no 
 #### Next step
 Owner chose option A (full build in stages), card 09:22Z. Finding: the corpus already had stages 1-3 (HeckeTemperleyLieb strong_exchange; SeminormalRep.ocneanuMarkovTraceColimit, the Ocneanu trace at every z). My stage-1 file duplicated strong_exchange and is in the Recycle Bin (fsh-guts 641f43ae5). Stage 4 done: QOU/StandardModel/MFWOcneanuInstance.lean (generic ring) makes the colimit trace of any Markov trace family, hence the Ocneanu trace, a model of the MFW axioms (a = z, delta = 1), sorry-free, ratchet clean. Waiting on the merge steward. PR #14230 (repurposed), branch claude/project-thread-z5xvy2.
 
-Invariant rework started 10:08Z (owner "Go"). Plan: docs/audits/2026-12-14-n26-invariant-rework-plan.md (local commit 28255cd4a, held until #14230 merges; patch in /mnt/project-files/n26-invariant-rework/). Homogeneous-word counts already invariant (d = p+m). Owner card open on basis-coefficient channels (c_e, net): A character channels (recommended) / B bookkeeping label / C wait. Letter splits + gamma-gamma build: later card. Then the electron naming sweep (positron → σ₀⁻²).
+Invariant rework started 10:08Z (owner "Go"). Owner card 10:14Z: "A: character channels". Done, committed locally on claude/project-thread-z5xvy2 (held until #14230 merges; patches in /mnt/project-files/n26-invariant-rework/):
+- probe computations/probes/n26_character_channels_probe.py (exact sympy; convention-D y_(3)=(q^4+1)/(q^2+1)^2, y_(21)=q^2/(q^2+1)^2, y_(111)=0). chi_(21)(s0s1s0)=0, so the e- coefficient is not a channel; net = chi_(3) at q=1.
+- six blocks reworked to character values (hydrogen, helium-4, lithium-6, confinement remark, proton and neutron properties); old wording in fsh-guts retired-wording/n26-character-channels (b0801ae68).
+- audit docs/audits/2026-12-14-n26-invariant-rework-plan.md (process slip recorded: probe run before its preregistration section).
+Open owner card (~10:35Z): the other 53 blocks using net (incl. 6 propositions, 4 proofs): Relabel (recommended) / Full rework / Stop at six.
+Then theme-3 card (letter splits, generation index) and the electron naming sweep.
 
-Updated 2026-12-14 ~10:40Z.
+Updated 2026-12-14 ~10:50Z.
 
 <!-- file:section-n43-gamma0-grading.md (modified 2026-12-14 01:38Z) -->
 #### Section: Find a γ0 grading for the N43 vector well
@@ -797,3 +801,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T09:46:39Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T10:02:35Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T10:18:42Z keeper: pulled section files (15-min cycle).
+- 2026-12-14T10:51:48Z keeper: pulled section files (15-min cycle).
