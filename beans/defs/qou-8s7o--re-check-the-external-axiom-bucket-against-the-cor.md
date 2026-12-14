@@ -1,14 +1,13 @@
 ---
 # qou-8s7o
-$schema: bean/1.0.0
 title: Re-check the External axiom bucket against the corpus, not against docstrings (57 entries)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T01:10:32Z
-updated_at: 2026-11-29T10:26:50Z
+updated_at: 2026-12-14T23:52:12Z
 parent: qou-6qbv
 ---
 
@@ -48,3 +47,7 @@ Was in-progress with no bean update since 2026-08-26 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-14 — reconciled: completed (milestone drain wave 2, qou-sfms)
+Re-measured on main bef0c2941: there are **0 live `axiom` declarations** in any folio Lean file (all 36 files whose lines start with `axiom` have them inside `/- … -/` docstrings or fenced examples). Instrument: a comment-aware scan (block comments nested, `--` lines skipped) with a positive control (`axiom realOne` found, `/- axiom fake -/` and `-- axiom c` ignored). So the External bucket of docs/audits/2026-06-03-lean-axiom-tractability-triage.md (58, then 23 live on 2026-08-26) has drained to zero under the strangler ratchet, and the one open item here (Mathlib-side symbol search for each of the 23) has nothing left to search. The triage doc's counts are historical. Session https://claude.ai/code/session_01Qmmkt5rgZTGsBSSqJSYpHA.
