@@ -1931,6 +1931,7 @@ import QOU.Nuclear.BirkhoffAmplitudeE
 import QOU.Nuclear.BirkhoffAmplitudeWellPosed
 import QOU.Nuclear.BirkhoffBarOddPythagorasBridge
 import QOU.Nuclear.BlockSimilarityInvariants
+import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo

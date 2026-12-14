@@ -2,6 +2,7 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import QOU.Nuclear.DeformedShellQuadrupole
 
 /-!
 # Bohr–Wheeler shape factors of a quadrupole-deformed drop, to second order
@@ -25,7 +26,10 @@ order in `b`:
   for an `l`-pole surface layer), the energy is `E_C₀ (1 − (4/5) b²)`,
   i.e. `B_C = 1 − (1/5) α₂²` (`coulomb_shape_factor`);
 * **stiffness:** the deformation energy is `(8 E_s − 4 E_C) b² / 5`
-  (`deformation_energy_b2`), so the sphere is stable iff `E_C < 2 E_s`.
+  (`deformation_energy_b2`), which is the formula `bwDeformationEnergy` that
+  `QOU.Nuclear.DeformedShellQuadrupole` cites from Bohr–Wheeler, now derived
+  (`bwDeformationEnergy_from_shape_factors`); its sign law (`E_C < 2 E_s`) is
+  `bwDeformationEnergy_pos_iff` there.
 
 ## Method
 
@@ -248,22 +252,19 @@ end Integrals
 /-- **Deformation energy to second order.** With the surface and Coulomb energies
 of the sphere `E_s`, `E_C`, the shape factors `B_s = 1 + (8/5) b²` and
 `B_C = 1 − (4/5) b²` give `5 ΔE = (8 E_s − 4 E_C) b²` (stated as `5 B_s`, `5 B_C`); in `α₂ = 2b`,
-`ΔE = (2 E_s − E_C) α₂² / 5 = ((2/5) E_s − (1/5) E_C) α₂²`. The sphere is a
-local minimum iff `E_C < 2 E_s` (fissility below one). -/
+`ΔE = (2 E_s − E_C) α₂² / 5 = ((2/5) E_s − (1/5) E_C) α₂²`. -/
 theorem deformation_energy_b2 (Es Ec b : ℝ) :
     (Es * (5 + 8 * b ^ 2) + Ec * (5 - 4 * b ^ 2)) - 5 * (Es + Ec)
       = 4 * (2 * Es - Ec) * b ^ 2 := by
   ring
 
-theorem sphere_stable_iff (Es Ec : ℝ) :
-    (∀ b : ℝ, b ≠ 0 → 0 < 4 * (2 * Es - Ec) * b ^ 2) ↔ Ec < 2 * Es := by
-  constructor
-  · intro h
-    have := h 1 one_ne_zero
-    linarith
-  · intro h b hb
-    have h1 : 0 < b ^ 2 := by positivity
-    have h2 : 0 < 4 * (2 * Es - Ec) := by linarith
-    exact mul_pos h2 h1
+/-- **The cited formula is now derived.** `DeformedShellQuadrupole.bwDeformationEnergy`
+(Bohr–Wheeler's `(2/5)E_s α² − (1/5)E_C α²`, cited there) at `α = 2b` is exactly the
+deformation energy assembled from the shape factors proved in this file. Its sign law
+`E_C < 2 E_s` is `DeformedShellQuadrupole.bwDeformationEnergy_pos_iff`. -/
+theorem bwDeformationEnergy_from_shape_factors (Es Ec b : ℝ) :
+    5 * QOU.Nuclear.DeformedShellQuadrupole.bwDeformationEnergy Es Ec (2 * b)
+      = (Es * (5 + 8 * b ^ 2) + Ec * (5 - 4 * b ^ 2)) - 5 * (Es + Ec) := by
+  unfold QOU.Nuclear.DeformedShellQuadrupole.bwDeformationEnergy; ring
 
 end QOU.Nuclear.BohrWheelerSpheroid
