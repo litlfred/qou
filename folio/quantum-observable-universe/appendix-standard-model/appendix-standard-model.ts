@@ -159,6 +159,7 @@ export default chapter({
         "post-landing-sm-class-discharges-proof",
         "sm-gating-objects",
         "sm-open-problems",
+        "sm-operator-ledger-tables",
         "qou-flat-d4-operator-exhaustion",
         "qou-flat-d4-operator-exhaustion-proof",
         "two-port-transfer-channel-calculus",

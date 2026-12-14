@@ -17,8 +17,25 @@
         "reviewed_sha": "0cbd1f8ed21d2b3a72c5c45cdceddbe21257f889",
         "evidence": "QOU/FluidDynamics/FieldSumPressure.lean (ring-first, lean-verify exit 0, sorry-free, T2): (a) qp_fieldSum, qp_fieldSum_of_source_eq_zero, qp_fieldSum_bulk; (b) rowSum_mul_shunt, screened_nonneg, shunt_mul_abs_le; (c) causal_decay, causal_truncation; (d) walk_eq_zero_of_not_reach, green_causal, heatKernel_mem_span, heatKernel_mem_ideal; (e) block_elimination_with_sources, reduced_system, trace_effCharge; (f) schur_pivot_field, schur_quadratic_field, schur_quadratic_increment",
         "notes": "Each part of the statement matches its Lean theorem with the hypotheses named in the narrative: walk sums for B^n, corner blocks in one ring for (e) with the trace commuting with the scalar block, involution and commuting symmetric 1x1 corner for the squared increment in (f). The determinant clause was removed from the statement because it is no longer formalised. Proof sketch follows the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "1da6113cd3f7",
+          "ts": "d95471524f37",
+          "lean": "d2f64882860e",
+          "lean_statement": "f6e90b8c27e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt96GhVSrEspbrgkvQ3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T19:45:19.489Z",
+        "reviewed_sha": "6f01b70fb819e675ab2049a7063e8749f7b31543",
+        "evidence": "Re-read after the 2026-12-14 edit. Parts (a)-(f) and the proof are unchanged and still match QOU/FluidDynamics/FieldSumPressure.lean. The only added sentence, at the end of (a), is a cross-reference: uniqueness of the bulk shunt m^2 = d_X - deg A (sl2: [2]_q - 2) is proved by prop:aether-shunt-forced in QOU/FluidDynamics/AetherNetworkShunt.lean (shunt_unique, sl2_shunt_unique), which is now in uses[]. No claim of this block's Lean changes."
       }
     ]
   },
-  "updated_at": "2026-12-11T20:11:39.624Z"
+  "updated_at": "2026-12-14T19:45:19.489Z"
 }

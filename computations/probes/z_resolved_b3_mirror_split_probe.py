@@ -262,7 +262,7 @@ def main() -> int:
     traces = {}
     for lbl, Z, N in NUCLIDES:
         t0 = time.time()
-        ta, tf, _chi, _wall = tr_m_atom_zn(Z, N, dps=50)
+        ta, tf, _chi, _wall = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         traces[lbl] = (ta, tf)
         forms["exact"][lbl] = alpha * mp.log(tf / ta)
         forms["can0"][lbl] = alpha * (tf - ta)
@@ -355,8 +355,8 @@ def main() -> int:
         rows[lbl] = (chain, ame, chain / ame)
         extra = ""
         if Z1 + N1 == 7:
-            ta1, tf1, _, _ = tr_m_atom_zn(Z1, N1, dps=50)
-            ta2, tf2, _, _ = tr_m_atom_zn(Z2, N2, dps=50)
+            ta1, tf1, _, _ = tr_m_atom_zn(Z1, N1, dps=50, max_rows=2)
+            ta2, tf2, _, _ = tr_m_atom_zn(Z2, N2, dps=50, max_rows=2)
             ex = alpha * (mp.log(tf1 / ta1) - mp.log(tf2 / ta2))
             rows[lbl] = (chain, ame, chain / ame, ex)
             extra = f"   exact trace (un-normalised) {fmt(ex, 8)} MeV"

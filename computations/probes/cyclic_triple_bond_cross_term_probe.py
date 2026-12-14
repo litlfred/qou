@@ -225,7 +225,7 @@ def main() -> int:
         W_free = atom_braid_word_3A(Z, N, include_inter=False)
         tr_prod_closed = tr_monotone_closed(W)
         tr_free_closed = tr_monotone_closed(W_free)
-        ta, tf, _, _ = tr_m_atom_zn(Z, N)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, max_rows=2)
         checks.append((f"{name}: closed-form product of run traces = production tr_M(atom)",
                        abs(tr_prod_closed - ta) < TOL))
         checks.append((f"{name}: closed-form product of run traces = production tr_M(free)",

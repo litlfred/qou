@@ -59,6 +59,9 @@ TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
 COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
+# A stage finding (`post-transcription: T4`): the stage is the count, so a module
+# that moves from T4 to T3 is a drain, not a new crossing.
+STAGE = re.compile(r"^(?P<cls>[\w-]+):\s*T(?P<stage>\d+)\s*$")
 
 
 def git(*a, cwd=ROOT):
@@ -75,8 +78,11 @@ def parse(out: str) -> dict:
             continue
         _, path, rest = m.groups()
         c = COUNT.match(rest)
+        st = STAGE.match(rest.strip())
         if c:
             found[(path, c["cls"] or "count")] = int(c["new"])
+        elif st:
+            found[(path, st["cls"])] = int(st["stage"])
         else:
             # Drop a trailing "| <line>: <source>" excerpt: line numbers move
             # between base and head and must not make an old finding look new.
@@ -100,7 +106,7 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
 
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
-    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v2-{sha[:12]}"
+    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v3-{sha[:12]}"
     if (cache / ".done").exists():
         return cache
     r = subprocess.run(["git", "archive", "--format=tar", sha, *TREE], cwd=ROOT,
@@ -170,6 +176,8 @@ def selftest() -> int:
     assert got == {("QOU/A.lean", "['analysis']"): 1, ("X/B.lean", "field-class"): 6}, got
     dp = parse("  NEW   a/Z.lean  | 67: def s := b n / n !\n  GREW  a/T.lean  (10 -> 11)\n")
     assert dp == {("a/Z.lean", ""): 1, ("a/T.lean", "count"): 11}, dp
+    sp = parse("NEW  QOU/M.lean  post-transcription: T3\n")
+    assert sp == {("QOU/M.lean", "post-transcription"): 3}, sp
     r = ratchets()
     assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
     print("selftest ok")

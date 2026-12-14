@@ -66,8 +66,8 @@ def ladder_values(Z: int, N: int, qi):
     passing an explicit q would re-lift the word instead. Only the q₀⁻¹
     leg needs the explicit `q=` argument.
     """
-    ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=50)
-    tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50)
+    ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
+    tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50, max_rows=2)
     ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
     return (tf0 - ta0, tfi - tai, mp.log(tf0 / ta0), mp.log(tfi / tai))
 
