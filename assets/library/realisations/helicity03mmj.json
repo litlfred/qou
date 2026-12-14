@@ -12,6 +12,58 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "MathlibExt.KhesinHelicityInvariance.VF",
+     "keyword": "abbrev",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
+      "line": 82
+     },
+     "package": "qou",
+     "module": "MathlibExt.KhesinHelicityInvariance",
+     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.VF",
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
+      "line": 164
+     },
+     "package": "qou",
+     "module": "MathlibExt.KhesinHelicityInvariance",
+     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 2.2** (Khesin, after Arnold): helicity is invariant under volume-preserving"
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
      "keyword": "def",
      "status": "stated",
@@ -53,58 +105,6 @@
      "description": {
       "layer": "L2",
       "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula)."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.KhesinHelicityInvariance.VF",
-     "keyword": "abbrev",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
-      "line": 82
-     },
-     "package": "qou",
-     "module": "MathlibExt.KhesinHelicityInvariance",
-     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.VF",
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
-      "line": 164
-     },
-     "package": "qou",
-     "module": "MathlibExt.KhesinHelicityInvariance",
-     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
-     "description": {
-      "layer": "L2",
-      "text": "**Theorem 2.2** (Khesin, after Arnold): helicity is invariant under volume-preserving"
      },
      "usedBy": [
       {

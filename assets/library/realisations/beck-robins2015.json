@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.CitedLattice.EhrhartTheorem",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean",
-      "line": 36
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MathlibExt.CitedLatticeCountsReal",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartTheorem",
-     "description": {
-      "layer": "L2",
-      "text": "**Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`\nof full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.CitedLattice.CuboctahedronEhrhart",
      "keyword": "def",
      "status": "stated",
@@ -63,6 +44,25 @@
      "description": {
       "layer": "L2",
       "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.EhrhartTheorem",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean",
+      "line": 36
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.CitedLatticeCountsReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartTheorem",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`\nof full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`."
      },
      "usedBy": []
     }

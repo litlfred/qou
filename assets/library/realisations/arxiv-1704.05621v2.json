@@ -35,19 +35,6 @@
     "text": "Let P be a poset on {1, 2, . . . , m}. Suppose that P is naturally",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1704.05621v2/proposition-2-2.png",
-    "page": 3,
-    "width": 805,
-    "height": 324,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ],

@@ -23501,8 +23501,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/dictionary-flavor-layer.ts",
-          "bytes": 1411,
-          "size": "1.4 KB"
+          "bytes": 1546,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/eightfold-intro.jsonld",
@@ -23861,6 +23861,16 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/rendered/color-su3-from-g2-0.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rendered/dictionary-flavor-layer-0.svg",
+          "bytes": 128335,
+          "size": "125.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rendered/dictionary-flavor-layer-0.svg.hash",
           "bytes": 12,
           "size": "12 B"
         },
@@ -30640,6 +30650,16 @@
           "size": "12 B"
         },
         {
+          "path": "quantum-observable-universe/information-theory/rendered/toffoli-lp-stability-0.svg",
+          "bytes": 25524,
+          "size": "24.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/rendered/toffoli-lp-stability-0.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
           "path": "quantum-observable-universe/information-theory/skein-trace-bandwidth-intro.jsonld",
           "bytes": 522,
           "size": "522 B"
@@ -31126,8 +31146,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-lp-stability.ts",
-          "bytes": 9188,
-          "size": "9.0 KB"
+          "bytes": 9320,
+          "size": "9.1 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-q-and.jsonld",
@@ -31461,7 +31481,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 48232,
+          "bytes": 48238,
           "size": "47.1 KB"
         },
         {
@@ -86781,8 +86801,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/rendered/yekutieli-mapping-table-0.svg",
-          "bytes": 45948,
-          "size": "44.9 KB"
+          "bytes": 187404,
+          "size": "183.0 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/rendered/yekutieli-mapping-table-0.svg.hash",
@@ -88421,8 +88441,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser.ts",
-          "bytes": 697,
-          "size": "697 B"
+          "bytes": 843,
+          "size": "843 B"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/corrected-markov-trace-proof.jsonld",
@@ -91181,8 +91201,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients.ts",
-          "bytes": 868,
-          "size": "868 B"
+          "bytes": 1025,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.jsonld",
@@ -91535,6 +91555,16 @@
           "size": "12 B"
         },
         {
+          "path": "quantum-observable-universe/mass-endomorphism/rendered/convention-d-kills-antisymmetriser-0.svg",
+          "bytes": 18693,
+          "size": "18.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-endomorphism/rendered/convention-d-kills-antisymmetriser-0.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
           "path": "quantum-observable-universe/mass-endomorphism/rendered/gb-spectral-sequence-0.svg",
           "bytes": 16522,
           "size": "16.1 KB"
@@ -91551,6 +91581,16 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/rendered/gb-spectral-sequence-1.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-endomorphism/rendered/qbeta-delta-tau-surrogate-taylor-coefficients-0.svg",
+          "bytes": 23710,
+          "size": "23.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-endomorphism/rendered/qbeta-delta-tau-surrogate-taylor-coefficients-0.svg.hash",
           "bytes": 12,
           "size": "12 B"
         },
@@ -99266,8 +99306,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-s-classification.ts",
-          "bytes": 1656,
-          "size": "1.6 KB"
+          "bytes": 1794,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction-interpretation.jsonld",
@@ -108516,6 +108556,16 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/rendered/flavor-dressing-functor-0.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/rendered/frobenius-s-classification-0.svg",
+          "bytes": 36496,
+          "size": "35.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/rendered/frobenius-s-classification-0.svg.hash",
           "bytes": 12,
           "size": "12 B"
         },
@@ -123306,8 +123356,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit-proof.ts",
-          "bytes": 1249,
-          "size": "1.2 KB"
+          "bytes": 1395,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.jsonld",
@@ -125041,6 +125091,16 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/rendered/gram-weighted-qvalue-2.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/rendered/light-nuclei-v3-bond-deficit-proof-0.svg",
+          "bytes": 30396,
+          "size": "29.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/rendered/light-nuclei-v3-bond-deficit-proof-0.svg.hash",
           "bytes": 12,
           "size": "12 B"
         },
@@ -138171,8 +138231,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/reidemeister-action-table.ts",
-          "bytes": 775,
-          "size": "775 B"
+          "bytes": 912,
+          "size": "912 B"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/rem-shell-closure-palindromic-histogram.jsonld",
@@ -138216,6 +138276,16 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/rendered/hydrogen-orbitals-0.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/rendered/reidemeister-action-table-0.svg",
+          "bytes": 110134,
+          "size": "107.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/rendered/reidemeister-action-table-0.svg.hash",
           "bytes": 12,
           "size": "12 B"
         },
@@ -144906,13 +144976,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.md",
-          "bytes": 1605,
-          "size": "1.6 KB"
+          "bytes": 1714,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.ts",
-          "bytes": 1150,
-          "size": "1.1 KB"
+          "bytes": 1329,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.jsonld",
@@ -144921,8 +144991,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.md",
-          "bytes": 1776,
-          "size": "1.7 KB"
+          "bytes": 1865,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.ts",
@@ -144936,13 +145006,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple-proof.md",
-          "bytes": 1894,
-          "size": "1.8 KB"
+          "bytes": 1967,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple-proof.qa.json",
-          "bytes": 1332,
-          "size": "1.3 KB"
+          "bytes": 2186,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple-proof.ts",
@@ -144956,13 +145026,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple.md",
-          "bytes": 1507,
-          "size": "1.5 KB"
+          "bytes": 1631,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple.qa.json",
-          "bytes": 1410,
-          "size": "1.4 KB"
+          "bytes": 2342,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple.ts",
@@ -151571,8 +151641,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.ts",
-          "bytes": 14997,
-          "size": "14.6 KB"
+          "bytes": 15249,
+          "size": "14.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/frobenius-hopf-two-coproducts.jsonld",
@@ -152101,8 +152171,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/involutive-structure.ts",
-          "bytes": 688,
-          "size": "688 B"
+          "bytes": 800,
+          "size": "800 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/markov-curl-twist.jsonld",
@@ -152815,6 +152885,26 @@
           "size": "12 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-universes/rendered/frobenius-hopf-substrate-0.svg",
+          "bytes": 15013,
+          "size": "14.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/rendered/frobenius-hopf-substrate-0.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/rendered/frobenius-hopf-substrate-1.svg",
+          "bytes": 11348,
+          "size": "11.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/rendered/frobenius-hopf-substrate-1.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-universes/rendered/frobenius-hopf-two-coproducts-0.svg",
           "bytes": 17762,
           "size": "17.3 KB"
@@ -152921,6 +153011,16 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/rendered/involutive-structure-1.svg.hash",
+          "bytes": 12,
+          "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/rendered/involutive-structure-2.svg",
+          "bytes": 13159,
+          "size": "12.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/rendered/involutive-structure-2.svg.hash",
           "bytes": 12,
           "size": "12 B"
         },

@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-branch-jargon",
+ "family": "one-voice",
+ "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "counts": {
+  "pass": 223,
+  "unknown": 3005
+ },
+ "stale": 3005,
+ "by_reviewer": {
+  "agent:unknown": 3005,
+  "agent:pass": 223
+ }
+}

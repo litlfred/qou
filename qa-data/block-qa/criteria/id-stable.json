@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "id-stable",
+ "family": "other",
+ "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "counts": {
+  "pass": 621
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 621
+ }
+}

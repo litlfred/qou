@@ -83,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
   + 
   \underbrace{\mathfrak{S}_q^{\mathrm{matter}}}_{\text{matter (Pauli + pairing)}}.</code></pre>
 <p>The gauge sector decomposes via the Iwahori–Hecke algebra: each crossing <code class="language-math math-inline">\sigma_i</code> contributes weight <code class="language-math math-inline">q</code> (positive), <code class="language-math math-inline">q^{-1}</code> (negative), or <code class="language-math math-inline">(q + q^{-1})/2</code> (mixed). The table records how each Reidemeister, Markov and Skein move, and the Hecke relation, is booked in the three sectors, the hyperbolic volume and the Markov trace. The sector columns are bookkeeping of the action model; the volume and trace columns are facts about links and the Ocneanu trace, explained after the table.</p>
-<div class="fa-tex"><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{center}
+<div class="fa-tex"><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/predicted-spectra/rendered/reidemeister-action-table-0.svg" alt="\begin{center}
 \begin{adjustbox}{max width=\linewidth}
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{l|c|c|c|c|c|c}
@@ -162,7 +162,7 @@ Skein ($\mathfrak{d} \to \mathfrak{u}$) &amp;
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\end{center}</pre></details></div></div>
+\end{center}" loading="lazy"></div>
 <p><strong>Why the volume and trace columns hold.</strong> Reidemeister moves R1, R2 and R3, and the Markov moves, do not change the link type of the closure, so they preserve the hyperbolic volume of the complement. The Hecke relation is different in kind: it is an identity in <code class="language-math math-inline">H_A(q)</code> that rewrites <code class="language-math math-inline">\sigma_i^2</code> as a linear combination of other words, so it has no volume of its own. It leaves the Markov trace unchanged because both sides are the same algebra element; it only redistributes the trace among normal-form words. The Ocneanu trace is invariant under conjugation (Markov I) and satisfies <code class="language-math math-inline">\mathrm{tr}(x\,\sigma_n) = z\,\mathrm{tr}(x)</code> for <code class="language-math math-inline">x \in H_n(q)</code>. Since <code class="language-math math-inline">\sigma_n^{-1} = \sigma_n - (q - q^{-1})</code>, it also satisfies <code class="language-math math-inline">\mathrm{tr}(x\,\sigma_n^{-1}) = \bigl(z - (q - q^{-1})\bigr)\mathrm{tr}(x)</code>. Writing <code class="language-math math-inline">z_+ = z</code> and <code class="language-math math-inline">z_- = z - (q - q^{-1})</code> gives the Markov II entry, and R1 on a closed braid is the same stabilisation. The Skein row uses the normalisation of <a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">the crossing-energy definition</a>, <code class="language-math math-inline">q\,L_+ - q^{-1}L_- = (q^{1/2} - q^{-1/2})L_0</code>, which differs from the Hecke normalisation <code class="language-math math-inline">\sigma_i - \sigma_i^{-1} = (q - q^{-1})</code> used in the other rows.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
