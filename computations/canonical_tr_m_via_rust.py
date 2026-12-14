@@ -61,6 +61,7 @@ Workplan ref: `docs/audits/2026-05-17-1ppb-workplan-v4.md`
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import shutil
 import subprocess
@@ -127,15 +128,7 @@ CTYPE_TO_SIGN = {ct: sign_for_ctype(ct) for ct in CTYPES}
 #     extension script).  Unblocks ⁵Li (n=15) for the canonical-χ
 #     binary; ⁶Li (n=18) still requires the y_λ table extension to
 #     n=18 (next follow-up).
-ATOMS = [
-    (1, 0, "p"),
-    (0, 1, "n"),
-    (1, 1, "D"),
-    (1, 2, "T"),
-    (2, 1, "3He"),
-    (2, 2, "4He"),
-    (3, 2, "5Li"),
-]
+ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("p", "n", "D", "T", "3He", "4He", "5Li")]
 
 
 def find_binary() -> Path | None:
