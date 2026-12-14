@@ -6,7 +6,7 @@ export default conjecture({
     "Frobenius antipode $S\\colon \\sigma \\leftrightarrow \\sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure",
   lean: {
     ref: "qou:TwistedFrobeniusHopf.frobenius_antipode_unifies",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:chirality-dual-space-derivation",
