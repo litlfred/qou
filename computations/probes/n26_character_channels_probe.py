@@ -16,7 +16,8 @@ Preregistration: docs/audits/2026-12-14-n26-invariant-rework-plan.md
 section "Preregistration: character channels". Written before the first run.
 
 Arithmetic: sympy exact over Q(q); numbers evaluated with mpmath at the
-proton-pinned q0 (string from qou_substrate.constants). No float64.
+proton-pinned q0, read exactly as a rational from the 50-digit string
+in qou_substrate.constants; only the final readout is decimal. No float64.
 Input precision: the coefficient vectors are the 3-decimal values displayed
 in the content blocks, read as exact rationals; results carry that precision.
 """
@@ -27,10 +28,8 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 50
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 
@@ -113,17 +112,22 @@ def q0_str():
     return C.Q_50_DIGIT_STR
 
 
-Q0 = mp.mpf(q0_str())
+Q0 = sp.Rational(q0_str())  # exact rational from the 50-digit string
 
 
 def ev(expr):
-    return mp.mpf(sp.N(expr.subs(q, sp.Rational(str(Q0))), 40))
+    """Exact substitution of the rational q0 (decimal only at readout)."""
+    return expr.subs(q, Q0)
+
+
+def nstr(x, n):
+    return str(sp.N(x, n))
 
 
 def main():
-    out = {"q0": mp.nstr(Q0, 40),
+    out = {"q0": nstr(Q0, 40),
            "y_lambda_exact": {l: str(sp.factor(v)) for l, v in YV.items()},
-           "y_lambda_at_q0": {l: mp.nstr(ev(v), 15) for l, v in YV.items()},
+           "y_lambda_at_q0": {l: nstr(ev(v), 15) for l, v in YV.items()},
            "chi21_exact": {NAMES[i]: str(sp.factor(CHI["(21)"][i])) for i in range(6)},
            "elements": {}}
     for name, cs in NF.items():
@@ -135,13 +139,12 @@ def main():
         assert sp.simplify(trm_basis - trm_chan) == 0
         net = sum(c)
         rec = {
-            "chi_at_q0": {l: mp.nstr(ev(v), 6) for l, v in chis.items()},
-            "channel_at_q0": {l: mp.nstr(ev(v), 6) for l, v in chan.items()},
-            "tr_M_at_q0": mp.nstr(ev(trm_basis), 6),
-            "net_coefficient_sum": mp.nstr(mp.mpf(net.p) / net.q, 6),
+            "chi_at_q0": {l: nstr(ev(v), 6) for l, v in chis.items()},
+            "channel_at_q0": {l: nstr(ev(v), 6) for l, v in chan.items()},
+            "tr_M_at_q0": nstr(ev(trm_basis), 6),
+            "net_coefficient_sum": nstr(net, 6),
             "coefficient_on_s0s1s0": cs[5],
-            "net_equals_chi_at_q_eq_1": mp.nstr(
-                mp.mpf(sp.N(chis["(3)"].subs(q, 1), 30)), 6),
+            "net_equals_chi_at_q_eq_1": nstr(chis["(3)"].subs(q, 1), 6),
         }
         out["elements"][name] = rec
     print(json.dumps(out, indent=1, ensure_ascii=False))
