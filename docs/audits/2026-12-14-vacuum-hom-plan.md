@@ -17,8 +17,8 @@ Clebsch–Gordan multiplicity of V₀.
 |---|---|---|
 | H1 | Admissible matchings for blocks (1,3,5,7) number 2; for (3,5,7) none | proved, `ElectroweakVacuumCount.lean` (`decide`) |
 | H2 | Spanning: Hom(𝟙, X) is spanned by admissible matchings followed by p₁⊗p₃⊗p₅⊗p₇ (planar-matching basis of `TLRect` + cap-killing p_n e_i = 0) | proved, `carrier_hom_span` (`ElectroweakVacuumHom.lean`) |
-| H3 | Independence at generic q: the 2×2 Gram matrix of the two morphisms (theta-net evaluations) has unit determinant | open |
-| H4 | Assemble `finrank K (𝟙 ⟶ X) = 2` in `Karoubi (TLCat K δ)` | open |
+| H3 | Independence at generic q | proved, `carrierVac_coeff`: no Gram matrix needed. The projector is the identity plus terms ending in a generator inside a block (`aug_expand`, `carrier_p_expand`), and those terms never reach an admissible diagram (`carrier_p_coeff`), so the coefficients of `(c₁d₁ + c₂d₂) ≫ P` on `d₁, d₂` are `c₁, c₂` over any commutative ring |
+| H4 | `Hom(𝟙, X) ≅ K²` in `Karoubi (TLCat K δ)` | proved, `carrier_vacuum_bijective`: `f ↦ (f(d₁), f(d₂))` is a bijection, inverse `carrierVac` (stated without `Module.finrank`, which would cross the pre-transcription ratchet) |
 
 No measured value enters.
 

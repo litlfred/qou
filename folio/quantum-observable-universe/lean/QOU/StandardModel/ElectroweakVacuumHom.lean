@@ -5,7 +5,16 @@ import HeckeTemperleyLieb.KaroubiTLDecomp
 import QOU.StandardModel.ElectroweakVacuumCount
 
 /-!
-# `QOU.StandardModel.ElectroweakVacuumHom` — a Jones–Wenzl block kills a cup inside it (H2c)
+# `QOU.StandardModel.ElectroweakVacuumHom` — `Hom(𝟙, V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇) ≅ K²`
+
+Main result: `carrier_vacuum_bijective`. At generic `q` (every quantum integer `[k]` a unit in
+the commutative ring `K`), a morphism `𝟙 ⟶ V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇` in `Karoubi (TLCat K δ)` is
+determined by its two coefficients on the admissible diagrams, and every pair occurs. So the
+vacuum multiplicity of the carrier object is 2. Spanning is `carrier_hom_span` (H2), independence
+`carrierVac_coeff` (H3: the projector is the identity plus terms ending in a generator inside a
+block, `carrier_p_expand`, and those terms never reach an admissible diagram, `carrier_p_coeff`).
+
+## H2c: a Jones–Wenzl block kills a cup inside it
 
 Towards `dim Hom(𝟙, V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇) = 2` in `Karoubi (TLCat K δ)` at generic `q` (owner card
 2026-12-14, "Yes, as a separate PR"; plan `docs/audits/2026-12-14-vacuum-hom-plan.md`, step H2c).
@@ -112,6 +121,164 @@ theorem cup_comp_zero {n M m i : ℕ} (hδ : IsUnit δ) (hi : i + 1 < M) {Q : ob
   have hinv := Ring.inverse_mul_cancel δ hδ
   rw [← one_smul K (dg (δ := δ) d ≫ Q), ← hinv, mul_smul, this, smul_zero]
 
+
+/-! ### H3 tools: the projector is the identity plus terms ending in a generator
+
+Every `x ∈ TL` is `ε(x) + ∑ⱼ eⱼ yⱼ` (`aug_expand`, induction over the free algebra), so
+`pₛ = 1 + ∑ⱼ eⱼ yⱼ` since `ε(pₛ) = 1`. In the category the term `eⱼ yⱼ` is `yⱼ ≫ Uⱼ`: it ends in a
+generator. `EndsInU N I h` records that `h` is a sum of such terms with generator index in `I`. -/
+
+/-- **Augmentation expansion.** Every element of `TL_{n+1}` is its augmentation plus a sum of
+terms each beginning with a generator. -/
+theorem aug_expand {n : ℕ} (x : TLFin K δ n) : ∃ ys : Fin n → TLFin K δ n,
+    x = algebraMap K _ (augmentation K δ adjFin x) + ∑ j, e K δ adjFin j * ys j := by
+  let mk : FreeAlgebra K (Fin n) →ₐ[K] TLFin K δ n := RingQuot.mkAlgHom K (Rel K δ adjFin)
+  obtain ⟨y, rfl⟩ : ∃ y, mk y = x := RingQuot.mkAlgHom_surjective K (Rel K δ adjFin) x
+  induction y using FreeAlgebra.induction with
+  | grade0 r =>
+    refine ⟨0, ?_⟩
+    simp only [AlgHom.commutes, Algebra.algebraMap_self_apply, Pi.zero_apply, mul_zero,
+      Finset.sum_const_zero, add_zero]
+  | grade1 i =>
+    refine ⟨Pi.single i 1, ?_⟩
+    change e K δ adjFin i = algebraMap K _ (augmentation K δ adjFin (e K δ adjFin i)) + _
+    rw [augmentation_e, map_zero, zero_add, Finset.sum_eq_single i]
+    · simp
+    · intro j _ hj; simp [hj]
+    · simp
+  | mul a b ha hb =>
+    obtain ⟨X, hX⟩ := ha
+    obtain ⟨Y, hY⟩ := hb
+    refine ⟨fun j => augmentation K δ adjFin (mk a) • Y j + X j * mk b, ?_⟩
+    rw [map_mul, map_mul, map_mul]
+    generalize mk a = A at hX ⊢
+    generalize mk b = B at hY ⊢
+    conv_lhs => rw [hX]
+    rw [add_mul, Finset.sum_mul]
+    conv_lhs => arg 1; rw [hY]
+    simp only [mul_add, Finset.mul_sum, Finset.sum_add_distrib, mul_assoc, Algebra.smul_def]
+    rw [add_assoc]
+    congr 2
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← mul_assoc, ← mul_assoc, Algebra.commutes]
+  | add a b ha hb =>
+    obtain ⟨X, hX⟩ := ha
+    obtain ⟨Y, hY⟩ := hb
+    refine ⟨X + Y, ?_⟩
+    rw [map_add, map_add, map_add]
+    generalize mk a = A at hX ⊢
+    generalize mk b = B at hY ⊢
+    conv_lhs => rw [hX, hY]
+    simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+    abel
+
+/-- `h` is a finite sum of morphisms `Y ≫ Uᵢ` with `I i`. -/
+inductive EndsInU (N : ℕ) (I : ℕ → Prop) : (obj δ N ⟶ obj δ N) → Prop
+  | zero : EndsInU N I 0
+  | add {h h' : obj δ N ⟶ obj δ N} : EndsInU N I h → EndsInU N I h' → EndsInU N I (h + h')
+  | gen (Y : obj δ N ⟶ obj δ N) {i : ℕ} (hi : i + 1 < N) (hI : I i) : EndsInU N I (Y ≫ Uh N i hi)
+
+theorem EndsInU.mono {N : ℕ} {I I' : ℕ → Prop} (hII : ∀ i, I i → I' i) {h : obj δ N ⟶ obj δ N}
+    (H : EndsInU N I h) : EndsInU N I' h := by
+  induction H with
+  | zero => exact .zero
+  | add _ _ ih ih' => exact .add ih ih'
+  | gen Y hi hI => exact .gen Y hi (hII _ hI)
+
+theorem EndsInU.sum {N : ℕ} {I : ℕ → Prop} {ι : Type*} (s : Finset ι)
+    (h : ι → (obj δ N ⟶ obj δ N)) (H : ∀ k ∈ s, EndsInU N I (h k)) :
+    EndsInU N I (∑ k ∈ s, h k) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using (EndsInU.zero : EndsInU (δ := δ) N I 0)
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact .add (H a (Finset.mem_insert_self _ _)) (ih fun k hk => H k (Finset.mem_insert_of_mem hk))
+
+/-- Juxtaposing anything on the right keeps the generator indices. -/
+theorem EndsInU.tens_right {a r : ℕ} {I : ℕ → Prop} {h : obj δ a ⟶ obj δ a}
+    (H : EndsInU a I h) (g : obj δ r ⟶ obj δ r) : EndsInU (a + r) I (tensL δ h g) := by
+  induction H with
+  | zero => simpa using (EndsInU.zero : EndsInU (δ := δ) (a + r) I 0)
+  | add _ _ ih ih' => rw [map_add]; exact .add ih ih'
+  | gen Y hi hI =>
+    rename_i i
+    have hU : Uh (δ := δ) (a + r) i (by omega) = tensL δ (Uh a i hi) (𝟙 (obj δ r)) := by
+      rw [id_eq_dg, tensL_dg_dg, tensD_U_id]
+    have : tensL δ (Y ≫ Uh a i hi) g = tensL δ Y g ≫ Uh (δ := δ) (a + r) i (by omega) := by
+      rw [hU, tensL_comp, Category.comp_id]
+    rw [this]; exact .gen _ _ hI
+
+/-- Juxtaposing anything on the left shifts the generator indices. -/
+theorem EndsInU.tens_left {l a : ℕ} {I : ℕ → Prop} {h : obj δ a ⟶ obj δ a}
+    (H : EndsInU a I h) (f : obj δ l ⟶ obj δ l) :
+    EndsInU (l + a) (fun i => l ≤ i ∧ I (i - l)) (tensL δ f h) := by
+  induction H with
+  | zero => simpa using (EndsInU.zero : EndsInU (δ := δ) (l + a) _ 0)
+  | add _ _ ih ih' => rw [map_add]; exact .add ih ih'
+  | gen Y hi hI =>
+    rename_i i
+    have hU : Uh (δ := δ) (l + a) (l + i) (by omega) = tensL δ (𝟙 (obj δ l)) (Uh a i hi) := by
+      rw [id_eq_dg, tensL_dg_dg, tensD_id_U]
+    have : tensL δ f (Y ≫ Uh a i hi) = tensL δ f Y ≫ Uh (δ := δ) (l + a) (l + i) (by omega) := by
+      rw [hU, tensL_comp, Category.comp_id]
+    rw [this]; exact .gen _ _ ⟨by omega, by simpa using hI⟩
+
+/-- **The projector is the identity plus terms ending in a generator.** -/
+theorem jw_eq_id_add {s : ℕ} (hg : ∀ k ≤ s, IsUnit (qint δ (k + 1))) :
+    ∃ R, EndsInU (s + 1) (fun i => i + 1 < s + 1) R ∧
+      toEnd δ s (jw δ s) = 𝟙 (obj δ (s + 1)) + R := by
+  obtain ⟨ys, hys⟩ := aug_expand (δ := δ) (jw δ s)
+  refine ⟨∑ j : Fin s, toEnd δ s (ys j) ≫ Uh (s + 1) j.val (by omega),
+    EndsInU.sum Finset.univ (fun j : Fin s => toEnd δ s (ys j) ≫ Uh (s + 1) j.val (by omega))
+      fun j _ => .gen _ _ (by omega), ?_⟩
+  conv_lhs => rw [hys]
+  rw [QOU.HeckeTemperleyLieb.KaroubiTLJW.augmentation_jw s hg, map_one, map_add, map_one, map_sum]
+  refine congrArg₂ (· + ·) rfl (Finset.sum_congr rfl fun j _ => ?_)
+  rw [toEnd_mul, toEnd_e]
+
+/-- The identity-plus-generator form is kept by juxtaposition. -/
+theorem tens_id_add {a b : ℕ} {I J : ℕ → Prop} {X : obj δ a ⟶ obj δ a} {Y : obj δ b ⟶ obj δ b}
+    (hX : ∃ R, EndsInU a I R ∧ X = 𝟙 (obj δ a) + R)
+    (hY : ∃ R, EndsInU b J R ∧ Y = 𝟙 (obj δ b) + R) :
+    ∃ R, EndsInU (a + b) (fun i => I i ∨ (a ≤ i ∧ J (i - a))) R ∧
+      tensL δ X Y = 𝟙 (obj δ (a + b)) + R := by
+  obtain ⟨R, hR, rfl⟩ := hX
+  obtain ⟨R', hR', rfl⟩ := hY
+  refine ⟨tensL δ R (𝟙 (obj δ b) + R') + tensL δ (𝟙 (obj δ a)) R',
+    .add ((hR.tens_right _).mono fun i h => Or.inl h)
+      ((hR'.tens_left _).mono fun i h => Or.inr h), ?_⟩
+  have hadd : ∀ (f f' : obj δ a ⟶ obj δ a) (g : obj δ b ⟶ obj δ b),
+      tensL δ (f + f') g = tensL δ f g + tensL δ f' g := fun f f' g => by rw [map_add]; rfl
+  rw [hadd, map_add (tensL δ (𝟙 (obj δ a))), tensL_id]
+  abel
+
+/-- **An element ending in a generator does not reach a diagram without that cup.** If `e : 0 → N`
+has no cup on the top points `i, i + 1` for every `i ∈ I`, then `(g ≫ h)(e) = 0` for every `g`. -/
+theorem EndsInU.apply_eq_zero {N : ℕ} {I : ℕ → Prop} {h : obj δ N ⟶ obj δ N}
+    (H : EndsInU N I h) (e' : TLDiagram 0 N)
+    (he : ∀ i, I i → i + 1 < N → partner e'.w (0 + N - 1 - i) ≠ 0 + N - 2 - i)
+    (g : obj δ 0 ⟶ obj δ N) : (g ≫ h) e' = 0 := by
+  induction H with
+  | zero => rw [comp_zero]; rfl
+  | add _ _ ih ih' => rw [Preadditive.comp_add]; show (g ≫ _) e' + (g ≫ _) e' = 0; rw [ih, ih', add_zero]
+  | gen Y hi hI =>
+    rename_i i
+    rw [← Category.assoc, eq_sum_dg δ (g ≫ Y), Preadditive.sum_comp]
+    show (∑ d, ((g ≫ Y) d • dg (δ := δ) d) ≫ Uh N i hi) e' = 0
+    rw [hom_sum_apply]
+    refine Finset.sum_eq_zero fun d _ => ?_
+    rw [Linear.smul_comp, hom_smul_apply]
+    by_cases hj : partner d.w (0 + N - 1 - i) = 0 + N - 2 - i
+    · rw [dg_comp (comp_U_right_loop d hi hj), hom_smul_apply, dg_apply, if_neg, mul_zero,
+        mul_zero]
+      rintro rfl; exact he i hI hi hj
+    · obtain ⟨c, hc, hcp⟩ := comp_U_right d hi hj
+      rw [dg_comp hc, hom_smul_apply, dg_apply, if_neg, mul_zero, mul_zero]
+      rintro rfl
+      apply he i hI hi
+      rw [hcp (0 + N - 1 - i) (by show 0 + N - 1 - i < 0 + N; omega), swapF_a]
+
 /-! ### H2e: the carrier object's vacuum morphisms are spanned by two diagrams
 
 `carrierObj hg = ((V₁ ⊗ V₃) ⊗ V₅) ⊗ V₇` in `Karoubi (TLCat K δ)`, with `V_{s+1} = pₛ` on `s + 1`
@@ -201,7 +368,6 @@ theorem carrier_dg_zero (d : TLDiagram 0 16) (h1 : d ≠ carrierD1) (h2 : d ≠ 
       | exact ⟨0, 7, by omega, by omega, by omega⟩
       | exact ⟨7, 12, by omega, by omega, by omega⟩
       | exact ⟨12, 15, by omega, by omega, by omega⟩
-      | omega
   obtain ⟨P, hP1, hP2, hP3⟩ := diagram_block_adj_of_arc d hp hlt hlo hhi
   have hP4 : partner d.w (P + 1) = P := by rw [← hP3]; exact (hI P (by omega)).2.2
   refine cup_comp_zero (i := 14 - P) hδ (by omega) (carrier_U_zero hg (by omega) (by omega)) d ?_
@@ -224,6 +390,77 @@ theorem carrier_hom_span (f : 𝟙_ (Karoubi (TLCat K δ)) ⟶ carrierObj hg) :
     _ = _ := Finset.sum_eq_add_of_mem carrierD1 carrierD2 (Finset.mem_univ _)
         (Finset.mem_univ _) carrierD1_ne_D2 fun d _ hd => by
           rw [carrier_dg_zero hg d hd.1 hd.2, smul_zero]
+
+/-! ### H3: independence, and H4: the vacuum space is `K²` -/
+
+/-- The carrier idempotent is the identity plus terms ending in a generator inside a block. -/
+theorem carrier_p_expand : ∃ R, EndsInU 16
+    (fun i => (((i + 1 < 0 + 1 ∨ (1 ≤ i ∧ i - 1 + 1 < 2 + 1)) ∨ (1 + 3 ≤ i ∧ i - (1 + 3) + 1 < 4 + 1))
+      ∨ (1 + 3 + 5 ≤ i ∧ i - (1 + 3 + 5) + 1 < 6 + 1))) R ∧
+    (carrierObj hg).p = 𝟙 (obj δ 16) + R :=
+  tens_id_add (tens_id_add (tens_id_add (jw_eq_id_add (hgB hg 0)) (jw_eq_id_add (hgB hg 2)))
+    (jw_eq_id_add (hgB hg 4))) (jw_eq_id_add (hgB hg 6))
+
+include hg in
+/-- **The carrier idempotent does not move the two admissible coefficients.** For every
+`g : 0 → 16`, `(g ≫ P)(dᵢ) = g(dᵢ)`: the non-identity terms of `P` end in a generator inside a
+block, and `dᵢ` has no cup inside a block. -/
+theorem carrier_p_coeff (g : obj δ 0 ⟶ obj δ 16) :
+    (g ≫ (carrierObj hg).p) carrierD1 = g carrierD1 ∧
+      (g ≫ (carrierObj hg).p) carrierD2 = g carrierD2 := by
+  obtain ⟨R, hR, hP⟩ := carrier_p_expand hg
+  rw [hP, Preadditive.comp_add, Category.comp_id]
+  refine ⟨?_, ?_⟩
+  · rw [hom_add_apply, hR.apply_eq_zero carrierD1 (fun i hi hi16 => ?_) g, add_zero]
+    rw [carrierD1, partner_mkD (by omega)]
+    unfold carrierPi1; split_ifs <;> omega
+  · rw [hom_add_apply, hR.apply_eq_zero carrierD2 (fun i hi hi16 => ?_) g, add_zero]
+    rw [carrierD2, partner_mkD (by omega)]
+    unfold carrierPi2; split_ifs <;> omega
+
+omit hg in
+/-- The combination `c₁ d₁ + c₂ d₂` of the two admissible diagrams. -/
+noncomputable def carrierZ (c₁ c₂ : K) : obj δ 0 ⟶ obj δ 16 :=
+  c₁ • dg (δ := δ) carrierD1 + c₂ • dg (δ := δ) carrierD2
+
+omit hg in
+theorem carrierZ_coeff (c₁ c₂ : K) :
+    carrierZ (δ := δ) c₁ c₂ carrierD1 = c₁ ∧ carrierZ (δ := δ) c₁ c₂ carrierD2 = c₂ := by
+  have hne := carrierD1_ne_D2
+  unfold carrierZ
+  refine ⟨?_, ?_⟩ <;> simp [hom_add_apply, hom_smul_apply, dg_apply, hne, Ne.symm hne]
+
+/-- The vacuum morphism `(c₁ d₁ + c₂ d₂) ≫ P : 𝟙 ⟶ V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇`, as the morphism
+`c₁ d₁ + c₂ d₂` of `TLCat` followed by the projection onto the summand. -/
+noncomputable def carrierVac (c₁ c₂ : K) : 𝟙_ (Karoubi (TLCat K δ)) ⟶ carrierObj hg :=
+  (toKaroubi (TLCat K δ)).map (carrierZ (δ := δ) c₁ c₂) ≫ (carrierObj hg).decompId_p
+
+theorem carrierVac_f (c₁ c₂ : K) :
+    (carrierVac hg c₁ c₂).f = carrierZ (δ := δ) c₁ c₂ ≫ (carrierObj hg).p := rfl
+
+include hg in
+/-- **H3. The two vacuum morphisms are independent:** the coefficients of `carrierVac c₁ c₂` on
+the two admissible diagrams are `c₁` and `c₂`. -/
+theorem carrierVac_coeff (c₁ c₂ : K) :
+    (carrierVac hg c₁ c₂).f carrierD1 = c₁ ∧ (carrierVac hg c₁ c₂).f carrierD2 = c₂ := by
+  have h := carrier_p_coeff hg (carrierZ (δ := δ) c₁ c₂)
+  have z := carrierZ_coeff (δ := δ) c₁ c₂
+  rw [carrierVac_f]
+  exact ⟨h.1.trans z.1, h.2.trans z.2⟩
+
+include hg in
+/-- **H4. `Hom(𝟙, V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇) ≅ K²`** in `Karoubi (TLCat K δ)` at generic `q`: a vacuum
+morphism is determined by its two coefficients on the admissible diagrams, and every pair of
+coefficients occurs (`carrierVac`). So the vacuum multiplicity is 2. -/
+theorem carrier_vacuum_bijective :
+    Function.Bijective (fun f : 𝟙_ (Karoubi (TLCat K δ)) ⟶ carrierObj hg =>
+      (f.f carrierD1, f.f carrierD2)) := by
+  refine ⟨fun f f' h => ?_, fun c => ⟨carrierVac hg c.1 c.2, ?_⟩⟩
+  · simp only [Prod.mk.injEq] at h
+    apply Karoubi.hom_ext
+    rw [carrier_hom_span hg f, carrier_hom_span hg f', h.1, h.2]
+  · obtain ⟨h1, h2⟩ := carrierVac_coeff hg c.1 c.2
+    exact Prod.ext h1 h2
 
 end Carrier
 
