@@ -3724,6 +3724,8 @@ import QOU.FluidDynamics.AetherTLCellMarkovTower
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.MassTheory.MuonQuantumVolume
+import QOU.MassTheory.ConeJacksonVolume
+import QOU.Transcendental.ConeJacksonLimit
 import QOU.MassTheory.NonAbelianLatticeStokes
 import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.AssociatorChargeReflection
