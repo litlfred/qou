@@ -1628,6 +1628,7 @@ import QOU.MassTheory.BrunnianDeficitRecursion
 import QOU.MassTheory.C1FormalSolutionGrowth
 import QOU.MassTheory.C1ModuleExponents
 import QOU.MassTheory.CKnotNonUniversal
+import QOU.MassTheory.CanonicalNuclearWordComponents
 import QOU.MassTheory.CanonicalOrderingSaddle
 import QOU.MassTheory.CanonicalTitsIso
 import QOU.MassTheory.CategoricalMassMarkov

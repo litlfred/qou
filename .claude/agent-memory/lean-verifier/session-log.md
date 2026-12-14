@@ -670,6 +670,15 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - **TRAP** `rw [hδ]` with `hδ : δ = q + t` fails (motive not type correct) once a `TLFin K δ n` term is in the goal; close with `congrArg (fun s => _ * s) hδ` instead.
 - **BASELINE** lean-direct on each new ~500-line file: ~2 s wall warm; strangler-ratchet-diff 3m06s, clean (note `divided-power-survey.py` lists files with `git ls-files`, so it cannot see untracked files — grep them by hand).
 
+## 2026-12-14 — fresh container, no elan; `CalibrationLengths.lean` (Mathlib-only)
+
+- STABLE: repo at `/home/claude/qou` here (older entries say `/home/user/qou`). `scripts/setup-lean-toolchain.sh`
+  alone does the whole job on a bare container: elan bootstrap from GitHub, toolchain zip, override, then
+  `lean-cache-restore.sh` (base + mathlib-gap + lean-direct-refresh addons). Then `source scripts/lean-direct-env.sh`.
+- BASELINE (re-measure): `time ./scripts/setup-lean-toolchain.sh` = **7m03s** wall, reported 3697 mathlib + 3465 QOU oleans.
+  3-Mathlib-import file lean-direct **5.8 s** first run.
+- BASELINE (re-measure): `time python3 scripts/strangler-ratchet-diff.py` = **10m43s** (runs every ratchet on tree AND base) —
+  not a "quick" check; run it in the background from the start.
 ## 2026-12-14 — SchurWeylCommutantQ.lean (new, uncommitted; branch claude/project-thread-klezt3)
 - BASELINE: fresh container, no elan, no `.lake`. mkdir trick + `setup-lean-toolchain.sh` 58 s in parallel with `scripts/lean-cache-restore.sh` 6m31s (base 3697 mathlib / 3465 QOU + gap + refresh). `lean-direct-cone.sh QOU.StandardModel.ColourBridge -k -j3`: 9-module cone, 1 rebuilt (ColourBridge, stale in cache), 174 s. New file compiles in ~13 s.
 - TRAP (authoring): `Pi.single w 1` in a lemma statement elaborates `1 : ℕ` ("failed to synthesize Field ℕ") — write `(1 : K)`; a tuple literal needs `((0,1,2) : SW3)` and the whole vector `(… : SW3 → K)` before `•`.

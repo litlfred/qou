@@ -594,8 +594,8 @@ Evaluating the 3D $\Lambda_{\mathrm{FCC}}$ simplicial complex (`prop:tetrahedral
 | `3H` `(1,2,3)` | `(3,1,0,0,1)` | `0.7023` (`-29.77 %`) | `9.986` (`+17.74 %`) | `9.986` (`+17.74 %`) | `8.482` | `4.373` vs `3.813` |
 | `4He` `(2,2,4)` | `(6,4,1,0,3)` | `0.1208` (`-87.92 %`) | `28.792` (`+1.76 %`) | `28.881` (`+2.07 %`) | `28.296` | `12.607` vs `12.720` |
 | `12C` `(6,6,12)` | `(32,27,4,3,21)` | `0.7963` (`-20.37 %`) | `87.135` (`-5.45 %`) | `88.106` (`-4.40 %`) | `92.162` | `38.154` vs `41.429` |
-| `16O` `(8,8,16)` | `(48,44,7,6,33)` | `0.9223` (`-7.77 %`) | `121.372` (`-4.90 %`) | `123.101` (`-3.54 %`) | `127.619` | `53.146` vs `57.368` |
-| `40Ca` `(20,20,40)` | `(150,156,29,48,111)` | `0.9236` (`-7.64 %`) | `327.514` (`-4.25 %`) | `336.796` (`-1.54 %`) | `342.052` | `143.411` vs `153.761` |
+| `16O` `(8,8,16)` | `(48,44,7,6,33)` | `0.9222` (`-7.78 %`) | `121.372` (`-4.90 %`) | `123.101` (`-3.54 %`) | `127.619` | `53.146` vs `57.368` |
+| `40Ca` `(20,20,40)` | `(150,156,29,48,111)` | `0.9235` (`-7.65 %`) | `327.514` (`-4.25 %`) | `336.796` (`-1.54 %`) | `342.052` | `143.411` vs `153.761` |
 | `56Fe` `(26,30,56)` | `(222,240,51,102,167)` | `0.8800` (`-12.00 %`) | `460.033` (`-6.55 %`) | `474.896` (`-3.53 %`) | `492.260` | `201.438` vs `221.284` |
 | `120Sn` `(50,70,120)` | `(532,608,135,302,413)` | `0.9383` (`-6.17 %`) | `994.843` (`-2.52 %`) | `1041.539` (`+2.06 %`) | `1020.539` | `435.619` vs `458.758` |
 | `208Pb` `(82,126,208)` | `(961,1122,257,624,754)` | `0.9705` (`-2.95 %`) | `1686.395` (`+3.05 %`) | `1796.302` (`+9.77 %`) | `1636.430` | `738.434` vs `735.618` |
@@ -1056,9 +1056,9 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `e80e079b1431` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `cc547695c9c3` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha-em-seifert-kappa-pairing.witness.json`](computations/alpha/alpha-em-seifert-kappa-pairing.witness.json) | `c2ae68691f97` | `allPassed: true` | §3.3a, §5.1 |
-| [`computations/atom-electron-mass.witness.json`](computations/atom-electron-mass.witness.json) | `9b99eba3b389` | `allPassed: true` | §3.3a |
+| [`computations/atom-electron-mass.witness.json`](computations/atom-electron-mass.witness.json) | `755687e8dfb7` | `allPassed: true` | §3.3a |
 | [`computations/probes/electroweak-bring-schwinger-bridge.witness.json`](computations/probes/electroweak-bring-schwinger-bridge.witness.json) | `ee5a578acbe9` | `allPassed: true` | §2, §3.4a, §5.1 |
-| [`computations/mass-table-comprehensive.witness.json`](computations/mass-table-comprehensive.witness.json) | `b43010ddb89f` | `allPassed: true` | §2, §3.1b–c, §3.2b, §3.4b, §3.5b, §4 |
+| [`computations/mass-table-comprehensive.witness.json`](computations/mass-table-comprehensive.witness.json) | `5a0e2c58687a` | `allPassed: true` | §2, §3.1b–c, §3.2b, §3.4b, §3.5b, §4 |
 | [`computations/data/ame2020.json`](computations/data/ame2020.json) | `a74f4204c189` | Reference dataset (`3558` entries) | §2, §3.1b–c, §3.2a–b, §3.4b, §3.5b |
 | [`computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b-4he-tetrahedral-k4-flux-ring.witness.json`](computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b-4he-tetrahedral-k4-flux-ring.witness.json) | `180acee9e8c9` | `allPassed: true` | §2, §3.2a, §3.5b |
 | [`computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json`](computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json) | `d58afa62ef4d` | `allPassed: true` | §2, §3.1a |
@@ -1076,13 +1076,13 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json`](computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json) | `91612fa13f61` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2 cross-check) |
 | [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `285fc1a5f20f` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
 | [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `26cc14bd7956` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels) |
-| [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `9959f36ffb7e` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
+| [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `69690fa1c8d2` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
 | [`computations/binding-qhamiltonian-rotational-scale.witness.json`](computations/binding-qhamiltonian-rotational-scale.witness.json) | `95d502c5f594` | `allPassed: true` | §3.2a (deuteron on the counit skein, conditional) |
 | [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `aacd0b0ca00d` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
 | [`computations/obs/collision_and_network_predictions_scorecard.witness.json`](computations/obs/collision_and_network_predictions_scorecard.witness.json) | `e042e2b42945` | `allPassed: true` | §2, §3.7a–c |
 | [`computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json`](computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json) | `6e8bc49deee1` | `allPassed: true` | §3.7c (sin²θ_W candidate RG periods) |
 | [`computations/probes/high-energy-folding-rebound.witness.json`](computations/probes/high-energy-folding-rebound.witness.json) | `7f8d4f4ca330` | `allPassed: true` | §2, §3.7b |
-| [`computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`](computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json) | `86287dba358d` | `allPassed: true` | §2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1 |
+| [`computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`](computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json) | `f9546d7d9b09` | `allPassed: true` | §2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1 |
 | [`computations/probes/extensive_term_contact/w6-reading.witness.json`](computations/probes/extensive_term_contact/w6-reading.witness.json) | `b5d298dddf91` | Audit witness (`verified`) | §3.2c (W6 row, backup) |
 | [`computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json`](computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json) | `0b3c3d2f1bd2` | Audit witness (`verified`) | §3.2c (contact-budget row, conditional) |
 | [`computations/probes/one_density_three_radii/one-density-three-radii.witness.json`](computations/probes/one_density_three_radii/one-density-three-radii.witness.json) | `133e1f9d4601` | Audit witness (`verified`) | §3.2c (one-density row, conditional) |

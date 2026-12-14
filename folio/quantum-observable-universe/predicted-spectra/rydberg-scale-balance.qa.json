@@ -56,8 +56,25 @@
         "reviewed_sha": "c3c608fcfeedd5b1d108a7c3ab33662aca09b2e0",
         "evidence": "Statement (md:1-15) unchanged since the 2026-12-08 pass; lean.ref rydberg_scale_balance_statement (RydbergContentLadder.lean:455) still states both Pauli identities on End over any k-algebra with scalar Casimir, 4j(j+1)+1=n^2, the lower bound for every s>0 and attainment at s=2K/kappa. The added 'Both degrees from one Laplacian' paragraph is commentary after the proof; each claim in it is proved in QOU/Observations/RydbergPressureGreen.lean (lean-direct, sorry-free: laplacian_smul, pressure_cleared_smul, greenPotential_scale, complete_square, doubled_degree_iff_dim_three, fcc_first_moment, fcc_second_moment) or cited (lattice Green decay: watson1939-triple, joyce1998) or stated as not derived (why A3, tau).",
         "notes": "Reviewer is the authoring thread; independent re-review welcome."
+      },
+      {
+        "field_hash": {
+          "md": "4919d06e8d3b",
+          "ts": "a43686d2fa29",
+          "lean": "3d49548b6e09",
+          "lean_statement": "556b84e8f6dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:24.645Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-11T21:40:50.236Z"
+  "updated_at": "2026-12-14T17:04:24.645Z"
 }
