@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:twist-casimir-origin",
-  title: "Where the twist exponent and the spin–spin jet come from",
+  title: "Origin of the twist exponent and the spin–spin jet",
   interprets: "prop:dirac-square-varying-parameter",
   cites: ["kassel1995", "egno2015", "chari1994guide"],
   uses: ["def:quantum-universe", "prop:dirac-square-varying-parameter"],

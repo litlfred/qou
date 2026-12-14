@@ -25,8 +25,9 @@ via Mathlib's `FDRep.average_char_eq_finrank_invariants`; the non-diagonal case 
 -/
 
 set_option autoImplicit false
-namespace QOU.MathlibExt.MolienDiagonal
+namespace MolienDiagonal
 open MvPolynomial PowerSeries Finset
+open scoped TensorProduct
 
 variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R]
 
@@ -36,7 +37,6 @@ noncomputable def diagAction (ζ : σ → R) : MvPolynomial σ R →ₐ[R] MvPol
 
 theorem diagAction_monomial (ζ : σ → R) (d : σ →₀ ℕ) :
     diagAction ζ (monomial d 1) = (∏ i, ζ i ^ d i) • monomial d 1 := by
-  classical
   rw [diagAction, aeval_monomial, Finsupp.prod_fintype _ _ (by simp)]
   simp only [map_one, one_mul, mul_pow, Finset.prod_mul_distrib, ← map_pow, ← map_prod]
   rw [monomial_eq, Finsupp.prod_fintype _ _ (by simp)]
@@ -95,7 +95,6 @@ noncomputable def pieceBasis (n : ℕ) : Module.Basis (T σ n) R (piece R σ n) 
 
 theorem pieceBasis_coe (n : ℕ) (j : T σ n) :
     ((pieceBasis (R := R) n j : piece R σ n) : MvPolynomial σ R) = monomial j.1 1 := by
-  classical
   simp only [pieceBasis, Module.Basis.map_apply, LinearEquiv.symm_trans_apply, Finsupp.coe_basisSingleOne]
   show (((Finsupp.supportedEquivFinsupp (M := R) (R := R) (T σ n)).symm (Finsupp.single j 1) :
     Finsupp.supported R R (T σ n)) : (σ →₀ ℕ) →₀ R) = _
@@ -109,19 +108,34 @@ theorem trace_diagAction_piece (ζ : σ → R) (n : ℕ) :
     LinearMap.trace R (piece R σ n)
         ((diagAction ζ).toLinearMap.restrict (diagAction_mem_piece ζ n)) =
       ∑ l ∈ finsuppAntidiag (Finset.univ : Finset σ) n, ∏ i, ζ i ^ l i := by
-  classical
   haveI : Fintype (T σ n) := by
     rw [T_eq_antidiag]; infer_instance
-  rw [LinearMap.trace_eq_matrix_trace R (pieceBasis (R := R) n)]
   have hdiag : ∀ j : T σ n, (diagAction ζ).toLinearMap.restrict (diagAction_mem_piece ζ n)
       (pieceBasis (R := R) n j) = (∏ i, ζ i ^ j.1 i) • pieceBasis (R := R) n j := by
     intro j
     apply Subtype.ext
     simp only [LinearMap.restrict_coe_apply, AlgHom.toLinearMap_apply, Submodule.coe_smul]
     rw [pieceBasis_coe, diagAction_monomial]
-  simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply, hdiag, map_smul,
-    Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  -- basis-free: the diagonal map is `∑ c_j • (coord_j ⊗ b_j)`, and the trace of `φ ⊗ m` is `φ m`
+  have hf : (diagAction ζ).toLinearMap.restrict (diagAction_mem_piece ζ n) =
+      ∑ j : T σ n, (∏ i, ζ i ^ j.1 i) •
+        dualTensorHom R (piece R σ n) (piece R σ n)
+          ((pieceBasis (R := R) n).coord j ⊗ₜ pieceBasis (R := R) n j) := by
+    refine (pieceBasis (R := R) n).ext fun k => ?_
+    rw [hdiag k, LinearMap.coeFn_sum, Finset.sum_apply]
+    simp only [LinearMap.smul_apply, dualTensorHom_apply, Module.Basis.coord_apply,
+      Module.Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul, zero_smul, smul_ite,
+      smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  have htr : ∀ j : T σ n, LinearMap.trace R (piece R σ n)
+      (dualTensorHom R (piece R σ n) (piece R σ n)
+        ((pieceBasis (R := R) n).coord j ⊗ₜ pieceBasis (R := R) n j)) = 1 := by
+    intro j
+    rw [← LinearMap.comp_apply, LinearMap.trace_eq_contract_of_basis (pieceBasis (R := R) n),
+      contractLeft_apply, Module.Basis.coord_apply, Module.Basis.repr_self,
+      Finsupp.single_eq_same]
+  rw [hf, map_sum]
+  simp only [map_smul, htr, smul_eq_mul, mul_one]
   rw [← Finset.sum_coe_sort (finsuppAntidiag (Finset.univ : Finset σ) n)]
   exact Fintype.sum_equiv (Equiv.setCongr (T_eq_antidiag n)) _ _ (fun _ => rfl)
 
-end QOU.MathlibExt.MolienDiagonal
+end MolienDiagonal

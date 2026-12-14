@@ -6,7 +6,7 @@ import { remark } from "../../schema/builders";
  */
 export default remark({
   label: "rem:bring-sunset-selection-schur",
-  title: "Why the sunset selection rule holds",
+  title: "Proof of the sunset selection rule",
   interprets: "prop:bring-spectral-sunset-selection",
   uses: ["prop:bring-spectral-sunset-selection", "prop:bring-reflection-parity"],
   cites: ["serre1977"],

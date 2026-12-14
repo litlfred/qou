@@ -265,7 +265,7 @@ def load_canonical_b(sym: str):
         from q_parameter import Q_MP as Q0_val
         _q0 = mp.mpf(str(Q0_val))
         _alpha = float(mp.mpf(str(M_E_MEV)) / (_q0 * (_q0 - 1)))
-        ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=50)
+        ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=50, max_rows=2)
         B_pred = _alpha * float(mp.log(mp.mpf(tf) / mp.mpf(ta)))
         b_ame = float(AME_B_DEUTERON_MEV_VALIDATION)
         return {

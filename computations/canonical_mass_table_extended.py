@@ -338,7 +338,7 @@ def compute_tr_m_canonical(
                 from tr_m_atom_via_transfer import tr_m_atom_zn
                 t0 = time.time()
                 tr_atom_mp, _tr_free, _chi, _wall = tr_m_atom_zn(
-                    Z, N, dps=mp.mp.dps, q=None,
+                    Z, N, dps=mp.mp.dps, q=None, max_rows=2
                 )
                 return abs(tr_atom_mp), time.time() - t0, None, "branching"
             from canonical_tr_m_via_branching import compute_tr_m_via_branching

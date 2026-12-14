@@ -104,7 +104,7 @@ ring-first, braiding-carrying form, with the crossings and the cluster factoriza
 back that block's Lean reference (owner's call; not applied).
 
 **`𝔰𝔩₃`.** Part 1 covers the colour fundamental: `V ⊗ V = S²V ⊕ Λ²V` is two summands, so the
-three-strand colour braid action is two-parameter Hecke with cluster factorization. Not reached:
+three-strand colour braid action is two-parameter Hecke with cluster factorization. Reached in §2f:
 the `𝔰𝔩₃` analogue of §2, a tower with a Markov trace whose quotient is the `A₂` web (Kuperberg)
 relations, and the Markov weights the colour rows would use.
 
@@ -162,12 +162,84 @@ All in `QOU.MassTheory.BridgeACupCapTL`. `V` self-dual: Mathlib's `ExactPairing 
 | in a `K`-linear category with loop value `η ≫ ε = d • 𝟙`: `Eᵢ² = d Eᵢ` | `cupCap_sq`, `cupCapN_sq` |
 | with a Kauffman-form braiding `β_{V,V} = a + b e`, every crossing is `a + b Eᵢ` | `crossE_eq_skein` |
 | **the loop value is forced, every `n`:** `b` a unit and `Eᵢ − Eᵢ₊₁` faithful on scalars ⟹ `a` a unit, `qt = 1`, `d = q + t`, every crossing `= (−b)(q − Eᵢ)`, `q = −ab⁻¹`, `t = −ba⁻¹` | `loopValue_cupCap` |
+| in `A ≃ₐ K × K`, if the Schur scalars of `x` differ by a unit `u` and those of `c` by a unit `v`, then `c = a + bx` with `b = vu⁻¹` a unit (no fraction) | `span_of_algEquiv_prod` |
+| **the Kauffman form from the fusion rule:** `End(V ⊗ V) ≃ₐ K × K`, with the Schur scalars of `e` and of `β` each differing by a unit, gives `β = a + be`, `b` a unit, and the conclusions of `loopValue_cupCap` for every `n` | `loopValue_cupCap_of_fusion` |
 
 Axioms: `propext, Quot.sound` for `cupCapN_far`, `cupCapN_sq`; `propext, Classical.choice,
 Quot.sound` for the rest. No braiding is used for the TL relations themselves; the braiding enters
 only in `crossE_eq_skein` and `loopValue_cupCap`. So for every `n` the cup-caps of the category
 generate a quotient of `TL_{n+2}(d)` in `End(V^{⊗(n+2)})`, and the crossings are `heckeGen q t`
 of §2 up to the scalar `−b`.
+
+## 2f. Proved: the `𝔰𝔩₃` tower with a Markov trace
+
+The structural part is in [`QOU.MassTheory.BridgeASl3Tower`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeASl3Tower.lean)
+(stage T2: no module, no matrix); the Jimbo realisation and the trace are in
+[`HeckeTemperleyLieb.Sl3JimboTower`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Sl3JimboTower.lean),
+stated basis-free: `ρ_d` is an algebra map `H_n(q) → Module.End R V` on the function module
+`V = (colour configurations) → R`, with no `Matrix` (owner ruling 2026-12-14). All over a commutative
+ring `R` with `q qi = 1`, on the Iwahori–Hecke algebras `H_n(q)`. `q̄ = −qi`.
+
+| Statement | Lean |
+|---|---|
+| the four-strand `q`-antisymmetriser `Alt₄ = Σ_{w∈S₄} q̄^{ℓ(w)} T_w`, written over `S₄/S_{1,2,3}` and over `S₄/S_{0,1,2}`; the two agree (twelve braid-word identities) | `alt4`, `alt4'`, `alt4_eq` |
+| each `Fᵢ = 1 + q̄σᵢ` is a right factor of `Alt₄`, so `Alt₄(σᵢ + qi) = 0`, `i = 0, 1, 2` | `alt4_factor`, `alt4_absorb` |
+| in any `R`-algebra with a separating family of three-colour columns on which `σᵢ` acts as `q` (equal neighbours) or `a·u c + u(swapᵢ c)`, `Alt₄` maps to `0`: equal neighbours die on `Fᵢ`, zero columns survive adjacent swaps, four strands in three colours reach equal neighbours in at most two swaps; no `[2]` is cancelled | `alt4_eq_zero_of_columns`, `adjEq_within_two_swaps` |
+| the Jimbo representation over `Module.End`: `(σₖ f)(c) = j(cₖ, cₖ₊₁) f(c) + [cₖ ≠ cₖ₊₁] f(swapₖ c)` satisfies the quadratic, far-commutation and braid relations, so it is an algebra map from `H_n(q)` | `jEnd`, `jEnd_quadratic`, `jEnd_far`, `jEnd_braid`, `jHom` |
+| the weighted diagonal trace `τ(A) = Σ_c q^{2|c|} A(δ_c)(c)` is a Markov trace on the image, for every `d ≥ 1`: `τ(1) = (1+…+q^{2d−2})^n`, `τ(xy) = τ(yx)`, `τ(ι x) = (1+…+q^{2d−2})τ(x)`, `τ(ι x·σ) = q^{2d−1}τ(x)`, `τ(ι x·σ⁻¹) = qi τ(x)` | `wtr`, `wtr_mul_comm`, `jTrace_one`, `jTrace_symm`, `jTrace_embed`, `jTrace_markov_pos`, `jTrace_markov_neg` |
+| **`ρ₃(Alt₄) = 0`** (the Jimbo columns satisfy those hypotheses) | `jimbo_alt4_eq_zero` |
+| the `A₂` quotient tower `H_{m+4}/⟨Alt₄⟩`, its inclusion, and `ρ₃` through it | `A2Quot`, `a2Embed`, `a2Lift`, `a2Jimbo` |
+| **Markov trace on it:** `τ̄(1) = (1+q²+q⁴)^{m+4}`, `τ̄(xy) = τ̄(yx)`, `τ̄(ι x) = (1+q²+q⁴)τ̄(x)`, `τ̄(ι x·σ) = q⁵τ̄(x)`, `τ̄(ι x·σ⁻¹) = qi τ̄(x)` | `a2Trace`, `a2Trace_axioms` |
+| colour weights `1, q², q⁴`; loop value `1+q²+q⁴ = q²[3]`; normalised parameters `[3]z₊ = q³`, `[3]z₋ = qi³` (the `𝔰𝔩_N` parameter of `tr_alt_slN` at `N = 3`) | `qDimPoly_three_eq_qint`, `markov_params_sl3` |
+| block weights: `Λ²` gets `[2]e₂(1,q²,q⁴)`, `S²` gets `[2]h₂(1,q²,q⁴)`, the four-box column gets `0` | `twoStrand_block_weights`, `jTrace_alt4` |
+| three boxes ([`Sl3ThreeBoxWeights`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Sl3ThreeBoxWeights.lean)): `Sym₃ = Σ q^{ℓ(w)}T_w` and `Alt₃ = Σ (−qi)^{ℓ(w)}T_w` are the `S³` and `Λ³` blocks (every `σᵢ` acts by `q`, resp. `−qi`); `τ(Sym₃) = P·h₃`, `τ(Alt₃) = Q·e₃`, and `PQ·1 − Q·Sym₃ − P·Alt₃` has trace `2PQ·s₍₂,₁₎`, at `(1,q²,q⁴)`, with `P = Σ q^{2ℓ(w)}`, `Q = Σ qi^{2ℓ(w)}` | `sym3_mul_σ`, `alt3_mul_σ`, `jTrace_sym3`, `jTrace_alt3`, `jTrace_hook3` |
+| **uniqueness** ([`Sl3MarkovUniqueness`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Sl3MarkovUniqueness.lean)), with `D·dinv = 1`: the Jimbo trace is Markov inside each algebra, `τ(xσ_k)·D = q⁵τ(x)` for `x` generated by `σ₀,…,σ_{k−1}`; every normalised, cyclic functional on `H_N(q)`, or on `H_{m+4}/⟨Alt₄⟩`, that is Markov with `z = q⁵·dinv` is `dinv^{N+1}τ`, resp. `dinv^{m+4}τ̄` (Jones normal form, `JonesNormalForm.markov_unique_of_adjoin_eq_top`) | `jTrace_markov_within`, `hecke_markov_unique`, **`a2_markov_unique`** |
+
+Axioms: `propext, Classical.choice, Quot.sound`; no `sorry`, no `native_decide`, no field.
+
+**Cited, not formalised.** `ker ρ₃ = ⟨Alt₄⟩`, so `A2Quot` is the image of `H_n` in
+`End(V)`, and that image is Kuperberg's `A₂` web algebra on upward strands (Kuperberg,
+CMP 180, 1996; Härterich, Arch. Math. 72, 1999; Du–Parshall–Scott, CMP 195, 1998). The block
+weight `s_λ(1,q²,q⁴)` for every diagram with at most three rows (Wenzl, Invent. Math. 92, 1988)
+is proved only for at most three boxes and the four-box column (the `(2,1)` weight through the trace of the complement of the two one-dimensional blocks, not through a primitive idempotent). Uniqueness of the trace on the tower is proved (`a2_markov_unique`); uniqueness of the
+weights over the whole three-row Bratteli diagram, like `markov_weights_unique` for TL, is not.
+`ker ρ₃ = ⟨Alt₄⟩` is not attempted: its hard half (`ker ρ₃ ⊆ ⟨Alt₄⟩`) needs the Murphy basis of
+`H_n(q)` with the ideal spanned by tableaux of more than three rows, and that basis is open in the
+corpus (`HeckeCellular`, bean `qou-phir`); the `T_w` basis exists (`JonesWordsIndependent`).
+
+## 2g. Proved: the fusion rule with semisimplicity, from the cup and the cap
+
+`QOU/MassTheory/BridgeAFusionSemisimple.lean` (2026-12-14) discharges the hypothesis
+`φ : End(X ⊗ X) ≃ₐ[K] K × K` of `braiding_quad` and `crossN_quad`, ring-first.
+
+* The cup-cap `e = ev ≫ coev` satisfies `e ≫ e = δ e` from `coev ≫ ev = δ • 𝟙`, so
+  `TL₂(δ) → End(X ⊗ X)`, `e ↦ ev ≫ coev` is an algebra map (`cupCapAlg`).
+* `TL₂(δ) ≃ₐ K × K`, `e ↦ (δ, 0)`, when `δ` is a unit (`tl2Split`, from
+  `TemperleyLiebWedderburn.tl2AlgEquiv`), and over a domain only then
+  (`isUnit_of_tl2_algEquiv`). Semisimplicity of the two-strand sector is the invertibility of
+  the loop value; it is not a separate hypothesis.
+* In the aether's TL category `TLCat K δ`: `endTwoSplit : End(2) ≃ₐ K × K` with no hypothesis
+  on the category, since `End(2) = TL₂(δ)` is `toEndEquiv`. The Kauffman crossing
+  `A + A⁻¹ U` (the braiding of PR #14263) has `φ σ = (−A⁻³, A)` at `δ = −(A² + A⁻²)`.
+* In any `K`-linear braided category: if `End(X ⊗ X)` is free on `{1, ev ≫ coev}` and `δ` is
+  a unit, then `fusionSplit` is `φ`, the braiding is `a + b e`, and every crossing on
+  `X^{⊗(n+2)}` satisfies `(σ − (a + b δ))(σ − a) = 0` (`crossN_quad_of_cupCap`). `b` is a unit
+  iff the two eigenvalues differ by a unit (`isUnit_coeff_iff`).
+
+**What remains for the abstract category of `def:frobenius-hopf-aether`:** only that
+`End(V ⊗ V)` is free on `{1, ev ≫ coev}`, the two-strand case of "the category at `V` is
+generated by the cup and the cap". It holds in `TLCat` (`toEndEquiv`) and for
+`O(SU_p(2))`-comodule maps of `K² ⊗ K²` (quantum Schur–Weyl, `TLRectFibreFull.rhoM_full`, with
+M7 faithfulness over a domain). For the abstract `C` it is the two-strand case of the aether
+conjecture (`C` at `V₁` is `Karoubi(TL)`).
+
+**Route once PR #14263 lands.** `KaroubiTLEquivalence.tlEquivComod : TLCat ≌ TPComod` (full by
+`rhoC_full`, faithful over a domain) makes the comodule `End(K² ⊗ K²)` equal to `TL₂`, free on
+`{1, e}` (with `tl2_linearIndependent`), and `TLRectFibreBraided` identifies ρ of the Kauffman
+crossing with the R-matrix braiding. That instantiates `hbij` and the Kauffman form for
+`C = Karoubi(TL)` ≃ comodule summands. What then stays open is that the `A` of
+`def:frobenius-hopf-aether` is that coend (`OqSU2FRTCoend`). Convention: M9a has
+`δ = −(q + q⁻¹)`, `p = q⁻¹`; the Bridge A files have `δ = q + t`; map by `q ↦ −q` (`A² = −q`).
 
 ## 3. Cited, not formalised
 
@@ -207,13 +279,16 @@ Open item 4 asked to formalise the two inputs of §3 against Mathlib (pin `f897e
 | the degree of a loop at `1` in `S¹` (end point of its lift, over `2π`) is a homotopy invariant | [`degree_eq_of_homotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/CircleDegree.lean) |
 | every loop homotopic to the full rotation of `n` points of `ℂ` has discriminant degree `n(n − 1)` | [`rotation_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationDegree.lean) |
 | for `n ≥ 2` the full rotation is not null-homotopic: a nontrivial central element of `π₁(UConf n ℂ)` | [`fullRotation_not_nullhomotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationNontrivial.lean) |
+| the half-twist `σᵢ` (points `i`, `i+1` of `0, …, n−1` exchanged counterclockwise) is a loop in `UConf n ℂ` with discriminant degree `1` | [`halfTwist_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/HalfTwist.lean), algebra in [`HalfTwistPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/HalfTwistPositions.lean) |
+| far commutation: for `i + 2 ≤ k`, `σᵢ ⬝ σₖ ≃ σₖ ⬝ σᵢ` rel end points (square of two independent twists) | [`halfTwist_far_comm`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/FarCommute.lean), algebra in [`TwoTwistPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/TwoTwistPositions.lean) |
 
 Reading: with Chow's theorem (`Z(B_n) = ⟨Δ²⟩`, cited) and the cited `π₁(UConf_n ℂ) ≅ B_n`, the
 centrality line already places the rotation loop in `⟨Δ²⟩`. The discriminant phase
 `UConf_n ℂ → S¹` sends the rotation loop to a loop of degree `n(n − 1)` (now proved), which is
 the exponent sum of `Δ² = (σ₁⋯σ_{n−1})^n`; since each `σᵢ` has degree one, the rotation loop is
-`Δ²` itself and not a higher power. What stays cited in that step is only the identification
-`π₁ ≅ B_n` and the degree of a half-twist (which needs the half-twist loops, item 5 below). A cluster
+`Δ²` itself and not a higher power. Both degrees are now proved (`rotation_degree`,
+`halfTwist_degree`); what stays cited in that step is the identification `π₁ ≅ B_n` (with
+`σᵢ ↦ halfTwist`) and Chow's theorem. A cluster
 of `k + 1` points far from the others is the same statement in a small disc, pushed into
 `UConf_n` by an embedding; only the `k + 1 = n` case is written here.
 
@@ -257,9 +332,9 @@ topology.
 
 *Updated by §2b and §2c.* The identification below now follows, for every `n`, from the fusion
 rule `V ⊗ V = two simple summands, each once` with semisimplicity (Schur), the hypothesis
-`thm:su2-emergence` already uses. What remains: that hypothesis; the Kauffman form `β_{V,V} = a + b e` of the braiding
-(a hypothesis of §2e; it follows from the fusion rule once `1, e` span `End(V ⊗ V)`, not done in
-Lean); and the `𝔰𝔩₃` tower. The Temperley–Lieb relations of the cup-caps on `V^{⊗n}` are now
+`thm:su2-emergence` already uses. What remains: that hypothesis; that the two Schur scalars of the
+cup-cap, and those of the braiding, differ by units (hypotheses of `loopValue_cupCap_of_fusion`,
+§2e; from them the Kauffman form `β = a + b e` is proved); and the `𝔰𝔩₃` tower. The Temperley–Lieb relations of the cup-caps on `V^{⊗n}` are now
 proved from rigidity for every `n` (§2e). The
 earlier wording follows.
 
@@ -285,8 +360,8 @@ Everything after that line is proved (§2) or cited topology (§3). There are tw
 **Scope.** §2 covers the `𝔰𝔩₂` sector, where the producers' weights are `[j+1]`
 (`markov_fn = qint(j+1)` in `tetrahedral_3d_simplicial_binding.py`, Tier 1 of #13161 §6). The
 colour sector (`𝔰𝔩₃`, three-row Hecke) is not a TL quotient. §2b reaches its Hecke type and
-cluster factorization; the tower with Markov trace needs the `A₂` web relations in place of TL,
-which is not done.
+cluster factorization; §2f builds the tower `H_n/⟨Alt₄⟩` with its Markov trace, the `A₂`
+analogue of TL, and cites its identification with Kuperberg's web algebra.
 
 **What P1 does not need.** No value of `q`, no measured quantity, and no Sugawara relation. The
 Sugawara/Ward-identity gap of #13161 §4(b) concerns deriving the eigenvalues from a connection
@@ -325,9 +400,11 @@ P1 as given) and no statement identifying the action's `n`-body sector with the 
 ## 7. Not done
 
 * No content block, ACCURACY.md, computation or bean status changed.
-* `𝔰𝔩₃` colour tower and Markov weights (§2b reaches only its Hecke type).
+* `𝔰𝔩₃` colour tower: built in §2f (quotient, Markov trace, colour weights); `ker ρ₃ = ⟨Alt₄⟩`,
+  the web-algebra identification and the general three-row block weights are cited.
 * No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
   hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
 * Topology of `Conf_n`: the identification `π₁(Conf_n/S_n) = B_n` and "rotation = `Δ²` exactly" stay cited; centrality of the rotation loop, `IsCoveringMap Circle.exp`, the degree, the rotation's degree `n(n − 1)` and its nontriviality are proved (§3b), and §3b lists the remaining Mathlib gaps.
-* That `1, e` span `End(V ⊗ V)` under the fusion rule, which would discharge the Kauffman-form
-  hypothesis of `loopValue_cupCap` (§2e); the TL relations themselves are proved there.
+* That the Schur scalars of `e` and of `β` on `End(V ⊗ V) ≃ K × K` differ by units, the two
+  remaining hypotheses of `loopValue_cupCap_of_fusion` (§2e), is not derived; the TL relations and
+  the Kauffman form are proved there.
