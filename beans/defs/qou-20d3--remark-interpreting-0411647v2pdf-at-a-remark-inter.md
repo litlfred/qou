@@ -1,15 +1,13 @@
 ---
 # qou-20d3
-$schema: bean/1.0.0
 title: Remark interpreting 0411647v2.pdf at a remark interpreting QOU.BraidsAndKnots.YoungDiagramKernel,…
-status: todo
-pr: 8449
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T16:12:49Z
-updated_at: 2026-11-22T21:16:34Z
+updated_at: 2026-12-14T23:48:25Z
 parent: qou-aqfj
 ---
 
@@ -37,3 +35,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8449, closed o
 Not done in PR #9127. No content block states the Young-diagram kernel conjecture this source would interpret; creating one would add a new mathematical statement, which needs the owner.
 
 Session: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. The genus-grading obstruction now has its durable cited home: the block folio/quantum-observable-universe/braids-and-knots/sniady-genus-grading-dimension-obstruction.{ts,md}, citing sniady2006asymptotics §3.1 Prop. 3.4 and §4.5 Thms 4.13-4.14.

@@ -1,14 +1,13 @@
 ---
 # qou-6x01
-$schema: bean/1.0.0
 title: Cite 1806.09450v1.pdf at conj:sm-hypercharge-invariant
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:36:32Z
-updated_at: 2026-11-29T10:25:14Z
+updated_at: 2026-12-14T23:48:24Z
 parent: qou-6t49
 ---
 
@@ -39,3 +38,5 @@ The library registration backlog is drained to zero. NOT closing this bean — t
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. folio/quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.md now cites todorov2018 (the library entry for arXiv 1806.09450v1) for S(U(2)xU(3)) as an intersection of maximal-rank subgroups of F_4.
