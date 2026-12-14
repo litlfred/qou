@@ -30,6 +30,23 @@ export default chapter({
       ],
     }),
 
+    // ── The aether parameter ──────────────────────────────────────────
+    // Moved here from quantum-observable-universes (reading-order drain,
+    // owner card 2026-12-14 "Reorder blocks, one PR per chapter"): the
+    // ring-level definition needs only an R-linear category, and it now
+    // precedes the first block that uses q (sec:closed-diagrams). The QU
+    // and QOU axioms do not use it. The braiding-eigenvalue extraction and
+    // the rest of the former section stay in Chapter 2
+    // (sec:aether-braiding-eigenvalues).
+    section({
+      title: "The aether parameter",
+      label: "sec:aether-parameter",
+      renamedFrom: ["sec:substrate-parameter"],
+      blocks: [
+        "substrate-parameter",
+      ],
+    }),
+
     section({
       title: "Closed diagrams, traces and observers",
       label: "sec:closed-diagrams",
@@ -46,8 +63,6 @@ export default chapter({
         "pivotal-structures-torsor-proof",
         "closed-diagram-observer-independence",
         "closed-diagram-observer-independence-proof",
-        "closed-diagram-frame-coinvariant",
-        "closed-diagram-frame-coinvariant-proof",
         "braid-closure",
         "markov-moves-trace-identities",
         "markov-moves-trace-identities-proof",
@@ -60,8 +75,6 @@ export default chapter({
         "full-twist-twists-proof",
         "ribbon-twist-jets-from-braiding",
         "coend-ribbon-functional",
-        "frame-vs-framing",
-        "q-chiral-root-of-vacuum-loop",
       ],
     }),
 
@@ -73,6 +86,9 @@ export default chapter({
         "frobenius-hopf-substrate",
         "quantum-universe",
         "qu-axioms-as-diagrams",
+        "closed-diagram-frame-coinvariant",
+        "closed-diagram-frame-coinvariant-proof",
+        "frame-vs-framing",
         "trace-prefix-causal-site",
         "trace-prefix-causal-site-proof",
         "trace-monoid-braid-words",

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter",
-    "path": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter"
+    "id": "folio/quantum-observable-universe/quantum-universes/substrate-parameter",
+    "path": "folio/quantum-observable-universe/quantum-universes/substrate-parameter"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -124,7 +124,7 @@
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
         "evidence": "substrate-parameter.lean:1 — Lean file exists",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md."
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/quantum-universes/substrate-parameter.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/quantum-universes/substrate-parameter.md."
       }
     ],
     "da-false-claim": [
