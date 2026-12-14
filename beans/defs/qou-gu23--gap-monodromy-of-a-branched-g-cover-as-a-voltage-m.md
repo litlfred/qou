@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-04T01:29:28Z
+updated_at: 2026-12-14T10:15:28Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -43,3 +43,6 @@ Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free,
 
 
 2026-12-04 (thread Close the Bring surface gaps): several-orbit case PROVED. s5_free_hypermap_least_genus_four in QOU/BringsSurface/S5MapLeastGenus.lean (PR 11159, commit 3de3ca0b4) gives genus >= 4 for any connected free S5-hypermap with any number of dart orbits. No sorry; standard axioms only. Still open, so the bean stays open: the topological step from a Riemann surface to a voltage map (a backup route, not needed by the map-first route).
+
+
+2026-12-14 (branch claude/project-thread-7a4kfc, commit bb9185f59): QOU/BringsSurface/S5GenusFourSignature.lean proves every connected free S5-hypermap of genus 4 has signature (0;2,4,5) (transposition, 4-cycle, 5-cycle) and cellular Lefschetz count 2-Σfix = 2ψ(g), Σψ²=120. Sorry-free. Audit docs/audits/2026-12-14-s5-genus-four-signature.md. Equality case of least genus done. STILL OPEN: analytic Riemann-surface -> hypermap backup. Keep open.

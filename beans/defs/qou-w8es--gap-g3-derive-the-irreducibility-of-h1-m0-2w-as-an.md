@@ -10,7 +10,7 @@ tags:
     - research
     - open-derivation
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-12-03T23:05:26Z
+updated_at: 2026-12-14T10:15:28Z
 parent: qou-6qbv
 ---
 
@@ -52,3 +52,6 @@ G3 is dropped from the genus-4 chain (S5 bound, PR #11138, does not use it). Thi
 Irreducibility follows from the signature via Chevalley-Weil; on the S5 route G3 is Conditional on the S5 choice + existence step, not circular. Period route: A5 leaves a 1-parameter family of invariant Jacobians (arXiv:2208.13692 fn 8), so it does not rigidify. Next: formalise Chevalley-Weil for (0;2,4,5). Open; do not close.
 
 2026-12-03: Chevalley-Weil character count for (0;2,4,5) proved in Lean (ChevalleyWeilS5.lean, PR #11153, issue #11152): cwTrace = 2*chi(W x sgn) on all of S5, norm 1. Conditional on Lefschetz/Chevalley-Weil formula + Riemann existence + S5 choice. Bean stays open.
+
+
+2026-12-14 (branch claude/project-thread-7a4kfc, commit bb9185f59): QOU/BringsSurface/S5GenusFourSignature.lean proves every connected free S5-hypermap of genus 4 has signature (0;2,4,5) (transposition, 4-cycle, 5-cycle) and cellular Lefschetz count 2-Σfix = 2ψ(g), Σψ²=120. Sorry-free. Audit docs/audits/2026-12-14-s5-genus-four-signature.md. Removes the assumed signature from ChevalleyWeilS5 for map surfaces. STILL OPEN: Lefschetz count = trace on H1 for a general hypermap (proved only for Bring's map). Keep open.
