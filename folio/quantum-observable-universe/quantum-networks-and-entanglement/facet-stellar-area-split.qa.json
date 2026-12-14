@@ -36,8 +36,25 @@
         "reviewed_at": "2026-12-08T00:33:36.083Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "MathlibExt/Electrical/FacetStellarCotan.lean:412 facet_stellar_area_split_full conjoins all six items: item1 area2 a b c = area2 p a b + area2 p b c + area2 p c a; item2 cotEnergy2 = area2^2*dot g g and child_share; item3 cleared Kirchhoff sum with W_a=D2((p-b).(a-b)D3+(p-c).(a-c)D1) etc. matches .md term for term over CommRing; item4 split_sum + Tri.leafEnergies_sum; item5 W=2s^2/(xyz), -x+La*Lb/W=x (2!=0, x,y,z,s!=0); item6 kenSigma_eq ring identity and qBarycentre(cotW..) gives cotW a b p = -x and leg sum = 2A/D_a. Cyclic cases are instances of the forall over (b,c,a). Remark on eliminating the centre says 'not proved here'. Narrative explains mechanism (shoelace, cleared gradient via Cramer, closing fan J((b-a)+(c-b)+(a-c))=0). lean-verify sorry-free, no axioms."
+      },
+      {
+        "field_hash": {
+          "md": "74efcf1c0b9a",
+          "ts": "391195afa057",
+          "lean": "4f063fb3f14d",
+          "lean_statement": "00098bfc3754"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:25.303Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:58.000Z"
+  "updated_at": "2026-12-14T17:04:25.303Z"
 }

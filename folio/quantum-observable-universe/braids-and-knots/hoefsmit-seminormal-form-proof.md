@@ -1,8 +1,77 @@
-**(i) The representation for general $\lambda$.** This is Hoefsmit's theorem
-\cite{hoefsmit1974} (§2.3, Theorem (2.3.1)), in the form given by Ram \cite{ram1997}
-(§3, Theorems 3.22 and 3.23): the displayed action respects the Hecke and braid
-relations, and the modules obtained for $\lambda \vdash n$ are irreducible, pairwise
-non-isomorphic and exhaust the irreducibles. We use it as cited.
+**(i) The representation for general $\lambda$.** Write $c_\rho = q^{-1} + a_\rho$ for the
+coefficient of $v_{s_i s}$ in the displayed action, so that
+$\sigma_i v_s = a_\rho v_s + c_\rho v_{s_i s}$. The proof that these operators satisfy the
+relations of $H_n(R,q)$ uses four identities between the scalars, then one piece of
+combinatorics, then a computation that only sees three contents at a time.
+
+*The scalar identities.* For $\rho \neq 0$, $a_\rho + a_{-\rho} = h$ and
+$c_\rho c_{-\rho} = a_\rho a_{-\rho} + 1$; both are proved in (ii) below. Next,
+$a_1 = h/(1 - q^{-2}) = q$ and $a_{-1} = h - q = -q^{-1}$, so $c_{-1} = 0$; and $c_1$ never
+matters, because $s_i s$ is not standard when $\rho = 1$, so we may take $c_1 = 0$ (we
+return to this below). The last identity is the three-term relation
+
+$$
+  a_u\, a_v \;=\; a_{u+v}\,\big(a_u + a_v - h\big), \qquad u,\ v,\ u + v \neq 0 .
+$$
+
+With $x = q^{-2u}$ and $y = q^{-2v}$ we have $a_u = h/(1-x)$, $a_v = h/(1-y)$,
+$a_{u+v} = h/(1-xy)$, and
+
+$$
+  \frac{1}{1-x} + \frac{1}{1-y} - 1 = \frac{1 - xy}{(1-x)(1-y)},
+$$
+
+so the right-hand side is $\frac{h}{1-xy}\cdot\frac{h(1-xy)}{(1-x)(1-y)} = a_u a_v$.
+
+*Enlarging the basis.* Define the same formula on the space with basis *all* fillings of
+$\lambda$ by $1, \dots, n$, standard or not. There swapping $i$ and $i{+}1$ is always defined
+and is an involution, and $s_i s_{i+1} s_i = s_{i+1} s_i s_{i+1}$ holds on fillings because it
+holds in $S_n$. In coordinates, the $v_s$-coordinate of $\sigma_i f$ is
+$a_\rho f(s) + c_{-\rho} f(s_i s)$, with $\rho$ the axial distance in $s$ (the tableau $s_i s$
+has axial distance $-\rho$). Restricting $f$ to the standard tableaux commutes with each
+$\sigma_i$. The only case to check is a standard $s$ whose swap $s_i s$ is not standard. Then
+$i$ lies weakly above and to the left of $i{+}1$. Every cell between them is filled by an
+entry between $i$ and $i{+}1$, so the two cells are neighbours in a row or in a column. Hence
+$\rho = \pm 1$, and the coefficient $c_{\mp 1}$ of the non-standard value $f(s_i s)$ is $0$.
+So a relation whose two sides have equal coordinates at every standard tableau, computed on
+all fillings, holds for the $\rho_\lambda(\sigma_i)$.
+
+*The contents of $i$, $i{+}1$, $i{+}2$ are distinct.* Two cells with equal content lie on one
+diagonal, so one is weakly above and to the left of the other. If $i$ and $i{+}1$ were on one
+diagonal, the cells between them would need entries strictly between $i$ and $i{+}1$. If $i$
+and $i{+}2$ were, say at $(r,c)$ and $(r{+}k,c{+}k)$, both $(r,c{+}1)$ and $(r{+}1,c)$ would
+lie in $\lambda$ between them and both would have to hold $i{+}1$. So for a standard tableau
+the axial distances $u = c(i{+}1) - c(i)$, $v = c(i{+}2) - c(i{+}1)$ and $u + v$ are all
+non-zero.
+
+*The relations.* At a filling, each relation is now a finite computation in the scalars at
+$u$, $v$, $u + v$, because a swap permutes the contents of $i, i{+}1, i{+}2$. The quadratic
+relation is the $2 \times 2$ computation of (ii). Far commutation holds because the swaps of
+two disjoint pairs commute and leave each other's axial distances unchanged. For the braid
+relation, take the $v_s$-coordinates of both sides applied to $f$. They are combinations of the
+values of $f$ at the six fillings $w\,s$, $w \in S_3 = \langle s_i, s_{i+1}\rangle$. At the
+three fillings reached through two or three swaps the two sides carry the same factors in a
+different order, since each swap only moves contents. At $s_i s$ the difference of the two
+coefficients is
+
+$$
+  c_{-u}\big(a_u a_v + a_{u+v} a_{-u} - a_{u+v} a_v\big),
+$$
+
+which is $c_{-u}$ times the three-term relation once $a_{-u} = h - a_u$. At $s_{i+1}s$ it is
+$-c_{-v}$ times the same relation. At $s$ itself, after replacing each $c_x c_{-x}$ by
+$a_x a_{-x} + 1$ and each $a_{-x}$ by $h - a_x$, the difference is
+
+$$
+  \big(a_u - a_v\big)\big(a_u a_v - a_{u+v}(a_u + a_v - h)\big),
+$$
+
+which vanishes too. This proves $\sigma_i \sigma_{i+1} \sigma_i = \sigma_{i+1} \sigma_i \sigma_{i+1}$,
+so $\rho_\lambda$ is a representation.
+
+That the $\rho_\lambda$, $\lambda \vdash n$, are irreducible, pairwise non-isomorphic and
+exhaust the irreducibles is Hoefsmit's theorem \cite{hoefsmit1974} (§2.3, Theorem (2.3.1)),
+in the form given by Ram \cite{ram1997} (§3, Theorem 3.23), which we cite.
 
 **(ii) The $2\times 2$ blocks.** Fix $s$ with $s_i s$ standard, so $i$ and $i{+}1$ lie in
 different rows and columns and $\rho \neq 0$; swapping them reverses the axial distance,
@@ -56,6 +125,10 @@ Finally $a_{-2}a_2 + 1 = \frac{q^4 + q^2 + 1}{(1+q^2)^2} > 0$, so the real numbe
 exists. $\square$
 
 ### Remarks (not part of the proof)
+
+*Generality.* The argument uses only the four scalar identities, so the relations hold over any
+commutative ring in which $q$ and every $q^{2k} - 1$, $k \neq 0$, are invertible. Over $\mathbb{R}$
+the coupling can be symmetrised as in (ii).
 
 *$R$-matrix reading.* For $\ell(\lambda) \le 2$ these matrices are the evaluations of the $U_q(\mathfrak{sl}_2)$ $R$-matrix on the corresponding Schur–Weyl summand \cite{jimbo1986}, which is how they enter the crossings of braid and knot diagrams.
 

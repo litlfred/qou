@@ -18,4 +18,4 @@ Each is the prime closure of fewest crossings in its index class. The Hopf link 
 
 *Proof.* Under H4 the genus pairs are the spans of the tabulated polynomials, and the index is the number of nonzero entries in each pair.
 
-*Status.* H4 is not proved in this paper. It is the expected outcome of the span bound for alternating links. The least-crossing statement above is read from the table of links up to five crossings \cite{rolfsen}, and it is likewise not proved here.
+*Status.* H4 is pending. It is the expected outcome of the span bound for alternating links. The least-crossing statement above is read from the table of links up to five crossings \cite{rolfsen}, and it is likewise pending.
