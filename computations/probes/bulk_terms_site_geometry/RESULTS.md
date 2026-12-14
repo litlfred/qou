@@ -112,3 +112,15 @@ were run for sensitivity only and are not selected: O3's closed volume (−0.03)
 
 Assumptions that remain readings: the energy reading −ln Z of a Turaev–Viro weight; the edge label j = 1 (argued, not
 proved); the Slater exchange's self-pair overlap with Z(Z−1) (about 10 MeV at Pb).
+
+## 7. Min cap with the octahedral weight (addendum 4)
+
+| arm | a_vol / a_surf | binding | A ≤ 16 | Q_α | Q_β | residual volume, surface, asymmetry |
+|---|---|---|---|---|---|---|
+| MO1 = B2 + min cap + O1 | 15.10 / 21.46 | 11.3 % | 12.2 % | 113 % | 25.4 % | −0.56, −2.08, +1.56 |
+
+Predictions: a_vol 15.1 and a_surf 21.2 held (15.10, 21.46); residual surface −2 held (−2.08), volume −0.5 held
+(−0.56); binding above 10 % held (11.3 %); A ≤ 16 above 15 % failed (12.2 %). With the only placement-allowed cap the
+surface now has too much cost, by about as much as production's cap had too little. Between them lies no allowed
+cap. So the surface needs a binding contribution that the cell count does not have yet, on top of the allowed cap;
+no corpus object for it is named here.

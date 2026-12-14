@@ -9,10 +9,11 @@ isospin-averaged FCC site-sum E_C(Z, A) at d = (3/2) lam_pi with the Y_half spre
   B12 both;
   M0, M2  B0, B2 with every cell cap = min of its vertex caps (addendum 2);
   JL, JM  B2 with inter-quartet edge shares x J(4,4)/J(1,1), lowest-spin / Markov (addendum 3);
+  MO1     B2 with the min cap and O1's octahedral weight (addendum 4);
   O1-O3   B2 with w_oct = n_eff(j) w_tet, the octahedral Turaev-Viro weight at edge label j (addendum 3).
 All other terms are held. The producer's witness is never written. Nothing is fitted: g_v, g_s, kappa and the G3 fits
 are diagnostics of the residual against AME2020 and feed nothing back.
-Usage: bulk_arms.py C0|B0|B1|B2|B12|M0|M2|JL|JM|O1|O2|O3   (C0 = production ball Coulomb, for the G4/G5 diagnostics)
+Usage: bulk_arms.py C0|B0|B1|B2|B12|M0|M2|JL|JM|O1|O2|O3|MO1   (C0 = production ball Coulomb, for the G4/G5 diagnostics)
 """
 import json
 import statistics as st
@@ -28,19 +29,19 @@ NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
 arm = sys.argv[1]
-ARMS3 = ("JL", "JM", "O1", "O2", "O3")
+ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1")
 assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
 USE_EX = arm in ("B2", "B12", "M2") + ARMS3
-MINCAP = arm in ("M0", "M2")
+MINCAP = arm in ("M0", "M2", "MO1")
 # Addendum 3. Junction ratios J(4,4)/J(1,1) and octahedral n_eff, read from the 2026-12-05 witnesses.
 _PR = HERE.parent
 _JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.witness.json").read_text())
 _JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
 _OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
 JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
-NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get(arm)
+NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm == "MO1" else arm)
 
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
