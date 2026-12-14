@@ -108,6 +108,25 @@
   },
   "$schema": {
    "type": "string"
+  },
+  "labels": {
+   "description": "Labels that tell apart particles sharing a braid class (owner card 2026-12-14, \"Labels, recorded as data\"): lepton, meson, baryon, strangeness, charm, beauty, top.",
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "enum": [
+     "lepton",
+     "meson",
+     "baryon",
+     "nucleus",
+     "gauge",
+     "scalar",
+     "strangeness",
+     "charm",
+     "beauty",
+     "top"
+    ]
+   }
   }
  },
  "$defs": {

@@ -41,5 +41,8 @@
    "QOU.StandardModel.Particles.wBosonWord"
   ],
   "order": 7
- }
+ },
+ "labels": [
+  "gauge"
+ ]
 }

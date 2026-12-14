@@ -17,5 +17,8 @@
  "generation": null,
  "comparison": [
   "qou.library.codata-2022.triton-mass-energy-equivalent-in-mev"
+ ],
+ "labels": [
+  "nucleus"
  ]
 }

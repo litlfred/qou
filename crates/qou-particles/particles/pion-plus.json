@@ -47,5 +47,8 @@
    "QOU.StandardModel.Particles.pionPlusWord"
   ],
   "order": 12
- }
+ },
+ "labels": [
+  "meson"
+ ]
 }

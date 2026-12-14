@@ -45,5 +45,8 @@
    "QOU.StandardModel.Particles.antiparticleCP"
   ],
   "order": 1
- }
+ },
+ "labels": [
+  "lepton"
+ ]
 }

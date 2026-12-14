@@ -34,5 +34,8 @@
   "block": "def:antineutrino-knot",
   "lean": [],
   "order": 5
- }
+ },
+ "labels": [
+  "lepton"
+ ]
 }

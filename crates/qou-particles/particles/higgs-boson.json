@@ -48,5 +48,8 @@
    "QOU.StandardModel.Particles.higgsBosonWord"
   ],
   "order": 10
- }
+ },
+ "labels": [
+  "scalar"
+ ]
 }

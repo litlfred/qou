@@ -27,5 +27,8 @@
   "blockOf": "(3,1) of H_4",
   "order": 26,
   "block": "def:gluon"
- }
+ },
+ "labels": [
+  "gauge"
+ ]
 }

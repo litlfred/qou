@@ -50,5 +50,8 @@
    "QOU.StandardModel.Particles.components_borromean"
   ],
   "order": 15
- }
+ },
+ "labels": [
+  "baryon"
+ ]
 }

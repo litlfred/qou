@@ -23,5 +23,9 @@
  "generation": null,
  "comparison": [
   "qou.library.pdg-2024.k-pm-mass"
+ ],
+ "labels": [
+  "meson",
+  "strangeness"
  ]
 }

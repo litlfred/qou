@@ -44,5 +44,8 @@
    "QOU.StandardModel.Particles.antiparticleCP"
   ],
   "order": 13
- }
+ },
+ "labels": [
+  "meson"
+ ]
 }

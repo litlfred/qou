@@ -34,5 +34,8 @@
    "QOU.StandardModel.Particles.antiparticleCP"
   ],
   "order": 8
- }
+ },
+ "labels": [
+  "gauge"
+ ]
 }

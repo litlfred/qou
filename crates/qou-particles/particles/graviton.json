@@ -19,5 +19,8 @@
   "note": "existence is a conjecture",
   "block": "def:graviton",
   "order": 27
- }
+ },
+ "labels": [
+  "gauge"
+ ]
 }
