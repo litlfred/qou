@@ -6,6 +6,12 @@ $$
 $$
 because squaring the right-hand side gives the radicand plus $b^2 w \cdot b\,u + \tfrac{1}{4}b^4 w^2$, and both extra terms contain $b^3$. Doubling both sides removes the fraction: $(2(1 + b\,u) + b^2 w)^2 = 4(1 + b\,u)^2 + 4b^2 w$.
 
+**Angular integrals.** Each coefficient below is an even quartic $a_0 + a_2x^2 + a_4x^4$ in $x$. Its integral over $[-1, 1]$ follows from the antiderivative $a_0x + \tfrac{1}{3}a_2x^3 + \tfrac{1}{5}a_4x^5$; cleared of denominators,
+$$
+15\int_{-1}^{1}(a_0 + a_2x^2 + a_4x^4)\,dx = 30a_0 + 10a_2 + 6a_4 .
+$$
+This is the only point where real analysis enters. Every other step is an identity in a commutative ring, and it holds for any functional on even quartics that obeys this law.
+
 **Volume.** The volume is $\tfrac{2\pi}{3}\int_{-1}^{1} r^3\,dx$. Expanding,
 $r^3 = 1 + 3b\,P + b^2(3c + 3P^2)$ modulo $b^3$. The linear term integrates to zero, since $\int_{-1}^{1} P\,dx = [x^3 - x]_{-1}^{1} = 0$. For the quadratic term, $5\int_{-1}^{1} P^2\,dx = [9x^5 - 10x^3 + 5x]_{-1}^{1} = 8$. So $5\int_{-1}^{1}(3c + 3P^2)\,dx = 30c + 24 = 6(5c + 4)$, which vanishes exactly when $5c + 4 = 0$. This proves item 1. In the amplitude $\alpha_2 = 2b$ it is Bohr and Wheeler's monopole correction $\alpha_0 = -\alpha_2^2/5$.
 

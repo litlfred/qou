@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bohr-wheeler-quadrupole-shape-factors"
   ],
-  "leanRef": "qou:QOU.Nuclear.BohrWheelerSpheroid.surface_shape_factor",
+  "leanRef": "qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor",
   "text": "bohr-wheeler-quadrupole-shape-factors-proof.md",
   "provenance": "authored"
 }

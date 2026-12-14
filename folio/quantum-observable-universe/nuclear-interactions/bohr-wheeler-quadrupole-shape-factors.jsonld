@@ -29,7 +29,7 @@
     "shape-factors",
     "stiffness"
   ],
-  "leanRef": "qou:QOU.Nuclear.BohrWheelerSpheroid.surface_shape_factor",
+  "leanRef": "qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor",
   "text": "bohr-wheeler-quadrupole-shape-factors.md",
   "leanSource": "bohr-wheeler-quadrupole-shape-factors.lean",
   "provenance": "authored"

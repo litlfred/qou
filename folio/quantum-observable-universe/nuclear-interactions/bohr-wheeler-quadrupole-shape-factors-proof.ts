@@ -6,7 +6,7 @@ export default proof({
   title: "Second-order jets of the volume, surface and Coulomb integrands, integrated over the polar cosine",
   uses: ["prop:bohr-wheeler-quadrupole-shape-factors"],
   lean: {
-    ref: "qou:QOU.Nuclear.BohrWheelerSpheroid.surface_shape_factor",
+    ref: "qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor",
     validation: "leanok",
   },
 });
