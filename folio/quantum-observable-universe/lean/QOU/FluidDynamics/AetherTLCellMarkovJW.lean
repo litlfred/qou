@@ -147,20 +147,21 @@ variable {K : Type*} [CommRing K] (δ : K)
 /-- **On the all-defect state every element acts by its augmentation.** Every generator caps
 two defects, which scores `0`. -/
 theorem rep_col_allDefect (n : ℕ) (y : TLFin K δ n) (w' : LS (n + 1)) :
-    rep δ n y w' (allDefect (n + 1))
+    ent (rep δ n y) w' (allDefect (n + 1))
       = if w' = allDefect (n + 1) then augmentation K δ adjFin y else 0 := by
-  refine tl_induction δ (P := fun y => ∀ w' : LS (n + 1), rep δ n y w' (allDefect (n + 1))
+  refine tl_induction δ (P := fun y => ∀ w' : LS (n + 1), ent (rep δ n y) w' (allDefect (n + 1))
       = if w' = allDefect (n + 1) then augmentation K δ adjFin y else 0) ?_ ?_ ?_ ?_ y w'
   · intro r w'
-    rw [AlgHom.commutes, AlgHom.commutes, Matrix.algebraMap_matrix_apply]
+    rw [AlgHom.commutes, AlgHom.commutes, ent_algebraMap]
+    rfl
   · intro i w'
     rw [rep_e, gen_apply, augmentation_e, coef_of_none δ rfl rfl]
     split_ifs <;> rfl
   · intro a b ha hb w'
-    rw [map_add, Matrix.add_apply, ha, hb, map_add]
+    rw [map_add, ent_add, ha, hb, map_add]
     split_ifs <;> simp
   · intro a b ha hb w'
-    rw [map_mul, Matrix.mul_apply, Finset.sum_eq_single (allDefect (n + 1))]
+    rw [map_mul, ent_mul, Finset.sum_eq_single (allDefect (n + 1))]
     · rw [hb, if_pos rfl, ha, map_mul]
       split_ifs <;> simp
     · intro v _ hv
@@ -190,15 +191,15 @@ variable {K : Type*} [CommRing K] (δ : K)
 state with an arc, provided `δ` is a unit. -/
 theorem rep_diag_eq_zero_of_mul_e {n : ℕ} (hδ : IsUnit δ) {p : TLFin K δ n}
     (hp : ∀ i, p * e K δ adjFin i = 0) {w : LS (n + 1)} {a : Fin (n + 1)} (ha : w.1 a ≠ none) :
-    rep δ n p w w = 0 := by
+    ent (rep δ n p) w w = 0 := by
   obtain ⟨i, hi, hwi⟩ := exists_adjacent_arc w.2 ha
   let g : Fin n := ⟨i.val, by omega⟩
   have hgc : g.castSucc = i := Fin.ext rfl
   have hgs : (g.succ : Fin (n + 1)) = ⟨i.val + 1, hi⟩ := Fin.ext rfl
   have hval : (g.succ : Fin (n + 1)).val = g.castSucc.val + 1 := succ_val_eq g
   have hj : w.1 g.castSucc = some g.succ := by rw [hgc, hgs]; exact hwi
-  have h0 : (rep δ n p * gen δ g.castSucc g.succ) w w = 0 := by
-    rw [← rep_e, ← map_mul, hp, map_zero, Matrix.zero_apply]
+  have h0 : ent (rep δ n p * gen δ g.castSucc g.succ) w w = 0 := by
+    rw [← rep_e, ← map_mul, hp, map_zero, ent_zero]
   rw [mul_gen_apply δ _ hval, coef_of_joined δ hj] at h0
   have he : (⟨act g.castSucc g.succ w.1, act_isLS hval w.2⟩ : LS (n + 1)) = w :=
     LS.ext (act_self w.2.1 hj)

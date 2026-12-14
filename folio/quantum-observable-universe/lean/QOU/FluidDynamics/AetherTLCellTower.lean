@@ -10,8 +10,8 @@ import QOU.FluidDynamics.AetherJonesTrace
 trace of `x` on the cell (standard) module with `j` through strands, a closed loop scoring `δ`
 and the capping of two through strands scoring `0`. Here:
 
-* `rep_incl_shape`: for `x ∈ TLFin K δ n`, the matrix of `incl x` on the link states of `n + 2`
-  points is block triangular for the split "last point a defect / last point paired". The
+* `rep_incl_shape`: for `x ∈ TLFin K δ n`, the entries of `incl x` on the link states of `n + 2`
+  points are block triangular for the split "last point a defect / last point paired". The
   defect block is a submodule, and on each diagonal block `incl x` acts as `x` acts on the
   restriction to the first `n + 1` points.
 * `cellChar_incl` (**the branching rule**): `χ_{n+2, j}(incl x) = χ_{n+1, j−1}(x) + χ_{n+1, j+1}(x)`,
@@ -71,20 +71,21 @@ theorem sum_resLS_some' {L : ℕ} (g : LS L → K) :
   `x` on the restrictions. -/
 def InclShape (n : ℕ) (x : TLFin K δ n) : Prop :=
   (∀ w' w : LS (n + 1 + 1), w.1 (Fin.last (n + 1)) = none →
-      rep δ (n + 1) (ι δ n x) w' w
-        = if w'.1 (Fin.last (n + 1)) = none then rep δ n x (resLS w') (resLS w) else 0) ∧
+      ent (rep δ (n + 1) (ι δ n x)) w' w
+        = if w'.1 (Fin.last (n + 1)) = none then ent (rep δ n x) (resLS w') (resLS w) else 0) ∧
   (∀ w' w : LS (n + 1 + 1), w.1 (Fin.last (n + 1)) ≠ none → w'.1 (Fin.last (n + 1)) ≠ none →
-      rep δ (n + 1) (ι δ n x) w' w = rep δ n x (resLS w') (resLS w))
+      ent (rep δ (n + 1) (ι δ n x)) w' w = ent (rep δ n x) (resLS w') (resLS w))
 
 theorem gen_apply {L : ℕ} (x y : Fin L) (w' w : LS L) :
-    gen δ x y w' w = if w'.1 = act x y w.1 then coef δ x y w.1 else 0 := rfl
+    ent (gen δ x y) w' w = if w'.1 = act x y w.1 then coef δ x y w.1 else 0 :=
+  ent_mono _ _ _ _
 
 theorem inclShape_algebraMap (n : ℕ) (r : K) : InclShape δ n (algebraMap K _ r) := by
   have hR : rep δ (n + 1) (ι δ n (algebraMap K _ r)) = algebraMap K _ r := by
     rw [AlgHom.commutes, AlgHom.commutes]
   have hr : rep δ n (algebraMap K _ r) = algebraMap K _ r := AlgHom.commutes _ r
   refine ⟨fun w' w hw => ?_, fun w' w hw hw' => ?_⟩
-  · rw [hR, hr, Matrix.algebraMap_matrix_apply, Matrix.algebraMap_matrix_apply]
+  · rw [hR, hr, ent_algebraMap, ent_algebraMap]
     by_cases hw'l : w'.1 (Fin.last (n + 1)) = none
     · rw [if_pos hw'l]
       by_cases h : w' = w
@@ -94,7 +95,7 @@ theorem inclShape_algebraMap (n : ℕ) (r : K) : InclShape δ n (algebraMap K _ 
         rw [if_neg h, if_neg h']
     · have h : w' ≠ w := fun e => hw'l (e ▸ hw)
       rw [if_neg h, if_neg hw'l]
-  · rw [hR, hr, Matrix.algebraMap_matrix_apply, Matrix.algebraMap_matrix_apply]
+  · rw [hR, hr, ent_algebraMap, ent_algebraMap]
     by_cases h : w' = w
     · subst h; simp
     · have h' : resLS w' ≠ resLS w := fun e =>
@@ -145,27 +146,27 @@ theorem inclShape_e (n : ℕ) (i : Fin n) : InclShape δ n (e K δ adjFin i) := 
 theorem inclShape_add (n : ℕ) (a b : TLFin K δ n) (ha : InclShape δ n a)
     (hb : InclShape δ n b) : InclShape δ n (a + b) := by
   refine ⟨fun w' w hw => ?_, fun w' w hw hw' => ?_⟩
-  · rw [map_add, map_add, Matrix.add_apply, ha.1 w' w hw, hb.1 w' w hw, map_add,
-      Matrix.add_apply]
+  · rw [map_add, map_add, ent_add, ha.1 w' w hw, hb.1 w' w hw, map_add,
+      ent_add]
     split_ifs <;> simp
-  · rw [map_add, map_add, Matrix.add_apply, ha.2 w' w hw hw', hb.2 w' w hw hw', map_add,
-      Matrix.add_apply]
+  · rw [map_add, map_add, ent_add, ha.2 w' w hw hw', hb.2 w' w hw hw', map_add,
+      ent_add]
 
 theorem inclShape_mul (n : ℕ) (a b : TLFin K δ n) (ha : InclShape δ n a)
     (hb : InclShape δ n b) : InclShape δ n (a * b) := by
   refine ⟨fun w' w hw => ?_, fun w' w hw hw' => ?_⟩
-  · rw [map_mul, map_mul, Matrix.mul_apply,
+  · rw [map_mul, map_mul, ent_mul,
       ← sum_filter_add_sum_filter_not univ (fun v : LS (n + 1 + 1) => v.1 (Fin.last (n + 1)) = none)]
     have h2 : ∑ v ∈ univ.filter (fun v : LS (n + 1 + 1) => ¬ v.1 (Fin.last (n + 1)) = none),
-        rep δ (n + 1) (ι δ n a) w' v * rep δ (n + 1) (ι δ n b) v w = 0 := by
+        ent (rep δ (n + 1) (ι δ n a)) w' v * ent (rep δ (n + 1) (ι δ n b)) v w = 0 := by
       refine sum_eq_zero fun v hv => ?_
       simp only [mem_filter, mem_univ, true_and] at hv
       rw [hb.1 v w hw, if_neg hv, mul_zero]
     rw [h2, add_zero]
     have h1 : ∀ v ∈ univ.filter (fun v : LS (n + 1 + 1) => v.1 (Fin.last (n + 1)) = none),
-        rep δ (n + 1) (ι δ n a) w' v * rep δ (n + 1) (ι δ n b) v w
+        ent (rep δ (n + 1) (ι δ n a)) w' v * ent (rep δ (n + 1) (ι δ n b)) v w
           = (if w'.1 (Fin.last (n + 1)) = none then
-              rep δ n a (resLS w') (resLS v) * rep δ n b (resLS v) (resLS w) else 0) := by
+              ent (rep δ n a) (resLS w') (resLS v) * ent (rep δ n b) (resLS v) (resLS w) else 0) := by
       intro v hv
       simp only [mem_filter, mem_univ, true_and] at hv
       rw [ha.1 w' v hv, hb.1 v w hw, if_pos hv]
@@ -173,26 +174,26 @@ theorem inclShape_mul (n : ℕ) (a b : TLFin K δ n) (ha : InclShape δ n a)
     rw [sum_congr rfl h1]
     by_cases hw'l : w'.1 (Fin.last (n + 1)) = none
     · simp only [if_pos hw'l]
-      rw [sum_resLS_none' (fun u => rep δ n a (resLS w') u * rep δ n b u (resLS w)),
-        map_mul, Matrix.mul_apply]
+      rw [sum_resLS_none' (fun u => ent (rep δ n a) (resLS w') u * ent (rep δ n b) u (resLS w)),
+        map_mul, ent_mul]
     · simp only [if_neg hw'l, sum_const_zero]
-  · rw [map_mul, map_mul, Matrix.mul_apply,
+  · rw [map_mul, map_mul, ent_mul,
       ← sum_filter_add_sum_filter_not univ (fun v : LS (n + 1 + 1) => v.1 (Fin.last (n + 1)) = none)]
     have h1 : ∑ v ∈ univ.filter (fun v : LS (n + 1 + 1) => v.1 (Fin.last (n + 1)) = none),
-        rep δ (n + 1) (ι δ n a) w' v * rep δ (n + 1) (ι δ n b) v w = 0 := by
+        ent (rep δ (n + 1) (ι δ n a)) w' v * ent (rep δ (n + 1) (ι δ n b)) v w = 0 := by
       refine sum_eq_zero fun v hv => ?_
       simp only [mem_filter, mem_univ, true_and] at hv
       rw [ha.1 w' v hv, if_neg hw', zero_mul]
     rw [h1, zero_add]
     have h2 : ∀ v ∈ univ.filter (fun v : LS (n + 1 + 1) => ¬ v.1 (Fin.last (n + 1)) = none),
-        rep δ (n + 1) (ι δ n a) w' v * rep δ (n + 1) (ι δ n b) v w
-          = rep δ n a (resLS w') (resLS v) * rep δ n b (resLS v) (resLS w) := by
+        ent (rep δ (n + 1) (ι δ n a)) w' v * ent (rep δ (n + 1) (ι δ n b)) v w
+          = ent (rep δ n a) (resLS w') (resLS v) * ent (rep δ n b) (resLS v) (resLS w) := by
       intro v hv
       simp only [mem_filter, mem_univ, true_and] at hv
       rw [ha.2 w' v hv hw', hb.2 v w hw hv]
     rw [sum_congr rfl h2,
-      sum_resLS_some' (fun u => rep δ n a (resLS w') u * rep δ n b u (resLS w)),
-      map_mul, Matrix.mul_apply]
+      sum_resLS_some' (fun u => ent (rep δ n a) (resLS w') u * ent (rep δ n b) u (resLS w)),
+      map_mul, ent_mul]
     refine sum_filter_of_ne fun u _ hu => ?_
     have hnd := nd_res w.2
     rw [if_neg hw, if_neg hw] at hnd
@@ -210,7 +211,7 @@ theorem inclShape (n : ℕ) (x : TLFin K δ n) : InclShape δ n x :=
 
 /-- The diagonal entries of `incl x` are those of `x` on the restrictions. -/
 theorem rep_incl_diag (n : ℕ) (x : TLFin K δ n) (w : LS (n + 1 + 1)) :
-    rep δ (n + 1) (ι δ n x) w w = rep δ n x (resLS w) (resLS w) := by
+    ent (rep δ (n + 1) (ι δ n x)) w w = ent (rep δ n x) (resLS w) (resLS w) := by
   by_cases hw : w.1 (Fin.last (n + 1)) = none
   · rw [(inclShape δ n x).1 w w hw, if_pos hw]
   · exact (inclShape δ n x).2 w w hw hw
@@ -226,13 +227,13 @@ those with the last point paired to the cell module with `j + 1` defects. -/
 theorem cellChar_incl (n : ℕ) (x : TLFin K δ n) (j : ℕ) :
     cellChar δ (n + 1) (ι δ n x) j = halfLineStep (cellChar δ n x) j := by
   have hsplit : ∑ w ∈ univ.filter (fun w : LS (n + 1 + 1) => nd w.1 = j),
-        rep δ n x (resLS w) (resLS w)
+        ent (rep δ n x) (resLS w) (resLS w)
       = ∑ w ∈ univ.filter (fun w : LS (n + 1 + 1) =>
             w.1 (Fin.last (n + 1)) = none ∧ (fun u : LS (n + 1) => nd u.1 + 1 = j) (resLS w)),
-          rep δ n x (resLS w) (resLS w)
+          ent (rep δ n x) (resLS w) (resLS w)
         + ∑ w ∈ univ.filter (fun w : LS (n + 1 + 1) =>
             w.1 (Fin.last (n + 1)) ≠ none ∧ (fun u : LS (n + 1) => nd u.1 = j + 1) (resLS w)),
-          rep δ n x (resLS w) (resLS w) := by
+          ent (rep δ n x) (resLS w) (resLS w) := by
     rw [sum_filter, sum_filter, sum_filter, ← sum_add_distrib]
     refine sum_congr rfl fun w _ => ?_
     have hnd := nd_res w.2
@@ -246,10 +247,10 @@ theorem cellChar_incl (n : ℕ) (x : TLFin K δ n) (j : ℕ) :
       have : nd w.1 = j ↔ nd (res w.1) = j + 1 := by omega
       simp only [hw, false_and, if_false, ne_eq, not_false_eq_true, true_and, zero_add, this]
   rw [cellChar_eq_sum, sum_congr rfl (fun w _ => rep_incl_diag δ n x w), hsplit,
-    sum_resLS_none (fun u : LS (n + 1) => nd u.1 + 1 = j) (fun u => rep δ n x u u),
-    sum_resLS_some (fun u : LS (n + 1) => nd u.1 = j + 1) (fun u => rep δ n x u u)]
+    sum_resLS_none (fun u : LS (n + 1) => nd u.1 + 1 = j) (fun u => ent (rep δ n x) u u),
+    sum_resLS_some (fun u : LS (n + 1) => nd u.1 = j + 1) (fun u => ent (rep δ n x) u u)]
   have hsnd : ∑ u ∈ univ.filter (fun u : LS (n + 1) => 1 ≤ nd u.1 ∧ nd u.1 = j + 1),
-      rep δ n x u u = cellChar δ n x (j + 1) := by
+      ent (rep δ n x) u u = cellChar δ n x (j + 1) := by
     rw [cellChar_eq_sum]
     exact sum_congr (filter_congr fun u _ => by omega) fun _ _ => rfl
   rw [hsnd]
@@ -378,7 +379,7 @@ theorem cellChar_zero_one_one : cellChar δ 0 (1 : TLFin K δ 0) 1 = 1 := by
   rw [huniv]
   have hcard : (univ : Finset (LS 1)) = {ls1} :=
     eq_singleton_iff_unique_mem.mpr ⟨mem_univ _, fun w _ => LS_one_eq w⟩
-  rw [hcard, sum_singleton, Matrix.one_apply_eq]
+  rw [hcard, sum_singleton, ent_one_self]
 
 /-- **The cell modules have the expected ranks.** The trace of `1` on the cell module of the
 tower at level `M` with `j` through strands is `paths M j`, the number of walks of `M` steps on

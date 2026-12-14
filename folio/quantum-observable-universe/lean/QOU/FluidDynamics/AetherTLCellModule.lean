@@ -1,21 +1,26 @@
 import QOU.FluidDynamics.AetherTLCellStates
 import HeckeTemperleyLieb.TemperleyLiebAlgebra
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.StdBasis
 
 /-!
 # The link-state representation of `TLFin` and its cell characters
 
 Over any commutative ring `K` with loop value `δ`:
 
-* `gen δ x y`: the matrix of the cup-cap at adjacent points on the link states (monomial: each
-  link state goes to `coef · act`). `gen_sq`, `gen_adj₁`, `gen_adj₂`, `gen_far` are the
+Every operator is an endomorphism of the free module `LS L → K`, read through its entries
+`ent f a b` (the `a`-coordinate of `f` applied to the `b`-th basis vector); no coordinate matrix
+type is used.
+
+* `gen δ x y`: the endomorphism given by the cup-cap at adjacent points on the link states
+  (monomial: each link state goes to `coef · act`). `gen_sq`, `gen_adj₁`, `gen_adj₂`, `gen_far` are the
   Temperley–Lieb relations `e² = δe`, `e_i e_{i±1} e_i = e_i`, and far commutation.
-* `rep δ n : TLFin K δ n →ₐ[K] Matrix (LS (n + 1)) (LS (n + 1)) K`, built with `lift`, with
+* `rep δ n : TLFin K δ n →ₐ[K] Module.End K (LS (n + 1) → K)`, built with `lift`, with
   `e_i ↦` the cup-cap at points `i, i + 1`.
 * `rep_block`: the representation preserves the number of defects `nd`, so the span of the link
   states with `j` defects is a submodule. `cellRep δ n j` is the cell (standard) module
-  `W_{n+1, j}` as an algebra map to matrices on its link-state basis `Cell n j`.
-* `cellChar δ n x j`: the cell character, the trace of `x` on `W_{n+1, j}`; `cellChar_eq_zero`
+  `W_{n+1, j}` as an algebra map to `Module.End K (Cell n j → K)`.
+* `cellChar δ n x j`: the cell character, `LinearMap.trace` of `x` on `W_{n+1, j}`; `cellChar_eq_zero`
   for `j > n + 1`.
 
 The branching rule and the tower are in `QOU.FluidDynamics.AetherTLCellTower`.
@@ -39,44 +44,122 @@ instance : DecidableEq (LS L) := inferInstanceAs (DecidableEq {p : Conf L // IsL
 
 theorem LS.ext {w w' : LS L} (h : w.1 = w'.1) : w = w' := Subtype.ext h
 
-/-! ## Monomial matrices -/
+/-! ## Endomorphisms of a free module of finite rank, through their entries -/
+
+section Ent
+
+variable {K : Type*} [CommRing K] {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The `(a, b)` entry of an endomorphism `f` of `ι → K`: the `a`-coordinate of `f` applied to
+the `b`-th standard basis vector. -/
+def ent (f : Module.End K (ι → K)) (a b : ι) : K := f (Pi.single b 1) a
+
+theorem single_eq_smul (g : ι → K) (b : ι) :
+    (Pi.single b (g b) : ι → K) = g b • (Pi.single b (1 : K) : ι → K) := by
+  ext c
+  by_cases h : c = b
+  · subst h; simp
+  · simp [Pi.single_apply, h]
+
+theorem apply_eq_sum (f : Module.End K (ι → K)) (g : ι → K) (a : ι) :
+    f g a = ∑ b, ent f a b * g b := by
+  conv_lhs => rw [← Finset.univ_sum_single g]
+  rw [map_sum, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [single_eq_smul, map_smul, Pi.smul_apply, smul_eq_mul, mul_comm]
+  rfl
+
+theorem ent_mul (f g : Module.End K (ι → K)) (a b : ι) :
+    ent (f * g) a b = ∑ c, ent f a c * ent g c b :=
+  apply_eq_sum f _ a
+
+@[simp] theorem ent_add (f g : Module.End K (ι → K)) (a b : ι) :
+    ent (f + g) a b = ent f a b + ent g a b := rfl
+
+@[simp] theorem ent_zero (a b : ι) : ent (0 : Module.End K (ι → K)) a b = 0 := rfl
+
+theorem ent_smul (r : K) (f : Module.End K (ι → K)) (a b : ι) :
+    ent (r • f) a b = r * ent f a b := rfl
+
+theorem ent_one (a b : ι) : ent (1 : Module.End K (ι → K)) a b = if a = b then 1 else 0 := by
+  simp [ent, Pi.single_apply]
+
+theorem ent_one_self (a : ι) : ent (1 : Module.End K (ι → K)) a a = 1 := by
+  rw [ent_one, if_pos rfl]
+
+theorem ent_algebraMap (r : K) (a b : ι) :
+    ent (algebraMap K (Module.End K (ι → K)) r) a b = if a = b then r else 0 := by
+  rw [Algebra.algebraMap_eq_smul_one, ent_smul, ent_one]
+  split_ifs <;> simp
+
+theorem ent_ext {f g : Module.End K (ι → K)} (h : ∀ a b, ent f a b = ent g a b) : f = g := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  rw [apply_eq_sum, apply_eq_sum]
+  exact Finset.sum_congr rfl fun b _ => by rw [h]
+
+/-- The endomorphism of `ι → K` with prescribed entries. -/
+def ofEnt (m : ι → ι → K) : Module.End K (ι → K) where
+  toFun g a := ∑ b, m a b * g b
+  map_add' g h := funext fun a => by simp [mul_add, Finset.sum_add_distrib]
+  map_smul' r g := funext fun a => by
+    simp [Finset.mul_sum, mul_left_comm]
+
+@[simp] theorem ent_ofEnt (m : ι → ι → K) (a b : ι) : ent (ofEnt m) a b = m a b := by
+  simp [ent, ofEnt, Pi.single_apply]
+
+/-- **The trace of an endomorphism is the sum of its diagonal entries.** -/
+theorem trace_eq_sum_ent (f : Module.End K (ι → K)) :
+    LinearMap.trace K (ι → K) f = ∑ a, ent f a a := by
+  rw [LinearMap.trace_eq_matrix_trace K (Pi.basisFun K ι)]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  show (LinearMap.toMatrix (Pi.basisFun K ι) (Pi.basisFun K ι)) f a a = _
+  rw [LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr]
+  rfl
+
+end Ent
+
+/-! ## Monomial endomorphisms -/
 
 section Mono
 
 variable {K : Type*} [CommRing K]
 
-/-- The matrix sending the basis vector `p` to `c p • f p`. Every generator acts this way. -/
-def mono (f : Conf L → Conf L) (c : Conf L → K) : Matrix (LS L) (LS L) K :=
-  fun w' w => if w'.1 = f w.1 then c w.1 else 0
+/-- The endomorphism sending the basis vector `p` to `c p • f p`. Every generator acts this
+way. -/
+noncomputable def mono (f : Conf L → Conf L) (c : Conf L → K) : Module.End K (LS L → K) :=
+  ofEnt fun w' w => if w'.1 = f w.1 then c w.1 else 0
+
+@[simp] theorem ent_mono (f : Conf L → Conf L) (c : Conf L → K) (w' w : LS L) :
+    ent (mono f c) w' w = if w'.1 = f w.1 then c w.1 else 0 := ent_ofEnt _ _ _
 
 theorem mono_mul (f g : Conf L → Conf L) (c d : Conf L → K)
     (hg : ∀ p, IsLS p → IsLS (g p)) :
     mono f c * mono g d = mono (f ∘ g) (fun p => c (g p) * d p) := by
-  ext w'' w
-  rw [Matrix.mul_apply]
+  refine ent_ext fun w'' w => ?_
+  rw [ent_mul]
   let v : LS L := ⟨g w.1, hg _ w.2⟩
   rw [Finset.sum_eq_single v]
-  · simp only [mono, v, if_true, Function.comp]
+  · simp only [ent_mono, v, if_true, Function.comp]
     split_ifs <;> simp
   · intro b _ hb
     have : b.1 ≠ g w.1 := fun h => hb (LS.ext h)
-    simp [mono, this]
+    simp [ent_mono, this]
   · simp
 
 theorem mono_ext {f f' : Conf L → Conf L} {c c' : Conf L → K}
     (h : ∀ p, IsLS p → c p = c' p ∧ (c p ≠ 0 → f p = f' p)) : mono f c = mono f' c' := by
-  ext w' w
+  refine ent_ext fun w' w => ?_
   obtain ⟨h1, h2⟩ := h w.1 w.2
-  simp only [mono]
+  simp only [ent_mono]
   by_cases hc : c w.1 = 0
   · rw [← h1, hc]; split_ifs <;> rfl
   · rw [h2 hc, h1]
 
 theorem algebraMap_mul_mono (r : K) (f : Conf L → Conf L) (c : Conf L → K) :
-    algebraMap K (Matrix (LS L) (LS L) K) r * mono f c = mono f (fun p => r * c p) := by
-  ext w' w
-  rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, Matrix.smul_apply]
-  simp only [mono, smul_eq_mul]
+    algebraMap K (Module.End K (LS L → K)) r * mono f c = mono f (fun p => r * c p) := by
+  refine ent_ext fun w' w => ?_
+  rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, ent_smul]
+  simp only [ent_mono]
   split_ifs <;> simp
 
 end Mono
@@ -87,8 +170,8 @@ section Gen
 
 variable {K : Type*} [CommRing K] (δ : K)
 
-/-- The matrix of the cup-cap at the adjacent points `x, y` on the link states. -/
-def gen (x y : Fin L) : Matrix (LS L) (LS L) K := mono (act x y) (coef δ x y)
+/-- The endomorphism given by the cup-cap at the adjacent points `x, y` on the link states. -/
+noncomputable def gen (x y : Fin L) : Module.End K (LS L → K) := mono (act x y) (coef δ x y)
 
 theorem gen_sq {x y : Fin L} (hxy : y.val = x.val + 1) :
     gen δ x y * gen δ x y = algebraMap K _ δ * gen δ x y := by
@@ -160,7 +243,7 @@ theorem succ_val_eq {n : ℕ} (i : Fin n) : (i.succ : Fin (n + 1)).val = i.castS
   simp
 
 /-- **The link-state representation.** `e_i ↦` the cup-cap at points `i, i + 1`. -/
-noncomputable def rep (n : ℕ) : TLFin K δ n →ₐ[K] Matrix (LS (n + 1)) (LS (n + 1)) K :=
+noncomputable def rep (n : ℕ) : TLFin K δ n →ₐ[K] Module.End K (LS (n + 1) → K) :=
   lift K δ adjFin (fun i => gen δ i.castSucc i.succ)
     (fun i => gen_sq δ (succ_val_eq i))
     (fun i j h => by
@@ -283,8 +366,8 @@ section Block
 variable {K : Type*} [CommRing K] (δ : K)
 
 theorem gen_block {x y : Fin L} (hxy : y.val = x.val + 1) (w' w : LS L)
-    (h : nd w'.1 ≠ nd w.1) : gen δ x y w' w = 0 := by
-  simp only [gen, mono]
+    (h : nd w'.1 ≠ nd w.1) : ent (gen δ x y) w' w = 0 := by
+  simp only [gen, ent_mono]
   split_ifs with he
   · by_cases hl : w.1 x = none ∧ w.1 y = none
     · exact coef_of_none δ hl.1 hl.2
@@ -294,17 +377,17 @@ theorem gen_block {x y : Fin L} (hxy : y.val = x.val + 1) (w' w : LS L)
 /-- **The representation is block diagonal in the number of defects.** So the span of the link
 states with `j` defects, the cell module `W_{n+1, j}`, is a `TLFin`-submodule. -/
 theorem rep_block (n : ℕ) (x : TLFin K δ n) :
-    ∀ w' w : LS (n + 1), nd w'.1 ≠ nd w.1 → rep δ n x w' w = 0 := by
+    ∀ w' w : LS (n + 1), nd w'.1 ≠ nd w.1 → ent (rep δ n x) w' w = 0 := by
   refine tl_induction δ (P := fun x => ∀ w' w : LS (n + 1), nd w'.1 ≠ nd w.1 →
-    rep δ n x w' w = 0) ?_ ?_ ?_ ?_ x
+    ent (rep δ n x) w' w = 0) ?_ ?_ ?_ ?_ x
   · intro r w' w h
-    rw [AlgHom.commutes, Matrix.algebraMap_matrix_apply, if_neg (fun e => h (by rw [e]))]
+    rw [AlgHom.commutes, ent_algebraMap, if_neg (fun e => h (by rw [e]))]
   · intro i w' w h
     rw [rep_e]; exact gen_block δ (succ_val_eq i) w' w h
   · intro a b ha hb w' w h
-    rw [map_add, Matrix.add_apply, ha _ _ h, hb _ _ h, add_zero]
+    rw [map_add, ent_add, ha _ _ h, hb _ _ h, add_zero]
   · intro a b ha hb w' w h
-    rw [map_mul, Matrix.mul_apply]
+    rw [map_mul, ent_mul]
     refine sum_eq_zero fun v _ => ?_
     by_cases hv : nd w'.1 = nd v.1
     · rw [hb v w (hv ▸ h), mul_zero]
@@ -327,39 +410,45 @@ theorem sum_cell {n j : ℕ} (f : LS (n + 1) → K) (hf : ∀ v, nd v.1 ≠ j �
     (fun v => by simp) f).symm
 
 /-- **The cell module `W_{n+1, j}` of `TLFin K δ n`** (`n + 1` strands, `j` through strands),
-as a matrix representation on its link-state basis. -/
-noncomputable def cellRep (n j : ℕ) : TLFin K δ n →ₐ[K] Matrix (Cell n j) (Cell n j) K where
-  toFun x := (rep δ n x).submatrix Subtype.val Subtype.val
+as an algebra map to the endomorphisms of the free module on its link-state basis. -/
+noncomputable def cellRep (n j : ℕ) : TLFin K δ n →ₐ[K] Module.End K (Cell n j → K) where
+  toFun x := ofEnt fun a b => ent (rep δ n x) a.1 b.1
   map_one' := by
-    ext a b
-    simp only [map_one, Matrix.submatrix_apply, Matrix.one_apply]
+    refine ent_ext fun a b => ?_
+    simp only [map_one, ent_ofEnt, ent_one]
     by_cases h : a = b
     · subst h; simp
     · rw [if_neg (fun h' => h (Subtype.ext h')), if_neg h]
   map_mul' x y := by
-    ext a b
-    simp only [map_mul, Matrix.submatrix_apply, Matrix.mul_apply]
-    refine (sum_cell (fun v => rep δ n x a.1 v * rep δ n y v b.1) fun v hv => ?_).symm
-    show rep δ n x a.1 v * rep δ n y v b.1 = 0
+    refine ent_ext fun a b => ?_
+    simp only [map_mul, ent_ofEnt, ent_mul]
+    refine (sum_cell (fun v => ent (rep δ n x) a.1 v * ent (rep δ n y) v b.1)
+      fun v hv => ?_).symm
+    show ent (rep δ n x) a.1 v * ent (rep δ n y) v b.1 = 0
     rw [rep_block δ n x a.1 v (by rw [a.2]; exact Ne.symm hv), zero_mul]
-  map_zero' := by ext; simp
-  map_add' x y := by ext; simp
+  map_zero' := ent_ext fun a b => by simp
+  map_add' x y := ent_ext fun a b => by simp
   commutes' r := by
-    ext a b
-    simp only [AlgHom.commutes, Matrix.submatrix_apply, Matrix.algebraMap_matrix_apply]
+    refine ent_ext fun a b => ?_
+    simp only [AlgHom.commutes, ent_ofEnt, ent_algebraMap]
     by_cases h : a = b
     · subst h; simp
     · rw [if_neg (fun h' => h (Subtype.ext h')), if_neg h]
 
+@[simp] theorem ent_cellRep (n j : ℕ) (x : TLFin K δ n) (a b : Cell n j) :
+    ent (cellRep δ n j x) a b = ent (rep δ n x) a.1 b.1 := ent_ofEnt _ _ _
+
 /-- **The cell character** `χ_{n+1, j}(x)`: the trace of `x` on the cell module `W_{n+1, j}`. -/
 noncomputable def cellChar (n : ℕ) (x : TLFin K δ n) (j : ℕ) : K :=
-  Matrix.trace (cellRep δ n j x)
+  LinearMap.trace K (Cell n j → K) (cellRep δ n j x)
 
 theorem cellChar_eq_sum (n : ℕ) (x : TLFin K δ n) (j : ℕ) :
-    cellChar δ n x j = ∑ w ∈ univ.filter (fun w : LS (n + 1) => nd w.1 = j), rep δ n x w w := by
-  show ∑ c : {w : LS (n + 1) // nd w.1 = j}, rep δ n x c.1 c.1 = _
+    cellChar δ n x j
+      = ∑ w ∈ univ.filter (fun w : LS (n + 1) => nd w.1 = j), ent (rep δ n x) w w := by
+  rw [cellChar, trace_eq_sum_ent]
+  simp only [ent_cellRep]
   exact (Finset.sum_subtype (univ.filter fun v : LS (n + 1) => nd v.1 = j)
-    (fun v => by simp) (fun w => rep δ n x w w)).symm
+    (fun v => by simp) (fun w => ent (rep δ n x) w w)).symm
 
 theorem cellChar_eq_zero (n : ℕ) (x : TLFin K δ n) (j : ℕ) (hj : n + 1 < j) :
     cellChar δ n x j = 0 := by

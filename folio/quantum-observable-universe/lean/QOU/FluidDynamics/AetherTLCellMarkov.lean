@@ -22,7 +22,7 @@ parameter `u` standing for `[2]^{-1}`; no inverse is used in any proof).
 
 ## Route
 
-* `markovTr` is a trace: `markovTr_comm`, from `Matrix.trace_mul_comm` on each cell module.
+* `markovTr` is a trace: `markovTr_comm`, from `LinearMap.trace_mul_comm` on each cell module.
 * Jones's lemma (`QOU.MathlibExt.TemperleyLiebMarkov.sup_eq_top`):
   `TLFin K δ (n+1) = ι(TLFin K δ n) + span{ι a · e_n · ι b}`. So the step `n → n + 1` reduces to
   two kinds of element.
@@ -166,16 +166,16 @@ theorem coef_rr {K : Type*} [CommRing K] (δ : K) {x y : Fin L} {w : LS (L + 1 +
 
 end Pair
 
-/-! ## Matrix entries of a product with a generator -/
+/-! ## Entries of a product with a generator -/
 
 section MulGen
 
 variable {K : Type*} [CommRing K] (δ : K) {L : ℕ}
 
-theorem mul_gen_apply (M : Matrix (LS L) (LS L) K) {x y : Fin L} (hxy : y.val = x.val + 1)
-    (w' w : LS L) :
-    (M * gen δ x y) w' w = M w' ⟨act x y w.1, act_isLS hxy w.2⟩ * coef δ x y w.1 := by
-  rw [Matrix.mul_apply, Finset.sum_eq_single ⟨act x y w.1, act_isLS hxy w.2⟩]
+theorem mul_gen_apply (M : Module.End K (LS L → K)) {x y : Fin L}
+    (hxy : y.val = x.val + 1) (w' w : LS L) :
+    ent (M * gen δ x y) w' w = ent M w' ⟨act x y w.1, act_isLS hxy w.2⟩ * coef δ x y w.1 := by
+  rw [ent_mul, Finset.sum_eq_single ⟨act x y w.1, act_isLS hxy w.2⟩]
   · rw [gen_apply, if_pos rfl]
   · intro v _ hv
     rw [gen_apply, if_neg (fun h => hv (LS.ext h)), mul_zero]
@@ -193,13 +193,13 @@ variable {K : Type*} [CommRing K] (δ : K)
 and acts on them as `z` acts on the first `n + 1` points. -/
 def PairShape (n : ℕ) (z : TLFin K δ n) : Prop :=
   ∀ w' w : LS (n + 1 + 1 + 1), IsPair w →
-    rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n z)) w' w
-      = if IsPair w' then rep δ n z (rr w') (rr w) else 0
+    ent (rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n z))) w' w
+      = if IsPair w' then ent (rep δ n z) (rr w') (rr w) else 0
 
 theorem pairShape_algebraMap (n : ℕ) (r : K) : PairShape δ n (algebraMap K _ r) := by
   intro w' w hw
   rw [AlgHom.commutes, AlgHom.commutes, AlgHom.commutes, AlgHom.commutes,
-    Matrix.algebraMap_matrix_apply, Matrix.algebraMap_matrix_apply]
+    ent_algebraMap, ent_algebraMap]
   by_cases hw' : IsPair w'
   · rw [if_pos hw']
     by_cases h : w' = w
@@ -243,18 +243,18 @@ theorem pairShape_e (n : ℕ) (i : Fin n) : PairShape δ n (e K δ adjFin i) := 
 theorem pairShape_add (n : ℕ) (a b : TLFin K δ n) (ha : PairShape δ n a)
     (hb : PairShape δ n b) : PairShape δ n (a + b) := by
   intro w' w hw
-  rw [map_add, map_add, map_add, Matrix.add_apply, ha w' w hw, hb w' w hw, map_add]
+  rw [map_add, map_add, map_add, ent_add, ha w' w hw, hb w' w hw, map_add]
   split_ifs <;> simp
 
 theorem pairShape_mul (n : ℕ) (a b : TLFin K δ n) (ha : PairShape δ n a)
     (hb : PairShape δ n b) : PairShape δ n (a * b) := by
   intro w' w hw
-  rw [map_mul, map_mul, map_mul, Matrix.mul_apply]
+  rw [map_mul, map_mul, map_mul, ent_mul]
   have h1 : ∀ v : LS (n + 1 + 1 + 1),
-      rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n a)) w' v
-          * rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n b)) v w
+      ent (rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n a))) w' v
+          * ent (rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n b))) v w
         = if IsPair v then
-            (if IsPair w' then rep δ n a (rr w') (rr v) else 0) * rep δ n b (rr v) (rr w)
+            (if IsPair w' then ent (rep δ n a) (rr w') (rr v) else 0) * ent (rep δ n b) (rr v) (rr w)
           else 0 := by
     intro v
     rw [hb v w hw]
@@ -262,10 +262,10 @@ theorem pairShape_mul (n : ℕ) (a b : TLFin K δ n) (ha : PairShape δ n a)
     · rw [if_pos hv, if_pos hv, ha w' v hv]
     · rw [if_neg hv, if_neg hv, mul_zero]
   rw [sum_congr rfl (fun v _ => h1 v), ← sum_filter,
-    sum_pair (fun u => (if IsPair w' then rep δ n a (rr w') u else 0) * rep δ n b u (rr w))]
+    sum_pair (fun u => (if IsPair w' then ent (rep δ n a) (rr w') u else 0) * ent (rep δ n b) u (rr w))]
   by_cases hw' : IsPair w'
   · simp only [if_pos hw']
-    rw [map_mul, Matrix.mul_apply]
+    rw [map_mul, ent_mul]
   · simp only [if_neg hw', zero_mul, sum_const_zero]
 
 /-- **The double inclusion preserves the states with an arc at the end.** -/
@@ -288,7 +288,7 @@ noncomputable def markovTr (q t : K) (n : ℕ) (x : TLFin K δ n) : K :=
 
 /-- The trace as a weighted sum over all link states. -/
 theorem markovTr_eq_sum (q t : K) (n : ℕ) (x : TLFin K δ n) :
-    markovTr δ q t n x = ∑ w : LS (n + 1), qd q t (nd w.1) * rep δ n x w w := by
+    markovTr δ q t n x = ∑ w : LS (n + 1), qd q t (nd w.1) * ent (rep δ n x) w w := by
   unfold markovTr
   rw [← Finset.sum_fiberwise_of_maps_to (s := univ) (t := range (n + 2))
     (g := fun w : LS (n + 1) => nd w.1)
@@ -301,7 +301,7 @@ theorem markovTr_eq_sum (q t : K) (n : ℕ) (x : TLFin K δ n) :
 theorem cellChar_mul_comm (n : ℕ) (x y : TLFin K δ n) (j : ℕ) :
     cellChar δ n (x * y) j = cellChar δ n (y * x) j := by
   unfold cellChar
-  rw [map_mul, map_mul, Matrix.trace_mul_comm]
+  rw [map_mul (cellRep δ n j), map_mul (cellRep δ n j), LinearMap.trace_mul_comm]
 
 /-- **The trace is a trace.** -/
 theorem markovTr_comm (q t : K) (n : ℕ) (x y : TLFin K δ n) :
@@ -313,13 +313,13 @@ theorem markovTr_add (q t : K) (n : ℕ) (x y : TLFin K δ n) :
     markovTr δ q t n (x + y) = markovTr δ q t n x + markovTr δ q t n y := by
   unfold markovTr cellChar
   rw [← sum_add_distrib]
-  exact sum_congr rfl fun j _ => by rw [map_add, Matrix.trace_add, mul_add]
+  exact sum_congr rfl fun j _ => by rw [map_add, map_add, mul_add]
 
 theorem markovTr_smul (q t : K) (n : ℕ) (r : K) (x : TLFin K δ n) :
     markovTr δ q t n (r • x) = r * markovTr δ q t n x := by
   unfold markovTr cellChar
   rw [mul_sum]
-  exact sum_congr rfl fun j _ => by rw [map_smul, Matrix.trace_smul, smul_eq_mul]; ring
+  exact sum_congr rfl fun j _ => by rw [map_smul, map_smul, smul_eq_mul]; ring
 
 theorem markovTr_zero (q t : K) (n : ℕ) : markovTr δ q t n 0 = 0 := by
   have := markovTr_smul δ q t n 0 0
@@ -336,8 +336,8 @@ theorem markovTr_incl {q t : K} (hqt : q * t = 1) (n : ℕ) (x : TLFin K δ n) :
 
 theorem rep_iota_iota_mul_e_diag (n : ℕ) (z : TLFin K δ n)
     (w : LS (n + 1 + 1 + 1)) :
-    rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n z) * e K δ adjFin (Fin.last (n + 1))) w w
-      = if IsPair w then δ * rep δ n z (rr w) (rr w) else 0 := by
+    ent (rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n z) * e K δ adjFin (Fin.last (n + 1)))) w w
+      = if IsPair w then δ * ent (rep δ n z) (rr w) (rr w) else 0 := by
   have hval : (Fin.last (n + 1 + 1)).val = ((Fin.last (n + 1)).castSucc).val + 1 := by simp
   rw [map_mul, rep_e, Fin.succ_last, mul_gen_apply δ _ hval]
   have hA : IsPair (⟨act (Fin.last (n + 1)).castSucc (Fin.last (n + 1 + 1)) w.1,
@@ -355,14 +355,14 @@ theorem markovTr_iota_iota_e (q t : K) (n : ℕ) (z : TLFin K δ n) :
       = δ * markovTr δ q t n z := by
   rw [markovTr_eq_sum, markovTr_eq_sum]
   simp_rw [rep_iota_iota_mul_e_diag δ n z]
-  rw [sum_pair_diag (qd q t) (fun u => δ * rep δ n z u u), mul_sum]
+  rw [sum_pair_diag (qd q t) (fun u => δ * ent (rep δ n z) u u), mul_sum]
   exact sum_congr rfl fun u _ => by ring
 
 theorem rep_iota_iota_mul_e_e_diag (n : ℕ) (z : TLFin K δ n)
     (w : LS (n + 1 + 1 + 1)) :
-    rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n z) * e K δ adjFin (Fin.last (n + 1))
-        * e K δ adjFin (Fin.last n).castSucc) w w
-      = if IsPair w then rep δ n z (rr w) (rr w) else 0 := by
+    ent (rep δ (n + 1 + 1) (ι δ (n + 1) (ι δ n z) * e K δ adjFin (Fin.last (n + 1))
+        * e K δ adjFin (Fin.last n).castSucc)) w w
+      = if IsPair w then ent (rep δ n z) (rr w) (rr w) else 0 := by
   -- the three points `c < a < b`
   set c : Fin (n + 1 + 1 + 1) := (Fin.last n).castSucc.castSucc with hc
   set a : Fin (n + 1 + 1 + 1) := (Fin.last (n + 1)).castSucc with ha
@@ -407,7 +407,7 @@ theorem markovTr_iota_iota_e_e (q t : K) (n : ℕ) (z : TLFin K δ n) :
         * e K δ adjFin (Fin.last n).castSucc) = markovTr δ q t n z := by
   rw [markovTr_eq_sum, markovTr_eq_sum]
   simp_rw [rep_iota_iota_mul_e_e_diag δ n z]
-  exact sum_pair_diag (qd q t) (fun u => rep δ n z u u)
+  exact sum_pair_diag (qd q t) (fun u => ent (rep δ n z) u u)
 
 /-! ### The base case -/
 
@@ -420,7 +420,7 @@ theorem LS_zero_eq (u : LS 0) : u = ls0 := LS.ext (funext fun k => k.elim0)
 theorem markovTr_one_e (q t : K) :
     markovTr δ q t 1 (e K δ adjFin (Fin.last 0)) = δ := by
   have hval : (Fin.last (0 + 1)).val = ((Fin.last 0).castSucc).val + 1 := by simp
-  have hdiag : ∀ w : LS (0 + 1 + 1), rep δ 1 (e K δ adjFin (Fin.last 0)) w w
+  have hdiag : ∀ w : LS (0 + 1 + 1), ent (rep δ 1 (e K δ adjFin (Fin.last 0))) w w
       = if IsPair w then δ * 1 else 0 := by
     intro w
     rw [rep_e, Fin.succ_last, gen_apply]
@@ -438,7 +438,7 @@ theorem markovTr_one_e (q t : K) :
 
 theorem markovTr_zero_one (q t : K) : markovTr δ q t 0 (1 : TLFin K δ 0) = q + t := by
   rw [markovTr_eq_sum, Fintype.sum_eq_single ls1 (fun u hu => absurd (LS_one_eq u) hu),
-    nd_LS_one, map_one, Matrix.one_apply_eq, mul_one, qd_one]
+    nd_LS_one, map_one, ent_one_self, mul_one, qd_one]
 
 /-! ### The Markov property -/
 
