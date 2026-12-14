@@ -919,6 +919,7 @@ import QOU.Core.ConjPoly
 import QOU.Core.ConjectureCutForms
 import QOU.Core.ContactSpectralFunctionalRealAlgebra
 import QOU.Core.ContactSpectralLogCuts
+import QOU.Core.ConfigurationDiscriminant
 import QOU.Core.ConvolutionFlowFibre
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.CoordinationSurfaceDeficit
@@ -1632,6 +1633,7 @@ import QOU.MassTheory.BrunnianDeficitRecursion
 import QOU.MassTheory.C1FormalSolutionGrowth
 import QOU.MassTheory.C1ModuleExponents
 import QOU.MassTheory.CKnotNonUniversal
+import QOU.MassTheory.CanonicalNuclearWordComponents
 import QOU.MassTheory.CanonicalOrderingSaddle
 import QOU.MassTheory.CanonicalTitsIso
 import QOU.MassTheory.CategoricalMassMarkov
@@ -2709,6 +2711,13 @@ import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal
 import QOU.Transcendental.BraidKnotOctonion.nonabelian_stokes_surface_boundary_stokes
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.OrbitLoop
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.Unordered
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FullRotation
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleCovering
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleDegree
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationDegree
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationNontrivial
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
@@ -3702,6 +3711,12 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.FluidDynamics.AetherFusionCited
+import QOU.FluidDynamics.AetherFusionSl3
+import QOU.FluidDynamics.AetherJonesTrace
+import QOU.FluidDynamics.AetherTLCellTower
+import QOU.FluidDynamics.AetherTLCellMarkovJW
+import QOU.FluidDynamics.AetherTLCellMarkovTower
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.MassTheory.MuonQuantumVolume
@@ -3715,3 +3730,8 @@ import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.OneStateBAndQ
 import QOU.Nuclear.WeakAmplitudeWeightTrace
+import QOU.MassTheory.BridgeAP1FromAether
+import QOU.MassTheory.BridgeAHeckeTypeFromFusion
+import QOU.MassTheory.BridgeAHeckeNStrand
+import QOU.MassTheory.BridgeAAetherInstance
+import QOU.MassTheory.BridgeACupCapTL
