@@ -266,4 +266,25 @@ theorem zeroMode_mem_of_coupling_mem {K : Type*} [Field K] (F : Subfield K)
   exact F.div_mem (F.mul_mem h8 (F.sub_mem F.one_mem (F.mul_mem hα hT)))
     (F.mul_mem hα (F.sub_mem h8 (F.mul_mem (F.mul_mem hα hx) (F.sub_mem F.one_mem (F.mul_mem hc hα)))))
 
+/-! ## Ribbon count of the zero-mode numerator
+
+Seifert's algorithm builds the surface of a closed braid from ribbons: one disc per strand and one
+twisted band per crossing, so its Euler characteristic is `strands − crossings`. -/
+
+/-- Euler characteristic of the ribbon (Seifert) surface of a closed braid. -/
+def ribbonEuler (strands crossings : ℤ) : ℤ := strands - crossings
+
+/-- The carriers `σ⁴, σ⁶, σ⁸` (2 strands each) have `18` bands and `6` discs: bands − discs `= 12`,
+which is `2 G_EW` and twice `|χ(Σ₄)|`. The Hopf carrier `σ²` adds nothing. -/
+theorem carrier_ribbon_count :
+    -(ribbonEuler 2 4 + ribbonEuler 2 6 + ribbonEuler 2 8) = 12 ∧
+      -(ribbonEuler 2 4 + ribbonEuler 2 6 + ribbonEuler 2 8) =
+        2 * (QOU.StandardModel.ewSeifertGenusSum : ℤ) ∧
+      -(ribbonEuler 2 4 + ribbonEuler 2 6 + ribbonEuler 2 8) =
+        2 * -QOU.Archimedean.bringTilingEuler ∧
+      ribbonEuler 2 2 = 0 := by
+  refine ⟨by decide, ?_, ?_, by decide⟩
+  · rw [QOU.StandardModel.ewSeifertGenusSum_eq_six]; decide
+  · rw [QOU.Archimedean.bringTilingEuler_eq]; decide
+
 end QOU.StandardModel.ElectroweakCarrierBarParts
