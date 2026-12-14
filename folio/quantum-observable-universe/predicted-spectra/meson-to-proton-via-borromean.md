@@ -10,7 +10,7 @@ $$
   \mathrm{NF}(\pi^-) = (1 + h^2)\,\mathbf{1} - h\,\sigma_0 \approx 1.044\,\mathbf{1} - 0.209\,\sigma_0 ,
 $$
 
-with nets $\approx +1.209$ and $\approx +0.835$. Only $\pi^-$ has a negative coefficient, so a demand-profile argument does not make both chiralities unstable. The meson's instability is not derived here from the normal form; it is the observed fact that the meson is not confined by a three-component Borromean closure. Observations align with this property. The charged pion decays in $\sim 26$ ns. Borromean topology $\mathcal{B}_3$ confinement provides genuine 3-body binding. This produces the only stable hadronic states, the proton and neutron.
+with nets $\approx +1.209$ and $\approx +0.835$. Only $\pi^-$ has a negative coefficient, so a demand-profile argument does not make both chiralities unstable. The meson's instability is an observed input, not a consequence of the normal form: it is the observed fact that the meson is not confined by a three-component Borromean closure. Observations align with this property. The charged pion decays in $\sim 26$ ns. Borromean topology $\mathcal{B}_3$ confinement provides genuine 3-body binding. This produces the only stable hadronic states, the proton and neutron.
 
 ## Three pair productions yield one proton
 

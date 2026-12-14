@@ -15,7 +15,7 @@
   "title": "Habiro–Markov bridge via Pochhammer factorisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-habiro-precision-ladder-equivalence",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/def-habiro-ring"
   ],
   "cites": [

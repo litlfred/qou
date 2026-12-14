@@ -15,6 +15,7 @@
   "title": "Constructive terminal morphism to Bring's QOU",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-descartes",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
     "papers/speculative-open-problems/blocks/ex-tannaka-krein-su2",
     "papers/quantum-observable-universe/blocks/prop-vacuum-state"
   ],

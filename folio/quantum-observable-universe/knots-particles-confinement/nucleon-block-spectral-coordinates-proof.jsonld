@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nucleon-block-spectral-coordinates"
   ],
+  "leanRef": "qou:QOU.Confinement.nucleon_block_spectral_coordinates",
   "text": "nucleon-block-spectral-coordinates-proof.md",
   "provenance": "authored"
 }

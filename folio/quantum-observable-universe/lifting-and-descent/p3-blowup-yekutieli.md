@@ -1,6 +1,6 @@
 ## Brane tower and regularity
 
-Let $\{A_n\}_{n \geq 0}$ be the [recursive brane tower](#def:recursive-brane-tower) with jet prolongations $A_n \hookrightarrow A_{n+1}$, and assume, as in [Yekutieli lifting](#prop:yekutieli-lifting), that it produces a sequence of central extensions of gerbes
+Let $\{A_n\}_{n \geq 0}$ be the [recursive brane tower](#def:recursive-brane-tower) with jet prolongations $A_n \hookrightarrow A_{n+1}$, and assume, as in [quantum lifting](#prop:yekutieli-lifting), that it produces a sequence of central extensions of gerbes
 $$
   1 \to \mathcal{B}
   \to \mathfrak{G}_{n+1}
@@ -13,7 +13,7 @@ A velocity field $v$ on the state bundle $\mathcal{S}$ is **smooth through the t
 $$
   n^*(v) = \min\{\, n \geq 0 : \kappa_n(v) \neq 0 \,\},
 $$
-with $n^*(v) = \infty$ when no such $n$ exists. By [Yekutieli lifting](#prop:yekutieli-lifting), applied level by level, $v$ is smooth through the tower exactly when $\kappa_n(v) = 0$ for all $n \geq 0$, that is, when $n^*(v) = \infty$:
+with $n^*(v) = \infty$ when no such $n$ exists. By [quantum lifting](#prop:yekutieli-lifting), applied level by level, $v$ is smooth through the tower exactly when $\kappa_n(v) = 0$ for all $n \geq 0$, that is, when $n^*(v) = \infty$:
 $$
   v \text{ smooth through the tower}
   \quad\Longleftrightarrow\quad

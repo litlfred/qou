@@ -5,12 +5,12 @@ export default proposition({
   title:
     "Bar-evenness of the $\\alpha_{\\mathrm{EM}}$ kernel and failure of bar-evenness for the N=2 factor of the $\\mathfrak{Q}_\\beta$ ladder",
   lean: {
-    ref: "qou:QOU.QBeta.BarEvenInvariant.bar_even_quadratic_term_in_t_squared",
+    ref: "qou:QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant.q_beta_bar_even_kernel_invariant",
     validation: "not_checked",
   },
   uses: [
     "prop:q-beta-c-2-eq-neg-one-structural",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004"],
   computation: {
@@ -31,7 +31,7 @@ export default proposition({
     "formalize-first",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration bar_even_quadratic_term_in_t_squared proves the ring identity $1 - b^2\\hbar^4 = 1 - (b\\hbar^2)^2$; items 1--3 are not formalised. The former statement asserted that a clean integer-$u$ ladder exists if and only if $R$ is bar-even, with bar-evenness read as evenness in $t = q - 1$; that equivalence is unproved and the two readings of bar-evenness differ." },
+    { kind: "caveat", date: "2026-11-29", body: "Items 1--3 are formalised in Backing/QBetaBarEvenKernelInvariant.lean (q_beta_bar_even_kernel_invariant), over a field with $q \\neq 0$; item 3 with explicit remainders regular at $t = 0$. The former statement asserted that a clean integer-$u$ ladder exists if and only if $R$ is bar-even, with bar-evenness read as evenness in $t = q - 1$; that equivalence is unproved and the two readings of bar-evenness differ." },
     {
       kind: "status",
       body:

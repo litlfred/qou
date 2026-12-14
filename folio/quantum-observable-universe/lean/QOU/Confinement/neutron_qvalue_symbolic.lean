@@ -11,13 +11,13 @@ import Mathlib.Tactic.Module
 /-!
 # QOU.ParticleInteractions.neutron_qvalue_symbolic
 
-**Proposition (conditional on `conj:borromean-quark`)** for content block
+**Proposition (conditional on `def:borromean-quark`)** for content block
 [`prop:neutron-qvalue-symbolic`](../../../quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.md):
 *Symbolic $Q$-value of free neutron $\beta^-$-decay.*
 
 The single-wrap normal-form (NF) net coefficients of the proton `[u,u,d]`
 and neutron `[u,d,d]` in `H_3(q)` are the **conjectural categorical inputs**
-(`conj:borromean-quark`), carried here as class hypotheses:
+(`def:borromean-quark`), carried here as class hypotheses:
 
   net(p) = 1 − h/2,          net(n) = 1 − 3h/2 + h²/2,      h = q − q⁻¹.
 
@@ -51,7 +51,7 @@ closed form is stated with its denominator cleared.
 
 namespace QOU.ParticleInteractions
 
-/-- §3b-cond conjecture class for `conj:borromean-quark` (non-degenerate per
+/-- §3b-cond hypothesis class for `def:borromean-quark` (non-degenerate per
     AGENTS.md §3b-cond item 5): carries the conjectural categorical *inputs*
     — the single-wrap NF net coefficients and the energy-scale ansatz — as
     hypotheses, NOT the conclusion (`Δ(net)` and the `Q`-value are derived
@@ -187,7 +187,7 @@ theorem neutron_nf_delta {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
     Conditional inputs, all explicit: the single-wrap typed-crossing elements
     `NF(p) = σ₀(σ₁ − h/2)` and `NF(n) = (σ₀ − h/2)(σ₁ − h)` with
-    `h = q − q⁻¹` (`conj:borromean-quark`), in any `R`-algebra `A`; a linear
+    `h = q − q⁻¹` (`def:borromean-quark`), in any `R`-algebra `A`; a linear
     trace `tr : A → R` with `tr 1 = 1`, `tr σᵢ = z_D`; and the decay functional
     `Q_β = |tr_M(NF(n) − NF(p))| · E₀`. Ring form (§7c): `q⁻¹` is a unit
     inverse `qi`, `1/2` is `t` with `2t = 1`, `z_D = q³/(q²+1)` is

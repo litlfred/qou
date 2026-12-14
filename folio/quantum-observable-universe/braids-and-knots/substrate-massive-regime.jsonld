@@ -31,7 +31,7 @@
     "one-dimensional",
     "spectral-regime"
   ],
-  "leanRef": "qou:QOU.Confinement.TLIsXXZChain",
+  "leanRef": "qou:QOU.OneDim.one_lt_anisotropy",
   "text": "substrate-massive-regime.md",
   "provenance": "authored"
 }

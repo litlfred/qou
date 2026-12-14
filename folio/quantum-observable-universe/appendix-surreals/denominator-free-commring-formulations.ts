@@ -16,7 +16,7 @@ export default theorem({
     "figure-eight-knot",
   ],
   lean: {
-    ref: "qou:QOU.Core.DenominatorFreeCommRingFormulations.habiroFourOneFormalSeries_coeffs_zero_to_six",
+    ref: "qou:QOU.Core.DenominatorFreeCommRingFormulations.denominator_free_commring_formulations",
     validation: "leanok",
   },
   uses: [

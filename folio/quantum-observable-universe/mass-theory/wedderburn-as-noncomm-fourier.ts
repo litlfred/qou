@@ -7,7 +7,7 @@ export default proposition({
   title:
     "The Wedderburn--Artin mass sum is the inverse non-commutative Fourier transform on $H_n(q)$",
   lean: {
-    ref: "qou:QOU.WedderburnFourier.peter_weyl_decomposition",
+    ref: "qou:QOU.MassTheory.Backing.WedderburnAsNoncommFourier.trace_inverse_fourier",
     validation: "not_checked",
   },
   cites: ["jones1987", "kassel1995", "fulton1997"],

@@ -1,4 +1,4 @@
-The lemma has one substantive input and one piece of algebra. The input is the
+**Proof.** The lemma has one substantive input and one piece of algebra. The input is the
 identification of the diagonal contact coefficient $C(\varrho)$ of the
 two-point kernel with the fundamental Markov trace of the braid presenting the
 knot; the algebra is that once $C$ is known, the renormalization identity can
@@ -50,4 +50,6 @@ converse map loses information.
 
 *Scope.* This is the fundamental ($N = 2$) case. The $N$-coloured contacts form
 the coloured Markov traces $\mathrm{tr}_M^{(N)}(\rho(\beta_K))$; the lemma is the
-first of these and says nothing about their limit. $\blacksquare$
+first of these and says nothing about their limit.
+
+Over any additive group, combining the conditional contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ with the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ yields $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$, while the identification of the Markov trace with $J_K(q)$ is the [Jones–Markov theorem](#thm:jones-markov-trace). $\blacksquare$

@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c0957dbf2496",
+          "ts": "cca925154400",
+          "lean": "66405b648fab",
+          "lean_statement": "9a01884ceb6f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2d3ced3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:01:06.379Z",
+        "reviewed_sha": "4d9f099f131eb66fe0fa11651b349607efedba7c",
+        "evidence": "Lean PhotonVertexSl2.lean:129 covers every part (det, trace = 2-[3]_q, 1-dim characters, trichotomy, golden ratio) with V_(2,1) inhabited by Specht matrices (lines 60-79); warn: the ref theorem asks an ordered K for the field-generic parts. Fail is the narrative: md:9 says the results 'are computed from the Hecke relation and the character values' without showing sigma1^-1 = S1 - h, det V = (-1)(-1), tr V = tr(S0S1) - h tr S0 = -1 - h^2, or why V_(2,1) exists."
+      },
+      {
+        "field_hash": {
+          "md": "7ed41bdafb2e",
+          "ts": "cca925154400",
+          "lean": "66405b648fab",
+          "lean_statement": "9a01884ceb6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-b2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:05.329Z",
+        "reviewed_sha": "9cfcc8c27571d2e89e9d48f516584d081ec1d6b5",
+        "evidence": "Compared the statement with PhotonVertexSl2.photon_vertex_sl2 (sorry-free): the Specht matrices form a genuine H3 representation (Hecke quadratic, braid relation, spechtRep), det V = 1, tr V = -(1+h^2) = 2-[3]_q, both 1-dim characters send s0 s1^-1 to 1, the trichotomy at -2, and h<1 iff q^2<q+1 for q>0, one-to-one with the italic claims. The narrative explains the inverse S1^-1 = S1 - h, the determinant via eigenvalues, the trace computation and the ordered cases. Small gap: the bundled headline sits in the ordered section, so its ring-level parts (det, trace, characters) carry an ordering hypothesis the statement does not need; the general lemmas exist unordered."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:19:05.329Z"
+}

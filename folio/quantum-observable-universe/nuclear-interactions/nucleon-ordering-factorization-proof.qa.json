@@ -644,7 +644,7 @@
           "in_degree": 0,
           "cone_size": 28,
           "depth": 16,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -991,6 +991,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: scope-note heading retitled 'of Steps (ii) and (iii)'; the note still flags both steps. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: In (ii) the matrix is multiplication by cσ_i+d on span{σ_i,1}, not the standard representation of H₃; the decomposition is never proved. (iii) \"confinement theorem proves B₃ is the unique minimum of the Markov trace\" contradicts `confinement-operator-selection-proof.md:5` and the refuted enumeration"
+      },
+      {
+        "field_hash": {
+          "md": "8cfd72d00032",
+          "ts": "42046c299081"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:07Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Current text proves the channel decomposition (traces on the semisimple H_3(q) are combinations of irreducible characters) and gives T^std(c,d) as multiplication on span{sigma_g,1}, which has the standard-representation eigenvalues q and -q^{-1}; the old 'B_3 unique minimum' claim is gone. Checked W_alt = 0 at z = q^3/(q^2+1) symbolically."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1512,6 +1527,21 @@
         "severity": "minor",
         "evidence": "Part (ii): 'the Hecke relation $T^2 = (q - q^{-1})T + 1$ restricted to the $2$-dimensional standard representation, where $T$ has eigenvalues $q$ and $-q^{-1}$'. Part (iii): '$\\mathcal{B}_3$ ... is the **unique** braid-realizable minimum of the Markov trace among length $\\leq 6$ braid words.'",
         "notes": "(1) SEC.7A VIOLATION PLUS AN IN-PARAGRAPH SYMBOL COLLISION: AGENTS.md Sec.7a states 'The Hecke algebra generator is sigma_i (never T)', and here T denotes the generator in the very same paragraph that uses T^std(c,d) for the 2x2 transfer matrix -- two different objects under one letter, three lines apart. PROPOSED: write the relation with sigma. (2) 'the unique ... minimum among length <= 6 braid words' is correctly scoped HERE, but sec:particle-interactions-intro drops the length bound and says 'Strong duality yields the Borromean link B_3 as the unique optimum' -- the qualifier that makes the claim checkable is lost in the summary. VERIFIED SOUND otherwise: I checked the 2x2 matrix (trace c(q-q^{-1})+2d, det cd(q-q^{-1})+d^2-c^2) against the eigenvalues cq+d, -cq^{-1}+d, and all three inter-nucleon (c,d) pairs -- sigma^{-1} = sigma - h gives d = -h and (sigma+sigma^{-1})/2 gives d = -h/2, both as stated."
+      },
+      {
+        "field_hash": {
+          "md": "8cfd72d00032",
+          "ts": "42046c299081"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:07Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The generator is written sigma throughout (no T symbol collision) and the 'unique braid-realizable minimum' superlative is no longer in the text."
       }
     ],
     "trap-nonspeakable": [
@@ -1570,6 +1600,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:13:15.502Z",
+  "updated_at": "2026-12-07T18:30:07Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

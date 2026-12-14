@@ -33,7 +33,7 @@
     "quantum-dimension",
     "channel-projection"
   ],
-  "leanRef": "qou:QOU.MassTheory.DeuteronFusion.fusion_identity",
+  "leanRef": "qou:QOU.MassTheory.Backing.DeuteronFusionFrame.deuteron_fusion_frame",
   "text": "deuteron-fusion-frame.md",
   "leanSource": "deuteron-fusion-frame.lean",
   "provenance": "authored"

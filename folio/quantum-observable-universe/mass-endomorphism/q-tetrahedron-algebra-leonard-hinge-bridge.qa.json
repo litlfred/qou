@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4a044bf50377",
+          "ts": "2c57f7fb0b17",
+          "lean": "b904ad6ba936",
+          "lean_statement": "0eb8a11b16e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-endo-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:00:55.439Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref repointed to new QOU.MassEndomorphism.q_tetrahedron_algebra_leonard_hinge_bridge_full (sibling .lean, sorry-free, generic CommRing, axioms propext/Classical.choice/Quot.sound). It covers every bullet: K4 edge count, [S4:D4]=3 and coset bijection; commutator law, double commutator and Casimir centrality for every cyclic equitable triple in every R-algebra (A : Type); butterfly restriction of every ⊠_q rep with its six generators and the 5-of-6 edge count; V1(t) is a ⊠_q rep and satisfies the evaluation commutator law; Chebyshev closed form p_n(θ_m) = ½(q^{nm}+q^{-nm}) = p_m(θ_n); finite d=1 overlap duality. The old master theorem omitted the Casimir, the double commutator, the general restriction and item (ii). Scope: item (ii) is proved for arbitrary tridiagonal data under the three displayed hypotheses; the Leonard pair (A,B) on V1(t) is not constructed. The archimedean paragraph (numerical evaluations at q0) is not formalised and not claimed."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:00:55.439Z"
+}

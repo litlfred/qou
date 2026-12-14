@@ -18,7 +18,7 @@ export default proposition({
     "upstream-contribution",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.UpstreamAdditions.complexLiTwo",
+    ref: "qou:QOU.Archimedean.UpstreamAdditions.upstream_mathlib_additions",
     validation: "not_checked",
   },
   authorNotes: [

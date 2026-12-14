@@ -48,7 +48,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:lambda-scale-aether-form",
   renamedFrom: ["prop:lambda-scale-substrate-form"],
-  lean: { ref: "qou:QOU.BraidKnot.lambdaA_qForm_eq_hForm" },
+  lean: { ref: "qou:QOU.MassTheory.Backing.LambdaScaleSubstrateForm.lambda_scale_substrate_form" },
   title:
     "Borromean baryon $\\lambda_{\\text{scale}}$ exact form $5/2 + (3/4)\\,h^2$",
   uses: [

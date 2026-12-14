@@ -28,7 +28,7 @@
     "action",
     "intent"
   ],
-  "leanRef": "qou:QOU.Core.observation_energy",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.observation_energy",
   "text": "observation-energy.md",
   "provenance": "authored"
 }

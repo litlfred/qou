@@ -15,7 +15,7 @@
   "title": "Conjectural anti-parallel vortex-collision singularity in the $q \\to 1^+$ limit",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-universality",
-    "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions"
+    "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions"
   ],
   "tags": [
     "counter-example",

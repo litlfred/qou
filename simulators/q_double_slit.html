@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <title>Q-Deformed Double Slit — Overhead Simulation</title>
 <style>
 :root {
@@ -31,13 +33,14 @@ select{width:100%;background:rgba(58,144,255,0.08);color:var(--text);border:1px 
 #theme-btn{right:12px;color:var(--accent);}
 #clear-btn{right:90px;color:var(--accent2);}
 #pause-btn{right:150px;color:var(--accent3);}
-canvas{position:absolute;top:50px;left:224px;right:12px;bottom:12px;border:1px solid var(--border);border-radius:3px;}
+canvas{position:absolute;top:50px;left:224px;right:12px;bottom:12px;width:calc(100% - 236px);height:calc(100% - 62px);border:1px solid var(--border);border-radius:3px;}
+.qou-embed canvas{top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);}
 #ctrl{top:50px;left:8px;width:208px;max-height:calc(100vh - 60px);overflow-y:auto;}
 #stats{position:absolute;bottom:18px;left:232px;font-size:10px;color:var(--dim);z-index:10;pointer-events:none;}
 </style>
 </head>
 <body>
-<div style="background:#fff7e0;color:#3a2a00;border:1px solid #e0c060;padding:8px 12px;margin:8px;font:14px sans-serif">Legacy page: continuous floating-point model with measured constants. The current mesh and double slit run on the shared ring library in <a href="qou_ring_mesh.html">Ring Mesh Stepper</a>.</div>
+<div data-qou-chrome style="background:#fff7e0;color:#3a2a00;border:1px solid #e0c060;padding:8px 12px;margin:8px;font:14px sans-serif">Legacy page: continuous floating-point model with measured constants. The current mesh and double slit run on the shared ring library in <a href="qou_ring_mesh.html">Ring Mesh Stepper</a>.</div>
 <div id="title">Q-Deformed Double Slit</div>
 <div id="subtitle">Overhead Diffraction · Proton Pin q₀⁽ᵖ⁾ = 1.10997858</div>
 <button id="pause-btn" onclick="togglePause()">Pause</button>
@@ -92,6 +95,8 @@ canvas{position:absolute;top:50px;left:224px;right:12px;bottom:12px;border:1px s
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 const dpr = window.devicePixelRatio || 1;
+// Seeded under the QouSim contract (?seed=), so a run can be reproduced.
+const rand = window.QouSim ? QouSim.rng() : Math.random;
 
 const sl = {
   q: document.getElementById('sl_q'), D: document.getElementById('sl_D'),
@@ -211,13 +216,13 @@ function recomputeDistribution(p) {
 }
 
 function sampleScreenPos() {
-  const u = Math.random();
+  const u = rand();
   let lo = 0, hi = N_SCREEN - 1;
   while (lo < hi) {
     const mid = (lo + hi) >> 1;
     if (cachedCDF[mid] < u) lo = mid + 1; else hi = mid;
   }
-  const frac = Math.random();
+  const frac = rand();
   const sp = cachedPattern.screenPos;
   return lo < N_SCREEN - 1 ? sp[lo] + frac * (sp[lo + 1] - sp[lo]) : sp[lo];
 }
@@ -354,7 +359,7 @@ function step() {
       const frac = (screenY_mm - sp[0]) / (sp[sp.length - 1] - sp[0]);
       const targetY = H * 0.05 + frac * H * 0.9;
       const d1 = Math.abs(targetY - slit1_cy), d2 = Math.abs(targetY - slit2_cy);
-      const slitY = Math.random() < d2 / (d1 + d2 + 0.001) ? slit1_cy : slit2_cy;
+      const slitY = rand() < d2 / (d1 + d2 + 0.001) ? slit1_cy : slit2_cy;
       particles.push({ x: L.laserX + 6 * dpr, y: L.centerY, phase: 0, slitY, targetY, speed: p.speed * dpr });
     }
 
@@ -367,7 +372,7 @@ function step() {
       } else {
         const dx = L.wallX - pt.x, dy = pt.targetY - pt.y, dist = Math.hypot(dx, dy);
         if (dist < pt.speed * 2) {
-          const jy = pt.targetY + (Math.random() - 0.5) * 2 * dpr;
+          const jy = pt.targetY + (rand() - 0.5) * 2 * dpr;
           wallHits.push(jy);
           const bin = Math.floor(((jy - H * 0.05) / (H * 0.9)) * HIST_BINS);
           if (bin >= 0 && bin < HIST_BINS) histogram[bin]++;
@@ -396,6 +401,7 @@ function togglePause() {
 (function init() {
   const up = new URLSearchParams(location.search);
   if (up.get('theme') === 'light') document.body.classList.add('light');
+  if (window.QouSim) QouSim.chrome('#ctrl', '#theme-btn', '#clear-btn', '#pause-btn', '#title', '#subtitle');
   const map = [['q','q'],['D','D'],['d','d'],['w','w'],['lambda','lam'],['w0','beam'],['volK','volK'],['torsion','tNorm'],['rate','rate'],['speed','speed']];
   for (const [uk, sk] of map) if (up.get(uk) !== null) sl[sk].value = parseFloat(up.get(uk));
 
@@ -405,7 +411,34 @@ function togglePause() {
   resize();
   window.addEventListener('resize', resize);
   const p0 = P(); updateLabels(p0); recomputeDistribution(p0);
+  // ?frames=N: advance N frames at once and hold, for a reproducible figure.
+  const frames = Number(up.get('frames'));
+  if (Number.isInteger(frames) && frames > 0) {
+    const raf = window.requestAnimationFrame;
+    window.requestAnimationFrame = () => 0;
+    for (let i = 0; i < frames; i++) step();
+    window.requestAnimationFrame = raf;
+    paused = true;
+    document.getElementById('pause-btn').textContent = 'Run';
+  }
   step();
+  if (window.QouSim) {
+    QouSim.register({
+      ref: 'sim:q-double-slit', title: 'q-Deformed Double-Slit Simulator', figure: '#cv',
+      engine: 'JavaScript in the page (double precision)',
+      // The page says so in its banner: a legacy floating-point model with measured constants.
+      empiricalInputs: true,
+      getParams: () => {
+        const p = P();
+        return { q: p.q, D: p.D, d: p.d, w: p.w, lambda: p.lam, w0: p.beam, volK: p.volK, torsion: p.tNorm,
+          rate: p.rate, speed: p.speed, ...(Number.isInteger(frames) && frames > 0 ? { frames } : {}) };
+      },
+      getData: () => ({ precision: 'double', screenPositionMm: Array.from(cachedPattern.screenPos),
+        intensity: Array.from(cachedPattern.intensity), classicalIntensity: Array.from(cachedClassicalPattern.intensity),
+        landed: totalLanded, histogram: Array.from(histogram) }),
+    });
+    QouSim.ready();
+  }
 })();
 </script>
 </body>

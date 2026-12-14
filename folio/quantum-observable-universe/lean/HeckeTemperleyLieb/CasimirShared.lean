@@ -5,6 +5,7 @@ import Mathlib.Data.Int.Basic
 import Mathlib.Data.List.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 
 
 /-!
@@ -26,9 +27,16 @@ sibling used:
   the fraction field `ℚ(q)` (matching the canonical `quantum-su2.lean`).
 
 * **Eigenbasis cluster** (`namespace QOU.Braiding`, ground ring
-  `R_q = ℤ[q, q⁻¹] = LaurentPolynomial ℤ`): `HeckeAlgebra`, `BoundedPartition`,
-  `SchurWeylDecomposition`, `AlexanderSurjectivity`, `MarkovTrace`.  These carry
-  explicit `q⁻¹` data fields (the Laurent ring has no native `Inv`).
+  `R_q = ℤ[q, q⁻¹] = LaurentPolynomial ℤ`): `BoundedPartition`,
+  `SchurWeylDecomposition`, `AlexanderSurjectivity`, `MarkovTrace`.  The Hecke
+  algebra they act through is the canonical presentation
+  `QOU.SchurWeyl.Hecke R_q q qi (n - 1)` (generators `σ_0, …, σ_{n-2}`,
+  `σ_i² = (q − qi)·σ_i + q·qi`, braid and far-commutation relations): the
+  Iwahori–Hecke algebra `H_n(q)` on `n` strands.  The structures are
+  parametrised by `q qi : R_q` and `n : ℕ`; the canonical specialisation is
+  `q = q_param = T 1`, `qi = q_inv_param = T (-1)`, where `q·qi = 1` and the
+  quadratic relation reads `σ_i² = (q − q⁻¹)·σ_i + 1`
+  (`QOU.SchurWeyl.Hecke.σ_quadratic_qou`).
 
 ## References
 
@@ -181,42 +189,7 @@ abbrev R_q := LaurentPolynomial ℤ
 noncomputable def q_param : R_q := LaurentPolynomial.T 1
 noncomputable def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- **Hecke algebra H_n(q)**: the quotient of the group algebra k[B_n]
-    by the quadratic relation (σ_i − q)(σ_i + q⁻¹) = 0. -/
--- Ref: [chari1994guide] Chari–Pressley, Ch. 10
-structure HeckeAlgebra where
-  /-- Number of strands. -/
-  n : ℕ
-  /-- Carrier type. -/
-  carrier : Type*
-  /-- Deformation parameter q. -/
-  q : R_q
-  /-- q ≠ 0. -/
-  q_ne_zero : q ≠ 0
-  /-- Inverse parameter q⁻¹ carried as data. -/
-  q_inv : R_q
-  /-- Defining relation `q · q⁻¹ = 1`. -/
-  q_mul_inv : q * q_inv = 1
-  /-- Multiplication. -/
-  mul : carrier → carrier → carrier
-  /-- Unit element. -/
-  one : carrier
-  /-- Zero element. -/
-  zero : carrier
-  /-- Subtraction. -/
-  sub : carrier → carrier → carrier
-  /-- Scalar multiplication by `R_q`. -/
-  smul : R_q → carrier → carrier
-  /-- Generators T₁, …, T_{n-1}. -/
-  T : Fin (n - 1) → carrier
-  /-- Braid relation: T_i T_{i+1} T_i = T_{i+1} T_i T_{i+1}. -/
-  braid_relation : ∀ (i : Fin (n - 2)),
-    let i' : Fin (n - 1) := ⟨i.val, by omega⟩
-    let j : Fin (n - 1) := ⟨i.val + 1, by omega⟩
-    mul (mul (T i') (T j)) (T i') = mul (mul (T j) (T i')) (T j)
-  /-- Quadratic relation: T_i² − (q − q⁻¹)·T_i − 1 = 0. -/
-  quadratic : ∀ (i : Fin (n - 1)),
-    sub (sub (mul (T i) (T i)) (smul (q - q_inv) (T i))) one = zero
+open QOU.SchurWeyl (Hecke)
 
 /-- A partition of n with at most r parts, a non-increasing list of row lengths. -/
 structure BoundedPartition where
@@ -241,15 +214,13 @@ def spin (bp : BoundedPartition) : ℚ :=
   | a :: b :: _ => ((a : ℚ) - (b : ℚ)) / 2
 
 /-- **q-Schur–Weyl decomposition** of V^⊗n under the joint action
-    of SU_q(2) and the Hecke algebra H_n(q). -/
+    of SU_q(2) and the Hecke algebra H_n(q) = `Hecke R_q q qi (n - 1)`.
+
+    The number of tensor factors `n` and the Hecke parameters `q, qi` are
+    parameters of the structure, so the Hecke algebra of a decomposition is
+    fixed by its type (no separate `hecke` field or `n`-consistency field). -/
 -- Ref: [chari1994guide] Chari–Pressley, Ch. 10
-structure SchurWeylDecomposition where
-  /-- Number of tensor factors. -/
-  n : ℕ
-  /-- The Hecke algebra. -/
-  hecke : HeckeAlgebra
-  /-- Consistency: same n. -/
-  n_eq : hecke.n = n
+structure SchurWeylDecomposition (q qi : R_q) (n : ℕ) where
   /-- Type of the tensor power V^⊗n. -/
   tensorPower : Type*
   /-- The set of partitions indexing the decomposition. -/
@@ -285,28 +256,27 @@ structure AlexanderSurjectivity where
   -- Ref: [alexander1923] https://doi.org/10.1073/pnas.9.3.93
   surjective : Function.Surjective closure
 
-/-- **Markov trace** on the Hecke algebra tower ⋃_n H_n(q).
+/-- **Markov trace** on the Hecke algebra H_n(q) = `Hecke R_q q qi (n - 1)`.
 
-    Carries its own Hecke algebra as the `hecke` field (so a decomposition and
-    its trace can be checked for consistency by `markov.hecke = decomp.hecke`),
-    matching the presentation in `knot-eigenbasis-complete-proof.lean`. -/
+    Parametrised by the same `q qi n` as `SchurWeylDecomposition`, so a
+    decomposition and a trace on the same Hecke algebra share a type index
+    (this replaces the former `markov.hecke = decomp.hecke` field). -/
 -- Ref: [jones1987] V.F.R. Jones, Annals of Mathematics 126 (1987), 335–388
-structure MarkovTrace where
-  /-- The Hecke algebra this trace lives on. -/
-  hecke : HeckeAlgebra
+structure MarkovTrace (q qi : R_q) (n : ℕ) where
   /-- The trace functional tr : H_n(q) → R_q. -/
-  tr : hecke.carrier → R_q
+  tr : Hecke R_q q qi (n - 1) → R_q
   /-- Trace property (cyclicity / Markov I): tr(ab) = tr(ba). -/
-  trace_comm : ∀ (a b : hecke.carrier), tr (hecke.mul a b) = tr (hecke.mul b a)
+  trace_comm : ∀ (a b : Hecke R_q q qi (n - 1)), tr (a * b) = tr (b * a)
   /-- Markov parameter z determined by q. -/
   z : R_q
   /-- z ≠ 0. -/
   z_ne_zero : z ≠ 0
   /-- Non-degeneracy: the trace of the unit is non-zero. -/
-  tr_one_ne_zero : tr hecke.one ≠ 0
-  /-- **Markov property** (Markov II / stabilisation). -/
-  markov_stab : ∀ (hn : hecke.n ≥ 2) (x : hecke.carrier),
-    let last : Fin (hecke.n - 1) := ⟨hecke.n - 2, by omega⟩
-    tr (hecke.mul x (hecke.T last)) = z * tr x
+  tr_one_ne_zero : tr 1 ≠ 0
+  /-- **Markov property** (Markov II / stabilisation):
+      tr(x · σ_{n-2}) = z · tr(x), with `σ_{n-2}` the last generator. -/
+  markov_stab : ∀ (hn : n ≥ 2) (x : Hecke R_q q qi (n - 1)),
+    let last : Fin (n - 1) := ⟨n - 2, by omega⟩
+    tr (x * Hecke.σ R_q q qi (n - 1) last) = z * tr x
 
 end QOU.Braiding

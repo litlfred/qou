@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:mtower-derivation-gap",
-  title: "What the mass tower does not yet derive",
+  title: "Inputs the mass tower does not yet derive",
   interprets: "conj:mass-endomorphism-tower",
   uses: ["conj:mass-endomorphism-tower", "def:mass-identity", "prop:mtower-radial-trace-log", "prop:mtower-verma-origin", "def:mass-tower-su-q2-valued", "prop:mass-states-classification"],
   tags: ["mass-tower", "open-problem"],

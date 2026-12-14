@@ -4,10 +4,10 @@
   "generated_from": "block .md narratives (](#kind:label) links + `kind:label` mentions), filtered to labels later in reading order and absent from uses[], unioned with the manifest's declared foreshadows[]",
   "note": "GENERATED — do not hand-edit. Rebuild with `bun run cat-harness-tools/pipeline/build-foreshadows.ts <paper>`. The QA checkers derive the same data from source on every run and never read this file, so it cannot go stale in a way that changes a verdict.",
   "totals": {
-    "blocks": 303,
-    "derived": 608,
+    "blocks": 306,
+    "derived": 610,
     "declared": 40,
-    "effective": 648
+    "effective": 650
   },
   "blocks": {
     "conj:algebraic-geometric-dilog-equivalence": {
@@ -57,15 +57,6 @@
       "declared": [],
       "effective": [
         "rem:bond-order-eq-jet-degree-context"
-      ]
-    },
-    "conj:borromean-quark": {
-      "derived": [
-        "tbl:borromean-quark-table-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:borromean-quark-table-data"
       ]
     },
     "conj:braid-boost-inertial-equivalence": {
@@ -295,6 +286,15 @@
       "declared": [],
       "effective": [
         "tbl:atomic-braid-table1-data"
+      ]
+    },
+    "def:borromean-quark": {
+      "derived": [
+        "tbl:borromean-quark-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:borromean-quark-table-data"
       ]
     },
     "def:canonical-braid-interface-composition": {
@@ -694,15 +694,6 @@
         "conj:categorical-dq-squared-curvature"
       ]
     },
-    "prf:categorical-fourier-exists": {
-      "derived": [
-        "conj:categorical-fourier-peter-weyl"
-      ],
-      "declared": [],
-      "effective": [
-        "conj:categorical-fourier-peter-weyl"
-      ]
-    },
     "prf:categorical-laplace-exists": {
       "derived": [
         "conj:categorical-laplace-monoidal"
@@ -863,7 +854,7 @@
         "tbl:alpha-shift-torus-knot-table-data"
       ]
     },
-    "prop:b1-torus-knot-rows-theorem": {
+    "conj:b1-torus-knot-rows-theorem": {
       "derived": [
         "tbl:b1-torus-knot-rows-theorem-table-data"
       ],
@@ -935,19 +926,6 @@
       "declared": [],
       "effective": [
         "rem:bring-residue-resolvent-context"
-      ]
-    },
-    "rem:categorical-chain-convergence-mechanisms": {
-      "derived": [
-        "conj:archimedean-remainder-exponential-decay",
-        "rem:categorical-chain-convergence-mechanisms-neutron-truncation",
-        "tbl:categorical-chain-convergence-mechanisms-table-data"
-      ],
-      "declared": [],
-      "effective": [
-        "conj:archimedean-remainder-exponential-decay",
-        "rem:categorical-chain-convergence-mechanisms-neutron-truncation",
-        "tbl:categorical-chain-convergence-mechanisms-table-data"
       ]
     },
     "prop:categorical-dq-squared": {
@@ -1127,11 +1105,11 @@
     },
     "prop:hoefsmit-V21-cos-symmetrization": {
       "derived": [
-        "conj:borromean-quark"
+        "def:borromean-quark"
       ],
       "declared": [],
       "effective": [
-        "conj:borromean-quark"
+        "def:borromean-quark"
       ]
     },
     "prop:hopf-link-symmetric-decomposition": {
@@ -1890,6 +1868,17 @@
         "rem:equivariant-hodge-moduli-calibration-reading"
       ]
     },
+    "rem:categorical-chain-convergence-mechanisms": {
+      "derived": [
+        "rem:categorical-chain-convergence-mechanisms-neutron-truncation",
+        "tbl:categorical-chain-convergence-mechanisms-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:categorical-chain-convergence-mechanisms-neutron-truncation",
+        "tbl:categorical-chain-convergence-mechanisms-table-data"
+      ]
+    },
     "rem:categorical-laplace-remark": {
       "derived": [
         "conj:categorical-laplace-monoidal"
@@ -2310,6 +2299,15 @@
         "tbl:linking-relations-table-table5-data"
       ]
     },
+    "rem:madelung-fluid": {
+      "derived": [
+        "prop:discrete-quantum-pressure"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:discrete-quantum-pressure"
+      ]
+    },
     "rem:mass-comparison-table": {
       "derived": [
         "tbl:mass-comparison-table-table1-data",
@@ -2475,11 +2473,11 @@
     "rem:planck-reynolds": {
       "derived": [],
       "declared": [
-        "prop:discrete-vortex-spectrum",
+        "conj:discrete-vortex-spectrum",
         "rem:vortex-intensity-modes"
       ],
       "effective": [
-        "prop:discrete-vortex-spectrum",
+        "conj:discrete-vortex-spectrum",
         "rem:vortex-intensity-modes"
       ]
     },
@@ -2527,6 +2525,24 @@
       "declared": [],
       "effective": [
         "tbl:quantum-ideal-gas-law-interpretation-table-data"
+      ]
+    },
+    "rem:quantum-pressure-interpretation": {
+      "derived": [
+        "prop:quantum-ideal-gas-law"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:quantum-ideal-gas-law"
+      ]
+    },
+    "rem:quantum-pressure-remark": {
+      "derived": [
+        "prop:quantum-ideal-gas-law"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:quantum-ideal-gas-law"
       ]
     },
     "rem:qvalue-observation": {
@@ -3174,13 +3190,13 @@
     },
     "sec:qbeta-per-block-delta-tau-intro": {
       "derived": [
-        "prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor",
-        "prop:qbeta-per-block-chi-closed-forms"
+        "conj:qbeta-per-block-chi-closed-forms",
+        "prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor"
       ],
       "declared": [],
       "effective": [
-        "prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor",
-        "prop:qbeta-per-block-chi-closed-forms"
+        "conj:qbeta-per-block-chi-closed-forms",
+        "prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor"
       ]
     },
     "sec:qou-intro": {

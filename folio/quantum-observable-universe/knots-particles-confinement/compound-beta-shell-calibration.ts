@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:compound-beta-shell-calibration",
+export default remark({
+  label: "rem:compound-beta-shell-calibration",
+  renamedFrom: ["prop:compound-beta-shell-calibration"],
   title:
     "Compound β-decay calibration across magic shells",
   lean: { ref: "qou:QOU.BraidsAndKnots.CompoundBetaShellCalibration",

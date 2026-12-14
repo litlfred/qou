@@ -15,6 +15,7 @@ export default remark({
   uses: [
     "def:knot-particle-generation",
     "prop:fermion-boson-knot-link",
+    "conj:fermion-boson-weight",
     "prop:skein-generation",
     "rem:knot-particle-dictionary",
   ],

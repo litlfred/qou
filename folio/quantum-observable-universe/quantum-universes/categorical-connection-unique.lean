@@ -1,5 +1,8 @@
 import QOU.Core.Basic
 import QOU.Core.GaugeTheory
+import Mathlib.RingTheory.Kaehler.Basic
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
 
 
 /-!
@@ -60,5 +63,45 @@ theorem CategoricalConnection.unique_up_to_gauge
     (hrhs : D₁.leibniz_rhs ≫ (fh.obj ◁ eqToHom hΩ) = D₂.leibniz_rhs) :
     D₁.nabla ≫ (fh.obj ◁ eqToHom hΩ) = D₂.nabla := by
   rw [← cancel_epi fh.mul, ← Category.assoc, D₁.leibniz, hrhs, D₂.leibniz]
+
+/-- **Connections form an affine space over derivations**
+    ([`prop:categorical-connection-unique`]): any two connections differ by
+    exactly one derivation. -/
+-- Ref: [leitner2026] quantum-universes/categorical-connection-unique-proof.md
+theorem CategoricalConnection.unique_up_to_derivation {R A M : Type*} [CommRing R]
+    [CommRing A] [Algebra R A] [AddCommGroup M] [Module A M] [Module R M]
+    [IsScalarTower R A M] (c₁ c₂ : Derivation R A M) :
+    ∃! ω : Derivation R A M, c₂ = c₁ + ω :=
+  ⟨c₂ - c₁, by abel, fun ω h => by rw [h]; abel⟩
+
+/-- The Leibniz rule `f(ab) = f(a)·b + a·f(b)` for a map `f : A → M` into a
+    bimodule, with the left and right actions given as additive maps
+    `lmul a = (a · _)` and `rmul b = (_ · b)`.  No commutativity of `A` is
+    assumed. -/
+def IsLeibnizMap {A M : Type*} [Mul A] [AddCommGroup M]
+    (lmul rmul : A → M →+ M) (f : A → M) : Prop :=
+  ∀ a b, f (a * b) = rmul b (f a) + lmul a (f b)
+
+/-- **Connections form an affine space over derivations**
+    (`prop:categorical-connection-unique`), for a possibly noncommutative `A`
+    and a bimodule `M` (here `M = A ⊗ Ω¹(A)`).  If `∇₁, ∇₂` satisfy the
+    Leibniz rule then so does `∇₂ − ∇₁`; adding a Leibniz map to `∇₁` gives a
+    Leibniz map; and there is exactly one Leibniz map `ω` with `∇₂ = ∇₁ + ω`. -/
+-- Ref: [leitner2026] quantum-universes/categorical-connection-unique
+theorem CategoricalConnection.affine_over_derivations {A M : Type*} [Mul A] [AddCommGroup M]
+    (lmul rmul : A → M →+ M) (n₁ n₂ : A → M)
+    (h₁ : IsLeibnizMap lmul rmul n₁) (h₂ : IsLeibnizMap lmul rmul n₂) :
+    IsLeibnizMap lmul rmul (n₂ - n₁) ∧
+    (∀ ω, IsLeibnizMap lmul rmul ω → IsLeibnizMap lmul rmul (n₁ + ω)) ∧
+    ∃! ω : A → M, IsLeibnizMap lmul rmul ω ∧ n₂ = n₁ + ω := by
+  have hdiff : IsLeibnizMap lmul rmul (n₂ - n₁) := by
+    intro a b
+    simp only [Pi.sub_apply, h₁ a b, h₂ a b, map_sub]
+    abel
+  refine ⟨hdiff, fun ω hω a b => ?_, ⟨n₂ - n₁, ⟨hdiff, by abel⟩, ?_⟩⟩
+  · simp only [Pi.add_apply, h₁ a b, hω a b, map_add]
+    abel
+  · rintro ω ⟨-, rfl⟩
+    abel
 
 end QOU

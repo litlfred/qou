@@ -9,7 +9,7 @@ export default proposition({
   title:
     "The deuteron binding dressing $(1-\\tfrac{h}{2})$ is the proton NF net coefficient",
   uses: [
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "prop:neutron-qvalue-symbolic",
   ],
   proofs: ["prf:deuteron-binding-dressing-proton-net"],
@@ -49,7 +49,7 @@ export default proposition({
       kind: "status",
       date: "2026-07-04",
       body:
-        "**Algebra Lean-formalized (conditional on `conj:borromean-quark`); " +
+        "**Algebra Lean-formalized (conditional on `def:borromean-quark`); " +
         "magnitude observation-tier, NOT wired.** The identities " +
         "$\\Delta(\\mathrm{net}) = -h\\,\\mathrm{net}(p)$, " +
         "$\\mathfrak{Q}_\\beta = \\mathfrak{E}_0\\,h\\,\\mathrm{net}(p)$ and " +
@@ -58,7 +58,7 @@ export default proposition({
         "(`QOU.Mass.DeuteronBindingDressing`, three theorems, `ring`/" +
         "`field_simp`). The physical identification $B_D \\approx$ AME " +
         "($+0.12\\%$) is a near-match conditional on the same " +
-        "`conj:borromean-quark` the $Q$-value already assumes — recorded " +
+        "`def:borromean-quark` the $Q$-value already assumes — recorded " +
         "tiered, not a wired binding law (the $\\Delta_\\lambda$ gate " +
         "stands). Lean not machine-verified locally (Mathlib cache " +
         "unavailable in sandbox); CI confirms.",

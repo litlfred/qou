@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "406e6f5dd1e2",
+          "ts": "15b735818069",
+          "lean": "99291760c8aa",
+          "lean_statement": "e03f7be39088"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:24.494Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.SubsetCumulantRecursionBundle.subset_cumulant_recursion proves all three items for the Moebius cumulants of any set function into a CommRing: reconstruction, cum S = c_|S| with c_k = f k - sum_{j<k} C(k,j) c_j when L depends only on |S|, and vanishing of cumulants meeting both parts of an additive split (L(empty)=0)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:39:24.494Z"
+}

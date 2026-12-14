@@ -504,7 +504,6 @@ transported along any braid word `γ : BraidWord n` (`τ ∘ (closurePerm γ)⁻
 `twistMultiset` is strictly preserved. -/
 theorem twistMultiset_braidTransport_eq (γ w : BraidWord n) (τ : Fin n → ℤ) :
     twistMultiset ⟨w, fun i => τ ((closurePerm γ)⁻¹ i)⟩ = twistMultiset ⟨w, τ⟩ := by
-  classical
   unfold twistMultiset
   change ((Finset.univ : Finset (Fin n)).val.map (τ ∘ ⇑(closurePerm γ)⁻¹)) =
     (Finset.univ : Finset (Fin n)).val.map τ

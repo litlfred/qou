@@ -16,7 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tl-bratteli-walk"
   ],
-  "leanRef": "qou:QOU.Core.QStepIdentities.p_down_rate",
+  "cites": [
+    "references/mathlib2020"
+  ],
+  "leanRef": "qou:QOU.Core.QStepIdentities.tl_bratteli_walk",
   "text": "tl-bratteli-walk-proof.md",
   "provenance": "authored"
 }

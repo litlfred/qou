@@ -8,7 +8,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:six-term-mass-formula-complete",
+    "def:six-term-mass-expression",
     "prop:chirality-dual-space-derivation",
     "prop:full-pole-structure-mass-trace",
   ],

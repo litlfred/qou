@@ -12,10 +12,11 @@
   ],
   "label": "rem:hecke-baer-star-generic-corollary",
   "kind": "remark",
-  "title": "Central primitive idempotents as a complete system of bar-aware projections",
+  "title": "Central primitive idempotents as a complete system of central projections",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
-    "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent"
+    "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent",
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
   "tags": [

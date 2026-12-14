@@ -33,7 +33,7 @@
     "figure-8-knot",
     "volume-conjecture"
   ],
-  "leanRef": "qou:QOU.Core.TarskiSign.pos_of_window",
+  "leanRef": "qou:QOU.Core.TarskiSign.tarski_sign_decision_depth",
   "text": "tarski-sign-decision-depth.md",
   "provenance": "authored"
 }

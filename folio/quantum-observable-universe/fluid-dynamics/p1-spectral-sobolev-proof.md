@@ -1,4 +1,6 @@
-**Proof.** **Part (a).**
+*Argument sketch.* Everything rests on knowing the spectrum exactly: once $\Delta_q$ is diagonal on the Fourier modes with eigenvalues $[k]_q^2$, compactness, the growth bounds and the Sobolev constant are each a statement about the sequence $[k]_q^2$, which grows like $q^{2k}$.
+
+**Part (a).**
 
 The argument adapts the classical Rellich--Kondrachov
 compactness theorem to the $q$-deformed setting.
@@ -26,14 +28,7 @@ $\Delta_q(z^k) = -[k]_q^2z^k$ in the analyst's sign convention; for the
 non-negative operator of Step 2 this reads $\mu_k^{(q)} = [k]_q^2$ on $z^k$.
 
 *Step 4: Completeness of eigenbasis.*
-The eigenfunctions $\{z^k\}_{k \in \mathbb{Z}}$ form a complete
-orthogonal system in $\overline{\Omega^1(A)}$.
-
-This is the [quantum Peter--Weyl
-theorem](#thm:quantum-peter-weyl), using
-Tannaka--Krein reconstruction (the fibre functor $\tau$ gives
-$A \cong \bigoplus_j \mathrm{End}(\tau(V_j))$, spanned by
-matrix coefficients) and Schur's lemma.
+In the circle model of Step 3, the eigenfunctions $\{z^k\}_{k \in \mathbb{Z}}$ with $z = e^{2\pi i s/L}$ are the Fourier modes of $L$-periodic functions, and they form a complete orthogonal system by classical Fourier theory (Riesz–Fischer). Parts (a)–(c) are proved in this one-dimensional model; the identification of $\overline{\Omega^1(A)}$ with it is the setting of the statement.
 
 *Step 5: Compact resolvent.*
 Given completeness, the resolvent acts on the eigenbasis as
@@ -67,7 +62,7 @@ $$
 and, from $[k]_q \geq q^{k-1}$, $\mu_k^{(q)} \geq q^{2k-2}$ for $k \geq 1$.
 Hence $\mu_k^{(q)} = \Theta(q^{2k})$.
 
-**Proof of (c): Sobolev embedding.**
+**Part (c): Sobolev embedding.**
 
 For $v = \sum_k \hat{v}_kz^k$ with
 $\lVert v \rVert_{H^1_q}^2
@@ -94,3 +89,5 @@ $$
 using $[-k]_q = -[k]_q$; it is finite for $q > 1$ since
 $[k]_q^{-2} = O(q^{-2k})$, and it is attained by
 $\hat{v}_k = (1+[k]_q^2)^{-1}$, so no smaller constant serves.
+
+The last sentences of (c), on the divergence of $C_q$ over the three-dimensional state bundle, are pending: they need the multiplicities $(2j+1)^2$ of the three-dimensional spectrum, which the one-dimensional model does not have.

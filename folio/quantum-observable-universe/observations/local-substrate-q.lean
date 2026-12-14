@@ -53,8 +53,8 @@ structure LocalAetherQ where
   q_gt_one : 1 < q
   /-- The defining equation: `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`. -/
   defining_eq : (1 - q⁻¹) ^ 2 = vol_figure_eight / muon_electron_ratio
-  /-- q ≈ 1.1097 within experimental uncertainty. -/
-  q_approx : |q - 1.1097| < 0.001
+  -- The field `q_approx : |q - 1.1097| < 0.001` (a measured window at a stale decimal) is
+  -- retired (owner card 2026-12-11, "Restate symbolic, retire windows"); the copy is in fsh-guts `retired-lean/q-1-1097-literals-2026-12-11/`. `q` is fixed by `defining_eq`.
 
 @[deprecated LocalAetherQ (since := "2026-11-27")]
 abbrev LocalSubstrateQ := @LocalAetherQ
@@ -92,6 +92,27 @@ theorem unique_q_solution (c : ℝ) (hc_pos : 0 < c) (hc_lt : c < 1) :
     have : q'⁻¹ = 1 - Real.sqrt c := by linarith
     rw [← inv_inv q']
     congr 1
+
+/-- **`prop:local-aether-q`, the mathematical content.** For any real `V`
+    (the volume `Vol(4₁)`) and any real `r` (the ratio entering CAL-2) with
+    `0 < V < r`, the equation `(1 - q⁻¹)² = V / r` has exactly one root `q > 1`,
+    and that root is `(1 - √(V / r))⁻¹`. No numerical value of `V`, `r` or `q`
+    enters: the hypothesis `V < r` is the only property of the input used. -/
+-- Ref: [leitner2026] observations, `prop:local-aether-q`
+theorem local_aether_q_unique_root (V r : ℝ) (hV : 0 < V) (hVr : V < r) :
+    (∃! q : ℝ, 1 < q ∧ (1 - q⁻¹) ^ 2 = V / r) ∧
+    ∀ q : ℝ, 1 < q → (1 - q⁻¹) ^ 2 = V / r → q = (1 - Real.sqrt (V / r))⁻¹ := by
+  have hr : 0 < r := hV.trans hVr
+  have hc_pos : 0 < V / r := div_pos hV hr
+  have hc_lt : V / r < 1 := (div_lt_one hr).mpr hVr
+  refine ⟨unique_q_solution (V / r) hc_pos hc_lt, fun q hq heq => ?_⟩
+  have h_hbar : 0 < 1 - q⁻¹ := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+    linarith
+  have h_sqrt : 1 - q⁻¹ = Real.sqrt (V / r) := by
+    rw [← Real.sqrt_sq h_hbar.le, heq]
+  have : q⁻¹ = 1 - Real.sqrt (V / r) := by linarith
+  rw [← this, inv_inv]
 
 /-- The CODATA ratio Vol(4₁)/(m_μ/m_e) is in (0,1), ensuring
     a unique q > 1 solution exists. -/

@@ -202,12 +202,16 @@ This is the energy-level form of §3 and is a one-line consequence of
 `bondL_strictMono`, already proved in the imported file: the bond energy is
 strictly increasing in the colour weight, and p–p sits at `t = 0` while n–n sits
 at `t = 1`.  Charge symmetry demands these be equal; strict monotonicity forbids
-it. -/
-theorem bondL_pp_ne_nn {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {L : K → K} (hL : IsLogCut L) {q : K} (hh0 : 0 < hq q) (hh1 : hq q < 1)
-    (hpos : 0 < interfaceFactor q 1) :
-    bondL L q 0 ≠ bondL L q 1 :=
-  ne_of_lt (bondL_strictMono hL hh0 hh1 zero_lt_one hpos)
+it.
+
+Stated over any ordered commutative ring with the ring forms `hqR`, `interfaceFactorR`,
+`bondLR`; over an ordered field these are `hq`, `interfaceFactor`, `bondL`
+(`hqR_eq_hq`, `interfaceFactorR_eq`, `bondLR_eq_bondL`). -/
+theorem bondL_pp_ne_nn {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {L : K → K} (hL : IsLogCut L) {q : K} (hh0 : 0 < hqR q) (hh1 : hqR q < 1)
+    (hpos : 0 < interfaceFactorR q 1) :
+    bondLR L q 0 ≠ bondLR L q 1 :=
+  ne_of_lt (bondLR_strictMono hL hh0 hh1 zero_lt_one hpos)
 
 /-! ## §5. The even channel, for contrast -/
 

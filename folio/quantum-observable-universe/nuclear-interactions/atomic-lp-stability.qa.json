@@ -1278,6 +1278,24 @@
         "reviewed_at": "2026-11-24T10:23:47.620Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3f506fb67a62",
+          "ts": "823105d166c3",
+          "lean": "c39e23b7b694",
+          "lean_statement": "12b6616e0436"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:13.097Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "Equivalent: lean/QOU/Confinement/atomic_lp_stability.lean:247 atomic_lp_solvable_iff (exists iff IsUnit(1-z^2+hz), unique) + :277 atomic_lp_stability_solvable (det*(q^2+1)^2=q^4+q^2+1>0, annihilators have exactly alpha=(q^2+1)^2/(q^4+q^2+1), beta=-(q^2+1)/(q(q^4+q^2+1)), and conversely) match md:1 and proof Steps 1-4 at same generality (any algebra with s^2=hs+1, linear trace). Note: same file still carries decimal literals 0.537 and 1.109978595554181 (:117,:121) and a stale module docstring (:15-23) outside the lean.ref cone.",
+        "notes": "Finding (not in cone): remove/recycle bareAnnihilationRatio/dressedAnnihilationRatio decimal literals and refresh module header and .ts authorNote (still describe the 0.537 / q^-10 claim)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3051,6 +3069,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:23:47.620Z",
+  "updated_at": "2026-12-08T00:18:13.097Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

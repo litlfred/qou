@@ -1,8 +1,9 @@
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Do regularity conditions fix the q-NS viscosity? (bean `qou-gd5s`)
@@ -45,7 +46,7 @@ namespace QOU.FluidDynamics.ViscosityRoutes
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Explicit q-step on one mode: `|1 − δνλ| ≤ 1 ↔ δνλ ≤ 2` when `δνλ ≥ 0`. -/
 theorem explicit_mode_stable_iff (δ ν lam : K) (h : 0 ≤ δ * ν * lam) :
@@ -63,12 +64,14 @@ theorem nu_eq_zero_of_stable_on_unbounded_ladder [Archimedean K]
     (hstab : ∀ k, |1 - δ * ν * lam k| ≤ 1) : ν = 0 := by
   by_contra hne
   have hνpos : 0 < ν := lt_of_le_of_ne hν (Ne.symm hne)
-  obtain ⟨k, hk⟩ := hunb (2 / (δ * ν))
   have hdn : 0 < δ * ν := mul_pos hδ hνpos
+  obtain ⟨n, hn⟩ := Archimedean.arch (2 : K) hdn
+  obtain ⟨k, hk⟩ := hunb (n : K)
   have hle := (explicit_mode_stable_iff δ ν (lam k)
     (mul_nonneg hdn.le (hlam k))).1 (hstab k)
-  have : 2 < δ * ν * lam k := by
-    rw [div_lt_iff₀ hdn] at hk; linarith
+  have hnsmul : n • (δ * ν) = δ * ν * (n : K) := by rw [nsmul_eq_mul, mul_comm]
+  rw [hnsmul] at hn
+  have hgt : δ * ν * (n : K) < δ * ν * lam k := mul_lt_mul_of_pos_left hk hdn
   linarith
 
 end Ordered

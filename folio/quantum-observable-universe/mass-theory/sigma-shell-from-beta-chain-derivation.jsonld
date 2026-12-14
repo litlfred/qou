@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Staircase-partition closed form for the $\\sigma_{\\mathrm{shell}}$ magnitude (identically zero at $z = q^3/(q^2+1)$)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-compound-beta-shell-calibration",
+    "papers/quantum-observable-universe/blocks/rem-compound-beta-shell-calibration",
     "papers/quantum-observable-universe/blocks/prop-rho-k-h3a-refinement"
   ],
   "cites": [

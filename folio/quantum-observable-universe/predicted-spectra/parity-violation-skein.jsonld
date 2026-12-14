@@ -27,7 +27,7 @@
     "crossing-chirality",
     "symmetry-breaking"
   ],
-  "leanRef": "qou:QOU.MassTheory.parity_violation_skein",
+  "leanRef": "qou:QOU.Archimedean.parity_violation_skein_of_hecke",
   "text": "parity-violation-skein.md",
   "leanSource": "parity-violation-skein.lean",
   "provenance": "authored"

@@ -1194,6 +1194,40 @@
         "reviewed_at": "2026-11-24T08:47:16.444Z",
         "reviewed_tree": "f7831fc66d8715f3ffecd5f3d3c9b33ac7daec6c",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "c67012fdcd66",
+          "ts": "a58ca82c4218",
+          "lean": "a4811f10a035",
+          "lean_statement": "a3e9eb2f970f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:29.111Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "New sibling information-theory/toffoli-transfer-matrix.lean (verified exit 0, sorry-free, Mathlib only) defines QOU.InformationTheory.toffoli_transfer_matrix, the name the statement's lean.ref already uses (it did not resolve before): over any characteristic-zero field it proves in (z, h) the P76 and P67 closed forms, the defect h^2 z/2, the diagonals P77 and P66, and the three control-pair amplitudes, which are the steps of the rewritten narrative. The substitution z = q^3/(q^2+1) and the positivity/non-vanishing in q are one-line remarks, not formalised. Item 2's decimals are not covered (they are wrong)."
+      },
+      {
+        "field_hash": {
+          "md": "05c0c5b52626",
+          "ts": "35bd4bef6065",
+          "lean": "a4811f10a035",
+          "lean_statement": "a3e9eb2f970f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:55.894Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.InformationTheory.toffoli_transfer_matrix (toffoli-transfer-matrix.lean:42) and QOU.InformationTheory.toffoli_transfer_amplitudes_signs / toffoli_item2_no_universal_core (QOU/InformationTheory/ToffoliTransferAmplitudes.lean:50-230,369-436, sorry-free): items 1-6 (type-dependent d_{23}, distinctness of the three control-pair target flips, q-AND P_{7,6}, reverse flip P_{6,7} and positive antisymmetry defect, vanishing at h = 0 / q = 1, and strict positivity of P_{7,7}, P_{6,6} for q > 0)."
       }
     ],
     "proof-statement-integrity": [
@@ -2686,6 +2720,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:08:27.052Z",
+  "updated_at": "2026-12-09T23:26:55.894Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

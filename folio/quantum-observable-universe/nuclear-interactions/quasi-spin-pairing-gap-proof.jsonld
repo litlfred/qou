@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-quasi-spin-pairing-gap",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quasi-spin-pairing-gap",
+  "kind": "proof",
+  "title": "Proof that the odd–even pairing gap is $G\\Omega/2$ at every filling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quasi-spin-pairing-gap",
+    "papers/quantum-observable-universe/blocks/lem-quasi-spin-seniority-energy"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuasiSpinSeniorityStaggering.quasi_spin_pairing_gap_package",
+  "text": "quasi-spin-pairing-gap-proof.md",
+  "provenance": "authored"
+}

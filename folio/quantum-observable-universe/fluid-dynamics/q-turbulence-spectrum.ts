@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-turbulence-spectrum",
+export default conjecture({
+  label: "conj:q-turbulence-spectrum",
+  renamedFrom: ["prop:q-turbulence-spectrum"],
   lean: { ref: "qou:QOU.FluidDynamics.q_turbulence_spectrum", validation: "not_checked" },
   title: "$q$-deformed energy cascade and modified Kolmogorov spectrum",
   uses: [
@@ -9,7 +10,7 @@ export default proposition({
     // for the cascade-depth bound. It reaches the substrate parameter, the
     // block's other prose citation, so that one stays undeclared.
     "rem:planck-reynolds",
-    "prop:discrete-vortex-spectrum",
+    "conj:discrete-vortex-spectrum",
   ],
   tags: ["turbulence", "kolmogorov", "energy-cascade", "fluid-dynamics", "prediction"],
   authorNotes: [

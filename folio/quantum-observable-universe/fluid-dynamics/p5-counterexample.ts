@@ -7,7 +7,7 @@ export default conjecture({
     "Conjectural anti-parallel vortex-collision singularity in the $q \\to 1^+$ limit",
   uses: [
     "conj:universality",
-    "prop:acoustic-horizon-conditions",
+    "rem:acoustic-horizon-conditions",
   ],
   tags: [
     "counter-example",

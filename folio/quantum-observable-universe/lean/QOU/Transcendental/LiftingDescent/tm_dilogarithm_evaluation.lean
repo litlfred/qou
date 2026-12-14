@@ -93,7 +93,11 @@ class TmDivisorChartInputs : Prop where
     (`YekutieliIntegration`), the continuum Stokes theorem
     only as the class `NonAbelianStokes`, and the abstract `∇_q`
     (`CategoricalQConnection.nabla_q`), but no explicit connection on `E_i`
-    whose integral is computed. -/
+    whose integral is computed.
+
+    Not derived here: this returns the class field
+    `TmDivisorChartInputs.chart_eval` as it is, so the content is carried
+    by that hypothesis. A derivation is pending (§3b placeholder). -/
 -- Ref: [yekutieli2015] https://doi.org/10.1142/9537
 theorem tm_divisor_chart_evaluation [ctx : TmDivisorChartInputs] :
     ∀ i : ℕ, MI i = ∫ t in (0 : ℝ)..(z i), lnq (1 + t) / t :=

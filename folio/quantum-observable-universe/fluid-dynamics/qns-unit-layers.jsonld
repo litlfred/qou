@@ -14,7 +14,7 @@
   "kind": "definition",
   "title": "Unit layers of the $q$-NS classical limit: aether (vanishing $\\nu_q$) and physical ($c_q$-rescaled, $\\nu_{\\mathrm{phys}} = 1/(2q)$)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-q-ns-wellposedness"
+    "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness"
   ],
   "tags": [
     "navier-stokes",

@@ -23,7 +23,7 @@
     "existence",
     "categorical-action"
   ],
-  "leanRef": "qou:QOU.CategoricalAction.exists",
+  "leanRef": "qou:QOU.CategoricalActionExists.categorical_action_exists",
   "text": "categorical-action-exists.md",
   "leanSource": "categorical-action-exists.lean",
   "provenance": "authored"

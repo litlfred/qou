@@ -1182,6 +1182,40 @@
         "severity": "major",
         "evidence": "Lean ref is a structure `IdealKnotGas`; no equation of state is asserted. Proof: with Z = (\\|U\\|z_q)^N/N! and V_q ∝ \\|U\\|, P = T ∂lnZ/∂V = NT/V regardless of z_q, so a V-independent shift δ ln z_q = ħ²⟨S⟩/[2] cannot produce the factor (1 + ħ²⟨S⟩/[2]) in PV. The correction step is a non-sequitur; V_q = \\|U\\|π²[2]_q is unexplained",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "e4085591ab8c",
+          "ts": "254344f48cd7",
+          "lean": "789fe134777c",
+          "lean_statement": "7ef538e6d148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:29.080Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Matches: the narrative reduces F_q to -T(N ln V_q + const) and differentiates; Lean IdealGasSiteCounting (partitionSum_eq, factorial_mul_dpPartition, freeEnergy_eq) gives the same reduction in the site count with divided powers, and pV_eq_NT proves -x F'(x) = NT for F = -T(N log x + c). The narrative's V_q is |U| times a constant, and -V d/dV equals -x d/dx under that rescaling, so the two statements coincide. The conjectured anomaly correction is in neither (freeGas_anomaly_iff shows it is zero for the free gas)."
+      },
+      {
+        "field_hash": {
+          "md": "2818ba423e95",
+          "ts": "69b305b0a59f",
+          "lean": "789fe134777c",
+          "lean_statement": "7ef538e6d148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:55.863Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Information.IdealGasSiteCounting.pV_eq_NT, freeEnergy_scaling, and freeGas_anomaly_iff (QOU/Transcendental/Information/IdealGasFreeEnergy.lean:48,67,80, sorry-free): site-counting free energy satisfies F(U2) - F(U1) = -NT(log U2 - log U1), -x F\\x27(x) = NT, and zero anomaly on the free knot gas."
       }
     ],
     "proof-statement-integrity": [
@@ -2186,6 +2220,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:09.564Z",
+  "updated_at": "2026-12-09T23:26:55.863Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -51,9 +51,8 @@ universe u
 
 /-! ## Substrate constants (inherited from PR #1893's typeclass) -/
 
-/-- The proton-pinned substrate q_0 (50 dps). -/
--- Ref: https://github.com/litlfred/qou/pull/1727
-noncomputable def q_substrate : ℝ := 1.10997858275138
+/- The unused truncated pin `q_substrate := 1.10997858275138` is retired (owner card 2026-12-11, "Restate symbolic, retire windows";
+   copy in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). -/
 
 /-- Anchor-stability tolerance (1 ppm relative, per PR #1727 fibre-level). -/
 -- Ref: https://github.com/litlfred/qou/pull/1727
@@ -242,7 +241,11 @@ theorem mass_side_kernel_implies_direction_sanity
   hK.magnitude_within_threshold
 
 /-- **§4(c) lifting (when registered)**: from the bundle with a
-    registered anchor, the q=1 shadow holds. -/
+    registered anchor, the q=1 shadow holds.
+
+    Not derived here: this returns the class field
+    `MassSideKernel.shadow_holds` as it is, so the content is carried by
+    that hypothesis. A derivation is pending (§3b placeholder). -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem mass_side_kernel_implies_q_one_shadow
     (w : ℝ → ℝ) (swing : ℝ) (a : ℝ) (magnitude : ℝ)

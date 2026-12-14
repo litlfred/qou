@@ -1,0 +1,1 @@
+Deforming the three-strand enveloping algebra from $q = 1$ to generic $q$ shifts the quantum Serre coefficient to $[2]_q = q + q^{-1}$ while leaving the underlying $A_2$ Cartan matrix, Weyl group $S_3$, and Kazhdan-Lusztig weight multiplicities rigid, allowing fractional quark isospin and hypercharge assignments to sit directly on the undeformed hexagonal weight lattice.

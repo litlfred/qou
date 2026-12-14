@@ -6,7 +6,7 @@ import Mathlib.Tactic
 # QOU.Archimedean.HalfLifeVerification — Observed vs predicted beta-decay half-lives
 
 Six representative beta emitters compared against QOU predictions derived
-from the q-deformed Fermi golden rule (prop:hadron-half-life) with
+from the q-deformed Fermi golden rule (def:hadron-half-life) with
 q = 1.110.  The weak vertex is the T_{3,5} torus knot (10 crossings);
 current predictions use the single-crossing approximation s².
 Systematic overshoot (10-17%) for heavy nuclei is attributed to the
@@ -83,7 +83,7 @@ noncomputable def obs_bismuth210 : ℝ := 5.012 * sec_per_day
 -- ═══════════════════════════════════════════════════════════════════
 -- QOU predicted half-lives (seconds)
 --
--- From the q-deformed decay rate formula (prop:hadron-half-life):
+-- From the q-deformed decay rate formula (def:hadron-half-life):
 --   Γ_β = (s² · μ₀ / 2π³) · [2]_q · |M_q|² · f(Q_β)
 -- where s = q^½ - q^{-½} (Skein amplitude), μ₀ is the single
 -- dimensional scale (unit choice), and all other factors are
@@ -127,7 +127,7 @@ noncomputable def pred_bismuth210 : ℝ := 5.8 * sec_per_day
 -- q_eff-corrected predicted half-lives (seconds)
 --
 -- After applying the hadron self-deformation correction
--- (prop:hadron-q-self-correction), the differential shift
+-- (def:hadron-q-self-correction, prop:hadron-q-self-correction-sign), the differential shift
 -- Δq_eff = (A-1)/A² · ℏ_q² modifies the Q-value and hence Γ_β.
 -- The self-deformation modifies the effective q at the converting nucleon.
 -- ═══════════════════════════════════════════════════════════════════
@@ -521,14 +521,12 @@ theorem all_six_corrected_agree :
 -- Witness-backed numeric constants from computation
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- Substrate parameter q = 1/(1 - √(Vol(4₁)/m_μ/m_e)) ≈ 1.110.
-    Source: q_parameter.py witness (CODATA 2022 + SnapPy 3.3.2). -/
--- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def q_substrate : ℝ := 1.10997
+/- The decimal `q_substrate := 1.10997` is retired (owner card 2026-12-11, "Restate symbolic, retire windows"; copy in
+   fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). `hbarQSq` takes the substrate parameter as an argument. -/
 
-/-- ℏ_q² = Vol(4₁)/(m_μ/m_e) ≈ 0.009816. -/
+/-- ℏ_q² = (1 − q⁻¹)² at substrate parameter `q` (≈ 0.009816 at the substrate, prose). -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def hbarQSq : ℝ := (1 - q_substrate⁻¹) ^ 2
+noncomputable def hbarQSq (q : ℝ) : ℝ := (1 - q⁻¹) ^ 2
 
 /-- Crossing energy E_× = ½(q - q⁻¹) ≈ 0.10452. -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification

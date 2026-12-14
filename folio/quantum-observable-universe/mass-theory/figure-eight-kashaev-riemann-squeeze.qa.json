@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4f5a0fdf4add",
+          "ts": "b4b062307a3f",
+          "lean": "59692aaf1364",
+          "lean_statement": "2478afb2a8ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:06.935Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: E(N) = |½Cl₂(2h)| + h|log(2 sin h)| + 7h(|log(2 sin h)| + log 2), h = π/N; E ≥ 0, E → 0; for N ≥ 4, 1 ≤ k ≤ N−1 the Riemann deviation is ≤ E(N); −½Cl₂(2kh) ≤ ½Cl₂(π/3); (2π/N) log⟨4₁⟩_N → 2Cl₂(π/3). Lean FigureEightVolumeSqueeze: masterErr is E(N) term for term, masterErr_nonneg, tendsto_masterErr, abs_deviation_le_masterErr (same ranges), F_le_half_vol, tendsto_two_pi_log_kashaev / tendsto_log_kashaev_vol. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:06.935Z"
+}

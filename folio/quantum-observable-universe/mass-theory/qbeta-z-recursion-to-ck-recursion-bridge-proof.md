@@ -55,7 +55,7 @@ shapes differ). However:
    the f-map. The $z$-recursion is a structural input to the f-map
    derivation, not a substitute for the ladder $c_k$ recursion.
 
-## Claims not established here
+## Pending claims
 
 - **A concrete constant-kernel recursion for the $c_k$.** That would require the
   open f-map identification.

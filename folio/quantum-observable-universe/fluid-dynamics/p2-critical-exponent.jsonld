@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Critical exponent of the enstrophy divergence at $q = 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-ns-nonlinear-uniqueness",
+    "papers/quantum-observable-universe/blocks/conj-q-ns-nonlinear-uniqueness",
     "papers/quantum-observable-universe/blocks/conj-regularity-breakdown"
   ],
   "tags": [

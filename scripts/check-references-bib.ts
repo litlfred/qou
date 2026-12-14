@@ -27,7 +27,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { configureReferenceRegistry } from "../folio-assistant/cat-harness-tools/pipeline/references-registry-di";
+import { configureReferenceRegistry } from "../cat-harness-tools/pipeline/references-registry-di";
 
 const ROOT = resolve(import.meta.dir, "..");
 const committed = join(ROOT, "references.bib");
@@ -41,7 +41,7 @@ try {
     referenceMap: bib.referenceMap,
     CSLEntrySchema: bib.CSLEntrySchema,
   });
-  const { buildBibtex } = await import("../folio-assistant/cat-harness-tools/pipeline/export-bibtex");
+  const { buildBibtex } = await import("../cat-harness-tools/pipeline/export-bibtex");
   generated = buildBibtex(bib.references, ROOT);
 } catch (e) {
   console.error(`? could not regenerate references.bib: ${(e as Error).message}`);

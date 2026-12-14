@@ -107,7 +107,7 @@ theorem centreProj_of_central (hd : ∀ i, (Fintype.card (d i) : K) ≠ 0)
     intro z
     have := congrFun (hx (Pi.single i z)) i
     simpa [Pi.mul_apply] using this
-  set t : d i := Classical.arbitrary _
+  obtain ⟨t⟩ := (inferInstance : Nonempty (d i))
   have hs := eq_scalar_of_commute t (x i) hxi
   have htr : trace (x i) = x i t t * (Fintype.card (d i) : K) := by
     conv_lhs => rw [hs]
@@ -128,7 +128,7 @@ theorem trace_eq_residue_sum (hd : ∀ i, (Fintype.card (d i) : K) ≠ 0)
       intro a b
       simp only [τi, LinearMap.comp_apply, LinearMap.coe_single]
       rw [Pi.single_mul, Pi.single_mul, hτ]
-    set t : d i := Classical.arbitrary _
+    obtain ⟨t⟩ := (inferInstance : Nonempty (d i))
     have hy := trace_unique τi hτi t y
     have h1 := trace_unique τi hτi t 1
     simp only [τi, LinearMap.comp_apply, LinearMap.coe_single, trace_one] at hy h1
@@ -174,6 +174,7 @@ block size `f^λ` nonzero in `K`, and any trace `τ : A → K`:
 2. `τ (π_Z x) = τ x`, and `τ x = Σ_λ τ(e_λ) · tr(ρ_λ x) / f^λ`
    with `e_λ = Φ⁻¹(Pi.single λ 1)` the block idempotent;
 3. every central `x` satisfies `π_Z x = x`. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/confinement-categorical.md
 theorem confinement_categorical
     (hd : ∀ lam : Nat.Partition (n + 1),
       (Fintype.card (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) : K) ≠ 0)

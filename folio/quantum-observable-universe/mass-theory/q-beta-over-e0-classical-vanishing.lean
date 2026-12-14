@@ -85,4 +85,60 @@ theorem qbeta_over_e0_at_one_eq_zero {R : Type u} [CommRing R]
     qbeta_over_e0_numerator_at_one_eq_zero
   rw [h, zero_mul]
 
+/-- The closed form `Q_β(q) = m_e · (2q + 1 − q²)(q + 1) / (2q³)` over `CommRing R`,
+    carrying `2q³` as a unit `d3 : Rˣ`. -/
+def Q_beta_closed {R : Type u} [CommRing R] (me q : R) (d3 : Rˣ)
+    (_hd3 : (d3 : R) = 2 * q ^ 3) : R :=
+  me * (2 * q + 1 - q ^ 2) * (q + 1) * (↑d3⁻¹ : R)
+
+/-- The reciprocal `(E_0^{(N=0)}(q))⁻¹ = q(q − 1) / m_e` over `CommRing R`,
+    carrying `m_e` as a unit `me : Rˣ`. -/
+def inv_E0_N0 {R : Type u} [CommRing R] (me : Rˣ) (q : R) : R :=
+  (↑me⁻¹ : R) * (q * (q - 1))
+
+/-- **Ratio simplification `Q_β(q) / E_0^{(N=0)}(q) = S_N0(q)`.**
+    Cancels `m_e` against `m_e⁻¹`, cancels one factor `q` against `2q³ = (2q²)·q`,
+    and contracts `(q + 1)(q − 1) = q² − 1`, matching the first algebraic step of
+    the narrative proof over any commutative ring. -/
+theorem qbeta_mul_inv_e0_eq_S_N0 {R : Type u} [CommRing R]
+    (me : Rˣ) (q : R) (d2 d3 : Rˣ)
+    (hd2 : (d2 : R) = 2 * q ^ 2) (hd3 : (d3 : R) = 2 * q ^ 3) :
+    Q_beta_closed (me : R) q d3 hd3 * inv_E0_N0 me q = S_N0 q d2 hd2 := by
+  unfold Q_beta_closed inv_E0_N0 S_N0
+  have hrel : (d3 : R) = (d2 : R) * q := by
+    rw [hd3, hd2]
+    ring
+  have hqinv : q * (↑d3⁻¹ : R) = (↑d2⁻¹ : R) := by
+    have h1 : (d2 : R) * (q * (↑d3⁻¹ : R)) = 1 := by
+      calc
+        (d2 : R) * (q * (↑d3⁻¹ : R)) = ((d2 : R) * q) * (↑d3⁻¹ : R) := by ring
+        _ = (d3 : R) * (↑d3⁻¹ : R) := by rw [← hrel]
+        _ = 1 := Units.mul_inv d3
+    calc
+      q * (↑d3⁻¹ : R) = ((↑d2⁻¹ : R) * (d2 : R)) * (q * (↑d3⁻¹ : R)) := by
+        rw [Units.inv_mul, one_mul]
+      _ = (↑d2⁻¹ : R) * ((d2 : R) * (q * (↑d3⁻¹ : R))) := by ring
+      _ = (↑d2⁻¹ : R) * 1 := by rw [h1]
+      _ = (↑d2⁻¹ : R) := mul_one _
+  calc
+    (me : R) * (2 * q + 1 - q ^ 2) * (q + 1) * (↑d3⁻¹ : R) * ((↑me⁻¹ : R) * (q * (q - 1)))
+        = ((me : R) * (↑me⁻¹ : R)) * ((2 * q + 1 - q ^ 2) * ((q + 1) * (q - 1))) *
+            (q * (↑d3⁻¹ : R)) := by ring
+    _ = 1 * ((2 * q + 1 - q ^ 2) * (q ^ 2 - 1)) * (↑d2⁻¹ : R) := by
+        rw [Units.mul_inv, hqinv]
+        ring
+    _ = (2 * q + 1 - q ^ 2) * (q ^ 2 - 1) * (↑d2⁻¹ : R) := by ring
+
+/-- **Bundled proposition (`prop:q-beta-over-e0-classical-vanishing`).**
+    Combines the ratio simplification `Q_β(q) · E_0(q)⁻¹ = S_N0(q)` with
+    vanishing `S_N0(1) = 0` at the classical point `q = 1`. -/
+theorem qbeta_over_e0_classical_vanishing {R : Type u} [CommRing R]
+    (d1 : Rˣ) (hd1 : (d1 : R) = 2 * (1 : R) ^ 2) :
+    (∀ (me : Rˣ) (q : R) (d2 d3 : Rˣ) (hd2 : (d2 : R) = 2 * q ^ 2)
+        (hd3 : (d3 : R) = 2 * q ^ 3),
+      Q_beta_closed (me : R) q d3 hd3 * inv_E0_N0 me q = S_N0 q d2 hd2) ∧
+    S_N0 (1 : R) d1 hd1 = 0 :=
+  ⟨fun me q d2 d3 hd2 hd3 => qbeta_mul_inv_e0_eq_S_N0 me q d2 d3 hd2 hd3,
+   qbeta_over_e0_at_one_eq_zero d1 hd1⟩
+
 end QOU.QBeta.OverE0ClassicalVanishing

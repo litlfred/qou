@@ -83,13 +83,10 @@ def nucleon_word(g0: int) -> list[tuple[int, str]]:
     = (sigma_0 sigma_1^-1)^3, then the three quark letters (one sigma, two
     colour-blind -h/2 averages), then the two gluon sigma_0 crossings.
     """
-    g1 = g0 + 1
-    w: list[tuple[int, str]] = []
-    for _ in range(3):
-        w += [(g0, "sigma"), (g1, "sigma_inv")]
-    w += [(g0, "sigma"), (g0, "averaged"), (g1, "averaged")]
-    w += [(g0, "sigma"), (g0, "sigma")]
-    return w
+    # Derived from the canonical word, not re-listed (bean qou-odkf): a hand-
+    # copied ctype list cannot follow the canonical builder if it changes.
+    from canonical_braid_crossings import atom_canonical_crossings  # noqa: PLC0415
+    return [(g + g0, c) for g, c in atom_canonical_crossings(1, 0, include_inter=False)]
 
 
 def bond_word(m: int) -> list[tuple[int, str]]:

@@ -4,11 +4,10 @@ export default proof({
   label: "prf:q-bessel-second-order-qdifference",
   of: "lem:hahn-exton-second-order-qdifference",
   uses: [
-    "prf:q-bessel-c-k-recurrence-cfinite",
+    "rem:q-bessel-c-k-recurrence-cfinite",
   ],
   lean: {
-    ref: "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
-    validation: "validated",
+    ref: "qou:QOU.Mass.HahnExton.hahn_exton_second_order",
   },
   computation: {
     engine: "sympy",

@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:shell-structure-eigenvalues",
     "def:transfer-matrix-operator",
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "prop:parity-violation-skein",
   ],
 });

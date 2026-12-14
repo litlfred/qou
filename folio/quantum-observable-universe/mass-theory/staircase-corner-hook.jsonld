@@ -26,7 +26,7 @@
     "combinatorial-lemma",
     "ew-residual"
   ],
-  "leanRef": "qou:QOU.StaircaseCornerHook.staircase_corner_hook_eq_two_k_sub_one",
+  "leanRef": "qou:QOU.MassTheory.Backing.StaircaseCornerHook.staircase_corner_hook",
   "text": "staircase-corner-hook.md",
   "provenance": "authored"
 }

@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-lipkin-nogami-shared-core-qbeta-qalpha-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison",
+  "kind": "remark",
+  "title": "Proton-anchored zero-parameter evaluation of Lipkin--Nogami number projection, shared-core isobaric shape relaxation with Hartree--TFSD atomic rearrangement, and Pauli pair-core blocking across $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and six trans-lead WKB half-lives",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
+    "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+  "cites": [
+    "references/ame2020",
+    "references/nubase2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/bardeen-cooper-schrieffer1957",
+    "references/bohr-mottelson-pines1958",
+    "references/gallagher-moszkowski1958",
+    "references/nilsson1955",
+    "references/strutinsky1967",
+    "references/mayer1955",
+    "references/thomas1927",
+    "references/nolen-schiffer1969",
+    "references/davies-nix1976",
+    "references/froman1957"
+  ],
+  "tags": [
+    "lipkin-nogami",
+    "pairing",
+    "pauli-blocking",
+    "beta-decay",
+    "alpha-decay",
+    "comparison-boundary"
+  ],
+  "text": "lipkin-nogami-shared-core-qbeta-qalpha-comparison.md",
+  "provenance": "authored"
+}

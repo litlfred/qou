@@ -17,7 +17,65 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bfc32acb4cd8",
+          "ts": "784ef57ca7f2",
+          "lean": "e06b077b885c",
+          "lean_statement": "2933cccd4d35"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:32.389Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[vacuous] The geometric content of the statement ('Its lift to UT(Sigma_4) has orientation sign eps*eps = 1', .md:27; proof .md:29 'the induced map on the fibre angle, whose orientation sign is again eps') is baked into a definition: BraidChiralityBlindToHyperchargeSign.lean:39 `def liftSign (eps : ℤˣ) : ℤˣ := eps * eps`. `lift_orientation_sign` (l.41) is then only eps^2 = 1 in ℤˣ, and `no_equivariant_hypercharge_from_UT` (l.50-55) reduces to: no function h has h 1 = Y and h 1 = -Y. No lift, no Jacobian, no UT(Sigma_4) appears. The docstring's support `iota_lift_det` (Transcendental/BringsSurface/BringUTContactChirality.lean:91) is `((-1 : ℤ) * 1 * (-1)) = 1 := by norm_num`, a numeral identity, not a determinant of the lift. No sorry/axiom.",
+        "notes": "Proposed fix: Either prove the lift sign: state the derivative of the lift of an isometry phi to UT as a block map (d phi on the base, the induced action on the fibre angle) and prove det = det(d phi) * eps = eps^2, at least for the reflection z -> -conj z in the corpus's UT coordinates (where iota_pullback_alpha already lives); or narrow the narrative to say the lift sign eps*eps is taken as the model of the lifted orientation (an input), and that the proposition proves only the consequence."
+      },
+      {
+        "field_hash": {
+          "md": "d06fd74359f5",
+          "ts": "3c7e7691e2fb",
+          "lean": "e06b077b885c",
+          "lean_statement": "2933cccd4d35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:42.690Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. The statement now takes the lift sign as an input: .md:1 'Take as input that its lift to the unit tangent bundle UT(Sigma_4) has orientation sign eps*eps'. That is exactly the Lean def liftSign (:39 'def liftSign (ε : ℤˣ) : ℤˣ := ε * ε'). lift_orientation_sign (:41) proves the sign is 1. no_equivariant_hypercharge_from_UT (:50-55) proves no h : ℤˣ → (Fin 5 → ℚ) has h(liftSign 1) = Y and h(liftSign (-1)) = act (-1) 1 true Y (= -Y by minus_copy_c_flips). That is the scoped claim. The Jacobian diag(-1,1,-1) in the 'The input' remark (.md:5) is labelled unformalised, and it is correct for z -> -co"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "bfc32acb4cd8",
+          "ts": "784ef57ca7f2",
+          "lean": "e06b077b885c",
+          "lean_statement": "2933cccd4d35"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:35.667Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "The geometric content of the statement ('Its lift to UT(Sigma_4) has orientation sign eps*eps = 1', .md:27; proof .md:29 'the induced map on the fibre angle, whose orientation sign is again eps') is baked into a definition: BraidChiralityBlindToHyperchargeSign.lean:39 `def liftSign (eps : ℤˣ) : ℤˣ := eps * eps`. `lift_orientation_sign` (l.41) is then only eps^2 = 1 in ℤˣ, and `no_equivariant_hypercharge_from_UT` (l.50-55) reduces to: no function h has h 1 = Y and h 1 = -Y. No lift, no Jacobian, no UT(Sigma_4) appears. The docstring's support `iota_lift_det` (Transcendental/BringsSurface/BringUTContactChirality.lean:91) is `((-1 : ℤ) * 1 * (-1)) = 1 := by norm_num`, a numeral identity, not a determinant of the lift. No sorry/axiom."
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.706Z"
+  "updated_at": "2026-12-08T00:02:42.690Z"
 }

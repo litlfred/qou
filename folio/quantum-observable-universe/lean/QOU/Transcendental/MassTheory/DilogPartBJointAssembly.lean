@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.DilogPartBWP1Capstone
-import QOU.Transcendental.MassTheory.DilogPartBEulerTail
+import QOU.Transcendental.MassTheory.DilogPartBJointAssembly.TendstoWp2TailOfQ
 
 /-!
 # Joint-limit Part-B assembly (dilog Part B) — the second, Diophantine-gated closure
@@ -42,7 +41,10 @@ Archimedean throughout (`ℝ`): `LiTwo`, `Real.log`, `Real.pi`, and the one-side
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
 
-Archimedean step: T2 `tendsto_partB_total_joint_of_no_resonance` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+The earlier steps of this file are a chain of modules under `DilogPartBJointAssembly/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 tendsto_partB_total_joint_of_no_resonance
 -/
 
 namespace QOU.Archimedean
@@ -50,27 +52,6 @@ open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPart
 open _root_.DilogPartBWP1Capstone
 
 open Filter Topology _root_.QPochhammer
-
-/-- **W-P2 Euler-tail along the joint filter.**  The regularized negative-factor tail,
-    written with the substrate variable `p = 1/q`, converges to `π²/6` along any filter on
-    which `q → 1` (with `1 < q` eventually).  Immediate from `euler_tail_asymptotic`
-    (`Tendsto _ (𝓝[<] 1) (𝓝 π²/6)`) composed with `1/q → 1⁻`: `q → 1` gives `(q)⁻¹ → 1`, and
-    `1 < q` gives `(q)⁻¹ < 1`, so `(q)⁻¹ → 1⁻` lands in `𝓝[<] 1`. -/
-theorem tendsto_wp2_tail_of_q {ι : Type*} {l : Filter ι} {q : ι → ℝ}
-    (hq1 : ∀ᶠ i in l, 1 < q i) (hq : Tendsto q l (𝓝 (1 : ℝ))) :
-    Tendsto (fun i => (1 - (q i)⁻¹) * ∑' m : ℕ, (-Real.log (1 - (q i)⁻¹ ^ (m + 1)))) l
-      (𝓝 (Real.pi ^ 2 / 6)) := by
-  have hinv : Tendsto (fun i => (q i)⁻¹) l (𝓝[<] (1 : ℝ)) := by
-    rw [tendsto_nhdsWithin_iff]
-    refine ⟨?_, ?_⟩
-    · have h := hq.inv₀ (by norm_num : (1 : ℝ) ≠ 0)
-      simpa using h
-    · filter_upwards [hq1] with i hi
-      have hqpos : (0 : ℝ) < q i := lt_trans one_pos hi
-      simp only [Set.mem_Iio]
-      rw [inv_lt_one₀ hqpos]
-      exact hi
-  exact euler_tail_asymptotic.comp hinv
 
 /-- **Joint-limit Part-B total (conditional on Diophantine no-resonance).**  Along any filter
     `l` carrying substrate data `q → 1` (`1 < q` eventually), a partition index `n`, and a

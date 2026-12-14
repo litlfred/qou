@@ -1326,7 +1326,27 @@
         "reviewed_sha": "fbc2be0054ae0bbc25ef80999af93c64a9dfb13f",
         "notes": "criterion applies to dak; block kind \"lemma\" is paper"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f4a9721288ee",
+          "ts": "44fc89e89866",
+          "lean": "f4a23af6d2d8",
+          "lean_statement": "5ab2eada8577"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:17.740Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "trace_centralC2_specht_module proves part 1 (Tr(C2|S^mu) = contentSqSum(mu) * dim S^mu, any char-0 field). Part 2 (regular representation) is only trace_centralC2_regular_rep, which assumes the class SnIsotypicSpechtSplit encoding the Wedderburn split with C2 acting by contentSqSum on each block, i.e. the claim's core is a hypothesis."
+      }
     ]
   },
-  "updated_at": "2026-08-31T04:13:37.855Z"
+  "updated_at": "2026-12-07T19:39:17.740Z"
 }

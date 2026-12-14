@@ -38,7 +38,7 @@
     "two-nucleon",
     "chiral-vertex"
   ],
-  "leanRef": "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.two_nucleon_H12_to_H6_descent",
+  "leanRef": "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.gamma_gamma_two_nucleon_tower_vertex_complete",
   "text": "gamma-gamma-two-nucleon-tower-vertex.md",
   "leanSource": "gamma-gamma-two-nucleon-tower-vertex.lean",
   "provenance": "authored"

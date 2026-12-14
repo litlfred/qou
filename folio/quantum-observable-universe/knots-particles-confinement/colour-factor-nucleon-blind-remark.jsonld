@@ -12,7 +12,7 @@
   ],
   "label": "rem:colour-factor-nucleon-blind",
   "kind": "remark",
-  "title": "What a separating invariant of the nucleons would need",
+  "title": "Conditions on an invariant separating the nucleons",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-colour-factor-nucleon-blind",
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",

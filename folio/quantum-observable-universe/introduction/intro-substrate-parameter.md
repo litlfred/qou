@@ -53,7 +53,7 @@ $$
 where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
 figure-eight knot complement, $F_{\mathrm{Bor}}$ is the Borromean
 observable of the proton's braid word
-([Borromean observable](#def:f-bor-borromean-observable)), the factor $2$ enters as a structural reading rather than a proved derivation, and the integer $12$ is a **fitted input**, labelled as such until it is derived. The figure-eight
+([Borromean observable](#def:f-bor-borromean-observable)), the factor $2$ enters as a structural reading rather than a proved derivation, and the integer $12$ is a **fitted input**, labelled as such until it is derived. The pin is a calibration, not a value of the [mass tower](#rem:mtower-assumed-principles): for $1.1 \le q \le 1.5$ every rest mass the ruled tower gives is below $40\,m_e$, so no identity on a hadron or lepton mass can fix $q_0$ through it. Of the tower's own rows only the deuteron binding reaches its measured value, and it does so at two values of $q$, $1.096$ and $1.206$, where the proton identity misses by $+34\,\%$ and $-73\,\%$ ([q₀ tower-pin audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-q0-tower-pin.md)). The figure-eight
 calibration relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is recorded as a
 labelled alternative calibration, not a derivation
 ([calibration inputs](#rem:calibration-inputs)). The volume comes from the connector

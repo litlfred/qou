@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import QOU.MassTheory.BorromeanNormalForm
 
 
 /-!
@@ -42,5 +43,19 @@ theorem CategoricalNeutron.exists : Nonempty CategoricalNeutron :=
   -- but requires the Hecke NF reduction infrastructure.
   -- Ref: [jones1987]
   ⟨{ skein_ud := 0, skein_dd := 0 }⟩
+
+/-- **𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is a well-defined element of `H₃(q)`.** The colour labels do not
+    change the braid word, so this is the Borromean word `(σ₁σ₂⁻¹)³`: one
+    normal-form coordinate vector evaluates to it in every algebra satisfying
+    the Hecke quadratic and braid relations, with `σ₂⁻¹ = σ₂ − (q − q⁻¹)` a
+    two-sided inverse. Frobenius stability is not claimed. -/
+theorem CategoricalNeutron.exists_in_hecke {R : Type*} [CommRing R] (q : Rˣ) :
+    ∃ v : BorromeanNF.Coord R, ∀ {A : Type*} [Ring A] [Algebra R A] (s1 s2 : A),
+      s1 * s1 = ((q : R) - ↑q⁻¹) • s1 + 1 → s2 * s2 = ((q : R) - ↑q⁻¹) • s2 + 1 →
+      s1 * s2 * s1 = s2 * s1 * s2 →
+      s2 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A)) = 1 ∧
+      (s2 - ((q : R) - ↑q⁻¹) • (1 : A)) * s2 = 1 ∧
+      BorromeanNF.eval s1 s2 v = (s1 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A))) ^ 3 :=
+  BorromeanNF.borromean_word_well_defined ((q : R) - ↑q⁻¹)
 
 end QOU

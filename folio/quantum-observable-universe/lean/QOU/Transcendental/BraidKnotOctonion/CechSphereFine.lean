@@ -61,7 +61,7 @@ def Covers {κ : Type} (U : κ → Opens S2) : Prop := ∀ p : S2, ∃ j, p ∈ 
 variable {G}
 
 /-- **A split keeps a family reached.** -/
-theorem reach_split {κ : Type} {U : κ → Opens S2} {v : κ} {A B : Opens S2}
+theorem reach_split {κ : Type} [DecidableEq κ] {U : κ → Opens S2} {v : κ} {A B : Opens S2}
     (hA : A ≤ U v) (hB : B ≤ U v) (hcov : U v ≤ A ⊔ B) (hU : ConnFamily U)
     (hU' : ConnFamily (splitFam U v A B)) (h : Reach G U) : Reach G (splitFam U v A B) := by
   obtain ⟨r, hr, hb⟩ := h
@@ -74,7 +74,7 @@ theorem reach_split {κ : Type} {U : κ → Opens S2} {v : κ} {A B : Opens S2}
     funext fun z => (H2.pull_pull' _ _ _ _ z).symm
   rw [e]; exact hc
 
-theorem covers_split {κ : Type} {U : κ → Opens S2} {v : κ} {A B : Opens S2}
+theorem covers_split {κ : Type} [DecidableEq κ] {U : κ → Opens S2} {v : κ} {A B : Opens S2}
     (hcov : U v ≤ A ⊔ B) (h : Covers U) : Covers (splitFam U v A B) := by
   intro p
   obtain ⟨j, hj⟩ := h p
@@ -133,15 +133,15 @@ structure BoxData (κ : Type) where
 
 namespace BoxData
 
-variable {κ : Type}
+variable {κ : Type} [DecidableEq κ]
 
 /-- The boxes of a box family. -/
 noncomputable def fam (D : BoxData κ) (j : κ) : Opens S2 :=
   box (D.i j) (D.a j) (D.b j) (D.c j) (D.d j)
 
+omit [DecidableEq κ] in
 theorem connFamily (D : BoxData κ) : ConnFamily D.fam := connFamily_of_lc (box_isLC _ _ _ _ _)
 
-open Classical in
 /-- Halve box `v` in `u₀`: the halves are `a < u₀ < (a+3b)/4` (index `none`) and
 `(3a+b)/4 < u₀ < b` (index `some v`). -/
 noncomputable def split0 (D : BoxData κ) (v : κ) : BoxData (Option κ) where
@@ -189,7 +189,6 @@ theorem split0_fam (D : BoxData κ) (v : κ) :
     · subst h; simp [fam, split0]
     · rw [splitFam_some_ne h]; simp [fam, split0, h]
 
-open Classical in
 /-- Halve box `v` in `u₁`. -/
 noncomputable def split1 (D : BoxData κ) (v : κ) : BoxData (Option κ) where
   i x := D.i (splitR v x)

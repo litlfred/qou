@@ -10,6 +10,8 @@
 
 import Mathlib.Analysis.Complex.Norm
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 -- `unit_modulus_of_det_one_small_trace` and `figure_eight_classical_reeb` were relocated
 -- to the Lake tree (`QOU/BraidsAndKnots/…`) so the content-block resolver
 -- finds them; `figure_eight_unitary_on_standard` below still uses the former.
@@ -145,5 +147,275 @@ theorem figure_eight_unit_modulus_on_golden_window {q : ℝ} (hq : 0 < q)
     linarith
   have ht : (figureEightTrace q) ^ 2 < 4 := by nlinarith
   exact figure_eight_unitary_on_standard _ ht lam hroot
+
+/-! ## The seminormal matrices: `figureEightTrace` is the trace of `M_{4₁}`
+
+The closed form `figureEightTrace` above is tied here to the actual operator.
+`seminormalσ₁`, `seminormalσ₂` are Hoefsmit's seminormal matrices for `σ₁, σ₂` on
+`V_(2,1)`, with diagonal entries `−q⁻²/[2]`, `q²/[2]` (no pole at `q = 1`) and
+off-diagonal `b` with `b² = [3]/[2]²`. We prove they satisfy the braid and Hecke
+relations, that `σ₂⁻¹ = σ₂ − h`, and that `M_{4₁} = (σ₁σ₂⁻¹)²` has determinant `1`
+and trace `figureEightTrace q`. Then every eigenvalue of `M_{4₁}` (a root of its
+characteristic determinant) lies on the unit circle on the golden window. -/
+
+/-- `σ₁` on `V_(2,1)` in the seminormal basis. -/
+noncomputable def seminormalσ₁ (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![q, 0; 0, -q⁻¹]
+
+/-- `σ₂` on `V_(2,1)` in the seminormal basis; `b` is the binding amplitude. -/
+noncomputable def seminormalσ₂ (q b : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![-(q⁻¹ ^ 2) / (q + q⁻¹), b; b, q ^ 2 / (q + q⁻¹)]
+
+/-- `σ₂ − h·1`, which is `σ₂⁻¹` by the Hecke relation (`seminormalσ₂_mul_inv`). -/
+noncomputable def seminormalσ₂inv (q b : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  seminormalσ₂ q b - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℝ)
+
+/-- The figure-eight knot operator `M_{4₁} = (σ₁σ₂⁻¹)²` on `V_(2,1)`. -/
+noncomputable def figureEightOp (q b : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  (seminormalσ₁ q * seminormalσ₂inv q b) * (seminormalσ₁ q * seminormalσ₂inv q b)
+
+/-- The binding-amplitude condition `b² = [3]/[2]²`. -/
+def BindingSq (q b : ℝ) : Prop :=
+  b ^ 2 = (q ^ 2 + 1 + q⁻¹ ^ 2) / (q + q⁻¹) ^ 2
+
+/-- **Braid relation** for the seminormal matrices. -/
+theorem seminormal_braid {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) :
+    seminormalσ₁ q * seminormalσ₂ q b * seminormalσ₁ q
+      = seminormalσ₂ q b * seminormalσ₁ q * seminormalσ₂ q b := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have h2 : q + q⁻¹ ≠ 0 := by positivity
+  unfold BindingSq at hb
+  field_simp at hb
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [seminormalσ₁, seminormalσ₂, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    field_simp <;>
+    (first
+    | ring1
+    | linear_combination (1) * hb
+    | linear_combination (-1) * hb
+    | linear_combination (q^2) * hb
+    | linear_combination (-q^2) * hb
+    | linear_combination (q^4) * hb
+    | linear_combination (-q^4) * hb
+    | linear_combination (b) * hb
+    | linear_combination (-b) * hb
+    | linear_combination (b*q^2) * hb
+    | linear_combination (-b*q^2) * hb
+    | linear_combination (q^2+1) * hb
+    | linear_combination (-(q^2+1)) * hb
+    | linear_combination (q^2*(q^2+1)) * hb
+    | linear_combination (-(q^2*(q^2+1))) * hb
+    | linear_combination (2) * hb
+    | linear_combination (-2) * hb
+    | linear_combination (b^2) * hb
+    | linear_combination (-b^2) * hb)
+
+/-- **Hecke relation** `σ₂ (σ₂ − h) = 1`: the inverse of `σ₂` is `σ₂ − h`. -/
+theorem seminormalσ₂_mul_inv {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) :
+    seminormalσ₂ q b * seminormalσ₂inv q b = 1 := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have h2 : q + q⁻¹ ≠ 0 := by positivity
+  unfold BindingSq at hb
+  field_simp at hb
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [seminormalσ₂, seminormalσ₂inv, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply] <;>
+    field_simp <;>
+    (first
+    | ring1
+    | linear_combination (1) * hb
+    | linear_combination (-1) * hb
+    | linear_combination (q^2) * hb
+    | linear_combination (-q^2) * hb
+    | linear_combination (q^4) * hb
+    | linear_combination (-q^4) * hb
+    | linear_combination (b) * hb
+    | linear_combination (-b) * hb
+    | linear_combination (b*q^2) * hb
+    | linear_combination (-b*q^2) * hb
+    | linear_combination (q^2+1) * hb
+    | linear_combination (-(q^2+1)) * hb
+    | linear_combination (q^2*(q^2+1)) * hb
+    | linear_combination (-(q^2*(q^2+1))) * hb
+    | linear_combination (2) * hb
+    | linear_combination (-2) * hb
+    | linear_combination (b^2) * hb
+    | linear_combination (-b^2) * hb)
+
+/-- **Determinant** `det M_{4₁} = 1`. -/
+theorem figureEightOp_det {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) :
+    (figureEightOp q b).det = 1 := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have h2 : q + q⁻¹ ≠ 0 := by positivity
+  unfold BindingSq at hb
+  field_simp at hb
+  have hσ₁ : (seminormalσ₁ q).det = -1 := by
+    simp [seminormalσ₁, Matrix.det_fin_two]; field_simp
+  have hσ₂ : (seminormalσ₂inv q b).det = -1 := by
+    simp [seminormalσ₂inv, seminormalσ₂, Matrix.det_fin_two, Matrix.sub_apply,
+      Matrix.smul_apply, Matrix.one_apply]
+    field_simp
+    (first
+      | ring1
+      | linear_combination (1) * hb
+      | linear_combination (-1) * hb
+      | linear_combination (q^2) * hb
+      | linear_combination (-q^2) * hb
+      | linear_combination (q^4) * hb
+      | linear_combination (-q^4) * hb
+      | linear_combination (b) * hb
+      | linear_combination (-b) * hb
+      | linear_combination (b*q^2) * hb
+      | linear_combination (-b*q^2) * hb
+      | linear_combination (q^2+1) * hb
+      | linear_combination (-(q^2+1)) * hb
+      | linear_combination (q^2*(q^2+1)) * hb
+      | linear_combination (-(q^2*(q^2+1))) * hb
+      | linear_combination (2) * hb
+      | linear_combination (-2) * hb
+      | linear_combination (b^2) * hb
+      | linear_combination (-b^2) * hb)
+  simp only [figureEightOp, Matrix.det_mul, hσ₁, hσ₂]; norm_num
+
+/-- **Trace** `tr M_{4₁} = figureEightTrace q`. -/
+theorem figureEightOp_trace {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) :
+    (figureEightOp q b).trace = figureEightTrace q := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have h2 : q + q⁻¹ ≠ 0 := by positivity
+  unfold BindingSq at hb
+  field_simp at hb
+  rw [Matrix.trace_fin_two]
+  simp only [figureEightOp, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [figureEightTrace, seminormalσ₁, seminormalσ₂inv, seminormalσ₂,
+    Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply]
+  field_simp
+  linear_combination (-2 * q ^ 4) * hb
+
+/-- **Characteristic equation of the seminormal `M_{4₁}`.** Every eigenvalue `λ`
+(a root of `det(M_{4₁} − λ) = 0`) satisfies `λ² − t λ + 1 = 0` with
+`t = figureEightTrace q`, because `det M_{4₁} = 1` and `tr M_{4₁} = t`. -/
+theorem figureEightOp_char_eq {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    lam ^ 2 - ((figureEightTrace q : ℝ) : ℂ) * lam + 1 = 0 := by
+  have hdet := figureEightOp_det hq hb
+  have htr := figureEightOp_trace hq hb
+  rw [Matrix.det_fin_two] at hev hdet
+  rw [Matrix.trace_fin_two] at htr
+  simp only [Matrix.sub_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply,
+    smul_eq_mul] at hev
+  simp at hev
+  rw [← htr]
+  push_cast
+  have hdetC : ((figureEightOp q b 0 0 * figureEightOp q b 1 1
+      - figureEightOp q b 0 1 * figureEightOp q b 1 0 : ℝ) : ℂ) = 1 := by
+    rw [hdet]; simp
+  push_cast at hdetC
+  linear_combination hev - hdetC
+
+
+/-- **Unit modulus of the eigenvalues of the seminormal `M_{4₁}`.** For `φ⁻¹ < q < φ`,
+every `λ : ℂ` with `det(M_{4₁} − λ) = 0` has `‖λ‖ = 1`. -/
+theorem figureEightOp_eigenvalue_unit_modulus {q b : ℝ} (hq : 0 < q)
+    (hb : BindingSq q b) (hφ : q ^ 2 < q + 1) (hφinv : 1 < q ^ 2 + q) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    ‖lam‖ = 1 :=
+  figure_eight_unit_modulus_on_golden_window hq hφ hφinv lam
+    (figureEightOp_char_eq hq hb lam hev)
+
+/-! ## The two endpoints and the outside of the window -/
+
+/-- **Trace `2` at both endpoints.** At `q = φ` (`q² = q + 1`) and at `q = φ⁻¹`
+(`q² + q = 1`) one of the golden factors of `tr M_{4₁} − 2` vanishes. -/
+theorem figureEightTrace_endpoint {q : ℝ} (hq : 0 < q)
+    (h : q ^ 2 = q + 1 ∨ q ^ 2 + q = 1) : figureEightTrace q = 2 := by
+  have hfac := figureEightTrace_sub_two_factored hq.ne'
+  have hz : (q ^ 2 - q - 1) * ((q ^ 2 + q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) = 0 := by
+    rcases h with h | h
+    · have : q ^ 2 - q - 1 = 0 := by linarith
+      rw [this, zero_mul]
+    · have : q ^ 2 + q - 1 = 0 := by linarith
+      rw [this]; ring
+  rw [hz, zero_div] at hfac
+  linarith
+
+/-- **Trace above `2` outside the window.** For `q > φ` (`q + 1 < q²`) or
+`0 < q < φ⁻¹` (`q² + q < 1`) both golden factors have the same sign and the two
+cyclotomic factors are positive, so `tr M_{4₁} > 2`. -/
+theorem figureEightTrace_gt_two_outside {q : ℝ} (hq : 0 < q)
+    (h : q + 1 < q ^ 2 ∨ q ^ 2 + q < 1) : 2 < figureEightTrace q := by
+  have hfac := figureEightTrace_sub_two_factored hq.ne'
+  have hC : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1)]
+  have hD : 0 < q ^ 2 + q + 1 := by positivity
+  have hkey : 0 < (q ^ 2 - q - 1) * ((q ^ 2 + q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+    rcases h with h | h
+    · have hA : 0 < q ^ 2 - q - 1 := by linarith
+      have hB : 0 < q ^ 2 + q - 1 := by linarith
+      positivity
+    · have hA : q ^ 2 - q - 1 < 0 := by linarith
+      have hB : q ^ 2 + q - 1 < 0 := by linarith
+      exact mul_pos_of_neg_of_neg hA (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hB hC) hD)
+  have : 0 < figureEightTrace q - 2 := by rw [hfac]; positivity
+  linarith
+
+/-- **Eigenvalue `1` at the endpoints.** At `q ∈ {φ⁻¹, φ}` the characteristic
+equation is `(λ − 1)² = 0`. -/
+theorem figureEightOp_eigenvalue_endpoint {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b)
+    (h : q ^ 2 = q + 1 ∨ q ^ 2 + q = 1) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    lam = 1 := by
+  have hc := figureEightOp_char_eq hq hb lam hev
+  rw [figureEightTrace_endpoint hq h] at hc
+  have hsq : (lam - 1) ^ 2 = 0 := by push_cast at hc; linear_combination hc
+  exact sub_eq_zero.mp (pow_eq_zero_iff (two_ne_zero) |>.mp hsq)
+
+/-- **Real eigenvalues off the unit circle outside the window.** For `q > φ` or
+`0 < q < φ⁻¹`, every eigenvalue `λ` of `M_{4₁}` is real and `‖λ‖ ≠ 1`. -/
+theorem figureEightOp_eigenvalue_outside {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b)
+    (h : q + 1 < q ^ 2 ∨ q ^ 2 + q < 1) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    lam.im = 0 ∧ ‖lam‖ ≠ 1 := by
+  have hc := figureEightOp_char_eq hq hb lam hev
+  have ht := figureEightTrace_gt_two_outside hq h
+  set t := figureEightTrace q
+  have hre := congrArg Complex.re hc
+  have him := congrArg Complex.im hc
+  simp [pow_two] at hre him
+  have hy : lam.im = 0 := by
+    by_contra hy
+    have hx : 2 * lam.re = t := by
+      have : lam.im * (2 * lam.re - t) = 0 := by linear_combination him
+      rcases mul_eq_zero.mp this with h0 | h0
+      · exact absurd h0 hy
+      · linarith
+    nlinarith [sq_nonneg lam.im, sq_pos_of_ne_zero hy]
+  refine ⟨hy, fun hn => ?_⟩
+  have hn2 : lam.re ^ 2 + lam.im ^ 2 = 1 := by
+    have := Complex.sq_norm lam
+    rw [hn, Complex.normSq_apply] at this
+    linarith
+  rw [hy] at hn2 hre
+  -- `re² = 1` and `re² − t·re + 1 = 0` give `t·re = 2`, so `t² = (t·re)² = 4`, against `t > 2`.
+  have h1 : lam.re * lam.re = 1 := by nlinarith [hn2]
+  have h2 : t * lam.re = 2 := by linarith [hre, h1]
+  have h3 : t * t = 4 := by
+    have : (t * lam.re) * (t * lam.re) = t * t * (lam.re * lam.re) := by ring
+    rw [h2, h1] at this
+    linarith
+  nlinarith [h3, ht]
+
+/-- **The figure-eight Reeb rotation, all three regimes.** For real `q > 0` and the
+seminormal `M_{4₁} = (σ₁σ₂⁻¹)²` on `V_(2,1)`, every eigenvalue `λ`:
+(1) has `‖λ‖ = 1` for `φ⁻¹ < q < φ`; (2) equals `1` at `q ∈ {φ⁻¹, φ}`;
+(3) is real with `‖λ‖ ≠ 1` for `q > φ` or `q < φ⁻¹`. -/
+theorem figure_eight_reeb_rotation {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    ((q ^ 2 < q + 1 ∧ 1 < q ^ 2 + q) → ‖lam‖ = 1) ∧
+    ((q ^ 2 = q + 1 ∨ q ^ 2 + q = 1) → lam = 1) ∧
+    ((q + 1 < q ^ 2 ∨ q ^ 2 + q < 1) → lam.im = 0 ∧ ‖lam‖ ≠ 1) :=
+  ⟨fun h => figureEightOp_eigenvalue_unit_modulus hq hb h.1 h.2 lam hev,
+   fun h => figureEightOp_eigenvalue_endpoint hq hb h lam hev,
+   fun h => figureEightOp_eigenvalue_outside hq hb h lam hev⟩
 
 end QOU.BraidsAndKnots

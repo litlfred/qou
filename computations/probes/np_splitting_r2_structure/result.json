@@ -1,0 +1,36 @@
+{
+ "zD_check": "True",
+ "T0": {
+  "t21_eq_t12": "True",
+  "t_eq_minus_P_over_q6": "True",
+  "t_bar_invariant": "True",
+  "t_at_1": "3",
+  "cell_decomposition_exact": "True",
+  "residual_vs_production": "9.0557e-72"
+ },
+ "T1_classical_value": "2",
+ "T2_identity": "True",
+ "cell_MeV": "0.948344179391",
+ "F_need": "1.363779183",
+ "T3": {
+  "N": 96,
+  "hits": 0,
+  "max_abs_lnF": "0.215116",
+  "ln_F_need": "0.31026"
+ },
+ "T4_quantum_per_state_split": "0",
+ "T5": {
+  "chi3_V3": "1",
+  "chi21_V3": "-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/q**6",
+  "factor_at_q0": "0.9990290871"
+ },
+ "T6": {
+  "c": "0.82499289",
+  "cell_times_c_MeV": "0.7823772078",
+  "rel": "-0.395069"
+ },
+ "T7_k_needed_R2": "1.9735242",
+ "T8_k_needed_R1": "-2.8443504",
+ "diag_qcubed_rel": "0.00276632",
+ "diag_bar_image_of_handed_q_MeV": "1.168409774"
+}

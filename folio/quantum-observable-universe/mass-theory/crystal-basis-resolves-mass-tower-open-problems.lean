@@ -117,7 +117,14 @@ reduction claim is *for*, and it is the part the previous encoding — a bare
 `Prop` field handed back — did not state.
 
 The fourth problem does not appear in the conclusion, because nothing here
-reduces it. -/
+reduces it.
+
+    Not derived here: this returns the class fields
+    `CrystalBasisCorrespondence.chirality_reduces`,
+    `CrystalBasisCorrespondence.term7_reduces` and
+    `CrystalBasisCorrespondence.zHabiro_reduces` as they are, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] prop:crystal-basis-resolves-mass-tower-open-problems
 theorem crystal_basis_reduction
     {chirality term7 zHabiro blochGroup : Prop}

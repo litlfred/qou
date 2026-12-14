@@ -1542,9 +1542,29 @@
         "reviewed_at": "2026-09-07T07:00:30.919Z",
         "reviewed_sha": "75c95dad502fc1d330b38d5a378c0a9838ac81a3"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "655faf5d5cab",
+          "ts": "cdd24be408f1",
+          "lean": "3cdba297fcf4",
+          "lean_statement": "1121168bc872"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:03:25.695Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New Backing theorem: trefoil shapes are the rationals -1 and 2, the shaped triangulation satisfies BOTH edge equations of the trefoil gluing data (old ref had only edge 1), both shapes are flat, and total Bloch-Wigner volume is 0. Non-hyperbolicity of the trefoil complement and the torus-knot table are cited/not covered, as the proof says."
+      }
     ]
   },
-  "updated_at": "2026-09-07T07:06:43.896Z",
+  "updated_at": "2026-12-07T19:03:25.695Z",
   "label": "thm:gluing-equations-do-not-detect-hyperbolicity",
   "kind": "theorem",
   "paths": {

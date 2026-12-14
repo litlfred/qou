@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Vortex intensity levels as fluid-dynamical orbitals",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum"
+    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum",
   "tags": [
     "vortex",
     "analogy",

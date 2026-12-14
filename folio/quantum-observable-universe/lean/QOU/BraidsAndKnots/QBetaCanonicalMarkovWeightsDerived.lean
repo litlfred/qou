@@ -120,4 +120,26 @@ theorem canonical_y3_add_two_y21_eq_one (q : ℝ) :
   field_simp
   ring
 
+/-- **Normalisation of the canonical weights, over any commutative ring.**
+`y_(3) + 2 y_(2,1) + y_(1³) = 1` for `y_(3) = (q⁴+1)/(q²+1)²`,
+`y_(2,1) = q²/(q²+1)²`, `y_(1³) = 0` is, after clearing `(q²+1)²`, the identity
+`(q⁴ + 1) + 2 q² + 0 = (q² + 1)²`.  (Moved here from
+`QOU.Transcendental.BraidsAndKnots.QBetaCanonicalMarkovWeightsExplicitSpec`: it is algebraic.) -/
+theorem canonical_weights_normalisation_generic {R : Type*} [CommRing R] (q : R) :
+    (q ^ 4 + 1) + 2 * q ^ 2 + 0 = (q ^ 2 + 1) ^ 2 := by ring
+
+/-- **The canonical inhabitant is the derived `n = 3` Markov weights at `z_D`.**  Its three
+weights are `(q⁴+1)/(q²+1)²`, `q²/(q²+1)²`, `0`, and they are `markovWeight0/2/1` at
+`z_D = q³/(q²+1)` (`canonicalInstance_eq_markovWeights`).  (Moved here from
+`QOU.Transcendental.BraidsAndKnots.QBetaCanonicalMarkovWeightsExplicitSpec`: no archimedean
+step is used.) -/
+theorem canonicalMarkovWeightsH3_canonical_spec (q : ℝ) :
+    (CanonicalMarkovWeightsH3.canonicalInstance.y3 q = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 ∧
+      CanonicalMarkovWeightsH3.canonicalInstance.y21 q = q ^ 2 / (q ^ 2 + 1) ^ 2 ∧
+      CanonicalMarkovWeightsH3.canonicalInstance.y111 q = 0) ∧
+    (CanonicalMarkovWeightsH3.y3 q = markovWeight0 q (markovZD q)
+      ∧ CanonicalMarkovWeightsH3.y21 q = markovWeight2 q (markovZD q)
+      ∧ CanonicalMarkovWeightsH3.y111 q = markovWeight1 q (markovZD q)) :=
+  ⟨⟨rfl, rfl, rfl⟩, canonicalInstance_eq_markovWeights q⟩
+
 end QOU.BraidKnot

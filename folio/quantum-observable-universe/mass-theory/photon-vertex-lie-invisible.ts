@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-vertex-lie-invisible",
   title: "The Lie algebra of the braid group on three strands cannot see the photon vertex",
-  lean: { ref: "qou:QOU.TransferMatrixLie.vertex_trivial_of_commutator_central" },
+  lean: { ref: "qou:QOU.MassTheory.Backing.PhotonVertexLieInvisible.photon_vertex_lie_invisible" },
   uses: ["def:photon", "prop:photon-augmentation-jet"],
   cites: [],
   tags: ["photon", "braid-group", "lower-central-series", "malcev", "lie-algebra"],

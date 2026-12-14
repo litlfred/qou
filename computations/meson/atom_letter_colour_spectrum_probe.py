@@ -81,12 +81,15 @@ ISOTOPES = [("proton", 1, 0), ("neutron", 0, 1), ("deuteron", 1, 1),
 
 # The four templates, as EXACT d-values. A letter is classified by which of
 # these its d equals; ties are impossible because the four are distinct at q0.
-TEMPLATES = {
-    "sigma":            mp.mpf(0),
-    "sigma_inv":        -H,
-    "avg_symmetric":    -H / 2,
-    "avg_colour":       -H * (mp.mpf(1) / 2 - DELTA / 4),
-}
+# Built from the canonical `d_for_ctype` over `CTYPES` rather than re-listed
+# (bean qou-odkf), with this probe's own `DELTA` passed in so the colour
+# template is evaluated at the same q0 as `H`. The keys are this probe's
+# display names for the two averaged kinds.
+from canonical_braid_crossings import CTYPES, d_for_ctype  # noqa: E402
+
+_DISPLAY = {"sigma": "sigma", "sigma_inv": "sigma_inv",
+            "averaged": "avg_symmetric", "averaged_weighted": "avg_colour"}
+TEMPLATES = {_DISPLAY[ct]: d_for_ctype(ct, H, delta=DELTA) for ct in CTYPES}
 # Which templates are NOT in the image of rho : B_n -> H_n(q).
 NON_BRAID = ("avg_symmetric", "avg_colour")
 

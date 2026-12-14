@@ -1,5 +1,6 @@
 import QOU.Core.Instanton
 import QOU.Core.TrivialWitness
+import QOU.Core.QExtDerivUniversal
 
 
 /-!
@@ -10,6 +11,13 @@ the de Rham differential, the vertical projection, and scalar
 operations.
 
 LaTeX: `\label{prop:categorical-q-ext-deriv-exists}`
+
+**Block reference.** The block cites `QOU.QExtDeriv.dq_conditions` (in
+`QOU.Core.QExtDerivUniversal`, imported above): for `d : X ⟶ Y` and an
+idempotent `π_V : Y ⟶ Y` in an `R`-linear preadditive category, `d_q`
+satisfies the two component conditions `π_H ∘ d_q = q⁻¹ π_H ∘ d` and
+`π_V ∘ d_q = π_V ∘ d`. The inhabitation theorem below is kept, but it is not
+the block's content.
 
 ## References
 

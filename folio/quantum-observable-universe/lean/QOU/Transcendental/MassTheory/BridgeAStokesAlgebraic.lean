@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.BridgeAStokesNBody
+import QOU.Core.BridgeAStokesAlgebraic
 
 /-!
 # Bridge A: `StokesToBraiding` replaced by the KZ realisation alone
@@ -70,6 +71,13 @@ Two points of scope:
 * Kohno's statement is about the analytic monodromy. `hKZ` asks for it on an algebraic
   fundamental solution, which is the Riemann–Hilbert step this file does not supply.
 
+The ring-level part (`NoNewConstants`, `exists_cst_of_der_zero`, `der_ratio_eq_zero`,
+`monodromy_conj_of_same_form`, `monodromy_conj_of_eq_form`, `algArnold`, `algArnold_congr`,
+`lagResid`, `kzResidAlg`, `lagResid_eq_kzResidAlg`, `algArnold_lag_eq_kz`,
+`lagrangian_gauge_to_KZ_algebraic`) lives in `QOU.Core.BridgeAStokesAlgebraic`, same namespace,
+same names, over a commutative ring (`β/2`, `−α/β` as `β · Ring.inverse 2`, `−α · Ring.inverse β`).
+What stays here is stated with the KZ holonomy `kzBraidRep` on `End((ℂ²)^{⊗(m+1)})`.
+
 -- Ref: [kohno1987] https://doi.org/10.5802/aif.1114 Theorem 1.2.8, p. 145; (1.2.9), p. 146
 -/
 
@@ -82,132 +90,13 @@ open QOU.Mass.BridgeADeligneKZ QOU.Mass.BridgeAStokes
 open QOU.IwahoriHecke.TensorEmbed QOU.MathlibExt.Braid QOU.SchurWeyl
 open Complex
 
-/-! ## Same form, conjugate monodromy -/
-
-section General
-
-variable {S : Type*} [CommRing S] {n : Type*} [Fintype n] [DecidableEq n]
-variable {ι : Type*} {D : ι → Derivation ℤ S S}
-variable {K : Type*} [CommRing K] [Algebra K S]
-variable {Γ : Type*} [Monoid Γ] [MulSemiringAction Γ S]
-
-/-- **No new constants**: an element of `S` killed by every derivation comes from `K`. The
-defining property of a Picard–Vessiot ring over a field of constants `K`. -/
-def NoNewConstants (D : ι → Derivation ℤ S S) (K : Type*) [CommRing K] [Algebra K S] : Prop :=
-  ∀ s : S, (∀ j, D j s = 0) → ∃ c : K, algebraMap K S c = s
-
-/-- A matrix over `S` killed entrywise by every `D_j` is a constant matrix. -/
-theorem exists_cst_of_der_zero (hconst : NoNewConstants D K) {X : Matrix n n S}
-    (hX : ∀ j, X.map (D j) = 0) : ∃ C : Matrix n n K, cst C = X := by
-  have h : ∀ i k, ∃ c : K, algebraMap K S c = X i k := fun i k =>
-    hconst (X i k) fun j => by simpa using congrFun (congrFun (hX j) i) k
-  exact ⟨Matrix.of fun i k => (h i k).choose, by ext i k; exact (h i k).choose_spec⟩
-
-/-- `Φ₂⁻¹ Φ₁` is horizontal for two fundamental solutions of the same form. -/
-theorem der_ratio_eq_zero {ω : ι → Matrix n n S}
-    (F₁ F₂ : FundamentalSolution (Γ := Γ) (K := K) D ω) (j : ι) :
-    (F₂.Φinv * F₁.Φ).map (D j) = 0 := by
-  rw [map_mul_der, horiz_inv F₂ j, F₁.horiz j, Matrix.neg_mul, Matrix.mul_assoc,
-    neg_add_cancel]
-
-/-- **Same form ⇒ conjugate monodromy.** Two fundamental solutions of one connection form, over
-a differential ring with no new constants, have monodromies conjugate by one constant invertible
-matrix: `M₂(γ) C = C M₁(γ)` for every `γ`. -/
-theorem monodromy_conj_of_same_form
-    (hΓK : ∀ (γ : Γ) (c : K), γ • algebraMap K S c = algebraMap K S c)
-    (hinj : Function.Injective (algebraMap K S)) (hconst : NoNewConstants D K)
-    {ω : ι → Matrix n n S} (F₁ F₂ : FundamentalSolution (Γ := Γ) (K := K) D ω) :
-    ∃ C Cinv : Matrix n n K, C * Cinv = 1 ∧ Cinv * C = 1 ∧
-      ∀ γ, F₂.M γ * C = C * F₁.M γ := by
-  obtain ⟨C, hC⟩ := exists_cst_of_der_zero hconst (der_ratio_eq_zero F₁ F₂)
-  obtain ⟨Cinv, hCinv⟩ := exists_cst_of_der_zero hconst (der_ratio_eq_zero F₂ F₁)
-  have hmul : ∀ A B : Matrix n n K, (cst (S := S) (A * B)) = cst A * cst B := fun A B =>
-    Matrix.map_mul (f := algebraMap K S)
-  have hcinj : Function.Injective (cst (S := S) (n := n) (K := K)) := fun A B h => by
-    ext i k; exact hinj (congrFun (congrFun h i) k)
-  have hone : cst (S := S) (1 : Matrix n n K) = 1 := Matrix.map_one _ (map_zero _) (map_one _)
-  refine ⟨C, Cinv, hcinj ?_, hcinj ?_, fun γ => hcinj ?_⟩
-  · rw [hmul, hC, hCinv, hone, Matrix.mul_assoc, ← Matrix.mul_assoc F₁.Φ, F₁.mul_inv,
-      Matrix.one_mul, F₂.inv_mul]
-  · rw [hmul, hC, hCinv, hone, Matrix.mul_assoc, ← Matrix.mul_assoc F₂.Φ, F₂.mul_inv,
-      Matrix.one_mul, F₁.inv_mul]
-  · -- `cst M₂ · actM(Φ₂⁻¹) = Φ₂⁻¹`, and `actM` fixes constant matrices.
-    have hfix : actM γ (cst (S := S) C) = cst C := by ext i k; simp [actM, cst, hΓK]
-    have hinv : cst (F₂.M γ) * actM γ F₂.Φinv = F₂.Φinv := by
-      have h := congrArg (F₂.Φinv * ·) (deck_inv F₂ γ)
-      simp only [Matrix.mul_one, ← Matrix.mul_assoc, F₂.inv_mul, Matrix.one_mul] at h
-      exact h
-    rw [hmul, hmul, hC]
-    calc cst (F₂.M γ) * (F₂.Φinv * F₁.Φ)
-        = cst (F₂.M γ) * actM γ (F₂.Φinv * F₁.Φ) := by rw [← hC, hfix]
-      _ = cst (F₂.M γ) * actM γ F₂.Φinv * actM γ F₁.Φ := by rw [actM_mul, Matrix.mul_assoc]
-      _ = F₂.Φinv * F₁.Φ * cst (F₁.M γ) := by rw [hinv, F₁.deck γ, Matrix.mul_assoc]
-
-/-- `monodromy_conj_of_same_form` for two forms proved equal. -/
-theorem monodromy_conj_of_eq_form
-    (hΓK : ∀ (γ : Γ) (c : K), γ • algebraMap K S c = algebraMap K S c)
-    (hinj : Function.Injective (algebraMap K S)) (hconst : NoNewConstants D K)
-    {ω₁ ω₂ : ι → Matrix n n S} (hω : ω₁ = ω₂)
-    (F₁ : FundamentalSolution (Γ := Γ) (K := K) D ω₁)
-    (F₂ : FundamentalSolution (Γ := Γ) (K := K) D ω₂) :
-    ∃ C Cinv : Matrix n n K, C * Cinv = 1 ∧ Cinv * C = 1 ∧
-      ∀ γ, F₂.M γ * C = C * F₁.M γ := by
-  subst hω
-  exact monodromy_conj_of_same_form hΓK hinj hconst F₁ F₂
-
-end General
-
-/-! ## The algebraic `n`-body form is the algebraic KZ form -/
-
-section Forms
-
-variable {S : Type*} [CommRing S] {N : ℕ} {n : Type*} [Fintype n] [DecidableEq n]
-variable {K : Type*} [CommRing K] [Algebra K S]
-
-/-- P2, algebraically: the Arnold form with constant residues `M`,
-`ω_M(j) = Σ_{b ≠ j} w_jb · M_jb`, where `w_jb ∈ S` stands for `(z_j − z_b)⁻¹`. -/
-def algArnold (w : Fin N → Fin N → S) (M : Fin N → Fin N → Matrix n n K) (j : Fin N) :
-    Matrix n n S :=
-  ∑ b ∈ Finset.univ.erase j, w j b • cst (M j b)
-
-/-- The Arnold form depends only on the off-diagonal residues. -/
-theorem algArnold_congr (w : Fin N → Fin N → S) {M M' : Fin N → Fin N → Matrix n n K}
-    (h : ∀ a b, a ≠ b → M a b = M' a b) : algArnold w M = algArnold w M' := by
-  funext j
-  refine Finset.sum_congr rfl fun b hb => ?_
-  rw [h j b (Finset.ne_of_mem_erase hb).symm]
-
-end Forms
-
 section Lagrangian
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 variable {m : ℕ}
 
-/-- P3: the Lagrangian pair residue `α + β·ρ(s_ab)` on `V^{⊗(m+1)}`, `V = ℂ²`. -/
-noncomputable def lagResid (α β : ℂ) (a b : Fin (m + 1)) : Mat m :=
-  α • (1 : Mat m) + β • permRep (Equiv.swap a b)
-
-/-- The algebraic KZ residue `2κ (ρ(s_ab) − c)`: `∂_j` of `κ Σ_{a,b} log(z_a − z_b)(ρ(s_ab) − c)`. -/
-noncomputable def kzResidAlg (κ c : ℂ) (a b : Fin (m + 1)) : Mat m :=
-  (2 * κ) • (permRep (Equiv.swap a b) - c • (1 : Mat m))
-
-/-- The Lagrangian residue is the KZ residue at `κ = β/2`, `c = −α/β`. -/
-theorem lagResid_eq_kzResidAlg {α β : ℂ} (hβ : β ≠ 0) (a b : Fin (m + 1)) :
-    lagResid (m := m) α β a b = kzResidAlg (β / 2) (-α / β) a b := by
-  unfold lagResid kzResidAlg
-  rw [smul_sub, smul_smul, sub_eq_add_neg, ← neg_smul, add_comm]
-  congr 2
-  · field_simp
-  · field_simp
-
 variable {S : Type*} [CommRing S] [Algebra ℂ S]
-
-/-- **The algebraic `n`-body form of `𝒟_∇` is the algebraic KZ form** (P2 + P3, `β ≠ 0`). -/
-theorem algArnold_lag_eq_kz {α β : ℂ} (hβ : β ≠ 0) (w : Fin (m + 1) → Fin (m + 1) → S) :
-    algArnold w (lagResid (m := m) α β) = algArnold w (kzResidAlg (β / 2) (-α / β)) :=
-  algArnold_congr w fun a b _ => lagResid_eq_kzResidAlg hβ a b
 
 variable [MulSemiringAction (BraidGroup m) S] {D : Fin (m + 1) → Derivation ℤ S S}
 variable {α β : ℂ}
@@ -227,8 +116,12 @@ theorem lagrangian_monodromy_conj_kz (hβ : β ≠ 0)
     ∃ C : (Mat m)ˣ, ∀ j : Fin m,
       (C : Mat m) * FL.M (σ j) =
         ((kzBraidRep permRep (β / 2) (-α / β) (σ j) : (Mat m)ˣ) : Mat m) * (C : Mat m) := by
+  have hform : algArnold w (lagResid (m := m) α β) =
+      algArnold w (kzResidAlg (β / 2) (-α / β)) := by
+    have h := algArnold_lag_eq_kz (m := m) (two_ne_zero (α := ℂ)).isUnit hβ.isUnit (α := α) w
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using h
   obtain ⟨C, Cinv, h1, h2, hC⟩ := monodromy_conj_of_eq_form hΓK (algebraMap ℂ S).injective
-    hconst (algArnold_lag_eq_kz hβ w) FL FKZ
+    hconst hform FL FKZ
   exact ⟨⟨C, Cinv, h1, h2⟩, fun j => by rw [← hKZ j]; exact (hC (σ j)).symm⟩
 
 /-- **`hL`, derived, without `StokesToBraiding`.** Under P1–P3, no new constants and the KZ
@@ -269,21 +162,6 @@ theorem stokesToBraiding_iff_kz (hβ : β ≠ 0) {ι : Type*} {D' : ι → Deriv
   · intro hK j
     obtain ⟨U, hU⟩ := nbody_transport_exists (A := Mat m) permRep (α := α) hβ j
     exact ⟨U, hU, by rw [hK j, nbody_generator_monodromy (A := Mat m) permRep hβ j hU]⟩
-
-/-- **The algebraic gauge from the Lagrangian form to KZ is the identity.** Once P2 and P3 are
-read in the differential ring, the two forms coincide (`algArnold_lag_eq_kz`), so `g = 1`
-satisfies `∂_j g = ω_L j · g − g · ω_KZ j`. No monodromy input and no Deligne full faithfulness
-are used. -/
-theorem lagrangian_gauge_to_KZ_algebraic (hβ : β ≠ 0) (R : Type*) [CommRing R] [Algebra R S]
-    (w : Fin (m + 1) → Fin (m + 1) → S) :
-    ∃ g gInv : Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) R,
-      g * gInv = 1 ∧ gInv * g = 1 ∧
-      ∀ j, (g.map (algebraMap R S)).map (D j)
-        = algArnold w (lagResid α β) j * g.map (algebraMap R S)
-          - g.map (algebraMap R S) * algArnold w (kzResidAlg (β / 2) (-α / β)) j := by
-  refine ⟨1, 1, Matrix.mul_one 1, Matrix.mul_one 1, fun j => ?_⟩
-  rw [Matrix.map_one _ (map_zero _) (map_one _), map_one_der, Matrix.mul_one, Matrix.one_mul,
-    algArnold_lag_eq_kz hβ w, sub_self]
 
 end Lagrangian
 

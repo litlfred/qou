@@ -33,7 +33,7 @@
     "hinge-folding",
     "equitable-presentation"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.q_tetrahedron_algebra_leonard_hinge_bridge",
+  "leanRef": "qou:QOU.MassEndomorphism.q_tetrahedron_algebra_leonard_hinge_bridge_full",
   "text": "q-tetrahedron-algebra-leonard-hinge-bridge.md",
   "leanSource": "q-tetrahedron-algebra-leonard-hinge-bridge.lean",
   "provenance": "authored"

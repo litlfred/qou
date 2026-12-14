@@ -15,6 +15,7 @@ export default proof({
     status: "verified",
     requires: ["snappy>=3.3"],
   },
+  lean: { ref: "qou:QOU.Experimental.local_aether_q_unique_root" },
   cites: [
     "kashaev1997",
     "murakami-murakami2001",

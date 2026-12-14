@@ -19,8 +19,8 @@
  * exactly as AGENTS.md step 0 describes.
  */
 import { resolve } from "node:path";
-import { graphRootsResolved } from "../folio-assistant/cat-harness-tools/src/tools/graph.ts";
-import { executeGraphTool } from "../folio-assistant/cat-harness-tools/adapters/mcp-server/tools/graph.ts";
+import { graphRootsResolved } from "../cat-harness-tools/src/tools/graph.ts";
+import { executeGraphTool } from "../cat-harness-tools/adapters/mcp-server/tools/graph.ts";
 
 const argv = process.argv.slice(2);
 const flag = (n: string) => {

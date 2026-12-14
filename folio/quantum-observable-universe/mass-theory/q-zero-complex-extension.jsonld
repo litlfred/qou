@@ -28,7 +28,7 @@
     "base-ring",
     "research-grade"
   ],
-  "leanRef": "qou:QOU.BraidKnot.QZeroComplexExtension.complex_q_is_unit",
+  "leanRef": "qou:QOU.BraidKnot.QZeroComplexExtension.q_zero_complex_extension",
   "text": "q-zero-complex-extension.md",
   "leanSource": "q-zero-complex-extension.lean",
   "provenance": "authored"

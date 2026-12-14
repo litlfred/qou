@@ -9,5 +9,3 @@ Items 1 to 3 hold in any algebra $M$ over a commutative ring $R$ for $\mathcal{D
 *Item 4.* The endomorphism is $f_s \otimes v$ with $f_s(a) = f(s\,a)$, and the trace of $f_s \otimes v$ is $f_s(v) = f(s\,v)$ by the definition of the trace on a finite free module. For the Lagrangian, $\psi^{\ast}(a) = \int_A S(\psi)\,a$ by the :refterm[categorical Lagrangian]{#categorical-lagrangian}, so $\mathcal{D}_\nabla \circ \psi \circ \psi^{\ast}$ is this endomorphism with $s = S(\psi)$ and $v = \mathcal{D}_\nabla\psi$.
 
 *Item 5.* $q^{-1} + (1 - q^{-1}) = 1$, and each weight is a product of $q^{-1}$ and $1 - q^{-1}$.
-
-Items 1 and 2 are also proved directly in an $R$-linear preadditive monoidal category, for the corpus's `CategoricalDiracOperator`, as `QOU.CategoricalLagrangianTwoTermBridge.dirac_sq_three_term_expansion` and `trace_dirac_sq_three_term_expansion`; those state item 2 before the cyclic collapse $t(XY + YX) = 2t(XY)$. Items 2 to 5 are checked in `QOU.DiracPowerExpansion` over a generic commutative ring $R$ and a generic $R$-algebra.

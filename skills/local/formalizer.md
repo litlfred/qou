@@ -166,10 +166,12 @@ Instead of the Python script for import synthesis:
 **Witnessed values in narrative.** Whenever the narrative statement
 of a theorem, lemma, proposition, conjecture, corollary, or its proof
 quotes a substrate-derived numerical literal (`q_0`, `\hbar_q`,
-`Vol(4_1)`, CODATA inputs, binding energies, etc.), the **`.md`
-narrative** must use the `:val[name]` directive — not a hard-coded
-number — so the rendered statement tracks the canonical witness JSON.
-See [`witnessed-values.md`](./witnessed-values.md).
+`Vol(4_1)`, etc.), the **`.md` narrative** must use the `:val[name]`
+directive — not a hard-coded number — so the rendered statement tracks
+the canonical witness JSON. See [`witnessed-values.md`](./witnessed-values.md).
+**Measured values (CODATA, AME, binding energies) never enter a statement,
+a narrative proof or a Lean proof** (`req:content-lifecycle#no-measured-values-in-proofs`);
+they belong to labelled input tables read by compute and the scorecard.
 
 ### 2. Tactic translation
 
@@ -186,6 +188,17 @@ The Formalizer maps narrative proof phrases to Lean tactics:
 | "By definition"                    | `rfl`                   | `simp only`                     |
 
 ### 3. Zero-Sorry Policy & Citation Rule for Genuinely Blocked Subgoals
+
+- **The result trichotomy (owner, 2026-12-07):** a result block ends up proved
+  (narrative statement, explanatory narrative proof, consistent non-vacuous Lean),
+  restated as a `conj:` with tracking beans, or cited to an external paper. A
+  Lean proof you cannot finish does not stay as a proposition with a `sorry`:
+  hand it back so the block is restated as a conjecture or cited.
+  [`qou-content-architecture`](qou-content-architecture.md) §3.
+- **Ring first, no fractions:** state over `[CommRing R]`, field-only steps as
+  named hypotheses, rational constants by divided powers (`qou-lean-rules` §7c);
+  never add a strangler crossing, local `classical` included
+  ([`strangler-guard`](strangler-guard.md)).
 
 - **Tier-A (`MathlibExt`) and Tier-B (6 Reservoir `lean_lib` packages):** **strictly zero `sorry` and zero custom `axiom`s** (`BP007c`). Do not merge partial stubs into community libraries.
 - **QOU domain / sibling blocks:** Always target a complete, `sorry`-free proof. Only when a genuine mathematical subgoal remains blocked after bounded attempts (see §Anti-laundering item 2 above) may an intermediate lemma retain an annotated `-- Ref: [key] url` + `sorry` paired with a full **Handoff & Blocker Note** on the bean, AND run the small-instance check from [`lean-proof-vacuity-audit.md`](lean-proof-vacuity-audit.md) §9 so no `sorry` ever stands in front of a false statement!

@@ -137,7 +137,7 @@ lake build || echo "Build had errors — continuing to collect diagnostics"
 
 # ── Collect diagnostics ─────────────────────────────────────────
 echo "Collecting diagnostics from .lean files..."
-TARGETS=$(bun run "$REPO_ROOT/folio-assistant/cat-harness-tools/pipeline/lean-compile-audit.ts" --list 2>/dev/null \
+TARGETS=$(bun run "$REPO_ROOT/cat-harness-tools/pipeline/lean-compile-audit.ts" --list 2>/dev/null \
   | grep '\.lean$')
 TOTAL=$(echo "$TARGETS" | wc -l)
 JSONL=$(mktemp /tmp/lean-diag.XXXXXX.jsonl)
@@ -161,10 +161,10 @@ echo ""
 
 # ── Ingest + sweep ──────────────────────────────────────────────
 echo "Ingesting diagnostics..."
-bun run "$REPO_ROOT/folio-assistant/cat-harness-tools/pipeline/lean-compile-audit.ts" --ingest "$JSONL"
+bun run "$REPO_ROOT/cat-harness-tools/pipeline/lean-compile-audit.ts" --ingest "$JSONL"
 
 echo "Running QA sweep..."
-bun run "$REPO_ROOT/folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts" folio/ --only proof-lean-compiles
+bun run "$REPO_ROOT/cat-harness-tools/pipeline/qa-sweep.ts" folio/ --only proof-lean-compiles
 
 rm -f "$JSONL"
 

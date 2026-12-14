@@ -25,6 +25,14 @@ system:
   `far_commute_at_pair_unconditional`** — unconditional presentation laws on
   the `[CommRing R]` length-rule module at every `m = 2, 3` pair.
 
+* **`coxeter_geometric_representation`** — the bundled statement of
+  `prop:coxeter-geometric-representation`: the form coefficients, the reflections, their
+  involutivity, every Coxeter relation, and simple-injectivity.
+
+NOT proved here: the real form `⟨αᵢ, αⱼ⟩ = −cos(π/mᵢⱼ)` over `ℝ`. The chosen `ζ` is some primitive
+`2m`-th root, so under an embedding `GeomField → ℂ` the coefficient is `−cos(kπ/m)` for some `k`
+coprime to `2m`, a Galois conjugate of `−cos(π/m)`, not necessarily `−cos(π/m)` itself.
+
 Exact dihedral order (`(σᵢσⱼ)^k ≠ 1` for `0 < k < mᵢⱼ`) is proved in
 `HeckeTemperleyLieb.CoxeterDihedralOrder`.
 
@@ -332,5 +340,29 @@ theorem far_commute_at_pair_unconditional {R : Type*} [CommRing R]
     mulStep S.Di h (mulStep S.Dj h v)
       = mulStep S.Dj h (mulStep S.Di h v) :=
   CommutingCosetStructure.far_commute_of_commuting _ h v
+
+/-- **`prop:coxeter-geometric-representation`, bundled.** For a Coxeter matrix `M` over `B` and
+any Coxeter system `cs` over `M`: the form on `B →₀ GeomField` (`GeomField = AlgebraicClosure ℚ`)
+has `⟨αᵢ, αᵢ⟩ = 1`, `⟨αᵢ, αⱼ⟩ = −1` at `mᵢⱼ = ∞` (Mathlib's `M i j = 0`) and
+`⟨αᵢ, αⱼ⟩ = −(ζ + ζ⁻¹)/2` with `ζ` a primitive `2mᵢⱼ`-th root of unity at finite off-diagonal
+bond; it is symmetric; `fᵢ v = v − 2⟨αᵢ, v⟩ αᵢ` are involutions satisfying every Coxeter relation of
+`M`; and the simple reflections of `cs` are pairwise distinct. -/
+theorem coxeter_geometric_representation {W : Type*} [Group W] (cs : CoxeterSystem M W) :
+    (∀ i : B, bilinCoeff M i i = 1) ∧
+    (∀ i j : B, bilinCoeff M i j = bilinCoeff M j i) ∧
+    (∀ i j : B, i ≠ j → M i j = 0 → bilinCoeff M i j = -1) ∧
+    (∀ i j : B, i ≠ j → M i j ≠ 0 →
+      IsPrimitiveRoot (primRootTwoMul (M i j)) (2 * M i j) ∧
+      bilinCoeff M i j = -(primRootTwoMul (M i j) + (primRootTwoMul (M i j))⁻¹) / 2) ∧
+    (∀ (i : B) (v : B →₀ GeomField),
+      reflEnd M i v = v - Finsupp.single i (2 * formLin M i v)) ∧
+    (∀ i : B, reflEnd M i * reflEnd M i = 1) ∧
+    (∀ i j : B, (reflEnd M i * reflEnd M j) ^ M i j = 1) ∧
+    Function.Injective cs.simple := by
+  refine ⟨bilinCoeff_diag M, bilinCoeff_symm M, fun i j hij hm => bilinCoeff_of_eq_zero hij hm,
+    fun i j hij hm => ⟨primRootTwoMul_isPrimitiveRoot (Nat.one_le_iff_ne_zero.mpr hm), ?_⟩,
+    reflEnd_apply M, reflEnd_mul_self M, reflEnd_isLiftable M, simple_injective cs⟩
+  unfold bilinCoeff
+  rw [if_neg hij, if_neg hm]
 
 end QOU.Machinery.CoxeterParabolic

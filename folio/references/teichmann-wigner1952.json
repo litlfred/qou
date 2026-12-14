@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "teichmann-wigner1952",
+  "type": "article-journal",
+  "title": "Sum Rules in the Dispersion Theory of Nuclear Reactions",
+  "author": [
+    {
+      "family": "Teichmann",
+      "given": "T."
+    },
+    {
+      "family": "Wigner",
+      "given": "E. P."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "87",
+  "issue": "1",
+  "page": "123-135",
+  "issued": {
+    "date-parts": [
+      [
+        1952
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.87.123",
+  "URL": "https://doi.org/10.1103/PhysRev.87.123"
+}

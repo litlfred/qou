@@ -30,15 +30,25 @@ Lean's `≫` is diagrammatic: `f ≫ g` is the paper's `g ∘ f`. The paper's
 `π_V ∘ d` ("project the *output* of `d`") is therefore `d ≫ πV`, and the paper's
 `T_q ∘ d` is `d ≫ T_q`. This file uses that order throughout (`dq`).
 
-`QOU.CategoricalQExtDeriv.dq` in `Instanton.lean` is
-`qinv • d + (1 - qinv) • (πV ≫ d)`, i.e. the paper's `d ∘ π_V` — projection of
-the *input*. That is a different morphism in general. `dq_sub_dqSource`
-computes the difference exactly, `(1 - qinv) • (d ≫ πV - πV ≫ d)`;
-`dqSource_universal_iff` shows the `Instanton.lean` morphism satisfies the
-paper's two uniqueness conditions iff that difference vanishes; and
-`dqSource_ne_dq_example` exhibits a concrete case (`ℤ`-modules, `ℤ²`, `q = -1`)
-in which the two orders give different morphisms. `Instanton.lean` is not
-changed here.
+`QOU.CategoricalQExtDeriv.dq` in `Instanton.lean` is, since the owner's
+decision of 2026-12-07 ("Flip order and repoint both"), the paper's order
+`qinv • d + (1 - qinv) • (d ≫ πV)`; `categoricalQExtDeriv_dq_eq` records that it
+is `dq` here, by `rfl`. Before that it was `qinv • d + (1 - qinv) • (πV ≫ d)`,
+the paper's `d ∘ π_V` — projection of the *input* — which is a different
+morphism in general. That operator is kept here as `dqSource`, as
+documentation of the convention: `dq_sub_dqSource` computes the difference
+exactly, `(1 - qinv) • (d ≫ πV - πV ≫ d)`; `dqSource_universal_iff` shows the
+input-order morphism satisfies the paper's two uniqueness conditions iff that
+difference vanishes; and `dqSource_ne_dq_example` exhibits a concrete case
+(`ℤ`-modules, `ℤ²`, `q = -1`) in which the two orders give different morphisms.
+
+## The two blocks
+
+`QOU.CategoricalQExtDeriv.exists_universal` and
+`QOU.CategoricalQExtDeriv.unique_universal` (end of file) state the content of
+`prop:categorical-q-ext-deriv-exists` / `-unique` for a bundled
+`CategoricalQExtDeriv`, using its own `proj_V_idem`, and
+`QOU.CategoricalQExtDeriv.universal_iff` gives the iff form.
 
 ## Proved
 
@@ -119,6 +129,15 @@ theorem dq_comp_horiz (h : πV ≫ πV = πV) :
   simp only [horiz, Preadditive.comp_sub, Category.comp_id, dq_comp_vert h]
   simp only [dq, smul_sub, sub_smul, one_smul]
   abel
+
+/-- **Existence** (`prop:categorical-q-ext-deriv-exists`): for an idempotent
+    `π_V`, `d_q` satisfies both component conditions,
+    (1) `π_H ∘ d_q = q⁻¹ π_H ∘ d` and (2) `π_V ∘ d_q = π_V ∘ d`.
+    Both use `π_V ∘ π_V = π_V`: without it the vertical part of
+    `(1 − q⁻¹) π_V ∘ d` is `(1 − q⁻¹) π_V² ∘ d`, not `(1 − q⁻¹) π_V ∘ d`. -/
+theorem dq_conditions (h : πV ≫ πV = πV) :
+    dq qinv d πV ≫ horiz πV = qinv • (d ≫ horiz πV) ∧ dq qinv d πV ≫ πV = d ≫ πV :=
+  ⟨dq_comp_horiz h, dq_comp_vert h⟩
 
 /-- Any `D` with the two component conditions equals `d_q`. Uniqueness needs
     no idempotence: it uses only `π_H + π_V = 𝟙`. -/
@@ -245,8 +264,9 @@ section Order
 
 variable {X : C}
 
-/-- The morphism `Instanton.lean` calls `d_q`: `q⁻¹ d + (1 − q⁻¹) d ∘ π_V`
-    (projection on the *source*). -/
+/-- The input-projection operator `q⁻¹ d + (1 − q⁻¹) d ∘ π_V` (projection on
+    the *source*). `Instanton.lean` called this `d_q` until the owner's
+    2026-12-07 flip to the paper order; kept to document that convention. -/
 def dqSource (qinv : R) (d πV : X ⟶ X) : X ⟶ X :=
   qinv • d + (1 - qinv) • (πV ≫ d)
 
@@ -266,19 +286,28 @@ theorem dqSource_universal_iff {qinv : R} {d πV : X ⟶ X} (h : πV ≫ πV = �
       ↔ (1 - qinv) • (d ≫ πV - πV ≫ d) = 0 := by
   rw [dq_universal h, eq_comm, dq_eq_dqSource_iff]
 
-/-- `Instanton.lean`'s `d_q` is `dqSource`. -/
-theorem categoricalQExtDeriv_dq_eq_dqSource {C' : Type u} [Category.{v} C']
+/-- `Instanton.lean`'s `d_q` is `dq` (paper order), by definition.
+
+    Replaces `categoricalQExtDeriv_dq_eq_dqSource` (`cqd.dq = dqSource …`),
+    which was `rfl` for the input-projection order and became false when
+    `CategoricalQExtDeriv.dq` was flipped to the paper's order on 2026-12-07. -/
+theorem categoricalQExtDeriv_dq_eq {C' : Type u} [Category.{v} C']
     [MonoidalCategory C'] [BraidedCategory C'] [Preadditive C']
     [Linear GroundRing.R_q C'] (cqd : CategoricalQExtDeriv C') :
-    cqd.dq = dqSource cqd.qinv cqd.d_classical cqd.proj_V := rfl
+    cqd.dq = dq cqd.qinv cqd.d_classical cqd.proj_V := rfl
 
-/-- `Instanton.lean`'s `d_q` meets the paper's two uniqueness conditions iff
-    `(1 − q⁻¹) • (d ≫ π_V − π_V ≫ d) = 0`. -/
+/-- The **input-projection** operator built from a `CategoricalQExtDeriv`'s
+    data (`dqSource`, what `Instanton.lean` called `d_q` before 2026-12-07)
+    meets the paper's two uniqueness conditions iff
+    `(1 − q⁻¹) • (d ≫ π_V − π_V ≫ d) = 0`. Since the flip, `cqd.dq` itself
+    always meets them (`QOU.CategoricalQExtDeriv.dq_universal_conditions`). -/
 theorem categoricalQExtDeriv_dq_universal_iff {C' : Type u} [Category.{v} C']
     [MonoidalCategory C'] [BraidedCategory C'] [Preadditive C']
     [Linear GroundRing.R_q C'] (cqd : CategoricalQExtDeriv C') :
-    (cqd.dq ≫ horiz cqd.proj_V = cqd.qinv • (cqd.d_classical ≫ horiz cqd.proj_V)
-        ∧ cqd.dq ≫ cqd.proj_V = cqd.d_classical ≫ cqd.proj_V)
+    (dqSource cqd.qinv cqd.d_classical cqd.proj_V ≫ horiz cqd.proj_V
+          = cqd.qinv • (cqd.d_classical ≫ horiz cqd.proj_V)
+        ∧ dqSource cqd.qinv cqd.d_classical cqd.proj_V ≫ cqd.proj_V
+          = cqd.d_classical ≫ cqd.proj_V)
       ↔ (1 - cqd.qinv) • (cqd.d_classical ≫ cqd.proj_V - cqd.proj_V ≫ cqd.d_classical)
           = 0 :=
   dqSource_universal_iff cqd.proj_V_idem
@@ -327,3 +356,60 @@ theorem dqSource_ne_dq_example : dqSource (-1 : ℤ) exD exPV ≠ dq (-1 : ℤ) 
 end Example
 
 end QOU.QExtDeriv
+
+/-! ## The universal property for a bundled `CategoricalQExtDeriv`
+
+Cited by `prop:categorical-q-ext-deriv-exists` and
+`prop:categorical-q-ext-deriv-unique` (owner card 2026-12-07). The two
+conditions are the blocks' (1) `π_H ∘ D = q⁻¹ π_H ∘ d` and (2)
+`π_V ∘ D = π_V ∘ d`, written diagrammatically. Idempotence of `π_V` is the
+structure's own field `proj_V_idem`, so no hypothesis is added. What stays a
+parameter: `π_V` is not constructed as `Θ_A ∧ ι_ξ`, and the source/target are
+one object `A`, not the graded pieces `Ωᵏ(A)`. -/
+
+namespace QOU.CategoricalQExtDeriv
+
+open CategoryTheory
+
+universe u v
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+  [Preadditive C] [Linear GroundRing.R_q C]
+
+/-- `cqd.dq` satisfies the two component conditions. -/
+theorem dq_universal_conditions (cqd : CategoricalQExtDeriv C) :
+    cqd.dq ≫ QExtDeriv.horiz cqd.proj_V = cqd.qinv • (cqd.d_classical ≫ QExtDeriv.horiz cqd.proj_V)
+      ∧ cqd.dq ≫ cqd.proj_V = cqd.d_classical ≫ cqd.proj_V :=
+  (QExtDeriv.dq_universal cqd.proj_V_idem cqd.dq).2 (QExtDeriv.categoricalQExtDeriv_dq_eq cqd)
+
+/-- **Existence** (`prop:categorical-q-ext-deriv-exists`): for every
+    `CategoricalQExtDeriv`, some `D : A ⟶ A` has horizontal part `q⁻¹` times
+    that of `d` and the same vertical part as `d` — namely `cqd.dq`. -/
+theorem exists_universal (cqd : CategoricalQExtDeriv C) :
+    ∃ D : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj,
+      D ≫ QExtDeriv.horiz cqd.proj_V = cqd.qinv • (cqd.d_classical ≫ QExtDeriv.horiz cqd.proj_V)
+        ∧ D ≫ cqd.proj_V = cqd.d_classical ≫ cqd.proj_V :=
+  ⟨cqd.dq, dq_universal_conditions cqd⟩
+
+/-- **Uniqueness, iff form**: `D` satisfies the two conditions iff `D = cqd.dq`. -/
+theorem universal_iff (cqd : CategoricalQExtDeriv C)
+    (D : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj) :
+    (D ≫ QExtDeriv.horiz cqd.proj_V = cqd.qinv • (cqd.d_classical ≫ QExtDeriv.horiz cqd.proj_V)
+        ∧ D ≫ cqd.proj_V = cqd.d_classical ≫ cqd.proj_V) ↔ D = cqd.dq := by
+  rw [QExtDeriv.categoricalQExtDeriv_dq_eq]
+  exact QExtDeriv.dq_universal cqd.proj_V_idem D
+
+/-- **Uniqueness** (`prop:categorical-q-ext-deriv-unique`): `cqd.dq` is the
+    unique `D` with the two conditions. -/
+theorem unique_universal (cqd : CategoricalQExtDeriv C) :
+    ∃! D : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj,
+      D ≫ QExtDeriv.horiz cqd.proj_V = cqd.qinv • (cqd.d_classical ≫ QExtDeriv.horiz cqd.proj_V)
+        ∧ D ≫ cqd.proj_V = cqd.d_classical ≫ cqd.proj_V :=
+  ⟨cqd.dq, dq_universal_conditions cqd, fun D hD => (universal_iff cqd D).1 hD⟩
+
+omit [Linear GroundRing.R_q C] in
+/-- `QExtDeriv.horiz` is `Instanton.lean`'s `proj_H`. -/
+theorem horiz_eq_proj_H (cqd : CategoricalQExtDeriv C) :
+    QExtDeriv.horiz cqd.proj_V = proj_H cqd := rfl
+
+end QOU.CategoricalQExtDeriv

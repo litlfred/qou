@@ -26,7 +26,7 @@
     "reeb",
     "commutator"
   ],
-  "leanRef": "qou:QOU.MassTheory.heisenberg_commutator",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.qHeisenberg_relation",
   "text": "heisenberg-commutator-prop.md",
   "leanSource": "heisenberg-commutator-prop.lean",
   "provenance": "authored"

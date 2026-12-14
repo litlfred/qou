@@ -15,7 +15,7 @@ No lighter charged lepton exists. The neutrino $T_{1,0}$ cannot absorb the elect
 
 ## Electron survival to heat death
 
-The [time reversal barrier](#rem:time-reversal-energy-barrier) prevents chirality reversal during the observable era ($1 < q < \infty$). The electron persists immortally from pair production to the cosmological boundary.
+The [energy barrier against chirality reversal](#rem:time-reversal-energy-barrier) holds throughout the observable era ($1 < q < \infty$). The electron persists immortally from pair production to the cosmological boundary.
 
 As the universe approaches heat death ($q \to 1$):
 

@@ -736,7 +736,7 @@
           "pagerank": 0.000137,
           "edge_span_max": 294,
           "edge_span_mean": 148,
-          "worst_target": "emits fwd-ref to quantum-observable-universe/information-theory: prop:photon-threading-mass"
+          "worst_target": "emits fwd-ref to quantum-observable-universe/information-theory: conj:photon-threading-mass"
         }
       }
     ],

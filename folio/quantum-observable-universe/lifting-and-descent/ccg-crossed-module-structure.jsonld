@@ -25,7 +25,7 @@
     "peiffer-identity",
     "gerbe-band"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.ccg_crossed_module_structure",
+  "leanRef": "qou:QOU.LiftingDescent.scalar_crossed_module",
   "text": "ccg-crossed-module-structure.md",
   "leanSource": "ccg-crossed-module-structure.lean",
   "provenance": "authored"

@@ -1,4 +1,6 @@
 import Mathlib.Tactic
+import QOU.EightfoldWay.TraceSplitting
+import QOU.EightfoldWay.MesonOctetTracelessSplit
 
 /-!
 # QOU.Eightfold.MesonOctet — meson-nonet dimension shadow (`3 ⊗ 3̄ = 8 ⊕ 1`)
@@ -43,5 +45,32 @@ theorem meson_octet_at_three :
     fundAntifundDim 3 = 9 ∧ adjointDim 3 = 8
       ∧ fundAntifundDim 3 = adjointDim 3 + 1 := by
   refine ⟨by decide, by decide, by decide⟩
+
+end QOU.Eightfold.MesonOctet
+
+namespace QOU.Eightfold.MesonOctet
+
+open CategoryTheory QOU.Eightfold.TraceSplitting
+
+/-- **`3 ⊗ 3̄ = 8 ⊕ 1` as a canonical splitting.** In any `k`-linear category, a
+    coevaluation `c : 𝟙 ⟶ V ⊗ V*` and pivotal evaluation `e` with `c ≫ e = d • 𝟙`,
+    `d ≠ 0`, give complementary idempotents `p = d⁻¹ (e ≫ c)` (the singlet, through
+    `c`) and `1 − p` (the octet, killed by `e`). For `U_q(sl₃)`, `d = [3]_q =
+    q² + 1 + q⁻²` is nonzero for every nonzero real `q`. The dimension count is
+    `9 = 8 + 1`. Irreducibility of the octet is not claimed. -/
+-- Ref: [leitner2026] eightfold-way/meson-octet-decomposition-proof.md
+theorem meson_octet_splitting {k : Type*} [Field k] {C : Type*} [Category C] [Preadditive C]
+    [Linear k C] {U W : C} (c : U ⟶ W) (e : W ⟶ U) (d : k) (h : c ≫ e = d • 𝟙 U)
+    (hd : d ≠ 0) :
+    proj c e d ≫ proj c e d = proj c e d ∧
+    coproj c e d ≫ coproj c e d = coproj c e d ∧
+    proj c e d + coproj c e d = 𝟙 W ∧
+    proj c e d ≫ coproj c e d = 0 ∧
+    c ≫ proj c e d = c ∧ c ≫ coproj c e d = 0 ∧ coproj c e d ≫ e = 0 ∧
+    (∀ q : ℝ, q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) ∧
+    fundAntifundDim 3 = adjointDim 3 + 1 :=
+  ⟨proj_idem c e d h hd, coproj_idem c e d h hd, proj_add_coproj c e d,
+    proj_comp_coproj c e d h hd, coev_comp_proj c e d h hd, coev_comp_coproj c e d h hd,
+    coproj_comp_ev c e d h hd, qint_three_ne_zero, meson_octet_at_three.2.2⟩
 
 end QOU.Eightfold.MesonOctet

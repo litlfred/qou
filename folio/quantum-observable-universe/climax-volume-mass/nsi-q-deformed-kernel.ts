@@ -10,8 +10,7 @@ export default lemma({
   uses: ["def:q-hodge-star"],
   proofs: ["prf:nsi-q-deformed-kernel"],
   authorNotes: [
-    { kind: "note", date: "2026-12-07", body: "Lean `nsi_q_deformed_kernel` takes the kernel hypothesis (K) from a field of its context structure, matching the statement; it places the pole at r = hbar_q, while the statement says |hbar_q| (for q < 1, hbar_q < 0 and a distance r >= 0 reaches only -hbar_q)." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `nsi_q_deformed_kernel` proves the hard singularity of $[2]_q/(r^2 - \\hbar_q^2)$ at $r = \\hbar_q$, and obtains the kernel identification from an assumed context field equating the categorical-mass kernel with the $q$-deformed commutator; that the categorical mass of a vortex filament inherits this kernel is not formalised." },
+    { kind: "note", date: "2026-12-07", body: "Lean `nsi_q_deformed_kernel` (in `lean/QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean`) matches the statement: $q$ lies in an ordered field (real $q$ is an instance) with $q \\neq 0, 1$, the kernel hypothesis (K) is the explicit hypothesis `hK` on the categorical-mass kernel `K_cat`, and the conclusion is the hard singularity of `K_cat` at chord separation $\\lvert\\hbar_q\\rvert$ (`nsi_q_kernel_hard_singularity_abs`; for $q < 1$, $\\hbar_q < 0$ and the kernel is even in $r$). Lean states the blow-up ($M < \\lvert K\\rvert$ near the pole); the order of the pole (simple, from $r^2 - \\hbar_q^2 = (r - \\lvert\\hbar_q\\rvert)(r + \\lvert\\hbar_q\\rvert)$) is not formalised. The `Filter.Tendsto` form over $\\mathbb{R}$ is in `QOU/Transcendental/BraidsAndKnots/NsiQDeformedKernelReal.lean`." },
     {
       kind: "note",
       date: "2026-08-07",

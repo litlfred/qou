@@ -324,7 +324,27 @@
         "reviewed_sha": "e6d36f212c78a12543a1351d1db4ce025309166b",
         "evidence": "Reads aloud cleanly."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "01f239f40608",
+          "ts": "d22af668f91e",
+          "lean": "7a11c06bb0c9",
+          "lean_statement": "a5baac12bb32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:48.784Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "volume_rotate: for every ideal tetrahedron T (shape in the upper half plane), vol(1/(1-z)) = vol(z) with vol = Λ(θ1)+Λ(θ2)+Λ(θ3); its proof uses rotate_angles (θ1,θ2,θ3 of the relabelled shape are θ2,θ3,θ1 of z). Sorry-free, standard axioms only."
+      }
     ]
   },
-  "updated_at": "2026-08-22T05:04:30.861Z"
+  "updated_at": "2026-12-07T19:13:48.784Z"
 }

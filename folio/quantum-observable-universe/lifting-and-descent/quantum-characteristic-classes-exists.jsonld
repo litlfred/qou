@@ -24,7 +24,7 @@
     "characteristic-classes",
     "cohomology"
   ],
-  "leanRef": "qou:QOU.QuantumCharClasses.exists",
+  "leanRef": "qou:QOU.QuantumCharClasses.defect_is_band_cocycle",
   "text": "quantum-characteristic-classes-exists.md",
   "leanSource": "quantum-characteristic-classes-exists.lean",
   "provenance": "authored"

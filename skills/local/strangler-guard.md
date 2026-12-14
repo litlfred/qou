@@ -5,7 +5,8 @@ description: >-
   ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on
   main, or when starting or closing a strangler migration (transcendental
   boundary, per-theorem transcendental, generic base ring, MathlibExt namespace,
-  divided powers, Coev routing, local classical use). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
+  divided powers, Coev routing, local classical use, pre-transcription functor
+  boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
   change itself adds are reported, and refuses baseline growth.
 ---
 
@@ -51,6 +52,13 @@ compares against an origin/main that is ahead of HEAD.
   2026-11-27). Repoint content-block siblings' imports.
 - **base-ring:** restate over a generic `CommRing R` (units where you divided);
   if the file is typed over ℝ/ℂ in substance, it belongs behind the boundary.
+  Ring first: a field-only step becomes a named hypothesis discharged in a
+  separate instantiation lemma (`qou-lean-rules` §7c).
+- **divided-power** (owner 2026-12-07, *"No fractions. Lots doing divided
+  powers. Follow corpus"*): no rational constant enters a ring statement as
+  `⅟n`, `Invertible n` or `Ring.inverse n`; clear the denominator or state it
+  with divided powers, following the corpus's divided-power files
+  (`qou-lean-rules` §7c).
 - **mathlibext-namespace:** use the namespace Mathlib would use, or move the
   file out of `MathlibExt/` if it is QOU-specific.
 - **transcendental-per-theorem** (owner 2026-12-04): move algebraic lemmas of the
@@ -58,6 +66,12 @@ compares against an origin/main that is ahead of HEAD.
   convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
   per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
   See `qou-lean-rules` §7e.
+  Grown modules (owner 2026-12-11, card "Core moves, then split per
+  precedent"): after the Core moves, the leftover archimedean statements may be
+  split one per module as in c32c2d784 (chain under `<File>/`, names unchanged,
+  defs/private/classical items and algebra stay in the main file, importers keep
+  the main import beside the chain end). Check `lean-duplicate-fqn-audit.py`
+  and `strangler-ratchet-diff.py` before handing over. Example: #13564.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
@@ -85,10 +99,41 @@ compares against an origin/main that is ahead of HEAD.
   write `exact absurd h (by omega)` rather than letting `omega` close a goal that
   is not arithmetic (that reaches `Classical.choice`). After a drop, lower the
   baseline with `scripts/local-classical-ratchet.py --shrink`.
+- **result-completeness** (owner 2026-12-07, issue #13032): every result is
+  proved here (statement, narrative proof, resolving `lean.ref`, a current
+  agreeing QA verdict), a conjecture with a bean, or `provedIn` an external
+  paper. The fix for each finding is in
+  [`result-completeness`](result-completeness.md). After a drop, lower the
+  baseline with `scripts/result-completeness-ratchet.py --update`.
+- **pre-transcription** (owner 2026-12-08, milestone `qou-5vkl` / `qou-pt00` /
+  `qou-pt01`): enforces the Bruguières–Bressler functor-boundary stratification
+  `T0 -> T1 -> T2 -> T3 -> T4 (-> T5)` across `QOU/`. Files under
+  `QOU/PreTranscription/T0*`, `T1*`, `T2*` must stay at or below their hard stage
+  ceiling (`T0`: zero rings/linearity/modules/matrices; `T1`: ring-free
+  `Setoid`/`Quotient`/`ObservableQuotient`; `T2`: `[CommRing R]` /
+  `[Preadditive D] [Linear R D]` / `[Ring E] [Algebra R E]` with zero
+  `Module`/`LinearMap`/`ModuleCat`/`TensorProduct`/`Matrix`/`[Field]`), and
+  existing tracked modules in `docs/audits/pre-transcription-baseline.json`
+  never regress to a higher stage (`GREW`). Fix a finding by uplifting the new
+  material to `[Preadditive D] [Linear R D]` / `[CommRing R]` (`T2`) or keeping
+  `ModuleCat` (`T3`) and `Matrix`/`[Field]` (`T4`) in post-transcription modules.
+  After uplifting an existing module to a lower stage, lock in the gain with
+  `python3 scripts/pre-transcription-audit.py --shrink`.
+- **matrix-use** (owner 2026-12-12, *"change all lean Matrix uses to End() uses
+  where possible"*): restate structural statements over a `Monoid` / `Module.End`
+  and keep entry literals in a thin concrete file. Technique, applicability test,
+  shard procedure and inventory: [`matrix-to-end`](matrix-to-end.md). After a
+  drop, lower the baseline with `scripts/matrix-use-ratchet.py --shrink`.
+- **Choosing where to strangle** (owner 2026-12-12): rank shards with
+  `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
+  counts over modules reachable from `QOU.lean`, import-cycle check, directory
+  cut points), not by hand. Report the ranking method in the PR body.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
-  rename). Say so in the PR body with a line `Strangler-admit: <ratchet> <n> —
+  rename), or a new file whose types come from a stack already excepted as
+  field-bound, with the exception naming that stack's bean (owner card
+  2026-12-11, first case #13460 tied to hkmt). Say so in the PR body with a line `Strangler-admit: <ratchet> <n> —
   <reason>` so the merging agent can accept it.
 
 Never weaken a statement, add `sorry`, an `axiom`, a trivial `True` or
@@ -125,3 +170,23 @@ merges.
    baseline. Closing does not end the work: this guard is what keeps it closed.
 3. When a ratchet goes red on main, find the PR that crossed (the diff tool on
    each recent merge), tell its thread, and fix forward.
+
+## Where the technique lives now (2026-12-12)
+
+The general process, the Lean specialisation and one technique skill per
+strangler are in the knowledge graph, not here: `code-strangulation`
+(cat-harness `sdlc-core`, process `Process_CodeStrangulation`),
+`lean-strangler` (folio-assistant-sci, process `Process_LeanStrangler`) and
+`lean-strangler-<id>` for each ratchet above, including `matrix-to-end`.
+qou's milestones are instances, recorded with their beans and PRs in
+[`docs/coordination/strangler-instances.json`](../../docs/coordination/strangler-instances.json).
+This file stays the qou preflight; where it and a KG skill disagree, the KG
+skill wins.
+
+Rules added 2026-12-12: choose the next shard by ranking with the
+`graph-detanglement` skill (downstream count, cut points, cycles), not by hand;
+state Matrix uses as `Module.End` statements over a commutative ring with
+freeness only where needed (owner: generality, not shorter proofs); one git
+worktree per agent; after a rebase-merge, merge main into stacked branches
+instead of rebasing them; run `strangler-ratchet-diff.py` in the background
+(about 5 minutes).

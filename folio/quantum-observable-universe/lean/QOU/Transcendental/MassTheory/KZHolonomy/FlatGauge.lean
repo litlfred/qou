@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.SegPathMem
 
 /-!
 # Conjugate monodromy gives a single-valued differentiable gauge
@@ -20,39 +20,20 @@ Riemann–Hilbert correspondence in the smooth category, proved from Mathlib's c
 theory and the corpus's flat transport; no analytic input beyond `IsFlatOn` is used.
 
 (The algebraic upgrade, `g` rational on `Conf_n`, is Deligne's theorem and is not proved here.)
+
+The earlier steps of this file are a chain of modules under `FlatGauge/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 hasFDerivAt_flatGauge
 -/
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-
 namespace KZHolonomy
-
 open Set Metric _root_.MathlibExt
-
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
   {ω₁ ω₂ : E → E →L[ℝ] A} {ω₁' ω₂' : E → E →L[ℝ] E →L[ℝ] A} {D : Set E}
-
-theorem radialTransport_self_of_mem {ω : E → E →L[ℝ] A} {ω' : E → E →L[ℝ] E →L[ℝ] A}
-    (hD : IsOpen D) (hfl : IsFlatOn ω ω' D) (y : D) : radialTransport ω y.1 y.1 = 1 := by
-  have hu := isUnit_radialTransport_of_convex (convex_ball y.1 (ballRadius hD y))
-    (hfl.mono' (ball_subset hD y)) (mem_ball_self (ballRadius_pos hD y))
-    (mem_ball_self (ballRadius_pos hD y))
-  have h := congrArg (fun u : Aˣᵐᵒᵖ => (u.unop : A)) ((flatCocycle hD hfl).P_self y)
-  simpa [flatCocycle_P, radialUnit_val hu] using h
-
-/-- The straight segment from `y` to `z` inside `D`, when it lies in the cocycle ball of `y`. -/
-noncomputable def segPath (hD : IsOpen D) (y : D) (z : E) (hz : z ∈ ball y.1 (ballRadius hD y)) :
-    Path y ⟨z, ball_subset hD y hz⟩ where
-  toFun t := ⟨y.1 + (t : ℝ) • (z - y.1), ball_subset hD y
-    ((convex_ball y.1 _).add_smul_sub_mem (mem_ball_self (ballRadius_pos hD y)) hz t.2)⟩
-  continuous_toFun := by fun_prop
-  source' := by ext; simp
-  target' := by ext; simp
-
-theorem segPath_mem (hD : IsOpen D) (y : D) (z : E) (hz : z ∈ ball y.1 (ballRadius hD y))
-    (t : unitInterval) : (segPath hD y z hz t).1 ∈ ball y.1 (ballRadius hD y) :=
-  (convex_ball y.1 _).add_smul_sub_mem (mem_ball_self (ballRadius_pos hD y)) hz t.2
 
 variable (hD : IsOpen D) (h₁ : IsFlatOn ω₁ ω₁' D) (h₂ : IsFlatOn ω₂ ω₂' D)
   [PathConnectedSpace D] (x₀ : D) (c : Aˣᵐᵒᵖ)

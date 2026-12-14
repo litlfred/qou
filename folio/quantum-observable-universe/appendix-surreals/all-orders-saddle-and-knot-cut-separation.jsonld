@@ -31,7 +31,7 @@
     "amphichiral-parity",
     "hyperbolic-volume"
   ],
-  "leanRef": "qou:QOU.Core.AllOrdersSaddleAndGenericKnotCuts.five_canonical_knots_pairwise_nonisomorphic",
+  "leanRef": "qou:QOU.Core.AllOrdersSaddleAndGenericKnotCuts.all_orders_saddle_and_knot_cut_separation",
   "text": "all-orders-saddle-and-knot-cut-separation.md",
   "provenance": "authored"
 }

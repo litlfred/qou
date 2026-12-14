@@ -159,8 +159,9 @@ structure QFlatConnection (M : Type u) where
 structure QHeckeOperator (M : Type u) where
   /-- The substrate parameter. -/
   sp : ArchimedeanAetherField M
-  /-- The Hecke algebra governing the operators. -/
-  hecke : QOU.PathIntegrals.HeckeAlgebra
+  /-- The Hecke parameter governing the operators; the algebra is
+      `hecke.carrier` (`QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`). -/
+  hecke : QOU.PathIntegrals.GenericHeckeParameter
   /-- Consistency: the Hecke parameter matches the substrate at
       a distinguished base point. -/
   basePoint : M

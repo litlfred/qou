@@ -14,6 +14,6 @@ export default proposition({
     "gram-matrix",
   ],
   lean: {
-    ref: "qou:QOU.BraidsKnots.markov_trace_ratio_exact",
+    ref: "qou:QOU.MassTheory.Backing.MarkovTraceRatioExact.markov_trace_ratio_exact",
   },
 });

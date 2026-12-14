@@ -38,7 +38,7 @@
     "kennelly",
     "schur-complement"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.KronGroebnerElimination.kron_groebner_elimination_package",
+  "leanRef": "qou:MathlibExt.Electrical.KronGroebnerElimination.kron_groebner_elimination_full",
   "text": "kron-groebner-elimination.md",
   "provenance": "authored"
 }

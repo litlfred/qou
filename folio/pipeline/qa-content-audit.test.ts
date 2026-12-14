@@ -19,6 +19,8 @@ describe("owner 2026-12-01: content-QA criteria", () => {
   it("Q3 flags tier words outside the SKOS vocabularies", () => {
     expect(cls(scanBlock("This identification is speculative.", {}))).toEqual(["Q3"]);
     expect(cls(scanBlock("The value is essentially derived.", {}))).toEqual(["Q3"]);
+    expect(cls(scanBlock("See [the Kummer filtration](speculative-open-problems:conj:q-gl-kummer-filtration).", {}))).toEqual([]);
+    expect(cls(scanBlock("The [reformulations](#sec:surreal-speculative) give two.", {}))).toEqual([]);
     expect(cls(scanBlock("The value is derived; the row is conditional.", {}))).toEqual([]);
   });
   it("Q4 flags process notes in narrative prose", () => {

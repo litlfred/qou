@@ -1,4 +1,4 @@
-The two sectors of [the generation dictionary](#prop:lepton-meson-torus-knot-dictionary) are compared with measured masses through different observables.
+The two sectors of [the generation dictionary](#def:lepton-meson-torus-knot-dictionary) are compared with measured masses through different observables.
 
 | Feature | Lepton ($H_2$) | Meson ($H_3$) |
 |---|---|---|

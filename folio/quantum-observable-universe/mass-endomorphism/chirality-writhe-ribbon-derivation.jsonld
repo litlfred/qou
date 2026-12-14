@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chirality-writhe-ribbon-derivation",
+  "kind": "proposition",
+  "title": "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chirality-writhe-ribbon-derivation"
+  ],
+  "cites": [
+    "references/mathas1999",
+    "references/kassel1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "chirality",
+    "writhe",
+    "ribbon",
+    "kauffman-framing",
+    "derivation",
+    "term-5"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
+  "text": "chirality-writhe-ribbon-derivation.md",
+  "provenance": "authored"
+}

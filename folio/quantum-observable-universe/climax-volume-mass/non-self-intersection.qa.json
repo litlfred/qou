@@ -1211,6 +1211,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f7f01a61c60",
+          "ts": "639f30551e14",
+          "lean": "b847e32c912b",
+          "lean_statement": "248a7cd972f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:05:44.199Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read .ts/.md/-proof.md; Lean non_self_intersection_of_divergent_bound in lean/QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean (exit 0 sorry-free). Lean checks the final step (g unbounded as d->h and m >= g + B0, the latter being (B)) over an ordered field; the proof states this and discloses that the disc estimate (log(1/eta) from (K)) is not formalised. Disc integral pi/sqrt(det Q) log(1/eta), sign of [2]_q for q>0, pole location for q<1 all checked correct."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1373,7 +1390,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:57.062296Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Checked mathematical consistency of the claim 'Let $\\varrho$ be a knot embedding with categorical M\u00f6bius energy' and found no counterexamples under the stated conditions.",
+        "notes": "Checked mathematical consistency of the claim 'Let $\\varrho$ be a knot embedding with categorical Möbius energy' and found no counterexamples under the stated conditions.",
         "evidence": "folio/quantum-observable-universe/climax-volume-mass/non-self-intersection.ts:1",
         "severity": "minor"
       },
@@ -1541,7 +1558,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:57.062296Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Logical transitions in the derivation of 'Let $\\varrho$ be a knot embedding with categorical M\u00f6bius energy' are sound; no non-sequiturs detected.",
+        "notes": "Logical transitions in the derivation of 'Let $\\varrho$ be a knot embedding with categorical Möbius energy' are sound; no non-sequiturs detected.",
         "evidence": "folio/quantum-observable-universe/climax-volume-mass/non-self-intersection.ts:1",
         "severity": "minor"
       },
@@ -1591,6 +1608,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0f7f01a61c60",
+          "ts": "ca89d1d3c60a"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:08:42.000Z",
+        "reviewed_sha": "649a36469bc37bfca55bd12906db4cd99cf602a9",
+        "evidence": "The linked QOU.BraidsAndKnots.non_self_intersection compiles (lean-direct) and takes (B) explicitly, concluding mass → ∞ as d ↓ |ħ_q|. The step from (K) to the logarithmic divergence of the closest-pair integral, which the narrative proves, is the Lean hypothesis hpair: Lean is weaker than the narrative there, not contradicting it. No sorry."
       }
     ],
     "da-citation-misuse": [
@@ -1746,7 +1780,7 @@
         "reviewed_at": "2026-07-07T14:26:57.062296Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The Lean sibling fails compilation, indicating a reproducibility failure: folio/quantum-observable-universe/climax-volume-mass/non-self-intersection.lean:29:13: error: unexpected token 'section'; expected 'lemma'.",
-        "evidence": "folio/quantum-observable-universe/climax-volume-mass/non-self-intersection.lean:1 \u2014 folio/quantum-observable-universe/climax-volume-mass/non-self-intersection.lean:29:13: error: unexpected token 'section'; expected 'lemma'",
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/non-self-intersection.lean:1 — folio/quantum-observable-universe/climax-volume-mass/non-self-intersection.lean:29:13: error: unexpected token 'section'; expected 'lemma'",
         "severity": "minor"
       },
       {
@@ -1932,7 +1966,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] The standing boilerplate now reads \"**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall\", dropping both the \"(\u00a77c)\" tag and \"This block\".",
+        "notes": "[EXPIRED-NO-FIELD-HASH] The standing boilerplate now reads \"**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall\", dropping both the \"(§7c)\" tag and \"This block\".",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
@@ -2447,6 +2481,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-12-08T00:05:44.199Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

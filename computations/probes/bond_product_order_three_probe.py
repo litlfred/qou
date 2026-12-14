@@ -161,6 +161,11 @@ ZN = {"3p": (3, 0), "T": (1, 2), "3He": (2, 1), "3n": (0, 3), "pnp": (2, 1)}
 UNSORTED = {"pnp"}
 
 KIND = {"pp": "sigma", "pn": "averaged_weighted", "nn": "sigma_inv"}
+# The labels are canonical ctypes handed to `letter_d_series`; pin them to the
+# canonical set so a renamed or retired ctype fails here (bean qou-odkf).
+from canonical_braid_crossings import CTYPES  # noqa: E402
+
+assert set(KIND.values()) <= set(CTYPES), sorted(set(KIND.values()) - set(CTYPES))
 
 
 def pmul(a: list[F], b: list[F]) -> list[F]:

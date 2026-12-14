@@ -30,7 +30,7 @@
     "lagrangian",
     "decomposition"
   ],
-  "leanRef": "qou:QOU.Core.qou_canonical_action",
+  "leanRef": "qou:QOU.CanonicalAction.qou_canonical_action",
   "text": "qou-canonical-action.md",
   "leanSource": "qou-canonical-action.lean",
   "provenance": "authored"

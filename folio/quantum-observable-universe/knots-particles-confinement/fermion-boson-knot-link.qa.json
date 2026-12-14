@@ -1368,6 +1368,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Dangling ref: `QOU.Braiding.fermion_boson_knot_link` is declared nowhere. The sibling has no namespace and proves only gcd(2,n)=1 ↔ n odd. α_V and fermion/boson are not encoded. Proof: the even-n case asserts that the two components have \"opposite vertical winding ±1\". That is unargued, and for the standard torus-link orientation both components are parallel (n/2,1) curves. \"T(2,n) on Bring's surface\" is not defined (torus links live on a torus). The proof file carries a spin-statistics physics section after □"
+      },
+      {
+        "field_hash": {
+          "md": "e5bdc8974cca",
+          "ts": "843295dfa5ab",
+          "lean": "a45d935be603",
+          "lean_statement": "f4cae31fbbea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-C",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:30.461Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: closure of σ0^n ∈ B2 has gcd(2,n) components; knot iff n odd, two-component link iff n even. Lean fermion-boson-knot-link.lean:121-123 't2_knot_iff_odd_link_iff_even (n : ℕ) : (closureComponents (braidPerm 1 (t2Braid n)) = 1 ↔ n % 2 = 1) ∧ (... = 2 ↔ n % 2 = 0)' with t2Braid n = σ 0 ^ n (:76), closureComponents = number of orbits of ⟨π⟩ (BraidKnotOctonion/ClosureComponentsSignInvariant.lean:175-179, the standard closure-component count), and :108 t2_closure_components giving gcd(2,n). Component count is derived from the braid permutation, not defined as gcd; holds for all n (generalises n ≥ 2). prf argues the same orbit computation.",
+        "notes": "The gcd(2,n) count is t2_closure_components, not the ref; it follows from the ref's two iffs but could be added as a conjunct."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2905,6 +2923,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:09:03.031Z",
+  "updated_at": "2026-12-07T23:45:30.461Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

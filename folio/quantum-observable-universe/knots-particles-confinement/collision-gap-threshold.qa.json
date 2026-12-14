@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af05a68db1a7",
+          "ts": "ba774dd444e2",
+          "lean": "f26e3208c73d",
+          "lean_statement": "a0e2a72d441b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:51.719Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Item 5 (collision-gap-threshold.md:7) 'the least height at which two states are joined is an ultrametric on states, so the confined states form a tree'. Lean conjunct (collision-gap-threshold.lean:72-73) is only 'Reach Adj h L a b → Reach Adj h M b c → Reach Adj h (max L M) a c': no least-joining-height function, no symmetry in the conjunct, no tree. As phrased the claim overreaches: d(a,a) = ht(a) ≠ 0, so it is not literally an ultrametric. Items 1-4 agree (allowed_iff_gap_le, allowed_threshold, allowedConf_imp_allowed, gap_reverse in ℤ).",
+        "notes": "Narrow item 5 to what Lean proves: 'joining heights compose by max: joined below L and below M gives joined below max(L,M)' (optionally add reach_symm to the conjunct), dropping 'ultrametric' and 'tree'; or define the least joining height and prove symmetry + strong triangle inequality and state d(a,a)=ht(a)."
+      },
+      {
+        "field_hash": {
+          "md": "9578aef6291f",
+          "ts": "f366ad46f056",
+          "lean": "e98fae86e2e9",
+          "lean_statement": "b3b198a7b849"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:41.288Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "All five items match collision-gap-threshold.lean:149-190 (collision_gap_threshold) over CollisionBarrier.lean defs (Allowed = Confined a ∧ Confined b ∧ Reach (h a + E); gap = Nat.find): (1) allowed_iff_gap_le; (2) allowed_threshold; (3) AllowedConf → gap ≤ E; (4) gap_reverse in ℤ with symmetric moves (from def:collision-transition 'symmetric move relation'), proved by omega from two gap minimality facts; (5) reach_ultrametric plus joinHt = sInf with self=0 (empty path, convention stated in both), max_le_joinHt for a≠b, symm, strong triangle. Sorry-free, substantive; narrative proof argues the same three path facts."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:38:41.288Z"
+}

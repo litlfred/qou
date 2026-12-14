@@ -33,7 +33,7 @@
     "liouville-bound",
     "kashaev-invariant"
   ],
-  "leanRef": "qou:QOU.Core.StagedSurrealLawvereCut.StagedCut.no_hom_w0_to_w2",
+  "leanRef": "qou:QOU.Core.StagedSurrealLawvereCut.staged_surreal_lawvere_cuts",
   "text": "staged-surreal-lawvere-cuts.md",
   "provenance": "authored"
 }

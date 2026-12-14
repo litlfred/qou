@@ -2,17 +2,20 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `StableAtom.decidable` proves only that the structure `StableAtom R` is inhabited, by a witness with feasibility set to false; the decidability of stability at fixed generic $q$ is not formalised." },
+    { kind: "caveat", date: "2026-12-08", body: "The Lean declaration StabilityDatum.decideStable_iff proves that the computable procedure decideStable returns true exactly on the stable data, over a linearly ordered commutative ring with a floor (it runs under #eval over Q). The data (normal-form coefficients, change of basis to the primitive operators, energies, Gram matrix) enter as given elements of R: their computation from H_n(q), including the Diamond Lemma termination of the normal-form reduction (bergman1978, bokut2001), is not formalised (bean qou-ja3t). The stability predicate is the statement's reading of def:stable-atom at the confinement level, expressed in these data; it is not the def:stable-atom Lean carrier." },
   ],
   label: "prop:stable-atom-decidable",
-  title: "Stability is decidable for any (Z, N) at fixed q",
-  lean: { ref: "qou:QOU.BraidKnot.StableAtom.decidable",
+  title: "Stability is decidable from the normal-form data at fixed q",
+  lean: { ref: "qou:QOU.BraidKnot.StableAtomDecidable.StabilityDatum.decideStable_iff",
     validation: "not_checked",
   },
   uses: [
     // The predicate whose decidability is claimed; without it the statement
     // has no subject.
     "def:stable-atom",
+    "def:confinement-level",
+    "def:hecke-normal-form",
   ],
+  cites: ["bergman1978", "bokut2001"],
   tags: ["decidability", "stability", "ilp", "atom"],
 });

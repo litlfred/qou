@@ -32,13 +32,26 @@ U = αC, V = βS, W = γU⁻¹V⁻¹ (N × N).
 - **P3.** The central values are e(N,0,0) = α^N, e(0,N,0) = β^N, e(0,0,N) = γ^N/(αβ)^N and
   e(2N,2N,2N) = γ^{2N}. Every triple is attained, so setting them to Bring's classical square-root shears
   (u, v, w) of `bring_q_geodesics/bring_shears.py` gives an irreducible N-dimensional representation in which
-  **T_N(ρ(T_ab)) = T_N(ρ(T_bc)) = (2 + 5φ)·I, T_N(ρ(T_ca)) = (12 + 20φ)·I**, and the boundary satisfies
+  **T_N(ρ(T_ab)) = T_N(ρ(T_bc)) = −(2 + 5φ)·I, T_N(ρ(T_ca)) = −(12 + 20φ)·I** (corrected, see below), and the boundary satisfies
   γ^{2N} = (uvw)² = m with m² − (648 + 1050φ)m + 1 = 0. This is Bring's representation: the
   Casimir value is fixed by an N-th root of Bring's boundary multiplier.
 
 Deviation from the preregistration: the first run used U = αS, V = βC, which gives UV = q⁻¹VU (shift
 direction). P1 failed and I corrected it to U = αC, V = βS before reading P2/P3. PREREG.md was edited to
 match; this note records the change.
+
+## Correction (2026-12-07, after PR #13031 merged)
+
+The first version of P3 (and of `rem:bring-systole-torus-skein`) said +(2 + 5φ)·I. That was read off P2 without
+an explicit check. P2 is right: it compares with the central values of the two-letter monomials. But for odd N,
+e(N,N,0) = h^{−N²} e(N,0,0) e(0,N,0) = −xy, because h^{N²} = −1. The explicit check now in `rep.py`
+(lines "P3 T_N(rho(T_..))", all True for N = 3, 5, exact) gives
+T_N(ρ(T_ef)) = −(x_e x_f + 1/(x_e x_f) + x_f/x_e)·I in the single-letter central values x, y, z.
+So with x, y, z = u, v, w the values are −(2 + 5φ), −(2 + 5φ), −(12 + 20φ). This is the Kauffman bracket
+sign (A = −1 sends a curve to −tr). No sign choice of x, y, z makes all three positive: that would need
+εη = ηζ = ζε = −1 together with η = −ε, ζ = −η, ζ = −ε. Since T_N is odd, −ρ(T) carries the plus signs.
+A 40-digit numerical check with the actual 5 × 5 matrices at Bring's shears agrees (all eigenvalues of
+ρ(T_ab) have T_5 = −10.0901699… = −(2 + 5φ)).
 
 ## Not shown
 

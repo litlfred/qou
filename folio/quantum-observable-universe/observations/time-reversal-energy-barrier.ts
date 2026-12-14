@@ -1,12 +1,23 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
+  authorNotes: [
+    { kind: "refined-framing", date: "2026-12-07", body: "Reworded to the owner rulings of 2026-12-07: crossing reversal is parity P, word reversal is time reversal T, braid inversion is PT. The former reading \"time reversal corresponds to chirality reversal\" is withdrawn; the barrier is a barrier against chirality reversal, which on the palindromic electron word is braid inversion. Title reworded accordingly; the label is kept so links survive. No number and no E_flip statement changed. Left for the owner: the composite-fermion item 1 (the Borromean word is conjugate to its mirror, `borromean_isConj_mirror`, so the mirror does not separate the proton class), the neutrino row (its closure is the amphichiral unknot; only the framing changes sign), and the trefoil-first wording for the electron.", see: "docs/audits/2026-12-07-antiparticle-cp-image.md" },
+    { kind: "status", date: "2026-12-07", body: "Owner, 2026-12-07: \"Fix all issues and keep trying to close gaps.\" The three items left above are now restated. Composite fermions: the Borromean rings are amphichiral (Rolfsen App. C; `borromean_isConj_mirror`), the constituents are unknots, so E_flip(p) = E_flip(n) = +infinity no longer follows from the link type; the block says so, and names the strand weights (C, not a chirality reversal) and the oriented Hopf summand as the only remaining differences. The former Milnor-invariant and constituent-trefoil items are withdrawn. Electron: now the oriented Hopf-link closure of sigma0 sigma1 sigma0 (linking number +1 against -1); the trefoil is mentioned only as the backup. Neutrino row: no link-type barrier; only the framing sign changes. The block's claim now holds for chiral oriented closures (electron, meson, muon, tau) only; the title is kept pending the owner.", see: "docs/audits/2026-12-07-antiparticle-cp-image.md" },
+  ],
   label: "rem:time-reversal-energy-barrier",
-  title: "Time reversal requires infinite energy in the observable sector",
+  title: "Chirality reversal requires infinite energy in the observable sector",
   interprets: "prop:antiparticle-crossing-reversal",
-  uses: ["rem:pair-creation-energy"],
+  uses: [
+    "rem:pair-creation-energy",
+    "conj:p-from-braid-mirror",
+    "prop:t-from-trace-cyclicity",
+    "def:antineutrino-knot",
+    "def:categorical-proton",
+  ],
+  cites: ["rolfsen", "milnor1954"],
   tags: [
-    "time-reversal", "energy-barrier", "topological-protection",
+    "time-reversal", "parity", "chirality-reversal", "energy-barrier", "topological-protection",
     "electron", "proton", "neutron", "feynman-stueckelberg",
   ],
 });

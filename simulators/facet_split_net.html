@@ -310,6 +310,9 @@ if(window.QouSim){
     figure:st.view==="3d"?"#s3d":st.view==="one"?"#sone":"#snet",
     lean:["qou:MathlibExt.Electrical.FacetStellarCotan.child_share","qou:MathlibExt.Electrical.FacetStellarCotan.qBarycentre_weights"],
     uses:["prop:facet-stellar-area-split"],empiricalInputs:false,
+    mirrors:["computations/probes/facet-subdivision/sqrt3_tet_probe.py"],
+    getData:()=>{const b=build();return{precision:"double",q:st.q,depth:st.depth,centre:st.centre,flipped:b.flipped,
+      triangles:b.tris.map(t=>({facet:t.fi,word:t.word,share:t.share})),edgeWeights:b.edges.map(e=>e.w)}},
     getParams:()=>({view:st.view,depth:st.depth,centre:st.centre,flip:st.flip,q:+st.q.toFixed(2),yaw:+st.yaw.toFixed(3),pitch:+st.pitch.toFixed(3)})});
   QouSim.ready();
 }

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ram2006",
+  "type": "article-journal",
+  "title": "Alcove Walks, Hecke Algebras, Spherical Functions, Crystals and Column Strict Tableaux",
+  "author": [
+    {
+      "family": "Ram",
+      "given": "Arun"
+    }
+  ],
+  "container-title": "Pure and Applied Mathematics Quarterly",
+  "volume": "2",
+  "issue": "4",
+  "page": "963-1013",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.4310/pamq.2006.v2.n4.a4",
+  "URL": "https://doi.org/10.4310/pamq.2006.v2.n4.a4",
+  "note": "CrossRef-verified DOI 10.4310/pamq.2006.v2.n4.a4 (arXiv:math/0601343). Establishes positively folded alcove-walk expansions in Iwahori-Hecke algebras."
+}

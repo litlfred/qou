@@ -2,6 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Split (owner card 2026-12-07, verbatim: \"Split it\"; thread \"Back knots, observation and fluid proofs with Lean\"). This proposition keeps the proved topological part: the closure of $\\sigma_0^n \\in B_2$ is a knot iff $n$ is odd and a two-component link iff $n$ is even (Lean t2_knot_iff_odd_link_iff_even). The identification of knots with fermions and two-component links with bosons moved to conj:fermion-boson-weight (bean qou-9y6i), with the spin-statistics reading and the scope paragraph on the electron." },
+    { kind: "status", date: "2026-12-07", body: "Lean ref repointed from fermion_iff_odd, where the component count of T(2,n) is defined as gcd(2,n), to t2_knot_iff_odd_link_iff_even in fermion-boson-knot-link.lean, where the count is derived: the closure of $\\sigma_0^n \\in B_2$ has as many components as the strand permutation has orbits, and that is gcd(2,n). The identification of one-component closures with $\\alpha_{\\neq 0} \\neq 0$ (fermions) and two-component closures with $\\alpha_{\\neq 0} = 0$ (bosons) is still not formalised; the proof block calls it asserted (bean qou-9y6i). Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration fermion_iff_odd proves that the closure $T(2,n)$, $n \\ge 2$, has one component if and only if $n$ is odd; the identification of one-component closures with $\\alpha_{\\neq 0} \\neq 0$ (fermions) and two-component closures with $\\alpha_{\\neq 0} = 0$ (bosons) is not formalised." },
     {
       kind: "note",
@@ -13,7 +15,7 @@ export default proposition({
   ],
   label: "prop:fermion-boson-knot-link",
   title:
-    "Fermions are knots, bosons are links",
+    "The closure of $\\sigma_0^n \\in B_2$ is a knot for odd $n$ and a two-component link for even $n$",
   tags: [
     "fermion",
     "boson",
@@ -24,7 +26,7 @@ export default proposition({
     "reeb-flow",
     "vertical",
   ],
-  lean: { ref: "qou:fermion_iff_odd",
+  lean: { ref: "qou:QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even",
     validation: "not_checked",
   },
   uses: ["def:borromean-baryon"],

@@ -1,24 +1,23 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
+export default definition({
   authorNotes: [
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
-  label: "prop:quantum-dilogarithm-volume",
+  label: "def:quantum-dilogarithm-volume",
+  renamedFrom: ["prop:quantum-dilogarithm-volume"],
+  defines: ["quantum-dilogarithm-volume"],
   title:
-    "Nuclear energy from the quantum dilogarithm of the Markov trace",
+    "Quantum dilogarithm volume of the Markov trace",
   tags: [
     "quantum-dilogarithm",
     "volume",
     "markov-trace",
     "generator-volume",
     "intensive",
-    "binding-energy",
-    "q-value",
-    "topological-mass",
   ],
-  lean: { ref: "qou:QOU.Archimedean.quantum_dilogarithm_volume",
+  lean: { ref: "qou:QOU.Archimedean.quantumDilogarithmVolume",
     validation: "not_checked",
   },
-  uses: ["thm:markov-trace-factorization", "conj:quantum-dilogarithm", "conj:topological-mass-formula"],
+  uses: ["thm:markov-trace-factorization"],
 });

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T09:34:49.561308+00:00",
-  "commitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
+  "computedAt": "2026-12-10T19:36:32.140811+00:00",
+  "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
   "assertions": [
     {
       "name": "muon_borromean_baseline_ppm_lt_2",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 8,
   "computation": "m-p-borromean-verification-50dps",
   "scriptFile": "m_p_borromean_verification_50dps.py",
-  "scriptHash": "68a724097d21",
-  "scriptCommitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
+  "scriptHash": "3696311189e2",
+  "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,14 +54,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -108,7 +107,7 @@
     "canonical_mass_reference": {
       "route": "canonical_mass.proton_neutron_mass_mev (muon-anchored Hecke energy)",
       "m_p_MeV": "938.272089427324247363940000000000000000000000000000000000000",
-      "m_n_MeV": "939.108522306748939071231000000000000000000000000000000000000",
+      "m_n_MeV": "939.548178863163497154733500000000000000000000000000000000000",
       "note": "Production absolute-mass route (owner ruling 2026-06-24). The λ_A-path m_avg_pred above overshoots this by ~2.9 % — that gap is what the excised fit was absorbing."
     },
     "substrate_flavor_split": {
@@ -158,11 +157,11 @@
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",
-        "sha256": "8849a28d8b2c648f82d15ad3ea193eedce201c429353c24f394fa18a4cc67837",
-        "size_bytes": 6238,
-        "commitSha": "c3bb19806dc879a984f8f87becd4d586c4099d38",
-        "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
-        "computedAt": "2026-08-28T20:47:21.480123+00:00"
+        "sha256": "2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247",
+        "size_bytes": 6301,
+        "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "scriptCommitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "computedAt": "2026-11-24T09:08:52.109433+00:00"
       },
       {
         "path": "codata-2022-validation-masses.witness.json",
@@ -174,11 +173,11 @@
       },
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "b73a8b9c3865afb9208f2f88ae99978ed399f1e0b998da1354242d80019a0ede",
-        "size_bytes": 12675,
-        "commitSha": "5ff5816dee7d6c44e6fe19f391401f072171f70f",
-        "scriptCommitSha": "55ca73e75d5a1a020cd996effddd5a5f5c2762b2",
-        "computedAt": "2026-11-22T15:05:16.039918+00:00"
+        "sha256": "bd7721d763bf25fa8ebd5d2409fb7f2dbb5eeb7e0a43c9324a444bb466df587c",
+        "size_bytes": 12980,
+        "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
+        "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
+        "computedAt": "2026-12-07T21:08:38.519305+00:00"
       }
     ]
   },

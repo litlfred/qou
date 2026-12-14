@@ -50,7 +50,7 @@ next door (bean `qou-9552`).
 Also added: `schurWeyl_level`. `DescartesSchurWeyl` carries its own `n`, and
 nothing tied it to the level it was requested at, so `schurWeyl n hn` could
 return the decomposition of any *other* level. The sibling
-`QOU.Braiding.SchurWeylDecomposition` carries the analogous `n_eq`.
+`QOU.Braiding.SchurWeylDecomposition` fixes the same thing by taking `n` as a type parameter.
 
 ## The designated fallback had the defect too — and is provably not separating
 
@@ -538,7 +538,7 @@ structure DescartesKnotEigenbasis (D : DescartesData) where
 
       Missing until 2026-09-04, so `schurWeyl n hn` could return the
       decomposition of any *other* level and nothing noticed. The sibling
-      `QOU.Braiding.SchurWeylDecomposition` carries the analogous `n_eq`. -/
+      `QOU.Braiding.SchurWeylDecomposition` fixes the same thing by taking `n` as a type parameter. -/
   schurWeyl_level : ∀ (n : ℕ) (hn : n ≥ 1), (schurWeyl n hn).n = n
   /-- Each summand at each level is detected by the Markov trace — stated
       over `markov.trSummand`, so the summand index occurs in the body and

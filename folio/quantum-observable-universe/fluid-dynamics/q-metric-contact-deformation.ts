@@ -29,7 +29,7 @@ export default remark({
     // in this array — the manifest parsers match it non-greedily and stop at
     // the first one, silently dropping every entry after this point.
     "rem:q-ns-research-programme",
-    "thm:q-ns-wellposedness",
+    "conj:q-ns-wellposedness",
   ],
   cites: ["cardona2021"],
   authorNotes: [

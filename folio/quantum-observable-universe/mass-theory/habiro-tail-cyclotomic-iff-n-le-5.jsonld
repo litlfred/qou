@@ -21,6 +21,7 @@
     "cyclotomic",
     "computer-assisted"
   ],
+  "leanRef": "qou:QOU.Mass.CyclotomicBoundaryCertified.habiro_tail_cyclotomic_iff_n_le_5",
   "text": "habiro-tail-cyclotomic-iff-n-le-5.md",
   "provenance": "authored"
 }

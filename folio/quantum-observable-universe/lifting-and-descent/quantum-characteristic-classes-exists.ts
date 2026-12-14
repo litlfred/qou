@@ -30,7 +30,7 @@ export default proposition({
   ],
   label: "prop:quantum-characteristic-classes-exists",
   title: "Existence of quantum characteristic classes",
-  lean: { ref: "qou:QOU.QuantumCharClasses.exists",
+  lean: { ref: "qou:QOU.QuantumCharClasses.defect_is_band_cocycle",
     validation: "not_checked",
   },
   uses: ["def:quantum-characteristic-classes"],

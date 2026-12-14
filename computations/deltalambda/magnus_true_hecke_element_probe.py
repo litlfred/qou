@@ -63,19 +63,19 @@ def _assert_dps(where):
 
 
 def classify(word, q):
-    """(n_sigma, n_sigma_inv, n_averaged) — how many letters the bare form gets wrong."""
-    h = q - 1 / q
-    ns = ni = na = 0
-    for c, d, _g in word:
-        c = mp.mpf(str(c))
-        d = mp.mpf(str(d))
-        if d == 0 and c == 1:
-            ns += 1
-        elif abs(d + h) < mp.mpf("1e-50") and c == 1:
-            ni += 1
-        else:
-            na += 1
-    return ns, ni, na
+    """(n_sigma, n_sigma_inv, n_averaged) — how many letters the bare form gets wrong.
+
+    Classified by the canonical `classify_crossing`, not a private `d` ladder
+    (bean qou-odkf). `n_averaged` counts BOTH averaged kinds — the colour-blind
+    `averaged` and the colour-weighted `averaged_weighted` — since neither is a
+    braid generator, which is the only distinction this count makes.
+    """
+    from collections import Counter  # noqa: PLC0415
+    from canonical_braid_crossings import classify_crossing  # noqa: PLC0415
+    h = float(q - 1 / q)
+    kinds = Counter(classify_crossing(float(c), float(d), h) for c, d, _g in word)
+    return (kinds["sigma"], kinds["sigma_inv"],
+            kinds["averaged"] + kinds["averaged_weighted"])
 
 
 def sweep(lam, word, q, ngen, *, true_coeffs):

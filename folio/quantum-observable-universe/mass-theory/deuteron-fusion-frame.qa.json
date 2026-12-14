@@ -1777,9 +1777,27 @@
         "reviewed_at": "2026-11-21T08:18:00.209Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: md: cross-ref label replaced by title; statement and Lean unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lean ref fusion_identity covers item 1 only (items 2-3 are five_plus_x, criticality_reciprocal in the same file); md:18 'marginal-stability point det(1 + g M) = 0' — M undefined, not encoded"
+      },
+      {
+        "field_hash": {
+          "md": "78c2e267a48f",
+          "ts": "7db848de97e0",
+          "lean": "2daa18af475e",
+          "lean_statement": "c8fd31819884"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:06:36.967Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New deuteron_fusion_frame over any CommRing with v*w=1 (w=v^-1) and z*[2]_v=1: proves [2]^2=[3]+1, 1+[2]^2=5+(v-w)^2, g^2(1+z^2)=z^2 -> g^2(1+[2]^2)=1, and det(1+gM)=0 <-> g^2(1+[2]^2)=1. Old ref covered item 1 only."
       }
     ]
   },
-  "updated_at": "2026-11-21T08:18:00.209Z",
+  "updated_at": "2026-12-07T19:06:36.967Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

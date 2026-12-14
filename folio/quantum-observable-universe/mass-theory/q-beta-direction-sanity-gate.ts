@@ -12,7 +12,7 @@ export default remark({
   uses: [
     "prop:q-beta-q-eq-one-shadow-gate",
     "prop:q-beta-bar-even-kernel-invariant",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004"],
   computation: {

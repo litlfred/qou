@@ -11,7 +11,7 @@ $$
   \mathrm{NS}(A) = e(\xi) = 0 \in H^2(\Sigma_1, \mathbb{Z}),
 $$
 
-and for every integer $n \geq 1$ its Kummer reduction $\chi(A) \bmod n \in H^2(\Sigma_1, \mu_n)$ vanishes identically ([Kummer specialisation](#prop:ns-kummer-specialisation)). Restricting $\kappa_0$ to a one-dimensional collision locus $\Sigma$ would give $0$ vacuously on every curve because $H^2(\Sigma, \cdot) = 0$; defined on the global surface $\mathcal{S}$, $\mathrm{NS}(A) = 0$ on $\Sigma_1$ contrasts non-degenerately with $\mathrm{NS}(A) = -6 \neq 0$ on :refterm[Bring's surface]{#brings-surface} $\Sigma_4$.
+and for every integer $n \geq 1$ its Kummer reduction $\chi(A) \bmod n \in H^2(\Sigma_1, \mu_n)$ vanishes identically ([Kummer specialisation](#conj:ns-kummer-specialisation)). Restricting $\kappa_0$ to a one-dimensional collision locus $\Sigma$ would give $0$ vacuously on every curve because $H^2(\Sigma, \cdot) = 0$; defined on the global surface $\mathcal{S}$, $\mathrm{NS}(A) = 0$ on $\Sigma_1$ contrasts non-degenerately with $\mathrm{NS}(A) = -6 \neq 0$ on :refterm[Bring's surface]{#brings-surface} $\Sigma_4$.
 
 The torus quantum universe is therefore categorically **NS-regular**.
 

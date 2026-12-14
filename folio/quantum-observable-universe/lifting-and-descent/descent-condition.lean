@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Group.Basic
+import QOU.LiftingDescent.QuantumCharClassCocycle
 
 
 /-!
@@ -98,5 +99,58 @@ theorem descent_condition_global
     (h : ∀ n, dc.obstruction n = 0) :
     dc.GloballyConsistent :=
   dc.global_iff_vanishing.mp h
+
+end QOU.Torsion
+
+namespace QOU.Torsion
+
+open QOU.QuantumCharClasses
+
+variable {I G' G : Type*} [Group G'] [Group G] (π : G' →* G)
+
+/-- For a central band-valued cochain, `δ(β⁻¹) · δβ = 1`. -/
+theorem coboundary_inv_mul (hcent : ∀ x : G', π x = 1 → ∀ y : G', x * y = y * x)
+    (β : I → I → G') (hβ : ∀ a b, π (β a b) = 1) (a b c : I) :
+    (β a b)⁻¹ * (β b c)⁻¹ * ((β a c)⁻¹)⁻¹ * (β a b * β b c * (β a c)⁻¹) = 1 := by
+  have hx := hcent _ (hβ a b)
+  have hz := hcent _ (hβ a c)
+  rw [inv_inv, hx (β b c), mul_assoc ((β a b)⁻¹ * (β b c)⁻¹) (β a c), hz]
+  group
+
+/-- **Descent condition, all three items.** For local lifts `ξ` of a cocycle `g`
+    through `π` with central kernel: (1) the deviation lies in the band and is a
+    Čech 2-cocycle; (2) twisting the lifts by band-valued `a` multiplies the
+    deviation by the coboundary `δa`; (3) band-valued corrections `b` making
+    `b·ξ` a cocycle exist iff the deviation is a coboundary. -/
+theorem descent_condition_of_lifts {g : I → I → G} (hg : ∀ a b c, g a b * g b c = g a c)
+    (hcent : ∀ x : G', π x = 1 → ∀ y : G', x * y = y * x)
+    (ξ : I → I → G') (hξ : ∀ a b, π (ξ a b) = g a b) :
+    (∀ a b c, π (defect ξ a b c) = 1) ∧
+    (∀ a b c d, defect ξ a b c * defect ξ a c d = defect ξ b c d * defect ξ a b d) ∧
+    (∀ α : I → I → G', (∀ a b, π (α a b) = 1) → ∀ a b c,
+      defect (fun x y => α x y * ξ x y) a b c = α a b * α b c * (α a c)⁻¹ * defect ξ a b c) ∧
+    ((∃ β : I → I → G', (∀ a b, π (β a b) = 1) ∧
+        ∀ a b c, defect (fun x y => β x y * ξ x y) a b c = 1) ↔
+      (∃ β : I → I → G', (∀ a b, π (β a b) = 1) ∧
+        ∀ a b c, defect ξ a b c = β a b * β b c * (β a c)⁻¹)) := by
+  refine ⟨defect_mem_ker π hg ξ hξ, defect_cocycle π hg hcent ξ hξ,
+    fun α hα => defect_change_of_lift π hcent ξ α hα, ?_⟩
+  have hinv : ∀ β : I → I → G', (∀ a b, π (β a b) = 1) → ∀ a b, π ((β a b)⁻¹) = 1 :=
+    fun β hβ a b => by rw [map_inv, hβ, inv_one]
+  constructor
+  · rintro ⟨β, hβ, h⟩
+    refine ⟨fun x y => (β x y)⁻¹, hinv β hβ, fun a b c => ?_⟩
+    have e := h a b c
+    rw [defect_change_of_lift π hcent ξ β hβ] at e
+    calc defect ξ a b c
+        = ((β a b)⁻¹ * (β b c)⁻¹ * ((β a c)⁻¹)⁻¹) *
+            (β a b * β b c * (β a c)⁻¹ * defect ξ a b c) := by
+          rw [← mul_assoc, coboundary_inv_mul π hcent β hβ, one_mul]
+      _ = (β a b)⁻¹ * (β b c)⁻¹ * ((β a c)⁻¹)⁻¹ := by rw [e, mul_one]
+  · rintro ⟨β, hβ, h⟩
+    refine ⟨fun x y => (β x y)⁻¹, hinv β hβ, fun a b c => ?_⟩
+    rw [defect_change_of_lift π hcent ξ _ (hinv β hβ), h]
+    have := coboundary_inv_mul π hcent β hβ a b c
+    simpa only [mul_assoc] using this
 
 end QOU.Torsion

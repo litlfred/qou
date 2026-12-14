@@ -147,7 +147,8 @@ The hypothesis is not `∂V/∂y = 0` but the weaker `Re(∂V/∂y · y′) = 0`
 what actually holds at all three roots: at the two non-real ones `∂V/∂y` is `0`
 outright, and at the positive real root `t` it is `2πi/t`, so `∂V/∂y · t′` is
 purely imaginary because `t` and `t′` are real. See the module docstring — the
-stronger hypothesis is false at that root, and Route 30 G2 measures it. -/
+stronger hypothesis is false at that root, as proved algebraically by
+`exists_int_dVdy_mul` (`dVdy (e^{iφ}) t * t = 2πi ≠ 0` on `t ∈ (0, 1)`). -/
 theorem hasDerivAt_re_deformedV_envelope {X Y : ℝ → ℂ} {X' Y' : ℂ} {s : ℝ}
     (hX : HasDerivAt X X' s) (hY : HasDerivAt Y Y' s)
     (hx0 : X s ≠ 0) (hy0 : Y s ≠ 0)

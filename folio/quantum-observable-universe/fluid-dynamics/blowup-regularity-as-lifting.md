@@ -1,5 +1,5 @@
 **Regularity as lifting.**
-Conditional on [$q$-NS well-posedness](#thm:q-ns-wellposedness), a solution $v_q(t)$ of the $q$-deformed model is smooth for $q > 1$. Along transfer-free modes (or whenever nonlinear transfer is dominated by exponential $[k]_q^2$ dissipation), the modal amplitudes decay faster than any polynomial and the jet-lifting obstructions vanish across the :refterm[brane]{#brane} tower:
+Conditional on [$q$-NS well-posedness](#conj:q-ns-wellposedness), a solution $v_q(t)$ of the $q$-deformed model is smooth for $q > 1$. Along transfer-free modes (or whenever nonlinear transfer is dominated by exponential $[k]_q^2$ dissipation), the modal amplitudes decay faster than any polynomial and the jet-lifting obstructions vanish across the :refterm[brane]{#brane} tower:
 
 $$
   |\hat{v}_k(t)| \leq |\hat{v}_k(0)|e^{-\nu_q[k]_q^2 t}

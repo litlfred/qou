@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Complex.Basic
 
@@ -7,11 +8,11 @@ import Mathlib.Analysis.Complex.Basic
 Records the structural admissibility of complex $q$ with $|q| > 1$
 as a specialization of the polymorphic pre-Archimedean substrate.
 
-The existing Hecke / bar-involution / Frobenius / Markov-trace
-infrastructure is stated over a generic commutative ring with a
-unit parameter $q$; specializing to `R = ℂ` inherits it. This file
-proves only the unit-witness `1 < ‖q‖ → IsUnit q` that allows
-downstream substrate identities to instantiate at complex $q$.
+Instantiates the polymorphic `[CommRing R]` Hecke algebra `H2A` / `H3A`,
+the Hecke quadratic `σ² = (q − q⁻¹)σ + 1`, the Lusztig bar involution
+`q ↔ q⁻¹`, `σ ↔ σ⁻¹`, the symmetric Frobenius pairing `⟨x, y⟩_F = tr_M(x y)`,
+and the convention-D Markov trace `tr_M` (with `H2A ↪ H3A` tower stabilisation)
+explicitly at `R = ℂ` for every `q : ℂ` satisfying `1 < ‖q‖`.
 
 The proposition does NOT claim $q_0$ is in fact complex (see the
 companion audit
@@ -26,7 +27,7 @@ bar-anti-symmetric decomposition refinement.
 
 namespace QOU.BraidKnot.QZeroComplexExtension
 
-open scoped ComplexConjugate
+open QOU.Machinery.H3
 
 /-- Structural admissibility witness: if `1 < ‖q‖` in `ℂ` then `q`
     is a unit, so the polymorphic substrate identities (Hecke
@@ -44,5 +45,69 @@ theorem complex_q_ne_zero (q : ℂ) (hq : 1 < ‖q‖) : q ≠ 0 := by
   intro h
   rw [h, norm_zero] at hq
   linarith
+
+/-- Outside the closed unit disc (`1 < ‖q‖`), `q² + 1 ≠ 0`, so the convention-D
+    Markov parameter `z = q³/(q² + 1)` has nonzero denominator throughout `‖q‖ > 1`. -/
+theorem complex_q_sq_add_one_ne_zero (q : ℂ) (hq : 1 < ‖q‖) : q ^ 2 + 1 ≠ 0 := by
+  intro h0
+  have hsq : q ^ 2 = -1 := eq_neg_of_add_eq_zero_left h0
+  have hn : ‖q ^ 2‖ = 1 := by rw [hsq, norm_neg, norm_one]
+  rw [norm_pow] at hn
+  nlinarith
+
+/-- Polymorphic Lusztig bar ring homomorphism `H₂(q) →+* H₂(q⁻¹)` (`h ↦ −h`),
+    sending `1 ↦ 1` and the generator `σ = ⟨0, 1⟩` to `τ + h = τ⁻¹`. -/
+def barHom {R : Type*} [CommRing R] (h : R) : H2A R h →+* H2A R (-h) where
+  toFun x := ⟨x.a + h * x.b, x.b⟩
+  map_one' := by ext <;> simp
+  map_mul' x y := by ext <;> simp <;> ring
+  map_zero' := by ext <;> simp
+  map_add' x y := by ext <;> simp <;> ring
+
+/-- `barHom` is involutive upon reversing `h ↦ −h` back to `h`. -/
+theorem barHom_involutive {R : Type*} [CommRing R] (h : R) (x : H2A R h) :
+    (⟨(barHom h x).a + (-h) * (barHom h x).b, (barHom h x).b⟩ : H2A R h) = x := by
+  ext <;> simp [barHom]
+
+/-- The Hecke generator `σ₀ = ⟨0, 1⟩` in `H2A ℂ (q − q⁻¹)`. -/
+def sigmaC (q : ℂ) : H2A ℂ (q - q⁻¹) := ⟨0, 1⟩
+
+/-- The convention-D Markov parameter `z = q³ / (q² + 1)` in `ℂ`. -/
+noncomputable def markovParamC (q : ℂ) : ℂ := q ^ 3 / (q ^ 2 + 1)
+
+/-- The symmetric Frobenius pairing `⟨x, y⟩_F = tr_M(x · y)` on `H2A ℂ (q − q⁻¹)`. -/
+noncomputable def frobeniusPairingC (q : ℂ) (x y : H2A ℂ (q - q⁻¹)) : ℂ :=
+  H2A.trace₂ (h := q - q⁻¹) (markovParamC q) (x * y)
+
+/-- **Bundled `R = ℂ` specialization (`prop:q-zero-complex-extension`).**
+    For every `q : ℂ` with `1 < ‖q‖`:
+    1. `q` and `q² + 1` are units in `ℂ`;
+    2. the Hecke quadratic `σ² = (q − q⁻¹)σ + 1` holds in `H2A ℂ (q − q⁻¹)` and
+       maps under `iotaAlg` into `H3A ℂ (q − q⁻¹)`;
+    3. the Lusztig bar homomorphism `barHom (q − q⁻¹)` maps `H₂(q) →+* H₂(q⁻¹)`,
+       sending `σ` to the inverse of the `q⁻¹`-generator and composing to the identity;
+    4. the Frobenius pairing `frobeniusPairingC q` is symmetric and the Markov
+       trace `H3A.trace` stabilizes along `H2A.iotaAlg : H2A ℂ h →ₐ[ℂ] H3A ℂ h`. -/
+theorem q_zero_complex_extension (q : ℂ) (hq : 1 < ‖q‖) :
+    IsUnit q ∧
+    IsUnit (q ^ 2 + 1) ∧
+    sigmaC q * sigmaC q = (q - q⁻¹) • sigmaC q + 1 ∧
+    (barHom (q - q⁻¹) (sigmaC q)) * (⟨0, 1⟩ : H2A ℂ (-(q - q⁻¹))) = 1 ∧
+    (∀ x : H2A ℂ (q - q⁻¹),
+      (⟨(barHom (q - q⁻¹) x).a + (-(q - q⁻¹)) * (barHom (q - q⁻¹) x).b,
+        (barHom (q - q⁻¹) x).b⟩ : H2A ℂ (q - q⁻¹)) = x) ∧
+    (∀ x y : H2A ℂ (q - q⁻¹), frobeniusPairingC q x y = frobeniusPairingC q y x) ∧
+    (∀ x : H2A ℂ (q - q⁻¹),
+      H3A.trace (h := q - q⁻¹) (markovParamC q) (H2A.iotaAlg x) =
+        H2A.trace₂ (h := q - q⁻¹) (markovParamC q) x) := by
+  refine ⟨complex_q_is_unit q hq,
+    isUnit_iff_ne_zero.mpr (complex_q_sq_add_one_ne_zero q hq), ?_, ?_, ?_, ?_, ?_⟩
+  · ext <;> simp [sigmaC]
+  · ext <;> simp [barHom, sigmaC]
+  · exact barHom_involutive (q - q⁻¹)
+  · intro x y
+    unfold frobeniusPairingC
+    rw [mul_comm]
+  · exact H2A.trace3_iotaAlg_stabilizes (markovParamC q)
 
 end QOU.BraidKnot.QZeroComplexExtension

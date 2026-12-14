@@ -14,13 +14,14 @@
   "kind": "proposition",
   "title": "Markov moves on the slot ratios, the two-slot cumulant and the Ursell regrouping",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
     "papers/quantum-observable-universe/blocks/def-mtower-slot-ratio"
   ],
   "tags": [
     "mass-tower",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.MTowerF6.ratio_pos",
+  "leanRef": "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.mtower_markov_moves",
   "text": "mtower-markov-moves.md",
   "provenance": "authored"
 }

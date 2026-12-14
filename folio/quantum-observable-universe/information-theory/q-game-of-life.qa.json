@@ -99,6 +99,39 @@
         "severity": "major",
         "evidence": "Lean `qGameOfLife T := T` (a def; nothing asserted). Proof shows σ_i invertible (σ⁻¹ = σ − (q−q⁻¹) ✓) but never shows Toff_q is that element. Item 2 says {Toff_q, H} is reversible-universal \"for every q > 0\" because P₇,₆ ≠ 0, while P₇,₆(1) = 0 (internal contradiction at q = 1); no universality argument for the deformed gate is given",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "2ee8b65f7017",
+          "ts": "bfcc7a949212",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:29.050Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "severity": "major",
+        "evidence": "lean.ref names the def QOU.Information.qGameOfLife. Library QGameOfLife.lean proves most steps (heckeCrossing_mul_inv_and_inv_mul, heckeCrossing_involutive_iff_classical, qGameOfLife_reversible_of_gate_inverses, toffoliDiagD_pos_everywhere, toffoliQAndD_eq_zero_iff_eq_one) and should be the ref. Missing: the step that Toff_q itself is a product of unit crossing factors. A Mathlib-only lemma ((x+d)(x-(h+d)) = 1 - dh - d^2 both ways when x^2 = hx + 1; sigma_1 + h sigma_0 sigma_1 = sigma_0^2 sigma_1) verified standalone, but not added: the sibling imports the library module, whose olean is not built here."
+      },
+      {
+        "field_hash": {
+          "md": "7f9e63595379",
+          "ts": "16a348a108ce",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T14:00:37.120Z",
+        "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
+        "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
       }
     ],
     "proof-statement-integrity": [
@@ -2729,6 +2762,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T08:47:16.444Z",
+  "updated_at": "2026-12-09T14:00:37.120Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

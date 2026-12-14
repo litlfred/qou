@@ -35,7 +35,7 @@
     "fibre-level",
     "unifying"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.qIntegerNumerator_vanishes_at_truncRoot",
+  "leanRef": "qou:QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower_statement",
   "text": "q-laplacian-spectral-tower.md",
   "leanSource": "q-laplacian-spectral-tower.lean",
   "provenance": "authored"

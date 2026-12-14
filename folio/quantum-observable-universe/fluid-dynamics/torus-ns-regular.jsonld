@@ -15,6 +15,7 @@
   "title": "The torus quantum universe: $\\chi(A) = 0$ and NS regularity",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
     "papers/quantum-observable-universe/blocks/def-ns-obstruction",
     "papers/quantum-observable-universe/blocks/thm-ns-singularity-descartes"
   ],

@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "The photon stopping depth is $\\lfloor n^2/4 \\rfloor$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds"
+    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",
+    "papers/quantum-observable-universe/blocks/rem-photon-filtration-depth-upper-bound"
   ],
   "tags": [
     "photon",

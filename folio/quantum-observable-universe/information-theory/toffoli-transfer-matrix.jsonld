@@ -26,7 +26,8 @@
     "planck-computation",
     "braiding"
   ],
-  "leanRef": "qou:QOU.InformationTheory.toffoli_transfer_matrix",
+  "leanRef": "qou:QOU.InformationTheory.toffoli_transfer_amplitudes_signs",
   "text": "toffoli-transfer-matrix.md",
+  "leanSource": "toffoli-transfer-matrix.lean",
   "provenance": "authored"
 }

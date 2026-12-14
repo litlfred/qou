@@ -12,13 +12,23 @@
   ],
   "label": "rem:time-reversal-energy-barrier",
   "kind": "remark",
-  "title": "Time reversal requires infinite energy in the observable sector",
+  "title": "Chirality reversal requires infinite energy in the observable sector",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-pair-creation-energy"
+    "papers/quantum-observable-universe/blocks/rem-pair-creation-energy",
+    "papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror",
+    "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",
+    "papers/quantum-observable-universe/blocks/def-antineutrino-knot",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
+  "cites": [
+    "references/rolfsen",
+    "references/milnor1954"
+  ],
   "tags": [
     "time-reversal",
+    "parity",
+    "chirality-reversal",
     "energy-barrier",
     "topological-protection",
     "electron",

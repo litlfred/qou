@@ -170,6 +170,10 @@ that cannot be added as a simple class field, and is thus left as an explicit so
 class AngleStructureFeasibilityContext (V E R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [DecidableEq E] (star : V → Finset E) (pi : R) (hpi : 0 < pi) where
   exists_angleStructure : (∀ W : Finset V, W.Nonempty → 2 * W.card < (W.biUnion star).card) → ∃ A : E → R, AngleStructure star A pi
 
+/-- Not derived here: this returns the class field
+    `AngleStructureFeasibilityContext.exists_angleStructure` as it is, so
+    the content is carried by that hypothesis. A derivation is pending
+    (§3b placeholder). -/
 theorem exists_angleStructure_of_expansion [DecidableEq E] (star : V → Finset E)
     (pi : R) (hpi : 0 < pi) [ctx : AngleStructureFeasibilityContext V E R star pi hpi]
     (hExp : ∀ W : Finset V, W.Nonempty → 2 * W.card < (W.biUnion star).card) :

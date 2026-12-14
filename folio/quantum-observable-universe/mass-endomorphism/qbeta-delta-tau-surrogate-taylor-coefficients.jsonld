@@ -29,7 +29,7 @@
     "witness-catalogue",
     "pre-archimedean"
   ],
-  "leanRef": "qou:QOU.BraidKnot.delta_tau_M_surrogate_taylor_witness",
+  "leanRef": "qou:QOU.BraidKnot.SurrogateTaylor.surrogate_taylor_division",
   "text": "qbeta-delta-tau-surrogate-taylor-coefficients.md",
   "provenance": "authored"
 }

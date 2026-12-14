@@ -22,7 +22,7 @@
     "atom-knot",
     "markov-equivalence"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AtomKnot.unique_up_to_markov",
+  "leanRef": "qou:QOU.BraidKnot.AtomKnotUnique.atom_knot_unique_markov",
   "text": "atom-knot-unique.md",
   "leanSource": "atom-knot-unique.lean",
   "provenance": "authored"

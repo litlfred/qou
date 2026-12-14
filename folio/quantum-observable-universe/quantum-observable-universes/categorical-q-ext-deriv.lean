@@ -83,15 +83,20 @@ def CategoricalQExtDeriv.proj_H {C : Type u}
     (cqd : CategoricalQExtDeriv C) : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
   𝟙 _ - cqd.proj_V
 
-/-- The q-deformed derivative `d_q` as a morphism: `q⁻¹ d + (1 − q⁻¹) π_V ≫ d`.
-    In a preadditive ℝ-linear category, this is the explicit linear combination.
-    This is the categorical analogue of `qExtDeriv`. -/
+/-- The q-deformed derivative `d_q` as a morphism: `q⁻¹ d + (1 − q⁻¹) π_V ∘ d`,
+    written diagrammatically as `qinv • d + (1 − qinv) • (d ≫ π_V)`.
+    In a preadditive `R_q`-linear category, this is the explicit linear combination.
+    This is the categorical analogue of `qExtDeriv`.
+
+    The order was `π_V ≫ d` (the paper's `d ∘ π_V`) until 2026-12-07, when it
+    was flipped to the paper's order together with the library definition in
+    `QOU/Core/Instanton.lean` (owner card 2026-12-07). -/
 noncomputable def CategoricalQExtDeriv.dq {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     [CategoryTheory.Preadditive C] [CategoryTheory.Linear R_q C]
     (cqd : CategoricalQExtDeriv C) : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
-  -- d_q = q⁻¹ · d + (1 − q⁻¹) · (π_V ≫ d), with `q⁻¹` supplied by `qinv`
-  cqd.qinv • cqd.d_classical + (1 - cqd.qinv) • (cqd.proj_V ≫ cqd.d_classical)
+  -- d_q = q⁻¹ · d + (1 − q⁻¹) · (d ≫ π_V), with `q⁻¹` supplied by `qinv`
+  cqd.qinv • cqd.d_classical + (1 - cqd.qinv) • (cqd.d_classical ≫ cqd.proj_V)
 
 /-- When `q = 1`, `d_q` reduces to `d`. -/
 theorem CategoricalQExtDeriv.dq_classical {C : Type u}

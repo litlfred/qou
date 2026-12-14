@@ -13,9 +13,9 @@
   "label": "prf:q-bessel-second-order-qdifference",
   "kind": "proof",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prf-q-bessel-c-k-recurrence-cfinite"
+    "papers/quantum-observable-universe/blocks/rem-q-bessel-c-k-recurrence-cfinite"
   ],
-  "leanRef": "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
+  "leanRef": "qou:QOU.Mass.HahnExton.hahn_exton_second_order",
   "text": "q-bessel-second-order-qdifference.md",
   "provenance": "authored"
 }

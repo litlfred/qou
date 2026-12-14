@@ -14,9 +14,7 @@
   "kind": "proof",
   "title": "Proof of the inner product on intertwiner spaces",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product",
-    "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis",
-    "papers/quantum-observable-universe/blocks/rem-spin-half-representation"
+    "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product"
   ],
   "text": "pawlowski-leitner-inner-product-proof.md",
   "provenance": "authored"

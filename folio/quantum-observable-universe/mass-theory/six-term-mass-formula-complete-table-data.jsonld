@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Derivation sources, evaluation formalisms, and archimedean regularity of the six mass-formula terms",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-six-term-mass-formula-complete"
+    "papers/quantum-observable-universe/blocks/def-six-term-mass-expression"
   ],
   "tags": [
     "extracted-table"

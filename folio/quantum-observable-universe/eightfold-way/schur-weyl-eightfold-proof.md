@@ -36,12 +36,5 @@ missing. At $N = 2$ they are $4, 2, 0$, and $4 \cdot 1 + 2 \cdot 2 + 0 = 8 =
 $\binom{N}{3} = 0$ exactly when $N < 3$. Conversely $\binom{N+2}{3} = 10$
 has the unique positive solution $N = 3$, and so does $\binom{N}{3} = 1$.
 
-The arithmetic statements (the vanishing criterion, the two pinning
-statements, and both channel sums) are checked in Lean in
-`MathlibExt/RowCapObstruction.lean`, where $\dim V_{(1^3)}$ is defined as
-$\binom{N}{3}$; the hook-content formula and the duality itself are cited
-inputs there as here. The $\mathrm{Sym}^2$-gate sentence rests on
-`QOU.EightfoldWay.Sym2GateFSTrichotomy` and on the complex-type computation for
-the Günaydin--Gürsey triple recorded in the statement. That a construction
-inside the framework supplies $N = 3$ is not proved, and the proposition does
+The hook-content formula and Schur--Weyl duality enter as cited representation-theoretic inputs alongside the Frobenius--Schur $\mathrm{Sym}^2$ trichotomy and the complex type of the Günaydin--Gürsey colour triple. That an internal construction supplies $N = 3$ is not proved, and the proposition does
 not claim it. $\square$

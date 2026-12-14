@@ -12,7 +12,7 @@
   ],
   "label": "rem:dirac-power-expansion-action-terms",
   "kind": "remark",
-  "title": "What the powers of the Dirac operator say about the action terms",
+  "title": "Action terms from powers of the Dirac operator",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-dirac-power-expansion",
     "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",

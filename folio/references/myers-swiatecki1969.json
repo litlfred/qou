@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "myers-swiatecki1969",
+  "type": "article-journal",
+  "title": "Average Nuclear Properties",
+  "author": [
+    {
+      "family": "Myers",
+      "given": "W. D."
+    },
+    {
+      "family": "Swiatecki",
+      "given": "W. J."
+    }
+  ],
+  "container-title": "Annals of Physics",
+  "volume": "55",
+  "issue": "3",
+  "page": "395-505",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "DOI": "10.1016/0003-4916(69)90202-4",
+  "URL": "https://doi.org/10.1016/0003-4916(69)90202-4",
+  "note": "Nuclear droplet model partitioning neutron-proton asymmetry between bulk nuclear matter and the diffuse neutron-skin surface. Cited by QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean (bean qou-w5n1)."
+}

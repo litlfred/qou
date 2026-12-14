@@ -21,6 +21,10 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-global-gluing"
   ],
+  "cites": [
+    "references/yekutieli2008",
+    "references/yekutieli2015-twisted-dq"
+  ],
   "tags": [
     "yekutieli",
     "twisted-quantization",

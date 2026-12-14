@@ -13,7 +13,7 @@ export default theorem({
     "generating-functions",
   ],
   lean: {
-    ref: "qou:DividedPowers.dpSeries_mul",
+    ref: "qou:DividedPowers.divided_power_generating_functions",
     validation: "leanok",
   },
   uses: ["thm:divided-power-exp-log"],

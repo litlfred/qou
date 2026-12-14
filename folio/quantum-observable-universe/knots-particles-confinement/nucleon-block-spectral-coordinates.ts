@@ -12,11 +12,12 @@ export default proposition({
     "characteristic-polynomial",
     "chebyshev",
   ],
-  lean: { ref: "qou:QOU.Nuclear.NucleonSpectralVariety.blockTrace_eq_chebP",
+  lean: { ref: "qou:QOU.Confinement.nucleon_block_spectral_coordinates",
     validation: "not_checked",
   },
   uses: ["def:nucleon-hecke-element"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-08", body: "Lean: QOU.Confinement.nucleon_block_spectral_coordinates states all five items, with the block trace nucleonBlockTrace defined with the coupling counts $M(j, r)$ (not an arbitrary weight): item 2 through p3_word and p21_word_det on the explicit $p_{21}$ matrices, item 5 for the block traces through nucleonBlockTrace_eq_sum and nucleonBlockTrace_jet_relation. Not formalised: that the block trace is the trace of $x^k$ on the Specht module $S^\\lambda$ (Gelfand-Tsetlin splitting and the Schur-Weyl identification of the two nucleon types with spins 3/2 and 1/2), a remark after the proof. Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     {
       kind: "status",
       date: "2026-12-05",

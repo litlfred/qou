@@ -32,7 +32,7 @@
     "atom-knot-id",
     "synergy"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.markov_trace_via_wenzl_qmn",
+  "leanRef": "qou:QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion",
   "text": "wenzl-qmn-synergy.md",
   "leanSource": "wenzl-qmn-synergy.lean",
   "provenance": "authored"

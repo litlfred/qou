@@ -20,6 +20,11 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition"
   ],
+  "cites": [
+    "references/wenzl1988",
+    "references/jimbo1986",
+    "references/macdonald1995"
+  ],
   "tags": [
     "schur-weyl",
     "wedderburn",

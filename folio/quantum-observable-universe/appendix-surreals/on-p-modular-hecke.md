@@ -143,7 +143,7 @@ The two lifts are related by:
 - they are *both* valid algebraic ambients for the same
  underlying $\mathbb{Z}[q^{\pm 1}]$-form of QOU.
 
-Speculative physical readings of the char-$p$
+Conjectural physical readings (open) of the char-$p$
 lifts are not pursued here. The mathematical content — that modular Hecke at
 $\zeta_p$ corresponds to $\mathbf{On}_p$ surreals — is the actual
 claim.

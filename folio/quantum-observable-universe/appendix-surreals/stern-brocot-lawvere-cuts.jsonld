@@ -30,7 +30,7 @@
     "stern-brocot",
     "braid-group"
   ],
-  "leanRef": "qou:QOU.Core.SternBrocotCut.limitCut_located",
+  "leanRef": "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_lawvere_cuts",
   "text": "stern-brocot-lawvere-cuts.md",
   "provenance": "authored"
 }

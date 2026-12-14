@@ -85,6 +85,41 @@
         "reviewed_at": "2026-11-21T08:16:21.971Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: status chatter and dates removed, Lean identifiers replaced by prose, the dropped self-conjugate identity restated as dropped; the Lean sibling is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lean/QOU/BraidKnot/wedderburnWeightCanonical.lean:4 `intentionally empty; the formalisation lives in the content-block sibling`; sibling wedderburn-weight-canonical.lean:125 `w : Partition → R` (no q-hook formula, .md:4-6), :137-139 `beta_eq`/`C_eq` are class fields — the claimed scalings are assumed; :148-153 beta_mul_h_eq_neg_C only rewrites them. Ring is generic CommRing (no gratuitous ℝ)"
+      },
+      {
+        "field_hash": {
+          "md": "92b640713ebc",
+          "ts": "b0f39bb3c1c4",
+          "lean": "f57dd4066d12",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:36:09.931Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "wedderburn_weight_canonical proves for every Mathlib YoungDiagram and real q>0, with w~ = dim_q^2/[n]_q! and dim_q from the q-Frame-Robinson-Thrall hook formula: beta*h = -C for beta=-w~/2, C=w~h/2; w~>0 (so beta<0); and that the Ocneanu-Wenzl factor vanishes at content -2, so any y given by Wenzl's cited cell-product form is 0 on diagrams with a third row and differs from w~. Wenzl's closed form enters as a hypothesis, as cited in the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "92b640713ebc",
+          "ts": "b0f39bb3c1c4",
+          "lean": "f57dd4066d12",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:10:27.966Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "wedderburn_weight_canonical over real q > 0: β h = -C for β = -½w̃, C = w̃h/2; w̃_μ(q) > 0 and β < 0; and a Wenzl cell-product weight on a diagram with a third row is 0 ≠ w̃_μ(q) (the content -2 factor vanishes, now proved by linear_combination rather than field_simp)."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2591,6 +2626,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z",
+  "updated_at": "2026-12-07T20:10:27.966Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

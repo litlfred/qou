@@ -8,6 +8,7 @@ export default remark({
   cites: ["madelung1927", "bohm1952"],
   tags: ["madelung", "quantum-pressure", "classical-formula", "fluid-dynamics"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [the intra-level force](#prop:tower-quantum-pressure)" },
     {
       kind: "note",
       date: "2026-12-04",

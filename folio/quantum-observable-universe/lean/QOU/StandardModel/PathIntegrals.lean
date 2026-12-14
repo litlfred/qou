@@ -15,6 +15,7 @@ import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.Combinatorics.Young.YoungDiagram
 import Mathlib.Data.List.Basic
 import Mathlib.Order.Filter.Basic
+import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 
 /-!
 # Chapter 3 — Path Integrals and Braiding
@@ -283,19 +284,26 @@ structure RMatrix where
 
 /-! ## §5  Hecke Algebra and Completeness of the Knot-Type Eigenbasis -/
 
-/-- **Hecke algebra `H_n(q)`**: the quotient of the group algebra `k[B_n]`
-    by the quadratic relation `(σᵢ − q)(σᵢ + q⁻¹) = 0`.
+/-- **Generic Hecke parameter** for the Hecke algebra `H_n(q)` on `n`
+    strands: the strand count `n` and a real deformation parameter `q`
+    that is non-zero and not a root of unity.
+
+    This record carries no algebra of its own. The algebra is the
+    canonical presentation `QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n - 1)` (see
+    `GenericHeckeParameter.carrier`): the quotient of the free algebra on
+    the generators `T₁, …, Tₙ₋₁` by the braid relations and the quadratic
+    relation `(Tᵢ − q)(Tᵢ + q⁻¹) = 0`. Both relations are theorems below
+    (`GenericHeckeParameter.braid_relation`,
+    `GenericHeckeParameter.quadratic`), not fields.
 
     When `q` is not a root of unity, `H_n(q)` is semisimple and isomorphic
     to `k[S_n]` as an abstract algebra (Jimbo's theorem).
 
     LaTeX: `\label{prop:knot-eigenbasis-complete}` (part 1) -/
 -- Ref: [chari1994guide] Chari–Pressley, *A Guide to Quantum Groups*, Ch. 10
-structure HeckeAlgebra where
+structure GenericHeckeParameter where
   /-- Number of strands. -/
   n : ℕ
-  /-- Carrier type. -/
-  carrier : Type*
   /-- The deformation parameter `q`. -/
   q : ℝ
   /-- `q ≠ 0`. -/
@@ -303,26 +311,39 @@ structure HeckeAlgebra where
   /-- `q` is not a root of unity (for semisimplicity).
       Encoded as: `q^k ≠ 1` for all `k ≥ 1`. -/
   q_not_root_of_unity : ∀ (k : ℕ), k ≥ 1 → q ^ k ≠ 1
-  /-- Multiplication in the algebra. -/
-  mul : carrier → carrier → carrier
-  /-- Unit element. -/
-  one : carrier
-  /-- Generators `T₁, …, Tₙ₋₁` (images of Artin generators). -/
-  T : Fin (n - 1) → carrier
-  /-- Braid relation: `TᵢTᵢ₊₁Tᵢ = Tᵢ₊₁TᵢTᵢ₊₁` for adjacent generators. -/
-  braid_relation : ∀ (i : Fin (n - 2)),
-    let i' : Fin (n - 1) := ⟨i.val, by omega⟩
-    let j : Fin (n - 1) := ⟨i.val + 1, by omega⟩
-    mul (mul (T i') (T j)) (T i') = mul (mul (T j) (T i')) (T j)
-  /-- Subtraction in the algebra. -/
-  sub : carrier → carrier → carrier
-  /-- Scalar multiplication by `ℝ`. -/
-  smul : ℝ → carrier → carrier
-  /-- **Quadratic relation**: `Tᵢ² − (q − q⁻¹)·Tᵢ − 1 = 0`,
-      equivalently `(Tᵢ − q)(Tᵢ + q⁻¹) = 0`.
-      The eigenvalues of each generator are `q` and `−q⁻¹`. -/
-  quadratic : ∀ (i : Fin (n - 1)),
-    sub (sub (mul (T i) (T i)) (smul (q - q⁻¹) (T i))) one = smul 0 one
+
+namespace GenericHeckeParameter
+
+variable (H : GenericHeckeParameter)
+
+/-- The Hecke algebra `H_n(q)` on `H.n` strands: the canonical
+    presentation `QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`, whose `n − 1`
+    generators satisfy `σᵢ² = (q − q⁻¹)σᵢ + 1`. -/
+abbrev carrier : Type := QOU.SchurWeyl.Hecke ℝ H.q H.q⁻¹ (H.n - 1)
+
+/-- Generators `T₁, …, Tₙ₋₁` (images of the Artin generators). -/
+noncomputable def T (i : Fin (H.n - 1)) : H.carrier :=
+  QOU.SchurWeyl.Hecke.σ ℝ H.q H.q⁻¹ (H.n - 1) i
+
+/-- Braid relation: `TᵢTᵢ₊₁Tᵢ = Tᵢ₊₁TᵢTᵢ₊₁` for adjacent generators. -/
+theorem braid_relation (i : Fin (H.n - 2)) :
+    let i' : Fin (H.n - 1) := ⟨i.val, by omega⟩
+    let j : Fin (H.n - 1) := ⟨i.val + 1, by omega⟩
+    H.T i' * H.T j * H.T i' = H.T j * H.T i' * H.T j := by
+  intro i' j
+  exact QOU.SchurWeyl.Hecke.σ_braid ℝ H.q H.q⁻¹ (H.n - 1) i' (by simp only [i']; omega)
+
+/-- **Quadratic relation**: `Tᵢ² − (q − q⁻¹)·Tᵢ − 1 = 0`,
+    equivalently `(Tᵢ − q)(Tᵢ + q⁻¹) = 0`.
+    The eigenvalues of each generator are `q` and `−q⁻¹`. -/
+theorem quadratic (i : Fin (H.n - 1)) :
+    H.T i * H.T i - (H.q - H.q⁻¹) • H.T i - 1 = (0 : ℝ) • (1 : H.carrier) := by
+  have h := QOU.SchurWeyl.Hecke.σ_quadratic ℝ H.q H.q⁻¹ (H.n - 1) i
+  rw [mul_inv_cancel₀ H.q_ne_zero, one_smul] at h
+  simp only [T, h, zero_smul]
+  abel
+
+end GenericHeckeParameter
 
 /-- **Partition with at most `r` parts**: Young diagrams indexing
     irreducible representations of `H_n(q)` for `SU_q(2)` (rank 1, so r = 2). -/
@@ -363,8 +384,9 @@ noncomputable def YoungDiagram.spin (μ : YoungDiagram) : ℝ :=
 structure SchurWeylDecomposition where
   /-- Number of tensor factors. -/
   n : ℕ
-  /-- The Hecke algebra. -/
-  hecke : HeckeAlgebra
+  /-- The Hecke parameter; the algebra is `hecke.carrier`
+      (`QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`). -/
+  hecke : GenericHeckeParameter
   /-- Consistency: same `n`. -/
   n_eq : hecke.n = n
   /-- Type of the tensor power `V^{⊗n}`. -/
@@ -421,19 +443,20 @@ structure AlexanderSurjectivity where
 -- Ref: [jones1987] V.F.R. Jones, "Hecke algebra representations of braid groups
 --   and link polynomials", Annals of Mathematics 126 (1987), 335–388.
 structure MarkovTrace where
-  /-- The Hecke algebra. -/
-  hecke : HeckeAlgebra
+  /-- The Hecke parameter; the algebra is `hecke.carrier`
+      (`QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`). -/
+  hecke : GenericHeckeParameter
   /-- The trace functional `tr : H_n(q) → ℝ`. -/
   tr : hecke.carrier → ℝ
   /-- Trace property: `tr(ab) = tr(ba)`. -/
-  trace_comm : ∀ (a b : hecke.carrier), tr (hecke.mul a b) = tr (hecke.mul b a)
+  trace_comm : ∀ (a b : hecke.carrier), tr (a * b) = tr (b * a)
   /-- Markov parameter `z` determined by `q`. -/
   z : ℝ
   /-- `z ≠ 0`. -/
   z_ne_zero : z ≠ 0
   /-- Non-degeneracy: the trace is non-zero on each irreducible summand.
       (Encoded here as: the trace of the unit is non-zero.) -/
-  tr_one_ne_zero : tr hecke.one ≠ 0
+  tr_one_ne_zero : tr 1 ≠ 0
 
 /-- **Completeness of the knot-type eigenbasis** (Proposition 4.x).
 

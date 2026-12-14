@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ground-state-ordering",
-  lean: { ref: "qou:QOU.MassTheory.GroundStateOrderingRefutation.prescribed_not_minimiser_A5", validation: "leanok" },
+  lean: { ref: "qou:QOU.Transcendental.MassTheory.Backing.GroundStateOrdering.ground_state_ordering", validation: "leanok" },
   title: "The interleaved ordering does not minimise the dilogarithm volume",
   uses: ["def:typed-crossing-operator", "prop:beta-decay-transfer-matrix"],
   proofs: ["prf:ground-state-ordering"],

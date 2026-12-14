@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beggs-majid2020",
+  "type": "book",
+  "title": "Quantum Riemannian Geometry",
+  "author": [
+    {
+      "family": "Beggs",
+      "given": "Edwin J."
+    },
+    {
+      "family": "Majid",
+      "given": "Shahn"
+    }
+  ],
+  "collection-title": "Grundlehren der mathematischen Wissenschaften",
+  "collection-number": "355",
+  "publisher": "Springer",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-030-30294-8",
+  "note": "DOI verified via the Springer book URL (2026-12-10). Universal calculus Omega^1_univ = ker(mult) and its quotients; first-order calculi on Hopf algebras (Woronowicz). Chapter numbers not cited. Cited in rem:dirac-operator-origin."
+}

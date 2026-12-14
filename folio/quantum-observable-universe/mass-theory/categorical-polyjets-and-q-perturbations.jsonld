@@ -38,7 +38,7 @@
     "transcendence",
     "perturbation-theory"
   ],
-  "leanRef": "qou:QOU.Core.QBesselAndQJacobiPerturbationJets.not_isPerturbativelyAlgebraicJet_of_evalEpsZero_transcendental",
+  "leanRef": "qou:QOU.MassTheory.Backing.CategoricalPolyjetsAndQPerturbations.categorical_polyjets_and_q_perturbations",
   "text": "categorical-polyjets-and-q-perturbations.md",
   "provenance": "authored"
 }

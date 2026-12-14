@@ -1,13 +1,5 @@
-Assume the ambient coproduct and counit are additive, and that
-primitives are rigid: a primitive element with vanishing counit is zero.
+The additivity argument shows less than the conjecture. The coproduct and counit are additive, so for two primitives $\ell_1, \ell_2$ with $\mathcal{E}_q(\ell_1) = \mathcal{E}_q(\ell_2) = \exp_q$ the difference $\ell_1 - \ell_2$ is primitive with counit $0 - 0 = 0$. That is all it shows: it does not show the difference is zero, because primitives with vanishing counit need not vanish. The stronger hypothesis that they do, a Milnor–Moore style rigidity, is not available, since $\log_q$ itself is such a primitive and the hypothesis would force $\log_q = 0$. Nor is $\mathcal{E}_q$ additive, so the normalisation does not pass to the difference directly.
 
-The difference $\ell_1 - \ell_2$ is primitive, since $\Delta_q$ is
-additive and each $\ell_i$ is primitive; and its counit is $0 - 0 = 0$.
-Rigidity gives $\ell_1 - \ell_2 = 0$.
+What can be checked is the one-variable model $R[[x]]$ of the [existence of $\exp_q$](#prop:q-exponential-exists), with the $q$-shuffle coproduct $\Delta_q(x^n) = \sum_k \binom{n}{k}_q x^k \otimes x^{n-k}$. Let $p = \sum_n p_n x^n$ be primitive. Its counit is its constant term, so $p_0 = 0$. For $n \geq 2$, the coefficient of $x \otimes x^{n-1}$ in $\Delta_q(p)$ is $\binom{n}{1}_q\, p_n = [n]_q\, p_n$, while in $p \otimes 1 + 1 \otimes p$ it is $0$; since $[n]_q$ is a unit, $p_n = 0$. So $p = c\,x$ for some $c \in R$, and the coefficient of $x$ in $\mathcal{E}_q(c\,x) = \sum_n c^n x^n / [n]_q!$ is $c$, while in $\exp_q$ it is $1$. Hence $p = x$ is the only primitive with $\mathcal{E}_q(p) = \exp_q$ in this model.
 
-Rigidity is the Milnor–Moore shadow of uniqueness of the Lie-algebra
-logarithm on a connected group, and it is stated as a hypothesis rather
-than discharged.  It cannot be dropped: primitives of a Hopf algebra
-form a Lie algebra and so are not unique in general, and it is the
-grading of $\mathcal{H}_q$ together with the vanishing counit that cuts
-the relevant space down.
+The model argument uses that the only primitives of $R[[x]]$ are the multiples of $x$. In a general $\mathcal{H}_q$ the primitives form a Lie algebra that can be larger than one degree-one line, and showing that $\mathcal{E}_q$ is injective on them, or that $\exp_q$ picks out one of them, is the open part of the conjecture.

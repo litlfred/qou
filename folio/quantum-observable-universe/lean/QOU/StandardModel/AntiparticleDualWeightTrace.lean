@@ -4,9 +4,11 @@ import Mathlib.Tactic
 /-!
 # QOU.StandardModel.AntiparticleDualWeightTrace: dual weights do not change a weighted trace
 
-Under Route A (owner card 2026-12-05, "Route A: weights flip"; `def:antiparticle`), the
-antiparticle of a word `β` is the same word with every strand weight replaced by its dual. On the
-rank-two fibre `V` the Cartan weight is `K = diag(q, q⁻¹)`, and the dual weight is `K⁻¹`.
+The antiparticle of a word `β` is its CP image (owner rulings 2026-12-07; `def:antiparticle`):
+the mirror word with every strand weight replaced by its dual. This file is about the dual weights
+alone, the charge-conjugation part; under Route A (owner card 2026-12-05, "Route A: weights flip",
+superseded 2026-12-07) they were the whole antiparticle map. On the rank-two fibre `V` the Cartan
+weight is `K = diag(q, q⁻¹)`, and the dual weight is `K⁻¹`.
 
 This file proves, on three strands over any commutative ring `R`, with `q` and `qi` such that `q * qi = 1`, that the dual
 weights give the same weighted trace as the particle, for every braid word:
@@ -25,9 +27,13 @@ weight trace of `β` is the particle trace of the flipped word `σ₀ ↔ σ₁`
 conjugate to `β` by the half twist `Δ = σ₀σ₁σ₀` (braid relation), and `Δ` commutes with `K`
 (weight preserving), so the trace is unchanged.
 
-Consequence for the register: given Route A, "every antiparticle has its particle's mass" is a
-theorem for the weighted and sector traces, with no readout at `q⁻¹`. The named choice N32
-(read an antiparticle at `q⁻¹`) was needed only when the antiparticle was crossing reversal.
+Consequence for the register: the dual weights are inert on the weighted trace, so they cannot
+compensate the mirror. Under the CP image the mass of the antiparticle at `q` is the particle's
+mass at `q⁻¹` (`QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`), and for a word with a
+chiral closure, such as the electron, the two differ at every real `q ≠ ±1`. So "every
+antiparticle has its particle's mass" is not a theorem: it is the named choice N32, the readout of
+an antiparticle at `q⁻¹` (`QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout`). Until
+2026-12-07 this paragraph read N32 as retired, which held only for the Route A map.
 
 Ref: [leitner2026] `def:antiparticle`, `def:antiparticle-mass-readout`,
 `def:sector-labelled-mass`; Kassel, *Quantum Groups*, VIII.1 (the check-`R` matrix of `V ⊗ V`).
@@ -54,7 +60,7 @@ def g0inv : M8 (R := R) := !![qi, 0, 0, 0, 0, 0, 0, 0; 0, qi, 0, 0, 0, 0, 0, 0; 
 def g1inv : M8 (R := R) := !![qi, 0, 0, 0, 0, 0, 0, 0; 0, (qi - q), 1, 0, 0, 0, 0, 0; 0, 1, 0, 0, 0, 0, 0, 0; 0, 0, 0, qi, 0, 0, 0, 0; 0, 0, 0, 0, qi, 0, 0, 0; 0, 0, 0, 0, 0, (qi - q), 1, 0; 0, 0, 0, 0, 0, 1, 0, 0; 0, 0, 0, 0, 0, 0, 0, qi]
 /-- `K ⊗ K ⊗ K`, `K = diag(q, q⁻¹)`: the particle weights. -/
 def Kp : M8 (R := R) := !![q * q * q, 0, 0, 0, 0, 0, 0, 0; 0, q * q * qi, 0, 0, 0, 0, 0, 0; 0, 0, q * qi * q, 0, 0, 0, 0, 0; 0, 0, 0, q * qi * qi, 0, 0, 0, 0; 0, 0, 0, 0, qi * q * q, 0, 0, 0; 0, 0, 0, 0, 0, qi * q * qi, 0, 0; 0, 0, 0, 0, 0, 0, qi * qi * q, 0; 0, 0, 0, 0, 0, 0, 0, qi * qi * qi]
-/-- `K⁻¹ ⊗ K⁻¹ ⊗ K⁻¹`: the dual weights (antiparticle, Route A). -/
+/-- `K⁻¹ ⊗ K⁻¹ ⊗ K⁻¹`: the dual weights (the charge-conjugation part of the antiparticle). -/
 def Km : M8 (R := R) := !![qi * qi * qi, 0, 0, 0, 0, 0, 0, 0; 0, qi * qi * q, 0, 0, 0, 0, 0, 0; 0, 0, qi * q * qi, 0, 0, 0, 0, 0; 0, 0, 0, qi * q * q, 0, 0, 0, 0; 0, 0, 0, 0, q * qi * qi, 0, 0, 0; 0, 0, 0, 0, 0, q * qi * q, 0, 0; 0, 0, 0, 0, 0, 0, q * q * qi, 0; 0, 0, 0, 0, 0, 0, 0, q * q * q]
 /-- `Ψ`: reverse the strands and swap the two lines on each. -/
 def psi : M8 (R := R) := !![0, 0, 0, 0, 0, 0, 0, 1; 0, 0, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 1, 0, 0; 0, 1, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 1, 0; 0, 0, 1, 0, 0, 0, 0, 0; 0, 0, 0, 0, 1, 0, 0, 0; 1, 0, 0, 0, 0, 0, 0, 0]

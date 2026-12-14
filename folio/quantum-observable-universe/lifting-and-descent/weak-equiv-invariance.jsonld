@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Weak equivalence invariance of physical states",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid",
     "papers/quantum-observable-universe/blocks/prop-vacuum-state",
     "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces"
   ],
@@ -26,7 +26,7 @@
     "vacuum-state",
     "physical-states"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.weak_equiv_invariance",
+  "leanRef": "qou:QOU.Torsion.WeakEquiv.weak_equiv_invariance_of_descent",
   "text": "weak-equiv-invariance.md",
   "leanSource": "weak-equiv-invariance.lean",
   "provenance": "authored"

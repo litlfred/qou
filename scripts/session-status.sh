@@ -84,7 +84,7 @@ fi
 # ── 3. Content pipeline ────────────────────────────────────────
 PIPELINE_OK=false
 PIPELINE_FIX=""
-if [ "$BUN_OK" = true ] && [ -f "$REPO_ROOT/folio-assistant/cat-harness-tools/pipeline/validate.ts" ]; then
+if [ "$BUN_OK" = true ] && [ -f "$REPO_ROOT/cat-harness-tools/pipeline/validate.ts" ]; then
     PIPELINE_OK=true
 else
     PIPELINE_FIX="Install bun: curl -fsSL https://bun.sh/install | bash"
@@ -103,7 +103,7 @@ REMOTE_URL=""
 
 # ── 5. MCP paper-assistant ─────────────────────────────────────
 ASSISTANT_OK=false
-source "$REPO_ROOT/folio-assistant/cat-harness-tools/scripts/folio-port.sh"
+source "$REPO_ROOT/cat-harness-tools/scripts/folio-port.sh"
 ASSISTANT_PORT="$FOLIO_PORT"
 if curl -sf --max-time 2 "http://localhost:${ASSISTANT_PORT}/health" &>/dev/null; then
     ASSISTANT_OK=true
@@ -122,7 +122,7 @@ fi
 TODO_COUNT=0
 TODO_SUMMARY="No open todos."
 if [ -d "$REPO_ROOT/todos" ]; then
-    TODO_OUTPUT=$("$REPO_ROOT/folio-assistant/cat-harness-tools/scripts/check-todos.sh" 2>/dev/null || echo '{}')
+    TODO_OUTPUT=$("$REPO_ROOT/cat-harness-tools/scripts/check-todos.sh" 2>/dev/null || echo '{}')
     TODO_COUNT=$(echo "$TODO_OUTPUT" | python3 -c "import sys,json; print(json.load(sys.stdin).get('count',0))" 2>/dev/null || echo 0)
     TODO_SUMMARY=$(echo "$TODO_OUTPUT" | python3 -c "import sys,json; print(json.load(sys.stdin).get('summary','No open todos.'))" 2>/dev/null || echo "No open todos.")
 fi

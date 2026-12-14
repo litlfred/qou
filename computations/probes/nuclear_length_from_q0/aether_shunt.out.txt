@@ -1,0 +1,5 @@
+R1 colour-ladder shunt [2]-2 = 0.0108968667071223  = (q-1)^2/q: True
+R2 range in hops 1/ln q0 = 9.583985973431362  vs ruled a/d = 1/3; ratio 28.75195792029409
+R3 colour levels per nucleon spacing n = 3/ln q0 = 28.75195792029409  distance to nearest integer 0.24804207970591108
+R3 nucleon-hop shunt e^3+e^-3-2 = 18.13532399155553  vs colour ladder 0.0108968667071223
+R4 sl3 shunt [3]-3 = h^2: True 0.04370620853252199

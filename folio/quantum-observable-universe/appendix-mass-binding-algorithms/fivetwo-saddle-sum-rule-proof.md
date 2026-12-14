@@ -18,7 +18,7 @@ $$
 
 For fixed real $x$ the five arguments stay off the cuts as $w$ ranges over the cut plane, so the left-hand side is holomorphic in $w$ there. Its $w$-derivative vanishes identically: the Rogers correction $\tfrac12 \log z \log(1-z)$ is what turns the derivatives of the five terms into rational multiples of logarithms that cancel in pairs. The cancellation uses splittings such as $\log\frac{1-x}{1-xw} = \log(1-x) - \log(1-xw)$; each such difference of the two sides is continuous with values in $2\pi i\mathbb{Z}$ on the connected region and vanishes at real $w$, so the splitting holds throughout. The cut plane is connected, so the sum is constant, and the constant is $\pi^{2}/2$ because at real $w \in (0,1)$ this is Abel's real five-term relation for the Rogers dilogarithm \cite{neumann2004}.
 
-**Step 3: at $(t, a)$ the extra arguments are anharmonic images of the shapes.** Put $A = (1-t)/(1-ta)$ and $B = \bar A$. Three exact consequences of the cubic do the work. From $t a \bar a = 1$ we get $1 - ta = 1 - 1/\bar a$. From $(1-a)(1-t) = (1-ta)^{2}$, a polynomial identity in the roots, we get $(1-a)/(1-ta) = 1/A$. And $A + B = 1$, so $\mathrm{Re}\, A = \tfrac12$. The numerator $1 - t$ of $A$ is positive and its denominator has imaginary part $-t\,\mathrm{Im}\,a < 0$, so $\mathrm{Im}\, A > 0$. Step 2 at $(t,a)$ and at $(t, \bar a)$ reads
+**Step 3: at $(t, a)$ the extra arguments are anharmonic images of the shapes.** Put $A = (1-t)/(1-ta)$ and $B = \bar A$. Three exact consequences of the cubic do the work. The product $t a \bar a = 1$ gives $1 - ta = 1 - 1/\bar a$, and the root identity $(1-a)(1-t) = (1-ta)^{2}$ gives $(1-a)/(1-ta) = 1/A$. And $A + B = 1$, so $\mathrm{Re}\, A = \tfrac12$. The numerator $1 - t$ of $A$ is positive and its denominator has imaginary part $-t\,\mathrm{Im}\,a < 0$, so $\mathrm{Im}\, A > 0$. Step 2 at $(t,a)$ and at $(t, \bar a)$ reads
 
 $$
 L(t) + L(a) + L(A) + L(1 - 1/\bar a) + L(1/A) = \frac{\pi^{2}}{2},
@@ -42,7 +42,7 @@ $$
 
 No dilogarithm remains on the right.
 
-**Step 5: evaluating the logarithms.** Write $\lambda = \log t$ and $\theta = \arg a \in (0, \pi)$. From $|a|^{2} = 1/t$ we get $\log a = -\tfrac12\lambda + i\theta$ and $\log \bar a = -\tfrac12\lambda - i\theta$. For $A$, the cubic gives the exact relation $A^{3}a = -t$, so $3\log A + \log a$ differs from $\log t + i\pi$ by a multiple of $2\pi i$. The multiple is zero: $\mathrm{Re}\, A = \tfrac12 > 0$ and $\mathrm{Im}\, A > 0$ put $\arg A$ in $(0, \pi/2)$, so $3\arg A + \theta$ lies in $(0, 5\pi/2)$, and the only value in that interval congruent to $\pi$ modulo $2\pi$ is $\pi$ itself. Hence $\log A = \tfrac12\lambda + i(\pi - \theta)/3$ and $\log B$ is its conjugate. Substituting,
+**Step 5: evaluating the logarithms.** Write $\lambda = \log t$ and $\theta = \arg a \in (0, \pi)$. The relation $|a|^{2} = 1/t$ gives $\log a = -\tfrac12\lambda + i\theta$ and $\log \bar a = -\tfrac12\lambda - i\theta$. For $A$, the cubic gives the exact relation $A^{3}a = -t$, so $3\log A + \log a$ differs from $\log t + i\pi$ by a multiple of $2\pi i$. The multiple is zero: $\mathrm{Re}\, A = \tfrac12 > 0$ and $\mathrm{Im}\, A > 0$ put $\arg A$ in $(0, \pi/2)$, so $3\arg A + \theta$ lies in $(0, 5\pi/2)$, and the only value in that interval congruent to $\pi$ modulo $2\pi$ is $\pi$ itself. Hence $\log A = \tfrac12\lambda + i(\pi - \theta)/3$ and $\log B$ is its conjugate. Substituting,
 
 $$
 L(a) + L(\bar a) + L(t) = \frac{\pi^{2}}{2} - \frac{2}{3}\pi\theta .

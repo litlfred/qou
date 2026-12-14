@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-step-identities"
   ],
-  "leanRef": "qou:QOU.Core.QStepIdentities.step_identities",
+  "leanRef": "qou:QOU.Core.QStepIdentities.q_step_identities",
   "text": "q-step-identities-proof.md",
   "provenance": "authored"
 }

@@ -5,5 +5,5 @@ export default remark({
   label: "rem:blowup-regularity-as-lifting",
   title: "Regularity as lifting through the obstruction tower",
   tags: ["blowup", "regularity", "lifting", "fourier-decay"],
-  uses: ["def:blowup-yekutieli", "thm:q-ns-wellposedness"],
+  uses: ["def:blowup-yekutieli", "conj:q-ns-wellposedness"],
 });

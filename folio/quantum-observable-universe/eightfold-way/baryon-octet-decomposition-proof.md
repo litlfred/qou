@@ -37,10 +37,6 @@ $f(w_\Lambda) = f(w_{\Sigma^0})$. The ten decuplet weights are pairwise
 distinct, so on the decuplet some function of the weight (the weight itself)
 separates all states. Isospin is not a function of the weight on the octet,
 because $\Lambda$ and $\Sigma^0$ share a weight and have $I = 0$ and $I = 1$.
-These statements are checked in Lean in
-`QOU/EightfoldWay/OctetWeightDegeneracy.lean` (`octet_weights_not_nodup`,
-`octet_degeneracy_only_at_origin`, `weight_function_cannot_separate_lambda_sigma0`,
-`decuplet_weights_nodup`, `isospin_not_a_function_of_weight`).
 
 *Diquark projectors.* On $S^{(2,1)}$, $\sigma_1$ satisfies
 $(\sigma_1 - q)(\sigma_1 + q^{-1}) = 0$ and is not scalar, so both eigenvalues
@@ -54,10 +50,12 @@ $\sigma_1 = \operatorname{diag}(-q^{-1}, q)$; the braid relation and the
 quadratic relation then force
 $$
   \sigma_2 = \begin{pmatrix} q^3/(q^2+1) & 1 \\[2pt]
-  (q^4 + q^2 + 1)/(q^2 + 1)^2 & q/(q^2+1) \end{pmatrix}
+  (q^4 + q^2 + 1)/(q^2 + 1)^2 & -1/(q(q^2+1)) \end{pmatrix}
 $$
 up to rescaling the off-diagonal entries by $t$ and $t^{-1}$, which leaves every
-trace below unchanged. A direct computation in this basis gives
+trace below unchanged. Its trace is $q - q^{-1}$ and its determinant $-1$, as the
+quadratic relation requires of a non-scalar $\sigma_2$, and the off-diagonal product
+$(q^4 + q^2 + 1)/(q^2 + 1)^2 = [3]_q/[2]_q^2$ is what the braid relation fixes. A direct computation in this basis gives
 $\operatorname{tr}(P_{\Sigma^0}J_2) = q^2$ and $\operatorname{tr}(P_\Lambda J_2) = q^{-2}$
 for $J_2 = \sigma_1^2$; $\operatorname{tr}(P_{\Sigma^0}V) = q^6\operatorname{tr}(P_\Lambda V)$
 for $V = \sigma_1\sigma_2^{-1}$; and

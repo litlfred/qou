@@ -15,7 +15,7 @@
   "title": "Proton formation: three pair productions and the energy scale $\\mathbf{E}_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck",
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark"
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-proton",
   "tags": [

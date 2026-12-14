@@ -152,7 +152,7 @@ end
 
 /-! ## §3b-cond conditional-class hypothesis
 
-This proposition is conditional on the conjecture [`conj:borromean-quark`]
+This proposition is conditional on the Borromean quark model [`def:borromean-quark`]
 (see `folio/quantum-observable-universe/observations/borromean-quark.lean`
 for the canonical `class BorromeanQuark` declaration).  The class below
 mirrors that class name (per the §3b-cond audit
@@ -176,7 +176,7 @@ capacity `2n²` — using the unconditional `orbital_dim_eq_square`. -/
 
     `sorry`/no-instance is understood as **conjecture**, not missing proof
     (AGENTS.md §3b). -/
--- Ref: [leitner2026] Ch. 2, conj:borromean-quark
+-- Ref: [leitner2026] Ch. 2, def:borromean-quark
 class BorromeanQuark where
   /-- The orbital-space dimension at shell `n`. -/
   orbitalDim : ℕ → ℕ

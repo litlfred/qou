@@ -1,7 +1,9 @@
-*The baryon decuplet --- the $10$-dimensional fully symmetric channel
-of the Schur--Weyl decomposition $V^{\otimes 3}$ --- is realized by
-the Borromean baryon ([Definition](#def:borromean-baryon)) with
-symmetric quark content.*
+*The fully symmetric channel $\lambda = (3)$ of the Schur--Weyl
+decomposition of $V^{\otimes 3}$ at $\dim V = 3$ is $10$-dimensional,
+with the ten pairwise distinct weights of the baryon decuplet; at
+$\dim V = 2$ it is $4$-dimensional. The Borromean baryon
+([Definition](#def:borromean-baryon)) with symmetric quark content is a
+consistent carrier of this channel, not a selector of it.*
 
 The Schur--Weyl decomposition at $N = 3$, $n = 3$ assigns the
 partition $\lambda = (3)$ to the fully symmetric subspace of
@@ -73,22 +75,24 @@ antisymmetric partition $\lambda = (1^3)$ gives the singlet.  The
 distinction between octet and decuplet is entirely carried by the
 Hecke module: the $S^{(3)}$ projector (one-dimensional) selects the
 decuplet, while the $S^{(2,1)}$ projector (two-dimensional) selects
-the octet.  Over any field and for every $q \neq 0$, the quantum
+the octet.  Over any field, for $q \neq 0$ with $[3]_q \neq 0$, the quantum
 dimensions $\dim_q(\mathbf{10}) = (q^2 + q^{-2})[5]_q$,
 $\dim_q(\mathbf{8}) = [2]_q[4]_q$, and $\dim_q(\mathbf{1}) = 1$
 satisfy the identity
 $$
   (q^2 + q^{-2})[5]_q + 2\,[2]_q[4]_q + 1 \;=\; [3]_q^3,
 $$
-normalizing the rank-$3$ Ocneanu weights $w_\lambda(q, z_3) =
+and dividing by $[3]_q^3$ normalizes the
+rank-$3$ Ocneanu weights $w_\lambda(q, z_3) =
 \dim_q(V_\lambda)/[3]_q^3$ at $z_3 = q^3/[3]_q$ to
-$w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1$ ($10.6690 + 2 \times 8.2641 + 1
-= 28.1973 = [3]_{q_0}^3$ at $q_0$).
+$w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1$. At $q_0$ the quantum dimensions
+are $10.6690$, $8.2641$ and $1$, and $10.6690 + 2 \times 8.2641 + 1
+= 28.1973 = [3]_{q_0}^3$.
 
 **Conditional on $N = 3$.**
 As with all eightfold-way content, this derivation is conditional on
 the rank-three object $W$ being three-dimensional (read as the colour
-triple since the 2026-12-05 owner ruling, so $\mathrm{Sym}^3 W$ counts colour
+triple, so $\mathrm{Sym}^3 W$ counts colour
 monomials; the flavour triple is derived and approximate)
 ([Proposition](#prop:schur-weyl-eightfold)).  Realised on degree-$3$
 homogeneous polynomials, $\dim_K \mathrm{Sym}^3(W_3^*) = \binom{5}{3}

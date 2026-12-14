@@ -51,6 +51,7 @@ import { contentChangeReview } from "./requirements/content-change-review.js";
 import { sorryCitation } from "./requirements/sorry-citation.js";
 import { commitHygiene } from "./requirements/commit-hygiene.js";
 import { narrativeProofExposition } from "./requirements/narrative-proof-exposition.js";
+import { resultCompleteness } from "./requirements/result-completeness.js";
 
 // Role assignments
 import { roleAssignments } from "./roles/role-assignments.js";
@@ -95,7 +96,7 @@ export const registry: SkillRegistry = {
     docsGeneration,
   ],
 
-  requirements: [sessionStart, contentChangeReview, sorryCitation, commitHygiene, narrativeProofExposition],
+  requirements: [sessionStart, contentChangeReview, sorryCitation, commitHygiene, narrativeProofExposition, resultCompleteness],
 
   packages: [
     {

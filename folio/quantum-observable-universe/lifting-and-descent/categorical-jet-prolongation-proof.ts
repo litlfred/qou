@@ -7,5 +7,7 @@ export default proof({
   rendered: [
     { mime: "image/svg+xml", url: "rendered/categorical-jet-prolongation-proof-0.svg", blockIndex: 0, hash: "605ca76cd908" },
   ],
-
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): The Lean declaration `QOU.LiftingDescent.jet_polynomial_no_bialgebra` proves this without `sorry`: `eq_zero_of_primitive_sq_eq_zero` is the characteristic-zero step, `primitive_mem_sq_of_sections` produces the primitive square-zero element from the two compatible sections, and `X_tmul_sub_not_mem_sq` is the derivative argument." },
+  ],
 });

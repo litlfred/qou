@@ -1,0 +1,46 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1cacdfc08a4d",
+          "ts": "983b413fa697",
+          "lean": "a1922c383554",
+          "lean_statement": "1f53f4684ceb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:05.325Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.LinkCarrier.MarkovTheorem (lean/QOU/BraidsAndKnots/LinkCarrier.lean:137) is not a theorem: it is 'def MarkovTheorem (M : LinkModel) : Prop := ∀ a b : AnyBraid, M.close a = M.close b ↔ MarkovEquiv a b', an unproved Prop about an arbitrary LinkModel (a bare type with a map from braids, no geometry, no link type), so for a general M it is false and nothing about isotopy of closures is proved. Neither direction of the narrative's iff is formalised for actual link types; the 'easy direction' proved in the file is only that Markov-trace invariants descend to Markov classes (MarkovTrace.inv_eq_of_markovEquiv), and closureEquiv takes MarkovTheorem as a hypothesis. The narrative proof is a citation to markov1936/birman1974. Fix: since the proof is external, make this case (c): add provedIn { cite: 'birman1974', locator } (and drop the lean.ref claim of a proof), or restate as conjecture-with-bean until a PL link carrier with a closure map exists (bean 37dd).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "1cacdfc08a4d",
+          "ts": "983b413fa697",
+          "lean": "a1922c383554",
+          "lean_statement": "1f53f4684ceb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:08.401Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.LinkCarrier.MarkovTheorem (lean/QOU/BraidsAndKnots/LinkCarrier.lean:137) is not a theorem: it is 'def MarkovTheorem (M : LinkModel) : Prop := ∀ a b : AnyBraid, M.close a = M.close b ↔ MarkovEquiv a b', an unproved Prop about an arbitrary LinkModel (a bare type with a map from braids, no geometry, no link type), so for a general M it is false and nothing about isotopy of closures is proved. Neither direction of the narrative's iff is formalised for actual link types; the 'easy direction' proved in the file is only that Markov-trace invariants descend to Markov classes (MarkovTrace.inv_eq_of_markovEquiv), and closureEquiv takes MarkovTheorem as a hypothesis. The narrative proof is a citation to markov1936/birman1974. Fix: since the proof is external, make this case (c): add provedIn { cite: 'birman1974', locator } (and drop the lean.ref claim of a proof), or restate as conjecture-with-bean until a PL link carrier with a closure map exists (bean 37dd).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:53:08.401Z"
+}

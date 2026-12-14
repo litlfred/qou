@@ -1,62 +1,60 @@
-import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Data.Int.Basic
-import Mathlib.Data.Real.Basic
-
+import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
-# QOU.PawLeiInnerProduct — Inner product on intertwiner spaces
+# The PawLei inner product is positive definite
 
-The adjoint trace induces an inner product on Hom_{SU(2)}(V_j, V_{1/2}^⊗n)
-with respect to which the Pawlowski–Leitner basis is orthogonal.
-
-Authoritative source: `folio/quantum-observable-universe/lean/QOU/RepresentationTheory.lean`
-
-## References
-
-- [leitnerpawloski2004] arXiv:math/0409565 — "Unital Gröbner Bases over Arbitrary Commutative Ground Rings" (Leitner & Pawloski); the single Pawloski–Leitner paper
-- [leitner2026] §1, Proposition: Inner product on intertwiner spaces
-
-**Ground ring**: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
-Part of the formal proof chain. The parameter `q` is the canonical
-indeterminate of `R_q`. Specialise via `ι : R_q → ℝ, q ↦ q₀` for
-numerical evaluation.
+Content block `prop:pawlowski-leitner-inner-product`. After the fibre functor,
+an intertwiner `φ : V_j → V_{1/2}^{⊗n}` is a matrix with `m = 2j + 1` columns,
+and `⟨φ, ψ⟩ = tr(φ† ψ)`. Over any commutative star-ordered ring without zero
+divisors (ring-first; `ℂ` is one), this form is conjugate-symmetric and
+positive definite on all matrices, hence on the intertwiners. For isometric
+inclusions with orthogonal images (`T_λ† T_μ = δ_{λμ} · id`), the Gram matrix
+is `δ_{λμ} (2j + 1)`.
 -/
 
-namespace QOU
+set_option linter.unusedSectionVars false
 
-noncomputable section
+namespace QOU.PawLeiInnerProduct
 
-/-- Ground ring `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
-    See `QOU.Archimedean.GroundRing` for the compiled definition. -/
-abbrev R_q := LaurentPolynomial ℤ
-def q_param : R_q := LaurentPolynomial.T 1
-def q_inv_param : R_q := LaurentPolynomial.T (-1)
+open Matrix
 
-end
+variable {R : Type*} [CommRing R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+  [NoZeroDivisors R] {N m : Type*} [Fintype N] [Fintype m]
 
-/-- The Pawlowski–Leitner inner product on intertwiner spaces.
+/-- The PawLei pairing `⟨φ, ψ⟩ = tr(φ† ψ)`. -/
+def pl (φ ψ : Matrix N m R) : R := (φᴴ * ψ).trace
 
-    Each basis vector has a positive norm-squared.  The norms live in `ℝ`
-    (the archimedean side of the substrate→archimedean wall, §7c): the
-    norm-squared `‖T_λ‖²` is the positive rational number computed from the
-    hook lengths of the indexing Young tableau `λ`, so positivity is an
-    archimedean order statement (`> 0`) and cannot be phrased over the
-    ordering-free ground ring `R_q`. -/
-structure PawLeiInnerProduct where
-  /-- Number of basis vectors. -/
-  num_basis : ℕ
-  /-- The norm-squared of each basis vector. -/
-  normSq : Fin num_basis → ℝ
-  /-- All basis norm-squares are positive — the orthogonal PawLei basis has
-      strictly positive norms, computed from hook lengths. -/
-  -- Ref: [leitner2026] §1 — positivity of the adjoint-trace PawLei inner product (framework's own construction; the Gröbner paper [leitnerpawloski2004] supplies only the PBW basis, not the inner product)
-  normSq_pos : ∀ i, normSq i > 0
+/-- Conjugate symmetry. -/
+theorem pl_conj (φ ψ : Matrix N m R) : star (pl φ ψ) = pl ψ φ := by
+  rw [pl, pl, ← trace_conjTranspose, conjTranspose_mul, conjTranspose_conjTranspose]
 
-/-- Positive-definiteness: the PL inner product `⟨φ, φ⟩ > 0`
-    for any nonzero intertwiner `φ` (follows from `normSq_pos`). -/
--- Ref: [leitner2026] §1, Proposition: positive-definiteness of the adjoint-trace PawLei inner product (framework's own; not in the Gröbner paper [leitnerpawloski2004])
-theorem pawLei_pos_def (ip : PawLeiInnerProduct)
-    (i : Fin ip.num_basis) : ip.normSq i > 0 :=
-  ip.normSq_pos i
+/-- Positive semi-definiteness. -/
+theorem pl_nonneg (φ : Matrix N m R) : 0 ≤ pl φ φ := by
+  rw [pl, trace]
+  refine Finset.sum_nonneg fun i _ => ?_
+  rw [diag_apply, mul_apply]
+  exact Finset.sum_nonneg fun k _ => by
+    rw [conjTranspose_apply]; exact star_mul_self_nonneg _
 
-end QOU
+/-- Definiteness. -/
+theorem pl_eq_zero_iff (φ : Matrix N m R) : pl φ φ = 0 ↔ φ = 0 :=
+  trace_conjTranspose_mul_self_eq_zero_iff
+
+/-- Gelfand–Tsetlin orthogonality: isometries with orthogonal images have
+Gram matrix `δ · (2j + 1)`. -/
+theorem pl_gt [DecidableEq m] {ι : Type*} [DecidableEq ι] (T : ι → Matrix N m R)
+    (hT : ∀ a b, (T a)ᴴ * T b = if a = b then 1 else 0) (a b : ι) :
+    pl (T a) (T b) = if a = b then (Fintype.card m : R) else 0 := by
+  rw [pl, hT]; split_ifs <;> simp
+
+/-- **PawLei inner product.** Conjugate-symmetric, positive definite, and
+`δ (2j + 1)` on a Gelfand–Tsetlin family. -/
+theorem pawLei_pos_def [DecidableEq m] {ι : Type*} [DecidableEq ι] (T : ι → Matrix N m R)
+    (hT : ∀ a b, (T a)ᴴ * T b = if a = b then 1 else 0) :
+    (∀ φ ψ : Matrix N m R, star (pl φ ψ) = pl ψ φ) ∧
+      (∀ φ : Matrix N m R, 0 ≤ pl φ φ ∧ (pl φ φ = 0 ↔ φ = 0)) ∧
+      (∀ a b, pl (T a) (T b) = if a = b then (Fintype.card m : R) else 0) :=
+  ⟨pl_conj, fun φ => ⟨pl_nonneg φ, pl_eq_zero_iff φ⟩, pl_gt T hT⟩
+
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.ts
+end QOU.PawLeiInnerProduct

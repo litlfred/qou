@@ -21,7 +21,11 @@ Two of the three steps the bean asks for are already on disk, sorry-free, over a
   `QOU.SchurWeyl.TraceQuotGeneric.traceRadicalIdeal_eq_ker`, `traceQuotEquiv`,
   `finrank_traceQuot_eq_catalan`.
 
-This file adds the missing third step, in two parts.
+This file adds the missing third step, in two parts.  The exclusion is proved over any
+nontrivial commutative ring with `q * qi = 1` and `GenericUnits q` (`wtraceOf`), from the Markov
+property and the quadratic relation on the last generator alone; its field forms
+`wtrace_not_multiplicative` and `no_algHom_eq_quotTrace` sit beside their importer in
+`CategoricalMassMarkovStatement`.
 
 ## 1. The hypothesis `∫_A = ε` cannot hold for a bialgebra counit (scope (b))
 
@@ -94,11 +98,23 @@ theorem eq_algebraMap_of_multiplicative_of_nondegenerate (tau : A →ₗ[R] R)
 
 end Abstract
 
+/-- **No algebra homomorphism out of the quotient is the descended trace**, for any cyclic
+linear form `τ` that is not multiplicative.  A bialgebra counit is an algebra homomorphism, and
+`quotTrace` on representatives is `τ`, so such an `ε` would make `τ` multiplicative. -/
+theorem no_algHom_eq_quotTrace_of_not_multiplicative {R : Type*} [CommRing R] {A : Type*}
+    [Ring A] [Algebra R A] (tau : A →ₗ[R] R) (hcyc : ∀ x y : A, tau (x * y) = tau (y * x))
+    (hnm : ¬ ∀ x y : A, tau (x * y) = tau x * tau y) :
+    ¬ ∃ ε : TraceQuot tau hcyc →ₐ[R] R, ∀ a, ε a = quotTrace tau hcyc a := by
+  rintro ⟨ε, hε⟩
+  refine hnm fun x y => ?_
+  have hx := hε (x : TraceQuot tau hcyc)
+  have hy := hε (y : TraceQuot tau hcyc)
+  have hxy := hε ((x * y : A) : TraceQuot tau hcyc)
+  rw [quotTrace_mk] at hx hy hxy
+  rw [← hx, ← hy, ← hxy, ← map_mul]
+  rfl
+
 /-! ## At the Ocneanu trace on `H_n(q)`, convention D -/
-
-section Hecke
-
-variable {K : Type*} [Field K] [CharZero K]
 
 /-- The two distinct at-most-two-row partitions `(m+2)` and `(m+1,1)` of `m+2`. -/
 theorem ofSecondRow_zero_ne_one (m : ℕ) :
@@ -108,58 +124,77 @@ theorem ofSecondRow_zero_ne_one (m : ℕ) :
   simp only [secondRow_ofSecondRow] at this
   exact zero_ne_one this
 
-/-- **The Ocneanu Markov trace at convention D is not multiplicative** on `H_{m+2}(q)`, over
-any `CharZero` field, for `q ≠ 0` not a root of unity.
+section Hecke
 
-If it were, `e − τ(e)·1` would lie in the radical for every `e`
-(`sub_algebraMap_mem_traceRadical`), so its image under the two-row projection would vanish
-(`traceRadicalIdeal_eq_ker`).  Take `e` with two-row image the identity on block `(m+2)` and
-zero on block `(m+1,1)`: the first block gives `τ(e) = 1`, the second `τ(e) = 0`. -/
-theorem wtrace_not_multiplicative {q : K} (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
-    ¬ ∀ x y : Hecke K q q⁻¹ (m + 1),
-        wtrace q hq0 hq2 (m + 1) (x * y)
-          = wtrace q hq0 hq2 (m + 1) x * wtrace q hq0 hq2 (m + 1) y := by
-  classical
+variable {K : Type*} [CommRing K] [Nontrivial K]
+
+/-- **The Ocneanu Markov trace at convention D is not multiplicative** on `H_{m+2}(q)`, over
+any nontrivial commutative ring, for `q * qi = 1` with `GenericUnits q`.
+
+On the last generator `σ`, the Markov property and `τ(1) = 1` give `τ(σ) = z` with
+`z = q³/(q²+1)`, and the quadratic relation gives `τ(σ²) = (q − qi)·z + 1`.  If `τ` were
+multiplicative then `(z − q)(z + qi) = z² − (q − qi)z − 1 = 0`.  But `z − q = −q/(q²+1)` is a
+unit, and `q(q²+1)(z + qi) = q⁴ + q² + 1` is a unit because `(q² − 1)(q⁴ + q² + 1) = q⁶ − 1`.
+A product of units is not zero in a nontrivial ring. -/
+theorem wtraceOf_not_multiplicative {q qi : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) :
+    ¬ ∀ x y : Hecke K q qi (m + 1),
+        wtraceOf q qi hqi hq2 (m + 1) (x * y)
+          = wtraceOf q qi hqi hq2 (m + 1) x * wtraceOf q qi hqi hq2 (m + 1) y := by
   intro hmul
-  have hne := ofSecondRow_zero_ne_one m
-  set i0 := ofSecondRow (m + 1) 0 (by omega)
-  set i1 := ofSecondRow (m + 1) 1 (by omega)
-  obtain ⟨e, he⟩ := twoRowProduct_surjective q hq0 hq2 (m + 1)
-    (Pi.single i0 (1 : Matrix (StandardYoungTableau (partitionShape i0.1))
-      (StandardYoungTableau (partitionShape i0.1)) K))
-  have hrad := sub_algebraMap_mem_traceRadical (wtrace q hq0 hq2 (m + 1)) hmul e
-  have hker : e - algebraMap K _ (wtrace q hq0 hq2 (m + 1) e)
-      ∈ TwoSidedIdeal.ker (twoRowProduct q hq0 hq2 (m + 1)) := by
-    rw [← traceRadicalIdeal_eq_ker hq0 hq2 (m + 1), mem_traceRadicalIdeal]
-    exact hrad
-  rw [TwoSidedIdeal.mem_ker, map_sub, AlgHom.commutes, he, sub_eq_zero] at hker
-  obtain ⟨T0⟩ : Nonempty (StandardYoungTableau (partitionShape i0.1)) := inferInstance
-  obtain ⟨T1⟩ : Nonempty (StandardYoungTableau (partitionShape i1.1)) := inferInstance
-  have h0 := congrFun (congrFun (congrFun hker i0) T0) T0
-  have h1 := congrFun (congrFun (congrFun hker i1) T1) T1
-  rw [Pi.single_eq_same, Pi.algebraMap_apply, Matrix.algebraMap_matrix_apply,
-    Matrix.one_apply_eq, if_pos rfl, Algebra.algebraMap_self, RingHom.id_apply] at h0
-  rw [Pi.single_eq_of_ne hne.symm, Pi.algebraMap_apply, Matrix.algebraMap_matrix_apply,
-    if_pos rfl, Algebra.algebraMap_self, RingHom.id_apply, Matrix.zero_apply] at h1
-  exact one_ne_zero (h0.trans h1.symm)
+  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i) := by
+    intro i hi
+    have h := hq2.isUnit (m := ((2 * i : ℕ) : ℤ)) (by omega)
+    rwa [GenericParameter.rzpow_natCast, pow_mul] at h
+  have hq21 : IsUnit (q ^ 2 + 1) := by
+    have h := hgen 2 (by norm_num)
+    have he : 1 - (q ^ 2) ^ 2 = (q ^ 2 + 1) * (1 - q ^ 2) := by ring
+    rw [he] at h
+    exact isUnit_of_mul_isUnit_left h
+  have h6 : IsUnit (q ^ 4 + q ^ 2 + 1) := by
+    have h := hgen 3 (by norm_num)
+    have he : 1 - (q ^ 2) ^ 3 = (q ^ 4 + q ^ 2 + 1) * (1 - q ^ 2) := by ring
+    rw [he] at h
+    exact isUnit_of_mul_isUnit_left h
+  set z := q ^ 3 * Ring.inverse (q ^ 2 + 1) with hz
+  set σ := Hecke.σ K q qi (m + 1) (Fin.last m)
+  have hone : wtraceOf q qi hqi hq2 m 1 = 1 := wtraceOf_one q qi hqi hq2 hq21 hgen m
+  have hσ : wtraceOf q qi hqi hq2 (m + 1) σ = z := by
+    have h := wtraceOf_markov q qi hqi hq2 hq21 hgen m 1
+    rw [map_one, one_mul, hone, mul_one] at h
+    exact h
+  have h1 : wtraceOf q qi hqi hq2 (m + 1) 1 = 1 := wtraceOf_one q qi hqi hq2 hq21 hgen (m + 1)
+  have hsq : wtraceOf q qi hqi hq2 (m + 1) (σ * σ) = (q - qi) * z + 1 := by
+    rw [Hecke.σ_quadratic_qou K q qi (m + 1) hqi, map_add, map_smul, hσ, h1, smul_eq_mul]
+  have hzz : z * z = (q - qi) * z + 1 := by rw [← hsq, hmul, hσ]
+  have e1 := Ring.mul_inverse_cancel _ hq21
+  have hzq : z - q = -(q * Ring.inverse (q ^ 2 + 1)) := by
+    rw [hz]; linear_combination q * e1
+  have hu1 : IsUnit (z - q) := by
+    rw [hzq]
+    exact (hq.mul hq21.ringInverse).neg
+  have hzqi : (z + qi) * (q * (q ^ 2 + 1)) = q ^ 4 + q ^ 2 + 1 := by
+    rw [hz]; linear_combination q ^ 4 * e1 + (q ^ 2 + 1) * hqi
+  have hu2 : IsUnit (z + qi) := by
+    have h := h6
+    rw [← hzqi] at h
+    exact isUnit_of_mul_isUnit_left h
+  have hzero : (z - q) * (z + qi) = 0 := by
+    linear_combination hzz - hqi
+  exact not_isUnit_zero (hzero ▸ hu1.mul hu2)
 
 /-- **No algebra homomorphism `H_n(q)/rad → K` is the descended Markov trace** (`n ≥ 2`
-strands, convention D).  So `∫_A` is not the counit of any bialgebra or Hopf structure on
-`A = H_n(q)/rad`: a bialgebra counit is an algebra homomorphism. -/
-theorem no_algHom_eq_quotTrace {q : K} (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
-    ¬ ∃ ε : TraceQuot (wtrace q hq0 hq2 (m + 1)) (wtrace_cyclic q hq0 hq2 (m + 1)) →ₐ[K] K,
-        ∀ a, ε a = quotTrace (wtrace q hq0 hq2 (m + 1)) (wtrace_cyclic q hq0 hq2 (m + 1)) a := by
-  rintro ⟨ε, hε⟩
-  refine wtrace_not_multiplicative hq0 hq2 m fun x y => ?_
-  have hx := hε (x : TraceQuot (wtrace q hq0 hq2 (m + 1)) (wtrace_cyclic q hq0 hq2 (m + 1)))
-  have hy := hε (y : TraceQuot (wtrace q hq0 hq2 (m + 1)) (wtrace_cyclic q hq0 hq2 (m + 1)))
-  have hxy := hε ((x * y : Hecke K q q⁻¹ (m + 1)) :
-    TraceQuot (wtrace q hq0 hq2 (m + 1)) (wtrace_cyclic q hq0 hq2 (m + 1)))
-  rw [quotTrace_mk] at hx hy hxy
-  rw [← hx, ← hy, ← hxy, ← map_mul]
-  rfl
+strands, convention D), over any nontrivial commutative ring with `GenericUnits q`.  So `∫_A`
+is not the counit of any bialgebra or Hopf structure on `A = H_n(q)/rad`: a bialgebra counit
+is an algebra homomorphism. -/
+theorem no_algHom_eq_quotTraceOf {q qi : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) :
+    ¬ ∃ ε : TraceQuot (wtraceOf q qi hqi hq2 (m + 1)) (wtraceOf_cyclic q qi hqi hq2 (m + 1))
+        →ₐ[K] K,
+        ∀ a, ε a = quotTrace (wtraceOf q qi hqi hq2 (m + 1))
+          (wtraceOf_cyclic q qi hqi hq2 (m + 1)) a :=
+  no_algHom_eq_quotTrace_of_not_multiplicative _ _ (wtraceOf_not_multiplicative hqi hq2 m)
 
 end Hecke
 

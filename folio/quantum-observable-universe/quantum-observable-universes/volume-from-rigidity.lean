@@ -1,4 +1,6 @@
 import QOU.Core.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.CategoryTheory.Monoidal.Category
 import QOU.BraidsAndKnots.WeakDoubletRankNaturality
 
@@ -157,5 +159,29 @@ theorem exteriorSquareDim_eq_rank_of_rankNaturality {n s r : ℕ}
   · zify [hn]; exact this
   · have := h.span
     simp at this; omega
+
+
+/-- **The pairing is alternating.** With `2` invertible, a bilinear form that
+changes sign under transposition (`B w v = −B v w`, the condition `φ^∨ = −φ`
+on `B = ev ∘ (id ⊗ φ)`) vanishes on the diagonal, so it factors through the
+exterior square `Λ²V`. -/
+theorem alternating_of_skew {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    [Invertible (2 : R)] (B : M →ₗ[R] M →ₗ[R] R) (hskew : ∀ v w, B w v = -B v w) (v : M) :
+    B v v = 0 := by
+  have h : (2 : R) * B v v = 0 := by linear_combination hskew v v
+  have := congrArg (⅟(2 : R) * ·) h
+  simpa [← mul_assoc] using this
+
+/-- **Volume form from rigidity, conditional on rank naturality.** The skew
+pairing is alternating (so it induces `ε` on `Λ²V`), and when `ε` is an
+isomorphism (`rank Λ²V = 1`) on a fibre whose channel ranks follow the
+classical count (`conj:fibre-rank-naturality`, the class `RankNaturality`),
+`rank V = 2`. -/
+theorem volume_from_rigidity_conditional {R M : Type*} [CommRing R] [AddCommGroup M]
+    [Module R M] [Invertible (2 : R)] (B : M →ₗ[R] M →ₗ[R] R)
+    (hskew : ∀ v w, B w v = -B v w) {n s : ℕ}
+    [QOU.BraidsAndKnots.WeakDoublet.RankNaturality n s 1] :
+    (∀ v, B v v = 0) ∧ n = 2 :=
+  ⟨alternating_of_skew B hskew, volume_from_rigidity_of_rankNaturality (s := s)⟩
 
 end QOU

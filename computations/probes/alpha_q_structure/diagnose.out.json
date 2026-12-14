@@ -1,0 +1,156 @@
+{
+ "D1_production": {
+  "n": 1051,
+  "median_abs_rel_pct": "128.42637",
+  "median_abs_MeV": "5.2686202",
+  "median_signed_MeV": "-0.91392475",
+  "median_signed_heavy_A_gt_150_MeV": "-1.4790998",
+  "median_abs_smooth_MeV": "3.2813335",
+  "median_abs_rough_MeV": "4.4227331",
+  "rough_share_of_sum_sq": "0.80741387"
+ },
+ "D1_rough_by_component_median_abs_MeV": {
+  "dS": "4.5338052",
+  "dEC": "0.0047634375",
+  "dsh": "0.70594692",
+  "Q": "0.2992751"
+ },
+ "D2_cell_anatomy": [
+  {
+   "Z": 80,
+   "N": 122,
+   "A": 202,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-19.712568",
+    "face": "-14.047823",
+    "tet": "-4.4821034",
+    "hinge": "-1.2330678",
+    "total": "-39.475562"
+   }
+  },
+  {
+   "Z": 82,
+   "N": 124,
+   "A": 206,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-20.368935",
+    "face": "-13.320938",
+    "tet": "-5.8124324",
+    "hinge": "-1.5684308",
+    "total": "-41.070736"
+   }
+  },
+  {
+   "Z": 84,
+   "N": 126,
+   "A": 210,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-21.508075",
+    "face": "-14.326819",
+    "tet": "-4.6469351",
+    "hinge": "-1.247709",
+    "total": "-41.729538"
+   }
+  },
+  {
+   "Z": 86,
+   "N": 128,
+   "A": 214,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-19.712568",
+    "face": "-14.040735",
+    "tet": "-7.1236444",
+    "hinge": "-1.8875762",
+    "total": "-42.764524"
+   }
+  },
+  {
+   "Z": 88,
+   "N": 130,
+   "A": 218,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-22.405828",
+    "face": "-20.086003",
+    "tet": "-4.3343654",
+    "hinge": "-1.1791352",
+    "total": "-48.005332"
+   }
+  },
+  {
+   "Z": 90,
+   "N": 132,
+   "A": 222,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-25.061082",
+    "face": "-39.494695",
+    "tet": "-2.9319184",
+    "hinge": "-1.0314272",
+    "total": "-68.519122"
+   }
+  },
+  {
+   "Z": 91,
+   "N": 133,
+   "A": 224,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-25.061082",
+    "face": "-34.122206",
+    "tet": "-7.8712448",
+    "hinge": "-1.7273396",
+    "total": "-68.781873"
+   }
+  },
+  {
+   "Z": 92,
+   "N": 134,
+   "A": 226,
+   "step_daughter_minus_parent_MeV": {
+    "edge": "-22.888602",
+    "face": "-13.580793",
+    "tet": "-8.181786",
+    "hinge": "-1.4229989",
+    "total": "-46.07418"
+   }
+  }
+ ],
+ "D3_site_coulomb": {
+  "n": 1051,
+  "median_abs_rel_pct": "192.90144",
+  "median_abs_MeV": "9.1850769",
+  "median_signed_MeV": "8.8813334",
+  "median_signed_heavy_A_gt_150_MeV": "8.8024946",
+  "median_abs_smooth_MeV": "8.4246754",
+  "median_abs_rough_MeV": "4.4490425",
+  "rough_share_of_sum_sq": "0.37250242"
+ },
+ "D4_row_p_pref": {
+  "n": 1051,
+  "median_abs_rel_pct": "139.75615",
+  "median_abs_MeV": "6.3594119",
+  "median_signed_MeV": "4.0209101",
+  "median_signed_heavy_A_gt_150_MeV": "4.4429909",
+  "median_abs_smooth_MeV": "4.1680791",
+  "median_abs_rough_MeV": "4.7179219",
+  "rough_share_of_sum_sq": "0.66429339"
+ },
+ "D4_S_A_average": {
+  "n": 1051,
+  "median_abs_rel_pct": "302.49337",
+  "median_abs_MeV": "13.612897",
+  "median_signed_MeV": "13.612897",
+  "median_signed_heavy_A_gt_150_MeV": "14.292036",
+  "median_abs_smooth_MeV": "14.604089",
+  "median_abs_rough_MeV": "1.5647746",
+  "rough_share_of_sum_sq": "0.067825842"
+ },
+ "D4_ground_state": {
+  "n": 1051,
+  "median_abs_rel_pct": "109.86902",
+  "median_abs_MeV": "4.8030499",
+  "median_signed_MeV": "3.3776488",
+  "median_signed_heavy_A_gt_150_MeV": "4.2319998",
+  "median_abs_smooth_MeV": "4.4268108",
+  "median_abs_rough_MeV": "3.3720403",
+  "rough_share_of_sum_sq": "0.58028828"
+ }
+}

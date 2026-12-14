@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8af8cd62b57a",
+          "ts": "51ec3e7cc16a",
+          "lean": "9e90c35c47de",
+          "proof_md": "80c1fa00c288"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:14:13.000Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified exact item-by-item equivalence between all 3 items of prop:kutzelnigg-hybridization-and-zero-fit-lvap / prf:kutzelnigg-hybridization-and-zero-fit-lvap and Stage-T2 theorems in QOU/PreTranscription/MolecularHybridizationAndBlochB3Jet.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field], 0 Matrix/ModuleCat)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T01:14:13.000Z"
+}

@@ -50,7 +50,7 @@ export default proposition({
     status: "verified",
     requires: ["sympy", "numpy"],
   },
-  lean: { ref: "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot" },
+  lean: { ref: "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot_seminormal" },
   tags: [
     "alpha-shift",
     "torus-knot",
@@ -62,7 +62,7 @@ export default proposition({
     "force-carrier",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration alpha_shift_torus_knot holds by definition, since alphaShift p k is defined as k(p − 1); the computation of α_shift(β_{p,k}) as the maximal order at q = 0 of the characters χ_λ(β_{p,k}) is not formalised." },
-    { kind: "caveat", date: "2026-11-21", body: "$\\alpha_{\\mathrm{shift}}$ is an invariant of the braid $\\beta_{p,k}$, not of the knot: $T_{p,k} \\cong T_{k,p}$ gives $k(p-1)$ against $p(k-1)$. The maximality argument (the valuation bound via the central full twist) is not formalised; the six pairs of the test bench are an exact-computation check." },
+    { kind: "note", date: "2026-12-07", body: "Lean (block sibling): the full-twist bound is proved, not assumed. `BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean` shows $\\gamma^p = L_0 L_1 \\cdots L_{p-1}$ from the braid relations alone, that $\\Delta^2$ acts on every seminormal module $V_\\lambda$ by $q^{2c(\\lambda)}$ (from `seminormalRep_qJM`, Ram 1997 Thm 4.1), and that a matrix with $B^p = c \\cdot 1$ over a valued field has $v(\\mathrm{tr}\\,B)^p \\leq v(c)$ (eigenvalues over an algebraic closure, integrality over the valuation integers). `alpha_shift_torus_knot_seminormal` then gives, for any valuation with $v(q) < 1$ and $q$ not a root of unity, $v(\\chi_{(1^p)}(\\beta_{p,k})) = v(q)^{-k(p-1)}$ (the column has a unique standard tableau) and $v(\\chi_\\lambda(\\beta_{p,k})) < v(q)^{-k(p-1)}$ for every other $\\lambda$; `hFT_of_valuation` supplies the hypothesis `hFT` of the abstract `alpha_shift_torus_knot`. Sorry-free, axioms propext/choice/Quot.sound. The canonical module `BraidKnotOctonion/AlphaShiftTorus/AlphaShiftTorusKnot.lean` still defines alphaShift as $k(p-1)$ for its downstream callers." },
+    { kind: "caveat", date: "2026-11-21", body: "$\\alpha_{\\mathrm{shift}}$ is an invariant of the braid $\\beta_{p,k}$, not of the knot: $T_{p,k} \\cong T_{k,p}$ gives $k(p-1)$ against $p(k-1)$. The six pairs of the test bench are an exact-computation check." },
   ],
 });

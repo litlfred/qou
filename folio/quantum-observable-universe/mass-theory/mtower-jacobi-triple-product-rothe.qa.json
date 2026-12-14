@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4b8f22abe3d1",
+          "ts": "0ac1a9bded85",
+          "lean": "2a6583d72c97",
+          "lean_statement": "07264441573b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:31:40.994Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New bundle QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe.mtower_jacobi_triple_product_rothe over any CommRing: both finite bilateral Rothe identities in R[x,x^-1], p^(N-|r-N|+1) divides [2N,r]_p (p;p)_N - 1, and both formal Jacobi triple products in (R[x,x^-1])[[u]] (infinite products as stabilised coefficient limits)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:31:40.994Z"
+}

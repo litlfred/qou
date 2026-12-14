@@ -2,11 +2,11 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:phi-q-resums-trace-series",
-  interprets: "conj:six-term-mass-formula-complete",
+  interprets: "def:six-term-mass-expression",
   title:
     "$\\Phi_q$ resums an infinite series of Markov traces",
   uses: [
-    "conj:six-term-mass-formula-complete",
+    "def:six-term-mass-expression",
     "conj:phi-q-aj-machinery-identification",
   ],
   authorNotes: [

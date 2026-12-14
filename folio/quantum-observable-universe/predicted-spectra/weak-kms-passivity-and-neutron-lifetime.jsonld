@@ -17,14 +17,13 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-Q-value-transition",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
-    "papers/quantum-observable-universe/blocks/prop-hadron-half-life"
+    "papers/quantum-observable-universe/blocks/def-hadron-half-life"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-weak-kms-passivity-and-neutron-lifetime"
   ],
   "cites": [
     "references/pusz-woronowicz1978",
-    "references/behrens-buhring1982",
     "references/feshbach1958"
   ],
   "tags": [
@@ -35,7 +34,7 @@
     "proton-stability",
     "neutron-lifetime"
   ],
-  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime",
+  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_full",
   "text": "weak-kms-passivity-and-neutron-lifetime.md",
   "leanSource": "weak-kms-passivity-and-neutron-lifetime.lean",
   "provenance": "authored"

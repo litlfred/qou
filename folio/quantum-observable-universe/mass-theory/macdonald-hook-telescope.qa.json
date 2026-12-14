@@ -66,6 +66,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "macdonald-hook-telescope.lean:82 `opaque wenzlNormalizationOfShape … := 0`; :109-111 `axiom wenzlNormalizationOfShape_eq_telescope`; :141 `axiom wenzlSchurElementValue`",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "200f614e6ccc",
+          "ts": "997b7183f4a4",
+          "lean": "b6b7dd253de7",
+          "lean_statement": "a991ced3e477"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:56:22.737Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean macdonald_hook_telescope returns a field of class WenzlTelescopeData whose Z_n is an opaque defined as 0, so the class asserts 0 = ((1-X)/(1-Q))^n and is uninhabitable over any nontrivial ring: the theorem is vacuous. f^mu, the hook-content product and the sum over partitions never appear."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2335,6 +2353,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:57:35.471Z",
+  "updated_at": "2026-12-07T18:56:22.737Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:proton-muon-stokes-ahat-and-factor-two",
   lean: {
-    ref: "qou:QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge.proton_muon_stokes_ahat_and_factor_two_bridge",
+    ref: "qou:QOU.MassTheory.proton_muon_stokes_ahat_and_factor_two",
     validation: "leanok",
   },
   title:

@@ -7,7 +7,7 @@ export default theorem({
   ],
   title: "Gauge conformal invariance",
   lean: {
-    ref: "qou:QOU.Archimedean.gauge_conformal_invariance",
+    ref: "qou:QOU.Archimedean.GaugeConformal.gauge_conformal_invariance_deformation",
     validation: "not_checked",
   },
   tags: [

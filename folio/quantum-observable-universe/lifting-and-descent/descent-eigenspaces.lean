@@ -64,6 +64,16 @@ theorem idempotent_direct_sum_disjoint
   rwa [show τ.toFun (τ.toFun y) = τ.toFun y from
     congr_fun (congr_arg DFunLike.coe τ.idem) y] at hx_trans
 
+/-- **Descent eigenspaces** ([`prop:descent-eigenspaces`]): the descended and
+    transient parts of an idempotent endomorphism are complementary,
+    `End(A_{n+1}) = 𝒜^desc ⊕ 𝒜^trans`. -/
+-- Ref: [leitner2026] lifting-and-descent/descent-eigenspaces.md
+theorem descent_eigenspaces_isCompl
+    (τ : IdempotentEndomorphism (R := R) M) :
+    IsCompl τ.descended τ.transient :=
+  ⟨idempotent_direct_sum_disjoint τ,
+    codisjoint_iff.2 (idempotent_direct_sum_decomposition τ)⟩
+
 /-- An element in the image of the ascent ℓₙ is fixed by τₙ (descended). -/
 -- Ref: [leitner2026] §3, Proposition: Eigenspaces of the descent projection
 theorem ascent_image_is_descended
@@ -88,5 +98,24 @@ theorem no_preimage_is_transient
     (x : M) (hx : 𝔡 x = 0) :
     τ.toFun x = 0 := by
   simp only [hτ, LinearMap.comp_apply, hx, map_zero]
+
+/-- **Transient means killed by descent.** For `τ = ℓ ∘ 𝔡` with `𝔡 ∘ ℓ = id`, an
+    element is transient exactly when its descent vanishes: `ℓ` has a left
+    inverse, so it is injective and `ℓ (𝔡 x) = 0` forces `𝔡 x = 0`. -/
+-- Ref: [leitner2026] lifting-and-descent/descent-eigenspaces-proof.md
+theorem transient_iff_descent_zero
+    {N : Type*} [AddCommGroup N] [Module R N]
+    (ℓ : N →ₗ[R] M) (𝔡 : M →ₗ[R] N)
+    (retraction : 𝔡 ∘ₗ ℓ = LinearMap.id)
+    (τ : IdempotentEndomorphism (R := R) M)
+    (hτ : τ.toFun = ℓ ∘ₗ 𝔡) (x : M) :
+    x ∈ τ.transient ↔ 𝔡 x = 0 := by
+  simp only [IdempotentEndomorphism.transient, LinearMap.mem_ker, hτ, LinearMap.comp_apply]
+  constructor
+  · intro h
+    have := congrArg 𝔡 h
+    rwa [map_zero, show 𝔡 (ℓ (𝔡 x)) = 𝔡 x from
+      congr_fun (congr_arg DFunLike.coe retraction) (𝔡 x)] at this
+  · intro h; rw [h, map_zero]
 
 end QOU.Torsion

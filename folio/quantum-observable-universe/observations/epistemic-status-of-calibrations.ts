@@ -33,6 +33,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: the earlier statements that $q^{*}$ sits $80.30\\%$ of the way between the anchors and that $c_3(q_0)\\approx -\\mathrm{Vol}(4_1)$ to $0.48\\%$ were properties of the AME-2020 $Q_\\beta$ (window $(2.0202, 2.0693)$) and are withdrawn." },
     {
       kind: "refined-framing",
       body: "An earlier version of the muon-anchor paragraph asserted that the neutron-decay observable supplies an independent third determination of q₀ and that the μ–p tension is a three-way test.",

@@ -17,7 +17,7 @@ use clap::Parser;
 use hecke_engine::cross_level_embedding::{verify_edge, TowerEdgeSpec};
 use hecke_engine::gb_nf_reducer::{BraidLetter, HeckeElement};
 use hecke_engine::joint_tower_sdp_certificate as cert;
-use hecke_engine::sdp_verifier::{solve_alpha_psd, solve_alpha_psd_letters};
+use hecke_engine::sdp_verifier::solve_alpha_psd_from_blocks;
 use hecke_engine::wedderburn_psd::{
     evaluate_all_blocks, evaluate_all_blocks_letters_capped,
 };
@@ -522,47 +522,31 @@ fn main() {
         certs.push(cert);
     }
 
-    // ─── R5-minimal: PSD-cone α* verifier ─────────────────────────
+    // ─── R5-minimal: PSD-cone α* verifier (Yudovich active-face quotient on cached blocks) ─
     if !args.no_psd {
         println!(
             "\n══════════════════════════════════════════════════════════════════════"
         );
-        println!("  R5-minimal — PSD-cone α* (bisection on α; equiv. SDP value)");
+        println!("  R5-minimal — PSD-cone α* (Yudovich active-face quotient; equiv. SDP value)");
         println!(
             "══════════════════════════════════════════════════════════════════════"
         );
-        for (i, entry) in reg.iter().enumerate() {
-            if let Some(max_n) = args.max_n {
-                if entry.native_strand_count > max_n {
-                    continue;
-                }
-            }
-            let n = entry.native_strand_count.max(1);
+        for c in &mut certs {
+            let n = c.native_strand_count.max(1);
             if n < 2 {
                 continue;
             }
-            // PSD α-solver: dispatch on braid representation.
-            // Letters → solve_alpha_psd (existing)
-            // Extended → solve_alpha_psd_letters (R5.7-α extension)
-            let report = match &entry.braid {
-                BraidRep::Letters(w) => solve_alpha_psd(n, w, args.q0),
-                BraidRep::Extended(w) => {
-                    solve_alpha_psd_letters(n, w, args.q0, args.max_dim_psd)
-                }
-            };
+            let report = solve_alpha_psd_from_blocks(n, args.q0, &c.wedderburn_blocks);
             println!(
                 "  {}: α* = {:.10}, gap = {:.4e}, min_eig at α* = {:+.4e}, iters = {}",
-                entry.name,
+                c.name,
                 report.alpha_star,
                 1.0 - report.alpha_star,
                 report.min_eigenvalue_at_alpha_star,
                 report.iterations
             );
-            // attach to cert
-            if let Some(c) = certs.get_mut(i) {
-                c.psd_cone_alpha_star = Some(report.alpha_star);
-                c.psd_cone_gap = Some(1.0 - report.alpha_star);
-            }
+            c.psd_cone_alpha_star = Some(report.alpha_star);
+            c.psd_cone_gap = Some(1.0 - report.alpha_star);
         }
     }
 

@@ -21,7 +21,7 @@
     "emission-gaps",
     "jwst"
   ],
-  "leanRef": "qou:QOU.Archimedean.gauge_conformal_invariance",
+  "leanRef": "qou:QOU.Archimedean.GaugeConformal.gauge_conformal_invariance_deformation",
   "text": "gauge-conformal-invariance.md",
   "leanSource": "gauge-conformal-invariance.lean",
   "provenance": "authored"

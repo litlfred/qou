@@ -122,6 +122,12 @@ fn eliminate<R: RingScalar>(mut a: Vec<Vec<R>>, want_inverse: bool) -> Option<(O
     Some((Some(inv), det))
 }
 
+/// The inverse of a square matrix by the same sequential Schur elimination, or `None` when no
+/// unit pivot is found. Used for the screened (shunted) networks of [`crate::aether`].
+pub fn matrix_inverse<R: RingScalar>(a: Vec<Vec<R>>) -> Option<Vec<Vec<R>>> {
+    eliminate(a, true)?.0
+}
+
 /// The reduced Laplacian (row and column `r` removed) and the kept indices.
 fn reduced_laplacian<R: RingScalar>(m: &Mesh<R>, r: usize) -> (Vec<usize>, Vec<Vec<R>>) {
     let n = m.len();

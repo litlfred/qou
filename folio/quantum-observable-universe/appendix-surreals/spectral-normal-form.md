@@ -123,7 +123,7 @@ Hahn-aether)**:
    (e.g., for the Hecke generators where the gap is known
    classically).
 
-**Transcendental case (speculative)**:
+**Transcendental case (conjecture, open)**:
 
 5. For operators whose entries involve the quantum dilogarithm
    or other transcendentals, appeal to

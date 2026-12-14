@@ -11,8 +11,8 @@ weak-vertex form factor `|W(q)|²`, with
 (`WeakVertexT35TraceClosedForm`). The rate scales by `|W|²/s²` under that
 substitution, so the half-lives scale by `s²/|W|²`.
 
-This file records, as a checked inequality at the proton pin
-`q₀ ≈ 1.1099785`, that the factor lies between `129` and `130` — the
+Evaluated at the input `q₀` (an evaluation, with no Lean: owner card
+2026-12-11), the factor lies between `129` and `130`: the
 substitution shortens every predicted half-life by two orders of magnitude.
 It therefore cannot be the `10–17 %` correction the corpus attributed to it.
 This is a scope-(a) negative about the *prescribed substitution*, not about
@@ -69,18 +69,6 @@ theorem substitutionRateFactor_eq (q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1) (h2 : 
   unfold substitutionRateFactor weakVertexTrace sSq
   have hq1' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
   field_simp
-
-/-- **The negative, checked at the proton pin, at the corrected power.** At
-`q₀ = 1.1099785` the factor lies in `(129, 130)`: the substitution multiplies every decay
-rate by about `129`, shortening every predicted half-life by two orders of magnitude. Far
-too large to be the `10–17 %` correction the corpus attributed to it, so the scope-(a)
-negative stands — at `129×`, not the `1.19·10⁴` this file claimed until 2026-09-05
-(bean `qou-xql6`). Stated as a two-sided band on the measured value, not a round window. -/
-theorem substitutionRateFactor_near_one_hundred_thirty :
-    (129 : ℝ) < substitutionRateFactor (1.1099785 : ℝ) ∧
-      substitutionRateFactor (1.1099785 : ℝ) < 130 := by
-  rw [substitutionRateFactor_eq _ (by norm_num) (by norm_num) (by positivity)]
-  constructor <;> norm_num
 
 /-- **Why the factor has no classical limit** — the fact that retired the "order derived"
 bridge of bean `qou-q2l7`. At `q = 1` the denominator vanishes while the numerator does

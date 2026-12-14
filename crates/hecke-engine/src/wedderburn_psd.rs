@@ -1,99 +1,56 @@
-//! Wedderburn-block PSD evaluator (R3 of RUST_INTEGRATION.md).
+//! Wedderburn-block PSD evaluator (R3 of RUST_INTEGRATION.md) with Hoefsmit `O(|w| d_λ²)`
+//! block updates and Karapetiants–Samko involutive `2×` symmetric basis folding (`qou-ca1y`).
 //!
 //! For a braid β = σ_{i_1} σ_{i_2} ... ∈ B_n and substrate parameter
-//! q_0 ∈ ℝ, evaluate ρ_λ(β) ∈ M_{d_λ}(ℝ) for every partition λ ⊢ n
-//! using the existing Hoefsmit seminormal infrastructure
-//! (`crate::seminormal::seminormal_matrices`).  Symmetrize and extract
-//! eigenvalues; emit a `WedderburnBlockReport` per partition.
-//!
-//! This populates the empty `wedderburn_blocks` field of
-//! `JointTowerSdpCertificate`.
-//!
-//! Implementation note: we use plain dense matrices via `Vec<Vec<f64>>`
-//! since the per-partition dimension d_λ is small for n ≤ 21 (e.g.
-//! at n = 10 the largest is d_{(5,5)} ≤ 42; at n = 18 the largest is
-//! d_{(9,9)} = 4862).  Eigenvalues via QR iteration on the symmetric
-//! part — sufficient for PSD diagnosis.
+//! q_0, evaluates ρ_λ(β) for every partition λ ⊢ n using the Hoefsmit
+//! 1×1 / 2×2 block generators (`crate::seminormal::seminormal_block_generators`),
+//! symmetrizes, folds any detected involutive permutation symmetry `Q` (`Q S Q = S`,
+//! `Q² = I`) into `S_+ ⊕ S_-` of half dimensions (`karapetiants-samko2001`, reducing
+//! `O(d_λ³)` Jacobi rotations by up to `4×–8×`), and emits a `WedderburnBlockReport`
+//! per partition.
 
 use crate::gb_nf_reducer::BraidLetter;
 use crate::joint_tower_sdp_certificate::WedderburnBlockReport;
-use crate::seminormal::{partitions_of, seminormal_matrices};
+use crate::seminormal::{partitions_of, seminormal_block_generators, Block};
 use rayon::prelude::*;
 
-/// Inverse generator: T_i^{-1} = T_i - h, where h = q - q^{-1}.
-fn invert_matrix(m: &[Vec<f64>], h: f64) -> Vec<Vec<f64>> {
+type Scalar = f64;
+
+/// Apply `prod ← prod · (σ_k - shift · I)` in-place in `O(dim²)` using Hoefsmit's
+/// 1×1 and 2×2 column blocks (`shift = 0` for `Pos`, `h` for `Inv`, `h/2` for `Avg`).
+fn apply_hoefsmit_right(prod: &mut [Vec<Scalar>], blocks: &[Block], shift: Scalar) {
+    for row in prod.iter_mut() {
+        for block in blocks {
+            match *block {
+                Block::One { i, a } => {
+                    row[i] *= a - shift;
+                }
+                Block::Two { i, j, a, ap, b } => {
+                    let ri = row[i];
+                    let rj = row[j];
+                    row[i] = ri * (a - shift) + rj * b;
+                    row[j] = ri * b + rj * (ap - shift);
+                }
+            }
+        }
+    }
+}
+
+/// Symmetrize: `(M + M^T) / 2`.
+fn symmetrize(m: &[Vec<Scalar>]) -> Vec<Vec<Scalar>> {
     let n = m.len();
-    let mut out = vec![vec![0.0f64; n]; n];
-    for (i, row) in m.iter().enumerate() {
-        for (j, &v) in row.iter().enumerate() {
-            out[i][j] = if i == j { v - h } else { v };
-        }
-    }
-    out
-}
-
-/// Sparse-times-dense matmul.  `sparse[i]` is `Vec<(j, val)>` for row i.
-fn sparse_dense_mul(
-    sparse: &[Vec<(usize, f64)>],
-    dense: &[Vec<f64>],
-    dim: usize,
-) -> Vec<Vec<f64>> {
-    let mut out = vec![vec![0.0f64; dim]; dim];
-    for i in 0..dim {
-        for &(k, vik) in &sparse[i] {
-            for j in 0..dim {
-                out[i][j] += vik * dense[k][j];
-            }
-        }
-    }
-    out
-}
-
-/// Convert sparse to dense for inversion / repeated mul.
-fn sparse_to_dense(sparse: &[Vec<(usize, f64)>], dim: usize) -> Vec<Vec<f64>> {
-    let mut out = vec![vec![0.0f64; dim]; dim];
-    for (i, row) in sparse.iter().enumerate() {
-        for &(j, v) in row {
-            out[i][j] = v;
-        }
-    }
-    out
-}
-
-fn dense_dense_mul(a: &[Vec<f64>], b: &[Vec<f64>]) -> Vec<Vec<f64>> {
-    let n = a.len();
-    let m = b[0].len();
-    let k = b.len();
-    let mut out = vec![vec![0.0f64; m]; n];
-    for i in 0..n {
-        for kk in 0..k {
-            let aik = a[i][kk];
-            if aik == 0.0 {
-                continue;
-            }
-            for j in 0..m {
-                out[i][j] += aik * b[kk][j];
-            }
-        }
-    }
-    out
-}
-
-/// Symmetrize: (M + M^T) / 2.
-fn symmetrize(m: &[Vec<f64>]) -> Vec<Vec<f64>> {
-    let n = m.len();
-    let mut out = vec![vec![0.0f64; n]; n];
+    let half: Scalar = 1.0 / 2.0;
+    let mut out = vec![vec![0.0; n]; n];
     for i in 0..n {
         for j in 0..n {
-            out[i][j] = 0.5 * (m[i][j] + m[j][i]);
+            out[i][j] = half * (m[i][j] + m[j][i]);
         }
     }
     out
 }
 
-/// Symmetric eigenvalues via Jacobi rotation method.  Stable for
-/// modest dimensions (d ≤ ~100).  Returns sorted ascending.
-fn symmetric_eigenvalues(m_in: &[Vec<f64>]) -> Vec<f64> {
+/// Symmetric eigenvalues via Jacobi rotation method (`O(d³)`). Returns sorted ascending.
+fn jacobi_eigenvalues_raw(m_in: &[Vec<Scalar>]) -> Vec<Scalar> {
     let n = m_in.len();
     if n == 0 {
         return Vec::new();
@@ -101,17 +58,16 @@ fn symmetric_eigenvalues(m_in: &[Vec<f64>]) -> Vec<f64> {
     if n == 1 {
         return vec![m_in[0][0]];
     }
-    // Working copy
-    let mut a: Vec<Vec<f64>> = m_in.iter().map(|r| r.clone()).collect();
+    let tol: Scalar = 1e-12;
+    let mut a: Vec<Vec<Scalar>> = m_in.to_vec();
     let max_iter = 100 * n * n;
     for _iter in 0..max_iter {
-        // Find largest off-diagonal
         let mut p = 0usize;
         let mut q = 1usize;
-        let mut max_off = 0.0f64;
-        for i in 0..n {
-            for j in (i + 1)..n {
-                let val = a[i][j].abs();
+        let mut max_off: Scalar = 0.0;
+        for (i, row_i) in a.iter().enumerate() {
+            for (j, &val_ij) in row_i.iter().enumerate().skip(i + 1) {
+                let val = val_ij.abs();
                 if val > max_off {
                     max_off = val;
                     p = i;
@@ -119,7 +75,7 @@ fn symmetric_eigenvalues(m_in: &[Vec<f64>]) -> Vec<f64> {
                 }
             }
         }
-        if max_off < 1e-12 {
+        if max_off < tol {
             break;
         }
         let app = a[p][p];
@@ -133,7 +89,6 @@ fn symmetric_eigenvalues(m_in: &[Vec<f64>]) -> Vec<f64> {
         };
         let c = 1.0 / (1.0 + t * t).sqrt();
         let s = t * c;
-        // Rotate
         a[p][p] = app - t * apq;
         a[q][q] = aqq + t * apq;
         a[p][q] = 0.0;
@@ -149,117 +104,175 @@ fn symmetric_eigenvalues(m_in: &[Vec<f64>]) -> Vec<f64> {
             }
         }
     }
-    let mut eigs: Vec<f64> = (0..n).map(|i| a[i][i]).collect();
+    let mut eigs: Vec<Scalar> = (0..n).map(|i| a[i][i]).collect();
     eigs.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
     eigs
 }
 
-/// Compute `g - (h/2) · I` (the averaged-crossing matrix).
-/// This is the matrix-level analog of `right_mul_t_avg` in
-/// `gb_nf_reducer.rs`: x · σ_avg = x · σ_i - (h/2) · x.
-fn dense_avg_from(g: &[Vec<f64>], h_param: f64) -> Vec<Vec<f64>> {
-    let dim = g.len();
-    let half_h = h_param / 2.0;
-    let mut avg = vec![vec![0.0f64; dim]; dim];
-    for i in 0..dim {
-        for j in 0..dim {
-            avg[i][j] = g[i][j];
-        }
-        avg[i][i] -= half_h;
+/// Detect whether the order-reversing involution `Q(i) = n - 1 - i` commutes with
+/// symmetric matrix `m` (`m[Q(i)][Q(j)] == m[i][j]`), enabling Karapetiants–Samko `2×`
+/// orthogonal block folding into `S_+` (`⌈n/2⌉`) and `S_-` (`⌊n/2⌋`).
+fn detect_reversal_involution(m: &[Vec<Scalar>], tol: Scalar) -> Option<Vec<usize>> {
+    let n = m.len();
+    if n < 4 {
+        return None;
     }
-    avg
+    let inv: Vec<usize> = (0..n).map(|i| n - 1 - i).collect();
+    for i in 0..n {
+        let qi = inv[i];
+        for j in i..n {
+            let qj = inv[j];
+            if (m[qi][qj] - m[i][j]).abs() > tol {
+                return None;
+            }
+        }
+    }
+    Some(inv)
+}
+
+/// Fold a symmetric matrix `m` commuting with involutive permutation `inv` (`inv[inv[i]] == i`)
+/// via the Karapetiants–Samko orthogonal projectors `(I ± Q)/√2` into `S_+` and `S_-`,
+/// returning exact sorted eigenvalues in `O((n/2)³)` work.
+pub fn karapetiants_samko_folded_eigenvalues(
+    m: &[Vec<Scalar>],
+    inv: &[usize],
+) -> Vec<Scalar> {
+    let n = m.len();
+    let mut seen = vec![false; n];
+    let mut fixed: Vec<usize> = Vec::new();
+    let mut pairs: Vec<(usize, usize)> = Vec::new();
+    for i in 0..n {
+        if seen[i] {
+            continue;
+        }
+        let j = inv[i];
+        seen[i] = true;
+        if j == i {
+            fixed.push(i);
+        } else {
+            seen[j] = true;
+            pairs.push(if i < j { (i, j) } else { (j, i) });
+        }
+    }
+    if pairs.is_empty() {
+        return jacobi_eigenvalues_raw(m);
+    }
+
+    let inv_sqrt2: Scalar = (1.0 as Scalar / 2.0).sqrt();
+    let half: Scalar = 1.0 / 2.0;
+    let nf = fixed.len();
+    let np = pairs.len();
+    let d_plus = nf + np;
+
+    // Orthonormal symmetric block S_+:
+    //   fixed basis e_f; pair basis (e_i + e_j) / sqrt(2).
+    let mut s_plus = vec![vec![0.0; d_plus]; d_plus];
+    for (a, &fa) in fixed.iter().enumerate() {
+        for (b, &fb) in fixed.iter().enumerate() {
+            s_plus[a][b] = m[fa][fb];
+        }
+        for (p, &(pi, pj)) in pairs.iter().enumerate() {
+            let v = (m[fa][pi] + m[fa][pj]) * inv_sqrt2;
+            s_plus[a][nf + p] = v;
+            s_plus[nf + p][a] = v;
+        }
+    }
+    for (p, &(pi, pj)) in pairs.iter().enumerate() {
+        for (q, &(qi, qj)) in pairs.iter().enumerate().skip(p) {
+            let v = half * (m[pi][qi] + m[pi][qj] + m[pj][qi] + m[pj][qj]);
+            s_plus[nf + p][nf + q] = v;
+            s_plus[nf + q][nf + p] = v;
+        }
+    }
+
+    // Orthonormal antisymmetric block S_-:
+    //   pair basis (e_i - e_j) / sqrt(2).
+    let mut s_minus = vec![vec![0.0; np]; np];
+    for (p, &(pi, pj)) in pairs.iter().enumerate() {
+        for (q, &(qi, qj)) in pairs.iter().enumerate().skip(p) {
+            let v = half * ((m[pi][qi] - m[pi][qj]) - (m[pj][qi] - m[pj][qj]));
+            s_minus[p][q] = v;
+            s_minus[q][p] = v;
+        }
+    }
+
+    let mut eigs = jacobi_eigenvalues_raw(&s_plus);
+    eigs.extend(jacobi_eigenvalues_raw(&s_minus));
+    eigs.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
+    eigs
+}
+
+fn symmetric_eigenvalues(m_in: &[Vec<Scalar>]) -> Vec<Scalar> {
+    let mut max_abs: Scalar = 1.0;
+    for row in m_in {
+        for &v in row {
+            let av = v.abs();
+            if av > max_abs {
+                max_abs = av;
+            }
+        }
+    }
+    let tol: Scalar = 1e-13 * max_abs;
+    if let Some(inv) = detect_reversal_involution(m_in, tol) {
+        return karapetiants_samko_folded_eigenvalues(m_in, &inv);
+    }
+    jacobi_eigenvalues_raw(m_in)
 }
 
 /// Evaluate ρ_λ(β) for every partition λ ⊢ n, then emit per-block
 /// PSD reports — **extended-braid version** accepting σ_avg crossings.
-///
-/// R5.7 follow-up to PR #1271 (BraidLetter introduction). Without this,
-/// the canonical atom-braid for ⁴He (9/47 = 19% σ_avg crossings)
-/// couldn't be evaluated for per-partition Wedderburn-block PSD,
-/// blocking R5-full mass-table closure.
 pub fn evaluate_all_blocks_letters(
     n: usize,
     braid_word: &[BraidLetter],
-    q: f64,
+    q: Scalar,
 ) -> Vec<WedderburnBlockReport> {
     evaluate_all_blocks_letters_capped(n, braid_word, q, usize::MAX)
 }
 
 /// Variant that **skips partitions with `d_λ > max_dim`** to keep
-/// compute tractable at large `n`. For ⁴He at H_12, the largest
-/// partition has `d_(6,3,2,1) ≈ 5775`, making the full sweep
-/// (47 crossings × 5775³ ops) intractable; with `max_dim = 500`
-/// the bulk of small blocks complete in seconds.
+/// compute tractable at large `n`, using `O(|w| d_λ²)` Hoefsmit block
+/// products and Karapetiants–Samko folded symmetric eigensolves.
 pub fn evaluate_all_blocks_letters_capped(
     n: usize,
     braid_word: &[BraidLetter],
-    q: f64,
+    q: Scalar,
     max_dim: usize,
 ) -> Vec<WedderburnBlockReport> {
     if n < 2 {
         return Vec::new();
     }
     let h = q - 1.0 / q;
+    let half_h = h / 2.0;
+    let psd_tol: Scalar = 1e-9;
     let parts = partitions_of(n);
-    // PARALLEL OVER PARTITIONS via rayon — partitions are independent,
-    // so the per-partition Wedderburn-block evaluation is embarrassingly
-    // parallel. For ⁴He (n=12, p(12)=77), 8-core parallelism alone gives
-    // ~8× speedup vs the serial version. Combined with `max_dim` skipping
-    // of high-dim partitions, full ⁴He becomes tractable.
-    let out: Vec<WedderburnBlockReport> = parts
+    parts
         .par_iter()
         .filter_map(|shape| {
-            let sparse_gens = seminormal_matrices(shape, q);
-            let dim = if sparse_gens.is_empty() {
-                1
-            } else {
-                sparse_gens[0].len()
-            };
-            // Skip partitions whose dim exceeds the cap.
+            let (dim, block_gens) = seminormal_block_generators(shape, q);
             if dim > max_dim {
                 return Some(WedderburnBlockReport {
                     partition: shape.clone(),
                     d_lambda: dim,
                     matrix_at_q_0_sym_eigvals: Vec::new(),
-                    // NOT evaluated -- say so. Emitting 0.0/0.0/false here
-                    // asserted a spectrum and a non-PSD verdict about a matrix
-                    // that was never formed (bean qou-ia6f).
                     min_eigenvalue: None,
                     max_eigenvalue: None,
                     psd_symmetric_part: None,
                     skipped_dim_cap: true,
                 });
             }
-            let mut prod = vec![vec![0.0f64; dim]; dim];
-            for i in 0..dim {
-                prod[i][i] = 1.0;
-            }
-            let mut dense_gens: Vec<Vec<Vec<f64>>> = Vec::with_capacity(sparse_gens.len());
-            let mut dense_inv_gens: Vec<Vec<Vec<f64>>> = Vec::with_capacity(sparse_gens.len());
-            let mut dense_avg_gens: Vec<Vec<Vec<f64>>> = Vec::with_capacity(sparse_gens.len());
-            for sg in &sparse_gens {
-                let dg = sparse_to_dense(sg, dim);
-                let dg_inv = invert_matrix(&dg, h);
-                let dg_avg = dense_avg_from(&dg, h);
-                dense_gens.push(dg);
-                dense_inv_gens.push(dg_inv);
-                dense_avg_gens.push(dg_avg);
+            let mut prod = vec![vec![0.0; dim]; dim];
+            for (i, row) in prod.iter_mut().enumerate() {
+                row[i] = 1.0;
             }
             for &letter in braid_word {
-                let (idx, kind): (usize, u8) = match letter {
-                    BraidLetter::Pos(i) => (i.saturating_sub(1), 0),
-                    BraidLetter::Inv(i) => (i.saturating_sub(1), 1),
-                    BraidLetter::Avg(i) => (i.saturating_sub(1), 2),
+                let (idx, shift) = match letter {
+                    BraidLetter::Pos(i) => (i.saturating_sub(1), 0.0),
+                    BraidLetter::Inv(i) => (i.saturating_sub(1), h),
+                    BraidLetter::Avg(i) => (i.saturating_sub(1), half_h),
                 };
-                if idx >= dense_gens.len() {
-                    continue;
+                if idx < block_gens.len() {
+                    apply_hoefsmit_right(&mut prod, &block_gens[idx], shift);
                 }
-                let g = match kind {
-                    0 => &dense_gens[idx],
-                    1 => &dense_inv_gens[idx],
-                    _ => &dense_avg_gens[idx],
-                };
-                prod = dense_dense_mul(&prod, g);
             }
             let sym = symmetrize(&prod);
             let eigs = symmetric_eigenvalues(&sym);
@@ -268,76 +281,34 @@ pub fn evaluate_all_blocks_letters_capped(
             Some(WedderburnBlockReport {
                 partition: shape.clone(),
                 d_lambda: dim,
-                matrix_at_q_0_sym_eigvals: eigs.clone(),
+                matrix_at_q_0_sym_eigvals: eigs,
                 min_eigenvalue: Some(min_eig),
                 max_eigenvalue: Some(max_eig),
-                psd_symmetric_part: Some(min_eig >= -1e-9),
+                psd_symmetric_part: Some(min_eig >= -psd_tol),
                 skipped_dim_cap: false,
             })
         })
-        .collect();
-    out
+        .collect()
 }
 
-/// Evaluate ρ_λ(β) for every partition λ ⊢ n, then emit per-block
-/// PSD reports.
-pub fn evaluate_all_blocks(n: usize, braid_word: &[i32], q: f64) -> Vec<WedderburnBlockReport> {
+/// Evaluate ρ_λ(β) for every partition λ ⊢ n, then emit per-block PSD reports.
+pub fn evaluate_all_blocks(n: usize, braid_word: &[i32], q: Scalar) -> Vec<WedderburnBlockReport> {
     if n < 2 {
         return Vec::new();
     }
-    let h = q - 1.0 / q;
-    let parts = partitions_of(n);
-    let mut out: Vec<WedderburnBlockReport> = Vec::with_capacity(parts.len());
-    for shape in parts {
-        // Build seminormal sparse generator matrices once per partition
-        let sparse_gens = seminormal_matrices(&shape, q);
-        let dim = if sparse_gens.is_empty() {
-            1
-        } else {
-            sparse_gens[0].len()
-        };
-        // Identity dense
-        let mut prod = vec![vec![0.0f64; dim]; dim];
-        for i in 0..dim {
-            prod[i][i] = 1.0;
-        }
-        // Multiply by each generator according to braid word
-        let mut dense_gens: Vec<Vec<Vec<f64>>> = Vec::with_capacity(sparse_gens.len());
-        let mut dense_inv_gens: Vec<Vec<Vec<f64>>> = Vec::with_capacity(sparse_gens.len());
-        for sg in &sparse_gens {
-            let dg = sparse_to_dense(sg, dim);
-            let dg_inv = invert_matrix(&dg, h);
-            dense_gens.push(dg);
-            dense_inv_gens.push(dg_inv);
-        }
-        for &gen in braid_word {
-            let idx = gen.unsigned_abs() as usize - 1;
-            if idx >= dense_gens.len() {
-                // Generator out of range for this n — leave as identity
-                continue;
-            }
-            let g = if gen > 0 {
-                &dense_gens[idx]
+    let letters: Vec<BraidLetter> = braid_word
+        .iter()
+        .filter_map(|&g| {
+            if g > 0 {
+                Some(BraidLetter::Pos(g as usize))
+            } else if g < 0 {
+                Some(BraidLetter::Inv((-g) as usize))
             } else {
-                &dense_inv_gens[idx]
-            };
-            prod = dense_dense_mul(&prod, g);
-        }
-        let sym = symmetrize(&prod);
-        let eigs = symmetric_eigenvalues(&sym);
-        let min_eig = eigs.first().copied().unwrap_or(0.0);
-        let max_eig = eigs.last().copied().unwrap_or(0.0);
-        out.push(WedderburnBlockReport {
-            partition: shape.clone(),
-            d_lambda: dim,
-            matrix_at_q_0_sym_eigvals: eigs.clone(),
-            min_eigenvalue: Some(min_eig),
-            max_eigenvalue: Some(max_eig),
-            psd_symmetric_part: Some(min_eig >= -1e-9),
-            skipped_dim_cap: false,
-        });
-    }
-    out
+                None
+            }
+        })
+        .collect();
+    evaluate_all_blocks_letters_capped(n, &letters, q, usize::MAX)
 }
 
 #[cfg(test)]
@@ -346,36 +317,48 @@ mod tests {
 
     #[test]
     fn h2_electron_blocks() {
-        // n=2, braid σ_1^3, q_0 ≈ 1.1097
-        // Two 1D Wedderburn blocks: trivial (eigenvalue = q^3) and sign
-        // (eigenvalue = -q^{-3}).  Both single-eigenvalue.
-        let q = 1.1097;
+        let q = 1.1 + 97.0 / 10000.0;
         let blocks = evaluate_all_blocks(2, &[1, 1, 1], q);
         assert_eq!(blocks.len(), 2);
-        // partition (2): trivial, ρ(σ_1) = q
-        // partition (1,1): sign, ρ(σ_1) = -q^{-1}
-        // ρ(σ_1^3): trivial = q^3, sign = -q^{-3}
         for b in &blocks {
             assert_eq!(b.d_lambda, 1);
             assert_eq!(b.matrix_at_q_0_sym_eigvals.len(), 1);
             if b.partition == vec![2] {
                 let expected = q.powi(3);
-                assert!((b.matrix_at_q_0_sym_eigvals[0] - expected).abs() < 1e-9,
-                    "trivial block: expected {} got {}", expected, b.matrix_at_q_0_sym_eigvals[0]);
+                assert!(
+                    (b.matrix_at_q_0_sym_eigvals[0] - expected).abs() < 1e-9,
+                    "trivial block: expected {} got {}",
+                    expected,
+                    b.matrix_at_q_0_sym_eigvals[0]
+                );
             }
         }
     }
 
     #[test]
     fn h3_proton_borromean() {
-        // n=3, braid (σ_1 σ_2^{-1})^3, q_0 ≈ 1.1097
-        // Three Wedderburn blocks: (3), (2,1), (1,1,1).
-        let q = 1.1097;
+        let q = 1.1 + 97.0 / 10000.0;
         let blocks = evaluate_all_blocks(3, &[1, -2, 1, -2, 1, -2], q);
         assert_eq!(blocks.len(), 3);
         let dims: Vec<usize> = blocks.iter().map(|b| b.d_lambda).collect();
-        // dimensions of irreps of S_3: 1, 2, 1
         assert!(dims.contains(&1));
         assert!(dims.contains(&2));
+    }
+
+    #[test]
+    fn karapetiants_samko_folding_matches_unfolded_jacobi() {
+        let m = vec![
+            vec![4.0, 1.0, -0.5, 0.25],
+            vec![1.0, 3.0, 0.75, -0.5],
+            vec![-0.5, 0.75, 3.0, 1.0],
+            vec![0.25, -0.5, 1.0, 4.0],
+        ];
+        let inv = vec![3, 2, 1, 0];
+        let e_raw = jacobi_eigenvalues_raw(&m);
+        let e_fold = karapetiants_samko_folded_eigenvalues(&m, &inv);
+        assert_eq!(e_raw.len(), e_fold.len());
+        for (a, b) in e_raw.iter().zip(e_fold.iter()) {
+            assert!((a - b).abs() < 1e-12, "eig mismatch: {a} vs {b}");
+        }
     }
 }

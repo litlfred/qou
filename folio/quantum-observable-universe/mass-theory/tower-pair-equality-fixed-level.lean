@@ -1,6 +1,8 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 
 /-!
@@ -46,17 +48,38 @@ def pairContribTotal {R : Type*} [CommRing R]
     (D : JetLevelPairData R) : R :=
   D.zSq * ∑ p ∈ D.PnFinset, D.pairContrib p
 
+/-- The finite set `P_n = {(i, j) : 0 ≤ i < j < N_n}` of unordered pair
+    blow-up centres at a level with `N_n` centres. -/
+def pairCentres (N : ℕ) : Finset (Fin N × Fin N) :=
+  Finset.univ.filter (fun p => p.1 < p.2)
+
+/-- The level-`n` pair contribution: the sum, over the pair centres, of the
+    two-factor subset terms `T(i, j)` of the level-`n` Markov trace. -/
+def pairsAtLevel {R : Type*} [CommRing R] (N : ℕ) (T : Fin N × Fin N → R) : R :=
+  ∑ p ∈ pairCentres N, T p
+
 /-- **Pair-contribution equality at fixed jet level.**
 
-    The level-$n$ pair contribution is an *equality*, not an upper
-    bound. As an `Eq` in the coefficient ring, this is automatic
-    from the structure of `pairContribTotal`. The lemma exists to
-    close the GAP 17b "is this an equality?" question with a
-    one-line proof, replacing the prose "pentagon upper bound"
-    framing with the categorical fact that the formula is an
-    equality by construction. -/
+    Let `N_n = N` be the (finite) number of blow-up centres at level `n`,
+    `T (i, j)` the two-factor subset term of the level-`n` Markov trace and
+    `Φ (i, j) = Φ_q(|V̂_i^{(n)} V̂_j^{(n)}|)`.  Under the pair-term
+    identification
+    (I) `T (i, j) = z² · Φ (i, j)` for every `(i, j) ∈ P_n`,
+    the pair contribution is exactly `z² · Σ_{(i,j) ∈ P_n} Φ (i, j)`. -/
 -- Ref: [leitner2026] lem:tower-pair-equality-fixed-level
 theorem TowerPairEqualityFixedLevel
+    {R : Type*} [CommRing R] (N : ℕ) (zSq : R)
+    (T Φ : Fin N × Fin N → R)
+    (hI : ∀ p ∈ pairCentres N, T p = zSq * Φ p) :
+    pairsAtLevel N T = zSq * ∑ p ∈ pairCentres N, Φ p := by
+  unfold pairsAtLevel
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl hI
+
+/-- The same identity in the abstract carrier: `pairContribTotal D` is
+    `z² · Σ Φ` by definition. -/
+-- Ref: [leitner2026] lem:tower-pair-equality-fixed-level
+theorem pairContribTotal_eq
     {R : Type*} [CommRing R] (D : JetLevelPairData R) :
     pairContribTotal D = D.zSq * ∑ p ∈ D.PnFinset, D.pairContrib p :=
   rfl

@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0689",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "W is the colour fundamental; flavour is derived (u, d = the two weights of V, s = the generation-two down strand), and flavour SU(3) is approximate",
+  "decides": "Resolve the colour/flavour double use of W how?",
+  "statement": "W is the colour fundamental; flavour is derived (u, d = the two weights of V, s = the generation-two down strand), and flavour SU(3) is approximate.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "B: W is colour, flavour derived",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L266",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L266",
+      "quote": "B: W is colour, flavour derived"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11786",
+      "url": "https://github.com/litlfred/qou/pull/11786"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11307",
+      "url": "https://github.com/litlfred/qou/pull/11307"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 266"
+    }
+  ],
+  "summary": "W is the colour fundamental; flavour is derived (u, d = the two weights of V, s = the generation-two down strand), and flavour SU(3) is approximate",
+  "createdAt": "2026-12-05",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L266",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11786",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11307",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

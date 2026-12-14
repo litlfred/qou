@@ -26,7 +26,6 @@ namespace QOU.Information
 
 open QOU.MathlibExt.QPartitionCombinatorics
 open QOU.MathlibExt.WenzlSchurElement
-open scoped Classical
 
 /-- **The single-row partition `[n]` has a content-`1` cell for `n ≥ 2`.**  Its
     cell `(0,1)` has content `1 − 0 = 1`; the column index `1` is in range

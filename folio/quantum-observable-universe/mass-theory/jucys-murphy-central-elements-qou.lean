@@ -42,7 +42,7 @@ namespace QOU.BraidKnot
     its definition here other than that it exists. -/
 structure HeckeJMSpectrum (R : Type*) [CommRing R] (q : R) (n : ℕ) where
   /-- The algebra (placeholder; full Hecke algebra is on
-      qou:QOU.BraidKnot.HeckeAlgebra). -/
+      qou:QOU.SchurWeyl.Hecke, the canonical σ-form). -/
   algebra : Type*
   /-- The algebra carries a ring structure (the Iwahori–Hecke algebra
       `H_n(q)`); needed for the multiplicative statements below. -/

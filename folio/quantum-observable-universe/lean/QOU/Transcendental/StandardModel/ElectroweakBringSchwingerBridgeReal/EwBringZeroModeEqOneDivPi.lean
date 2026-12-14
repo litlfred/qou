@@ -24,7 +24,12 @@ noncomputable def ewBringZeroMode : ℝ :=
   (2 * (ewSeifertGenusSum : ℝ)) / gaussBonnetArea 4
 
 theorem ewBringZeroMode_eq_one_div_pi :
-    ewBringZeroMode = 1 / Real.pi :=
-  ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero
+    ewBringZeroMode = 1 / Real.pi := by
+  have e : ewBringZeroModeP Real.pi = ewBringZeroMode := by
+    unfold ewBringZeroModeP ewBringZeroMode
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
+    rfl
+  rw [← e]
+  exact (show ewBringZeroModeP Real.pi = 1 / Real.pi by rw [ewBringZeroModeP_eq_inverse _ (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])
 
 end QOU.StandardModel

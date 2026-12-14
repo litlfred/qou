@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:knot-operator-selection",
   title: "Proof of Knot operator selection via Frobenius dual",
-  uses: ["prop:knot-operator-selection", "prop:rj-canonical-inner-product", "def:frobenius-pairing", "def:frobenius-dual-h3", "def:demand-profile", "rem:knot-operator-selection-multichannel"],
+  uses: ["prop:knot-operator-selection", "prop:rj-canonical-inner-product", "def:frobenius-pairing", "def:frobenius-dual-h3", "def:demand-profile"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — [`MarkovGramDegenerate.lean`](../lean/QOU/QBeta/MarkovGramDegenerate.lean) (cited for: on $H_n$ itself $\\det G = 0$ exactly, the $(1^3)$ block being the radical)" },
     {

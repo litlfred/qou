@@ -1214,6 +1214,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "4d2ef93e6612",
+          "ts": "d8808404fcad",
+          "lean": "3ebcfee827ee",
+          "lean_statement": "d716334ac753"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:46.843Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "The lean.ref QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe (over R) proves (a) sum_i d_i * (s_i/Z) = 1 for arbitrary data with Z = sum d_j s_j != 0 and (b) some block has d_i y_i != 0, where the identity sum d_i y_i = 1 is the field ctx.normalization; it never mentions H_n, the Markov trace or partitions (the .ts caveat of 2026-11-29 says the same). The narrative proof argues tr_M = sum_lambda y_lambda chi^lambda and evaluates at 1. Closer Lean exists: mass-theory/y-lambda-recipe-from-partition.lean's plancherel_via_recipe (Field R, sum over partitionsOf n of hookDim * yLambdaRecipe = 1); with WenzlRecipeSpec (y_lambda is the Jones-Markov coefficient) it would match. Fix: repoint lean.ref to a capstone combining those two and say in the proof that the identity is the recipe normalisation plus the Wenzl identification."
       }
     ],
     "proof-statement-integrity": [
@@ -2718,6 +2736,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z",
+  "updated_at": "2026-12-07T23:36:46.843Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

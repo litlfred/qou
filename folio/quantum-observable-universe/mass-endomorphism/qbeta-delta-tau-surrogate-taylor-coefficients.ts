@@ -18,7 +18,7 @@ export default proposition({
   ],
   lean: {
     ref:
-      "qou:QOU.BraidKnot.delta_tau_M_surrogate_taylor_witness",
+      "qou:QOU.BraidKnot.SurrogateTaylor.surrogate_taylor_division",
   },
   authorNotes: [
     {

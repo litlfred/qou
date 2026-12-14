@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8da3b50f620b",
+          "ts": "2f79e76e4f50",
+          "lean": "d76518c4ef69",
+          "lean_statement": "82eb6d92dfe5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:17.946Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: in any algebra over a commutative ring with σ_i² = hσ_i + 1 and the braid relation, V = σ₀σ₁⁻¹ satisfies V³ = 1 + h²V − h²V², and V³ = (1 + qhV)(1 − q⁻¹hV) = γ(0,0,qh)γ(0,0,−q⁻¹h), factors commuting. Lean BorromeanPhotonFactorisation: vertex_cube / borromean_cube_reduce / vertex_cubic_factor (cubic), photonPlus_photonMinus_comm (commuting), borromean_eq_two_photons and borromean_eq_photon_product (HeckeH3Rel h a b, q − q' = h, q q' = 1) give the same product in photon form. Inline proof does the same right-associated rewriting.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:17.946Z"
+}

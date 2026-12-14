@@ -18,6 +18,13 @@
     "papers/quantum-observable-universe/blocks/def-su2-basis"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-su2",
+  "cites": [
+    "references/jimbo1986",
+    "references/kashiwara1990",
+    "references/kashiwara1991",
+    "references/lakshmibai-seshadri1991",
+    "references/littelmann1995"
+  ],
   "tags": [
     "quantum-group",
     "su2",

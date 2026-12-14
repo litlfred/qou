@@ -1,0 +1,26 @@
+import { conjecture } from "../../schema/builders";
+
+export default conjecture({
+  authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Split from prop:fermion-boson-knot-link (owner card 2026-12-07, verbatim: \"Split it\"; thread \"Back knots, observation and fluid proofs with Lean\"). The proposition keeps the proved component count (Lean t2_knot_iff_odd_link_iff_even); this conjecture carries the fermion/boson identification. Pending, tracked in bean qou-9y6i: (1) for odd $n$, a derivation that the single component's Reeb winding gives $\\mathrm{wt}_{\\neq 0}(\\alpha) \\neq 0$; (2) for even $n$, the additivity of torus weights over the two components with the antiparallel orientation; (3) the spin-statistics reading. No Lean statement yet." },
+    { kind: "note", date: "2026-11-21", body: "Fermion-rule ruling (owner card, 2026-11-21 14:31Z, option 'Scope the rule, mark it open'): the rule is a statement about the T(2,n) family only. The electron is sigma_0 sigma_1 sigma_0 in B_3 (closure: the Hopf link); its statistics are not classified by it. Issue #8822. Carried over from prop:fermion-boson-knot-link at the 2026-12-07 split." },
+  ],
+  label: "conj:fermion-boson-weight",
+  title: "Fermions are knots, bosons are links in the $T(2,n)$ family",
+  tags: [
+    "fermion",
+    "boson",
+    "knot",
+    "link",
+    "torus-knot",
+    "torus-weight",
+    "spin-statistics",
+    "reeb-flow",
+  ],
+  uses: [
+    "prop:fermion-boson-knot-link",
+    "def:fermion-boson-decomposition",
+    "def:weight-decomposition",
+    "def:categorical-reeb",
+  ],
+});

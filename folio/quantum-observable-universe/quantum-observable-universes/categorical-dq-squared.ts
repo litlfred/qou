@@ -2,10 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "note", body: "Lean sibling: QOU.CategoricalDqSquared.categorical_dq_squared proves the expansion over any commutative ring $R$ for $R$-linear endomorphisms $d$, $\\pi_V$ of an $R$-module with $d^2 = 0$; categorical_dq_squared_vanishes proves both vanishing cases. The contact-projection reading of $\\pi_V$ is not used." },
   ],
   label: "prop:categorical-dq-squared",
-  lean: { ref: "qou:QOU.categorical_dq_squared",
+  lean: { ref: "qou:QOU.CategoricalDqSquared.categorical_dq_squared",
     validation: "not_checked",
   },
   title: "The square of $d_q$ and its vanishing cases",

@@ -37,7 +37,12 @@ class DescartesTerminalContext where
 /-- **Bring's `Σ₄` is terminal in `𝐂_{−6}`** ([`prop:descartes`]).
 
     For every Descartes universe `X`, the hom-set `Mor X BringQOU` is
-    a singleton (`Unique`). -/
+    a singleton (`Unique`).
+
+    Not derived here: this returns the class field
+    `DescartesTerminalContext.claim_descartes_terminal` as it is, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/descartes.md
 theorem descartes
     [ctx : DescartesTerminalContext] (X : ctx.DescUniverse) :

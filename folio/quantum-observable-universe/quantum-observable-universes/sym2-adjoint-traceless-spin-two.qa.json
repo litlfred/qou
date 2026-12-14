@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "51024e33cd6e",
+          "ts": "74b6afb41828",
+          "lean": "20447321f2bc",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:47:23.672Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean/QOU/EightfoldWay/Sym2GateParity.lean:61 'def sym2Indices (twoJ) := (range (twoJ+1)).filter (k % 2 = twoJ % 2)' encodes the Clebsch–Gordan answer as a definition; Sym2AdjointSpinTwo.lean docstring: 'The decomposition Sym²(V₁) ≅ V₀ ⊕ V₂ is not proved here'; statement claims 'Sym²(V₁) ≅ V₀ ⊕ V₂ … the traceless part … is the single simple object V₂'",
+        "notes": "adjoint_sym2_traceless_is_spin_two checks finite bookkeeping on the index model ({0,2} minus 0 is {2}, label twice_j=4, 6=1+5); no representation, isomorphism or SU(2) object appears, so the stated isomorphism is definitional laundering. The narrative proof rests on prop:su2-clebsch-gordan, itself cited only (Lean pending, bean ry2a). Proposed fix: add provedIn {cite: fulton-harris1991, locator: §11} (case c) or restate as a corollary conditional on the cited Clebsch–Gordan block, keeping the Lean as bookkeeping; full formalisation awaits the CG matrix model."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:47:23.672Z"
+}

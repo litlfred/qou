@@ -369,6 +369,21 @@ theorem chainXi_normalForm_exists (hn : 0 < n) (L : Fin n → List (ℝ × ℝ))
     (heckeCompleted_rules_lc_isUnit hn hp) (ofMA (chainXi L))
   exact ⟨nf, h, chainXi_normalForm hp hn L h⟩
 
+/-- **`prop:tm-gs-normal-form`, in the form proved here.** `Ξ` minus the chain form lies in
+the two-sided ideal of the Hecke relations alone; `Ξ` has a normal form under the completed
+Hecke system; and every normal form of `Ξ` is the chain form, up to `CoeffEq`. (The per-path
+statement and the step count `C(A−1, 2)` are proved in `HeckeChainEveryPath.lean`, and
+the whole proposition is bundled there as `tm_gs_normal_form_full`.) -/
+theorem tm_gs_normal_form (hn : 0 < n) (L : Fin n → List (ℝ × ℝ)) :
+    TwoIdeal (heckeOnlySet hp) (chainXi L - chainForm hp L)
+      ∧ (∃ nf, ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+          (ofMA (chainXi L)) nf ∧ CoeffEq nf (ofMA (chainForm hp L)))
+      ∧ ∀ nf : AlgElement (HeckeGen n) ℝ,
+          ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+            (ofMA (chainXi L)) nf → CoeffEq nf (ofMA (chainForm hp L)) :=
+  ⟨chainXi_sub_chainForm_mem hp L, chainXi_normalForm_exists hp hn L,
+    fun _ h => chainXi_normalForm hp hn L h⟩
+
 end HeckeChain
 
 end QOU.GrobnerShirshov.Diamond

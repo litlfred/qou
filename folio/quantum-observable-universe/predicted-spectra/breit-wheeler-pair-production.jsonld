@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-positron-knot",
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],
+  "cites": [
+    "references/kazhdan-lusztig1979"
+  ],
   "tags": [
     "breit-wheeler",
     "pair-production",

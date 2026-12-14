@@ -58,7 +58,12 @@ class KnotFactorFrobeniusPairing (K : Type*) [CommRing K] (A : Type*) [Ring A]
       knot factor. -/
   factorisation_holds : ∀ x : A, markovTrace x = pairingTrace (x * knotFactor)
 
-/-- The factorisation, read off an instance. -/
+/-- The factorisation, read off an instance.
+
+    Not derived here: this returns the class field
+    `KnotFactorFrobeniusPairing.factorisation_holds` as it is, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 theorem markov_trace_factors {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
     [inst : KnotFactorFrobeniusPairing K A] (x : A) :
     inst.markovTrace x = inst.pairingTrace (x * inst.knotFactor) :=

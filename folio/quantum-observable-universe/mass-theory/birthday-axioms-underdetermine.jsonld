@@ -30,7 +30,7 @@
     "defect-report",
     "limit-transfer"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.HyperrealTransfer.flatBirthday_avg_le",
+  "leanRef": "qou:QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine.birthday_axioms_underdetermine",
   "text": "birthday-axioms-underdetermine.md",
   "provenance": "authored"
 }

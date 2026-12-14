@@ -1,5 +1,4 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Transcendental.MassTheory.KappaWritheAsymptote.EpsilonTendstoZero
 
 /-!
 # Gap-9b, κ leg: the isovector-slope asymptote is the trace ratio, not the interface factor
@@ -31,25 +30,16 @@ vanishing `ε` term (`epsilon_tendsto_zero`), never the plateau.  The `κ_AME �
 experimental (Coulomb isovector), outside the trace — so `κ` overall stays near-match, not derived.
 
 Base ring `ℝ` (§7c): genuinely archimedean — `Real.log`, `|z| < 1`, geometric decay.
+
+The earlier steps of this file are a chain of modules under `KappaWritheAsymptote/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 correction_zero_of_eps_eq
 -/
 
 namespace QOU.Mass.KappaWrithe
 
 open Filter Topology
-
-/-- The interface term `ε` in shifted index form: `ε(z,h; a,b) = z^a · (z − h/2) · (z − h)^b`,
-with `a = Z − 1`, `b = N − 1`.  (Grouped `z^a · (…)` so the geometric factor is explicit.) -/
-noncomputable def epsilonShift (z h : ℝ) (a b : ℕ) : ℝ := z ^ a * ((z - h / 2) * (z - h) ^ b)
-
-/-- **The interface term vanishes geometrically.**  For `|z| < 1`, `ε(z,h; a,b) → 0` as `a → ∞`
-(the strand count `Z` grows).  This is the mechanism behind the `b_pred` plateau: the interface
-correction dies at large `A`. -/
-theorem epsilon_tendsto_zero (z h : ℝ) (hz : |z| < 1) (b : ℕ) :
-    Tendsto (fun a : ℕ => epsilonShift z h a b) atTop (nhds 0) := by
-  have hp : Tendsto (fun a : ℕ => z ^ a) atTop (nhds 0) :=
-    tendsto_pow_atTop_nhds_zero_of_abs_lt_one hz
-  have := hp.mul_const ((z - h / 2) * (z - h) ^ b)
-  simpa [epsilonShift] using this
 
 /-- **The correction term vanishes when the mirror interface terms coincide** (the `ε → 0` limit).
 If `e₁ = e₂` (and `1 − e₂ ≠ 0`), then `log[(1 − e₁)/(1 − e₂)] / D = 0`.  Applied to

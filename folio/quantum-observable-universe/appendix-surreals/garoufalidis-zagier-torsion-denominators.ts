@@ -15,7 +15,7 @@ export default theorem({
     "cumulants",
   ],
   lean: {
-    ref: "qou:QOU.Core.GaroufalidisZagierTorsionDenominators.oeis_A301732_A301733_bridge",
+    ref: "qou:QOU.Core.GaroufalidisZagierTorsionDenominators.garoufalidis_zagier_torsion_denominators",
     validation: "leanok",
   },
   computation: {

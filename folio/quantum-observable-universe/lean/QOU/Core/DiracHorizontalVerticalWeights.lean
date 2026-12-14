@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Tactic.Module
+import QOU.PreTranscription.T2BraidedPreFibre
 
 /-!
 # The categorical Dirac operator fixes the horizontal and vertical weights
@@ -87,5 +88,9 @@ theorem coneDiracH_split (qi : R) (gH gV gR : M) :
 theorem cone_extensions_diff (qi : R) (gH gV gR : M) :
     coneDiracJ qi gH gV gR - coneDiracH qi gH gV gR = hbarQ qi • gR := by
   unfold coneDiracJ coneDiracH; module
+
+export QOU.PreTranscription.T2BraidedPreFibre
+  (hom_dirac_split homConeDiracH homConeDiracJ hom_cone_extensions_restrict
+   homConeDiracJ_split homConeDiracH_split hom_cone_extensions_diff)
 
 end QOU.Core.DiracHorizontalVerticalWeights

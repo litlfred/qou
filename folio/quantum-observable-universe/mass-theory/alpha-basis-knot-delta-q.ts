@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:alpha-basis-knot-delta-q",
   title: "q-dimension decoration of the basis knots: $\\delta^{\\mathrm{top}}_q(T_{2,k}) = h\\,[k]_q$",
   lean: {
-    ref: "qou:QOU.AlphaBasisKnot.deltaQ_eq_h_qbracket",
+    ref: "qou:QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ.alpha_basis_knot_delta_q",
     validation: "not_checked",
   },
   computation: {

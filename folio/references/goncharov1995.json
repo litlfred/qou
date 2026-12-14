@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goncharov1995",
+  "type": "article-journal",
+  "title": "Geometry of Configurations, Polylogarithms, and Motivic Cohomology",
+  "author": [
+    {
+      "family": "Goncharov",
+      "given": "A. B."
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "114",
+  "issue": "2",
+  "page": "197-318",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1006/aima.1995.1045",
+  "URL": "https://doi.org/10.1006/aima.1995.1045",
+  "note": "CrossRef-verified DOI 10.1006/aima.1995.1045. Defines the weight-3 Bloch group B_3(F), the Goncharov polylogarithmic complex B(F, 3), and the functional equations of the trilogarithm Li_3."
+}

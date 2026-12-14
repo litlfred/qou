@@ -15,14 +15,17 @@
   "title": "Labelled mass (colour $\\boxtimes$ weak trace)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/def-up-quark",
+    "papers/quantum-observable-universe/blocks/def-down-quark",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
     "mass",
     "categorical-trace",
     "colour",
-    "named-choice",
-    "conditional"
+    "named-choice"
   ],
   "defines": [
     "labelled-mass-trace"

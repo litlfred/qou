@@ -12,14 +12,14 @@
   ],
   "label": "conj:decay-energy-scale",
   "kind": "conjecture",
-  "title": "C3: the β-decay energy scale",
+  "title": "C3: the nucleon mass-split scale",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
   ],
   "tags": [
     "beta-decay"
   ],
-  "leanRef": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+  "leanRef": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
   "text": "decay-energy-scale.md",
   "provenance": "authored"
 }

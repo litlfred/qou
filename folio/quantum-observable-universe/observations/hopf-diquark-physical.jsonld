@@ -15,7 +15,7 @@
   "title": "Borromean contrast and the CFL flavor-antisymmetric channel",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hopf-diquark",
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark"
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-hopf-diquark",
   "tags": [

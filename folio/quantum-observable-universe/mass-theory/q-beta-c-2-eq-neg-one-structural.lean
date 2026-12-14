@@ -76,4 +76,24 @@ theorem partial_ladder_N2_factor {R : Type u} [CommRing R]
   show (1 : R) - b^2 * hbar^4 = 1 + (-1) * (b * hbar^2)^2
   ring
 
+/-- **Uniqueness of $c_2 = -1$ when $u_{\mathrm{ladder}}^2$ is regular.**
+    Over any commutative ring in which multiplication by $(b \cdot \hbar_q^2)^2$
+    has trivial kernel (for instance a polynomial ring over an integral domain),
+    matching $1 + c_2 (b \cdot \hbar_q^2)^2 = 1 - b^2 \hbar_q^4$ uniquely forces
+    $c_2 = -1$. -/
+theorem c_2_unique_of_mul_right_cancel {R : Type u} [CommRing R]
+    (b hbar c_2 : R)
+    (hreg : ∀ x : R, x * (b * hbar ^ 2) ^ 2 = 0 → x = 0)
+    (h : 1 + c_2 * (b * hbar ^ 2) ^ 2 = (1 : R) - b ^ 2 * hbar ^ 4) :
+    c_2 = -1 := by
+  have hdiff : (c_2 + 1) * (b * hbar ^ 2) ^ 2 =
+      (1 + c_2 * (b * hbar ^ 2) ^ 2) - ((1 : R) - b ^ 2 * hbar ^ 4) := by
+    ring
+  rw [h, sub_self] at hdiff
+  have h0 : c_2 + 1 = 0 := hreg (c_2 + 1) hdiff
+  calc
+    c_2 = (c_2 + 1) - 1 := by ring
+    _ = 0 - 1 := by rw [h0]
+    _ = -1 := by ring
+
 end QOU.QBeta.C2Structural

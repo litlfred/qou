@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Per-derivation weights for the six-term mass formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-six-term-mass-formula-complete",
+    "papers/quantum-observable-universe/blocks/def-six-term-mass-expression",
     "papers/quantum-observable-universe/blocks/prop-chirality-dual-space-derivation",
     "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
   ],

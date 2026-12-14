@@ -30,7 +30,8 @@
   "defines": [
     "colour-tensor-representation"
   ],
-  "leanRef": "qou:QOU.Nuclear.ColourTensorNucleonBlind.tauNc_eq",
+  "leanRef": "qou:QOU.Confinement.colour_factor_nucleon_blind",
   "text": "colour-factor-nucleon-blind.md",
+  "leanSource": "colour-factor-nucleon-blind.lean",
   "provenance": "authored"
 }

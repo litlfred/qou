@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9a463c914916",
+          "ts": "2c5b87fb6a3f",
+          "lean": "884c244d252a",
+          "lean_statement": "72ec1c5f1119"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-E",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:15.324Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Lean ref PhotonPairPolygon.lean:305-309 q_normal_perpendicular: (1) 'qNormal (V q) * qNormal (V q) = (-(1 - hq q ^ 2) * (3 + hq q ^ 2)) • 1' with qNormal M = M - M⁻¹ (:263-264, matches def:q-normal N(T) = T - T⁻¹), proved via qNormal_block (V⁻¹ = -V-(1+h²)) and V_quadratic; (2) for symmetric BilinForm B and T : M ≃ₗ M with B(Tu)(Tv) = B u v, 'B v (T v - T.symm v) = 0', proved by invariance at (v, T⁻¹v) plus symmetry, exactly the narrative proof. General commutative ring, q a unit; no sorry. The closing 'So … J = N(V)/√((1-h²)(3+h²)), J² = -1; at q = 1, N(V)² = -3' is an immediate rescaling/specialisation of item 1 over ℝ, not formalised (disclosed in .ts caveat). Narrative proof is short but shows the key cancellation.",
+        "notes": "Optional: mark the J-normalisation sentence as a corollary outside the italic statement, since it needs ℝ and √ and is not in the Lean."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:15.324Z"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "076eabc0216a",
+          "ts": "28868cae3601",
+          "lean": "722893a218d1",
+          "lean_statement": "8e2db810bfc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:38.618Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Items: (1) V₅₂ = 3ΣΛ(θ_i) = 3(Im Li₂(y₁) + log|y₁| arg(1 − y₁)) is VOL_5_2_two_forms / VOL_5_2_eq_dilog; (2) angle sum π and law of sines are fiveTwoShape_angles_sum and fiveTwoShape_law_of_sines; (3) the three-tetrahedron triangulation has volume V₅₂ is fiveTwoTriangulation_volume (with _middle_shape, _volume_dilog); (4) the three edge equations are edge_zero, edge_one, edge_two from fiveTwoShape_sq_eq_cube. Sorry-free. The statement is about the triangulation's volume constant; the knot-complement reading is the separate Poincaré-conditional result.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:38.618Z"
+}

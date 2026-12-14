@@ -26,7 +26,7 @@
     "resonance",
     "intent"
   ],
-  "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.hidden_collision_invariant",
+  "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
   "text": "crystal-photon-collision-invariant.md",
   "provenance": "authored"
 }

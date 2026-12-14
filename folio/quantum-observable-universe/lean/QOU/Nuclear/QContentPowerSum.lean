@@ -10,15 +10,15 @@ Audit: `docs/audits/2026-12-07-g5-sector-cut-law.md` §4.
 
 The classical bridge `UqSU4CasimirContentIdentity` writes the `gl_N` Casimir `⟨λ, λ + 2ρ⟩` as
 `N|λ| + 2 · content(λ)`.  This file proves the q-analogue for the Jucys–Murphy eigenvalue
-`jmContent q qi λ = Σ_b [c(b)]_q` of `UqSU4CasimirOfYoungShape`: with `ℓᵢ = λᵢ − i`,
+`jmContent q qi λ = Σ_b [c(b)]_q`: with `ℓᵢ = λᵢ − i`,
 
 `(q − 1)(q − q⁻¹) · Σ_b [c(b)]_q = Σᵢ (q^{ℓᵢ} + q^{1−ℓᵢ}) − Σᵢ (q^{−i} + q^{1+i})`
 (`jmContent_powerSum`), written without negative powers: `q^{ℓᵢ} = qˡ qiⁱ`, `q^{1−ℓᵢ} = q^{i+1} qiˡ`.
 
 The right side is a symmetric function of the shifted rows `ℓᵢ`, the form a central character takes on
-the Harish-Chandra side.  The file also records that the class `UqSU4CasimirOfYoungShape`, as stated,
-has the instance `casimir = 2 · jmContent` at every `q` (`uqSU4_instance_twice_jm`): the class leaves
-`casimir` free, so it carries no hypothesis about U_q(su4).  What is still cited, not proved, is that a
+the Harish-Chandra side.  The A9 premise that the Casimir is pinned to this shape is now
+`QOU.Nuclear.UqSU4CasimirFromFullTwist.UqSU4CasimirOfFullTwist` (the full-twist eigenvalue).  What is
+still cited, not proved, is that a
 U_q(gl₄) central element has the eigenvalue on the right side (Harish-Chandra isomorphism for U_q;
 see the audit for sources).
 
@@ -124,10 +124,5 @@ theorem jmContent_diff_powerSum (h : q * qi = 1) (lam mu : List ℕ) :
       = 2 * (((List.range lam.length).map fun i => rowPow q qi i (lam.getD i 0)).sum
         - ((List.range mu.length).map fun i => rowPow q qi i (mu.getD i 0)).sum) := by
   rw [← jmContent_powerSum h, ← jmContent_powerSum h]; ring
-
-/-- **The class is vacuous as stated.**  `casimir = 2 · jmContent` satisfies it at every `q`. -/
-theorem uqSU4_instance_twice_jm (h : q * qi = 1) :
-    UqSU4CasimirOfYoungShape q qi (fun lam => 2 * jmContent q qi lam) :=
-  ⟨h, fun _ _ _ _ _ => by ring⟩
 
 end QOU.Nuclear.QContentPowerSum

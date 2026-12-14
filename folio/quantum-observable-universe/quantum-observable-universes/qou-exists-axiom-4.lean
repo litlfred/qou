@@ -1,82 +1,59 @@
-import QOU.Core.CategoricalFoundations
-
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.Tactic.Ring
 
 /-!
-# QOU.QuantumObservableUniverse.exists_axiom_4_volume
+# The volume constraint (condition 5) of a quantum observable universe: the determinant volume form on `R²`
 
-Axiom 4 of a quantum observable universe (categorical volume
-constraint via the quantum determinant): the fundamental object
-`V` of categorical dimension 2 admits a non-degenerate epimorphism
-`ε : Λ²V → 𝟙` preserved by the rigid dualities, which forces
-`det(g_V) = 1` for all `g ∈ Aut⊗(ω)` — i.e., restricts the gauge
-group from `GL(2)` to `SL(2)`.
-
-The Lake module
-[`lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean`](../../lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean)
-encodes this as the `volumeIso` field of the
-`QuantumObservableUniverse R` structure.  This sibling extracts
-that field as the named lemma matching the URI's expected decl.
-
-**Changed 2026-08-22 (bean `qou-n1dj`, iso reading).**  The field was
-`volumeForm : exteriorSquare ⟶ (𝟙_ C)`, a bare morphism, and this file's
-`exists_axiom_4_volume` proved `Nonempty (Q.exteriorSquare ⟶ (𝟙_ Q.C))` by
-exhibiting it.  That was worth nothing: `Preadditive C` is in scope, so the
-zero morphism inhabits the Hom-set and the "satisfiability" proof would have
-gone through for a QOU with no volume form at all.  With the field now an
-isomorphism the lemma states the property the manuscript actually claims —
-that `ε` is an epimorphism — and it is no longer satisfied by `0`.
-
-LaTeX label: `lem:qou-exists-axiom-4`
-
-## References
-
-- [leitner2026] §1 Quantum Observable Universe, Axiom 4
+Content block `lem:qou-exists-axiom-4`. On `V = R²` over any commutative ring
+`R`, the volume form `ε(v, w) = v₀w₁ − v₁w₀` is the determinant of the pair
+`(v, w)`. It is alternating, it is non-zero on the standard basis, and a linear
+map `g` scales it by `det g`. So every `g ∈ SL₂(R)` preserves it, which is the
+volume constraint `ε ∘ Λ²(g) = ε` of condition (5). Ring-first: no field, no `ℂ`.
+The `q`-deformed determinant of `SL_q(2)` is the cited case [kassel1995, IV.6].
 -/
-
-open scoped CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace QOU.QuantumObservableUniverse
 
--- Pre-existing: both declarations below write `QuantumObservableUniverse.{u, v}`
--- with no `universe` command in scope, so under the build's `autoImplicit=false`
--- this file failed with two `unknown universe level 'v'` errors and had done for
--- as long as it has existed.  Nothing caught it: co-located `.lean` siblings are
--- outside the `globs = ["QOU", "QOU.+"]` of `lean/lakefile.toml`, so `lake build`
--- never sees them, and they have no `.qa.json` compile gate either.
-universe u v
+open Matrix
 
-/-- **Axiom 4 — categorical volume constraint.**
+variable {R : Type*} [CommRing R]
 
-    Any `QuantumObservableUniverse R` carries the `volumeIso`
-    field — an isomorphism `Λ²V ≅ 𝟙` realising the non-degenerate
-    epimorphism that pins the categorical determinant.  This is
-    the categorical formulation of the `SL(2)` gauge restriction. -/
--- Ref: [leitner2026] §1 Quantum Observable Universe, Axiom 4
--- NOTE: `def`, not `theorem` — a Hom-set `Q.exteriorSquare ⟶ (𝟙_ Q.C)`
--- is a `Type _` (morphisms are data, not propositions).  Per Copilot
--- review on PR #794.
-def exists_axiom_4_volume_data
-    {R : Type*} [CommRing R] (Q : QOU.QuantumObservableUniverse.{u, v} R) :
-    letI := Q.catInst
-    letI := Q.monInst
-    Q.exteriorSquare ⟶ (𝟙_ Q.C) :=
-  letI := Q.catInst
-  letI := Q.monInst
-  Q.volumeIso.hom
+/-- The determinant volume form `ε(v, w) = v₀ w₁ − v₁ w₀` on `R²`. -/
+def volumeForm (v w : Fin 2 → R) : R := v 0 * w 1 - v 1 * w 0
 
-/-- **The volume form is an epimorphism** — the "non-degenerate epimorphism"
-    of the manuscript's Axiom 4, now stated rather than merely named.
+/-- `ε` is alternating, so it is defined on `Λ²V`. -/
+theorem volumeForm_self (v : Fin 2 → R) : volumeForm v v = 0 := by
+  unfold volumeForm; ring
 
-    This replaces `Nonempty (Q.exteriorSquare ⟶ (𝟙_ Q.C))`, which was true of
-    every QOU for the wrong reason: the Hom-set contains `0`. -/
-lemma exists_axiom_4_volume
-    {R : Type*} [CommRing R] (Q : QOU.QuantumObservableUniverse.{u, v} R) :
-    letI := Q.catInst
-    letI := Q.monInst
-    CategoryTheory.Epi (exists_axiom_4_volume_data Q) := by
-  letI := Q.catInst
-  letI := Q.monInst
-  show CategoryTheory.Epi Q.volumeIso.hom
-  exact QOU.epi_of_iso_unit Q.volumeIso
+/-- `ε` is non-degenerate: it takes the value `1` on the standard basis. -/
+theorem volumeForm_basis :
+    volumeForm (Pi.single 0 (1 : R)) (Pi.single 1 1) = 1 := by
+  simp [volumeForm]
 
+/-- A linear map scales `ε` by its determinant. -/
+theorem volumeForm_mulVec (g : Matrix (Fin 2) (Fin 2) R) (v w : Fin 2 → R) :
+    volumeForm (g *ᵥ v) (g *ᵥ w) = g.det * volumeForm v w := by
+  simp only [volumeForm, mulVec, dotProduct, Fin.sum_univ_two, det_fin_two]
+  ring
+
+/-- **The volume constraint (condition 5) for the standard representation.** Every `g ∈ SL₂(R)` preserves
+the determinant volume form: `ε ∘ Λ²(g) = ε`. -/
+theorem exists_axiom_4_volume (g : SpecialLinearGroup (Fin 2) R) (v w : Fin 2 → R) :
+    volumeForm ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ v) ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ w)
+      = volumeForm v w := by
+  rw [volumeForm_mulVec, g.2, one_mul]
+
+/-- **Bundled statement of `lem:qou-exists-axiom-4`.** On `R²` over any commutative ring, the
+determinant volume form `ε` is alternating (`ε(v, v) = 0`), normalised (`ε(e₀, e₁) = 1`) and
+`SL₂(R)`-invariant (`ε(gv, gw) = ε(v, w)`). -/
+theorem exists_axiom_4_volume_statement :
+    (∀ v : Fin 2 → R, volumeForm v v = 0) ∧
+    volumeForm (Pi.single 0 (1 : R)) (Pi.single 1 1) = 1 ∧
+    (∀ (g : SpecialLinearGroup (Fin 2) R) (v w : Fin 2 → R),
+      volumeForm ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ v) ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ w)
+        = volumeForm v w) :=
+  ⟨volumeForm_self, volumeForm_basis, exists_axiom_4_volume⟩
+
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.ts
+-- Ref: [kassel1995] Quantum Groups, IV.6 (the q-determinant)
 end QOU.QuantumObservableUniverse

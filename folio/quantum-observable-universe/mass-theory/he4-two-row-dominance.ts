@@ -94,7 +94,7 @@ export default proposition({
     status: "verified",
     requires: ["numpy", "scipy", "sympy", "mpmath"],
   },
-  lean: { ref: "qou:QOU.BraidKnot.He4TwoRowDominance.HasHe4TwoRowDominance" },
+  lean: { ref: "qou:QOU.BraidKnot.He4TwoRowDominance.he4_twoRow_share_eq_one_of_wenzl" },
   tags: [
     "he4",
     "doubly-magic",

@@ -1,3 +1,5 @@
+*Argument sketch.* Orthogonality comes from Schur's lemma applied to the Haar state, completeness from Tannaka--Krein reconstruction of $A$ as the span of matrix coefficients, and the eigenvalue from Schur's lemma applied to the equivariant operator $\Delta_q$. What the sketch does not supply is a construction of $\Delta_q$ on $A$ whose equivariance and Casimir value are checked, which is why the statement is a conjecture.
+
 *Step 1: Orthogonality (a).*
 The Frobenius form $\int_A$ induces, via the
 [snake identities](#def:frobenius-pairing)
@@ -9,25 +11,17 @@ representation morphism $\rho_j \colon A \to \mathrm{End}(V_j)$.
 By Schur's lemma in $\mathbf{C}$ (which holds because the
 $V_j$ are simple objects):
 $\mathrm{Hom}_{\mathbf{C}}(V_j, V_{j'}) = 0$ for $j \neq j'$.
-Composing with the Frobenius trace:
+The Haar state $\int_A$ is not a trace for $q \ne 1$: it satisfies $\int_A ab = \int_A b\,\sigma(a)$ with the modular automorphism $\sigma$ given on matrix coefficients by conjugation with the pivotal matrix $F_j$. Schur orthogonality for such a twisted trace gives
 
 $$
   \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
-  = \mathrm{tr}_A(\rho_j(e^j_m, e^j_n)^\dagger \circ
-    \rho_{j'}(e^{j'}_{m'}, e^{j'}_{n'}))
-  = \frac{\delta_{jj'}\delta_{mm'}\delta_{nn'}}
-    {\mathrm{tr}_A(\mathrm{id}_{V_j})}
+  = \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp1})_{nn}}{\mathrm{tr}\,F_j},
 $$
 
-and $\mathrm{tr}_A(\mathrm{id}_{V_j}) = [2j+1]_q$ (quantum
-dimension from the [Pawlowski--Leitner
-norm](#prop:pawlowski-leitner-inner-product)).
-
-The result uses only Schur's lemma (which holds in
-any semisimple abelian category) and the Frobenius trace.
+with $\mathrm{tr}\,F_j = [2j+1]_q$ the quantum dimension \cite{woronowicz1987, klimyk-schmudgen1997}. The twist cannot be dropped: at $j = \tfrac12$ the two diagonal values are $q^{\pm1}/[2]_q$.
 
 *Step 2: Completeness (b).*
-The proof uses the **Tannaka--Krein
+The argument uses the **Tannaka--Krein
 reconstruction**.  The fibre functor
 $\tau \colon \mathbf{C} \to R\text{-Mod}$ is faithful and exact
 (axiom of QOU).  By the Tannaka--Krein theorem, $A$ is

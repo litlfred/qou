@@ -40,7 +40,6 @@ and the λ-weighting, the remaining sub-problem. No fit; μ₃/c₃/B(D) never i
 from __future__ import annotations
 
 import datetime as _dt
-import json
 import os
 import sys
 
@@ -288,18 +287,22 @@ def main() -> None:
     stamp_q0(witness, __file__)
 
     out = os.path.join(os.path.dirname(__file__), "deuteron-interface-handle-curvature.witness.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, fh, indent=1)  # every numeric already fmt()'d to str
-        fh.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=1,
+        ensure_ascii=True,
+    )
 
     print(f"q0={mp.nstr(Q0, 17)}, h={mp.nstr(H, 6)}, h²={mp.nstr(H*H, 6)}")
     print(f"{'λ':>16} {'dim':>4} {'||Fq||²':>10} {'tr':>7} {'||dFq||²':>12} {'/h⁴':>8}")

@@ -12,4 +12,4 @@ $$
 $$
 so the defining identity determines $\star$. Being a composite of morphisms of $\mathbf{C}$, $\star$ is a morphism of $\mathbf{C}$, and in particular $R$-linear.
 
-The involutivity drawn in the definition is not part of this statement and is not used. The Lean declaration `QOU.CategoricalHodgeStar.exists` proves only that every object carries an involution, witnessed by the identity; it does not involve forms, the volume form or the defining identity. $\square$
+The involutivity drawn in the definition is not part of this statement and is not used. $\square$

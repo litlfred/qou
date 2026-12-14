@@ -1,0 +1,3 @@
+Combining three-strand braid topology with octonionic color and Schur-Weyl flavor projections completes the structural dictionary linking prime torus links and Borromean closures to hadronic multiplets, supplemented at the sub-$10\;\mathrm{keV}$ electromagnetic scale by inelastic Cottingham polarizability and Breit-Darwin relativistic recoil corrections to the neutron-proton mass difference.
+
+Alongside these proved algebraic decompositions, a consolidated structural ledger isolates the remaining open problems of the flavor sector, headed by constructing the non-self-dual rank-three module $W$ from multi-fiber groupoid data without external postulation.

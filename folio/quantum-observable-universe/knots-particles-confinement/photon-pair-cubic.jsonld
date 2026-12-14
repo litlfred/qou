@@ -24,7 +24,8 @@
     "three-particle",
     "hecke"
   ],
-  "leanRef": "qou:QOU.Confinement.PhotonPairPolygon.pow_mul_pow_mul_pow_expand",
+  "leanRef": "qou:QOU.Confinement.photon_pair_cubic",
   "text": "photon-pair-cubic.md",
+  "leanSource": "photon-pair-cubic.lean",
   "provenance": "authored"
 }

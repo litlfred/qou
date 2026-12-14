@@ -6,7 +6,7 @@ export default proposition({
     "Bridge: $z$-Taylor recursion vs $c_k$ ladder recursion — structural correspondence",
   uses: [
     "conj:qbeta-per-block-chi-closed-forms",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   ],
   cites: ["habiro2004", "wenzl1988"],
   tags: [

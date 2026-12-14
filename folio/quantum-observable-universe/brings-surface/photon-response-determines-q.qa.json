@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b3c07b34bdd2",
+          "ts": "db22a431c02d",
+          "lean": "94433f9ffdff",
+          "lean_statement": "e835c9f124e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:27:22.532Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Added co-located photon-response-determines-q.lean (verified exit 0, sorry-free) proving both photon_markov_trace_eq (tr_M gamma = 1 + z*(phi0 + phi1) + z*(z - h)*phi01 over [CommRing R] from QOU.Mass.PhotonTraceLemmas.photon_eq_straight) and photon_response_determines_q (equality of response functions on K^3 at z = q^3/(q^2+1) forces p = q or q^4 + 1 = 0 via QOU.PhotonJet.audible_q)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:27:22.532Z"
+}

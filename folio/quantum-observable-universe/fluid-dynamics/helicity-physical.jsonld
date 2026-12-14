@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Helicity as quantised topological charge",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-helicity-conservation",
+    "papers/quantum-observable-universe/blocks/conj-helicity-conservation",
     "papers/quantum-observable-universe/blocks/rem-trefoil-vortex-chirality-flip"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-helicity-conservation",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-helicity-conservation",
   "cites": [
     "references/enciso2017",
     "references/khesin2003",

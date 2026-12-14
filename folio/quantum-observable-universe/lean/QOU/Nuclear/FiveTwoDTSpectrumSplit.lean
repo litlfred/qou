@@ -257,4 +257,28 @@ theorem symmetric_scalar_blind_to_chirality
   show g dtPair52.1 dtPair52.2 = g dtPair52.2 dtPair52.1
   exact hsym _ _
 
+/-- **No `τ`-symmetric scalar recovers the ordered datum.** For a symmetric reading `g`
+there is no decoder `h` with `h (g a b) = (a, b)` for every pair: applied to `dtPair52` and
+its swap it would force `barSwap dtPair52 = dtPair52`, which `dtPair52_chiral` refutes. -/
+theorem no_symmetric_scalar_recovers
+    (g : Int → Int → Int) (hsym : ∀ a b, g a b = g b a) :
+    ¬ ∃ h : Int → Int × Int, ∀ p : Int × Int, h (g p.1 p.2) = p := by
+  intro ⟨h, hh⟩
+  have e : g (barSwap dtPair52).1 (barSwap dtPair52).2 = g dtPair52.1 dtPair52.2 :=
+    hsym dtPair52.2 dtPair52.1
+  have h1 := hh dtPair52
+  have h2 := hh (barSwap dtPair52)
+  rw [e, h1] at h2
+  exact dtPair52_chiral h2.symm
+
+/-- **`prop:fivetwo-dt-spectrum-split`, bundled.** Every `τ`-symmetric integer reading takes
+the same value on `(dt⁺, dt⁻)` and its swap, the bar-odd part `dt⁺ − dt⁻` is nonzero, and
+hence no symmetric reading recovers the ordered pair. -/
+theorem fiveTwo_dt_spectrum_split
+    (g : Int → Int → Int) (hsym : ∀ a b, g a b = g b a) :
+    (g dtPair52.1 dtPair52.2 = g (barSwap dtPair52).1 (barSwap dtPair52).2
+      ∧ barOddPair dtPair52 ≠ 0)
+      ∧ ¬ ∃ h : Int → Int × Int, ∀ p : Int × Int, h (g p.1 p.2) = p :=
+  ⟨symmetric_scalar_blind_to_chirality g hsym, no_symmetric_scalar_recovers g hsym⟩
+
 end QOU.QBeta.FiveTwoDTSpectrumSplit

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
   ],
-  "leanRef": "qou:QOU.MassTheory.confinement_categorical",
+  "leanRef": "qou:QOU.WedderburnMass.confinement_categorical",
   "text": "confinement-categorical.md",
   "provenance": "authored"
 }

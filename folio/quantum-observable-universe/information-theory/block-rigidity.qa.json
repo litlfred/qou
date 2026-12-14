@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "052a474eed64",
+          "ts": "a909b23102c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:53.898Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Information.block_rigidity (QOU/InformationTheory/BlockRigidity.lean:81, sorry-free over [CommRing R] [Ring A] [Algebra R A]): items 1-3 (D z = 0 and D(za) = z D(a), automorphism preservation of central idempotents, inner automorphism triviality on Z(A) and non-innerness when moving a central element)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:26:53.898Z"
+}

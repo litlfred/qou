@@ -172,4 +172,43 @@ theorem bar_self_dual_confinement_band :
   ⟨qGold_mul_qGoldDual, qGold_lt_qGoldDual, one_mem_confBand,
    fun q hq => bar_invariant_confBand q hq⟩
 
+/-- **Maximality of ℬ.** Every connected subset `I` of `ℝ_{>0}` that is closed
+    under the bar involution and contains neither golden node lies in ℬ.
+    If `x ∈ I` had `x ≤ 1/φ²`, then `x⁻¹ ≥ φ² > 1/φ²` is also in `I`, and the
+    segment `[x, x⁻¹] ⊆ I` would contain the node `1/φ²`; the case `x ≥ φ²`
+    is the bar image of this one. -/
+theorem subset_confBand_of_barInvariant (I : Set ℝ) (hI : I.OrdConnected)
+    (hpos : ∀ q ∈ I, 0 < q) (hinv : ∀ q ∈ I, bar q ∈ I)
+    (h1 : qGold ∉ I) (h2 : qGoldDual ∉ I) : I ⊆ confBand := by
+  intro x hx
+  have hx0 : 0 < x := hpos x hx
+  have hxi : x⁻¹ ∈ I := hinv x hx
+  have hlt := qGold_lt_qGoldDual
+  refine ⟨?_, ?_⟩
+  · by_contra h
+    push_neg at h
+    have hd : qGoldDual ≤ x⁻¹ := by
+      rw [qGoldDual_eq_inv_qGold]; exact inv_anti₀ hx0 h
+    exact h1 (hI.out hx hxi ⟨h, by linarith⟩)
+  · by_contra h
+    push_neg at h
+    have hg : x⁻¹ ≤ qGold := by
+      rw [qGold_eq_inv_qGoldDual]; exact inv_anti₀ qGoldDual_pos h
+    exact h2 (hI.out hxi hx ⟨by linarith, h⟩)
+
+/-- **Proposition `prop:bar-self-dual-confinement-band`, with maximality.**
+    ℬ = (1/φ², φ²) is a connected subset of `ℝ_{>0}`, closed under the bar
+    involution, avoiding both golden nodes, and it contains every connected
+    bar-invariant subset of `ℝ_{>0}` that avoids both nodes. -/
+theorem bar_self_dual_confinement_band_maximal :
+    confBand.OrdConnected ∧ (∀ q ∈ confBand, 0 < q) ∧
+    (∀ q ∈ confBand, bar q ∈ confBand) ∧
+    qGold ∉ confBand ∧ qGoldDual ∉ confBand ∧
+    ∀ I : Set ℝ, I.OrdConnected → (∀ q ∈ I, 0 < q) → (∀ q ∈ I, bar q ∈ I) →
+      qGold ∉ I → qGoldDual ∉ I → I ⊆ confBand := by
+  refine ⟨Set.ordConnected_Ioo, fun q hq => lt_trans qGold_pos hq.1,
+    fun q hq => (bar_invariant_confBand q (lt_trans qGold_pos hq.1)).1 hq,
+    fun h => lt_irrefl _ h.1, fun h => lt_irrefl _ h.2,
+    subset_confBand_of_barInvariant⟩
+
 end QOU.Archimedean.BarSelfDualConfBand

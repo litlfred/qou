@@ -223,7 +223,14 @@ theorem traced_vol_from_state (M : TMatrix) :
     Specifically, let `seq_i` be the crossing sequence at generator i
     (the crossings that accumulate onto chain i). Then:
 
-    - The Hecke element at generator i is `heckeChain (1, 0) seq_i`
+    - The Hecke element at generator i is `heckeChain (1, 0) seq_i`, the
+      chain `σ_i · (c₁σ_i + d₁)⋯(cₙσ_i + dₙ)` that starts from a bare `σ_i`.
+      (Convention note, 2026-12-11: the factor `X_i = ∏ (cⱼσ_i + dⱼ)` of
+      `prop:skein-polynomial-transfer-matrix` starts from `𝟏`, state `(0, 1)ᵀ`;
+      `chain_correspondence` holds for that initial state too, and its
+      readout is the second column of `matrixChain seq_i`, the second-row
+      readout of the block's `M_i`. The statements below are about the
+      `σ_i`-started chain.)
     - The transfer matrix chain is `M_i = matrixChain seq_i`
     - The state vector is `M_i · (1, 0)ᵀ = (a_i, b_i)ᵀ`
     - The optimal NF coefficient of σ_i is `a_i`

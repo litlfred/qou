@@ -473,6 +473,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "2c10dab1c526",
+          "ts": "15f4be5a8726",
+          "lean": "470d54d4d17a",
+          "lean_statement": "107b047e39ca"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:12:32.101Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "curvature_floor is omega on naturals: it assumes mu = A+1, knotted = A and mu + knotted <= b, and concludes 2A+1 <= b. The chain form, component count, connected-sum decomposition, bridge number and curvature infimum are not formalised (no braid closure or bridge number in Lean here); the hypotheses carry the claim."
       }
     ],
     "proof-substantive": [
@@ -1908,5 +1926,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:12:35.294Z"
+  "updated_at": "2026-12-07T19:12:32.101Z"
 }

@@ -2868,6 +2868,24 @@
         },
         "reviewed_tree": "0f117934516f677cba9e5dfba032dc6ba78305c3",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "3438030c84b6",
+          "ts": "db3fedf6ef1d",
+          "lean": "3a0390e21c21",
+          "lean_statement": "8c1fba5f91d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:12:20.103Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "phiBProd_uniqueUpToScalar_of_meromorphic: for b = substrateB t (t>0), any Phi1 satisfying the two shift equations (FaddeevPhi, hypothesis class), comparable in norm to the product phiBProd (StripGrowthComparable, hypothesis), meromorphic on C and continuous where phiBProd != 0, equals c*phiBProd on the nonvanishing locus. Standard axioms only."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3488,6 +3506,6 @@
     "md": "747aabd83261",
     "ts": "9d00b57865bb"
   },
-  "updated_at": "2026-11-21T12:59:16.000Z",
+  "updated_at": "2026-12-07T19:12:20.103Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

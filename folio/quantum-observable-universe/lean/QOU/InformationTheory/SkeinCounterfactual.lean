@@ -302,17 +302,13 @@ theorem not_blowsUp_of_halts {p : ℕ} (hp : 0 < p)
 
 end SkeinObservationSystem
 
-/-- **The q-Collatz instance discharges the periodicity hypothesis.** Recorded as
-    a lemma rather than asserted in prose: `attractor_period_two` *is*
-    `IsPeriodicPt` at `p = 2`, definitionally. Both prior corrections on this
-    branch were "asserted about the instance, never checked against it", so the
-    discharge is machine-checked here. -/
-theorem qCollatzSystem_normalForm_periodic {Skein : Type u} [CommRing Skein]
-    [QOU.AppendixSurreals.QCollatz Skein] {V : Type v}
-    (obs : Skein → V) (len : Skein → ℕ) :
-    Function.IsPeriodicPt (qCollatzSystem obs len).step 2
-      (qCollatzSystem obs len).normalForm :=
-  QOU.AppendixSurreals.QCollatz.attractor_period_two
+/-! `qCollatzSystem_normalForm_periodic`, which discharged the periodicity
+hypothesis on the q-Collatz instance from the class field `attractor_period_two`,
+was retired with the conjecture class `QCollatz` on the owner's card of 2026-12-07
+("Do all of these"); it is kept at
+`fsh-guts/retired-decls/2026-12-07-owner-proposals/` on the branch
+`cat/cat-harness/fsh-guts`.  The paragraphs above that mention `qCollatzSystem`
+and `QCollatz` record the history of this section. -/
 
 namespace SkeinObservationSystem
 

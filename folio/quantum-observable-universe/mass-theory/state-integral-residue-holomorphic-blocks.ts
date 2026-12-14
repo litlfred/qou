@@ -15,7 +15,7 @@ export default theorem({
     "q-pochhammer",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks.holomorphicBlockPairing_naStokes_invariant",
+    ref: "qou:QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks",
     validation: "leanok",
   },
   computation: {

@@ -14,4 +14,4 @@ $$
   \beta \in B_{n_K}.
 $$
 
-Whether every cell admits the central factorisation is not established here, so the conjecture is not discharged in general.
+Whether every cell admits the central factorisation is pending, so the conjecture is not discharged in general.

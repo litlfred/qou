@@ -23,14 +23,15 @@
     "references/yekutieli2015",
     "references/kock2004",
     "references/lorenz2011",
-    "references/yekutieli2010"
+    "references/yekutieli2010",
+    "references/yekutieli-zhang1999-auslander-dualizing"
   ],
   "tags": [
     "self-duality",
     "frobenius",
     "dualizing-complex"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.SelfDualPairingData",
+  "leanRef": "qou:QOU.FrobeniusSelfDuality.selfDual_bimodule",
   "text": "substrate-self-duality.md",
   "leanSource": "substrate-self-duality.lean",
   "provenance": "authored"

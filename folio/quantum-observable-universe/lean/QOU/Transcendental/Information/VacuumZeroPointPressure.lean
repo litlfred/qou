@@ -1,13 +1,13 @@
 import QOU.Transcendental.Information.IdealGasFreeEnergy
 
 /-!
-# Pressure of the vacuum and of an unknot gas (archimedean step)
+# Pressure of the vacuum (archimedean step)
 
 Docs: `docs/audits/2026-12-07-vacuum-quantum-pressure-language.md`. The algebraic half is
 `QOU.Information.VacuumZeroPoint`. One archimedean statement: with no knots `P V = 0`, and
-the leading law does not see the single-knot weight `c = log γ_N(z)`, so a gas of `N`
-vacuum knots, whose action is zero, still has `P V = N T`. Hence "the unknot is the vacuum"
-and "a gas of unknots" cannot both hold with the unknot counted in `N`. `T` is free.
+the leading law does not see the single-knot weight `c = log γ_N(z)`, so `N` knots of zero
+action would still have `P V = N T`. This is why the unknot, the vacuum, is not counted in
+`N` (owner ruling 2026-12-07): the vacuum is the `N = 0` case and has `P V = 0`. `T` is free.
 -/
 
 namespace QOU.Information.VacuumZeroPoint

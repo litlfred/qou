@@ -49,7 +49,7 @@ namespace SeminormalRep
 open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.HeckeInclusion
 
 variable {μ : YoungDiagram}
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The block equality.**  A generator that avoids the top entry has, on the block of the corner
 `c`, exactly the matrix it has downstairs on `μ ∖ c`. -/
@@ -163,17 +163,17 @@ theorem compress_mul (c : ℕ × ℕ) (hc : IsCornerCell μ c)
 
 /-- **Step 2, first half.**  The compression of the big seminormal representation, along the
 inclusion, IS the small seminormal representation — for every element, not just the generators. -/
-theorem compress_seminormalRep_heckeIncl {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+theorem compress_seminormalRepOf_heckeIncl {q : K} (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
     (m : ℕ) (hN : μ.cells.card = m + 2) (c : ℕ × ℕ) (hc : IsCornerCell μ c)
-    (hNs : (eraseCorner μ c hc).cells.card = m + 1) (y : Hecke K q q⁻¹ m) :
-    compress c hc (seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y))
-      = seminormalRep q hq0 hq2 m hNs y := by
-  have hy : y ∈ Algebra.adjoin K (Set.range (Hecke.σ K q q⁻¹ m)) := by
+    (hNs : (eraseCorner μ c hc).cells.card = m + 1) (y : Hecke K q qi m) :
+    compress c hc (seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m y))
+      = seminormalRepOf q qi hqi hq2 m hNs y := by
+  have hy : y ∈ Algebra.adjoin K (Set.range (Hecke.σ K q qi m)) := by
     rw [HeckeInclusion.adjoin_range_σ_eq_top]; trivial
   induction hy using Algebra.adjoin_induction with
   | mem x hx =>
       obtain ⟨i, rfl⟩ := hx
-      rw [heckeIncl_σ, seminormalRep_σ, seminormalRep_σ]
+      rw [heckeIncl_σ, seminormalRepOf_σ, seminormalRepOf_σ]
       show compress c hc (seminormalGen q (m + 1) hN i.castSucc) = seminormalGen q m hNs i
       have hi := i.isLt
       have hcc : ((i.castSucc : Fin (m + 1)) : ℕ) = (i : ℕ) := rfl
@@ -188,11 +188,29 @@ theorem compress_seminormalRep_heckeIncl {q : K} (hq0 : q ≠ 0) (hq2 : GenericP
       ext S'' S'; rfl
   | mul x z hx hz ihx ihz =>
       have hbp : BlockPreserving μ.cells.card
-          (seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m x)) := by
+          (seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m x)) := by
         rw [hN]
-        exact seminormalRep_heckeIncl_mem_blockSubalgebra hq0 hq2 m hN x
+        exact seminormalRepOf_heckeIncl_mem_blockSubalgebra qi hqi hq2 m hN x
       rw [map_mul, map_mul, map_mul, compress_mul c hc hbp, ihx, ihz]
 
+
+
+/-! ### Over a field: the statements at `qi = q⁻¹` -/
+
+section Field
+
+variable {K : Type*} [Field K]
+
+/-- Field form of `compress_seminormalRepOf_heckeIncl` (at `qi = q⁻¹`). -/
+theorem compress_seminormalRep_heckeIncl {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (m : ℕ) (hN : μ.cells.card = m + 2) (c : ℕ × ℕ) (hc : IsCornerCell μ c)
+    (hNs : (eraseCorner μ c hc).cells.card = m + 1) (y : Hecke K q q⁻¹ m) :
+    compress c hc (seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y))
+      = seminormalRep q hq0 hq2 m hNs y :=
+  compress_seminormalRepOf_heckeIncl q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) m hN c hc hNs y
+
+end Field
 
 end SeminormalRep
 end QOU.SchurWeyl

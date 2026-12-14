@@ -21,7 +21,7 @@ whether the orbit through the point that encodes a given input enters the
 region that encodes the halting state would decide the halting problem, which
 is impossible.
 
-Both steps are cited and not proved here, and nothing is formalised beyond the
-named statement. The identification of the categorical Reeb derivation at
+Both steps are cited \cite{cardona2021,cardona2023}.
+Nothing is formalised beyond the named statement. The identification of the categorical Reeb derivation at
 $q = 1$ with this contact Reeb field, which carries the result to the aether,
 is the framework's reading. $\square$

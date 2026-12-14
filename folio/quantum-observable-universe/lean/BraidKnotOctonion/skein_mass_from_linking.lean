@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Real.Basic
 import MathlibExt.QStep
+import Mathlib.Algebra.Module.LinearMap.Defs
 
 /-!
 # QOU.BraidsKnots.skein_mass_from_linking
@@ -65,7 +66,7 @@ The lemma is about *the* mass functional evaluated on *the* terminal Skein
 resolution of a hadron, not about arbitrary reals, and this development
 constructs none of those objects.
 
-## Disposition: name it, assert nothing (AGENTS.md §1a, disposition 3)
+## Disposition (2026-09-03): name it, assert nothing on free data (AGENTS.md §1a, disposition 3)
 
 `skein_mass_from_linking` is now a **`Prop`-valued definition over
 caller-supplied data**.  A caller who has an actual Skein resolution
@@ -88,15 +89,23 @@ recovered nothing:
 The mass functional `𝔪`, the Skein resolution and its terminality, and
 `Q` being the **Skein polynomial** of the linking configuration are not
 constructed anywhere in this file — `Q` is a real number, not a Laurent
-polynomial evaluated at `q`.  So the decomposition names which quantities
-are added, not why they are the ones that appear.
+polynomial evaluated at `q`.  They enter only through the hypotheses (T)
+and (V) of `skein_mass_from_linking_of_resolution` (see the 2026-12-11
+section below).
 
-Note also what the manuscript's own proof
-([`skein-mass-from-linking-proof.md`](../../../mass-theory/skein-mass-from-linking-proof.md))
-establishes: it restates the decomposition and then derives the torus-knot
-case from it.  The decomposition itself is asserted there too, so the Lean
-is faithful to the manuscript in leaving it unproved — the gap is the
-manuscript's, not this file's.
+## 2026-12-11 — the decomposition is now proved from stated hypotheses
+
+The lemma now states its hypotheses: (T) the terminal Skein resolution
+of `H` is `Q · L_Hopf + Σ_{i<n} K_i` in a real vector space `M`, (L) the
+mass functional is linear on `M`, and (V) it takes the value
+`Vol(K_i) / ℏ_q²` on `K_i`.  Under these, `skein_mass_from_linking_of_resolution`
+(the `lean.ref`) **proves** the decomposition by linearity; it is no
+longer only named.  The `Prop` `skein_mass_from_linking` above remains the
+name of the conclusion.  What stays unencoded is the content of (T) and
+(V) for an actual hadron: that its Skein resolution has this shape, that
+`Q` is the Skein polynomial of the linking configuration, and the volume
+value.  These are hypotheses of the lemma, discussed in
+`rem:skein-mass-linking-coefficient`, not consequences of it.
 
 Bean `qou-z9ws`.
 -/
@@ -116,8 +125,9 @@ caller-supplied data:
 
 `𝔪(H) = Q(q) · 𝔪(L_Hopf) + Σ_{i < n} Vol(Kᵢ) / ℏ_q²`
 
-with `ℏ_q = hbarQ q`.  **Named, not asserted** — see the module docstring
-for why neither a projection nor a `sorry` is the honest form here. -/
+with `ℏ_q = hbarQ q`.  On free data it is not asserted (see the module
+docstring); it is proved from the hypotheses (T), (L), (V) by
+`skein_mass_from_linking_of_resolution` below. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/skein-mass-from-linking.md
 def skein_mass_from_linking
     (q mass Q mass_Hopf : ℝ) (n : ℕ) (Vol_K : ℕ → ℝ) : Prop :=
@@ -154,5 +164,26 @@ counterexample. -/
 theorem not_skeinMassDecomposition_of_free_data :
     ¬ skein_mass_from_linking 2 1 0 0 0 (fun _ => 0) := by
   simp [skein_mass_from_linking]
+
+/-- **`lem:skein-mass-from-linking` from its hypotheses (T), (L), (V).**
+
+    Links are elements of a real skein module `M`.
+    * (T) `hT`: the terminal Skein resolution of `H` is
+      `Q · L_Hopf + Σ_{i<n} K_i`, Hopf-linked pairs collected with the Skein
+      polynomial `Q = Q(q)` and the constituents left unresolved;
+    * (L) the mass functional is linear on `M` (`mass : M →ₗ[ℝ] ℝ`);
+    * (V) `hV`: `𝔪(K_i) = Vol(K_i) / ℏ_q²`.
+
+    Then the decomposition `skein_mass_from_linking` holds for `𝔪(H)`. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/skein-mass-from-linking.md
+theorem skein_mass_from_linking_of_resolution
+    {M : Type*} [AddCommGroup M] [Module ℝ M] (mass : M →ₗ[ℝ] ℝ)
+    (q Q : ℝ) (H L_Hopf : M) (n : ℕ) (K : ℕ → M) (Vol_K : ℕ → ℝ)
+    (hT : H = Q • L_Hopf + (Finset.range n).sum K)
+    (hV : ∀ i, mass (K i) = Vol_K i / hbarQ q ^ 2) :
+    skein_mass_from_linking q (mass H) Q (mass L_Hopf) n Vol_K := by
+  unfold skein_mass_from_linking
+  rw [hT, map_add, map_smul, map_sum, smul_eq_mul]
+  simp only [hV]
 
 end QOU.BraidsKnots

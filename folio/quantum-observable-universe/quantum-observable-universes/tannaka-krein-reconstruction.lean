@@ -16,15 +16,14 @@ Given a rigid braided monoidal category C with a faithful exact
 monoidal functor τ : C → R-Mod, the coend End⊗(τ) carries a
 canonical Hopf algebra structure H such that C ≃ Rep(H).
 
-This file uses Mathlib's `HopfAlgebra`, `RigidCategory`,
-`BraidedCategory`, and `MonoidalFunctor` typeclasses to state
-the reconstruction theorem precisely.
-
-The theorem itself is an **external result** — declared as an axiom
-with references to the published proofs.  The first wall we hit is
-the **coend construction**: building End⊗(τ) as a concrete k-algebra
-from the functor τ.  This requires colimit machinery in the enriched
-setting that Mathlib does not yet provide.
+This file proves the one-object, finite-free case: for a fibre functor
+sending the fundamental object to `Rⁿ`, the coend `End⊗(τ)` is an
+`R`-bialgebra whose points in any `R`-algebra `B` are the intertwining
+matrices over `B` (`tannaka_krein_reconstruction`, from
+`MathlibExt/TannakaCoendOneObject.lean`). The general rigid braided case,
+with antipode and `C ≃ Rep(H)` as monoidal categories, is the external
+result of the references and is not stated as a theorem here; the
+structure `TannakaKreinReconstruction` is its vocabulary.
 
 LaTeX label: `prop:tannaka-krein-reconstruction`
 
@@ -35,11 +34,10 @@ LaTeX label: `prop:tannaka-krein-reconstruction`
 - `MonoidalFunctor C D` — strong monoidal functor (tensorator + unitor isos)
 - `Functor.Faithful` — faithful functor typeclass
 
-## Where we hit walls (deep results needed)
-1. **Coend construction**: End⊗(τ) = ∫^{X∈C} τ(X)∨ ⊗ τ(X) as a
-   k-algebra.  Requires enriched coends (not in Mathlib).
-2. **Hopf structure on End⊗(τ)**: proving comul/counit/antipode satisfy
-   the axioms.  This is the core of the Tannaka–Krein proof.
+## What the general case still needs
+1. **Coend construction** for a general `C`: End⊗(τ) = ∫^{X∈C} τ(X)∨ ⊗ τ(X)
+   as a k-algebra (the one-object finite-free case is constructed).
+2. **Antipode on End⊗(τ)**: the Hopf structure beyond the bialgebra.
 3. **Monoidal equivalence C ≃ Rep(H)**: requires `Rep` infrastructure
    that is only partially in Mathlib (Rep k G exists for groups G,
    but not for general Hopf algebras H).
@@ -62,17 +60,18 @@ We bundle the output of Tannaka–Krein reconstruction:
 a Hopf algebra H (using Mathlib's typeclass) together with
 the monoidal equivalence C ≃ Rep(H).
 
-The equivalence and universal property remain `Prop` because
-`Rep H` for a general Hopf algebra H is not yet a Mathlib
-category (only `Rep k G` for group G exists). -/
+`Rep H` for a general Hopf algebra H is not a Mathlib category
+(only `Rep k G` for a group G exists), so the representation category
+is carried as a field and the universal property stays a `Prop`. -/
 
 /-- The output of Tannaka–Krein reconstruction: a k-algebra A
     carrying a `HopfAlgebra k A` structure, together with the
     monoidal equivalence C ≃ Rep(A) and the universal property.
 
     The carrier `A` and its `HopfAlgebra` instance are concrete
-    Mathlib structures.  The equivalence is stated as `Prop`
-    pending Mathlib infrastructure for `Rep` of a Hopf algebra. -/
+    Mathlib structures.  `Rep(A)` is carried as a field, since Mathlib
+    has no `Rep` of a Hopf algebra, and the equivalence is one of
+    categories. -/
 -- Ref: [woronowicz1988] Woronowicz, "Tannaka-Krein duality for compact matrix pseudogroups. Twisted SU(N) groups," Invent. Math. 93 (1988)
 structure TannakaKreinReconstruction
     (C : Type u) [Category.{v} C] [MonoidalCategory C]
@@ -99,9 +98,7 @@ structure TannakaKreinReconstruction
   [instRepCat : Category.{v} RepCat]
   /-- **The equivalence `C ≃ Rep(carrier)`.**
 
-      Was `monoidal_equiv : Prop`, a field typed with the *universe* `Prop`,
-      so the instance chose the proposition and `True` discharged it.  An
-      equivalence is DATA; it is now `CategoryTheory.Equivalence`.
+      An equivalence is data, so the field is a `CategoryTheory.Equivalence`.
 
       **Scope, and it is a real weakening of the name**: this is an
       equivalence of CATEGORIES, not of *monoidal* categories.  Stating the
@@ -116,8 +113,7 @@ structure TannakaKreinReconstruction
       **Still a `Prop`-universe field, and knowingly so** — hence the
       `@marker` opt-out of AGENTS.md §3b-tax, which is the corpus's
       vocabulary for a genuinely-open opaque field ("honestly framed;
-      tracked not counted").  The justification below was written
-      2026-09-07 and is VERIFIED, not taken on trust: Mathlib's
+      tracked not counted").  The justification: Mathlib's
       `RepresentationTheory.Rep` is `abbrev Rep (k G : Type u) [Ring k]
       [Monoid G]`, so it is defined for a **monoid**, and there is no
       `Rep k H` for a Hopf algebra `H` to quantify over.  That is also why
@@ -131,63 +127,20 @@ structure TannakaKreinReconstruction
       rather than dressed up. -/
   universal_property : Prop
 
-/-! ## The reconstruction axiom
+/-! ## Hypotheses of the general case
 
-The hypotheses use Mathlib typeclasses wherever possible:
+Stated in Mathlib typeclasses, the general case would take:
 - `[RigidCategory C]` — full rigidity (left + right duals, zig-zag)
 - `[BraidedCategory C]` — braiding + hexagon axioms
-- `(τ : MonoidalFunctor C (ModuleCat k))` — the fibre functor as a
-  strong monoidal functor to k-modules
-- `[τ.Faithful]` — τ reflects isomorphisms
+- a fibre functor `τ : C ⥤ ModuleCat k` with `[τ.Faithful]`, `[τ.Monoidal]`,
+  `[PreservesFiniteLimits τ]` and `[PreservesFiniteColimits τ]`
 
-The wall is the **conclusion**: constructing the `HopfAlgebra` instance
-on the coend End⊗(τ).  Everything before the colon is Mathlib; everything
-after requires the deep result.
-
-## 🛑 The axiom was UNCONDITIONAL until 2026-09-07
-
-It read
-
-    axiom tannaka_krein_reconstruction … (τ_monoidal : Prop)
-        (τ_faithful : Prop) (τ_exact : Prop) : ∃ R, …
-
-Those three are **arguments of type `Prop`, not proofs**, and nothing in the
-statement mentions them again.  So the axiom asserted a Tannaka–Krein
-reconstruction for *every* rigid braided monoidal `C` and *every* `k`,
-while reading as though it required a well-behaved fibre functor.  A caller
-supplied any three propositions — `True` three times — and got the
-conclusion.  That is the shape `AGENTS.md` §"Axiomatization is NOT a Proof"
-forbids: an assumption dressed as a hypothesis.
-
-They are now the actual fibre functor `τ : C ⥤ ModuleCat k` with
-`[τ.Faithful]`, `[τ.Monoidal]`, `[PreservesFiniteLimits τ]` and
-`[PreservesFiniteColimits τ]` — all four resolved against the pinned
-Mathlib.
-
-**The comment they replaced said this could not be done**: *"stating this
-precisely requires MonoidalFunctor C (ModuleCat k), which compiles but the
-monoidal instance on ModuleCat is nontrivial.  We use Prop placeholders …
-until the enriched functor infrastructure matures."*  Measured: the
-instance is `Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic`, one import
-away, and `τ.Monoidal` elaborates once it is present.  The infrastructure
-had matured; the file had not been re-checked.
-
-**The axiom is still an axiom** and the conclusion is still assumed.  What
-changed is that it is now assumed *under the hypotheses the literature
-states*, so an instance cannot be obtained for free. -/
-
-/-! ## 2026-12-07: the axiom is replaced by the proved one-object case
-
-`tannaka_krein_reconstruction` was an `axiom` concluding `∃ R, R.universal_property`
-for every rigid braided `C` with a fibre functor. That conclusion is degenerate: the
-structure carries `RepCat`, `equiv` and `universal_property : Prop` as fields, so
-`RepCat := C`, `equiv := 𝟭`, carrier `k` and `universal_property := True` would inhabit
-it whatever `C` is. Owner card 2026-12-07 ("Restate on real definitions"; bean
-qou-zfhp): the declaration now states the case the corpus has proved, over a generic
-commutative ring and with no axiom. The general rigid braided case (antipode, and
-`C ≃ Rep(H)` as monoidal categories) is not stated here; it needs `Rep` of a Hopf
-algebra, which Mathlib does not have (see `universal_property` above).
-The structure `TannakaKreinReconstruction` is kept as the vocabulary for that case. -/
+and conclude a `TannakaKreinReconstruction C k`. That conclusion is not
+stated as a theorem: the structure carries `RepCat`, `equiv` and
+`universal_property : Prop` as fields, so `RepCat := C`, `equiv := 𝟭`, carrier
+`k` and `universal_property := True` would inhabit it whatever `C` is. The
+declaration below states the case that is proved, over a generic commutative
+ring and with no axiom. -/
 
 /-- **Tannaka–Krein reconstruction, one-object finite-free case (proved).** Let the
     fibre functor send `V` to `Rⁿ`, and let `D` be any family of matrices by which

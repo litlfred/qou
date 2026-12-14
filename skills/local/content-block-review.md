@@ -37,7 +37,7 @@ block, with severity (error / warning / info).
 | `.ts` manifest exists | **error** | Every block must have a manifest |
 | `.md` sibling exists | **error** | Every block (except `equation`/`diagram`) needs narrative |
 | `.lean` sibling exists for `definition` | **error** | Definitions **require** Lean formalization |
-| `.lean` sibling exists for `theorem`/`lemma`/`proposition`/`corollary` | **warning** | Provable blocks should have Lean |
+| `.lean` sibling exists for `theorem`/`lemma`/`proposition`/`corollary` | **error** unless the block is cited (§6) | A proved result has a narrative proof and a consistent, non-vacuous Lean proof (`qou-content-architecture` §3) |
 | Sibling files share the same root name | **error** | `foo.ts`, `foo.md`, `foo.lean` — not mismatched names |
 | **No orphan `.lean` files** | **error** | Every `.lean` file MUST have a `.ts` manifest sibling. A `.lean` file without a `.ts` is never valid — Lean files are always part of a content triple, never standalone. |
 
@@ -75,6 +75,16 @@ block, with severity (error / warning / info).
 | Math delimiters balanced (`$...$`, `$$...$$`) | **warning** | Unbalanced delimiters break LaTeX rendering |
 | Cross-refs use `[text](#label)` format | **info** | Ensures `\hyperref` conversion works |
 | No raw LaTeX commands outside `` ```tex `` fences | **warning** | Raw `\begin{tikzcd}` in markdown breaks rendering |
+
+### 6. Result status and model rules (owner, 2026-12-07)
+
+| Check | Severity | Rule |
+|-------|----------|------|
+| Each result block is exactly one of: proved (narrative statement + explanatory narrative proof + consistent, non-vacuous Lean), a `conj:` with tracking beans, or cited to an external paper | **error** | [`qou-content-architecture`](qou-content-architecture.md) §3; applies at authoring, review and post-publication QA |
+| The narrative proof explains why the result holds and ties the steps together; it is not a list copied from Lean | **warning** | [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md) |
+| No measured or empirical value in a statement, a narrative proof or a Lean proof | **error** | `req:content-lifecycle#no-measured-values-in-proofs` |
+| Counts and weights are quantum dimensions; vertex operators, 6j symbols and braid words keep their order | **error** | [`qou-model-rulings`](qou-model-rulings.md) §Quantum dimensions |
+| No history of the paper's own construction (old wording, superseded readings) in the block or its `authorNotes` | **warning** | [`qou-content-architecture`](qou-content-architecture.md) §4d; retire to fsh-guts |
 
 ### 7. Dependency graph health
 

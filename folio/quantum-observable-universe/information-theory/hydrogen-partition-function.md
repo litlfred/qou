@@ -20,7 +20,7 @@ where $z_q^{(\mathrm{vib})} = 1 + O(\hbar_q^2)$. The vanishing writhe suppresses
 $$
   P_q \, V_q = N \, \hbar_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\mathfrak{S}^{\mathrm{ex}}_q(K_H) \right),
 $$
-where $\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(0_1) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1$ is the excess action over the vacuum. A single species has one fixed action, so its thermal expectation is this value. This form is not derived. The partition function above is volume-independent apart from the site factor $|U|$, so for this gas the correction is zero and $P_q V_q = N \hbar_q$ exactly. The excess action fixes only the zero point of the proposed correction: it vanishes for an unknot gas.
+where $\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(0_1) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1$ is the excess action over the vacuum. A single species has one fixed action, so its thermal expectation is this value. This form is not derived. The partition function above is volume-independent apart from the site factor $|U|$, so for this gas the correction is zero and $P_q V_q = N \hbar_q$ exactly. The excess action fixes only the zero point of the proposed correction: it vanishes on the vacuum $0_1$, which carries no pressure because it is not counted in $N$.
 
 **Simplicity of hydrogen.** Among all atoms $\mathcal{A}(Z, N)$:
 - Hydrogen possesses the simplest knot: one Borromean link paired with one trefoil, yielding composite crossing number $n_K = 13$.

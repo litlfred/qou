@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:skein-mass-from-linking",
-  lean: { ref: "qou:BraidKnotOctonion.skein_mass_from_linking",
+  lean: { ref: "qou:QOU.BraidsKnots.skein_mass_from_linking_of_resolution",
     validation: "not_checked",
   },
   title: "Mass functional on a Skein resolution: linking-energy plus constituent volume",
@@ -10,8 +10,12 @@ export default lemma({
   uses: ["def:hadron"],
   proofs: ["prf:skein-mass-from-linking"],
   authorNotes: [
-    { kind: "note", body: "The Lean skein_mass_from_linking packages the decomposition as a Prop and does not name the hypotheses (T) termination in Hopf pairs and constituents, (L) linearity of $\\mathfrak{m}$ along the terminal resolution, (V) $\\mathfrak{m}(K_i) = \\mathrm{Vol}(K_i)/\\hbar_q^2$ separately." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration skein_mass_from_linking is a definition of the decomposition as a proposition, from which only the torus-knot specialisation is derived; the evaluation of $\\mathfrak{m}$ on the terminal skein resolution is not formalised." },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 2 and 3): (T) and (L) now say what the Lean skein_mass_from_linking_of_resolution assumes, H = Q L_Hopf + sum K_i in a real vector space M with the mass linear on M (M can be the span of the terminal pieces). The claim Q in Z[q^{+-1}], the torus-knot case and the discussion of (L) moved to rem:skein-mass-linking-coefficient.",
+    },
+    { kind: "note", date: "2026-12-07", body: "The Lean `skein_mass_from_linking_of_resolution` (in `lean/BraidKnotOctonion/skein_mass_from_linking.lean`) takes (T) as the terminal resolution $H = Q\\,\\mathcal{L}_{\\mathrm{Hopf}} + \\sum_i K_i$ in a real skein module, (L) as linearity of the mass functional on that module, and (V) as $\\mathfrak{m}(K_i) = \\mathrm{Vol}(K_i)/\\hbar_q^2$, and derives the decomposition `skein_mass_from_linking`; the torus-knot case is `skein_mass_torus_constituents`." },
     {
       kind: "note",
       date: "2026-11-28",

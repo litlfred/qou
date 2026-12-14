@@ -33,7 +33,7 @@
     "binding-energy",
     "legacy-phi-q-tower"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.delta_max_uniform_bound",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound.delta_max_uniform_bound",
   "text": "delta-max-uniform-bound.md",
   "provenance": "authored"
 }

@@ -15,7 +15,7 @@
   "title": "Confinement-layer reduced-cost selection and involution-twisted $\\ast$-positivity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-derived-atom",
-    "papers/quantum-observable-universe/blocks/prop-confinement-universality"
+    "papers/quantum-observable-universe/blocks/rem-confinement-universality"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-derived-atom",
   "cites": [

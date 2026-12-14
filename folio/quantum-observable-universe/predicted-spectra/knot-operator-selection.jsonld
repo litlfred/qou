@@ -27,7 +27,8 @@
     "rigid-duality",
     "multi-channel"
   ],
-  "leanRef": "qou:QOU.MassTheory.knot_operator_selection",
+  "leanRef": "qou:QOU.Archimedean.KnotOperatorSelection.knot_operator_selection_iii",
   "text": "knot-operator-selection.md",
+  "leanSource": "knot-operator-selection.lean",
   "provenance": "authored"
 }

@@ -26,7 +26,7 @@ export default proposition({
     requires: ["python-flint"],
   },
   lean: {
-    ref: "qou:QOU.SequentialCapture.towerTr_mul_of_variance_zero",
+    ref: "qou:QOU.SequentialCapture.sequential_capture_variance_factor",
     validation: "not_checked",
   },
   tags: ["markov-trace", "light-nuclei", "gamma-gamma-bond", "binding", "product-rule"],

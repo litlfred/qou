@@ -1191,6 +1191,23 @@
         "reviewed_at": "2026-11-21T07:55:50.812Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean names replaced by plain wording, and the sentence calling the anchors 'derivation-tight ... not a fit' was removed, which addresses the earlier note about the Family-A target. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Verified symbolically: dim_q (3,1) = (2,1,1) = [3]_q, (2,2) = [4]_q/[2]_q = q² + q⁻², sum 4 + 3q² + 3q⁻², /4 = 5/2 + (3/4)h². c = 1: (1 + 1)/2 = 1. Lean `dimQ` is built from hook multisets (symmetric q-integers), both anchors present (`selection_rule_c1_anchor_derived`, `…c3…`). Note for the binding thread, not a verdict: the md calls this \"not a fit\", but the c = 3 target is the Family-A λ_A, which AGENTS.md lists as a CODATA-implied fit. A rule chosen because it reproduces a fitted value is selection against the target; the algebra is right, the \"derivation-tight\" wording is the question."
+      },
+      {
+        "field_hash": {
+          "md": "1db4ab48ea5a",
+          "ts": "ec8c6e074e90",
+          "lean": "a0c374ae84e7",
+          "lean_statement": "e755cff696a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-snrz-drain-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:50.326Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read statement, prf:selection-rule-anchors-c1-c3 and selection-rule-anchors-c1-c3.lean. selection_rule_c1_anchor_derived and selection_rule_c3_anchor_derived state lw(1)=1 and lw(3)=5/2+(3/4)(q-1/q)^2 for 0<q in an ordered field, with dim_q computed by dimQ = [n]_q!/prod of hook q-integers from the shape (HeckeTemperleyLieb/QHookDimension.lean), exactly the hook-length route of the proof; the (3q^2+4+3q^-2)/4 form is family_a_q_form_eq_h_form."
       }
     ],
     "proof-statement-integrity": [
@@ -2200,6 +2217,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T07:55:50.812Z",
+  "updated_at": "2026-12-08T00:06:50.326Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

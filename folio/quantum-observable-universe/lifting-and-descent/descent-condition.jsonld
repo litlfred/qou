@@ -27,7 +27,7 @@
     "twisted",
     "yekutieli"
   ],
-  "leanRef": "qou:QOU.Torsion.descent_condition",
+  "leanRef": "qou:QOU.Torsion.descent_condition_of_lifts",
   "text": "descent-condition.md",
   "leanSource": "descent-condition.lean",
   "provenance": "authored"

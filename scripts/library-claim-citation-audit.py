@@ -8,7 +8,7 @@ extracted, stated, proved, defect) and its next action.
 Runs the platform Tool `cited-result-audit`
 (`folio-assistant-sci/scripts/cited-result-audit.py`, skill
 `cited-result-escalation`, litlfred/folio-assistant-sci#240). Until
-2026-11-28 this wrapped `folio-assistant/cat-harness-tools/scripts/
+2026-11-28 this wrapped `cat-harness-tools/scripts/
 library-claim-citation-audit.py`, which never existed.
 
 Report-only: exits 0 whatever it finds (owner ruling 2026-11-27, no red gates).

@@ -2,6 +2,7 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.List.Basic
 import Mathlib.Tactic
+import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 
 
 /-!
@@ -92,6 +93,17 @@ condition permits (`QOU.Archimedean.jones_channels_not_separating`).
 Part of the formal proof chain. The parameter `q` is the canonical
 indeterminate of `R_q`. Specialise via `ι : R_q → ℝ, q ↦ q₀` for
 numerical evaluation.
+
+**Hecke algebra**: the canonical presentation
+`QOU.SchurWeyl.Hecke R_q q qi (n - 1)` — the Iwahori–Hecke algebra `H_n(q)`
+on `n` strands, generators `σ_0, …, σ_{n-2}` with
+`σ_i² = (q − qi)·σ_i + q·qi`, the braid relation and far commutation.  The
+structures below are parametrised by `q qi : R_q` and `n : ℕ`; the canonical
+specialisation `q = q_param`, `qi = q_inv_param` has `q·qi = 1`, where the
+quadratic relation reads `σ_i² = (q − q⁻¹)·σ_i + 1`.  (Until 2026-12-07 this
+file declared a stand-in `structure HeckeAlgebra`: an arbitrary carrier with
+free `mul`/`sub`/`smul` operations and the relations as fields, not a ring; it
+was replaced by the real algebra.)
 -/
 
 namespace QOU.Braiding
@@ -102,51 +114,16 @@ abbrev R_q := LaurentPolynomial ℤ
 noncomputable def q_param : R_q := LaurentPolynomial.T 1
 noncomputable def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-! ## Hecke Algebra H_n(q) -/
+/-! ## Hecke Algebra H_n(q)
 
-/-- **Hecke algebra H_n(q)**: the quotient of the group algebra k[B_n]
-    by the quadratic relation (σ_i − q)(σ_i + q⁻¹) = 0.
-
-    When q is not a root of unity, H_n(q) is semisimple and isomorphic
-    to k[S_n] as an abstract algebra (Jimbo's theorem). -/
+`H_n(q)` is `Hecke R_q q qi (n - 1)` from `HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra`:
+the quotient of the free `R_q`-algebra on `σ_0, …, σ_{n-2}` by the quadratic
+relation `(σ_i − q)(σ_i + qi) = 0`, the braid relation and far commutation.
+When `q·qi = 1` and `q` is not a root of unity, `H_n(q)` is semisimple
+(Jimbo's theorem). -/
 -- Ref: [chari1994guide] Chari–Pressley, Ch. 10
-structure HeckeAlgebra where
-  /-- Number of strands. -/
-  n : ℕ
-  /-- Carrier type. -/
-  carrier : Type*
-  /-- Deformation parameter q. -/
-  q : R_q
-  /-- q ≠ 0. -/
-  q_ne_zero : q ≠ 0
-  /-- Inverse parameter q⁻¹ (the ring `R_q = ℤ[q, q⁻¹]` has no native
-      `Inv`, so the inverse is carried as data). -/
-  q_inv : R_q
-  /-- Defining relation `q · q⁻¹ = 1`. -/
-  q_mul_inv : q * q_inv = 1
-  -- q is not a root of unity: q^k ≠ 1 for all k ≥ 1.
-  -- q_not_root_of_unity : ∀ (k : ℕ), k ≥ 1 → q ^ k ≠ 1  -- (archimedean; not meaningful over R_q)
-  /-- Multiplication. -/
-  mul : carrier → carrier → carrier
-  /-- Unit element. -/
-  one : carrier
-  /-- Zero element. -/
-  zero : carrier
-  /-- Subtraction. -/
-  sub : carrier → carrier → carrier
-  /-- Scalar multiplication by ℝ. -/
-  smul : R_q → carrier → carrier
-  /-- Generators T₁, …, T_{n-1} (images of Artin generators). -/
-  T : Fin (n - 1) → carrier
-  /-- Braid relation: T_i T_{i+1} T_i = T_{i+1} T_i T_{i+1}. -/
-  braid_relation : ∀ (i : Fin (n - 2)),
-    let i' : Fin (n - 1) := ⟨i.val, by omega⟩
-    let j : Fin (n - 1) := ⟨i.val + 1, by omega⟩
-    mul (mul (T i') (T j)) (T i') = mul (mul (T j) (T i')) (T j)
-  /-- Quadratic relation: T_i² − (q − q⁻¹)·T_i − 1 = 0.
-      Equivalently (T_i − q)(T_i + q⁻¹) = 0: eigenvalues are q and −q⁻¹. -/
-  quadratic : ∀ (i : Fin (n - 1)),
-    sub (sub (mul (T i) (T i)) (smul (q - q_inv) (T i))) one = zero
+
+open QOU.SchurWeyl (Hecke)
 
 /-! ## Young Diagrams (Partition Labels) -/
 
@@ -208,7 +185,9 @@ theorem max_spin_bound (bp : BoundedPartition) (h : bp.maxParts = 2) :
 /-! ## Part 1: q-Schur–Weyl Decomposition -/
 
 /-- **q-Schur–Weyl decomposition** of V^⊗n under the joint action
-    of SU_q(2) and the Hecke algebra H_n(q).
+    of SU_q(2) and the Hecke algebra H_n(q) = `Hecke R_q q qi (n - 1)`.
+    The number of tensor factors `n` and the Hecke parameters are parameters
+    of the structure, so the Hecke algebra is fixed by the type.
 
     When q is not a root of unity:
       V^⊗n ≅ ⊕_{λ ⊢ n, ≤ 2 parts} V_λ ⊗ S_λ
@@ -218,13 +197,7 @@ theorem max_spin_bound (bp : BoundedPartition) (h : bp.maxParts = 2) :
     The `complete` field encodes that the direct sum is exhaustive:
     every element of V^⊗n lies in some summand. -/
 -- Ref: [chari1994guide] Chari–Pressley, Ch. 10
-structure SchurWeylDecomposition where
-  /-- Number of tensor factors. -/
-  n : ℕ
-  /-- The Hecke algebra. -/
-  hecke : HeckeAlgebra
-  /-- Consistency: same n. -/
-  n_eq : hecke.n = n
+structure SchurWeylDecomposition (q qi : R_q) (n : ℕ) where
   /-- Type of the tensor power V^⊗n. -/
   tensorPower : Type*
   /-- The set of partitions indexing the decomposition. -/
@@ -288,22 +261,22 @@ theorem alexander_has_braid (alex : AlexanderSurjectivity)
     some braid closure. The trace value equals the Jones polynomial
     J_L(q) of the braid closure up to a framing factor. -/
 -- Ref: [jones1987] V.F.R. Jones, Annals of Mathematics 126 (1987), 335–388
-structure MarkovTrace (H : HeckeAlgebra) where
-  /-- The trace functional tr : H_n(q) → ℝ. -/
-  tr : H.carrier → R_q
+structure MarkovTrace (q qi : R_q) (n : ℕ) where
+  /-- The trace functional tr : H_n(q) → R_q. -/
+  tr : Hecke R_q q qi (n - 1) → R_q
   /-- Trace property (cyclicity / Markov I): tr(ab) = tr(ba). -/
-  trace_comm : ∀ (a b : H.carrier), tr (H.mul a b) = tr (H.mul b a)
+  trace_comm : ∀ (a b : Hecke R_q q qi (n - 1)), tr (a * b) = tr (b * a)
   /-- Markov parameter z determined by q. -/
   z : R_q
   /-- z ≠ 0. -/
   z_ne_zero : z ≠ 0
   /-- Non-degeneracy: the trace of the unit is non-zero. -/
-  tr_one_ne_zero : tr H.one ≠ 0
+  tr_one_ne_zero : tr 1 ≠ 0
   /-- **Markov property** (Markov II / stabilisation):
-      tr(x · T_{n-1}) = z · tr(x). -/
-  markov_stab : ∀ (hn : H.n ≥ 2) (x : H.carrier),
-    let last : Fin (H.n - 1) := ⟨H.n - 2, by omega⟩
-    tr (H.mul x (H.T last)) = z * tr x
+      tr(x · σ_{n-2}) = z · tr(x), with `σ_{n-2}` the last generator. -/
+  markov_stab : ∀ (hn : n ≥ 2) (x : Hecke R_q q qi (n - 1)),
+    let last : Fin (n - 1) := ⟨n - 2, by omega⟩
+    tr (x * Hecke.σ R_q q qi (n - 1) last) = z * tr x
 
 /-! ## Combining Structure -/
 
@@ -334,29 +307,27 @@ theorem mu_free_detection_vacuous {α : Type*} {f : α → R_q} {β₀ : α}
     for the algebraic direct limit `V_phys = colim V^⊗n`, replacing
     Feynman's continuum integral with a finite algebraic trace. -/
 -- Ref: [chari1994guide], [alexander1923], [jones1987]
-structure KnotEigenbasisData (H : HeckeAlgebra) where
-  /-- Part 1: Schur–Weyl decomposition (shares H). -/
-  decomp : SchurWeylDecomposition
-  /-- Consistency: decomposition uses the same Hecke algebra. -/
-  decomp_hecke : decomp.hecke = H
+structure KnotEigenbasisData (q qi : R_q) (n : ℕ) where
+  /-- Part 1: Schur–Weyl decomposition on the same `H_n(q)` (by its type). -/
+  decomp : SchurWeylDecomposition q qi n
   /-- Part 2: Alexander surjectivity. -/
   alex : AlexanderSurjectivity
-  /-- Part 3: Markov trace (parameterized by H, no type equality needed). -/
-  markov : MarkovTrace H
+  /-- Part 3: Markov trace on the same `H_n(q)`. -/
+  markov : MarkovTrace q qi n
   /-- Representation map: braid → Hecke algebra element. -/
-  braid_rep : alex.Braid → H.carrier
+  braid_rep : alex.Braid → Hecke R_q q qi (n - 1)
   /-- Component of the Markov trace in the block `S_μ`.
 
       Without this the decomposition is invisible to the trace and no
       statement can be made *per summand* — see the module docstring. -/
-  trBlock : BoundedPartition → H.carrier → R_q
+  trBlock : BoundedPartition → Hecke R_q q qi (n - 1) → R_q
   /-- The block components decompose the trace:
       `tr x = Σ_{μ ∈ partitions} trBlock μ x`.
 
       This is what stops `trBlock` from being free data an instance may
       choose independently of `markov.tr`, and it is what
       `tr_ne_zero_of_single_block` is proved from. -/
-  tr_eq_sum_blocks : ∀ (x : H.carrier),
+  tr_eq_sum_blocks : ∀ (x : Hecke R_q q qi (n - 1)),
     markov.tr x = (decomp.partitions.map (fun μ => trBlock μ x)).sum
   /-- **Summand detection**: for each partition μ in the decomposition,
       there exists a braid β whose Markov trace **in the block `S_μ`** is
@@ -379,8 +350,8 @@ structure KnotEigenbasisData (H : HeckeAlgebra) where
     This is the combining step: Schur–Weyl provides the decomposition,
     Alexander provides the braid representative, and the Markov trace
     confirms detection. -/
-theorem knot_eigenbasis_complete {H : HeckeAlgebra}
-    (kec : KnotEigenbasisData H)
+theorem knot_eigenbasis_complete {q qi : R_q} {n : ℕ}
+    (kec : KnotEigenbasisData q qi n)
     (v : kec.decomp.tensorPower) :
     ∃ μ, ∃ (_ : μ ∈ kec.decomp.partitions),
       ∃ (β : kec.alex.Braid), kec.trBlock μ (kec.braid_rep β) ≠ 0 := by
@@ -392,8 +363,8 @@ theorem knot_eigenbasis_complete {H : HeckeAlgebra}
 
 /-- **Corollary**: The eigenbasis is non-empty when V^⊗n has
     at least one irreducible summand (which holds for all n ≥ 1). -/
-theorem eigenbasis_nonempty {H : HeckeAlgebra}
-    (kec : KnotEigenbasisData H)
+theorem eigenbasis_nonempty {q qi : R_q} {n : ℕ}
+    (kec : KnotEigenbasisData q qi n)
     (h : kec.decomp.partitions ≠ []) :
     ∃ μ ∈ kec.decomp.partitions,
       ∃ (β : kec.alex.Braid), kec.trBlock μ (kec.braid_rep β) ≠ 0 := by
@@ -406,9 +377,9 @@ theorem eigenbasis_nonempty {H : HeckeAlgebra}
 
     For `n ≤ 1` the Schur–Weyl decomposition has `⌊n/2⌋ + 1 = 1` partition,
     so the whole Markov trace is that one block's component. -/
-theorem tr_ne_zero_of_single_block {H : HeckeAlgebra}
-    (kec : KnotEigenbasisData H) {μ : BoundedPartition}
-    (hμ : kec.decomp.partitions = [μ]) {x : H.carrier}
+theorem tr_ne_zero_of_single_block {q qi : R_q} {n : ℕ}
+    (kec : KnotEigenbasisData q qi n) {μ : BoundedPartition}
+    (hμ : kec.decomp.partitions = [μ]) {x : Hecke R_q q qi (n - 1)}
     (h : kec.trBlock μ x ≠ 0) :
     kec.markov.tr x ≠ 0 := by
   rw [kec.tr_eq_sum_blocks x, hμ]
@@ -422,12 +393,65 @@ theorem tr_ne_zero_of_single_block {H : HeckeAlgebra}
     not: it concerns `markov.tr`, the quantity the manuscript identifies with
     the Jones polynomial of the closure, and it is *proved* from the block
     detection rather than assumed. -/
-theorem single_summand_detected {H : HeckeAlgebra}
-    (kec : KnotEigenbasisData H) {μ : BoundedPartition}
+theorem single_summand_detected {q qi : R_q} {n : ℕ}
+    (kec : KnotEigenbasisData q qi n) {μ : BoundedPartition}
     (hμ : kec.decomp.partitions = [μ]) :
     ∃ (β : kec.alex.Braid), kec.markov.tr (kec.braid_rep β) ≠ 0 := by
   have hmem : μ ∈ kec.decomp.partitions := by rw [hμ]; simp
   obtain ⟨β, hβ⟩ := kec.summands_detected μ hmem
   exact ⟨β, tr_ne_zero_of_single_block kec hμ hβ⟩
+
+/-! ## The two-strand case, computed
+
+The structures above take the decomposition as data. For `n = 2` it is computed
+here. On `V ⊗ V` with basis `e₁₁, e₁₂, e₂₁, e₂₂`, the braiding `Ř` fixes the
+direction of `e₁₁` and `e₂₂` with eigenvalue `q`, and acts on the pair
+`e₁₂, e₂₁` by `e₁₂ ↦ e₂₁`, `e₂₁ ↦ e₁₂ + h e₂₁` with `h = q − q⁻¹`. We prove
+that `Ř` satisfies the Hecke relation, and that every vector splits uniquely as a
+`q`-eigenvector (the spin-1 block `λ = (2)`, three-dimensional) plus a
+`−q⁻¹`-eigenvector (the spin-0 block `λ = (1,1)`, one-dimensional). This is the
+`n = 2` case of the decomposition `V^{⊗2} ≅ V_{(2)} ⊗ S_{(2)} ⊕ V_{(1,1)} ⊗ S_{(1,1)}`
+for every real `q > 0`, including `q = 1`. -/
+
+/-- The braiding `Ř` on coefficient vectors of `V ⊗ V`
+(order `e₁₁, e₁₂, e₂₁, e₂₂`). -/
+noncomputable def rCheck2 (q : ℝ) (v : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  ![q * v 0, v 2, v 1 + (q - q⁻¹) * v 2, q * v 3]
+
+/-- The Hecke relation `Ř² = h Ř + 1`. -/
+theorem rCheck2_hecke {q : ℝ} (hq : q ≠ 0) (v : Fin 4 → ℝ) :
+    rCheck2 q (rCheck2 q v) = fun i => (q - q⁻¹) * rCheck2 q v i + v i := by
+  funext i
+  fin_cases i <;> simp [rCheck2] <;> field_simp <;> ring
+
+/-- **The two-strand decomposition.** For `q > 0`, every vector of `V ⊗ V` is a sum
+of a `q`-eigenvector and a `(−q⁻¹)`-eigenvector of `Ř`, and the two eigenvalues
+are distinct, so the sum is direct. -/
+theorem two_strand_decomposition {q : ℝ} (hq : 0 < q) (v : Fin 4 → ℝ) :
+    ∃ s a : Fin 4 → ℝ, v = s + a ∧
+      rCheck2 q s = q • s ∧ rCheck2 q a = (-q⁻¹) • a ∧ q ≠ -q⁻¹ := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have hd : q + q⁻¹ ≠ 0 := by positivity
+  set x := (q⁻¹ * v 1 + v 2) / (q + q⁻¹)
+  set y := (q * v 1 - v 2) / (q + q⁻¹)
+  refine ⟨![v 0, x, q * x, v 3], ![0, y, -q⁻¹ * y, 0], ?_, ?_, ?_, ?_⟩
+  · funext i
+    fin_cases i <;> simp [x, y] <;> field_simp <;> ring
+  · funext i
+    fin_cases i <;> simp [rCheck2] <;> field_simp <;> ring
+  · funext i
+    fin_cases i <;> simp [rCheck2] <;> field_simp <;> ring
+  · intro h
+    have : 0 < q + q⁻¹ := by positivity
+    linarith [show q + q⁻¹ = 0 by linarith]
+
+/-- The spin-1 block is three-dimensional and the spin-0 block one-dimensional:
+the quantum dimensions `[3] = q² + 1 + q⁻²` and `[1] = 1` that weight them in the
+Markov trace are non-zero for `q > 0`, so the trace detects both blocks. -/
+theorem two_strand_blocks_detected {q : ℝ} (hq : 0 < q) :
+    q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0 ∧ (1 : ℝ) ≠ 0 := by
+  constructor
+  · positivity
+  · norm_num
 
 end QOU.Braiding

@@ -9,5 +9,6 @@ export default theorem({
   ],
   tags: ["groebner-shirshov", "normal-forms", "freeness"],
   uses: ["def:admissible-system"],
+  provedIn: { cite: "leitnerpawloski2004", locator: "§2, Thm. 2" },
   cites: ["leitner2005", "leitnerpawloski2004"],
 });

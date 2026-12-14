@@ -1,0 +1,205 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-08T14:22:38.467274+00:00",
+  "commitSha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+  "assertions": [
+    {
+      "name": "type_b_subalgebra_and_24_element_tw_expansion_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "TypeBHiggsPoleSplit.{poleD1_four_braid_gen1, poleSplitP1_tw_expansion, poleSplitP1_eq_h_cube_smul, ts1s2s0_sub_ts2s1s0_eq_commutator}"
+    },
+    {
+      "name": "h4_five_characters_flagpole_and_markov_trace_exact",
+      "computed": "1.298433676496664379797130e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "TypeBHiggsPoleSplit.{chi31_poleSplitP1, chi22_poleSplitP1, chi211_poleSplitP1, trNeutronFlagUp_sub_trProtonFlagUp, trM4_poleSplitP1_canonical_cleared}"
+    },
+    {
+      "name": "gap4_strong_np_isospin_split_2p72065_MeV_within_bmw_lattice",
+      "computed": "2.7206549225072479269",
+      "expected": "2.52",
+      "passed": true,
+      "tolerance": "0.34",
+      "source": "TypeBHiggsPoleSplit.chi31_poleSplitP1 vs Borsanyi et al. 2015 BMW lattice QCD (+2.52 +- 0.17 +- 0.24 MeV)"
+    },
+    {
+      "name": "gap6_proton_pin_type_b_pole_shift_0p229873_keV_unit_audit",
+      "computed": "0.22987316284847097994",
+      "expected": "0.22987316284847097994",
+      "passed": true,
+      "tolerance": "1e-16",
+      "source": "TypeBHiggsPoleSplit.{proton_pin_typeB_counterterm_balance, typeBHiggsPoleSplitClass_consequences}"
+    },
+    {
+      "name": "gap6_muon_mass_residual_minus_1p025_ppb_within_0p05_sigma",
+      "computed": "-1.02500773309237",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "21.8",
+      "source": "CODATA 2022 m_mu = 105.6583755(23) MeV (1-sigma = 21.77 ppb; Type-B residual = -1.025 ppb, -0.047 sigma)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 105,
+  "computation": "type-b-higgs-pole-split-probe",
+  "scriptFile": "type_b_higgs_pole_split_probe.py",
+  "scriptHash": "e29b1a6e8cd2",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/type_b_higgs_pole_split_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/type_b_higgs_pole_split_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit probe for the Type-B Hecke boundary pole split P_1 = (V^3 - 1)(D_1 - 1) in H_3^B(q) <= H_4(q), O(h^4) commutator suppression, strong n-p isospin split Delta m_np^strong = +2.72065 MeV (vs BMW lattice +2.52 +- 0.17 MeV), and proton-muon pin Type-B counterterm +0.229873 keV on Lambda_q = 8 G m_e (+211.206 ppb -> -1.025 ppb, -0.047 sigma, with keV-vs-MeV factor-1000 unit audit).",
+  "contentBlock": "prop:type-b-higgs-pole-split",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_anchor": "proton",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean",
+    "conditional_class": "QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
+    "calibration_inputs": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "markov_z_q0_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "F_Bor_q0_85dps": "4.469138735767522529389075130852511127991974097486470320951517180499280070923716380439",
+      "m_e_MeV": "0.5109989506900000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_e_sigma_MeV": "1.600000000000000000000000e-10",
+      "mass_ratio_p_e": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mass_ratio_p_e_sigma": "3.200000000000000000000000e-8",
+      "m_p_from_ratio_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_p_direct_CODATA_MeV": "938.2720894300000000000000",
+      "m_p_direct_sigma_MeV": "0.0000002900000000000000000000000",
+      "m_pi_charged_MeV": "139.5703900000000000000000",
+      "m_pi_charged_sigma_MeV": "0.0001800000000000000000000000"
+    },
+    "symbolic_and_rational_verification": {
+      "type_b_subalgebra_laws_exact": true,
+      "tw_24_element_expansion_exact": true,
+      "active_basis_indices": [
+        1,
+        3,
+        8,
+        11,
+        14
+      ],
+      "vanishing_O1_Oh1_Oh2_exact": true,
+      "commutator_Oh3_in_derived_subalgebra_exact": true,
+      "five_irreducible_h4_characters_exact": true,
+      "flagpole_tensor_traces_exact": true,
+      "markov_trace_generic_and_canonical_exact": true,
+      "rational_q2_nonvacuity_model_exact": true,
+      "rational_q2_trM_P1": "-5103/500",
+      "rational_q2_chi31_P1": "-81/1"
+    },
+    "h4_pole_split_at_q0": {
+      "chi_4_P1": "0",
+      "chi_1111_P1": "0",
+      "chi_31_P1": "-0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938",
+      "abs_chi_31_P1_q4_h4": "0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938",
+      "chi_22_P1": "0.005814187020035913271800631981283299910860417488185165317171051503323485757252887259551",
+      "chi_211_P1": "-0.001258426545426808266072693885885495219540422147365314872152030187088420774139029082085",
+      "chi_211_minus_chi_31_P1": "0.001641217335238771020910871548687529095186895415696555953756717642453307940339152645853",
+      "flagpole_up_n_minus_p": "0.003168659209715106216409268492845397610918920802985443485629868350442824389655736676724",
+      "trM4_canonical_P1": "-0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459"
+    },
+    "gap4_strong_np_isospin_split": {
+      "formula": "|chi_{(3,1)}((V^3 - 1)(D_1 - 1))| * m_p = q_0^4 * (q_0 - q_0^-1)^4 * m_p = (q_0^2 - 1)^4 * m_p",
+      "pred_MeV": "2.720654922507247926922073370523504273235937901322499233140705068391794738957761377871",
+      "sigma_pred_MeV": "8.53249799344917546164366326982e-10",
+      "exp_bmw2015_qcd_MeV": "2.520000000",
+      "sigma_exp_bmw2015_stat_MeV": "0.1700000000",
+      "sigma_exp_bmw2015_syst_MeV": "0.2400000000",
+      "sigma_exp_bmw2015_comb_MeV": "0.2941088233970548527922732",
+      "rel_err_vs_bmw2015": "0.0796249692489079075087592740173",
+      "rel_err_vs_bmw2015_pct": "7.9624969248907907509",
+      "pull_vs_bmw2015_stat_sigma": "1.1803230735720466290",
+      "pull_vs_bmw2015_comb_sigma": "0.68224720424779083785",
+      "companion_channels_transparent_audit": {
+        "conjugate_211_minus_31_strong_MeV": "1.539908418338826962124265159500670896396213007430801691519304331188881087705498988573",
+        "derived_D3_uniform_ball_EM_MeV": "-0.2457151269678857721045216680080756850517830894642285401600594536636057760600027298712",
+        "conjugate_plus_D3_ball_total_Delta_m_np_MeV": "1.294193291370941190019743491492595211344429917966573151359244877525275311645496258702",
+        "codata2022_total_Delta_m_np_MeV": "1.2933325100000000000",
+        "codata2022_total_Delta_m_np_sigma_MeV": "3.8000000000000000000e-7",
+        "conjugate_plus_D3_ball_rel_err_pct_vs_codata": "0.066555303008751401428",
+        "flagpole_up_strong_MeV": "2.973064497382526716471535108979758229358478628230390312559600084461334030864684378826",
+        "strong_31_plus_bmw_qed_MeV": "1.720654922507247926922073",
+        "bmw_qed_comb_sigma_MeV": "0.1565247584249852787486422"
+      }
+    },
+    "gap6_proton_muon_type_b_counterterm": {
+      "formula_pin": "2 * (Vol(4_1) / hbar_q^2) * F_Bor(q) - (12 - delta_k(q)) = m_p / m_e",
+      "formula_delta_k": "delta_k(q) = -(1/3) * tr_M((V^3 - 1)(D_1 - 1)) * (8 * G)",
+      "lambda_bor_dimless_8G": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "lambda_q_bor_MeV": "3.744459659941610324761741673475472215244952430682036264870346655580632022348095246256",
+      "delta_k_at_bare_q0_dimless": "0.0004498505574973766487476190683230749344320440680725859625723199625739151012912548073549",
+      "twelve_minus_delta_k_at_bare_q0": "11.99955014944250262335125238093167692506556795593192741403742768003742608489870874519",
+      "delta_E_pole_on_proton_pin_MeV": "0.0002298731628484709799377420465489267094090150698969303576292791141142106883249762706318",
+      "delta_E_pole_on_proton_pin_keV": "0.2298731628484709799377420465489267094090150698969303576292791141142106883249762706318",
+      "q0_type_b_85dps": "1.109978595702802917592311108081164763982804370202507986291787360452580721878049038023",
+      "dq_type_b_minus_bare_ppb": "11.66817298212822702378918",
+      "pin_inversion_residual": "1.342330244417347104362125e-92",
+      "m_mu_bare_proton_pin_MeV": "105.6583978113418139261706788652251516295752535419977054482899417518861032579397928303",
+      "m_mu_type_b_pred_MeV": "105.6583753916993480465222160291809861191188688823490782609073553321301505858491045300",
+      "m_mu_type_b_sigma_pred_MeV": "0.0000000331213432047567291539049149192",
+      "m_mu_ratio_type_b_pred": "206.7682824965280909557990936570018617372649871073829743814798504163444050101697177127",
+      "exp_codata2022_direct_MeV": "105.6583755000000000000000",
+      "sigma_exp_codata2022_direct_MeV": "0.000002300000000000000000000000",
+      "exp_codata2022_from_ratio_MeV": "105.6583754956732800630000000000000000000000000000000000000000000000000000000000000000",
+      "exp_codata2022_ratio_mu_e": "206.7682827000000000000000",
+      "sigma_exp_codata2022_ratio_mu_e": "0.000004600000000000000000000000",
+      "bare_rel_ppb_vs_ratio_MeV": "211.2058644586770057185850",
+      "bare_pull_sigma_vs_ratio_MeV": "9.7024645799405089908",
+      "bare_rel_ppb_vs_direct_MeV": "211.1649143604916647508481",
+      "bare_pull_sigma_vs_direct_MeV": "9.7005833973592046430",
+      "type_b_rel_ppb_vs_direct_MeV": "-1.025007733092373580652099",
+      "type_b_pull_sigma_vs_direct_MeV": "-0.047087239979772949553",
+      "type_b_rel_ppb_vs_ratio_MeV": "-0.9840576435962289217339335",
+      "type_b_pull_sigma_vs_ratio_MeV": "-0.045206057398468601726",
+      "type_b_pull_sigma_vs_ratio_unc": "-0.044233023705261066596",
+      "unit_audit_keV_vs_MeV_factor_1000": {
+        "delta_E_pole_MeV": "0.000229873162848470979937742046549",
+        "delta_E_pole_keV": "0.229873162848470979937742046549",
+        "exact_ratio_keV_over_MeV": "1000.0000000000000000",
+        "two_F_Bor_leverage_factor": "8.938277471535045058778150",
+        "induced_m_mu_shift_MeV": "-0.0000224196424658796484628360441655",
+        "induced_m_mu_shift_keV": "-0.0224196424658796484628360441655",
+        "audit_note": "delta_E_pole = -(1/3) tr_M(P_1) (8 G m_e) = +0.2298731628 keV = +2.298731628e-4 MeV acts on the proton mass-identity RHS (dividing by ~2 F_Bor = 8.938277 into m_mu to produce dm_mu = -0.022420 keV = -212.190 ppb, moving +211.206 ppb -> -1.025 ppb vs direct CODATA m_mu, -0.984 ppb vs m_e*(m_mu/m_e)). Confusing 0.229873 keV with 0.229873 MeV (a 1000x unit error) would shift m_mu by ~243405.57 ppb and is explicitly excluded."
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

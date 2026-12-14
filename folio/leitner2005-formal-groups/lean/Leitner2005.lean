@@ -1,10 +1,18 @@
+import Leitner2005.Algebra.Lie.OrderedSymbol
 import Leitner2005.Algebra.Lie.SkewedPoisson
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
 import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
+import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic
+import Leitner2005.Thesis.DistCommutativeModel
+import Leitner2005.Thesis.DistCommutator
+import Leitner2005.Thesis.DistFiltration
+import Leitner2005.Thesis.DistMultBasis
 import Leitner2005.Thesis.DistPresentation
+import Leitner2005.Thesis.DistPresentationFull
+import Leitner2005.Thesis.DistProduct
 import Leitner2005.Thesis.Errata
 import Leitner2005.Thesis.ErrataFormalGroupLaw
 import Leitner2005.Thesis.FormalGroups
@@ -30,17 +38,33 @@ General results:
   one-dimensional laws over `𝔽_p[ε]/ε²` of Ch. 7;
 * `Leitner2005.Algebra.Lie.SkewedPoisson` (`PoissonAlgebra`): the skewed bracket `π_<` on `S𝔤`,
   a bi-derivation cohomologous to `½{ , }` (Prop. 2.2.3, Lemma 2.2.4);
+* `Leitner2005.Algebra.Lie.OrderedSymbol` (`PoissonAlgebra`): the ordered symbol turns the product
+  into the commutative product plus `ε π_<` (Prop. 3.2.3);
 * `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` (`GroebnerShirshov`, imports `UGB`): Jacobi
-  implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2).
+  implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2);
+* `Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms` (`GroebnerShirshov`, imports `UGB`):
+  over a field, `A = I ⊕ O(I)` and the leading-monomial criterion for a Gröbner basis
+  (Props. 3.1.5, 3.1.6).
 
 Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the preprint's
 `Leitner2005`, `Leitner2005.DistPresentation`):
 * `Thesis.Basic`: the thesis's definitions and erratum E3.9;
 * `Thesis.Items`: thesis-numbered aliases of the general results;
 * `Thesis.Multiplicative` (imports `QOU`): the multiplicative law `x + y + xy` (Ex. 4.1.9);
+* `Thesis.DistFiltration` (imports `QOU`): `Dist(G)` is a filtered algebra; Rem. 4.2.10;
+  (5.1.1.1.2);
+* `Thesis.DistMultBasis` (imports `QOU`): the multiplicative basis of `Dist(G)` (Prop. 5.1.3);
+* `Thesis.DistProduct` (imports `QOU`): `δ_I δ_J = δ_{I+J}` for products of one-dimensional laws
+  (Lemma 6.2.11);
 * `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
 * `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
-  (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13).
+  (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13);
+* `Thesis.DistCommutativeModel` (imports `QOU`): the commutative model `C_x` for 1-geometric
+  coordinates (Prop. 6.2.2);
+* `Thesis.DistCommutator` (imports `QOU`): commutators of ordered words in the presentation
+  (Lemma 6.2.6);
+* `Thesis.DistPresentationFull` (imports `QOU`): Prop. 5.2.2 without the basis hypothesis, the
+  basis supplied by Prop. 5.1.3.
 
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, hdl:10150/193802.
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138.

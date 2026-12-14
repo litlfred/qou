@@ -1,0 +1,1 @@
+Quotienting the free abelian group on punctured-line generators $F \setminus \{0, 1\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\mathcal{P}(F)$ in Lean 4 alongside Type-B folded crystal combinatorics and six self-contained `MathlibExt` algebraic and homological subgraphs.

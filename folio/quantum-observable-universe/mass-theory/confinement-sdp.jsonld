@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-confinement-lp",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
+  "cites": [
+    "references/boyd-vandenberghe-2004"
+  ],
   "tags": [
     "semidefinite-programming",
     "confinement",
@@ -27,7 +30,7 @@
     "sdp-duality",
     "spectral-gap"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.confinement_sdp",
+  "leanRef": "qou:QOU.Mathlib.SDPStrongDuality.confinement_strong_duality",
   "text": "confinement-sdp.md",
   "leanSource": "confinement-sdp.lean",
   "provenance": "authored"

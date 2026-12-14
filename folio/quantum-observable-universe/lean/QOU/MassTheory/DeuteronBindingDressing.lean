@@ -7,7 +7,7 @@ import QOU.Confinement.neutron_qvalue_symbolic
 /-!
 # QOU.Mass.DeuteronBindingDressing
 
-**Proposition (conditional on `conj:borromean-quark`)** for content block
+**Proposition (conditional on `def:borromean-quark`)** for content block
 [`prop:deuteron-binding-dressing-proton-net`](../../../quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.md):
 *The deuteron binding dressing `(1 − h/2)` is the proton single-wrap
 normal-form net coefficient `net(p)`.*
@@ -18,7 +18,7 @@ by `B_D = E₀ · (1 − h/2) · Δtr` with `E₀ = m_e / (q(q−1))` and `Δtr`
 free−bound Markov-trace difference.  This file shows the dressing factor
 `(1 − h/2)` is **not a new object**: it is exactly `net(p) = 1 − h/2`, the
 proton `[u,u,d]` single-wrap NF net coefficient carried by
-`conj:borromean-quark` (the same conjecture the neutron `Q`-value already
+`def:borromean-quark` (the same model the neutron `Q`-value already
 assumes in its retired Form A — see
 `QOU.ParticleInteractions.neutron_qvalue_formA`).
 
@@ -34,7 +34,7 @@ so the **bar-even binding dressing `net(p)`** and the **bar-odd `Q`-value**
 are the same categorical object separated by the single Hecke factor `h`
 (`h = q − q⁻¹`, bar-odd).  This *identifies* the dressing structurally; the
 magnitude match to AME remains observation-tier and conditional on
-`conj:borromean-quark` (NOT wired — the Δ_λ gate stands).
+`def:borromean-quark` (NOT wired — the Δ_λ gate stands).
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.md
 -/

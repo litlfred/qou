@@ -18,7 +18,7 @@ export default proposition({
     "lean-construction",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.PreArchimedeanBloch.BlochGroup",
+    ref: "qou:QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction",
     validation: "not_checked",
   },
   authorNotes: [

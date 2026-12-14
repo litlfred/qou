@@ -1092,7 +1092,7 @@
         "reviewed_at": "2026-08-09T13:00:19.171Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "severity": "major",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/braid-group-n-strand.ts:0: uses[] dependency cycle: rem:braid-group-n-strand -> rem:markov-axioms-primitive -> prop:categorical-chain-convergence-mechanisms -> prop:q-beta-categorical-precision-ladder -> prop:tau-M-asymptotic-rep-theory -> prop:q-beta-c-k-recursion-from-habiro-q-difference -> rem:markov-trace-inductive-limit -> rem:braid-group-n-strand"
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/braid-group-n-strand.ts:0: uses[] dependency cycle: rem:braid-group-n-strand -> rem:markov-axioms-primitive -> prop:categorical-chain-convergence-mechanisms -> prop:q-beta-categorical-precision-ladder -> prop:tau-M-asymptotic-rep-theory -> conj:q-beta-c-k-recursion-from-habiro-q-difference -> rem:markov-trace-inductive-limit -> rem:braid-group-n-strand"
       }
     ],
     "bib-cited-ref-has-url": [

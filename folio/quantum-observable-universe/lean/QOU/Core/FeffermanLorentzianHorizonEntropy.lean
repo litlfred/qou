@@ -195,7 +195,7 @@ theorem det_feffermanGram {R : Type*} [CommRing R] (cR ℓ₁ ℓ₂ : R) :
 
 /-- For a positive-definite Levi form (`0 < ℓ₁`, `0 < ℓ₂`) over any ordered field `K`,
 `det (feffermanGram cR ℓ₁ ℓ₂) < 0` (strictly Lorentzian determinant sign). -/
-theorem det_feffermanGram_neg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem det_feffermanGram_neg {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (cR : K) {ℓ₁ ℓ₂ : K} (hℓ₁ : 0 < ℓ₁) (hℓ₂ : 0 < ℓ₂) :
     Matrix.det (feffermanGram cR ℓ₁ ℓ₂) < 0 := by
   rw [det_feffermanGram]

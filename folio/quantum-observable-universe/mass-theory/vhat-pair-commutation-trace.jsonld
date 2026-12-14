@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
     "papers/quantum-observable-universe/blocks/def-algebraic-quantum-volume",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "cites": [
     "references/kassel1995",
@@ -30,7 +30,7 @@
     "jet-tower",
     "narrative-replacement"
   ],
-  "leanRef": "qou:QOU.BraidKnot.VhatPairCommutationTrace",
+  "leanRef": "qou:QOU.MassTheory.Backing.VhatPairCommutationTrace.vhat_pair_commutation_trace",
   "text": "vhat-pair-commutation-trace.md",
   "leanSource": "vhat-pair-commutation-trace.lean",
   "provenance": "authored"

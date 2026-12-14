@@ -15,7 +15,7 @@
   "title": "Shell structure in half-lives: ${}^3\\mathrm{H}$ and ${}^{14}\\mathrm{C}$ as worked examples",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification",
-    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction",
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction",
     "papers/quantum-observable-universe/blocks/rem-skein-coulomb-enhancement"
   ],
   "tags": [

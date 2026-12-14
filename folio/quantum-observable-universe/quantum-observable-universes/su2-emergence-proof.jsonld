@@ -15,7 +15,8 @@
   "title": "Proof of Emergence of the gauge group",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-su2-emergence",
-    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "text": "su2-emergence-proof.md",
   "provenance": "authored"

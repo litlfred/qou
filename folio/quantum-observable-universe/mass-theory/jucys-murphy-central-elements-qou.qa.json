@@ -1330,6 +1330,24 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "Self-assuming: jm_esymm_central returns sp.esymmJM_central, a field of HeckeJMSpectrum. Commutation of the J_k, centrality of e_l(J) and the content eigenvalues q^{2c} (Murphy 1992) are assumed, not proved."
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "b9ee8d05dd81",
+          "lean": "8b7605c58826",
+          "lean_statement": "be2806036cd5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:55:17.895Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref jm_esymm_central_hecke derives centrality of e_d(J_0..J_n) in the presented Hecke algebra (and jm_elements_commute_hecke the commutation), but the third clause (P_l acts on V_lambda as e_l of the q^{2c} contents) is only the structure field spectrum_theorem of HeckeJMSpectrum: assumed, not proved. Partial backing only."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2772,6 +2790,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-16T07:08:35.259Z",
+  "updated_at": "2026-12-07T18:55:17.895Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
