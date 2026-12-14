@@ -228,24 +228,25 @@ theorem hecke_rescale_sign_of_noZeroDiv {A : Type*} [Ring A] [Algebra R A] (s : 
 weight `l` on lengths and `−l` on energies; (ii) braid rigidity; (iii) Hecke rigidity
 `λ² = 1`, `λh' = λ²h`, and, without zero divisors, `λ = ±1` with the sign sending `h ↦ −h`,
 so that `h q = q² − 1` becomes `h' (−q) = (−q)² − 1`; (iv) `τ² P = q`. -/
-theorem no_free_scale_statement {A : Type*} [Ring A] [Algebra R A]
-    (s₀ s₁ : A) (l₀ l₁ : R) (hb : s₀ * s₁ * s₀ = s₁ * s₀ * s₁)
+theorem no_free_scale_statement {A B : Type*} [Ring A] [Algebra R A] [Ring B] [Algebra R B]
+    (s₀ s₁ : B) (l₀ l₁ : R) (hb : s₀ * s₁ * s₀ = s₁ * s₀ * s₁)
     (hl₀₁ : (l₀ • s₀) * (l₁ • s₁) * (l₀ • s₀) = (l₁ • s₁) * (l₀ • s₀) * (l₁ • s₁))
     (hfree : ∀ c : R, c • (s₀ * s₁ * s₀) = 0 → c = 0) (hu : IsUnit (l₀ * l₁))
     (s : A) (h h' l : R) (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1)
-    (hind : ∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0)
     (q qi b P t : R) (hq : q * qi = 1) (hhq : h * q = q ^ 2 - 1) (hbq : b * q = q - 1)
     (hP : P = q + qi - 2) (ht : t * b = 1) :
     (∀ m n k : ℤ, (m + 2 * n - k = 0 ∧ n - k = 0) ↔ (m = -n ∧ k = n)) ∧
       (∀ n : ℤ, -n + 2 * n - 2 * n = -n) ∧
       l₀ = l₁ ∧
       ((l ^ 2 - 1) • (1 : A) = (l * h' - l ^ 2 * h) • s) ∧
-      (l ^ 2 = 1 ∧ l * h' = l ^ 2 * h) ∧
-      ((∀ a c : R, a * c = 0 → a = 0 ∨ c = 0) →
-        (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h ∧ h' * (-q) = (-q) ^ 2 - 1)) ∧
+      ((∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0) →
+        (l ^ 2 = 1 ∧ l * h' = l ^ 2 * h) ∧
+        ((∀ a c : R, a * c = 0 → a = 0 ∨ c = 0) →
+          (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h ∧ h' * (-q) = (-q) ^ 2 - 1))) ∧
       t ^ 2 * P = q := by
   refine ⟨residual_unit_torus, fun n => by ring, braid_rescale_eq s₀ s₁ l₀ l₁ hb hl₀₁ hfree hu,
-    hecke_rescale s h h' l hs hl, hecke_rescale_rigid s h h' l hs hl hind, fun hdom => ?_,
+    hecke_rescale s h h' l hs hl,
+    fun hind => ⟨hecke_rescale_rigid s h h' l hs hl hind, fun hdom => ?_⟩,
     thermalTime_sq_mul_reebPressure q qi b P t hq hbq hP ht⟩
   obtain ⟨h1, h2⟩ := hecke_rescale_sign_of_noZeroDiv s h h' l hs hl hind hdom
   refine ⟨h1, fun hm => ⟨h2 hm, ?_⟩⟩

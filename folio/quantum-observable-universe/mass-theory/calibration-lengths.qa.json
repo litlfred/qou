@@ -38,6 +38,23 @@
         "severity": "major",
         "evidence": "calibration-lengths.md item 1: 'a monomial ħ^a c^b m_e^d m_π^e is a length exactly when a = 1, b = -1 and d + e = -1; the lengths are λ_C (m_e/m_π)^e'. With d = -1-e the monomial is ħ c^-1 m_e^(-1-e) m_π^e = λ_C (m_π/m_e)^e, not λ_C (m_e/m_π)^e (check e = -1: must give λ̄_π = ħ/(m_π c); the stated formula gives λ_C m_π/m_e). The Lean conjunct (length_exponents_two_masses, CalibrationLengths.lean:148) proves only the exponent iff, so this wrong closed form is a claim of the italic statement that is neither a conjunct nor true as written. Items 2-4 agree with conjuncts (ii)-(vi) under the ring-first encoding (t = 2 tr, f carried with its defining equation, nonvanishing factors, x = ħ_q via q(1-x)=1); compiles, axioms propext/Classical.choice/Quot.sound only.",
         "notes": "Change '(m_e/m_π)^e' to '(m_π/m_e)^e' in calibration-lengths.md item 1, calibration-lengths-proof.md Item 1, and the CalibrationLengths.lean module docstring line 18; optionally add a field-valued conjunct ħ c⁻¹ m_e^(-1-e) m_π^e = (ħ/(m_e c))·(m_π/m_e)^e."
+      },
+      {
+        "field_hash": {
+          "md": "01a8dba2fd5c",
+          "ts": "e00e832654e7",
+          "lean": "34f720ecd709",
+          "lean_statement": "0f4ae85365aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:32:38.268Z",
+        "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
+        "evidence": "HEAD f35e20c3b07. calibration_lengths_statement compiles clean; axioms propext/Classical.choice/Quot.sound only. Item 1 = conjunct 1 (exact omega iff); closed form now lambda_C (m_pi/m_e)^e, which is ħ c^-1 m_e^(-1-e) m_pi^e with d = -1-e (e = -1 gives bar-lambda_pi): correct, a notational rewrite of d+e=-1. Item 2 trace identity = conjunct 2 with t = 2 tr (checked by hand: (q^2+1)(q^2-1)^2 - 2q^4(q^2-1) = -(q^2-1)(q^4+1)). L_beta/lambda_C = m_e c^2/Q_beta = q(q-1)/|tr| by the stated definitions, and f_beta |tr| = q(q-1) is conjunct 6 (f t = -2q(q-1) times the factor q^2(q^2+1)(q+1)(q^4+1), nonzero for q>1), with |tr| = -tr from conjunct 2 under the now explicit q>1. Item 3 factor = conjunct 3 (checked: both sides q^5-q^4+2q^3-q-1), f(1)=1 is conjunct 3 at q=1, slope 3/2 in hbar_q = conjunct 4 (q(1-x)=1, explicit x^2 remainder). Item 4 bar weight = conjunct 5 (q^3 g = f times denominator; checked by hand). The round-2 exponent-sign defect is fixed in statement, proof and Lean docstring."
       }
     ],
     "proof-substantive": [
@@ -74,6 +91,23 @@
         "reviewed_at": "2026-12-14T14:27:54.664Z",
         "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
         "notes": "calibration_lengths_statement: six genuine conjuncts discharged by omega and explicit linear_combination certificates (trace_zD_delta_short, calTwo_sub_one, calTwo_hbar_form+calTwo_first_order, calTwo_bar, calTwo_mul_trace); no sorry; axioms standard only."
+      },
+      {
+        "field_hash": {
+          "md": "01a8dba2fd5c",
+          "ts": "e00e832654e7",
+          "lean": "34f720ecd709",
+          "lean_statement": "0f4ae85365aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:32:38.923Z",
+        "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
+        "evidence": "Six genuine conjuncts: omega iff and explicit linear_combination certificates; no sorry, no True, standard axioms."
       }
     ],
     "da-vacuous": [
@@ -110,6 +144,23 @@
         "reviewed_at": "2026-12-14T14:27:55.404Z",
         "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
         "notes": "Hypotheses jointly satisfiable (R = ℚ, q = 2, qi = 1/2, h = 3/2, z = 8/5, x = 1/2, f, g the closed forms); conclusions are non-trivial polynomial identities; nonvanishing multiplier factors are nonzero for q > 1."
+      },
+      {
+        "field_hash": {
+          "md": "01a8dba2fd5c",
+          "ts": "e00e832654e7",
+          "lean": "34f720ecd709",
+          "lean_statement": "0f4ae85365aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:32:39.670Z",
+        "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
+        "evidence": "Hypotheses jointly satisfiable non-degenerately: R = Q, q = 2, qi = 1/2, h = 3/2, z = 8/5, t = h^2-2hz, f, g the closed forms, x = 1/2."
       }
     ],
     "proof-no-trivial-true": [
@@ -146,6 +197,23 @@
         "reviewed_at": "2026-12-14T14:27:56.125Z",
         "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
         "notes": "No True / trivial conclusion in calibration_lengths_statement or its cone."
+      },
+      {
+        "field_hash": {
+          "md": "01a8dba2fd5c",
+          "ts": "e00e832654e7",
+          "lean": "34f720ecd709",
+          "lean_statement": "0f4ae85365aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:32:40.432Z",
+        "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
+        "evidence": "No True or trivially true conclusion in the statement theorem or its cone."
       }
     ],
     "lean-no-definitional-laundering": [
@@ -182,8 +250,25 @@
         "reviewed_at": "2026-12-14T14:27:56.857Z",
         "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
         "notes": "f is carried as data with its closed-form defining equation, and the theorem proves the independent relation f·t = -2q(q-1) (i.e. f_β|tr| = q(q-1), the definition of L_β/λ_C), the trace identity, the q-1 factor, first order in ħ_q and bar weight: nothing claimed is assumed."
+      },
+      {
+        "field_hash": {
+          "md": "01a8dba2fd5c",
+          "ts": "e00e832654e7",
+          "lean": "34f720ecd709",
+          "lean_statement": "0f4ae85365aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:32:41.201Z",
+        "reviewed_sha": "f35e20c3b078d2b4b2741204d3957080aa93817f",
+        "evidence": "f and g are data with closed-form defining equations; the theorem proves the independent relation f t = -2q(q-1) (the defining property of L_beta/lambda_C), not an assumed one."
       }
     ]
   },
-  "updated_at": "2026-12-14T14:27:56.857Z"
+  "updated_at": "2026-12-14T14:32:41.201Z"
 }
