@@ -38,6 +38,23 @@
         "reviewed_sha": "feac17714c85da57b91f1899eaaede68e011b29b",
         "evidence": "Re-review at feac17714c8. Item 3 negative case now in Lean: constraint_iff_twist_trace_neg (k<0 -> (k*x<=0 <-> 0<=x)), proved by negating to the positive case; together with twist_trace_constraint it gives md:15 and the H_3 inequality chi_(2,1)(w)>=0 <-> t((Delta^2-q^6)(Delta^2-q^-6)w)<=0. Items 1,2,4 match twist_projector/interp_twist, twist_trace_constraint, fullTwist_mul_antisym (HeckeH3Rel (q-qi), q*qi=1). H_3 paragraph: twist scalars q^6, 1 marked cited (wenzl1988); q^-6 is item 4; V_(2,1)=-(q^3-q^-3)^2 checked by hand; y_(2,1)>0 linked to gamma-gamma-endpoint-selection. Narrative explains the mechanism (block-by-block reading, Lagrange without division, sign flip).",
         "notes": "Minor, non-blocking: item 4 (md:16) writes sigma_i^2 = h sigma_i + 1 without fixing h; the Lean takes h = q - q^-1, as the linked TL-kernel block states. Add 'with h = q - q^{-1}'. The composition of items 2 and 3 and the sign of V_(2,1) are elementary steps left to the narrative, not separate Lean theorems."
+      },
+      {
+        "field_hash": {
+          "md": "09ab1710d228",
+          "ts": "a7ccd18c191b",
+          "lean": "f2fbdd26aa61",
+          "lean_statement": "28c699e783f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:15:05.246Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only change (line 27): 'cited, not proved here' became 'cited' for the twist scalars q^6 and 1 of blocks (3), (2,1); 'Lean statement pending' moved to .ts. Item 4 (q^-6) is still identified as proved and the other two as cited; QOU.TwistBlockConstraints.twist_trace_constraint (lean/QOU/Confinement/TwistBlockConstraints.lean) unchanged. Earlier pass carries over."
       }
     ],
     "proof-substantive": [
@@ -77,5 +94,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T18:17:29.071Z"
+  "updated_at": "2026-12-14T21:15:05.246Z"
 }

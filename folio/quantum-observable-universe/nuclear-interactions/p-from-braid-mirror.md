@@ -39,7 +39,7 @@ $$
 
 The former reading split bar into three factors:
 
-| Acts on | Symbol map | Former reading | Reading under the 2026-12-07 rulings |
+| Acts on | Symbol map | Former reading | Adopted reading |
 |---------|------------|----------------|------------------------------------|
 | Hecke generator chirality only | $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed | $P$ | $P$, the word part of the antiparticle |
 | Color sheets only | flavor $u \leftrightarrow \bar u$ | $C$ | $C$, the dual weights |

@@ -314,7 +314,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: the braid group action and the trefoil operator algebra",
       label: "sec:braids-zadachi",
       blocks: [
         "braid-group-su2",

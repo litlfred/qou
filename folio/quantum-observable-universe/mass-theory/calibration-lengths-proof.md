@@ -1,4 +1,4 @@
-The idea is that every length in the model is built from the same few ingredients, so a dimension count decides how many independent lengths there can be, and the CAL-2 length then reduces to a rational function of $q$ that we can examine at its two natural points, $q = 1$ and $q \mapsto q^{-1}$.
+The idea is that every length in the model is built from the same few ingredients, so a dimension count decides how many independent lengths there can be, and the CAL-2 length then reduces to a rational function of $q$ that can be examined at its two natural points, $q = 1$ and $q \mapsto q^{-1}$.
 
 **Item 1.** Mass, length and time exponents of $\hbar^a c^b m_e^d m_\pi^e$ are $a + d + e$, $2a + b$ and $-a - b$. A length needs $(0, 1, 0)$, so $a = -b$, then $a = 1$, $b = -1$, and $d + e = -1$. Both masses enter only through their sum of exponents, which is why the pair $(m_e, m_\pi)$ yields the one-parameter family $\lambda_C (m_\pi/m_e)^e$ and nothing else. CAL-2 contributes the pure number $q$, which can rescale a length but cannot supply one.
 
@@ -8,4 +8,4 @@ The idea is that every length in the model is built from the same few ingredient
 
 **Item 4.** Replacing $q$ by $q^{-1}$ and clearing denominators with $q^5$ maps $(q^{-1}+1)(q^{-4}+1)$ to $q^{-5}(q+1)(q^4+1)$ and $2q^{-3}(q^{-2}+1)$ to $2q^{-5}(q^2+1)$; the ratio is $2(q^2+1)/\bigl((q+1)(q^4+1)\bigr) = q^{-3}f_\beta(q)$.
 
-All four items are polynomial identities in $q$, $q^{-1}$, $h$ and $z$ subject to the stated relations, checked in Lean over an arbitrary commutative ring with no division ([`calibration_lengths_statement`](#prop:calibration-lengths)); the absolute value and $q > 1$ enter only when reading item 2 as a statement about lengths. $\square$
+All four items are polynomial identities in $q$, $q^{-1}$, $h$ and $z$ subject to the stated relations, valid over an arbitrary commutative ring with no division ([the proposition](#prop:calibration-lengths)); the absolute value and $q > 1$ enter only when reading item 2 as a statement about lengths. $\square$

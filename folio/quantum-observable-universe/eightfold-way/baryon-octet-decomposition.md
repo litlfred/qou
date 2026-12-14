@@ -17,12 +17,12 @@ $$
 > **Scope.** The decomposition is quantum Schur--Weyl duality at $N = 3$
 > ([Proposition](#prop:schur-weyl-eightfold)), cited \cite{jimbo1986}, and the
 > weight table below follows from it by the subtraction count in the proof.
-> What is machine-checked about the weights starts from that table: the eight
+> What is proved about the weights starts from that table: the eight
 > octet weights have exactly one collision, at the origin, while the ten
 > decuplet weights are distinct; any function of the weight therefore takes
 > equal values on $\Lambda$ and $\Sigma^0$; and isospin is not a function of
 > the weight. The diquark-projector identities of the last section are
-> machine-checked separately, on an explicit two-dimensional model of
+> proved separately, on an explicit two-dimensional model of
 > $S^{(2,1)}$.
 
 The two octets are one flavour irrep counted with the multiplicity

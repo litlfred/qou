@@ -19,8 +19,23 @@
         "reviewed_sha": "9056f0baffe4419aedd7a110b6c7af4968ce50b5",
         "evidence": "blind subagent review: statement match, proof PASS, scope and wording WARNs fixed; product_not_hecke corollary added",
         "notes": "Lean lean-direct exit 0, axioms propext/Classical.choice/Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "5171c4ca6166",
+          "ts": "51d52d81b050"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14399",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:13:52.057Z",
+        "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
+        "notes": "PR #14399 made .md:36 impersonal ('The Lean proof writes those coefficients down and checks the identity by ring arithmetic' became 'With those coefficients written out, the identity is a ring computation') and moved the markdown 'Formal statements' paragraph (Lean names, file, namespace, qi for q^{-1}) to a verbatim .ts authorNote. The reworded sentence still describes the Lean step exactly: prod_crossing_cubic (lean/HeckeTemperleyLieb/ProductCrossingCubic.lean:39-47) is a linear_combination with explicit polynomial coefficients of the two Hecke relations and q*qi = 1. No scope caveat was in the removed paragraph; the Scope paragraph is unchanged. Statement and Lean unchanged; agreement holds."
       }
     ]
   },
-  "updated_at": "2026-12-13T22:55:54.340Z"
+  "updated_at": "2026-12-14T21:13:52.057Z"
 }

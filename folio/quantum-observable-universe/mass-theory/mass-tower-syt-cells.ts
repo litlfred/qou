@@ -9,4 +9,8 @@ export default remark({
   title: "SYT / Jucys\u2013Murphy reindexing of the mass tower pair set",
   interprets: "rem:mass-endomorphism-jet-tower",
   tags: ["mass-tower", "jucys-murphy", "syt", "audit"],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/mass-tower-syt-cells-0.svg", blockIndex: 0, hash: "46a144211fbc" },
+  ],
+
 });

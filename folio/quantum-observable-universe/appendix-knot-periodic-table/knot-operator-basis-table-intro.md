@@ -1,5 +1,5 @@
 This section tabulates how the torus-knot operators act on the
-normal-form (NF) basis of the Hecke algebra $H_3(q)$, collected as a
+normal-form (NF) basis of the :refterm[Hecke algebra]{#hecke-algebra} $H_3(q)$, collected as a
 family of reference tables grouped by the inserted operator. Each
 table records the NF decomposition of the product
 $b_i \cdot \beta(T_{m,n}) \cdot b_j$ — an incoming pair of basis

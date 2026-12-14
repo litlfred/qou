@@ -53,8 +53,25 @@
         "reviewed_at": "2026-12-08T00:41:53.687Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "electrical-network-constructive-strata.lean:39-117: stratum 1 KVL over AddCommGroup, clearedStarMesh_lap (clearedStarMesh = degree*c + c c, degree = sum over univ.erase v, matching D_v), Kennelly units product = 1 and leg product = x, 'N.lap (clearedPot N r a b) x = kirchhoffTreePoly N r * unitSrcRing a b x' at every x, kirchhoffTreePoly = (redLap r).det, K2 = c, K3 = xy+yz+zx, unit case effResUnit_spec, sum of Laplacian = 0. Stratum 2 over strict ordered CommRing with OrdRingNetwork passivity: doubled Green identity, energy >= 0, Cauchy-Schwarz, connected harmonic constancy, cleared Rayleigh 'd*(phi' a - phi' b) <= d'*(phi a - phi b)', clearedReboundForce turnaround and hysteresis. Stratum 3: Liouville -> 'kirchhoffTreePoly != 0' and 'effResComp .. r a b = N.effRes a b' for every r (hence r-independent). Remark is explicitly bookkeeping, not a theorem. Sorry-free, standard axioms; narrative explains telescoping, Cramer/adjugate, energy argument for Cauchy-Schwarz and Rayleigh."
+      },
+      {
+        "field_hash": {
+          "md": "f279446cef05",
+          "ts": "f71265ec6a85",
+          "lean": "ce2f37c14293",
+          "lean_statement": "02b9fd386def"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:55.512Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:36 the trailing clause naming the bookkeeping Lean module was moved to the .ts note; the remark still says the placement of the limits is a reading, not a theorem. The three strata statements and electrical-network-constructive-strata.lean:41 are unchanged; the agreement holds."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:58.000Z"
+  "updated_at": "2026-12-14T21:12:55.512Z"
 }

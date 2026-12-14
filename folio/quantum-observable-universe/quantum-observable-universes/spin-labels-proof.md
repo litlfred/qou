@@ -2,4 +2,4 @@
 
 Since $j \mapsto 2j + 1$ is injective, $V_{1/2}$ is the only simple object of dimension $2$, so the fundamental object is $V = V_{1/2}$. By the Clebsch--Gordan rule $V_{1/2} \otimes V_{1/2} \cong V_0 \oplus V_1$, and $V^* \cong V$, so $\mathrm{End}(V) \cong V \otimes V^* \cong \mathbf{1} \oplus V_1$. The adjoint object $\mathrm{Ad}(A)$ is the complement of the unit in $\mathrm{End}(V)$, hence $\mathrm{Ad}(A) \cong V_1$, of dimension $3$. The symplectic form $\epsilon\colon \Lambda^2 V \to \mathbf{1}$ of axiom (iii) is the projection onto the summand $V_0$, which occurs once, so it is unique up to scalar.
 
-The Lean theorem `spin_labels` checks the dimension bookkeeping: $j \mapsto 2j + 1$ is injective, so $V_{1/2}$ is the only label of dimension $2$, the adjoint label has dimension $3$, and $2 \cdot 2 = 1 + 3$. The classification itself is cited. $\square$
+The dimension bookkeeping is checked directly: $j \mapsto 2j + 1$ is injective, so $V_{1/2}$ is the only label of dimension $2$, the adjoint label has dimension $3$, and $2 \cdot 2 = 1 + 3$. The classification itself is cited. $\square$

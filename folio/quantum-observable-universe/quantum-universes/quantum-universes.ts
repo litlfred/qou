@@ -147,7 +147,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
       label: "sec:qu-zadachi",
       blocks: [
         "higher-forms-su2",
@@ -162,7 +162,7 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: the axioms and Tannaka--Krein duality",
       label: "sec:qu-complements",
       blocks: [
         "monoidal-justification",

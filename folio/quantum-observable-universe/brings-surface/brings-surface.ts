@@ -341,7 +341,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: Bring's surface as a concrete genus-4 curve",
       label: "sec:brings-zadachi",
       blocks: [
         "brings-surface-unit-circle",

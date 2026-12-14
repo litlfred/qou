@@ -54,8 +54,23 @@
         "reviewed_at": "2026-12-14T17:04:14.206Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "bc4f5c40c5ae",
+          "ts": "38b7b5551412"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:57.715Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:27 'with Lean statements pending' became 'used as hypotheses': the two descent and operator-identification facts are still named as cited inputs on which items 1-3 depend. proof.md:21 the sentence naming reeb_beltrami_regular_flow became a statement that items 1-2 and the item-3 reduction are Lie-algebra computations with vanishing residual, which is what ReebBeltramiRegularFlow.lean:59 proves; proof.md:15 'we get' became impersonal. The agreement holds."
       }
     ]
   },
-  "updated_at": "2026-12-14T17:04:14.206Z"
+  "updated_at": "2026-12-14T21:12:57.715Z"
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T20:40:02.476Z",
+  "generated": "2026-12-14T21:09:18.477Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -415,6 +415,15 @@
       "block": "def:brane-boundary",
       "kind": "definition",
       "lean": "qou:QOU.Torsion.BraneBoundary"
+    },
+    {
+      "slug": "bratteli-diagram",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-bratteli-diagram",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "breit-wheeler-pair-production",
@@ -908,6 +917,15 @@
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
       "section": "Glossary of standard terms: categories and homological algebra",
       "block": "rem:glossary-cochain-complex",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "cohomology",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-cohomology",
       "kind": "remark",
       "lean": null
     },
@@ -1848,6 +1866,15 @@
       "lean": "qou:QOU.StandardModel.Particles.IsGraviton"
     },
     {
+      "slug": "groebner-shirshov-basis",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-groebner-shirshov-basis",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "grothendieck-group",
       "chapter": "quantum-universes",
       "chapterTitle": "Quantum Universes",
@@ -2262,6 +2289,15 @@
       "lean": "qou:QOU.StandardModel.Particles.kaonPlus"
     },
     {
+      "slug": "kashaev-invariant",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-kashaev-invariant",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "knot",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -2278,6 +2314,15 @@
       "block": "def:knot-operator-energy",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.KnotOperatorEnergy"
+    },
+    {
+      "slug": "kron-reduction",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-kron-reduction",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "kz-connection-sl2",
@@ -2388,6 +2433,15 @@
       "lean": "qou:QOU.Torsion.LinkingOperation"
     },
     {
+      "slug": "littlewood-richardson-rule",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-littlewood-richardson-rule",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "local-cohomology-group",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
@@ -2487,6 +2541,15 @@
       "lean": "qou:QOU.Interactions.markov_peel"
     },
     {
+      "slug": "markov-trace",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-markov-trace",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "mass-identity",
       "chapter": "mass-endomorphism",
       "chapterTitle": "The Mass Endomorphism",
@@ -2546,6 +2609,15 @@
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
       "section": "Glossary of standard terms: topology, geometry, probability and knots",
       "block": "rem:glossary-metric-space",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "modified-trace",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-modified-trace",
       "kind": "remark",
       "lean": null
     },
@@ -3513,6 +3585,15 @@
       "lean": null
     },
     {
+      "slug": "plancherel-measure",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-plancherel-measure",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "planck-time",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
@@ -4143,6 +4224,15 @@
       "lean": null
     },
     {
+      "slug": "reshetikhin-turaev-functor",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-reshetikhin-turaev-functor",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "riemann-zeta-function",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -4755,6 +4845,15 @@
       "lean": "qou:QOU.Confinement.SpectatorNormalization"
     },
     {
+      "slug": "spectral-sequence",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-spectral-sequence",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "spin-involution",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -5194,6 +5293,15 @@
       "block": "def:weak-symmetric-normalization",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.weak_symmetric_normalization"
+    },
+    {
+      "slug": "wedderburn-decomposition",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-wedderburn-decomposition",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "weierstrass-projection",

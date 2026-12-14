@@ -8,4 +8,7 @@ export default proof({
     "prop:braiding-induced-ordering",
     "def:braid-group",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «The Lean file `QOU/Core/NoClosedCausalChains.lean` proves (b) as `QOU.Chronology.not_closedChainAt_tick`, via the strict increase of the degree along chains (`tick_transGen_degree`); (c) as `closedChainAt_of_pow_eq_one` and its symmetric case; and the two examples as `braid_no_closedChainAt` and `perm_closedChainAt`. Part (a) is»" },
+  ],
 });
