@@ -157,8 +157,8 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 | $\theta(\mathrm{CO_2})$ | — | `0` (Unclassified) | `5.56e-5` | as recorded in the witness |
 | $\theta(\mathrm{H_2S})$ | — | `2.29%` (Unclassified) | `5.43e-4` | as recorded in the witness |
 | Water latent heat $L_{\mathrm{vap}}$ | — | `1.34%` (Unclassified) | `4.92e-4` | as recorded in the witness |
-| Binding energy $B$, nuclei $A \ge 2$ (`2548` measured), median | — | `5.43%` production ([other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `5.81e-6` | AME2020 |
-| Atomic mass, nuclei (`2548` measured), median | — | `0.058%` production | `5.12e-8` | AME2020 |
+| Binding energy $B$, nuclei $A \ge 2$ (`2548` measured), median | — | `0.556%` production arm ([witness](computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json); [other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `5.81e-6` | AME2020 |
+| Nuclear rest mass, nuclei (`2548` measured), median | — | `57.21 ppm` production arm ([witness](computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json)) | `5.12e-8` | AME2020 |
 | Composite $\beta^-$ $Q$, Very low-$A$ ($2\text{--}16$) (`31`), median, measured $Q_n$ | — | `71%` | `0.06%` | AME2020 |
 | Composite $\beta^-$ $Q$, Low/mid-$A$ ($17\text{--}56$) (`175`), median, measured $Q_n$ | — | `77%` | `0.17%` | AME2020 |
 | Composite $\beta^-$ $Q$, High-$A$ ($57\text{--}150$) (`514`), median, measured $Q_n$ | — | `110%` | `0.16%` | AME2020 |
