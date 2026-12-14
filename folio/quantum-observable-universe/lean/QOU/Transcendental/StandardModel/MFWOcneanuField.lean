@@ -10,7 +10,8 @@ field with `q` and `q²` not roots of unity).  The MFW `HeckeTower` has Hecke pa
 `q - q⁻¹`; the MFW trace has `a = z` and `δ = 1`.  Every theorem of `MFWBraidedTraceDegree`
 and `MFWHomogeneousColumns` therefore applies to the genuine HOMFLY/Ocneanu trace.
 
-The file lives beside the construction it instantiates, which is over a field.
+The file sits behind the `QOU/Transcendental/` boundary because the corpus trace is constructed
+over a field (§7c).
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -- Ref: [leitner2026] bean qou-7lyl (N26, option A, stage 4)

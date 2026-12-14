@@ -28,7 +28,7 @@ derived from the end-insertion axiom `markov` and the trace property.
 ## Base ring (§7c)
 
 Generic `[CommRing R]`.  The instance at the corpus trace, which is constructed over a field,
-is `BraidKnotOctonion/OcneanuMFWInstance.lean`, beside that construction.
+is `QOU/Transcendental/StandardModel/MFWOcneanuField.lean`, behind the field boundary.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -- Ref: [leitner2026] bean qou-7lyl (N26, option A, stages 2-4)
