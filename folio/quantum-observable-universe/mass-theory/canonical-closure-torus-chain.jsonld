@@ -12,13 +12,13 @@
   ],
   "label": "conj:canonical-closure-torus-chain",
   "kind": "conjecture",
-  "title": "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
+  "title": "The canonical closure is a chain of $A$ three-bridge nucleon links: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atomic-braid",
     "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition",
+    "papers/quantum-observable-universe/blocks/prop-canonical-nuclear-word-components",
     "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum",
-    "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge",
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander"
+    "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge"
   ],
   "cites": [
     "references/milnor1950",
@@ -27,8 +27,8 @@
   "tags": [
     "mass-theory",
     "knot-theory",
-    "torus-knots",
     "bridge-number",
+    "hyperbolic-links",
     "total-curvature",
     "fary-milnor",
     "draft"
