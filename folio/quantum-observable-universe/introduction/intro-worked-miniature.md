@@ -19,9 +19,9 @@ Here is the whole pipeline on the smallest example that is not trivial. Every st
 
 *Figure.* The braid $\sigma_1^2$ (left part) and its closure (the arcs on the right). In each crossing the strand moving from left to right passes over.
 
-**2. An element of the Hecke algebra.** In the Hecke algebra a crossing satisfies the quadratic relation $\sigma_1^2 = h\,\sigma_1 + 1$, with $h = q - q^{-1}$. So the braid becomes the algebra element $h\,\sigma_1 + 1$: one crossing, weighted by $h$, plus no crossing at all.
+**2. An element of the Hecke algebra.** In the :refterm[Hecke algebra]{#hecke-algebra} (braids with one quadratic relation per crossing) a crossing satisfies the quadratic relation $\sigma_1^2 = h\,\sigma_1 + 1$, with $h = q - q^{-1}$. So the braid becomes the algebra element $h\,\sigma_1 + 1$: one crossing, weighted by $h$, plus no crossing at all.
 
-**3. A trace in $\mathbb{Q}(q)$.** The Markov trace ([Jones–Ocneanu trace](#thm:jones-markov-trace)) sends the empty braid to $1$ and one crossing to the Markov parameter $z$, which in Convention D is $z = q^3/(q^2+1)$. Because the trace is linear,
+**3. A trace in $\mathbb{Q}(q)$.** The :refterm[Markov trace]{#markov-trace}, which turns a closed braid into a number, ([Jones–Ocneanu trace](#thm:jones-markov-trace)) sends the empty braid to $1$ and one crossing to the Markov parameter $z$, which in Convention D is $z = q^3/(q^2+1)$. Because the trace is linear,
 
 $$
   \mathrm{tr}_M(\sigma_1^2) \;=\; h\,z + 1 \;=\; \frac{(q^2 - 1)\,q^2}{q^2 + 1} + 1 \;=\; \frac{q^4 + 1}{q^2 + 1}.
