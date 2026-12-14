@@ -662,3 +662,5 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - TRAP: a class gaining a factor (`radCorr`) in its rate-law field broke an internal `have hrhs_pos : 0 < …` whose TYPE lacked the new factor while its proof term already had it (mul_pos mismatch + downstream linarith fail). Fix was the `have` type only.
 - STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
 - 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.
+## 2026-12-13 — StrongChargeSymmetry{,K3}FromWeightMirror (branch claude/project-thread-90yzf5), container with toolchain at /tmp/lean-tc
+- BASELINE: paper olean tree ABSENT (no `folio/.../lean/.lake`), root mathlib 3697. `lean-direct-cone.sh` with PATH=/tmp/lean-tc/lean-4.24.0-linux/bin: first file 3-module cone 4 s; K3 file (NineStrandConditionalDischarge cone) 31 modules, 28 built, 144 s, -j3. Not heavy.
