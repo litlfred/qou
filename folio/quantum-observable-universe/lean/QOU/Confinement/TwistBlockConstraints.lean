@@ -19,8 +19,9 @@ orthogonal block elements `e i` summing to `1`, and a central element `T` (the f
 * `twist_trace_constraint` — for the weighted trace `t = ∑ y_i χ_i` of `LiveBlocksAudible`
   with `R`-linear characters, `t(P_λ(T) w) = V_λ * y_λ * χ_λ(w)`.
 * `constraint_iff_twist_trace` — over an ordered ring, when `V_λ y_λ > 0`, the confinement
-  constraint `χ_λ(w) ≥ 0` holds exactly when `t(P_λ(T) w) ≥ 0`: the constraints are
-  inequalities on the Markov trace of twist polynomials times the word.
+  constraint `χ_λ(w) ≥ 0` holds exactly when `t(P_λ(T) w) ≥ 0`, and
+  `constraint_iff_twist_trace_neg` — when `V_λ y_λ < 0`, exactly when `t(P_λ(T) w) ≤ 0`: the
+  constraints are inequalities on the Markov trace of twist polynomials times the word.
 * `fullTwist_mul_antisym` — on `H₃(q)` the full twist `(σ₀σ₁)³` acts on the
   `q`-antisymmetriser by `q⁻⁶`.
 
@@ -90,6 +91,12 @@ theorem twist_trace_constraint (T : A) (y : ι → R) (τ : ι → A →+ R) (e 
 theorem constraint_iff_twist_trace {S : Type*} [CommRing S] [LinearOrder S]
     [IsStrictOrderedRing S] (k x : S) (hk : 0 < k) : 0 ≤ k * x ↔ 0 ≤ x :=
   mul_nonneg_iff_of_pos_left hk
+
+/-- **The negative case:** when `k < 0`, `χ ≥ 0` holds exactly when `k χ ≤ 0`. -/
+theorem constraint_iff_twist_trace_neg {S : Type*} [CommRing S] [LinearOrder S]
+    [IsStrictOrderedRing S] (k x : S) (hk : k < 0) : k * x ≤ 0 ↔ 0 ≤ x := by
+  rw [← neg_nonneg, ← neg_mul]
+  exact mul_nonneg_iff_of_pos_left (neg_pos.mpr hk)
 
 section H3
 
