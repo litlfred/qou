@@ -100,8 +100,8 @@ smooth drift survives into δE and gives the α step a spurious +2.0 MeV (median
 0.96 between the residual and the new step confirms that the step is mostly drift. The literature
 already says this: the plateau needs a curvature correction of order 2p ≥ 2 and γ ≈ 1.0–1.2 ħω
 (Brack et al. 1972). The order-0 smoothing is the producer's own choice, inherited here.
-The q-weighted row fails worse: the weight [d]_q/d grows with the multiplet size d (2.0 at d = 14),
-so it multiplies exactly the high-j intruder levels near 82 and 126.
+The q-weighted row fails worse: the weight [d]_q/d grows with the multiplet size d
+(1.12 at d = 8, 1.39 at d = 14, 1.53 at d = 16), so it inflates exactly the high-j intruder levels near 82 and 126, and on top of the drift this breaks the balance between the occupied sum and the smooth part.
 
 **Reading.** The construction (shell step = removed orbitals minus smooth chemical potential)
 stands; the smoothing it inherited does not. Nothing is adopted.
