@@ -3,6 +3,7 @@ import BraidKnotOctonion.HeckeStarRing
 import BraidKnotOctonion.CompositionIdeal
 import BraidKnotOctonion.CompositionDoubleCoset
 import BraidKnotOctonion.GarnirShapeCard
+import BraidKnotOctonion.GarnirCompositionSort
 
 /-!
 # Mathas' Lemma 3.14: the standard Murphy elements span `H_n(q)`
@@ -40,11 +41,11 @@ Fix `λ` and let `N` be the span of every `X x_ν Y` with `ν >_lex λ`. It is a
 At the one-column shape `(1^{n+1})` the Young subgroup is trivial, so `x = 1` and
 `T_w = 1 · x · T_w`. The outer claim there covers every `T_w`.
 
-## The one hypothesis still carried
+## The Garnir composition and the Garnir shape
 
-`GarnirMatch n` says that the Garnir composition is a reordering of the Garnir shape's rows
-(a `BlockMatch`). It is a statement about lists of row lengths and nothing else; it is proved
-separately, and until then the two results here are stated under it.
+`exists_xComp_swap` needs a `BlockMatch` from the Garnir composition to the rows of the Garnir
+shape. `GarnirCompositionSort.exists_garnirMatch` supplies one, for a composition with the same
+Young subgroup, so the two have the same `x`.
 
 Over any commutative ring with `q` invertible, which covers every root of unity.
 
@@ -159,15 +160,6 @@ theorem hstar_mem_idealAbove (μ : PartOf (n + 1)) {y : QOU.Hecke.IwahoriHecke K
   | add x y _ _ hx hy => rw [hstar_add]; exact add_mem hx hy
   | smul r x _ hx => rw [hstar_smul]; exact Submodule.smul_mem _ _ hx
 
-/-! ### 3. The Garnir hypothesis -/
-
-/-- **The Garnir composition is a reordering of the Garnir shape's rows.** -/
-def GarnirMatch (n : ℕ) : Prop :=
-  ∀ (μ : YoungDiagram) (h : Specht.nOf μ = n + 1) (i j : ℕ) (hg : (i + 1, j) ∈ μ),
-    Nonempty (BlockMatch (garnirComposition h i j)
-      (rowComp (QOU.BraidKnot.GarnirShape.garnirShape μ i j)
-        ((QOU.BraidKnot.GarnirShapeCard.card_garnirShape hg).trans h)))
-
 /-! ### 4. The two-sided step at one shape -/
 
 section Step
@@ -175,26 +167,31 @@ section Step
 variable [Invertible q]
 
 /-- The Garnir terms fall in `idealAbove`. -/
-theorem garnir_mem_idealAbove (hG : GarnirMatch n) (μ : PartOf (n + 1)) (i j : ℕ)
+theorem garnir_mem_idealAbove (μ : PartOf (n + 1)) (i j : ℕ)
     (hg : (i + 1, j) ∈ μ.1) (X Y : QOU.Hecke.IwahoriHecke K q n) :
     X * xComp K q (garnirComposition μ.2 i j) * Y ∈ idealAbove K q μ := by
-  obtain ⟨m⟩ := hG μ.1 μ.2 i j hg
+  obtain ⟨c, hc, ⟨m⟩⟩ := QOU.BraidKnot.GarnirCompositionSort.exists_garnirMatch μ.2 hg
+  have hx : xComp K q (garnirComposition μ.2 i j) = xComp K q c := by
+    unfold xComp
+    congr 1
+    ext w
+    simp [hc]
   obtain ⟨a', b', he⟩ := QOU.BraidKnot.CompositionIdeal.exists_xComp_swap K q m X Y
-  rw [he]
+  rw [hx, he]
   refine Submodule.subset_span ⟨⟨QOU.BraidKnot.GarnirShape.garnirShape μ.1 i j,
     (QOU.BraidKnot.GarnirShapeCard.card_garnirShape hg).trans μ.2⟩,
     QOU.BraidKnot.GarnirShape.garnirShape_lexGt hg, a', b', rfl⟩
 
 /-- The inner step at `μ`, with `N = idealAbove μ`. -/
-theorem xComp_mul_Tw_mem (hG : GarnirMatch n) (μ : PartOf (n + 1))
+theorem xComp_mul_Tw_mem (μ : PartOf (n + 1))
     {t : Specht.Tableau μ.1} (ht : IsRowStandard t) :
     xComp K q (rowComp μ.1 μ.2) * Tw K q n (D μ.2 t)
       ∈ spanStd K q μ.2 ⊔ idealAbove K q μ :=
   xComp_mul_Tw_mem_spanStd_sup K q μ.2 (idealAbove K q μ)
-    (fun i j hg _ X Y => by convert garnir_mem_idealAbove K q hG μ i j hg X Y) ht
+    (fun i j hg _ X Y => by convert garnir_mem_idealAbove K q μ i j hg X Y) ht
 
 /-- **Left half.** `T_{d(s)}* x_λ T_{d(u)}` for `s` row standard and `u` standard. -/
-theorem left_mem (hG : GarnirMatch n) (μ : PartOf (n + 1))
+theorem left_mem (μ : PartOf (n + 1))
     {s u : Specht.Tableau μ.1} (hs : IsRowStandard s) (hu : IsStandard u) :
     hstar K q n (Tw K q n (D μ.2 s)) * xComp K q (rowComp μ.1 μ.2) * Tw K q n (D μ.2 u)
       ∈ spanPairs K q μ.1 μ.2 ⊔ idealAbove K q μ := by
@@ -202,7 +199,7 @@ theorem left_mem (hG : GarnirMatch n) (μ : PartOf (n + 1))
   have hZ : hstar K q n (Tw K q n (D μ.2 u)) * (xComp K q (rowComp μ.1 μ.2) * Tw K q n (D μ.2 s))
       ∈ spanPairs K q μ.1 μ.2 ⊔ idealAbove K q μ := by
     refine map_mem_of_mem_span_sup K q
-      (LinearMap.mulLeft K (hstar K q n (Tw K q n (D μ.2 u)))) ?_ ?_ (xComp_mul_Tw_mem K q hG μ hs)
+      (LinearMap.mulLeft K (hstar K q n (Tw K q n (D μ.2 u)))) ?_ ?_ (xComp_mul_Tw_mem K q μ hs)
     · rintro y ⟨v, hv, rfl⟩
       refine Submodule.mem_sup_left (Submodule.subset_span ⟨u, v, hu, hv, ?_⟩)
       simp only [LinearMap.mulLeft_apply, mStar, mul_assoc]
@@ -222,15 +219,15 @@ theorem left_mem (hG : GarnirMatch n) (μ : PartOf (n + 1))
     exact Submodule.mem_sup_right (hstar_mem_idealAbove K q μ hy)
 
 /-- **Both halves.** `T_{d(s)}* x_λ T_{d(t)}` for `s`, `t` row standard. -/
-theorem rowStd_mem (hG : GarnirMatch n) (μ : PartOf (n + 1))
+theorem rowStd_mem (μ : PartOf (n + 1))
     {s t : Specht.Tableau μ.1} (hs : IsRowStandard s) (ht : IsRowStandard t) :
     hstar K q n (Tw K q n (D μ.2 s)) * xComp K q (rowComp μ.1 μ.2) * Tw K q n (D μ.2 t)
       ∈ spanPairs K q μ.1 μ.2 ⊔ idealAbove K q μ := by
   rw [mul_assoc]
   refine map_mem_of_mem_span_sup K q
-    (LinearMap.mulLeft K (hstar K q n (Tw K q n (D μ.2 s)))) ?_ ?_ (xComp_mul_Tw_mem K q hG μ ht)
+    (LinearMap.mulLeft K (hstar K q n (Tw K q n (D μ.2 s)))) ?_ ?_ (xComp_mul_Tw_mem K q μ ht)
   · rintro y ⟨u, hu, rfl⟩
-    simpa only [LinearMap.mulLeft_apply, mul_assoc] using left_mem K q hG μ hs hu
+    simpa only [LinearMap.mulLeft_apply, mul_assoc] using left_mem K q μ hs hu
   · intro y hy
     have := idealAbove_mul_mem K q μ (hstar K q n (Tw K q n (D μ.2 s))) 1 hy
     rw [mul_one] at this
@@ -249,7 +246,7 @@ theorem exists_rowStd_of_isDistinguishedL (μ : PartOf (n + 1)) {e : Perm (Fin (
 
 /-- **Mathas' Lemma 3.14.** Every `X x_λ Y` lies in the span of the standard Murphy elements
 of shapes `ν ⊵_lex λ`. -/
-theorem mul_xComp_mul_mem_spanMurphy (hG : GarnirMatch n) (μ : PartOf (n + 1))
+theorem mul_xComp_mul_mem_spanMurphy (μ : PartOf (n + 1))
     (X Y : QOU.Hecke.IwahoriHecke K q n) :
     X * xComp K q (rowComp μ.1 μ.2) * Y
       ∈ spanMurphy K q (fun ν => ν = μ ∨ lexGtOn (n + 1) ν μ) := by
@@ -281,7 +278,7 @@ theorem mul_xComp_mul_mem_spanMurphy (hG : GarnirMatch n) (μ : PartOf (n + 1))
   have hTd : Tw K q n d = hstar K q n (Tw K q n (D μ.2 s)) := by
     rw [hstar_Tw, hsd, inv_inv]
   rw [hTd]
-  exact sup_le hP hN (rowStd_mem K q hG μ hs ht)
+  exact sup_le hP hN (rowStd_mem K q μ hs ht)
 
 end Step
 
@@ -335,9 +332,9 @@ theorem xComp_column : xComp K q (rowComp (column n) (nOf_column n)) = 1 := by
     ext w; simp [hmem]
   rw [hset, Finset.sum_singleton, Tw_one]
 
-/-- **The standard Murphy elements span `H_n(q)`**, given the Garnir match: the outer claim at
-the one-column shape covers every `T_w = 1 · x_{(1^{n+1})} · T_w`. -/
-theorem spanMurphy_eq_top [Invertible q] (hG : GarnirMatch n) :
+/-- **The standard Murphy elements span `H_n(q)`**: the outer claim at the one-column shape
+covers every `T_w = 1 · x_{(1^{n+1})} · T_w`. -/
+theorem spanMurphy_eq_top [Invertible q] :
     spanMurphy (n := n) K q (fun _ => True) = ⊤ := by
   refine top_le_iff.mp ?_
   have h := (basisTwOfField K q n).span_eq
@@ -345,7 +342,7 @@ theorem spanMurphy_eq_top [Invertible q] (hG : GarnirMatch n) :
   rw [← h]
   refine Submodule.span_le.2 ?_
   rintro y ⟨w, rfl⟩
-  have hw := mul_xComp_mul_mem_spanMurphy K q hG (columnPart n) 1 (Tw K q n w)
+  have hw := mul_xComp_mul_mem_spanMurphy K q (columnPart n) 1 (Tw K q n w)
   have hx : xComp K q (rowComp (columnPart n).1 (columnPart n).2) = 1 := xComp_column K q
   rw [hx, one_mul, one_mul] at hw
   exact spanMurphy_mono K q (fun _ _ => trivial) hw
