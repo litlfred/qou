@@ -350,6 +350,8 @@ export default chapter({
         "terminal-morphism-brings",
         "archimedean-yekutieli",
         "photon-wavefront-example",
+        "electron-crystal-pressure",
+        "electron-photon-crystal-pressure",
       ],
     }),
     section({
