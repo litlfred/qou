@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T21:33:02Z
-updated_at: 2026-12-14T00:07:04Z
+updated_at: 2026-12-14T01:18:49Z
 ---
 
 conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every readout built from weight-space traces (EquivariantReadoutChargeSymmetric.lean). Open: (1) Schur's lemma block form 1 (x) M for H_n(q) on (C^2)^{(x)n} is numerical only (Dec 3 probe); (2) production strong part uses a classical preferred-sublattice placement, not covered. Owner call needed on how to record the conjecture status.
@@ -19,3 +19,5 @@ conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every re
 ## 2026-12-14 — H2 proved, both named inputs closed (PR 14202, commits 313f38f11, ccca703cf)
 - QOU/Nuclear/LoweringBijectiveEveryN.lean: weightTrace_rev (commutant elements have equal traces on weights m and -m on V^{⊗n}, any CommRing, Generic q), weightTrace_rev_adjoin (algebra generated, e.g. Hecke words via H1), strongChargeSymmetric_tower (StrongChargeSymmetric for weight-trace readouts at weight n-z). lean-direct exit 0, no sorry.
 - STILL OPEN (keep bean open): identification that the production strong readout is a weight-trace readout of Hecke elements. Owner call; nothing wired.
+
+2026-12-14 01:20Z: the three n-strand tower files (HeckeCommutesCoproductEveryN, LoweringBijectiveEveryN, LoweringIntertwinerChargeSymmetry; proved, lean-direct exit 0) were taken off PR 14202 at 7d3fa81e6 because they are new T4/matrix-use crossings. They are kept in history at ccca703cf. TODO after 14202 merges: open a follow-up PR that restates them over Module.End (basis-free); if that is not tractable, raise an owner card asking for an admit.
