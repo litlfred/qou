@@ -169,3 +169,20 @@ N. D. Cook, "The Inherent Geometry of the Nuclear Hamiltonian" (arXiv:1101.4251v
 * No binding weights, no surface or volume coefficients, and no derivation of the bond energy: the paper states the
   geometry and defers binding to the liquid-drop analogy. So it supplies **no number** for the open volume, surface
   or symmetry pieces.
+
+## 10. Arm AF: opposite-spin attraction within an isospin layer (addendum 6)
+
+The term Cook names (Section 9), derived from corpus structure with no fit. Witness: `af-layer.json`, script `af_layer.py`.
+
+| Reading | Value (MeV per nucleon) | Target on O1 | Verdict |
+|---|---|---|---|
+| AF-M: magnetic dipole–dipole at d = 2.1207 fm, Dirac moments | +0.00167 | +0.30 | about 180× short |
+| AF-M bound: same with measured moments (comparison only) | +0.00957 | +0.30 | about 30× short |
+| AF-S: spin reading of the bond letter, w(S=0)/w(S=1) = 0.4357, applied to like bonds at share 0.4973 | −0.798 | +0.30 | wrong sign |
+
+* AF-M is negative as predicted: a magnetic layer term is two orders of magnitude too small to be the volume gap.
+* AF-S misses its preregistered window [0.2, 0.4] in sign. **Prereg error:** addendum 6 took production's like-bond ratio
+  b_like/b_pair as 0.394; the producer's `w_like_over_pn` is 0.7881. The spin reading (0.4357) is below that, so it would
+  weaken like bonds and unbind. It was not scored in the producer.
+* Both readings are negative. The open pieces stay as in Section 7: about 0.3 MeV per nucleon of volume, a surface binding
+  piece, and a symmetry term about 1.6 MeV stiffer.
