@@ -449,6 +449,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Schrijver 1986 ────────────────────────────────────────────
   { id: "schrijver1986theory" },
 
+  // ── Goldman–Tucker 1956 ───────────────────────────────────────
+  { id: "goldman-tucker1956" },
+
   // ── Murota 2003 ───────────────────────────────────────────────
   { id: "murota2003" },
 
