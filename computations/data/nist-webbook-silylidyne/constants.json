@@ -1,0 +1,14 @@
+{
+ "source": "NIST Chemistry WebBook SRD 69, SiH, Constants of diatomic molecules (Huber-Herzberg); PDF uploaded by the owner to litlfred/qou-private 197f99cbf",
+ "units": {
+  "omega_e": "cm-1",
+  "omega_e_x_e": "cm-1",
+  "r_e": "angstrom"
+ },
+ "X_state": {
+  "omega_e": "2041.80",
+  "omega_e_x_e": "35.51",
+  "r_e": "1.52010"
+ },
+ "note": "hand-transcribed 2026-12-14 from pdftotext of the ground-state X row; recheck against PDF. X 2Pi_r"
+}
