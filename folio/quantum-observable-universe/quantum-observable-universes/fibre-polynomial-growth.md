@@ -14,4 +14,4 @@ The following are proved and do not depend on the choice.
 
 The recurrence follows from the Clebsch–Gordan rule for any rank that is invariant under isomorphism, additive, multiplicative and one on the unit; that step is proved in this generality.
 
-Given N46 the fibre has rank two ([rank two](#prop:transcription-fibre-rank-two)). [Fibre-rank naturality](#conj:fibre-rank-naturality) is an equivalent reading of the same fact at the classical point; N46 replaces it as the stated hypothesis.
+[Fibre-rank naturality](#conj:fibre-rank-naturality) is an equivalent reading of the same fact at the classical point; N46 replaces it as the stated hypothesis.

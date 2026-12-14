@@ -35,4 +35,4 @@ So $\mathcal{N}(A+1)$ is in normal form, and the induction closes. The inductive
 
 ## Relation to the optimal normal form
 
-The raw normal form can have up to $A!$ terms. The refinement that quotients by the adjacency and chain-collapse ideals and leaves exactly $A$ terms in the valley of stability is treated separately in the [optimal normal form](#thm:optimal-normal-form-valley). $\square$
+The raw normal form can have up to $A!$ terms. The refinement that quotients by the adjacency and chain-collapse ideals and leaves exactly $A$ terms in the valley of stability is treated separately. $\square$

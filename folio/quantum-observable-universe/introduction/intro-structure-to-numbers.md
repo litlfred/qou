@@ -11,7 +11,7 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
    surfaces lands in the :refterm[Iwahori–Hecke algebra]{#hecke-algebra} $H_n(q)$.
 
 2. **From braids to knots.** Joining the ends of a braid closes it
-   into a knot or link. A theorem of Jones and Ocneanu gives a unique :refterm[Markov trace]{#markov-trace}, a
+   into a knot or link. A [theorem of Jones and Ocneanu](#thm:jones-markov-trace) gives a unique :refterm[Markov trace]{#markov-trace}, a
    normalised trace on $H_n(q)$ compatible with closing, the *Markov
    trace* $\mathrm{tr}_M$, and evaluated on a closed braid it is the
    Jones polynomial $J_K(q)$ ([Markov trace](#thm:jones-markov-trace)).

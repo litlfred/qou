@@ -2,6 +2,6 @@
 
 Classical recovery: at $q=1$ every factor is $1$. A neutral vertex has weight $0$, so its factor is unchanged under $q\mapsto q^{-1}$ and carries no handedness; a charged vertex has weight $\pm2$ and is automatically a highest- or lowest-weight vector of $V\otimes V$.
 
-Whether the scored value is the uniform-state value is [the Gibbs vertex-state conjecture](#conj:gibbs-vertex-state); this definition fixes only the ratio.
+Whether the scored value is the uniform-state value is a separate conjecture, that the vertex state is the Gibbs state; this definition fixes only the ratio.
 
 Formal statement: [leg and pair weights](../lean/QOU/Nuclear/GibbsVertexState.lean).

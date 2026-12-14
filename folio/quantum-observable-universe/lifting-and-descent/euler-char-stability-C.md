@@ -6,4 +6,4 @@ The total space is not stable. The construction makes $\mathcal{S}_{n+1}$ the bu
 $$
   \chi_{\mathrm{eu}}(\mathcal{S}_{n+1}) = 2\,\chi_{\mathrm{eu}}(\mathcal{S}_n).
 $$
-So the Euler characteristic of the total space doubles at every level, while that of the base stays fixed; the categorical trace of part (1) is a third quantity, and the three are compared in the [remark on three Euler characteristics](#rem:three-euler-characteristics). $\square$
+So the Euler characteristic of the total space doubles at every level, while that of the base stays fixed; the categorical trace of part (1) is a third quantity. $\square$

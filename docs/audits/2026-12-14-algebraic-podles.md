@@ -77,3 +77,18 @@ group-like g gives a nonzero H-map ψ : V ⊗ k_g → V.
   P = diag(1, −1) is the binary dihedral case.
 - If V has a one-dimensional subcomodule (the Borel-type case), the exact Borel check covers
   π(c) = 0. A general Borel-type quotient still has to be reduced to that one.
+
+## The pivotal character (2026-12-14, owner question "pivotal structure = transcription?")
+
+The pivotal structure and the transcription are different objects. The pivotal structure is a
+monoidal natural isomorphism X ≅ X^∨∨ inside C; the transcription τ is a strong monoidal functor
+out of C. τ preserves duals, so it carries the pivotal isomorphism to a monoidal natural
+automorphism D_X of the fibres. By Tannaka duality D is a character χ of the reconstructed Hopf
+algebra, acting on V as diag(q⁻¹, q) up to the torsor choice. This is standard and is not yet a
+block of the paper.
+
+Because the pivotal structure lives on C, χ is a character of H_{V₀} for the subcategory generated
+by V₀, so no quotient loses it. In step 3, an invertible one-dimensional subcomodule of W has
+quantum dimension ±1, while the weights of W give q^{±2} or 1. So for q⁴ ≠ 1 the semi-invariant
+line lies on the weight-zero line of W. That does not close step 3: at q = 1 the binary dihedral
+sign line is also weight zero. It narrows the degree-three q-relation argument to one line.

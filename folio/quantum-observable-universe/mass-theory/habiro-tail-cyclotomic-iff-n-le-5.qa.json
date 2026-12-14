@@ -19,8 +19,24 @@
         "reviewed_sha": "fc0acd09a620bd43ef2368feb7d2196e1879cfb3",
         "evidence": "habiro_tail_cyclotomic_iff_n_le_5 (CommRing K, q unit, hook brackets units, 2<=n<=9): exists m, q^m*D q n = P_n(q) with D defined from balanced q-integers and hook lengths, and IsCycloProduct P_n <-> n<=5 (order-witness certificates n=6..9); compiled, axioms propext/choice/Quot.sound only",
         "notes": "Fraction-free restatement via D = q^-m P_n; the D-to-P_n form transfer (P_n(0)!=0) is stated in the narrative, not in Lean"
+      },
+      {
+        "field_hash": {
+          "md": "5495bad35171",
+          "ts": "a46b19076a0f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14457",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:03.762Z",
+        "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
+        "evidence": "Only change: the trailing sentence pointing to the cyclotomic boundary conjecture for n >= 10 is removed; it was outside the claim. Statement unchanged.",
+        "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:50:01.672Z"
+  "updated_at": "2026-12-14T23:09:03.762Z"
 }

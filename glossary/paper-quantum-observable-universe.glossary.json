@@ -92,7 +92,7 @@
       "definition": "The **aether parameter** is the unit $q \\in R^{\\times}$ indexing this family. The operator $d_q$ is the unique morphism that scales the horizontal component of $d$ by $q^{-1}$ and fixes the vertical one,",
       "notation": "aether-parameter",
       "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.AetherParameterRing.aether_parameter_ring.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md#def:aether-parameter",
+      "source": "folio/quantum-observable-universe/quantum-universes/substrate-parameter.md#def:aether-parameter",
       "status": "authored"
     },
     {

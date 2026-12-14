@@ -42,6 +42,15 @@ describe("owner 2026-12-01: content-QA criteria", () => {
     expect(isIndexBlock('introduction({ label: "prose:definition-index", meta: { position: "opening", indexType: "definitions" } })')).toBe(true);
     expect(isIndexBlock('introduction({ label: "prose:braids-intro", meta: { position: "opening" } })')).toBe(false);
   });
+  it("Q5: Kron is not Kronheimer, and a plain-words gloss where the term stands explains it (owner default 3, 2026-12-14)", () => {
+    expect(cls(scanBlock("By the theorem of Kronheimer and Mrowka, every knot is detected.", { intro: true }))).toEqual([]);
+    expect(cls(scanBlock("Kron reduction and its towers.", { intro: true }))).toEqual(["Q5"]);
+    expect(cls(scanBlock("Kron reduction (the Schur complement that eliminates interior vertices) and towers.", { intro: true }))).toEqual([]);
+    expect(cls(scanBlock("its cohomological scope ($H^2(\\Sigma, \\cdot) = 0$ on a one-dimensional curve)", { intro: true }))).toEqual([]);
+    expect(cls(scanBlock("the Geer–Patureau-Mirand–Turaev (GPMT) dimensions", { intro: true }))).toEqual(["Q5"]);
+    expect(cls(scanBlock("the Ocneanu–Jones ribbon trace (cited premise, former N13)", { intro: true }))).toEqual(["Q5"]);
+    expect(cls(scanBlock("the Hecke algebra ($H_n(q)$)", { intro: true }))).toEqual(["Q5"]);
+  });
   it("inline and fenced code are not prose", () => {
     expect(cls(scanBlock("`not proved here`\n```\nspeculative\n```", {}))).toEqual([]);
   });
