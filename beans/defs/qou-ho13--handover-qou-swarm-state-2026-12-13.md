@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T11:55:33Z
+updated_at: 2026-12-14T12:11:29Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -29,7 +29,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-14T11:55:33Z
+- none pushed within 30 min as of 2026-12-14T12:11:29Z
 <!-- peers:end -->
 
 ## 1. Merge queue (2026-12-13 ~22:50Z)
@@ -121,12 +121,12 @@ Updated 2026-12-14 10:50Z.
   - The two field files are retired to fsh-guts.
 - No Strangler-admit. Next: hand off to the merge steward. qou-qhcr, qou-gu23, qou-khmu and qou-w8es stay open.
 
-<!-- file:section-bring-theta-abelian-n6.md (modified 2026-12-14 11:33Z) -->
+<!-- file:section-bring-theta-abelian-n6.md (modified 2026-12-14 12:09Z) -->
 #### Bring theta, abelian images n ≥ 6 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7)
 
 Updated 2026-12-14T10:25Z.
 
-- **Status:** PR litlfred/qou#14234 open, head d7480c5b2 (namespace fix; handed to merge steward); Addendum 1 pushed (S5 abelian trivial n ≤ 14, exists n = 15; A5 rank 8 needs n ≥ 15, exists at 15). Waiting on merge steward.
+- **Status:** PR litlfred/qou#14234 MERGED 2026-12-14 12:09Z (head 561e359d0); Addendum 1 pushed (S5 abelian trivial n ≤ 14, exists n = 15; A5 rank 8 needs n ≥ 15, exists at 15).
 - **Result:** A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 (scope b; a V4 summand needs an orbit of ≥ 5 canonical reduction curves with disjoint insides of ≥ 2 punctures). For n ≥ 10 a non-trivial one exists, rank 4 (five 2-strand tubes, sum-zero twist lattice), checked exactly on the Artin action of B_10. It is A5- but not S5-equivariant.
 - **Files:** `docs/audits/2026-12-14-bring-theta-abelian-images.md`; `computations/probes/bring_theta_abelian_n6/` (preregistration commit `44b90d91c`, probe, output); Lean `MathlibExt/A5OrbitBound.lean` (sorry-free, lean-direct exit 0, axioms propext/choice/Quot.sound only).
 - **Bean:** qou-60sp stays open (non-abelian case; S5-equivariant abelian at n ≥ 10 unsettled).
@@ -271,12 +271,12 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
 
-<!-- file:section-lean-verify-helper.md (modified 2026-12-14 11:43Z) -->
+<!-- file:section-lean-verify-helper.md (modified 2026-12-14 12:08Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
-- Updated at: 2026-12-14T11:55Z
+- Updated at: 2026-12-14T12:25Z
 - Status: answering merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) requests for lean-direct + #print axioms + KG check per PR head. All green so far, no sorryAx; ratchets not run by me.
-- Latest verified (PR: head): 14236 5bf4c750, 14234 d7480c5b, 14230 202e02f6, 14234 e84b2729, 14240 693d506d, 14238 63fa9d72, 14232 4cdc8dd3, 14135 977c9776, 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
+- Latest verified (PR: head): 14234 561e359d (Classical.choice present in all 7 constants), 14243 c8184e63, 14236 5bf4c750, 14234 d7480c5b, 14230 202e02f6, 14234 e84b2729, 14240 693d506d, 14238 63fa9d72, 14232 4cdc8dd3, 14135 977c9776, 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
 - Own branch: claude/project-thread-8plxkn (audit doc only). Own PR: 14048 (docs-only, A-operator linearity assertion diagnosis), issue 14047.
 - Beans: none claimed (no tracker access from this thread).
 - Open question for owner: apply the proposed fix for the A-operator probe assertion linearity_identity_exact_in_reduced_basis (use weight d_pn/(-H) instead of /2, then regenerate witness)? Diagnosis: not native; canonical bring_color_weighted pn offset differs from colour-blind by h*delta/4 = 7.19e-5.
@@ -505,10 +505,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 10:05Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 12:06Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T10:05Z
+Updated: 2026-12-14T12:06Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -544,7 +544,7 @@ Updated: 2026-12-14T10:05Z
 - Wait for the steward to merge. Then close the thread.
 
 #### Refresh cadence
-- Nothing has changed for 10 hours, so I now check hourly instead of every 15 minutes. I will update this file at once when the PR merges or needs work.
+- Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
 
 <!-- file:section-peter-weyl-haar.md (modified 2026-12-13 14:07Z) -->
 #### Handoff section: Peter-Weyl Haar values (thread "Compute quantum Peter-Weyl Haar values")
@@ -852,3 +852,4 @@ Updated 2026-12-14 11:13Z (replaces earlier text; history is in git and the bean
 - 2026-12-14T11:23:18Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-14T11:39:36Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-14T11:55:33Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-14T12:11:29Z keeper: heartbeat (0 live peer(s) under qou-swrm).
