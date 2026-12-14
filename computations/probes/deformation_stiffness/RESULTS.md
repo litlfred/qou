@@ -38,3 +38,28 @@ Routes left, from the plan:
 Diagnostic only; nothing wired.
 
 **Sibling result, not run here.** The FCC site-sum Coulomb (branch `claude/coulomb-site-sum-radii-2026-12-14`, `computations/probes/coulomb_fcc_site_radii/sitesum.py`) gives an effective c = 0.877 at A = 208, which matches the c ≈ 0.88 that T4/T9 inferred from the isobar slope. Inside arm_4 it takes κ_C from +0.135 to −0.020 and leaves a bulk gap of g_v −0.86, g_s +2.54 (T10 here: −0.99, +2.47 at c_fcc). Any later stiffness or fissility step should use that Coulomb, not c = 1.
+
+## T19: arm_4 with the proved Bohr–Wheeler quadrupole energy (Addendum 1)
+
+The preregistration was committed at 22dc6a746a2, before any run. The harness is `t19_bw_arms.py`, scored by `t19_score.py`, and the output is `t19-bw-arms.json`. Only arm_4's quadrupole term is changed, to f·(y20/2)·c2_bw·β₂².
+
+| Arm | f | Binding median | Q_α median | Q_β median | Rare-earth median dB | Actinide median dB | A ≥ 150 median dB |
+|---|---|---|---|---|---|---|---|
+| K0 (production) | +1 | 0.556 % | 18.44 % | 9.627 % | +7.58 MeV | +30.14 MeV | +22.58 MeV |
+| K2 (full, gain) | +2 | 0.709 % | **17.13 %** | 9.627 % | +8.86 | +30.80 | +22.84 |
+| KS (half, cost) | −1 | 0.681 % | 21.17 % | 9.627 % | +5.00 | +28.83 | +22.18 |
+| K2S (proved: full, cost) | −2 | 0.791 % | 22.36 % | 9.627 % | +3.70 | +28.19 | +21.87 |
+
+Here dB = B_pred − B_AME, so a positive value means overbinding.
+
+**Predictions:**
+- **P19a holds.** K0 reproduces production.
+- **P19b holds.** K2 raises both regional dB values and worsens the binding median. It does, however, improve the Q_α median by 1.3 points.
+- **P19c holds.** The cost sign lowers both regional dB values, and K2S lowers them more than KS.
+- **P19d holds.** No arm improves all three headline medians.
+
+**Reading:**
+- **Q_β does not depend on db_def.** It is identical in every arm, so the deformation term does not enter the Q_β path.
+- **The deformation sign is not the source of the heavy overbinding.** With the proved term as a cost (K2S), the rare-earth excess falls by 3.9 MeV and the actinide excess by 1.9 MeV. Against an A ≥ 150 excess of about 22 MeV, that is 0.7 MeV.
+- **Q_α prefers more deformation gain, not less.** K2S costs 3.9 points of Q_α. This repeats the T18 finding that arm_4's decay accuracy relies on compensation among its pieces. The production sign and size of db_def are absorbing part of an error that sits elsewhere, most likely in the bulk and Coulomb terms (T10: g_v −0.99, g_s +2.47).
+- **Recommendation: do not wire the proved term alone.** Wiring it is only meaningful together with a fix of the bulk gap. Diagnostic only.
