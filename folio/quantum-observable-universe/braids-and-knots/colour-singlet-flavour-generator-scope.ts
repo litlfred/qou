@@ -13,6 +13,8 @@ export default remark({
       body:
         "Moved from the statement of prop:colour-singlet-flavour-generator (owner standing rule 2026-12-11, rule 3): item 1 was stated on (K^3)^{⊗n} for all n, and item 2 said the colour singlets (the U_q-invariants) form the line K·ε_q. The Lean (`QOU.Braiding.JimboGl3Singlet.colour_singlet_flavour_generator`) covers n = 2, 3 and the joint −q⁻¹-eigenspace characterisation only. Formalising the n-strand extension and the invariant-subspace statement: bean qou-o6n0.",
     },
+    { kind: "note", date: "2026-12-14", body: "The case n >= 4 is not formalised (moved from prose)." },
+    { kind: "note", date: "2026-12-14", body: "That the annihilated subspace is no larger is not formalised (moved from prose)." },
   ],
   tags: ["braid-group", "colour", "hecke-algebra", "quantum-group"],
 });

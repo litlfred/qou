@@ -16,7 +16,7 @@ $$
 
 At $q_0 \approx 1.110$, $E_0 \approx 4.186$ MeV.
 
-This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline (`QOU.Transcendental.Observations.E0ScaleChart`: `scale_ne_of_regular_electron`, `tauE_chart_ne_e0`, `massChart_ne_e0`).
+This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline.
 
 **Convention U-1.** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,
 

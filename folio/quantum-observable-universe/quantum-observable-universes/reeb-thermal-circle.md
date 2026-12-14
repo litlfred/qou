@@ -16,4 +16,4 @@ $$
 
 **Reading.** In physical language, $\tau$ is Euclidean time, the period of the thermal circle is the inverse temperature, and Osterwalder--Schrader reflection is the $\mathbb{Z}_2$ on this circle. These are readings, not hypotheses of the definition.
 
-**Not periodic.** For $q > 1$ in an ordered ground field, $\sigma_q$ is never periodic on a nonzero element of nonzero weight (`QOU.Core.ReebStepReadings.thermalStep_not_periodic`). A step of finite order is periodic, so the two are different steps of the same grading ([next definition](#def:reeb-charge-circle)); they commute and share the weight $n$.
+**Not periodic.** For $q > 1$ in an ordered ground field, $\sigma_q$ is never periodic on a nonzero element of nonzero weight. A step of finite order is periodic, so the two are different steps of the same grading ([next definition](#def:reeb-charge-circle)); they commute and share the weight $n$.

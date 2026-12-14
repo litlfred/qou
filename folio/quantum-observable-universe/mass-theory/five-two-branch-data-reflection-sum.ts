@@ -11,4 +11,8 @@ export default proposition({
   },
   uses: ["lem:rogers-dilogarithm-reflection"],
   cites: ["garoufalidis-gu-marino2023peacock"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"and the instantiation is not formalised here.\"" },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"The formalisation proves only that such integers exist, not their values, and takes the equivalence of the cubic with $y^2 = (1-y)^3$ from a separate algebraic lemma.\"" },
+  ],
 });

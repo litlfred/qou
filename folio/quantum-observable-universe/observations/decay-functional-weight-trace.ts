@@ -12,4 +12,9 @@ export default definition({
   lean: { ref: "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional" },
   tags: ["beta-decay"],
   uses: ["def:sector-labelled-mass", "def:labelled-mass-trace", "def:mass-identity"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"Lean: `weightTraceFunctional` in [`BetaDecayConjectureAudit.lean`](../lean/QOU/Nuclear/BetaDecayConjectureAudit.lean); class `DecayFunctionalIsWeightTrace` in [`DecayConjectures.lean`](../lean/QOU/Nuclear/DecayConjectures.lean).\"" },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): N33 \"(owner, 2026-12-04)\"; \"the class `DecayFunctionalIsWeightTrace` is a theorem about the sector masses (`sectorDecay_isWeightTrace`)\"; reading R2 \"owner 2026-12-07\"." },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"The Lean class `DecayFunctionalIsWeightTrace` is satisfied by this functional by construction (`decayFunctionalIsWeightTrace_of_def`), so it is a definition, not a hypothesis.\"" },
+  ],
 });

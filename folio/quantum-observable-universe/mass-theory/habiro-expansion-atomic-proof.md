@@ -11,7 +11,7 @@ $\mathrm{tr}_M$ via $q$-hook products
 $[k]_q = (q^k - q^{-k})/(q - q^{-1})$, also cyclotomic in $u$.
 Markov–Jones integrality \cite{jones1987} Thm 3 gives
 $\mathrm{tr}_M(T_w, q) \in \mathbb{Z}[u, u^{-1}] \cdot D(u)^{-1}$;
-multiplying by $D(u)$ yields a Laurent polynomial in $\mathbb{Z}[u, u^{-1}]$, and multiplying further by a suitable power $u^{e}$ clears its negative powers. We write $p(u) \in \mathbb{Z}[u]$ for the resulting polynomial and $d := \deg p$.
+multiplying by $D(u)$ yields a Laurent polynomial in $\mathbb{Z}[u, u^{-1}]$, and multiplying further by a suitable power $u^{e}$ clears its negative powers. Write $p(u) \in \mathbb{Z}[u]$ for the resulting polynomial and $d := \deg p$.
 
 ### Step 2: Sequential cyclotomic division
 

@@ -2,7 +2,7 @@ This remark collects what [the Kirchhoff--Tellegen port determinants](#prop:kirc
 
 ## Evaluation at the input $q_0$
 
-The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following is an evaluation of item 1, not part of the proposition, with no Lean: $\frac{99458}{100000} < \chi_{nn}(q_0) < \frac{99459}{100000}$, hence $q_0 + q_0^{-1} < \frac{48}{23}$ and the Gershgorin bound of item 1 holds at $q_0$. The placement follows because $q \mapsto q + q^{-1}$ is increasing on $[1, \infty)$; bounding it at a rational enclosure of $q_0$ gives the two inequalities.
+The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following is an evaluation of item 1, not part of the proposition: $\frac{99458}{100000} < \chi_{nn}(q_0) < \frac{99459}{100000}$, hence $q_0 + q_0^{-1} < \frac{48}{23}$ and the Gershgorin bound of item 1 holds at $q_0$. The placement follows because $q \mapsto q + q^{-1}$ is increasing on $[1, \infty)$; bounding it at a rational enclosure of $q_0$ gives the two inequalities.
 
 ## Conditional light-binding signs
 

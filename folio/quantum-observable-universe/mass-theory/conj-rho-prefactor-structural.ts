@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"**Lean statement.** `qIntFive q` is the balanced $q$-integer $[5]_q = q^4+q^2+1+q^{-2}+q^{-4}$. `five_le_qIntFive` says $[5]_q \\ge 5$ for every real $q \\ne 0$, and `rho_prefactor_refuted_deuteron` says that for every real $q \\ne 0$ the deuteron data $\\rho = 1$, $d_{\\lambda^\\ast} = 5$ fail the rule $|\\rho - [d_{\\lambda^\\ast}]_q| \\le \\tfrac12$. The existing instances satisfy the class only because its `q_int` field is set to the placeholder `fun _ => rho`; with the real $q$-integer the rule is false (conjecture audit M2, 2026-11-28).\"" },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj04 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "deprecated",
