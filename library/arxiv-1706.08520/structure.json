@@ -1,0 +1,180 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1706.08520",
+ "source": {
+  "file": "JHEP102017199.pdf.txt",
+  "sha256": "ac22c2d0e3ec11f150c82a2ae7e5f7bb405773bc488dad41336a70bea639e102",
+  "bytes": 301919,
+  "pages": 101,
+  "text_source": "supplied-text",
+  "extractor": "none (text supplied by the owner)"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1706.08520"
+  },
+  "doi": "10.1007/JHEP10(2017)199",
+  "title": "Operator bases, S-matrices, and their partition functions",
+  "authors_raw": "Brian Henning, Xiaochuan Lu, Tom Melia, Hitoshi Murayama",
+  "year": 2017
+ },
+ "toc": [],
+ "sections": [
+  {
+   "id": "sec-000-pages-1-5",
+   "title": "pages 1-5",
+   "pages": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "sec-001-pages-6-10",
+   "title": "pages 6-10",
+   "pages": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "sec-002-pages-11-15",
+   "title": "pages 11-15",
+   "pages": [
+    11,
+    15
+   ]
+  },
+  {
+   "id": "sec-003-pages-16-20",
+   "title": "pages 16-20",
+   "pages": [
+    16,
+    20
+   ]
+  },
+  {
+   "id": "sec-004-pages-21-25",
+   "title": "pages 21-25",
+   "pages": [
+    21,
+    25
+   ]
+  },
+  {
+   "id": "sec-005-pages-26-30",
+   "title": "pages 26-30",
+   "pages": [
+    26,
+    30
+   ]
+  },
+  {
+   "id": "sec-006-pages-31-35",
+   "title": "pages 31-35",
+   "pages": [
+    31,
+    35
+   ]
+  },
+  {
+   "id": "sec-007-pages-36-40",
+   "title": "pages 36-40",
+   "pages": [
+    36,
+    40
+   ]
+  },
+  {
+   "id": "sec-008-pages-41-45",
+   "title": "pages 41-45",
+   "pages": [
+    41,
+    45
+   ]
+  },
+  {
+   "id": "sec-009-pages-46-50",
+   "title": "pages 46-50",
+   "pages": [
+    46,
+    50
+   ]
+  },
+  {
+   "id": "sec-010-pages-51-55",
+   "title": "pages 51-55",
+   "pages": [
+    51,
+    55
+   ]
+  },
+  {
+   "id": "sec-011-pages-56-60",
+   "title": "pages 56-60",
+   "pages": [
+    56,
+    60
+   ]
+  },
+  {
+   "id": "sec-012-pages-61-65",
+   "title": "pages 61-65",
+   "pages": [
+    61,
+    65
+   ]
+  },
+  {
+   "id": "sec-013-pages-66-70",
+   "title": "pages 66-70",
+   "pages": [
+    66,
+    70
+   ]
+  },
+  {
+   "id": "sec-015-pages-76-80",
+   "title": "pages 76-80",
+   "pages": [
+    76,
+    80
+   ]
+  },
+  {
+   "id": "sec-017-pages-86-90",
+   "title": "pages 86-90",
+   "pages": [
+    86,
+    90
+   ]
+  },
+  {
+   "id": "sec-018-pages-91-95",
+   "title": "pages 91-95",
+   "pages": [
+    91,
+    95
+   ]
+  },
+  {
+   "id": "sec-019-pages-96-100",
+   "title": "pages 96-100",
+   "pages": [
+    96,
+    100
+   ]
+  },
+  {
+   "id": "sec-020-pages-101-101",
+   "title": "pages 101-101",
+   "pages": [
+    101,
+    101
+   ]
+  }
+ ],
+ "provenance": {
+  "kind": "agent",
+  "note": "Manual ingest 2026-12-13 from an owner upload; the folio-assistant pdf-structure.py pipeline was not available in this container. Sections are split by page (or by 120-line chunk for supplied text), not by heading. No candidates.json; re-run the full pipeline when available."
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b38597544898",
+          "ts": "45eef88d1843",
+          "lean": "b45675f80b44",
+          "lean_statement": "f769aa4454d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-review-a683edb1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T22:30:49.520Z",
+        "reviewed_sha": "a7a48db14d2e9676e7476f7576167320f4418a87",
+        "evidence": "Blind subagent review of sm-colour-homfly-level-three.md against lean/HeckeTemperleyLieb/OcneanuWeightLevelR.lean: claims match item by item (N vs N+1 explained), cell identity checked by hand, non-vacuous (K=Q, q=2).",
+        "notes": "Two wording warnings fixed before recording: 0-indexed cells stated; levelR_two and OcneanuMarkovTraceEveryZ named."
+      },
+      {
+        "field_hash": {
+          "md": "17352ddf973f",
+          "ts": "d992d4862188",
+          "lean": "851d5c6a09d7",
+          "lean_statement": "ef08a3f6d760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-review-a9c438b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T22:47:06.939Z",
+        "reviewed_sha": "8ee690dbe4a295717d8653e2d72c20d6f2cc0b68",
+        "evidence": "Blind subagent review of sm-colour-homfly-level-three.md against lean/BraidKnotOctonion/OcneanuWeightColourPoint.lean: items 1-2 match hypotheses and conclusions; z_3 = wenzlZR q 3 via wenzlZR_succ; cell identity checked by hand; all named declarations exist.",
+        "notes": "Two WARNs fixed before recording: unit hypotheses added to the recalled bridge; consequence restricted to N >= 1 with q != 0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T22:47:06.939Z"
+}

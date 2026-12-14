@@ -164,6 +164,7 @@ Q0 = float(Q_FLOAT)
 # DRAINED HERE for why, and note the two are the same pin at different
 # precision, not two anchors.
 from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR as _Q50  # noqa: E402
 from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
@@ -521,6 +522,10 @@ def _serialise(obj):
         return [_serialise(v) for v in obj]
     if isinstance(obj, mp.mpf):
         return fmt(obj)
+    if isinstance(obj, (float, np.floating)):
+        # float64 by construction (numpy matrix layer, Clarabel LP): carried as
+        # its shortest round-trip repr, never padded to 60 digits.
+        return f64_repr_strings(float(obj))
     return obj
 
 
