@@ -1,15 +1,16 @@
 ---
 # qou-i2nx
-$schema: bean/1.0.0
 title: Formalise c(T_{3,5}) = 10 and braid index 3 in Lean (prop:box-braid-irreducibility, provedIn murasugi1996)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:45Z
-updated_at: 2026-12-11T20:16:45Z
+updated_at: 2026-12-14T23:38:47Z
+parent: qou-pcit
 ---
 
 prop:box-braid-irreducibility is case (c): provedIn murasugi1996 Thm 7.5.2 (torus-knot crossing number) and the Morton–Franks–Williams inequality (franks1987 Cor 2.4, morton1986) for the braid index. Its lean.ref QOU.Archimedean.photon_neutrino_requires_T35 checks the recorded numbers (10, 10, 3) of a T35 record; it is a wrapper and proves no lower bound.

@@ -1,7 +1,6 @@
 ---
 # qou-qwls
-$schema: bean/1.0.0
-title: 'Prove the explicit colour swap is Lusztig''s quantum Weyl element (conj:quantum-weyl-colour-swap-is-lusztig)'
+title: Prove the explicit colour swap is Lusztig's quantum Weyl element (conj:quantum-weyl-colour-swap-is-lusztig)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - tracking
     - braids-and-knots
 created_at: 2026-12-11T01:30:57Z
-updated_at: 2026-12-11T01:30:57Z
+updated_at: 2026-12-14T23:39:04Z
+parent: b9cj
 ---
 
 Owner standing rule 2026-12-11 (verbatim: "Yes, standing rule (Recommended)"): no real proof → conjecture + tracking bean.

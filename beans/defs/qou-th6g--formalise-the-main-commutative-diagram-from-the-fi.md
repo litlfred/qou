@@ -1,15 +1,16 @@
 ---
 # qou-th6g
-$schema: bean/1.0.0
 title: Formalise the main commutative diagram from the field equation and the transport hypothesis (prop:main-commutative-diagram)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - tracking
     - apply-2026-12-11
 created_at: 2026-12-11T20:23:38Z
-updated_at: 2026-12-11T20:23:38Z
+updated_at: 2026-12-14T23:39:16Z
+parent: qou-rtxm
 ---
 
 prop:main-commutative-diagram (folio/quantum-observable-universe/models-of-qous). Owner card 2026-12-11 "Apply all": Lean work item, the result is not encoded. The Lean diagram_commutes chains three equalities that are fields of its input structure, one for each edge; none is derived.

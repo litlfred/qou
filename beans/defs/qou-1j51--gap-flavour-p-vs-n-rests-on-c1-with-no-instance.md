@@ -1,12 +1,12 @@
 ---
 # qou-1j51
-$schema: bean/1.0.0
 title: 'GAP: flavour p vs n rests on C1 with no instance'
 status: todo
 type: task
 priority: high
 created_at: 2026-12-04T07:53:57Z
-updated_at: 2026-12-05T09:45:00Z
+updated_at: 2026-12-14T23:38:52Z
+parent: qou-4iop
 ---
 
 Every construction step proved flavour-blind (photonPair_trace_n_eq_p, neutrality, max-symmetry rule). Q_beta exists only via DecayFunctionalIsWeightTrace (C1). Related qou-99qc. Report D.

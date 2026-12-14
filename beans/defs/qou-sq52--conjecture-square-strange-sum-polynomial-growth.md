@@ -1,12 +1,12 @@
 ---
 # qou-sq52
-$schema: bean/1.0.0
-title: "Conjecture: Σ_{n<N} (ζ;ζ)_n² grows polynomially (5₂ boundary value F(1))"
+title: 'Conjecture: Σ_{n<N} (ζ;ζ)_n² grows polynomially (5₂ boundary value F(1))'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-11T16:30:00Z
-updated_at: 2026-12-11T16:30:00Z
+updated_at: 2026-12-14T23:39:07Z
+parent: b9cj
 ---
 
 Tracking bean for the last open input of the unconditional 5₂ Kashaev/Ohtsuki growth rate.

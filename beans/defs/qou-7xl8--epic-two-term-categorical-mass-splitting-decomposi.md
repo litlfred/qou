@@ -1,6 +1,5 @@
 ---
 # qou-7xl8
-$schema: bean/1.0.0
 title: "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
 status: completed
 type: epic
@@ -10,7 +9,8 @@ tags:
     - 1ppq
     - cottingham
 created_at: 2026-11-18T19:52:23Z
-updated_at: 2026-11-20T18:40:00Z
+updated_at: 2026-12-14T23:38:45Z
+parent: qou-mfx1
 ---
 
 Master epic for deriving, formalizing in Lean 4 (over real QOU/Mathlib types, 0 sorry, 0 axiom, adversarially checked), and auditing the downstream compute/1ppQ consequences of the two-term categorical mass and isospin-splitting decomposition:

@@ -1,7 +1,6 @@
 ---
 # qou-c74x
-$schema: bean/1.0.0
-title: 'Prove that the Habiro-expansion value and the Mittag-Leffler residue value of tr_M agree at q_0 (conj:habiro-residue-sum-equivalence)'
+title: Prove that the Habiro-expansion value and the Mittag-Leffler residue value of tr_M agree at q_0 (conj:habiro-residue-sum-equivalence)
 status: todo
 type: task
 priority: normal
@@ -9,7 +8,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:38:11Z
-updated_at: 2026-12-11T14:38:11Z
+updated_at: 2026-12-14T23:39:06Z
+parent: b9cj
 ---
 
 Demoted from prop:habiro-residue-sum-equivalence by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The lean.ref names the class HabiroResidueSumEquivalence, which axiomatises the agreement. Not formalised: existence of the finite cyclotomic expansion of the cleared numerator in Z[u], the partial-fraction decomposition over u^e and (u^4+1)^{n-1}, and Habiro-ring membership. It depends on conj:full-pole-structure-mass-trace and conj:gb-residue-spectral-sum.

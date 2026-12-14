@@ -1,14 +1,14 @@
 ---
 # qou-3fxj
-$schema: bean/1.0.0
-title: "Formalise the classical-limit identification L(A_q) = O(B_cl) and Serre-duality descent"
+title: Formalise the classical-limit identification L(A_q) = O(B_cl) and Serre-duality descent
 status: todo
 type: task
 priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T19:30:00Z
-updated_at: 2026-12-07T19:30:00Z
+updated_at: 2026-12-14T23:38:54Z
+parent: qou-rtxm
 ---
 
 `thm:quantum-gap-collapse` (folio/quantum-observable-universe/stochastic-mechanics) states four degenerations under the classical limit functor $\mathcal{L}$; items 1-4 are now proved in Lean (`QOU.AlgebraicSubstrate.quantum_gap_collapse`, `braiding_monodromy_collapse`, branch `claude/lean-backing-stoch-fluid-1207`). The closing paragraph, that $\mathcal{L}(A_q)$ is the coordinate ring $\mathcal{O}(\mathcal{B}_{\mathrm{cl}})$ of the classical Bring's curve and that the self-duality $A_q \simeq \omega^\bullet_{A_q}$ descends to Serre duality, has no proof and no Lean.

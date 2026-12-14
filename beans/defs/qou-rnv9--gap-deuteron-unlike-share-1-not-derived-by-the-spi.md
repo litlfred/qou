@@ -1,12 +1,12 @@
 ---
 # qou-rnv9
-$schema: bean/1.0.0
 title: 'GAP: deuteron unlike share 1 not derived by the spin-isospin split (PR 14128)'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T15:21:59Z
-updated_at: 2026-12-13T15:22:03Z
+updated_at: 2026-12-14T23:39:32Z
+parent: qou-v2om
 ---
 
 PR #14128, issue #14126, audit docs/audits/2026-12-13-deuteron-unlike-share-from-spin-isospin.md. Prereg committed first (b0d479853).

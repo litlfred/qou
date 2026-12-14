@@ -1,7 +1,6 @@
 ---
 # qou-tmdb
-$schema: bean/1.0.0
-title: 'Prove or refute that the descended mass integrand is the base-level integrand (conj:topological-mass-cat-descended-base)'
+title: Prove or refute that the descended mass integrand is the base-level integrand (conj:topological-mass-cat-descended-base)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - tracking
     - mass-endomorphism
 created_at: 2026-12-11T01:30:57Z
-updated_at: 2026-12-11T01:30:57Z
+updated_at: 2026-12-14T23:39:04Z
+parent: b9cj
 ---
 
 Owner standing rule 2026-12-11 (verbatim: "Yes, standing rule (Recommended)"): partly broken → narrow + conjecture the rest.

@@ -1,6 +1,5 @@
 ---
 # qou-fcep
-$schema: bean/1.0.0
 title: 'GAP: derive the facet-capacitor scale parameters ε and g'
 status: todo
 type: task
@@ -9,7 +8,8 @@ tags:
     - binding
     - capacitor
 created_at: 2026-12-05T22:15:00Z
-updated_at: 2026-12-05T22:15:00Z
+updated_at: 2026-12-14T23:38:53Z
+parent: qou-10v9
 ---
 
 The user wants the facet-capacitor scale parameters ε and g derived, not fixed by hand. This bean stays open until they are.

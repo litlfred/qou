@@ -1,12 +1,12 @@
 ---
 # qou-fvl2
-$schema: bean/1.0.0
 title: 'CONJECTURE: q-deformed Rédei symbol from SU_q(2) invariants of continued-fraction links of three primes'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-02T12:11:53Z
-updated_at: 2026-12-02T12:38:46Z
+updated_at: 2026-12-14T23:38:48Z
+parent: b9cj
 ---
 
 Owner idea (2026-12-02, thread "Critique Lawvere cuts and continued fractions", issue #10849): for primes p1, p2 (or three primes), use continued fractions and SU_q(2) to say something new about relations between them.

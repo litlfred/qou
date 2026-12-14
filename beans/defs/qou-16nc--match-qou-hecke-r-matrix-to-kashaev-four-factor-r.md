@@ -1,7 +1,6 @@
 ---
 # qou-16nc
-$schema: bean/1.0.0
-title: "Folding dictionary (a): match the QOU Hecke R-matrix with Kashaev's four-factor R-matrix through J_N = <K>_N"
+title: 'Folding dictionary (a): match the QOU Hecke R-matrix with Kashaev''s four-factor R-matrix through J_N = <K>_N'
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - pachner
     - tracks-conj-pachner-pentagon-borromean
 created_at: 2026-12-10T19:00:00Z
-updated_at: 2026-12-10T19:00:00Z
+updated_at: 2026-12-14T23:39:01Z
+parent: b9cj
 ---
 
 Tracks `conj:pachner-pentagon-borromean` (folding dictionary, owner card selection 2026-12-10 relayed: *"C2 folding dictionary as beans"* — beans only, no new block). Read first: the conjecture carries the M2 audit verdict INTENT-MISMATCH (Pachner invariance forces the difference between decompositions to 0, contradicting its −3/4 claim; `docs/audits/2026-11-28-conjecture-audit-M2.md`), so this work restates the dictionary without the −3/4 identification. Corrected pentagon form (PR #13377): `Φ(v)Φ(u) = Φ(u)Φ(−vu)Φ(v)` for `uv = q·vu`, corpus `Φ_q(z)=∏(1−q^{−k}z)^{−1}`; Lean `QOU.FaddeevKashaevPentagon`. Analysis: coord/dilog-analysis.md §4 C2 (session 01EucfRpNM1Dk25meq51giGy). Photon ruling applies: the photon is `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`, a Hecke element, not a knot diagram.

@@ -1,15 +1,16 @@
 ---
 # qou-nhd1
-$schema: bean/1.0.0
 title: Formalise the Markov property and negative stabilisation of the Ocneanu trace on H_n(q) in Lean (prop:trace-locality-meets-gs-non-locality, provedIn jones1987)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:39Z
-updated_at: 2026-12-11T20:16:39Z
+updated_at: 2026-12-14T23:39:11Z
+parent: qou-pcit
 ---
 
 prop:trace-locality-meets-gs-non-locality is case (c): provedIn jones1987 (existence of the Ocneanu trace with tr(xσ_n) = z tr(x)); the negative stabilisation z_- = z − (q − q⁻¹) follows from the quadratic relation. Its lean.ref QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation is a class carrying a trace, parameter and generators as data; it is a wrapper and states neither identity. Note: Markov uniqueness is already in QOU/IwahoriHecke/JonesNormalForm.lean; existence is the gap.

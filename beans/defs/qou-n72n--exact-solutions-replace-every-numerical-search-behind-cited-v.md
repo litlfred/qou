@@ -1,6 +1,5 @@
 ---
 # qou-n72n
-$schema: bean/1.0.0
 title: 'Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution'
 status: todo
 type: epic
@@ -9,7 +8,8 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2026-12-11T05:08:17Z
+updated_at: 2026-12-14T23:38:45Z
+parent: qou-sdx0
 ---
 
 Owner, 2026-12-11, verbatim: "bean to find exact solutions".

@@ -1,15 +1,16 @@
 ---
 # qou-re46
-$schema: bean/1.0.0
 title: Formalise Sym²(V_1) ≅ V_0 ⊕ V_2 for SU(2) in Lean (prop:sym2-adjoint-traceless-spin-two, provedIn fulton-harris1991)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:47Z
-updated_at: 2026-12-11T20:16:47Z
+updated_at: 2026-12-14T23:39:13Z
+parent: qou-pcit
 ---
 
 prop:sym2-adjoint-traceless-spin-two is case (c): provedIn fulton-harris1991 Lecture 11 §11.2. Its lean.ref QOU.Eightfold.Sym2AdjointSpinTwo.adjoint_sym2_traceless_is_spin_two checks the spin labels on an index model that encodes the decomposition as a definition; it is a wrapper.

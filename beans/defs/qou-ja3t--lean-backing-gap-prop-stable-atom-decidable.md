@@ -1,6 +1,5 @@
 ---
 # qou-ja3t
-$schema: bean/1.0.0
 title: 'Lean backing gap: prop:stable-atom-decidable'
 status: todo
 type: task
@@ -8,7 +7,8 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-07T21:15:27Z
+updated_at: 2026-12-14T23:38:56Z
+parent: qou-j79y
 ---
 
 Block `knots-particles-confinement/stable-atom-decidable`, Lean `QOU.BraidKnot.StableAtom.decidable` proves only `Nonempty (StableAtom R)` with `feasible := false` (vacuous). The narrative algorithm: (1) Hecke normal form by Gröbner-Shirshov reduction, (2) confinement level, (3) Gram matrix G(q), (4) check x >= 0 and G x >= 0.

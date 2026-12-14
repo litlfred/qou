@@ -1,7 +1,6 @@
 ---
 # qou-t0no
-$schema: bean/1.0.0
-title: 'Formalise in Lean the Seifert genus of torus knots and twist knots (cited seifert1935 in thm:embeddability-closure)'
+title: Formalise in Lean the Seifert genus of torus knots and twist knots (cited seifert1935 in thm:embeddability-closure)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:40:00Z
-updated_at: 2026-12-11T23:00:00Z
+updated_at: 2026-12-14T23:39:28Z
+parent: qou-pcit
 ---
 
 Result-completeness drain vol3, 2026-12-11. thm:embeddability-closure now states only the genus bound g(K) <= 4, provedIn seifert1935 for g(T_{p,q}) = (p-1)(q-1)/2, with the twist-knot genus (4_1, 5_2 have genus 1) and the invariance of components under Hopf linking / colour-tube threading argued in prf:embeddability-closure. The Lean sibling embeddability-closure.lean stores the genus as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".

@@ -1,6 +1,5 @@
 ---
 # qou-0744
-$schema: bean/1.0.0
 title: Prove or refute the averaging-resonant rung selection k_res = floor(n/2) + wrap (conj:averaging-resonance-rule)
 status: todo
 type: task
@@ -9,7 +8,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:19:31Z
-updated_at: 2026-12-11T20:49:36Z
+updated_at: 2026-12-14T23:39:22Z
+parent: b9cj
 ---
 
 Demoted from thm:averaging-resonance-rule by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The Lean (averaging-resonance-rule.lean) only defines kRes n w := n/2 + w and proves it by rfl, with the wrap indicator a free parameter; the resonance of sigma_avg, the cancellation above the half-fill floor, the uniqueness of the resonant rung and the magnitude 1/2 are not encoded or proved anywhere.

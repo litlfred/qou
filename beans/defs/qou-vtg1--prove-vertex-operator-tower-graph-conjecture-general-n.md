@@ -1,7 +1,6 @@
 ---
 # qou-vtg1
-$schema: bean/1.0.0
-title: 'Prove conj:vertex-operator-tower-graph for general n (Bratteli star = Kron reduction for commuting new-strand pivots)'
+title: Prove conj:vertex-operator-tower-graph for general n (Bratteli star = Kron reduction for commuting new-strand pivots)
 status: todo
 type: task
 priority: normal
@@ -11,7 +10,8 @@ tags:
     - kron-reduction
     - lean
 created_at: 2026-12-10T16:30:00Z
-updated_at: 2026-12-10T16:30:00Z
+updated_at: 2026-12-14T23:39:00Z
+parent: b9cj
 ---
 
 Opened 2026-12-10 by the vertex-operator thread (branch `claude/vertex-operator-tower-graph-2026-12-10`) from the owner's card answers *"Join A and B by a conjecture"*, *"B: Kron tower with defect"*, *"A: Bratteli path action"*.

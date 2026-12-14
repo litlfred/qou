@@ -1,15 +1,16 @@
 ---
 # qou-kolg
-$schema: bean/1.0.0
 title: Formalise q-independence of Hecke branching multiplicities (= LR coefficients) in Lean (prop:lr-coefficient-hecke, provedIn macdonald1995 / geckpfeiffer2000)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:42Z
-updated_at: 2026-12-11T20:16:42Z
+updated_at: 2026-12-14T23:39:11Z
+parent: qou-pcit
 ---
 
 prop:lr-coefficient-hecke is case (c): provedIn macdonald1995 §I.9 (LR rule) with geckpfeiffer2000 Ch. 7 (Tits deformation: Hecke restriction multiplicities equal the q = 1 ones). Its lean.ref QOU.BraidKnot.lr_coefficient_hecke_combinatorial proves only combinatorial facts about the LR-tableau count; the identification with the Hecke restriction multiplicity is not formalised (wrapper).

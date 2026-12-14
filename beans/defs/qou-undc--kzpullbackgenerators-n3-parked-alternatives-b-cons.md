@@ -1,11 +1,12 @@
 ---
 # qou-undc
-$schema: bean/1.0.0
 title: 'KZPullbackGenerators n=3: parked alternatives B (construct substrate connection as KZ pull-back) and C (common conjugator for all lassos)'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-03T22:42:44Z
-updated_at: 2026-12-03T22:42:44Z
+updated_at: 2026-12-14T23:38:49Z
+parent: b9cj
 ---
 
 Owner chose A on 2026-12-03 (~22:40Z): KZPullbackGenerators stays the single compiled open input for n = 3 (no instance). Parked alternatives from the card:

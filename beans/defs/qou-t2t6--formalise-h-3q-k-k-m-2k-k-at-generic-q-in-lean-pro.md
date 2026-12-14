@@ -1,15 +1,16 @@
 ---
 # qou-t2t6
-$schema: bean/1.0.0
 title: Formalise H_3(q) ⊗ k ≅ k ⊕ M_2(k) ⊕ k at generic q in Lean (prop:three-parameters-wedderburn, provedIn geckpfeiffer2000)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:45Z
-updated_at: 2026-12-11T20:16:45Z
+updated_at: 2026-12-14T23:39:13Z
+parent: qou-pcit
 ---
 
 prop:three-parameters-wedderburn is case (c): provedIn geckpfeiffer2000 Ch. 7–8 (Wedderburn–Artin decomposition of split semisimple Iwahori–Hecke algebras; general theorem wedderburn1908). The narrative proof is elementary (two characters, one 2-dimensional irreducible, density theorem). Its lean.ref HeckeTemperleyLieb.three_parameters_wedderburn does not construct the isomorphism; it is a wrapper.

@@ -1,7 +1,6 @@
 ---
 # qou-tdp8
-$schema: bean/1.0.0
-title: 'Prove or refute the toroidal-harmonics basis conjecture (conj:qbeta-toroidal-harmonics-basis)'
+title: Prove or refute the toroidal-harmonics basis conjecture (conj:qbeta-toroidal-harmonics-basis)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - tracking
     - mass-endomorphism
 created_at: 2026-12-11T00:26:34Z
-updated_at: 2026-12-11T00:26:34Z
+updated_at: 2026-12-14T23:39:03Z
+parent: b9cj
 ---
 
 Owner card 2026-12-11 (Q1, verbatim): "Yes (Recommended)": qbeta-toroidal-harmonics-basis becomes a conjecture with a tracking bean.

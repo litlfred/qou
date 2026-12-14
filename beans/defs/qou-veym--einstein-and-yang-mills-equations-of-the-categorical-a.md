@@ -1,7 +1,6 @@
 ---
 # qou-veym
-$schema: bean/1.0.0
-title: 'Derive the Einstein and general Yang-Mills equations of the categorical action (conj:variational-einstein-yang-mills)'
+title: Derive the Einstein and general Yang-Mills equations of the categorical action (conj:variational-einstein-yang-mills)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - tracking
     - quantum-observable-universes
 created_at: 2026-12-11T01:30:57Z
-updated_at: 2026-12-11T01:30:57Z
+updated_at: 2026-12-14T23:39:04Z
+parent: qou-0uga
 ---
 
 Owner standing rule 2026-12-11 (verbatim: "Yes, standing rule (Recommended)"): partly broken → narrow + conjecture the rest.

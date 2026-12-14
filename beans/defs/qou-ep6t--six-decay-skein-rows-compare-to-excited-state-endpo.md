@@ -1,6 +1,5 @@
 ---
 # qou-ep6t
-$schema: bean/1.0.0
 title: Six-decay skein rows compare ⁶⁰Co and ¹³⁷Cs to excited-state endpoints, not ground-state Q
 status: todo
 type: bug
@@ -9,7 +8,8 @@ tags:
     - compute-accuracy
     - needs-owner
 created_at: 2026-12-11T20:08:00Z
-updated_at: 2026-12-11T20:08:00Z
+updated_at: 2026-12-14T23:39:09Z
+parent: qou-10v9
 ---
 
 Found 2026-12-11 (thread "Fix old skein readout in β-decay scripts").

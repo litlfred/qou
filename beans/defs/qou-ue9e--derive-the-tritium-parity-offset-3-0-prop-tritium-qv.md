@@ -1,7 +1,6 @@
 ---
 # qou-ue9e
-$schema: bean/1.0.0
-title: 'Derive the tritium parity offset δ₃ = 0 (prop:tritium-qvalue-symbolic assumes it)'
+title: Derive the tritium parity offset δ₃ = 0 (prop:tritium-qvalue-symbolic assumes it)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - nuclear-interactions
     - tracking
 created_at: 2026-12-10T23:59:06Z
-updated_at: 2026-12-10T23:59:06Z
+updated_at: 2026-12-14T23:39:02Z
+parent: qou-v2om
 ---
 
 Owner card 2026-12-10 on #13103 (verbatim): "Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)".

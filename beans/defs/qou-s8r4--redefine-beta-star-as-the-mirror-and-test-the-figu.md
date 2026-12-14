@@ -1,7 +1,6 @@
 ---
 # qou-s8r4
-$schema: bean/1.0.0
-title: 'Redefine β* in def:frobenius-self-pairing-chirality as the mirror and test a(4_1) = 1 − h²'
+title: Redefine β* in def:frobenius-self-pairing-chirality as the mirror and test a(4_1) = 1 − h²
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,8 @@ tags:
     - tracking
     - mass-endomorphism
 created_at: 2026-12-11T00:56:48Z
-updated_at: 2026-12-11T00:56:48Z
+updated_at: 2026-12-14T23:39:03Z
+parent: b9cj
 ---
 
 Owner card 2026-12-11 (verbatim): "Whole prop → conjecture; bean to fix def via mirror (Recommended)".

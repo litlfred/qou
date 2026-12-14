@@ -1,12 +1,12 @@
 ---
 # k8dj
-$schema: bean/1.0.0
 title: 'Bring S5 action on the quantum character variety: conjecture, statement only'
 status: todo
 type: task
 priority: low
 created_at: 2026-12-10T18:49:54Z
-updated_at: 2026-12-10T18:49:54Z
+updated_at: 2026-12-14T23:39:01Z
+parent: b9cj
 ---
 
 Tracking bean for `conj:bring-factorization-homology-s5-action` (speculations paper, chapter q-geometric-langlands, section "q-Local systems"; branch `claude/bzbj-bring-s5-conjecture-2026-12-10`).

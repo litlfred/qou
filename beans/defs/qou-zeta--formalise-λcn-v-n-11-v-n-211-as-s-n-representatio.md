@@ -1,15 +1,16 @@
 ---
 # qou-zeta
-$schema: bean/1.0.0
 title: Formalise Λ²(C^n) ≅ V_(n-1,1) ⊕ V_(n-2,1,1) as S_n-representations in Lean (prop:exterior-square-borromean, provedIn fulton-harris1991)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:41Z
-updated_at: 2026-12-11T20:16:41Z
+updated_at: 2026-12-14T23:39:11Z
+parent: qou-pcit
 ---
 
 prop:exterior-square-borromean is case (c): provedIn fulton-harris1991 (Lecture 3 §3.2 Prop. 3.12: exterior powers of the standard representation of S_n are irreducible; Lecture 4 Ex. 4.6: they are the hook representations). Locator changed on 2026-12-11 from "Lecture 4, §4.1, Prop. 4.12" to Prop. 3.12 + Ex. 4.6; verify against the book. Its lean.ref QOU.MassTheory.exterior_square_borromean checks 45 = 9 + 36 on dimensions supplied by a context; it is a wrapper.

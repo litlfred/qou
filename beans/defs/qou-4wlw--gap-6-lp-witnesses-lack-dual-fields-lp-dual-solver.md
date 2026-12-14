@@ -1,12 +1,12 @@
 ---
 # qou-4wlw
-$schema: bean/1.0.0
 title: 'GAP: 6 LP witnesses lack dual fields; lp_dual_solver lacks Gx>=b form'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:56Z
-updated_at: 2026-12-04T07:53:56Z
+updated_at: 2026-12-14T23:38:49Z
+parent: qou-9nnz
 ---
 
 Validator flags 6/32. Not re-routable: forms min t.x s.t. Gx>=Gv (4 probes), knapsack (benzene_assembly_spine), mixed bounds (collision_lagrangian_height_probe). Options: emit duals from existing solves (and mpmath), or extend lp_dual_solver. See .claude/agent-memory/compute-precision-auditor/lp-dual-validator-flags.md.

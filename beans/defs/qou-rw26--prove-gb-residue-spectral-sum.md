@@ -1,7 +1,6 @@
 ---
 # qou-rw26
-$schema: bean/1.0.0
-title: 'Prove the cyclotomic pole structure and residue decomposition of tr_M(T_w) (conj:gb-residue-spectral-sum)'
+title: Prove the cyclotomic pole structure and residue decomposition of tr_M(T_w) (conj:gb-residue-spectral-sum)
 status: todo
 type: task
 priority: normal
@@ -9,7 +8,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:38:11Z
-updated_at: 2026-12-11T14:38:11Z
+updated_at: 2026-12-14T23:39:07Z
+parent: b9cj
 ---
 
 Demoted from prop:gb-residue-spectral-sum by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The Lean gb_residue_spectral_sum returns a class field of an instance-supplied structure (the claim is assumed), and its shape |tr| + residues even differs from the statement (residues inside the modulus). Not formalised: the Markov trace on H_n at z = q^3/(q^2+1), its pole set {u^4 = -1} with order <= n-1, the partial-fraction decomposition, and the n = 2 simple-pole case.

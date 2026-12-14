@@ -1,12 +1,12 @@
 ---
 # qou-533j
-$schema: bean/1.0.0
 title: 'GAP: step-7 GB spectral sequence collapse is 2=2, probe finds E5'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-04T08:20:23Z
+updated_at: 2026-12-14T23:38:50Z
+parent: qou-rtxm
 ---
 
 atom-knot-mass-derivation.lean:104 GbSpectralSequenceCollapseAtE2 := (2 = 2); gb_spectral_sequence_h3_probe finds d4 != 0. Retire to fsh-guts needs consent. Related qou-6qbv, qou-sw8n. Report F.

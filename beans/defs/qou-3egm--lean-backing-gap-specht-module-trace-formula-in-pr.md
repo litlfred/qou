@@ -1,6 +1,5 @@
 ---
 # qou-3egm
-$schema: bean/1.0.0
 title: 'Lean backing gap: Specht-module trace formula in prop:nucleon-block-spectral-coordinates'
 status: todo
 type: task
@@ -8,7 +7,8 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-07T21:00:00Z
+updated_at: 2026-12-14T23:38:55Z
+parent: qou-j79y
 ---
 
 Block `knots-particles-confinement/nucleon-block-spectral-coordinates`. Lean bundle `QOU.Confinement.nucleon_block_spectral_coordinates` (branch `claude/lean-backing-knots-1207`) states items 1, 2, 4, 5 and item 3 for the sum `blockTrace`, which is *defined* as the formula.

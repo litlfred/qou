@@ -1,12 +1,12 @@
 ---
 # qou-asep
-$schema: bean/1.0.0
 title: 'EPIC: ASEP reading of the corpus Hecke algebra (exclusion process, hop ratio q^2)'
 status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-30T13:20:00Z
-updated_at: 2026-12-01T00:25:00Z
+updated_at: 2026-12-14T23:38:45Z
+parent: b9cj
 ---
 
 Owner, 2026-11-30, verbatim: "epxlore the ASEP too". Research child session_01EucfRqDJ54PGNzSPcZY6uU (coordinator session_01EucfRmMzrEARLFNgZfhwsQ). Draft PR https://github.com/litlfred/qou/pull/10498. Audit docs/audits/2026-11-30-asep-hecke-exploration.md. Probe computations/asep_hecke_probe.py (A1-A10 PASS). Lean QOU/BraidsAndKnots/HeckeASEP.lean (9 theorems, sorry-free).

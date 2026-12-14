@@ -1,6 +1,5 @@
 ---
 # qou-9y6i
-$schema: bean/1.0.0
 title: 'Lean backing gap: fermion/boson identification in prop:fermion-boson-knot-link'
 status: todo
 type: task
@@ -8,7 +7,8 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-07T21:00:00Z
+updated_at: 2026-12-14T23:38:46Z
+parent: qou-j79y
 ---
 
 Block `knots-particles-confinement/fermion-boson-knot-link`. On branch `claude/lean-backing-knots-1207` the topological half is now derived (`QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even`: closure of sigma_0^n in B_2 has gcd(2,n) components, from the strand permutation).

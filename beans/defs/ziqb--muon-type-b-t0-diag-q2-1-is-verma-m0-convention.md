@@ -1,12 +1,12 @@
 ---
 # ziqb
-$schema: bean/1.0.0
 title: 'Muon type-B block: T0 = diag(q^2, 1) is the Verma M(0) K-matrix value, not any finite-dimensional core'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-10T18:49:54Z
-updated_at: 2026-12-10T18:49:54Z
+updated_at: 2026-12-14T23:39:01Z
+parent: qou-mfx1
 ---
 
 Owner card 2026-12-10, verbatim option: "Yes, open an item (Recommended)".

@@ -1,15 +1,16 @@
 ---
 # qou-xau0
-$schema: bean/1.0.0
 title: Formalise Hochschild vanishing for separable algebras and the limit page of the length spectral sequence in Lean (prop:spectral-sequence-collapse, provedIn weibel1994)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:40Z
-updated_at: 2026-12-11T20:16:40Z
+updated_at: 2026-12-14T23:38:47Z
+parent: qou-rtxm
 ---
 
 prop:spectral-sequence-collapse is case (c): provedIn weibel1994 §9.2 (HH^k(A,M) = 0 for k ≥ 1, A separable), §9.1 (HH^0(A,A) = Z(A)), §5.5 (bounded filtration spectral sequences converge). The block has no lean.ref; the sibling .lean holds an unrelated idempotent lemma. Mathlib has no Hochschild cohomology. Related: qou-liep (gb-spectral-sequence parts (1)-(2)).

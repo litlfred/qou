@@ -1,6 +1,5 @@
 ---
 # qou-zyed
-$schema: bean/1.0.0
 title: Prove or refute that Frobenius self-duality of (TL_n(q), tau) makes tau-extraction produce LP-dual variables (conj:frobenius-self-duality-forces-lp-dual-extraction)
 status: todo
 type: task
@@ -9,7 +8,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:22:19Z
-updated_at: 2026-12-11T20:49:37Z
+updated_at: 2026-12-14T23:39:23Z
+parent: b9cj
 ---
 
 Demoted from prop:frobenius-self-duality-forces-lp-dual-extraction by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The lean.ref names a structure that takes the trace and the pairing as data. Not formalised: the radical I_n of the Markov trace is the sum of the blocks with three or more rows at z = q^3/(q^2+1); H_n/I_n = TL_n(q); the descended pairing is non-degenerate on TL_n(q) over R; and the LP strong-duality reading of Obs_tau as shadow prices.

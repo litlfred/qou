@@ -1,12 +1,12 @@
 ---
 # qou-sp1t
-$schema: bean/1.0.0
 title: 'S-polynomial table of the particle words in H3: read the lepton-vertex relation; extend past H3'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T14:05:00Z
-updated_at: 2026-12-04T14:05:00Z
+updated_at: 2026-12-14T23:38:52Z
+parent: qou-10v9
 ---
 
 Owner 2026-12-04: "the S poly table we were supposed to build. For the braids... That might pull out some relations between particles we need."
