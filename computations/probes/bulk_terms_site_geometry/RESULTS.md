@@ -306,3 +306,40 @@ profile (relative fit rms 1.3 %) and 0.574 on Y4. F1 was rerun with the extended
   of a_kin).
 * F1 stays the best arm (Q_β 17.8 %). Its κ_k is derived, but it pairs that κ_k with an underived κ_ss on the other
   half.
+
+## 16. Literature on the bulk potential-to-kinetic split (owner card 23:41Z, "Search lit for the bulk ratio")
+
+**Corpus first.**
+* `docs/audits/2026-12-06-asymmetry-volume-deficit-is-dos-mass.md`: the lattice band's density-of-states mass is
+  m*/m = 1.4–4.2 at the complex's filling. That *lowers* the kinetic symmetry coefficient, the wrong direction for the
+  missing stiffness.
+* `2026-12-05-library-rereview-for-gap-closure.md`: the held library (Horowitz–Schwenk virial EOS) covers only low
+  density.
+* The owner ruling of 2026-12-11 labels the virial half a reading.
+
+**Literature (comparison side, nothing enters a proof or the producer).**
+* Xu, Li, Chen, Ko, arXiv:1004.4403. The Hugenholtz–Van Hove theorem gives an exact decomposition:
+  E_sym(ρ) = ⅓t(k_F) + ⅙(∂U₀/∂k)|_{k_F}·k_F + ½U_sym,1(ρ, k_F).
+  * ⅓t(k_F) is the bare kinetic term: production's a_kin, (ħ²/6m)(3π²ρ/2)^(2/3).
+  * The second term is the isoscalar momentum dependence, which is the effective-mass correction to that kinetic term.
+  * ½U_sym,1 is the isovector (Lane) potential at the Fermi surface.
+* R. Chen, Cai, L.-W. Chen, Li, X.-H. Li, Xu, arXiv:1112.2936, Table I: at ρ₀, the kinetic-plus-effective-mass part E₁
+  is 17.6–18.8 MeV and ½U_sym,1 is 11.9–14.2 MeV (MDI, Gogny D1, SLy4). These are values from fitted interactions:
+  comparison only.
+
+**What this says about the virial half.**
+* In HVH terms, production's "potential = kinetic" equality reads ½U_sym,1 = ⅓t(k_F) and drops the effective-mass term.
+* The fitted interactions put the potential part near ⅓t(k_F), about 12 MeV. The extra stiffness they carry, about
+  6 MeV, comes from the **isoscalar effective mass** (m*/m ≈ 0.7) on the kinetic term, not from the potential.
+* In those terms, the missing +1.4 MeV in (N−Z)²/A is either m*/m ≈ 0.90 on the kinetic half, or a Lane potential
+  2.8 MeV above 2a_kin.
+
+**Can the corpus supply either?**
+* Effective mass: the corpus's only effective mass, the lattice DOS mass, has m*/m > 1, the wrong sign.
+* Lane potential: S3 already computed it from the cells (the mean-field cell c_S = 5.1 MeV is ½U_sym,1 of the cell
+  potential), and it is too small.
+
+**Conclusion.** The literature supplies the exact structure (HVH) but no interaction-free number. The corpus has no
+derivation of an isoscalar m* < m or of a Lane potential near 2a_kin. The virial half stays a reading. The next
+derivable object is the isoscalar momentum dependence ∂U₀/∂k of the cell potential: an m* < m that the corpus does not
+yet have.
