@@ -2447,6 +2447,8 @@ import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakTriangleAndWeinbergRG
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakCarrierBarParts
+import QOU.StandardModel.ElectroweakVacuumCount
+import QOU.StandardModel.ElectroweakVacuumHom
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.StandardModel.EvenLeptonLadderS5Equivariance
 import QOU.StandardModel.FeynmanPathIntegrals
