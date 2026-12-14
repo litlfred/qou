@@ -4,10 +4,11 @@ import { proposition } from "../../schema/builders";
  * Partial formal proof of `conj:confinement-nf-structure-forcing`.
  *
  * T3 (strong duality) and T1 (an optimal dual whose active set contains
- * every everywhere-tight constraint) are classical LP theorems, cited via
- * `provedIn` (Schrijver Cor. 7.1g; Goldman–Tucker 1956). T2 (the shift
- * decomposition) is proved in Lean with Sub-lemma 2.1 as an explicit
- * hypothesis: `theorem_2_shift_decomposition_of_zero_gap`.
+ * every everywhere-tight constraint) are proved in Lean for the
+ * partition-indexed program (`QOU.Confinement.GoldmanTucker`: Farkas →
+ * strong duality with attainment → Goldman–Tucker strict complementarity).
+ * T2 (the shift decomposition) is proved with Sub-lemma 2.1 as an explicit
+ * hypothesis. `confinement_nf_partial_proof` states all three parts.
  */
 export default proposition({
   label: "prop:confinement-nf-partial-proof",
@@ -19,13 +20,7 @@ export default proposition({
   ],
   proofs: ["prf:confinement-nf-partial-proof"],
   cites: ["schrijver1986theory", "goldman-tucker1956", "macdonald1995"],
-  provedIn: {
-    cite: "schrijver1986theory",
-    locator:
-      "Ch. 7: Corollary 7.1g (duality theorem of linear programming, giving T_3) and §7.9 (complementary slackness). T_1 rests on the strict complementary slackness theorem, proved in goldman-tucker1956 (pp. 53–97): every feasible bounded LP has a strictly complementary pair of optimal solutions",
-  },
-  tracking: ["qou-wsyv"],
-  lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_2_shift_decomposition_of_zero_gap" },
+  lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof" },
   tags: [
     "lp-duality",
     "complementary-slackness",
@@ -44,7 +39,12 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-14",
-      body: "Cited result (case (c)) with its block-specific step proved. Parts 1 ($T_3$, LP strong duality) and 2 ($T_1$, via Goldman–Tucker strict complementarity) are classical and cited (`provedIn` schrijver1986theory); the locator was corrected from \"§7.2 / §7.4 / §7.9\" to Corollary 7.1g (duality theorem) and §7.9 (complementary slackness), the two numbers checked against a set of lecture notes that cite Schrijver by them; the section of the strict form is given at chapter level because it could not be checked. Standard-form LP strong duality is already machine-checked as `QOU.Optimization.lp_strong_duality_uncond`; specialising it to this program and formalising Goldman–Tucker needs a tracking bean. Part 3 ($T_2$) is proved in Lean: `lean.ref` moved from `theorem_3_strong_duality` (a projection of the class `HasFiniteLPDuality`, which carries the cited theorem) to `QOU.BraidKnot.ConfinementNFPartial.theorem_2_shift_decomposition_of_zero_gap`, with the corollary `theorem_2_shift_decomposition_of_lpDuality` for a library LP; axioms `propext`, `Classical.choice`, `Quot.sound`. The old vacuous `theorem_2_shift_decomposition` and its uninhabited class `HasBranchingBlockLemma` stay in the file, flagged by `hasBranchingBlockLemma_isEmpty`.",
+      body: "Proved (bean qou-wsyv). All three parts are machine-checked: `lean.ref` is `QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof`, stated for the program indexed by `Nat.Partition n` with the single hypothesis `b ≥ 0`; part 3 keeps Sub-lemma 2.1 as a hypothesis, as the statement does. Parts 1 and 2 come from the new module `QOU.Confinement.GoldmanTucker` over ℝ: `farkas_fintype` (Farkas for inequality systems over finite index types, transported from `FinitelyGeneratedConeClosed.farkas_inequality`), `exists_optimal_pair` (both programs feasible ⇒ an optimal pair with equal objectives, attainment included, no compactness), `homog_cert` and `row_dichotomy` (per constraint: a slack primal optimum or a positively priced dual optimum), `goldman_tucker` (averaging over the constraints), and `PartitionLP.strict_complementary_optimum`. Axioms `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. `provedIn` (Schrijver Cor. 7.1g / §7.9, goldman-tucker1956) and `tracking` removed; both references stay in `cites`. The base field is ℝ because the Farkas lemma used is proved by Euclidean separation; a version over an arbitrary ordered field (Fourier–Motzkin) is not done.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-14",
+      body: "[Superseded 2026-12-14: parts 1 and 2 are proved in Lean, see the status note above.] Cited result (case (c)) with its block-specific step proved. Parts 1 ($T_3$, LP strong duality) and 2 ($T_1$, via Goldman–Tucker strict complementarity) are classical and cited (`provedIn` schrijver1986theory); the locator was corrected from \"§7.2 / §7.4 / §7.9\" to Corollary 7.1g (duality theorem) and §7.9 (complementary slackness), the two numbers checked against a set of lecture notes that cite Schrijver by them; the section of the strict form is given at chapter level because it could not be checked. Standard-form LP strong duality is already machine-checked as `QOU.Optimization.lp_strong_duality_uncond`; specialising it to this program and formalising Goldman–Tucker needs a tracking bean. Part 3 ($T_2$) is proved in Lean: `lean.ref` moved from `theorem_3_strong_duality` (a projection of the class `HasFiniteLPDuality`, which carries the cited theorem) to `QOU.BraidKnot.ConfinementNFPartial.theorem_2_shift_decomposition_of_zero_gap`, with the corollary `theorem_2_shift_decomposition_of_lpDuality` for a library LP; axioms `propext`, `Classical.choice`, `Quot.sound`. The old vacuous `theorem_2_shift_decomposition` and its uninhabited class `HasBranchingBlockLemma` stay in the file, flagged by `hasBranchingBlockLemma_isEmpty`.",
     },
     {
       kind: "note",
