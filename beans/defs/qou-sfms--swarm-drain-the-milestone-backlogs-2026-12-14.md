@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:53:08Z
+updated_at: 2026-12-14T23:57:02Z
 parent: qou-swrm
 ---
 
@@ -59,3 +59,5 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 - 2026-12-14 23:53Z batch-B thread, physics/SM rows + chore + cards: Physics scope (qou-0uga) and SM closure (qou-htfv) rows of batch C: 192 rows, 188 todo (C had closed 4). All 188 checked against main and merged PRs; 35 with merged-PR evidence newer than their last note read by hand; none finished on main, 0 completed, 0 scrapped (the 15 beans C filed into qou-0uga/qou-4iop stay with C). Chore qou-8s7o completed: 0 live `axiom` declarations in any folio Lean file on main bef0c2941 (comment-aware scan with a positive control). Theme cards for batch B math (drafts, NOT posted to the owner; manager decides): /mnt/project-files/milestone-drain-2026-12-14/batch-B-theme-cards.md. Recommended order: (1) Hecke foundation over a general ring: Murphy spanning 3.14, basis theorem, close #12956 (qou-phir, 4lft, img9, csgy, oyty, ltwg, t5wl, mhx0, tqab, k5jt, 0fmb); (2) unconditional Vol(4₁)/Vol(5₂) via the Poincaré polyhedron input for the two explicit domains (qou-5gai, 8mtd, b84o, w3eg, ct0m, p494, sd8y, 1vu3, w61k); (3) conjecture carriers as typed statements, one PR per wave (qou-hprp, k7ra, k7rb, 27ys, cj01-cj07, ewc4, n2un, fpjy). Batch B totals unchanged: 514 open.
 - 2026-12-14 batch A non-math rows (thread 'Drain the stability backlog chores'): 72 rows, 16 already reconciled by the A thread, 56 checked here. Closed on evidence 1 (qou-cdh4); re-measured and left open 1 (qou-eg4l: named site fixed by adb97b5d36, one print-only site left in markov_substrate_realizer.py:306). The other 54 are tagged non-math by title keyword but each would move a witness number, a Lean statement or a published value (2H attacks, q0 anchor migration, convention-D migration, float64 ratchets, EM linking); left todo for the A thread / card W. No PR: no batch A row is a chore that changes no number.
+
+- 2026-12-14 23:59Z manager: owner tapped Poincaré input (ownership question now with owner: hyperbolic-library plan #14409 holds H5/H6) and typed-Prop carriers (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgW1mwwdggZsJE93dbdKhxGB). Hecke card withdrawn (#14416 merged Murphy basis); re-scoped card 1 (sl3 faithfulness + #12956) to owner. D cards W/C taken as manager calls (option A, no content change); L queued.
