@@ -17,5 +17,10 @@ export default conjecture({
       date: "2026-12-07",
       body: "Tracked by bean qou-sd9s: what proves, refutes or supersedes this conjecture.",
     },
+    {
+      kind: "status",
+      date: "2026-12-14",
+      body: "Owner card 2026-12-14 19:37Z, \"Label as derived leading order\": Vol(4_1)/hbar_q^2 is the derived leading term of the connector's derivative readout; the exact use at q0 stays a calibration (the truncation). No number moves. Bean qou-sd9s.",
+    },
   ],
 });
