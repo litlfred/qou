@@ -1476,3 +1476,53 @@ Claimed 2026-12-13 12:10Z. Goal: ONE ledger of every QOU standard-model term (26
 
 ### Derived-vs-Conditional audit (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuPeBmdRBni5JZUVQRXh3EgR, 2026-12-13)
 Bean qou-zjf8 (in-progress). Branch claude/project-thread-xwrzr2. Findings: none of the 13 Derived scorecard rows passes the strict rule (sorry-free, no uninstantiated class, no choice); muon bare row (+211 ppb, Conditional) present since 2026-11-24; Type-B muon (-1.025 ppb) Conditional, stale Derived wording in 5 places; wording PR + owner cards to follow.
+
+## Thread "Derive weak-mixing running period (Opus)" (cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC), update 2026-12-14 11:15Z
+
+Updated 2026-12-14 11:13Z (replaces earlier text; history is in git and the beans).
+
+## PRs
+- PR 14238 (open, issue 14237): branch claude/project-thread-khcufq, head 63fa9d72d. Handed to merge steward; CI green.
+  Probe dir computations/probes/averaged_strong_readout_budget/ (PREREGISTRATION.md items 1-5 + addenda 1-4,
+  RESULTS.md, averaged_strong_readout_probe.py, ground_state_check.py, ground_state_readout.py, exact_maximum_ip.py).
+  Lean QOU/Nuclear/ArrangementComplementSymmetry.lean (sorry-free): averaged and max readouts are mirror symmetric.
+- PR 14232 merged (matrix-free tower, charge-symmetry H1/H2). PR 14202 merged (port cap, vacuum ring negatives).
+- PR 14065 open: Λ/f_π options; step 3 blocked (no structural pivot), bean qou-377n.
+
+## Results this session (2026-12-14)
+- Averaged (uniform over C(A,Z) arrangements) strong readout: mean |err| 9.35% -> 30.35% (3547 AME nuclides). Worse.
+- Uniform average IS the z_D Markov/quantum trace in the fixed-Z sector for any diagonal (cell-count) operator
+  (each strand weight q^{+-1}, constant at fixed Z). So "weight by y_lambda" adds nothing for cell counts.
+- Ground-state (max over arrangements) readout, swap search, lower bound: A 17-56 9.67->8.10%, 57-150 7.47->6.54%,
+  151-300 2.26->1.81%; A 2-16 mean dominated by 5Be (AME 0.09 MeV). Light nuclei overbind neutron-rich (13Li +59%).
+- Exact integer program (HiGHS, /tmp/ip.log, still running at 11:13Z): swap search is NOT optimal; IP beats it by
+  1.5-10 MeV for most nuclides. RESULTS.md and the Addendum-3 table must be redone with IP values when it finishes.
+
+## Owner direction 2026-12-14 ~11:00-11:12Z
+- Owner asked where the error comes from (definitions of mass via non-abelian Stokes + trace, and binding),
+  whether binding uses complex geometry / Jones polynomial, whether strand averaging is weighted properly.
+  Answer: production strong part is letter-level cell counting with one fixed arrangement; no volume, no
+  link invariant beyond b_pair; violates owner ruling 2026-12-13 19:14Z (no word dependence).
+- Owner chose route A (card): binding from the Jones polynomial / Markov trace at z_D of the nucleus closure, A<=6,
+  "do things properly".
+- Existing corpus negative: gamma_gamma_bond_is_pair_independent witness, bond G^3 gives mu ~1.0006-1.0011 for all
+  pairs (every pair slightly unbound; deuteron ~ -0.003 MeV vs +2.22), b3 ~ -6e-7 for 3He/3H.
+- Definition gap found: G^3 = (s2 s3^-1)^3 sits partly inside the second block, so pn and np are DIFFERENT links;
+  the nucleon "ud" letter is (s + s^-1)/2 (skein average); bonds between non-adjacent nucleons are undefined.
+- Owner card 11:12Z chose "1: average over bond placements": the nucleus link is the average over its bond
+  placements (deuteron = average of pn and np links; chains averaged over orderings). Backup: N26 nucleon classes.
+  Route-A prereg being written next.
+
+## Coordination
+- N26 thread (cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U): reuse its trace normalisation
+  (convention D, tr(1)=1, Ocneanu y_lambda, two-row TL exact; QOU/MassTheory/NucleonCharacterChannels.lean on
+  branch claude/project-thread-z5xvy2, unpushed until PR 14230 merges); do not use `net`; exact sympy with
+  q0 = Rational(Q_50_DIGIT_STR), no mp.dps.
+
+## Beans
+- qou-i9et (charge symmetry, open), qou-377n (Λ/f_π), qou-6ldx (port cap), qou-brng (extensive term, open).
+
+## Next
+1. Write route-A prereg (placement average, A=2 and chains A=3,4) in a new probe dir, commit before running.
+2. When /tmp/ip.log finishes: commit ground-state-exact-maximum witness, update RESULTS.md, gates, PR comment.
+- 11:12Z owner (in N26 thread): placement average is only a start; keep symmetric bond and N26 classes as backups (one may be right); look at the weak vertex's one-sided averaging from braiding ((1+o)^-2, PR 12419): test a braiding-oriented pn/np weighting too, report all.
