@@ -16,8 +16,7 @@ hyperbolic. KVC was conjectured by Kashaev [`kashaev1997`] and reformulated
 in terms of the colored Jones polynomial by Murakami–Murakami
 [`murakami-murakami2001`]. It is **open in general**. For the Kashaev invariant it is proved for
 the figure-eight knot $4_1$ \cite{andersen-hansen2006} and the Borromean
-rings \cite{garoufalidis-le-2011, vanderveen2008} (both treated in
-[the volume conjecture for $4_1$ and the Borromean rings](#thm:volume-conjecture-figure-eight-borromean)),
+rings \cite{garoufalidis-le-2011, vanderveen2008},
 for $5_2$ \cite{ohtsuki2016}, for the knots $6_1, 6_2, 6_3$
 \cite{ohtsuki-yokota2018}, for the hyperbolic knots with seven crossings
 \cite{ohtsuki2017-seven-crossings}, and for the twist knots

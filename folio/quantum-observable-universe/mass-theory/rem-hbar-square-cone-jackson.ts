@@ -9,6 +9,7 @@ export default remark({
   cites: ["zagier-dilogarithm", "thurston1978"],
   tags: ["cal-2", "muon", "jackson-derivative", "angular-momentum", "punctured-torus-bundle", "open-derivation"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"Three facts are cited, not proved here.\" and \"Every step above is proved in Lean except the three cited facts about $D$ and the identification of the connector's bundle.\"" },
     {
       kind: "status",
       date: "2026-12-14",
