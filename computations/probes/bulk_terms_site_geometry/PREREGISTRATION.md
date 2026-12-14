@@ -1,0 +1,83 @@
+# Preregistration: the bulk terms on the site-sum geometry (route 4 of gap 3)
+
+Committed and pushed before any code in this directory runs. Scope (a): nothing wired, nothing Derived, no measured
+value enters a model number or a proof. AME2020 is the comparison boundary only.
+
+## Context
+
+The site-sum Coulomb (branch `claude/coulomb-site-sum-radii-2026-12-14`, `coulomb_fcc_site_radii/RESULTS.md`) puts the
+nucleons on the FCC sites at spacing d = (3/2)·λ̄_π. Charge radii select that spacing on their own, and the Coulomb
+isobar slope κ_C goes from +0.135 to −0.020. With every other arm_4 term held, the Z-independent residual over the
+2,150 measured bulk nuclides is dB = g_v·A + g_s·A^(2/3) with g_v = −0.858, g_s = +2.54 MeV (arm X½), the same pair
+T10 of PR #14257 found at c_fcc. The analysis of the structural gaps (route 4) asks for the bulk terms to be
+re-derived at this geometry before any binding or Q-value score can test the Coulomb.
+
+## Literature first
+
+* Weizsäcker 1935, Bethe–Bacher 1936: B = a_v A − a_s A^(2/3) − … (comparison only).
+* Wigner 1937 (SU(4) saturation) and Hafstad–Teller 1938 (constant per α–α contact): the corpus's strong-volume
+  deficit map (`docs/audits/2026-12-05-strong-volume-deficit-map.md`) places the missing strong binding in contacts
+  the three-strand cap does not count.
+* Slater, Phys. Rev. 81 (1951) 385; Bethe, Rev. Mod. Phys. 8 (1936); Myers–Swiatecki 1966 and Möller et al. FRDM
+  (ADNDT 109–110, 2016): the Coulomb exchange (antisymmetry) correction
+  E_x = −(3/4)(3/(2π))^(2/3)·e²·Z^(4/3)/R for a uniform proton gas of radius R. FRDM carries it as its c₄ term.
+* Fermi gas with spin–isospin degeneracy 4: k_F³ = (3π²/2)ρ, ε_F = ħ²k_F²/(2m).
+* Nolen–Schiffer 1969: direct Coulomb with the measured radius overshoots mirror splits by 5–10 %; exchange is one
+  of the standard contributions to that anomaly.
+
+## What production does now (read from the code, no run)
+
+* Volume and surface: a_vol, a_surf are the two-term regression of the model's own TFCG cluster energy per nucleon,
+  y(A) = a_vol − a_surf·A^(−1/3), over the eight closed FCC shells A = 68 … 312. The cluster energy is topological
+  (q-weights on cells); it does not depend on the spacing. No measured value enters it.
+* Three different densities sit in arm_4 side by side:
+  1. Coulomb: uniform ball with R = λ̄_π·A^(1/3) (c = 1), ρ = 3/(4π) λ̄_π⁻³ = 0.239 λ̄_π⁻³.
+  2. Symmetry: a_kin_fcc = (1/6)(3π²/4)^(2/3)·m_π²/m_p is ε_F/3 at ρ = 1/2 λ̄_π⁻³ (cubic cell 2λ̄_π, NN spacing
+     √2·λ̄_π).
+  3. Site sum: NN spacing (3/2)·λ̄_π, ρ_s = √2/d³ = 16√2/27 · (1/2) = 0.419 λ̄_π⁻³ (the r0_fcc of the producer, unused
+     there).
+
+## Arms (all on X½: site-sum Coulomb, spread Y½, spacing D2, every other term as in arm_4)
+
+* **B0** X½ reproduction. Must reproduce `compensation-X_half.json` (binding 4.41 %, g_v −0.858, g_s +2.54).
+* **B1 one density.** a_kin evaluated at ρ_s instead of ρ = 1/2: a_kin → a_kin·(ρ_s/(1/2))^(2/3) =
+  a_kin·(16√2/27)^(2/3) = 0.8889·a_kin, everywhere arm_4 uses a_kin_fcc (bulk symmetry term and the Q_β
+  symmetry term). The κ_ss surface-stiffness factor is unchanged (it carries no density).
+* **B2 Coulomb exchange.** E_x(Z, A) = −(3/4)(3/(2π))^(2/3)·α_q ħc·Z^(4/3)/R_s(A), R_s = (3A/(4πρ_s))^(1/3)·d-units,
+  added to the site-sum E_C wherever arm_4 uses E_C (binding, Bohr–Wheeler coefficients, Q-values). Caveat stated
+  in advance: the site sum already drops the self-pair (Z(Z−1)), and LDA exchange also removes a self-interaction,
+  so B2 double-counts roughly (3/5)e²Z/R (≈ 10 MeV at ²⁰⁸Pb). Reported, not corrected.
+* **B12** B1 and B2 together.
+
+Nothing is tuned. Each arm is one fixed formula.
+
+## Diagnostics (no AME)
+
+* **G1 class shapes.** Over the eight production shells, the two-term regression count(A)/A = n_v − n_s·A^(−1/3) of
+  raw geometric classes: NN contacts, second- and third-neighbour pairs, tetrahedra, complete octahedra, and
+  tetrahedron–octahedron face-sharing pairs. Ratio n_s/n_v reported per class.
+* **G2 required ratio.** g_s/|g_v| from each arm's residual (2.95 for X½). A single added contact class with
+  positive weight w closes the residual only if its n_s/n_v equals this ratio and w·n_v = |g_v|.
+* **G3 shape of the residual.** Over the same 2,150 bulk nuclides, fit dB on (A, A^(2/3)), (A, Z²/A^(1/3)) and
+  (A^(2/3), Z²/A^(1/3)), and report the rms of each. A Coulomb-shaped pair that fits as well as the liquid-drop pair
+  says the residual is not separable into volume and surface on these data.
+
+## Predictions (written before any run)
+
+* **P1 (B0)** reproduces X½ to ≤ 0.01 % binding median and ≤ 0.005 MeV in g_v.
+* **P2 (B1)** κ_S rises from 0.103 to 0.15–0.25 (the symmetry cost falls by 11 % and was already about 10 % too weak);
+  binding median between 3.5 and 4.4 %; |g_v| changes by less than 0.15.
+* **P3 (B2)** ΔB(²⁰⁸Pb) between +25 and +40 MeV; κ_C rises from −0.020 to between 0.00 and +0.06; binding median
+  between 2.5 and 4.0 %; g_v moves toward zero by 0.1 to 0.3.
+* **P4 (B12)** does not close the gap: |g_v| > 0.3 and binding median > 1.5 %.
+* **P5 (G1)** no raw class has n_s/n_v ≥ 2.5 except possibly the longest-reach pairs (third neighbour); NN contacts
+  and inter-quartet-like contacts stay near 1.2–1.3, octahedra near 1.8–2.2.
+* **P6 (G3)** (A, Z²/A^(1/3)) fits with rms within 10 % of (A, A^(2/3)).
+
+## What would count
+
+* A closing arm needs |g_v| ≤ 0.3, |g_s| ≤ 0.8, binding median ≤ 1.0 % and Q_α, Q_β medians no worse than production
+  (18.4 %, 9.63 %). None is expected. Whatever the outcome, no arm is selected or wired; a passing arm would go to the
+  owner as a card.
+* Failures are recorded as they come; any later change to a formula above is an addendum with the reason, pushed
+  before the rerun.
