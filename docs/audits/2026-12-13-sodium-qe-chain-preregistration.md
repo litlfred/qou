@@ -98,4 +98,57 @@ approximations below act in the direction of a high ρ, so the pass should be re
 It shows that standard DFT plus a Ziman–Allen transport formula, fed α, m_e and 23 m_p, puts
 sodium's room-temperature resistivity within about 20 % of the measured value. It tests DFT,
 not QOU: QOU supplies the three numbers and nothing else, and no step here enters a proof.
-A scope-(a) note: the EPW route as preregistered remains unrun because of the build defect.
+A scope-(a) note: the EPW route as preregistered was unrun at this point; the next section runs it.
+
+## EPW retry (2026-12-14, owner "All": retry the preregistered EPW step)
+
+**Result: EPW ran end to end. ρ(295 K) = 3.35 μΩ·cm against 4.77 μΩ·cm, −29.8 %. That is
+outside the 25 % bar, so the preregistered EPW route FAILS, narrowly.** It is a scope-(a)
+negative for this chain alone: one DFT setup and one transport formula, at one grid size.
+
+| Quantity | EPW (norm-conserving, 20³ fine grids) | ph.x fallback (above) |
+|---|---|---|
+| λ | 0.178 | 0.183–0.188 |
+| λ_tr | **0.107** | not computed (α²F_tr ≈ α²F assumed, so λ_tr ≈ λ) |
+| ρ(80 K) | 0.71 μΩ·cm | 1.18–1.21 |
+| ρ(200 K) | 2.22 μΩ·cm | 3.77–3.87 |
+| ρ(295 K) | **3.35 μΩ·cm (−29.8 %)** | 5.71–5.87 (+20 to +23 %) |
+
+Check: our own Allen script (`resistivity_from_a2f.py`, mpmath), fed EPW's α²F_tr, gives
+3.3505 μΩ·cm at 295 K, the same as EPW's `na.res` (3.350). Fed EPW's plain α²F, it gives
+5.55 μΩ·cm, close to the ph.x fallback. So the two routes agree on the coupling, and the
+whole difference is the transport weight (1 − v·v′/v²): λ_tr/λ = 0.60 here. **The earlier pass
+came from the approximation α²F_tr ≈ α²F, not from the physics.** That was the declared main
+deviation. With it removed, the chain misses on the low side. A low miss is the direction
+of the bias stated in advance (a zero-temperature lattice, so stiffer phonons).
+
+### Why EPW crashed before, and the fix
+
+Every earlier EPW crash had one cause, and it was my input error, not an EPW limitation.
+The nscf input set `nosym = .true.`, so the saved data carried 1 symmetry. EPW 7.4
+regenerates its irreducible coarse q list with that `nsym`. It also sizes `gmapsym`/`eigv`
+with it, then rebuilds the 48 crystal symmetries and writes 48 columns into arrays sized
+for 1. The result is heap corruption at "Symmetries of crystal: 48", whatever the potential
+(ultrasoft, PAW or norm-conserving) and whatever the build (conda 7.4 and 7.6, source
+7.4.1). EPW does not check for this. The fix was to drop `nosym`/`noinv` from the nscf;
+the explicit 12³ list is used as given. Two real QE defects were found on the way, and
+the reallocation guard is kept. All three are in `nc_epw/qe741_patches.md`.
+
+### Further deviations (EPW run only)
+
+5. **Pseudopotential.** A valence-only norm-conserving Na (3s with a nonlinear core
+   correction, `ld1.x`, TM, PBE) was used, not the preregistered 2s2p3s one (that one
+   failed, deviation 1). Its checks: a0 = 7.9068 bohr = 4.184 Å (−0.97 %, passes the 2 %
+   bar); N-point phonons at 60 Ry are 28.1 / 87.1 / 128.0 cm⁻¹, against PAW 28.0 / 86.7 /
+   128.4. The EPW chain was run at a = 7.9325 bohr, the lattice the fallback used, so the
+   two routes compare at the same geometry.
+6. **Settings.** scf k 8³, 60/240 Ry; ph 6³; nscf 12³ (20 bands); Wannier 4 functions
+   (s, p) with a frozen window up to E_F + 4 eV; fine grids 20³ k and 20³ q; Fermi window
+   0.5 eV; electron smearing 0.05 eV. The resistivity is EPW's isotropic lowest-order
+   (Ziman/Allen) formula with the free-electron density, which is the preregistered formula.
+7. **Convergence.** One refinement step (24³ k and q, reusing the Wannier matrix elements)
+   is running. Its result will be added here.
+
+Files: `computations/probes/sodium_qe_chain/nc_epw/` (inputs, EOS, N-point check,
+`epw_res_rho_T.dat`, `epw_a2f_tr.dat`, `epw_a2f.dat`, run excerpt, patch notes).
+

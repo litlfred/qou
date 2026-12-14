@@ -3,7 +3,7 @@
  /
  &system
    ibrav=3, celldm(1)=7.9325, nat=1, ntyp=1, ecutwfc=60, ecutrho=240,
-   occupations='smearing', smearing='mv', degauss=0.02, nbnd=20, nosym=.true., noinv=.true.
+   occupations='smearing', smearing='mv', degauss=0.02, nbnd=20
  /
  &electrons
    conv_thr=1d-11
