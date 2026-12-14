@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fusion-rule-semisimple",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fusion-rule-semisimple",
+  "kind": "proposition",
+  "title": "Fusion rule with semisimplicity: the two-strand centraliser is R × R",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/conj-fundamental-object-simple"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fusion-rule-semisimple"
+  ],
+  "tags": [
+    "fusion",
+    "temperley-lieb",
+    "semisimple",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.fusion_of_monoidal_fibre",
+  "text": "fusion-rule-semisimple.md",
+  "provenance": "authored"
+}
