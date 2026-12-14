@@ -1,4 +1,4 @@
-The proposition contains two different claims, and only one of them is a theorem. The first is the boxed inequality $[A-1]_q! > [2]_q^{A-1}$, a statement about quantum integers that we prove exactly: it holds precisely when $A \geq 5$, for every $q > 1$. The second is the reading of that inequality as the point where the Markov trace of the nuclear normal form changes sign. That link is a heuristic comparison, supported by the sequential build, and we say below where the argument stops being a proof. Throughout, $q > 1$ and $[k]_q = (q^k - q^{-k})/(q - q^{-1})$.
+The proposition contains two different claims, and only one of them is a theorem. The first is the boxed inequality $[A-1]_q! > [2]_q^{A-1}$, a statement about quantum integers proved exactly below: it holds precisely when $A \geq 5$, for every $q > 1$. The second is the reading of that inequality as the point where the Markov trace of the nuclear normal form changes sign. That link is a heuristic comparison, supported by the sequential build, and the argument below marks where it stops being a proof. Throughout, $q > 1$ and $[k]_q = (q^k - q^{-k})/(q - q^{-1})$.
 
 ## Positivity of the product
 
@@ -8,7 +8,7 @@ For a chain of one crossing type, the product $M^{(i)}$ is the power $T^{k_i}$ o
 
 ## The boxed inequality
 
-We compare $[A-1]_q!$ with $[2]_q^{A-1}$ one value of $A$ at a time, using the Clebsch--Gordan rule $[m]_q[n]_q = \sum_{j=0}^{\min(m,n)-1}[m+n-1-2j]_q$. Its first case, $[2]_q^2 = [3]_q + 1$, is what makes the small cases fail.
+The comparison of $[A-1]_q!$ with $[2]_q^{A-1}$ goes one value of $A$ at a time, using the Clebsch--Gordan rule $[m]_q[n]_q = \sum_{j=0}^{\min(m,n)-1}[m+n-1-2j]_q$. Its first case, $[2]_q^2 = [3]_q + 1$, is what makes the small cases fail.
 
 - $A = 2$: the inequality reads $1 > [2]_q$, false since $[2]_q = q + q^{-1} > 2$.
 - $A = 3$: it reads $[2]_q > [2]_q^2$, false.
@@ -27,6 +27,6 @@ The threshold does not move with $q$. At $q = 1$ the comparison becomes $(A-1)! 
 
 The heuristic is a count of terms against a weight. The Hecke normal form of the nucleus has up to $A!$ terms ([shell closure](#prop:shell-closure-normal-form)), and as nucleons are added the Yang--Baxter reductions spread the coefficient of the dominant word over many reduced words of mixed sign. [Table 3](#tbl:skein-finiteness-bound-table3-data) records this as the fraction of $\sum_w |c_w|$ lost to cancellation in the trace. When the number of competing words grows factorially and the weight of the dominant word grows only geometrically, cancellation eventually overturns the dominant term and the trace changes sign.
 
-Made literal, this count compares $(A-1)!$ with the inverse Markov weight $z^{-(A-1)}$, and at $z = q^3/(q^2+1)$ that is $\bigl([2]_q\,q^{-2}\bigr)^{A-1}$. The boxed inequality is a different comparison: it is the $q$-deformation of $(A-1)! > 2^{A-1}$, obtained by replacing each integer by its quantum integer. We do not derive the boxed form from the trace estimate. That replacement is the gap, and it is why the proposition presents the inequality as a heuristic comparison.
+Made literal, this count compares $(A-1)!$ with the inverse Markov weight $z^{-(A-1)}$, and at $z = q^3/(q^2+1)$ that is $\bigl([2]_q\,q^{-2}\bigr)^{A-1}$. The boxed inequality is a different comparison: it is the $q$-deformation of $(A-1)! > 2^{A-1}$, obtained by replacing each integer by its quantum integer. The boxed form is not derived from the trace estimate. That replacement is the gap, and it is why the proposition presents the inequality as a heuristic comparison.
 
 Two further points keep the claims apart. First, the sign change in Table 2 at $A = 6$ is a sign change of the trace of the full nuclear normal form, a sum over reduced words, and not of the product $\prod_i\hat{V}_i$, which is positive whenever its factors are. Second, the sign change one step after the threshold $A = 5$, and the re-stabilisation at shell closures, are results of the sequential build with the alternating filling, proton first. They are numerical observations and are not consequences of the inequality proved above. $\square$
