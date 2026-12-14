@@ -81,3 +81,20 @@ Nothing is tuned. Each arm is one fixed formula.
   owner as a card.
 * Failures are recorded as they come; any later change to a formula above is an addendum with the reason, pushed
   before the rerun.
+
+## Addendum 1 (pushed after B0–B12 ran, before the runs it names)
+
+G3 came out far from P6: on X½ the residual fits (A, Z²/A^(1/3)) with rms 2.15 MeV against 5.85 MeV for
+(A, A^(2/3)), with a volume coefficient of only −0.039 MeV. The deficit grows like A^(5/3) along the valley, which
+no volume or surface term can do, while the Coulomb isobar slope (κ_C) is right. Two exploratory diagnostics follow,
+labelled exploratory because they were chosen after seeing G3:
+
+* **G4** the same residual-shape fits for production C0 (ball Coulomb, c = 1), so the X½ residual can be read as
+  "C0 residual + change of Coulomb", and the fits (A, A^(2/3), (N−Z)²/A), (A, A^(5/3)), (A, A^(2/3), Z²/A^(1/3)) on
+  every arm.
+* **G5** the A-trend of the site-sum E_C against the c = 1 ball along the measured valley (no AME energy), to see
+  whether the A^(5/3) deficit is just the difference of the two Coulomb energies.
+
+Expectation written now: G4 shows C0 with a small (A, Z²/A^(1/3)) Coulomb coefficient of the opposite sign, so the
+deficit on X½ is mostly the Coulomb change itself, and the bulk terms were compensating the A-trend of the weak ball
+Coulomb, not its isobar slope. No new arm is scored for binding from these.
