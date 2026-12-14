@@ -342,3 +342,22 @@ Also report the Spearman correlation of β₂ with β* over bulk nuclides (A ≥
 - **P16d.** R* keeps the Pb fix, with |Pb Q_α| ≤ 1.5 MeV.
 
 If P16a and P16b hold, the deformation source disagrees with the shell's own preference. A consistent treatment would then need a stiffness, meaning a macroscopic deformation energy minimised together with δE(β), as Brack et al. do. That points back to the absent derived E_s and E_C noted in `DeformedShellQuadrupole.lean`. Diagnostic only.
+
+## Addendum 14 (written 2026-12-14, after T16 and before T17 is run): spin–orbit strength, with a correction
+
+**Correction to the T14/T15 reading** (RESULTS, "Reading for T14 and T15 together"). I wrote that the corpus spin–orbit is "about five times too weak". That was not computed. Against the literature:
+- The Nilsson / modified oscillator spin–orbit is −2κħω·ℓ·s, with κ ≈ 0.064 (Nilsson) or k = 0.07–0.08 (the MHO values in Raychev et al.). That is a coefficient of −0.13 to −0.16ħω.
+- The corpus C = −(q₀ − 1) = −0.110ħω, which is **70–85 % of the Nilsson strength, not a fifth**.
+- The same C in the folded-Yukawa well already gives minima at 28, 50, 82 and 126 for A = 208 (`conj:folded-yukawa-shell-term`).
+
+So spin–orbit strength is not what fails in T14. The first-order q-term −τ·l(l + 1)ħω has τ = ln q₀ = 0.104. That is about 5× the τ = 0.022 that Raychev et al. matched to the MHO spectrum near ²⁰⁸Pb, so the l² term is about 5× too strong at q₀.
+
+**Literature.** Raychev, Roussev, Lo Iudice, Terziev, J. Phys. G 24 (1998) 1931 (nucl-th/9709034), eq. 48:
+E = ħω₀{[n]q^(n+1) − (q(q − q⁻¹)/[2])[ℓ][ℓ + 1] − κ([j][j + 1] − [ℓ][ℓ + 1] − [½][3/2] − ((q − q⁻¹)²/[2])[ℓ][ℓ + 1][½][3/2])}.
+Their q (τ = 0.0219) and ħω₀ were matched to the MHO near ²⁰⁸Pb, and κ is one constant for all shells.
+
+**T17.** Evaluate eq. 48 at q = q₀ with κ = −C/2 = (q₀ − 1)/2. This is the identification that makes the q → 1 limit −2κ·ℓ·s = C·ℓ·s. Report the 10 largest gaps up to 184. As a control, run the same with the q-terms switched off (plain oscillator + C·ℓ·s).
+- **P17a.** At q₀, at most 3 of the 7 nuclear magic numbers appear, because the l² term is too strong.
+- **P17b.** The control (no q-terms) gives at least 4 of 7, because spin–orbit alone at C suffices for 2, 8, 20 and 28.
+
+Diagnostic only. q = q₀ in this formula is an identification, not a derivation.
