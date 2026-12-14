@@ -396,6 +396,20 @@ lemma edge_param (Q : Polygon 𝕜 E) {m : ℕ} {σ : Fin (m + 1) → 𝕜} {γ 
     (by nlinarith [mul_le_mul_of_nonneg_right hr1 (sub_nonneg.mpr hab)])]
   module
 
+/-- **A point of a sampled edge lies on the parametrisation between the two sample times.** -/
+lemma mem_edge_time (Q : Polygon 𝕜 E) {m : ℕ} {σ : Fin (m + 1) → 𝕜} {γ Γ : 𝕜}
+    (hS : IsSampleN Q.n σ γ Γ) (hm : 2 ≤ m) {k : Fin (m + 1)} {a : E}
+    (ha : a ∈ (sampledG Q hm σ).edge k) :
+    ∃ x, σ k ≤ x ∧ x ≤ snext σ k ∧ a = paramG Q x := by
+  have h : a ∈ segment 𝕜 ((sampledG Q hm σ).v k)
+      ((sampledG Q hm σ).v ((sampledG Q hm σ).next k)) := ha
+  rw [segment_eq_image'] at h
+  obtain ⟨r, ⟨hr0, hr1⟩, rfl⟩ := h
+  have hg : 0 ≤ snext σ k - σ k := (sub_pos.mpr (hS.lt_snext k)).le
+  refine ⟨σ k + r * (snext σ k - σ k), ?_, ?_, edge_param Q hS hm k hr0 hr1⟩
+  · nlinarith [mul_nonneg hr0 hg]
+  · nlinarith [mul_nonneg (sub_nonneg.mpr hr1) hg]
+
 end Sampled
 
 end QOU.Core.PLParamGeneric

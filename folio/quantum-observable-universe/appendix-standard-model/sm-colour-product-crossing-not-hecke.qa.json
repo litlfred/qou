@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b6d7416c9e2b",
+          "ts": "678f4a9a20de",
+          "lean": "3c27fafdeaed",
+          "lean_statement": "72d05162845e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-review-a0fab965",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T22:55:54.340Z",
+        "reviewed_sha": "9056f0baffe4419aedd7a110b6c7af4968ce50b5",
+        "evidence": "blind subagent review: statement match, proof PASS, scope and wording WARNs fixed; product_not_hecke corollary added",
+        "notes": "Lean lean-direct exit 0, axioms propext/Classical.choice/Quot.sound"
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T22:55:54.340Z"
+}

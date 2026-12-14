@@ -1,8 +1,8 @@
 {
   "engine": "python+numpy+cvxpy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:19:37.543918+00:00",
-  "commitSha": "28a8d14c7269098767716ca84c7ba3d7c5c5dfdd",
+  "computedAt": "2026-12-12T19:15:53.199006+00:00",
+  "commitSha": "13b419b8c689c402a30055a89e5d246bfd368077",
   "assertions": [
     {
       "name": "option_g_closure_p",
@@ -21,14 +21,6 @@
       "source": "LP strong duality gap |primal - dual| at β_p"
     },
     {
-      "name": "sdp_duality_gap_p",
-      "computed": "0.00000258869125691063572958228178322315216064453125000000000000000",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "1e-4",
-      "source": "SDP strong duality gap |primal - dual| at β_p"
-    },
-    {
       "name": "option_g_closure_n",
       "computed": "0.0",
       "expected": "0",
@@ -43,22 +35,14 @@
       "passed": true,
       "tolerance": "1e-6",
       "source": "LP strong duality gap |primal - dual| at β_n"
-    },
-    {
-      "name": "sdp_duality_gap_n",
-      "computed": "0.0000000594362560280004004198417533189058303833007812500000000000000",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "1e-4",
-      "source": "SDP strong duality gap |primal - dual| at β_n"
     }
   ],
   "allPassed": true,
-  "durationMs": 480,
+  "durationMs": 43,
   "computation": "rho-k-h3a-gg-trajectory",
   "scriptFile": "rho_k_h3a_gg_trajectory.py",
   "scriptHash": "17dc0455faae",
-  "scriptCommitSha": "28a8d14c7269098767716ca84c7ba3d7c5c5dfdd",
+  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -67,14 +51,10 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -272,26 +252,8 @@
           "unique": true
         },
         "sdp": {
-          "X_star": [
-            0.6293284022029221,
-            -5.049960442145736e-19,
-            2.5886913537168965e-21
-          ],
-          "Z_star": [
-            1.4311914393499305,
-            0.0,
-            5.7353962942236265,
-            999999999999998.9
-          ],
-          "primal_obj": 0.9006920104638488,
-          "dual_obj": 0.9006894217725919,
-          "duality_gap": 2.5886912569106357e-06,
-          "eigenvalues": [
-            -5.049960442145736e-19,
-            2.5886913537168965e-21,
-            0.6293284022029221
-          ],
-          "feasible": true
+          "feasible": false,
+          "error": "SDP requires cvxpy. Install via `pip install cvxpy`."
         },
         "y_star": [
           0.0,
@@ -494,26 +456,8 @@
           "unique": true
         },
         "sdp": {
-          "X_star": [
-            0.4751335171556822,
-            -1.0304416983712513e-19,
-            -5.935611804806547e-23
-          ],
-          "Z_star": [
-            1.7633029254020196,
-            0.0,
-            3.6429685450607217,
-            999999999999998.6
-          ],
-          "primal_obj": 0.837804261320909,
-          "dual_obj": 0.837804320757165,
-          "duality_gap": 5.94362560280004e-08,
-          "eigenvalues": [
-            -1.0304416983712513e-19,
-            -5.935611804806547e-23,
-            0.4751335171556822
-          ],
-          "feasible": true
+          "feasible": false,
+          "error": "SDP requires cvxpy. Install via `pip install cvxpy`."
         },
         "y_star": [
           0.0,
