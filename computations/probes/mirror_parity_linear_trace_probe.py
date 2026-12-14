@@ -76,8 +76,8 @@ def main() -> int:
     for name, Z, N, cls in ISOTOPES:
         n = 3 * (Z + N)
         t0w = time.time()
-        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=50)
-        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50)
+        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=50, max_rows=2)
+        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50, max_rows=2)
         p_atom = _parity(ta0, tai)
         p_free = _parity(tf0, tfi)
         d_par = (p_atom - p_free) if (p_atom is not None and p_free is not None) else None
