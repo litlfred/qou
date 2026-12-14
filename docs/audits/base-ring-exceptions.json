@@ -1563,6 +1563,11 @@
    "field-tactic": 5,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv K K ?m.57). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "MathlibExt/Hyperbolic/MoebiusOnePoint.lean": {
+   "field-class": 1,
+   "pr": "issue #14395 (hyperbolic 3-space library, milestone A1+A3)",
+   "reason": "Hand-reviewed 2026-12-14 under the ring-first rule: one file-level binder. The file is the field-level bridge from the ring-level brackets (MathlibExt/Hyperbolic/Bracket.lean, over CommRing) to the points of OnePoint K, and the statement fails over a ring: OnePoint K = K ∪ {∞} is P^1 only over a field (OnePoint.equivProjectivization needs DivisionRing); over Z the point (2:3) of P^1 is neither (t:1) nor (1:0) up to a unit, and crossRatio divides. Everything structural (shapes, Plücker, invariance, 3-transitivity, fourth vertex, edge equation) is proved over a CommRing in Bracket.lean and only transported here."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
