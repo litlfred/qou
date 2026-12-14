@@ -16,12 +16,9 @@ are diagnostics of the residual against AME2020 and feed nothing back.
 Usage: bulk_arms.py C0|B0|B1|B2|B12|M0|M2|JL|JM|O1|O2|O3|MO1   (C0 = production ball Coulomb, for the G4/G5 diagnostics)
 """
 import json
-import statistics as st
 import sys
-from collections import defaultdict
 from pathlib import Path
 
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
@@ -131,79 +128,9 @@ g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_terms_probe", "__file__": str
 exec(compile(src, str(PROD), "exec"), g)
 g["main"]()
 H = g["_H"]
-a4 = H["arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
-ame = {(e["Z"], e["N"]): e for e in json.loads((COMP / "data" / "ame2020.json").read_text())["entries"]}
-rows = []
-for (z, n), (ec, es) in H["terms"].items():
-    e = ame.get((z, n))
-    if not e or e.get("binding_energy_per_A_estimated") or e.get("binding_energy_per_A_keV") is None:
-        continue
-    a = z + n
-    rows.append((a, float(H["bmap"][(z, n)]) - float(e["binding_energy_per_A_keV"]) * a / 1000, float(ec), -float(es), z, n))
-band = lambda lo, hi: st.median([d for a, d, *_ in rows if lo <= a <= hi])  # noqa: E731
-# isobar refit (same as T4/T5 and compensation_arm.py)
-byA = defaultdict(list)
-for r in rows:
-    byA[r[0]].append(r)
-As = sorted(a for a, rs in byA.items() if a >= 100 and len(rs) >= 5)
-X, y = [], []
-for i, a in enumerate(As):
-    for _, d, ec, es, *_ in byA[a]:
-        oh = [0.0] * len(As)
-        oh[i] = 1.0
-        X.append(oh + [ec, es])
-        y.append(d)
-X, y = np.array(X), np.array(y)
-coef, *_ = np.linalg.lstsq(X, y, rcond=None)
-s2 = ((y - X @ coef) ** 2).sum() / (len(y) - X.shape[1])
-cov = s2 * np.linalg.inv(X.T @ X)
-# bulk gap and G3 residual shapes, measured bulk A >= 57
-cls = g["classify_nuclear_phase"]
-bulk = [(a, d, z) for a, d, _ec, _es, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"]
-Ab = np.array([a for a, _, _ in bulk], float)
-Zb = np.array([z for _, _, z in bulk], float)
-db = np.array([d for _, d, _ in bulk])
-
-
-def lsq(cols):
-    Xg = np.c_[tuple(cols)]
-    c, *_ = np.linalg.lstsq(Xg, db, rcond=None)
-    s2g = ((db - Xg @ c) ** 2).sum() / (len(db) - Xg.shape[1])
-    se = np.sqrt(np.diag(s2g * np.linalg.inv(Xg.T @ Xg)))
-    return [float(v) for v in c], [float(v) for v in se], float(np.sqrt(s2g))
-
-
-cg, seg, rms_g = lsq([Ab, Ab ** (2 / 3)])
-coul = Zb ** 2 / Ab ** (1 / 3)
-g3 = {"A,A^(2/3)": lsq([Ab, Ab ** (2 / 3)]), "A,Z^2/A^(1/3)": lsq([Ab, coul]),
-      "A^(2/3),Z^2/A^(1/3)": lsq([Ab ** (2 / 3), coul])}
-# G4 (addendum 1, exploratory)
-Nb = Ab - Zb
-g4 = {"A,A^(2/3),(N-Z)^2/A": lsq([Ab, Ab ** (2 / 3), (Nb - Zb) ** 2 / Ab]), "A,A^(5/3)": lsq([Ab, Ab ** (5 / 3)]),
-      "A,A^(2/3),Z^2/A^(1/3)": lsq([Ab, Ab ** (2 / 3), coul])}
-ec208 = [ec for a, _d, ec, _es, z, _n in rows if a == 208 and z == 82]
-out = {
-    "arm": arm, "site_sum_coulomb": SITE, "junction_ratio": JR, "octahedron_n_eff": NEFF, "a_kin_scale": AKIN_SCALE if USE_RHO else 1, "coulomb_exchange": USE_EX,
-    "E_x_208Pb_MeV": e_x(82, 208), "E_C_208Pb_MeV": ec208[0] if ec208 else None,
-    "a_vol_tfcg": H["a_vol"], "a_surf_tfcg": H["a_surf"], "min_cell_cap": MINCAP,
-    "binding_2548_median_pct": a4["binding_2548_median_pct"],
-    "light_A_le_16_median_abs_pct": st.median(
-        [abs(float(b) / (float(ame[k]["binding_energy_per_A_keV"]) * sum(k) / 1000) - 1) * 100
-         for k, b in H["bmap"].items() if sum(k) <= 16 and k in ame and not ame[k].get("binding_energy_per_A_estimated")
-         and ame[k].get("binding_energy_per_A_keV")]),
-    "signed_median_dB_MeV": {"A57-150": band(57, 150), "A151-208": band(151, 208), "A>208": band(209, 999)},
-    "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"],
-    "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"],
-    "qbeta_1013_unified_median_pct": a4["qbeta_1013_unified_median_pct"],
-    "isobar_refit": {"n": len(y), "kappa_C": coef[-2], "kappa_C_se": float(np.sqrt(cov[-2, -2])),
-                     "kappa_S": coef[-1], "kappa_S_se": float(np.sqrt(cov[-1, -1]))},
-    "bulk_gap": {"n": len(db), "g_v": cg[0], "g_v_se": seg[0], "g_s": cg[1], "g_s_se": seg[1], "rms_MeV": rms_g,
-                 "required_surface_over_volume": cg[1] / abs(cg[0])},
-    "G3_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g3.items()},
-    "G4_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g4.items()},
-    "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())},
-    "bulk_rows_A_Z_dB_EC": [[a, z, d, ec] for a, d, ec, _es, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"],
-}
-out["shell_def_pair_by_Z_N"] = {f"{z},{n}": [float(x) for x in v] for (z, n), v in sorted(H["shd"].items())}
-(Path("/tmp/bulk") / f"arm-{arm}-terms.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
-print(json.dumps(out, indent=1, default=float))
+# Only the two inputs addendum J reads are written (the isobar refit and residual-shape
+# diagnostics of the original bulk_arms.py are left out here).
+out = {"arm": arm,
+       "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())},
+       "shell_def_pair_by_Z_N": {f"{z},{n}": [float(x) for x in v] for (z, n), v in sorted(H["shd"].items())}}
+(Path("/tmp/bulk") / f"arm-{arm}-terms.json").write_text(json.dumps(out, indent=1) + "\n")

@@ -24,8 +24,9 @@ for p in (COMP, COMP / "substrate", COMP.parent / "tools" / "qou-substrate" / "p
     sys.path.insert(0, str(p))
 from q_parameter import Q_MP as Q0  # noqa: E402
 import coulomb_energy as ce  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 30
+set_compute_dps(30)  # same working precision as the runs recorded in result*.json
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
 HALF = mp.mpf(1) / 2
 LMAX = 12
