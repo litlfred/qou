@@ -61,9 +61,14 @@ def pull (e : Perm Q) : (Q → K) →ₗ[K] (Q → K) := LinearMap.funLeft K K e
 /-- The trace of a permutation's pull-back is its number of fixed points. -/
 theorem trace_pull (e : Perm Q) :
     trace K (Q → K) (pull e) = ((univ.filter fun q => e q = q).card : K) := by
-  rw [trace_eq_matrix_trace K (Pi.basisFun K Q), Matrix.trace]
-  simp only [Matrix.diag, LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr,
-    pull_apply, Pi.single_apply]
+  have hsum : pull (K := K) e =
+      ∑ q, (LinearMap.proj (R := K) (φ := fun _ : Q => K) (e q)).smulRight (Pi.single q (1 : K)) := by
+    apply LinearMap.ext; intro f; funext x
+    simp only [pull_apply, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply,
+      LinearMap.coe_proj, Function.eval, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite,
+      mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  rw [hsum, map_sum]
+  simp only [LinearMap.trace_smulRight, LinearMap.coe_proj, Function.eval, Pi.single_apply]
   rw [Finset.sum_boole]
 
 end PermTrace
