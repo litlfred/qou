@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-14T13:55:53.791409+00:00",
-  "commitSha": "fdcd19f72f49c39e5882e5d2caef15ed6ed91f0d",
+  "computedAt": "2026-12-14T20:00:20.415466+00:00",
+  "commitSha": "6f01b70fb819e675ab2049a7063e8749f7b31543",
   "assertions": [
     {
       "name": "type_b_subalgebra_and_24_element_tw_expansion_exact",
@@ -46,10 +46,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 11,
   "computation": "type-b-higgs-pole-split-probe",
   "scriptFile": "type_b_higgs_pole_split_probe.py",
-  "scriptHash": "75e1cd075d4c",
+  "scriptHash": "fc6e4942d99f",
   "scriptCommitSha": "1151595be3de80c6813a573c743ed79975b54dcd",
   "precisionMetadata": {
     "compute_dps": 70,
