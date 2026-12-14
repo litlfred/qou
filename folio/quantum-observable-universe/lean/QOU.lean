@@ -3751,3 +3751,4 @@ import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
 import QOU.MassTheory.BridgeAFusionSemisimple
 import QOU.MassTheory.BridgeAFusionTLBraided
+import QOU.MassTheory.BridgeAFusionFreeness

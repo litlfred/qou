@@ -242,6 +242,23 @@ crossing with the R-matrix braiding. That instantiates `hbij` and the Kauffman f
 `def:frobenius-hopf-aether` is that coend (`OqSU2FRTCoend`). Convention: M9a has
 `δ = −(q + q⁻¹)`, `p = q⁻¹`; the Bridge A files have `δ = q + t`; map by `q ↦ −q` (`A² = −q`).
 
+**Freeness derived from the transcription fibre (2026-12-14).**
+`BridgeAFusionFreeness.cupCapAlg_bijective_of_model` (T2) shows freeness from a faithful
+comparison. Suppose `F : End(V ⊗ V) → B` and `R : TL₂(δ) → B` are injective algebra maps with
+`F(End(V ⊗ V)) ⊆ R(TL₂(δ))`. Suppose also that `δ` is a unit, `K` is a domain, and the cup-cap
+is not a scalar. Then `End(V ⊗ V)` is free on `{1, ev ≫ coev}`. `F` need not send the cup-cap to
+`e`: `s² = δ s` leaves only `e` or `δ − e` (`sq_coord_cases`).
+`TLRectFibre.cupCapAlg_bijective_of_fibre` and `fusion_of_fibre` supply `R` as the fibre
+representation on `K² ⊗ K²`. It is faithful by M7, and its image is every
+`O(SU_p(2))`-comodule map by M8 (`rhoM_full`). So for the abstract `C` the gap reduces to three
+properties of the transcription functor on two strands:
+1. it is faithful;
+2. it lands in `O_q(SU(2))`-comodule maps, because the coend is `O_q(SU(2))` given rank two
+   (N46);
+3. `V ⊗ V` is not simple.
+
+Nothing about `C` being `Karoubi(TL)` is assumed.
+
 ## 3. Cited, not formalised
 
 | Input | Use | Source |
