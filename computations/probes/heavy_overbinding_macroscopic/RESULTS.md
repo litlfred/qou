@@ -178,3 +178,22 @@ The data now support one picture, and every part of it is diagnostic.
 4. **Smaller effects.** A Wigner-like term of about 12·|N − Z|/A is missing, and the Z = 82 shell step is too strong through the exp(−θ²) damping (T7).
 
 None of these is a production candidate without an owner card. Items 1 and 2 are statements about the model's FCC volume energy and Coulomb normalisation, and they need derivations, not fits.
+
+## T10: bulk gap at c_fcc and the vertex classes (Addendum 7)
+
+`t10_bulk_vertex.py`, witness `t10-bulk-vertex.json`. One producer run with r₀ = c_fcc·λ̄_π, as a comparison only.
+
+**Gap.** Under c_fcc, the fit over 2,150 measured bulk nuclides (A ≥ 57) gives dB = g_v·A + g_s·A^(2/3), with:
+- g_v = −0.987 ± 0.011 MeV;
+- g_s = +2.47 ± 0.06 MeV;
+- rms 8.1 MeV.
+
+**Vertex classes.** Bulk per-nucleon contribution v_k to a_vol = 14.76 MeV. The contributions add up exactly (sum/full = 1.000 at all 8 shells), so the energy is linear in the weights.
+
+| b_pair | b_like | w_face | w_tet | w_hinge | oct caps |
+|---|---|---|---|---|---|
+| 4.489 | 1.769 | 5.326 | 1.577 | 0.484 | 1.115 |
+
+- **P10a fails.** |g_v| = 0.99, outside 0.3–0.7. The first-order estimate missed it because the two-term gap also moves the surface: the model needs about 6.7 % more volume binding **and** about 15 % more surface cost (g_s/a_surf).
+- **P10b fails.** None of the 12 candidates is within 2·se = 0.021 MeV of 0.987. The nearest are b_like/2 = 0.884 and the oct caps = 1.115, both about 10 se away. No vertex class counted once too few, or off by a factor ½, explains the gap.
+- **Reading.** At c_fcc the bulk needs a change in volume and surface together, not one missing vertex class. A uniform rescaling of the whole FCC cell energy does not fit either: that would need g_s/a_surf = −g_v/a_vol, but the observed ratio is 2.3×. So relaxing c = q₀² to c_fcc is not, on present evidence, offset by a single structural correction to the cell energy. The 12-candidate list is exhausted without a lead.
