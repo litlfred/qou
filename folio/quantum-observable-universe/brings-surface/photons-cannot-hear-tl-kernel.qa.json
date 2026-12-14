@@ -18,6 +18,23 @@
         "reviewed_at": "2026-12-14T17:30:29.851Z",
         "reviewed_sha": "9e6a1470b6a624f1fb72edb56546d1dfc4693b06",
         "evidence": "Hypotheses match (qi with q*qi=1, h=q-qi, z*(q+qi)=q^2, Markov values 1,z,z,z^2,z^2,((q-qi)z+1)z identical); items 1-3 are a_mul_antisym/b_mul_antisym/adjoin_mul_antisym, trace_antisym_eq_zero/photons_cannot_hear_antisym, trace_factors_through_TL, and the converse is marked cited. Minor: the identification H_3(q)/(e) = TL_3 in item 3 is standard but neither proved in Lean nor explicitly cited there; Lean proves t(xey)=0 for x,y in adjoin{a,b}."
+      },
+      {
+        "field_hash": {
+          "md": "7ea05600dc43",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:35:58.501Z",
+        "reviewed_sha": "8fb364ada425c7f8bf4aebf93c9b36623d42a61e",
+        "evidence": "Re-review at 8fb364ada. Hypotheses match Lean exactly (q*qi=1, h=q-qi via HeckeH3Rel quad/braid, z*(q+qi)=q^2, Markov values 1,z,z,z^2,z^2,((q-qi)z+1)z, cyclicity for item 3). Item 1 = a_mul_antisym/b_mul_antisym/adjoin_mul_antisym; item 2 = trace_antisym_eq_zero/photons_cannot_hear_antisym; item 3 = trace_factors_through_TL (t(xey)=0, x,y in adjoin{a,b}). The H_3/(e)=TL_3 identification and the non-degeneracy converse are now explicitly cited (jones1985, goodman-delaharpe-jones1989). Proof explains the mechanism: 1-q^{-1}h=q^{-2} coefficient matching, braid then sigma_0^2 reduction (Lean h3), z[2]_q=q^2 as the vanishing condition (checked numerically at q=2), cyclicity reduction to item 2. Minor: 'vanishes on the two-sided ideal' is the linear extension of the Lean x e y statement within the generated subalgebra."
       }
     ],
     "proof-substantive": [
@@ -37,8 +54,25 @@
         "reviewed_at": "2026-12-14T17:30:34.103Z",
         "reviewed_sha": "9e6a1470b6a624f1fb72edb56546d1dfc4693b06",
         "evidence": "No sorry, axioms only propext/Classical.choice/Quot.sound; hypotheses are satisfied by the Ocneanu trace on H_3(q) over Q(q) at z=q^2/[2]_q, so not vacuous, and the proofs are real ring/module computations over any commutative ring."
+      },
+      {
+        "field_hash": {
+          "md": "7ea05600dc43",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:36:03.127Z",
+        "reviewed_sha": "8fb364ada425c7f8bf4aebf93c9b36623d42a61e",
+        "evidence": "No sorry; axioms propext/Classical.choice/Quot.sound only. Hypotheses satisfiable non-trivially (Ocneanu/Jones trace on H_3(q) at z=q^2/[2]_q; t(aba)=(hz+1)z follows from cyclicity and sigma_0^2 relation). Proofs are genuine module/ring computations (linear_combination with explicit certificates, adjoin_induction), no definitional laundering."
       }
     ]
   },
-  "updated_at": "2026-12-14T17:30:34.103Z"
+  "updated_at": "2026-12-14T17:36:03.127Z"
 }
