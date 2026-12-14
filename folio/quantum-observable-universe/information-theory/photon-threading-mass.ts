@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): The Lean carrier states the identity as a hypothesis and does not compute the sum from the braid word." },
     { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (was prop:photon-threading-mass) under the owner standing rule of 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", case (1): no real proof. The only Lean declaration, photon_threading_mass, rewrites with the PhotonThreadingMassContext fields crossing_energy_eq and mass_energy_equiv, which together are the claim; the reduction cost is not computed from the braid word and there is no narrative proof. The lean.ref now names that class as the carrier of the conjectured identity. Tracking bean qou-j9b5. Dependents updated: rem:photon-threading-mass-interpretation, the intro of the gravitational Julia-Hausdorff section and the Feynman dictionary now read the identity as conjectural." },
     {
       kind: "caveat",
