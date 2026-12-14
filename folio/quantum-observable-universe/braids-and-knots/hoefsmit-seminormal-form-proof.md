@@ -82,7 +82,9 @@ product $V_\lambda \otimes V_\mu$ of irreducible representations.  The
 Hoefsmit matrix $\rho_\lambda(\sigma_i)$ is the evaluation of $\check{R}
 = P \circ \mathcal{R}$ (the braiding map) on the $i$-th and
 $(i{+}1)$-th tensor factors in the $n$-fold tensor product
-$V^{\otimes n}$, restricted to the isotypic component of type $\lambda$.
+$V^{\otimes n}$, restricted to the isotypic component of type $\lambda$;
+for the two-dimensional $V$ of $U_q(\mathfrak{sl}_2)$ only the $\lambda$ with
+$\ell(\lambda) \le 2$ occur \cite{jimbo1986}.
 
 This identification is what allows the Hecke algebra trace
 $\mathrm{tr}_M(\rho_\lambda(\beta))$ to compute the Jones polynomial

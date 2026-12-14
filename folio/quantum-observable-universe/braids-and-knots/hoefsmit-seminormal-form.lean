@@ -1,7 +1,8 @@
 /-
-  Hoefsmit seminormal matrices as R-matrix evaluations in H_n(q).
+  Hoefsmit seminormal form, checked on H_3(q).
 
-  For each partition λ ⊢ n, the Hoefsmit form gives an explicit
+  For each partition λ ⊢ n, the Hoefsmit form (cited: Hoefsmit 1974, Ram 1997;
+  the general-λ case is not formalised here) gives an explicit
   matrix representation ρ_λ: H_n(q) → M_{d_λ}(R) on the basis of
   standard Young tableaux. The diagonal entry for generator T_i is
   a_ρ = h/(1 - q^{-2ρ}) where ρ is the axial distance.

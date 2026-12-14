@@ -102,6 +102,24 @@
         "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
         "evidence": "exterior-square-borromean.lean:29-34 docstring 'Decomposition theorem (S_10 representation). Λ²(C^10) = V_(9,1) ⊕ V_(8,1,1) under S_10' but the theorem proves only 9 + 36 = choose 10 2 (lean.ref target), so the Lean is not honestly described; .ts:12 title says dim_q (quantum dimension), but 45 is the classical dimension; proof.md omits Λ²V_(10)=0 when expanding Λ²(A⊕B).",
         "notes": "Fix: retitle the Lean docstring 'Dimension count only; the S_10 decomposition is cited (Fulton-Harris), not formalised'; change dim_q to dim in title; add 'Λ² of a line is 0'. Citation and locators (FH Prop 3.12, Ex 4.6) plausible."
+      },
+      {
+        "field_hash": {
+          "md": "faaeb5332bbd",
+          "ts": "c59ecba3feaa",
+          "lean": "9a5a5f9826db",
+          "lean_statement": "9593fa1e4eee"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:33:04.565Z",
+        "reviewed_sha": "dfc83932883eadee6bfe8ec1ca2a298e3a6ff6ad",
+        "evidence": "exterior-square-borromean-proof.ts:5 title still says dim_q (statement .ts fixed, proof .ts not); exterior-square-borromean.lean:11 module header asserts the decomposition with no 'cited'; .lean:39-42 borromean_strand_pair_count docstring claims 'irreducible-DIRECT-SUM ... NOT a coincidence ... categorical origin of 45 in α_EM' for a rfl proof of choose 10 2 = 45",
+        "notes": "Citation case (c) and lean.ref docstring OK; residual dim_q and Lean overclaims remain."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2175,6 +2193,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:28:37.730Z",
+  "updated_at": "2026-12-14T14:33:04.565Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

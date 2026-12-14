@@ -84,6 +84,24 @@
         "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
         "evidence": "chirality-writhe-ribbon-derivation.ts:15 provedIn locator says ribbon-twist eigenvalue q^{2κ_λ/n}, contradicting proof.md Step 1 and statement (q^{2κ_λ}, factor q^{2wκ_λ}); .ts:42 authorNote 2026-08-08 describes RibbonTwistEigenvalue q_pos/log_q_first_order and says R is load-bearing, false for new ring-first lean.ref RibbonTwistRemainder.lean; .ts:17 tracking qou-lpa6 (formalise in Lean) stale. Lean itself compiles clean and matches Steps 2-3.",
         "notes": "Fix: drop '/n' clause from locator; mark 2026-08-08 note superseded; resolve or re-scope qou-lpa6 to the cited Step 1."
+      },
+      {
+        "field_hash": {
+          "md": "0243d9907e5e",
+          "ts": "961ac67cd850",
+          "lean": "46338a0a539f",
+          "lean_statement": "383f95be8871"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:33:04.496Z",
+        "reviewed_sha": "dfc83932883eadee6bfe8ec1ca2a298e3a6ff6ad",
+        "evidence": "ts:14-15 locator now q^{2κ_λ} (Mathas Ch.3 Cor.3.29), matches proof Step 1; ts:43 2026-08-08 ℝ note marked [Superseded 2026-12-14]; RibbonTwistRemainder.lean:106-122 chirality_writhe_ribbon_remainder proves (q+1)²(qi+1)²(T-U-whK)=h²Σyχ rem(wκ) over any CommRing, rem_at_one:83 gives 8m², matching proof Steps 2-3; compiles, axioms propext/Classical.choice/Quot.sound",
+        "notes": "Eigenvalue cited, remainder identity proved ring-first; division step in prose is sound."
       }
     ],
     "proof-statement-integrity": [
@@ -2140,6 +2158,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:28:37.667Z",
+  "updated_at": "2026-12-14T14:33:04.496Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

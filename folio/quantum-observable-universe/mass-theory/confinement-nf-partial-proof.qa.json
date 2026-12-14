@@ -1301,6 +1301,24 @@
         "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
         "evidence": "confinement-nf-partial-proof.ts:40 locator for Goldman-Tucker (sole basis of part 2/T1) is only 'in the same chapter', not specific; .ts:79,83 undated authorNotes assert Sub-lemma 2.1 'established categorically' and D(u) 'categorically complete' and Lean T2 'vacuous', contradicting statement (Sub-lemma 2.1 is a hypothesis) and new lean.ref; .ts:10 JSDoc says T1/T3 'FULLY PROVED'; .md:14-32 'Verification' section asserts empirical shifts 18/21 and 'matching ... exactly' unmarked as remark. Part 3 Lean (theorem_2_shift_decomposition_of_zero_gap) is correct, non-vacuous, matches narrative.",
         "notes": "Fix: give section/theorem number for strict complementary slackness (Schrijver §7.9 if confirmed) or move part 2 to tracking; head .md:14 section 'Remarks (not part of the proof)'; mark lines 79/83 notes and JSDoc superseded."
+      },
+      {
+        "field_hash": {
+          "md": "3efa777bf455",
+          "ts": "12b4f6165b82",
+          "lean": "32b94d855e6b",
+          "lean_statement": "500e932ba6bf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:33:04.600Z",
+        "reviewed_sha": "dfc83932883eadee6bfe8ec1ca2a298e3a6ff6ad",
+        "evidence": "confinement-nf-partial-proof.lean:21-23 header still says Sub-lemma 2.1 'is proved categorically in docs/audits/...'; .lean:97 class field doc 'The pole-order bound that Sub-lemma 2.1 establishes'; .lean:59,61,68,73,75 still locate Schrijver §7.2/§7.4 (the locator the ts:24-25 corrected to Cor.7.1g/§7.9); .ts:52 2026-12-09 note repeats old §7.2/§7.4 locator unmarked; proof.ts:11 cites omits goldman-tucker1956 though proof.md cites it. Narrative and theorem_2_shift_decomposition_of_zero_gap (.lean:148) are consistent and compile (std axioms).",
+        "notes": "Stale Sub-lemma-2.1-established claim persists in the Lean header/docstring; locators inconsistent."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2522,6 +2540,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:28:37.797Z",
+  "updated_at": "2026-12-14T14:33:04.600Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

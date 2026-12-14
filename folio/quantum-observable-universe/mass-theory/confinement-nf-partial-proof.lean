@@ -19,8 +19,8 @@ conditional-class exception) — Mathlib does not yet ship an
 LP-duality library; when it does, populate the class instance and
 the rest of the file is unchanged.  Theorem T2 reduces to
 **Sub-lemma 2.1** (Hecke-branching block-decomposition of ρ_λ(I)),
-which is proved categorically in
-docs/audits/2026-05-04-sub-lemma-2-1-categorical-proof.md.  The
+which is taken as a hypothesis here (an argument is sketched in
+docs/audits/2026-05-04-sub-lemma-2-1-categorical-proof.md).  The
 Lean formalisation of Sub-lemma 2.1 itself is left as the
 `HasBranchingBlockLemma` class hypothesis (same §3b-cond pattern).
 
@@ -56,23 +56,23 @@ namespace QOU.BraidKnot.ConfinementNFPartial
 
 open QOU.BraidKnot
 
-/-- Strong duality for the certified optimal pair (Schrijver §7.2).  A projection
+/-- Strong duality for the certified optimal pair (Schrijver Cor. 7.1g).  A projection
 of the hypothesis `[HasFiniteLPDuality lp]`. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.2
+-- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, Cor. 7.1g
 theorem strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
     lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=
   HasFiniteLPDuality.theorem_3_via_class lp
 
 /-- Theorem 3 of the partial proof: the duality gap of the operator-selection LP is
 zero at its certified optimum.  Conditional on `[HasFiniteLPDuality lp]`. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.2
+-- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, Cor. 7.1g
 theorem theorem_3_strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
     lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=
   strong_duality lp
 
-/-- Complementary slackness (Schrijver §7.4): at the certified optimum a constraint
+/-- Complementary slackness (Schrijver §7.9): at the certified optimum a constraint
 with positive shadow price is tight.  Proved from feasibility and zero gap. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.4
+-- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, §7.9
 theorem complementary_slackness (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp]
     (lam : lp.Λ) (h : lam ∈ lp.active_set hyp.y) : lp.tight hyp.x lam :=
   HasFiniteLPDuality.complementary_slackness lp lam h
@@ -94,7 +94,7 @@ here it is encoded as a class so Theorem 2 can take it as a
 hypothesis (AGENTS.md §3b-cond pattern). -/
 class HasBranchingBlockLemma (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
     Type where
-  /-- The pole-order bound that Sub-lemma 2.1 establishes:
+  /-- The pole-order bound that Sub-lemma 2.1 asserts (a hypothesis):
   for any `λ`, the q=0 pole order of `χ^λ(β)` is bounded by the
   max over (μ, ν) in the LR branching of (per-component pole orders
   + interface contribution).  Stated abstractly as a real inequality;
