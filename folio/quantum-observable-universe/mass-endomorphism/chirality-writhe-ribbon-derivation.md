@@ -1,4 +1,4 @@
-*Let $\beta \in H_n(q)$ be a braid with integer writhe $w(\beta)$, let $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$ be the Markov trace in Wedderburn form, and let $\Delta_n^2$ be the full twist. Suppose $\mathrm{tr}_M(\beta)$ does not vanish at $q = 1$. Then the ribbon-framed chirality factor*
+*Let $\beta \in H_n(q)$ be a braid with integer writhe $w(\beta)$, let $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$ be the Markov trace in Wedderburn form, and let $\Delta_n^2$ be the full twist. Suppose each $y_\lambda$ and each $\chi^\lambda(\beta)$ is a rational function of $q$ regular at $q = 1$, and $\mathrm{tr}_M(\beta)$ does not vanish at $q = 1$. Then the ribbon-framed chirality factor*
 
 $$
   a^{\mathrm{fr}}_K(\beta)
