@@ -1,0 +1,31 @@
+# Preregistration: the reading-3 (γγ) ILP with a twist-exponent cost. Pushed before running.
+
+Owner, 2026-12-14 (thread "Update the shape-of-a-drum work for the vacuum ring"): card *"Constraints plus twist cost"*, then *"Try twist exponent."* Scope (a), exploratory; no result here enters a proof. Mathematics only, no measured value; q is the corpus pin `q_parameter.Q_50_DIGIT_STR` only because the existing ILP is evaluated there, and every prediction below is also stated for all q in the window 1 < q ≤ 23/20 used by `prop:gamma-gamma-endpoint-selection`.
+
+## Setup
+
+The one-particle system of `rem:collision-lagrangian-height`: states V^k in H_3(q), V = σ₀σ₁⁻¹, k = 0..12; convention D weights y_λ (live blocks (3), (2,1); y_(1,1,1) = 0); reading-3 constraint χ_λ(V^k) ≥ 0 on every live block (tolerance 1e-30); mpmath at 40 digits.
+
+The existing cost is the crossing count c(V^k) = 2k. It depends on the word. The replacements come from the ribbon twist: the full twist Δ₃² is central and acts on the block λ by q^{e_λ}, with e_λ = 2·(sum of the contents of λ), so e_(3) = 6, e_(2,1) = 0, e_(1,1,1) = −6.
+
+Costs (all defined from the element, not the word):
+
+- **E0** = |writhe|, the exponent of θ_V picked up at closure (framing).
+- **E1** = Σ_λ y_λ χ_λ(x) e_λ / Σ_λ y_λ χ_λ(x): the Markov-trace mean of the twist exponent.
+- **E2** = log_q( tr_M(Δ₃² x) / tr_M(x) ): the exponent of the mean twist.
+
+## Control (run first; if it fails the run stops and nothing is reported)
+
+χ_λ(Δ₃²) = dim(λ)·q^{e_λ} on (3) and (2,1), to 1e-30.
+
+## Predictions
+
+- **P1.** E0 = 0 for every V^k, so E0 selects nothing (all k tie).
+- **P2.** The ILP "min E subject to χ_λ ≥ 0 on live blocks, k = 1..12" has the unique optimum k = 3, for E1 and for E2. This is the same optimum as the crossing-count ILP, without word length.
+- **P3.** The local minima of E1 and of E2 on k = 0..12 (neighbours k ± 1) are exactly {0, 3, 6, 9, 12}, the same set as the corpus Lagrangian height L = c − μ*·χ, with no multiplier μ*.
+
+Reason written before running: E1 and E2 are strictly decreasing in χ_(2,1)(V^k) = 2 cos kθ with cos θ = −(1 + h²)/2, and in the window 3θ is just past 2π, so cos kθ is largest at multiples of 3 and falls slowly along them.
+
+## Outcome rule
+
+SUPPORTED iff the control passes and P2 and P3 hold for both E1 and E2. REFUTED iff the control passes and P2 or P3 fails for either. P1 is reported either way. No accuracy target is used.
