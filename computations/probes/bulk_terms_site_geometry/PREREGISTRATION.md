@@ -208,3 +208,7 @@ Predictions: Y½ profile 10–90 % thickness 2.0–2.8 fm and a_s,kin between �
 needed |2| MeV by 5× or more in either base; Y4 profile thinner (1.0–1.8 fm) and a_s,kin between −10 and +10.
 A pass needs a_s,kin within ±1 MeV of +2.08 − 0 (MO1) or −2.33 (O1), i.e. it must land in [1, 3] on MO1 or [−3.3, −1.3]
 on O1. Not expected. No binding arm is scored unless one lands in its window.
+
+Erratum to addendum 5 (pushed before the run): the windows had the sign reversed. a_s,kin is a cost coefficient
+(energy + a_s,kin·A^(2/3)). On MO1 the model underbinds by 2.08·A^(2/3), so a pass needs a_s,kin in [−3.1, −1.1];
+on O1 it overbinds by 2.33·A^(2/3), so a pass needs a_s,kin in [+1.3, +3.3]. Predictions unchanged.
