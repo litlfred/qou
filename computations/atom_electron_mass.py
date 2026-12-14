@@ -37,6 +37,7 @@ for _sub in (
         sys.path.insert(0, _sub)
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps(80)
@@ -132,15 +133,7 @@ RY_EV_BRING_SCHWINGER = (ME_EV / mpf(2)) / (ALPHA_EM_INV_BRING_SCHWINGER ** 2)
 RY_EV_BLOCH_B3 = (ME_EV / mpf(2)) / (ALPHA_EM_INV_BLOCH_B3 ** 2)
 RY_EV_SEIFERT_CS = (ME_EV / mpf(2)) / (ALPHA_EM_INV_SEIFERT_CS ** 2)
 
-ISOTOPES = [
-    ("1H", 1, 0),
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("1H", "2H", "3H", "3He", "4He", "6Li", "7Li")]
 
 
 def _ame_tables():

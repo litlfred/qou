@@ -51,6 +51,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -69,8 +70,7 @@ _CHI_S3 = {
     (1, 1, 1):  {(1, 1, 1): 1, (2, 1): -1, (3,): 1},    # sign
 }
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-      "5Li": (3, 2), "6Li": (3, 3), "7Li": (3, 4)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "5Li", "6Li", "7Li")}
 
 
 @lru_cache(maxsize=None)
