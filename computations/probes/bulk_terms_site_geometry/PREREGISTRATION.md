@@ -369,3 +369,28 @@ the binding copy and the Q_β copy are changed. The D(D+4) shape is unchanged.
 [1.6, 2.4]. If κ_v < 2.03 the virial half stiffens and the asymmetry residual falls below F1's +0.98. If κ_v > 2.03 it
 softens and rises. A pass is the same as addendum 10: residual below 0.5 in size, binding no worse than 2.33 %, Q_β no
 worse than 25.4 %.
+
+## Addendum 12: a k-mass from the lattice dispersion (arm MK), owner card in the project chat 2026-12-14 ~23:48Z, pushed before it runs
+
+Owner chose to derive the k-mass from the lattice dispersion: the isoscalar effective-mass slot that Hugenholtz–Van Hove
+(⅙ ∂U₀/∂k · k_F) leaves empty. Closing the +1.4 MeV needs m*/m ≈ 0.90 on the kinetic half. Rule: no fitting; if it
+cannot be derived, say so.
+
+**Object.** Single-nucleon band on the production lattice (sites x ∈ Z³ with even coordinate sum, the 12 nearest
+neighbours (±1, ±1, 0) and permutations, spacing d = (3/2)λ̄_π): ε(k) = −t Σ_δ cos(k·δ) = −4t Σ_{i<j} cos k_i cos k_j,
+with k in units of √2/d. Near Γ, ε ≈ −12t + 4t k², so the band-bottom mass is m_b = ħ²/(4 t d²). Filling: four
+spin–isospin species, one nucleon per site, so each species fills ¼ of the band (as in the 2026-12-06 DOS-mass audit).
+k-mass at the Fermi surface: m_k/m_b = ⟨8t k²/(k·∇ε)⟩ over the Fermi shell (k the minimal image about Γ), from a
+uniform k grid.
+
+Two ways to fix t:
+* **N1 (free mass):** t = ħ²/(4 m d²), so m_b = m. Then m_k/m = m_k/m_b.
+* **N2 (corpus bond as hopping, a reading):** t = b_pair = 2.278 MeV. Then m_k/m = (m_b/m)·(m_k/m_b).
+
+**Predictions.** Each cos k_i cos k_j term has negative quartic corrections, so the band rises more slowly than its
+parabola and the group velocity at k_F falls below 8t k. Hence m_k/m_b > 1 at filling ¼ (expected about 1.2–1.6).
+* N1 gives m_k/m > 1: the wrong direction.
+* N2: m_b/m = ħ²/(4 b_pair d² m) ≈ 1.01, so m_k/m > 1 too.
+
+**No nearest-neighbour dispersion yields m* < m.** The arm is scored in the producer (kinetic half × m/m_k, both copies)
+only if m_k/m < 1. Not expected.
