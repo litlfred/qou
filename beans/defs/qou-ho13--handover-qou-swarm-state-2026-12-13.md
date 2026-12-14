@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T09:35:27Z
+updated_at: 2026-12-14T09:44:04Z
 parent: qou-s028
 ---
 
@@ -42,6 +42,11 @@ Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue
 - **Weak-mixing tower**: rewrite in progress (see section weak-mixing-port-cap below).
 - **N26 Ocneanu scope**: the decision card is still open and waits on the owner.
 - **PR 14223** (the section-pull script): still with the merge steward.
+- **Bring swarm** (owner 09:43Z: "Have siblings take on brings next"). New sibling threads, each to write its own section file:
+  - abelian equivariant images for n ≥ 6: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7 (bean qou-60sp);
+  - reducible or periodic centralisers for n ≥ 5: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB (bean qou-60sp);
+  - the surface gaps G2, G3 and qou-gu23: a new thread (its id is not relayed yet);
+  - the original E4 theta thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj) keeps n = 4, δ². PR 14219 is with the merge steward.
 
 ## 3. Thread sections (generated from section files; do not hand-edit between the markers)
 
@@ -159,13 +164,13 @@ Updated: 2026-12-06T18:50Z
 - Sibling: reduced-mass thread PR 13813 (ShellChainInertiaU).
 - Open: name clash tau (electron trace here vs localisation coefficient in PR 11298); Roberts-Grant primary paper.
 
-<!-- file:section-e4-bring-theta.md (modified 2026-12-13 23:48Z) -->
+<!-- file:section-e4-bring-theta.md (modified 2026-12-14 09:35Z) -->
 #### E4: Bring H1 / theta indexing of braid words (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj)
 
-Updated 2026-12-14T00:05Z.
+Updated 2026-12-14T09:55Z.
 
 - **Status:** work is done and pushed. The PR is open and ready for review. The thread is idle and waiting on review or merge.
-- **PR:** litlfred/qou#14219, head `0ec9fc212` on branch `claude/project-thread-wjooh0`. Issue #14215. CI: the dispatch check was skipped; no failures. Merge goes through the merge steward (rebase-merge).
+- **PR:** litlfred/qou#14219, head `ba716d966` on branch `claude/project-thread-wjooh0`. Issue #14215. CI: the dispatch check was skipped; no failures. Merge goes through the merge steward (rebase-merge).
 - **Results:**
   - H1(Bring) cannot index braid words through the abelianization: its trivial and sign parts vanish.
   - The coinvariants of H1 ⊗ sgn are Z/5; the surviving label is the signed dart count mod 5.
@@ -176,8 +181,9 @@ Updated 2026-12-14T00:05Z.
 - **Audit:** `docs/audits/2026-12-13-e4-bring-theta-vertex-indexing.md`, §1–6. Preregistration and addenda 1–2: `computations/probes/bring_theta_vertex_e4/PREREGISTRATION.md`.
 - **Bean:** qou-60sp (todo; open conjecture, never close). The gap is the S5-equivariant non-abelian map π1(Bring) → B_n.
 - **Addendum 3 (new):** for every n ≥ 3, including 5 and 6, there is no A5-equivariant map whose image has centraliser Z(B_n). The exponent sum detects all torsion in B_n/Z, and Ab Δ(2,5,5) = ℤ/5. Lean is sorry-free.
-- **Open questions:** reducible images (centraliser larger than the centre) for n ≥ 4.
-- **Next step:** attack reducible images, starting with n = 4. Add the cited references to `folio/references`.
+- **Addendum 4 (new):** abelian equivariant images vanish for n ≤ 5. A non-abelian image has no pseudo-Anosov in its centraliser. The §6 rank claim is corrected.
+- **Open questions:** non-abelian images with a periodic or reducible centraliser (n ≥ 4; for n = 4 only p ~ δ²), and abelian images for n ≥ 6.
+- **Next step:** n = 4 with p ~ δ². Show the b_δ can be chosen to centralise p, then induct through B_2(D*) ⊂ B_3.
 
 <!-- file:section-haag-duality-e2.md (modified 2026-12-13 23:05Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
@@ -191,12 +197,12 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
 
-<!-- file:section-lean-verify-helper.md (modified 2026-12-14 01:37Z) -->
+<!-- file:section-lean-verify-helper.md (modified 2026-12-14 09:37Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
-- Updated at: 2026-12-14T01:45Z
+- Updated at: 2026-12-14T09:42Z
 - Status: answering merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) requests for lean-direct + #print axioms + KG check per PR head. All green so far, no sorryAx; ratchets not run by me.
-- Latest verified (PR: head): 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
+- Latest verified (PR: head): 14135 85f1c102, 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
 - Own branch: claude/project-thread-8plxkn (audit doc only). Own PR: 14048 (docs-only, A-operator linearity assertion diagnosis), issue 14047.
 - Beans: none claimed (no tracker access from this thread).
 - Open question for owner: apply the proposed fix for the A-operator probe assertion linearity_identity_exact_in_reduced_basis (use weight d_pn/(-H) instead of /2, then regenerate witness)? Diagnosis: not native; canonical bring_color_weighted pn offset differs from colour-blind by h*delta/4 = 7.19e-5.
@@ -750,3 +756,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T08:56:46Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T09:13:46Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T09:35:27Z keeper: added §2b (state 2026-12-14 per owner request) and pulled section files.
+- 2026-12-14T09:44:04Z keeper: added Bring swarm threads to §2b.
