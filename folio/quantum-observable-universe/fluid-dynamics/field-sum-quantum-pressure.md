@@ -6,7 +6,7 @@ If $G(\cdot, y)$ solves this equation with a unit charge at $y$, then $P(x) = \s
 
 **Proposition.** Let $K$ be a commutative ring in (a), (b), (d), (e) and (f), and a linearly ordered commutative ring in (c).
 
-*(a)* If $P_A$ is a unit, then $Q_A(P) = J_A\, P_A^{-1} - m^2$. Off the particles ($J_A = 0$) the Madelung pressure is the constant $-m^2$; with $m^2 = d - 2$ it is $2 - d$, so for $d = [2]_q$ it is the bulk value of the $\mathfrak{sl}_2$ fusion graph.
+*(a)* If $P_A$ is a unit, then $Q_A(P) = J_A\, P_A^{-1} - m^2$. Off the particles ($J_A = 0$) the Madelung pressure is the constant $-m^2$; with $m^2 = d - 2$ it is $2 - d$, so for $d = [2]_q$ it is the bulk value of the $\mathfrak{sl}_2$ fusion graph. On a fusion graph the shunt is not a free choice: by [the forced shunt](#prop:aether-shunt-forced), the quantum-dimension amplitude is source-free at a vertex exactly when $m^2 = d_X - \deg A$, so on the bulk of the $\mathfrak{sl}_2$ graph of $V_1$ the value $m^2 = [2]_q - 2$ above is the only one.
 
 *(b)* If $-\Delta + m^2$ has trivial kernel, then $m^2 \sum_y G(x, y) = 1$ for every $x$. Over a linearly ordered commutative ring with $\kappa \geq 0$ and $m^2 > 0$, the operator obeys the minimum principle ($(-\Delta + m^2)\varphi \geq 0$ implies $\varphi \geq 0$), and $|J| \leq M$ gives $m^2 |P| \leq M$.
 
