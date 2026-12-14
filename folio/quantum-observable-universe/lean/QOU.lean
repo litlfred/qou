@@ -2452,6 +2452,7 @@ import QOU.StandardModel.HiggsSplitLinkBond
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.HurwitzOmegaCyclesImaginaryUnits
 import QOU.StandardModel.HyperchargeBatteryReduction
+import QOU.StandardModel.HyperchargeClassInstances
 import QOU.StandardModel.HyperchargeFermatCubic
 import QOU.StandardModel.HyperchargeScaleNotAnomalyFixed
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
@@ -2473,6 +2474,7 @@ import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
 import QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG
+import QOU.StandardModel.NeutralLineNotHecke
 import QOU.StandardModel.NeutralLineRibbonTwist
 import QOU.StandardModel.NeutralLineWindingCentreBlind
 import QOU.StandardModel.NeutralVLineCoev
