@@ -12,12 +12,13 @@
   ],
   "label": "rem:lichnerowicz-q-correction",
   "kind": "remark",
-  "title": "The $\\tfrac14\\mathrm{Sc}_q$ correction term and its conjectured vanishing on the Bring background",
+  "title": "The curvature term $c(R^q_\\nabla)$ of the categorical Lichnerowicz conjecture",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
     "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz",
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-expansion",
-    "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings"
+    "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings",
+    "papers/quantum-observable-universe/blocks/prop-podles-spinor-curvature-trace"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
   "tags": [

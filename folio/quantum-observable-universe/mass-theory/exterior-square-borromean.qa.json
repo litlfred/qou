@@ -138,6 +138,24 @@
         "reviewed_sha": "87100febc2362665c59eb9c84e98d1e60f012c92",
         "evidence": "proof.ts:5 title now 'dim' (no dim_q); .lean:98 'Decomposition (cited, Fulton-Harris Prop. 3.12 and Ex. 4.6; not formalised here)'; .lean:116-119 lean.ref docstring 'Dimension count only', decomposition cited; .lean:126 'Arithmetic check' (no 'categorical origin'); .ts:17-21 provedIn FH locator matches proof.md:59-62 citations",
         "notes": "All three prior wording defects fixed; case (c) citation with honestly described arithmetic Lean; proof narrative correct."
+      },
+      {
+        "field_hash": {
+          "md": "495324bbaf94",
+          "ts": "b5a610364c6a",
+          "lean": "617b6f994117",
+          "lean_statement": "31be83cf666c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:formalize-cited-indep-review-2026-12-14a",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T16:57:20.510Z",
+        "reviewed_sha": "8f52faea2e8650a1197d1ee9483e2136a185ff02",
+        "evidence": "ExteriorSquarePermIrreducible.lean:608 exterior_square_nat_decomposition_S10: Hodge decomposition exists+unique (grad V_std + InLam2Std), grad equivariant, both pieces stable, irreducibility as every nonzero IsSubrep inside equals the space (lam2Std_irreducible:255, std_irreducible:340), Lambda^2 = IsSkew shown spanned by wedges (span_e), InLam2Std = span of wedges of std vectors (wedge_mem, lam2Std_wedge_expansion), coordinate bijections to Pairs 10 (45), Fin 9, Pairs 9 (36); compiled, standard axioms; partition labels cited via provedIn (Fulton-Harris Ex. 4.6) with tracking qou-oarv and marked as cited in statement and proof Step 5",
+        "notes": "Pass as case (c)/(a) hybrid honestly marked: everything but Specht labels proved; dimensions via explicit linear bijections rather than finrank."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2211,6 +2229,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:35:02.415Z",
+  "updated_at": "2026-12-14T16:57:20.510Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

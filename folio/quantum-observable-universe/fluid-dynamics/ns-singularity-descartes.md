@@ -2,7 +2,7 @@ Let $(\mathbf{C}, A, \tau)$ be the Descartes :refterm[quantum universe]{#quantum
 
 **Theorem.** For $n \geq 1$, $n$ divides $\chi(\mathcal{S}) = -6$ if and only if $n \in \{1, 2, 3, 6\}$.
 
-**Remark (topology of the Reeb bundle).** The theorem is the arithmetic half of the following facts about $\xi$, whose topological half rests on the first Chern class of a circle bundle over a surface and is cited, not proved here.
+**Remark (topology of the Reeb bundle).** The theorem is the arithmetic half of the following facts about $\xi$, whose topological half rests on the first Chern class of a circle bundle over a surface and is cited; its Lean statement is pending.
 
 1. $e(\xi) = c_1(\xi) = -6 \in H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$. In particular $\xi$ has no nowhere-vanishing section.
 2. For $n \geq 1$, $\xi$ has an $n$-th root if and only if $n \in \{1, 2, 3, 6\}$. For every other $n$ the obstruction $-6 \bmod n \in H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$ is non-zero.

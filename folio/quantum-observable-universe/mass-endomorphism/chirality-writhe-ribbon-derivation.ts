@@ -7,14 +7,13 @@ export default proposition({
   lean: {
     ref: "qou:QOU.BraidKnot.RibbonTwistRemainder.chirality_writhe_ribbon_remainder",
   },
-  uses: [],
-  cites: ["mathas1999", "kassel1995", "jones1987"],
+  uses: ["prop:hoefsmit-seminormal-form"],
+  cites: ["mathas1999", "kassel1995", "jones1987", "ram1997"],
   provedIn: {
-    cite: "mathas1999",
-    locator:
-      "Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV",
+    cite: "ram1997",
+    locator: "§3, Thm. 3.23 (the seminormal representations ρ_λ, λ ⊢ n, are the irreducible H_n(q)-modules, pairwise non-isomorphic)",
   },
-  tracking: ["qou-lpa6"],
+  tracking: ["qou-jyax"],
   proofs: ["prf:chirality-writhe-ribbon-derivation"],
   computation: {
     engine: "mpmath",
@@ -34,7 +33,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-14",
-      body: "The full-twist eigenvalue $q^{2\\kappa_\\lambda}$ on $V_\\lambda$ is cited (`provedIn`, Mathas Ch. 3, Cor. 3.29). `RibbonTwistRemainder.lean` proves, ring-first, $(q+1)^2(q^{-1}+1)^2(q^{2m} - 1 - m h) = h^2 r_m$ with $r_m$ an explicit Laurent polynomial ($r_m(1) = 8m^2$), and sums it over the channels: $(q+q^{-1}+2)^2 (T - U - w h K) = h^2 \\sum y\\chi r_{w\\kappa}$. This is the $O(h^2)$ with a remainder regular at $q = 1$.",
+      body: "Step 1, the full twist acting on $V_\\lambda$ by $q^{2\\kappa_\\lambda}$, is proved for every shape in `QOU.BraidKnot.SeminormalGeneral.fullTwist_eq_smul` (Hoefsmit scalars: `fullTwist_hoefsmitData`), ring-first: the Jucys–Murphy elements act diagonally (`murphy_sgen`, from `gen_wt_gen`), the full twist is their product (`QOU.SchurWeyl.BraidMonoidTwist.halfTwist_sq_eq_murphy`), and the contents of a tableau sum to $\\kappa_\\lambda$ (`sum_cont_eq`). Steps 2–3 are `RibbonTwistRemainder.lean` (the `lean.ref`): $(q+1)^2(q^{-1}+1)^2(q^{2m} - 1 - m h) = h^2 r_m$ with $r_m$ an explicit Laurent polynomial ($r_m(1) = 8m^2$), summed over the channels. The one cited input is that the seminormal modules are the irreducible $H_n(q)$-modules (`provedIn` ram1997 Thm 3.23, tracked by qou-jyax); the regularity of $y_\\lambda$ and $\\chi^\\lambda(\\beta)$ at $q = 1$ is a hypothesis of the statement.",
     },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:e-infinity-page-identifications` from uses: the first-order writhe expansion of the ribbon-twist factor does not use the E-infinity page identification (transitive step of the 2026-12-01 propagation pass)." },
     {
