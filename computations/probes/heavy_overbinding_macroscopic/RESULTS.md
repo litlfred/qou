@@ -120,3 +120,35 @@ Verdicts:
 - **P7b fails narrowly.** The median D_net over N = 112–120 is 1.30 MeV, against a threshold of 1.5.
 - **Reading.** The N profile of the excess Z = 82 step is the damping profile. Hg and Po are damped by exp(−θ²) with θ² = 0.2–0.5, while Pb has θ² ≈ 0. The undamped step S_sh⁰ is flat at 1.95 MeV. The deformation back-binding S_def returns only about 0.3–0.45 MeV of what the damping removes.
 - **Post hoc, not preregistered.** S ≈ 1.7·D_net across N. So the damping accounts for the shape of the excess and about 60 % of its size. Either θ² in Hg and Po is too large, or the damped shell energy is not returned through db_def. The model does not tell which of the two, and no parameter is chosen here.
+
+## T8: symmetry halves and isobar intercepts (Addendum 5)
+
+`t8_symmetry_intercepts.py`, witness `t8-symmetry-intercepts.json`. 1,671 nuclides in 153 isobar chains, the same as T4.
+
+| Regressor | κ | se |
+|---|---|---|
+| E_C | +0.139 | 0.003 |
+| E_D2 (derived D² half) | −0.213 | 0.049 |
+| E_D4 (Reading D(D+4) half) | +0.422 | 0.047 |
+
+Splitting the halves lowers the rms from 1.109 to 1.094 MeV.
+
+| A band | Median isobar intercept α_A |
+|---|---|
+| 100–150 | −48 MeV |
+| 151–208 | −76 MeV |
+| > 208 | −103 MeV |
+
+α_A falls steadily, from −37 at A = 100 to −118 at A = 254.
+
+- **P8a fails as written.** κ₄ = 0.42 ± 0.05 meets its bar, but κ₂ = −0.21 ± 0.05 is not near zero. The two halves differ only by the linear term 4D, so the fit is saying something narrower. The D² part is about 20 % too strong, and the part linear in D is too weak. Only the Reading half carries a linear term, so the defect sits in the Reading half's shape, not just its size.
+- **P8b holds.** κ_C = 0.139.
+- **P8c holds.** α_A is negative, grows in magnitude with A, and its median is −103 MeV at A > 208.
+- **Caution on P8c.** α_A is close to algebra once κ_C is fixed: α_A ≈ mean dB − κ_C·mean E_C − κ_S·mean E_sym. It means "the volume and surface part underbinds by about 100 MeV" only if the whole within-isobar Z-slope really belongs to Coulomb. Within an isobar, near the valley, E_C and a term linear in D are nearly collinear, so part of κ_C may belong to a missing linear-in-D (Wigner-like) term. With binding data alone, the probe cannot separate a weak Coulomb plus a deep bulk underbinding from a missing linear-D term plus a smaller bulk error.
+
+## Where this leaves the heavy overbinding
+
+- The +30 MeV at A > 208 is a small net of larger errors. The within-isobar Z-slope is about 14 % too weak. That slope is carried by the Coulomb term or by a missing term linear in D, which this data cannot tell apart. The Z-independent part compensates it.
+- The Coulomb radius cannot fix it: T5 shows every c ≠ 1 is worse, including the ruled q₀².
+- The volume and surface extrapolation is not the cause: T1–T3 shift A > 208 by only −2.5 MeV.
+- The Pb Q_α failure is the Z = 82 step. Its N-profile is exactly the exp(−θ²) damping of Hg and Po (T7, r = 0.99), which explains about 60 % of the excess.
