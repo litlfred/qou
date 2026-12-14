@@ -7,10 +7,12 @@ isospin-averaged FCC site-sum E_C(Z, A) at d = (3/2) lam_pi with the Y_half spre
   B1  a_kin_fcc evaluated at the site density rho_s = sqrt2/d^3 (factor (16 sqrt2/27)^(2/3));
   B2  the Slater Coulomb exchange -(3/4)(3/(2 pi))^(2/3) e^2 Z^(4/3)/R_s, R_s = d (3A/(4 pi sqrt2))^(1/3), added to E_C;
   B12 both;
-  M0, M2  B0, B2 with every cell cap = min of its vertex caps (addendum 2).
+  M0, M2  B0, B2 with every cell cap = min of its vertex caps (addendum 2);
+  JL, JM  B2 with inter-quartet edge shares x J(4,4)/J(1,1), lowest-spin / Markov (addendum 3);
+  O1-O3   B2 with w_oct = n_eff(j) w_tet, the octahedral Turaev-Viro weight at edge label j (addendum 3).
 All other terms are held. The producer's witness is never written. Nothing is fitted: g_v, g_s, kappa and the G3 fits
 are diagnostics of the residual against AME2020 and feed nothing back.
-Usage: bulk_arms.py C0|B0|B1|B2|B12|M0|M2   (C0 = production ball Coulomb, for the G4/G5 diagnostics)
+Usage: bulk_arms.py C0|B0|B1|B2|B12|M0|M2|JL|JM|O1|O2|O3   (C0 = production ball Coulomb, for the G4/G5 diagnostics)
 """
 import json
 import statistics as st
@@ -26,11 +28,19 @@ NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
 arm = sys.argv[1]
-assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2"), arm
+ARMS3 = ("JL", "JM", "O1", "O2", "O3")
+assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
-USE_EX = arm in ("B2", "B12", "M2")
+USE_EX = arm in ("B2", "B12", "M2") + ARMS3
 MINCAP = arm in ("M0", "M2")
+# Addendum 3. Junction ratios J(4,4)/J(1,1) and octahedral n_eff, read from the 2026-12-05 witnesses.
+_PR = HERE.parent
+_JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.witness.json").read_text())
+_JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
+_OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
+JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
+NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get(arm)
 
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
@@ -80,6 +90,13 @@ edits = [
 ]
 if SITE:
     edits.append((yuk, yuk + "        return _SITE(z_i, a_i)\n"))
+if JR is not None:
+    anchor = "            for e in comp[\"edges\"]\n        }\n        p_tfcg = precompute_incident_star_polynomials("
+    assert src.count(anchor) == 1, "junction anchor"
+    src = src.replace(anchor, anchor.replace("        p_tfcg =", "        sh_tfcg = {e_j: (s_j * _JR if _inter(comp['pts'][e_j[0]], comp['pts'][e_j[1]]) else s_j) "
+                                               "for e_j, s_j in sh_tfcg.items()}\n        p_tfcg ="), 1)
+if NEFF is not None:
+    edits.append(("    w_oct = b_pair * (rho_q1 ** 4)\n", "    w_oct = b_pair * (rho_q1 ** 4)\n    w_oct = _NEFF * w_tet\n"))
 if USE_RHO:
     edits.append((akin, akin + "    a_kin_fcc = a_kin_fcc * _AKIN_SCALE\n    _H['a_kin_fcc'] = a_kin_fcc\n"))
 for a, b in edits:
@@ -106,7 +123,9 @@ def _wkb_or_nan(*a):
 
 
 g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_terms_probe", "__file__": str(PROD), "_H": {},
-     "_SITE": _site_ec, "_AKIN_SCALE": AKIN_SCALE}
+     "_SITE": _site_ec, "_AKIN_SCALE": AKIN_SCALE,
+     "_JR": mp.mpf(JR) if JR is not None else None, "_NEFF": mp.mpf(NEFF) if NEFF is not None else None,
+     "_inter": lambda p, r: tuple(c // 2 for c in p) != tuple(c // 2 for c in r)}
 exec(compile(src, str(PROD), "exec"), g)
 g["main"]()
 H = g["_H"]
@@ -162,7 +181,7 @@ g4 = {"A,A^(2/3),(N-Z)^2/A": lsq([Ab, Ab ** (2 / 3), (Nb - Zb) ** 2 / Ab]), "A,A
       "A,A^(2/3),Z^2/A^(1/3)": lsq([Ab, Ab ** (2 / 3), coul])}
 ec208 = [ec for a, _d, ec, _es, z, _n in rows if a == 208 and z == 82]
 out = {
-    "arm": arm, "site_sum_coulomb": SITE, "a_kin_scale": AKIN_SCALE if USE_RHO else 1, "coulomb_exchange": USE_EX,
+    "arm": arm, "site_sum_coulomb": SITE, "junction_ratio": JR, "octahedron_n_eff": NEFF, "a_kin_scale": AKIN_SCALE if USE_RHO else 1, "coulomb_exchange": USE_EX,
     "E_x_208Pb_MeV": e_x(82, 208), "E_C_208Pb_MeV": ec208[0] if ec208 else None,
     "a_vol_tfcg": H["a_vol"], "a_surf_tfcg": H["a_surf"], "min_cell_cap": MINCAP,
     "binding_2548_median_pct": a4["binding_2548_median_pct"],

@@ -70,3 +70,45 @@ needs more surface cost; positive asymmetry = it needs a stiffer symmetry term.)
    Coulomb had been hiding since the octahedral term was adopted. No corpus weight for it is in hand.
 5. **Q_α does not move** (88 % on every site-sum arm) until the A-trend of the residual is closed, because Q_α reads the
    difference of the residual over four nucleons.
+
+## 5. The two derivations (addendum 3, owner card "Do both derivations")
+
+Base B2 (site sum + Coulomb exchange). Corpus weights computed on 2026-12-05, applied here for the first time at the
+site-sum geometry.
+
+| arm | weight used | a_vol / a_surf | binding | A ≤ 16 | Q_α | Q_β | residual volume, surface, asymmetry |
+|---|---|---|---|---|---|---|---|
+| B2 | production | 14.76 / 15.93 | 2.33 % | 2.08 % | 87.7 % | 25.3 % | −0.88, +3.36, +1.56 |
+| JL | inter-quartet bond × J₀(4,4)/J(1,1) = −0.131 | 9.03 / 7.90 | 52.4 % | 2.08 % | 493 % | 25.4 % | −6.59, +11.2, +1.54 |
+| JM | inter-quartet bond × J(4,4)/J(1,1) = 0.864 | 14.07 / 14.97 | 8.21 % | 2.08 % | 136 % | 25.3 % | −1.57, +4.31, +1.56 |
+| **O1** | **w_oct = n_eff(1)·w_tet = 2.265 w_tet** | **15.34 / 16.98** | **2.33 %** | 4.77 % | **47.8 %** | 25.4 % | **−0.30, +2.33, +1.56** |
+| O2 (sensitivity) | n_eff(2) = 1.710 | 14.93 / 16.23 | 1.32 % | 2.21 % | 77.4 % | 25.4 % | −0.72, +3.07, +1.56 |
+| O3 (sensitivity) | n_eff(3) = 2.631 | 15.62 / 17.48 | 4.52 % | 6.32 % | 29.5 % | 25.4 % | −0.03, +1.84, +1.56 |
+
+**Route 1 fails in sign, as predicted.** The corpus junction trace makes a bond between two quartets weaker than an
+ordinary pair bond under both readings (Markov 0.864, lowest spin −0.131). Replacing the inter-quartet bond weight
+by it removes binding (Δa_vol −0.69 and −5.7 MeV, both inside their predicted windows), while the residual asks for
+more. The Hafstad–Teller term is not what the corpus's own junction trace gives.
+
+**Route 2 carries two thirds of the volume gap, as predicted.** With the edge label fixed in advance at j = 1 (the one
+label a single strand pair carries that has nonzero energy), the octahedral Turaev–Viro weight moves a_vol by
++0.58 and a_surf by +1.05 MeV, exactly the predicted amounts. The residual volume falls from −0.88 to −0.30 MeV and
+Q_α from 88 % to 48 %. The binding median does not move (2.33 %), the surface residual is still +2.3 MeV, and light
+nuclei get worse (2.1 → 4.8 %), because octahedra enter the light complexes too. O1 does not meet the bar.
+
+O2 and O3 show that the answer depends strongly and non-monotonically on the label (n_eff 2.26, 1.71, 2.63). They
+were run for sensitivity only and are not selected: O3's closed volume (−0.03) is not evidence for j = 3.
+
+## 6. Where the bulk terms stand
+
+| piece | status on the site-sum geometry |
+|---|---|
+| Coulomb | site sum + Slater exchange: isobar slope κ_C = 0.000 ± 0.003, no free number |
+| volume | 15.34 MeV with the j = 1 octahedral weight; about 0.3 MeV per nucleon still missing |
+| surface | about 2.3 MeV × A^(2/3) too little cost; production's cell cap is not admissible at the surface, the admissible min overshoots (+4.3) |
+| symmetry | about 1.6 MeV in (N−Z)²/A too soft (κ_S ≈ 0.09); the density change makes it worse |
+| Q_α | 88 → 48 % (O1); production 18 % rests on the old compensation |
+| Q_β | 25 % on every arm here (production 9.6 %); moves only with the symmetry term |
+
+Assumptions that remain readings: the energy reading −ln Z of a Turaev–Viro weight; the edge label j = 1 (argued, not
+proved); the Slater exchange's self-pair overlap with Z(Z−1) (about 10 MeV at Pb).
