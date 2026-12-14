@@ -18,4 +18,4 @@ $$
 
 This is the stated criterion, and it is exactly the [hadron](#def:hadron) stability condition for $\mathfrak{H}$.
 
-For $q > 1$ we have $q^2 > 1$, so $n_- > n_+ q^2 \geq n_+$ whenever $n_+ \geq 1$; when $n_+ = 0$ the condition reads $n_- > 0$. In both cases a stable composite has more negative than positive crossings. If every crossing is positive, then $n_- = 0$ and $n_+ q^2 < 0$ is impossible, so such a composite, for example positive trefoils linked by a positive Hopf link, is never stable. $\square$
+For $q > 1$, $q^2 > 1$, so $n_- > n_+ q^2 \geq n_+$ whenever $n_+ \geq 1$; when $n_+ = 0$ the condition reads $n_- > 0$. In both cases a stable composite has more negative than positive crossings. If every crossing is positive, then $n_- = 0$ and $n_+ q^2 < 0$ is impossible, so such a composite, for example positive trefoils linked by a positive Hopf link, is never stable. $\square$
