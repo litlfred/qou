@@ -1,0 +1,29 @@
+{
+  "Tr_k": [
+    "q**(-3)",
+    "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**7",
+    "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**5",
+    "q**3"
+  ],
+  "R1_Tr_(3-k)=bar(Tr_k)": true,
+  "R2_trM_bar_even": true,
+  "R2_trM_equals_pair_traces": true,
+  "R3_oDelta_equals_h[3]": true,
+  "R3_oN_equals_ht": true,
+  "R4_oN_over_h_equals_t": true,
+  "R4_t_bar_even": true,
+  "R6_nucleon_sectors_are_t_times_roots": true,
+  "R5_X4_classical": "3/4",
+  "cells": {
+    "R4 option 1+4: [2] q^2 (t/3) T": {
+      "classical_value": "2",
+      "np_MeV_at_q0": "1.276089436",
+      "vs_CODATA_%_(comparison)": "-1.33319"
+    },
+    "R5 four-sector odd: [2] q^2 X4 T": {
+      "classical_value": "3/2",
+      "np_MeV_at_q0": "0.9493788877",
+      "vs_CODATA_%_(comparison)": "-26.5943"
+    }
+  }
+}
