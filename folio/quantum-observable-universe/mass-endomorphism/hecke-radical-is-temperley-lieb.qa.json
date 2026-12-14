@@ -3,8 +3,8 @@
   "label": "rem:hecke-radical-is-temperley-lieb",
   "kind": "remark",
   "paths": {
-    "ts": "folio/quantum-observable-universe/mass-theory/hecke-radical-is-temperley-lieb.ts",
-    "md": "folio/quantum-observable-universe/mass-theory/hecke-radical-is-temperley-lieb.md"
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-temperley-lieb.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-temperley-lieb.md"
   },
   "source_hashes": {
     "md": "d9740037eb75",
@@ -190,7 +190,7 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/mass-theory/hecke-radical-is-temperley-lieb.md:103: The Temperley--Lieb stratification via Wenzl's Schur elements is naturally stated"
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-temperley-lieb.md:103: The Temperley--Lieb stratification via Wenzl's Schur elements is naturally stated"
       }
     ],
     "voice-scholarly-default": [

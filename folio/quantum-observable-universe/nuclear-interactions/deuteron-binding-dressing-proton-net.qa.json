@@ -3,8 +3,8 @@
   "label": "prop:deuteron-binding-dressing-proton-net",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.ts",
-    "md": "folio/quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.md",
+    "ts": "folio/quantum-observable-universe/nuclear-interactions/deuteron-binding-dressing-proton-net.ts",
+    "md": "folio/quantum-observable-universe/nuclear-interactions/deuteron-binding-dressing-proton-net.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/Mass/DeuteronBindingDressing.lean"
   },
   "source_hashes": {

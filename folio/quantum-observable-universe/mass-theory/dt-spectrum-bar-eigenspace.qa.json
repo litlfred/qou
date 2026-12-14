@@ -3,8 +3,8 @@
   "label": "prop:dt-spectrum-bar-eigenspace",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace.ts",
-    "md": "folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace.md",
+    "ts": "folio/quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace.ts",
+    "md": "folio/quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean"
   },
   "source_hashes": {

@@ -323,7 +323,7 @@ require distinguishing coefficient and diagram halves, the $V_\lambda
 not fix the Markov parameter $z$ because its bar-partner is $z - h$, not $z$
 (since M3 contains $\sigma_n$; the Markov parameter $z = q^3/(q^2+1)$ is fixed
 independently by the Temperley--Lieb loop weight — see
-[Primitive Markov-trace axioms](../braids-and-knots/markov-axioms-primitive.md)).
+[Primitive Markov-trace axioms](../quantum-observable-universes/markov-axioms-primitive.md)).
 When the object being graded lies in the algebra, use both halves.
 
 ## QCD vocabulary: five words that mean something else here

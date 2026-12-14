@@ -52,7 +52,6 @@ export default chapter({
           label: "sec:categorical-braiding-hecke-quotient",
           blocks: [
             "hecke-quotient-markov-bar-intro",
-            "markov-axioms-primitive",
             "trace-locality-meets-gs-nonlocality",
             "trace-locality-meets-gs-nonlocality-proof",
             "hecke-satisfies-blitvic-hypothesis",
@@ -347,7 +346,6 @@ export default chapter({
         "sniady-genus-grading-dimension-obstruction",
         "bar-involution-properties",
         "bar-involution-c5-algebraic-identities",
-        "bar-involution-geometric-kac-sunada",
         "h3-hecke-idempotents",
         "braid-link-types",
         "complements-folded-alcove-walks-weyl-chambers",
@@ -396,7 +394,6 @@ export default chapter({
         "quantum-su2-classical-limit",
         "q-casimir-remark",
         "divided-power-and-q-exponential-tangent-dictionary",
-        "pair-determines-dispersion-lit",
         "braid-mechanics-reading",
         "facet-capacitor-reading",
         "frobenius-lepton-meson-bridge-interpretation",

@@ -3,8 +3,8 @@
   "label": "rem:markov-axioms-primitive",
   "kind": "remark",
   "paths": {
-    "ts": "folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.ts",
-    "md": "folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md"
+    "ts": "folio/quantum-observable-universe/quantum-observable-universes/markov-axioms-primitive.ts",
+    "md": "folio/quantum-observable-universe/quantum-observable-universes/markov-axioms-primitive.md"
   },
   "source_hashes": {
     "md": "f39777a28262",

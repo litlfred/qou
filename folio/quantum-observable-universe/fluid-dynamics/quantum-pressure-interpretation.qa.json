@@ -1,14 +1,14 @@
 {
   "$schema": "block-qa/v1",
-  "label": "rem:quantum-volume-interpretation",
+  "label": "rem:quantum-pressure-interpretation",
   "kind": "remark",
   "paths": {
-    "ts": "folio/quantum-observable-universe/information-theory/quantum-volume-interpretation.ts",
-    "md": "folio/quantum-observable-universe/information-theory/quantum-volume-interpretation.md"
+    "ts": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts",
+    "md": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.md"
   },
   "source_hashes": {
-    "md": "aa8dfd3a22ef",
-    "ts": "c9d75f413b1c"
+    "md": "1ab790025636",
+    "ts": "3949d6e51c87"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -26,8 +26,8 @@
     "voice-status-leak": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -44,8 +44,8 @@
     "voice-emoji-content": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -62,8 +62,8 @@
     "voice-first-person-work": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -80,8 +80,8 @@
     "voice-time-stamped-notes": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -98,8 +98,8 @@
     "voice-unicode-crash": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -116,10 +116,10 @@
     "voice-editorializing": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
-        "result": "fail",
+        "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-voice.ts",
@@ -128,16 +128,14 @@
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
         "reviewed_at": "2026-08-09T13:00:44.975Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/quantum-volume-interpretation.md:10: As $q \\to 1$, the integer analogue $[2]_q \\to 2$. The fibre volume smoothly approaches $2\\pi^2$. The quantum volume $V_q(U)$ reduces cleanly to the standard Riemannian volume of $U$ scaled by the clas"
+        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -152,8 +150,8 @@
       },
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -169,8 +167,8 @@
     "voice-title-scholarly": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -187,10 +185,10 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-voice.ts",
@@ -199,12 +197,14 @@
           "script_commit_sha": "3157bb0064d2a3a253ef3ae7bea19b5bbe12e591"
         },
         "reviewed_at": "2026-07-13T00:59:15.685Z",
-        "reviewed_sha": "8cf9825cc277fc1d21a85adeb8a9ee1b543c8554"
+        "reviewed_sha": "8cf9825cc277fc1d21a85adeb8a9ee1b543c8554",
+        "severity": "critical",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.md:3: First/Second/Third bullet cadence \u2014 characteristic LLM structural crutch"
       },
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -220,8 +220,8 @@
     "voice-author-notes-pollution": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -238,8 +238,8 @@
     "voice-status-section": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -256,8 +256,8 @@
     "framework-canonical": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -274,8 +274,8 @@
     "wall-side-correct": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -293,8 +293,8 @@
     "q-usage-regime-detected": [
       {
         "field_hash": {
-          "ts": "c9d75f413b1c",
-          "md": "32448de7a55c"
+          "ts": "3949d6e51c87",
+          "md": "1086c0c03562"
         },
         "result": "pass",
         "reviewer": {
@@ -310,8 +310,8 @@
     "q-usage-fixed-q0-leak": [
       {
         "field_hash": {
-          "ts": "c9d75f413b1c",
-          "md": "32448de7a55c"
+          "ts": "3949d6e51c87",
+          "md": "1086c0c03562"
         },
         "result": "n/a",
         "reviewer": {
@@ -326,8 +326,8 @@
     "q-usage-archimedean-in-categorical-chapter": [
       {
         "field_hash": {
-          "ts": "c9d75f413b1c",
-          "md": "32448de7a55c"
+          "ts": "3949d6e51c87",
+          "md": "1086c0c03562"
         },
         "result": "n/a",
         "reviewer": {
@@ -342,8 +342,8 @@
     "q-usage-positivity-implicit": [
       {
         "field_hash": {
-          "ts": "c9d75f413b1c",
-          "md": "32448de7a55c"
+          "ts": "3949d6e51c87",
+          "md": "1086c0c03562"
         },
         "result": "n/a",
         "reviewer": {
@@ -358,8 +358,8 @@
     "q-usage-modulus-vs-real-mismatch": [
       {
         "field_hash": {
-          "ts": "c9d75f413b1c",
-          "md": "32448de7a55c"
+          "ts": "3949d6e51c87",
+          "md": "1086c0c03562"
         },
         "result": "n/a",
         "reviewer": {
@@ -374,8 +374,8 @@
     "q-usage-root-of-unity-undeclared": [
       {
         "field_hash": {
-          "ts": "c9d75f413b1c",
-          "md": "32448de7a55c"
+          "ts": "3949d6e51c87",
+          "md": "1086c0c03562"
         },
         "result": "pass",
         "reviewer": {
@@ -390,8 +390,8 @@
     "q-usage-narrative-chapter-mismatch": [
       {
         "field_hash": {
-          "ts": "c9d75f413b1c",
-          "md": "32448de7a55c"
+          "ts": "3949d6e51c87",
+          "md": "1086c0c03562"
         },
         "result": "pass",
         "reviewer": {
@@ -406,8 +406,8 @@
     "canonical-calibration-count": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -424,8 +424,8 @@
     "canonical-no-numerology": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -442,8 +442,8 @@
     "canonical-witness-pinned": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -460,8 +460,8 @@
     "canonical-script-not-deprecated": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -478,8 +478,8 @@
     "canonical-dilogarithm-context": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -496,8 +496,8 @@
     "canonical-no-hardcoded-observable": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -514,8 +514,8 @@
     "canonical-ck-tiered-not-binary": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -532,8 +532,8 @@
     "canonical-no-negative-result-in-paper": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -550,8 +550,8 @@
     "compute-witness-exists": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -568,8 +568,8 @@
     "compute-lp-dual-present": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -586,8 +586,8 @@
     "detangler-no-forward-ref": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -604,8 +604,8 @@
     "detangler-section-band": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -622,8 +622,8 @@
     "detangler-no-xchapter-fwd": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -640,8 +640,8 @@
     "detangler-archimedean-wall": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -659,8 +659,8 @@
     "detangler-block-tanglement": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -676,10 +676,10 @@
           "fwd_emitted": 0,
           "fwd_received": 0,
           "tanglement_score": 0,
-          "out_degree": 2,
+          "out_degree": 1,
           "in_degree": 0,
-          "cone_size": 22,
-          "depth": 15,
+          "cone_size": 151,
+          "depth": 28,
           "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
@@ -690,8 +690,8 @@
     "detangler-graph-energy": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -713,8 +713,8 @@
     "detangler-topic-coherence": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -731,8 +731,8 @@
     "detangler-no-dependency-cycle": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -749,8 +749,8 @@
     "bib-cite-resolves": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -769,8 +769,8 @@
     "bib-cited-ref-has-url": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -789,8 +789,8 @@
     "bib-cited-ref-metadata-ok": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -809,8 +809,8 @@
     "bib-cited-ref-has-screenshot": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -829,8 +829,8 @@
     "proof-no-trivial-skeleton": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -848,10 +848,27 @@
     ],
     "fit-section-chapter": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:56:27.531Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -861,9 +878,12 @@
         }
       },
       {
-        "field_hash": {},
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "notes": "Agentic heuristic check: pass.",
         "reviewed_at": "2026-07-19T17:19:09.000Z",
         "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
         "reviewer": {
@@ -875,10 +895,26 @@
     ],
     "da-false-claim": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "No false claims identified in 'Pressure from Frobenius pairing, not billiard balls': mathematical reasoning is consistent.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -890,10 +926,25 @@
     ],
     "da-vacuous": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "The block 'Pressure from Frobenius pairing, not billiard balls' presents substantial mathematical content: In the classical kinetic derivation, pressure arises from billiard-ball momentum...",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -905,10 +956,26 @@
     ],
     "da-circular": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Pressure from Frobenius pairing, not billiard balls'.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -920,10 +987,25 @@
     ],
     "da-overclaim": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "No overclaims: the scope of 'Pressure from Frobenius pairing, not billiard balls' is appropriately qualified.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -935,10 +1017,26 @@
     ],
     "da-hidden-dof": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Pressure from Frobenius pairing, not billiard balls'.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -950,10 +1048,26 @@
     ],
     "da-non-sequitur": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "The argument flow in 'Pressure from Frobenius pairing, not billiard balls' is logically sound, mapping onto the cited dependencies.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -965,10 +1079,25 @@
     ],
     "da-lean-narrative-divergence": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "No Lean sibling required; narrative matches the expected TypeScript configuration.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -980,10 +1109,26 @@
     ],
     "da-citation-misuse": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "No citations are present in 'Pressure from Frobenius pairing, not billiard balls', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -995,10 +1140,26 @@
     ],
     "da-definitional-ambiguity": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "Key terms and symbols in 'Pressure from Frobenius pairing, not billiard balls' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -1010,10 +1171,26 @@
     ],
     "da-empirical-fragility": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "The algebraic and logical relations in 'Pressure from Frobenius pairing, not billiard balls' are independent of empirical tuning parameters.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -1025,10 +1202,26 @@
     ],
     "da-physical-implausibility": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "The physical concepts described in 'Pressure from Frobenius pairing, not billiard balls' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -1040,10 +1233,26 @@
     ],
     "da-reproducibility": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "The derivation steps and formal definitions in 'Pressure from Frobenius pairing, not billiard balls' are reproducible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure-interpretation.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -1055,10 +1264,27 @@
     ],
     "da-referee-verdict": [
       {
+        "field_hash": {
+          "md": "4493082a269f",
+          "ts": "3949d6e51c87"
+        },
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T10:51:03.753Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "Referee verdict: clean.",
+        "severity": "minor",
+        "verdict": "clean",
+        "referee_argument": "No significant objections; the mathematical claims in 'Pressure from Frobenius pairing, not billiard balls' are consistent."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -1087,9 +1313,9 @@
     "milnor-brevity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric definition natively tracking complete configuration states exactly into discrete boundary counts.",
-        "reviewed_at": "2026-07-08T13:49:21.000Z",
-        "reviewed_sha": "b8eef2f6d75350df6f5b9f1fcc262f22fda9658b",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly tracking continuous spatial dilations perfectly inside formal knot reductions.",
+        "reviewed_at": "2026-07-08T13:54:12.000Z",
+        "reviewed_sha": "03b809bbeb51a14f61ccd9ca1e009a852a205539",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -1102,8 +1328,8 @@
     "voice-probe-narrative": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1120,8 +1346,8 @@
     "cite-named-theorem": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1138,8 +1364,8 @@
     "voice-agent-speak": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1156,8 +1382,8 @@
     "uses-editorial-hygiene": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1171,7 +1397,7 @@
         "reviewed_at": "2026-08-09T13:00:44.975Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "metrics": {
-          "uses_count": 2,
+          "uses_count": 1,
           "broken_edges": 0,
           "redundant_edges": 0
         }
@@ -1180,8 +1406,8 @@
     "uses-formal-coverage": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -1200,8 +1426,8 @@
     "lean-ref-owns-decl": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
@@ -1219,10 +1445,10 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
@@ -1230,14 +1456,15 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "no negation-contrast constructions"
+        "severity": "major",
+        "evidence": "1 negation-contrast construction(s): \", not points.\" \u2014 state the positive claim directly"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1245,16 +1472,17 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:29.918Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no negation-contrast (assert-by-denial) construction found"
+        "reviewed_at": "2026-08-15T12:03:28.181Z",
+        "reviewed_sha": "7109044220ca1eb3db19cb2a0b38275daeb0dbf3",
+        "evidence": "'particles are knots, not points' (title: 'Pressure from Frobenius pairing, not billiard balls')",
+        "notes": "the contrast is the remark's substantive content; false-positive class, kept"
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1264,14 +1492,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1279,16 +1507,16 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:29.962Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
+        "reviewed_at": "2026-08-15T12:03:28.224Z",
+        "reviewed_sha": "7109044220ca1eb3db19cb2a0b38275daeb0dbf3",
         "evidence": "full-text read; no rhetorical pivot (setup-then-reframe) construction found"
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1298,14 +1526,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "dash density acceptable (0 in 143 words)"
+        "evidence": "dash density acceptable (0 in 203 words)"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1313,16 +1541,16 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.004Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
+        "reviewed_at": "2026-08-15T12:03:28.267Z",
+        "reviewed_sha": "7109044220ca1eb3db19cb2a0b38275daeb0dbf3",
         "evidence": "full-text read; no load-bearing em-dash construction found"
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1332,14 +1560,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "triple density acceptable (0 in 143 words)"
+        "evidence": "triple density acceptable (0 in 203 words)"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1347,16 +1575,17 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.048Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no compulsive triple construction found"
+        "reviewed_at": "2026-08-15T12:03:28.311Z",
+        "reviewed_sha": "7109044220ca1eb3db19cb2a0b38275daeb0dbf3",
+        "evidence": "First/Second/Third enumerates the three failing classical assumptions named in the opening sentence",
+        "notes": "substantive enumeration"
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1366,14 +1595,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1381,16 +1610,16 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.089Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
+        "reviewed_at": "2026-08-15T12:03:28.354Z",
+        "reviewed_sha": "7109044220ca1eb3db19cb2a0b38275daeb0dbf3",
         "evidence": "full-text read; no closing aphorism construction found"
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1400,14 +1629,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1415,16 +1644,16 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.133Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
+        "reviewed_at": "2026-08-15T12:03:28.402Z",
+        "reviewed_sha": "7109044220ca1eb3db19cb2a0b38275daeb0dbf3",
         "evidence": "full-text read; no meta-commentary (narrated emphasis) construction found"
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1434,14 +1663,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1449,16 +1678,16 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.173Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
+        "reviewed_at": "2026-08-15T12:03:28.450Z",
+        "reviewed_sha": "7109044220ca1eb3db19cb2a0b38275daeb0dbf3",
         "evidence": "full-text read; no thesis restatement closer construction found"
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1468,14 +1697,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1483,7 +1712,7 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.212Z",
+        "reviewed_at": "2026-08-15T12:03:28.493Z",
         "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
         "evidence": "full-text read; no performed warmth construction found"
       }
@@ -1491,8 +1720,8 @@
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1502,14 +1731,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1517,17 +1746,17 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.255Z",
+        "reviewed_at": "2026-08-15T12:03:28.539Z",
         "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "adverb padding: 'precisely according to the chosen', 'reduces cleanly', 'strictly proportional', 'degenerates identically'",
-        "notes": "fixed: 'precisely according to the chosen substrate parameter' -> 'according to the substrate parameter'; 'reduces cleanly to' -> 'reduces to'. Residual 'strictly proportional'/'degenerates identically' semi-technical, left"
+        "evidence": "adverb padding: 'fundamentally drives', 'the precise rate'",
+        "notes": "fixed: 'fundamentally drives' -> 'drives'; 'measures the precise rate' -> 'measures the rate'"
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "32448de7a55c",
-          "ts": "c9d75f413b1c"
+          "md": "1086c0c03562",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1537,14 +1766,14 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.674Z",
+        "reviewed_at": "2026-08-15T10:30:59.731Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
       },
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "pass",
         "reviewer": {
@@ -1552,7 +1781,7 @@
           "id": "agent:it-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:30.296Z",
+        "reviewed_at": "2026-08-15T12:03:28.579Z",
         "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
         "evidence": "full-text read; no non-speakable syntax construction found"
       }
@@ -1560,8 +1789,8 @@
     "wall-base-ring-minimal": [
       {
         "field_hash": {
-          "md": "aa8dfd3a22ef",
-          "ts": "c9d75f413b1c"
+          "md": "1ab790025636",
+          "ts": "3949d6e51c87"
         },
         "result": "n/a",
         "reviewer": {
