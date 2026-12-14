@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:dirac-operator-origin",
-  title: "Where the Dirac operator comes from",
+  title: "Origin of the Dirac operator",
   interprets: "def:categorical-dirac-operator",
   cites: ["woronowicz1989", "beggs-majid2020"],
   uses: [

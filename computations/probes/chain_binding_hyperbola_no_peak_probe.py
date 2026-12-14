@@ -132,7 +132,7 @@ def main() -> int:
         except ImportError as exc:                     # pragma: no cover
             print(f"| {name:<4} | {A:>2} | (transfer trace unavailable: {exc}) |")
             continue
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         exact = alpha * math.log(float(tf) / float(ta))
         exact += mbd._chain_writhe_shift(Z, N, alpha)
         chain = alpha * (max(Z - 1, 0) * Lpp + (Lpn if Z >= 1 and N >= 1 else 0.0)

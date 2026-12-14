@@ -64,8 +64,8 @@ def main() -> int:
     rows = []
     prev_emit = mp.mpf(0)
     for name, Z, N in SEQUENCE:
-        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0)
-        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi)
+        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, max_rows=2)
+        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, max_rows=2)
         bar_even = (ta0 + tai) / 2
         bar_odd = (ta0 - tai) / 2
         retained = E0 * bar_even

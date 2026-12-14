@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:borel-partial-resolution-depth-rows",
-  title: "What Borel's dimensions give at the depth-2 and depth-3 rows",
+  title: "Borel's dimensions at the depth-2 and depth-3 rows",
   interprets: "prop:borel-partial-resolution",
   uses: [
     "prop:borel-partial-resolution",
