@@ -35,7 +35,7 @@ Draft a register row stating the premise as a signed weight-line idempotent of t
 
 ## Results
 
-Preregistration commit: `002830beb8`. Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/NeutralLineWindingCentreBlind.lean` (sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`; `centre_blind` uses none). Strangler ratchets clean.
+Preregistration commit: `07689537b2` (cherry-picked unchanged onto main from local `002830beb8`). Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/NeutralLineWindingCentreBlind.lean` (sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`; `centre_blind` uses none). Strangler ratchets clean.
 
 | Claim | Prediction | Outcome |
 |---|---|---|
