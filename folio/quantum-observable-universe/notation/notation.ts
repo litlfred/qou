@@ -120,6 +120,7 @@ export default chapter({
         "glossary-clifford-algebra",
         "glossary-exterior-algebra",
         "glossary-hecke-algebra",
+        "glossary-markov-trace",
         "glossary-temperley-lieb-algebra",
         "glossary-wedderburn-decomposition",
         "glossary-groebner-shirshov-basis",

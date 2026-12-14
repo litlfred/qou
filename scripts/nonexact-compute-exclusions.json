@@ -91,6 +91,12 @@
   "computations/probes/beta_isospin_step/score.py": {
    "literal": "DNP_M typed 0.8364328794247058 differs from the producing witness (0.836432879424691707) by 1.4e-14; swapping it would move this probe's output, so it is kept until the owner decides which value governs"
   },
+  "computations/probes/lamb_bethe_log_exact/bethe_log_exact.py": {
+   "quadrature": "the hydrogen continuum dipole density carries the Sommerfeld factor |Gamma(1 + i/k)|^2 e^{pi/k}; ln k0 has no closed form, so the quadrature is the computation (same class as neutron_phase_space_factor_probe.py); reproduces the literature value, nothing wired"
+  },
+  "computations/probes/lamb_q_continuum/q_continuum_probe.py": {
+   "quadrature": "negative probe: shows the q-Gamma-weighted continuum moments diverge at every q > 1 (the integrand grows like e^{pi/k}); the divergence, not a value, is the result; nothing wired"
+  },
   "computations/probes/neutron_phase_space_factor_probe.py": {
    "quadrature": "the integrand carries the relativistic Fermi function (complex Gamma function); no closed form exists, so the quadrature is the computation"
   },
@@ -179,6 +185,17 @@
   },
   "computations/probes/continuum_and_scales/kl_mue_probe.py": {
    "*": "comparison-only estimate of BR(K_L -> mu e) against the measured E871 limit; the measured-inverse root find computes no value used in the paper (owner card 2026-12-13, 'Exclude it, comparison only')"
+  },
+  "computations/probes/twist_exponent_ilp/twist_exponent_ilp_probe.py": {
+   "precision": "Exploratory preregistered probe (computations/probes/twist_exponent_ilp/PREREGISTRATION.md): mpmath at 40 digits for Hecke block characters at the corpus q pin; no paper or Lean use. Owner card tap 2026-12-14 20:34Z \"Admit it (exclusion line)\" (thread \"Update the shape-of-a-drum work for the vacuum ring\").",
+   "fit": "No fitting routine is called: 'argmin' is a local variable holding the discrete minimum over a finite feasible set of ILP states."
+  },
+  "computations/probes/twist_exponent_ilp/twist_exponent_two_particle_probe.py": {
+   "precision": "Exploratory preregistered probe (computations/probes/twist_exponent_ilp/PREREGISTRATION.md): mpmath at 40 digits for Hecke block characters at the corpus q pin; no paper or Lean use. Owner card tap 2026-12-14 20:34Z \"Admit it (exclusion line)\" (thread \"Update the shape-of-a-drum work for the vacuum ring\").",
+   "fit": "No fitting routine is called: 'argmin' is a local variable holding the discrete minimum over a finite feasible set of ILP states."
+  },
+  "computations/probes/twist_exponent_ilp/why_bond_power_two.py": {
+   "precision": "Exploratory preregistered probe (computations/probes/twist_exponent_ilp/PREREGISTRATION.md): mpmath at 40 digits for Hecke block characters at the corpus q pin; no paper or Lean use. Owner card tap 2026-12-14 20:34Z \"Admit it (exclusion line)\" (thread \"Update the shape-of-a-drum work for the vacuum ring\")."
   }
  },
  "rust": {

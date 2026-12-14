@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T20:46:46.734Z",
+  "generated": "2026-12-14T21:09:18.477Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -2539,6 +2539,15 @@
       "block": "def:markov-axiom-recursive-ascent",
       "kind": "definition",
       "lean": "qou:QOU.Interactions.markov_peel"
+    },
+    {
+      "slug": "markov-trace",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-markov-trace",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "mass-identity",
