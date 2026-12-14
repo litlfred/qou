@@ -124,3 +124,32 @@ Predictions: a_vol 15.1 and a_surf 21.2 held (15.10, 21.46); residual surface �
 surface now has too much cost, by about as much as production's cap had too little. Between them lies no allowed
 cap. So the surface needs a binding contribution that the cell count does not have yet, on top of the allowed cap;
 no corpus object for it is named here.
+
+## 8. Kinetic surface term at the site-sum surface (addendum 5, arm K; owner: "try derove")
+
+[`kinetic_surface.py`](kinetic_surface.py), [`kinetic-surface.json`](kinetic-surface.json). ETF (ξ = 1/9) kinetic
+energy of the site cluster's own folded density at A = 208, minus (3/5)ε_F·A, divided by A^(2/3).
+
+| spread | ρ₀ | ε_F | a_s,kin TF | Weizsäcker | **a_s,kin ETF** |
+|---|---|---|---|---|---|
+| Y½, central mean (preregistered) | 0.205 | 43.5 | −51.6 | +1.9 | −49.7 |
+| Y4, central mean (preregistered) | 0.347 | 61.7 | −103.0 | +5.9 | −97.2 |
+| Y½, site density √2/d³ (post-run) | 0.148 | 35.0 | −21.4 | +1.9 | −19.5 |
+| Y4, site density (post-run) | 0.148 | 35.0 | −8.1 | +5.9 | −2.2 |
+
+Windows: [−3.1, −1.1] on MO1, [+1.3, +3.3] on O1.
+
+* **As preregistered, both miss by more than an order of magnitude.** The "central mean" ρ₀ turned out to be
+  ill-defined on a lattice: the angle average near the centre is dominated by site peaks (0.205 and 0.347 against
+  the lattice's 0.148 fm⁻³). The site density was added after the run for that reason; it is **not** a
+  preregistered result.
+* With the site density, Y½ (the spread that MO1's Coulomb uses) gives −19.5 MeV. That reproduces the
+  2026-12-05 audit (−20.1 at 2.31 fm) and overshoots the needed −2.1 about tenfold. **Negative.**
+* Y4 with the site density lands at −2.2, inside the MO1 window. **This is not read as a pass**, for three reasons:
+  it is post-run; MO1's Coulomb uses Y½, not Y4; and a 0.34 fm spread makes the density vary faster than 1/k_F
+  (about 0.75 fm), where the local (Thomas–Fermi) functional does not hold. The number mostly measures the lattice
+  graininess of a spiky profile. It is recorded so it is not rediscovered as a coincidence.
+
+Reading: the kinetic surface term of a diffuse surface is binding, as the Lean sign lemma says, but at the
+site-sum surface it is an order of magnitude larger than the gap. It can only enter together with a potential surface
+cost that the cell count does not now have. It is not the missing piece by itself.
