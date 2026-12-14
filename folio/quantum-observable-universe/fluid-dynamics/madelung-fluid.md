@@ -14,6 +14,9 @@ $$
 
 where $Q_q$ is the $q$-deformed Bohm quantum potential, called the quantum pressure term in Madelung hydrodynamics. It is a scalar potential in the Euler equation, not the thermodynamic :refterm[quantum pressure]{#quantum-pressure} $P_q = -\partial F_q/\partial V_q$ of the information-theory chapter. Its discrete form is the discrete quantum pressure.
 
+**The chart.**
+These equations are written in the [$q$-connection](#ex:q-connection) chart in units with $c_q = 1$, in which one Reeb step and one edge both have length $\hbar_q$. In that chart the kinetic coefficient $\tfrac{1}{2}\hbar_q$ of the [$q$-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) becomes $\hbar_q^2/2$. The mass parameter of the split is therefore $m = 1$, which is the rest energy $m c_q^2 = 1$ of the chart and not an inertial mass. This is why the velocity is $v = \nabla_A S$ with no mass factor and the prefactor of $Q_q$ is $\hbar_q^2/(2m) = \hbar_q^2/2$. Nelson's diffusion constant of the split is $D = \hbar_q/(2m) = \hbar_q/2$.
+
 **$|\psi|^2$ as fluid density; $q$ as :refterm[brane]{#brane} thickness.**
 The [aether parameter](#def:aether-parameter) $q$ modulates the effective thickness of the quantum fluid. The prefactor of $Q_q$ is $\hbar_q^2/2$ with $\hbar_q = 1 - q^{-1}$. As $q \to 1$ it tends to $0$ and the Euler equation loses the $Q_q$ term; as $q \to \infty$ it increases to $1/2$. No relation between $Q_q$ and inertial mass is derived.
 

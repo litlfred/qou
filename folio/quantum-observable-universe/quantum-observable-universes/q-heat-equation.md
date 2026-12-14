@@ -4,4 +4,4 @@ $$
   \partial_t u \;=\; -\Delta_q u
 $$
 
-for a time-dependent section $u \colon \mathbb{R}_{\ge 0} \times \mathcal{S} \to \mathbf{1}_{\mathbf{C}}$, where $t$ is the Reeb-flow parameter evaluated in units of the Planck step $t_P(q) = q/(q - 1)$.
+for a time-dependent section $u \colon \mathbb{R}_{\ge 0} \times \mathcal{S} \to \mathbf{1}_{\mathbf{C}}$.

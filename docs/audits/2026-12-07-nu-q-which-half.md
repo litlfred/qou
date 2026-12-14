@@ -223,3 +223,91 @@ are in fsh-guts at 809a877a5e.
 | `root-of-unity-truncation` | the damping threshold is `[k]_q > Re(N)^{1/2}` |
 | `vortex-intensity-modes-table-data`, `notation-collisions` | `Re(N) = 2N` |
 | `rem:planck-reynolds` (`.ts`) | title "at the grain scale". The two author notes (transitional at q ≈ 1.110, four modes) are binned, and the foreshadows of the old turbulence dial are dropped |
+
+## 11. Madelung, Hamilton–Jacobi and q-heat against the chart: pre-registration (owner card 2026-12-14, *"Both"*)
+
+Written and committed before `computations/probes/nu_q_which_half/heat_chart.py` runs. The expected values were
+worked out by hand from the blocks; the probe checks them and does not choose them.
+
+**Setting.** As in §7: `rem:schrodinger-jet-coaction` on a lattice, `Jℏ_q ∂_s ψ = Ĥ_q ψ`, kinetic part
+`½ℏ_q Δ_q` with `Δ_q ≥ 0` (sign as in `obs:brane-tower-q-laplacian-decay`), one Reeb step `s ↦ s + 1`. A chart
+gives an edge length `a` and a step duration `c`; `Δ_q ↦ Δ_q/a²`, `∂_s ↦ c ∂_t`.
+
+| # | check | expected |
+|---|---|---|
+| H1 | In K4 (`a = c = ℏ_q`) the equation reads `Jℏ_q ∂_t ψ = (ℏ_q²/2) Δ_q ψ`, so `κ = ℏ_q²/2`, `m = ℏ_q²/(2κ) = 1`, Bohm coefficient `ℏ_q²/(2m) = ℏ_q²/2`, velocity `∇S/m = ∇S` | matches `rem:madelung-fluid` and `rem:hamilton-jacobi-phase` exactly (both write `Q_q = −(ℏ_q²/2)Δ_q√ρ/√ρ`, `v = ∇_A S`, `½‖∇_A S‖²`) |
+| H2 | In K4, Nelson's `D = κ/ℏ_q = ℏ_q/2 = ν_q` | holds |
+| H3 | In K1 (lattice units) the same blocks would need `m = ℏ_q`, `v = ∇S/ℏ_q`, Bohm coefficient `ℏ_q/2` | so the Madelung blocks are written in K4, not K1 |
+| H4 | The Euclidean (Nelson) flow of the equation, `∂_t ρ = −D Δ_q ρ`, has coefficient `D` per chart: K1 `½`, K2 `1/(2ℏ_q)`, K4 `ℏ_q/2`, K5 `ℏ_q/2` | as tabulated |
+| H5 | `def:q-heat-equation` writes `∂_t u = −Δ_q u` (coefficient 1) with `t` in units of `t_P = 1/ℏ_q`. Coefficient 1 needs a time unit of `1/D` chart units. Reading "units of t_P" as K2 (one unit = `t_P` steps) gives coefficient `1/(2ℏ_q)`; as K5 (one step lasts `t_P`) gives `ℏ_q/2` | neither equals 1 for generic `q`; K2 gives 1 only at `ℏ_q = ½` (`q = 2`), K5 never for `q > 1` |
+
+Out of scope: whether `def:q-heat-equation` is meant to be the Nelson flow at all. It may be an independent
+definition, in which case only its time-unit clause is a chart statement. Any wording change is owner-gated.
+
+## 12. Results of §11 (probe `heat_chart.py`, 14/14 checks)
+
+One implementation fix after the first run, disclosed: sympy could not decide `Ne(...)` with `q` only
+positive, so the probe writes `q = 1 + ε` with `ε > 0`. This matches the registered "generic `q > 1`"; no
+expected value changed.
+
+1. **The Madelung and Hamilton–Jacobi blocks are written in K4** (H1–H3). In K4 the kinetic coefficient is
+   `ℏ_q²/2`, so `m = 1` (rest energy `m c_q² = 1`), `v = ∇_A S` and `Q_q = −(ℏ_q²/2)Δ_q√ρ/√ρ`, exactly as the
+   blocks write them. In lattice units (K1) they would need `m = ℏ_q`. Nelson's `D = ℏ_q/2 = ν_q` (H2).
+   Applied on this branch: one "The chart" paragraph in `rem:madelung-fluid` and one sentence in
+   `rem:hamilton-jacobi-phase`. No equation changed.
+2. **`def:q-heat-equation` is not the Nelson flow in any chart** (H4–H5). The Nelson (Euclidean) flow has
+   coefficient `D`: `½` (K1), `1/(2ℏ_q)` (K2), `ℏ_q/2` (K4, K5). The block's coefficient 1 with "t in units
+   of `t_P`" matches K2 only at `q = 2` and K4/K5 never. Either the block is an independent definition (then
+   its `t_P` clause is the only chart statement in it), or it is meant to be the Nelson flow (then it reads
+   `∂_t u = −ν_q Δ_q u` in the q-connection chart). Owner-gated; not edited. Downstream:
+   `obs:brane-tower-q-laplacian-decay` evaluates the resolvent at `s = ℏ_q^{-2}`, which depends on the
+   normalisation.
+3. Side observation, not edited: `rem:schrodinger-jet-coaction` writes `Ĥ_q = −½ℏ_q Δ_q + V_q`, while
+   `obs:brane-tower-q-laplacian-decay` takes `Δ_q ≥ 0`. With a non-negative `Δ_q`, the kinetic term needs a
+   plus sign.
+
+**Applied (owner card 17:11Z, *"Drop the t_P clause"*).** `def:q-heat-equation` keeps `∂_t u = −Δ_q u` as an
+independent definition with a formal time parameter; only the clause "`t` … in units of the Planck step
+`t_P(q) = q/(q − 1)`" is removed. The old text is in fsh-guts at 407cd7237a. The Lean `QOU.QHeatEquation` never
+used `t_P`, so nothing downstream moves.
+
+## 13. Can the Dirichlet form fix the chart? Pre-registration (coordinator relay of the owner's "Work all open gaps", 2026-12-14 17:15Z)
+
+Written and committed before `computations/probes/nu_q_which_half/dirichlet_chart.py` runs. The expected values
+were worked out by hand; the probe checks them and does not choose them.
+
+**Setting.** The Dirichlet form of `prop:quantum-pressure-boundary-pairing` (a) is
+`E_q(K) = Σ κ_e w_e² (dK)_e²`, with `w = 1` on vertical (Reeb) edges and `w = q⁻¹` on horizontal ones. The chart
+question (§7) is to fix an edge length `a` and a step duration `c`. Two ways to ask the Dirichlet form for them:
+
+- **(i) Spatial form only.** `E_q` restricted to one time slice, as in the kinetic term `½ℏ_q Δ_q` of
+  `rem:schrodinger-jet-coaction`.
+- **(ii) Space–time form.** `E_q` on the whole jet lattice (horizontal and Reeb edges), read as a Euclidean
+  action. Its isotropic chart is the one in which every edge has the same conductance per unit length², so
+  `a/c = w_horizontal / w_vertical`.
+
+| # | check | expected |
+|---|---|---|
+| G1 | (i) Rescaling time `s ↦ λ s` leaves the spatial `E_q` unchanged | holds for every `λ`: the spatial form cannot fix `c`; it fixes only `a² = q⁻²` (the R5 conductance) |
+| G2 | (ii) The isotropic chart of the space–time form has `a/c = q⁻¹` | this is K3′ (`a = q⁻¹`, `c = 1`), `ν = q⁻²/2` |
+| G3 | K3′ in units where its own light speed `q⁻¹` is 1 | `ν = ½`, the lattice value K1 |
+| G4 | ν(K3) / ν(K3′) | `1/ℏ_q = t_P`: the owner's chart and the Dirichlet chart differ by exactly one Planck step per Reeb step |
+| G5 | The light speed of K3′ equals `c_q = 1/(q−1)` for some `q > 1` | no (`q⁻¹ = 1/(q−1)` has no solution) |
+
+Expected verdict, stated before the run: the Dirichlet form does not derive the q-connection chart K3. It fixes the
+spatial weight. Read as a space–time action, it picks K3′, which contradicts the owner's 2026-12-07 choice by the
+factor `t_P`. Whatever the run shows, the choice goes to the owner as a ruling card.
+
+## 14. Results of §13 (probe `dirichlet_chart.py`, 8/8 checks as registered)
+
+1. **The spatial Dirichlet form cannot fix the step duration** (G1). It has no time derivative, so it is unchanged
+   under any rescaling of time. It fixes only the horizontal conductance `q⁻²`, which is the edge weight already
+   counted in `Δ_q` (R5).
+2. **Read as a space–time action, it picks K3′, not K3** (G2–G5). Its waves travel `q⁻¹` edges per Reeb step,
+   which is the light speed of K3′ (`a = q⁻¹`, `c = 1`), giving `ν = q⁻²/2`. In its own light units that is `ν = ½`.
+   The q-connection chart chosen on 2026-12-07 gives a viscosity larger by exactly `t_P = 1/ℏ_q`, and the K3′
+   light speed is never `c_q`.
+3. **Verdict.** The Dirichlet form does not derive `ν_q = ℏ_q/2`. The extra `ℏ_q` comes only from reading the
+   "temporal weight `ℏ_q`" of `rem:speed-of-light-regimes-lieb-robinson` as the duration of a step. The
+   Dirichlet form's vertical weight is 1 (`def:categorical-q-ext-deriv`). The two readings remain a choice,
+   and it goes back to the owner as a ruling card. No content changed.

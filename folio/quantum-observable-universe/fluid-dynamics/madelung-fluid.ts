@@ -5,6 +5,7 @@ export default remark({
   title: "Madelung transformation: quantum fluid and vortex filaments",
   uses: [
     "rem:schrodinger-jet-coaction",
+    "ex:q-connection",
     "def:mass-identity",
     "rem:algebraic-filter",
   ],
