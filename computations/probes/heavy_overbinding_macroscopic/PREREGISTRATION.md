@@ -126,3 +126,44 @@ Diagnostic only. No θ or shell parameter is changed or selected.
 - If P8c holds, the Z-independent part of the model (volume, surface, extrapolation) underbinds the heavy nuclei by tens of MeV. A Coulomb term that is too weak in Z then hides this. The +30 MeV overbinding is the small difference of two large errors.
 
 Diagnostic only. No coefficient is selected.
+
+## Addendum 6 (written 2026-12-14, after T8 and before T9 is run): Coulomb slope or a missing term linear in D?
+
+Owner card tap 16:00Z: "Literature + probe: linear-D term".
+
+**Literature.**
+- The symmetry energy is usually written a_sym·T(T+x)/A.
+  - Wigner's SU(4) supermultiplet theory gives x = 4 for even–even ground states.
+  - Mass analyses find x ≈ 1, and the AME2003 analysis reports an apparent shift from x ≈ 1 to x ≈ 4 for A > 80, with x ≈ 2 near A = 92 (Bentley–Frauendorf, arXiv:1202.2795, summarising Jänecke et al.).
+  - Neergård derives T(T+1) plus small corrections (x ≈ 1.01–1.03) from isovector pairing plus RPA. Superfluid isorotation needs the pairing force for the ½DT linear part (arXiv:nucl-th/0304060; arXiv:0905.4095).
+- The Myers–Swiatecki / FRDM Wigner term is a_W·|N − Z|/A, with a_W of the order of the symmetry coefficient. Bentley and Frauendorf derive it from isovector np pair correlations.
+- Production `arm_4` has D² + D(D+4) = 8T(T+1), so x = 1.
+
+Corpus:
+- `wigner-np-pairing` is an identification; its (2,2) scale is m_e·[3][2]².
+- `wigner-coefficient-derivation` is a conjecture whose Lean proof unfolds only [5]_q!·m_e.
+- `wigner-2-coefficient-interpretation` gives a (Z − N)(A − 1) channel.
+- The 2026-12-11 owner ruling: no Wigner arm promoted; test the D(D+4) shape against Pauli.
+- `docs/audits/2026-12-12-su4-casimir-replaces-isospin-cusp-beta.md`: the screened T(T+1) gain is an amplitude coincidence.
+
+T9 therefore promotes nothing. It only asks which attribution the binding residuals support.
+
+**Why T4 could not tell.** Within one isobar, E_C ∝ Z², E_sym ∝ (A − 2Z)² and a linear term L ∝ (A − 2Z) all lie in span{1, Z, Z²}. They are told apart only by how their coefficients scale with A:
+- Coulomb slope ∝ Z/A^(1/3), roughly A^(2/3);
+- symmetry slope ∝ D/A;
+- linear-term slope ∝ 1/A.
+So the joint fit across 153 isobars does identify them, but weakly.
+
+**T9.** Use the T4 data and selection. Define L = D/A, with D = |N − Z|, in MeV per unit coefficient. Fit three regressor sets, each with an intercept α_A per isobar:
+- **M1:** {E_C, E_sym} (= T4);
+- **M2:** {E_C, E_sym, L};
+- **M3:** {E_sym, L}, with no Coulomb rescaling.
+
+Report the rms, every κ with its se, the correlation between κ_C and κ_L in M2, and the implied linear coefficient a_L = κ_L in MeV. Literature a_W is shown beside it for comparison only.
+
+**Predictions:**
+- **P9a (linear attribution).** If the missing piece is linear in D, then in M2 κ_C < 0.05, and the M3 rms is within 2 % of the M1 rms.
+- **P9b (Coulomb attribution).** If it is the Coulomb slope, then in M2 κ_C ≥ 0.10, and the M3 rms is at least 10 % worse than M1.
+- Exactly one of P9a and P9b, or neither, can hold. If neither holds, the data cannot tell the two apart, and that is reported as the result.
+
+Diagnostic only. No coefficient is selected and nothing is wired.
