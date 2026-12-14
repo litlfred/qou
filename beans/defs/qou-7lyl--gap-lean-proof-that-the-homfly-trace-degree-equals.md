@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T20:19:55Z
-updated_at: 2026-12-14T09:23:41Z
+updated_at: 2026-12-14T10:39:43Z
 ---
 
 Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg_z P + n - 1 (card 'Adopt, citing MFW'), then said 'lean prove'. Proved in Lean (PR 14190): every particle word by kernel decide (QOU/StandardModel/CrossingEnergyTraceDegree.lean) and d(sigma0^m) = m for all m (TwoStrandLadderTraceDegree.lean). OPEN: the general statements (1) d <= p+m for every word (Morton 1986, Franks-Williams 1987) and (2) equality on homogeneous words (Cromwell 1989; Franks-Williams). Next honest step: formalise the Ocneanu trace on H_n generically, then the leading z-coefficient argument for positive (then homogeneous) words. Not needed for any number in the paper; citation stands meanwhile.
@@ -24,3 +24,5 @@ Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg
 
 ## 2026-12-14 ~09:55Z (option A outcome)
 Stages 1-3 already existed in the corpus: `HeckeTemperleyLieb/CoxeterReflectionCocycle.strong_exchange` (any word) and `BraidKnotOctonion/OcneanuMarkovTraceEveryZ.ocneanuMarkovTraceColimit` (Ocneanu trace at every z over a field, q, q^2 not roots of unity). My `MathlibExt/CoxeterExchange.lean` duplicated the first and is retired to fsh-guts (641f43ae5) — a corpus-grep miss on my part. Stage 4 done: `QOU/StandardModel/MFWOcneanuInstance.lean` adapts any braided `OcneanuTrace.MarkovTrace` to the MFW `HeckeTower`/`MarkovTrace` and instantiates it at the Ocneanu trace (a = z, delta = 1, h = q - q^-1). Sorry-free. PR #14230. The MFW homogeneous equality therefore holds for the genuine HOMFLY/Ocneanu trace. Bean stays open until the PR merges.
+
+2026-12-14 ~10:50Z: invariant rework theme 2 (owner card A, character channels). Probe computations/probes/n26_character_channels_probe.py; six nucleon/atom blocks reworked (local commits held until #14230 merges). Owner card open on the remaining 53 net blocks (relabel recommended).
