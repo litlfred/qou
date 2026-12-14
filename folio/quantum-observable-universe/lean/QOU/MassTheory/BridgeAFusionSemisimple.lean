@@ -49,6 +49,8 @@ no division, no square root.
 * **Every `n`** (Part 4). `braiding_mem_span`: the braiding is `a + b e`;
   `crossN_quad_of_cupCap`: every crossing on `X^{⊗(n+2)}` satisfies
   `(σ − (a + b δ))(σ − a) = 0`, by `crossN_quad` with `φ := fusionSplit`.
+  `isUnit_coeff_iff`: `b` is a unit iff the two eigenvalues differ by a unit (the Kauffman-form
+  hypothesis of the cup-cap TL work).
 
 ## What is missing for an abstract braided category, exactly
 
@@ -117,9 +119,7 @@ theorem isUnit_of_tl2_algEquiv [IsDomain K] (ψ : TL2 (R := K) δ ≃ₐ[K] K ×
   simp only [Prod.fst_mul, Prod.snd_mul, Prod.algebraMap_apply, Algebra.algebraMap_self,
     RingHom.id_apply] at hx hy
   obtain ⟨t, ht⟩ := ψ.surjective (1, 0)
-  have hmem : t ∈ Submodule.span K ({1, tl2e (R := K) δ} : Set (TL2 (R := K) δ)) := by
-    rw [tl2_span_eq_top]; exact Submodule.mem_top
-  obtain ⟨a, b, hab⟩ := Submodule.mem_span_pair.mp hmem
+  obtain ⟨a, b, hab⟩ := tl2_exists_coord δ t
   rw [← hab, map_add, map_smul, map_smul, map_one] at ht
   obtain ⟨h1, h2⟩ := Prod.ext_iff.mp ht
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, Prod.fst_one,
@@ -290,10 +290,21 @@ theorem braiding_mem_span (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C))
     ∃ a b : K, braidEnd X = a • 1 + b • cupCap ev coev := by
   obtain ⟨t, ht⟩ := hbij.2 (braidEnd X)
   rw [← ht]
-  have hmem : t ∈ Submodule.span K ({1, tl2e (R := K) δ} : Set (TL2 (R := K) δ)) := by
-    rw [tl2_span_eq_top]; exact Submodule.mem_top
-  obtain ⟨a, b, rfl⟩ := Submodule.mem_span_pair.mp hmem
+  obtain ⟨a, b, rfl⟩ := tl2_exists_coord δ t
   exact ⟨a, b, by rw [map_add, map_smul, map_smul, map_one, cupCapAlg_e]⟩
+
+omit [MonoidalPreadditive C] [MonoidalLinear K C] in
+/-- **The Kauffman coefficient is a unit iff the two eigenvalues differ by a unit.** With
+`β = a + b e` and `φ β = (a + b δ, a)`, the difference of the eigenvalues is `b δ`; `δ` is a unit,
+so `b` is a unit exactly when the braiding's two eigenvalues differ by a unit. -/
+theorem isUnit_coeff_iff (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C))
+    (hbij : Function.Bijective (cupCapAlg ev coev hloop)) (c : K) (hc : c * δ = 1) (a b : K)
+    (hab : braidEnd X = a • 1 + b • cupCap ev coev) :
+    IsUnit b ↔ IsUnit ((fusionSplit ev coev hloop hbij c hc (braidEnd X)).1 -
+      (fusionSplit ev coev hloop hbij c hc (braidEnd X)).2) := by
+  rw [hab, fusionSplit_span, show a + b * δ - a = b * δ by ring]
+  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ c (by rw [mul_comm]; exact hc)
+  exact ⟨fun hb => hb.mul hδ, fun h => isUnit_of_mul_isUnit_left h⟩
 
 /-- **Bridge A's P1, Hecke type for every `n`, from the cup and the cap.** If `End(X ⊗ X)` is
 free on `{1, ev ≫ coev}` and the loop value `δ` is a unit, the braiding is `a + b e` and every
