@@ -367,6 +367,7 @@ export default chapter({
         "markov-trace-ambient-s3",
         "braid-closure-physical-reading",
         "exclusion-forces-convention-d",
+        "convention-d-is-hecke-twist",
         "stationary-measure-is-pivotal-trace",
         "knot-exhaustiveness",
         "feynman-eigenbasis",
