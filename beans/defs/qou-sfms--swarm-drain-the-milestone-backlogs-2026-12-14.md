@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:47:30Z
+updated_at: 2026-12-14T23:49:15Z
 parent: qou-swrm
 ---
 
@@ -42,3 +42,6 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 
 - 2026-12-14 23:58Z batch B (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgQYpUn9sZyy4NmmB9BuGWLf) reconcile pass 1: 526 beans checked against main and 11,469 merged PRs (PR-text scan for every bean id, then by-hand check of the 76 beans with merged-PR evidence newer than their last note). Completed 10 with evidence: qou-7028, qou-tlgn, qou-styr, qou-ga7i, qou-bt3u, qou-86d0, qou-efxy, qou-uinl, qou-ulfe, qou-pu8v. Scrapped 0 (the 'superseded' hits are the 2026-11-20 batch-PR triage, not the beans). Still todo/open 516. Left open on purpose: qou-img9/csgy/oyty (issue #12956 open), qou-o3so (main theorem differs from the titled statement: owner call); the rest name open items in their own bodies. PRs 0, cards 0.
+
+
+- 2026-12-15 00:55Z batch A (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqg6tKj6nz4jbxST43avuJLdy): 21 reconciled so far (13 completed, 8 scrapped as superseded; evidence in each bean), 509 still todo. PRs 0, cards 0. Finding: 26 batch-A beans wait on the gamma-gamma nucleon word / bond letter (PR #7876 closed unmerged; owner bond-letter decision qou-tjsm open); 7 cited-sorry 'PROVE(lean)' beans were already superseded by in-file restatements.
