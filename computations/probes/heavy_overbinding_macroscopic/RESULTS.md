@@ -245,3 +245,16 @@ None of these is a production candidate without an owner card. Items 1 and 2 are
 - **P14b fails.** δB(²⁰⁸Pb) = −4.3 MeV at q₀, with the wrong sign and outside 8–16 MeV.
 - **Reading.** Without a spin–orbit term much stronger than the corpus C = −(q₀ − 1) ≈ −0.11ħω, a u_q(3) oscillator gives cluster magic numbers, not nuclear ones. This agrees with the literature: the cluster fits omit spin–orbit, and the nuclear paper adds its own.
 - **Staging.** Per the addendum, no arm_4 comparison arm is built. Whether a q-deformed spin–orbit term, in the so_q(3) Casimir, could supply the missing strength is open. The nuclear formula of Raychev et al. (1998) would be needed first.
+
+## T15: Hahn–Exton q-Bessel well (Addendum 12 and its erratum)
+
+`t15_q_bessel_well.py`, witness `t15-q-bessel-well.json`. The first run, with no argument scale, is kept as `t15-first-run-invalid-scale.json` and is not a test. The scale is kR = 2x/(1 − p), from the classical limit.
+
+| Base p | 10 largest gaps (particle number) | Nuclear magic hits |
+|---|---|---|
+| q₀^(−2) = 0.812 (primary) | 2, 44, 26, 8, 94, 150, 18, 14, 64, 110 | 2, 8 |
+| q₀^(−1) = 0.901 (secondary, not selected) | 104, 70, 2, 8, 18, 142, 148, 28, 34, 180 | 2, 8, 28 |
+
+- **P15a fails.** The q-Bessel zeros, with the corpus spin–orbit, do not produce 20, 50, 82 or 126 at either base.
+- Per the staging, no Strutinsky δB and no arm_4 arm are built.
+- **Reading for T14 and T15 together.** Neither q-native spectrum gives nuclear shells at q₀ with the corpus spin–orbit C = −(q₀ − 1). Both give cluster-like or scrambled gaps. The binding constraint in both is spin–orbit strength: nuclear magic numbers past 20 need the high-j intruder pushed down by about 1ħω, while C ≈ −0.11ħω does about a fifth of that. A q-native shell model would first need a derived spin–orbit term (for example from the so_q(3) Casimir or the Raychev et al. nuclear form). The q-structure of the central potential is not what is missing.
