@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation" },
   tags: ["muon-mass"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): after \"move the total by $2.4\\times10^{-5}$\": \"([computation of the higher-loop terms](../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md))\"; after \"so the relation keeps $\\mathrm{Vol}(4_1)$\": \"([computation of the quantum-volume alternative](../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md))\"" },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(Lean: `two_pin_elimination_div` in [`MuonQuantumVolume.lean`](../lean/QOU/MassTheory/MuonQuantumVolume.lean))\"" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `MuonLeptonRelation` in [`MuonLeptonRelation.lean`](../lean/QOU/MassTheory/MuonLeptonRelation.lean)." },
     {
