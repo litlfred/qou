@@ -27,6 +27,7 @@ CAL-1 (`m_e`) and CAL-3 (`m_π`) are masses, so each gives one length; CAL-2 fix
   defining equation is polynomial and `f_β = 1 + (3/2) ħ_q + O(ħ_q²)` with explicit remainder.
 * `braid_scaling_eq`, `hecke_rescale`: rescaling generators, the braid relation forces equal
   scalings and the Hecke relation forces `λ² = 1` (where `1, σ` are independent): no free scale.
+* `hecke_sign_swaps_h`: the surviving sign `σ ↦ −σ` sends `h ↦ −h`, i.e. `q ↦ −q⁻¹`.
 -/
 
 set_option autoImplicit false
@@ -120,5 +121,15 @@ theorem hecke_rescale {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' l : R)
   calc (l ^ 2) • (1 : A) - 1 = (l ^ 2 * h) • s + (l ^ 2) • (1 : A) - 1 - (l ^ 2 * h) • s := by abel
     _ = (h' * l) • s + 1 - 1 - (l ^ 2 * h) • s := by rw [hl]
     _ = (l * h') • s - (l ^ 2 * h) • s := by rw [mul_comm h' l]; abel
+
+/-- The surviving sign `σ ↦ −σ` is the eigenvalue swap: it sends `h` to `−h` (`q ↦ −q⁻¹`),
+wherever `s` is torsion-free over `R` in the sense `c • s = 0 → c = 0`. -/
+theorem hecke_sign_swaps_h {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' : R)
+    (hs : s * s = h • s + 1) (hl : ((-1 : R) • s) * ((-1 : R) • s) = h' • ((-1 : R) • s) + 1)
+    (hfree : ∀ c : R, c • s = 0 → c = 0) : h' = -h := by
+  have e := hecke_rescale s h h' (-1) hs hl
+  have : (-1 * h' - (-1) ^ 2 * h) • s = 0 := by rw [← e]; norm_num
+  have := hfree _ this
+  linear_combination -this
 
 end QOU.FluidDynamics.CalibrationLengths
