@@ -1,6 +1,6 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:bring-residue-resolvent",
+  "label": "conj:bring-residue-resolvent",
   "kind": "proposition",
   "paths": {
     "ts": "folio/quantum-observable-universe/mass-theory/bring-residue-resolvent.ts",
