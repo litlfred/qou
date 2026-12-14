@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:ribbon-twist-jets-from-braiding",
-  title: "Where the twist jets come from: the braiding",
+  title: "The twist jets from the braiding",
   interprets: "prop:full-twist-twists",
   tags: ["braid", "twist", "ribbon", "pre-transcription", "jets"],
   lean: {

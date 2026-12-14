@@ -608,7 +608,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
     # bit-for-bit. Use it for A >= 2; A = 1 keeps the witness (free = atom).
     if Z + N >= 2:
         from tr_m_atom_via_transfer import tr_m_atom_zn
-        _tr_atom, _tr_free = tr_m_atom_zn(Z, N)[:2]
+        _tr_atom, _tr_free = tr_m_atom_zn(Z, N, max_rows=2)[:2]
         t1 = abs(mp.mpf(_tr_atom if include_inter else _tr_free))
     else:
         t1 = canonical_t1(isotope_label)

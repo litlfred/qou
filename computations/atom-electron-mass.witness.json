@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-04T18:39:10.056660+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-14T16:42:49.637847+00:00",
+  "commitSha": "1af616529bd75dae066f1d4b34c8e1a8880ef91a",
   "assertions": [
     {
       "name": "h_shell_binding_equals_rydberg",
@@ -67,11 +67,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 12,
   "computation": "atom-electron-mass",
   "scriptFile": "atom_electron_mass.py",
-  "scriptHash": "64df7660f868",
-  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "scriptHash": "ec5ec41faa06",
+  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -83,8 +83,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

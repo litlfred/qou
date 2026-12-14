@@ -1,10 +1,4 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import QOU.Transcendental.FormalGroups.GmPeriod
-import QOU.GaussManin.TateCurveCusp
-import QOU.Core.LegendreNodalFibre
-import QOU.Core.PeriodPhaseAlgebra
+import QOU.Transcendental.MassTheory.PhiKohnoNormalisation.LegendreFormEqOnCircle
 
 /-!
 # Φ, germ route: the Kohno form `dx/y` and `dq/q` have the same vanishing period, up to `1/√(−1)`
@@ -62,9 +56,12 @@ Analytic (over `ℂ`):
 --   connected with Gal(Q̄/Q), Leningrad Math. J. 2 (1991) 829–860 (KZ with `ħ/(2πi)`).
 No measured value enters.
 
-Archimedean step: T1 hasDerivAt_legendreXC
-
 The other archimedean statements of this file are one per module in the `PhiKohnoNormalisation/` chain; import `QOU.Transcendental.MassTheory.PhiKohnoNormalisation.InvariantPeriodEq` for all of them.
+
+The earlier steps of this file are a chain of modules under `PhiKohnoNormalisation/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 legendrePeriod_eq
 -/
 
 set_option autoImplicit false
@@ -73,34 +70,6 @@ namespace PhiKohnoNormalisation
 section Analysis
 open Complex Real
 open QOU.Transcendental.FormalGroups.GmPeriod
-
-/-- **`x′` is the derivative of `x`** (away from the pole `t = 1`). -/
-theorem hasDerivAt_legendreXC (t : ℂ) (ht : t ≠ 1) :
-    HasDerivAt legendreXC (legendreXDerivC t) t := by
-  have h1 : (1 - t) ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
-  have hN : HasDerivAt (fun s : ℂ => -4 * s) (-4 * 1) t := (hasDerivAt_id t).const_mul (-4)
-  have hD : HasDerivAt (fun s : ℂ => (1 - s) ^ 2) (2 * (1 - t) ^ 1 * (0 - 1)) t :=
-    ((hasDerivAt_const t (1 : ℂ)).sub (hasDerivAt_id t)).pow 2 |>.congr_deriv (by simp)
-  have hq := hN.div hD (pow_ne_zero 2 h1)
-  unfold legendreXC legendreXDerivC
-  convert hq using 1
-  field_simp
-  ring
-
-/-- **Pointwise on the vanishing cycle:** on `|t| = ½`, `x′(t)/y(t) = ε⁻¹ · t⁻¹`. -/
-theorem legendreForm_eq_on_circle (ε : ℂ) (hε : ε ≠ 0) (z : ℂ)
-    (hz : z ∈ Metric.sphere (0 : ℂ) (1 / 2)) :
-    legendreXDerivC z / legendreYC ε z = ε⁻¹ * z⁻¹ := by
-  have hn : ‖z‖ = 1 / 2 := by simpa using hz
-  have hz0 : z ≠ 0 := by rintro rfl; norm_num at hn
-  have hz1 : (1 : ℂ) - z ≠ 0 := by
-    intro h; have : z = 1 := by linear_combination -h
-    rw [this] at hn; norm_num at hn
-  have hz2 : (1 : ℂ) + z ≠ 0 := by
-    intro h; have : z = -1 := by linear_combination h
-    rw [this] at hn; norm_num at hn
-  unfold legendreXDerivC legendreYC
-  field_simp
 
 /-- The vanishing period of the Kohno/Legendre `α = ½` form `dx/y` on the branch `ε`. -/
 noncomputable def legendrePeriod (ε : ℂ) : ℂ :=
