@@ -300,14 +300,19 @@ Open item 4 asked to formalise the two inputs of §3 against Mathlib (pin `f897e
 | the half-twist `σᵢ` (points `i`, `i+1` of `0, …, n−1` exchanged counterclockwise) is a loop in `UConf n ℂ` with discriminant degree `1` | [`halfTwist_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/HalfTwist.lean), algebra in [`HalfTwistPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/HalfTwistPositions.lean) |
 | far commutation: for `i + 2 ≤ k`, `σᵢ ⬝ σₖ ≃ σₖ ⬝ σᵢ` rel end points (square of two independent twists) | [`halfTwist_far_comm`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/FarCommute.lean), algebra in [`TwoTwistPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/TwoTwistPositions.lean) |
 | conjugation: with `Δ` the half-turn of the block `{i, i+1, i+2}` about `i+1`, `Δ ⬝ σᵢ₊₁ ≃ σᵢ ⬝ Δ` rel end points (square: twist the pair, then turn the block) | [`blockTurn_conj`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/Conjugation.lean), algebra in [`BlockRotationPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/BlockRotationPositions.lean) |
+| the straight line from `σᵢ ⬝ (σᵢ₊₁ ⬝ σᵢ)` to `Δ` (same time `τ`, `ρ = e^{iπτ}`; twist parameters `(1 ∓ ρ²)/2`, `(1 ∓ ρ⁴)/2`) stays in `Conf_n(ℂ)` | [`braidMix_injective`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidMix.lean), algebra in [`BraidHomotopyPositions`](../../folio/quantum-observable-universe/lean/QOU/Core/BraidHomotopyPositions.lean) |
+| `σᵢ ⬝ (σᵢ₊₁ ⬝ σᵢ) ≃ Δ` rel end points (that straight line) | [`halfTwist_braid_turn`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidTurn.lean) |
+| **braid relation**: `σᵢ₊₁ ⬝ (σᵢ ⬝ σᵢ₊₁) ≃ σᵢ ⬝ (σᵢ₊₁ ⬝ σᵢ)` rel end points (`σᵢ` cancels in the fundamental groupoid) | [`halfTwist_braid`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidRelation.lean) |
+| **`B_n → π₁`**: `σᵢ ↦ [halfTwist i (i+1)]` is a group homomorphism `BraidGroup n →* FundamentalGroup (UConf (n+1) ℂ) x₀` (Artin presentation, `HeckeTemperleyLieb/BraidGroup.lean`) | [`braidToPi1`, `braidToPi1_σ`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidToFundamentalGroup.lean) |
 
 Reading: with Chow's theorem (`Z(B_n) = ⟨Δ²⟩`, cited) and the cited `π₁(UConf_n ℂ) ≅ B_n`, the
 centrality line already places the rotation loop in `⟨Δ²⟩`. The discriminant phase
 `UConf_n ℂ → S¹` sends the rotation loop to a loop of degree `n(n − 1)` (now proved), which is
 the exponent sum of `Δ² = (σ₁⋯σ_{n−1})^n`; since each `σᵢ` has degree one, the rotation loop is
 `Δ²` itself and not a higher power. Both degrees are now proved (`rotation_degree`,
-`halfTwist_degree`); what stays cited in that step is the identification `π₁ ≅ B_n` (with
-`σᵢ ↦ halfTwist`) and Chow's theorem. A cluster
+`halfTwist_degree`); the homomorphism `B_n → π₁`, `σᵢ ↦ halfTwist`, is now proved too
+(`braidToPi1`); what stays cited in that step is that it is bijective (`π₁ ≅ B_n`) and Chow's
+theorem. A cluster
 of `k + 1` points far from the others is the same statement in a small disc, pushed into
 `UConf_n` by an embedding; only the `k + 1 = n` case is written here.
 
@@ -332,10 +337,12 @@ none of the following, and each one is on the path to `π₁(Conf_n(ℂ)/S_n) �
 5. **Comparison with the Artin presentation.** Even with 1–4, identifying the iterated
    semidirect product with the presented group `BraidGroup n` (here `PresentedGroup`) needs
    Markov's presentation of `P_n` and a Reidemeister–Schreier step, or the Fox–Neuwirth cell
-   decomposition. The algebraic half (`B_n → π₁`, half-twists satisfy the braid relations)
-   needs explicit homotopies in `Conf_n`, also not in Mathlib.
+   decomposition. **The algebraic half is closed here:** the half-twists satisfy far commutation
+   and the braid relation by explicit homotopies in `Conf_n` (`halfTwist_far_comm`,
+   `halfTwist_braid`), so `σᵢ ↦ [σᵢ]` is a homomorphism `B_n → π₁` (`braidToPi1`). Injectivity
+   and surjectivity are what need 2–4.
 
-Item 1 is closed here and item 2 is a modest Mathlib contribution; 3–5 are a multi-month formalisation
+Item 1 and the algebraic half of item 5 are closed here, and item 2 is a modest Mathlib contribution; 3–5 are a multi-month formalisation
 project, and no proof assistant library we found contains this theorem (literature check: the
 Lean braid-group work, e.g. arXiv:2611.09787, is combinatorial; arXiv:2511.19142 computes `π₁`
 of the circle, torus, Klein bottle and `ℝP²` in its own computational-path framework, with no
