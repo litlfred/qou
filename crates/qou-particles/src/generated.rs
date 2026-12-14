@@ -6,7 +6,7 @@ use crate::{BraidWord, Charge, Family, Kind, Nuclide, Particle};
 /// e⁻ (`electron`), defined in `def:electron-knot`.
 ///
 /// defined-in: def:electron-knot
-/// lean-ref: qou:QOU.Archimedean.Electron defines
+/// lean-ref: qou:QOU.StandardModel.Particles.electronWord defines
 /// lean-ref: qou:QOU.StandardModel.Particles.electronWord
 /// lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_electron
 /// data-ref: qou.library.codata-2022.electron-mass-energy-equivalent-in-mev
@@ -15,7 +15,7 @@ pub const ELECTRON: Particle = Particle {
     label: "def:electron-knot",
     symbol: "e⁻",
     kind: Kind::Lepton,
-    lean_ref: "qou:QOU.Archimedean.Electron",
+    lean_ref: "qou:QOU.StandardModel.Particles.electronWord",
     lean_data: &["qou:QOU.StandardModel.Particles.electronWord", "qou:QOU.StandardModel.Particles.StrandWeight.charge_electron"],
     word: Some(BraidWord { strands: 3, letters: &[1, 2, 1] }),
     element: None,
@@ -31,7 +31,7 @@ pub const ELECTRON: Particle = Particle {
 /// e⁺ (`positron`), defined in `def:positron-knot`.
 ///
 /// defined-in: def:positron-knot
-/// lean-ref: qou:QOU.Archimedean.Positron defines
+/// lean-ref: qou:QOU.StandardModel.Particles.positronWord defines
 /// lean-ref: qou:QOU.StandardModel.Particles.electronTimeReversedWord
 /// lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron
 /// data-ref: qou.library.codata-2022.electron-mass-energy-equivalent-in-mev
@@ -40,7 +40,7 @@ pub const POSITRON: Particle = Particle {
     label: "def:positron-knot",
     symbol: "e⁺",
     kind: Kind::Lepton,
-    lean_ref: "qou:QOU.Archimedean.Positron",
+    lean_ref: "qou:QOU.StandardModel.Particles.positronWord",
     lean_data: &["qou:QOU.StandardModel.Particles.electronTimeReversedWord", "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"],
     word: Some(BraidWord { strands: 3, letters: &[-1, -2, -1] }),
     element: None,
@@ -104,14 +104,14 @@ pub const TAU: Particle = Particle {
 /// ν (`neutrino`), defined in `def:neutrino-knot`.
 ///
 /// defined-in: def:neutrino-knot
-/// lean-ref: qou:QOU.Archimedean.Neutrino defines
+/// lean-ref: qou:QOU.StandardModel.Particles.neutrinoWord defines
 /// lean-ref: qou:QOU.StandardModel.Particles.Lepton.word
 pub const NEUTRINO: Particle = Particle {
     id: "neutrino",
     label: "def:neutrino-knot",
     symbol: "ν",
     kind: Kind::Lepton,
-    lean_ref: "qou:QOU.Archimedean.Neutrino",
+    lean_ref: "qou:QOU.StandardModel.Particles.neutrinoWord",
     lean_data: &["qou:QOU.StandardModel.Particles.Lepton.word"],
     word: Some(BraidWord { strands: 2, letters: &[1] }),
     element: None,
@@ -127,14 +127,14 @@ pub const NEUTRINO: Particle = Particle {
 /// ν̄ (`antineutrino`), defined in `def:antineutrino-knot`.
 ///
 /// defined-in: def:antineutrino-knot
-/// lean-ref: qou:QOU.Archimedean.Antineutrino defines
+/// lean-ref: qou:QOU.StandardModel.Particles.antineutrinoWord defines
 /// lean-ref: qou:QOU.Archimedean.Antineutrino
 pub const ANTINEUTRINO: Particle = Particle {
     id: "antineutrino",
     label: "def:antineutrino-knot",
     symbol: "ν̄",
     kind: Kind::Lepton,
-    lean_ref: "qou:QOU.Archimedean.Antineutrino",
+    lean_ref: "qou:QOU.StandardModel.Particles.antineutrinoWord",
     lean_data: &["qou:QOU.Archimedean.Antineutrino"],
     word: None,
     element: None,
@@ -150,7 +150,7 @@ pub const ANTINEUTRINO: Particle = Particle {
 /// u (`up-quark`), defined in `def:up-quark`.
 ///
 /// defined-in: def:up-quark
-/// lean-ref: qou:QOU.Archimedean.UpQuark defines
+/// lean-ref: qou:QOU.StandardModel.Particles.upQuark defines
 /// lean-ref: qou:QOU.StandardModel.Particles.upQuark
 /// lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_upQuark
 pub const UP_QUARK: Particle = Particle {
@@ -158,7 +158,7 @@ pub const UP_QUARK: Particle = Particle {
     label: "def:up-quark",
     symbol: "u",
     kind: Kind::Quark,
-    lean_ref: "qou:QOU.Archimedean.UpQuark",
+    lean_ref: "qou:QOU.StandardModel.Particles.upQuark",
     lean_data: &["qou:QOU.StandardModel.Particles.upQuark", "qou:QOU.StandardModel.Particles.StrandWeight.charge_upQuark"],
     word: None,
     element: None,
@@ -174,7 +174,7 @@ pub const UP_QUARK: Particle = Particle {
 /// d (`down-quark`), defined in `def:down-quark`.
 ///
 /// defined-in: def:down-quark
-/// lean-ref: qou:QOU.Archimedean.DownQuark defines
+/// lean-ref: qou:QOU.StandardModel.Particles.downQuark defines
 /// lean-ref: qou:QOU.StandardModel.Particles.downQuark
 /// lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark
 pub const DOWN_QUARK: Particle = Particle {
@@ -182,7 +182,7 @@ pub const DOWN_QUARK: Particle = Particle {
     label: "def:down-quark",
     symbol: "d",
     kind: Kind::Quark,
-    lean_ref: "qou:QOU.Archimedean.DownQuark",
+    lean_ref: "qou:QOU.StandardModel.Particles.downQuark",
     lean_data: &["qou:QOU.StandardModel.Particles.downQuark", "qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark"],
     word: None,
     element: None,
