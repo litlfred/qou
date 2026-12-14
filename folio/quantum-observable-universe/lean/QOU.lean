@@ -3738,3 +3738,4 @@ import HeckeTemperleyLieb.Sl3JimboTower
 import HeckeTemperleyLieb.Sl3ThreeBoxWeights
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
+import QOU.MassTheory.BridgeAFusionSemisimple
