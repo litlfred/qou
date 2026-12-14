@@ -77,3 +77,38 @@ constant, lands in the 7/7 window at A = 208, not blind, Conditional on
 `CrossingStrandBondRangeHypothesis` and the C premise of `RadialSpinOrbitReductionHypothesis`.
 If P1 fails, the depth rule does not close gap 2 and the miss is reported as found. No depth,
 range or C is changed after the run.
+
+## Addendum 2026-12-14 (written before any run at c_fcc): H, the same test at the FCC packing density
+
+Owner card tap (21:48Z, thread "Derive the shell well depth"), verbatim option: *"Next: rescore
+at the c_fcc density"*. G2 scored the well at c = 1 (radius λ̄_π A^(1/3), ρ = 3/(4π λ̄_π³)).
+Gap 3 says the density should come from the FCC cluster, c_fcc = (3/(4π√2))^(1/3)·(3/2) =
+0.8292 (geometry, given N48). H repeats G2 with c = c_fcc everywhere the well uses a length:
+
+- radius c_fcc λ̄_π A^(1/3); E_F(c) = E_F(1)/c²; ħω(A) scales as 1/c² (same formula in units
+  ħ²/(m c² λ̄_π²)); Yukawa range kept at λ̄_π/2 (the bond range, not a density), so in the
+  scaled units μ = 2c; C = −(q₀ − 1) unchanged.
+- Depth V₀ = E_F(c) + B_pre(c)/A with the model's own B_pre at that density: the Coulomb term
+  moves with the radius, E_C(c) = E_C_corpus · q₀²/c (production Coulomb uses c = q₀²; every
+  shape factor is radius-independent), so B_pre(c) = B_pre + E_C_corpus (1 − q₀²/c). Nothing
+  else in B_pre is changed; the compensation found in PR 14257 T5 is not re-derived here, and
+  the detrend's Coulomb column absorbs a uniform rescaling in the RMS arm.
+
+Arms:
+- **H2a (primary).** Closure test, doubly magic reference nuclei, A = 40, 100, 208, h = 1/10
+  (and 1/20 at A = 40, 100), depth with the c_fcc Coulomb.
+- **H2b.** As H2a with B_pre unchanged (production Coulomb), to separate the density effect from
+  the Coulomb effect.
+- **H2c (sensitivity).** H2a depth rule over every isobar at A = 208: V₀/E_F range, min/max hits.
+- **H2e (heavy RMS).** The production shell term (`ShellTerm`, Kruppa smoothing, h → 0
+  extrapolation) with radius, E_F and ħω at c_fcc and depth E_F(c) + B_pre(c)/A; baseline
+  B_pre(c). D1 basis refitted with and without the term, A ≥ 16, AME as comparison only.
+  Compared with G2e (heavy 11.80 → 10.73 MeV at c = 1).
+
+Predictions (before any run):
+- Q1 (H2a, A = 208): at most 6 of 7. Reason: at c_fcc the Coulomb cost lowers B_pre/A to about
+  6.3 MeV while E_F rises by 1/c², so V₀ ≈ 1.18 E_F(c), below the c = 1 window.
+- Q2 (H2b, A = 208): 7 of 7 (V₀ ≈ 1.22 E_F(c)).
+- Q3 (H2e): the shell term lowers the heavy RMS, but by less than the 1.07 MeV it gives at c = 1.
+
+Decision rule as for G2. No depth, range, C or c is changed after the run.
