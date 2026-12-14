@@ -2,13 +2,13 @@
 # qou-zf3f
 $schema: bean/1.0.0
 title: 'Derive the Morse range beyond a = 1/a0'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T21:15:00Z
-updated_at: 2026-12-11T21:15:00Z
+updated_at: 2026-12-14T20:25:00Z
 parent: qou-zfe3
 ---
 
@@ -16,3 +16,6 @@ Open derivation. R22 uses a = 1/a0 (Herring-Flicker exchange exponent), an unado
 
 Source: vibrational-ladder handoff (qou-zf3c, PR litlfred/qou#13600, R22 is the current usable ladder for zf1e/zf1f).
 Preregistration rule: see milestone qou-zfm0.
+
+## Progress 2026-12-14 (PR litlfred/qou#14376, negative)
+Preregistered (908cb29d0, pushed before scoring) a = g(pbar)/a0 with four frozen period rules, r_e not an input, 12 NIST molecules. Every rule passes only H2/HD/D2 (a a0 = 1.008 to 1.017, errors -1.5 to -3.3 %), so a = 1/a0 (R22) holds for the H family only. Needed a a0: period 2 (N2, O2, F2, CO, NO) 1.23 to 1.33; Cl2, Br2, I2 0.88, 0.84, 0.80; HCl 0.93. Not monotone in mean period, and F2 (single bond) is in the high group, so neither period nor bond order alone fixes it. Lead seen after scoring, untested: per-atom width with a near-constant per-period factor (x0.95), combined geometrically (HCl near the H/Cl geometric mean). Needs new molecules with w_e x_e and a fresh preregistration. Findings: docs/audits/diatomic/2026-12-14-morse-range-period-findings.md.
