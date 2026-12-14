@@ -320,3 +320,25 @@ The identification of q-Bessel zeros with well levels is a reading, not a deriva
 **Erratum to Addendum 12** (written after a first T15 run, before any scored rerun). The addendum left out the length scale of the q-Bessel argument. The first run used x_{l,k} as kR directly. That made every level tiny (≈ 0.03ħω apart), so the spin–orbit term alone set the ordering. The run is invalid as a test and is kept only as `t15-first-run-invalid-scale.json`.
 
 The scale is fixed by the standard classical limit, not chosen from any result: J_ν^(3)((1 − p)x; p) → J_ν(2x) as p → 1 (Koelink–Swarttouw; Hahn–Exton). So kR = 2x/(1 − p). P15a and the staging are unchanged.
+
+## Addendum 13 (written 2026-12-14, after T13 and before T16 is run): arm_4's deformation against the well's own
+
+Owner card tap 17:11Z: "Both, deformation first".
+
+**T16a.** For each of the 2,477 nuclides, the well's shell-selected deformation is β* = argmin over the T13 grid {0, 0.05, …, 0.55} of δE_Z(β) + δE_N(β). This is the zero-stiffness arm of `DeformedShellSelectionHypothesis`, as in D18. The T13 grid is prolate only, a stated restriction. Report the median arm_4 β₂ and the median β* for these groups:
+- doubly-magic-adjacent nuclei (Z or N magic, other within 2 of magic);
+- rare earths (Z 62–70, N 90–104);
+- actinides (Z 90–96, N 140–150);
+- Hg/Pb/Po at N 108–122.
+
+Also report the Spearman correlation of β₂ with β* over bulk nuclides (A ≥ 57).
+
+**T16b.** Rerun the T13 arms with the shell term evaluated at β* in place of arm_4's β₂: R* (ratio) and F* (full). The deformation energy db_def keeps arm_4's β₂, so only the shell term moves. Scoring is as T13.
+
+**Predictions:**
+- **P16a.** In the rare earths, |median β₂ − median β*| ≥ 0.05.
+- **P16b.** Spearman ρ(β₂, β*) < 0.7 over bulk nuclides. The two deformation sources disagree materially.
+- **P16c.** F* makes the rare earths at least as overbound as F (+10.3 MeV). β* minimises δE, so it maximises the shell binding, and with zero stiffness nothing restores it.
+- **P16d.** R* keeps the Pb fix, with |Pb Q_α| ≤ 1.5 MeV.
+
+If P16a and P16b hold, the deformation source disagrees with the shell's own preference. A consistent treatment would then need a stiffness, meaning a macroscopic deformation energy minimised together with δE(β), as Brack et al. do. That points back to the absent derived E_s and E_C noted in `DeformedShellQuadrupole.lean`. Diagnostic only.
