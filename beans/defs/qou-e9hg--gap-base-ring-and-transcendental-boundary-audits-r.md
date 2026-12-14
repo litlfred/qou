@@ -1,11 +1,11 @@
 ---
 # qou-e9hg
-$schema: bean/1.0.0
 title: 'GAP: base-ring and transcendental-boundary audits red on main (grew past baseline)'
-status: todo
+status: completed
 type: bug
+priority: normal
 created_at: 2026-12-01T09:02:31Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-14T23:59:09Z
 parent: qou-trd0
 ---
 
@@ -20,3 +20,7 @@ Found by coordinator session_01EucfRmMzrEARLFNgZfhwsQ.
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `(none)` -> `qou-trd0`. It was an orphan; it records two audits red on main, which is QA-gate integrity (`qou-trd0`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+
+## 2026-12-14 — reconciled: completed (milestone drain, card L, qou-sfms)
+Both audits are green on main bef0c2941: `scripts/base-ring-audit.py --check` exit 0 (algebraic side 1481 files, baseline 1199, field-bound exceptions 289, grew 0, stale 0); `scripts/transcendental-boundary-audit.py --check` outside boundary 0 (baseline 0), new 0. The growth recorded here was absorbed by the strangler ratchets and the base-ring exception list. Session https://claude.ai/code/session_01Qmmkt5rgZTGsBSSqJSYpHA.
