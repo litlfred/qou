@@ -4,6 +4,7 @@ export default conjecture({
   label: "conj:fundamental-object-simple",
   title: "The fundamental object is simple (named choice N68)",
   uses: ["def:quantum-observable-universe", "def:fundamental-object"],
+  cites: ["wigner1939"],
   tags: ["fundamental-object", "fusion", "named-choice", "conditional"],
   authorNotes: [
     {

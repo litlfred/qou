@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-fundamental-object"
   ],
+  "cites": [
+    "references/wigner1939"
+  ],
   "tags": [
     "fundamental-object",
     "fusion",
