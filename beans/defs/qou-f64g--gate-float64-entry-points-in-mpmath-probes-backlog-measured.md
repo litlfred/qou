@@ -1,8 +1,7 @@
 ---
 # qou-f64g
-$schema: bean/1.0.0
 title: 'INFRA: drain f64_into_mpmath_audit F64_CAST/LAUNDERED/F64_ENGINE_ENTRY backlog to flip advisory gate blocking'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -12,7 +11,7 @@ tags:
     - ci
     - reorg-2026-10-04
 created_at: 2026-08-08T09:10:00Z
-updated_at: 2026-11-29T10:24:35Z
+updated_at: 2026-12-14T23:49:42Z
 parent: qou-9nnz
 ---
 
@@ -170,3 +169,9 @@ Was in-progress with no bean update since 2026-08-08 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Evidence: PR #10867 (2fa0ff1e602, 2026-12-02) flipped the gate: scripts/precision-gates.sh runs 'f64-into-mpmath' (computations/f64_into_mpmath_audit.py --strict) as BLOCKING. Per the gate comment, F64_ENGINE_ENTRY drained 10 -> 0, LAUNDERED held at 0, pure-mpmath F64_CAST modules moved onto Q_MP / Q_50_DIGIT_STR / MPFR, and the remaining legitimate float64-engine sites sit under the draining ratchet computations/f64-cast-baseline.json with mandatory '# float64-ok: <reason>'.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

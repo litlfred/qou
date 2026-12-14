@@ -1,14 +1,13 @@
 ---
 # qou-lz8f
-$schema: bean/1.0.0
 title: Wire mpf_json_encoder_audit.py (--self-test + _ser recognizer) into precision-gates.sh & guard atomic witness writes
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-09-13T17:29:26Z
-updated_at: 2026-11-29T10:25:49Z
+updated_at: 2026-12-14T23:49:42Z
 parent: qou-9nnz
 ---
 
@@ -321,3 +320,9 @@ Parent `(none)` → `qou-9nnz`. The old parent was missing or absent, so the bea
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Evidence: PR #10867 (2fa0ff1e602, 2026-12-02) landed every surviving item. scripts/precision-gates.sh runs 'mpf json encoder ratchet' (computations/audits/mpf_json_encoder_audit.py --strict) as BLOCKING; the audit recognises _ser/_serialise-sanitised payloads; '--self-test' passes 10/10 on main today; and the gate names qou_substrate.witness.atomic_write_json / WitnessBuilder.save() as the canonical atomic writer, hard-blocking PROVEN_RAW_MPF_DUMP at 0.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).
