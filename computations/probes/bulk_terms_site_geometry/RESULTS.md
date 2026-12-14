@@ -153,3 +153,19 @@ Windows: [−3.1, −1.1] on MO1, [+1.3, +3.3] on O1.
 Reading: the kinetic surface term of a diffuse surface is binding, as the Lean sign lemma says, but at the
 site-sum surface it is an order of magnitude larger than the gap. It can only enter together with a potential surface
 cost that the cell count does not now have. It is not the missing piece by itself.
+
+## 9. Literature read after the runs: Cook, arXiv:1101.4251 (owner upload, 2026-12-14)
+
+N. D. Cook, "The Inherent Geometry of the Nuclear Hamiltonian" (arXiv:1101.4251v1). What it says that bears on this probe:
+
+* The FCC lattice is built from a central tetrahedron (as production's ordering about the tetrahedral hole), with
+  n-shells as taxicab shells |x|+|y|+|z| (the layer fold that production replaced by radial shells on 2026-12-04).
+* Isospin alternates in layers along z and spin along x (Eqs. 5–6). Production's p_pref uses the same isospin layering
+  (`2026-12-06-mixed-cell-counting-heavy-asymmetry.md`). Cook adds "a small attractive magnetic force between nearest
+  neighbors in each isospin layer" (antiferromagnetic spin order), citing Canuto–Chitre 1974. This is a like-isospin,
+  opposite-spin nearest-neighbour term that the cell count does not carry; it is named here as a candidate only.
+* Density 0.17 fm⁻³ (NN spacing about 2.03 fm) against the site-sum spacing 2.12 fm (0.148 fm⁻³) that the charge radii
+  select. Comparison only.
+* No binding weights, no surface or volume coefficients, and no derivation of the bond energy: the paper states the
+  geometry and defers binding to the liquid-drop analogy. So it supplies **no number** for the open volume, surface
+  or symmetry pieces.
