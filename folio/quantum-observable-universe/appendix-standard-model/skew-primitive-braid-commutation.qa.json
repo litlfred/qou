@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0b0cdc58dba9",
+          "ts": "56f7eeb52b92",
+          "lean": "166734055031",
+          "lean_statement": "f393cc65adff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:blind-reviewer-ab2e74d9",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T21:58:02.315Z",
+        "reviewed_sha": "6b1e14922f76c0d0f9333274c028ce3ed602c05d",
+        "evidence": "Blind re-review after fixes: statement matches the Lean (hypotheses and conclusion), Lean non-vacuous, narrative proof explains each step.",
+        "notes": "First blind pass (a7f5934a) gave warn; index range, base case, K_i at q=1, F_i decomposition and uses[] were fixed before this pass."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T21:58:02.315Z"
+}

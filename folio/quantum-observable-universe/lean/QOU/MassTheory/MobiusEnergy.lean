@@ -354,7 +354,7 @@ end LinkEmbedding
 /-! ## §2  Categorical Möbius Energy -/
 
 /-- **Categorical Möbius energy data** for a knot `γ` in a quantum observable
-    universe `(C, A, ω)`.
+    universe `(C, A, τ)`.
 
     The energy functional is
     $$E_{\mathrm{cat}}(\gamma) = \lambda \circ \mathrm{tr}_A
