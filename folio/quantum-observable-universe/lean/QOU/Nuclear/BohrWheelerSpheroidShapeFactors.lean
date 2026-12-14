@@ -1,6 +1,5 @@
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
-import QOU.Nuclear.DeformedShellQuadrupole
 
 /-!
 # Bohr–Wheeler shape factors of a quadrupole-deformed drop, to second order
@@ -23,10 +22,10 @@ order in `b`:
   `l`-pole surface layer), the energy is `E_C₀ (1 − (4/5) b²)`, i.e.
   `B_C = 1 − (1/5) α₂²` (`coulomb_shape_factor`);
 * **stiffness:** the deformation energy is `(8 E_s − 4 E_C) b² / 5`
-  (`deformation_energy_b2`), which is the formula `bwDeformationEnergy` that
-  `QOU.Nuclear.DeformedShellQuadrupole` cites from Bohr–Wheeler, now derived
-  (`bwDeformationEnergy_from_shape_factors`); its sign law (`E_C < 2 E_s`) is
-  `bwDeformationEnergy_pos_iff` there.
+  (`deformation_energy_b2`). This is the formula `bwDeformationEnergy` that
+  `QOU.Nuclear.DeformedShellQuadrupole` cites from Bohr–Wheeler; the bridge
+  `bwDeformationEnergy_from_shape_factors` lives there (it is over that file's
+  ordered field), next to the sign law `bwDeformationEnergy_pos_iff` (`E_C < 2 E_s`).
 
 ## Method (ring first)
 
@@ -234,14 +233,5 @@ theorem deformation_energy_b2 (Es Ec b : R) :
     (Es * (5 + 8 * b ^ 2) + Ec * (5 - 4 * b ^ 2)) - 5 * (Es + Ec)
       = 4 * (2 * Es - Ec) * b ^ 2 := by
   ring
-
-/-- **The cited formula is now derived.** `DeformedShellQuadrupole.bwDeformationEnergy`
-(Bohr–Wheeler's `(2/5)E_s α² − (1/5)E_C α²`, cited there over an ordered field) at
-`α = 2b` is exactly the deformation energy assembled from the shape factors above. -/
-theorem bwDeformationEnergy_from_shape_factors {F : Type*} [Field F] [LinearOrder F]
-    [IsStrictOrderedRing F] (Es Ec b : F) :
-    5 * QOU.Nuclear.DeformedShellQuadrupole.bwDeformationEnergy Es Ec (2 * b)
-      = (Es * (5 + 8 * b ^ 2) + Ec * (5 - 4 * b ^ 2)) - 5 * (Es + Ec) := by
-  unfold QOU.Nuclear.DeformedShellQuadrupole.bwDeformationEnergy; ring
 
 end QOU.Nuclear.BohrWheelerSpheroid
