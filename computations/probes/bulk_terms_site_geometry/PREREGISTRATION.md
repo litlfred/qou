@@ -350,3 +350,22 @@ asymmetry residual from +1.56 toward 0, possibly past it. Y4 (more overlap) give
 **What counts.** F1 passes if the O1 asymmetry residual is below 0.5 in size, with binding no worse than 2.33 % and Q_β
 no worse than 25.4 %. A caveat stands whatever the result: the local density reading of a peaked site density is
 outside its usual range (as in arm K).
+
+## Addendum 11: surface softening of the virial half (arm F2), owner card 2026-12-14 23:12Z, pushed before it runs
+
+Owner chose "Same treatment for virial half". After F1 the symmetry term is
+a_kin/(1 + κ_k u)·D²/A + a_kin/(1 + κ_ss u)·D(D+4)/A. The second (virial) half keeps production's κ_ss = 9/(4q).
+
+**Derivation.** The virial half is the potential symmetry energy, set equal to the kinetic one in the bulk (the owner's
+2026-12-11 label: a reading). The bulk equality stays a reading. What can be derived is its A-dependence, given a form
+for the potential. The lowest local isovector potential energy density is a contact term ∝ ρ_3² = (ρ_n − ρ_p)² = δ²ρ²
+(the zero-range two-body form). So the potential symmetry energy scales as G(A) = ∫ρ² d³r / A. Fit
+A/∫ρ² = (1 + κ_v u)/G_∞ over the eight heavy shells on the same Y½ site-sum profile as F1 (Y4 as a diagnostic).
+
+**Arm F2 (on O1).** The kinetic half is as F1 (κ_k = 1.598). The virial half becomes a_kin/(1 + κ_v u)·D(D+4)/A. Both
+the binding copy and the Q_β copy are changed. The D(D+4) shape is unchanged.
+
+**Predictions.** For a smooth diffuse profile the surface deficit of ∫ρ^p grows with p, so κ_v > κ_k. Predict κ_v in
+[1.6, 2.4]. If κ_v < 2.03 the virial half stiffens and the asymmetry residual falls below F1's +0.98. If κ_v > 2.03 it
+softens and rises. A pass is the same as addendum 10: residual below 0.5 in size, binding no worse than 2.33 %, Q_β no
+worse than 25.4 %.
