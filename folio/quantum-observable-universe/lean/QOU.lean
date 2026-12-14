@@ -3508,6 +3508,7 @@ import QOU.Transcendental.MassTheory.KZPullbackGeneratorsKZ
 import QOU.MassTheory.BridgeAP1FromAether
 import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import QOU.MassTheory.BridgeAHeckeNStrand
+import QOU.MassTheory.BridgeAFusionSemisimple
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
 import QOU.Transcendental.MassTheory.BridgeAMultiplicativeIntegral
 import QOU.Transcendental.MassTheory.BridgeAStokesNBody
