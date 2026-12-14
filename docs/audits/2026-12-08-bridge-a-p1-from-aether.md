@@ -127,6 +127,28 @@ theorem for every `n`: a braid group representation on `V^{⊗n}`, factorizing t
 two-body braiding, of two-parameter Hecke type once the fusion rule holds. The postulate class
 of #13161 needs nothing else on this route except a Markov trace (the tower side, §2).
 
+## 2d. Proved: the TL relations of the cup-caps, from rigidity, every `n`
+
+All in `QOU.MassTheory.BridgeACupCapTL`. `V` self-dual: Mathlib's `ExactPairing V V`, with
+`η : 𝟙 ⟶ V ⊗ V`, `ε : V ⊗ V ⟶ 𝟙` and the two zigzag identities. The cup-cap is `e = ε ≫ η`, and
+`Eᵢ` is `e` on strands `i, i+1` of `V^{⊗(n+2)}`, by the same recursion as the crossings of §2c
+(`localN`, with `crossN = localN β` by `crossN_eq_localN`).
+
+| Statement | Lean |
+|---|---|
+| two-strand operators two or more strands apart commute (interchange), so `EᵢEⱼ = EⱼEᵢ`, `\|i − j\| ≥ 2` | `localN_far`, `cupCapN_far` |
+| the zigzag identities give `(e ⊗ 1)(1 ⊗ e)(e ⊗ 1) = e ⊗ 1` and `(1 ⊗ e)(e ⊗ 1)(1 ⊗ e) = 1 ⊗ e` on `V^{⊗3}` (coherence by the `monoidal` tactic) | `cupCap_zigzag₁`, `cupCap_zigzag₂` |
+| any three-strand relation of this shape lifts to every position on `V^{⊗(n+2)}`, so `EᵢEᵢ₊₁Eᵢ = Eᵢ` and `Eᵢ₊₁EᵢEᵢ₊₁ = Eᵢ₊₁` | `localN_word010`, `localN_word101`, `cupCapN_iji`, `cupCapN_jij` |
+| in a `K`-linear category with loop value `η ≫ ε = d • 𝟙`: `Eᵢ² = d Eᵢ` | `cupCap_sq`, `cupCapN_sq` |
+| with a Kauffman-form braiding `β_{V,V} = a + b e`, every crossing is `a + b Eᵢ` | `crossE_eq_skein` |
+| **the loop value is forced, every `n`:** `b` a unit and `Eᵢ − Eᵢ₊₁` faithful on scalars ⟹ `a` a unit, `qt = 1`, `d = q + t`, every crossing `= (−b)(q − Eᵢ)`, `q = −ab⁻¹`, `t = −ba⁻¹` | `loopValue_cupCap` |
+
+Axioms: `propext, Quot.sound` for `cupCapN_far`, `cupCapN_sq`; `propext, Classical.choice,
+Quot.sound` for the rest. No braiding is used for the TL relations themselves; the braiding enters
+only in `crossE_eq_skein` and `loopValue_cupCap`. So for every `n` the cup-caps of the category
+generate a quotient of `TL_{n+2}(d)` in `End(V^{⊗(n+2)})`, and the crossings are `heckeGen q t`
+of §2 up to the scalar `−b`.
+
 ## 3. Cited, not formalised
 
 | Input | Use | Source |
@@ -151,9 +173,10 @@ analytic half of Bridge A (P3), not P1. On the top channel the value is `q^{k(k+
 
 *Updated by §2b and §2c.* The identification below now follows, for every `n`, from the fusion
 rule `V ⊗ V = two simple summands, each once` with semisimplicity (Schur), the hypothesis
-`thm:su2-emergence` already uses. What remains: that hypothesis; the Temperley–Lieb relations of
-the cup-caps on `V^{⊗n}` (rigidity, the zigzag identities; standard, not formalised here), which
-`loopValue_of_braid` uses to match the category with the tower of §2; and the `𝔰𝔩₃` tower. The
+`thm:su2-emergence` already uses. What remains: that hypothesis; the Kauffman form `β_{V,V} = a + b e` of the braiding
+(a hypothesis of §2d; it follows from the fusion rule once `1, e` span `End(V ⊗ V)`, not done in
+Lean); and the `𝔰𝔩₃` tower. The Temperley–Lieb relations of the cup-caps on `V^{⊗n}` are now
+proved from rigidity for every `n` (§2d). The
 earlier wording follows.
 
 **The identification.** `def:categorical-lagrangian` is an endomorphism of one object `A`. It
@@ -224,5 +247,5 @@ P1 as given) and no statement identifying the action's `n`-body sector with the 
 * No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
   hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
 * Topology of `Conf_n` (cited).
-* The TL relations of the cup-caps in `End(V^{⊗n})` from rigidity (zigzag), which would apply
-  `loopValue_of_braid` to the category for every `n`.
+* That `1, e` span `End(V ⊗ V)` under the fusion rule, which would discharge the Kauffman-form
+  hypothesis of `loopValue_cupCap` (§2d); the TL relations themselves are proved there.
