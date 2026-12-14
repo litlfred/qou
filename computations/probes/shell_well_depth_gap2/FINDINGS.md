@@ -89,3 +89,44 @@ c = 1 as much as on the depth rule: at the density gap 3 prefers, the derived de
 change (the compensating terms of gap 3 route 4, and a sibling thread's finding that the model's
 B/A is 0.9 to 1.1 MeV short in the bulk on the site sum) is needed before either is scored alone.
 No depth, range, C or c was changed after the run.
+
+## Addendum J: joint score with the re-derived bulk (gap 3)
+
+Preregistered as addendum J (d8b2cbb81) before any run; probe `shell_well_depth_joint_probe.py`,
+inputs `bulk-inputs-O1-C0.json` (from `bulk_arms_terms.py`, the bulk-terms branch's `bulk_arms.py`
+at b46d32d82 plus one line recording arm_4's sh_d, db_def, dpair; B_model reproduced exactly),
+output `result-joint.json`, log `run-joint.log`. Depth from the macroscopic part
+B_mac = B_model − sh_d − db_def − dpair. Arm O1 is that thread's best candidate and **not a
+closed bulk**; C0 is production arm_4.
+
+Closure test (hits of 7):
+
+| arm | A = 40 | A = 100 | A = 208 |
+|---|---|---|---|
+| J1: O1 at c_fcc (V₀/E_F) | 2 (1.252) | 5 (1.238) | **6** (1.227), 112 states |
+| J1: every isobar at A = 208 (61) | | | 6 to 6 |
+| J2: C0 at c = 1 (V₀/E_F) | 2 (1.352) | 5 (1.340) | **7** (1.329), 138 states |
+
+Detrended RMS (D1 basis refitted, A ≥ 16, MeV, heavy A > 40 / light):
+
+| baseline | B_mac alone | B_mac + folded-Yukawa | B_model (arm_4's own sh_d, db_def, dpair) |
+|---|---|---|---|
+| O1 (well at c_fcc) | 3.07 / 3.84 | 4.36 / 8.25 | **2.00 / 3.30** |
+| C0 (well at c = 1) | 2.79 / 3.63 | 3.37 / 5.46 | **2.00 / 3.20** |
+
+Predictions: R1 (O1, 6 of 7): held. R2 (C0, 7 of 7): held. R3 (on O1 the folded-Yukawa term beats
+arm_4's own terms): MISSED. It is worse than arm_4's own terms, and worse than no shell term at all,
+on both bulks; the light band suffers most.
+
+Reading.
+1. The closure result does not depend on the bulk: at c_fcc the well binds 112 states and gives 6 of
+   7 whatever the depth (1.07 to 1.25 E_F across H and J); at c = 1 it gives 7 of 7 whatever the
+   depth (1.17 to 1.35 E_F across G and J). The density, through the well's radius against the fixed
+   bond range, decides the 126 closure; the depth rule does not.
+2. As an energy, the folded-Yukawa term does not improve the more accurate arm_4 bulk at either
+   density; arm_4's own E_td closure-table shell term with deformation and pairing does (heavy
+   2.79 → 2.00 MeV on C0). The earlier RMS gains (G2e, H2e) were on the mass-table-comprehensive
+   baseline, whose detrended heavy RMS is about 11.8 MeV, so they measure a much coarser baseline.
+3. So on this route the spherical folded-Yukawa well reproduces the magic numbers as integers (at
+   c = 1) but is not the better shell energy. Which shell model the deformed and bulk work should
+   build on stays the owner choice named in the gap analysis (gap 1, route 4).
