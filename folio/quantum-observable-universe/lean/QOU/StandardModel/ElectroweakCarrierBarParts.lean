@@ -97,4 +97,67 @@ theorem carrier_triple_bar_odd (h : HeckeScalars R) {s₁ s₃ s₅ : R}
           ((h.q + h.qi) * (s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8)) := by ring
     _ = _ := by rw [c1, c3, c5]; ring
 
+/-! ## Ribbon-twist reading of the tree
+
+On two strands the full twist is `Δ₂² = σ²`, acting by `θ = q²` on the symmetric channel and
+`q⁻²` on the alternating one, so the carrier word `σ^{2k}` is `k` full twists. Two consequences:
+
+* the prefactor `q[2]_q = 1 + q² = 1 + θ` is the eigenvalue of the unnormalised `q`-symmetriser
+  `1 + qσ` on the symmetric channel (`qSymmetriser_on_sym`);
+* the dressed tree `q([2]/2)[4][6][8]` is `(q/2)·[2][4][6][8]`, the four carriers `σ²,σ⁴,σ⁶,σ⁸`
+  (the first closes to the Hopf link); with an even number of carriers the product of the
+  twist differences is the same on both channels (`four_carrier_channel_independent`). -/
+
+/-- The `q`-symmetriser `1 + qσ` acts on the symmetric idempotent's image by `q[2]_q = 1 + q²`. -/
+theorem qSymmetriser_on_sym (h : HeckeScalars R) {s : R} (hs : IsHeckeGen h s) :
+    (1 + h.q * s) * (s + h.qi) = h.q * (h.q + h.qi) * (s + h.qi) := by
+  unfold IsHeckeGen at hs
+  simp only [Algebra.algebraMap_self_apply] at hs
+  linear_combination h.q * hs - (s + h.qi + h.q) * h.q_mul_qi
+
+/-- With four carriers the product of the twist differences `λ^{2k} − λ^{-2k}` is the same at
+the symmetric eigenvalue `λ = q` and the alternating eigenvalue `λ = −q⁻¹`. -/
+theorem four_carrier_channel_independent (q qi : R) :
+    (q ^ 2 - qi ^ 2) * (q ^ 4 - qi ^ 4) * (q ^ 6 - qi ^ 6) * (q ^ 8 - qi ^ 8) =
+      ((-qi) ^ 2 - (-q) ^ 2) * ((-qi) ^ 4 - (-q) ^ 4) * ((-qi) ^ 6 - (-q) ^ 6) *
+        ((-qi) ^ 8 - (-q) ^ 8) := by
+  ring
+
+/-- Four carriers `σ²,σ⁴,σ⁶,σ⁸`: product of the bar-odd parts. -/
+theorem carrier_quad_bar_odd (h : HeckeScalars R) {s₀ s₁ s₃ s₅ : R}
+    (h₀ : IsHeckeGen h s₀) (h₁ : IsHeckeGen h s₁) (h₃ : IsHeckeGen h s₃) (h₅ : IsHeckeGen h s₅) :
+    (h.q + h.qi) ^ 4 *
+        ((s₀ ^ 2 - (s₀ - (h.q - h.qi)) ^ 2) * (s₁ ^ 4 - (s₁ - (h.q - h.qi)) ^ 4) *
+          (s₃ ^ 6 - (s₃ - (h.q - h.qi)) ^ 6) * (s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8)) =
+      (h.q ^ 2 - h.qi ^ 2) * (h.q ^ 4 - h.qi ^ 4) * (h.q ^ 6 - h.qi ^ 6) * (h.q ^ 8 - h.qi ^ 8) *
+        ((2 * s₀ - (h.q - h.qi)) * (2 * s₁ - (h.q - h.qi)) * (2 * s₃ - (h.q - h.qi)) *
+          (2 * s₅ - (h.q - h.qi))) := by
+  have c0 : (h.q + h.qi) * (s₀ ^ 2 - (s₀ - (h.q - h.qi)) ^ 2) =
+      (h.q ^ 2 - h.qi ^ 2) * (2 * s₀ - (h.q - h.qi)) := by
+    simpa using (carrier_bar_parts h h₀ 1).1
+  have c1 : (h.q + h.qi) * (s₁ ^ 4 - (s₁ - (h.q - h.qi)) ^ 4) =
+      (h.q ^ 4 - h.qi ^ 4) * (2 * s₁ - (h.q - h.qi)) := by
+    simpa using (carrier_bar_parts h h₁ 2).1
+  have c3 : (h.q + h.qi) * (s₃ ^ 6 - (s₃ - (h.q - h.qi)) ^ 6) =
+      (h.q ^ 6 - h.qi ^ 6) * (2 * s₃ - (h.q - h.qi)) := by
+    simpa using (carrier_bar_parts h h₃ 3).1
+  have c5 : (h.q + h.qi) * (s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8) =
+      (h.q ^ 8 - h.qi ^ 8) * (2 * s₅ - (h.q - h.qi)) := by
+    simpa using (carrier_bar_parts h h₅ 4).1
+  generalize s₀ ^ 2 - (s₀ - (h.q - h.qi)) ^ 2 = D0 at c0 ⊢
+  generalize s₁ ^ 4 - (s₁ - (h.q - h.qi)) ^ 4 = D1 at c1 ⊢
+  generalize s₃ ^ 6 - (s₃ - (h.q - h.qi)) ^ 6 = D3 at c3 ⊢
+  generalize s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8 = D5 at c5 ⊢
+  generalize h.q ^ 2 - h.qi ^ 2 = a at c0 ⊢
+  generalize h.q ^ 4 - h.qi ^ 4 = b at c1 ⊢
+  generalize h.q ^ 6 - h.qi ^ 6 = c at c3 ⊢
+  generalize h.q ^ 8 - h.qi ^ 8 = d at c5 ⊢
+  generalize 2 * s₀ - (h.q - h.qi) = x at c0 ⊢
+  generalize 2 * s₁ - (h.q - h.qi) = y at c1 ⊢
+  generalize 2 * s₃ - (h.q - h.qi) = z at c3 ⊢
+  generalize 2 * s₅ - (h.q - h.qi) = w at c5 ⊢
+  generalize h.q + h.qi = t at c0 c1 c3 c5 ⊢
+  linear_combination c0 * (t * D1) * (t * D3) * (t * D5) + c1 * (a * x) * (t * D3) * (t * D5) +
+    c3 * (a * x) * (b * y) * (t * D5) + c5 * (a * x) * (b * y) * (c * z)
+
 end QOU.StandardModel.ElectroweakCarrierBarParts
