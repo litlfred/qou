@@ -1553,6 +1553,7 @@ import QOU.MassTheory.B4MultiplicativeCumulant
 import QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ
 import QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine
 import QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation
+import QOU.MassTheory.Backing.BorromeanHeckeTrace
 import QOU.MassTheory.Backing.ChiLambdaW0SignWeighting
 import QOU.MassTheory.Backing.ChiralityDualSpaceDerivation
 import QOU.MassTheory.Backing.DeuteronFusionFrame
