@@ -162,8 +162,8 @@ def main() -> int:
 
     q = mtc.q_at(COMPUTE_DPS)
     nucleon = mtc.borromean_mass_prediction(q, 1, 0)
-    mp.mp.dps = max(mp.mp.dps, COMPUTE_DPS)
     m_p_pred = nucleon["m_p_pred_MeV"]
+    set_compute_dps(COMPUTE_DPS)  # borromean_mass_prediction lowers the global precision
     ev = TetrahedralSimplicialEvaluator(q, mp.mpf(str(mtc.M_E_MEV)), m_p_pred, max_a=430)
     av = Averager(ev)
 

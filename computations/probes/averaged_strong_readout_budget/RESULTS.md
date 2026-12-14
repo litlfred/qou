@@ -55,3 +55,30 @@ both the trace readout and the ground-state readout, with no conjecture class.
 - A binding energy is a ground-state energy, so the maximum over arrangements is the readout with the
   stronger derivational claim. It is also mirror symmetric by the same lemma. Its value is not yet
   computed beyond A = 16 (exact) and one-swap bounds (G2); the full maximum is a binary optimisation.
+
+## Ground-state readout (addendum 3, owner chose "Compute ground-state readout first")
+
+`S_gs = max over charge-Z arrangements of S_P`. Sample fixed in advance: all 67 scored nuclides with
+A <= 16 (exact maximum by enumeration) and, for each A > 16 divisible by 10, the scored nuclide at the
+lower-median Z (28 nuclides). Above A = 16 the value is a local maximum reached from production's
+placement by best-improvement swaps (1 to 11 swaps; the 2000 cap was never hit), so it is a lower bound.
+Witness: `ground-state-readout.witness.json`.
+
+- Strong part: up to 7.6 % above production for A <= 16 (0 % at the N = Z nuclei, which are already
+  optimal); 0.05 % to 3.2 % above production for A > 16.
+- Mean |B - AME| / AME with shell term, production -> ground state, same nuclides:
+
+| band | n | production | ground state |
+|---|---|---|---|
+| A 17-56 | 4 | 9.67 % | 8.10 % |
+| A 57-150 | 10 | 7.47 % | 6.54 % |
+| A 151-300 | 14 | 2.26 % | 1.81 % |
+| A 2-16 | 67 | 241.4 % | 244.7 % |
+
+  Above A = 16 every band moves closer to AME; the light band was already far off in production and
+  moves slightly further. Small samples above A = 16; read as direction, not a score.
+
+- Scope: the Lean lemma `sup'_powersetCard_compl_symm` makes the TRUE maximum mirror symmetric. A
+  local maximum reached from a seed is mirror symmetric only because the seed is chosen at min(Z, N),
+  which is the current convention, not the theorem. Wiring the theorem-backed readout needs either the
+  exact maximum or a proof that the ascent reaches it.

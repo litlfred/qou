@@ -6,6 +6,7 @@
  "H0_mirror_max_abs_MeV": "0.0",
  "H0_mirror_pairs_in_table": 0,
  "shell_term_included": true,
+ "scored_set": "mass_table_comprehensive.AME_BINDING (preregistered)",
  "summary": {
   "all": {
    "pre_shell_production": {
@@ -789,5 +790,5 @@
    "shell_avg_MeV": "-5.27686303646"
   }
  ],
- "wall_seconds": 5
+ "wall_seconds": 6
 }

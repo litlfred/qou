@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import averaged_strong_readout_probe as base  # noqa: E402  (sets paths and dps)
-from averaged_strong_readout_probe import mp, fmt, mtc, TetrahedralSimplicialEvaluator  # noqa: E402
+from averaged_strong_readout_probe import mp, fmt, set_compute_dps, mtc, TetrahedralSimplicialEvaluator  # noqa: E402
 
 
 class Cells:
@@ -113,7 +113,7 @@ def main():
     t0 = time.time()
     q = mtc.q_at(base.COMPUTE_DPS)
     nucleon = mtc.borromean_mass_prediction(q, 1, 0)
-    mp.mp.dps = max(mp.mp.dps, base.COMPUTE_DPS)
+    set_compute_dps(base.COMPUTE_DPS)  # borromean_mass_prediction lowers the global precision
     ev = TetrahedralSimplicialEvaluator(q, mp.mpf(str(mtc.M_E_MEV)), nucleon["m_p_pred_MeV"], max_a=430)
     ame = json.loads((base.ROOT / "computations" / "data" / "ame2020.json").read_text(), parse_float=str)
     scored = {(int(e["Z"]), int(e["N"])) for e in ame["entries"]
@@ -137,14 +137,13 @@ def main():
         zl = min(z, n)
         s_prod = C.total(C.production_isp(zl))
         assert abs(s_prod - ev.strong_contact_budget_mev(z, n)) < mp.mpf(10) ** -60
-        with mp.workdps(40):
-            best = None
-            for prot in itertools.combinations(range(a), zl):
-                is_p = [False] * a
-                for x in prot:
-                    is_p[x] = True
-                v = C.total(is_p)
-                best = v if best is None or v > best else best
+        best = None
+        for prot in itertools.combinations(range(a), zl):
+            is_p = [False] * a
+            for x in prot:
+                is_p[x] = True
+            v = C.total(is_p)
+            best = v if best is None or v > best else best
         g1.append({"Z": z, "N": n, "S_prod": fmt(s_prod, 12), "S_max": fmt(best, 12),
                    "gap_MeV": fmt(best - s_prod, 8)})
         print(f"G1 Z={z} N={n} S={mp.nstr(s_prod, 8)} max={mp.nstr(best, 8)} gap={mp.nstr(best - s_prod, 4)}"
