@@ -61,19 +61,36 @@ $$
   x_\mu H_n \;\subseteq\; \operatorname{span}_R\{ x_\mu T_{d(\mathfrak t)} : \mathfrak t \in \operatorname{Std}(\mu) \} + I_{>\mu}.
 $$
 
-**Step 3: both sides.** The anti-involution fixes $x_\mu$ (its sum is closed under
-inversion) and preserves $I_{>\mu}$, so applying it gives the mirror statement
-$H_n x_\mu \subseteq \operatorname{span}\{T_{d(\mathfrak s)}^* x_\mu\} + I_{>\mu}$. Now take
-$a\, x_\mu\, b$. Expanding $x_\mu b$ by Step 2 gives terms
-$a\, x_\mu T_{d(\mathfrak t)}$ plus a term of $I_{>\mu}$; expanding each
-$a\, x_\mu$ by the mirror statement and multiplying on the right by
-$T_{d(\mathfrak t)}$ gives terms
-$T_{d(\mathfrak s)}^* x_\mu T_{d(\mathfrak t)} = m_{\mathfrak s \mathfrak t}$ of shape
-$\mu$, plus more of the ideal $I_{>\mu}$. By the induction hypothesis
+**Step 3: both sides.** Three moves finish $(\ast)$. The anti-involution fixes $x_\mu$ (its
+sum is closed under inversion), sends $m_{\mathfrak s \mathfrak t}$ to
+$m_{\mathfrak t \mathfrak s}$, and preserves $I_{>\mu}$.
+
+*Row standard on the left, standard on the right.* Let $\mathfrak s$ be row standard and
+$\mathfrak u$ standard. By Step 2, $x_\mu T_{d(\mathfrak s)}$ is a combination of
+$x_\mu T_{d(\mathfrak v)}$ with $\mathfrak v$ standard plus an element of $I_{>\mu}$, so
+$T_{d(\mathfrak u)}^{*} x_\mu T_{d(\mathfrak s)}$ is a combination of the
+$m_{\mathfrak u \mathfrak v}$ plus an element of $I_{>\mu}$. Applying $*$ gives the same
+for $T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak u)}$.
+
+*Row standard on both sides.* For $\mathfrak s$, $\mathfrak t$ row standard, expand
+$x_\mu T_{d(\mathfrak t)}$ by Step 2 and multiply on the left by $T_{d(\mathfrak s)}^{*}$:
+each resulting term $T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak u)}$, $\mathfrak u$
+standard, is handled by the previous move, and $I_{>\mu}$ is an ideal. So
+$T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak t)} \in \mathcal M_{\ge\mu} + I_{>\mu}$.
+
+*Arbitrary $a\, x_\mu\, b$.* It is enough to take $a = T_v$ and $b = T_w$. By Mathas's
+Lemma 3.9 on double cosets \cite{mathas1999}, $T_v x_\mu T_w$ is a combination of elements
+$T_d\, x_\mu\, T_e$ in which $d$ and $e$ are the shortest elements of their cosets of
+$\mathfrak S_\mu$, on the left and on the right respectively (one factors $v$ and $w$ through $\mathfrak S_\mu$ and absorbs the
+$\mathfrak S_\mu$ parts into $x_\mu$). Distinguished coset representatives are exactly
+the $d(\mathfrak t)$ of row-standard tableaux, so these elements are
+$T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak t)}$ with $\mathfrak s$, $\mathfrak t$ row
+standard, and the previous move applies. By the induction hypothesis
 $I_{>\mu} \subseteq \mathcal M_{>\mu}$, which proves $(\ast)$ and with it the theorem.
 
-The Lean proof follows this route exactly: Step 1 is
-`MurphySpanningRight.xComp_mul_Tw_mem_spanStd_sup`, Step 2 is
-`GarnirCompositionSort.exists_garnirMatch` with `CompositionIdeal.exists_xComp_swap`, the
-induction $(\ast)$ is `MurphySpanning.mul_xComp_mul_mem_spanMurphy`, and the counting
-argument is `MurphyBasis.linearIndependent_murphyStarFamily`.
+In the Lean: Step 1 is `MurphySpanningRight.xComp_mul_Tw_mem_spanStd_sup`; Step 2 is
+`GarnirCompositionSort.exists_garnirMatch` with `CompositionIdeal.exists_xComp_swap`; the
+three moves of Step 3 are `MurphySpanning.left_mem`, `MurphySpanning.rowStd_mem`, and
+Lemma 3.9 (`CompositionDoubleCoset.mul_xComp_mul_mem`) inside
+`MurphySpanning.mul_xComp_mul_mem_spanMurphy`; the counting argument is
+`MurphyBasis.linearIndependent_murphyStarFamily`.
