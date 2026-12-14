@@ -154,3 +154,28 @@ neutron–proton family.
 - **Still open in the family:** the numerical observation that the witness proton and
   neutron form a trivial–sign pair ($\chi_{(3)}(n) = -\chi_{(1,1,1)}(p)$ and the reverse)
   is not proved and is not claimed in any block.
+
+## Batch 2: the silver-ratio null is retired (owner card 2026-12-14 11:00Z, "B: retire the proposition")
+
+- **New Lean** in `NucleonCharacterChannels.lean` (ordered commutative ring, sorry-free):
+  `chi3_twoProton` ($\chi_{(3)}(2p) = q^2+1$) and `markov_trace_neutron_eq_proton_iff`: for
+  $q > 0$ at convention D, $\mathrm{tr}_M(n) = \mathrm{tr}_M(p)$ iff $q = 1$. So at the silver
+  mean $q = 1+\sqrt2$ ($h = 2$) the trace still separates the nucleons; the zero of
+  $\Delta(\mathrm{net}) = h(h-2)/2$ there belongs to the coefficient sum, which respects
+  $T^2 = hT + 1$ only at $h = 0$.
+- **Retired to fsh-guts** (`retired-blocks/nuclear-interactions/2026-12-14`, 84375c9bd and the
+  audit note after it): `prop:silver-ratio-beta-decay-null`, its proof and interpretation, the
+  block's sibling `.lean`, and `nuclear-interactions/audit/silver-ratio-beta-decay-probe.md`.
+  From `QOU/Confinement/silver_ratio_beta_decay_null.lean`: `deltaNet` and the two
+  `beta_decay_null_iff_*` theorems (full file copy in `retired-lean/n26-character-channels`).
+  The silver polynomial root, Hoefsmit $b^2 = 7/8$, crossing energy and $\hbar_q$ facts stay.
+- **Citing blocks:** `c5-involution-leibniz-decomposition` (and its comparison remark) state
+  $h = 2$, $\sigma^2 = 2\sigma + 1$ and $b^2 = 7/8$ inline; the comparison remark's wrong line
+  $\mathrm{tr}_M(\mathcal B_n - \mathcal B_p) = \mathrm{net}(n) - \mathrm{net}(p)$ is replaced by
+  the element difference and the character statement. `bar-involution-properties` and
+  `bar-involution-c5-algebraic-identities` drop the label from `uses`; the latter no longer says
+  the $c_5$ outlier is "tied to the β-decay null".
+- **Not touched (compute, needs its own decision):** `computations/qbeta/qbeta_silver_ratio_pell_lucas_ck.py`
+  and its witness quote the retired proposition in two `source` strings, and
+  `computations/probes/c5_decomposition_probe.py` names it in a docstring. These are records of
+  what those producers checked; changing them means re-running producers.

@@ -1,5 +1,8 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.Ring.Defs
 
 /-!
 # Character channels of the single-wrap nucleons in `H₃(q)`
@@ -121,5 +124,57 @@ theorem markov_trace_neutron_sub_proton (q qi w : R) (hq : q * qi = 1)
   have h21 := chi21_neutron_eq_proton q qi
   have h3 := chi3_neutron_sub_proton q qi hq
   linear_combination hn - hp + q ^ 2 * h21 + (q ^ 4 + 1) * h3
+
+/-- `χ₃` of the doubled proton is `q² + 1`. -/
+theorem chi3_twoProton (q qi : R) (hq : q * qi = 1) :
+    chi3 q (twoProton q qi) = q ^ 2 + 1 := by
+  simp only [chi3, twoProton]
+  linear_combination hq
+
+section Ordered
+
+variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+
+/-- **The trace separates the nucleons away from `q = 1`.** For `q > 0` at
+convention D, the single-wrap neutron and proton have equal Markov traces
+if and only if `q = 1`. In particular they stay separated at the silver mean
+`q = 1 + √2`, where only the coefficient sum (`net`, not a character) of
+`n − p` vanishes. -/
+theorem markov_trace_neutron_eq_proton_iff (q qi w : S) (hq0 : 0 < q)
+    (hq : q * qi = 1) (hw : w * (q ^ 2 + 1) = 1) :
+    markovTr q qi (q ^ 3 * w) (twoNeutron q qi)
+        = markovTr q qi (q ^ 3 * w) (twoProton q qi) ↔ q = 1 := by
+  have hd := markov_trace_neutron_sub_proton q qi w hq hw
+  rw [chi3_twoProton q qi hq] at hd
+  have hqi : 0 < qi := by
+    by_contra h
+    push_neg at h
+    have : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le h
+    linarith
+  have hA : 0 < (q ^ 2 + 1) ^ 2 := by positivity
+  constructor
+  · intro he
+    have h0 : (q ^ 4 + 1) * qi * (q ^ 2 + 1) * (q - qi) = 0 := by
+      rw [he, sub_self, mul_zero] at hd
+      linear_combination hd
+    have hpos : 0 < (q ^ 4 + 1) * qi * (q ^ 2 + 1) := by positivity
+    have hz : q - qi = 0 := by
+      rcases mul_eq_zero.mp h0 with h | h
+      · exact absurd h hpos.ne'
+      · exact h
+    have hsq : q * q = 1 := by linear_combination q * hz + hq
+    nlinarith
+  · intro h1
+    subst h1
+    have hqi1 : qi = 1 := by linear_combination hq
+    subst hqi1
+    have : (1 ^ 2 + 1 : S) ^ 2 * (markovTr 1 1 (1 ^ 3 * w) (twoNeutron 1 1)
+        - markovTr 1 1 (1 ^ 3 * w) (twoProton 1 1)) = 0 := by
+      rw [hd]; ring
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hA.ne'
+    · exact sub_eq_zero.mp h
+
+end Ordered
 
 end QOU.MassTheory.NucleonCharacterChannels

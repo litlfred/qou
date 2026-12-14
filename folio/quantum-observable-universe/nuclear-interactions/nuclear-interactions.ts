@@ -297,7 +297,7 @@ export default chapter({
     }),
 
     section({
-      title: "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability",
+      title: "The $\\mathfrak{Q}_\\beta$ Spectral Bridge and Deficit Observability",
       label: "sec:qbeta-spectral-bridge-silver-null",
       blocks: [
         "transfer-beta-decay-q-beta-spectral-intro",
@@ -306,9 +306,6 @@ export default chapter({
         "q-beta-spectral-bridge-proof",
         "archimedean-remainder-exponential-decay",
         "q-beta-form-a-n1-symbolic-table-data",
-        "silver-ratio-beta-decay-null",
-        "silver-ratio-beta-decay-null-proof",
-        "silver-ratio-beta-decay-null-interpretation",
         "beta-decay-interpretation",
         "nucleon-nf-observability",
         "beta-decay-energy-scale",

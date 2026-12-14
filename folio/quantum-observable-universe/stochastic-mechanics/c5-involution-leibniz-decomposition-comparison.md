@@ -45,19 +45,21 @@ specific position where it appears.
 ### Step 3: Leibniz propagation to higher rungs
 
 The categorical Markov-trace expansion of the typed braid in powers
-of $h$ generates the single-wrap baseline (Form A) plus the
+of $h$ generates the single-wrap baseline plus the
 precision-ladder corrections. The $h/2$ contributions from averaged
 positions propagate via the **Leibniz product expansion**:
 
 $$
-\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) \;=\; \mathrm{net}(n) - \mathrm{net}(p)
-\;=\; \frac{h^2}{2} - h
-\;=\; \frac{h(h-2)}{2}.
+\mathcal{B}_n - \mathcal{B}_p
+\;=\; \frac{h^2}{2}\,\mathbf{1} - \frac{h}{2}\,\sigma_0 - \frac{h}{2}\,\sigma_1 .
 $$
 
 The $h^2/2$ term is the product of TWO averaged-crossing $h/2$
-contributions (the neutron has two such positions). The $h/2$
-generates the $1/2$ in $\Delta(\mathrm{net})$.
+contributions (the neutron has two such positions), and each
+$h/2$ carries the $1/2$ of $P_{\text{avg}}$. Under the Markov trace at
+$z = q^3/(q^2+1)$ only the trivial character survives the difference,
+$\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) = -\tfrac{h}{q}\,y_{(3)}\,\chi_{(3)}(\mathcal{B}_p)$
+([trace difference](#prop:deuteron-binding-dressing-proton-net)).
 
 For higher rungs $N = k \geq 4$ of the precision ladder, the
 expansion of $\mathrm{tr}_M(T_\beta)$ in $b \cdot \hbar_q^2$ produces
@@ -66,8 +68,8 @@ coefficients with two distinct categorical origins:
 - **Pure-$\sigma$ contributions**: from non-averaged positions in
   the braid. These factor through $\sigma^p \cdot b^{2m}$
   combinatorics. At the silver ratio ($\sigma$-eigenvalues
-  $= 1 \pm \sqrt{2}$ via the Hecke quadratic
-  [**Silver-ratio trace degeneracy**](#prop:silver-ratio-beta-decay-null)),
+  $= 1 \pm \sqrt{2}$, since $h = 2$ there and the Hecke quadratic
+  becomes $\sigma^2 = 2\sigma + 1$),
   these reduce to **Pell-Lucas-clean** rationals.
 
 - **Averaged-crossing contributions**: from positions where $\sigma_{\text{avg}}$

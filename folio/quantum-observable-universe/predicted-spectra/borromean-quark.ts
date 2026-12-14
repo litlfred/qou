@@ -26,21 +26,6 @@ export default definition({
       body: "Formalisation audit (`qou-x60n`): `2026-09-04-borromean-quark-carriers-trivial.lean` (`T3`) shows the canonical `BorromeanQuark` class is inhabited outright via `is_baryon_realisation := True`.",
       see: "docs/audits/2026-09-04-borromean-quark-carriers-trivial.lean",
     },
-    {
-      kind: "note",
-      date: "2026-12-14",
-      body:
-        "**Lean carrier (re-pointed 2026-12-14).** `lean.ref` targets " +
-        "`QOU.Archimedean.BorromeanBaryon`, the structure of the sibling file " +
-        "that carries what this definition states: three colour-tube " +
-        "assignments and a strand orientation per component. The earlier " +
-        "carrier `QOU.ParticleInteractions.BorromeanQuark` held the single-wrap " +
-        "`net` coefficients and the `|Δnet|·E₀` ansatz; `net` is not a " +
-        "character, so that class was retired to fsh-guts " +
-        "(`retired-lean/n26-character-channels`, owner card 2026-12-14 " +
-        "\"Full rework in characters\"). The neutron–proton difference is now " +
-        "stated through characters in `QOU.MassTheory.NucleonCharacterChannels`.",
-    },
   ],
   tags: [
     "tier:keystone",
