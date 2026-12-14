@@ -29,7 +29,7 @@ NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
 arm = sys.argv[1]
-ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2", "S3", "S4", "F1", "F2")
+ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2", "S3", "S4", "F1", "F2", "L1", "L2")
 assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
@@ -41,7 +41,7 @@ _JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.wit
 _JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
 _OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
 JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
-NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3", "S4", "F1", "F2") else arm)
+NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3", "S4", "F1", "F2", "L1", "L2") else arm)
 SYM = arm if arm in ("S1", "S2", "S3", "S4") else None  # addendum 7: cell-count symmetry term
 
 import mpmath as mp  # noqa: E402
@@ -121,6 +121,17 @@ if SYM is not None:
     _qn = (_qb + "            d_sym = d_sym - " + _cd + "\n") if SYM == "S2" else (
         "            d_sym = (-(a_eff / two) * (mp.mpf(df * df) / am)) - (-(a_eff / two) * (mp.mpf(di * di) / am)) - " + _cd + "\n")
     edits.append((_qb, _qn))
+if arm in ("L1", "L2"):
+    # Addendum 13: virial half coefficient = ((2 x0 + 1)/3)(a_vol + (9/5) a_kin), contact-force exchange.
+    _X0 = "mp.mpf(0)" if arm == "L1" else "((one - mp.mpf('0.4357102469')) / (one + mp.mpf('0.4357102469')))"
+    _CP = "(((two * " + _X0 + " + one) / three) * (a_vol_tfcg + (mp.mpf(9) / five) * a_kin_fcc))"
+    _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
+    edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * d_iso) / am)"
+                  " - (" + _CP + " / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 4)) / am)\n"))
+    _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
+    edits.append((_qb, "            d_sym = (-(a_eff / two) * (mp.mpf(df * df - di * di) / am))"
+                  " - (" + _CP + " / (one + kappa_ss * ua)) * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)\n"))
+    edits.append(("    _H['a_vol'] = a_vol_tfcg\n", "    _H['a_vol'] = a_vol_tfcg\n    _H['c_pot'] = " + _CP + "\n"))
 if arm in ("F1", "F2"):
     # Addendum 10: the kinetic half softens with kappa_k (fermi-split.json, Y_half), the virial half keeps kappa_ss.
     _KK = json.loads((HERE / "fermi-split.json").read_text())["Y_half"]["kappa_k"]
@@ -284,7 +295,7 @@ out = {
                  "required_surface_over_volume": cg[1] / abs(cg[0])},
     "G3_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g3.items()},
     "G4_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g4.items()},
-    "cell_symmetry_fit": H.get("symfit"),
+    "cell_symmetry_fit": H.get("symfit"), "lane_c_pot_MeV": H.get("c_pot"),
     "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())},
     "bulk_rows_A_Z_dB_EC": [[a, z, d, ec] for a, d, ec, _es, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"],
 }

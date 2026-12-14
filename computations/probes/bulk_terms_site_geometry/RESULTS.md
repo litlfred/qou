@@ -365,3 +365,25 @@ Witness `k-mass.json`, script `k_mass.py`. Nearest-neighbour FCC band at filling
   filling is flatter than its parabola. Using it would multiply the kinetic half by m/m_k ≈ 0.41, the opposite of what
   is needed. An m* < m needs a momentum dependence of the potential that rises with k (a positive ∂U₀/∂k), and nothing
   in the corpus has one. Choosing a next-neighbour hopping to make one would be a fit.
+
+## 18. Arms L1, L2: the Lane potential from two-body contact exchange (addendum 13, owner card 23:50Z)
+
+Witnesses `arm-L1.json`, `arm-L2.json`. The coefficient in the producer reproduces the preregistered arithmetic:
+L1 gives c_pot = 12.999 MeV and L2 gives 23.217 MeV, against production's a_kin = 13.143.
+
+| Arm | c_pot (virial half) | Binding | Q_α | Q_β (1009 / 1013) | κ_S | Three-term residual (vol, surf, asym); rms |
+|---|---|---|---|---|---|---|
+| O1 | 13.143 (a_kin, reading) | 2.33 % | 47.8 % | 25.4 / 25.5 % | 0.086 | −0.30, +2.33, +1.56; 1.97 MeV |
+| L1 (Wigner, x₀ = 0) | 12.999 | 2.38 % | 48.1 % | 26.7 / 26.8 % | 0.092 | −0.30, +2.33, +1.68; 1.97 MeV |
+| L2 (spin letter, x₀ = 0.393) | 23.217 | 1.65 % | 30.9 % | 113.4 / 113.1 % | −0.222 | −0.30, +2.22, −6.37; 2.10 MeV |
+
+* **Both fail, as predicted.** L1 sits 0.14 MeV below the virial reading (residual +1.68). L2 overshoots (residual
+  −6.37, Q_β 113 %).
+* L1 is a structural result. The pure-Wigner exchange Lane potential, read from the model's own potential energy
+  (a_vol + (3/5)ε_F), lands within 1.1 % of production's "potential = kinetic" reading: 13.00 against 13.14. **The
+  virial reading has a derivation:** it is the Hartree–Fock exchange of a central contact force, to 1 %. That turns
+  "Reading (virial)" into "derived under the Wigner-force reading". The shape D(D+4) is still a separate reading.
+* L2, with the spin–isospin mixture that the bond letter's spin reading implies, is far too stiff for Q_β. The improved
+  binding (1.65 %) and Q_α (30.9 %) come with Q_β at 113 %, so they are not an improvement.
+* The residual asks for x₀ ≈ 0.06 (stated as a bracket only, not chosen). The two corpus readings, x₀ = 0 and 0.39, lie
+  on either side of it, and neither is it.
