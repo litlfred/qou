@@ -701,11 +701,11 @@
           "heading": false
         },
         {
-          "term": "tensor ideals",
+          "term": "aﬃne weyl",
           "heading": false
         },
         {
-          "term": "aﬃne weyl",
+          "term": "tensor ideals",
           "heading": false
         },
         {
@@ -747,12 +747,12 @@
       "heading": false
     },
     {
-      "term": "negligible ideals",
-      "heading": false
-    },
-    {
       "term": "tilting modules",
       "heading": true
+    },
+    {
+      "term": "negligible ideals",
+      "heading": false
     },
     {
       "term": "bbbk mathfrak",

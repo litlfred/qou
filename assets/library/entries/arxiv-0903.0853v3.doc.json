@@ -2122,11 +2122,11 @@
           "heading": false
         },
         {
-          "term": "theo",
+          "term": "secondqmalgrangesibuya",
           "heading": false
         },
         {
-          "term": "secondqmalgrangesibuya",
+          "term": "theo",
           "heading": false
         },
         {
@@ -3083,12 +3083,12 @@
           "heading": true
         },
         {
-          "term": "contracting operator",
-          "heading": false
-        },
-        {
           "term": "irregularity",
           "heading": true
+        },
+        {
+          "term": "schemadesmodules",
+          "heading": false
         }
       ],
       "extract": "[]{#section:indextheorems label=\"section:indextheorems\"} We shall now give some complements to the results in [\\[subsection:extensionsofqdifferencemodules\\]](#subsection:extensionsofqdifferencemodules){reference-type=\"ref\" reference=\"subsection:extensionsofqdifferencemodules\"}, in the form of index theorems. They mostly originate in the works [@Bezivin] of Bézivin[^1] and also in [@RamisGrowth]: the difference here",
@@ -3986,11 +3986,11 @@
           "heading": false
         },
         {
-          "term": "thetamin",
+          "term": "lambda right",
           "heading": false
         },
         {
-          "term": "lambda right",
+          "term": "thetamin",
           "heading": false
         },
         {
@@ -4374,7 +4374,7 @@
           "heading": false
         },
         {
-          "term": "solution hat",
+          "term": "formestandardtriangulaireentiere",
           "heading": false
         }
       ],
@@ -5205,11 +5205,11 @@
           "heading": false
         },
         {
-          "term": "theo",
+          "term": "mniveaux",
           "heading": false
         },
         {
-          "term": "mniveaux",
+          "term": "theo",
           "heading": false
         },
         {

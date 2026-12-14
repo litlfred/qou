@@ -349,11 +349,11 @@
           "heading": false
         },
         {
-          "term": "symmetry handling",
+          "term": "affected mixed-integer",
           "heading": false
         },
         {
-          "term": "affected mixed-integer",
+          "term": "symmetry handling",
           "heading": false
         },
         {
@@ -541,11 +541,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "folding col",
+          "term": "coloneqq transpose",
           "heading": false
         },
         {
-          "term": "coloneqq transpose",
+          "term": "folding col",
           "heading": false
         },
         {
@@ -617,7 +617,7 @@
           "heading": false
         },
         {
-          "term": "permutation symmetries",
+          "term": "leq forall",
           "heading": false
         }
       ],
@@ -1041,11 +1041,11 @@
           "heading": false
         },
         {
-          "term": "mathrm conv",
+          "term": "bmatrix omega",
           "heading": false
         },
         {
-          "term": "bmatrix omega",
+          "term": "mathrm conv",
           "heading": false
         },
         {
@@ -1085,11 +1085,11 @@
           "heading": false
         },
         {
-          "term": "knapsack constraints",
+          "term": "unit knapsack",
           "heading": false
         },
         {
-          "term": "unit knapsack",
+          "term": "knapsack constraints",
           "heading": false
         },
         {
@@ -1285,7 +1285,7 @@
           "heading": false
         },
         {
-          "term": "instances solved",
+          "term": "r-drcr-t found",
           "heading": false
         }
       ],

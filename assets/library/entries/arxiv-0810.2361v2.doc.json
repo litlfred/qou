@@ -924,12 +924,12 @@
           "heading": false
         },
         {
-          "term": "spans",
-          "heading": true
-        },
-        {
           "term": "circ lambda",
           "heading": false
+        },
+        {
+          "term": "spans",
+          "heading": true
         },
         {
           "term": "rightarrow circ",

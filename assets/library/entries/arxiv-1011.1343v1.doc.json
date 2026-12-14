@@ -227,12 +227,12 @@
           "heading": false
         },
         {
-          "term": "mandelstam triangle",
-          "heading": false
-        },
-        {
           "term": "perturbation theory",
           "heading": true
+        },
+        {
+          "term": "mandelstam triangle",
+          "heading": false
         },
         {
           "term": "center includegraphics",
@@ -434,11 +434,11 @@
           "heading": false
         },
         {
-          "term": "chiral eft",
+          "term": "nucmat",
           "heading": false
         },
         {
-          "term": "nucmat",
+          "term": "chiral eft",
           "heading": false
         },
         {

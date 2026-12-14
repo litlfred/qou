@@ -904,12 +904,12 @@
           "heading": false
         },
         {
-          "term": "one-dimensional tonks",
-          "heading": false
-        },
-        {
           "term": "hard spheres",
           "heading": true
+        },
+        {
+          "term": "one-dimensional tonks",
+          "heading": false
         },
         {
           "term": "creative commons",
@@ -1004,11 +1004,11 @@
           "heading": false
         },
         {
-          "term": "stat",
+          "term": "jansen",
           "heading": false
         },
         {
-          "term": "jansen",
+          "term": "stat",
           "heading": false
         }
       ],

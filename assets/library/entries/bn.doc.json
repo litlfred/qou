@@ -317,6 +317,10 @@
           "heading": false
         },
         {
+          "term": "τiτi",
+          "heading": false
+        },
+        {
           "term": "braid group",
           "heading": false
         },
@@ -338,10 +342,6 @@
         },
         {
           "term": "mod",
-          "heading": false
-        },
-        {
-          "term": "n-tuples",
           "heading": false
         }
       ],
@@ -429,11 +429,11 @@
           "heading": false
         },
         {
-          "term": "mod",
+          "term": "hyperelliptic",
           "heading": false
         },
         {
-          "term": "hyperelliptic",
+          "term": "mod",
           "heading": false
         },
         {
@@ -917,12 +917,12 @@
       "heading": true
     },
     {
-      "term": "complex teichm",
-      "heading": false
-    },
-    {
       "term": "period map",
       "heading": true
+    },
+    {
+      "term": "complex teichm",
+      "heading": false
     },
     {
       "term": "uller curves",
@@ -933,11 +933,11 @@
       "heading": false
     },
     {
-      "term": "mapping-class group",
+      "term": "uller space",
       "heading": false
     },
     {
-      "term": "uller space",
+      "term": "mapping-class group",
       "heading": false
     },
     {

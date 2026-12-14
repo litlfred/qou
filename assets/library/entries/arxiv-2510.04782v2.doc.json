@@ -305,11 +305,11 @@
           "heading": false
         },
         {
-          "term": "q-de rham",
+          "term": "functorial q-hodge",
           "heading": false
         },
         {
-          "term": "functorial q-hodge",
+          "term": "q-de rham",
           "heading": false
         },
         {
@@ -388,11 +388,11 @@
           "heading": false
         },
         {
-          "term": "prismatic cohomology",
+          "term": "stacky approach",
           "heading": false
         },
         {
-          "term": "stacky approach",
+          "term": "prismatic cohomology",
           "heading": false
         },
         {
@@ -624,7 +624,7 @@
           "heading": false
         },
         {
-          "term": "non-empty subsets",
+          "term": "monoidal structure",
           "heading": false
         }
       ],
@@ -752,11 +752,11 @@
           "heading": false
         },
         {
-          "term": "fil hodge",
+          "term": "derham lotimes",
           "heading": false
         },
         {
-          "term": "derham lotimes",
+          "term": "fil hodge",
           "heading": false
         }
       ],
@@ -1212,11 +1212,11 @@
           "heading": false
         },
         {
-          "term": "hodge derham",
+          "term": "qhodge star",
           "heading": false
         },
         {
-          "term": "qhodge star",
+          "term": "hodge derham",
           "heading": false
         }
       ],
@@ -1456,7 +1456,7 @@
           "heading": false
         },
         {
-          "term": "habiro cohomology",
+          "term": "q-hodge complexes",
           "heading": false
         }
       ],

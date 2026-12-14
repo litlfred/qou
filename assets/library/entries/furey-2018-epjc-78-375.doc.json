@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "multiplication rules",
+          "term": "minimal left",
           "heading": false
         },
         {
-          "term": "minimal left",
+          "term": "multiplication rules",
           "heading": false
         },
         {
@@ -1282,16 +1282,16 @@
       "summary": null,
       "keywords": [
         {
+          "term": "lϵi",
+          "heading": false
+        },
+        {
+          "term": "rϵi",
+          "heading": false
+        },
+        {
           "term": "minimal",
           "heading": true
-        },
-        {
-          "term": "minimal left",
-          "heading": false
-        },
-        {
-          "term": "left ideal",
-          "heading": false
         }
       ],
       "extract": "Using the same procedure as before, we may now construct a vacuum state as vt ≡A1A2 A3B1B2B‡ 2 B‡ 1 A‡ 3A‡ 2 A‡ 1 = vc|vw, (38) from which we build our minimal left ideal, S ≡Cl(10)vt = VRvt + ¯Di L A‡ i vt + VL B‡ 1vt + E− L B‡ 2vt + Uk Rϵi jk A‡ j A‡ i vt + ¯Di R A‡ i B‡ 1vt + ¯Ui R A‡ i B‡ 2vt + E− R B‡ 2 B‡ 1vt + E+ L A‡ 3A‡ 2 A‡ 1vt + Uk Lϵi jk B‡ 1 A‡ j A‡ i vt + Dk Lϵi jk B‡ 2 A‡ j A‡ i vt + ¯Ui L B‡ 2 B‡ 1",

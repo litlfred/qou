@@ -486,11 +486,11 @@
           "heading": false
         },
         {
-          "term": "e2π",
+          "term": "ﬁgure-eight knot",
           "heading": false
         },
         {
-          "term": "ﬁgure-eight knot",
+          "term": "e2π",
           "heading": false
         }
       ],
@@ -634,7 +634,7 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "neighborhood",
           "heading": false
         }
       ],
@@ -762,12 +762,12 @@
           "heading": false
         },
         {
-          "term": "smin",
-          "heading": false
-        },
-        {
           "term": "range",
           "heading": true
+        },
+        {
+          "term": "above purpose",
+          "heading": false
         }
       ],
       "extract": "Estimate of the range of ∆′ In this section, we calculate the concrete values of the bounds of the inequalities in (31) so that they satisfy that ∆−∆′ ⊂(30). Putting Λ as in Section 2.2, we have that Re ˆV (t, s, u) = 2 Λ(t) + Λ(s) + Λ(u). We consider the domain { (t, s, u) ∈∆ 2 Λ(t) + Λ(s) + Λ(u) ≥ςR } , (34) where we put ςR = 0.5035603... as in (41). We note that this domain is symmetric with respect to the",
@@ -838,11 +838,11 @@
           "heading": false
         },
         {
-          "term": "e2π",
+          "term": "arg",
           "heading": false
         },
         {
-          "term": "arg",
+          "term": "e2π",
           "heading": false
         }
       ],
@@ -966,11 +966,11 @@
           "heading": false
         },
         {
-          "term": "calculating solution",
+          "term": "newton method",
           "heading": false
         },
         {
-          "term": "newton method",
+          "term": "calculating solution",
           "heading": false
         },
         {
@@ -1554,11 +1554,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "quantum dilogarithm",
           "heading": false
         }
       ],

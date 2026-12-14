@@ -174,15 +174,15 @@
           "heading": true
         },
         {
-          "term": "coadjoint orbit",
-          "heading": false
-        },
-        {
           "term": "poisson map",
           "heading": false
         },
         {
           "term": "poisson diﬀeomorphism",
+          "heading": false
+        },
+        {
+          "term": "coadjoint orbit",
           "heading": false
         },
         {
@@ -220,11 +220,11 @@
       "heading": false
     },
     {
-      "term": "poisson lie",
+      "term": "poisson map",
       "heading": false
     },
     {
-      "term": "poisson map",
+      "term": "poisson lie",
       "heading": false
     },
     {

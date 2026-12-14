@@ -658,6 +658,10 @@
           "heading": false
         },
         {
+          "term": "resonances",
+          "heading": true
+        },
+        {
           "term": "scattering resonances",
           "heading": false
         },
@@ -679,10 +683,6 @@
         },
         {
           "term": "resolvent",
-          "heading": false
-        },
-        {
-          "term": "supp",
           "heading": false
         }
       ],
@@ -1298,11 +1298,11 @@
           "heading": false
         },
         {
-          "term": "microlocal weights",
+          "term": "maciej zworski",
           "heading": false
         },
         {
-          "term": "maciej zworski",
+          "term": "microlocal weights",
           "heading": false
         },
         {
@@ -1434,11 +1434,11 @@
           "heading": false
         },
         {
-          "term": "scattering poles",
+          "term": "schr odinger",
           "heading": false
         },
         {
-          "term": "schr odinger",
+          "term": "scattering poles",
           "heading": false
         },
         {

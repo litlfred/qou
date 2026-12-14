@@ -582,11 +582,11 @@
           "heading": false
         },
         {
-          "term": "ghost operators",
+          "term": "determinant line",
           "heading": false
         },
         {
-          "term": "determinant line",
+          "term": "ghost operators",
           "heading": false
         },
         {
@@ -760,10 +760,6 @@
           "heading": false
         },
         {
-          "term": "ghost currents",
-          "heading": false
-        },
-        {
           "term": "spin structures",
           "heading": false
         },
@@ -773,6 +769,10 @@
         },
         {
           "term": "theta characteristics",
+          "heading": false
+        },
+        {
+          "term": "ghost currents",
           "heading": false
         }
       ],
@@ -985,11 +985,11 @@
       "heading": false
     },
     {
-      "term": "complex spin",
+      "term": "theta characteristics",
       "heading": false
     },
     {
-      "term": "theta characteristics",
+      "term": "complex spin",
       "heading": false
     },
     {

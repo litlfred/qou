@@ -106,7 +106,7 @@
           "heading": false
         },
         {
-          "term": "jun murakami",
+          "term": "multivariable alexander",
           "heading": false
         }
       ],
@@ -320,11 +320,11 @@
       "heading": false
     },
     {
-      "term": "yang baxter",
+      "term": "akutsu deguchi",
       "heading": false
     },
     {
-      "term": "akutsu deguchi",
+      "term": "yang baxter",
       "heading": false
     },
     {
@@ -344,20 +344,20 @@
       "heading": true
     },
     {
-      "term": "jones polynomials",
-      "heading": true
-    },
-    {
-      "term": "kashaev invariant",
-      "heading": true
+      "term": "jones polynomial",
+      "heading": false
     },
     {
       "term": "colored links",
       "heading": false
     },
     {
-      "term": "alexander polynomials",
+      "term": "kashaev invariant",
       "heading": true
+    },
+    {
+      "term": "alexander polynomial",
+      "heading": false
     }
   ],
   "pageLabels": [

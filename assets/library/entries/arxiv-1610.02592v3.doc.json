@@ -1188,11 +1188,11 @@
           "heading": false
         },
         {
-          "term": "radius inj",
+          "term": "geodesic gamma",
           "heading": false
         },
         {
-          "term": "geodesic gamma",
+          "term": "radius inj",
           "heading": false
         },
         {
@@ -1208,7 +1208,7 @@
           "heading": false
         },
         {
-          "term": "cdot inj",
+          "term": "gamma colon",
           "heading": false
         }
       ],
@@ -1436,11 +1436,11 @@
           "heading": false
         },
         {
-          "term": "attaching handle",
+          "term": "begin teo",
           "heading": false
         },
         {
-          "term": "begin teo",
+          "term": "attaching handle",
           "heading": false
         },
         {
@@ -2388,11 +2388,11 @@
           "heading": false
         },
         {
-          "term": "matz",
+          "term": "ref diffeo",
           "heading": false
         },
         {
-          "term": "ref diffeo",
+          "term": "matz",
           "heading": false
         }
       ],
@@ -2556,11 +2556,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "generate mcg",
+          "term": "dehn twists",
           "heading": false
         },
         {
-          "term": "dehn twists",
+          "term": "generate mcg",
           "heading": false
         },
         {
@@ -3567,11 +3567,11 @@
           "heading": false
         },
         {
-          "term": "handle decomposition",
+          "term": "genus zero",
           "heading": false
         },
         {
-          "term": "genus zero",
+          "term": "handle decomposition",
           "heading": false
         },
         {
@@ -3623,11 +3623,11 @@
           "heading": false
         },
         {
-          "term": "solid torus",
+          "term": "emph link",
           "heading": false
         },
         {
-          "term": "emph link",
+          "term": "solid torus",
           "heading": false
         },
         {
@@ -3931,11 +3931,11 @@
           "heading": true
         },
         {
-          "term": "timtil matr",
+          "term": "matr gamma",
           "heading": false
         },
         {
-          "term": "matr gamma",
+          "term": "timtil matr",
           "heading": false
         },
         {
@@ -4095,11 +4095,11 @@
           "heading": false
         },
         {
-          "term": "label sol",
+          "term": "longrightarrow matr",
           "heading": false
         },
         {
-          "term": "longrightarrow matr",
+          "term": "label sol",
           "heading": false
         }
       ],

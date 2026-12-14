@@ -706,11 +706,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons partition",
+          "term": "vcparam",
           "heading": false
         },
         {
-          "term": "vcparam",
+          "term": "chern-simons partition",
           "heading": false
         },
         {
@@ -1082,7 +1082,7 @@
           "heading": false
         },
         {
-          "term": "consistency gamma",
+          "term": "ell right",
           "heading": false
         }
       ],
@@ -1282,11 +1282,11 @@
           "heading": false
         },
         {
-          "term": "reca",
+          "term": "pn-single",
           "heading": false
         },
         {
-          "term": "pn-single",
+          "term": "reca",
           "heading": false
         },
         {
@@ -1522,11 +1522,11 @@
           "heading": false
         },
         {
-          "term": "refined polynomials",
+          "term": "nonumber quad",
           "heading": false
         },
         {
-          "term": "nonumber quad",
+          "term": "refined polynomials",
           "heading": false
         },
         {
@@ -2144,6 +2144,10 @@
           "heading": false
         },
         {
+          "term": "q2ℓ",
+          "heading": false
+        },
+        {
           "term": "mλr",
           "heading": false
         },
@@ -2153,10 +2157,6 @@
         },
         {
           "term": "msr",
-          "heading": false
-        },
-        {
-          "term": "limq",
           "heading": false
         }
       ],
@@ -2251,11 +2251,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "topological string",
           "heading": false
         },
         {
-          "term": "topological string",
+          "term": "arxiv",
           "heading": false
         },
         {
@@ -2327,11 +2327,11 @@
       "heading": true
     },
     {
-      "term": "refined theory",
+      "term": "frac text",
       "heading": false
     },
     {
-      "term": "frac text",
+      "term": "refined theory",
       "heading": false
     },
     {

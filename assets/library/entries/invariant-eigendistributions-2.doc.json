@@ -560,12 +560,12 @@
           "heading": false
         },
         {
-          "term": "invariant eigendistributions",
-          "heading": false
-        },
-        {
           "term": "coherent",
           "heading": true
+        },
+        {
+          "term": "invariant eigendistributions",
+          "heading": false
         },
         {
           "term": "h2n",
@@ -1003,7 +1003,7 @@
           "heading": false
         },
         {
-          "term": "unipotent classes",
+          "term": "borho",
           "heading": false
         }
       ],

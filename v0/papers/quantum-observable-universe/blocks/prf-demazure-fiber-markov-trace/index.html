@@ -69,30 +69,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of the Demazure-fiber Markov-trace functional properties.</strong> The idea is that <code class="language-math math-inline">T^{\mathrm{Dem}}</code> is <code class="language-math math-inline">y_\lambda</code> rescaled by the ratio
 <code class="language-math math-inline">D_w(\lambda)/D_{w_0}(\lambda)</code>. The ratio is defined because its denominator is a
 nonempty sum of positive terms, and at <code class="language-math math-inline">w = w_0</code> numerator and denominator coincide,
-so the ratio is <code class="language-math math-inline">1</code>. Two classical facts are cited and not proved here. First, the
+so the ratio is <code class="language-math math-inline">1</code>. Two classical facts are cited. First, the
 irreducible polynomial <code class="language-math math-inline">\mathrm{GL}_n</code>-module of highest weight <code class="language-math math-inline">\lambda</code> is the Schur
 functor <code class="language-math math-inline">S_\lambda \mathbb{C}^n</code>, whose character is the Schur polynomial
 <code class="language-math math-inline">s_\lambda(x_1, \dots, x_n)</code>. The character formula for <code class="language-math math-inline">S_\lambda \mathbb{C}^n</code> is
-<span class="cite" data-keys="fulton-harris1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/fulton-harris1991/">Fulton and Harris 1991</a>, Thm. 6.3]</span>; the identification of
+<span class="cite" data-keys="fulton-harris1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fulton-harris1991/">Fulton and Harris 1991</a>, Thm. 6.3]</span>; the identification of
 <code class="language-math math-inline">S_\lambda \mathbb{C}^n</code> as the irreducible module of highest weight <code class="language-math math-inline">\lambda</code> is cited to
-the same book without a theorem number, because we could not check one against it. This
+the same book without a theorem number, because no theorem number for it could be confirmed. This
 identification is the step of Step 1 that rests on the citation. Second, <code class="language-math math-inline">s_\lambda</code> is the
 sum over semistandard tableaux <code class="language-math math-inline">T</code> of shape <code class="language-math math-inline">\lambda</code> with entries in <code class="language-math math-inline">\{1, \dots, n\}</code>
-of the monomials <code class="language-math math-inline">x^T</code> <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>, I (5.12)]</span>. Together they express
+of the monomials <code class="language-math math-inline">x^T</code> <span class="cite" data-keys="macdonald1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>, I (5.12)]</span>. Together they express
 <code class="language-math math-inline">D_{w_0}(\lambda)</code> as a sum of monomials over a finite set of tableaux; everything after
 that is proved. Nothing is asserted about <code class="language-math math-inline">y_\lambda</code> beyond its being the given
 Markov coefficient.</p>
-<p><em>What the Lean assumes.</em> The Lean theorem
-<code>demazure_trace_at_w0_eq_y_of_ssyt_sum</code> uses no class: it takes the Demazure
-character <code class="language-math math-inline">D</code> (at the principal specialisation), a word <code class="language-math math-inline">w_0</code> for the longest element and
-the coefficient <code class="language-math math-inline">y_\lambda</code> as explicit arguments, and its one hypothesis on <code class="language-math math-inline">D</code> is the
-cited tableau expansion <code>hD</code>: <code class="language-math math-inline">D_{w_0}(\lambda) = \sum_{T \in S} q^{e(T)}</code> for a finite set
-<code class="language-math math-inline">S</code> containing every semistandard tableau of shape <code class="language-math math-inline">\mu</code> with entries below <code class="language-math math-inline">n</code>, where
-<code class="language-math math-inline">\mu</code> is the shape of <code class="language-math math-inline">\lambda</code> (Mathlib's tableaux are <code class="language-math math-inline">0</code>-indexed, so entry <code class="language-math math-inline">k</code> stands
-for <code class="language-math math-inline">k+1</code>). In the cited expansion <code class="language-math math-inline">e(T)</code> is the sum of the entries; the Lean allows any
-exponents, which is more general. The non-emptiness of <code class="language-math math-inline">S</code> in Step 1 is not assumed: the
-Lean proves it from <code class="language-math math-inline">\ell(\lambda) \le n</code>, stated as "the first column of <code class="language-math math-inline">\mu</code> has length
-at most <code class="language-math math-inline">n</code>", with the same tableau as Step 1.</p>
+<p><em>What is assumed.</em> The argument takes the Demazure character <code class="language-math math-inline">D</code> (at the principal specialisation), a word <code class="language-math math-inline">w_0</code> for the longest element and the coefficient <code class="language-math math-inline">y_\lambda</code> as given, and its one hypothesis on <code class="language-math math-inline">D</code> is the cited tableau expansion: <code class="language-math math-inline">D_{w_0}(\lambda) = \sum_{T \in S} q^{e(T)}</code> for a finite set <code class="language-math math-inline">S</code> containing every semistandard tableau of shape <code class="language-math math-inline">\lambda</code> with entries in <code class="language-math math-inline">\{1, \dots, n\}</code>. In the cited expansion <code class="language-math math-inline">e(T)</code> is the sum of the entries; the argument allows any exponents, which is more general. The non-emptiness of <code class="language-math math-inline">S</code> in Step 1 is not assumed: it follows from <code class="language-math math-inline">\ell(\lambda) \le n</code>, that is, from the first column of <code class="language-math math-inline">\lambda</code> having length at most <code class="language-math math-inline">n</code>, with the same tableau as Step 1.</p>
 <p><em>Step 1: the denominator is nonzero.</em> At <code class="language-math math-inline">w = w_0</code> the Demazure module
 <code class="language-math math-inline">U(\mathfrak{b})\, v_{w_0\lambda}</code> is all of <code class="language-math math-inline">V(\lambda)</code>: the vector <code class="language-math math-inline">v_{w_0\lambda}</code>
 is a lowest-weight vector, and an irreducible module is generated by its lowest-weight
@@ -104,7 +94,7 @@ monomial <code class="language-math math-inline">q^{\sum_{x \in T}(T(x) - 1)}</c
 such tableau, because <code class="language-math math-inline">\ell(\lambda) \le n</code>: fill row <code class="language-math math-inline">i</code> with the entry <code class="language-math math-inline">i</code>; rows
 are then constant and columns strictly increase. A non-empty finite sum of positive
 numbers is positive, so <code class="language-math math-inline">D_{w_0}(\lambda) > 0</code>. The same value is given in closed form by the hook-content
-formula <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>, I.3, Ex. 1]</span>,
+formula <span class="cite" data-keys="macdonald1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>, I.3, Ex. 1]</span>,
 <code class="language-math math-inline">s_\lambda(1, q, \dots, q^{n-1}) = q^{n(\lambda)} \prod_{x \in \lambda}
 (1 - q^{n + c(x)})/(1 - q^{h(x)})</code>, the same hook-content shape that
 <a href="../../../../../en/quantum-observable-universe/#prop:macdonald-hook-telescope">the hook telescope</a> gives for <code class="language-math math-inline">y_\lambda</code>. Hence the quotient <code class="language-math math-inline">D_w(\lambda)/D_{w_0}(\lambda)</code> is defined.</p>

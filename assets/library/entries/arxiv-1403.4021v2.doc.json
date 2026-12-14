@@ -505,11 +505,11 @@
           "heading": false
         },
         {
-          "term": "overline",
+          "term": "begin array",
           "heading": false
         },
         {
-          "term": "begin array",
+          "term": "overline",
           "heading": false
         }
       ],

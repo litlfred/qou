@@ -298,15 +298,15 @@
           "heading": false
         },
         {
+          "term": "braid groupbc",
+          "heading": false
+        },
+        {
           "term": "artin braid",
           "heading": false
         },
         {
           "term": "minimal ideals",
-          "heading": false
-        },
-        {
-          "term": "braid groupbc",
           "heading": false
         }
       ],
@@ -812,7 +812,7 @@
           "heading": false
         },
         {
-          "term": "σ3σ",
+          "term": "σ1σ",
           "heading": false
         }
       ],
@@ -856,11 +856,11 @@
           "heading": false
         },
         {
-          "term": "σ1σ",
+          "term": "braid word",
           "heading": false
         },
         {
-          "term": "braid word",
+          "term": "σ1σ",
           "heading": false
         }
       ],
@@ -932,11 +932,11 @@
           "heading": false
         },
         {
-          "term": "cohl furey",
+          "term": "geoﬀrey dixon",
           "heading": false
         },
         {
-          "term": "geoﬀrey dixon",
+          "term": "cohl furey",
           "heading": false
         },
         {

@@ -256,11 +256,11 @@
           "heading": false
         },
         {
-          "term": "q-diﬀ erences",
+          "term": "diﬀ erentielle",
           "heading": false
         },
         {
-          "term": "diﬀ erentielle",
+          "term": "q-diﬀ erences",
           "heading": false
         },
         {
@@ -280,7 +280,7 @@
           "heading": false
         },
         {
-          "term": "hyperg eom",
+          "term": "etique des",
           "heading": false
         }
       ],
@@ -423,11 +423,15 @@
           "heading": false
         },
         {
-          "term": "eom etrie",
+          "term": "etrie des",
           "heading": false
         },
         {
           "term": "uniform ement",
+          "heading": false
+        },
+        {
+          "term": "eom etrie",
           "heading": false
         },
         {
@@ -436,10 +440,6 @@
         },
         {
           "term": "solution canonique",
-          "heading": false
-        },
-        {
-          "term": "eme",
           "heading": false
         }
       ],
@@ -519,15 +519,15 @@
           "heading": false
         },
         {
+          "term": "diﬀ erentiel",
+          "heading": false
+        },
+        {
           "term": "hyperg eom",
           "heading": false
         },
         {
           "term": "eom etriques",
-          "heading": false
-        },
-        {
-          "term": "diﬀ erentiel",
           "heading": false
         },
         {

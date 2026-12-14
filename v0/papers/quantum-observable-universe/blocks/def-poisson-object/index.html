@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-poisson-object</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:poisson-object">en/quantum-observable-universe/#def:poisson-object</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.1.54</span> <strong>Internal Poisson object.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> with <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> <code class="language-math math-inline">\int_A \circ \mu \colon A \otimes A \to \mathbf{1}</code> and <a href="../../../../../en/quantum-observable-universe/#def:higher-forms">higher forms</a> <code class="language-math math-inline">\Omega^k(A)</code>. The quantum universe is equipped with an internal Poisson structure as follows.</p>
+<p><span class="fa-block-kind">Definition I.1.55</span> <strong>Internal Poisson object.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> with <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> <code class="language-math math-inline">\int_A \circ \mu \colon A \otimes A \to \mathbf{1}</code> and <a href="../../../../../en/quantum-observable-universe/#def:higher-forms">higher forms</a> <code class="language-math math-inline">\Omega^k(A)</code>. The quantum universe is equipped with an internal Poisson structure as follows.</p>
 <p>An <strong><dfn class="defterm" id="term-poisson-object">internal Poisson object</dfn></strong> on <code class="language-math math-inline">A</code> is a morphism</p>
 <pre><code class="language-math math-display">\pi \colon \mathbf{1} \longrightarrow \Lambda^2\bigl(\Omega^1(A)^{\vee}\bigr)</code></pre>
 <p>in <code class="language-math math-inline">\mathbf{C}</code> (a <em>bivector</em>). It contracts a pair of differentials to a scalar, defining the bracket <code class="language-math math-inline">\{f, g\} := \langle \pi, df \wedge dg \rangle</code> for <code class="language-math math-inline">f, g \colon \mathbf{1} \to A</code>.</p>
@@ -85,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
  \cong  \Lambda^2\bigl(\Omega^1(A)\bigr)
 =  \Omega^2(A).</code></pre>
 <p>A global section <code class="language-math math-inline">\pi \colon \mathbf{1} \to \Pi</code> defines a <em>Poisson bracket</em> on <code class="language-math math-inline">A</code> by the composite:</p>
-<div class="fa-tex"><a id="eq:poisson-bracket-pullback"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:poisson-bracket-pullback}
+<div class="fa-tex"><a id="eq:poisson-bracket-pullback"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-universes/rendered/poisson-object-0.svg" alt="\begin{equation}\label{eq:poisson-bracket-pullback}
 \begin{tikzcd}[row sep=1.5em, column sep=2.2em]
   A \otimes A
     \ar[r, &quot;d \otimes d&quot;]
@@ -95,7 +95,7 @@ addEventListener("DOMContentLoaded", () => {
     \ar[r, &quot;\langle \pi{,} {-} \rangle&quot;]
   &amp; A
 \end{tikzcd}
-\end{equation}</pre></details></div></div>
+\end{equation}" loading="lazy"></div>
 <p><strong>Axioms.</strong> The morphism <code class="language-math math-inline">\pi</code> must satisfy:</p>
 <ol>
 <li><strong>Jacobi identity.</strong> The Jacobiator vanishes: <code class="language-math math-inline">\{f, \{g, h\}\} + \{g, \{h, f\}\} + \{h, \{f, g\}\} = 0</code>, equivalently <code class="language-math math-inline">[\pi, \pi]_{\mathrm{SN}} = 0</code>.</li>

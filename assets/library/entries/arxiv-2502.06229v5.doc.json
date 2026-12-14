@@ -323,12 +323,12 @@
           "heading": true
         },
         {
-          "term": "quantum groups",
-          "heading": true
-        },
-        {
           "term": "ribbon braided",
           "heading": false
+        },
+        {
+          "term": "quantum groups",
+          "heading": true
         },
         {
           "term": "braided tensor",
@@ -511,11 +511,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "braided tensor",
+          "term": "affine lie",
           "heading": false
         },
         {
-          "term": "affine lie",
+          "term": "braided tensor",
           "heading": false
         },
         {
@@ -531,11 +531,11 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "fusion category",
           "heading": false
         },
         {
-          "term": "fusion category",
+          "term": "lie algebras",
           "heading": false
         },
         {
@@ -863,11 +863,11 @@
           "heading": false
         },
         {
-          "term": "coboundary matrix",
+          "term": "associativity morphisms",
           "heading": false
         },
         {
-          "term": "associativity morphisms",
+          "term": "coboundary matrix",
           "heading": false
         },
         {
@@ -1107,11 +1107,11 @@
           "heading": false
         },
         {
-          "term": "conformal nets",
+          "term": "compact quantum",
           "heading": false
         },
         {
-          "term": "compact quantum",
+          "term": "conformal nets",
           "heading": false
         },
         {

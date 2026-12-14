@@ -179,11 +179,11 @@
           "heading": false
         },
         {
-          "term": "asymmetric zero",
+          "term": "range process",
           "heading": false
         },
         {
-          "term": "range process",
+          "term": "asymmetric zero",
           "heading": false
         },
         {
@@ -231,7 +231,7 @@
           "heading": false
         },
         {
-          "term": "stat",
+          "term": "probability",
           "heading": false
         }
       ],
@@ -542,7 +542,7 @@
           "heading": false
         },
         {
-          "term": "asymmetric simple",
+          "term": "kuniba",
           "heading": false
         }
       ],

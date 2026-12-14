@@ -1628,7 +1628,7 @@
           "heading": false
         },
         {
-          "term": "wedderburn",
+          "term": "radicaux",
           "heading": false
         }
       ],
@@ -1719,11 +1719,11 @@
           "heading": false
         },
         {
-          "term": "hbox mod",
+          "term": "que est",
           "heading": false
         },
         {
-          "term": "que est",
+          "term": "hbox mod",
           "heading": false
         },
         {
@@ -1767,15 +1767,15 @@
           "heading": false
         },
         {
-          "term": "est semi-simple",
-          "heading": false
-        },
-        {
           "term": "catégorie mathcal",
           "heading": false
         },
         {
           "term": "est une",
+          "heading": false
+        },
+        {
+          "term": "est semi-simple",
           "heading": false
         }
       ],
@@ -2499,11 +2499,11 @@
           "heading": false
         },
         {
-          "term": "groupo ıdes",
+          "term": "est une",
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "groupo ıdes",
           "heading": false
         }
       ],
@@ -2579,11 +2579,11 @@
           "heading": false
         },
         {
-          "term": "groupe eductif",
+          "term": "dans est",
           "heading": false
         },
         {
-          "term": "dans est",
+          "term": "groupe eductif",
           "heading": false
         },
         {

@@ -676,10 +676,6 @@
       "heading": false
     },
     {
-      "term": "bar ast",
-      "heading": false
-    },
-    {
       "term": "mathcal bar",
       "heading": false
     },
@@ -704,7 +700,11 @@
       "heading": false
     },
     {
-      "term": "ast bigl",
+      "term": "mathcal bigl",
+      "heading": false
+    },
+    {
+      "term": "bar int",
       "heading": false
     }
   ],

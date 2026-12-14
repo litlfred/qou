@@ -148,15 +148,15 @@
           "heading": false
         },
         {
+          "term": "sigma prime",
+          "heading": false
+        },
+        {
           "term": "sum biggl",
           "heading": false
         },
         {
           "term": "sum biggr",
-          "heading": false
-        },
-        {
-          "term": "sigma prime",
           "heading": false
         },
         {
@@ -332,11 +332,11 @@
           "heading": false
         },
         {
-          "term": "modular forms",
+          "term": "hikami",
           "heading": false
         },
         {
-          "term": "hikami",
+          "term": "modular forms",
           "heading": false
         }
       ],

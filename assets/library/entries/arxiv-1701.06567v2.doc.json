@@ -1609,19 +1609,19 @@
           "heading": false
         },
         {
-          "term": "homological blocks",
-          "heading": false
-        },
-        {
           "term": "blocks widehat",
           "heading": false
         },
         {
-          "term": "superconformal index",
+          "term": "homological blocks",
           "heading": false
         },
         {
           "term": "lambda mathfrak",
+          "heading": false
+        },
+        {
+          "term": "superconformal index",
           "heading": false
         }
       ],
@@ -1897,11 +1897,11 @@
           "heading": false
         },
         {
-          "term": "m2-branes",
+          "term": "qquad mathbb",
           "heading": false
         },
         {
-          "term": "qquad mathbb",
+          "term": "m2-branes",
           "heading": false
         },
         {

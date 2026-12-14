@@ -671,7 +671,7 @@
           "heading": false
         },
         {
-          "term": "pioneered",
+          "term": "tetrahedra",
           "heading": false
         }
       ],
@@ -843,7 +843,7 @@
           "heading": false
         },
         {
-          "term": "ﬂatness",
+          "term": "range condition",
           "heading": false
         }
       ],
@@ -1207,11 +1207,11 @@
           "heading": false
         },
         {
-          "term": "folding",
+          "term": "ﬁrst crossing",
           "heading": false
         },
         {
-          "term": "ﬁrst crossing",
+          "term": "folding",
           "heading": false
         }
       ],
@@ -1499,12 +1499,12 @@
           "heading": false
         },
         {
-          "term": "reduced alternating",
-          "heading": false
-        },
-        {
           "term": "hyperbolic",
           "heading": true
+        },
+        {
+          "term": "reduced alternating",
+          "heading": false
         },
         {
           "term": "two-bridge link",

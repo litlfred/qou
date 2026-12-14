@@ -268,11 +268,11 @@
           "heading": false
         },
         {
-          "term": "det",
+          "term": "fredholm determinant",
           "heading": false
         },
         {
-          "term": "fredholm determinant",
+          "term": "det",
           "heading": false
         }
       ],
@@ -614,15 +614,15 @@
       "heading": false
     },
     {
-      "term": "integral operator",
-      "heading": false
-    },
-    {
       "term": "hilbert schmidt",
       "heading": true
     },
     {
-      "term": "lim det",
+      "term": "integral operator",
+      "heading": false
+    },
+    {
+      "term": "web exp",
       "heading": false
     }
   ],

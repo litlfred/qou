@@ -464,6 +464,10 @@
           "heading": false
         },
         {
+          "term": "knot energy",
+          "heading": false
+        },
+        {
           "term": "energy functional",
           "heading": false
         },
@@ -481,10 +485,6 @@
         },
         {
           "term": "sossinsky",
-          "heading": false
-        },
-        {
-          "term": "same knot",
           "heading": false
         }
       ],

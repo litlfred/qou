@@ -75,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Two properties of the <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">operator-selection program</a>
 show that it is not a <em>selection principle</em>, although downstream blocks have read it
 as one. Neither is part of the proposition: the first needs a feasible point with
-objective <code class="language-math math-inline">0</code>, whose existence is not proved here, and the second is a computation.</p>
+objective <code class="language-math math-inline">0</code>, whose existence is pending, and the second is a computation.</p>
 <p><strong>The optimal value is zero when the objective can vanish.</strong> The NF basis begins with the empty
 word, so <code class="language-math math-inline">b_1 = \mathbf{1}</code> and hence</p>
 <pre><code class="language-math math-display">G_{1j} \;=\; \mathrm{tr}_M(\mathbf{1}\cdot b_j) \;=\; t_j .</code></pre>
@@ -84,7 +84,7 @@ positivity constraint at <code class="language-math math-inline">i = 1</code> re
 itself, bounded below by zero. The program therefore minimises <code class="language-math math-inline">t\cdot x</code>
 subject to <code class="language-math math-inline">t\cdot x \geq 0</code>, and its optimal value is <code class="language-math math-inline">0</code> as soon as some
 feasible point has <code class="language-math math-inline">t \cdot x = 0</code> (item 4 of the proposition). That such a
-point exists for every <code class="language-math math-inline">n</code> and <code class="language-math math-inline">q</code> is not proved here. Given such a point, the
+point exists for every <code class="language-math math-inline">n</code> and <code class="language-math math-inline">q</code> is pending. Given such a point, the
 optimal value is <code class="language-math math-inline">0</code>, and strong duality (below) gives a dual optimum
 <code class="language-math math-inline">(y_0^*, y^*, w^*)</code> with <code class="language-math math-inline">n_{\mathrm{target}}\, y_0^* - M \sum_j w_j^* = 0</code>. At a dual
 optimum with no active box constraint, <code class="language-math math-inline">w^* = 0</code>, this reads
@@ -103,7 +103,7 @@ unique minimiser would have to be mirror-symmetric; none of these vertices is.
 The program therefore does not determine a distinguished <code class="language-math math-inline">\Phi^*</code>, and which
 vertex a solver returns is a property of its pivoting rule.</p>
 <h2>Strong duality</h2>
-<p>By the strong duality theorem of linear programming <span class="cite" data-keys="schrijver1986theory">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/schrijver1986theory/">Schrijver 1986</a>]</span>, applied to the polyhedron of the next section whenever it is non-empty (it is then compact), the primal and dual programs have equal optimal values, both attained:</p>
+<p>By the strong duality theorem of linear programming <span class="cite" data-keys="schrijver1986theory">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schrijver1986theory/">Schrijver 1986</a>]</span>, applied to the polyhedron of the next section whenever it is non-empty (it is then compact), the primal and dual programs have equal optimal values, both attained:</p>
 <pre><code class="language-math math-display">  \sum_{i=1}^{d} t_i \, x_i^*
   \;=\;
   n_{\mathrm{target}} \cdot y_0^* - M \sum_{i=1}^{d} w_i^*,</code></pre>

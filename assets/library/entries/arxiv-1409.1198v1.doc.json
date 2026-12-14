@@ -638,12 +638,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ucat ast",
-          "heading": false
-        },
-        {
           "term": "categorified quantum",
           "heading": true
+        },
+        {
+          "term": "ucat ast",
+          "heading": false
         },
         {
           "term": "quantum fsl",

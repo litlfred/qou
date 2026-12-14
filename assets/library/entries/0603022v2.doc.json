@@ -72,11 +72,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "preon models",
+          "term": "ribbon graphs",
           "heading": false
         },
         {
-          "term": "ribbon graphs",
+          "term": "preon models",
           "heading": false
         },
         {
@@ -139,11 +139,11 @@
           "heading": false
         },
         {
-          "term": "conserved",
+          "term": "quantum group",
           "heading": false
         },
         {
-          "term": "quantum group",
+          "term": "conserved",
           "heading": false
         },
         {
@@ -401,11 +401,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst generation",
+          "term": "standard model",
           "heading": false
         },
         {
-          "term": "standard model",
+          "term": "ﬁrst generation",
           "heading": false
         },
         {
@@ -631,12 +631,12 @@
       "heading": false
     },
     {
-      "term": "conserved quantum",
-      "heading": false
-    },
-    {
       "term": "ribbon graph",
       "heading": true
+    },
+    {
+      "term": "conserved quantum",
+      "heading": false
     },
     {
       "term": "ribbon braids",
@@ -671,7 +671,7 @@
       "heading": false
     },
     {
-      "term": "conserved degrees",
+      "term": "emergent degrees",
       "heading": false
     }
   ],

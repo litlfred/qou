@@ -513,11 +513,7 @@
           "heading": false
         },
         {
-          "term": "gauge ﬁelds",
-          "heading": false
-        },
-        {
-          "term": "local ﬁelds",
+          "term": "string ﬁeld",
           "heading": false
         },
         {
@@ -526,6 +522,10 @@
         },
         {
           "term": "string theory",
+          "heading": false
+        },
+        {
+          "term": "local ﬁelds",
           "heading": false
         },
         {
@@ -783,11 +783,11 @@
           "heading": false
         },
         {
-          "term": "four-point",
+          "term": "vertex operators",
           "heading": false
         },
         {
-          "term": "vertex operators",
+          "term": "string",
           "heading": false
         }
       ],
@@ -997,16 +997,16 @@
       "heading": false
     },
     {
-      "term": "tachyon ﬁelds",
-      "heading": false
-    },
-    {
       "term": "nice-slice energy",
       "heading": false
     },
     {
       "term": "nice-slice argument",
       "heading": true
+    },
+    {
+      "term": "tachyon ﬁelds",
+      "heading": false
     },
     {
       "term": "string states",

@@ -29,11 +29,11 @@
           "heading": false
         },
         {
-          "term": "hom olynomial",
+          "term": "idemp oten",
           "heading": false
         },
         {
-          "term": "idemp oten",
+          "term": "hom olynomial",
           "heading": false
         },
         {
@@ -1103,11 +1103,11 @@
           "heading": false
         },
         {
-          "term": "giv",
+          "term": "elemen",
           "heading": false
         },
         {
-          "term": "elemen",
+          "term": "giv",
           "heading": false
         },
         {
@@ -1289,19 +1289,19 @@
       "heading": false
     },
     {
-      "term": "braid whic",
-      "heading": false
-    },
-    {
       "term": "oung diagram",
       "heading": false
     },
     {
-      "term": "oung diagr",
+      "term": "braid whic",
       "heading": false
     },
     {
       "term": "oten elemen",
+      "heading": false
+    },
+    {
+      "term": "oung diagr",
       "heading": false
     },
     {
@@ -1325,7 +1325,7 @@
       "heading": false
     },
     {
-      "term": "whic start",
+      "term": "ositiv erm",
       "heading": false
     }
   ],

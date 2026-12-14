@@ -410,12 +410,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "feynman",
-          "heading": true
-        },
-        {
           "term": "vibrational mode",
           "heading": false
+        },
+        {
+          "term": "feynman",
+          "heading": true
         },
         {
           "term": "quanta occupying",
@@ -927,7 +927,7 @@
       "heading": false
     },
     {
-      "term": "vector utilde",
+      "term": "colon underline",
       "heading": false
     }
   ],

@@ -468,7 +468,7 @@
           "heading": false
         },
         {
-          "term": "yields contradiction",
+          "term": "hline",
           "heading": false
         }
       ],
@@ -566,11 +566,11 @@
       "heading": false
     },
     {
-      "term": "big len",
+      "term": "let lambda",
       "heading": false
     },
     {
-      "term": "let lambda",
+      "term": "big len",
       "heading": false
     },
     {

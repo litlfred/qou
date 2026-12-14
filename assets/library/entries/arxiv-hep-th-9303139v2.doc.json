@@ -1248,11 +1248,11 @@
           "heading": false
         },
         {
-          "term": "free particles",
+          "term": "plain waves",
           "heading": false
         },
         {
-          "term": "plain waves",
+          "term": "free particles",
           "heading": false
         }
       ],
@@ -1300,7 +1300,7 @@
           "heading": false
         },
         {
-          "term": "free fermions",
+          "term": "general tau",
           "heading": false
         }
       ],
@@ -1440,11 +1440,11 @@
           "heading": false
         },
         {
-          "term": "mid frac",
+          "term": "delta lambda",
           "heading": false
         },
         {
-          "term": "delta lambda",
+          "term": "mid frac",
           "heading": false
         }
       ],

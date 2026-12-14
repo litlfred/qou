@@ -210,11 +210,11 @@
           "heading": false
         },
         {
-          "term": "rhom til",
+          "term": "opn spec",
           "heading": false
         },
         {
-          "term": "opn spec",
+          "term": "rhom til",
           "heading": false
         },
         {
@@ -290,12 +290,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cohomological dimension",
-          "heading": true
-        },
-        {
           "term": "cat mrm",
           "heading": false
+        },
+        {
+          "term": "cohomological dimension",
+          "heading": true
         },
         {
           "term": "opn rhom",
@@ -314,11 +314,11 @@
           "heading": false
         },
         {
-          "term": "opn con",
+          "term": "cat mod",
           "heading": false
         },
         {
-          "term": "cat mod",
+          "term": "opn con",
           "heading": false
         }
       ],
@@ -646,11 +646,11 @@
           "heading": false
         },
         {
-          "term": "ring til",
+          "term": "mrm cong",
           "heading": false
         },
         {
-          "term": "mrm cong",
+          "term": "ring til",
           "heading": false
         },
         {

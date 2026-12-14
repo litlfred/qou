@@ -1132,11 +1132,11 @@
           "heading": false
         },
         {
-          "term": "lls direction",
+          "term": "predictor step",
           "heading": false
         },
         {
-          "term": "predictor step",
+          "term": "lls direction",
           "heading": false
         },
         {
@@ -1232,12 +1232,12 @@
           "heading": false
         },
         {
-          "term": "hirsch conjecture",
-          "heading": false
-        },
-        {
           "term": "augmentation",
           "heading": true
+        },
+        {
+          "term": "hirsch conjecture",
+          "heading": false
         },
         {
           "term": "algorithms",

@@ -79,7 +79,7 @@ realisation of the <a class="refterm" href="../../../../../en/quantum-observable
 (or <code class="language-math math-inline">\mathbb{C}</code>). <code class="language-math math-inline">\mathbf{No}</code> is the unique proper-class
 real-closed field containing every ordered-field extension of
 <code class="language-math math-inline">\mathbb{R}</code>, including the hyperreals <code class="language-math math-inline">^{*}\mathbb{R}</code>, the ordinals
-<code class="language-math math-inline">\mathrm{Ord}</code>, and all Hahn series <code class="language-math math-inline">\mathbb{R}((t^{G}))</code> <span class="cite" data-keys="conway1976 ehrlich2012">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ehrlich2012/">Ehrlich 2012</a>]</span>.</p>
+<code class="language-math math-inline">\mathrm{Ord}</code>, and all Hahn series <code class="language-math math-inline">\mathbb{R}((t^{G}))</code> <span class="cite" data-keys="conway1976 ehrlich2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/ehrlich2012/">Ehrlich 2012</a>]</span>.</p>
 <p><strong>How this appendix relates to the rest of the paper.</strong> The paper is developed over a general commutative ring <code class="language-math math-inline">R</code>, and its categorical results hold for every <code class="language-math math-inline">R</code> at once (<a href="../../../../../en/quantum-observable-universe/#prose:intro-why-not-the-reals">why not the real numbers</a>). Neither <code class="language-math math-inline">\mathbb{R}</code> nor <code class="language-math math-inline">\mathbf{No}</code> is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The axiomatic hypotheses are stratified into three levels: infinitesimals, standard parts, and limit transfer require only a non-archimedean ordered field extending <code class="language-math math-inline">\mathbb{R}</code> (such as the hyperreals <code class="language-math math-inline">^{*}\mathbb{R}</code>); birthday bounds adjoin an ordinal-valued <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-birthday-grading">birthday grading</a>; and statements invoking Conway simplicity use the full surreal field structure modelled by <code class="language-math math-inline">\mathbf{No}</code>. The claims here are either <strong>remarks</strong> interpreting existing blocks, <strong>conjectures</strong> pending further development, or <strong>definitions</strong> of new auxiliary structures.</p>
 <h2>Motivation for the surreal lift</h2>
 <p>Four distinct uses motivate the lift:</p>
@@ -90,14 +90,14 @@ real-closed field containing every ordered-field extension of
 \mathbf{No}</code> replaces the (classically broken) classical-limit
 functor (<a href="../../../../../en/quantum-observable-universe/#def:classical-limit-functor">classical limit functor</a>)
 with the evaluation at a specific surreal, composed with
-Robinson's standard-part map <span class="cite" data-keys="robinson1966">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/robinson1966/">Robinson 1966</a>]</span>. The classical
+Robinson's standard-part map <span class="cite" data-keys="robinson1966">[<a href="../../../../../en/folio-assistant-core/bibliography/references/robinson1966/">Robinson 1966</a>]</span>. The classical
 regime becomes a quotient, not a limit.</p>
 </li>
 <li>
 <p><strong>A grading source aligned with braid combinatorics.</strong> Gonshor's
-sign-sequence presentation of <code class="language-math math-inline">\mathbf{No}</code> <span class="cite" data-keys="gonshor1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gonshor1986/">Gonshor 1986</a>]</span> assigns
+sign-sequence presentation of <code class="language-math math-inline">\mathbf{No}</code> <span class="cite" data-keys="gonshor1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gonshor1986/">Gonshor 1986</a>]</span> assigns
 every surreal a function <code class="language-math math-inline">\alpha \to \{+,-\}</code> for some ordinal
-<code class="language-math math-inline">\alpha</code>. The Hecke generator <code class="language-math math-inline">\sigma</code> has two eigenvalues
+<code class="language-math math-inline">\alpha</code>. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-algebra">Hecke</a> generator <code class="language-math math-inline">\sigma</code> has two eigenvalues
 (<code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>), so a braid word decorated with eigenspace
 choices produces a sign sequence and therefore a surreal number.
 The Hoefsmit seminormal form (<a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit seminormal
@@ -115,7 +115,7 @@ surreals.</p>
 </li>
 <li>
 <p><strong>Infinitesimal axioms.</strong> Strict equalities in the QOU axioms
-(Frobenius pairing <code class="language-math math-inline">= \mathrm{id}</code>; observability cohomology
+(<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> <code class="language-math math-inline">= \mathrm{id}</code>; <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">observability cohomology</a> (the invariant states of the adjoint object, axiom 3)
 <code class="language-math math-inline">= 0</code>; vacuum <code class="language-math math-inline">= 0</code>) can be relaxed to hold <em>up to an
 infinitesimal</em>. The archimedean theory is recovered by taking
 standard-parts; the surreal theory is strictly stronger
@@ -145,8 +145,8 @@ form diagonalises Hecke generators algebraically over
 <code class="language-math math-inline">\mathbb{Q}(q^{1/2})</code>.</li>
 </ul>
 <p>The only obstructions that genuinely bite are the Möbius
-energy integral and the hyperbolic-volume side of the Kashaev
-comparison. This paper's mass-formula pipeline — Hoefsmit <code class="language-math math-inline">\to</code> Markov trace <code class="language-math math-inline">\to</code> Jones polynomial <code class="language-math math-inline">\to</code> categorical mass — transfers to <code class="language-math math-inline">\mathbf{No}</code> unchanged.</p>
+energy integral and the hyperbolic-volume side of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-kashaev-invariant">Kashaev</a>
+comparison. This paper's mass-formula pipeline — Hoefsmit <code class="language-math math-inline">\to</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-markov-trace">Markov trace</a> <code class="language-math math-inline">\to</code> Jones polynomial <code class="language-math math-inline">\to</code> categorical mass — transfers to <code class="language-math math-inline">\mathbf{No}</code> unchanged.</p>
 <h2>Non-goals</h2>
 <p>This appendix does <strong>not</strong>:</p>
 <ul>
@@ -171,7 +171,7 @@ shows what survives of calculus up to infinitesimals. The
 the birthday and sign-sequence gradings and the standard-part
 functor. <a href="../../../../../en/quantum-observable-universe/#sec:relaxing-strict-equalities">Relaxing strict equalities</a>
 relaxes the strict QOU axioms. The
-<a href="../../../../../en/quantum-observable-universe/#sec:surreal-speculative">speculative reformulations</a> give two:
+<a href="../../../../../en/quantum-observable-universe/#sec:surreal-speculative">conjectural reformulations</a> give two:
 the aether as a Hahn series, and Kashaev's conjecture as a
 standard-part identity.</p>
 

@@ -102,11 +102,7 @@ categorical dimension is multiplicative, <code class="language-math math-inline"
 With <code class="language-math math-inline">[2]_v = v + v^{-1}</code> and <code class="language-math math-inline">[3]_v = v^2 + 1 + v^{-2}</code>, expanding the square gives
 <code class="language-math math-inline">[2]_v^{\,2} = v^2 + 2 + v^{-2} = [3]_v + 1</code>. Subtracting, <code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code> exactly
 when <code class="language-math math-inline">\mathrm{tr}_q(e_+) = [3]_q</code>.</p>
-<p>In Lean the hypothesis is the structure <code>TwoStrand</code> (basis <code class="language-math math-inline">\{1, c\}</code>, the Hecke
-relation, an inverse <code class="language-math math-inline">d</code> of <code class="language-math math-inline">\lambda_+ - \lambda_-</code>), and
-<code>em_spectral_completeness_two_strand</code> proves items 1–4 over any integral domain;
-<code>half_power_bezout</code> produces <code class="language-math math-inline">d</code> from the unit <code class="language-math math-inline">q - q^{-1}</code>, and <code>qint_three_add_one</code>
-and <code>trace_singlet_iff</code> give the <code class="language-math math-inline">q</code>-integer identity of item 4.
+<p>The hypothesis is a two-strand algebra with basis <code class="language-math math-inline">\{1, c\}</code>, the Hecke relation, and an inverse <code class="language-math math-inline">d</code> of <code class="language-math math-inline">\lambda_+ - \lambda_-</code>; under it items 1–4 hold over any integral domain. The inverse <code class="language-math math-inline">d</code> is obtained from the unit <code class="language-math math-inline">q - q^{-1}</code>, and the <code class="language-math math-inline">q</code>-integer identity of item 4 follows from <code class="language-math math-inline">[2]_v^{\,2} = [3]_v + 1</code> as computed above.
 <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="fa-search-exclude" content="true">
-<title>LaTeX build performance — findings + what&#39;s safe · Skill</title>
+<title>LaTeX build performance (qou overlay) · Skill</title>
 <link rel="alternate" type="application/ld+json" href="latex-build-cache.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/latex-build-cache.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/latex-build-cache","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"latex-build-cache","title":"LaTeX build performance — findings + what's safe","description":"LaTeX build performance — findings + what's safe. The headline goal was to cache the paper's build (a 35-chapter / ~2900-block `report` with a heavy `pgf`/`tikz`/`tikz-cd`/`hyperref` preamble + 74 tikz-cd diagrams). Both standard caching mechanisms were tested on a real engine and FAILED on this toolchain (see §Negative results), so there is currently NO preamble/diagram cache. What DOES work: getting a TeX engine into the sandbox (`../folio-assistant/scripts/install-tex.sh`) and quick changed-chapter feature builds (`../folio-assistant/scripts/feature-build.sh`). Read this BEFORE re-attempting a LaTeX cache so you don't re-walk the rakes.","instructionsPath":"skills/local/latex-build-cache.md","instructionLines":140,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/latex-build-cache.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/latex-build-cache","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"latex-build-cache","title":"LaTeX build performance (qou overlay)","description":"qou overlay of the folio-assistant-sci `latex-build-cache` skill (LaTeX build performance: the iterative loop, and why there is no preamble or diagram cache). Holds only qou's measurements, CI image and history; read the sci skill first.","instructionsPath":"skills/local/latex-build-cache.md","instructionLines":56,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -34,15 +34,15 @@ td .iri { font-size: 0.8em; }
 <body>
 <main class="fa-page-main">
 <p class="muted subject-kind">Skill</p>
-<h1>LaTeX build performance — findings + what&#39;s safe</h1>
+<h1>LaTeX build performance (qou overlay)</h1>
 <p class="iri muted">https://litlfred.github.io/qou/skill/latex-build-cache</p>
-<p data-fa-pin="https://litlfred.github.io/qou/skill/latex-build-cache" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="LaTeX build performance — findings + what&#39;s safe" data-fa-pin-href="latex-build-cache.html" data-fa-pin-source="qou"><a href="latex-build-cache.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin LaTeX build performance — findings + what&#39;s safe to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
+<p data-fa-pin="https://litlfred.github.io/qou/skill/latex-build-cache" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="LaTeX build performance (qou overlay)" data-fa-pin-href="latex-build-cache.html" data-fa-pin-source="qou"><a href="latex-build-cache.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin LaTeX build performance (qou overlay) to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
 <table class="fa-page-wide">
 <tr><th>name</th><td>latex-build-cache</td></tr>
-<tr><th>title</th><td>LaTeX build performance — findings + what&#39;s safe</td></tr>
-<tr><th>description</th><td>LaTeX build performance — findings + what&#39;s safe. The headline goal was to cache the paper&#39;s build (a 35-chapter / ~2900-block <code>report</code> with a heavy <code>pgf</code>/<code>tikz</code>/<code>tikz-cd</code>/<code>hyperref</code> preamble + 74 tikz-cd diagrams). Both standard caching mechanisms were tested on a real engine and FAILED on this toolchain (see §Negative results), so there is currently NO preamble/diagram cache. What DOES work: getting a TeX engine into the sandbox (<code>../folio-assistant/scripts/install-tex.sh</code>) and quick changed-chapter feature builds (<code>../folio-assistant/scripts/feature-build.sh</code>). Read this BEFORE re-attempting a LaTeX cache so you don&#39;t re-walk the rakes.</td></tr>
+<tr><th>title</th><td>LaTeX build performance (qou overlay)</td></tr>
+<tr><th>description</th><td>qou overlay of the folio-assistant-sci <code>latex-build-cache</code> skill (LaTeX build performance: the iterative loop, and why there is no preamble or diagram cache). Holds only qou&#39;s measurements, CI image and history; read the sci skill first.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/latex-build-cache.md</td></tr>
-<tr><th>instructionLines</th><td>140</td></tr>
+<tr><th>instructionLines</th><td>56</td></tr>
 <tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
 <tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json">https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>

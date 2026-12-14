@@ -32,6 +32,7 @@
   ],
   "cites": [
     "references/schrijver1986theory",
+    "references/goldman-tucker1956",
     "references/macdonald1995"
   ],
   "tags": [
@@ -42,7 +43,7 @@
     "littlewood-richardson",
     "partial-proof"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof",
   "text": "confinement-nf-partial-proof.md",
   "leanSource": "confinement-nf-partial-proof.lean",
   "provenance": "authored"
@@ -90,8 +91,8 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">\Delta_{\mathrm{struct}} = \max_{(\mu, \nu) \in \mathrm{branching}(\lambda^\star)} \bigl[\mathrm{ord}_{q=0}(\chi^\mu(\beta_1)) + \mathrm{ord}_{q=0}(\chi^\nu(\beta_2))\bigr]</code></pre>
 <em>weighted by the Littlewood–Richardson coefficients <code class="language-math math-inline">c^{\lambda^\star}_{\mu, \nu}</code>, then <code class="language-math math-inline">\mathrm{shift}_{\mathrm{NF}}(\beta) = \alpha_{\mathrm{shift}}(I) + \Delta_{\mathrm{struct}}(\beta_1, \beta_2; A)</code>.</em></li>
 </ol>
-<p>These are the three claims <code class="language-math math-inline">T_1, T_2, T_3</code> into which <a href="../../../../../en/quantum-observable-universe/#conj:confinement-nf-structure-forcing">Confinement → NF-structure forcing</a> decomposes, stated for a linear program whose constraints are indexed by partitions. The <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">operator-selection program</a> has its constraints indexed instead by the <code class="language-math math-inline">n!</code> elements of the normal-form basis and fixes <code class="language-math math-inline">\sum_i x_i = n_{\mathrm{target}}</code>; carrying <code class="language-math math-inline">T_1</code> and <code class="language-math math-inline">T_3</code> over to it requires identifying the partition-indexed constraints with a family of its constraints, which is not done here. The interface term <code class="language-math math-inline">\alpha_{\mathrm{shift}}(I)</code> is the torus-knot pole order of <a href="../../../../../en/quantum-observable-universe/#prop:alpha-shift-torus-knot">the <code class="language-math math-inline">\alpha</code>-shift proposition</a>.</p>
-<h2>Verification at the canonical pppnnn atomic braid</h2>
+<p>Parts 1 and 2 are the classical duality and strict complementary slackness (Goldman–Tucker) theorems of linear programming <span class="cite" data-keys="schrijver1986theory goldman-tucker1956">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schrijver1986theory/">Schrijver 1986</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/goldman-tucker1956/">Goldman and Tucker 1956</a>]</span> applied to this program; part 3 is the step specific to the braid. These are the three claims <code class="language-math math-inline">T_1, T_2, T_3</code> into which <a href="../../../../../en/quantum-observable-universe/#conj:confinement-nf-structure-forcing">Confinement → NF-structure forcing</a> decomposes, stated for a linear program whose constraints are indexed by partitions. The <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">operator-selection program</a> has its constraints indexed instead by the <code class="language-math math-inline">n!</code> elements of the normal-form basis and fixes <code class="language-math math-inline">\sum_i x_i = n_{\mathrm{target}}</code>; carrying <code class="language-math math-inline">T_1</code> and <code class="language-math math-inline">T_3</code> over to it requires identifying the partition-indexed constraints with a family of its constraints, which is not done here. The interface term <code class="language-math math-inline">\alpha_{\mathrm{shift}}(I)</code> is the torus-knot pole order of <a href="../../../../../en/quantum-observable-universe/#prop:alpha-shift-torus-knot">the <code class="language-math math-inline">\alpha</code>-shift proposition</a>.</p>
+<h2>Remarks (not part of the proof): the canonical pppnnn atomic braid</h2>
 <p>For <code class="language-math math-inline">\beta = \mathcal{B}_p^Z \star_{(p,n)\text{ averaged}} \mathcal{B}_n^N</code>
 in canonical pppnnn ordering with <code class="language-math math-inline">A = Z + N \ge 2</code>, the partial
 proof predicts:</p>
@@ -120,9 +121,9 @@ the formula yields</p>
 <dt>title</dt><dd>Partial formal proof of $\mathrm{conj}:\mathrm{confinement\text{-}nf\text{-}structure\text{-}forcing}$: $T_1$ and $T_3$ from standard LP duality; $T_2$ reduces to Sub-lemma 2.1</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-lp-duality-hypothesis-class</li><li>papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-confinement-nf-partial-proof</dd>
-<dt>cites</dt><dd><ul><li>references/schrijver1986theory</li><li>references/macdonald1995</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/schrijver1986theory</li><li>references/goldman-tucker1956</li><li>references/macdonald1995</li></ul></dd>
 <dt>tags</dt><dd><ul><li>lp-duality</li><li>complementary-slackness</li><li>wedderburn-maximizer</li><li>branching-rule</li><li>littlewood-richardson</li><li>partial-proof</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof</dd>
 <dt>text</dt><dd>confinement-nf-partial-proof.md</dd>
 <dt>leanSource</dt><dd>confinement-nf-partial-proof.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

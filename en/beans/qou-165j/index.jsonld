@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-165j",
   "dcterms:title": "Result-completeness drain: mass-theory q–z disagreements and untracked conjectures (7 items)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-07T23:32:37Z",
-  "dcterms:modified": "2026-12-07T23:32:37Z",
+  "dcterms:modified": "2026-12-14T16:29:35Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

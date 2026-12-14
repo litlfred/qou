@@ -459,11 +459,11 @@
           "heading": false
         },
         {
-          "term": "singlet scattering",
+          "term": "cite kms",
           "heading": false
         },
         {
-          "term": "cite kms",
+          "term": "singlet scattering",
           "heading": false
         }
       ],
@@ -631,12 +631,12 @@
           "heading": false
         },
         {
-          "term": "tab deu",
-          "heading": false
-        },
-        {
           "term": "deuteron",
           "heading": true
+        },
+        {
+          "term": "tab deu",
+          "heading": false
         },
         {
           "term": "deuteron quadrupole",
@@ -806,12 +806,12 @@
           "heading": false
         },
         {
-          "term": "spin singlet",
-          "heading": false
-        },
-        {
           "term": "r-matrix",
           "heading": true
+        },
+        {
+          "term": "spin singlet",
+          "heading": false
         },
         {
           "term": "six amplitudes",
@@ -1321,11 +1321,11 @@
           "heading": false
         },
         {
-          "term": "klarsfeld",
+          "term": "williams",
           "heading": false
         },
         {
-          "term": "williams",
+          "term": "klarsfeld",
           "heading": false
         },
         {

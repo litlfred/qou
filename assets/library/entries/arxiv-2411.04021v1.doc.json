@@ -150,11 +150,11 @@
           "heading": false
         },
         {
-          "term": "gram determinant",
+          "term": "odd branches",
           "heading": false
         },
         {
-          "term": "odd branches",
+          "term": "gram determinant",
           "heading": false
         },
         {
@@ -162,11 +162,11 @@
           "heading": false
         },
         {
-          "term": "specht module",
+          "term": "young diagram",
           "heading": false
         },
         {
-          "term": "young diagram",
+          "term": "specht module",
           "heading": false
         }
       ],
@@ -244,12 +244,12 @@
       "heading": false
     },
     {
-      "term": "gram determinants",
-      "heading": false
-    },
-    {
       "term": "hook diagram",
       "heading": true
+    },
+    {
+      "term": "gram determinants",
+      "heading": false
     },
     {
       "term": "β-numbers",

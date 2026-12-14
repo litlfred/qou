@@ -492,11 +492,11 @@
           "heading": false
         },
         {
-          "term": "two-index tensor",
+          "term": "physical spins",
           "heading": false
         },
         {
-          "term": "physical spins",
+          "term": "two-index tensor",
           "heading": false
         },
         {
@@ -548,11 +548,11 @@
           "heading": false
         },
         {
-          "term": "holographic pentagon",
+          "term": "input legs",
           "heading": false
         },
         {
-          "term": "input legs",
+          "term": "holographic pentagon",
           "heading": false
         },
         {
@@ -1015,19 +1015,19 @@
           "heading": false
         },
         {
-          "term": "greedy algorithm",
-          "heading": false
-        },
-        {
           "term": "reconstruction",
           "heading": true
         },
         {
-          "term": "bulk operators",
+          "term": "greedy algorithm",
           "heading": false
         },
         {
           "term": "bulk geodesic",
+          "heading": false
+        },
+        {
+          "term": "bulk operators",
           "heading": false
         },
         {
@@ -1331,11 +1331,11 @@
           "heading": false
         },
         {
-          "term": "codeword space",
+          "term": "perfect code",
           "heading": false
         },
         {
-          "term": "perfect code",
+          "term": "codeword space",
           "heading": false
         },
         {

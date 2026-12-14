@@ -499,12 +499,12 @@
           "heading": false
         },
         {
-          "term": "representations",
-          "heading": true
-        },
-        {
           "term": "tilde",
           "heading": false
+        },
+        {
+          "term": "representations",
+          "heading": true
         },
         {
           "term": "noncompact quantum",

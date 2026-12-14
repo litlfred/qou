@@ -506,11 +506,11 @@
           "heading": false
         },
         {
-          "term": "algebraic logic",
+          "term": "ramat gan",
           "heading": false
         },
         {
-          "term": "ramat gan",
+          "term": "algebraic logic",
           "heading": false
         },
         {
@@ -572,12 +572,12 @@
       "heading": true
     },
     {
-      "term": "algebraic varieties",
-      "heading": true
-    },
-    {
       "term": "aut leq",
       "heading": false
+    },
+    {
+      "term": "algebraic varieties",
+      "heading": true
     },
     {
       "term": "algebraic logic",

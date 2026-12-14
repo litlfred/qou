@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
-    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding",
+    "papers/quantum-observable-universe/blocks/rem-quantum-pressure-remark"
   ],
   "tags": [
     "phase-transition",
@@ -75,8 +76,8 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition</span> <strong>Phase transitions as <code class="language-math math-inline">S^3</code> boundary actions.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with <code class="language-math math-inline">N</code> particle knots in a region <code class="language-math math-inline">U</code>. A <strong>phase transition</strong> occurs at a critical temperature <code class="language-math math-inline">T_q^{(c)}</code>. At this temperature, the dominant saddle point of the partition function <code class="language-math math-inline">Z_q</code> jumps discontinuously between topologically distinct sectors of <code class="language-math math-inline">\mathrm{Conf}(U)</code>.</p>
 <p>The <strong><code class="language-math math-inline">S^3</code> boundary action</strong> dictates the critical temperatures. It restricts the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}_q</code> to the Hopf base <code class="language-math math-inline">S^2</code> of the fibration <code class="language-math math-inline">S^1 \hookrightarrow S^3_q \to S^2</code>:</p>
-<pre><code class="language-math math-display">  \mathfrak{S}_q^{(\partial)} = \mathrm{tr}_{\mathrm{Ad}} \!\oint_{S^2} \omega_{\mathcal{F}} \,\wedge\, *\eta_q,</code></pre>
-<p>This is the non-abelian Stokes surface integral of the adjoint connection.</p>
+<pre><code class="language-math math-display">  \mathfrak{S}_q^{(\partial)} = \mathrm{tr}_{M} \!\oint_{S^2} \omega_{\mathcal{F}} \,\wedge\, *\eta_q.</code></pre>
+<p>This boundary action is an ansatz; it is not derived from <code class="language-math math-inline">Z_q</code>, and its integrand is not constructed. As written, <code class="language-math math-inline">\omega_{\mathcal{F}} \wedge *\eta_q</code> is a <code class="language-math math-inline">3</code>-form on the surface <code class="language-math math-inline">S^2</code> and so vanishes, and the trace of an <code class="language-math math-inline">\mathfrak{su}(2)</code>-valued integral is zero; a nonzero <code class="language-math math-inline">\mathfrak{S}_q^{(\partial)}</code> needs a construction of the boundary integrand, as does the boundary term of the <a href="../../../../../en/quantum-observable-universe/#rem:quantum-pressure-remark">bulk and boundary pressure</a>. The critical temperatures below are therefore stated in terms of this parameter.</p>
 <p>The gas--liquid critical temperature is</p>
 <pre><code class="language-math math-display">  T_q^{(g \to l)} = \frac{\mathfrak{S}_q^{(\partial)}}{[2]_q}.</code></pre>
 <p>The liquid--solid critical temperature is</p>
@@ -99,7 +100,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:phase-transition-boundary</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Phase transitions as $S^3$ boundary actions</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law</li><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li><li>papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law</li><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li><li>papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding</li><li>papers/quantum-observable-universe/blocks/rem-quantum-pressure-remark</li></ul></dd>
 <dt>tags</dt><dd><ul><li>phase-transition</li><li>s3-boundary</li><li>statistical-mechanics</li><li>sublimation</li><li>hecke-algebra</li><li>braid-representation</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Information.gasLiquidCriticalTemp</dd>
 <dt>text</dt><dd>phase-transition-boundary.md</dd>

@@ -194,11 +194,11 @@
           "heading": false
         },
         {
-          "term": "dimensional mathfrak",
+          "term": "times mathfrak",
           "heading": false
         },
         {
-          "term": "times mathfrak",
+          "term": "dimensional mathfrak",
           "heading": false
         },
         {
@@ -310,7 +310,7 @@
           "heading": false
         },
         {
-          "term": "otimes text",
+          "term": "frac lambda",
           "heading": false
         }
       ],
@@ -512,11 +512,11 @@
       "heading": false
     },
     {
-      "term": "dynamical r-matrix",
+      "term": "lambda gamma",
       "heading": false
     },
     {
-      "term": "lambda gamma",
+      "term": "dynamical r-matrix",
       "heading": false
     }
   ],

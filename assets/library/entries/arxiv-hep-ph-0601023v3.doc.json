@@ -1319,11 +1319,11 @@
           "heading": false
         },
         {
-          "term": "supergravity grand",
+          "term": "kahler potential",
           "heading": false
         },
         {
-          "term": "kahler potential",
+          "term": "supergravity grand",
           "heading": false
         },
         {
@@ -1331,11 +1331,11 @@
           "heading": false
         },
         {
-          "term": "radiative breaking",
+          "term": "cite bagger",
           "heading": false
         },
         {
-          "term": "spontaneous breaking",
+          "term": "radiative breaking",
           "heading": false
         }
       ],
@@ -1475,11 +1475,11 @@
           "heading": false
         },
         {
-          "term": "higgs sector",
+          "term": "triplet fields",
           "heading": false
         },
         {
-          "term": "triplet fields",
+          "term": "higgs sector",
           "heading": false
         }
       ],
@@ -1515,11 +1515,11 @@
           "heading": false
         },
         {
-          "term": "higgs sector",
+          "term": "quark-lepton textures",
           "heading": false
         },
         {
-          "term": "quark-lepton textures",
+          "term": "higgs sector",
           "heading": false
         },
         {
@@ -2103,7 +2103,7 @@
           "heading": false
         },
         {
-          "term": "gauge symmetry",
+          "term": "end array",
           "heading": false
         }
       ],
@@ -2243,11 +2243,11 @@
           "heading": true
         },
         {
-          "term": "violating operators",
+          "term": "tilde cal",
           "heading": false
         },
         {
-          "term": "tilde cal",
+          "term": "violating operators",
           "heading": false
         }
       ],
@@ -3409,11 +3409,11 @@
           "heading": false
         },
         {
-          "term": "nonumber eeq",
+          "term": "chi widetilde",
           "heading": false
         },
         {
-          "term": "chi widetilde",
+          "term": "nonumber eeq",
           "heading": false
         },
         {
@@ -3733,12 +3733,12 @@
           "heading": false
         },
         {
-          "term": "gauge coupling",
-          "heading": true
-        },
-        {
           "term": "grand uniﬁcation",
           "heading": false
+        },
+        {
+          "term": "gauge coupling",
+          "heading": true
         },
         {
           "term": "supersymmetric uniﬁcation",

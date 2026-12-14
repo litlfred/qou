@@ -331,10 +331,6 @@
           "heading": false
         },
         {
-          "term": "spacetime",
-          "heading": false
-        },
-        {
           "term": "knot complements",
           "heading": false
         },
@@ -344,6 +340,10 @@
         },
         {
           "term": "gresnigt",
+          "heading": false
+        },
+        {
+          "term": "spacetime",
           "heading": false
         }
       ],
@@ -575,12 +575,12 @@
           "heading": false
         },
         {
-          "term": "spacetime",
-          "heading": true
-        },
-        {
           "term": "embedded cork",
           "heading": false
+        },
+        {
+          "term": "spacetime",
+          "heading": true
         },
         {
           "term": "spacetime event",
@@ -671,11 +671,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "root system",
           "heading": false
         },
         {
-          "term": "root system",
+          "term": "lie algebra",
           "heading": false
         }
       ],

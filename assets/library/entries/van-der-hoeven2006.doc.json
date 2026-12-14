@@ -890,11 +890,11 @@
           "heading": false
         },
         {
-          "term": "serial cuts",
+          "term": "grid-based operators",
           "heading": false
         },
         {
-          "term": "grid-based operators",
+          "term": "serial cuts",
           "heading": false
         },
         {
@@ -946,19 +946,19 @@
           "heading": false
         },
         {
-          "term": "algebraic diﬀerential",
-          "heading": false
-        },
-        {
           "term": "present book",
           "heading": false
         },
         {
-          "term": "linear diﬀerential",
+          "term": "algebraic diﬀerential",
           "heading": false
         },
         {
           "term": "lou van",
+          "heading": false
+        },
+        {
+          "term": "well-based setting",
           "heading": false
         }
       ],
@@ -2923,11 +2923,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "expl logl",
+          "term": "grid-based transseries",
           "heading": false
         },
         {
-          "term": "grid-based transseries",
+          "term": "expl logl",
           "heading": false
         },
         {

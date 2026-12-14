@@ -346,15 +346,15 @@
           "heading": false
         },
         {
-          "term": "spacetime",
-          "heading": false
-        },
-        {
           "term": "knot complements",
           "heading": false
         },
         {
           "term": "electric charge",
+          "heading": false
+        },
+        {
+          "term": "spacetime",
           "heading": false
         },
         {
@@ -506,11 +506,11 @@
           "heading": false
         },
         {
-          "term": "branching",
+          "term": "piergallini",
           "heading": false
         },
         {
-          "term": "piergallini",
+          "term": "branching",
           "heading": false
         }
       ],
@@ -582,12 +582,12 @@
           "heading": false
         },
         {
-          "term": "spacetime",
-          "heading": true
-        },
-        {
           "term": "embedded cork",
           "heading": false
+        },
+        {
+          "term": "spacetime",
+          "heading": true
         },
         {
           "term": "spacetime event",
@@ -674,11 +674,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "root system",
           "heading": false
         },
         {
-          "term": "root system",
+          "term": "lie algebra",
           "heading": false
         },
         {
@@ -1242,11 +1242,11 @@
           "heading": false
         },
         {
-          "term": "gauge bosons",
+          "term": "branched coverings",
           "heading": false
         },
         {
-          "term": "branched coverings",
+          "term": "gauge bosons",
           "heading": false
         },
         {
@@ -1262,7 +1262,7 @@
           "heading": false
         },
         {
-          "term": "global symmetry",
+          "term": "torus bundles",
           "heading": false
         }
       ],
@@ -1294,11 +1294,11 @@
           "heading": false
         },
         {
-          "term": "grav",
+          "term": "fold branched",
           "heading": false
         },
         {
-          "term": "fold branched",
+          "term": "grav",
           "heading": false
         },
         {

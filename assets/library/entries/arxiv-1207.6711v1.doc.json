@@ -1585,11 +1585,11 @@
           "heading": false
         },
         {
-          "term": "definecolor inkcol",
+          "term": "beta circ",
           "heading": false
         },
         {
-          "term": "beta circ",
+          "term": "definecolor inkcol",
           "heading": false
         },
         {
@@ -2129,11 +2129,11 @@
           "heading": false
         },
         {
-          "term": "prod n-1-i",
+          "term": "mathcal alpha",
           "heading": false
         },
         {
-          "term": "mathcal alpha",
+          "term": "prod n-1-i",
           "heading": false
         },
         {
@@ -2448,11 +2448,11 @@
       "heading": false
     },
     {
-      "term": "inkcol normalsize",
+      "term": "simplex delta",
       "heading": false
     },
     {
-      "term": "simplex delta",
+      "term": "inkcol normalsize",
       "heading": false
     },
     {

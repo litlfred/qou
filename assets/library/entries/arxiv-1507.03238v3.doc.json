@@ -839,11 +839,11 @@
           "heading": false
         },
         {
-          "term": "ordered simplex",
+          "term": "simplex delta",
           "heading": false
         },
         {
-          "term": "simplex delta",
+          "term": "ordered simplex",
           "heading": false
         },
         {
@@ -1223,11 +1223,11 @@
           "heading": false
         },
         {
-          "term": "cocycle tau",
+          "term": "onetoonegeneral",
           "heading": false
         },
         {
-          "term": "onetoonegeneral",
+          "term": "cocycle tau",
           "heading": false
         },
         {
@@ -2081,11 +2081,11 @@
           "heading": false
         },
         {
-          "term": "christian",
+          "term": "zickert",
           "heading": false
         },
         {
-          "term": "zickert",
+          "term": "christian",
           "heading": false
         },
         {

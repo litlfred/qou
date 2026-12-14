@@ -409,12 +409,12 @@
           "heading": false
         },
         {
-          "term": "temperature ﬁne",
-          "heading": false
-        },
-        {
           "term": "centre",
           "heading": true
+        },
+        {
+          "term": "temperature ﬁne",
+          "heading": false
         },
         {
           "term": "observed optical",
@@ -737,11 +737,11 @@
           "heading": false
         },
         {
-          "term": "ﬁne structure",
+          "term": "observed room",
           "heading": false
         },
         {
-          "term": "observed room",
+          "term": "ﬁne structure",
           "heading": false
         },
         {
@@ -793,11 +793,11 @@
           "heading": false
         },
         {
-          "term": "ﬁne",
+          "term": "mhz",
           "heading": false
         },
         {
-          "term": "mhz",
+          "term": "ﬁne",
           "heading": false
         }
       ],
@@ -932,12 +932,12 @@
           "heading": true
         },
         {
-          "term": "huang-rhys model",
-          "heading": true
-        },
-        {
           "term": "ground vibronic",
           "heading": false
+        },
+        {
+          "term": "huang-rhys model",
+          "heading": true
         },
         {
           "term": "vibronic levels",
@@ -1496,11 +1496,11 @@
       "heading": true
     },
     {
-      "term": "optical spin",
+      "term": "optical band",
       "heading": true
     },
     {
-      "term": "optical band",
+      "term": "optical spin",
       "heading": true
     },
     {

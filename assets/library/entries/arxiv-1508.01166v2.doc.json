@@ -217,11 +217,11 @@
           "heading": false
         },
         {
-          "term": "discrete exterior",
+          "term": "navier-stokes equations",
           "heading": false
         },
         {
-          "term": "navier-stokes equations",
+          "term": "discrete exterior",
           "heading": false
         },
         {
@@ -272,11 +272,11 @@
           "heading": false
         },
         {
-          "term": "presented discretization",
+          "term": "staggered mesh",
           "heading": false
         },
         {
-          "term": "staggered mesh",
+          "term": "presented discretization",
           "heading": false
         },
         {

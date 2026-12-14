@@ -1504,11 +1504,11 @@
           "heading": false
         },
         {
-          "term": "brat",
+          "term": "hth",
           "heading": false
         },
         {
-          "term": "hth",
+          "term": "brat",
           "heading": false
         }
       ],
@@ -1707,7 +1707,7 @@
           "heading": false
         },
         {
-          "term": "dimensions",
+          "term": "bye",
           "heading": false
         }
       ],
@@ -2093,11 +2093,11 @@
           "heading": false
         },
         {
-          "term": "conjecture",
+          "term": "knots",
           "heading": false
         },
         {
-          "term": "knots",
+          "term": "conjecture",
           "heading": false
         },
         {
@@ -2988,7 +2988,7 @@
           "heading": false
         },
         {
-          "term": "vector fields",
+          "term": "kricker",
           "heading": false
         }
       ],
@@ -3054,11 +3054,11 @@
           "heading": false
         },
         {
-          "term": "cyclic cover",
+          "term": "knot complement",
           "heading": false
         },
         {
-          "term": "knot complement",
+          "term": "cyclic cover",
           "heading": false
         },
         {
@@ -3134,15 +3134,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "jak",
-          "heading": false
-        },
-        {
           "term": "putations",
           "heading": false
         },
         {
           "term": "pile",
+          "heading": false
+        },
+        {
+          "term": "jak",
           "heading": false
         },
         {
@@ -4869,11 +4869,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "asr",
+          "term": "flat connections",
           "heading": false
         },
         {
-          "term": "flat connections",
+          "term": "asr",
           "heading": false
         },
         {
@@ -5112,11 +5112,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "chern-simons invariant",
+          "term": "hyperbolic volume",
           "heading": false
         },
         {
-          "term": "hyperbolic volume",
+          "term": "chern-simons invariant",
           "heading": false
         },
         {
@@ -6493,11 +6493,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "semi-simple ribbon",
+          "term": "ribbon category",
           "heading": false
         },
         {
-          "term": "ribbon category",
+          "term": "semi-simple ribbon",
           "heading": false
         },
         {
@@ -6853,11 +6853,11 @@
           "heading": false
         },
         {
-          "term": "fya",
+          "term": "finite type",
           "heading": false
         },
         {
-          "term": "finite type",
+          "term": "fya",
           "heading": false
         },
         {
@@ -7174,11 +7174,11 @@
           "heading": false
         },
         {
-          "term": "spin closed",
+          "term": "linking pairings",
           "heading": false
         },
         {
-          "term": "linking pairings",
+          "term": "spin closed",
           "heading": false
         },
         {
@@ -7933,11 +7933,11 @@
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "geodesic length",
           "heading": false
         },
         {
-          "term": "geodesic length",
+          "term": "generating function",
           "heading": false
         },
         {
@@ -9058,11 +9058,11 @@
           "heading": false
         },
         {
-          "term": "contemporary mathematics",
+          "term": "banach center",
           "heading": false
         },
         {
-          "term": "banach center",
+          "term": "contemporary mathematics",
           "heading": false
         },
         {

@@ -1121,11 +1121,11 @@
           "heading": false
         },
         {
-          "term": "diagrams having",
+          "term": "chord",
           "heading": false
         },
         {
-          "term": "chord",
+          "term": "diagrams having",
           "heading": false
         }
       ],
@@ -1285,12 +1285,12 @@
           "heading": false
         },
         {
-          "term": "weight system",
-          "heading": false
-        },
-        {
           "term": "kontsevich",
           "heading": true
+        },
+        {
+          "term": "weight system",
+          "heading": false
         },
         {
           "term": "contributions",
@@ -1597,11 +1597,11 @@
           "heading": false
         },
         {
-          "term": "dimensions",
+          "term": "numbers",
           "heading": false
         },
         {
-          "term": "numbers",
+          "term": "dimensions",
           "heading": false
         }
       ],
@@ -1629,11 +1629,11 @@
           "heading": false
         },
         {
-          "term": "arbitrary number",
+          "term": "arc",
           "heading": false
         },
         {
-          "term": "arc",
+          "term": "arbitrary number",
           "heading": false
         },
         {

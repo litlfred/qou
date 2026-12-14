@@ -1014,12 +1014,12 @@
           "heading": false
         },
         {
-          "term": "acyclicity",
-          "heading": true
-        },
-        {
           "term": "bigcup ell",
           "heading": false
+        },
+        {
+          "term": "acyclicity",
+          "heading": true
         },
         {
           "term": "component ell",
@@ -1094,11 +1094,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "jacobian matrix",
+          "term": "square minor",
           "heading": false
         },
         {
-          "term": "square minor",
+          "term": "jacobian matrix",
           "heading": false
         },
         {

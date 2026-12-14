@@ -429,19 +429,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "spin",
-          "heading": false
-        },
-        {
           "term": "unit imaginary",
           "heading": false
         },
         {
-          "term": "choosing unit",
+          "term": "spin",
           "heading": false
         },
         {
-          "term": "lorentz",
+          "term": "choosing unit",
           "heading": false
         },
         {
@@ -453,11 +449,15 @@
           "heading": false
         },
         {
-          "term": "higgs",
+          "term": "lorentz",
           "heading": false
         },
         {
           "term": "complex structures",
+          "heading": false
+        },
+        {
+          "term": "higgs",
           "heading": false
         }
       ],
@@ -496,15 +496,15 @@
           "heading": false
         },
         {
-          "term": "pati-salam group",
-          "heading": false
-        },
-        {
           "term": "imaginary octonion",
           "heading": false
         },
         {
           "term": "otimes tilde",
+          "heading": false
+        },
+        {
+          "term": "pati-salam group",
           "heading": false
         },
         {
@@ -1048,11 +1048,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "component lorentz",
+          "term": "component spinors",
           "heading": false
         },
         {
-          "term": "component spinors",
+          "term": "component lorentz",
           "heading": false
         },
         {
@@ -1870,11 +1870,11 @@
       "heading": false
     },
     {
-      "term": "lorentz spin",
+      "term": "octonion tilde",
       "heading": false
     },
     {
-      "term": "octonion tilde",
+      "term": "lorentz spin",
       "heading": false
     },
     {

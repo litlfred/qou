@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "standard",
+          "term": "quantum",
           "heading": true
         },
         {
-          "term": "quantum",
+          "term": "standard",
           "heading": true
         }
       ],
@@ -1009,11 +1009,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite-dimensional quantum",
+          "term": "equiangular projections",
           "heading": false
         },
         {
-          "term": "equiangular projections",
+          "term": "ﬁnite-dimensional quantum",
           "heading": false
         },
         {
@@ -1137,11 +1137,11 @@
           "heading": false
         },
         {
-          "term": "decomposition",
-          "heading": true
+          "term": "n-octo-qubit",
+          "heading": false
         },
         {
-          "term": "n-octo-qubit",
+          "term": "α1e",
           "heading": false
         }
       ],
@@ -1352,12 +1352,12 @@
           "heading": false
         },
         {
-          "term": "obstructions",
-          "heading": true
-        },
-        {
           "term": "wiring",
           "heading": false
+        },
+        {
+          "term": "obstructions",
+          "heading": true
         },
         {
           "term": "path dependence",
@@ -1656,11 +1656,11 @@
           "heading": false
         },
         {
-          "term": "quaternionic",
+          "term": "topological quantum",
           "heading": false
         },
         {
-          "term": "topological quantum",
+          "term": "quaternionic",
           "heading": false
         },
         {
@@ -2147,7 +2147,7 @@
           "heading": false
         },
         {
-          "term": "locality",
+          "term": "grouping",
           "heading": false
         }
       ],

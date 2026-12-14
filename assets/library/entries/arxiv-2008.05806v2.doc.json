@@ -496,12 +496,12 @@
           "heading": false
         },
         {
-          "term": "lorentz",
-          "heading": true
-        },
-        {
           "term": "kµν",
           "heading": false
+        },
+        {
+          "term": "lorentz",
+          "heading": true
         },
         {
           "term": "asymptotic behaviour",
@@ -1803,7 +1803,7 @@
           "heading": false
         },
         {
-          "term": "spin operator",
+          "term": "spin average",
           "heading": false
         }
       ],

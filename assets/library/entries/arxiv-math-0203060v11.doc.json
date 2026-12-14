@@ -988,11 +988,11 @@
           "heading": false
         },
         {
-          "term": "semisimple weak",
+          "term": "category mathcal",
           "heading": false
         },
         {
-          "term": "category mathcal",
+          "term": "semisimple weak",
           "heading": false
         },
         {
@@ -1594,7 +1594,7 @@
           "heading": false
         },
         {
-          "term": "semisimple",
+          "term": "gory",
           "heading": false
         }
       ],
@@ -1973,11 +1973,11 @@
           "heading": false
         },
         {
-          "term": "hopf algebra",
+          "term": "cdots",
           "heading": false
         },
         {
-          "term": "cdots",
+          "term": "hopf algebra",
           "heading": false
         },
         {
@@ -2025,7 +2025,7 @@
           "heading": false
         },
         {
-          "term": "idempotent",
+          "term": "indecomposable",
           "heading": false
         }
       ],
@@ -2080,11 +2080,11 @@
           "heading": false
         },
         {
-          "term": "tensor structure",
+          "term": "associativity constraint",
           "heading": false
         },
         {
-          "term": "associativity constraint",
+          "term": "tensor structure",
           "heading": false
         },
         {
@@ -2963,11 +2963,11 @@
           "heading": false
         },
         {
-          "term": "app",
+          "term": "mathbb",
           "heading": false
         },
         {
-          "term": "mathbb",
+          "term": "app",
           "heading": false
         },
         {

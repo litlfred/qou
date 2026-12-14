@@ -70,10 +70,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-q-turbulence-spectrum</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:q-turbulence-spectrum">en/quantum-observable-universe/#conj:q-turbulence-spectrum</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture IV.1.36</span> <strong><code class="language-math math-inline">q</code>-deformed energy cascade and modified Kolmogorov spectrum.</strong> In the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> fluid defined by <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q > 1</code> and <a href="../../../../../en/quantum-observable-universe/#rem:planck-reynolds">Planck--Reynolds number</a> <code class="language-math math-inline">\mathrm{Re}_q = 2/(q-1)</code>, the energy spectrum of a turbulent vortex tangle obeys a <code class="language-math math-inline">q</code>-deformed Kolmogorov law.</p>
+<p><span class="fa-block-kind">Conjecture IV.1.36</span> <strong><code class="language-math math-inline">q</code>-deformed energy cascade and modified Kolmogorov spectrum.</strong> In the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> fluid defined by <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q > 1</code> and a flow spanning <code class="language-math math-inline">N \geq 1</code> grains, with <a href="../../../../../en/quantum-observable-universe/#rem:planck-reynolds">Planck--Reynolds number</a> <code class="language-math math-inline">\mathrm{Re}(N) = 2N</code>, the energy spectrum of a turbulent vortex tangle obeys a <code class="language-math math-inline">q</code>-deformed Kolmogorov law.</p>
 <ol>
 <li>
-<p><strong><code class="language-math math-inline">q</code>-deformed energy spectrum.</strong> Let <code class="language-math math-inline">E(k)</code> denote the energy per unit wavenumber. In the inertial range <code class="language-math math-inline">1 \ll k \ll k_{\max}</code>, where <code class="language-math math-inline">k_{\max}</code> denotes the viscous cutoff imposed by <code class="language-math math-inline">\mathrm{Re}_q</code>, the spectrum evaluates to</p>
+<p><strong><code class="language-math math-inline">q</code>-deformed energy spectrum.</strong> Let <code class="language-math math-inline">E(k)</code> denote the energy per unit wavenumber. In the inertial range <code class="language-math math-inline">1 \ll k \ll k_{\max}</code>, where <code class="language-math math-inline">k_{\max}</code> denotes the viscous cutoff imposed by <code class="language-math math-inline">\mathrm{Re}(N)</code>, the spectrum evaluates to</p>
 <pre><code class="language-math math-display">  E_q(k)
   = 
   C_q\varepsilon^{2/3}
@@ -93,13 +93,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Finite cascade depth.</strong> The number of active modes participating in the cascade is bounded by</p>
 <pre><code class="language-math math-display">  N_{\mathrm{modes}}
    \leq 
-  \bigl\lfloor \log_q(\mathrm{Re}_q^{3/4}) \bigr\rfloor
+  \bigl\lfloor \log_q(\mathrm{Re}(N)^{3/4}) \bigr\rfloor
   = 
   \biggl\lfloor
     \frac{3}{4}
-    \frac{\ln(2/(q-1))}{\ln q}
+    \frac{\ln(2N)}{\ln q}
   \biggr\rfloor.</code></pre>
-<p>The bound is the logarithmic form of the dissipation-scale cutoff <code class="language-math math-inline">q^{N_{\mathrm{modes}}} \leq \mathrm{Re}_q^{3/4}</code> (every active mode lies below the Kolmogorov scale), which is the modeling hypothesis of the derivation; the passage from the cutoff to the stated bound is elementary. At the physical anchor <code class="language-math math-inline">q \approx 1.110</code>, <code class="language-math math-inline">N_{\mathrm{modes}} \approx 21</code>. (This accounts for all modes spanning the cascade; the <a href="../../../../../en/quantum-observable-universe/#rem:planck-reynolds">Planck--Reynolds</a> bound <code class="language-math math-inline">k_{\max} \approx 4</code> measures only those modes carrying significant amplitude.)</p>
+<p>The bound is the logarithmic form of the dissipation-scale cutoff <code class="language-math math-inline">q^{N_{\mathrm{modes}}} \leq \mathrm{Re}(N)^{3/4}</code> (every active mode lies below the Kolmogorov scale), which is the modeling hypothesis of the derivation; the passage from the cutoff to the stated bound is elementary. The Reynolds number depends on the flow scale <code class="language-math math-inline">N</code> and not on <code class="language-math math-inline">q</code>; the aether parameter enters the depth only through <code class="language-math math-inline">\log_q</code>, so the depth grows like <code class="language-math math-inline">1/\ln q</code> as <code class="language-math math-inline">q \to 1</code> at a fixed scale.</p>
 </li>
 <li>
 <p><strong>Spectral gap.</strong> Below the fundamental mode <code class="language-math math-inline">k = 1</code>, a <strong>spectral gap</strong> isolates the ground state (laminar flow) from the first excited mode:</p>

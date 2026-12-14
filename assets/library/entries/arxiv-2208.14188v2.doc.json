@@ -422,12 +422,12 @@
           "heading": true
         },
         {
-          "term": "complex chern-simons",
-          "heading": true
-        },
-        {
           "term": "stokes ray",
           "heading": false
+        },
+        {
+          "term": "complex chern-simons",
+          "heading": true
         },
         {
           "term": "stokes discontinuity",
@@ -545,11 +545,11 @@
           "heading": false
         },
         {
-          "term": "zeta m-j",
+          "term": "frac eta",
           "heading": false
         },
         {
-          "term": "frac eta",
+          "term": "zeta m-j",
           "heading": false
         },
         {
@@ -704,11 +704,11 @@
           "heading": false
         },
         {
-          "term": "zeta m-j",
+          "term": "frac eta",
           "heading": false
         },
         {
-          "term": "frac eta",
+          "term": "zeta m-j",
           "heading": false
         },
         {
@@ -848,7 +848,7 @@
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "stokes constants",
           "heading": false
         }
       ],

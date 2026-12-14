@@ -740,11 +740,11 @@
           "heading": false
         },
         {
-          "term": "free energy",
+          "term": "neglecting alpha",
           "heading": false
         },
         {
-          "term": "neglecting alpha",
+          "term": "free energy",
           "heading": false
         },
         {
@@ -902,12 +902,12 @@
       "heading": false
     },
     {
-      "term": "virial coeﬃcients",
-      "heading": true
-    },
-    {
       "term": "virial formalism",
       "heading": false
+    },
+    {
+      "term": "virial coeﬃcients",
+      "heading": true
     }
   ],
   "pageLabels": [

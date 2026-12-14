@@ -913,11 +913,11 @@
           "heading": false
         },
         {
-          "term": "generators eij",
+          "term": "operators eij",
           "heading": false
         },
         {
-          "term": "operators eij",
+          "term": "generators eij",
           "heading": false
         },
         {
@@ -1021,11 +1021,11 @@
           "heading": false
         },
         {
-          "term": "geometric operators",
+          "term": "hamiltonian constraint",
           "heading": false
         },
         {
-          "term": "hamiltonian constraint",
+          "term": "geometric operators",
           "heading": false
         },
         {
@@ -1175,12 +1175,12 @@
       "heading": false
     },
     {
-      "term": "operators acting",
-      "heading": false
-    },
-    {
       "term": "lqg formalism",
       "heading": true
+    },
+    {
+      "term": "operators acting",
+      "heading": false
     },
     {
       "term": "operators eij",
@@ -1195,8 +1195,8 @@
       "heading": true
     },
     {
-      "term": "geometric operators",
-      "heading": false
+      "term": "lqg context",
+      "heading": true
     }
   ],
   "pageLabels": [

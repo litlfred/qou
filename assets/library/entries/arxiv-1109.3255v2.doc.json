@@ -478,11 +478,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifolds",
+          "term": "main-construction",
           "heading": false
         },
         {
-          "term": "main-construction",
+          "term": "lagrangian submanifolds",
           "heading": false
         }
       ],
@@ -617,11 +617,11 @@
           "heading": false
         },
         {
-          "term": "integral affine",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "integral affine",
           "heading": false
         },
         {
@@ -837,11 +837,11 @@
           "heading": false
         },
         {
-          "term": "coprod epsilon",
+          "term": "focus-focus singularity",
           "heading": false
         },
         {
-          "term": "focus-focus singularity",
+          "term": "coprod epsilon",
           "heading": false
         },
         {
@@ -901,7 +901,7 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifold",
+          "term": "boundary intersection",
           "heading": false
         }
       ],
@@ -1205,11 +1205,7 @@
           "heading": false
         },
         {
-          "term": "linearized operator",
-          "heading": false
-        },
-        {
-          "term": "vertical subspaces",
+          "term": "preferred choice",
           "heading": false
         },
         {
@@ -1217,7 +1213,11 @@
           "heading": false
         },
         {
-          "term": "preferred choice",
+          "term": "vertical subspaces",
+          "heading": false
+        },
+        {
+          "term": "linearized operator",
           "heading": false
         }
       ],
@@ -1457,12 +1457,12 @@
           "heading": false
         },
         {
-          "term": "lagrangian",
-          "heading": true
-        },
-        {
           "term": "times ell",
           "heading": false
+        },
+        {
+          "term": "lagrangian",
+          "heading": true
         },
         {
           "term": "toric blowups",
@@ -1673,7 +1673,7 @@
           "heading": false
         },
         {
-          "term": "minimum corresponds",
+          "term": "manifold hat",
           "heading": false
         }
       ],
@@ -1831,11 +1831,11 @@
       "heading": false
     },
     {
-      "term": "lagrangian fibers",
+      "term": "fibration whose",
       "heading": false
     },
     {
-      "term": "fibration whose",
+      "term": "lagrangian fibers",
       "heading": false
     },
     {

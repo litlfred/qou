@@ -404,7 +404,7 @@
           "heading": false
         },
         {
-          "term": "character",
+          "term": "analogue",
           "heading": false
         }
       ],
@@ -612,15 +612,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "rece vet",
+          "heading": false
+        },
+        {
           "term": "cellular basis",
           "heading": false
         },
         {
           "term": "cellular algebras",
-          "heading": false
-        },
-        {
-          "term": "vet",
           "heading": false
         },
         {
@@ -850,7 +850,7 @@
           "heading": false
         },
         {
-          "term": "semisimple",
+          "term": "non-zero modules",
           "heading": false
         }
       ],
@@ -996,11 +996,11 @@
           "heading": false
         },
         {
-          "term": "tableau",
+          "term": "cellular",
           "heading": false
         },
         {
-          "term": "cellular",
+          "term": "tableau",
           "heading": false
         }
       ],
@@ -1632,7 +1632,7 @@
           "heading": false
         },
         {
-          "term": "andi",
+          "term": "dof",
           "heading": false
         }
       ],
@@ -2278,11 +2278,11 @@
           "heading": false
         },
         {
-          "term": "multiplicity",
+          "term": "functor",
           "heading": false
         },
         {
-          "term": "functor",
+          "term": "multiplicity",
           "heading": false
         }
       ],
@@ -2452,11 +2452,11 @@
           "heading": false
         },
         {
-          "term": "gram determinant",
+          "term": "ress",
           "heading": false
         },
         {
-          "term": "ress",
+          "term": "gram determinant",
           "heading": false
         },
         {
@@ -2996,11 +2996,11 @@
           "heading": false
         },
         {
-          "term": "hja",
+          "term": "bothd",
           "heading": false
         },
         {
-          "term": "behr",
+          "term": "hja",
           "heading": false
         }
       ],
@@ -3622,7 +3622,7 @@
           "heading": false
         },
         {
-          "term": "tableau",
+          "term": "hook",
           "heading": false
         }
       ],

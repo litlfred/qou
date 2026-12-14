@@ -514,15 +514,15 @@
           "heading": false
         },
         {
+          "term": "airs",
+          "heading": false
+        },
+        {
           "term": "inder",
           "heading": false
         },
         {
           "term": "kac-moody",
-          "heading": false
-        },
-        {
-          "term": "cyl",
           "heading": false
         }
       ],
@@ -588,7 +588,7 @@
           "heading": false
         },
         {
-          "term": "tom dieck",
+          "term": "quantum symmetric",
           "heading": false
         }
       ],
@@ -636,7 +636,7 @@
           "heading": false
         },
         {
-          "term": "symmetric pairs",
+          "term": "cylinder twist",
           "heading": false
         }
       ],
@@ -732,7 +732,7 @@
           "heading": false
         },
         {
-          "term": "sl2n",
+          "term": "gln",
           "heading": false
         }
       ],
@@ -827,15 +827,15 @@
           "heading": false
         },
         {
-          "term": "sij",
-          "heading": false
-        },
-        {
           "term": "lus",
           "heading": false
         },
         {
           "term": "ext",
+          "heading": false
+        },
+        {
+          "term": "sij",
           "heading": false
         },
         {
@@ -879,11 +879,11 @@
           "heading": false
         },
         {
-          "term": "δij",
+          "term": "intertwines",
           "heading": false
         },
         {
-          "term": "intertwines",
+          "term": "δij",
           "heading": false
         },
         {
@@ -1151,11 +1151,11 @@
           "heading": false
         },
         {
-          "term": "braided tensor",
+          "term": "cylinder twist",
           "heading": false
         },
         {
-          "term": "cylinder twist",
+          "term": "braided tensor",
           "heading": false
         }
       ],
@@ -1543,7 +1543,7 @@
           "heading": true
         },
         {
-          "term": "sl2n",
+          "term": "gln",
           "heading": false
         }
       ],
@@ -1639,7 +1639,7 @@
           "heading": false
         },
         {
-          "term": "system",
+          "term": "pairing",
           "heading": false
         }
       ],
@@ -2202,7 +2202,7 @@
           "heading": false
         },
         {
-          "term": "nds",
+          "term": "quantum symmetric",
           "heading": false
         }
       ],

@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons functional",
+          "term": "figure-eight knot",
           "heading": false
         },
         {
-          "term": "figure-eight knot",
+          "term": "chern-simons functional",
           "heading": false
         }
       ],
@@ -687,11 +687,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "coadjoint orbits",
+          "term": "frak mathbb",
           "heading": false
         },
         {
-          "term": "frak mathbb",
+          "term": "coadjoint orbits",
           "heading": false
         },
         {
@@ -815,6 +815,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "sumg",
+          "heading": false
+        },
+        {
           "term": "tilde hbar",
           "heading": false
         },
@@ -840,10 +844,6 @@
         },
         {
           "term": "alpha mathbb",
-          "heading": false
-        },
-        {
-          "term": "flat mathbb",
           "heading": false
         }
       ],
@@ -917,11 +917,11 @@
       "heading": false
     },
     {
-      "term": "delta cal",
+      "term": "overset hbar",
       "heading": false
     },
     {
-      "term": "overset hbar",
+      "term": "delta cal",
       "heading": false
     }
   ],

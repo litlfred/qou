@@ -1210,11 +1210,11 @@
           "heading": false
         },
         {
-          "term": "det tau",
+          "term": "frac epsilon",
           "heading": false
         },
         {
-          "term": "frac epsilon",
+          "term": "det tau",
           "heading": false
         }
       ],

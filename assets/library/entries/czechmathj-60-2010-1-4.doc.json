@@ -607,15 +607,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "xαr",
+          "heading": false
+        },
+        {
           "term": "bijections",
           "heading": false
         },
         {
           "term": "ordering",
-          "heading": false
-        },
-        {
-          "term": "runs",
           "heading": false
         }
       ],
@@ -817,11 +817,11 @@
       "heading": false
     },
     {
-      "term": "weight module",
+      "term": "composition-diamond lemma",
       "heading": false
     },
     {
-      "term": "composition-diamond lemma",
+      "term": "weight module",
       "heading": false
     },
     {

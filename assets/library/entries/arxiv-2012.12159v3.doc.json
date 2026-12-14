@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "centro affine",
+          "term": "girth",
           "heading": false
         },
         {
-          "term": "girth",
+          "term": "centro affine",
           "heading": false
         },
         {
@@ -445,15 +445,15 @@
           "heading": false
         },
         {
-          "term": "institutes",
-          "heading": false
-        },
-        {
           "term": "yaron",
           "heading": false
         },
         {
           "term": "ostrover",
+          "heading": false
+        },
+        {
+          "term": "udem",
           "heading": false
         }
       ],

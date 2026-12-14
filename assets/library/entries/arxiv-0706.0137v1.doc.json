@@ -1216,11 +1216,11 @@
           "heading": false
         },
         {
-          "term": "alien derivations",
+          "term": "half-sheets",
           "heading": false
         },
         {
-          "term": "half-sheets",
+          "term": "alien derivations",
           "heading": false
         },
         {
@@ -2525,12 +2525,12 @@
       "heading": true
     },
     {
-      "term": "diﬀerence equation",
-      "heading": true
-    },
-    {
       "term": "resurgent minors",
       "heading": false
+    },
+    {
+      "term": "diﬀerence equation",
+      "heading": true
     },
     {
       "term": "alien derivations",

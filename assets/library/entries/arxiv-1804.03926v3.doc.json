@@ -296,7 +296,7 @@
           "heading": false
         },
         {
-          "term": "higher dimension",
+          "term": "bobkov",
           "heading": false
         }
       ],
@@ -324,11 +324,15 @@
           "heading": false
         },
         {
+          "term": "stein kernel",
+          "heading": false
+        },
+        {
           "term": "weighted poincar",
           "heading": false
         },
         {
-          "term": "stein kernel",
+          "term": "bounded stein",
           "heading": false
         },
         {
@@ -337,10 +341,6 @@
         },
         {
           "term": "poincar inequalities",
-          "heading": false
-        },
-        {
-          "term": "bounded stein",
           "heading": false
         },
         {
@@ -630,7 +630,7 @@
       "heading": false
     },
     {
-      "term": "poincar inequalities",
+      "term": "stein factors",
       "heading": false
     }
   ],

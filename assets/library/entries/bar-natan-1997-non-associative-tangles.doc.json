@@ -413,11 +413,11 @@
           "heading": false
         },
         {
-          "term": "nat",
+          "term": "knotted oriented",
           "heading": false
         },
         {
-          "term": "knotted oriented",
+          "term": "nat",
           "heading": false
         }
       ],
@@ -857,11 +857,11 @@
           "heading": false
         },
         {
-          "term": "cohomological",
+          "term": "chord",
           "heading": false
         },
         {
-          "term": "chord",
+          "term": "cohomological",
           "heading": false
         },
         {
@@ -1385,11 +1385,11 @@
           "heading": false
         },
         {
-          "term": "locality relation",
+          "term": "aphor",
           "heading": false
         },
         {
-          "term": "aphor",
+          "term": "locality relation",
           "heading": false
         },
         {
@@ -1735,7 +1735,7 @@
       "heading": false
     },
     {
-      "term": "at-valued parenthesized",
+      "term": "oriented strands",
       "heading": false
     }
   ],

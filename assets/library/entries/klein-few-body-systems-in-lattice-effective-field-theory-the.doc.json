@@ -776,12 +776,12 @@
           "heading": false
         },
         {
-          "term": "weak force",
-          "heading": false
-        },
-        {
           "term": "chromodynamics",
           "heading": true
+        },
+        {
+          "term": "weak force",
+          "heading": false
         },
         {
           "term": "strong coupling",
@@ -1347,11 +1347,11 @@
           "heading": true
         },
         {
-          "term": "angular momentum",
+          "term": "lattice spacings",
           "heading": false
         },
         {
-          "term": "lattice spacings",
+          "term": "angular momentum",
           "heading": false
         },
         {
@@ -2686,11 +2686,11 @@
           "heading": true
         },
         {
-          "term": "ω0a",
+          "term": "lωl",
           "heading": false
         },
         {
-          "term": "hfree",
+          "term": "ω0a",
           "heading": false
         }
       ],
@@ -2945,7 +2945,7 @@
           "heading": true
         },
         {
-          "term": "abovementioned",
+          "term": "dci",
           "heading": false
         }
       ],
@@ -3211,7 +3211,7 @@
       "heading": true
     },
     {
-      "term": "eﬀective range",
+      "term": "lattice artifacts",
       "heading": true
     }
   ],

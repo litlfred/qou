@@ -462,15 +462,15 @@
           "heading": false
         },
         {
-          "term": "chern-simons theory",
-          "heading": false
-        },
-        {
           "term": "operator hat",
           "heading": false
         },
         {
           "term": "weight lambda",
+          "heading": false
+        },
+        {
+          "term": "chern-simons theory",
           "heading": false
         }
       ],
@@ -498,15 +498,15 @@
           "heading": false
         },
         {
-          "term": "hat exp",
-          "heading": false
-        },
-        {
           "term": "frac bigr",
           "heading": false
         },
         {
           "term": "frac bigl",
+          "heading": false
+        },
+        {
+          "term": "hat exp",
           "heading": false
         },
         {

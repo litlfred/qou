@@ -714,15 +714,15 @@
           "heading": false
         },
         {
-          "term": "gauge bosons",
-          "heading": false
-        },
-        {
           "term": "mathbb oplus",
           "heading": false
         },
         {
           "term": "mathbb otimes",
+          "heading": false
+        },
+        {
+          "term": "gauge bosons",
           "heading": false
         },
         {
@@ -1232,11 +1232,11 @@
       "heading": false
     },
     {
-      "term": "right-handed particles",
+      "term": "lambda mathbb",
       "heading": false
     },
     {
-      "term": "lambda mathbb",
+      "term": "right-handed particles",
       "heading": false
     },
     {
@@ -1248,7 +1248,7 @@
       "heading": false
     },
     {
-      "term": "left-handed particles",
+      "term": "electron mathbb",
       "heading": false
     },
     {
@@ -1256,7 +1256,7 @@
       "heading": false
     },
     {
-      "term": "electron mathbb",
+      "term": "left-handed particles",
       "heading": false
     },
     {
@@ -1264,11 +1264,11 @@
       "heading": false
     },
     {
-      "term": "representation mathbb",
+      "term": "cong mathbb",
       "heading": false
     },
     {
-      "term": "cong mathbb",
+      "term": "representation mathbb",
       "heading": false
     }
   ],

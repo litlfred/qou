@@ -126,11 +126,11 @@
           "heading": false
         },
         {
-          "term": "sheaves",
+          "term": "homology",
           "heading": false
         },
         {
-          "term": "homology",
+          "term": "sheaves",
           "heading": false
         }
       ],
@@ -169,11 +169,11 @@
           "heading": false
         },
         {
-          "term": "hecke category",
+          "term": "kazhdan-lusztig basis",
           "heading": false
         },
         {
-          "term": "kazhdan-lusztig basis",
+          "term": "hecke category",
           "heading": false
         },
         {
@@ -437,10 +437,6 @@
           "heading": false
         },
         {
-          "term": "molien series",
-          "heading": true
-        },
-        {
           "term": "otimes bullet",
           "heading": false
         },
@@ -451,6 +447,10 @@
         {
           "term": "indgt",
           "heading": false
+        },
+        {
+          "term": "molien series",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:char-sheav-moli} Proposition \\ref{block} shows that in equation (\\ref{weight}), we need only sum over the sheaves that appear as summands of $\\IndGT$, since the trivial local system is the only unipotent character sheaf on $T$. Let us give a more careful description of these sheaves. Consider the variety $\\tG=G_\\Delta\\times_{B_\\Delta}B$ and let $c:G_\\Delta\\times_{B_\\Delta}B\\to G$ be the map induced by",
@@ -489,15 +489,15 @@
           "heading": false
         },
         {
-          "term": "eom etrie",
-          "heading": false
-        },
-        {
           "term": "markov traces",
           "heading": false
         },
         {
-          "term": "pure math",
+          "term": "eom etrie",
+          "heading": false
+        },
+        {
+          "term": "alg ebrique",
           "heading": false
         }
       ],
@@ -527,11 +527,11 @@
       "heading": false
     },
     {
-      "term": "equivariant sheaves",
+      "term": "hec gamma",
       "heading": false
     },
     {
-      "term": "hec gamma",
+      "term": "equivariant sheaves",
       "heading": false
     },
     {

@@ -452,12 +452,12 @@
           "heading": false
         },
         {
-          "term": "descent data",
-          "heading": true
-        },
-        {
           "term": "bsym delta",
           "heading": false
+        },
+        {
+          "term": "descent data",
+          "heading": true
         },
         {
           "term": "circ opn",
@@ -508,16 +508,16 @@
           "heading": false
         },
         {
-          "term": "descent data",
-          "heading": true
-        },
-        {
           "term": "datum bsym",
           "heading": false
         },
         {
           "term": "trivializes twocat",
           "heading": false
+        },
+        {
+          "term": "descent data",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:mdd} In this section we study the decomposition of twisted objects on open coverings. Given a set $K$ and $p \\in \\N$, we let \\begin{equation} \\label{eqn:mdd.111} \\bsym{\\Delta}_p(K) := \\{ (k_0, \\ldots, k_p) \\mid k_i \\in K \\} . \\end{equation} The collection $\\{ \\bsym{\\Delta}_p(K) \\}_{p \\in \\N}$ is a simplicial set. Recall that for an open covering $\\bsym{U} = \\{ U_k \\}_{k \\in K}$ of a topological space $X$,",
@@ -652,11 +652,11 @@
           "heading": false
         },
         {
-          "term": "opn twob",
+          "term": "bsym extending",
           "heading": false
         },
         {
-          "term": "bsym extending",
+          "term": "opn twob",
           "heading": false
         },
         {
@@ -885,7 +885,7 @@
       "heading": false
     },
     {
-      "term": "sheaf mcal",
+      "term": "hot mcal",
       "heading": false
     }
   ],

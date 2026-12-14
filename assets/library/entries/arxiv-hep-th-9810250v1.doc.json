@@ -830,7 +830,7 @@
           "heading": false
         },
         {
-          "term": "local uniformizing",
+          "term": "sectional curvature",
           "heading": false
         }
       ],
@@ -1217,11 +1217,15 @@
           "heading": false
         },
         {
-          "term": "harmonic p-forms",
+          "term": "primitive harmonic",
           "heading": false
         },
         {
           "term": "betti numbers",
+          "heading": false
+        },
+        {
+          "term": "harmonic p-forms",
           "heading": false
         },
         {
@@ -1235,10 +1239,6 @@
         {
           "term": "sasakian",
           "heading": true
-        },
-        {
-          "term": "wedging",
-          "heading": false
         }
       ],
       "extract": "We are going to consider connection between the cohomology of S and that of Z and O. We will use the vanishing theorem and orbifold Gysin sequence arguments for the diagram of orbifold bundles of ♦(S): 4.3.1 S −−−→ Z. y ւ O Proposition 4.3.2: Let S be a compact 3-Sasakian manifold of dimension 4n + 3 and Z = S/S1 be the twistor space. Then bp(S) = bp(Z) −bp−2(Z), for p ≤2n + 1. In particular, all odd Betti",

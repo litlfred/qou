@@ -141,11 +141,11 @@
           "heading": false
         },
         {
-          "term": "reproduce",
+          "term": "rigid",
           "heading": false
         },
         {
-          "term": "rigid",
+          "term": "reproduce",
           "heading": false
         }
       ],
@@ -336,11 +336,11 @@
           "heading": false
         },
         {
-          "term": "semi-free ring",
+          "term": "let til",
           "heading": false
         },
         {
-          "term": "let til",
+          "term": "semi-free ring",
           "heading": false
         }
       ],
@@ -634,11 +634,11 @@
       "heading": false
     },
     {
-      "term": "resolution til",
+      "term": "homomorphism til",
       "heading": false
     },
     {
-      "term": "homomorphism til",
+      "term": "resolution til",
       "heading": false
     },
     {

@@ -113,11 +113,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "hammer",
           "heading": false
         },
         {
-          "term": "hammer",
+          "term": "phys",
           "heading": false
         },
         {
@@ -125,7 +125,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "kamada",
           "heading": false
         }
       ],

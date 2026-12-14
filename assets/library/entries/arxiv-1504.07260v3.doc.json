@@ -745,11 +745,11 @@
           "heading": true
         },
         {
-          "term": "text het",
+          "term": "mathbb hat",
           "heading": false
         },
         {
-          "term": "mathbb hat",
+          "term": "text het",
           "heading": false
         },
         {
@@ -1908,12 +1908,12 @@
       "heading": true
     },
     {
-      "term": "same chl",
-      "heading": true
-    },
-    {
       "term": "iia frac",
       "heading": false
+    },
+    {
+      "term": "same chl",
+      "heading": true
     },
     {
       "term": "iia tilde",

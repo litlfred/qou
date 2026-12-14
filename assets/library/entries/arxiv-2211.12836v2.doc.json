@@ -647,11 +647,11 @@
           "heading": false
         },
         {
-          "term": "vert right",
+          "term": "langle rangle",
           "heading": false
         },
         {
-          "term": "langle rangle",
+          "term": "vert right",
           "heading": false
         },
         {
@@ -1558,11 +1558,11 @@
           "heading": false
         },
         {
-          "term": "brownian motions",
+          "term": "random walks",
           "heading": false
         },
         {
-          "term": "random walks",
+          "term": "brownian motions",
           "heading": false
         },
         {
@@ -1582,7 +1582,7 @@
           "heading": false
         },
         {
-          "term": "quantum cohomology",
+          "term": "two-step ﬂag",
           "heading": false
         }
       ],

@@ -206,11 +206,11 @@
           "heading": false
         },
         {
-          "term": "predifferentiable space",
+          "term": "defining predifferentiable",
           "heading": false
         },
         {
-          "term": "defining predifferentiable",
+          "term": "whose plots",
           "heading": false
         }
       ],
@@ -548,11 +548,11 @@
       "heading": false
     },
     {
-      "term": "differentiable space",
+      "term": "plot chain",
       "heading": false
     },
     {
-      "term": "plot chain",
+      "term": "differentiable space",
       "heading": false
     },
     {
@@ -576,12 +576,12 @@
       "heading": false
     },
     {
-      "term": "differentiable subspace",
-      "heading": false
-    },
-    {
       "term": "differential graded",
       "heading": true
+    },
+    {
+      "term": "differentiable subspace",
+      "heading": false
     },
     {
       "term": "differentiable version",

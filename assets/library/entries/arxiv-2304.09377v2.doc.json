@@ -702,15 +702,15 @@
           "heading": false
         },
         {
-          "term": "power series",
-          "heading": false
-        },
-        {
           "term": "imaginary axis",
           "heading": false
         },
         {
           "term": "optimal truncation",
+          "heading": false
+        },
+        {
+          "term": "power series",
           "heading": false
         }
       ],
@@ -1413,12 +1413,12 @@
           "heading": false
         },
         {
-          "term": "cocycles",
-          "heading": true
-        },
-        {
           "term": "rational numbers",
           "heading": false
+        },
+        {
+          "term": "cocycles",
+          "heading": true
         },
         {
           "term": "num",
@@ -1589,11 +1589,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "donaldson thomas",
           "heading": false
         },
         {
-          "term": "donaldson thomas",
+          "term": "arxiv",
           "heading": false
         },
         {

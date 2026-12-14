@@ -1014,11 +1014,11 @@
           "heading": false
         },
         {
-          "term": "light-matter coupling",
+          "term": "cavity qed",
           "heading": false
         },
         {
-          "term": "cavity qed",
+          "term": "light-matter coupling",
           "heading": false
         },
         {
@@ -1250,7 +1250,7 @@
           "heading": false
         },
         {
-          "term": "participation ratio",
+          "term": "energy stored",
           "heading": false
         }
       ],
@@ -1709,12 +1709,12 @@
           "heading": true
         },
         {
-          "term": "gij",
-          "heading": false
-        },
-        {
           "term": "multilevel",
           "heading": true
+        },
+        {
+          "term": "gij",
+          "heading": false
         },
         {
           "term": "ℏωrˆa",
@@ -2487,11 +2487,11 @@
           "heading": false
         },
         {
-          "term": "longitudinal coupling",
+          "term": "dispersive hamiltonian",
           "heading": false
         },
         {
-          "term": "dispersive hamiltonian",
+          "term": "longitudinal coupling",
           "heading": false
         },
         {

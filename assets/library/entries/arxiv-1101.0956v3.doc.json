@@ -421,11 +421,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ids left",
+          "term": "algebroid left",
           "heading": false
         },
         {
-          "term": "algebroid left",
+          "term": "ids left",
           "heading": false
         },
         {
@@ -743,11 +743,11 @@
       "heading": false
     },
     {
-      "term": "involutive ids",
+      "term": "overset ast",
       "heading": false
     },
     {
-      "term": "overset ast",
+      "term": "involutive ids",
       "heading": false
     },
     {

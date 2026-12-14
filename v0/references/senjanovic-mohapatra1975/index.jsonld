@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/senjanovic-mohapatra1975",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Exact left-right symmetry and spontaneous violation of parity",
+  "dcterms:creator": [
+    "Senjanovic, G.",
+    "Mohapatra, R. N."
+  ],
+  "dcterms:issued": "1975",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "12",
+  "bibo:issue": "5",
+  "bibo:pages": "1502-1505",
+  "bibo:doi": "10.1103/PhysRevD.12.1502",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.12.1502"
+}

@@ -908,7 +908,7 @@
           "heading": false
         },
         {
-          "term": "arcosh-mono",
+          "term": "fixes",
           "heading": false
         }
       ],
@@ -1586,11 +1586,11 @@
           "heading": false
         },
         {
-          "term": "simp add",
+          "term": "unfolding circline-set-def",
           "heading": false
         },
         {
-          "term": "unfolding circline-set-def",
+          "term": "simp add",
           "heading": false
         },
         {
@@ -1757,7 +1757,7 @@
           "heading": false
         },
         {
-          "term": "simp-all add",
+          "term": "let to-complex",
           "heading": false
         }
       ],
@@ -1785,11 +1785,11 @@
           "heading": false
         },
         {
-          "term": "assumes unit-disc",
+          "term": "simp qed",
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "assumes unit-disc",
           "heading": false
         },
         {

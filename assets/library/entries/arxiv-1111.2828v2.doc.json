@@ -1132,12 +1132,12 @@
           "heading": false
         },
         {
-          "term": "cosets assigned",
-          "heading": false
-        },
-        {
           "term": "generic",
           "heading": true
+        },
+        {
+          "term": "cosets assigned",
+          "heading": false
         },
         {
           "term": "emph generic",
@@ -1448,12 +1448,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "obstruction cocycle",
-          "heading": false
-        },
-        {
           "term": "ptolemy",
           "heading": true
+        },
+        {
+          "term": "obstruction cocycle",
+          "heading": false
         },
         {
           "term": "n-i norm",
@@ -1792,7 +1792,7 @@
           "heading": false
         },
         {
-          "term": "james simons",
+          "term": "zickert",
           "heading": false
         }
       ],

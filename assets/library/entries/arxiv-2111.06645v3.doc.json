@@ -1645,16 +1645,16 @@
           "heading": false
         },
         {
-          "term": "series",
-          "heading": true
-        },
-        {
           "term": "bloch group",
           "heading": false
         },
         {
           "term": "sec",
           "heading": false
+        },
+        {
+          "term": "series",
+          "heading": true
         }
       ],
       "extract": "[]{#sec.perturbation label=\"sec.perturbation\"} In Section [\\[sec.Phi\\]](#sec.Phi){reference-type=\"ref\" reference=\"sec.Phi\"}, we introduced a finite set $\\mathcal P_K$ associated to a knot $K$ and the formal power series for each $\\alpha\\in\\mathbb Q$ and $\\sigma\\in\\mathcal{P}^{\\text{red}}_K=\\mathcal P_K\\smallsetminus\\{\\sigma_0\\}$, as defined by Dimofte and the first author in [@DG; @DG2] in terms of the",
@@ -2021,12 +2021,12 @@
           "heading": false
         },
         {
-          "term": "power series",
-          "heading": true
-        },
-        {
           "term": "same holonomic",
           "heading": false
+        },
+        {
+          "term": "power series",
+          "heading": true
         },
         {
           "term": "qholo",
@@ -2353,11 +2353,11 @@
           "heading": false
         },
         {
-          "term": "extrapolation method",
+          "term": "n-th colored",
           "heading": false
         },
         {
-          "term": "n-th colored",
+          "term": "extrapolation method",
           "heading": false
         },
         {
@@ -2549,11 +2549,11 @@
           "heading": false
         },
         {
-          "term": "fold cover",
+          "term": "hyperbolic knot",
           "heading": false
         },
         {
-          "term": "hyperbolic knot",
+          "term": "fold cover",
           "heading": false
         },
         {
@@ -2637,11 +2637,11 @@
           "heading": false
         },
         {
-          "term": "theory phys",
+          "term": "quantum topol",
           "heading": false
         },
         {
-          "term": "quantum topol",
+          "term": "theory phys",
           "heading": false
         },
         {
@@ -2711,11 +2711,11 @@
       "heading": false
     },
     {
-      "term": "series alpha",
+      "term": "mathcal mathbb",
       "heading": false
     },
     {
-      "term": "mathcal mathbb",
+      "term": "series alpha",
       "heading": false
     }
   ],

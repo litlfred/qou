@@ -1003,7 +1003,7 @@
           "heading": false
         },
         {
-          "term": "oct",
+          "term": "verifies",
           "heading": false
         }
       ],
@@ -1369,11 +1369,11 @@
           "heading": false
         },
         {
-          "term": "motion",
+          "term": "commit",
           "heading": false
         },
         {
-          "term": "commit",
+          "term": "motion",
           "heading": false
         }
       ],
@@ -1721,11 +1721,11 @@
           "heading": false
         },
         {
-          "term": "effective lagrangian",
+          "term": "dalitz plot",
           "heading": false
         },
         {
-          "term": "dalitz plot",
+          "term": "effective lagrangian",
           "heading": false
         },
         {
@@ -1769,11 +1769,11 @@
           "heading": false
         },
         {
-          "term": "coupling constant",
+          "term": "canonical values",
           "heading": false
         },
         {
-          "term": "canonical values",
+          "term": "coupling constant",
           "heading": false
         },
         {
@@ -2210,11 +2210,11 @@
       "heading": true
     },
     {
-      "term": "chiral transformation",
+      "term": "experimental low-energy",
       "heading": false
     },
     {
-      "term": "experimental low-energy",
+      "term": "chiral transformation",
       "heading": false
     },
     {

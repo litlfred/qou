@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "scalars",
+          "term": "maps",
           "heading": false
         },
         {
-          "term": "maps",
+          "term": "scalars",
           "heading": false
         },
         {
@@ -805,11 +805,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ind",
+          "term": "iwahori-hecke algebras",
           "heading": false
         },
         {
-          "term": "iwahori-hecke algebras",
+          "term": "ind",
           "heading": false
         },
         {

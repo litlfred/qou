@@ -22,14 +22,12 @@
   ],
   "label": "rem:planck-reynolds",
   "kind": "remark",
-  "title": "Planck--Reynolds number and the turbulence transition",
+  "title": "Planck--Reynolds number at the grain scale",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
-    "papers/quantum-observable-universe/blocks/rem-madelung-fluid"
-  ],
-  "foreshadows": [
-    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum",
-    "papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes"
+    "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
+    "papers/quantum-observable-universe/blocks/ex-q-connection",
+    "papers/quantum-observable-universe/blocks/def-q-navier-stokes"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aether-parameter",
   "tags": [
@@ -73,42 +71,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-planck-reynolds</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:planck-reynolds">en/quantum-observable-universe/#rem:planck-reynolds</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark IV.1.29</span> <strong>Planck--Reynolds number and the turbulence transition.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> determines the three Reynolds-number variables in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> fluid: characteristic velocity <code class="language-math math-inline">c_q = 1/(q-1)</code>, characteristic grain scale <code class="language-math math-inline">\hbar_q = 1 - q^{-1} = (q-1)/q</code>, and dynamic viscosity <code class="language-math math-inline">\nu_q = \hbar_q/2 = (q-1)/(2q)</code>. The corresponding <strong>Planck--Reynolds number</strong> is:</p>
-<pre><code class="language-math math-display">  \mathrm{Re}_q
-  = \frac{c_q \cdot \hbar_q}{\nu_q}
-  = \frac{2}{q-1}.</code></pre>
-<table>
-<thead>
-<tr>
-<th>Regime</th>
-<th><code class="language-math math-inline">q</code></th>
-<th><code class="language-math math-inline">\mathrm{Re}_q</code></th>
-<th>Character</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Classical</td>
-<td><code class="language-math math-inline">\to 1^+</code></td>
-<td><code class="language-math math-inline">\to \infty</code></td>
-<td>Fully turbulent</td>
-</tr>
-<tr>
-<td>Physical</td>
-<td><code class="language-math math-inline">\approx 1.110</code></td>
-<td><code class="language-math math-inline">\approx 18.2</code></td>
-<td>Transitional</td>
-</tr>
-<tr>
-<td>Deep quantum</td>
-<td><code class="language-math math-inline">\gg 1</code></td>
-<td><code class="language-math math-inline">\to 0</code></td>
-<td>Laminar</td>
-</tr>
-</tbody>
-</table>
-<p>The aether parameter functions as an inverse turbulence dial. At <code class="language-math math-inline">q = 1</code>, the Reynolds number diverges and unleashes the full Kolmogorov cascade, but the contact structure collapses and particle states vanish.</p>
-<p>The laminar--turbulent boundary emerges at <code class="language-math math-inline">\mathrm{Re}_q \sim 1</code>, corresponding to <code class="language-math math-inline">q \sim 3</code>. Active Kelvin modes require <code class="language-math math-inline">[k]_q \leq \mathrm{Re}_q^{1/2}</code>. At the physical anchor <code class="language-math math-inline">q \approx 1.110</code>, this constraint dictates a cutoff <code class="language-math math-inline">k_{\max} \approx 4</code>.</p>
+<p><span class="fa-block-kind">Remark IV.1.29</span> <strong>Planck--Reynolds number at the grain scale.</strong> In the chart of the <a href="../../../../../en/quantum-observable-universe/#ex:q-connection"><code class="language-math math-inline">q</code>-connection</a>, one step advances the Reeb phase by <code class="language-math math-inline">\hbar_q</code> and reaches the adjacent fibre with weight <code class="language-math math-inline">q^{-1}</code>, so light crosses one edge per step, at the light speed <code class="language-math math-inline">c_q = 1/(q-1)</code> of <a href="../../../../../en/quantum-observable-universe/#def:information-speed-of-light">the information chapter</a>. In units with <code class="language-math math-inline">c_q = 1</code> an edge has length <code class="language-math math-inline">\hbar_q</code>, the grain scale of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> fluid, and the <a href="../../../../../en/quantum-observable-universe/#def:q-navier-stokes">kinematic viscosity</a> is <code class="language-math math-inline">\nu_q = \hbar_q/2</code>. A flow at light speed across <code class="language-math math-inline">N</code> grains has the <strong>Planck--Reynolds number</strong></p>
+<pre><code class="language-math math-display">  \mathrm{Re}(N)
+  = \frac{c_q \cdot N\hbar_q}{\nu_q}
+  = 2N \qquad (c_q = 1).</code></pre>
+<p>The number does not depend on <code class="language-math math-inline">q</code>, and it does not depend on the chart. Velocity, length and viscosity scale as <code class="language-math math-inline">L/T</code>, <code class="language-math math-inline">L</code> and <code class="language-math math-inline">L^2/T</code> under a change of units, so their ratio is the same in every chart once all three are measured in the same one. In the <code class="language-math math-inline">q</code>-connection chart itself the velocity is <code class="language-math math-inline">c_q</code>, a grain has length <code class="language-math math-inline">\hbar_q c_q</code> and <code class="language-math math-inline">\nu = \hbar_q c_q^2/2</code>, which again gives <code class="language-math math-inline">\mathrm{Re}(1) = 2</code>.</p>
+<p>So at the grain scale the brane fluid sits at <code class="language-math math-inline">\mathrm{Re} = 2</code> for every <code class="language-math math-inline">q</code>: one grain crossed at light speed is a viscous flow. What sets the Reynolds number is the number of grains <code class="language-math math-inline">N</code> a flow spans, not the aether parameter.</p>
 </div>
 
 </section>
@@ -117,9 +85,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:planck-reynolds</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Planck--Reynolds number and the turbulence transition</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-information-speed-of-light</li><li>papers/quantum-observable-universe/blocks/rem-madelung-fluid</li></ul></dd>
-<dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum</li><li>papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes</li></ul></dd>
+<dt>title</dt><dd>Planck--Reynolds number at the grain scale</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-information-speed-of-light</li><li>papers/quantum-observable-universe/blocks/rem-madelung-fluid</li><li>papers/quantum-observable-universe/blocks/ex-q-connection</li><li>papers/quantum-observable-universe/blocks/def-q-navier-stokes</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-aether-parameter</dd>
 <dt>tags</dt><dd><ul><li>reynolds-number</li><li>turbulence</li><li>planck-scale</li><li>fluid-dynamics</li></ul></dd>
 <dt>text</dt><dd>planck-reynolds.md</dd>

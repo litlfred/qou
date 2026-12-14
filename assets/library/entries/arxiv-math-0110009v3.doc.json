@@ -240,11 +240,11 @@
           "heading": false
         },
         {
-          "term": "mensions",
+          "term": "error-correcting",
           "heading": false
         },
         {
-          "term": "error-correcting",
+          "term": "bounds",
           "heading": false
         }
       ],
@@ -539,16 +539,16 @@
           "heading": false
         },
         {
-          "term": "stationary",
-          "heading": true
-        },
-        {
           "term": "upper bounds",
           "heading": false
         },
         {
           "term": "spherical codes",
           "heading": false
+        },
+        {
+          "term": "stationary",
+          "heading": true
         }
       ],
       "extract": "We do not know how to use Theorem 3.1 to match the best density bound known in high dimensions, that of Kabatiansky and Levenshtein [KL]. How- ever, it provides a new proof of the second-best bound known, due to Leven- shtein [Lev]: A< Ina ~ (n/2)!24\"\" where j; is the smallest positive zero of the Bessel function Jj. (For more information about the asymptotics of this bound and how it compares with other bounds, see",

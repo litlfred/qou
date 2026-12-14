@@ -66,30 +66,35 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong>Constraint equations in color tube coordinates.</strong> <strong>Spectral form (canonical).</strong>
 In the spectral coordinates — the Lagrange resolvents <code class="language-math math-inline">w_k</code>, <code class="language-math math-inline">k \in \{0,\dots,4\}</code>, of <a href="../../../../../en/quantum-observable-universe/#def:color-tube-coordinates">color tube coordinates</a> — the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> constraints are simply the vanishing of the first three power sums,</p>
-<p><a id="eq:spectral-power-sums"></a></p>
-<pre><code class="language-math math-display">p_1(w) =  p_2(w) =  p_3(w) =  0 .</code></pre>
+<div class="fa-tex"><a id="eq:spectral-power-sums"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-0.svg" alt="\begin{equation}\label{eq:spectral-power-sums}
+  p_1(w) =  p_2(w) =  p_3(w) =  0 .
+\end{equation}" loading="lazy"></div>
 <p>This is the canonical statement: it carries no <code class="language-math math-inline">z</code>-dependence at all. The color tube coordinates are the <em>shifted</em> chart <code class="language-math math-inline">c_k = w_k - z</code>, and every <code class="language-math math-inline">z</code>-dependent term in the equations below is an artifact of that shift. Transporting <a href="../../../../../en/quantum-observable-universe/#eq:spectral-power-sums"><code class="language-math math-inline">p_m(w) = 0</code></a> through <code class="language-math math-inline">w_k = c_k + z</code> forces the tube-chart power sums to the closed values</p>
 <pre><code class="language-math math-display">  p_1(c) = -5z, \qquad p_2(c) = 5z^2, \qquad p_3(c) = -5z^3,</code></pre>
 <p>that is <code class="language-math math-inline">p_m(c) = (-1)^m \, 5 \, z^m</code>. The three shift laws and this transport are proved, as is the corresponding shift for the three-variable <a href="../../../../../en/quantum-observable-universe/#eq:color-tube-cubic">color tube cubic</a> and its Vieta rows.</p>
 <p>The Bring's surface constraints take the following form in color tube coordinates.</p>
 <p><strong>Spacetime recovery.</strong>
 Substituting into <code class="language-math math-inline">z = S/D</code> (equation <a href="../../../../../en/quantum-observable-universe/#eq:z-from-SD"><code class="language-math math-inline">z = S/D</code></a>) yields <code class="language-math math-inline">z(\chi_\zeta(c) - z) = p_1(c) + 4z</code>, which rearranges to</p>
-<p><a id="eq:spacetime-recovery"></a></p>
-<pre><code class="language-math math-display">z^2 - (\chi_\zeta(c) - 4)z + p_1(c) =  0.</code></pre>
+<div class="fa-tex"><a id="eq:spacetime-recovery"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-1.svg" alt="\begin{equation}\label{eq:spacetime-recovery}
+  z^2 - (\chi_\zeta(c) - 4)z + p_1(c) =  0.
+\end{equation}" loading="lazy"></div>
 <p>Thus the shifted data <code class="language-math math-inline">(p_1(c), \chi_\zeta(c))</code> determines the spacetime coordinate <code class="language-math math-inline">z</code> implicitly.</p>
 <p><strong>Shifted quadric.</strong>
 Substituting <code class="language-math math-inline">w_k = c_k + z</code> into the quadric gives</p>
-<p><a id="eq:shifted-quadric"></a></p>
-<pre><code class="language-math math-display">h_2(c) + zp_1(c) + 2z^2 =  0,</code></pre>
+<div class="fa-tex"><a id="eq:shifted-quadric"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-2.svg" alt="\begin{equation}\label{eq:shifted-quadric}
+  h_2(c) + zp_1(c) + 2z^2 =  0,
+\end{equation}" loading="lazy"></div>
 <p>or equivalently <code class="language-math math-inline">\sigma b + rg = -z(\sigma + r + g + b) - 2z^2</code>.</p>
 <p><strong>Shifted cubic.</strong>
 Substituting <code class="language-math math-inline">w_k = c_k + z</code> into the cubic gives</p>
-<p><a id="eq:shifted-cubic"></a></p>
-<pre><code class="language-math math-display">h_3(c) + z(p_1(c)^2 - 2h_2(c))
-  + 3z^2p_1(c) + 4z^3 =  0.</code></pre>
+<div class="fa-tex"><a id="eq:shifted-cubic"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-3.svg" alt="\begin{equation}\label{eq:shifted-cubic}
+  h_3(c) + z(p_1(c)^2 - 2h_2(c))
+  + 3z^2p_1(c) + 4z^3 =  0.
+\end{equation}" loading="lazy"></div>
 <p>Eliminating <code class="language-math math-inline">h_2(c)</code> via the shifted quadric yields the <em>reduced cubic</em>:</p>
-<p><a id="eq:reduced-cubic"></a></p>
-<pre><code class="language-math math-display">h_3(c) + zp_1(c)^2 + 5z^2p_1(c) + 8z^3 =  0.</code></pre>
+<div class="fa-tex"><a id="eq:reduced-cubic"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-4.svg" alt="\begin{equation}\label{eq:reduced-cubic}
+  h_3(c) + zp_1(c)^2 + 5z^2p_1(c) + 8z^3 =  0.
+\end{equation}" loading="lazy"></div>
 <p>All three equations are polynomials over <code class="language-math math-inline">\mathbb{Z}</code> in <code class="language-math math-inline">z, r, g, b, \sigma</code>. They define affine varieties over <code class="language-math math-inline">\mathbb{Z}</code> and descend to <code class="language-math math-inline">\mathbb{F}_\mathfrak{p}</code> for every prime <code class="language-math math-inline">\mathfrak{p} \ne 5</code>.</p>
 <p><strong>The same three equations in spectral coordinates.</strong>
 Transported to the resolvents <code class="language-math math-inline">w_k</code> via <code class="language-math math-inline">c_k = w_k - z</code> (with <code class="language-math math-inline">(\sigma, c_r, c_g, c_b) = (w_1 - z, w_2 - z, w_3 - z, w_4 - z)</code>), each equation becomes <strong><code class="language-math math-inline">z</code>-free</strong> — every <code class="language-math math-inline">z</code> above cancels identically:</p>

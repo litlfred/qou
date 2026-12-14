@@ -1479,11 +1479,11 @@
           "heading": false
         },
         {
-          "term": "hodge correlators",
+          "term": "corh",
           "heading": false
         },
         {
-          "term": "corh",
+          "term": "hodge correlators",
           "heading": false
         },
         {
@@ -2043,19 +2043,19 @@
       "heading": false
     },
     {
-      "term": "point hodge",
-      "heading": false
-    },
-    {
       "term": "modulo shuﬄe",
       "heading": false
     },
     {
-      "term": "hodge realization",
+      "term": "point hodge",
       "heading": false
     },
     {
-      "term": "r-mixed hodge",
+      "term": "double shuﬄe",
+      "heading": false
+    },
+    {
+      "term": "hodge realization",
       "heading": false
     }
   ],

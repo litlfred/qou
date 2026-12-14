@@ -504,11 +504,11 @@
           "heading": false
         },
         {
-          "term": "unipotent character",
+          "term": "monoidal trace",
           "heading": false
         },
         {
-          "term": "monoidal trace",
+          "term": "unipotent character",
           "heading": false
         },
         {
@@ -752,11 +752,11 @@
           "heading": false
         },
         {
-          "term": "ind mathcal",
+          "term": "presentable infty",
           "heading": false
         },
         {
-          "term": "presentable infty",
+          "term": "ind mathcal",
           "heading": false
         },
         {
@@ -816,11 +816,11 @@
           "heading": false
         },
         {
-          "term": "calculates mathop",
+          "term": "object otimes",
           "heading": false
         },
         {
-          "term": "object otimes",
+          "term": "calculates mathop",
           "heading": false
         },
         {
@@ -1147,11 +1147,11 @@
           "heading": false
         },
         {
-          "term": "ind mathcal",
+          "term": "otimes mathcal",
           "heading": false
         },
         {
-          "term": "otimes mathcal",
+          "term": "ind mathcal",
           "heading": false
         },
         {
@@ -1239,11 +1239,11 @@
           "heading": false
         },
         {
-          "term": "stacks characterized",
+          "term": "sim mathcal",
           "heading": false
         },
         {
-          "term": "sim mathcal",
+          "term": "stacks characterized",
           "heading": false
         },
         {

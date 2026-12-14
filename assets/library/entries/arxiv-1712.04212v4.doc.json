@@ -332,11 +332,11 @@
           "heading": false
         },
         {
-          "term": "equation eta",
+          "term": "geq eta",
           "heading": false
         },
         {
-          "term": "geq eta",
+          "term": "equation eta",
           "heading": false
         },
         {
@@ -388,15 +388,15 @@
           "heading": false
         },
         {
+          "term": "frac lambda",
+          "heading": false
+        },
+        {
           "term": "dfrac lambda",
           "heading": false
         },
         {
           "term": "geq lambda",
-          "heading": false
-        },
-        {
-          "term": "kappa right",
           "heading": false
         }
       ],

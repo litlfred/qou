@@ -156,11 +156,11 @@
           "heading": false
         },
         {
-          "term": "global monodromy",
+          "term": "ode",
           "heading": false
         },
         {
-          "term": "ode",
+          "term": "global monodromy",
           "heading": false
         },
         {
@@ -208,11 +208,11 @@
           "heading": false
         },
         {
-          "term": "mixed hodge",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "mixed hodge",
           "heading": false
         },
         {
@@ -372,7 +372,7 @@
           "heading": false
         },
         {
-          "term": "higgs bundles",
+          "term": "moduli stack",
           "heading": false
         }
       ],
@@ -404,11 +404,11 @@
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "omega",
           "heading": false
         },
         {
-          "term": "omega",
+          "term": "partition function",
           "heading": false
         },
         {
@@ -561,11 +561,11 @@
       "heading": false
     },
     {
-      "term": "higgs bundles",
+      "term": "mathbb times",
       "heading": false
     },
     {
-      "term": "mathbb times",
+      "term": "higgs bundles",
       "heading": false
     },
     {

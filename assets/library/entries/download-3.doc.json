@@ -347,11 +347,11 @@
           "heading": false
         },
         {
-          "term": "cyclic cohomology",
+          "term": "cech complex",
           "heading": false
         },
         {
-          "term": "cech complex",
+          "term": "cyclic cohomology",
           "heading": false
         },
         {
@@ -797,11 +797,11 @@
           "heading": false
         },
         {
-          "term": "algebra cohomology",
+          "term": "cochain",
           "heading": false
         },
         {
-          "term": "cochain",
+          "term": "algebra cohomology",
           "heading": false
         },
         {
@@ -1059,11 +1059,11 @@
       "heading": true
     },
     {
-      "term": "lie algebra",
+      "term": "differential operator",
       "heading": false
     },
     {
-      "term": "differential operator",
+      "term": "lie algebra",
       "heading": false
     },
     {
@@ -1083,12 +1083,12 @@
       "heading": false
     },
     {
-      "term": "algebraic index",
-      "heading": true
-    },
-    {
       "term": "pseudo differential",
       "heading": false
+    },
+    {
+      "term": "algebraic index",
+      "heading": true
     },
     {
       "term": "cyclic cohomology",

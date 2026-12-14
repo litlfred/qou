@@ -589,6 +589,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "λµν",
+          "heading": false
+        },
+        {
           "term": "acta phys",
           "heading": false
         },
@@ -615,10 +619,6 @@
         {
           "term": "point functions",
           "heading": true
-        },
-        {
-          "term": "veltman",
-          "heading": false
         }
       ],
       "extract": "Three point functions The diﬀerences in the tree level plus counterterm contributions to the γWW and ZWW 1PI Green’s functions from the SM and the EChL are given by: −iV γW W (0+C)λµν + i bV γW W (0+C)λµν = −igswT γ λµν \" ∆ZW −∆g g # −ig3sw (p1µgλν −p1νgλµ) \u0014 a1 −a2 + a3 −a8 + a9 \u0015 −ig3sw (p2µgλν −p3νgλµ) a11 −iV ZW W (0+C)λµν + i bV ZW W (0+C)λµν = −igcwT Z λµν \" ∆ZW −∆g g + g2 c2 w a3 # −igcw (p1µgλν −p1νgλµ) \u0014",
@@ -643,11 +643,11 @@
       "heading": false
     },
     {
-      "term": "echl parameters",
+      "term": "frac nonumber",
       "heading": false
     },
     {
-      "term": "frac nonumber",
+      "term": "echl parameters",
       "heading": false
     },
     {

@@ -817,10 +817,6 @@
           "heading": false
         },
         {
-          "term": "spacetime symmetries",
-          "heading": false
-        },
-        {
           "term": "mathbb otimes",
           "heading": false
         },
@@ -829,15 +825,19 @@
           "heading": false
         },
         {
+          "term": "spacetime symmetries",
+          "heading": false
+        },
+        {
           "term": "inside mathbb",
           "heading": false
         },
         {
-          "term": "dimensional spacetime",
+          "term": "nilpotents omega",
           "heading": false
         },
         {
-          "term": "nilpotents omega",
+          "term": "dimensional spacetime",
           "heading": false
         }
       ],
@@ -881,11 +881,11 @@
           "heading": false
         },
         {
-          "term": "european physical",
+          "term": "mondragon",
           "heading": false
         },
         {
-          "term": "mondragon",
+          "term": "european physical",
           "heading": false
         }
       ],

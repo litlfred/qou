@@ -315,11 +315,11 @@
           "heading": false
         },
         {
-          "term": "ﬁelds",
+          "term": "factorization",
           "heading": false
         },
         {
-          "term": "factorization",
+          "term": "ﬁelds",
           "heading": false
         },
         {
@@ -366,7 +366,7 @@
           "heading": false
         },
         {
-          "term": "jak",
+          "term": "jil",
           "heading": false
         }
       ],
@@ -1206,10 +1206,6 @@
       "heading": false
     },
     {
-      "term": "conformal ﬁeld",
-      "heading": false
-    },
-    {
       "term": "fusion matrices",
       "heading": false
     },
@@ -1218,15 +1214,19 @@
       "heading": false
     },
     {
+      "term": "conformal ﬁeld",
+      "heading": false
+    },
+    {
       "term": "fusion matrix",
       "heading": false
     },
     {
-      "term": "primary ﬁelds",
+      "term": "s-channel conformal",
       "heading": false
     },
     {
-      "term": "s-channel conformal",
+      "term": "primary ﬁelds",
       "heading": false
     },
     {

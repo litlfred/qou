@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "optomechanics",
+          "term": "mechanical resonator",
           "heading": false
         },
         {
-          "term": "mechanical resonator",
+          "term": "optomechanics",
           "heading": false
         },
         {
@@ -892,11 +892,11 @@
           "heading": true
         },
         {
-          "term": "noise-free gain",
+          "term": "measured noise-free",
           "heading": false
         },
         {
-          "term": "measured noise-free",
+          "term": "noise-free gain",
           "heading": false
         },
         {

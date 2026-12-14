@@ -168,10 +168,6 @@
           "heading": false
         },
         {
-          "term": "ind delta",
-          "heading": false
-        },
-        {
           "term": "boxtimes delta",
           "heading": false
         },
@@ -185,6 +181,10 @@
         },
         {
           "term": "crystal iso",
+          "heading": false
+        },
+        {
+          "term": "tilde mathbf",
           "heading": false
         }
       ],
@@ -436,11 +436,11 @@
           "heading": false
         },
         {
-          "term": "mathsf ind",
+          "term": "underset boxtimes",
           "heading": false
         },
         {
-          "term": "underset boxtimes",
+          "term": "mathsf ind",
           "heading": false
         },
         {

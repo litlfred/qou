@@ -49,7 +49,7 @@
           "heading": false
         },
         {
-          "term": "particle physics",
+          "term": "cern",
           "heading": false
         }
       ],
@@ -100,7 +100,7 @@
           "heading": false
         },
         {
-          "term": "bsm",
+          "term": "lfu",
           "heading": false
         }
       ],
@@ -151,7 +151,7 @@
           "heading": false
         },
         {
-          "term": "ﬁrst row",
+          "term": "bmwc",
           "heading": false
         }
       ],
@@ -292,7 +292,7 @@
           "heading": false
         },
         {
-          "term": "boxes",
+          "term": "red",
           "heading": false
         }
       ],
@@ -320,11 +320,11 @@
           "heading": false
         },
         {
-          "term": "jhep",
+          "term": "doi",
           "heading": false
         },
         {
-          "term": "doi",
+          "term": "jhep",
           "heading": false
         },
         {
@@ -524,11 +524,11 @@
           "heading": false
         },
         {
-          "term": "jhep",
+          "term": "doi",
           "heading": false
         },
         {
-          "term": "doi",
+          "term": "jhep",
           "heading": false
         },
         {
@@ -671,11 +671,11 @@
       "heading": false
     },
     {
-      "term": "jhep",
+      "term": "physrevd",
       "heading": false
     },
     {
-      "term": "physrevd",
+      "term": "jhep",
       "heading": false
     },
     {

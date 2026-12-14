@@ -271,12 +271,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hecke",
-          "heading": true
-        },
-        {
           "term": "skein",
           "heading": false
+        },
+        {
+          "term": "hecke",
+          "heading": true
         },
         {
           "term": "variants",

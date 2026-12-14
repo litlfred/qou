@@ -410,8 +410,8 @@
           "heading": false
         },
         {
-          "term": "lie",
-          "heading": true
+          "term": "array right",
+          "heading": false
         }
       ],
       "extract": "In this section, by using Lemma [\\[l3.5\\]](#l3.5){reference-type=\"ref\" reference=\"l3.5\"}, we find a basis of Verma module over Lie algebras of coefficients of free conformal algebras. Let $\\mathcal {B}$ be a set of symbols. Let the locality function $N: \\mathcal {B}\\times \\mathcal {B}\\rightarrow \\mathbb{Z}_+$ be a constant, i.e. $N(a,b)\\equiv N$ for any $a, \\ b\\in \\mathcal {B}$. Let $X=\\{b(n)| \\ b\\in \\mathcal {B}, \\",

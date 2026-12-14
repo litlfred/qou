@@ -107,11 +107,11 @@
           "heading": false
         },
         {
-          "term": "uration",
+          "term": "godic",
           "heading": false
         },
         {
-          "term": "godic",
+          "term": "uration",
           "heading": false
         }
       ],
@@ -206,12 +206,12 @@
           "heading": false
         },
         {
-          "term": "hopf degree",
-          "heading": true
-        },
-        {
           "term": "longrightarrow mbox",
           "heading": false
+        },
+        {
+          "term": "hopf degree",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:mu-and-hopf label=\"sec:mu-and-hopf\"} The $\\bar{\\mu}$-invariants of $n$-component links in $S^3$ have been introduced by Milnor in [@Milnor54; @Milnor57] as invariants of links up to *link-homotopy*, recall that the link homotopy is a deformation of a link in $S^3$ which allows each component of the link to pass through itself but not through a different component. Clearly, this is a weaker equivalence than",

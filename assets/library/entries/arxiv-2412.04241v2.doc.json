@@ -703,12 +703,12 @@
           "heading": false
         },
         {
-          "term": "modules",
-          "heading": true
-        },
-        {
           "term": "order prime",
           "heading": false
+        },
+        {
+          "term": "modules",
+          "heading": true
         },
         {
           "term": "series coming",
@@ -847,11 +847,11 @@
           "heading": false
         },
         {
-          "term": "nahm equations",
+          "term": "boldsymbol",
           "heading": false
         },
         {
-          "term": "boldsymbol",
+          "term": "nahm equations",
           "heading": false
         },
         {
@@ -975,11 +975,11 @@
           "heading": false
         },
         {
-          "term": "infty inn",
+          "term": "frac ell",
           "heading": false
         },
         {
-          "term": "frac ell",
+          "term": "infty inn",
           "heading": false
         },
         {
@@ -1594,7 +1594,7 @@
           "heading": true
         },
         {
-          "term": "denominator",
+          "term": "q-holonomic",
           "heading": false
         }
       ],
@@ -2042,11 +2042,11 @@
           "heading": false
         },
         {
-          "term": "compositio math",
+          "term": "amnon besser",
           "heading": false
         },
         {
-          "term": "amnon besser",
+          "term": "compositio math",
           "heading": false
         },
         {
@@ -2113,20 +2113,20 @@
       "heading": false
     },
     {
+      "term": "naive habiro",
+      "heading": true
+    },
+    {
       "term": "power series",
       "heading": true
     },
     {
-      "term": "naive habiro",
+      "term": "p-completed habiro",
       "heading": true
     },
     {
       "term": "series eqref",
       "heading": false
-    },
-    {
-      "term": "p-completed habiro",
-      "heading": true
     },
     {
       "term": "admissible series",

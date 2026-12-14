@@ -923,11 +923,11 @@
           "heading": false
         },
         {
-          "term": "theory phys",
+          "term": "energy phys",
           "heading": false
         },
         {
-          "term": "energy phys",
+          "term": "theory phys",
           "heading": false
         },
         {
@@ -980,11 +980,11 @@
       "heading": false
     },
     {
-      "term": "series φσj",
+      "term": "knot cite",
       "heading": false
     },
     {
-      "term": "knot cite",
+      "term": "series φσj",
       "heading": false
     },
     {
@@ -1012,12 +1012,12 @@
       "heading": false
     },
     {
-      "term": "series ϕσj",
-      "heading": true
-    },
-    {
       "term": "resurgent structure",
       "heading": false
+    },
+    {
+      "term": "series ϕσj",
+      "heading": true
     }
   ],
   "pageLabels": [

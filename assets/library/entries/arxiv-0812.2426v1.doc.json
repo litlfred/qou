@@ -547,11 +547,11 @@
           "heading": false
         },
         {
-          "term": "turaev-viro invariant",
+          "term": "hopf diagrams",
           "heading": false
         },
         {
-          "term": "hopf diagrams",
+          "term": "turaev-viro invariant",
           "heading": false
         }
       ],
@@ -595,11 +595,11 @@
           "heading": false
         },
         {
-          "term": "centralizable",
+          "term": "idx",
           "heading": false
         },
         {
-          "term": "idx",
+          "term": "centralizable",
           "heading": false
         }
       ],
@@ -1269,7 +1269,7 @@
           "heading": false
         },
         {
-          "term": "bimonad",
+          "term": "widetilde mathrm",
           "heading": false
         }
       ],
@@ -1537,11 +1537,11 @@
       "heading": false
     },
     {
-      "term": "autonomous mathcal",
+      "term": "leftidx vee",
       "heading": false
     },
     {
-      "term": "leftidx vee",
+      "term": "autonomous mathcal",
       "heading": false
     },
     {
@@ -1573,11 +1573,11 @@
       "heading": false
     },
     {
-      "term": "dim mathcal",
+      "term": "tau mathcal",
       "heading": false
     },
     {
-      "term": "tau mathcal",
+      "term": "dim mathcal",
       "heading": false
     }
   ],

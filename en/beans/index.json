@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2508,
+      "count": 2507,
       "unit": "open beans"
     }
   },
@@ -9902,7 +9902,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T15:52:43Z",
-      "updatedAt": "2026-11-30T12:00:42Z",
+      "updatedAt": "2026-12-14T16:36:27Z",
       "preview": "q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stokes.lean has it as a default field. Searched fluid-dynamics/ and stochastic-mechanics/ for a diffusion coefficient, eta/s or horizon condition fixing nu: nothing found (negative is about those surfaces). Candidate: Nelson diffusion hbar/(2m) has the same 1/2 but governs an osmotic term of an inviscid fluid. Open; do not",
       "file": "beans/defs/qou-0nqs--gap-derive-nu-q-hbar-q2-or-record-it-as-a-modellin.md",
       "page": "qou-0nqs/"
@@ -11388,14 +11388,14 @@
     {
       "id": "qou-165j",
       "title": "Result-completeness drain: mass-theory q–z disagreements and untracked conjectures (7 items)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-8lxd",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:32:37Z",
-      "updatedAt": "2026-12-07T23:32:37Z",
+      "updatedAt": "2026-12-14T16:29:35Z",
       "preview": "Claimed by project thread 'Drain mass-theory proofs, blocks q–z' (session https://claude.ai/code/session_01Qmmkt7HwryZ7QMPcdFsS6q), 2026-12-07. From scripts/result-completeness-ratchet.py on main a30b40654. Excludes blocks touched by open PRs #13189, #13059, #13027, #10305 and the 14 fail verdicts recorded by the Lean-backing thread (#13135), which await owner cards.\n\nDisagreements (fix needs an i",
       "file": "beans/defs/qou-165j--result-completeness-drain-mass-theory-qz-disagreem.md",
       "page": "qou-165j/"
@@ -11429,6 +11429,21 @@
       "preview": "Done earlier this turn, retroactively claimed. #4834 was complete work stalled on two unanswered sibling asks. Answered both: (a) #4834 touches neither bar-apply-transfer.lean nor QOU/Hecke/ (36 files, only 2 .lean) so #4886 proceeds; (b) #4857's premise inverted zRank_bar_sub, which holds for EVERY rank -- it excludes convention C but does not select D, so a bar-law field on the H4 trace is an ex",
       "file": "beans/defs/qou-16nw--unblock-4834s-two-stalled-sibling-asks-4886-overla.md",
       "page": "qou-16nw/"
+    },
+    {
+      "id": "qou-16oq",
+      "title": "Formalise content-genfun-palindromic C_n(1) = I(n) in Lean",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T14:25:24Z",
+      "updatedAt": "2026-12-14T16:55:04Z",
+      "preview": "prop content-genfun-palindromic cites C_n(1) = Σ f^λ = I(n) (number of involutions, via RSK) to stanley1999 Cor. 7.13.9. Palindromicity, first moment and (q-1)^2 divisibility are proved in the sibling Lean for all n. Formalise the involution count, ring-first, no sorry.\n\n\n2026-12-14: claimed by thread 'Add more sibling to proof drain' on branch claude/formalize-cited-1214 (owner: \"Do the formaliza",
+      "file": "beans/defs/qou-16oq--formalise-content-genfun-palindromic-c-n1-in-in-le.md",
+      "page": "qou-16oq/"
     },
     {
       "id": "qou-16ph",
@@ -15589,14 +15604,14 @@
     {
       "id": "qou-306p",
       "title": "Four QA checkers are unconditional n/a stubs — 8949 sidecar entries with zero information, two of them named proof-build-green / proof-no-axiom-growth; and they dilute the published M5 by 30-47 pp",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-27T10:33:43Z",
-      "updatedAt": "2026-12-07T19:10:00Z",
+      "updatedAt": "2026-12-14T17:06:00Z",
       "preview": "Measured 2026-09-27 on `main`-derived branch + platform pin `37a36ce`.\n\n## Four checkers whose entire body is `return { result: \"n/a\", hits: [] }`\n\nFound by parsing every `export function check*` in\n`cat-harness/content/pipeline/qa-checkers*.ts` and keeping those with exactly\none `return`, which returns `n/a`:\n\n| criterion | checker, `qa-checkers-extended.ts` | self-documenting? |\n|---|---|---|\n| ",
       "file": "beans/defs/qou-306p--four-qa-checkers-are-unconditional-na-stubs-8949-s.md",
       "page": "qou-306p/"
@@ -15996,14 +16011,14 @@
     {
       "id": "qou-377n",
       "title": "GAP: self-consistent tower star formula as a quark gap equation (Lambda/f_pi option B)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T17:39:31Z",
-      "updatedAt": "2026-12-13T17:39:31Z",
+      "updatedAt": "2026-12-14T00:13:00Z",
       "preview": "Follows qou-jpyb (CAL to force scale). Owner 'A B C' 2026-12-13. Scope is in docs/audits/2026-12-13-cal-to-force-scale-map.md §12d (PR 14065). Lean first: (1) the fixed-point map Sigma -> sum_lambda w_lambda (Delta_lambda - Sigma)^-1 over a field; (2) a positive fixed point for the untruncated Bratteli tower over an ordered field; (3) only then, whether it is a dimensionless number comparable with",
       "file": "beans/defs/qou-377n--gap-self-consistent-tower-star-formula-as-a-quark.md",
       "page": "qou-377n/"
@@ -16332,7 +16347,7 @@
     {
       "id": "qou-3cez",
       "title": "RC drain: categorical-lichnerowicz (agreement stale)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-u3jb",
@@ -19881,14 +19896,14 @@
     {
       "id": "qou-4r7w",
       "title": "Formalise in Lean the cited result lem:feynman-eigenbasis-decomposition (provedIn jimbo1986)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-14T17:41:19Z",
       "preview": "Block `lem:feynman-eigenbasis-decomposition` (folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition.ts) is provedIn `jimbo1986` (main theorem specialised to N = 2: U_q(sl_2) and H_n(q) double-centralise on V^{⊗n} (dim V = 2), decomposing V^{⊗n} over two-row partitions λ ⊢ n (ℓ(λ) ≤ 2)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then need",
       "file": "beans/defs/qou-4r7w--formalise-feynman-eigenbasis-decomposition-in-lean.md",
       "page": "qou-4r7w/"
@@ -19920,7 +19935,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:15Z",
-      "updatedAt": "2026-12-12T16:05:00Z",
+      "updatedAt": "2026-12-14T17:06:00Z",
       "preview": "Size M. Owner ruling 2026-10-04 (decision 11): QA sidecars use cat-harness qa-reports. README markers via readme:sync:check. Audit 786 .tex tables vs 444 table blocks and REPORT tables that exist only in .tex; never drop content.\n\nOwner hard rule: no math or physics content is changed. Every story ends with a parity check: block, chapter and .lean counts unchanged, statements byte-identical by has",
       "file": "beans/defs/qou-4rhu--s3-conform-to-the-folio-init-layout-qa-results-to.md",
       "page": "qou-4rhu/"
@@ -22055,6 +22070,21 @@
       "page": "qou-5k8x/"
     },
     {
+      "id": "qou-5l36",
+      "title": "OWNER CALL: production arm_4 Coulomb uses c = 1, not the ruled c = q0^2 (2026-12-04); within-isobar slope wants ~0.88",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T21:08:59Z",
+      "updatedAt": "2026-12-14T21:09:05Z",
+      "preview": "arm_4 ec_single_yukawa uses r0_pi_fm = lambda_pi (c = 1), while the 2026-12-04 ruling (owner-rulings rows 137, 142) set c = q0^2 and coulomb_energy.py defaults to q0sq. T5: every c != 1 (c_fcc, q0^2, (3/2)^(1/3)) worsens binding 8-12x with other terms held. T4/T9: Coulomb-shaped Z-slope ~14 % too weak (c ~ 0.88); mirror benchmark picks r0_FCC 1.172 fm. Downstream impact table: PREREGISTRATION.md A",
+      "file": "beans/defs/qou-5l36--owner-call-production-arm-4-coulomb-uses-c-1-not-t.md",
+      "page": "qou-5l36/"
+    },
+    {
       "id": "qou-5l3l",
       "title": "RC drain: pawlowski-leitner-basis (agreement disagree)",
       "status": "completed",
@@ -23479,7 +23509,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T22:17:40Z",
-      "updatedAt": "2026-12-13T22:33:11Z",
+      "updatedAt": "2026-12-14T10:42:00Z",
       "preview": "E4 (issue #14215, PR #14219) shows every S5-equivariant map pi1(Bring) -> B_n has writhe zero on every loop: the abelianised reading fails (trivial and sign characters absent from H1 = 2*(2,1^3); Lean twisted_equivariant_eq_zero). Open: a non-abelian equivariant map, or a reason none exists. Also open: role of (H1 (x) sgn)_{S5} = Z/5 (a sign-equivariant mod-5 label survives). Equivariant AGMV sect",
       "file": "beans/defs/qou-60sp--gap-s5-equivariant-non-abelian-map-pi1bring-b-n-e4.md",
       "page": "qou-60sp/"
@@ -24098,6 +24128,21 @@
       "preview": "Found while starting the general-n Gram determinant (the Schur-element product\nformula), which is the binding constraint left after bricks 1-4 of qou-s7z2. I\nwent to build ON the corpus's Schur-element work and found the content-block\ncopy is hollow.\n\n## Measured, in Lean, not by reading\n\nAppended adversarial probes to a copy of\n`content/quantum-observable-universe/mass-theory/y-lambda-closed-form",
       "file": "beans/defs/qou-6a7w--hollow-the-y-lambda-wenzl-bridge-content-block-lea.md",
       "page": "qou-6a7w/"
+    },
+    {
+      "id": "qou-6amf",
+      "title": "Algebraic Podleś: V simple implies End(V⊗V) = R×R for Hopf quotients of O_q(SL2)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-xp08",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T21:25:00Z",
+      "updatedAt": "2026-12-14T21:25:00Z",
+      "preview": "Tracks conj:fusion-from-simple-fundamental-object (PR #14406). Prove in Lean, ring-first, over a\nfield with q² ≠ 1 (or q not a root of unity): for a Hopf quotient H of O_q(SL2) with End_H(V) = k,\nEnd_H(V⊗V) = span{id, e}. Owner card 2026-12-14 \"Algebraic lemma we need\".\n\nPlan and partial results: docs/audits/2026-12-14-algebraic-podles.md (reduction to End_H(W) = k;\nBorel check; q-normaliser colla",
+      "file": "beans/defs/qou-6amf--algebraic-podles-simple-v-gives-full-coaction.md",
+      "page": "qou-6amf/"
     },
     {
       "id": "qou-6au4",
@@ -24816,7 +24861,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:45:35Z",
-      "updatedAt": "2026-12-13T22:05:42Z",
+      "updatedAt": "2026-12-13T22:58:47Z",
       "preview": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/three-strand-port-cap.ts` (conj:three-strand-port-cap, \"Three-strand port cap of the production binding\"). Lean carrier: `QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved re",
       "file": "beans/defs/qou-6ldx--settle-conjthree-strand-port-cap-three-strand-port.md",
       "page": "qou-6ldx/"
@@ -25193,7 +25238,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:30:26Z",
-      "updatedAt": "2026-12-08T01:46:18Z",
+      "updatedAt": "2026-12-14T15:03:22Z",
       "preview": "Claimed by session cse_01Qmmkt6GDuj7Rv61te1Yp3G, thread 'Drain mass-theory proofs, blocks a–h' (claude.ai/code/session_01Qmmkt6GDuj7Rv61te1Yp3G), 2026-12-07T23:45Z. Scope: mass-theory blocks a–h in docs/audits/result-completeness-baseline.json (agreement disagree). Excluded: blocks touched by open PRs #13027, #13061, #13189.\n\nBlocks:\n- alpha-shift-torus-knot\n- binding-period-involution-statistic\n-",
       "file": "beans/defs/qou-6q2c--drain-ah-mass-theory-21-blocks-whose-narrative-and.md",
       "page": "qou-6q2c/"
@@ -25966,7 +26011,7 @@
     {
       "id": "qou-725b",
       "title": "RC drain: q-casimir-exists (agreement disagree)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-kmab",
@@ -26003,7 +26048,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T21:00:00Z",
-      "updatedAt": "2026-12-11T20:49:37Z",
+      "updatedAt": "2026-12-14T17:05:00Z",
       "preview": "Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rules 1 and 4). prop:canonical-closure-torus-chain is now conj:canonical-closure-torus-chain; its Lean-proved part (unimodular Seifert form, continuant of T(2,2g+1)) is prop:torus-knot-seifert-alexander (Lean torus_knot_seifert_alexander). Open: (i) the chain form and exponent table of t",
       "file": "beans/defs/qou-72du--canonical-closure-torus-chain-conjecture.md",
       "page": "qou-72du/"
@@ -27303,7 +27348,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T20:19:55Z",
-      "updatedAt": "2026-12-13T22:17:06Z",
+      "updatedAt": "2026-12-14T10:39:43Z",
       "preview": "Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg_z P + n - 1 (card 'Adopt, citing MFW'), then said 'lean prove'. Proved in Lean (PR 14190): every particle word by kernel decide (QOU/StandardModel/CrossingEnergyTraceDegree.lean) and d(sigma0^m) = m for all m (TwoStrandLadderTraceDegree.lean). OPEN: the general statements (1) d <= p+m for every word (Morton 1986, Fran",
       "file": "beans/defs/qou-7lyl--gap-lean-proof-that-the-homfly-trace-degree-equals.md",
       "page": "qou-7lyl/"
@@ -37931,7 +37976,7 @@
     {
       "id": "qou-b23c",
       "title": "RC drain: quantum-weyl-colour-swap (agreement unreviewed)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-kmab",
@@ -39765,14 +39810,14 @@
     {
       "id": "qou-bnq7",
       "title": "[REST S-REST-4] Route uploads/ out",
-      "status": "in-progress",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:59Z",
-      "updatedAt": "2026-12-12T16:05:00Z",
+      "updatedAt": "2026-12-14T16:35:00Z",
       "preview": "From the REST migration analysis (2026-10-04), story S-REST-4. Full report: docs/audits/2026-10-04-workplan-and-migration/REST_report.md.\n\n4. S-REST-4: Route uploads/ out. - Scope: 8 platform PDFs → cat-harness library, 7 WHO → smart-base. - Done when: every PDF's sha256 is found in its destination entry's record, and qou `uploads/` holds only the keep marker. - Size S.\n\nOwner hard rule: no math o",
       "file": "beans/defs/qou-bnq7--rest-s-rest-4-4-s-rest-4-route-uploads-out-scope-8.md",
       "page": "qou-bnq7/"
@@ -40057,7 +40102,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:05:00Z",
-      "updatedAt": "2026-12-13T16:34:07Z",
+      "updatedAt": "2026-12-13T23:52:00Z",
       "preview": "Arc bk-crossing-coordination, item 3b→1 crux (PR #5346). The mass/binding ℏ_q-rung split was\nattacked in `computations/binding_mass_rung_derivation_probe.py` /\n`docs/audits/2026-08-21-binding-mass-rung-derivation.md`. What CLOSED:\n\n- **Traced** — the mass multiplier's `1/ℏ_q²` is the CAL-2 muon-anchor cusp factor\n  (`m_μ/m_e = Vol(4₁)/ℏ_q²`), not a free choice; the binding ansatz `B = m_e·Vol·M` d",
       "file": "beans/defs/qou-brng--derive-saturated-binding-fraction-equals-hbarq-sq.md",
       "page": "qou-brng/"
@@ -42986,8 +43031,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:20:00Z",
-      "updatedAt": "2026-12-13T12:22:47Z",
-      "preview": "User, 2026-12-04 15:04Z, verbatim: \"you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here\".\n\n**HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**\n\n**Purpose.** When the QOU project coordinator is recycled, a fresh coordinator reads THI",
+      "updatedAt": "2026-12-13T23:00:00Z",
+      "preview": "User, 2026-12-04 15:04Z, verbatim: \"you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here\".\n\n**SUPERSEDED 2026-12-13: read qou-ho13 (beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md) first. This bean stays as history; its section 0 standing rules still apply.**\n\n**HANDOVER 202",
       "file": "beans/defs/qou-cohd--handoff-qou-project-coordinator-swarm-state-2026-12-04.md",
       "page": "qou-cohd/"
     },
@@ -50100,6 +50145,23 @@
       "page": "qou-fbit/"
     },
     {
+      "id": "qou-fbqu",
+      "title": "GAP: arm_4 deformation source (FCC polarisation beta2) disagrees with the shell's own beta* (rho 0.53)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [
+        "qou-hgo4"
+      ],
+      "createdAt": "2026-12-14T21:09:00Z",
+      "updatedAt": "2026-12-14T21:09:40Z",
+      "preview": "T16: rare earths median beta2 0.256 vs beta* 0.35, actinides 0.20 vs 0.25, Pb 0.02 vs 0.10. T7: Z=82 step excess follows exp(-theta^2) damping of Hg/Po (r = 0.991); T12: no single damping exponent serves binding and decays. Blocked on the stiffness bean. PR #14257, computations/probes/heavy_overbinding_macroscopic/ (PREREGISTRATION.md, RESULTS.md). Thread 'Pinpoint outstanding decay, binding and m",
+      "file": "beans/defs/qou-fbqu--gap-arm-4-deformation-source-fcc-polarisation-beta.md",
+      "page": "qou-fbqu/"
+    },
+    {
       "id": "qou-fbrp",
       "title": "Wire weak-isospin T3 into hypercharge Y=2(Q-I3) and the sin^2theta_W normalization. Consumes #4597 Milnor mu-bar_123=Y + #4561 writhe->I3. Closes the electroweak-mixing leg of the convergence.",
       "status": "completed",
@@ -50307,7 +50369,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:17Z",
-      "updatedAt": "2026-12-07T19:10:00Z",
+      "updatedAt": "2026-12-14T17:13:00Z",
       "preview": "Size S. Geometry, section formats, theorem styles, table style, Lean status marks move to folio-assistant-sci. qou's notation macros (frakr, ordw, bigbowtie, pp, yng, ...) stay with qou content.\n\nOwner hard rule: no math or physics content is changed. Every story ends with a parity check: block, chapter and .lean counts unchanged, statements byte-identical by hash, witnesses unchanged.\n\n\n## Scope ",
       "file": "beans/defs/qou-feso--s7-home-folio-assistant-sci-move-reusable-pdf-styl.md",
       "page": "qou-feso/"
@@ -54210,7 +54272,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-11-27T22:05:07Z",
-      "updatedAt": "2026-12-04T01:29:28Z",
+      "updatedAt": "2026-12-14T12:00:00Z",
       "preview": "Split out of qou-yslf on 2026-11-27 (branch claude/equivariant-triangulation-2026-11-27). Given a compact Riemann surface X with a holomorphic action of a finite group G, and a triangulation of X/G with every branch value a vertex: show X is homeomorphic to the voltage lift (MathlibExt/VoltageLift.lean, liftPerm) of that triangulation along the monodromy voltages, with face voltages trivial and vo",
       "file": "beans/defs/qou-gu23--gap-monodromy-of-a-branched-g-cover-as-a-voltage-m.md",
       "page": "qou-gu23/"
@@ -54603,7 +54665,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-13T16:34:07Z",
+      "updatedAt": "2026-12-13T23:52:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-h1e0--gap-production-strong-part-is-short-once-the-coulo.md",
       "page": "qou-h1e0/"
@@ -55704,6 +55766,23 @@
       "page": "qou-hgm6/"
     },
     {
+      "id": "qou-hgo4",
+      "title": "GAP: derive a deformation stiffness (surface + Coulomb) so the deformed shell energy can be minimised",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-2tzh",
+      "blocking": [
+        "qou-fbqu"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T21:08:58Z",
+      "updatedAt": "2026-12-14T21:09:40Z",
+      "preview": "Diagnosis T13/T16: the D18 deformed folded-Yukawa shell energy at arm_4's beta2 fixes Pb Q_alpha (-3.4 -> +0.5 MeV) but worsens Q_alpha/Q_beta and deformed regions; at the well's zero-stiffness beta* everything is worse (binding 0.83 %). arm_4 beta2 vs beta*: Spearman 0.53. Brack et al. 1972 minimise E_macro(beta) + dE_shell(beta); the corpus has no derived E_s, E_C stiffness (DeformedShellQuadrup",
+      "file": "beans/defs/qou-hgo4--gap-derive-a-deformation-stiffness-surface-coulomb.md",
+      "page": "qou-hgo4/"
+    },
+    {
       "id": "qou-hh9q",
       "title": "F2 the n=3 term: is it FORCED by the derived n=2 and n=4 anchors?",
       "status": "completed",
@@ -56399,6 +56478,21 @@
       "preview": "Once registered, cite at the q-Borel kernel level file as a second explicit connection-formula precedent alongside the RSZ entry, which the corpus itself records as inapplicable to a single-slope module.\n\nSource: `library/arxiv-1404.2541v1/1404.2541v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; th",
       "file": "beans/defs/qou-hnuw--cite-14042541v1pdf-at-contentquantum-observable-un.md",
       "page": "qou-hnuw/"
+    },
+    {
+      "id": "qou-ho13",
+      "title": "Handover: QOU swarm state (2026-12-13; each thread keeps its own section)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-swrm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T23:00:00Z",
+      "updatedAt": "2026-12-14T12:11:29Z",
+      "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
+      "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
+      "page": "qou-ho13/"
     },
     {
       "id": "qou-hok7",
@@ -57944,7 +58038,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T21:33:02Z",
-      "updatedAt": "2026-12-13T21:37:36Z",
+      "updatedAt": "2026-12-14T09:59:00Z",
       "preview": "conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every readout built from weight-space traces (EquivariantReadoutChargeSymmetric.lean). Open: (1) Schur's lemma block form 1 (x) M for H_n(q) on (C^2)^{(x)n} is numerical only (Dec 3 probe); (2) production strong part uses a classical preferred-sublattice placement, not covered. Owner call needed on how to record the conjecture",
       "file": "beans/defs/qou-i9et--strong-charge-symmetry-formalise-schur-block-form.md",
       "page": "qou-i9et/"
@@ -58676,14 +58770,14 @@
     {
       "id": "qou-igyy",
       "title": "Result-completeness drain: mass-theory q–z agreement reviews (24 items)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-8lxd",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:32:37Z",
-      "updatedAt": "2026-12-07T23:32:37Z",
+      "updatedAt": "2026-12-14T16:29:35Z",
       "preview": "Claimed by project thread 'Drain mass-theory proofs, blocks q–z' (session https://claude.ai/code/session_01Qmmkt7HwryZ7QMPcdFsS6q), 2026-12-07. From scripts/result-completeness-ratchet.py on main a30b40654. Excludes blocks touched by open PRs #13189, #13059, #13027, #10305 and the 14 fail verdicts recorded by the Lean-backing thread (#13135), which await owner cards.\n\nIndependent agreement reviews",
       "file": "beans/defs/qou-igyy--result-completeness-drain-mass-theory-qz-agreement.md",
       "page": "qou-igyy/"
@@ -61891,6 +61985,21 @@
       "page": "qou-jom1/"
     },
     {
+      "id": "qou-joo1",
+      "title": "Conjecture: the aether lattice is the photon mode lattice (source of the 1/pi loop measure)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T21:00:00Z",
+      "updatedAt": "2026-12-14T21:00:00Z",
+      "preview": "Owner card 2026-12-14 20:52Z, option \"Aether as photon mode lattice\" on \"Which route should the\nLamb search take for the 1/pi loop measure?\". Thread \"Write the Lamb shift paper remark\".\n\n**Conjecture (working, not derived).** The one-photon modes are the characters of the translation\nlattice Z^3 of the fixed-q0 aether lattice of N64 (spacing a), with the lattice Laplacian symbol\nsum_i (2 - z_i - z",
+      "file": "beans/defs/qou-joo1--conjecture-aether-lattice-is-the-photon-mode-lattice.md",
+      "page": "qou-joo1/"
+    },
+    {
       "id": "qou-joo5",
       "title": "14 sorry warnings: 2 open problems, 12 blocked on absent Mathlib theory",
       "status": "completed",
@@ -62606,14 +62715,14 @@
     {
       "id": "qou-jwjg",
       "title": "Planck-Reynolds dependants: restate with flow scale Re(N) = 2N (single chart)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-0nqs",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T22:16:47Z",
-      "updatedAt": "2026-12-07T22:16:47Z",
+      "updatedAt": "2026-12-14T16:36:27Z",
       "preview": "rem:planck-reynolds wrote Re_q = c_q hbar_q / nu_q = 2/(q-1), taking its velocity from the q-connection chart and nu_q from c_q = 1 units. With all three in one chart, Re = 2 per grain and Re(N) = 2N for a flow across N grains, with no dependence on q (docs/audits/2026-12-07-nu-q-which-half.md §8, Lean NuQWhichHalf.reynolds_single_chart).\n\nOwner, 2026-12-07: chose the q-connection chart (card 21:3",
       "file": "beans/defs/qou-jwjg--planck-reynolds-dependants-restated-with-flow-scale.md",
       "page": "qou-jwjg/"
@@ -62681,14 +62790,14 @@
     {
       "id": "qou-jyax",
       "title": "Formalise in Lean the cited result prop:hoefsmit-seminormal-form (provedIn hoefsmit1974)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-14T17:41:19Z",
       "preview": "Block `prop:hoefsmit-seminormal-form` (folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts) is provedIn `hoefsmit1974` (Ch. 2, Thm. 2.2.14 (seminormal matrix representation of Iwahori–Hecke algebras of type A on standard Young tableaux; see also wenzl1988, §2)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\"",
       "file": "beans/defs/qou-jyax--formalise-hoefsmit-seminormal-form-in-lean.md",
       "page": "qou-jyax/"
@@ -62799,6 +62908,21 @@
       "preview": "## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] sn_isotypic_specht_split: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, which",
       "file": "beans/defs/qou-k0iv--prove-snwedderburnpartitionbridgesn-isotypic-spech.md",
       "page": "qou-k0iv/"
+    },
+    {
+      "id": "qou-k0za",
+      "title": "GAP: bulk gap at the one-density Coulomb radius is not one vertex class (g_v -0.99, g_s +2.47 MeV)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T21:08:59Z",
+      "updatedAt": "2026-12-14T21:09:04Z",
+      "preview": "T10: under r0 = c_fcc lambda_pi the arm_4 binding gap is g_v = -0.987 +- 0.011, g_s = +2.47 +- 0.06 MeV (AME comparison only). a_vol = 14.76 splits exactly into b_pair 4.489, b_like 1.769, w_face 5.326, w_tet 1.577, w_hinge 0.484, oct 1.115; no class or half-class within 2 se. Volume and surface must move together (ratio 2.3x a uniform rescale). Bulk-share sibling (thread 'Work the open-problem at",
+      "file": "beans/defs/qou-k0za--gap-bulk-gap-at-the-one-density-coulomb-radius-is.md",
+      "page": "qou-k0za/"
     },
     {
       "id": "qou-k12x",
@@ -64231,7 +64355,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-21T07:30:00Z",
-      "updatedAt": "2026-11-28T23:31:27Z",
+      "updatedAt": "2026-12-14T10:15:28Z",
       "preview": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.\n\n**Statement.** The corpus has A5 (and the EM involution in S5 \\ A5) acting on the fibre P(V) ≅ CP¹ (`klein-bring-icosahedral-bridge`), not on the base curve M0. The genus-4 chain needs a faithful A5 action on M0, extending",
       "file": "beans/defs/qou-khmu--gap-g2-lift-the-a5-s5-action-from-the-fibre-cp1-to.md",
       "page": "qou-khmu/"
@@ -66304,14 +66428,14 @@
     {
       "id": "qou-lcr2",
       "title": "lean-cache-restore.sh reports 'not found on origin' for any fetch failure",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T14:33:07Z",
-      "updatedAt": "2026-12-07T13:50:00Z",
+      "updatedAt": "2026-12-14T17:00:00Z",
       "preview": "## 2026-12-03 — issue and PR opened\nRoot cause: git fetch ... 2>/dev/null; any failure (lock from a concurrent fetch in the shared shallow checkout, network, disk) was printed as 'not found on origin'. Fix: ls-remote --exit-code existence check, git's error printed on lookup/fetch failure (exit 2), private ref instead of FETCH_HEAD, one retry, new --check. Issue litlfred/qou#10987, PR #10989. Same",
       "file": "beans/defs/qou-lcr2--lean-cache-restore-reports-not-found-for-any-fetch-failure.md",
       "page": "qou-lcr2/"
@@ -67129,14 +67253,14 @@
     {
       "id": "qou-lpa6",
       "title": "Formalise in Lean the cited result prop:chirality-writhe-ribbon-derivation (provedIn mathas1999)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-14T17:41:19Z",
       "preview": "Block `prop:chirality-writhe-ribbon-derivation` (folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts) is provedIn `mathas1999` (Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}, giving ribbon-twist eigenvalue q^{2κ_λ/n}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV). Owner 2026-12-11, verbatim: \"external citat",
       "file": "beans/defs/qou-lpa6--formalise-chirality-writhe-ribbon-derivation-in-lean.md",
       "page": "qou-lpa6/"
@@ -72898,7 +73022,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-07T19:30:00Z",
+      "updatedAt": "2026-12-14T17:00:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"\\\"not proved here\\\" ---> we need to lean formalize all we rest upon, so its more that lean is pending/sorry\" and \"just say pending and link to rmk/section with explanation\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nQA class Q2 in folio/pipeline/qa-content-audit.ts: 42 hits (run 2026-12-03). Each ",
       "file": "beans/defs/qou-nnct--not-proved-here-say-pending-and-link-the-remark-qa.md",
       "page": "qou-nnct/"
@@ -73131,7 +73255,7 @@
     {
       "id": "qou-nqlw",
       "title": "RC drain: pontryagin-dual-coxeter-character (agreement stale)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-kmab",
@@ -75064,14 +75188,14 @@
     {
       "id": "qou-oarv",
       "title": "Formalise in Lean the cited result prop:exterior-square-borromean (provedIn fulton-harris1991)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-14T16:55:04Z",
       "preview": "Block `prop:exterior-square-borromean` (folio/quantum-observable-universe/mass-theory/exterior-square-borromean.ts) is provedIn `fulton-harris1991` (Lecture 4, §4.1, Prop. 4.12 and Ex. 4.6 (exterior powers Λ^k V_{(n-1,1)} of the standard representation of S_n are the hook Specht modules V_{(n-k,1^k)}, giving Λ²(1 ⊕ V_{(9,1)}) ≅ V_{(9,1)} ⊕ V_{(8,1,1)} of dimension 9 + 36 = 45)). Owner 2026-12-11, ",
       "file": "beans/defs/qou-oarv--formalise-exterior-square-borromean-in-lean.md",
       "page": "qou-oarv/"
@@ -81829,7 +81953,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-15T06:16:39Z",
-      "updatedAt": "2026-11-29T10:25:01Z",
+      "updatedAt": "2026-12-14T12:00:00Z",
       "preview": "Child of `qou-51l1` (which established that the χ = −6 chain is\nderived-modulo-one-named-input, and named this as the one missing step).\nSession `claude/chi-branch-point-count-2026-09-15`.\n\n**Outcome: the 6 is still not derived. The ADE / finite-subgroup-of-SU(2)\nroute was tested and is a negative, and the negative is informative — an\norbit reading of \"six branch points on `ℙ(V)`\" points AWAY from",
       "file": "beans/defs/qou-qhcr--gap-derive-the-branch-point-count-6-from-the-five.md",
       "page": "qou-qhcr/"
@@ -89393,6 +89517,21 @@
       "page": "qou-swqq/"
     },
     {
+      "id": "qou-swrm",
+      "title": "Milestone: Swarm management (one handover work item per live swarm)",
+      "status": "in-progress",
+      "type": "milestone",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T11:30:00Z",
+      "updatedAt": "2026-12-14T11:30:00Z",
+      "preview": "Owner, 2026-12-14 11:19Z, verbatim: \"I want to update the swarm management processes.  All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push ",
+      "file": "beans/defs/qou-swrm--milestone-swarm-management.md",
+      "page": "qou-swrm/"
+    },
+    {
       "id": "qou-sx5r",
       "title": "opt1-inductive: Ocneanu cyclicity via induction — abstract bricks (gen-trace-commute, one-g coset); two-g core residual",
       "status": "scrapped",
@@ -92326,6 +92465,21 @@
       "preview": "The standard resolution for a `.qa.json` conflict is: do not hand-merge\ngenerated output, let `qa-sweep` regenerate it against the merged tree\n(`local/integration-audit`). That is right for **script** criteria and\nwrong for **agent-adjudicated** ones, and nothing in the tooling marks\nthe difference at the point where an agent is choosing a resolution.\n\nMeasured instance. The #5103 takeover (`0afc0",
       "file": "beans/defs/qou-tqr9--agent-adjudicated-qa-axes-are-lost-by-regenerate-not.md",
       "page": "qou-tqr9/"
+    },
+    {
+      "id": "qou-tr27",
+      "title": "Prove the beta-decay matrix element is the generator-volume ratio (conj:trace-ratio-observable)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T14:10:00Z",
+      "updatedAt": "2026-12-14T14:10:00Z",
+      "preview": "Restated from prop:trace-ratio-observable (owner card 2026-12-14, \"PR: both\"; result-completeness standing rule 2026-12-11): the statement was a modelling postulate, |M_q|^2 proportional to the product over i <= p of |V_i^par / V_i^dau|^2, with no derivation from the beta-decay vertex. The exact cancellation of the factors i > p is kept as rem:trace-ratio-observable-argument (Lean trace_ratio_obse",
+      "file": "beans/defs/qou-tr27--prove-trace-ratio-observable.md",
+      "page": "qou-tr27/"
     },
     {
       "id": "qou-tr5s",
@@ -98016,6 +98170,21 @@
       "page": "qou-vqbq/"
     },
     {
+      "id": "qou-vr0o",
+      "title": "Derive the q-Weitzenbock identity with curvature endomorphism c(R_q)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-u3jb",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T20:00:00Z",
+      "updatedAt": "2026-12-14T20:00:00Z",
+      "preview": "Tracking work item for conj:categorical-lichnerowicz, restated 2026-12-14 (owner card \"Curvature endomorphism form\") as Delta_q = D^2 - c(R_q), with c(R_q) -> R/4 as q -> 1.\n\nOpen inputs: (1) the q-Weitzenbock identity Delta_q = D^2 + C for the categorical Dirac operator; (2) an independent definition of the spinor curvature R_q and its Clifford image c, with C = -c(R_q) on the instanton saddle. M",
+      "file": "beans/defs/qou-vr0o--q-weitzenbock-identity-curvature-endomorphism.md",
+      "page": "qou-vr0o/"
+    },
+    {
       "id": "qou-vr3q",
       "title": "Deep-dive 1: G3 monodromy/Stokes-constant keystone — derive A_ω (odd-face Q_β/Φ_b) as GGM 3d-index integer count",
       "status": "todo",
@@ -99756,7 +99925,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-21T07:30:00Z",
-      "updatedAt": "2026-12-03T23:05:26Z",
+      "updatedAt": "2026-12-14T12:00:00Z",
       "preview": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.\n\n**Statement.** H¹(M0) ⊗ ℂ = 2W with W an irreducible A5-representation is an input of the genus-4 chain (`hdim` / `hχ` in the Lean). Derive it from the QOU axioms.\n\n**Known.**\n- With H_W, the Lefschetz/RH enumeration (audi",
       "file": "beans/defs/qou-w8es--gap-g3-derive-the-irreducibility-of-h1-m0-2w-as-an.md",
       "page": "qou-w8es/"
@@ -101285,6 +101454,21 @@
       "page": "qou-wsx3/"
     },
     {
+      "id": "qou-wsyv",
+      "title": "Formalise confinement-nf-partial-proof in Lean",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T14:25:24Z",
+      "updatedAt": "2026-12-14T16:55:04Z",
+      "preview": "prop confinement-nf-partial-proof cites LP strong duality (schrijver1986theory Cor. 7.1g) and Goldman-Tucker strict complementarity (Ch. 7) via provedIn. Formalise: specialise QOU.Optimization.lp_strong_duality_uncond to the block's program (T1), and prove Goldman-Tucker (T3), ring-first, no sorry. T2 is already proved (theorem_2_shift_decomposition_of_lpDuality).\n\n\n2026-12-14: claimed by thread '",
+      "file": "beans/defs/qou-wsyv--formalise-confinement-nf-partial-proof-in-lean.md",
+      "page": "qou-wsyv/"
+    },
+    {
       "id": "qou-wt0l",
       "title": "S3: cocenter / inaudible kernel — correct 'states not audible' (radical of the trace form, not [H,H]); mutants vs characters",
       "status": "todo",
@@ -101523,7 +101707,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-03T15:30:00Z",
+      "updatedAt": "2026-12-14T21:05:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"way tooo jargony for intro\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nQA class Q5: 364 hits (run 2026-12-03), most in notation/definition-index.md, which is a reference list rather than an introduction, so the scope of Q5 should be checked first (likely false positives there). For the introductio",
       "file": "beans/defs/qou-wwb2--introduction-too-jargony-gloss-or-link-specialist.md",
       "page": "qou-wwb2/"
@@ -103265,14 +103449,14 @@
     {
       "id": "qou-xjkq",
       "title": "Standard Model comparison section: rewrite as narrative exposition, not audit notes",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-03T13:45:00Z",
+      "updatedAt": "2026-12-14T20:15:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"compairion w/ std model sectoipn reads like discoherent set of audt notes.  needs to be exposiition -- results explkained in narrartive story.  this aplpies general as part of scientific/milnor voice.,  please update\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nContent rewrite; the draft goes to th",
       "file": "beans/defs/qou-xjkq--standard-model-comparison-section-rewrite-as-narra.md",
       "page": "qou-xjkq/"
@@ -107238,6 +107422,21 @@
       "page": "qou-yzs2/"
     },
     {
+      "id": "qou-yzyd",
+      "title": "GAP: missing Wigner-like linear term ~12 |N-Z|/A MeV in arm_4 (not the [3,2,1] channel)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-14T21:08:59Z",
+      "updatedAt": "2026-12-14T21:09:05Z",
+      "preview": "T9: within-isobar fit kappa_L = +11.9 +- 1.7 MeV for D/A (Coulomb slope unchanged, corr 0.18). T11: the [3,2,1] (Z-N)(A-1) shape does not carry it (and has zero Markov weight under convention D). Literature: isovector np pairing (Neergard nucl-th/0304060, 0905.4095; Bentley-Frauendorf 1202.2795). Owner 2026-12-11: no Wigner arm promoted. PR #14257, computations/probes/heavy_overbinding_macroscopic",
+      "file": "beans/defs/qou-yzyd--gap-missing-wigner-like-linear-term-12-n-za-mev-in.md",
+      "page": "qou-yzyd/"
+    },
+    {
       "id": "qou-z024",
       "title": "Write docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md and open the PR",
       "status": "completed",
@@ -107656,7 +107855,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:29:44Z",
-      "updatedAt": "2026-12-13T22:31:34Z",
+      "updatedAt": "2026-12-13T22:59:55Z",
       "preview": "Ledger PR 14055 §3b found two class defects. (1) StrongCPNearestNeighborSU3Class carried the measured neutron-EDM limit (thetaNeutronEdmBound) as a class field: replaced by Jarlskog suppression |dtheta_loop| <= loopFactor*|J_CP| with loopFactor abstract; derived |J_CP|<=1 (jarlskogPlaquette12Cleared_sq_le) and theta_eff^2 <= loopFactor^2. EDM comparison stays in strong_cp_su3_audit.py. (2) ColourB",
       "file": "beans/defs/qou-z4wf--strong-cp-and-colour-bridge-classes-drop-edm-input.md",
       "page": "qou-z4wf/"
@@ -114438,6 +114637,13 @@
       ]
     },
     {
+      "blocker": "qou-hgo4",
+      "blocked": "qou-fbqu",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
       "blocker": "qou-hksc",
       "blocked": "qou-s028",
       "declaredOn": [
@@ -115965,14 +116171,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 944,
+        "total": 950,
         "closed": 353,
-        "open": 591,
-        "inProgress": 27,
-        "todo": 564,
+        "open": 597,
+        "inProgress": 28,
+        "todo": 569,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3739406779661017,
+        "share": 0.37157894736842106,
         "page": "qou-10v9/"
       },
       {
@@ -116014,13 +116220,13 @@
         "status": "todo",
         "epics": 10,
         "total": 587,
-        "closed": 375,
-        "open": 212,
-        "inProgress": 6,
+        "closed": 376,
+        "open": 211,
+        "inProgress": 5,
         "todo": 206,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6388415672913118,
+        "share": 0.6405451448040886,
         "page": "qou-lpep/"
       },
       {
@@ -116029,14 +116235,14 @@
         "file": "beans/defs/qou-mfx1--milestone-fix-the-mass-formula.md",
         "status": "in-progress",
         "epics": 2,
-        "total": 30,
+        "total": 31,
         "closed": 11,
-        "open": 19,
-        "inProgress": 5,
+        "open": 20,
+        "inProgress": 6,
         "todo": 14,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.36666666666666664,
+        "share": 0.3548387096774194,
         "page": "qou-mfx1/"
       },
       {
@@ -116104,6 +116310,22 @@
         "page": "qou-nt00/"
       },
       {
+        "id": "qou-swrm",
+        "title": "Milestone: Swarm management (one handover work item per live swarm)",
+        "file": "beans/defs/qou-swrm--milestone-swarm-management.md",
+        "status": "in-progress",
+        "epics": 0,
+        "total": 1,
+        "closed": 0,
+        "open": 1,
+        "inProgress": 1,
+        "todo": 0,
+        "draft": 0,
+        "unclassified": 0,
+        "share": 0,
+        "page": "qou-swrm/"
+      },
+      {
         "id": "qou-tnz0",
         "title": "Milestone: tiny Transcendental — one real realisation, isolated bridges, everything else on cuts",
         "file": "beans/defs/qou-tnz0--milestone-tiny-transcendental-one-real-realisation.md",
@@ -116142,13 +116364,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 302,
-        "closed": 125,
-        "open": 177,
-        "inProgress": 11,
+        "closed": 127,
+        "open": 175,
+        "inProgress": 9,
         "todo": 166,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.4139072847682119,
+        "share": 0.4205298013245033,
         "page": "qou-0uga/"
       },
       {
@@ -116206,13 +116428,13 @@
         "status": "in-progress",
         "epics": 41,
         "total": 629,
-        "closed": 401,
-        "open": 228,
-        "inProgress": 40,
+        "closed": 403,
+        "open": 226,
+        "inProgress": 38,
         "todo": 186,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6375198728139905,
+        "share": 0.6406995230524642,
         "page": "qou-5vkl/"
       },
       {
@@ -116222,18 +116444,18 @@
         "status": "in-progress",
         "epics": 0,
         "total": 23,
-        "closed": 13,
-        "open": 10,
-        "inProgress": 3,
-        "todo": 7,
+        "closed": 15,
+        "open": 8,
+        "inProgress": 2,
+        "todo": 6,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.5652173913043478,
+        "share": 0.6521739130434783,
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 586,
-    "openTotal": 2508,
+    "orphanOpen": 584,
+    "openTotal": 2507,
     "coveredOpen": 1908,
     "duplicateIds": 0
   }

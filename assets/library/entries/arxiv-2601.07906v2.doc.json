@@ -508,12 +508,12 @@
           "heading": false
         },
         {
-          "term": "primaries",
-          "heading": false
-        },
-        {
           "term": "bootstrap",
           "heading": true
+        },
+        {
+          "term": "probability distribution",
+          "heading": false
         }
       ],
       "extract": "\\label{sec:2} The goal of this section is to define a statistical theory that models compact irrational CFT$_2$'s with a pure Einstein gravity dual at large central charge $c$ \\cite{Hartman:2014oaa}. Such CFT$_2$'s have no extended chiral algebra beyond Virasoro symmetry, so we will organize the spectrum of $(L_0,\\bar L_0)$ into Virasoro primaries and descendants. The descendant states are fixed by symmetry, so they",
@@ -560,7 +560,7 @@
           "heading": false
         },
         {
-          "term": "draw",
+          "term": "bar mathcal",
           "heading": false
         }
       ],
@@ -696,15 +696,15 @@
           "heading": false
         },
         {
-          "term": "constraints imposed",
-          "heading": false
-        },
-        {
           "term": "ngj",
           "heading": false
         },
         {
           "term": "diubaldo",
+          "heading": false
+        },
+        {
+          "term": "constraints imposed",
           "heading": false
         }
       ],
@@ -876,7 +876,7 @@
           "heading": false
         },
         {
-          "term": "sker mathds",
+          "term": "gamma mathds",
           "heading": false
         }
       ],

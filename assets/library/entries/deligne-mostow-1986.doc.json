@@ -510,11 +510,11 @@
           "heading": false
         },
         {
-          "term": "contractible neighborhood",
+          "term": "pgl",
           "heading": false
         },
         {
-          "term": "pgl",
+          "term": "contractible neighborhood",
           "heading": false
         }
       ],
@@ -550,15 +550,15 @@
           "heading": false
         },
         {
-          "term": "forj",
-          "heading": false
-        },
-        {
           "term": "trivialisation",
           "heading": false
         },
         {
           "term": "radius around",
+          "heading": false
+        },
+        {
+          "term": "forj",
           "heading": false
         },
         {
@@ -840,11 +840,11 @@
           "heading": false
         },
         {
-          "term": "semi-simple algebraic",
+          "term": "tci",
           "heading": false
         },
         {
-          "term": "tci",
+          "term": "semi-simple algebraic",
           "heading": false
         },
         {
@@ -940,11 +940,11 @@
           "heading": false
         },
         {
-          "term": "fiber bundle",
+          "term": "assume card",
           "heading": false
         },
         {
-          "term": "assume card",
+          "term": "fiber bundle",
           "heading": false
         },
         {
@@ -1129,7 +1129,7 @@
       "heading": false
     },
     {
-      "term": "complex local",
+      "term": "compact neighborhood",
       "heading": false
     }
   ],

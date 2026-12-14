@@ -1706,11 +1706,11 @@
           "heading": false
         },
         {
-          "term": "strength tensor",
+          "term": "field strength",
           "heading": false
         },
         {
-          "term": "field strength",
+          "term": "strength tensor",
           "heading": false
         }
       ],
@@ -2209,8 +2209,8 @@
           "heading": false
         },
         {
-          "term": "fock space",
-          "heading": true
+          "term": "equation psi",
+          "heading": false
         }
       ],
       "extract": "With a little relabelling, it becomes obvious that these minimal left ideals naturally exhibit Fock space structure. Taking $\\alpha_1 = \\epsilon_{\\downarrow\\uparrow}$, it then follows that $\\alpha_1^{\\dagger} = \\epsilon_{\\uparrow\\downarrow}$, which have the anticommutation relations, \\begin{equation}\\begin{array}{lll} \\{\\alpha_1, \\alpha_1\\} = \\{\\alpha_1^{\\dagger}, \\alpha_1^{\\dagger}\\} = 0 & \\hspace{1cm} &",
@@ -2540,11 +2540,11 @@
           "heading": false
         },
         {
-          "term": "cite dixon",
+          "term": "cite ggstats",
           "heading": false
         },
         {
-          "term": "cite ggstats",
+          "term": "cite dixon",
           "heading": false
         },
         {
@@ -3042,11 +3042,11 @@
           "heading": false
         },
         {
-          "term": "octonionic",
+          "term": "right ideal",
           "heading": false
         },
         {
-          "term": "right ideal",
+          "term": "octonionic",
           "heading": false
         }
       ],
@@ -3820,11 +3820,11 @@
           "heading": false
         },
         {
-          "term": "division algebras",
+          "term": "algebraic causal",
           "heading": false
         },
         {
-          "term": "algebraic causal",
+          "term": "division algebras",
           "heading": false
         },
         {
@@ -3832,7 +3832,7 @@
           "heading": false
         },
         {
-          "term": "higgs boson",
+          "term": "arxiv version",
           "heading": false
         }
       ],
@@ -3892,11 +3892,11 @@
       "heading": false
     },
     {
-      "term": "mapsto hspace",
+      "term": "frac hspace",
       "heading": false
     },
     {
-      "term": "frac hspace",
+      "term": "mapsto hspace",
       "heading": false
     },
     {

@@ -353,12 +353,12 @@
           "heading": false
         },
         {
-          "term": "integrability",
-          "heading": true
-        },
-        {
           "term": "back surface",
           "heading": false
+        },
+        {
+          "term": "integrability",
+          "heading": true
         }
       ],
       "extract": "Consider a sub-lattice L of the 3D quadrilateral lattice, which only includes points x(m) with m1, m2, m3 ≥ 0. The boundary of this sub-lattice is a 2D discrete surface f ormed by quadrilat- erals with the vertices x(m) having at least one of their integer coordinates m1, m2, m3 equal to zero and the other two non-negative. Assume that all quadril ateral angles on this surface are known, and consider them as initial",
@@ -468,8 +468,8 @@
           "heading": false
         },
         {
-          "term": "motion",
-          "heading": false
+          "term": "action",
+          "heading": true
         }
       ],
       "extract": "Every canonical transformation Pi, Qi → P ′ i , Q′ i : ∑ i dPi ∧ dQi = ∑ i dP ′ i ∧ dQ′ i (30) deﬁnes a generating function L(Q, Q′): Pi = ∂L ∂Qi , P ′ i = − ∂L ∂Q′ i : dL = ∑ i ( Pi dQi − P ′ i dQ′ i ) . (31) For discrete (in time) canonical transformations, this gen erating function coincides with the Lagrangian density of the action functional. There are many ways to choose canonical variables; the resulting",
@@ -707,11 +707,11 @@
           "heading": false
         },
         {
-          "term": "ees curvilignes",
+          "term": "doliwa",
           "heading": false
         },
         {
-          "term": "doliwa",
+          "term": "ees curvilignes",
           "heading": false
         },
         {

@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "chile",
+          "term": "spherical partition",
           "heading": false
         },
         {
-          "term": "spherical partition",
+          "term": "chile",
           "heading": false
         },
         {
@@ -323,6 +323,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "min incr",
+          "heading": false
+        },
+        {
           "term": "raisebox height",
           "heading": false
         },
@@ -348,10 +352,6 @@
         },
         {
           "term": "setpar",
-          "heading": false
-        },
-        {
-          "term": "propagating blocks",
           "heading": false
         }
       ],
@@ -447,7 +447,7 @@
           "heading": true
         },
         {
-          "term": "red line",
+          "term": "csl",
           "heading": false
         }
       ],
@@ -585,11 +585,11 @@
       "heading": false
     },
     {
-      "term": "simple sphealg",
+      "term": "raisebox height",
       "heading": false
     },
     {
-      "term": "raisebox height",
+      "term": "simple sphealg",
       "heading": false
     },
     {

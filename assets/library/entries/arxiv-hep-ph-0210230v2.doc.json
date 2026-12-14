@@ -282,12 +282,12 @@
       "heading": true
     },
     {
-      "term": "higgs masses",
-      "heading": true
-    },
-    {
       "term": "muon decay",
       "heading": false
+    },
+    {
+      "term": "higgs masses",
+      "heading": true
     },
     {
       "term": "heavy sector",
@@ -306,11 +306,11 @@
       "heading": false
     },
     {
-      "term": "gauge boson",
+      "term": "neutrino mass",
       "heading": false
     },
     {
-      "term": "neutrino mass",
+      "term": "gauge boson",
       "heading": false
     },
     {

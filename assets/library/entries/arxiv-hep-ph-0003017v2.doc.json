@@ -750,11 +750,11 @@
           "heading": false
         },
         {
-          "term": "spontaneous breaking",
+          "term": "goldstone modes",
           "heading": false
         },
         {
-          "term": "goldstone modes",
+          "term": "spontaneous breaking",
           "heading": false
         },
         {
@@ -982,11 +982,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "chiral random",
+          "term": "sigma",
           "heading": true
         },
         {
-          "term": "sigma",
+          "term": "chiral random",
           "heading": true
         },
         {
@@ -1908,12 +1908,12 @@
           "heading": false
         },
         {
-          "term": "chiral",
-          "heading": true
-        },
-        {
           "term": "critical exponents",
           "heading": false
+        },
+        {
+          "term": "chiral",
+          "heading": true
         }
       ],
       "extract": "[]{#modelT label=\"modelT\"} The original motivation for introducing chiral random matrix models was to obtain a better understanding of the QCD Dirac spectrum for temperatures around the critical temperature for the chiral phase transition [@JV; @tilot]. The idea is to split the Dirac operator into the time derivative and a remainder that will be replaced by a chRMT, $${\\cal D} = \\gamma_0 \\partial_0 + R\\:.$$ In a",
@@ -2055,11 +2055,11 @@
           "heading": false
         },
         {
-          "term": "chemical potential",
+          "term": "lattice sites",
           "heading": false
         },
         {
-          "term": "lattice sites",
+          "term": "chemical potential",
           "heading": false
         },
         {
@@ -2611,11 +2611,11 @@
           "heading": false
         },
         {
-          "term": "symmetry breaking",
+          "term": "chiral phase",
           "heading": false
         },
         {
-          "term": "chiral phase",
+          "term": "chrmt",
           "heading": false
         }
       ],

@@ -489,7 +489,7 @@
           "heading": false
         },
         {
-          "term": "kernel hilbert",
+          "term": "kernel least",
           "heading": false
         }
       ],
@@ -724,7 +724,7 @@
           "heading": false
         },
         {
-          "term": "deﬁnite",
+          "term": "cauchy sequences",
           "heading": false
         }
       ],
@@ -876,11 +876,11 @@
           "heading": false
         },
         {
-          "term": "gram matrix",
+          "term": "kkk",
           "heading": false
         },
         {
-          "term": "kkk",
+          "term": "gram matrix",
           "heading": false
         },
         {
@@ -1100,7 +1100,7 @@
           "heading": false
         },
         {
-          "term": "deﬁnite",
+          "term": "quadratic form",
           "heading": false
         }
       ],
@@ -1172,15 +1172,15 @@
           "heading": true
         },
         {
-          "term": "kernel",
-          "heading": true
-        },
-        {
           "term": "gaussian kernel",
           "heading": false
         },
         {
           "term": "ridge",
+          "heading": true
+        },
+        {
+          "term": "regression",
           "heading": true
         }
       ],

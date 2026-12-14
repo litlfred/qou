@@ -352,11 +352,11 @@
           "heading": false
         },
         {
-          "term": "exterior dihedral",
+          "term": "mbox cone",
           "heading": false
         },
         {
-          "term": "mbox cone",
+          "term": "exterior dihedral",
           "heading": false
         }
       ],
@@ -876,11 +876,11 @@
           "heading": false
         },
         {
-          "term": "old constraints",
+          "term": "surface mathcal",
           "heading": false
         },
         {
-          "term": "surface mathcal",
+          "term": "old constraints",
           "heading": false
         },
         {

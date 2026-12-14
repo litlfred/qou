@@ -666,12 +666,12 @@
           "heading": false
         },
         {
-          "term": "a-function",
-          "heading": true
-        },
-        {
           "term": "irr",
           "heading": false
+        },
+        {
+          "term": "a-function",
+          "heading": true
         },
         {
           "term": "irreducible representations",
@@ -1158,12 +1158,12 @@
           "heading": false
         },
         {
-          "term": "brou",
-          "heading": false
-        },
-        {
           "term": "characters",
           "heading": true
+        },
+        {
+          "term": "brou",
+          "heading": false
         },
         {
           "term": "cyclotomic",
@@ -1702,11 +1702,11 @@
           "heading": false
         },
         {
-          "term": "ariki koike",
+          "term": "vign eras",
           "heading": false
         },
         {
-          "term": "vign eras",
+          "term": "ariki koike",
           "heading": false
         },
         {
@@ -1765,12 +1765,12 @@
       "heading": true
     },
     {
-      "term": "hecke algebra",
-      "heading": false
-    },
-    {
       "term": "iwahori hecke",
       "heading": true
+    },
+    {
+      "term": "hecke algebra",
+      "heading": false
     },
     {
       "term": "cyclotomic hecke",

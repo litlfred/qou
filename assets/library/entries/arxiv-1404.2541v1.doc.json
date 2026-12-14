@@ -520,12 +520,12 @@
           "heading": false
         },
         {
-          "term": "basic hypergeometric",
-          "heading": false
-        },
-        {
           "term": "level",
           "heading": true
+        },
+        {
+          "term": "basic hypergeometric",
+          "heading": false
         },
         {
           "term": "q-diﬀerence equations",

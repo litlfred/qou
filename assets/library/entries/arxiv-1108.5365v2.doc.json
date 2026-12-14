@@ -648,11 +648,11 @@
           "heading": false
         },
         {
-          "term": "haar functional",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "haar functional",
           "heading": false
         },
         {
@@ -1007,7 +1007,7 @@
           "heading": false
         },
         {
-          "term": "end eqnarray",
+          "term": "begin eqnarray",
           "heading": false
         }
       ],
@@ -1311,6 +1311,10 @@
           "heading": false
         },
         {
+          "term": "iint overg",
+          "heading": false
+        },
+        {
           "term": "overline hat",
           "heading": false
         },
@@ -1319,11 +1323,7 @@
           "heading": true
         },
         {
-          "term": "log inv",
-          "heading": false
-        },
-        {
-          "term": "begin eqnarray",
+          "term": "log hat",
           "heading": false
         }
       ],
@@ -1606,11 +1606,11 @@
           "heading": false
         },
         {
-          "term": "minkowski spacetime",
+          "term": "z12z",
           "heading": false
         },
         {
-          "term": "z12z",
+          "term": "minkowski spacetime",
           "heading": false
         },
         {
@@ -2053,7 +2053,7 @@
           "heading": false
         },
         {
-          "term": "inv frac",
+          "term": "frac q-q",
           "heading": false
         },
         {
@@ -2197,6 +2197,10 @@
           "heading": false
         },
         {
+          "term": "quantum teichm",
+          "heading": false
+        },
+        {
           "term": "teichm uller",
           "heading": false
         },
@@ -2218,10 +2222,6 @@
         },
         {
           "term": "modular double",
-          "heading": false
-        },
-        {
-          "term": "kustermans",
           "heading": false
         }
       ],

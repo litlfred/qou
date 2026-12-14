@@ -423,7 +423,7 @@
           "heading": false
         },
         {
-          "term": "isotopy invariant",
+          "term": "opposite orientation",
           "heading": false
         }
       ],
@@ -1043,11 +1043,11 @@
           "heading": false
         },
         {
-          "term": "objects",
+          "term": "graph",
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "objects",
           "heading": false
         }
       ],

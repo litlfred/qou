@@ -338,11 +338,11 @@
           "heading": true
         },
         {
-          "term": "forma",
+          "term": "letm",
           "heading": false
         },
         {
-          "term": "letm",
+          "term": "forma",
           "heading": false
         }
       ],
@@ -756,7 +756,7 @@
       "heading": false
     },
     {
-      "term": "hermitian matrices",
+      "term": "rhombus tilings",
       "heading": false
     }
   ],

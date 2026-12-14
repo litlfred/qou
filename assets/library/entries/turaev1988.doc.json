@@ -128,11 +128,11 @@
           "heading": false
         },
         {
-          "term": "bot",
+          "term": "eyb-operator",
           "heading": false
         },
         {
-          "term": "eyb-operator",
+          "term": "bot",
           "heading": false
         },
         {
@@ -475,15 +475,15 @@
           "heading": false
         },
         {
-          "term": "ink",
-          "heading": false
-        },
-        {
           "term": "iin",
           "heading": false
         },
         {
           "term": "vij",
+          "heading": false
+        },
+        {
+          "term": "itj",
           "heading": false
         }
       ],
@@ -833,11 +833,11 @@
           "heading": false
         },
         {
-          "term": "edg",
+          "term": "flattening",
           "heading": false
         },
         {
-          "term": "flattening",
+          "term": "edg",
           "heading": false
         },
         {

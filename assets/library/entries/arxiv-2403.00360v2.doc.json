@@ -764,11 +764,11 @@
           "heading": false
         },
         {
-          "term": "bosonic potentials",
+          "term": "dirac sea",
           "heading": false
         },
         {
-          "term": "dirac sea",
+          "term": "bosonic potentials",
           "heading": false
         },
         {
@@ -944,11 +944,11 @@
           "heading": false
         },
         {
-          "term": "classical spacetime",
+          "term": "fermionic projector",
           "heading": false
         },
         {
-          "term": "fermionic projector",
+          "term": "classical spacetime",
           "heading": false
         }
       ],

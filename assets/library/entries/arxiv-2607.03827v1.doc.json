@@ -430,11 +430,11 @@
           "heading": false
         },
         {
-          "term": "cts eta",
+          "term": "tts eta",
           "heading": false
         },
         {
-          "term": "tts eta",
+          "term": "cts eta",
           "heading": false
         },
         {
@@ -494,11 +494,11 @@
           "heading": false
         },
         {
-          "term": "lusztig embedding",
+          "term": "overline alpha",
           "heading": false
         },
         {
-          "term": "overline alpha",
+          "term": "lusztig embedding",
           "heading": false
         }
       ],

@@ -1120,11 +1120,11 @@
           "heading": false
         },
         {
-          "term": "mod",
+          "term": "tins",
           "heading": false
         },
         {
-          "term": "tins",
+          "term": "mod",
           "heading": false
         }
       ],
@@ -1381,7 +1381,7 @@
           "heading": false
         },
         {
-          "term": "transformation",
+          "term": "entry",
           "heading": false
         }
       ],
@@ -1408,11 +1408,11 @@
           "heading": false
         },
         {
-          "term": "indicated base",
+          "term": "ico",
           "heading": false
         },
         {
-          "term": "ico",
+          "term": "indicated base",
           "heading": false
         },
         {
@@ -1428,7 +1428,7 @@
           "heading": false
         },
         {
-          "term": "series",
+          "term": "replace",
           "heading": false
         }
       ],

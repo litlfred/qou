@@ -22,7 +22,7 @@
   ],
   "label": "rem:bring-sunset-selection-schur",
   "kind": "remark",
-  "title": "Why the sunset selection rule holds",
+  "title": "Proof of the sunset selection rule",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection",
     "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity"
@@ -72,9 +72,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-bring-sunset-selection-schur</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:bring-sunset-selection-schur">en/quantum-observable-universe/#rem:bring-sunset-selection-schur</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Why the sunset selection rule holds.</strong> The selection rule (S) assumed in <a href="../../../../../en/quantum-observable-universe/#prop:bring-spectral-sunset-selection">the spectral sunset</a> is the standard consequence of symmetry and Schur's lemma, and this is why it holds.</p>
-<p>The triple integral <code class="language-math math-inline">(u,v,w) \mapsto \int_{\mathcal{B}} uvw</code> is invariant under every isometry of <code class="language-math math-inline">\mathcal{B}</code>, because isometries preserve the area form. So it is an <code class="language-math math-inline">S_5 \times \langle c\rangle</code>-invariant trilinear form on functions. Restricted to the three isotypic pieces carrying <code class="language-math math-inline">\rho_a</code>, <code class="language-math math-inline">\rho_b</code>, <code class="language-math math-inline">\rho_c</code>, it is an invariant linear functional on <code class="language-math math-inline">\rho_a\otimes\rho_b\otimes\rho_c</code>, that is, an element of <code class="language-math math-inline">\mathrm{Hom}_{S_5}(\rho_a\otimes\rho_b\otimes\rho_c, 1)</code>, whose dimension is <code class="language-math math-inline">N(\rho_a,\rho_b,\rho_c)</code> <span class="cite" data-keys="serre1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/serre1977/">Serre 1977</a>]</span>. If <code class="language-math math-inline">N = 0</code> the functional is zero, and <code class="language-math math-inline">C_{abc} = 0</code>. For the reflection, <code class="language-math math-inline">\varphi \circ c = \pm\varphi</code> for each basis function, so <code class="language-math math-inline">C_{abc} = \int \varphi_a\varphi_b\varphi_c = \int (\varphi_a\varphi_b\varphi_c)\circ c = \varepsilon_a\varepsilon_b\varepsilon_c\, C_{abc}</code>, which forces <code class="language-math math-inline">C_{abc} = 0</code> when the product of the parities is <code class="language-math math-inline">-1</code>.</p>
-<p>The argument is analytic (invariance of the integral) plus Schur's lemma; neither step is formalised in Lean, which is why (S) is a stated hypothesis of the proposition.</p>
+<p><span class="fa-block-kind">Remark</span> <strong>Proof of the sunset selection rule.</strong> The selection rule (S) assumed in <a href="../../../../../en/quantum-observable-universe/#prop:bring-spectral-sunset-selection">the spectral sunset</a> is the standard consequence of symmetry and Schur's lemma, and this is why it holds.</p>
+<p>The triple integral <code class="language-math math-inline">(u,v,w) \mapsto \int_{\mathcal{B}} uvw</code> is invariant under every isometry of <code class="language-math math-inline">\mathcal{B}</code>, because isometries preserve the area form. So it is an <code class="language-math math-inline">S_5 \times \langle c\rangle</code>-invariant trilinear form on functions. Restricted to the three isotypic pieces carrying <code class="language-math math-inline">\rho_a</code>, <code class="language-math math-inline">\rho_b</code>, <code class="language-math math-inline">\rho_c</code>, it is an invariant linear functional on <code class="language-math math-inline">\rho_a\otimes\rho_b\otimes\rho_c</code>, that is, an element of <code class="language-math math-inline">\mathrm{Hom}_{S_5}(\rho_a\otimes\rho_b\otimes\rho_c, 1)</code>, whose dimension is <code class="language-math math-inline">N(\rho_a,\rho_b,\rho_c)</code> <span class="cite" data-keys="serre1977">[<a href="../../../../../en/folio-assistant-core/bibliography/references/serre1977/">Serre 1977</a>]</span>. If <code class="language-math math-inline">N = 0</code> the functional is zero, and <code class="language-math math-inline">C_{abc} = 0</code>. For the reflection, <code class="language-math math-inline">\varphi \circ c = \pm\varphi</code> for each basis function, so <code class="language-math math-inline">C_{abc} = \int \varphi_a\varphi_b\varphi_c = \int (\varphi_a\varphi_b\varphi_c)\circ c = \varepsilon_a\varepsilon_b\varepsilon_c\, C_{abc}</code>, which forces <code class="language-math math-inline">C_{abc} = 0</code> when the product of the parities is <code class="language-math math-inline">-1</code>.</p>
+<p>The argument is analytic (invariance of the integral) plus Schur's lemma; (S) therefore enters the proposition as a stated hypothesis, not as a proved step.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -84,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:bring-sunset-selection-schur</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Why the sunset selection rule holds</dd>
+<dt>title</dt><dd>Proof of the sunset selection rule</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection</li><li>papers/quantum-observable-universe/blocks/prop-bring-reflection-parity</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection</dd>
 <dt>cites</dt><dd>references/serre1977</dd>

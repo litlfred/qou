@@ -812,11 +812,11 @@
           "heading": false
         },
         {
-          "term": "spectral gap",
+          "term": "leq frac",
           "heading": false
         },
         {
-          "term": "leq frac",
+          "term": "spectral gap",
           "heading": false
         }
       ],
@@ -955,11 +955,11 @@
           "heading": true
         },
         {
-          "term": "rij",
+          "term": "vnew",
           "heading": false
         },
         {
-          "term": "vnew",
+          "term": "rij",
           "heading": false
         }
       ],
@@ -1495,11 +1495,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "spin glasses",
+          "term": "matrix moments",
           "heading": false
         },
         {
-          "term": "matrix moments",
+          "term": "spin glasses",
           "heading": false
         },
         {
@@ -1955,11 +1955,11 @@
       "heading": true
     },
     {
-      "term": "frac left",
+      "term": "frac right",
       "heading": false
     },
     {
-      "term": "frac right",
+      "term": "frac left",
       "heading": false
     },
     {

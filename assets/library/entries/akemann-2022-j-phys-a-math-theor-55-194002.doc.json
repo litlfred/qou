@@ -337,11 +337,11 @@
           "heading": false
         },
         {
-          "term": "soft edge",
+          "term": "hard edge",
           "heading": false
         },
         {
-          "term": "hard edge",
+          "term": "soft edge",
           "heading": false
         },
         {
@@ -385,15 +385,15 @@
           "heading": false
         },
         {
-          "term": "soft edge",
-          "heading": false
-        },
-        {
           "term": "airy",
           "heading": true
         },
         {
           "term": "spacing distribution",
+          "heading": false
+        },
+        {
+          "term": "soft edge",
           "heading": false
         }
       ],

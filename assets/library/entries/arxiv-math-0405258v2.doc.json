@@ -179,11 +179,11 @@
           "heading": false
         },
         {
-          "term": "global fluctuations",
+          "term": "random matrices",
           "heading": false
         },
         {
-          "term": "random matrices",
+          "term": "global fluctuations",
           "heading": false
         },
         {
@@ -660,7 +660,7 @@
       "heading": false
     },
     {
-      "term": "annular non-crossing",
+      "term": "cdots times",
       "heading": false
     }
   ],

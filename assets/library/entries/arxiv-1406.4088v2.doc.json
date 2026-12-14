@@ -634,12 +634,12 @@
           "heading": false
         },
         {
-          "term": "spacetime volume",
-          "heading": false
-        },
-        {
           "term": "analytical",
           "heading": true
+        },
+        {
+          "term": "spacetime volume",
+          "heading": false
         },
         {
           "term": "spin fermions",
@@ -1318,11 +1318,11 @@
           "heading": false
         },
         {
-          "term": "charged particle",
+          "term": "ﬁnite-size",
           "heading": false
         },
         {
-          "term": "ﬁnite-size",
+          "term": "charged particle",
           "heading": false
         },
         {

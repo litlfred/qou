@@ -305,7 +305,7 @@
           "heading": false
         },
         {
-          "term": "goursat",
+          "term": "clifford-theoretic",
           "heading": false
         }
       ],
@@ -740,7 +740,7 @@
           "heading": false
         },
         {
-          "term": "clifford datum",
+          "term": "cyclic gauging",
           "heading": false
         }
       ],
@@ -878,11 +878,11 @@
       "heading": false
     },
     {
-      "term": "nikshych fiber",
+      "term": "category operatorname",
       "heading": false
     },
     {
-      "term": "category operatorname",
+      "term": "nikshych fiber",
       "heading": false
     },
     {
@@ -890,15 +890,15 @@
       "heading": false
     },
     {
-      "term": "fiber rank",
-      "heading": false
-    },
-    {
       "term": "indecomposable mathcal",
       "heading": false
     },
     {
-      "term": "clifford fiber",
+      "term": "fiber rank",
+      "heading": false
+    },
+    {
+      "term": "semisimple bbbk",
       "heading": false
     }
   ],

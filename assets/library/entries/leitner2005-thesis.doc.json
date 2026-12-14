@@ -515,12 +515,12 @@
           "heading": false
         },
         {
-          "term": "generalities",
-          "heading": true
-        },
-        {
           "term": "integrates",
           "heading": false
+        },
+        {
+          "term": "generalities",
+          "heading": true
         },
         {
           "term": "ida",
@@ -874,6 +874,10 @@
           "heading": false
         },
         {
+          "term": "jδj",
+          "heading": false
+        },
+        {
           "term": "coordinate system",
           "heading": false
         },
@@ -883,10 +887,6 @@
         },
         {
           "term": "commutative fp-algebra",
-          "heading": false
-        },
-        {
-          "term": "co-multiplication",
           "heading": false
         }
       ],

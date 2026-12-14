@@ -595,8 +595,8 @@
           "heading": false
         },
         {
-          "term": "obstruction",
-          "heading": false
+          "term": "uniqueness",
+          "heading": true
         }
       ],
       "extract": "Equation (14) gives the ﬁrst three orders in the ϵ-expansion of metrics satisfying the Einstein equations with the prescribed boundary data. These solutions are constructed from nonlinear solutions of the incompressible Navier-Stokes equations. The latter are in turn, assuming existence and uniqueness for Navier-Stokes, speciﬁed by a divergence-free vector ﬁeld vi(x,τ∗) at a moment of time τ∗. One may ask whether or",
@@ -799,7 +799,7 @@
           "heading": false
         },
         {
-          "term": "hep-th",
+          "term": "starinets",
           "heading": false
         }
       ],
@@ -855,11 +855,11 @@
       "heading": false
     },
     {
-      "term": "einstein geometry",
+      "term": "hydrodynamic expansion",
       "heading": true
     },
     {
-      "term": "hydrodynamic expansion",
+      "term": "einstein geometry",
       "heading": true
     },
     {

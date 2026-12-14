@@ -754,11 +754,11 @@
           "heading": false
         },
         {
-          "term": "rhg",
+          "term": "toroidal boundary",
           "heading": false
         },
         {
-          "term": "toroidal boundary",
+          "term": "rhg",
           "heading": false
         }
       ],
@@ -798,11 +798,11 @@
           "heading": false
         },
         {
-          "term": "fujiwara",
+          "term": "largest hyperbolic",
           "heading": false
         },
         {
-          "term": "largest hyperbolic",
+          "term": "fujiwara",
           "heading": false
         },
         {
@@ -864,11 +864,11 @@
       "heading": false
     },
     {
-      "term": "curvearrowright preceq",
+      "term": "mathcal inaccessibility",
       "heading": false
     },
     {
-      "term": "mathcal inaccessibility",
+      "term": "curvearrowright preceq",
       "heading": false
     }
   ],

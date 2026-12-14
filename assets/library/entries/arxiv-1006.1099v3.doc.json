@@ -909,11 +909,11 @@
           "heading": false
         },
         {
-          "term": "moduli space",
+          "term": "µ-map",
           "heading": false
         },
         {
-          "term": "µ-map",
+          "term": "moduli space",
           "heading": false
         },
         {
@@ -1105,11 +1105,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian correspondence",
+          "term": "minimal maslov",
           "heading": false
         },
         {
-          "term": "minimal maslov",
+          "term": "lagrangian correspondence",
           "heading": false
         }
       ],
@@ -1209,11 +1209,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifolds",
+          "term": "holomorphic polygons",
           "heading": false
         },
         {
-          "term": "holomorphic polygons",
+          "term": "lagrangian submanifolds",
           "heading": false
         },
         {
@@ -1233,8 +1233,8 @@
           "heading": false
         },
         {
-          "term": "higher order",
-          "heading": true
+          "term": "maslov index",
+          "heading": false
         }
       ],
       "extract": "linear over C. By deﬁnition, F(M) has: • objects being monotone oriented Lagrangian submanifolds equipped with Spin structures and additional perturbation data1; • morphisms given by Floer cochain complexes CF(L, L′); and • higher order composition operations from counting pseudoholomorphic polygons. The higher order operations of the A∞-structure comprise a collection of maps µd F of degree d (mod 2), for d ≥1,",
@@ -1265,11 +1265,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian spheres",
+          "term": "cycle class",
           "heading": false
         },
         {
-          "term": "cycle class",
+          "term": "lagrangian spheres",
           "heading": false
         },
         {
@@ -1528,11 +1528,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian sphere",
+          "term": "lefschetz ﬁbration",
           "heading": false
         },
         {
-          "term": "lefschetz ﬁbration",
+          "term": "lagrangian sphere",
           "heading": false
         },
         {
@@ -1612,12 +1612,12 @@
           "heading": false
         },
         {
-          "term": "idempotents",
-          "heading": true
-        },
-        {
           "term": "maps homb",
           "heading": false
+        },
+        {
+          "term": "idempotents",
+          "heading": true
         },
         {
           "term": "nu-fun",
@@ -1680,7 +1680,7 @@
           "heading": false
         },
         {
-          "term": "lagrangian graph",
+          "term": "floer cohomology",
           "heading": false
         }
       ],
@@ -1728,7 +1728,7 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifold",
+          "term": "embedded monotone",
           "heading": false
         }
       ],
@@ -1764,11 +1764,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian disk",
+          "term": "lefschetz thimbles",
           "heading": false
         },
         {
-          "term": "lefschetz thimbles",
+          "term": "lagrangian disk",
           "heading": false
         },
         {
@@ -1907,12 +1907,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "exterior algebra",
-          "heading": true
-        },
-        {
           "term": "pentagram spheres",
           "heading": false
+        },
+        {
+          "term": "exterior algebra",
+          "heading": true
         },
         {
           "term": "floer cohomology",
@@ -2019,19 +2019,19 @@
           "heading": false
         },
         {
-          "term": "x1x2x",
-          "heading": false
-        },
-        {
           "term": "floer cohomology",
           "heading": false
         },
         {
-          "term": "maurer-cartan pair",
+          "term": "x1x2x",
           "heading": false
         },
         {
           "term": "ιdw",
+          "heading": false
+        },
+        {
+          "term": "maurer-cartan pair",
           "heading": false
         }
       ],

@@ -100,12 +100,12 @@
           "heading": false
         },
         {
-          "term": "matter",
-          "heading": true
-        },
-        {
           "term": "fermion",
           "heading": false
+        },
+        {
+          "term": "matter",
+          "heading": true
         },
         {
           "term": "masses",
@@ -151,11 +151,11 @@
           "heading": false
         },
         {
-          "term": "gauge sector",
+          "term": "dark matter",
           "heading": false
         },
         {
-          "term": "dark matter",
+          "term": "gauge sector",
           "heading": false
         },
         {
@@ -367,19 +367,19 @@
           "heading": false
         },
         {
-          "term": "left-right symmetric",
-          "heading": false
-        },
-        {
-          "term": "minimal left-right",
-          "heading": false
-        },
-        {
           "term": "physrevd",
           "heading": false
         },
         {
           "term": "doi",
+          "heading": false
+        },
+        {
+          "term": "left-right symmetric",
+          "heading": false
+        },
+        {
+          "term": "minimal left-right",
           "heading": false
         }
       ],
@@ -437,11 +437,11 @@
       "heading": false
     },
     {
-      "term": "gauge sector",
+      "term": "dirac neutrino",
       "heading": false
     },
     {
-      "term": "dirac neutrino",
+      "term": "gauge sector",
       "heading": false
     }
   ],

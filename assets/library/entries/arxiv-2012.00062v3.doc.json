@@ -552,12 +552,12 @@
           "heading": false
         },
         {
-          "term": "partition function",
-          "heading": true
-        },
-        {
           "term": "begin itemize",
           "heading": false
+        },
+        {
+          "term": "partition function",
+          "heading": true
         },
         {
           "term": "end itemize",
@@ -604,11 +604,11 @@
           "heading": false
         },
         {
-          "term": "ind text",
+          "term": "cite dgg",
           "heading": false
         },
         {
-          "term": "cite dgg",
+          "term": "ind text",
           "heading": false
         },
         {
@@ -871,11 +871,11 @@
           "heading": false
         },
         {
-          "term": "descendant state-integrals",
+          "term": "borel summed",
           "heading": false
         },
         {
-          "term": "borel summed",
+          "term": "descendant state-integrals",
           "heading": false
         },
         {

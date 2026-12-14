@@ -681,11 +681,11 @@
           "heading": true
         },
         {
-          "term": "cochain complex",
+          "term": "label eqn",
           "heading": false
         },
         {
-          "term": "label eqn",
+          "term": "cochain complex",
           "heading": false
         },
         {
@@ -1065,11 +1065,11 @@
           "heading": false
         },
         {
-          "term": "spin manifold",
+          "term": "log vert",
           "heading": false
         },
         {
-          "term": "log vert",
+          "term": "spin manifold",
           "heading": false
         },
         {
@@ -1236,11 +1236,11 @@
           "heading": false
         },
         {
-          "term": "affine algebraic",
+          "term": "mathbb",
           "heading": false
         },
         {
-          "term": "mathbb",
+          "term": "affine algebraic",
           "heading": false
         }
       ],
@@ -1599,12 +1599,12 @@
           "heading": false
         },
         {
-          "term": "cohomology",
-          "heading": true
-        },
-        {
           "term": "representation rho",
           "heading": false
+        },
+        {
+          "term": "cohomology",
+          "heading": true
         },
         {
           "term": "operatorname sym",
@@ -2102,15 +2102,15 @@
           "heading": false
         },
         {
-          "term": "trivial character",
-          "heading": false
-        },
-        {
           "term": "lambda phi",
           "heading": false
         },
         {
           "term": "begin pmatrix",
+          "heading": false
+        },
+        {
+          "term": "trivial character",
           "heading": false
         },
         {
@@ -2286,7 +2286,7 @@
           "heading": false
         },
         {
-          "term": "item",
+          "term": "end pmatrix",
           "heading": false
         }
       ],

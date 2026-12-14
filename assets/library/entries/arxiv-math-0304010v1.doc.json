@@ -1527,11 +1527,11 @@
           "heading": false
         },
         {
-          "term": "degree terms",
+          "term": "ﬁltration",
           "heading": false
         },
         {
-          "term": "ﬁltration",
+          "term": "degree terms",
           "heading": false
         },
         {
@@ -1798,7 +1798,7 @@
           "heading": false
         },
         {
-          "term": "mean terms",
+          "term": "deg",
           "heading": false
         }
       ],
@@ -1876,11 +1876,11 @@
           "heading": false
         },
         {
-          "term": "orthogonality relation",
+          "term": "plancherel diagram",
           "heading": false
         },
         {
-          "term": "plancherel diagram",
+          "term": "orthogonality relation",
           "heading": false
         }
       ],

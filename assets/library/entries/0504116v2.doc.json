@@ -610,7 +610,7 @@
           "heading": false
         },
         {
-          "term": "conditions",
+          "term": "edges",
           "heading": false
         }
       ],
@@ -1058,12 +1058,12 @@
           "heading": true
         },
         {
-          "term": "deformations",
-          "heading": true
-        },
-        {
           "term": "compact lateral",
           "heading": false
+        },
+        {
+          "term": "deformations",
+          "heading": true
         },
         {
           "term": "lateral hexagon",
@@ -1201,11 +1201,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnitesimal deformations",
+          "term": "hyperbolic three-manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic three-manifolds",
+          "term": "inﬁnitesimal deformations",
           "heading": false
         },
         {

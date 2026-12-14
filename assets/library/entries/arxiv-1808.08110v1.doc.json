@@ -221,15 +221,15 @@
           "heading": false
         },
         {
+          "term": "mathbb times",
+          "heading": false
+        },
+        {
           "term": "cross-product times",
           "heading": false
         },
         {
           "term": "rangle sharp",
-          "heading": false
-        },
-        {
-          "term": "interpret mathbb",
           "heading": false
         }
       ],

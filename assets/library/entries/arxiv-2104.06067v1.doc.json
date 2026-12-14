@@ -195,11 +195,11 @@
           "heading": false
         },
         {
-          "term": "mid tau",
+          "term": "tau cdots",
           "heading": false
         },
         {
-          "term": "tau cdots",
+          "term": "mid tau",
           "heading": false
         }
       ],
@@ -379,11 +379,11 @@
           "heading": false
         },
         {
-          "term": "pfeiﬀer",
+          "term": "university press",
           "heading": false
         },
         {
-          "term": "university press",
+          "term": "pfeiﬀer",
           "heading": false
         },
         {
@@ -453,7 +453,7 @@
       "heading": false
     },
     {
-      "term": "partitions lambda",
+      "term": "frac lambda",
       "heading": false
     }
   ],

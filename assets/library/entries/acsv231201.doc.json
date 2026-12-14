@@ -1311,11 +1311,11 @@
           "heading": false
         },
         {
-          "term": "generating functions",
+          "term": "univariate theory",
           "heading": false
         },
         {
-          "term": "univariate theory",
+          "term": "generating functions",
           "heading": false
         }
       ],
@@ -1363,7 +1363,7 @@
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "tanx",
           "heading": false
         }
       ],
@@ -1763,8 +1763,8 @@
           "heading": false
         },
         {
-          "term": "generating functions",
-          "heading": true
+          "term": "d-ﬁnite functions",
+          "heading": false
         },
         {
           "term": "diagonals",
@@ -3206,7 +3206,7 @@
           "heading": false
         },
         {
-          "term": "divis ible",
+          "term": "lexicographic order",
           "heading": false
         }
       ],
@@ -4522,11 +4522,11 @@
           "heading": false
         },
         {
-          "term": "probability generating",
+          "term": "riordan arrays",
           "heading": false
         },
         {
-          "term": "riordan arrays",
+          "term": "probability generating",
           "heading": false
         },
         {
@@ -5006,7 +5006,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerential forms",
+          "term": "smooth map",
           "heading": false
         }
       ],
@@ -5034,15 +5034,15 @@
           "heading": false
         },
         {
-          "term": "p-form",
-          "heading": false
-        },
-        {
           "term": "smooth map",
           "heading": false
         },
         {
           "term": "oriented triangulation",
+          "heading": false
+        },
+        {
+          "term": "p-form",
           "heading": false
         },
         {
@@ -5054,7 +5054,7 @@
           "heading": false
         },
         {
-          "term": "boundary operator",
+          "term": "zero map",
           "heading": false
         }
       ],
@@ -5182,11 +5182,11 @@
           "heading": false
         },
         {
-          "term": "exact homology",
+          "term": "relative homology",
           "heading": false
         },
         {
-          "term": "relative homology",
+          "term": "exact homology",
           "heading": false
         },
         {
@@ -5286,11 +5286,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic n-form",
+          "term": "stratiﬁed morse",
           "heading": false
         },
         {
-          "term": "stratiﬁed morse",
+          "term": "holomorphic n-form",
           "heading": false
         },
         {
@@ -5374,11 +5374,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic d-form",
+          "term": "iterated residue",
           "heading": false
         },
         {
-          "term": "iterated residue",
+          "term": "holomorphic d-form",
           "heading": false
         },
         {
@@ -5913,20 +5913,20 @@
       "heading": false
     },
     {
+      "term": "morse function",
+      "heading": false
+    },
+    {
       "term": "minimal critical",
       "heading": false
     },
     {
-      "term": "morse function",
+      "term": "near critical",
       "heading": false
     },
     {
       "term": "algebraic generating",
       "heading": true
-    },
-    {
-      "term": "near critical",
-      "heading": false
     }
   ],
   "pageLabels": [

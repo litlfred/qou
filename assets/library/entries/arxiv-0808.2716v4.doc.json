@@ -628,11 +628,11 @@
           "heading": false
         },
         {
-          "term": "volume3braids",
+          "term": "cusp area",
           "heading": false
         },
         {
-          "term": "cusp area",
+          "term": "volume3braids",
           "heading": false
         },
         {
@@ -1064,7 +1064,7 @@
           "heading": false
         },
         {
-          "term": "ford domain",
+          "term": "cos-bound",
           "heading": false
         }
       ],
@@ -1100,11 +1100,11 @@
           "heading": false
         },
         {
-          "term": "horosize",
+          "term": "hyperbolic distance",
           "heading": false
         },
         {
-          "term": "hyperbolic distance",
+          "term": "horosize",
           "heading": false
         },
         {
@@ -1176,11 +1176,11 @@
           "heading": true
         },
         {
-          "term": "cusp neighborhood",
+          "term": "disjoint disks",
           "heading": false
         },
         {
-          "term": "disjoint disks",
+          "term": "cusp neighborhood",
           "heading": false
         },
         {

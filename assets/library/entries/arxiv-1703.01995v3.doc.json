@@ -894,7 +894,7 @@
           "heading": false
         },
         {
-          "term": "deﬁnition",
+          "term": "axiomatic",
           "heading": false
         }
       ],
@@ -1058,11 +1058,11 @@
           "heading": false
         },
         {
-          "term": "elt",
+          "term": "subﬁeld",
           "heading": false
         },
         {
-          "term": "subﬁeld",
+          "term": "elt",
           "heading": false
         }
       ],
@@ -1142,11 +1142,11 @@
           "heading": false
         },
         {
-          "term": "ﬁeld isomorphism",
+          "term": "log",
           "heading": false
         },
         {
-          "term": "log",
+          "term": "ﬁeld isomorphism",
           "heading": false
         },
         {
@@ -1182,11 +1182,11 @@
           "heading": false
         },
         {
-          "term": "µni",
+          "term": "decreasing sequence",
           "heading": false
         },
         {
-          "term": "decreasing sequence",
+          "term": "µni",
           "heading": false
         },
         {

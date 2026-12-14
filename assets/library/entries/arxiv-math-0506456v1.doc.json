@@ -459,12 +459,12 @@
           "heading": false
         },
         {
-          "term": "πvol",
-          "heading": false
-        },
-        {
           "term": "asymptotics",
           "heading": true
+        },
+        {
+          "term": "πvol",
+          "heading": false
         },
         {
           "term": "real axis",
@@ -523,7 +523,7 @@
           "heading": false
         },
         {
-          "term": "rea",
+          "term": "begin eqnarray",
           "heading": false
         }
       ],
@@ -741,6 +741,10 @@
       "heading": false
     },
     {
+      "term": "frac left",
+      "heading": false
+    },
+    {
       "term": "rea left",
       "heading": false
     },
@@ -766,10 +770,6 @@
     },
     {
       "term": "eqnarray bar",
-      "heading": false
-    },
-    {
-      "term": "frac sin",
       "heading": false
     }
   ],

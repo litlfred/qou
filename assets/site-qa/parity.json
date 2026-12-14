@@ -2,7 +2,7 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, folio-assistant-core/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
@@ -11,12 +11,12 @@
   }
  ],
  "current": {
-  "pages": 81768,
+  "pages": 81770,
   "counts": {
    "siteNav": 0,
-   "search": 74011,
-   "navbarRow": 74011,
-   "rail": 76699,
+   "search": 74013,
+   "navbarRow": 74013,
+   "rail": 76701,
    "translationMeta": 2504
   },
   "dirs": [
@@ -62,13 +62,13 @@
   ]
  },
  "candidate": {
-  "pages": 81765,
+  "pages": 92007,
   "counts": {
    "siteNav": 0,
-   "search": 74008,
-   "navbarRow": 74008,
-   "rail": 76696,
-   "translationMeta": 2499
+   "search": 80886,
+   "navbarRow": 80886,
+   "rail": 83574,
+   "translationMeta": 5828
   },
   "dirs": [
    "about",
@@ -83,6 +83,7 @@
    "en",
    "es",
    "figure-provenance",
+   "folio-assistant-core",
    "folio-assistant-sci",
    "fothleitner2003-quaternionic-flags",
    "fr",

@@ -23,6 +23,9 @@
   "label": "def:bar-involution",
   "kind": "definition",
   "title": "Bar-involution and its $P_{\\mathrm{avg}}$ / $P_{\\mathrm{skew}}$ projections: the canonical $q \\leftrightarrow q^{-1}$, $\\sigma \\leftrightarrow \\sigma^{-1}$ involution on the Hecke algebra, splitting every $H_n(q)$-quantity into a bar-symmetric (even/cosh/cos/$\\mathrm{Li}_2^q$-like) part the framework retains and a bar-anti-symmetric (odd/sinh/sin/$\\Phi_q$-like) part the framework projects away.",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
+  ],
   "cites": [
     "references/wenzl1988",
     "references/hoefsmit1974",
@@ -77,6 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition II.1.13</span> <strong>Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections: the canonical <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>, <code class="language-math math-inline">\sigma \leftrightarrow \sigma^{-1}</code> involution on the Hecke algebra, splitting every <code class="language-math math-inline">H_n(q)</code>-quantity into a bar-symmetric (even/cosh/cos/<code class="language-math math-inline">\mathrm{Li}_2^q</code>-like) part the framework retains and a bar-anti-symmetric (odd/sinh/sin/<code class="language-math math-inline">\Phi_q</code>-like) part the framework projects away.</strong> The <strong><dfn class="defterm" id="term-bar-involution">bar-involution</dfn></strong> <code class="language-math math-inline">\overline{(\cdot)} \colon H_n(q) \to H_n(q)</code> is the ring anti-involution on the Iwahori–Hecke algebra defined by:</p>
 <pre><code class="language-math math-display">\overline{\sigma_i} \;=\; \sigma_i^{-1}, \qquad \overline{q} \;=\; q^{-1}.</code></pre>
+<p>Over the vacuum ring <code class="language-math math-inline">k</code>, <code class="language-math math-inline">q</code> is a root of <code class="language-math math-inline">x^2 - \delta x + 1</code> and <code class="language-math math-inline">q^{-1} = \delta - q</code>, so on <code class="language-math math-inline">k' = k[x]/(x^2 - \delta x + 1)</code> the rule <code class="language-math math-inline">\overline{q} = q^{-1}</code> is the <code class="language-math math-inline">k</code>-algebra involution exchanging the two roots. It fixes <code class="language-math math-inline">\delta</code> and every element of <code class="language-math math-inline">k</code>, and sends <code class="language-math math-inline">h = q - q^{-1}</code> to <code class="language-math math-inline">-h</code>. On braidings, <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> replaces the braiding <code class="language-math math-inline">c</code> by the reverse braiding <code class="language-math math-inline">c^{-1}</code>.</p>
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">
 
@@ -87,6 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:bar-involution</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections: the canonical $q \leftrightarrow q^{-1}$, $\sigma \leftrightarrow \sigma^{-1}$ involution on the Hecke algebra, splitting every $H_n(q)$-quantity into a bar-symmetric (even/cosh/cos/$\mathrm{Li}_2^q$-like) part the framework retains and a bar-anti-symmetric (odd/sinh/sin/$\Phi_q$-like) part the framework projects away.</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring</dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/hoefsmit1974</li><li>references/jones1985</li></ul></dd>
 <dt>tags</dt><dd><ul><li>lean-infrastructure</li><li>bar-invariance</li><li>categorical-action</li><li>notation</li><li>classification</li></ul></dd>
 <dt>defines</dt><dd>bar-involution</dd>

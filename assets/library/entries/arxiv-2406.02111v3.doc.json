@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "volume operator",
+          "term": "lqg",
           "heading": false
         },
         {
-          "term": "lqg",
+          "term": "volume operator",
           "heading": false
         }
       ],
@@ -775,8 +775,8 @@
           "heading": false
         },
         {
-          "term": "volume operator",
-          "heading": true
+          "term": "frac rmi",
+          "heading": false
         }
       ],
       "extract": "\\label{sec:recovery} In this section, we show that our construction recovers the standard volume operator for $\\SU(2)$, see Eq.~\\eqref{eq:QRS} and Eq.~\\eqref{eq:QCh}\\@. For this, we consider the input category $\\SU(2)_k$, which is the $q$-deformed version of $\\SU(2)$ with deformation parameter $q=\\rme^{\\frac{2\\pi\\rmi}{k+2}}$. In the limit $k\\rightarrow\\infty$, we have $q \\rightarrow 1$ and recover $\\SU(2)$. The",

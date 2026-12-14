@@ -814,11 +814,11 @@
           "heading": false
         },
         {
-          "term": "quasi-tensor structures",
+          "term": "weak quasi",
           "heading": false
         },
         {
-          "term": "weak quasi",
+          "term": "quasi-tensor structures",
           "heading": false
         }
       ],
@@ -866,7 +866,7 @@
           "heading": false
         },
         {
-          "term": "semisimple pre-tensor",
+          "term": "pre-tensor categories",
           "heading": false
         }
       ],
@@ -1150,11 +1150,11 @@
           "heading": false
         },
         {
-          "term": "contragredient repre",
+          "term": "discrete weak",
           "heading": false
         },
         {
-          "term": "discrete weak",
+          "term": "contragredient repre",
           "heading": false
         }
       ],
@@ -1486,11 +1486,11 @@
           "heading": false
         },
         {
-          "term": "unitary coboundary",
+          "term": "affine lie",
           "heading": false
         },
         {
-          "term": "affine lie",
+          "term": "unitary coboundary",
           "heading": false
         }
       ],
@@ -1918,11 +1918,11 @@
           "heading": false
         },
         {
-          "term": "coboundary structure",
+          "term": "compatible involution",
           "heading": false
         },
         {
-          "term": "compatible involution",
+          "term": "coboundary structure",
           "heading": false
         }
       ],
@@ -2150,11 +2150,11 @@
           "heading": true
         },
         {
-          "term": "primary fields",
+          "term": "fusion tensor",
           "heading": false
         },
         {
-          "term": "fusion tensor",
+          "term": "primary fields",
           "heading": false
         },
         {

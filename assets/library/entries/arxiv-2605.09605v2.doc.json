@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "covariance condition",
+          "term": "twisted equivariance",
           "heading": false
         },
         {
-          "term": "twisted equivariance",
+          "term": "covariance condition",
           "heading": false
         },
         {
@@ -292,11 +292,11 @@
           "heading": false
         },
         {
-          "term": "global invariance",
+          "term": "hqmms",
           "heading": false
         },
         {
-          "term": "hqmms",
+          "term": "global invariance",
           "heading": false
         },
         {
@@ -366,11 +366,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "aklt covariance",
+      "term": "aklt spt",
       "heading": false
     },
     {
-      "term": "aklt spt",
+      "term": "aklt covariance",
       "heading": false
     },
     {
@@ -398,11 +398,11 @@
       "heading": false
     },
     {
-      "term": "caus invariance",
+      "term": "equivariance mathcal",
       "heading": false
     },
     {
-      "term": "equivariance mathcal",
+      "term": "caus invariance",
       "heading": false
     },
     {
@@ -410,8 +410,8 @@
       "heading": false
     },
     {
-      "term": "hidden markov",
-      "heading": true
+      "term": "aklt initial",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -680,11 +680,11 @@
           "heading": false
         },
         {
-          "term": "formal power",
+          "term": "gar",
           "heading": false
         },
         {
-          "term": "gar",
+          "term": "formal power",
           "heading": false
         }
       ],
@@ -1191,11 +1191,11 @@
           "heading": false
         },
         {
-          "term": "tetp",
+          "term": "array quad",
           "heading": false
         },
         {
-          "term": "array quad",
+          "term": "tetp",
           "heading": false
         },
         {
@@ -1351,12 +1351,12 @@
           "heading": false
         },
         {
-          "term": "indep",
-          "heading": false
-        },
-        {
           "term": "torsion",
           "heading": true
+        },
+        {
+          "term": "indep",
+          "heading": false
         },
         {
           "term": "triang",
@@ -1387,11 +1387,11 @@
           "heading": false
         },
         {
-          "term": "end pmatrix",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "end pmatrix",
           "heading": false
         },
         {
@@ -2003,12 +2003,12 @@
           "heading": false
         },
         {
-          "term": "state integral",
-          "heading": true
-        },
-        {
           "term": "hbar big",
           "heading": false
+        },
+        {
+          "term": "state integral",
+          "heading": true
         },
         {
           "term": "frac hbar",
@@ -2067,11 +2067,11 @@
           "heading": false
         },
         {
-          "term": "triang",
+          "term": "widetilde",
           "heading": false
         },
         {
-          "term": "widetilde",
+          "term": "triang",
           "heading": false
         }
       ],
@@ -2379,11 +2379,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "character variety",
+          "term": "shape parameters",
           "heading": true
         },
         {
-          "term": "shape parameters",
+          "term": "character variety",
           "heading": true
         },
         {
@@ -2651,8 +2651,8 @@
           "heading": false
         },
         {
-          "term": "invariance",
-          "heading": true
+          "term": "cyclic permutation",
+          "heading": false
         }
       ],
       "extract": "has always been a subtle issue. For the integral of [Dim], ambiguities in the normalization come from two sources: the projectivity of the Weil representation, and the incomplete invariance of the integral (even formally) under a change of “quad type” and a 2–3 move. Let us consider the Weil representation ﬁrst. We will assume that all symplectic matrices are in Sp(2N, Z), and that all shifts involve integers (like",

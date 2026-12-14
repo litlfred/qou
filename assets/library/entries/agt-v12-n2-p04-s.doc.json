@@ -157,11 +157,11 @@
           "heading": false
         },
         {
-          "term": "abelian branched",
+          "term": "cyclic branched",
           "heading": false
         },
         {
-          "term": "cyclic branched",
+          "term": "abelian branched",
           "heading": false
         },
         {
@@ -169,7 +169,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite abelian",
+          "term": "ﬁnite cyclic",
           "heading": false
         }
       ],

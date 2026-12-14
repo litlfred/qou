@@ -25,11 +25,11 @@
           "heading": false
         },
         {
-          "term": "k-th smallest",
+          "term": "eigenvalue density",
           "heading": false
         },
         {
-          "term": "eigenvalue density",
+          "term": "k-th smallest",
           "heading": false
         },
         {
@@ -84,11 +84,11 @@
           "heading": false
         },
         {
-          "term": "operator eigenvalues",
+          "term": "probability distributions",
           "heading": false
         },
         {
-          "term": "probability distributions",
+          "term": "operator eigenvalues",
           "heading": false
         },
         {
@@ -143,15 +143,15 @@
           "heading": false
         },
         {
+          "term": "µnf",
+          "heading": false
+        },
+        {
           "term": "probability distribution",
           "heading": false
         },
         {
           "term": "operator eigenvalue",
-          "heading": false
-        },
-        {
-          "term": "eﬀective ﬁeld",
           "heading": false
         }
       ],

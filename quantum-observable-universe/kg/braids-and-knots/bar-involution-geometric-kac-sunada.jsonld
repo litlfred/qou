@@ -12,20 +12,25 @@
   ],
   "label": "rem:bar-involution-geometric-kac-sunada",
   "kind": "remark",
-  "title": "Geometric and Kac–Sunada readings of the bar-involution",
+  "title": "Photon readouts under the bar-involution",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-bar-involution"
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/cor-photon-response-hears-chirality"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-bar-involution",
   "cites": [
-    "references/arxiv-1504.07260v3"
+    "references/kac1966",
+    "references/sunada1985"
   ],
   "tags": [
     "bar-invariance",
-    "geometric-reading",
     "kac-sunada",
-    "isospectral"
+    "isospectral",
+    "vacuum-ring",
+    "chirality"
   ],
+  "leanRef": "qou:QOU.BarInvolutionVacuumRing.bar_fixed_coeff",
   "text": "bar-involution-geometric-kac-sunada.md",
   "provenance": "authored"
 }

@@ -364,15 +364,15 @@
           "heading": true
         },
         {
-          "term": "term relation",
-          "heading": false
-        },
-        {
           "term": "transfer relation",
           "heading": false
         },
         {
           "term": "cheeger chern",
+          "heading": false
+        },
+        {
+          "term": "qπi",
           "heading": false
         }
       ],
@@ -828,7 +828,7 @@
           "heading": false
         },
         {
-          "term": "parities",
+          "term": "simons class",
           "heading": false
         }
       ],

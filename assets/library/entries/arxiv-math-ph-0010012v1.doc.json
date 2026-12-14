@@ -542,11 +542,11 @@
           "heading": false
         },
         {
-          "term": "heisenberg class",
+          "term": "frac sqrt",
           "heading": false
         },
         {
-          "term": "frac sqrt",
+          "term": "heisenberg class",
           "heading": false
         },
         {
@@ -754,8 +754,8 @@
           "heading": false
         },
         {
-          "term": "jet",
-          "heading": false
+          "term": "joint",
+          "heading": true
         }
       ],
       "extract": "Following an idea due originally to Kac and Rice in the case of real polynomials of one variable, we express the correlation measures in terms of the joint probability distribution of the random variables $s(z^1),\\dots,s(z^n), \\nabla s(z^1),\\dots,\\nabla s(z^n)$. This JPD is defined by $$\\widetilde{\\mathbf D}_{z}^N:= \\widetilde D_{n}^N(x,\\xi,z)dxd\\xi=(J_z)_*\\nu_N\\,, \\;\\;J_{z}(s) = (s(z), \\nabla s(z)),$$ i.e. it is",

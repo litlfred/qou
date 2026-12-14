@@ -308,8 +308,8 @@
           "heading": false
         },
         {
-          "term": "laboratoire",
-          "heading": false
+          "term": "discrete",
+          "heading": true
         }
       ],
       "extract": "Rhombic embeddings ﬁrst appeared in Duﬃn [1], in the context of discr ete complex analysis. Indeed, as Duﬃn shows, there is a natural way to deﬁne discrete analytic functions on graphs with rhombic embeddings, which does not appear to generalize to arbitrary embeddings. ∗ Laboratoire de Math´ ematiques, CNRS UMR 8628, Universit´ e Paris-Sud, 91405 Orsay, France. http://topo.math.u-psud.fr/~kenyon † Laboratoire Emile",
@@ -730,11 +730,11 @@
           "heading": true
         },
         {
-          "term": "pliﬁed",
+          "term": "ﬁnite-dimens",
           "heading": false
         },
         {
-          "term": "stratums",
+          "term": "pliﬁed",
           "heading": false
         }
       ],

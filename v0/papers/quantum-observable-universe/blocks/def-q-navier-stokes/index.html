@@ -24,7 +24,9 @@
   "kind": "definition",
   "title": "$q$-deformed Navier--Stokes equation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-madelung-fluid"
+    "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
+    "papers/quantum-observable-universe/blocks/rem-schrodinger-jet-coaction",
+    "papers/quantum-observable-universe/blocks/ex-q-connection"
   ],
   "tags": [
     "navier-stokes",
@@ -95,7 +97,7 @@ Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a
 <li><code class="language-math math-inline">\boldsymbol{\sigma}_q = (1-q^{-1})\rho \bigl(d_q v + (d_q v)^\dagger - \tfrac{2}{3}(\delta_q v)\mathrm{id}_A\bigr) \in \Omega^2(A)</code> supplies the viscous stress,</li>
 <li>and the dagger <code class="language-math math-inline">(-)^\dagger</code> signals the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a>.</li>
 </ul>
-<p>The kinematic viscosity <code class="language-math math-inline">\nu_q = \frac{1}{2}(1 - q^{-1}) = \hbar_q/2</code> stems exclusively from the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>; it is an induced parameter, not an independent physical constant.</p>
+<p>The kinematic viscosity <code class="language-math math-inline">\nu_q = \frac{1}{2}(1 - q^{-1}) = \hbar_q/2</code> is measured in units with <code class="language-math math-inline">c_q = 1</code>. It is not an independent constant. Take the viscosity to be Nelson's diffusion constant <code class="language-math math-inline">D = \hbar/(2m)</code>, and read the <a href="../../../../../en/quantum-observable-universe/#rem:schrodinger-jet-coaction"><code class="language-math math-inline">q</code>-Schrödinger equation</a> in the chart of the <a href="../../../../../en/quantum-observable-universe/#ex:q-connection"><code class="language-math math-inline">q</code>-connection</a>. There one step advances the Reeb phase by <code class="language-math math-inline">\hbar_q</code> and reaches the adjacent fibre with weight <code class="language-math math-inline">q^{-1}</code>, so light crosses one edge per step, at <code class="language-math math-inline">c_q = 1/(q-1)</code> edges per unit of Reeb phase. In that chart <code class="language-math math-inline">\nu = \hbar_q c_q^2/2</code>, which is <code class="language-math math-inline">\hbar_q/2</code> in units with <code class="language-math math-inline">c_q = 1</code>. The factor <code class="language-math math-inline">\tfrac12</code> is Nelson's <code class="language-math math-inline">D\,m/\hbar = \tfrac12</code>, which holds in every normalisation; the factor <code class="language-math math-inline">\hbar_q</code> is fixed by the chart.</p>
 <p><strong>Incompressibility.</strong>
 The constraint <code class="language-math math-inline">\delta_q v = 0</code> (<code class="language-math math-inline">v \in \ker(\delta_q|_{\Omega^1})</code>) stands in for the classical <code class="language-math math-inline">\nabla \cdot v = 0</code>. The <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">observability condition</a> <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code> prevents trivial gauge modes from fulfilling this constraint.</p>
 </div>
@@ -108,7 +110,7 @@ The constraint <code class="language-math math-inline">\delta_q v = 0</code> (<c
 <dt>label</dt><dd>def:q-navier-stokes</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>$q$-deformed Navier--Stokes equation</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-madelung-fluid</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-madelung-fluid</li><li>papers/quantum-observable-universe/blocks/rem-schrodinger-jet-coaction</li><li>papers/quantum-observable-universe/blocks/ex-q-connection</li></ul></dd>
 <dt>tags</dt><dd><ul><li>navier-stokes</li><li>q-deformation</li><li>dissipation</li><li>fluid-dynamics</li></ul></dd>
 <dt>defines</dt><dd>q-navier-stokes</dd>
 <dt>leanRef</dt><dd>qou:QNavierStokes</dd>

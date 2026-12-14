@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/cromwell1989",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Homogeneous links",
+  "dcterms:creator": [
+    "Cromwell, Peter R."
+  ],
+  "dcterms:issued": "1989",
+  "dcterms:isPartOf": "Journal of the London Mathematical Society (2)",
+  "bibo:volume": "39",
+  "bibo:issue": "3",
+  "bibo:pages": "535-552",
+  "bibo:doi": "10.1112/jlms/s2-39.3.535"
+}

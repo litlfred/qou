@@ -270,7 +270,7 @@
           "heading": false
         },
         {
-          "term": "end scope",
+          "term": "begin tikzpicture",
           "heading": false
         }
       ],

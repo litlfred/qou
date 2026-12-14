@@ -293,11 +293,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "zonal polynomials",
+          "term": "zonal spherical",
           "heading": false
         },
         {
-          "term": "zonal spherical",
+          "term": "zonal polynomials",
           "heading": false
         },
         {
@@ -1046,12 +1046,12 @@
       "heading": false
     },
     {
-      "term": "symmetric functions",
-      "heading": true
-    },
-    {
       "term": "valentin féray",
       "heading": false
+    },
+    {
+      "term": "symmetric functions",
+      "heading": true
     },
     {
       "term": "called jack",

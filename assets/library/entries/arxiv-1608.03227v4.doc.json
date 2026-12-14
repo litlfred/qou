@@ -1472,11 +1472,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "diﬀerential dce",
+          "term": "complex ceh",
           "heading": false
         },
         {
-          "term": "complex ceh",
+          "term": "diﬀerential dce",
           "heading": false
         },
         {
@@ -1536,11 +1536,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "frh odel",
+          "term": "bullet frh",
           "heading": false
         },
         {
-          "term": "bullet frh",
+          "term": "frh odel",
           "heading": false
         },
         {
@@ -1784,8 +1784,8 @@
           "heading": false
         },
         {
-          "term": "link inv",
-          "heading": false
+          "term": "category",
+          "heading": true
         }
       ],
       "extract": "In this section we introduce an associative convolution operation in the category of matrix factorizations on the space $\\calX_2$. In subsequent sections we construct a homomorphism from the braid group into this convolution algebra. This allows us to associate a particular matrix factorization to a braid and in the section [\\[sec: link inv 2\\]](#sec: link inv 2){reference-type=\"ref\" reference=\"sec: link inv 2\"} we",
@@ -2287,11 +2287,11 @@
           "heading": false
         },
         {
-          "term": "cdot det",
+          "term": "tilde otimes",
           "heading": false
         },
         {
-          "term": "tilde otimes",
+          "term": "cdot det",
           "heading": false
         },
         {
@@ -2471,7 +2471,7 @@
           "heading": false
         },
         {
-          "term": "ind trans",
+          "term": "times n-m",
           "heading": false
         }
       ],
@@ -2567,11 +2567,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ind dots",
+          "term": "indb dots",
           "heading": false
         },
         {
-          "term": "indb dots",
+          "term": "ind dots",
           "heading": false
         },
         {
@@ -2579,7 +2579,7 @@
           "heading": false
         },
         {
-          "term": "star ind",
+          "term": "star indb",
           "heading": false
         },
         {
@@ -3056,11 +3056,11 @@
           "heading": false
         },
         {
-          "term": "corrections diﬀerentials",
+          "term": "red dashed",
           "heading": false
         },
         {
-          "term": "red dashed",
+          "term": "corrections diﬀerentials",
           "heading": false
         },
         {
@@ -3656,7 +3656,7 @@
           "heading": false
         },
         {
-          "term": "symbolprint forg",
+          "term": "mfcrit ell",
           "heading": false
         }
       ],

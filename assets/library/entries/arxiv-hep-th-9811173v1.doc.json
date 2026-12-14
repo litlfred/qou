@@ -1604,11 +1604,11 @@
           "heading": false
         },
         {
-          "term": "ﬁeld sig",
+          "term": "broadhurst",
           "heading": false
         },
         {
-          "term": "broadhurst",
+          "term": "ﬁeld sig",
           "heading": false
         },
         {
@@ -1648,12 +1648,12 @@
       "heading": false
     },
     {
-      "term": "dedekind-zeta invariant",
-      "heading": false
-    },
-    {
       "term": "non-alternating dedekind-zeta",
       "heading": true
+    },
+    {
+      "term": "dedekind-zeta invariant",
+      "heading": false
     },
     {
       "term": "dedekind zeta",

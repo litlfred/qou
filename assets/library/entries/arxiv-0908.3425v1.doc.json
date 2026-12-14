@@ -1195,7 +1195,7 @@
           "heading": false
         },
         {
-          "term": "goldstone bosons",
+          "term": "meson octet",
           "heading": false
         }
       ],
@@ -1239,11 +1239,11 @@
           "heading": false
         },
         {
-          "term": "non-vanishing singlet",
+          "term": "quark densities",
           "heading": false
         },
         {
-          "term": "quark densities",
+          "term": "non-vanishing singlet",
           "heading": false
         }
       ],
@@ -1459,11 +1459,11 @@
           "heading": false
         },
         {
-          "term": "dagger right",
+          "term": "frac mbox",
           "heading": false
         },
         {
-          "term": "frac mbox",
+          "term": "dagger right",
           "heading": false
         },
         {
@@ -1611,11 +1611,11 @@
           "heading": false
         },
         {
-          "term": "cal left",
+          "term": "mbox mev",
           "heading": false
         },
         {
-          "term": "mbox mev",
+          "term": "cal left",
           "heading": false
         }
       ],
@@ -2927,11 +2927,11 @@
       "heading": false
     },
     {
-      "term": "lagrangian cal",
+      "term": "cal dagger",
       "heading": false
     },
     {
-      "term": "cal dagger",
+      "term": "lagrangian cal",
       "heading": false
     },
     {

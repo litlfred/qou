@@ -319,11 +319,11 @@
           "heading": false
         },
         {
-          "term": "topological triangulations",
+          "term": "links cite",
           "heading": false
         },
         {
-          "term": "links cite",
+          "term": "topological triangulations",
           "heading": false
         }
       ],
@@ -391,11 +391,11 @@
           "heading": false
         },
         {
-          "term": "snappy",
+          "term": "triangulations",
           "heading": false
         },
         {
-          "term": "triangulations",
+          "term": "snappy",
           "heading": false
         }
       ],
@@ -1171,12 +1171,12 @@
           "heading": false
         },
         {
-          "term": "appendix",
-          "heading": true
-        },
-        {
           "term": "barbara nimershiem",
           "heading": false
+        },
+        {
+          "term": "appendix",
+          "heading": true
         },
         {
           "term": "face pairings",

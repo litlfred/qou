@@ -426,11 +426,11 @@
           "heading": false
         },
         {
-          "term": "gauge theories",
+          "term": "triangulation mathcal",
           "heading": false
         },
         {
-          "term": "triangulation mathcal",
+          "term": "gauge theories",
           "heading": false
         },
         {
@@ -438,11 +438,11 @@
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "ideal triangulation",
           "heading": false
         },
         {
-          "term": "ideal triangulation",
+          "term": "gauge theory",
           "heading": false
         }
       ],
@@ -761,6 +761,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "reci",
+          "heading": false
+        },
+        {
           "term": "array right",
           "heading": false
         },
@@ -787,10 +791,6 @@
         {
           "term": "linear equations",
           "heading": false
-        },
-        {
-          "term": "rank",
-          "heading": true
         }
       ],
       "extract": "[]{#sub.rankV+ label=\"sub.rankV+\"} Consider a function $f(m,e)$ of two discrete integer variables $e,m$ which satisfies Equations [\\[eq.rec1\\]](#eq.rec1){reference-type=\"eqref\" reference=\"eq.rec1\"} and [\\[eq.rec2\\]](#eq.rec2){reference-type=\"ref\" reference=\"eq.rec2\"}. Section [\\[sub.partd\\]](#sub.partd){reference-type=\"ref\" reference=\"sub.partd\"} implies that $f(0,e)$ satisfies the 3-term recursion",
@@ -1300,15 +1300,15 @@
           "heading": false
         },
         {
+          "term": "stavros garoufalidis",
+          "heading": false
+        },
+        {
           "term": "e3fe",
           "heading": false
         },
         {
           "term": "qe1e2fe",
-          "heading": false
-        },
-        {
-          "term": "qe1x",
           "heading": false
         }
       ],

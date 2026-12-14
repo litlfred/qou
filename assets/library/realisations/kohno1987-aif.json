@@ -74,7 +74,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128.lean",
-      "line": 429
+      "line": 430
      },
      "package": "qou",
      "module": "QOU.Transcendental.MassTheory.KohnoThm128",

@@ -22,7 +22,7 @@
   ],
   "label": "rem:ribbon-twist-jets-from-braiding",
   "kind": "remark",
-  "title": "Where the twist jets come from: the braiding",
+  "title": "The twist jets from the braiding",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-full-twist-twists"
   ],
@@ -70,13 +70,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-ribbon-twist-jets-from-braiding</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:ribbon-twist-jets-from-braiding">en/quantum-observable-universe/#rem:ribbon-twist-jets-from-braiding</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.1.18</span> <strong>Where the twist jets come from: the braiding.</strong> <strong>Remark (the twist jets come from the braiding).</strong> In a braided monoidal category with a twist <code class="language-math math-inline">\theta</code>, the balancing law ties <code class="language-math math-inline">\theta</code> to the braiding <code class="language-math math-inline">\beta</code>. The order-by-order consequences of <code class="language-math math-inline">\theta</code> on the aether object are therefore statements about <code class="language-math math-inline">\beta</code> (the twist itself is extra data, a torsor of choices, and is not determined by <code class="language-math math-inline">\beta</code>):</p>
+<p><span class="fa-block-kind">Remark I.1.18</span> <strong>The twist jets from the braiding.</strong> <strong>Remark (the twist jets come from the braiding).</strong> In a braided monoidal category with a twist <code class="language-math math-inline">\theta</code>, the balancing law ties <code class="language-math math-inline">\theta</code> to the braiding <code class="language-math math-inline">\beta</code>. The order-by-order consequences of <code class="language-math math-inline">\theta</code> on the aether object are therefore statements about <code class="language-math math-inline">\beta</code> (the twist itself is extra data, a torsor of choices, and is not determined by <code class="language-math math-inline">\beta</code>):</p>
 <ul>
-<li><em>Order 0.</em> <code class="language-math math-inline">\theta_{\mathbf{1}} = \mathrm{id}</code>: the singlet carries no twist (<code>twist_unit</code>).</li>
-<li><em>Order 1.</em> The failure of <code class="language-math math-inline">\theta</code> to be multiplicative is exactly the monodromy, <code class="language-math math-inline">M_{X,Y} = \theta_{X\otimes Y}\circ(\theta_X^{-1}\otimes\theta_Y^{-1})</code> (<code>mono_eq_defect</code>), and <code class="language-math math-inline">M_{X,Y}</code> commutes with <code class="language-math math-inline">f\otimes g</code> for all morphisms <code class="language-math math-inline">f,g</code> (<code>mono_comm_tensorHom</code>). On a singlet channel <code class="language-math math-inline">f\colon X\otimes Y\to\mathbf{1}</code> the monodromy acts as <code class="language-math math-inline">\theta_X^{-1}\otimes\theta_Y^{-1}</code> (<code>mono_on_singlet</code>), which is the categorical form of the meson-singlet twist.</li>
-<li><em>Order 2.</em> The two pure-braid generators <code class="language-math math-inline">(M_{X,Y}\otimes\mathrm{id}_Z)</code> and <code class="language-math math-inline">M_{X\otimes Y,Z}</code> commute (<code>mono_pair_commute</code>), and the full twist on three strands commutes with <code class="language-math math-inline">(M_{X,Y}\otimes\mathrm{id}_Z)</code> (<code>full_twist_commutes_mono</code>). This is flatness of the monodromy, stated without a ring.</li>
+<li><em>Order 0.</em> <code class="language-math math-inline">\theta_{\mathbf{1}} = \mathrm{id}</code>: the singlet carries no twist.</li>
+<li><em>Order 1.</em> The failure of <code class="language-math math-inline">\theta</code> to be multiplicative is exactly the monodromy, <code class="language-math math-inline">M_{X,Y} = \theta_{X\otimes Y}\circ(\theta_X^{-1}\otimes\theta_Y^{-1})</code>, and <code class="language-math math-inline">M_{X,Y}</code> commutes with <code class="language-math math-inline">f\otimes g</code> for all morphisms <code class="language-math math-inline">f,g</code>. On a singlet channel <code class="language-math math-inline">f\colon X\otimes Y\to\mathbf{1}</code> the monodromy acts as <code class="language-math math-inline">\theta_X^{-1}\otimes\theta_Y^{-1}</code>, which is the categorical form of the meson-singlet twist.</li>
+<li><em>Order 2.</em> The two pure-braid generators <code class="language-math math-inline">(M_{X,Y}\otimes\mathrm{id}_Z)</code> and <code class="language-math math-inline">M_{X\otimes Y,Z}</code> commute, and the full twist on three strands commutes with <code class="language-math math-inline">(M_{X,Y}\otimes\mathrm{id}_Z)</code>. This is flatness of the monodromy, stated without a ring.</li>
 </ul>
-<p>For the doubled spin labels <code class="language-math math-inline">a=2j_1</code>, <code class="language-math math-inline">b=2j_2</code> and the Casimir exponent <code class="language-math math-inline">m(m+2)/2</code>, the integer identities <code class="language-math math-inline">(a+b)(a+b+2)-a(a+2)-b(b+2)=2ab</code> and <code class="language-math math-inline">(a-b)(a-b+2)-a(a+2)-b(b+2)=-2b(a+2)</code> (<code>T2Sl2DefectArithmetic.sl2_defect_top</code>, <code>sl2_defect_bottom</code>) give the top and bottom Clebsch--Gordan defects. Their reading as the eigenvalues of an infinitesimal braiding is a statement about exponentials and is not asserted here.</p>
+<p>For the doubled spin labels <code class="language-math math-inline">a=2j_1</code>, <code class="language-math math-inline">b=2j_2</code> and the Casimir exponent <code class="language-math math-inline">m(m+2)/2</code>, the integer identities <code class="language-math math-inline">(a+b)(a+b+2)-a(a+2)-b(b+2)=2ab</code> and <code class="language-math math-inline">(a-b)(a-b+2)-a(a+2)-b(b+2)=-2b(a+2)</code> give the top and bottom Clebsch--Gordan defects. Their reading as the eigenvalues of an infinitesimal braiding is a statement about exponentials and is not asserted here.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -86,7 +86,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:ribbon-twist-jets-from-braiding</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Where the twist jets come from: the braiding</dd>
+<dt>title</dt><dd>The twist jets from the braiding</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-full-twist-twists</dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-full-twist-twists</dd>
 <dt>tags</dt><dd><ul><li>braid</li><li>twist</li><li>ribbon</li><li>pre-transcription</li><li>jets</li></ul></dd>

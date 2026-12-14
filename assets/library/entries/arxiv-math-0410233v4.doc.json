@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "main-knot-cusp",
+          "term": "twist reduced",
           "heading": false
         },
         {
-          "term": "twist reduced",
+          "term": "main-knot-cusp",
           "heading": false
         },
         {
@@ -666,11 +666,11 @@
           "heading": false
         },
         {
-          "term": "deta",
+          "term": "eta",
           "heading": false
         },
         {
-          "term": "eta",
+          "term": "deta",
           "heading": false
         },
         {
@@ -905,11 +905,11 @@
           "heading": false
         },
         {
-          "term": "cone deformation",
+          "term": "cone angle",
           "heading": false
         },
         {
-          "term": "cone angle",
+          "term": "cone deformation",
           "heading": false
         },
         {
@@ -1329,11 +1329,11 @@
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "dehn surgery",
           "heading": false
         },
         {
-          "term": "dehn surgery",
+          "term": "london math",
           "heading": false
         }
       ],

@@ -48,11 +48,11 @@
           "heading": false
         },
         {
-          "term": "chiral lagrangian",
+          "term": "hls",
           "heading": false
         },
         {
-          "term": "hls",
+          "term": "chiral lagrangian",
           "heading": false
         },
         {
@@ -64,7 +64,7 @@
           "heading": false
         },
         {
-          "term": "eﬀective ﬁelds",
+          "term": "loop eﬀect",
           "heading": false
         }
       ],
@@ -157,11 +157,11 @@
       "heading": false
     },
     {
-      "term": "chiral lagrangian",
+      "term": "hls",
       "heading": false
     },
     {
-      "term": "hls",
+      "term": "chiral lagrangian",
       "heading": false
     },
     {
@@ -169,11 +169,11 @@
       "heading": false
     },
     {
-      "term": "oﬀ-shell eﬀective",
+      "term": "kugo",
       "heading": false
     },
     {
-      "term": "kugo",
+      "term": "oﬀ-shell eﬀective",
       "heading": false
     },
     {

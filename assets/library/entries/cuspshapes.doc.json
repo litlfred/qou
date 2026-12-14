@@ -316,12 +316,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "pinched structures",
-          "heading": false
-        },
-        {
           "term": "hyperbolic structures",
           "heading": true
+        },
+        {
+          "term": "pinched structures",
+          "heading": false
         },
         {
           "term": "cusp shape",
@@ -532,11 +532,11 @@
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "dehn surgery",
           "heading": false
         },
         {
-          "term": "dehn surgery",
+          "term": "london math",
           "heading": false
         }
       ],

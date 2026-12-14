@@ -1158,6 +1158,10 @@
       "heading": true
     },
     {
+      "term": "airy ensemble",
+      "heading": true
+    },
+    {
       "term": "sine kernel",
       "heading": false
     },
@@ -1166,15 +1170,11 @@
       "heading": false
     },
     {
-      "term": "airy ensemble",
-      "heading": true
-    },
-    {
-      "term": "kernel becomes",
+      "term": "determinantal random",
       "heading": false
     },
     {
-      "term": "determinantal random",
+      "term": "kernel becomes",
       "heading": false
     },
     {

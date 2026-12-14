@@ -1097,12 +1097,12 @@
           "heading": false
         },
         {
-          "term": "diagrams",
-          "heading": true
-        },
-        {
           "term": "octahedral",
           "heading": false
+        },
+        {
+          "term": "diagrams",
+          "heading": true
         },
         {
           "term": "region",
@@ -1465,11 +1465,11 @@
           "heading": false
         },
         {
-          "term": "tensor categories",
+          "term": "morphism composition",
           "heading": false
         },
         {
-          "term": "morphism composition",
+          "term": "tensor categories",
           "heading": false
         },
         {
@@ -1685,11 +1685,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons invariant",
+          "term": "e2πiζ",
           "heading": false
         },
         {
-          "term": "e2πiζ",
+          "term": "chern-simons invariant",
           "heading": false
         }
       ],
@@ -1721,11 +1721,11 @@
           "heading": false
         },
         {
-          "term": "complex chern-simons",
+          "term": "ﬂattening",
           "heading": false
         },
         {
-          "term": "ﬂattening",
+          "term": "complex chern-simons",
           "heading": false
         },
         {
@@ -2600,11 +2600,11 @@
           "heading": false
         },
         {
-          "term": "ωnζ",
+          "term": "helen wong",
           "heading": false
         },
         {
-          "term": "helen wong",
+          "term": "ωnζ",
           "heading": false
         },
         {
@@ -2679,11 +2679,11 @@
       "heading": true
     },
     {
-      "term": "e-nilpotent shadow",
+      "term": "choose tangle",
       "heading": false
     },
     {
-      "term": "choose tangle",
+      "term": "e-nilpotent shadow",
       "heading": false
     },
     {

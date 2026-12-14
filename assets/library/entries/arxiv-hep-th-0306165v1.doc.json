@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "hyperbolic manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "jones polynomial",
           "heading": false
         },
         {
@@ -578,7 +578,7 @@
           "heading": false
         },
         {
-          "term": "corresponding representations",
+          "term": "reversal",
           "heading": false
         }
       ],
@@ -606,11 +606,11 @@
           "heading": true
         },
         {
-          "term": "dxa",
+          "term": "chern-simons action",
           "heading": false
         },
         {
-          "term": "chern-simons action",
+          "term": "dxa",
           "heading": false
         },
         {
@@ -798,7 +798,7 @@
           "heading": false
         },
         {
-          "term": "exterior",
+          "term": "rep",
           "heading": false
         }
       ],
@@ -1405,11 +1405,11 @@
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "jones polynomial",
           "heading": false
         },
         {
@@ -1577,11 +1577,11 @@
           "heading": false
         },
         {
-          "term": "california",
+          "term": "villegas",
           "heading": false
         },
         {
-          "term": "villegas",
+          "term": "california",
           "heading": false
         },
         {
@@ -1783,11 +1783,11 @@
       "heading": true
     },
     {
-      "term": "chern-simons functional",
+      "term": "knot complement",
       "heading": false
     },
     {
-      "term": "knot complement",
+      "term": "chern-simons functional",
       "heading": false
     },
     {

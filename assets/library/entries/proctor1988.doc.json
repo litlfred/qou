@@ -84,11 +84,11 @@
           "heading": false
         },
         {
-          "term": "lie group",
+          "term": "vandermonde",
           "heading": false
         },
         {
-          "term": "vandermonde",
+          "term": "lie group",
           "heading": false
         },
         {
@@ -365,6 +365,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "k-tensor",
+          "heading": false
+        },
+        {
           "term": "orthogonal character",
           "heading": false
         },
@@ -390,10 +394,6 @@
         },
         {
           "term": "groups isomorphic",
-          "heading": false
-        },
-        {
-          "term": "agreement",
           "heading": false
         }
       ],
@@ -467,11 +467,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "character formula",
+          "term": "sp2n",
           "heading": false
         },
         {
-          "term": "sp2n",
+          "term": "character formula",
           "heading": false
         },
         {
@@ -718,11 +718,11 @@
           "heading": false
         },
         {
-          "term": "schensted",
+          "term": "trace free",
           "heading": false
         },
         {
-          "term": "trace free",
+          "term": "schensted",
           "heading": false
         },
         {
@@ -730,11 +730,11 @@
           "heading": false
         },
         {
-          "term": "charac",
+          "term": "tableaux",
           "heading": false
         },
         {
-          "term": "tableaux",
+          "term": "charac",
           "heading": false
         }
       ],
@@ -1083,11 +1083,11 @@
           "heading": false
         },
         {
-          "term": "claimed",
+          "term": "moved",
           "heading": false
         },
         {
-          "term": "moved",
+          "term": "claimed",
           "heading": false
         },
         {
@@ -1143,11 +1143,11 @@
           "heading": false
         },
         {
-          "term": "ith",
+          "term": "symplectic",
           "heading": false
         },
         {
-          "term": "symplectic",
+          "term": "ith",
           "heading": false
         }
       ],
@@ -1194,11 +1194,11 @@
           "heading": false
         },
         {
-          "term": "odd",
+          "term": "maximal",
           "heading": false
         },
         {
-          "term": "maximal",
+          "term": "odd",
           "heading": false
         }
       ],
@@ -1301,7 +1301,7 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "mcd",
           "heading": false
         }
       ],

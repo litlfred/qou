@@ -81,11 +81,11 @@ Set <code class="language-math math-inline">\varepsilon = q - 1 \to 0^+</code>.<
 So <code class="language-math math-inline">\Lambda_q \sim (q-1)^{-1}</code> as <code class="language-math math-inline">q \to 1^+</code>. The Gronwall bound gives exponential growth, which is too crude.</li>
 </ul>
 <p><strong>Refined estimate via cascade depth.</strong>
-The <code class="language-math math-inline">q</code>-turbulence spectrum gives the cascade depth <code class="language-math math-inline">N_{\mathrm{eff}} = \lfloor \log_q (\mathrm{Re}_q^{3/4})\rfloor</code>. At <code class="language-math math-inline">q = 1 + \varepsilon</code>:</p>
-<pre><code class="language-math math-display">  \mathrm{Re}_q = \frac{2}{\varepsilon},
+The <code class="language-math math-inline">q</code>-turbulence spectrum gives the cascade depth <code class="language-math math-inline">N_{\mathrm{eff}} = \lfloor \log_q (\mathrm{Re}(N)^{3/4})\rfloor</code> for a flow spanning <code class="language-math math-inline">N</code> grains, with <code class="language-math math-inline">\mathrm{Re}(N) = 2N</code> independent of <code class="language-math math-inline">q</code>. At <code class="language-math math-inline">q = 1 + \varepsilon</code> and fixed <code class="language-math math-inline">N</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{Re}(N) = 2N,
   \qquad
   N_{\mathrm{eff}}
-  \approx \frac{3}{4}\frac{\ln(2/\varepsilon)}{\varepsilon}.</code></pre>
+  \approx \frac{3}{4}\frac{\ln(2N)}{\varepsilon}.</code></pre>
 <p>The maximum enstrophy of the truncated system with <code class="language-math math-inline">N</code> modes is bounded by the Kolmogorov enstrophy sum <code class="language-math math-inline">\Omega_{\max} \leq \sum_{k=1}^N k^2E(k)</code>. With <code class="language-math math-inline">E(k) \sim k^{-5/3}</code>, the sum is bounded by <code class="language-math math-inline">N^{4/3}</code>. Exponential damping ensures higher modes contribute negligibly. The effective enstrophy is dominated by the first <code class="language-math math-inline">N_{\mathrm{eff}}</code> modes:</p>
 <pre><code class="language-math math-display">  \Omega_{\max}(\varepsilon)
   \lesssim
@@ -96,7 +96,7 @@ The <code class="language-math math-inline">q</code>-turbulence spectrum gives t
 The exponent depends on which turbulence closure is imposed on the enstrophy budget:</p>
 <ul>
 <li><strong>Dissipation closure.</strong> Imposing <code class="language-math math-inline">\varepsilon = \nu_q\,\Omega</code> (mean dissipation <code class="language-math math-inline">=</code> viscosity <code class="language-math math-inline">\times</code> enstrophy) with <code class="language-math math-inline">\varepsilon</code> bounded away from <code class="language-math math-inline">0</code> gives <code class="language-math math-inline">\Omega_{\max} \sim \varepsilon/\nu_q \sim (q-1)^{-1}</code>, i.e. <code class="language-math math-inline">\alpha = 1</code>. This is the exact algebraic consequence of the closure, and is the same leading order as the crude Gronwall rate <code class="language-math math-inline">\Lambda_q \sim (q-1)^{-1}</code> above.</li>
-<li><strong>Kolmogorov-cascade closure.</strong> Imposing <code class="language-math math-inline">E(k) \sim k^{-5/3}</code> truncated at <code class="language-math math-inline">N_{\mathrm{eff}}</code> gives <code class="language-math math-inline">\Omega_{\max} \lesssim N_{\mathrm{eff}}^{4/3} \sim (q-1)^{-4/3}\bigl(\ln(q-1)^{-1}\bigr)^{4/3}</code>, i.e. <code class="language-math math-inline">\alpha = 4/3</code> with a logarithmic correction.</li>
+<li><strong>Kolmogorov-cascade closure.</strong> Imposing <code class="language-math math-inline">E(k) \sim k^{-5/3}</code> truncated at <code class="language-math math-inline">N_{\mathrm{eff}}</code> gives <code class="language-math math-inline">\Omega_{\max} \lesssim N_{\mathrm{eff}}^{4/3} \sim (q-1)^{-4/3}\bigl(\ln 2N\bigr)^{4/3}</code>, i.e. <code class="language-math math-inline">\alpha = 4/3</code>, with a prefactor set by the flow scale and no logarithm in <code class="language-math math-inline">q - 1</code>.</li>
 </ul>
 <pre><code class="language-math math-display">  \Omega_{\max}(q) \sim (q-1)^{-\alpha},
   \qquad

@@ -154,11 +154,11 @@
           "heading": true
         },
         {
-          "term": "curvearrowleft sym",
+          "term": "shape lambda",
           "heading": false
         },
         {
-          "term": "shape lambda",
+          "term": "curvearrowleft sym",
           "heading": false
         },
         {
@@ -446,11 +446,11 @@
           "heading": false
         },
         {
-          "term": "mathematical society",
+          "term": "marne-la-vallée",
           "heading": false
         },
         {
-          "term": "marne-la-vallée",
+          "term": "mathematical society",
           "heading": false
         },
         {
@@ -496,12 +496,12 @@
       "heading": false
     },
     {
-      "term": "schur-weyl measures",
-      "heading": true
-    },
-    {
       "term": "lambda sqrt",
       "heading": false
+    },
+    {
+      "term": "schur-weyl measures",
+      "heading": true
     },
     {
       "term": "s-c leq",

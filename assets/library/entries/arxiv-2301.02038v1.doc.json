@@ -243,11 +243,11 @@
           "heading": false
         },
         {
-          "term": "vinogradov",
+          "term": "horizontal cohomology",
           "heading": false
         },
         {
-          "term": "horizontal cohomology",
+          "term": "vinogradov",
           "heading": false
         }
       ],
@@ -311,11 +311,11 @@
           "heading": false
         },
         {
-          "term": "jet space",
+          "term": "alpha partial",
           "heading": false
         },
         {
-          "term": "alpha partial",
+          "term": "jet space",
           "heading": false
         },
         {
@@ -502,12 +502,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "horizontal cohomologies",
-          "heading": true
-        },
-        {
           "term": "mathscr ast",
           "heading": false
+        },
+        {
+          "term": "horizontal cohomologies",
+          "heading": true
         },
         {
           "term": "wedge mathscr",
@@ -729,12 +729,12 @@
           "heading": false
         },
         {
-          "term": "transverse dos",
-          "heading": false
-        },
-        {
           "term": "differential operators",
           "heading": true
+        },
+        {
+          "term": "transverse dos",
+          "heading": false
         },
         {
           "term": "manifold mathscr",
@@ -773,11 +773,11 @@
           "heading": false
         },
         {
-          "term": "degli studi",
+          "term": "università degli",
           "heading": false
         },
         {
-          "term": "università degli",
+          "term": "degli studi",
           "heading": false
         },
         {
@@ -854,11 +854,11 @@
       "heading": false
     },
     {
-      "term": "prolongation mathscr",
+      "term": "mathscr partial",
       "heading": false
     },
     {
-      "term": "mathscr partial",
+      "term": "prolongation mathscr",
       "heading": false
     },
     {

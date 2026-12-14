@@ -458,12 +458,12 @@
           "heading": false
         },
         {
-          "term": "ﬁnite order",
-          "heading": true
-        },
-        {
           "term": "hyperbolic manifold",
           "heading": false
+        },
+        {
+          "term": "ﬁnite order",
+          "heading": true
         },
         {
           "term": "birational map",
@@ -672,7 +672,7 @@
       "heading": false
     },
     {
-      "term": "euclidean manifold",
+      "term": "volume hyperbolic",
       "heading": false
     }
   ],

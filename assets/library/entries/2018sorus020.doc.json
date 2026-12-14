@@ -2655,10 +2655,6 @@
           "heading": false
         },
         {
-          "term": "semi-simple representation",
-          "heading": false
-        },
-        {
           "term": "tautological representation",
           "heading": false
         },
@@ -2676,6 +2672,10 @@
         },
         {
           "term": "non trivial",
+          "heading": false
+        },
+        {
+          "term": "geometric component",
           "heading": false
         }
       ],
@@ -3001,12 +3001,12 @@
       "heading": false
     },
     {
-      "term": "reducible character",
-      "heading": true
-    },
-    {
       "term": "torsion module",
       "heading": false
+    },
+    {
+      "term": "reducible character",
+      "heading": true
     },
     {
       "term": "adjoint torsion",
@@ -3017,12 +3017,12 @@
       "heading": true
     },
     {
-      "term": "augmented character",
-      "heading": false
-    },
-    {
       "term": "torsion form",
       "heading": true
+    },
+    {
+      "term": "augmented character",
+      "heading": false
     }
   ],
   "pageLabels": [

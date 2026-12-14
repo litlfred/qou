@@ -299,11 +299,11 @@
           "heading": false
         },
         {
-          "term": "spacetime algebra",
+          "term": "characteristic multivectors",
           "heading": false
         },
         {
-          "term": "characteristic multivectors",
+          "term": "spacetime algebra",
           "heading": false
         },
         {
@@ -571,8 +571,8 @@
           "heading": false
         },
         {
-          "term": "spacetime",
-          "heading": false
+          "term": "nature",
+          "heading": true
         }
       ],
       "extract": "As expressed in the talk at GAME2020 (\\url{https://www.youtube.com/watch?v=m7v2IUJtC3g&t=7s}), a particularly interesting question for someone working with GA in Physics, is whether the Spacetime Algebra (STA), is sufficient for representing and deriving {\\em all} the forces of nature. It is clear that electromagnetism and gravity fit well into this STA context (see e.g.\\ the paper \\alert{Gravity, gauge theories and",

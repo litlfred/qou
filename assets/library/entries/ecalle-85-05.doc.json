@@ -1308,7 +1308,7 @@
           "heading": true
         },
         {
-          "term": "calcul intégral",
+          "term": "intégral étranger",
           "heading": true
         },
         {
@@ -1887,11 +1887,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "l'équation homogène",
+          "term": "lorsque les",
           "heading": false
         },
         {
-          "term": "lorsque les",
+          "term": "l'équation homogène",
           "heading": false
         },
         {
@@ -4607,7 +4607,7 @@
           "heading": false
         },
         {
-          "term": "des solutions",
+          "term": "tangents l'identité",
           "heading": false
         }
       ],

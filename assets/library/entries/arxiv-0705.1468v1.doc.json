@@ -136,11 +136,11 @@
           "heading": false
         },
         {
-          "term": "global minimum",
+          "term": "minimal energy",
           "heading": false
         },
         {
-          "term": "minimal energy",
+          "term": "global minimum",
           "heading": false
         },
         {
@@ -184,12 +184,12 @@
           "heading": false
         },
         {
-          "term": "skyrme-faddeev model",
-          "heading": true
-        },
-        {
           "term": "two-dimensional soliton",
           "heading": false
+        },
+        {
+          "term": "skyrme-faddeev model",
+          "heading": true
         },
         {
           "term": "solitons stacked",

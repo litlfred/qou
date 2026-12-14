@@ -314,6 +314,10 @@
           "heading": false
         },
         {
+          "term": "polynomialf",
+          "heading": false
+        },
+        {
           "term": "oriented knots",
           "heading": false
         },
@@ -331,10 +335,6 @@
         },
         {
           "term": "jones polynomial",
-          "heading": false
-        },
-        {
-          "term": "bracket",
           "heading": false
         }
       ],
@@ -541,11 +541,11 @@
           "heading": false
         },
         {
-          "term": "switching",
+          "term": "simple alternating",
           "heading": false
         },
         {
-          "term": "simple alternating",
+          "term": "switching",
           "heading": false
         },
         {

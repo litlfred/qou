@@ -594,15 +594,15 @@
           "heading": false
         },
         {
+          "term": "d-closed",
+          "heading": false
+        },
+        {
           "term": "supercharge",
           "heading": false
         },
         {
           "term": "q-exact",
-          "heading": false
-        },
-        {
-          "term": "contour integral",
           "heading": false
         }
       ],
@@ -1307,11 +1307,11 @@
       "heading": false
     },
     {
-      "term": "supersymmetric gauge",
+      "term": "instanton integrals",
       "heading": false
     },
     {
-      "term": "instanton integrals",
+      "term": "supersymmetric gauge",
       "heading": false
     },
     {

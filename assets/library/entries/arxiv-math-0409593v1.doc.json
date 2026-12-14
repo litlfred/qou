@@ -745,11 +745,11 @@
           "heading": false
         },
         {
-          "term": "c-vector",
+          "term": "invertible",
           "heading": false
         },
         {
-          "term": "invertible",
+          "term": "c-vector",
           "heading": false
         }
       ],

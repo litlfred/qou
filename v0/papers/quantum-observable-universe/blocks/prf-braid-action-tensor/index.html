@@ -114,13 +114,7 @@ up to associators. Naturality of <code class="language-math math-inline">c_{V,-}
 are therefore <code class="language-math math-inline">c_{V,V\otimes V}</code> composed with one more crossing on the same
 pair of strands, and they agree.</p>
 <p>So the generators satisfy every Artin relation, for every <code class="language-math math-inline">n \geq 2</code>, and
-define <code class="language-math math-inline">\rho_n</code>. The Lean sibling follows this argument with the generators
-indexed from <code class="language-math math-inline">0</code> (<code>gen V n i</code> braids factors <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> of <code class="language-math math-inline">V^{\otimes n}</code>):
-<code>far_comm</code> and <code>braid_rel</code> are the two relations, proved by the induction
-on <code class="language-math math-inline">n</code> above; <code>topGen_braid</code> is the reduction to Yang--Baxter through the
-coherence isomorphism; and <code>braid_action_tensor V m</code> is the homomorphism
-<code class="language-math math-inline">B_{m+1} \to \mathrm{Aut}(V^{\otimes(m+1)})</code> out of the Artin presentation of the
-braid group already in the corpus.</p>
+define <code class="language-math math-inline">\rho_n</code>. The far-commutation relation and the braid relation are the two relations proved by the induction on <code class="language-math math-inline">n</code> above, and the top-generator case reduces to Yang--Baxter through the coherence isomorphism. The result is a homomorphism <code class="language-math math-inline">B_{m+1} \to \mathrm{Aut}(V^{\otimes(m+1)})</code> out of the Artin presentation of the braid group.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 

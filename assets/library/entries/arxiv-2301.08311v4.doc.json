@@ -261,11 +261,11 @@
           "heading": false
         },
         {
-          "term": "broken strip",
+          "term": "holomorphic strips",
           "heading": false
         },
         {
-          "term": "holomorphic strips",
+          "term": "broken strip",
           "heading": false
         }
       ],
@@ -449,11 +449,11 @@
           "heading": false
         },
         {
-          "term": "floer coboundary",
+          "term": "index strips",
           "heading": false
         },
         {
-          "term": "index strips",
+          "term": "floer coboundary",
           "heading": false
         },
         {
@@ -523,11 +523,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "lagrangian floer",
+      "term": "reeb strip",
       "heading": false
     },
     {
-      "term": "reeb strip",
+      "term": "lagrangian floer",
       "heading": false
     },
     {

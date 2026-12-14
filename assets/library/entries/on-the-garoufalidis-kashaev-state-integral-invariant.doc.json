@@ -965,12 +965,12 @@
           "heading": true
         },
         {
-          "term": "enforces",
-          "heading": false
-        },
-        {
           "term": "construction",
           "heading": true
+        },
+        {
+          "term": "enforces",
+          "heading": false
         },
         {
           "term": "pontryagin",
@@ -1113,11 +1113,11 @@
           "heading": true
         },
         {
-          "term": "echoing",
+          "term": "holonomy-type",
           "heading": false
         },
         {
-          "term": "holonomy-type",
+          "term": "echoing",
           "heading": false
         }
       ],
@@ -1188,7 +1188,7 @@
           "heading": false
         },
         {
-          "term": "encompasses",
+          "term": "profinite",
           "heading": false
         }
       ],
@@ -2080,12 +2080,12 @@
           "heading": false
         },
         {
-          "term": "holonomy data",
-          "heading": false
-        },
-        {
           "term": "boundary",
           "heading": true
+        },
+        {
+          "term": "holonomy data",
+          "heading": false
         },
         {
           "term": "meridional",
@@ -2184,11 +2184,11 @@
           "heading": false
         },
         {
-          "term": "gauge group",
+          "term": "k-simplices",
           "heading": false
         },
         {
-          "term": "k-simplices",
+          "term": "gauge group",
           "heading": false
         },
         {

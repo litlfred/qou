@@ -823,12 +823,12 @@
           "heading": false
         },
         {
-          "term": "ket",
-          "heading": false
-        },
-        {
           "term": "quantum",
           "heading": true
+        },
+        {
+          "term": "ket",
+          "heading": false
         },
         {
           "term": "conjugate transpose",
@@ -867,11 +867,11 @@
           "heading": true
         },
         {
-          "term": "unitary transforma",
+          "term": "idealized quantum",
           "heading": false
         },
         {
-          "term": "idealized quantum",
+          "term": "unitary transforma",
           "heading": false
         },
         {
@@ -1857,11 +1857,11 @@
           "heading": false
         },
         {
-          "term": "single strand",
+          "term": "calculate tetrahedron",
           "heading": false
         },
         {
-          "term": "calculate tetrahedron",
+          "term": "single strand",
           "heading": false
         },
         {

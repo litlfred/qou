@@ -618,11 +618,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "renormalizable theory",
+          "term": "divergent diagram",
           "heading": false
         },
         {
-          "term": "divergent diagram",
+          "term": "renormalizable theory",
           "heading": false
         },
         {
@@ -742,8 +742,8 @@
           "heading": false
         },
         {
-          "term": "yang-mills",
-          "heading": true
+          "term": "leﬀ",
+          "heading": false
         }
       ],
       "extract": "The setting for Montonen-Olive duality [MO], for the work of Seiberg-Witten [SW1, SW2], and for the development discussed in later sections, is N = 2 super- symmetric Yang-Mills theory (SYM) in four-dimensional space. The Lagrangian for this theory is usually written in terms of super ﬁelds on an aﬃne SUSY space [WB], making the super Poincare invariance evident. When written out explicitly in terms of its component",
@@ -1598,11 +1598,11 @@
           "heading": false
         },
         {
-          "term": "corresponding genera",
+          "term": "prym",
           "heading": false
         },
         {
-          "term": "prym",
+          "term": "corresponding genera",
           "heading": false
         }
       ],
@@ -1766,7 +1766,7 @@
           "heading": false
         },
         {
-          "term": "yang-mills theory",
+          "term": "spectral curves",
           "heading": false
         }
       ],
@@ -1804,12 +1804,12 @@
       "heading": true
     },
     {
-      "term": "seiberg-witten diﬀerential",
-      "heading": false
-    },
-    {
       "term": "stringy integrable",
       "heading": true
+    },
+    {
+      "term": "seiberg-witten diﬀerential",
+      "heading": false
     },
     {
       "term": "elliptic curves",

@@ -248,7 +248,7 @@
           "heading": false
         },
         {
-          "term": "nonabelian poincar",
+          "term": "lie algebras",
           "heading": false
         }
       ],
@@ -410,7 +410,7 @@
           "heading": false
         },
         {
-          "term": "isk bigr",
+          "term": "simeq mathop",
           "heading": false
         }
       ],
@@ -626,12 +626,12 @@
           "heading": false
         },
         {
-          "term": "factorization homology",
-          "heading": true
-        },
-        {
           "term": "mathcal bigr",
           "heading": false
+        },
+        {
+          "term": "factorization homology",
+          "heading": true
         }
       ],
       "extract": "[]{#sec.interval label=\"sec.interval\"} We show that factorization homology of a closed interval is a two-sided bar construction. The data of an oriented embedding $U\\hookrightarrow [-1,1]$ from a finite disjoint union of oriented intervals, determines a linear ordering of the connected components of $U$. This is organized as a monoidal functor between $\\infty$-operads $$\\label{interval-assoc}",

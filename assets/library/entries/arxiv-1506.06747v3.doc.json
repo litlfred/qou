@@ -648,11 +648,11 @@
           "heading": false
         },
         {
-          "term": "compton scattering",
+          "term": "regge region",
           "heading": false
         },
         {
-          "term": "regge region",
+          "term": "compton scattering",
           "heading": false
         },
         {
@@ -1145,11 +1145,11 @@
           "heading": false
         },
         {
-          "term": "consistency check",
+          "term": "pomeron",
           "heading": false
         },
         {
-          "term": "pomeron",
+          "term": "consistency check",
           "heading": false
         },
         {
@@ -1157,7 +1157,7 @@
           "heading": false
         },
         {
-          "term": "transition point",
+          "term": "sαp",
           "heading": false
         }
       ],
@@ -1197,12 +1197,12 @@
           "heading": false
         },
         {
-          "term": "chiral limit",
-          "heading": false
-        },
-        {
           "term": "proton",
           "heading": true
+        },
+        {
+          "term": "chiral limit",
+          "heading": false
         },
         {
           "term": "χpt",
@@ -1285,11 +1285,11 @@
           "heading": false
         },
         {
-          "term": "parameterization",
+          "term": "cross section",
           "heading": false
         },
         {
-          "term": "cross section",
+          "term": "parameterization",
           "heading": false
         },
         {
@@ -2181,7 +2181,7 @@
           "heading": false
         },
         {
-          "term": "plitudes",
+          "term": "inel",
           "heading": false
         }
       ],
@@ -2396,11 +2396,11 @@
       "heading": false
     },
     {
-      "term": "inelastic contributions",
+      "term": "elastic contributions",
       "heading": true
     },
     {
-      "term": "elastic contributions",
+      "term": "inelastic contributions",
       "heading": true
     },
     {
@@ -2416,11 +2416,11 @@
       "heading": false
     },
     {
-      "term": "requires subtraction",
+      "term": "regge contributions",
       "heading": false
     },
     {
-      "term": "regge contributions",
+      "term": "requires subtraction",
       "heading": false
     },
     {

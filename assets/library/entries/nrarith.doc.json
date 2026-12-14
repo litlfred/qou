@@ -265,11 +265,11 @@
           "heading": false
         },
         {
-          "term": "ﬁeld generated",
+          "term": "commensurability class",
           "heading": false
         },
         {
-          "term": "commensurability class",
+          "term": "ﬁeld generated",
           "heading": false
         },
         {
@@ -445,11 +445,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "log logy",
+          "term": "π1w",
           "heading": false
         },
         {
-          "term": "π1w",
+          "term": "log logy",
           "heading": false
         },
         {
@@ -605,11 +605,11 @@
           "heading": true
         },
         {
-          "term": "hidden symmetries",
+          "term": "rigid cusp",
           "heading": false
         },
         {
-          "term": "rigid cusp",
+          "term": "hidden symmetries",
           "heading": false
         },
         {
@@ -657,15 +657,15 @@
           "heading": false
         },
         {
-          "term": "ﬁeld equal",
-          "heading": false
-        },
-        {
           "term": "integral traces",
           "heading": false
         },
         {
           "term": "non-commensurable",
+          "heading": false
+        },
+        {
+          "term": "ﬁeld equal",
           "heading": false
         }
       ],
@@ -749,11 +749,11 @@
       "heading": false
     },
     {
-      "term": "trace ﬁeld",
+      "term": "hyperbolic dehn",
       "heading": false
     },
     {
-      "term": "hyperbolic dehn",
+      "term": "trace ﬁeld",
       "heading": false
     },
     {

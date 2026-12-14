@@ -500,11 +500,11 @@
           "heading": false
         },
         {
-          "term": "symplectic cohomology",
+          "term": "gromov witten",
           "heading": false
         },
         {
-          "term": "gromov witten",
+          "term": "symplectic cohomology",
           "heading": false
         },
         {
@@ -598,12 +598,12 @@
       "heading": false
     },
     {
-      "term": "symplectic cohomology",
-      "heading": true
-    },
-    {
       "term": "floer groups",
       "heading": false
+    },
+    {
+      "term": "symplectic cohomology",
+      "heading": true
     },
     {
       "term": "floer differential",

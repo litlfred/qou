@@ -424,11 +424,11 @@
           "heading": false
         },
         {
-          "term": "plu",
+          "term": "partitio",
           "heading": false
         },
         {
-          "term": "constru",
+          "term": "plu",
           "heading": false
         }
       ],
@@ -603,6 +603,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "critical",
+          "heading": true
+        },
+        {
           "term": "critical weight",
           "heading": false
         },
@@ -616,10 +620,6 @@
         },
         {
           "term": "rhombi",
-          "heading": false
-        },
-        {
-          "term": "rhombus",
           "heading": false
         }
       ],
@@ -639,16 +639,16 @@
       "summary": null,
       "keywords": [
         {
+          "term": "provin",
+          "heading": false
+        },
+        {
           "term": "reaso",
           "heading": false
         },
         {
           "term": "periodic",
           "heading": true
-        },
-        {
-          "term": "periodicity",
-          "heading": false
         }
       ],
       "extract": "For the rest of the paper we suppose that G is an inﬁnite periodic graph, that is, the embedding (and therefore the weight function) is invari ant by translates by a two- dimensional lattice Λ in R2, and the quotient G/Λ is ﬁnite. We denote this quotient G1. We use periodicity in a fundamental way in deﬁning and provin g the formulas for the determinants, Theorems 1.1 and 1.2. For the inverses of t he operators,",

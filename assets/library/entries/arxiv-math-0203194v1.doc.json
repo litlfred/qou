@@ -4053,11 +4053,11 @@
           "heading": false
         },
         {
-          "term": "mathrm top",
+          "term": "end para",
           "heading": false
         },
         {
-          "term": "end para",
+          "term": "mathrm top",
           "heading": false
         }
       ],
@@ -5781,8 +5781,8 @@
           "heading": false
         },
         {
-          "term": "symmetric space",
-          "heading": true
+          "term": "aiei",
+          "heading": false
         }
       ],
       "extract": "To each lattice M in V we associate an R-scheme P(M): = Proj(SymRM). Obviously the scheme P(M) depends only on the similarity class; so we should write as P(Λ), where Λ = [M]. The scheme P(M) is isomorphic to Pn R; but the isomorphism cannot be taken canonically, while there exists the 2. DRINFELD SYMMETRIC SPACE. 223 canonical isomorphism V ∼= P(M) ⊗R K due to the canonical isomorphism M ⊗R K ∼= V . So we get a",

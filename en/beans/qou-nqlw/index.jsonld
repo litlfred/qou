@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-nqlw",
   "dcterms:title": "RC drain: pontryagin-dual-coxeter-character (agreement stale)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:47:46Z",
   "dcterms:modified": "2026-12-08T00:01:29Z",

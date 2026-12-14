@@ -991,11 +991,11 @@
           "heading": false
         },
         {
-          "term": "momentum",
+          "term": "continuum",
           "heading": false
         },
         {
-          "term": "continuum",
+          "term": "momentum",
           "heading": false
         }
       ],
@@ -1098,15 +1098,15 @@
           "heading": false
         },
         {
-          "term": "free-ﬁeld",
-          "heading": false
-        },
-        {
           "term": "sinγ",
           "heading": false
         },
         {
           "term": "scaling states",
+          "heading": false
+        },
+        {
+          "term": "scaling limit",
           "heading": false
         }
       ],
@@ -1134,11 +1134,11 @@
           "heading": false
         },
         {
-          "term": "scalar product",
+          "term": "xxz spin",
           "heading": false
         },
         {
-          "term": "xxz spin",
+          "term": "scalar product",
           "heading": false
         },
         {
@@ -1253,7 +1253,7 @@
           "heading": false
         },
         {
-          "term": "electromagnetic excitations",
+          "term": "electromagnetic excitation",
           "heading": false
         },
         {
@@ -1289,11 +1289,11 @@
           "heading": false
         },
         {
-          "term": "primary state",
+          "term": "lowest-energy state",
           "heading": false
         },
         {
-          "term": "lowest-energy state",
+          "term": "primary state",
           "heading": false
         },
         {
@@ -1781,11 +1781,11 @@
           "heading": false
         },
         {
-          "term": "koo-saleur generators",
+          "term": "scaling states",
           "heading": false
         },
         {
-          "term": "scaling states",
+          "term": "koo-saleur generators",
           "heading": false
         },
         {
@@ -2288,11 +2288,11 @@
           "heading": false
         },
         {
-          "term": "lowering operators",
+          "term": "conj",
           "heading": false
         },
         {
-          "term": "conj",
+          "term": "lowering operators",
           "heading": false
         },
         {
@@ -2596,12 +2596,12 @@
           "heading": false
         },
         {
-          "term": "size eﬀects",
-          "heading": false
-        },
-        {
           "term": "chiral-antichiral",
           "heading": true
+        },
+        {
+          "term": "size eﬀects",
+          "heading": false
         },
         {
           "term": "ejej",

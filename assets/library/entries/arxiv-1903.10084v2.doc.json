@@ -208,6 +208,10 @@
           "heading": false
         },
         {
+          "term": "mulders",
+          "heading": false
+        },
+        {
           "term": "doi",
           "heading": false
         },
@@ -229,10 +233,6 @@
         },
         {
           "term": "arxiv",
-          "heading": false
-        },
-        {
-          "term": "nucl-ex",
           "heading": false
         }
       ],

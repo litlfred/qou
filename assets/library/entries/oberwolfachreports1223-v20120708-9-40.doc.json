@@ -1555,12 +1555,12 @@
           "heading": false
         },
         {
-          "term": "gauge theoretical",
-          "heading": true
-        },
-        {
           "term": "kato surfaces",
           "heading": false
+        },
+        {
+          "term": "gauge theoretical",
+          "heading": true
         },
         {
           "term": "weak parities",
@@ -1695,11 +1695,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite-type invariants",
+          "term": "gpv ﬁnite-type",
           "heading": false
         },
         {
-          "term": "gpv ﬁnite-type",
+          "term": "ﬁnite-type invariants",
           "heading": false
         },
         {
@@ -1760,11 +1760,11 @@
       "heading": true
     },
     {
-      "term": "oberwolfach report",
+      "term": "virtual link",
       "heading": false
     },
     {
-      "term": "virtual link",
+      "term": "oberwolfach report",
       "heading": false
     },
     {
@@ -1788,12 +1788,12 @@
       "heading": true
     },
     {
-      "term": "homology theory",
-      "heading": true
-    },
-    {
       "term": "oriented knot",
       "heading": false
+    },
+    {
+      "term": "homology theory",
+      "heading": true
     },
     {
       "term": "virtual biquandles",

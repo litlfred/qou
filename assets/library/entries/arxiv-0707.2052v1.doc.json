@@ -658,11 +658,11 @@
           "heading": false
         },
         {
-          "term": "hom mathscr",
+          "term": "circ phi",
           "heading": false
         },
         {
-          "term": "circ phi",
+          "term": "hom mathscr",
           "heading": false
         },
         {
@@ -1262,11 +1262,11 @@
           "heading": false
         },
         {
-          "term": "scriptscriptstyle vee",
+          "term": "langle mathop",
           "heading": false
         },
         {
-          "term": "langle mathop",
+          "term": "scriptscriptstyle vee",
           "heading": false
         }
       ],
@@ -1678,15 +1678,15 @@
           "heading": false
         },
         {
+          "term": "sugaku",
+          "heading": false
+        },
+        {
           "term": "bondal",
           "heading": false
         },
         {
           "term": "d-branes",
-          "heading": false
-        },
-        {
-          "term": "calabi",
           "heading": false
         }
       ],

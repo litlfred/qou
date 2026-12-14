@@ -676,11 +676,11 @@
           "heading": false
         },
         {
-          "term": "ensembles",
+          "term": "beta",
           "heading": false
         },
         {
-          "term": "beta",
+          "term": "ensembles",
           "heading": false
         }
       ],
@@ -1124,11 +1124,11 @@
           "heading": true
         },
         {
-          "term": "coordinate system",
+          "term": "profile",
           "heading": false
         },
         {
-          "term": "profile",
+          "term": "coordinate system",
           "heading": false
         },
         {
@@ -1460,11 +1460,11 @@
           "heading": false
         },
         {
-          "term": "indeterminate",
+          "term": "mathbb left",
           "heading": false
         },
         {
-          "term": "mathbb left",
+          "term": "indeterminate",
           "heading": false
         }
       ],
@@ -1740,11 +1740,11 @@
           "heading": false
         },
         {
-          "term": "cref sec",
+          "term": "quick-convergence chi",
           "heading": false
         },
         {
-          "term": "quick-convergence chi",
+          "term": "cref sec",
           "heading": false
         },
         {
@@ -1916,11 +1916,11 @@
           "heading": false
         },
         {
-          "term": "sum substack",
+          "term": "mathcal leq",
           "heading": false
         },
         {
-          "term": "mathcal leq",
+          "term": "sum substack",
           "heading": false
         },
         {
@@ -2008,19 +2008,19 @@
           "heading": false
         },
         {
-          "term": "expander prod",
-          "heading": false
-        },
-        {
           "term": "sim sigma",
           "heading": false
         },
         {
-          "term": "u-v",
+          "term": "expander prod",
           "heading": false
         },
         {
           "term": "geq frac",
+          "heading": false
+        },
+        {
+          "term": "u-v",
           "heading": false
         },
         {
@@ -2256,12 +2256,12 @@
           "heading": false
         },
         {
-          "term": "probability measures",
-          "heading": true
-        },
-        {
           "term": "mathbb lambda",
           "heading": false
+        },
+        {
+          "term": "probability measures",
+          "heading": true
         },
         {
           "term": "lambda infty",
@@ -2316,12 +2316,12 @@
           "heading": false
         },
         {
-          "term": "int dif",
-          "heading": false
-        },
-        {
           "term": "probability",
           "heading": true
+        },
+        {
+          "term": "int dif",
+          "heading": false
         },
         {
           "term": "epsilon right",
@@ -2400,16 +2400,16 @@
           "heading": false
         },
         {
-          "term": "theo",
-          "heading": true
-        },
-        {
           "term": "ell right",
           "heading": false
         },
         {
           "term": "ell left",
           "heading": false
+        },
+        {
+          "term": "theo",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:proof-of-CLTCLT label=\"sec:proof-of-CLTCLT\"} ::: proof *Proof of [\\[theo:clt\\]](#theo:clt){reference-type=\"ref\" reference=\"theo:clt\"}.* In the light of [\\[remark:theo:clt\\]](#remark:theo:clt){reference-type=\"ref\" reference=\"remark:theo:clt\"} we shall investigate the cumulants of the form $$\\kappa_\\ell \\left(Y_{i_1}, \\dots, Y_{i_\\ell} \\right)$$ for the random variables $(Y_k)$ given by",

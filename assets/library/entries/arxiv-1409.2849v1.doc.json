@@ -826,7 +826,7 @@
           "heading": false
         },
         {
-          "term": "residues psi",
+          "term": "frac right",
           "heading": false
         }
       ],
@@ -850,12 +850,12 @@
           "heading": false
         },
         {
-          "term": "local limit",
-          "heading": true
-        },
-        {
           "term": "curie-weiss model",
           "heading": false
+        },
+        {
+          "term": "local limit",
+          "heading": true
         },
         {
           "term": "int psi",
@@ -1030,11 +1030,11 @@
           "heading": false
         },
         {
-          "term": "non-crossing pairing",
+          "term": "enumerate figcap",
           "heading": false
         },
         {
-          "term": "enumerate figcap",
+          "term": "non-crossing pairing",
           "heading": false
         }
       ],
@@ -1172,12 +1172,12 @@
       "heading": false
     },
     {
-      "term": "mod-gaussian convergence",
-      "heading": true
-    },
-    {
       "term": "proba frac",
       "heading": false
+    },
+    {
+      "term": "mod-gaussian convergence",
+      "heading": true
     },
     {
       "term": "frac right",

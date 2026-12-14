@@ -789,11 +789,11 @@
           "heading": false
         },
         {
-          "term": "vertical concatenation",
+          "term": "circ big",
           "heading": false
         },
         {
-          "term": "circ big",
+          "term": "vertical concatenation",
           "heading": false
         },
         {
@@ -1092,11 +1092,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "valued covariant",
+          "term": "wedge",
           "heading": false
         },
         {
-          "term": "wedge",
+          "term": "valued covariant",
           "heading": false
         },
         {
@@ -1319,11 +1319,11 @@
           "heading": false
         },
         {
-          "term": "crossed module",
+          "term": "ccg",
           "heading": false
         },
         {
-          "term": "ccg",
+          "term": "crossed module",
           "heading": false
         },
         {
@@ -1567,11 +1567,11 @@
           "heading": false
         },
         {
-          "term": "tau left",
+          "term": "quad begin",
           "heading": false
         },
         {
-          "term": "quad begin",
+          "term": "tau left",
           "heading": false
         },
         {
@@ -1703,11 +1703,11 @@
           "heading": false
         },
         {
-          "term": "ending",
+          "term": "right",
           "heading": false
         },
         {
-          "term": "right",
+          "term": "ending",
           "heading": false
         }
       ],

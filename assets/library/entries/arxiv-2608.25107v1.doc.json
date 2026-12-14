@@ -645,7 +645,7 @@
           "heading": false
         },
         {
-          "term": "kinematic",
+          "term": "samples",
           "heading": false
         }
       ],
@@ -969,11 +969,11 @@
           "heading": false
         },
         {
-          "term": "reconstructed kinematics",
+          "term": "signal templates",
           "heading": false
         },
         {
-          "term": "signal templates",
+          "term": "reconstructed kinematics",
           "heading": false
         }
       ],

@@ -345,7 +345,7 @@
           "heading": false
         },
         {
-          "term": "success",
+          "term": "quarks",
           "heading": false
         }
       ],
@@ -413,11 +413,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "clifford algebras",
+          "term": "hurwitz algebras",
           "heading": true
         },
         {
-          "term": "hurwitz algebras",
+          "term": "clifford algebras",
           "heading": true
         },
         {
@@ -959,11 +959,11 @@
           "heading": false
         },
         {
-          "term": "spacetime",
+          "term": "lack",
           "heading": false
         },
         {
-          "term": "lack",
+          "term": "braided",
           "heading": false
         }
       ],

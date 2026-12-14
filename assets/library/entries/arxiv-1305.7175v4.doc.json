@@ -1158,11 +1158,11 @@
           "heading": false
         },
         {
-          "term": "stack dimensions",
+          "term": "basic stack",
           "heading": false
         },
         {
-          "term": "basic stack",
+          "term": "stack dimensions",
           "heading": false
         },
         {
@@ -1266,11 +1266,11 @@
           "heading": false
         },
         {
-          "term": "actual sheaf",
+          "term": "continuous pushforward",
           "heading": false
         },
         {
-          "term": "continuous pushforward",
+          "term": "actual sheaf",
           "heading": false
         },
         {
@@ -1388,11 +1388,11 @@
       "heading": false
     },
     {
-      "term": "dimensions xymatrix",
+      "term": "dualizable morphisms",
       "heading": false
     },
     {
-      "term": "dualizable morphisms",
+      "term": "dimensions xymatrix",
       "heading": false
     },
     {

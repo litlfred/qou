@@ -1848,11 +1848,11 @@
           "heading": false
         },
         {
-          "term": "perverse sheaf",
+          "term": "cycles functor",
           "heading": false
         },
         {
-          "term": "cycles functor",
+          "term": "perverse sheaf",
           "heading": false
         },
         {
@@ -2340,11 +2340,11 @@
           "heading": false
         },
         {
-          "term": "complex ppav",
+          "term": "etale double",
           "heading": false
         },
         {
-          "term": "etale double",
+          "term": "complex ppav",
           "heading": false
         },
         {
@@ -2852,12 +2852,12 @@
           "heading": false
         },
         {
-          "term": "symmetric product",
-          "heading": true
-        },
-        {
           "term": "brill-noether sheaves",
           "heading": false
+        },
+        {
+          "term": "symmetric product",
+          "heading": true
         },
         {
           "term": "let h2c",

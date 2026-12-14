@@ -32,7 +32,7 @@
   "cites": [
     "references/stanley1999"
   ],
-  "leanRef": "qou:QOU.Mass.ContentGenfun.C4_palindromic",
+  "leanRef": "qou:QOU.Mass.ContentGenfun.content_genfun_palindromic",
   "text": "content-genfun-palindromic.md",
   "leanSource": "content-genfun-palindromic.lean",
   "provenance": "authored"
@@ -72,25 +72,25 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proposition</span> <strong>The content generating function <code class="language-math math-inline">C_n(q) = \sum_\lambda f^\lambda q^{\mathrm{content}(\lambda)}</code> is palindromic and bar-even.</strong> <em>For <code class="language-math math-inline">n \geq 1</code> let <code class="language-math math-inline">f^\lambda</code> be the number of standard Young tableaux of shape
 <code class="language-math math-inline">\lambda \vdash n</code> and <code class="language-math math-inline">\mathrm{content}(\lambda) = \sum_{(i,j)\in\lambda}(j-i)</code> the
 content sum, and set</em></p>
-<pre><code class="language-math math-display">C_n(q) \;=\; \sum_{\lambda \vdash n} f^\lambda\, q^{\,\mathrm{content}(\lambda)} .</code></pre>
+<pre><code class="language-math math-display">C_n(q) \;=\; \sum_{\lambda \vdash n} f^\lambda\, q^{\,\mathrm{content}(\lambda)}
+\;\in\; \mathbb{Z}[q, q^{-1}] .</code></pre>
 <p><em>Then <code class="language-math math-inline">C_n</code> is <strong>palindromic</strong>,</em></p>
 <pre><code class="language-math math-display">C_n(q) \;=\; C_n(q^{-1}),</code></pre>
-<p><em>and its deviation from the classical value is <strong>bar-even of second order</strong>,</em></p>
-<pre><code class="language-math math-display">C_n(q) - C_n(1) \;=\; O\!\big((q-1)^2\big),
-\qquad C_n(1) = \sum_{\lambda\vdash n} f^\lambda = I(n),</code></pre>
-<p><em>where <code class="language-math math-inline">I(n)</code> is the number of involutions of <code class="language-math math-inline">S_n</code>.</em></p>
+<p><em>its first moment vanishes, <code class="language-math math-inline">\sum_{\lambda\vdash n} f^\lambda\,\mathrm{content}(\lambda) = 0</code>,
+and its deviation from the classical value is <strong>bar-even of second order</strong>,</em></p>
+<pre><code class="language-math math-display">(q-1)^2 \;\Big|\; C_n(q) - C_n(1) \quad\text{in } \mathbb{Z}[q,q^{-1}],
+\qquad\text{that is,}\qquad C_n(q) - C_n(1) \;=\; O\!\big((q-1)^2\big),</code></pre>
+<p><em>where <code class="language-math math-inline">C_n(1) = \sum_{\lambda\vdash n} f^\lambda = I(n)</code> is the number of involutions of
+<code class="language-math math-inline">S_n</code> <span class="cite" data-keys="stanley1999">[<a href="../../../../../en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>]</span>.</em></p>
 <p>By <a href="../../../../../en/quantum-observable-universe/#prop:binding-period-involution-statistic">balanced dimension sum as an involution generating function</a>,
 <code class="language-math math-inline">C_n(q)</code> is the content-only face of the binding statistic — the object obtained by
 retaining the RSK shape and discarding the descent (major-index) data. The bar-even
 <code class="language-math math-inline">O((q-1)^2)</code> deviation is exactly the q-rigidity measured for the level-1/2 alien datum
 <code class="language-math math-inline">\Delta_{\omega_0}</code>: the content sector carries no linear q-deformation, so it activates
 only at second order.</p>
-<p>Both statements are instances of a single structural fact — partition conjugation
-<code class="language-math math-inline">\lambda \mapsto \lambda'</code> is an anti-invariant involution, <code class="language-math math-inline">f^{\lambda'} = f^\lambda</code>
-and <code class="language-math math-inline">\mathrm{content}(\lambda') = -\mathrm{content}(\lambda)</code> — which is proved for
-every <code class="language-math math-inline">n</code>; it gives the palindromy and the vanishing linear term
-<code class="language-math math-inline">\sum_\lambda f^\lambda\,\mathrm{content}(\lambda) = 0</code>. The
-<code class="language-math math-inline">n=4</code> instance is proved directly: <code class="language-math math-inline">C_4(q) = q^6 + 3q^2 + 2 + 3q^{-2} + q^{-6}</code>.</p>
+<p>All three properties come from a single structural fact: partition conjugation
+<code class="language-math math-inline">\lambda \mapsto \lambda'</code> is an involution that preserves <code class="language-math math-inline">f^\lambda</code> and negates the
+content. For example, <code class="language-math math-inline">C_4(q) = q^6 + 3q^2 + 2 + 3q^{-2} + q^{-6}</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -104,7 +104,7 @@ every <code class="language-math math-inline">n</code>; it gives the palindromy 
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-content-genfun-palindromic</dd>
 <dt>cites</dt><dd>references/stanley1999</dd>
-<dt>leanRef</dt><dd>qou:QOU.Mass.ContentGenfun.C4_palindromic</dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.ContentGenfun.content_genfun_palindromic</dd>
 <dt>text</dt><dd>content-genfun-palindromic.md</dd>
 <dt>leanSource</dt><dd>content-genfun-palindromic.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

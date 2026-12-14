@@ -139,11 +139,11 @@
           "heading": false
         },
         {
-          "term": "identity map",
+          "term": "functor",
           "heading": false
         },
         {
-          "term": "functor",
+          "term": "identity map",
           "heading": false
         },
         {
@@ -174,11 +174,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "iterated natural",
+          "term": "iterated functors",
           "heading": false
         },
         {
-          "term": "iterated functors",
+          "term": "iterated natural",
           "heading": false
         },
         {
@@ -669,11 +669,11 @@
           "heading": false
         },
         {
-          "term": "endomorphism algebra",
+          "term": "left a-module",
           "heading": false
         },
         {
-          "term": "left a-module",
+          "term": "endomorphism algebra",
           "heading": false
         },
         {
@@ -681,7 +681,7 @@
           "heading": false
         },
         {
-          "term": "trl",
+          "term": "eax",
           "heading": false
         }
       ],
@@ -847,11 +847,11 @@
       "heading": false
     },
     {
-      "term": "iterated natural",
+      "term": "iterated functor",
       "heading": false
     },
     {
-      "term": "iterated functor",
+      "term": "iterated natural",
       "heading": false
     }
   ],

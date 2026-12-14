@@ -528,11 +528,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifold",
+          "term": "jvv",
           "heading": false
         },
         {
-          "term": "jvv",
+          "term": "lagrangian submanifold",
           "heading": false
         },
         {
@@ -978,12 +978,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "exact lagrangian",
-      "heading": false
-    },
-    {
       "term": "exact symplectic",
       "heading": true
+    },
+    {
+      "term": "exact lagrangian",
+      "heading": false
     },
     {
       "term": "symplectic ﬁbration",
@@ -994,11 +994,11 @@
       "heading": false
     },
     {
-      "term": "lagrangian boundary",
+      "term": "symplectic parallel",
       "heading": false
     },
     {
-      "term": "symplectic parallel",
+      "term": "lagrangian boundary",
       "heading": false
     },
     {
@@ -1022,7 +1022,7 @@
       "heading": false
     },
     {
-      "term": "same lagrangian",
+      "term": "because symplectic",
       "heading": false
     }
   ],

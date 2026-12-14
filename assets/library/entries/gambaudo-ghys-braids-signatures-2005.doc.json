@@ -1042,7 +1042,7 @@
           "heading": false
         },
         {
-          "term": "ﬁber",
+          "term": "surface",
           "heading": false
         }
       ],
@@ -1233,7 +1233,7 @@
           "heading": false
         },
         {
-          "term": "scribed",
+          "term": "cut",
           "heading": false
         }
       ],
@@ -1424,11 +1424,11 @@
           "heading": false
         },
         {
-          "term": "poincar",
+          "term": "tree",
           "heading": false
         },
         {
-          "term": "tree",
+          "term": "poincar",
           "heading": false
         },
         {
@@ -1472,11 +1472,11 @@
           "heading": false
         },
         {
-          "term": "coboundary",
+          "term": "torsion elements",
           "heading": false
         },
         {
-          "term": "torsion elements",
+          "term": "coboundary",
           "heading": false
         },
         {

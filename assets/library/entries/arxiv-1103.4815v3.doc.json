@@ -324,11 +324,11 @@
           "heading": false
         },
         {
-          "term": "cech cohomology",
+          "term": "emph principal",
           "heading": false
         },
         {
-          "term": "emph principal",
+          "term": "cech cohomology",
           "heading": false
         },
         {
@@ -548,11 +548,11 @@
           "heading": false
         },
         {
-          "term": "gamma bundles",
+          "term": "circ gamma",
           "heading": false
         },
         {
-          "term": "circ gamma",
+          "term": "gamma bundles",
           "heading": false
         }
       ],
@@ -1036,12 +1036,12 @@
           "heading": false
         },
         {
-          "term": "bundle gerbes",
-          "heading": true
-        },
-        {
           "term": "tensorproduct erf",
           "heading": false
+        },
+        {
+          "term": "bundle gerbes",
+          "heading": true
         },
         {
           "term": "erf defmu",

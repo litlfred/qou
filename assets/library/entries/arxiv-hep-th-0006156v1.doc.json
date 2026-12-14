@@ -612,12 +612,12 @@
           "heading": false
         },
         {
-          "term": "liouville",
-          "heading": true
-        },
-        {
           "term": "phi",
           "heading": false
+        },
+        {
+          "term": "liouville",
+          "heading": true
         }
       ],
       "extract": "Liouville formula makes solutions, all of them in fact, from pairs of arbitrary functions of one variable \"moving\" in light-cone directions $$\\label{lf} -e^{-2\\phi(x,t)}=\\frac{\\alpha'(x-t)\\beta'(x+t)} {(\\alpha(x-t)-\\beta(x+t))^2} \\; .$$ The right hand side of eqn ([\\[lf\\]](#lf){reference-type=\"ref\" reference=\"lf\"}) is invariant under simultaneous point-wise Möbius transformations $$\\alpha\\mapsto\\alpha\\triangleleft",

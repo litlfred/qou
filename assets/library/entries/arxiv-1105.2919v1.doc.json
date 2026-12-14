@@ -860,7 +860,7 @@
           "heading": false
         },
         {
-          "term": "chiral symmetry",
+          "term": "nuclear interactions",
           "heading": false
         }
       ],
@@ -1068,11 +1068,11 @@
           "heading": false
         },
         {
-          "term": "explicit symmetry",
+          "term": "parity",
           "heading": false
         },
         {
-          "term": "parity",
+          "term": "explicit symmetry",
           "heading": false
         }
       ],
@@ -1131,11 +1131,11 @@
           "heading": false
         },
         {
-          "term": "ccwz formalism",
+          "term": "pion fields",
           "heading": false
         },
         {
-          "term": "pion fields",
+          "term": "ccwz formalism",
           "heading": false
         }
       ],
@@ -1347,11 +1347,11 @@
           "heading": false
         },
         {
-          "term": "connected pieces",
+          "term": "sum delta",
           "heading": false
         },
         {
-          "term": "sum delta",
+          "term": "connected pieces",
           "heading": false
         },
         {
@@ -1924,11 +1924,11 @@
           "heading": false
         },
         {
-          "term": "renormalization procedure",
+          "term": "partial waves",
           "heading": false
         },
         {
-          "term": "partial waves",
+          "term": "renormalization procedure",
           "heading": false
         },
         {
@@ -2654,11 +2654,11 @@
           "heading": false
         },
         {
-          "term": "nucleon ﬁeld",
+          "term": "dirac matrices",
           "heading": false
         },
         {
-          "term": "dirac matrices",
+          "term": "nucleon ﬁeld",
           "heading": false
         },
         {
@@ -2714,7 +2714,7 @@
           "heading": false
         },
         {
-          "term": "perturbation theory",
+          "term": "isospin component",
           "heading": false
         }
       ],
@@ -3495,12 +3495,12 @@
       "heading": true
     },
     {
-      "term": "contact lagrangian",
-      "heading": false
-    },
-    {
       "term": "nucleon contact",
       "heading": true
+    },
+    {
+      "term": "contact lagrangian",
+      "heading": false
     },
     {
       "term": "m2π q2x",

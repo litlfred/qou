@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:no-free-scale</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-no-free-scale",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:no-free-scale",
+  "kind": "proof",
+  "title": "Proof of no free scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-no-free-scale"
+  ],
+  "text": "no-free-scale-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-no-free-scale/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:no-free-scale</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-no-free-scale</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:no-free-scale">en/quantum-observable-universe/#prf:no-free-scale</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of no free scale.</strong> Each item asks what a relation leaves free when every quantity in it is rescaled, and in each case the relation is homogeneous in a way that pins the rescaling down.</p>
+<p><strong>Item 1.</strong> Rescaling the mass, length and time units by <code class="language-math math-inline">(\mu, \nu, \theta)</code> multiplies <code class="language-math math-inline">\hbar = ML^2T^{-1}</code> by <code class="language-math math-inline">\mu\nu^2\theta^{-1}</code> and <code class="language-math math-inline">c = LT^{-1}</code> by <code class="language-math math-inline">\nu\theta^{-1}</code>. In exponent form both weights must vanish: <code class="language-math math-inline">l - t = 0</code> gives <code class="language-math math-inline">t = l</code>, and then <code class="language-math math-inline">m + 2l - l = 0</code> gives <code class="language-math math-inline">m = -l</code>. One integer parameter is left, so one <code class="language-math math-inline">\mathbb G_m</code> survives; writing its element as <code class="language-math math-inline">\rho^{(-l, l, l)}</code>, it scales a length by <code class="language-math math-inline">\rho^{l}</code> and an energy, of dimension <code class="language-math math-inline">(1, 2, -2)</code>, by <code class="language-math math-inline">\rho^{-l + 2l - 2l} = \rho^{-l}</code>.</p>
+<p><strong>Item 2.</strong> The braid relation is homogeneous of degree three: the rescaled left side is <code class="language-math math-inline">\lambda_0^2\lambda_1\,\sigma_0\sigma_1\sigma_0</code> and the right side is <code class="language-math math-inline">\lambda_0\lambda_1^2\,\sigma_1\sigma_0\sigma_1 = \lambda_0\lambda_1^2\,\sigma_0\sigma_1\sigma_0</code>. Their difference is <code class="language-math math-inline">(\lambda_0^2\lambda_1 - \lambda_0\lambda_1^2)\,\sigma_0\sigma_1\sigma_0 = 0</code>, and torsion-freeness turns this into <code class="language-math math-inline">\lambda_0\lambda_1(\lambda_0 - \lambda_1) = 0</code>. Since <code class="language-math math-inline">\lambda_0\lambda_1</code> is a unit, <code class="language-math math-inline">\lambda_0 = \lambda_1</code>. The abelianisation of the braid group is <code class="language-math math-inline">\mathbb Z</code>, which is why only one scaling can survive.</p>
+<p><strong>Item 3.</strong> The Hecke relation is not homogeneous: its constant term <code class="language-math math-inline">1</code> has degree zero. Expanding <code class="language-math math-inline">(\lambda\sigma)^2 = \lambda^2\sigma^2 = \lambda^2 h\sigma + \lambda^2</code> and comparing with <code class="language-math math-inline">h'\lambda\sigma + 1</code> leaves <code class="language-math math-inline">(\lambda^2 - 1)\cdot 1 = (\lambda h' - \lambda^2 h)\sigma</code>. If <code class="language-math math-inline">1</code> and <code class="language-math math-inline">\sigma</code> are independent both coefficients vanish, so <code class="language-math math-inline">\lambda^2 = 1</code> and <code class="language-math math-inline">\lambda h' = \lambda^2 h</code>. Without zero divisors <code class="language-math math-inline">\lambda^2 = 1</code> means <code class="language-math math-inline">(\lambda - 1)(\lambda + 1) = 0</code>, so <code class="language-math math-inline">\lambda = \pm1</code> (otherwise other square roots of <code class="language-math math-inline">1</code> can occur, as <code class="language-math math-inline">3</code> in <code class="language-math math-inline">\mathbb Z/8</code>). At <code class="language-math math-inline">\lambda = -1</code> the <code class="language-math math-inline">\sigma</code>-coefficient reads <code class="language-math math-inline">-h' - h = 0</code>, so <code class="language-math math-inline">h' = -h</code>. The rescaled generator <code class="language-math math-inline">-\sigma</code> has eigenvalues <code class="language-math math-inline">-q</code> and <code class="language-math math-inline">q^{-1}</code>, and <code class="language-math math-inline">(-q) - (-q)^{-1} = -(q - q^{-1}) = -h</code>, so the sign acts on the parameter as <code class="language-math math-inline">q \mapsto -q</code>, and indeed <code class="language-math math-inline">hq = q^2 - 1</code> becomes <code class="language-math math-inline">h'(-q) = (-q)^2 - 1</code>.</p>
+<p><strong>Item 4.</strong> From <code class="language-math math-inline">q\hbar_q = q - 1</code> and <code class="language-math math-inline">qq^{-1} = 1</code> it follows that <code class="language-math math-inline">P = q + q^{-1} - 2 = q^{-1}(q-1)^2 = q\hbar_q^2</code>. With <code class="language-math math-inline">\tau_q\hbar_q = 1</code> this gives <code class="language-math math-inline">\tau_q^2P = q\,(\tau_q\hbar_q)^2 = q</code>.</p>
+<p>Item 1 is integer arithmetic and items 2 to 4 are ring identities with no division over a commutative ring; the sign in item 3 needs the ring to have no zero divisors, which is a hypothesis. The Reading paragraph is not part of the claim (<a href="../../../../../en/quantum-observable-universe/#prop:no-free-scale">the proposition</a>). <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/no-free-scale-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/no-free-scale-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:no-free-scale</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of no free scale</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-no-free-scale</dd>
+<dt>text</dt><dd>no-free-scale-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

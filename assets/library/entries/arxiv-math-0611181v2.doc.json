@@ -162,7 +162,7 @@
           "heading": false
         },
         {
-          "term": "left lfloor",
+          "term": "unnormalized colored",
           "heading": false
         }
       ],
@@ -272,7 +272,7 @@
       "heading": false
     },
     {
-      "term": "whitehead link",
+      "term": "frac sqrt",
       "heading": false
     }
   ],

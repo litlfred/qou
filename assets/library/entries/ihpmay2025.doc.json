@@ -543,11 +543,11 @@
           "heading": false
         },
         {
-          "term": "closed geodesic",
+          "term": "hyperbolic surface",
           "heading": false
         },
         {
-          "term": "hyperbolic surface",
+          "term": "closed geodesic",
           "heading": false
         },
         {
@@ -563,7 +563,7 @@
           "heading": false
         },
         {
-          "term": "geodesic representatives",
+          "term": "build hyperbolic",
           "heading": false
         }
       ],
@@ -1405,11 +1405,11 @@
           "heading": true
         },
         {
-          "term": "flow line",
+          "term": "geodesic flow",
           "heading": false
         },
         {
-          "term": "geodesic flow",
+          "term": "flow line",
           "heading": false
         },
         {

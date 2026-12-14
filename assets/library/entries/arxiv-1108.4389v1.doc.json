@@ -483,11 +483,11 @@
           "heading": false
         },
         {
-          "term": "cal theories",
+          "term": "cal scft",
           "heading": false
         },
         {
-          "term": "cal scft",
+          "term": "cal theories",
           "heading": false
         },
         {
@@ -639,12 +639,12 @@
           "heading": false
         },
         {
-          "term": "internal edge",
-          "heading": false
-        },
-        {
           "term": "gluing",
           "heading": true
+        },
+        {
+          "term": "internal edge",
+          "heading": false
         },
         {
           "term": "tetrahedron delta",
@@ -874,11 +874,11 @@
           "heading": false
         },
         {
-          "term": "gauge field",
+          "term": "quad mathcal",
           "heading": false
         },
         {
-          "term": "quad mathcal",
+          "term": "gauge field",
           "heading": false
         },
         {
@@ -1106,11 +1106,11 @@
           "heading": false
         },
         {
-          "term": "text internal",
+          "term": "tetrahedron delta",
           "heading": false
         },
         {
-          "term": "tetrahedron delta",
+          "term": "text internal",
           "heading": false
         }
       ],
@@ -1242,11 +1242,11 @@
           "heading": false
         },
         {
-          "term": "ops",
+          "term": "gauge4d",
           "heading": false
         },
         {
-          "term": "gauge4d",
+          "term": "ops",
           "heading": false
         }
       ],
@@ -1278,11 +1278,11 @@
           "heading": false
         },
         {
-          "term": "five chirals",
+          "term": "times phi",
           "heading": false
         },
         {
-          "term": "times phi",
+          "term": "five chirals",
           "heading": false
         },
         {
@@ -1378,11 +1378,11 @@
           "heading": false
         },
         {
-          "term": "aone",
+          "term": "end pmatrix",
           "heading": false
         },
         {
-          "term": "end pmatrix",
+          "term": "aone",
           "heading": false
         },
         {
@@ -1622,11 +1622,11 @@
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "bai",
           "heading": false
         },
         {
-          "term": "bai",
+          "term": "gauge theory",
           "heading": false
         },
         {
@@ -1753,12 +1753,12 @@
       "heading": false
     },
     {
-      "term": "lagrangian mathcal",
-      "heading": false
-    },
-    {
       "term": "mathcal mirror",
       "heading": true
+    },
+    {
+      "term": "lagrangian mathcal",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "ars",
+          "term": "period matrix",
           "heading": false
         },
         {
-          "term": "period matrix",
+          "term": "ars",
           "heading": false
         }
       ],
@@ -629,12 +629,12 @@
       "heading": true
     },
     {
-      "term": "bring surface",
-      "heading": true
-    },
-    {
       "term": "frac sqrt",
       "heading": false
+    },
+    {
+      "term": "bring surface",
+      "heading": true
     },
     {
       "term": "farey maps",

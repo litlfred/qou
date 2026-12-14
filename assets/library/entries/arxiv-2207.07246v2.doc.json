@@ -1073,11 +1073,11 @@
           "heading": false
         },
         {
-          "term": "questions",
+          "term": "troubles",
           "heading": false
         },
         {
-          "term": "troubles",
+          "term": "questions",
           "heading": false
         },
         {
@@ -1914,11 +1914,11 @@
           "heading": false
         },
         {
-          "term": "int bar",
+          "term": "aligned langle",
           "heading": false
         },
         {
-          "term": "aligned langle",
+          "term": "int bar",
           "heading": false
         },
         {
@@ -2870,11 +2870,11 @@
           "heading": false
         },
         {
-          "term": "url org",
+          "term": "url aps",
           "heading": false
         },
         {
-          "term": "url aps",
+          "term": "url org",
           "heading": false
         },
         {
@@ -2922,15 +2922,15 @@
           "heading": false
         },
         {
+          "term": "variational monte",
+          "heading": false
+        },
+        {
           "term": "monte carlo",
           "heading": false
         },
         {
           "term": "evar",
-          "heading": false
-        },
-        {
-          "term": "variational monte",
           "heading": false
         },
         {
@@ -3804,12 +3804,12 @@
       "heading": false
     },
     {
-      "term": "pimc calculations",
-      "heading": true
-    },
-    {
       "term": "frac mathcal",
       "heading": false
+    },
+    {
+      "term": "pimc calculations",
+      "heading": true
     },
     {
       "term": "state rangle",

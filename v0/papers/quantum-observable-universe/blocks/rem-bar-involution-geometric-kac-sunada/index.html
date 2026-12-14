@@ -22,20 +22,25 @@
   ],
   "label": "rem:bar-involution-geometric-kac-sunada",
   "kind": "remark",
-  "title": "Geometric and Kac–Sunada readings of the bar-involution",
+  "title": "Photon readouts under the bar-involution",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-bar-involution"
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/cor-photon-response-hears-chirality"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-bar-involution",
   "cites": [
-    "references/arxiv-1504.07260v3"
+    "references/kac1966",
+    "references/sunada1985"
   ],
   "tags": [
     "bar-invariance",
-    "geometric-reading",
     "kac-sunada",
-    "isospectral"
+    "isospectral",
+    "vacuum-ring",
+    "chirality"
   ],
+  "leanRef": "qou:QOU.BarInvolutionVacuumRing.bar_fixed_coeff",
   "text": "bar-involution-geometric-kac-sunada.md",
   "provenance": "authored"
 }
@@ -71,9 +76,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-bar-involution-geometric-kac-sunada</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:bar-involution-geometric-kac-sunada">en/quantum-observable-universe/#rem:bar-involution-geometric-kac-sunada</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Geometric and Kac–Sunada readings of the bar-involution.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar-involution</a> projection corresponds to orientation-averaging geometrically. It yields averaged crossings for knots, unsigned winding for color tubes, symmetrized Wilson loops on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>, and the contact volume form <code class="language-math math-inline">\alpha \wedge d\alpha</code>.</p>
-<p>The Kac-Sunada theorem establishes that distinct manifolds can be isospectral. Similarly, distinct braids can share the same Hecke trace <code class="language-math math-inline">\mathrm{tr}_M(\beta)</code> at fixed <code class="language-math math-inline">q</code>. However, requiring the trace to match at both <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> imposes a much tighter constraint. The physical theory must hear the bar-symmetrized spectrum, forcing the use of the bar-symmetric projection.</p>
-<p><strong>Two distinct objects called "Fricke".</strong> The name attaches in the literature to two unrelated constructions. The <em>Fricke trace relation</em> used in the mass theory is a polynomial identity among <code class="language-math math-inline">\mathrm{SL}_2</code> matrix traces fixing a knot's <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-self-pairing-chirality">chirality factor</a>. The <em>Fricke involution</em> is the map <code class="language-math math-inline">\tau \mapsto -1/(N\tau)</code> on the upper half-plane, which normalises <code class="language-math math-inline">\Gamma_0(N)</code> and extends to the Atkin–Lehner involutions (none of the natural upper-half-plane involutions tested against the <code class="language-math math-inline">\tau</code>-realisation satisfies all required compatibility conditions with the bar-involution). In string compactifications the same map, acting on the axio-dilaton as <code class="language-math math-inline">S \mapsto -1/(NS)</code>, is called Fricke S-duality, and a model is self-dual under it exactly when its electric–magnetic charge lattice is <code class="language-math math-inline">N</code>-modular, that is, isometric to its dual lattice rescaled by <code class="language-math math-inline">N</code> <span class="cite" data-keys="arxiv-1504.07260v3">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/arxiv-1504.07260v3/">Fricke S-duality in CHL…</a>, §1.1]</span>. That lattice characterisation concerns the modular involution rather than the trace relation, and neither is identified here with the bar-involution.</p>
+<p><span class="fa-block-kind">Remark</span> <strong>Photon readouts under the bar-involution.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:bar-involution">bar-involution</a> splits what the photon can report into two kinds, and both are proved.</p>
+<p><strong>Bar-invariant readouts hear only <code class="language-math math-inline">\delta</code>.</strong> Over the vacuum ring <code class="language-math math-inline">k</code>, the aether parameter <code class="language-math math-inline">q</code> is a root of <code class="language-math math-inline">x^2 - \delta x + 1</code>, and the bar-involution exchanges the two roots <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1} = \delta - q</code> while fixing <code class="language-math math-inline">\delta</code>. Every symmetric combination lies in <code class="language-math math-inline">k</code>: <code class="language-math math-inline">q^n + q^{-n} = s_n(\delta)</code>, with <code class="language-math math-inline">s_n</code> the Chebyshev recursion of <a href="../../../../../en/quantum-observable-universe/#prop:q-integers-over-vacuum-ring">the q-integers over the vacuum ring</a>. Conversely, if an element <code class="language-math math-inline">a + bq</code> with <code class="language-math math-inline">a, b \in k</code> is bar-fixed, then <code class="language-math math-inline">b(\delta^2 - 4) = 0</code>; so when <code class="language-math math-inline">\delta^2 - 4</code> is a non-zero-divisor, the bar-fixed elements are exactly the scalars of <code class="language-math math-inline">k</code>. A readout that the bar-involution leaves unchanged is therefore a function of <code class="language-math math-inline">\delta</code> alone, and it cannot tell <code class="language-math math-inline">q</code> from <code class="language-math math-inline">q^{-1}</code>.</p>
+<p><strong>The full one-photon response hears <code class="language-math math-inline">q</code>.</strong> The response <code class="language-math math-inline">1 + z(\varphi_0 + \varphi_1) + z(z - h)\varphi_{01}</code> is not bar-invariant: the bar-involution sends <code class="language-math math-inline">h</code> to <code class="language-math math-inline">-h</code> and the Markov parameter <code class="language-math math-inline">z</code>, with <code class="language-math math-inline">z\delta = q^2</code>, to the <code class="language-math math-inline">z'</code> with <code class="language-math math-inline">z'\delta = q^{-2}</code>. By <a href="../../../../../en/quantum-observable-universe/#cor:photon-response-hears-chirality">the chirality corollary</a>, equal responses at <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> force <code class="language-math math-inline">q = q^{-1}</code>.</p>
+<p>So isospectrality in the sense of Kac and Sunada <span class="cite" data-keys="kac1966 sunada1985">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kac1966/">Kac 1966</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/sunada1985/">Sunada 1985</a>]</span> has two levels here. Bar-invariant data cannot separate a braided category from its reverse, since both give the same <code class="language-math math-inline">\delta</code>. The one-photon response can, because it reads <code class="language-math math-inline">q</code> itself.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -83,11 +89,12 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:bar-involution-geometric-kac-sunada</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Geometric and Kac–Sunada readings of the bar-involution</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-bar-involution</dd>
+<dt>title</dt><dd>Photon readouts under the bar-involution</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-bar-involution</li><li>papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/cor-photon-response-hears-chirality</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-bar-involution</dd>
-<dt>cites</dt><dd>references/arxiv-1504.07260v3</dd>
-<dt>tags</dt><dd><ul><li>bar-invariance</li><li>geometric-reading</li><li>kac-sunada</li><li>isospectral</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kac1966</li><li>references/sunada1985</li></ul></dd>
+<dt>tags</dt><dd><ul><li>bar-invariance</li><li>kac-sunada</li><li>isospectral</li><li>vacuum-ring</li><li>chirality</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BarInvolutionVacuumRing.bar_fixed_coeff</dd>
 <dt>text</dt><dd>bar-involution-geometric-kac-sunada.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

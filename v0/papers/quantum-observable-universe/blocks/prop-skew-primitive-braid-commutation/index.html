@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:skew-primitive-braid-commutation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-skew-primitive-braid-commutation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:skew-primitive-braid-commutation",
+  "kind": "proposition",
+  "title": "Skew-primitive coproducts commute with braid generators on any number of strands",
+  "cites": [
+    "references/jimbo1986",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "color",
+    "braided-monoidal"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BraidedColour.sig_comm_skewPow",
+  "text": "skew-primitive-braid-commutation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-skew-primitive-braid-commutation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:skew-primitive-braid-commutation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-skew-primitive-braid-commutation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:skew-primitive-braid-commutation">en/quantum-observable-universe/#prop:skew-primitive-braid-commutation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.11</span> <strong>Skew-primitive coproducts commute with braid generators on any number of strands.</strong> <strong>Proposition.</strong> <em>Let <code class="language-math math-inline">\mathbf{C}</code> be a monoidal preadditive category, <code class="language-math math-inline">X</code> an object and <code class="language-math math-inline">c\colon X\otimes X\to X\otimes X</code> a crossing. Write <code class="language-math math-inline">X^{\otimes n}</code> for the right-nested tensor power and <code class="language-math math-inline">\sigma_i</code> for <code class="language-math math-inline">c</code> placed on strands <code class="language-math math-inline">i, i+1</code> of <code class="language-math math-inline">X^{\otimes(n+2)}</code> (strands numbered from <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">0\le i\le n</code>). Let <code class="language-math math-inline">P, l, r\colon X\to X</code>, and define the iterated coproduct of the skew-primitive <code class="language-math math-inline">P</code>, with <code class="language-math math-inline">\Delta P = P\otimes r + l\otimes P</code>, by</em></p>
+<pre><code class="language-math math-display">  X^{\otimes 0} = \mathbb{1}, \qquad \Delta^{(0)}P = 0, \qquad \Delta^{(m+1)}P = P\otimes r^{\otimes m} + l\otimes \Delta^{(m)}P ,</code></pre>
+<p><em>so that <code class="language-math math-inline">\Delta^{(1)}P = P</code> up to the unitor and <code class="language-math math-inline">\Delta^{(2)}P = \Delta P</code>.</em></p>
+<p><em>If <code class="language-math math-inline">c</code> commutes with <code class="language-math math-inline">\Delta P</code>, with <code class="language-math math-inline">l\otimes l</code> and with <code class="language-math math-inline">r\otimes r</code>, then every <code class="language-math math-inline">\sigma_i</code> commutes with <code class="language-math math-inline">\Delta^{(n+2)}P</code>, for every <code class="language-math math-inline">n</code>. If <code class="language-math math-inline">\mathbf{C}</code> is braided and <code class="language-math math-inline">c</code> is the braiding <code class="language-math math-inline">\beta_{X,X}</code>, the conditions on <code class="language-math math-inline">l\otimes l</code> and <code class="language-math math-inline">r\otimes r</code> hold automatically, so only <code class="language-math math-inline">\Delta P</code> needs checking.</em></p>
+<p><em>Proof.</em> The argument is an induction on the position <code class="language-math math-inline">i</code> of the crossing.</p>
+<p>First the grouplikes. If <code class="language-math math-inline">c</code> commutes with <code class="language-math math-inline">g\otimes g</code>, then <code class="language-math math-inline">\sigma_i</code> commutes with <code class="language-math math-inline">g^{\otimes(n+2)}</code>. At <code class="language-math math-inline">i = 0</code>, the associator turns <code class="language-math math-inline">g^{\otimes(n+2)}</code> into <code class="language-math math-inline">(g\otimes g)\otimes g^{\otimes n}</code>, and <code class="language-math math-inline">c\otimes 1</code> commutes with that because <code class="language-math math-inline">c</code> commutes with the first factor. At <code class="language-math math-inline">i+1</code>, <code class="language-math math-inline">\sigma_{i+1} = 1\otimes\sigma_i</code> and <code class="language-math math-inline">g^{\otimes(n+3)} = g\otimes g^{\otimes(n+2)}</code>, so the interchange law reduces the claim to the case <code class="language-math math-inline">i</code>.</p>
+<p>Now <code class="language-math math-inline">P</code>. At <code class="language-math math-inline">i = 0</code>, expand two steps of the recursion and reassociate:</p>
+<pre><code class="language-math math-display">  \Delta^{(n+2)}P = (\Delta P)\otimes r^{\otimes n} + (l\otimes l)\otimes \Delta^{(n)}P .</code></pre>
+<p>This is only reassociation: the outer two strands carry the two-strand coproduct, or the grouplike <code class="language-math math-inline">l\otimes l</code>. The crossing <code class="language-math math-inline">c\otimes 1</code> commutes with both terms by hypothesis. At <code class="language-math math-inline">i+1</code>, <code class="language-math math-inline">\Delta^{(n+3)}P = P\otimes r^{\otimes(n+2)} + l\otimes\Delta^{(n+2)}P</code>. The generator <code class="language-math math-inline">1\otimes\sigma_i</code> commutes with the first term by the grouplike case for <code class="language-math math-inline">r</code>, and with the second by the induction hypothesis.</p>
+<p>In the braided case, naturality of the braiding gives <code class="language-math math-inline">\beta_{X,X}\circ(f\otimes f) = (f\otimes f)\circ\beta_{X,X}</code> for every <code class="language-math math-inline">f</code>, which is the grouplike condition. <code class="language-math math-inline">\square</code></p>
+<p><strong>Remark.</strong> Jimbo's generators of <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code> are skew-primitive: <code class="language-math math-inline">E_i</code> with <code class="language-math math-inline">(l, r) = (K_i, 1)</code>, <code class="language-math math-inline">F_i</code> with <code class="language-math math-inline">(1, K_i^{-1})</code>, and the grouplike <code class="language-math math-inline">K_i</code> with <code class="language-math math-inline">(0, K_i)</code> <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>. So the proposition reduces the action on <code class="language-math math-inline">n</code> strands to the two-strand check, which is <a href="../../../../../en/quantum-observable-universe/#prop:sm-colour-three-strand-action">the three-strand colour action</a> at <code class="language-math math-inline">n = 3</code>. This is the half of quantum Schur–Weyl duality that says the <code class="language-math math-inline">U_q</code> action commutes with the Hecke action <span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. The other half, that each action generates the commutant of the other, is pending.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/skew-primitive-braid-commutation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/skew-primitive-braid-commutation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:skew-primitive-braid-commutation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Skew-primitive coproducts commute with braid generators on any number of strands</dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/kassel1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>color</li><li>braided-monoidal</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.BraidedColour.sig_comm_skewPow</dd>
+<dt>text</dt><dd>skew-primitive-braid-commutation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

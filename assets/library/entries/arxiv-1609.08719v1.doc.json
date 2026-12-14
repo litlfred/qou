@@ -604,12 +604,12 @@
           "heading": false
         },
         {
-          "term": "gluing equations",
-          "heading": true
-        },
-        {
           "term": "draw",
           "heading": false
+        },
+        {
+          "term": "gluing equations",
+          "heading": true
         },
         {
           "term": "begin minipage",
@@ -716,11 +716,11 @@
           "heading": false
         },
         {
-          "term": "gets rational",
+          "term": "state gcd",
           "heading": false
         },
         {
-          "term": "state gcd",
+          "term": "prog pari",
           "heading": false
         }
       ],
@@ -888,7 +888,7 @@
           "heading": false
         },
         {
-          "term": "obstruc",
+          "term": "expressable",
           "heading": false
         }
       ],

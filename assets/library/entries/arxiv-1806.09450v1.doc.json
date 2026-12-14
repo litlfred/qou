@@ -374,12 +374,12 @@
           "heading": false
         },
         {
-          "term": "lie",
-          "heading": true
-        },
-        {
           "term": "mkern-4mu",
           "heading": false
+        },
+        {
+          "term": "lie",
+          "heading": true
         },
         {
           "term": "non-compact form",

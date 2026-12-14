@@ -1284,6 +1284,10 @@
           "heading": false
         },
         {
+          "term": "combinatorial interpretatio",
+          "heading": false
+        },
+        {
           "term": "tree containing",
           "heading": false
         },
@@ -1293,10 +1297,6 @@
         },
         {
           "term": "detls",
-          "heading": false
-        },
-        {
-          "term": "internal vertices",
           "heading": false
         }
       ],
@@ -2103,11 +2103,11 @@
           "heading": false
         },
         {
-          "term": "determinant counts",
+          "term": "cycle",
           "heading": false
         },
         {
-          "term": "cycle",
+          "term": "determinant counts",
           "heading": false
         }
       ],
@@ -2578,11 +2578,11 @@
           "heading": false
         },
         {
-          "term": "cclw order",
+          "term": "zig-zag path",
           "heading": false
         },
         {
-          "term": "zig-zag path",
+          "term": "cclw order",
           "heading": false
         },
         {
@@ -2782,7 +2782,7 @@
       "heading": true
     },
     {
-      "term": "bundle laplacian",
+      "term": "medial strands",
       "heading": true
     }
   ],

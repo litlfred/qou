@@ -202,19 +202,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "non-invariant counterterms",
-          "heading": false
-        },
-        {
           "term": "non-invariant couplings",
           "heading": false
         },
         {
-          "term": "relevant non-invariant",
+          "term": "non-invariant counterterms",
           "heading": false
         },
         {
           "term": "wilsonian eﬀective",
+          "heading": false
+        },
+        {
+          "term": "relevant non-invariant",
           "heading": false
         },
         {
@@ -258,11 +258,11 @@
           "heading": false
         },
         {
-          "term": "eﬀective action",
+          "term": "irrelevant vertices",
           "heading": false
         },
         {
-          "term": "irrelevant vertices",
+          "term": "eﬀective action",
           "heading": false
         },
         {
@@ -318,11 +318,11 @@
           "heading": false
         },
         {
-          "term": "δφi",
+          "term": "δφj",
           "heading": false
         },
         {
-          "term": "δφj",
+          "term": "δφi",
           "heading": false
         },
         {
@@ -366,11 +366,11 @@
           "heading": true
         },
         {
-          "term": "brs",
+          "term": "ﬁne-tuning equation",
           "heading": false
         },
         {
-          "term": "ﬁne-tuning equation",
+          "term": "brs",
           "heading": false
         },
         {
@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "becchi",
+          "term": "phys",
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "becchi",
           "heading": false
         },
         {
@@ -568,7 +568,7 @@
       "heading": false
     },
     {
-      "term": "gauge theories",
+      "term": "irrelevant vertices",
       "heading": false
     },
     {
@@ -576,7 +576,7 @@
       "heading": false
     },
     {
-      "term": "irrelevant vertices",
+      "term": "gauge theories",
       "heading": false
     }
   ],
