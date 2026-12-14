@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T00:16:38Z
+updated_at: 2026-12-14T00:32:47Z
 parent: qou-s028
 ---
 
@@ -281,10 +281,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 00:04Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 00:25Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T00:04Z
+Updated: 2026-12-14T00:25Z
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -303,7 +303,7 @@ Updated: 2026-12-14T00:04Z
 - Optional: retry the EPW step with a pure QE 7.4 chain, to remove deviation 3.
 
 #### Next step
-- Owner approved (23:44Z) retrying the preregistered EPW step: pure QE 7.4 chain running in /tmp/na/e74b; record a crash as the result if it fails.
+- Owner approved (23:44Z) retrying EPW. Pure conda QE 7.4 chain crashed at the same EPW step. Now building QE 7.4.1 from source with bounds checking (/tmp/qe-src) to rerun EPW or locate the fault.
 
 <!-- file:section-muger-centre.md (modified 2026-12-13 23:51Z) -->
 #### Müger centre / vacuum restriction (E1 + F2)
@@ -445,10 +445,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 00:13Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 00:29Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T00:13Z
+Updated: 2026-12-14T00:29Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -573,11 +573,11 @@ Updated: 2026-12-13 23:52Z (final: thread done)
 #### Next step
 - None in this thread. Open math stays on beans qou-z4wf and qou-apwi (conj:sm-colour-stabilizer-action).
 
-<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-14 00:12Z) -->
+<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-14 00:28Z) -->
 #### Section: structural-gaps-synthesis
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n ("Structural gaps synthesis")
-Updated 2026-12-14 00:12Z
+Updated 2026-12-14 00:28Z
 
 #### Status
 The synthesis audit is written and kept current:
@@ -615,13 +615,13 @@ Fold in the vev-sign result when the q-order thread (cmsg_011bkBLBMGfXd4kzKFRJBW
 - Next step: once main's jsonld gate is fixed and 2662 merges, re-pin qou. If the user says yes, open a qou PR restoring en/beans.
 - Follow-ups not started: en/lean's bulk is about 243 MB of doc-gen4 signature data (folio-assistant-sci); translation-status repeats a 5 KB style on 1,089 pages.
 
-<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-14 00:12Z) -->
+<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-14 00:28Z) -->
 #### Section: Settle weak carrier and EM exponent
 
-Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-14 00:12Z.
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-14 00:28Z.
 
 #### Status
-- Work is done and waits on the owner's merge tap for PR 14160. No compute is running.
+- Idle: work is done and waits on the owner's merge tap for PR 14160. No compute is running. Timed refreshes paused at 00:28Z because nothing is changing; the next update comes on the merge event or any new work.
 - The strangler ratchet check is clean on all 13 ratchets, the KG check passes, and the GitHub check suites are green on the final head.
 
 #### PRs
@@ -663,7 +663,7 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-14 
 - After the merge, reset the branch from main if more work comes.
 - Δρ: look for a derived custodial-breaking source (Furey–Hughes: f ≠ b, the Yukawa splitting).
 
-<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-14 00:13Z) -->
+<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-14 00:29Z) -->
 #### Section: Derive weak-mixing running period (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC
 
 Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
@@ -705,6 +705,7 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - PR 14065 head 8503fcff8: TowerGapEquation.lean (least fixed point on untruncated tower, pivots >= 2; unique, truncation-independent for > 2; Laplacian pivot 1+p proved to have NO fixed point). Bean qou-377n in-progress, step 3 blocked: no structural pivot.
 - Open questions to owner: (1) is the production strong readout a weight-trace readout (charge symmetry wiring); (2) optional fallback table of Λ/f_π fixed point in free (a,b).
 - Next: idle until owner answers.
+- 00:30Z: no change. PR 14202 head ccca703cf, PR 14065 head 8503fcff8. Waiting on owner (charge-symmetry identification; optional (a,b) table).
 
 #### Stale section files (not updated in 48 h; kept on disk, not inlined)
 
@@ -737,3 +738,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-13T23:44:25Z: pulled section files.
 - 2026-12-14T00:00:26Z: pulled section files (also appended F1/F2 negatives from PR 14208 to qou-h1e0 and qou-brng at 23:52Z).
 - 2026-12-14T00:16:38Z: pulled section files.
+- 2026-12-14T00:32:47Z: pulled section files.
