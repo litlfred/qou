@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ad80cb6d70c1",
+          "ts": "f66914bdbec2",
+          "lean": "d544ceb7dd7c",
+          "lean_statement": "c608f1e4fbd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T22:01:23.942Z",
+        "reviewed_sha": "6cd74351b18558d756e0c94a0f6c8351b1705f75",
+        "evidence": "Read statement, narrative proof and pn-crossing-trace-average.lean in full. Lean pn_trace_average: for tr : Hecke K q qi n ->l[K] K, 2*tr(b*m*b') = tr(b*sigma_i*b') + tr(b*sigmainv_i*b') given 2*m = sigma_i + sigmainv_i, sigmainv = sigma - (q - qi)*1; matches the displayed identity with h = q - q^-1. Narrative inverse step = sigma_mul_sigmainv / sigmainv_mul_sigma (q*qi = 1); existence of the mixed element where 2 is invertible = mixed_two_smul. Non-vacuous: conclusion is not a hypothesis; generic CommRing, no fractions. Axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T22:01:23.942Z"
+}

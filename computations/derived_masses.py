@@ -462,6 +462,8 @@ def _resolve_q(q=None, anchor: str = "proton") -> mp.mpf:
         return _q_0()
     if isinstance(q, (mp.mpf, Fraction)):
         return q  # an exact rational passes through (certified cuts, bean qou-sdx10)
+    if type(q).__name__ == "arb":
+        return q  # an Arb ball passes through (certified cuts, bean qou-sdx10)
     with mp.workdps(max(50, mp.mp.dps)):
         return mp.mpf(str(q))
 
@@ -645,8 +647,15 @@ def eps_flavour_v3_per_state(q=None) -> mp.mpf:
 
 
 def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state",
-                      reading: str = "R2") -> mp.mpf:
+                      reading: str = "R2", unit: str = "covariant") -> mp.mpf:
     """The SCORED Q_β.
+
+    ``unit="covariant"`` (default, owner rulings 2026-12-07: premise H, 20:15Z, and *"Wire K2,
+    quantum [2]²"*, 21:02Z): Λ = m_e·[2]²/m_rw·tower (``qbeta_e0.covariant_np_unit``), the
+    electron's rewrite channel read per state with the quantum count [2]². At the proton q₀:
+    m_n − m_p = 1.276089 MeV (−1.33 %), Q_β = 0.765090 MeV (−2.20 %). ``unit="u1"`` (backup):
+    the U-1 class unit ``qbeta_e0.canonical`` (m_n − m_p 0.948344 MeV, −26.7 %), which is degree 1
+    in class masses (Lean ``QOU.Nuclear.NPU1UnitCovariance.u1_degree_one``).
 
     ``reading="R2"`` (default, owner card 2026-12-07 17:10Z, *"R2: it is m_n − m_p"*):
     under N33 the functional ε is a difference of sector masses, so ``|ε|·Λ`` is
@@ -680,7 +689,13 @@ def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state",
             eps = eps_flavour_v3(q0)
         else:
             raise ValueError(f"unknown normalisation {normalisation!r}")
-        cell = abs(eps) * _qbeta_e0.canonical(q=q0, m_e=me)
+        if unit == "covariant":
+            lam = _qbeta_e0.covariant_np_unit(q=q0, m_e=me)
+        elif unit == "u1":
+            lam = _qbeta_e0.canonical(q=q0, m_e=me)
+        else:
+            raise ValueError(f"unknown unit {unit!r}")
+        cell = abs(eps) * lam
         if reading == "R2":
             return cell - me
         if reading == "R1":
@@ -764,6 +779,37 @@ def q_beta_kashiwara_n2_mev() -> mp.mpf:
     b = mp.sqrt(1 - q_sq / (q_sq + 1) ** 2)        # Hoefsmit b (= probe's d1·d2+1)
     Q_N1 = Q_A * mp.cos(alpha - b * hbar_q ** 2 / 2)
     return Q_N1 * (1 - b ** 2 * hbar_q ** 4)
+
+
+def q_beta_kashiwara_n2_ball(prec: int = 400):
+    """`q_beta_kashiwara_n2_mev` as a certified Arb ball (bean qou-sdx10).
+
+    Same formula and the same RETIRED MIXED BASE status (the warning is emitted the
+    same way): q is the certified proton-pin ball `qou_substrate.exact.q0_ball` (the
+    cut `_q_0` approximates at 60 digits) and m_e is its published
+    decimal (`certified_cut.src`). sqrt and cos are Arb's, so the result carries a proved radius.
+    """
+    from flint import arb, ctx, fmpq
+    from qou_substrate.exact import q0_ball
+    from certified_cut import src
+    warnings.warn(
+        "q_beta_kashiwara_n2_mev is the RETIRED MIXED BASE (z=1 Form A base "
+        "with a convention-D phase); it is not a convention-D prediction. See "
+        "qbeta/qbeta-mn-mixed-base-d-cells.witness.json.",
+        RetiredMixedBaseWarning, stacklevel=2)
+    with ctx.workprec(prec):
+        q = +q0_ball(prec)
+        fe = src(M_E_MEV)
+        me = arb(fmpq(fe.numerator, fe.denominator))
+        Q_A = me * abs(q ** 2 - 2 * q - 1) * (q + 1) / (2 * q ** 3)
+        h = q - 1 / q
+        z = q ** 3 / (q ** 2 + 1)
+        hbar_q = (q - 1) / q
+        alpha = (z - 1) * h / 2
+        q_sq = q ** 2
+        b = (1 - q_sq / (q_sq + 1) ** 2).sqrt()
+        Q_N1 = Q_A * (alpha - b * hbar_q ** 2 / 2).cos()
+        return Q_N1 * (1 - b ** 2 * hbar_q ** 4)
 
 
 @lru_cache(maxsize=None)

@@ -138,4 +138,49 @@ theorem golden_quartet_galois :
   ⟨phi_quartic, phiInv_quartic, neg_phi_quartic, neg_phiInv_quartic,
    phi_mul_phiInv⟩
 
+/-- φ − φ⁻¹ = 1. -/
+theorem phi_sub_phiInv : phi - phiInv = 1 := by
+  unfold phi phiInv
+  ring
+
+/-- The quartic splits over the four golden values:
+    `x⁴ − 3x² + 1 = (x − φ⁻¹)(x + φ)(x − φ)(x + φ⁻¹)`. -/
+theorem quartic_eq_prod_golden (x : ℝ) :
+    x ^ 4 - 3 * x ^ 2 + 1 =
+      (x - phiInv) * (x - -phi) * (x - phi) * (x - -phiInv) := by
+  have h1 := phi_mul_phiInv
+  have h2 := phi_sub_phiInv
+  have e : (x - phiInv) * (x - -phi) * (x - phi) * (x - -phiInv) =
+      (x ^ 2 - (phi - phiInv) * x - phi * phiInv) *
+        (x ^ 2 + (phi - phiInv) * x - phi * phiInv) := by ring
+  rw [e, h1, h2]
+  ring
+
+/-- **Complete root set.** A real `x` is a root of `x⁴ − 3x² + 1` exactly when it is one of
+    `1/φ, −φ, φ, −1/φ`. -/
+theorem golden_quartet_complete_root_set (x : ℝ) :
+    x ^ 4 - 3 * x ^ 2 + 1 = 0 ↔
+      x = phiInv ∨ x = -phi ∨ x = phi ∨ x = -phiInv := by
+  rw [quartic_eq_prod_golden]
+  simp only [mul_eq_zero, sub_eq_zero]
+  tauto
+
+/-- **Full statement of `prop:golden-quartet-galois`.** The golden quartet
+    `Q = {1/φ, −φ, φ, −1/φ}` is the complete root set of `P(x) = x⁴ − 3x² + 1`, the
+    factorisation `P(x) = (x² − x − 1)(x² + x − 1)` holds, `φ · (1/φ) = 1`, and replacing
+    `√5` by `−√5` in `φ = (1 + √5)/2` gives `−1/φ` and in `1/φ = (√5 − 1)/2` gives `−φ`.
+    The Galois-orbit and `ι`-exchange structure is outside the formal statement, as the
+    narrative says. -/
+theorem golden_quartet_galois_statement :
+    {x : ℝ | x ^ 4 - 3 * x ^ 2 + 1 = 0} = ({phiInv, -phi, phi, -phiInv} : Set ℝ) ∧
+    (∀ x : ℝ, x ^ 4 - 3 * x ^ 2 + 1 = (x ^ 2 - x - 1) * (x ^ 2 + x - 1)) ∧
+    phi * phiInv = 1 ∧
+    (1 + (-Real.sqrt 5)) / 2 = -phiInv ∧
+    ((-Real.sqrt 5) - 1) / 2 = -phi := by
+  refine ⟨?_, fun x => (quartic_factorisation x).symm, phi_mul_phiInv,
+    galois_phi_eq_neg_phiInv, galois_phiInv_eq_neg_phi⟩
+  ext x
+  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+  exact golden_quartet_complete_root_set x
+
 end QOU.Archimedean.GoldenQuartetGalois

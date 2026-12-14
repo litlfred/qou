@@ -24,7 +24,7 @@
     "discrete-time",
     "information-theory"
   ],
-  "leanRef": "qou:QOU.InformationTheory.reeb_operations_per_planck",
+  "leanRef": "qou:QOU.Information.reeb_operations_per_planck_count",
   "text": "reeb-operations-per-planck.md",
   "provenance": "authored"
 }

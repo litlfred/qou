@@ -3,6 +3,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
+import QOU.PreTranscription.T2BraidedPreFibre
 
 /-!
 # QOU.Core.WoronowiczHeckeWedge
@@ -94,5 +95,9 @@ theorem wedgeProj_at_one (σ : E) :
     wedgeProj (1 : Rˣ) σ = Ring.inverse (2 : R) • ((1 : E) - σ) := by
   unfold wedgeProj
   norm_num [one_smul, one_add_one_eq_two]
+
+export QOU.PreTranscription.T2BraidedPreFibre
+  (IsCategoricalHeckeBraiding braidedWedgeProj braidedWedgeProj_idem
+   braided_comp_wedgeProj wedgeProj_comp_braided braidedWedgeProj_at_one)
 
 end QOU.Core.WoronowiczHeckeWedge

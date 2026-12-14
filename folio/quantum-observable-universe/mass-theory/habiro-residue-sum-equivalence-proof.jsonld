@@ -12,7 +12,7 @@
   ],
   "label": "prf:habiro-residue-sum-equivalence",
   "kind": "proof",
-  "title": "Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form)",
+  "title": "Proof: the Habiro / residue-sum equivalence (Mittag-Leffler form)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
     "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",

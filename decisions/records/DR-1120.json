@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1120",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N5, N6, N7: Merged into the pure-braid constituent rule N26 and the photon vertex N1: for every integer $m$, $\\sigma_0^m \\in B_2$ closes to two constituent components precisely when $m = 2g$…",
+  "decides": "Can named choice N5, N6, N7 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N5, N6, N7: Merged into the pure-braid constituent rule N26 and the photon vertex N1: for every integer $m$, $\\sigma_0^m \\in B_2$ closes to two constituent components precisely when $m = 2g$ ($T(2,2g)$ of linking $g$); at $g = 1$ the palindromic electron word $\\sigma_0\\sigma_1\\sigma_0$ is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation steps $\\beta_\\mu\\beta_e^{-1}$ and $\\beta_\\tau\\beta_\\mu^{-1}$ shift and conjugate to $V = \\sigma_0\\sigma_1^{-1}$, and the order-three permutation cycle of $V$ in $S_3$ (matching the $4 = 3 + 1$ Bring generation split under N34) terminates the non-pure vertex steps at $g \\in \\{1, 2, 3\\}$ before $V^3$ closes into the pure Borromean subgroup.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L25",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L25"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 21"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 20,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N5]{#named-choice-n5}, :defterm[N6]{#named-choice-n6}, :defterm[N7]{#named-choice-n7}",
+    "statementCell": "Merged into the pure-braid constituent rule :refterm[N26]{#named-choice-n26} and the photon vertex :refterm[N1]{#named-choice-n1}: for every integer $m$, $\\sigma_0^m \\in B_2$ closes to two constituent components precisely when $m = 2g$ ($T(2,2g)$ of linking $g$); at $g = 1$ the palindromic [electron](#def:electron-knot) word $\\sigma_0\\sigma_1\\sigma_0$ is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation steps $\\beta_\\mu\\beta_e^{-1}$ and $\\beta_\\tau\\beta_\\mu^{-1}$ shift and conjugate to $V = \\sigma_0\\sigma_1^{-1}$, and the order-three permutation cycle of $V$ in $S_3$ (matching the $4 = 3 + 1$ Bring generation split under :refterm[N34]{#named-choice-n34}) terminates the non-pure vertex steps at $g \\in \\{1, 2, 3\\}$ before $V^3$ closes into the pure Borromean subgroup.",
+    "restsOnCell": ":refterm[N1]{#named-choice-n1}, :refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}",
+    "ids": [
+      "N5",
+      "N6",
+      "N7"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N1, N26, N34.",
+  "summary": "N5, N6, N7: Merged into the pure-braid constituent rule N26 and the photon vertex N1: for every integer $m$, $\\sigma_0^m \\in B_2$ closes to two constituent components precisely when $m = 2g$…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L25",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

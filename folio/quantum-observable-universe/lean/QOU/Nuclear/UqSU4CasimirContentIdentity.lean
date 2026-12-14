@@ -6,9 +6,9 @@
   Jucys-Murphy central element of the Hecke algebra acts by the box contents
   `c(b) = j - i`.  This file proves the purely arithmetical bridge between the two:
   `sum_i lam_i (lam_i + N - 1 - 2 i) = N |lam| + 2 * content(lam)` (rows numbered from 0).
-  It is the integer identity under `casimir4x_eq_content`; it does NOT prove that the Hecke
-  central element is the U_q(su4) Casimir, which remains the class
-  `UqSU4CasimirOfYoungShape` (no instance).  Integers only; no measured value.
+  It is the integer identity under `casimir4x_eq_content`.  The A9 premise that pins the
+  U_q(su4) Casimir is `QOU.Nuclear.UqSU4CasimirFromFullTwist.UqSU4CasimirOfFullTwist` (the
+  full-twist eigenvalue).  Integers only; no measured value.
 -/
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.Int.Cast.Basic

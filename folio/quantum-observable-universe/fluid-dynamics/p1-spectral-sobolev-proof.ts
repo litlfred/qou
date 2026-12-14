@@ -1,7 +1,9 @@
-import { proof } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proof({
-  label: "prf:q-spectral-sobolev",
-  title: "Proof of Spectral theory and Sobolev embedding for the $q$-Laplacian on $\\Omega^1(A)$",
-  uses: ["prop:q-spectral-sobolev"],
+export default remark({
+  label: "rem:q-spectral-sobolev-sketch",
+  renamedFrom: ["prf:q-spectral-sobolev"],
+  interprets: "conj:q-spectral-sobolev",
+  title: "Argument sketch for the spectral theory and Sobolev embedding of the $q$-Laplacian on $\\Omega^1(A)$",
+  uses: ["conj:q-spectral-sobolev"],
 });

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c5ec59dd8f15",
+          "ts": "77d22d87c5d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:48:25.888Z",
+        "reviewed_sha": "f99dbc70291c40904a06b309ae4c3d156d4b82bf",
+        "evidence": "Cited result (provedIn milnor-stasheff1974 Cor. 11.12, Lean bean qou-n0wz exists). Statement <e(TS),[S]> = chi(S) is the surface case of the smooth compact oriented manifold statement; the unit circle bundle has the Euler class of TS. Bib metadata verified (CrossRef DOI 10.1515/9781400881826; Princeton UP page for ISBN 9780691081229 and Annals of Math Studies). The Cor. 11.12 number was not verifiable from an online copy of §11; it agrees with the reviewer's recollection of Milnor-Stasheff §11 and with an independent citation of 'Corollary 11.12' for surface Euler numbers (TauCetiRoadmap PR 1694). No Lean exists, none claimed."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:48:25.888Z"
+}

@@ -8,6 +8,4 @@
 $$
   \hat{\tau}_{n-1}^2 = \ell_{n-1} \circ (\mathfrak{d}_{n} \circ \ell_{n-1}) \circ \mathfrak{d}_{n} = \hat{\tau}_{n-1},
 $$
-so $\hat{\tau}_{n-1}$ is an idempotent; this is why it is a projection rather than an involution. For any idempotent the fixed points are exactly the image: if $\hat{\tau}_{n-1}(x) = x$ then $x$ lies in the image, and conversely $\hat{\tau}_{n-1}(\hat{\tau}_{n-1}(y)) = \hat{\tau}_{n-1}(y)$. The image consists of the endomorphisms of the form $\ell_{n-1} \circ \beta$ with $\beta$ an endomorphism of level $n-1$, that is, those that factor through level $n-1$, which is the descended subalgebra.
-
-The Lean declaration `QOU.LiftingDescent.brane_boundary_structure` obtains its properties from the field `impl_brane_boundary_structure` of the record `BraneBoundaryContext`, so it assumes them; none of the three arguments above is formalised there. $\square$
+so $\hat{\tau}_{n-1}$ is an idempotent; this is why it is a projection rather than an involution. For any idempotent the fixed points are exactly the image: if $\hat{\tau}_{n-1}(x) = x$ then $x$ lies in the image, and conversely $\hat{\tau}_{n-1}(\hat{\tau}_{n-1}(y)) = \hat{\tau}_{n-1}(y)$. The image consists of the endomorphisms of the form $\ell_{n-1} \circ \beta$ with $\beta$ an endomorphism of level $n-1$, that is, those that factor through level $n-1$, which is the descended subalgebra. $\square$

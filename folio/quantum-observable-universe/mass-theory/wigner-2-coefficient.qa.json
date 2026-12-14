@@ -1142,6 +1142,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: the ref names no declaration. The library file is \"intentionally empty\" (lean/QOU/BraidKnot/wigner2_coefficient.lean:4), and the sibling has no `wigner2_coefficient`. The sibling's `self_conjugate_trace` (lean:81-90) is an abstract sum lemma: `axial : Fin d → ℤ` and an involution σ with `hσ_ax : ∀ i, axial (σ i) = -axial i` are hypotheses (lean:83-86). No SYT, partition, self-conjugacy or Hecke trace appears, so \"for any self-conjugate λ\" (md:1) is not formalised. The second display, C_λ = w_λ·h/2 (md:11-13), has no Lean. q : ℝ with q > 0 is gratuitous for a rational identity. S↔P: the trace theorem is correct. a_ρ + a_{−ρ} = h (prf:14-24). T ↦ T^∨ negates every axial distance. It has no fixed points, since a fixed point would force ρ = −ρ = 0, impossible for consecutive entries. So tr = d·h/2, which checks against λ = (2,1): χ(σ) = h and d = 2, and against q→1, where χ_λ(s) = 0 for self-conjugate λ. The [3,2,1] algebra is right: dim_q = [2][4][6]/[3], and C = [2][4][6]h/(2[3]³[5]) (prf:79-83). The ts docstring writes [3]² (ts:5), a typo. The \"Consequently C_λ\" clause (md:9-13) is inherited from prop:mass-coefficient-shadow-price's class field `C_eq`. The ts caveat says that identity is underived and inconsistent with prf:unified-iterative-correction (ts:13), so the corollary is not established here.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "bd49e3e58f20",
+          "ts": "4cdc516e75c1",
+          "lean": "8c82d083ffcb",
+          "lean_statement": "921be081fa30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:06:20.454Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.Wigner2Coefficient.wigner_2_coefficient proves, for every self-conjugate shape and every generator, tr(rho_mu(sigma_i))/dim(mu) = (q - q^-1)/2 in the actual Hoefsmit seminormal representation (2 tr = dim * h without division), via the transpose involution negating axial distances. The old ref took the pairing as hypotheses. The C_lambda line is only the substitution; C_lambda's definition rests on conj:mass-coefficient-shadow-price, as the proof says."
       }
     ],
     "milnor-amalgamated-flow": [

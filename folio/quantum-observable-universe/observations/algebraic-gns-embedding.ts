@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Markov-trace GNS embedding $H_\\infty(q)/\\mathcal{N} \\hookrightarrow L(\\mathcal{H})$ — operator-algebra route to the Archimedean side",
   lean: {
-    ref: "qou:QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal",
+    ref: "qou:QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction",
     validation: "not_checked",
   },
   uses: ["prop:wedderburn-weight-canonical"],
@@ -21,6 +21,7 @@ export default proposition({
   ],
   proofs: ["prf:algebraic-gns-embedding"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Statement narrowed to what `algebraic_gns_construction` proves (result-completeness standing rules 2 and 4): positivity and hermitian symmetry of the Markov trace are the named hypothesis (P), and the claims are the ideal, the well-defined definite form, the *-action and its faithfulness on the trace-quotient. The positivity source (Jones, Wenzl), the Temperley-Lieb radical and the Hilbert completion are in `rem:algebraic-gns-completion`." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration markov_gns_null_ideal proves that the null set $\\mathcal{N}$ of a positive cyclic trace is closed under addition and under left and right multiplication; the GNS Hilbert space, the representation and its faithfulness on $H_\\infty(q)/\\mathcal{N}$ are not formalised." },
     {
       kind: "status",

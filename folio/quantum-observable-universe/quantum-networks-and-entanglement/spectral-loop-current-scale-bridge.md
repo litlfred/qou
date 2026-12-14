@@ -6,7 +6,7 @@ K_{\mathrm{stiff}} := D_+ + D_-
 $$
 \cite{weyl1923,lyons-peres2016,dorfler-bullo2013}.
 
-1. *Discrete Byers--Yang holonomy moments and resolvent identity.* At trivial holonomy $u = 1$, the formal Laurent derivatives satisfy $\partial_u D(u)\big|_{u=1} = J_{\mathrm{loop}}$ and $\partial_u\bigl(u\,\partial_u D(u)\bigr)\big|_{u=1} = K_{\mathrm{stiff}}$. At every finite invertible holonomy $u \in R^\times$,
+1. *Discrete Byers--Yang holonomy moments and resolvent identity.* The coefficient combinations $D'_1(u) := D_+ - u^{-2} D_-$ and $D'_2(u) := D_+ + u^{-2} D_-$ reduce at trivial holonomy $u = 1$ to $D'_1(1) = J_{\mathrm{loop}}$ and $D'_2(1) = K_{\mathrm{stiff}}$. At every finite invertible holonomy $u \in R^\times$,
 $$
 D(u) - D(u^{-1}) = (u - u^{-1})\,J_{\mathrm{loop}}, \qquad
 D(u) - 2D(1) + D(u^{-1}) = (u + u^{-1} - 2)\,K_{\mathrm{stiff}},
@@ -32,7 +32,7 @@ q\,\mathcal{M}_1(q^{-1}) = \frac{1 + q}{\hbar_q^3}, \qquad
 \mathcal{M}_1(q^{-2}) = \frac{1 + q^{-2}}{(1 - q^{-2})^3}, \qquad
 \frac{\mathcal{M}_1(q^{-1})}{\mathcal{M}_1(q^{-2})} = \frac{(1 + q^{-1})^4}{1 + q^{-2}}.
 $$
-Over any strict ordered field $K$, for every $q \in K$ in the rational interval $\tfrac{110997}{100000} \le q \le \tfrac{110998}{100000}$,
+**Evaluation at the input $q_0$.** The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following values are an evaluation of the closed forms above, not part of the proposition, with no Lean. At $q = q_0$,
 $$
 1954 < \mathcal{M}_1(q^{-1}) < 1955, \qquad
 2169 < q\,\mathcal{M}_1(q^{-1}) < 2170, \qquad
@@ -42,3 +42,5 @@ $$
 $$
 \frac{I_0^2\,\mathcal{M}_{\mathrm{spec}}\,(R_{\mathrm{sep},A} - R_{\mathrm{joined},A})}{I_0^2\,\mathcal{M}_{\mathrm{spec}}\,(R_{\mathrm{sep},2} - R_{\mathrm{joined},2})} = \frac{R_{\mathrm{sep},A} - R_{\mathrm{joined},A}}{R_{\mathrm{sep},2} - R_{\mathrm{joined},2}} \qquad (R_{\mathrm{sep},2} \ne R_{\mathrm{joined},2}).
 $$
+
+**Remark (flux derivatives).** Reading $D(u)$ as a Laurent polynomial in $u$ with coefficients in $A$, the term-by-term formal derivatives are $\partial_u D(u) = D_+ - u^{-2} D_- = D'_1(u)$ and $\partial_u\bigl(u\,\partial_u D(u)\bigr) = D_+ + u^{-2} D_- = D'_2(u)$. Item 1 therefore says that the loop current $J_{\mathrm{loop}}$ and the loop stiffness $K_{\mathrm{stiff}}$ are the first flux derivative and the second logarithmic flux derivative of $D$ at trivial holonomy, the discrete form of the Byers--Yang relation. Item 1 proves the coefficient identities; the derivative reading is the term-by-term computation just given.

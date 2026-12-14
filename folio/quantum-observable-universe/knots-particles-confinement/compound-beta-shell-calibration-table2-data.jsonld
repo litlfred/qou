@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Representative $\\beta$-decay transitions and $Q$-values across magic shell closures",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-compound-beta-shell-calibration"
+    "papers/quantum-observable-universe/blocks/rem-compound-beta-shell-calibration"
   ],
   "tags": [
     "extracted-table"

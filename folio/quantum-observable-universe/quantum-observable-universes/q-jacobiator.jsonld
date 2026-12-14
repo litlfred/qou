@@ -24,7 +24,7 @@
     "lie-bracket",
     "leibniz-algebra"
   ],
-  "leanRef": "qou:QOU.QJacobiator.q_jacobiator",
+  "leanRef": "qou:QOU.QJacobiator.q_jacobiator_statement",
   "text": "q-jacobiator.md",
   "leanSource": "q-jacobiator.lean",
   "provenance": "authored"

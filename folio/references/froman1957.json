@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "froman1957",
+  "type": "article-journal",
+  "title": "Alpha Decay of Deformed Nuclei",
+  "author": [
+    {
+      "family": "Fröman",
+      "given": "Per Olof"
+    }
+  ],
+  "container-title": "Matematisk-fysiske Skrifter udgivet af Det Kongelige Danske Videnskabernes Selskab",
+  "volume": "1",
+  "issue": "3",
+  "page": "1-76",
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "note": "Anisotropic three-dimensional WKB phase-integral boundary-value treatment of alpha barrier penetration from prolate spheroidal nuclei. Cited by QOU/Nuclear/RadialStarSelfConsistentQAlphaAndProlateWkb.lean (bean qou-ac5a)."
+}

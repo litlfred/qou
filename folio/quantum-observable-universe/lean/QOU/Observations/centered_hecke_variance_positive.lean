@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 
 /-!
 # QOU.Observations.centered_hecke_variance_positive
@@ -20,8 +21,8 @@ the instantiation `R := ℝ` and lives on the archimedean side of the wall.
 This module previously stated the block's **convention-C** form
 `z = 1/(q^{1/2} + q^{-1/2})` and quoted `Var ≈ 0.855` at `q₀` — a figure the
 `.md` explicitly **withdrew** on 2026-08-09 when the block was corrected to
-convention D. The module is not imported by `QOU.lean`, so it was never
-compiled and the drift was never surfaced.
+convention D. The module was not imported by `QOU.lean` at the time, so it was
+never compiled and the drift was never surfaced (it is imported now).
 
 The rewrite is also a **strengthening**, and the reason is worth recording. The
 old encoding was `§3b`-conditional: it carried
@@ -147,5 +148,74 @@ theorem old_term1_pos_fails_at_one :
   constructor
   · unfold markovZD; norm_num
   · unfold centeredVariance markovZD; norm_num
+
+/-- **Exact gap to the upper end.** `1 − Var(σᵢ) = q²/(q² + 1)²`; so
+`Var(σᵢ) < 1` for `q ≠ 0`, and `Var(σᵢ) → 1` as `q → 0⁺` and as `q → ∞`. -/
+theorem one_sub_centeredVariance (q : R) :
+    1 - centeredVariance q = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
+  have h1 : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt (sq_add_one_pos q))
+  rw [centeredVariance_closed_form q, eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]
+  ring
+
+/-- **Upper bound.** `Var(σᵢ) < 1` for every `q ≠ 0`. -/
+theorem centeredVariance_lt_one (q : R) (hq : q ≠ 0) : centeredVariance q < 1 := by
+  have h := one_sub_centeredVariance q
+  have hpos : (0 : R) < q ^ 2 / (q ^ 2 + 1) ^ 2 := div_pos (by positivity) (by positivity)
+  linarith
+
+
+/-- **Wenzl-weight identity, ring form.** Over any commutative ring, for `q` with
+inverse `qi`, write `[2]_q = q + qi` and `[4]_q = q³ + q + qi + qi³`. Then
+`(q⁴ + q² + 1)·[2]_q³ = (q² + 1)²·([4]_q + [2]_q)`: cleared of denominators, the
+closed form `(q⁴ + q² + 1)/(q² + 1)²` equals `[4]_q/[2]_q³ + 1/[2]_q²`. -/
+theorem wenzl_triplet_cleared {S : Type*} [CommRing S] (q qi : S) (h : q * qi = 1) :
+    (q ^ 4 + q ^ 2 + 1) * (q + qi) ^ 3 =
+      (q ^ 2 + 1) ^ 2 * ((q ^ 3 + q + qi + qi ^ 3) + (q + qi)) := by
+  linear_combination
+    (3 * q ^ 5 + 3 * q ^ 4 * qi + 4 * q ^ 3 + 3 * q ^ 2 * qi - q * qi ^ 2 + 2 * q + 2 * qi) * h
+
+/-- **Wenzl-weight identification.** For `q ≠ 0`, `Var(σᵢ)·[2]_q³ = [4]_q + [2]_q`,
+i.e. `Var(σᵢ) = [4]_q/[2]_q³ + 1/[2]_q²`, the isospin-triplet weight
+`μ₊ = y_(3) + y_(2,1)` the block names. -/
+theorem centeredVariance_mul_wenzl (q : R) (hq : q ≠ 0) :
+    centeredVariance q * (q + q⁻¹) ^ 3 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) + (q + q⁻¹) := by
+  have hD : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt (sq_add_one_pos q))
+  rw [centeredVariance_closed_form q, div_mul_eq_mul_div, div_eq_iff hD]
+  linear_combination wenzl_triplet_cleared q q⁻¹ (mul_inv_cancel₀ hq)
+
+open QOU.Machinery.H3 in
+/-- **The variance is the Markov trace of `σ̃²`, over any commutative ring.** In
+the rank-two Hecke algebra `H₂` with `σ² = hσ + 1` and Markov trace
+`tr(a + bσ) = a + z b`, the centred generator `σ̃ = σ − z` has
+`tr(σ̃²) = h z + 1 − z²`. Only the quadratic relation and `tr σ = z` are used. -/
+theorem trace_centered_sq {S : Type*} [CommRing S] (h z : S) :
+    H2A.trace₂ (h := h) z ((⟨-z, 1⟩ : H2A S h) * ⟨-z, 1⟩) = h * z + 1 - z ^ 2 := by
+  simp [H2A.trace₂]
+  ring
+
+open QOU.Machinery.H3 in
+/-- At `h = q − q⁻¹` and `z = q³/(q² + 1)` this is `centeredVariance`. -/
+theorem centeredVariance_eq_trace (q : R) :
+    centeredVariance q =
+      H2A.trace₂ (h := q - q⁻¹) (markovZD q)
+        ((⟨-markovZD q, 1⟩ : H2A R (q - q⁻¹)) * ⟨-markovZD q, 1⟩) := by
+  rw [trace_centered_sq]; rfl
+
+/-- **`prop:centered-hecke-variance-positive`, bundled.** The variance
+`tr_M(σ̃²)` equals `(q⁴ + q² + 1)/(q² + 1)²`, is strictly positive, lies in
+`[3/4, 1)` for `q ≠ 0`, equals `3/4` exactly when `q² = 1`, and differs from
+`1` by `q²/(q² + 1)²`, and times `[2]_q³` equals `[4]_q + [2]_q` (the Wenzl triplet weight
+`[4]_q/[2]_q³ + 1/[2]_q²`). -/
+theorem centered_hecke_variance_positive (q : R) (hq : q ≠ 0) :
+    centeredVariance q = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 ∧
+    0 < centeredVariance q ∧
+    3 / 4 ≤ centeredVariance q ∧ centeredVariance q < 1 ∧
+    (centeredVariance q = 3 / 4 ↔ q ^ 2 = 1) ∧
+    1 - centeredVariance q = q ^ 2 / (q ^ 2 + 1) ^ 2 ∧
+    centeredVariance q * (q + q⁻¹) ^ 3 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) + (q + q⁻¹) :=
+  ⟨centeredVariance_closed_form q, centeredVariance_pos q,
+    three_quarters_le_centeredVariance q, centeredVariance_lt_one q hq,
+    centeredVariance_eq_three_quarters_iff q, one_sub_centeredVariance q,
+    centeredVariance_mul_wenzl q hq⟩
 
 end QOU.Observations

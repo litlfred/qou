@@ -28,7 +28,7 @@
     "hyperbolic-rotation",
     "cusp-shape"
   ],
-  "leanRef": "qou:QOU.Knot.CuspShapeBarParity.holonomy_hyperbola",
+  "leanRef": "qou:QOU.Knot.CuspShapeBarParity.meridian_holonomy_boost",
   "text": "meridian-holonomy-boost.md",
   "provenance": "authored"
 }

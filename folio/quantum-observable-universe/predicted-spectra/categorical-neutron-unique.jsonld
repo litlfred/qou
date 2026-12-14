@@ -12,7 +12,7 @@
   ],
   "label": "prop:categorical-neutron-unique",
   "kind": "proposition",
-  "title": "Uniqueness of the categorical neutron up to braid isotopy",
+  "title": "Uniqueness of the Hecke normal form of the categorical neutron",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-neutron",
     "papers/quantum-observable-universe/blocks/prop-categorical-neutron-exists",
@@ -25,7 +25,7 @@
     "uniqueness",
     "neutron"
   ],
-  "leanRef": "qou:QOU.CategoricalNeutron.unique_up_to_isotopy",
+  "leanRef": "qou:QOU.CategoricalNeutron.unique_normal_form",
   "text": "categorical-neutron-unique.md",
   "leanSource": "categorical-neutron-unique.lean",
   "provenance": "authored"

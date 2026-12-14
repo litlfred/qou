@@ -190,7 +190,26 @@
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb9a3ddb0bf4",
+          "ts": "cf9d6dd4cbcb",
+          "lean": "486a0224f1e3",
+          "lean_statement": "1acc12e01b5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:36.432Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "Lean birthday_axioms_do_not_pin_the_birthday (QOU/Observations/BirthdayFaithful.lean:230, sorry-free, std axioms) gives one BirthdayField structure on ℝ* (the six axioms of BirthdayField, birthday = flatBirthday) with birthday ≤ 1 everywhere and failing birthday n = n (at n = 2), plus birthday (n : K) ≤ n in every model by induction via birthday_add_le and birthday_one: exactly the statement's flat-model independence and upper bound, by the narrative's route. Minor: part 2 is stated for K : Type (universe 0) only."
+      }
     ]
   },
-  "updated_at": "2026-08-22T07:03:40.588Z"
+  "updated_at": "2026-12-07T23:52:36.432Z"
 }

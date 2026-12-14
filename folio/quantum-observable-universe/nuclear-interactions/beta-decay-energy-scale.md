@@ -9,14 +9,14 @@ $$
    \approx  0.7823 \text{MeV}.
 $$
 
-The framework provides $\mathfrak{E}_0$ in two forms. The first is a single-Planck-tick ($N=0$) value. The second is a tower-summed geometric form. These differ by the brane-tower correction $1/(1-\hbar_q^2) \approx 1.0099$. Both derive from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone.
+The framework records two candidate backup forms of $\mathfrak{E}_0$ built from CAL-1 ($m_e$) and CAL-2 ($q_0$) with no fourth empirical input: an order-zero ($N = 0$) form and a tower-summed form differing by the factor $1/(1 - \hbar_q^2) = q_0^2/(2q_0 - 1) \approx 1.0099$. Under Convention U-1 ([energy scale $E_0$ and the Planck time](#rem:energy-scale-planck)), the primary unit is the electron Hopf-link rewrite-share unit $m_e / f(q_0)$ with $f(q) = q^2(q^2 - 1)/(q^4 + 1) = q(q - 1)\,u(q)$, and $\mathfrak{E}_0^{(N=0)}$ is its $u \to 1$ backup; neither form is derived from CAL-1/2/3 alone without choosing the electron weight $e_E(q)$.
 
-## Derivation (typed crossings)
+## Candidate backup forms (typed crossings)
 
 From the witness: $\Delta(\mathrm{net}) = -0.188291$.
 
-**Derived energy scale — single-tick (Planck-tick) form, $\mathfrak{E}_0^{(N=0)}$.**
-The leading-order energy scale derives from the categorical three-calibration inputs:
+**Candidate backup energy scale — order-zero ($N = 0$) form, $\mathfrak{E}_0^{(N=0)}$.**
+The order-zero backup to the Convention U-1 class unit $m_e / f(q_0)$ combines $m_e$ (CAL-1) and $q_0$ (CAL-2) with no fourth calibration:
 
 $$
   \mathfrak{E}_0^{(N=0)}
@@ -25,10 +25,10 @@ $$
   \approx  4.186 \text{MeV}.
 $$
 
-This is the electron rest energy per Planck time.
+Read heuristically as $m_e c_q^2 / t_P$, this is the $q$-Planck reading audited in [energy scale $E_0$ and the Planck time](#rem:energy-scale-planck).
 
-**Derived energy scale — tower-summed form, $\mathfrak{E}_0^{\text{full}}$.**
-The full brane-tower geometric series is:
+**Candidate backup energy scale — tower-summed form, $\mathfrak{E}_0^{\text{full}}$.**
+Multiplying by the ruled full-tower factor $1/(1 - \hbar_q^2)$ (whose geometric-series derivation remains open) gives:
 
 $$
   \mathfrak{E}_0^{\text{full}}

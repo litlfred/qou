@@ -15,6 +15,7 @@ export default conjecture({
     "centre-stratification",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-1p1l." },
     {
       kind: "note",
       date: "2026-11-28",

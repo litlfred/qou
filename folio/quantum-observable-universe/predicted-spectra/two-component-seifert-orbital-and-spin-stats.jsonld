@@ -42,7 +42,8 @@
     "spin-statistics",
     "selection-rules"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.seifert_orbital_readout_two_component",
+  "leanRef": "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete",
   "text": "two-component-seifert-orbital-and-spin-stats.md",
+  "leanSource": "two-component-seifert-orbital-and-spin-stats.lean",
   "provenance": "authored"
 }

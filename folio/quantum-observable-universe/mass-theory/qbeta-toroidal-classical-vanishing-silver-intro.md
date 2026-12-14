@@ -1,0 +1,3 @@
+Transforming the $\beta$-decay phase integral into toroidal harmonic coordinates exposes how the sub-leading precision ladder $\mathfrak{Q}_\beta(q)$ behaves near the classical point $q = 1$. Normalizing $\mathfrak{Q}_\beta(q)$ by the tower energy scale $E_0(q)$ produces a dimensionless ratio $S(q)$ that vanishes identically at $q = 1$, forcing all classical-limit shadows into higher Taylor derivatives.
+
+At high ladder orders $k \in \{8, 9, 10\}$, exact rational arithmetic over the silver-ratio quadratic field pins the normalized coefficients $c_k$ in closed form. Because the colored Jones polynomial of every knot is $q$-holonomic, any Habiro-ring kernel generating those coefficients must obey a finite-order $q$-difference recursion.

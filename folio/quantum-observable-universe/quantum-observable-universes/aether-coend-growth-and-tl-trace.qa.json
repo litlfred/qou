@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "61928879b01a",
+          "ts": "90fe06157840",
+          "lean": "4f9f56219caf",
+          "proof_md": "0c561627370a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot05-ihvf-b7w0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T12:48:00.000Z",
+        "reviewed_sha": "471e3815215a84a521019bbafa8383185b32ac1f",
+        "notes": "Verified 1-to-1 item-by-item equivalence between thm:aether-coend-growth-and-tl-trace (Items 1-3) and prf:aether-coend-growth-and-tl-trace against Stage-T2 QOU.BraidsAndKnots.FibreRankTwoAndE0Closure (fibre_rank_two_and_e0_closure_package, exterior_qdim_one_polynomial_factorization, ordered_q_unit_bounds, exterior_qdim_one_forces_qdim_two_ordered, axiom5a_exterior_unit_pins_convention_D_and_h3_weights, six_mul_coendRank_eq_cubic_of_two, coendRank_le_cube_of_two, four_pow_le_coendRank_of_three_le, rank_le_coendRank, polyBounded_coendRank_iff_eq_two, aether_coend_growth_discharges_rank_two, u1_strictly_exceeds_backup_e0_and_tower_pos, proton_scales_incompatible_pole_order_with_e0) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R] with 0 sorry, 0 [Field], 0 Matrix, 0 ModuleCat, 0 classical, and 0 Real/Complex imports."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T12:48:00.000Z"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "broughton1991",
+  "type": "article-journal",
+  "title": "Classifying finite group actions on surfaces of low genus",
+  "author": [
+    {
+      "family": "Broughton",
+      "given": "S. Allen"
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "69",
+  "issue": "3",
+  "page": "233-270",
+  "DOI": "10.1016/0022-4049(91)90021-S",
+  "URL": "https://doi.org/10.1016/0022-4049(91)90021-S"
+}

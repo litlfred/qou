@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "66610a28d2a9",
+          "ts": "ad5af8aa2abd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:24:31.177Z",
+        "reviewed_sha": "5ea16ab3d2ea0fc1ec1dcf4e82eb8b2a229bda24",
+        "evidence": "Statement = quasi_spin_pairing_gap_package: the three eigenvector statements from pairing_eigen at (v,k) = (0,m), (0,m+1), (1,m), and -(E0(m) + E0(m+1) - 2E1(m)) = G Omega, i.e. 2 Delta3 = G Omega with no division (narrative says so). Second difference re-derived: E0(m) - E1(m) = -Gm, E0(m+1) - E1(m) = -G(Omega - m). Particle counts 2m, 2m+2, 2m+1 come from number_iterate in the lemma, as the narrative says. The trailing paragraph on G(A) is labelled a reading (bohr-mottelson-pines1958), not a claim of the proposition. Compiled rc=0, 0 sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:24:31.177Z"
+}

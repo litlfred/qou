@@ -374,5 +374,17 @@ outrank agent entries; agent entries outrank script entries — but
   (§4a delegates to `markdown-render-check`; §4b is this skill).
 - `proof-conciseness` — for trimming proofs that contain work-tracker
   language disguised as expository structure.
+- `ega-sga-remarks-audit` (`bun run folio/pipeline/ega-sga-remarks-audit.ts`) —
+  enforces the Franco-Russian pure-mathematics chapter architecture
+  (`Spine → Задачи: Worked Problems → Notes et remarques / Compléments sur …`,
+  see `one-voice-style-guide.md`) across the approved pure-math chapters and
+  section slices (`Chs 1–7`, `Ch 8 §§8.1–8.6`, `Chs 10–11`,
+  `Ch 12 §§12.1–12.47`, `Ch 21` pure-math sections, and `App D`, strictly
+  excluding physics/chemistry chapters `Chs 13–20, 22` and `Ch 9`). Runs in
+  ratchet mode by default (exiting `0` on the baseline while flagging any newly
+  added mid-spine sink `ex:*` or `rem:*`, Latin `"Zadachi:"` / unaccented
+  `"Complements sur"` titles, `> 35`-block terminal leaf sections, cross-block
+  ordering inversions, or deictic sentence-1 openers lacking `](#...)`
+  back-links).
 - `AGENTS.md` §4a *TodoItem lifecycle rules* — content TODOs are
   external to paper; live in `todos/`, never in `.md` content.

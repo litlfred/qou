@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1b04bd9624a7",
+          "ts": "992062d208a0",
+          "lean": "37a58253482b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot06-eightfold-t2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:17:00.000Z",
+        "reviewed_sha": "60c003a97bb3b52695883d5e829b40639551aefc",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of prop:nonet-annular-singlet-and-borromean-discharge / prf:nonet-annular-singlet-and-borromean-discharge and Stage-T2 [CommRing R] package nonet_annular_singlet_and_borromean_discharge_package in QOU/EightfoldWay/NonetAnnularSingletAndBorromeanDischarge.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 Module, 0 [Field], 0 field_simp, 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T05:17:00.000Z"
+}

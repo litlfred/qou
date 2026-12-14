@@ -3,6 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:milnor-total-curvature-bridge",
   title: "Milnor's theorem: the least total curvature in an isotopy class is $2\\pi$ times the bridge number",
+  provedIn: { cite: "milnor1950", locator: "§3–§4, Thm. 3.3 and Cor." },
   cites: ["milnor1950"],
   tags: ["total-curvature", "bridge-number", "fary-milnor", "classical", "knot-theory"],
   authorNotes: [

@@ -4,7 +4,7 @@ $$
   T(c, d) = c\begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix} + d\,\mathbb{I}.
 $$
 
-All three crossing types have $c = 1$, so any two of them differ by $(d - d')\,\mathbb{I}$, a scalar matrix. Writing $h = q - q^{-1}$, the three $d$-values are $d_{nn} = -h$, $d_{\mathrm{mix}} = -h/2$ and $d_{pp} = 0$. They are equally spaced, because the mixed crossing $\tfrac12(\sigma + \sigma^{-1})$ is the average of the other two and $T$ is affine in the crossing element. Hence
+All three crossing types have $c = 1$, so any two of them differ by $(d - d')\,\mathbb{I}$, a scalar matrix. Writing $h = q - q^{-1}$, the three $d$-values are $d_{nn} = -h$, $d_{\mathrm{mix}} = -h/2$ and $d_{pp} = 0$. They are equally spaced, because the mixed weight $\tfrac12(\sigma + \sigma^{-1})$, the trace average of one crossing $\sigma^{\pm 1}$, is the average of the other two and $T$ is affine in the crossing element. Hence
 
 $$
   T_{\mathrm{mix}} - T_{nn} = \bigl(-\tfrac{h}{2} + h\bigr)\mathbb{I} = \tfrac{h}{2}\,\mathbb{I},

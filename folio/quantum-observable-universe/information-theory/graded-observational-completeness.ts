@@ -5,7 +5,7 @@ export default theorem({
   title:
     "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded Gödel completeness across accuracy orders",
   lean: {
-    ref: "qou:QOU.Information.boolJetTower_graded_completeness_capstone",
+    ref: "qou:QOU.Information.graded_observational_completeness",
     validation: "not_checked",
   },
   proofs: ["prf:graded-observational-completeness-and-inner-outer-ca"],
@@ -48,6 +48,7 @@ export default theorem({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean ref moved from boolJetTower_graded_completeness_capstone, which instantiates clauses 2–4 on boolJetTower only, to QOU.Information.graded_observational_completeness, which states all four clauses in the generality of the statement: any outer observer, any fixed-point-free counter-action, the counter-intent gate, any coherent transcription, any guarded feedback operator, any admissible stages. Reading note: ProvableOn has a stage-exhaustion rule (a finitary ω-rule over the finite stage), so completeness in clause 4 is completeness of a calculus that may check every admissible point; it is not first-order completeness in Gödel's 1930 sense." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration boolJetTower_graded_completeness_capstone proves the four laws for the single concrete Boolean jet tower boolJetTower; the theorem for an arbitrary observational accuracy tower of a reversible cellular universe is not formalised." },
   ],
 });

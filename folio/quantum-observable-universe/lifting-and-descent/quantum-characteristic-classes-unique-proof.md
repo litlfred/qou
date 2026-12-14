@@ -1,8 +1,7 @@
-Fix the central extension
-$1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$ and the
-global object $g$ of $\mathfrak{G}_n$ to be lifted. Two choices of local lifts
-of $g$ differ on each open set by a section of $\mathcal{B}$, and the resulting
-obstruction cocycles differ by the Čech coboundary of that $1$-cochain
-\cite{yekutieli2010}. Refining the cover does not change the class. So
-$\kappa_n$ depends only on the extension and on $g$, not on the
-trivialisation.
+**Proof.** The class does not depend on choices because every choice that can be changed is changed by a section of the central kernel, and a central change of the lifts on double overlaps changes the defect on triple overlaps by exactly a Čech coboundary.
+
+Fix the central extension $1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$ and the global object $g$ of $\mathfrak{G}_n$ to be lifted, and let $\xi$ and $\xi'$ be two choices of lifts, on the same cover, of the gluing isomorphisms of $g$. Both lie over the same isomorphisms downstairs, so on each double overlap $\beta_{\alpha\beta} = \xi'_{\alpha\beta}\,\xi_{\alpha\beta}^{-1}$ maps to the identity and is a section of $\mathcal{B}$. Writing $\xi' = \beta\,\xi$ and moving the central factors $\beta$ to the front in the defect $c'_{\alpha\beta\gamma} = \xi'_{\alpha\beta}\,\xi'_{\beta\gamma}\,(\xi'_{\alpha\gamma})^{-1}$ gives
+$$
+  c'_{\alpha\beta\gamma} = \beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1}\; c_{\alpha\beta\gamma} = (\delta\beta)_{\alpha\beta\gamma}\; c_{\alpha\beta\gamma},
+$$
+so the two cocycles are cohomologous and represent the same class. A different choice of local lifts of the objects changes the gluing lifts in the same way, by sections of $\mathcal{B}$, and so is covered by the same computation. Passing to a refinement of the cover restricts the cocycle and does not change its class in $H^2(\mathcal{S}, \mathcal{B})$ \cite{yekutieli2010}. Hence $\kappa_n$ depends only on the extension and on $g$. $\square$

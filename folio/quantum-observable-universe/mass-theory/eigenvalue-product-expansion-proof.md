@@ -8,7 +8,7 @@ The symmetric channel product is a product of one eigenvalue per crossing, and t
 | nn ($\sigma^{-1}$) | $(1, -h)$ | $q^{-1}$ | $-q$ |
 | pn (mixed) | $(1, -h/2)$ | $[2]/2$ | $-[2]/2$ |
 
-The nn row is the quadratic relation $\sigma^{-1} = \sigma - h$ with $h = q - q^{-1}$. The pn row takes the mixed crossing halfway between, $d = -h/2$; this is the $\delta = 0$ case of the colour-tube interface factor $d = -h(1/2 - \delta/4)$, and the proof is stated for that case. For $\delta \neq 0$ both pn eigenvalues shift by $h\delta/4$, the pn factor is no longer $[2]/2$, and the closed form below changes accordingly.
+The nn row is the quadratic relation $\sigma^{-1} = \sigma - h$ with $h = q - q^{-1}$. The pn row takes the mixed weight halfway between (the trace average of its one crossing $\sigma^{\pm 1}$), $d = -h/2$; this is the $\delta = 0$ case of the colour-tube interface factor $d = -h(1/2 - \delta/4)$, and the proof is stated for that case. For $\delta \neq 0$ both pn eigenvalues shift by $h\delta/4$, the pn factor is no longer $[2]/2$, and the closed form below changes accordingly.
 
 **The product.** Multiplying one symmetric eigenvalue per crossing,
 

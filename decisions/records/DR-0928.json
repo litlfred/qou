@@ -1,0 +1,134 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0928",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Re-base `def:aether-parameter` at ring level: a unit q of a commutative ring with any vertical splitting (an idempotent π_V); the Reeb contact projection and the archimedean value…",
+  "decides": "Re-base def:aether-parameter at ring level (a unit q with any vertical splitting)?",
+  "statement": "Re-base `def:aether-parameter` at ring level: a unit q of a commutative ring with any vertical splitting (an idempotent π_V); the Reeb contact projection and the archimedean value q₀ are its transcribed / archimedean realisations, stated in `rem:aether-parameter-limits-and-lusztig`. No step may use G = Aut⊗(τ) (no natural pullback of G to A).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "transcendental",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Follow-up PR now (Recommended)",
+      "chosen": true
+    },
+    {
+      "label": "Accept (Recommended)",
+      "chosen": true
+    },
+    {
+      "label": "Split Jones–Markov (Recommended)",
+      "chosen": true
+    },
+    {
+      "label": "#13369 after lean.ref repoint (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L36",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L36",
+      "quote": "Follow-up PR now (Recommended) … Accept (Recommended) … Split Jones–Markov (Recommended) … Ring-level general-n Markov trace (Lean exists) + separate transcribed Schur–Weyl statement … #13369 after lean.ref repoint (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13369",
+      "url": "https://github.com/litlfred/qou/pull/13369"
+    },
+    {
+      "kind": "file",
+      "ref": "`def:aether-parameter`, `rem:aether-parameter-limits-and-lusztig`; Lean `QOU/Core/AetherParameterRing.lean`; branch `claude/aether-parameter-ring-2026-12-10`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 36"
+    }
+  ],
+  "summary": "Re-base `def:aether-parameter` at ring level: a unit q of a commutative ring with any vertical splitting (an idempotent π_V); the Reeb contact projection and the archimedean value…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L36",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13369",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

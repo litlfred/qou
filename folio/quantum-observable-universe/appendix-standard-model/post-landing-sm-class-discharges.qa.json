@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "951807bef6db",
+          "ts": "90b972fa54d2",
+          "lean": "f6c594b1561d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:07:00.000Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Exposition: ok. Items (1)-(5) in post-landing-sm-class-discharges.md and their step-by-step proofs in post-landing-sm-class-discharges-proof.md match QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package (PostLandingSmClassDischarges.lean) 1-to-1 over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [IsDomain R], with explicit §3b-cond hypothesis BorromeanDiquarkQuadrupoleSplitClass on item 3 and unconditional items 1, 2, 4, 5: (1) choose_two_eq_one_iff and koide_bridges_and_resolvent_discharged_ordered; (2) reducedBurauStep_quadratic, reducedBurauStep_braid_adj, and su4ExtensionOfIsospinEdgeClasses_of_jucysMurphyFourRow; (3) baryonNumberModSuperselection_three_and_proton_stability (Gamma_p = 0); (4) threeQuark_cyclic_boundary_equipartition and typeB_higgs_pole_and_muon_frechet_joint_signs; (5) not_freezeOutIsMuegerDeequivariantisation_of_nontrivial_obs, levi_aether_scaled_flip_refutes_hecke_eigenvalues, and not_lt_of_ge. 0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 Field, 0 Real."
+      },
+      {
+        "field_hash": {
+          "md": "45cc439ed19b",
+          "ts": "50de69451ec1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fixer-13366-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T20:17:56.105Z",
+        "reviewed_sha": "f56c7af3f7a62d83837286a820e746fb87ff10f6",
+        "evidence": "PR #13366 edit is a title rename only ('Type-B' -> '(2,1)-hook') in item 4; mathematical content unchanged and still matches post_landing_sm_class_discharges_package (prior pass, same Lean).",
+        "notes": "Independent re-review after PR #13366 wording edits (reviewer did not author them)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T20:17:56.105Z"
+}

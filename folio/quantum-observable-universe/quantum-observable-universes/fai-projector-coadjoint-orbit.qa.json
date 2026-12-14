@@ -1273,6 +1273,62 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e6a677ae896b",
+          "ts": "e2afd544330e",
+          "lean": "ebfd59f0a206",
+          "lean_statement": "4f65fd4c6c2d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:12.643Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "fai-projector-coadjoint-orbit.md:1 'This map sigma identifies P(V) = G/T with a closed coadjoint orbit in Ad(A).' vs lean/QOU/Core/fai_projector_coadjoint_orbit.lean:79 'theorem fai_projector_coadjoint_orbit {R} [Ring R] {rho : R} (h : rho * rho = rho) : (2 * rho - 1) ^ 2 = 1' (the lean.ref) and :193 fai_projector_coadjoint_orbit_orbit, which shows only 'exists u in unitaryGroup, rho - 2^-1 • 1 = u * sigmaBasePoint * star u'; the proof itself says 'The identification with G/T in part (2) is not formalised.'",
+        "notes": "Class B. The involution half is proved (for any idempotent). The identification half is only formalised as 'the sigma-image lies in one U(2)-conjugation orbit': no surjectivity onto the orbit, no bijection with P(V), no G = SU(2) action / stabiliser T, no closedness. lean.ref points at the involution only. Narrative proof is explanatory and correct, but proves more than the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "4988585bd354",
+          "ts": "afb902df13d4",
+          "lean": "ebfd59f0a206",
+          "lean_statement": "4f65fd4c6c2d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:54.869Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "severity": "minor",
+        "evidence": "lean.ref qou:QOU.Core.fai_projector_coadjoint_orbit, lean/QOU/Core/fai_projector_coadjoint_orbit.lean:79-80 'theorem fai_projector_coadjoint_orbit ... (hρ : ρ * ρ = ρ) : (2 * ρ - 1) ^ 2 = 1' covers only item 1 of the .md; item 2 ('there is u ∈ U(2) with σ(ρ) = u σ₀ u*') is the separate theorem fai_projector_coadjoint_orbit_orbit",
+        "notes": "Both items are proved sorry-free and match the .md (item 2: Hermitian idempotent trace-1 2x2 complex matrix, unitary conjugate of ½diag(1,-1)); the proof explains trace/det invariants and the spectral-theorem case split well. But the lean.ref declaration is only the trivial ring identity (2ρ-1)^2=1. Fix: add a conjunction theorem (involution ∧ orbit) and repoint lean.ref to it; refresh the stale 2026-11-29 caveat and the _orbit docstring, which still claims the P(V) ≅ G/T identification."
+      },
+      {
+        "field_hash": {
+          "md": "83eb74d85031",
+          "ts": "c3ece0fc3800",
+          "lean": "9c18ddbff6bd",
+          "lean_statement": "53fa243b73af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:41.945Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "severity": "minor",
+        "notes": "lean.ref QOU.Core.fai_projector_involution_and_orbit (lean/QOU/Core/fai_projector_coadjoint_orbit.lean) states (1) for any Ring, rho*rho=rho -> (2rho-1)^2=1, and (2) for rho in M2(C) idempotent, Hermitian, trace 1: (2rho-1).trace=0 and exists u in unitaryGroup with 2rho-1 = u*diagonal![1,-1]*star u, proved via the spectral theorem through fai_projector_coadjoint_orbit_orbit (sigma(rho)=u sigma0 u*). Matches .md items 1 and 2 including the equivalent sigma0 form; the G/T identification is deferred to the conjecture block. Narrative proof follows the same trace/det/spectral/swap argument and explains it. Note (not fail): C and (2:C)^-1 are used (forced by the spectral theorem, recorded in authorNotes)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2416,6 +2472,6 @@
       }
     ]
   },
-  "updated_at": "2026-10-10T12:00:00.000Z",
+  "updated_at": "2026-12-08T01:07:41.945Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

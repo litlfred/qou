@@ -23,7 +23,8 @@
     "elliptic-curve",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.bring_hasse_table",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.bring_frobenius_traces",
   "text": "bring-frobenius-traces.md",
+  "leanSource": "bring-frobenius-traces.lean",
   "provenance": "authored"
 }

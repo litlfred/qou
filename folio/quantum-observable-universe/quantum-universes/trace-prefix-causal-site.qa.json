@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "54c61ef95c35",
+          "ts": "dc1afc9c2381"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:59:21.141Z",
+        "reviewed_sha": "dbc424a457772cf37c78f9219bc20a05a71977eb",
+        "notes": "Scope: parts 1-2 (cancellativity, prefix order, gcp; ↓w a finite distributive lattice of order ideals of the dependence poset) are cited (Cartier-Foata, Diekert, Diekert-Rozenberg, Birkhoff, NPW), as the proof says. Parts 3-4 are formalised on an arbitrary DistribLattice with ⊥ (T0PrefixCausalSite): PrefixSieve (down-closed, below w), Covers = finite family with sup = w, covers_top / covers_pullback (via ⊓v and distributivity) / covers_trans; PrefixPresheaf.isJoinSheaf_iff: IsJoinSheaf ↔ UniqueInitial (F ⊥ a point) ∧ BinaryGluing (F(a⊔b) = F a ×_{F(a⊓b)} F b). The narrative's B_+ statements follow by applying these to each ↓w; the proof shows joins/meets in ↓v agree with those in ↓w and that sieve-sheaves = finite-family sheaves on a poset site. Agreement holds with that stated reduction. compiled v4.24.0 single-threaded, no sorry/axiom beyond the standard ones."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "54c61ef95c35",
+          "ts": "dc1afc9c2381"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:59:23.506Z",
+        "reviewed_sha": "dbc424a457772cf37c78f9219bc20a05a71977eb",
+        "notes": "Genuine coverage axioms and an induction-on-pieces gluing equivalence; non-vacuous."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:59:23.506Z"
+}

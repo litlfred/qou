@@ -26,7 +26,7 @@ Write `[3]_q = q² + 1 + q⁻²`, `[2]_{q²} = q² + q⁻²` and `h = q − q⁻
 
 So `δ/2` is small exactly when `h²` is: `δ²/8 ≈ h⁴/64` gives `δ ≈ h² / (2√2)` to leading order. Since
 `h² = ℓ² + O(ℓ⁴)`, this is the observed coefficient `1/(2√2)`. The deficit vanishes only at `x = 3`,
-that is `q = ±1` (`one_sub_cos_half_deficit_pos`). The polynomial identity doing the work is
+that is `q = ±1` (`one_sub_cos_half_deficit_pos`; the angle itself, `halfDeficit_q_pos`). The polynomial identity doing the work is
 `(2x² − x + 1)² − (x+1)²(x−1)(3x−1) = x²(x − 3)²` (`key_identity`), over any commutative ring.
 
 ## Geometric input (cited, encoded as definitions)
@@ -142,6 +142,35 @@ theorem one_sub_cos_half_deficit_q (q : ℝ) (hq : q ≠ 0) :
   rw [Ring.inverse_eq_inv'] at h3
   rw [one_sub_cos_half_deficit _ hx, h3]
   ring
+
+/-- **The deficit angle itself is positive away from `q = ±1`.** For real `q ≠ 0` with `q² ≠ 1`,
+`[3]_q > 3`, and then `δ/2 = arccos(1/x) − arccos((x−1)/(2x)) > 0` because `arccos` is strictly
+decreasing on `[−1, 1]` and `1/x < (x−1)/(2x)` exactly when `x > 3`. -/
+theorem halfDeficit_q_pos (q : ℝ) (hq : q ≠ 0) (hq1 : q ^ 2 ≠ 1) :
+    0 < halfDeficit (qInt3 q) := by
+  have h3 := qInt3_sub_three q (isUnit_iff_ne_zero.mpr hq)
+  rw [Ring.inverse_eq_inv'] at h3
+  have hh : q - q⁻¹ ≠ 0 := by
+    intro h
+    apply hq1
+    have : q = q⁻¹ := sub_eq_zero.mp h
+    have hqq : q * q = 1 := by
+      calc q * q = q * q⁻¹ := by rw [← this]
+        _ = 1 := mul_inv_cancel₀ hq
+    nlinarith [hqq]
+  have hx3 : 3 < qInt3 q := by
+    have : 0 < (q - q⁻¹) ^ 2 := by positivity
+    linarith
+  set x := qInt3 q
+  have hx0 : 0 < x := by linarith
+  have hlt : 1 / x < (x - 1) / (2 * x) := by
+    rw [div_lt_div_iff₀ hx0 (by linarith)]; nlinarith
+  have ha1 : -1 ≤ 1 / x := by have : 0 < 1 / x := by positivity
+                              linarith
+  have hb2 : (x - 1) / (2 * x) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
+  unfold halfDeficit
+  have := Real.arccos_lt_arccos ha1 hlt hb2
+  linarith
 
 end Real
 

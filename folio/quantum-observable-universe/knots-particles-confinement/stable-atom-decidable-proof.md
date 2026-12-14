@@ -1,9 +1,12 @@
-1. *Compute the normal form $T_w \in H_{n(K)}(q)$ via Gröbner–Shirshov reduction ([hecke normal form](#def:hecke-normal-form)). This terminates in finite time by the Diamond Lemma.*
-2. *Compute the confinement level ([confinement level](#def:confinement-level)) $\ell(K, q)$. Sort the finite set of shadow prices and find the smallest $\ell$ such that $T_w \in J^\ell(q)$.*
-3. *Construct the LP-dual constraint matrix $\mathrm{G}(q) \in R^{N \times N}$, where $N$ is the number of primitive operators in $J^{\ell(K, q)}(q)$. This set is finite by [confinement-level-exists](#prop:confinement-level-exists).*
-4. *Read off the coefficient vector $x(K, q)$ of $T_w$ in the primitive basis, check that it lies in $\mathbb{Z}_{\geq 0}^N$, and evaluate the $N$ coordinates of $\mathrm{G}(q)\,x(K, q)$. Over a ring with decidable order this is a finite computation.*
+**Proof.** Everything stability asks for is a finite amount of arithmetic in $R$. The confinement level is the largest energy rank over the support of $T_w$, so it is computed rather than searched for; at that level, stability asks finitely many questions about given elements of $R$, and each question — is this element $\geq 0$, is it a natural number — is decidable in a linearly ordered ring with a floor. The algorithm computes the level and asks those questions, and it answers `True` exactly when the definition of stability holds.
 
-*Each step is decidable. Their composition is decidable.*
+*The coefficient vector.* The coefficients $x_\lambda$ of $T_w$ in the primitive basis are obtained from the normal-form coefficients $(a_v)_v$ by the given change of basis, $x_\lambda = \sum_v P_{\lambda v}\, a_v$: a finite sum in $R$.
+
+*The confinement level.* Sort the finite set of distinct positive energies $E_1(q) < \cdots < E_m(q)$ and set $E_0(q) = 0$. The operator $e_\lambda$ enters $J^\ell(q)$ when $E(\lambda, q) \leq E_\ell(q)$, that is, when its energy rank, the number of distinct positive energies at most $E(\lambda, q)$, is at most $\ell$; an operator of energy $0$ has rank $0$ and lies in $J^0(q)$. So $T_w \in J^\ell(q)$ exactly when every $e_\lambda$ in the support of $x$ has rank at most $\ell$, and the least such level is the largest rank over the support. Every rank is at most $m$, so the level is at most $m$ and $T_w \in J^m(q)$: every $T_w$ has a [confinement level](#def:confinement-level), and finding it is a finite computation.
+
+*The check at that level.* Let $N$ be the number of primitive operators in $J^{\ell(K, q)}(q)$, a finite set. Stability asks that each of the $N$ coordinates of $x$ be a natural number and that each of the $N$ coordinates of $\mathrm{G}(q)\, x$, restricted to those operators, be $\geq 0$. An element $y \in R$ is a natural number exactly when $0 \leq y$ and $\lfloor y \rfloor = y$, and the order of $R$ decides $\geq 0$; so the check reduces to $2N$ decidable tests.
+
+*Correctness.* Running the finite test at the computed level checks the unique least level named by the definition of stability, and so accepts precisely when $K$ is stable. Over $\mathbb{Q}$ every step is computable. $\square$
 
 **Complexity.**
-*The bottleneck is step 1, the normal-form reduction. Step 4 is one matrix-vector product of size $N$. No integer-programming search is needed, because the vector being tested is fixed by $T_w$.* $\square$
+*Given the data, the level sorts at most as many energies as there are primitive operators, and the check is one matrix-vector product of size $N$. No integer-programming search is needed, because the vector being tested is fixed by $T_w$. When the data must first be computed, the bottleneck is the normal-form reduction.*

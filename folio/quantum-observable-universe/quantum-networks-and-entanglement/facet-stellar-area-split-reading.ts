@@ -8,5 +8,6 @@ export default remark({
   tags: ["electrical-network", "refinement", "reading"],
   authorNotes: [
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: (owner ruling 2026-12-04); (owner ruling 2026-12-03)" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): Lean declarations: `qBarycentre_refinement_doubledKennelly`, `kenPt_orthocentre`, `cotEnergyVals_nonneg`, `equalPitch_iff`, `chiral_pitch`, and `MathlibExt.Electrical.FacetSqrt3Flip` (taking the classical orthocentre distances as input)." },
   ],
 });

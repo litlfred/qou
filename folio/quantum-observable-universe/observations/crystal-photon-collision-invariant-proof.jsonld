@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-observation"
   ],
+  "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
   "text": "crystal-photon-collision-invariant-proof.md",
   "provenance": "authored"
 }

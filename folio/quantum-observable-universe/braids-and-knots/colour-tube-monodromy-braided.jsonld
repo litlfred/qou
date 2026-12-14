@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
     "papers/quantum-observable-universe/blocks/prop-colour-braid-commuting-singlet",
-    "papers/quantum-observable-universe/blocks/prop-quantum-weyl-colour-swap"
+    "papers/quantum-observable-universe/blocks/prop-quantum-weyl-colour-swap",
+    "papers/quantum-observable-universe/blocks/conj-quantum-weyl-colour-swap-is-lusztig"
   ],
   "tags": [
     "colour",

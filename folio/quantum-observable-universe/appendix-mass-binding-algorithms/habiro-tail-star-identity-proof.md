@@ -1,6 +1,6 @@
 Both sides are finite sums over $k$, and the identity holds term by term once every quantity is rewritten in the inverted variable $\tilde q = \bar q^{-1}$. Two inversion rules do the rewriting: one for the Gaussian binomial and one for the squared Pochhammer symbol. Each produces a power of $\bar q$, and the proof is the observation that these powers combine with the given exponents of $a$ into exactly $\tilde q^{\,k(n+1)}$, with the quadratic dependence on $k$ cancelling.
 
-**The coefficient.** We use Masbaum's cyclotomic coefficient of $5_2$ \cite{masbaum2003} in the explicit form
+**The coefficient.** Masbaum's cyclotomic coefficient of $5_2$ \cite{masbaum2003} enters in the explicit form
 
 $$
 C_n(a) = (-1)^{n}\sum_{k=0}^{n} a^{\,E(n,k)}\,[n,k]_{\bar q},

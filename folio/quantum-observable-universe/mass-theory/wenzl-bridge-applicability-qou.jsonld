@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-applicability-qou",
+  "@id": "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:wenzl-bridge-applicability-qou",
-  "kind": "proposition",
+  "label": "conj:wenzl-bridge-applicability-qou",
+  "kind": "conjecture",
   "title": "Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"

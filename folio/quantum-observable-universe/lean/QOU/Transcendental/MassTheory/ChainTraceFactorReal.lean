@@ -1,10 +1,4 @@
-import QOU.MassTheory.ChainTraceFactor
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
-import QOU.Core.ChainTraceFactorRealAlgebra
+import QOU.Transcendental.MassTheory.ChainTraceFactorReal.NegLogProd
 
 /-!
 # Real-logarithm specialisation of `QOU.MassTheory.ChainTraceFactor`
@@ -18,19 +12,16 @@ Specialises the pure ordered-field chain-trace factor algebra of
 The identities `L_nn = log q + log (q² + 1)` and `L_pp + L_nn = 2 log (q + q⁻¹)` are stated on
 cuts in `QOU/Core/ChainTraceFactorLogCuts.lean` (`bondNN_logCut`, `bondPPNN_logCut`); their
 `ℝ` forms were retired to fsh-guts by the per-theorem strangler (shard S2, 2026-12-05).
+
+The earlier steps of this file are a chain of modules under `ChainTraceFactorReal/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 L_strict_mono
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Mass.ChainTraceFactor
-
 open Finset
-
-/-- `-log` of a product of positive factors is the sum of the `-log`s: given the
-factorisation of the trace over the chain, the canonical `L` is a sum over interfaces. -/
-theorem neg_log_prod {ι : Type*} (s : Finset ι) (f : ι → ℝ) (hf : ∀ i ∈ s, 0 < f i) :
-    -Real.log (∏ i ∈ s, f i) = ∑ i ∈ s, -Real.log (f i) := by
-  rw [Real.log_prod s f (fun i hi => (hf i hi).ne'), Finset.sum_neg_distrib]
 
 /-- The `pp` bond constant as `-log` of its two-strand factor on `ℝ`. -/
 noncomputable abbrev L_pp (q : ℝ) : ℝ :=

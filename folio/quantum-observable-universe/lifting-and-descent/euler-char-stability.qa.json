@@ -1291,6 +1291,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: one explanatory sentence about the Descartes invariant was removed. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] both the sibling (`trace_stable` field) and the library ref (`EulerCharStability.stable` field, `BraneTower.lean:112`) take stability as a field and prove only the induction χ_n = χ_0; `eulerChar : ℕ → ℤ` is tied to nothing. S↔P item (1) is **false as stated**: J¹(A) := A⊗Ω¹(A) and the quantum dimension is multiplicative under ⊗, so dim J¹(A) = dim A · dim Ω¹(A). Counterexample at q = 1, C = Vect, A = k[ℤ/2]: dim A = 2, Ω¹(A) = ker(m : A⊗A→A) has dim 4−2 = 2, so dim J¹(A) = 4 ≠ 2. The proof's step \"ev_{n+1} = ev_n and coev_{n+1} = coev_n as elements of Hom(𝟏,𝟏)\" is ill-typed (ev_n ∈ Hom(A_n⊗A_n^∨,𝟏)). Item (2) is right but trivial (M_0 never changes); the remark that multiplicativity of χ needs trivial monodromy \"because Hom(𝟏,Ad A)=0\" is unneeded (χ(E)=χ(F)χ(B) holds for any fibration with finite-CW fibre and base) and not an argument"
+      },
+      {
+        "field_hash": {
+          "md": "d2912a9ab0fb",
+          "ts": "d6fc5f714bff",
+          "lean": "bd50d0377b1e",
+          "lean_statement": "5680c53965df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:02.661Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read .ts/.md, -proof.md and euler-char-stability-C.md; Lean trace_id_tower in sibling (exit 0 sorry-free) proves additivity tr(id_{A_{n+1}}) = tr(id_{A_n}) + tr(id_{C_n}) and constancy when complements have trace 0, in the finite-free module model, as the proof says; pivotal-category additivity cited to egno2015; part 2 and doubling (Leray-Serre multiplicativity) argued in the C proof and disclosed as not formalised. Correct."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2703,6 +2720,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T07:49:52.193Z",
+  "updated_at": "2026-12-08T00:06:02.661Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

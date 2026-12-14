@@ -28,7 +28,7 @@
     "brane-tower",
     "frobenius-trace"
   ],
-  "leanRef": "qou:QOU.Torsion.euler_char_constant",
+  "leanRef": "qou:QOU.Torsion.trace_id_tower",
   "text": "euler-char-stability.md",
   "leanSource": "euler-char-stability.lean",
   "provenance": "authored"

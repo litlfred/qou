@@ -143,6 +143,26 @@ InterfaceKind = Literal["positive", "negative", "averaged", "averaged_weighted"]
 PnConvention = Literal["chi_lambda_braid", "strict_averaged", "bring_color_weighted"]
 
 
+def _keeps_type(q) -> bool:
+    """True for an exact rational or an Arb ball (bean qou-sdx10): those are not cast to mpf."""
+    if isinstance(q, Fraction):
+        return True
+    try:
+        from flint import arb, fmpq
+    except ImportError:
+        return False
+    return isinstance(q, (arb, fmpq))
+
+
+def _is_ball(q) -> bool:
+    """True for an Arb ball (bean qou-sdx10)."""
+    try:
+        from flint import arb
+    except ImportError:
+        return False
+    return isinstance(q, arb)
+
+
 def markov_z(q: mp.mpf) -> mp.mpf:
     """Markov parameter z(q) = q^3 / (q^2 + 1) — registry convention **D**.
 
@@ -169,13 +189,13 @@ def markov_z(q: mp.mpf) -> mp.mpf:
     Registry: docs/coordination/trace-convention-registry.md.
     Forcing: docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md.
     """
-    q = q if isinstance(q, Fraction) else mp.mpf(q)  # an exact q stays exact (qou-sdx10)
+    q = q if _keeps_type(q) else mp.mpf(q)  # an exact q stays exact, a ball stays a ball (qou-sdx10)
     return q ** 3 / (q ** 2 + 1)
 
 
 def hecke_h(q: mp.mpf) -> mp.mpf:
     """Hecke skein parameter h(q) = q - q^{-1}."""
-    q = q if isinstance(q, Fraction) else mp.mpf(q)  # an exact q stays exact (qou-sdx10)
+    q = q if _keeps_type(q) else mp.mpf(q)  # an exact q stays exact, a ball stays a ball (qou-sdx10)
     return q - 1 / q
 
 
@@ -395,6 +415,11 @@ def closed_form_ratio(
         n_pp = max(0, Z - 1)
         n_nn = max(0, N - 1)
         has_pn = Z >= 1 and N >= 1
+        if _is_ball(q):
+            # ball q: ring arithmetic, no working precision (qou-sdx10)
+            f_pn = z - h * (1 - delta_m_over_M / 2) / 2
+            prod_g = (z ** n_pp) * ((z - h) ** n_nn)
+            return prod_g * f_pn if has_pn else prod_g
         f_pn = z - h * (mp.mpf(1) / 2 - delta_m_over_M / 4)
         with mp.workdps(mp.mp.dps + 16):
             zg = +z
@@ -404,7 +429,7 @@ def closed_form_ratio(
         return +prod_g
 
     kinds = canonical_interface_kinds(Z, N, pn_convention=pn_convention)
-    product = mp.mpf(1)
+    product = 1 if _is_ball(q) else mp.mpf(1)
     for kind in kinds:
         product *= interface_factor(kind, q)
     return product
@@ -437,12 +462,39 @@ def closed_form_tau_M(
     Output:
       tr_M(𝓑_K) = tr_M^3(𝓑_p)^Z · tr_M^3(𝓑_n)^N · ∏_i f_i(q).
     """
-    constit_part = (mp.mpf(tau_M_proton_H3) ** Z
-                    * mp.mpf(tau_M_neutron_H3) ** N)
+    if _is_ball(q):  # ball q: keep the taus as balls (qou-sdx10)
+        constit_part = tau_M_proton_H3 ** Z * tau_M_neutron_H3 ** N
+    else:
+        constit_part = (mp.mpf(tau_M_proton_H3) ** Z
+                        * mp.mpf(tau_M_neutron_H3) ** N)
     interface_part = closed_form_ratio(
         Z, N, q, pn_convention=pn_convention
     )
     return constit_part * interface_part
+
+
+def _y_lambda_ball(n: int, q):
+    """Convention-D y_λ(q) at H_n as exact rational functions of q
+    (`y_lambda_su_n.y_lambda_su_n_symbolic`), evaluated on an Arb ball q.
+
+    Numerator and denominator are integer polynomials in q (sympy `cancel`), so the
+    evaluation is ring arithmetic on the ball: certified, no working precision."""
+    import sympy as sp
+    from y_lambda_su_n import y_lambda_su_n_symbolic
+    qs = sp.Symbol("q")
+    out = {}
+    for lam, expr in y_lambda_su_n_symbolic(n, qs).items():
+        num, den = sp.fraction(sp.cancel(sp.together(expr)))
+
+        def _horner(poly_expr):
+            coeffs = sp.Poly(poly_expr, qs).all_coeffs()
+            acc = type(q)(0)
+            for c in coeffs:
+                c = sp.Rational(c)
+                acc = acc * q + type(q)(int(c.p)) / int(c.q)
+            return acc
+        out[tuple(lam)] = _horner(num) / _horner(den)
+    return out
 
 
 def compute_tau_M_nucleon_H3(
@@ -565,6 +617,23 @@ def compute_tau_M_nucleon_H3(
         from hecke_exact import Ring
         word = atom_braid_word_3A(*((1, 0) if nucleon == "p" else (0, 1)), q=q_val)
         return Ring(q_val).tr(3, word)
+
+    if type(q_val).__name__ == "arb" and intra_order == "borromean":
+        # BALL PATH (bean qou-sdx10): an Arb-ball q gives a certified ball. Same
+        # trace as below, Σ_λ y_λ(q)·χ_λ(word) at H_3, with χ from the transfer in
+        # ball arithmetic (chi_general_word at a ball q) and y_λ the exact convention-D
+        # rational functions of q (y_lambda_su_n_symbolic) evaluated on the ball.
+        # No working precision is involved; the ball's width is the error.
+        from mass_at_3A_proper import atom_braid_word_3A
+        from chi_general_word import chi_all_lambda_any as _chi_any
+        word = atom_braid_word_3A(*((1, 0) if nucleon == "p" else (0, 1)))
+        chi = _chi_any(word, 3, q=q_val)
+        y = _y_lambda_ball(3, q_val)
+        total = type(q_val)(0)
+        for lam, yl in y.items():
+            if lam in chi:
+                total += yl * chi[lam]
+        return total
 
     q_mp = mp.mpf(q_val)
     if intra_order == "borromean":

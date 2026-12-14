@@ -1,24 +1,13 @@
-Let $V \in \mathbf{C}$ be the standard representation (dimension
-$n = \dim V_{\mathrm{std}}$).  The top exterior power $\Lambda^{n} V$
-is the 1-dimensional trivial module, $\Lambda^{n} V \cong \mathbf{1}$,
-with isomorphism $\epsilon \colon \Lambda^{n} V \to \mathbf{1}$ given
-by the $q$-deformed determinant (the :refterm[quantum volume]{#quantum-volume} form)
-\cite{kassel1995}.  By $G$-invariance of the determinant,
+**Proof.** The form $\epsilon(v, w)$ is the determinant of the $2 \times 2$ matrix with columns $v$ and $w$. Every claim is then a property of the determinant that holds by a polynomial identity, so it is valid over any commutative ring, with no division and no choice of field. The key one is multiplicativity: applying $g$ to both columns multiplies the determinant by $\det g$.
 
+*Alternating.* $\epsilon(v, v) = v_0 v_1 - v_1 v_0 = 0$ by commutativity of $R$. An alternating bilinear form vanishes on the symmetric tensors, which is what lets it be read as a map on $\Lambda^2 V$.
+
+*Normalised.* For $e_0 = (1, 0)$ and $e_1 = (0, 1)$, $\epsilon(e_0, e_1) = 1 \cdot 1 - 0 \cdot 0 = 1$. So $\epsilon$ is not zero, and on $\Lambda^2 V$, which is free of rank one on $e_0 \wedge e_1$, it is the isomorphism onto $R$.
+
+*Scaling by the determinant.* For any $2 \times 2$ matrix $g$, expanding both sides gives
 $$
-  \epsilon \circ \Lambda^{n}(g_{V})
-  \;=\;
-  g_{\mathbf{1}} \circ \epsilon
-  \;=\; \epsilon
-  \quad \text{for all } g \in \mathrm{Aut}^{\otimes}(\tau),
+\epsilon(gv, gw) = (g_{00} g_{11} - g_{01} g_{10})\,(v_0 w_1 - v_1 w_0) = \det(g)\, \epsilon(v, w):
 $$
+the cross terms in $g_{00}g_{10}$ and $g_{01}g_{11}$ cancel in pairs, and what survives factors as the product of the two determinants.
 
-which is axiom~(4).
-
-The Lean theorem `exists_axiom_4_volume` proves the classical case over any
-commutative ring: on $V = R^2$ the volume form
-$\epsilon(v, w) = v_0 w_1 - v_1 w_0$ is alternating, takes the value $1$ on
-the standard basis, and satisfies
-$\epsilon(gv, gw) = \det(g)\,\epsilon(v, w)$, so every $g \in \mathrm{SL}_2(R)$
-preserves it. The $q$-deformed determinant and its invariance under the
-coaction of $\mathcal{O}_q(\mathrm{SL}(2))$ are cited from \cite{kassel1995}. $\square$
+*Invariance.* For $g \in \mathrm{SL}_2(R)$ the factor $\det g$ is $1$, so $\epsilon(gv, gw) = \epsilon(v, w)$, that is $\epsilon \circ \Lambda^2(g) = \epsilon$. $\square$

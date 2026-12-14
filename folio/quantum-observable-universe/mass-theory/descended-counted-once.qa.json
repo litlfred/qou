@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "00af3c94ab57",
+          "ts": "af25f28663b7",
+          "lean": "990ea3f389ca",
+          "lean_statement": "36a633796053"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:40.950Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: if 𝔡_{n+1}(α^{(n+1)}) = α^{(n)}, then tr τ̂_n(α^{(n+1)}) = tr α^{(n)} and tr α^{(N)} = tr α^{(0)} + Σ_{n<N} tr((1 − τ̂_n)α^{(n+1)}). Lean DescendedLevelZeroTelescope: descended_trace (first identity), transient_eq and trace_telescope (second), on a Tower whose trace-compatibility with ascent is proved for free finite modules in trace_ascent_end (the narrative's cyclicity step). Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:40.950Z"
+}

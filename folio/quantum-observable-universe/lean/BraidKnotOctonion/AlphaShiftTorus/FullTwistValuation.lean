@@ -445,6 +445,39 @@ theorem seminormalRep_gamma_pow (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootO
     rw [sum_cellOf_range T hN (fun c => 2 * cellContent c)]
   · simp [Matrix.diagonal_apply_ne _ h, Matrix.one_apply_ne h]
 
+/-- **The full-twist exponent is forced.**  If `Δ² = γ^{m+1}` acts on the seminormal module `V_λ`
+by a scalar `q^a`, then `a = 2c(λ)`.  `seminormalRep_gamma_pow` gives the scalar `q^{2c(λ)}`;
+`V_λ` is nonzero (every diagram has a standard tableau), so one diagonal entry gives `q^a = q^{2c(λ)}`,
+and at a `q` that is not a root of unity integer powers are injective.  The `V_λ`, `λ ⊢ m+1`, are
+the Wedderburn blocks of `H_{m+1}(q)` (`heckeWedderburn`), so this pins the twist eigenvalue on every
+block; `QOU.Nuclear.UqSU4CasimirFromFullTwist` reads the Casimir off it. -/
+theorem seminormalRep_gamma_pow_exponent_unique (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (hN : μ.cells.card = m + 1) (a : ℤ)
+    (h : seminormalRep q hq0 hq2 m hN (gamma q m) ^ (m + 1)
+      = (q ^ a) •
+          (1 : Matrix (QOU.Mathlib.StandardYoungTableau μ) (QOU.Mathlib.StandardYoungTableau μ) K)) :
+    a = ∑ c ∈ μ.cells, 2 * cellContent c := by
+  rw [seminormalRep_gamma_pow q m hq0 hq2 hN] at h
+  obtain ⟨T⟩ := (inferInstance : Nonempty (QOU.Mathlib.StandardYoungTableau μ))
+  have hT := congrFun (congrFun h T) T
+  simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at hT
+  set b : ℤ := ∑ c ∈ μ.cells, 2 * cellContent c
+  have h1 : q ^ (a - b) = 1 := by
+    rw [zpow_sub₀ hq0, ← hT, div_self (zpow_ne_zero b hq0)]
+  have hn : (a - b).natAbs = 0 := by
+    cases hm : (a - b).natAbs with
+    | zero => rfl
+    | succ n =>
+        exfalso
+        apply hq2 (n + 1) (Nat.succ_pos n)
+        rcases Int.natAbs_eq (a - b) with he | he
+        · rw [← zpow_natCast, ← hm, ← he, h1]
+        · have h2 : q ^ (-((a - b).natAbs : ℤ)) = 1 := by rw [← he, h1]
+          rw [zpow_neg, inv_eq_one, hm] at h2
+          rw [← zpow_natCast, h2]
+  have := Int.natAbs_eq_zero.mp hn
+  omega
+
 end Hecke
 
 /-! ## The character bound -/

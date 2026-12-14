@@ -11,4 +11,12 @@ export default conjecture({
   title: "The α-cluster formation probability is one",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity" },
   tags: ["alpha-decay", "preformation", "wkb"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`width_eq_wkb`) | Lean: class `AlphaPreformationUnity` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean). | Lean: class `AlphaPreformationUnity`, theorems `AlphaPreformationUnity.width_le`, `width_le_wkb` and `no_preformation_of_width_gt` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean). | A second Lean form of this conjecture (`QOU.Observations.ConditionalRowConjectures`) was moved to the Recycle Bin by the owner's card tap of 2026-12-04 (\"Keep tapped forms, bin the others\")." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-7rzo: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

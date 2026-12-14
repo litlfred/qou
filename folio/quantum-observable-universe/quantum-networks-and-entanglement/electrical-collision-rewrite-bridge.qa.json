@@ -1,0 +1,60 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "de3c36b17e6a",
+          "ts": "f8fe8290c611",
+          "lean": "4f30855fe673",
+          "lean_statement": "8c60a3a74ab5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:45.545Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "electrical-collision-rewrite-bridge.lean:22-117 is sorry-free and substantive for items 1-3 algebra, but (a) item 4 md asserts physics premises ('a purely Ohmic resistive network dissipates Q_diss = E_cm', 'a unitary reactive braid network ... returns all inward-stored compliance energy') while Lean only proves arithmetic of restitutionSq E Q dH := (E-Q-dH)/E at chosen arguments (Class B); (b) md item 3 'D(A) = R(0) - R_A' is undefined and drifts from Lean dropOne R0 RA A := R0 - (R0+(A-1)RA)/A (notation drift, Class D); (c) the -proof.md never argues the convexity/antitonicity of R(y), the D(3)<=2D(2), D(4)<=3D(2) bounds, the Sherman-Morrison drop D(y)=alpha*y/(1+beta*y) or alpha/beta<=R(0) (Cauchy-Schwarz), which Lean proves via resolvent_convex/R_antitone/cushion_oneport_nogo/sherman_morrison_R/cauchy_schwarz_inv (Class E). Fix: restate item 4 as the restitution arithmetic under the stated (Q,dH) values with physics as interpretation; define D(A) as dropOne; add narrative for item 3 matrix clauses."
+      },
+      {
+        "field_hash": {
+          "md": "5c97b56e2cac",
+          "ts": "f8fe8290c611",
+          "lean": "4f30855fe673",
+          "lean_statement": "8c60a3a74ab5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R2-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:51.272Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Class C, major (small). .md:6 claims 'inserting a single endpoint twist sigma_i^eps shifts w by +-1 != 0'; electrical-collision-rewrite-bridge.lean:40 states only writhe (p ++ [<i,b>] ++ s) != writhe (p ++ s), not the +-1 shift. All else matches: Kennelly star-triangle (lines 24-32), conjugation trace (33-35), R2/R3 writhe invariance, Dirichlet rank-one shift (1/2)dc(phi u - phi v)^2 (41-46), Thomson localisation (71-75), series 2c->c and subdiv effRes, signed-parallel current/lap over CommRing, cushionDrop bounds, rebound force sign/value, strong-convexity identity, R convex/antitone, D(3)<=2D(2), D(4)<=3D(2), Sherman-Morrison drop, alpha/beta <= R(0), restitution values. Remark keeps the physical readings explicitly unproved. sorry-free. Fix: add writhe (p ++ [<i,b>] ++ s) = writhe (p ++ s) + crossingSign <i,b> with crossingSign = 1 or -1 (writhe_append), or narrow .md to 'changes w'."
+      },
+      {
+        "field_hash": {
+          "md": "5c97b56e2cac",
+          "ts": "f8fe8290c611",
+          "lean": "2db6f4157e9f",
+          "lean_statement": "effb6b0fc9dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R4-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:41:53.663Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "electrical-collision-rewrite-bridge.lean:22-129: item 1 Kennelly '(s/y)(s/z)/d = x' cyclically + kennellyYDelta (a def, not axiom), trace under units of Matrix n n R over CommRing, writhe invariance under inverse pair and same-sign braid move plus '+-1' shift for a single twist; series '(2c)(2c)/(2c+2c) = c' and subdiv effRes; signedParallelCancel current/lap unchanged over CommRing. Item 2 thomson_edge_power_zero_iff_current_zero and the Dirichlet shift '(1/2) dc (phi u - phi v)^2'. Item 3 over R: resolvent_convex, R_antitone, cushion_oneport_nogo with dropOne = R0 - (R0+(A-1)RA)/A (matches D(A)), Sherman-Morrison drop = cushionDrop, 'alpha/beta <= R(0)'; scalar bounds, F(0) = -(kappa alpha), strong-convexity identity, outward force past kappa alpha/rho. Item 4 restitutionSq values. Remark keeps the physical regime reading unproved. Sorry-free, standard axioms. Narrative explains Thomson max-of-affine convexity, convex combination for D(3),D(4), Sherman-Morrison and Cauchy-Schwarz."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

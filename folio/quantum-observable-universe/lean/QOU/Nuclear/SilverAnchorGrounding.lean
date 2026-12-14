@@ -1,6 +1,7 @@
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.QBeta.SilverAnchorGrounding
@@ -89,14 +90,24 @@ theorem hoefsmit_bSq_numerator_silver (q : R) (hsilver : q ^ 2 - 2 * q - 1 = 0) 
     8 * (q ^ 4 + q ^ 2 + 1) = 7 * (q ^ 2 + 1) ^ 2 := by
   linear_combination (q ^ 2 + 2 * q - 1) * hsilver
 
-/-- **Hoefsmit `b² = 7/8` at the silver locus** (field form). Dividing the
-division-free identity `hoefsmit_bSq_numerator_silver` by the nonzero `(q²+1)²`
-gives the literal Hoefsmit ratio used by the silver-rung values. The denominator
-nonvanishing holds at `q = 1+√2` (there `q²+1 = 2+2√2 ≠ 0`). -/
-theorem hoefsmit_bSq_eq_at_silver {K : Type*} [Field K] [CharZero K] (q : K)
-    (hsilver : q ^ 2 - 2 * q - 1 = 0) (hden : q ^ 2 + 1 ≠ 0) :
-    (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 = 7 / 8 := by
-  rw [div_eq_div_iff (pow_ne_zero 2 hden) (by norm_num : (8 : K) ≠ 0)]
-  linear_combination (q ^ 2 + 2 * q - 1) * hsilver
+/-- **Hoefsmit `b² = 7/8` at the silver locus** (invertible-unit `CommRing` form).
+Multiplying `hoefsmit_bSq_numerator_silver` by the unit inverses of `(q² + 1)²`
+and `8` gives the Hoefsmit ratio over any commutative ring in which `8` and
+`q² + 1` are units. -/
+theorem hoefsmit_bSq_eq_at_silver (q : R) (u8 uDen : Rˣ)
+    (hsilver : q ^ 2 - 2 * q - 1 = 0)
+    (hu8 : (u8 : R) = 8) (huDen : (uDen : R) = q ^ 2 + 1) :
+    (q ^ 4 + q ^ 2 + 1) * (((uDen⁻¹ : Rˣ) : R) ^ 2) = 7 * ((u8⁻¹ : Rˣ) : R) := by
+  have h8 : (8 : R) * ((u8⁻¹ : Rˣ) : R) = 1 := by rw [← hu8]; exact u8.mul_inv
+  have hd : (q ^ 2 + 1) * ((uDen⁻¹ : Rˣ) : R) = 1 := by rw [← huDen]; exact uDen.mul_inv
+  have hnum := hoefsmit_bSq_numerator_silver q hsilver
+  calc
+    (q ^ 4 + q ^ 2 + 1) * (((uDen⁻¹ : Rˣ) : R) ^ 2)
+        = ((8 : R) * ((u8⁻¹ : Rˣ) : R)) * (q ^ 4 + q ^ 2 + 1) * (((uDen⁻¹ : Rˣ) : R) ^ 2) := by
+            rw [h8, one_mul]
+    _ = ((u8⁻¹ : Rˣ) : R) * (8 * (q ^ 4 + q ^ 2 + 1)) * (((uDen⁻¹ : Rˣ) : R) ^ 2) := by ring
+    _ = ((u8⁻¹ : Rˣ) : R) * (7 * (q ^ 2 + 1) ^ 2) * (((uDen⁻¹ : Rˣ) : R) ^ 2) := by rw [hnum]
+    _ = 7 * ((u8⁻¹ : Rˣ) : R) * ((q ^ 2 + 1) * ((uDen⁻¹ : Rˣ) : R)) ^ 2 := by ring
+    _ = 7 * ((u8⁻¹ : Rˣ) : R) := by rw [hd]; ring
 
 end QOU.QBeta

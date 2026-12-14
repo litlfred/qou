@@ -1350,6 +1350,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] sibling theorem is the vacuous existential discharged by `jet := fh` with identity maps (the `.ts` authorNote says so); library same-name declaration returns the `commutes` field. S↔P: \"τ' = τ∘π\" composes a functor with a morphism (not defined); the Hopf structure \"naturally extends via the Leibniz rule\" with no computation; j¹ goes A↪J¹(A) in the md diagram but J¹(A)→A in the proof diagram. The md statement block also carries its own \"Proof (sketch)\""
+      },
+      {
+        "field_hash": {
+          "md": "b8e4531160bc",
+          "ts": "feacc9bac573",
+          "lean": "1181b6a94f3b",
+          "lean_statement": "64a5ec72bae1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-snrz-drain-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:45.749Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read statement, prf:categorical-jet-prolongation and TwistedFrobeniusHopf/JetNoBialgebra.lean. jet_polynomial_no_bialgebra: over a char-0 field, a multiplicative Delta on J^1(k[X]) compatible with both jet sections for primitive X gives False, via eq_zero_of_primitive_sq_eq_zero, primitive_mem_sq_of_sections and X_tmul_sub_not_mem_sq, exactly the three steps of the proof. The splitting clause is lem:jet-prolongation-categorical-jet (jetRetract_comp_jetSection)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2615,6 +2632,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T22:00:13.681Z",
+  "updated_at": "2026-12-08T00:06:45.749Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

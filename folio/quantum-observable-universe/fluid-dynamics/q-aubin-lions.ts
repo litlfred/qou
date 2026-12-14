@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "q-deformed Aubin--Lions lemma: compactness of the solution family as $q \\to 1$",
   uses: [
-    "thm:quantum-peter-weyl",
+    "conj:quantum-peter-weyl",
     "conj:ns-counterexample",
   ],
   tags: [

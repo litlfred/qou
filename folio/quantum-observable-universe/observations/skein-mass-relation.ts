@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "rem:skein-decomposition",
     "thm:weight-decomposition-exists",
-    "thm:categorical-reeb-exists",
+    "conj:categorical-reeb-exists",
     "thm:aether-parameter-exists",
   ],
   computation: {
@@ -17,6 +17,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`QOU.MassTheory.MuonWordFigureEightMismatch.muon_closure_ne_figureEight`)" },
     {
       kind: "refined-framing",
       date: "2026-11-16",

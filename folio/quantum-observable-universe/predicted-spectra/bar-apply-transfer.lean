@@ -142,4 +142,25 @@ theorem two_sided_extension_of_clopen {P : ℝ → Prop}
       rw [h1]; trivial
     exact this
 
+/-- **Full statement of `prop:bar-apply-transfer`.** For a bar-invariant `P` on `ℝ_{>0}` and
+    `a > 0`:
+    1. lower-bound transfer (iff);
+    2. for `a < 1`: bar-invariance plus `P` on `(a, a⁻¹)` does not in general give `P` on
+       `ℝ_{>0} \ {a, a⁻¹}` (a bar-invariant counterexample exists), while a continuous `P`
+       (truth set clopen in `ℝ_{>0}`) that holds on `(a, a⁻¹)` holds on all of `ℝ_{>0}`;
+    3. negation transfer (iff). -/
+theorem bar_apply_transfer_statement
+    {P : ℝ → Prop} (hP : BarInvariant P) {a : ℝ} (ha : 0 < a) :
+    ((∀ q : ℝ, a < q → P q) ↔ (∀ q : ℝ, 0 < q → q < a⁻¹ → P q)) ∧
+    (a < 1 →
+      (∃ Q : ℝ → Prop, BarInvariant Q ∧ (∀ q ∈ Set.Ioo a a⁻¹, Q q) ∧
+        ¬ (∀ q : ℝ, 0 < q → q ≠ a → q ≠ a⁻¹ → Q q)) ∧
+      (IsClopen {x : Set.Ioi (0 : ℝ) | P x} → (∀ q ∈ Set.Ioo a a⁻¹, P q) →
+        ∀ q : ℝ, 0 < q → P q)) ∧
+    ((∃ q : ℝ, 0 < q ∧ q < a ∧ ¬ P q) ↔ (∃ q : ℝ, a⁻¹ < q ∧ ¬ P q)) := by
+  refine ⟨(bar_apply_transfer hP ha).1, fun ha1 => ⟨?_, fun hc h =>
+    two_sided_extension_of_clopen hc ha ha1 h⟩, (bar_apply_transfer hP ha).2⟩
+  obtain ⟨hbar, hin, q, hq, hqa, hqai, hout⟩ := two_sided_extension_fails ha ha1
+  exact ⟨fun q => q ∈ Set.Ioo a a⁻¹, hbar, hin, fun hall => hout (hall q hq hqa hqai)⟩
+
 end QOU.Archimedean.BarApplyTransfer

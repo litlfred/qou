@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-completeness-branch",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:physics-sm-infrared-completeness-branch",
+  "kind": "conjecture",
+  "title": "Branch I Hypothesis: Infrared Completeness of the $27$-Term Massive-Neutrino Physics Standard Model Relative to QOU's Flat Low-Energy Projection",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+  ],
+  "cites": [
+    "references/minkowski1977",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "open-problem",
+    "operator-completeness",
+    "infrared-completeness"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmInfraredCompleteAgainstQou",
+  "text": "physics-sm-infrared-completeness-branch.md",
+  "leanSource": "physics-sm-infrared-completeness-branch.lean",
+  "provenance": "authored"
+}

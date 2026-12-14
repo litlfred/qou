@@ -1,0 +1,7 @@
+q_mu = 1.10997859564273904668179512938   F_Bor(q_mu) = 4.469138596906816353   F_Bor(1) = 6
+c_need (exact m_p at q_mu) = 11.9995522354199
+c = 12 (selected, reference)         c =               12.0  c(q=1) =           12.0  m_p err =     -243.8602119 ppb  ref
+V_E electron vacuum 2F(q)            c =    8.9382771938136  c(q=1) =           12.0  m_p err =      1667222.495 ppb  fail
+V_J empty-word vacuum 2 Vol F(q)     c =    18.143658827248  c(q=1) =    24.35859855  m_p err =     -3346185.032 ppb  fail
+V_K derivative: vacuum invisible     c =                0.0  c(q=1) =            0.0  m_p err =      6535160.398 ppb  fail
+V_P paired: constant v1 v2 / m_e, no v_i fixed by the ruled tower: not scored

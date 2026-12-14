@@ -1,17 +1,17 @@
 /-
-  U_q(su4) Casimir of a Young shape: the hypothesis class (class only, no instance).
+  q-numbers and the Jucys-Murphy content sum of a Young shape (definitions only).
 
-  Context.  The nucleon spin-isospin symmetry is Wigner's SU(4); its Casimir on a shape
-  with rows `lam` is, up to a constant depending only on the size, twice the content sum
-  (`QOU.Nuclear.NucleonSU4Characters.casimir4x_eq_content`).  The quantum analogue is the
-  Jucys-Murphy element: the central element `sum_k L_k` of the type-A Hecke algebra acts
-  on shape `lam` by the sum of the q-numbers `[c(b)]_q` of the box contents `c(b) = j - i`
-  (Dipper-James-Murphy).  Whether that central element is the U_q(su4) Casimir through
-  Schur-Weyl duality is the hypothesis carried by the class below; nothing here proves it.
+  `qNat`, `qInt` and `jmContent` (the sum of `[c(b)]_q` over the boxes of a shape, the eigenvalue of
+  the additive Jucys-Murphy central element) over a commutative ring with `q` and `qi` as data.
 
-  Base ring (section 7c): a generic commutative ring with `q` and its inverse `qi`
-  given as data (`q * qi = 1` is a field of the class).  No ordering, no `Real`,
-  no measured value.  No instance is declared.
+  This file used to carry the A9 premise class `UqSU4CasimirOfYoungShape`.  That class asked only
+  for a difference law, which `casimir := 2 * jmContent` satisfies at every `q`, so it said nothing
+  about `U_q(su4)`.  Owner card 2026-12-11 ("Yes, replace (Recommended)") replaced it with
+  `QOU.Nuclear.UqSU4CasimirFromFullTwist.UqSU4CasimirOfFullTwist`, which pins the Casimir to the
+  full-twist eigenvalue.  The old class is in the Recycle Bin (fsh-guts,
+  `retired-lean/nuclear-a9-uqsu4-casimir-of-young-shape/`).
+
+  Base ring (section 7c): a generic commutative ring; no ordering, no `Real`, no measured value.
 -/
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.BigOperators.Group.List.Basic
@@ -58,25 +58,6 @@ theorem qInt_one (z : ℤ) : qInt (1 : R) 1 z = (z : R) := by
 theorem qInt_negSucc (q qi : R) (n : ℕ) :
     qInt q qi (Int.negSucc n) = - qInt q qi (Int.ofNat (n + 1)) := by
   simp [qInt]
-
-/-- **The hypothesis class.** `casimir` is a candidate U_q(su4) Casimir eigenvalue on shapes
-with at most four rows.  The class asserts, with no measured value, that it is
-`q * qi = 1` and that for shapes of equal size its differences are twice the differences
-of the Jucys-Murphy content sums (the q-analogue of
-`casimir4x_eq_content`, where the size-dependent constant cancels). -/
-class UqSU4CasimirOfYoungShape (q qi : R) (casimir : List ℕ → R) : Prop where
-  q_mul_qi : q * qi = 1
-  casimir_diff_eq_two_jm :
-    ∀ lam mu : List ℕ, lam.length ≤ 4 → mu.length ≤ 4 → lam.sum = mu.sum →
-      casimir lam - casimir mu = 2 * (jmContent q qi lam - jmContent q qi mu)
-
-/-- The class is consistent at the classical point: with `casimir = 2 * jmContent`
-the field `casimir_diff_eq_two_jm` holds at `q = qi = 1` (so no contradiction is built in).
-This is a statement about the class, not an instance claim for U_q(su4). -/
-theorem classicalCasimir_diff (lam mu : List ℕ) :
-    2 * jmContent (1 : R) 1 lam - 2 * jmContent (1 : R) 1 mu
-      = 2 * (jmContent (1 : R) 1 lam - jmContent (1 : R) 1 mu) := by
-  ring
 
 end UqSU4
 

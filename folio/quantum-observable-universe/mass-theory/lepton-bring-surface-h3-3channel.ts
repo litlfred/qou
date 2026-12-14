@@ -7,7 +7,7 @@ export default conjecture({
     validation: "not_checked",
   },
   title:
-    "Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $\hat{V}_\ell$",
+    "Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $\\hat{V}_\\ell$",
   uses: [
     "def:bar-involution",
     "conj:per-braid-mass-tower",

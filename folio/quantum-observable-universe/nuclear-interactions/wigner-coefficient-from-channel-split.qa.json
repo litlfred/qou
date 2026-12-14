@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "91fc6f05df4a",
+          "ts": "07b1ac3debce",
+          "lean": "12f2513f08f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:23:18.943Z",
+        "reviewed_sha": "b55274ac7e80accf4054d673c7255373fc773461",
+        "evidence": "Item 1 = even_projector_split (commuting involutions, noncomm_ring). Item 2 = contact_energy under PairSums (Dirac exchange identities, content sum, 4N_even = A(A-1) - 2c, all cited and listed in the statement), the even-pair sum hEvenF4 and contact counting 8 N E = zA (even sum of F4); algebra re-derived: 32NE = 4zA(2 Sigma N + Delta(sumS - sumT)) = 8zA Sigma N + zA Delta (S2 - T2). Item 3 = kappa_W_from_edge_weights. Leading term -(z Delta/2) T(T+1)/A re-derived from N = A^2/4 + O(A). Before this review hEvenF4 was a Lean hypothesis that the statement presented as derived from item 1; fixed by stating it as the pair-sum reading of item 1. Modules compiled lean-direct after merging #13407's no-Matrix head: rc=0, 0 sorry, standard axioms.",
+        "notes": "Merged #13407 head 6832ce6 into this branch (owner-rulings union). KG PASS."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:23:18.943Z"
+}

@@ -5658,6 +5658,23 @@
         "reviewed_at": "2026-11-21T20:40:00.000Z",
         "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
         "evidence": "Re-read at f50ee4d. The only change: the first sentence no longer introduces the generic locus G subset R_{>1}; it reads 'let the substrate parameter q range over R_{>1}'. G was not used anywhere in the statement, the archimedean note or the Lean, which is unchanged (no G there). The confinement-locus definition and parts (1)-(2) are unchanged. G now appears only in conj:confinement-phase-boundaries, where it is used. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "83db0e6a71bc",
+          "ts": "e04a6509ae13",
+          "lean": "4e491f2b73c6",
+          "lean_statement": "b8cfa30bd27b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:16:42.285Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/BraidsAndKnots/ConfinementPhaseStratification.lean:248-265 (theorem ConfinementPhaseStratification) proves openness of strictLocus g and constancy of activeSupport and its card on every preconnected C subset of the locus under complementarity + strict complementarity, matching .md:9-10 items 1-2; Lean assumes open positivity sets (implied by the narrative's continuity) so it is a mild generalisation; proof = projection of finite open intersection + connectedness dichotomy, as in -proof.md. Minor: lean.ref names a module path while decl lives in namespace QOU.BraidKnot; sibling .lean docstring numbers the constancy claim (3) vs .md item 2."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -10166,6 +10183,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T19:59:59.000Z",
+  "updated_at": "2026-12-08T00:16:42.285Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

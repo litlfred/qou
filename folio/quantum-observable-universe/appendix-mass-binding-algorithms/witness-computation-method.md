@@ -8,7 +8,7 @@ All computations use the unimodular $(1, -h_{\mathrm{A}})$ crossing convention, 
 |:---:|:---:|:---|
 | $\mathfrak{p}\mathfrak{p}$ (proton–proton) | $(1, 0)$ | positive crossing $\sigma$ |
 | $\mathfrak{n}\mathfrak{n}$ (neutron–neutron) | $(1, -h_{\mathrm{A}})$ | negative crossing $\sigma^{-1} = \sigma - (q - q^{-1})$ |
-| $\mathfrak{p}\mathfrak{n}$ (mixed) | $(1, -h_{\mathrm{A}}/2)$ | averaged $\tfrac{1}{2}(\sigma + \sigma^{-1})$ |
+| $\mathfrak{p}\mathfrak{n}$ (mixed) | $(1, -h_{\mathrm{A}}/2)$ | one crossing $\sigma^{\pm 1}$, trace-averaged weight $\tfrac{1}{2}(\sigma + \sigma^{-1})$ |
 
 This yields $\det T_{nn} = -1$ (unimodular), consistent with the Iwahori–Hecke inverse relation.
 

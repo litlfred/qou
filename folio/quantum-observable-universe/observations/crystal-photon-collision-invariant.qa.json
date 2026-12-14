@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1e3134e92005",
+          "ts": "95a6cf0fc9d7",
+          "lean": "1a7fd7147cbe",
+          "lean_statement": "449b822fe17c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-observations-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:58:00.398Z",
+        "reviewed_sha": "590d8293eba90fc9bf27dd6d95c8fdce86d280b5",
+        "notes": "Independent review (observations drain, bean qou-dtrs). Hand-checked the eigenvector step (sigma_0 v = q e0 + (1+qh) e1 + q^3 e2 = q v, 1 + qh = q^2) and parts 3-5. Lean crystal_photon_collision_invariant (commutative ring R, q*qi = 1, ruled photon 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1) proves: (1) gamma v = c(gamma) v; (2) I(gamma psi gamma^-1) = I(psi) for every left-inverse gamma^-1 and every psi; (3) the diagonal formula with h = q - qi and, for q^2 != 1 (equivalently h != 0 since q is a unit), two diagonal states with equal trace and different I; (4) c = 0 gives no left inverse, and couplings in hR with h nilpotent give IsUnit; (5) T v = q^2 v, (T - q^2)(T^2 + T + 1) = 0, resonance iff disc = 0, and N^2 = 0 there. The closing remark (vertex does not commute with T) is witnessed at q = 2 over Q (vertex_not_commute_translation), which suffices for 'does not commute' as a general statement. Narrative proof follows the same route. Sorry-free (the one 'sorry' token in the file is in the module docstring)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:58:00.398Z"
+}

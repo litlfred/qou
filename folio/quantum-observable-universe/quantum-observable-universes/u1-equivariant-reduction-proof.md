@@ -20,12 +20,4 @@ of non-zero weight reduce, over the interior $(0, \pi)$, to sections of
 the free $\mathrm{U}(1)$-bundle whose fibre is the phase circle $S^1$
 (these vanish at the two polar fixed points).  The physical
 interpretation of this phase circle as the single $\mathrm{U}(1)$ phase
-tube is taken up in the chapter on nuclear interactions and binding.
-
-The Lean theorem `QOU.U1Reduction.u1EquivariantReduction` proves the
-orbit-space statements on the model $S^2 = \{(w, z) \in \mathbb{C} \times \mathbb{R} : |w|^2 + z^2 = 1\}$
-with the rotation $(w, z) \mapsto (uw, z)$, $|u| = 1$: the height
-$z = \cos\phi$ is a complete orbit invariant, its image is $[-1, 1]$, the
-fixed points are the poles $z = \pm 1$, and over the interior only $u = 1$
-fixes a point. The identification $[-1, 1] \cong [0, \pi]$ is
-$z = \cos\phi$. $\square$
+tube is taken up in the chapter on nuclear interactions and binding. $\square$

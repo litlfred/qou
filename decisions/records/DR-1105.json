@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1105",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs)",
+  "decides": "Can named choice N12 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from N34 and N46; once a non-zero doublet vacuum in $V$ is adopted, the electroweak dressing scale $[2]_q/2$ (former N15) is fixed uniquely by the Haar root-mean-square average on $\\mathcal O_q(\\mathrm{SU}(2))$, and the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former N42) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$.",
+  "topics": [
+    "named-choices",
+    "electroweak-and-antiparticles"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L10",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L10"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 6"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 5,
+    "groupCell": "Electroweak and antiparticles",
+    "group": "Electroweak and antiparticles",
+    "idCell": ":defterm[N12]{#named-choice-n12}",
+    "statementCell": "Sub-saturating torus-link carrier and spin-involution sector assignments of the [electroweak triplet](#conj:electroweak-higgs-torus-link-triplet) ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from :refterm[N34]{#named-choice-n34} and :refterm[N46]{#named-choice-n46}; once a non-zero doublet vacuum in $V$ is adopted, the electroweak dressing scale $[2]_q/2$ (former :refterm[N15]{#named-choice-n15}) is fixed uniquely by the Haar root-mean-square average on $\\mathcal O_q(\\mathrm{SU}(2))$, and the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former :refterm[N42]{#named-choice-n42}) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$.",
+    "restsOnCell": ":refterm[N34]{#named-choice-n34}, :refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N12"
+    ],
+    "counted": true,
+    "epic": "qou-nt05",
+    "blockedBy": [
+      "qou-nq34",
+      "qou-nq46"
+    ]
+  },
+  "context": "Rests on or refers to N15, N34, N42, N46.",
+  "workItem": "qou-nq12",
+  "summary": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs)",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L10",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq12"
+      }
+    ]
+  }
+}

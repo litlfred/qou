@@ -1,7 +1,12 @@
-import { proof } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proof({
-  label: "prf:q-heat-equation-exists",
-  title: "Proof of existence and uniqueness for the $q$-heat equation",
-  uses: ["prop:q-heat-equation-exists"],
+export default remark({
+  label: "rem:q-heat-equation-exists-argument",
+  renamedFrom: ["prf:q-heat-equation-exists"],
+  title: "Heuristic for the formal solution of the $q$-heat equation",
+  uses: ["conj:q-heat-equation-exists"],
+  tags: ["partial-results", "conjecture-support"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "Was prf:q-heat-equation-exists, the proof of the former prop:q-heat-equation-exists. The block is now conj:q-heat-equation-exists (bean qou-q8wh) because its Lean is vacuous, so this text is kept as a remark: the argument towards the conjecture, not a proof of it." },
+  ],
 });

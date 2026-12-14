@@ -12,16 +12,18 @@
   ],
   "label": "prop:brings-is-qou",
   "kind": "proposition",
-  "title": "Bring's surface is a quantum observable universe",
+  "title": "Bring's surface supplies the data of a quantum observable universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface",
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
-    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting"
+    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
+    "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/lem-brings-riemann-hurwitz"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-brings-is-qou"
   ],
-  "leanRef": "qou:QOU.Brings.brings_is_qou",
+  "leanRef": "qou:QOU.Brings.brings_qou_data",
   "text": "brings-is-qou.md",
   "leanSource": "brings-is-qou.lean",
   "provenance": "authored"

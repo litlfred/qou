@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "woodward-hoffmann1969",
+  "type": "article-journal",
+  "title": "The Conservation of Orbital Symmetry",
+  "author": [
+    {
+      "family": "Woodward",
+      "given": "R. B."
+    },
+    {
+      "family": "Hoffmann",
+      "given": "Roald"
+    }
+  ],
+  "container-title": "Angewandte Chemie International Edition in English",
+  "volume": "8",
+  "issue": "11",
+  "page": "781-853",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "DOI": "10.1002/anie.196907811",
+  "URL": "https://doi.org/10.1002/anie.196907811",
+  "note": "CrossRef-verified DOI 10.1002/anie.196907811. Establishes orbital-symmetry conservation across concerted pericyclic reactions, selecting suprafacial thermal [4+2] Diels-Alder cycloadditions and forbidding thermal suprafacial [2+2] cycloadditions."
+}

@@ -1,7 +1,9 @@
-*Let $\mathrm{tr}_M$ be any Markov trace on $H_3(q)$, expanded in the Wedderburn basis
-as $y_{(3)}\chi^{(3)} + y_{(2,1)}\chi^{(2,1)} + y_{(1^3)}\chi^{(1^3)}$ and normalised
-by $\mathrm{tr}_M(1) = 1$, $\mathrm{tr}_M(\sigma) = z$. Then the two isospin scalars
-are sums over the $H_2(q) \subset H_3(q)$ branching,*
+*Let $R$ be a field and let $\mathrm{tr}_M$ be any Markov trace on $H_3(q)$ ($q \in R$ with
+$q + q^{-1} \neq 0$), expanded in the Wedderburn basis as
+$y_{(3)}\chi^{(3)} + y_{(2,1)}\chi^{(2,1)} + y_{(1^3)}\chi^{(1^3)}$ and normalised by
+$\mathrm{tr}_M(1) = 1$, $\mathrm{tr}_M(\sigma) = z$. Then the two isospin scalars
+$\mu_+ := (z + q^{-1})/(q + q^{-1})$ and $\mu_- := (q - z)/(q + q^{-1})$ are sums over
+the $H_2(q) \subset H_3(q)$ branching,*
 
 $$
   \mu_+ \;=\; y_{(3)} + y_{(2,1)},
@@ -9,8 +11,10 @@ $$
   \mu_- \;=\; y_{(2,1)} + y_{(1^3)},
 $$
 
-*identically in $z$ and in $q$. At $z = q^3/(q^2+1)$, where $y_{(1^3)} = 0$, the singlet
-weight is therefore $\mu_- = y_{(2,1)}$ exactly.*
+*identically in $z$ and in $q$. Moreover, when $q \neq 0$, $q^2 - 1 \neq 0$,
+$(q^2 + 1)(q^4 + q^2 + 1) \neq 0$, and $\mathrm{tr}_M(e^-) = (q - q^{-1})z^2 + z$
+(with $e^- = \sigma_0\sigma_1\sigma_0$), at the convention-D parameter $z(q^2 + 1) = q^3$
+one has $y_{(1^3)} = 0$, so the singlet weight is $\mu_- = y_{(2,1)}$ exactly.*
 
 ## Where the two sums come from
 
@@ -21,16 +25,6 @@ $(1^3)$ restricts entirely to $(1^2)$; and the mixed shape $(2,1)$, being
 two-dimensional, reaches both. Reading the Bratteli diagram off in that order gives
 exactly the two displayed sums, with $y_{(2,1)}$ appearing on each side for the plain
 reason that $\dim(2,1) = 2$.
-
-The two normalisations are all that is needed to prove them. Writing out
-$\mathrm{tr}_M(1) = 1$ and $\mathrm{tr}_M(\sigma) = z$ against the character values
-$\chi(1) = (1,2,1)$ and $\chi(\sigma) = (q,\, q-q^{-1},\, -q^{-1})$, the combination
-$-\mathrm{tr}_M(\sigma) - q^{-1}\mathrm{tr}_M(1)$ cancels $y_{(1^3)}$ and yields
-$z + q^{-1} = (q+q^{-1})(y_{(3)} + y_{(2,1)})$, while
-$\mathrm{tr}_M(\sigma) - q\,\mathrm{tr}_M(1)$ cancels $y_{(3)}$ and yields
-$q - z = (q+q^{-1})(y_{(2,1)} + y_{(1^3)})$. No convention is chosen, no value of $q$
-is fixed, and no fit enters; both are instances of
-[the three-term branching recursion](#prop:markov-branching-three-term).
 
 A corollary of the same reading is that $\mu_+ + \mu_- = 1$ carries no information
 about isospin. On the $\mu$ side the sum is vacuous --- the $z$ cancels with no

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
     "papers/quantum-observable-universe/blocks/prop-q-exponential-exists",
-    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
   ],
   "text": "categorical-laplace-transform-exists-proof.md",
   "provenance": "authored"

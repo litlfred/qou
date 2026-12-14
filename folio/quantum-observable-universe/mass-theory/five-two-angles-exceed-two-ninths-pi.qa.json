@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b3d14ecd5b85",
+          "ts": "ca0f9ab38957",
+          "lean": "e319b6d7bf93",
+          "lean_statement": "9d40609569b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:16.414Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: 2π/9 < θ₃ < π/4 < θ₁ < π/2, π/4 < θ₂. Lean FiveTwoNinthPower: two_pi_div_nine_lt_angle₃, zz_arg_lt_pi_div_four with zz_arg_eq_angle₃, pi_div_four_lt_angle₁, angle₁_lt_pi_div_two, pi_div_four_lt_angle₂, and all_angles_gt_two_pi_div_nine (lean.ref). The inline proof's z = 1 − 1/y₁, z³ − z + 1 = 0, z⁹ = −3z² + 4z − 2 route is the module's zz_pow_nine_arg_pos argument. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:16.414Z"
+}

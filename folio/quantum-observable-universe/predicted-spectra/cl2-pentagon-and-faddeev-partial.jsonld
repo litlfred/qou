@@ -26,7 +26,7 @@
     "lean-construction",
     "partial-closure"
   ],
-  "leanRef": "qou:QOU.Archimedean.PartialClosures.partial_closures_at_boundary",
+  "leanRef": "qou:QOU.Archimedean.PartialClosures.partial_closures_at_boundary_statement",
   "text": "cl2-pentagon-and-faddeev-partial.md",
   "leanSource": "cl2-pentagon-and-faddeev-partial.lean",
   "provenance": "authored"

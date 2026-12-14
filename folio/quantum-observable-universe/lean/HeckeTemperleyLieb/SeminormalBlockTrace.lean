@@ -86,7 +86,7 @@ open QOU.Mathlib (StandardYoungTableau)
 open QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
 variable {μ : YoungDiagram}
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The seminormal matrix of `σ_k` vanishes off the diagonal between tableaux that agree on the
 cell of `k+1`. -/
@@ -245,25 +245,25 @@ reduction's identity for a single `V_λ`, with its hypothesis discharged rather 
 
 /-- **The image of the tower inclusion preserves the blocks.**  For every `y ∈ H_m(q)`, the
 seminormal matrix of `ι y ∈ H_{m+1}(q)` is block-preserving for the top entry. -/
-theorem seminormalRep_heckeIncl_mem_blockSubalgebra {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (m : ℕ) (hN : μ.cells.card = m + 2) (y : Hecke K q q⁻¹ m) :
-    seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y)
+theorem seminormalRepOf_heckeIncl_mem_blockSubalgebra {q : K} (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    (m : ℕ) (hN : μ.cells.card = m + 2) (y : Hecke K q qi m) :
+    seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m y)
       ∈ blockSubalgebra (μ := μ) (m + 2) := by
-  set F : Hecke K q q⁻¹ m →ₐ[K] Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
-    (seminormalRep q hq0 hq2 (m + 1) hN).comp (heckeIncl K q q⁻¹ m) with hF
-  have hle : Algebra.adjoin K (Set.range (Hecke.σ K q q⁻¹ m))
+  set F : Hecke K q qi m →ₐ[K] Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
+    (seminormalRepOf q qi hqi hq2 (m + 1) hN).comp (heckeIncl K q qi m) with hF
+  have hle : Algebra.adjoin K (Set.range (Hecke.σ K q qi m))
       ≤ Subalgebra.comap F (blockSubalgebra (μ := μ) (m + 2)) := by
     rw [Algebra.adjoin_le_iff]
     rintro _ ⟨i, rfl⟩
-    show F (Hecke.σ K q q⁻¹ m i) ∈ blockSubalgebra (μ := μ) (m + 2)
-    rw [hF, AlgHom.comp_apply, heckeIncl_σ, seminormalRep_σ]
+    show F (Hecke.σ K q qi m i) ∈ blockSubalgebra (μ := μ) (m + 2)
+    rw [hF, AlgHom.comp_apply, heckeIncl_σ, seminormalRepOf_σ]
     show seminormalGen q (m + 1) hN i.castSucc ∈ _
     rw [seminormalGen]
     have hi := i.isLt
     have hc : ((i.castSucc : Fin (m + 1)) : ℕ) = (i : ℕ) := by simp
     exact genMat_mem_blockSubalgebra q (by omega) (by rw [hc, hN]; omega)
       ⟨by omega, by omega⟩ (by rw [hc]; omega)
-  have hy : y ∈ Algebra.adjoin K (Set.range (Hecke.σ K q q⁻¹ m)) := by
+  have hy : y ∈ Algebra.adjoin K (Set.range (Hecke.σ K q qi m)) := by
     rw [HeckeInclusion.adjoin_range_σ_eq_top]; trivial
   exact hle hy
 
@@ -276,6 +276,33 @@ For every `y ∈ H_m(q)`, with `σ_{m+1}` the last generator of `H_{m+2}(q)`:
 This is `χ^λ(x·σ_n) = ∑_T x_{TT} · a(c(λ/μ) − c_T(n))` — the identity the corner reduction of the
 Markov condition rests on — with the hypothesis now discharged for genuine elements of the
 subalgebra rather than assumed of a matrix. -/
+theorem trace_heckeIncl_mul_lastGen_of_isUnit {q : K} (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    (m : ℕ) (hN : μ.cells.card = m + 2) (y : Hecke K q qi m) :
+    ((seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m y))
+        * genMat q (m + 1) (by omega) (by omega)).trace
+      = ∑ T : StandardYoungTableau μ,
+          (seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m y)) T T
+            * seminormalParam q (axialDist T (m + 1)) :=
+  trace_mul_genMat q (by omega) (by omega) _
+    (seminormalRepOf_heckeIncl_mem_blockSubalgebra qi hqi hq2 m hN y)
+
+
+
+/-! ### Over a field: the statements at `qi = q⁻¹` -/
+
+section Field
+
+variable {K : Type*} [Field K]
+
+/-- Field form of `seminormalRepOf_heckeIncl_mem_blockSubalgebra` (at `qi = q⁻¹`). -/
+theorem seminormalRep_heckeIncl_mem_blockSubalgebra {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (m : ℕ) (hN : μ.cells.card = m + 2) (y : Hecke K q q⁻¹ m) :
+    seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y)
+      ∈ blockSubalgebra (μ := μ) (m + 2) :=
+  seminormalRepOf_heckeIncl_mem_blockSubalgebra q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) m hN y
+
+/-- Field form of `trace_heckeIncl_mul_lastGen_of_isUnit` (at `qi = q⁻¹`). -/
 theorem trace_heckeIncl_mul_lastGen {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (m : ℕ) (hN : μ.cells.card = m + 2) (y : Hecke K q q⁻¹ m) :
     ((seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y))
@@ -283,9 +310,10 @@ theorem trace_heckeIncl_mul_lastGen {q : K} (hq0 : q ≠ 0) (hq2 : GenericParame
       = ∑ T : StandardYoungTableau μ,
           (seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y)) T T
             * seminormalParam q (axialDist T (m + 1)) :=
-  trace_mul_genMat q (by omega) (by omega) _
-    (seminormalRep_heckeIncl_mem_blockSubalgebra hq0 hq2 m hN y)
+  trace_heckeIncl_mul_lastGen_of_isUnit q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) m hN y
 
+end Field
 
 end SeminormalRep
 end QOU.SchurWeyl

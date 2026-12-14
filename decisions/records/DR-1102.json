@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1102",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N26: The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with the prescribed pairwise linking whose closure is non-split",
+  "decides": "Can named choice N26 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N26: The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with the prescribed pairwise linking whose closure is non-split. On two strands, $\\sigma_0^m$ is pure precisely when $m = 2g$ is even, closing to the two-component torus link $T(2,2g)$ of linking number $g$. At minimal linking $\\lvert g\\rvert = 1$ it gives the meson $\\sigma_0^{\\pm 2}$, while for positive linking $g \\in \\{1, 2, 3\\}$ it gives the charged-lepton ladder (lepton word ledger; absorbs former N5, N6, N7): the electron word $\\sigma_0\\sigma_1\\sigma_0$ is conjugate in the three-strand braid group to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both relative generation connectors $\\beta_\\mu\\beta_e^{-1}$ and $\\beta_\\tau\\beta_\\mu^{-1}$ shift and conjugate to the single chiral photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of N1 (whose square is the figure-eight carrier $V^2$ and whose cube is the Borromean core $V^3$), and the permutation image of $V$ in $S_3$ has exact order three, so $V^1$ and $V^2$ exhaust the non-pure vertex steps before $V^3$ returns to the pure three-strand subgroup. On three strands with every pairwise linking number zero the rule is a theorem, not a further choice: a pure word of length at most six with all pairwise linking zero is either the identity, whose closure is the split unlink, or has Milnor invariant $\\bar\\mu(123) = \\pm 1$, so its closure is non-split; the non-identity words of length six are exactly the cubes of $\\sigma_0\\sigma_1^{-1}$, $\\sigma_0^{-1}\\sigma_1$, $\\sigma_1\\sigma_0^{-1}$ and $\\sigma_1^{-1}\\sigma_0$, the first of which is the Borromean word. Each strand of the Borromean closure is an unknot, which is derived, and the strand weight comes from $W \\boxtimes V$ in the labelled mass (absorbs former N9, N10).",
+  "topics": [
+    "named-choices",
+    "quark-hadron-and-lepton-words"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L7",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L7"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 3"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 2,
+    "groupCell": "Quark, hadron and lepton words",
+    "group": "Quark, hadron and lepton words",
+    "idCell": ":defterm[N26]{#named-choice-n26}",
+    "statementCell": "The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with the prescribed pairwise linking whose closure is non-split. On two strands, $\\sigma_0^m$ is pure precisely when $m = 2g$ is even, closing to the two-component torus link $T(2,2g)$ of linking number $g$. At minimal linking $\\lvert g\\rvert = 1$ it gives the [meson](#def:categorical-meson) $\\sigma_0^{\\pm 2}$, while for positive linking $g \\in \\{1, 2, 3\\}$ it gives the charged-lepton ladder ([lepton word ledger](#rem:lepton-word-gauge-ledger); absorbs former :refterm[N5]{#named-choice-n5}, :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}): the [electron](#def:electron-knot) word $\\sigma_0\\sigma_1\\sigma_0$ is conjugate in the three-strand braid group to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both relative generation connectors $\\beta_\\mu\\beta_e^{-1}$ and $\\beta_\\tau\\beta_\\mu^{-1}$ shift and conjugate to the single chiral photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1} (whose square is the figure-eight carrier $V^2$ and whose cube is the Borromean core $V^3$), and the permutation image of $V$ in $S_3$ has exact order three, so $V^1$ and $V^2$ exhaust the non-pure vertex steps before $V^3$ returns to the pure three-strand subgroup. On three strands with every pairwise linking number zero the rule is a theorem, not a further choice: a pure word of length at most six with all pairwise linking zero is either the identity, whose closure is the split unlink, or has Milnor invariant $\\bar\\mu(123) = \\pm 1$, so its closure is non-split; the non-identity words of length six are exactly the cubes of $\\sigma_0\\sigma_1^{-1}$, $\\sigma_0^{-1}\\sigma_1$, $\\sigma_1\\sigma_0^{-1}$ and $\\sigma_1^{-1}\\sigma_0$, the first of which is the Borromean word. Each strand of the Borromean closure is an unknot, which is derived, and the strand weight comes from $W \\boxtimes V$ in the [labelled mass](#def:labelled-mass-trace) (absorbs former :refterm[N9]{#named-choice-n9}, :refterm[N10]{#named-choice-n10}).",
+    "restsOnCell": ":refterm[N1]{#named-choice-n1}",
+    "ids": [
+      "N26"
+    ],
+    "counted": true,
+    "epic": "qou-nt04",
+    "blockedBy": [
+      "qou-nq01"
+    ]
+  },
+  "context": "Rests on or refers to N1, N10, N5, N6, N7, N9.",
+  "workItem": "qou-nq26",
+  "summary": "N26: The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with the prescribed pairwise linking whose closure is non-split",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L7",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq26"
+      }
+    ]
+  }
+}

@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "Categorical $q$-Lie bracket",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "tags": [
     "lie-bracket",

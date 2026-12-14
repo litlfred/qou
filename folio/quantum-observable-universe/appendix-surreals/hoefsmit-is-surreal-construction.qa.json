@@ -48,6 +48,61 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b77ae7de2067",
+          "ts": "3894a3b5d814",
+          "lean": "d683132d905f",
+          "lean_statement": "61d31ee16d7b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:57:18.703Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "hoefsmit-is-surreal-construction.md:11 '3. The birthday $b(\\Phi(t))$ is bounded by the length of the sign sequence (i.e., by $n - 1$).' vs lean/QOU/Observations/HoefsmitBridge.lean:822-823 docstring 'Item 3's birthday bound is not stated here: it rests on Gonshor's sign-expansion theorem.' and :826 'Function.Injective (hoefsmitGonshor n)' with hoefsmitGonshor n : StandardTwoRowTableau n → ℚ",
+        "notes": "hoefsmit_is_surreal_construction_full (QOU/Observations/HoefsmitBridge.lean) faithfully proves items 1-2 (injective sign-sequence map and injective Gonshor evaluation into Q, length n-1, n=0,1 evaluate to 0, one-row tableau to n-1>0, extendRow1/extendRow2 append +/-, a missed word for n>=3); sorry-free, standard axioms. But the statement's codomain (dyadic surreals of birthday <= max(n-1,0)) and item 3's birthday bound are not in the Lean, which lands in Q; the narrative proof discloses this and leans on Gonshor as cited, so Lean claims less than the statement."
+      },
+      {
+        "field_hash": {
+          "md": "b77ae7de2067",
+          "ts": "3894a3b5d814",
+          "lean": "d683132d905f",
+          "lean_statement": "61d31ee16d7b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:57:29.481Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "hoefsmit-is-surreal-construction.md:10 '3. The birthday $b(\\Phi(t))$ is bounded by the length of the sign sequence (i.e., by $n - 1$).' vs lean/QOU/Observations/HoefsmitBridge.lean:822-823 docstring 'Item 3's birthday bound is not stated here: it rests on Gonshor's sign-expansion theorem.' and :826 'Function.Injective (hoefsmitGonshor n)' with hoefsmitGonshor n : StandardTwoRowTableau n → ℚ",
+        "notes": "hoefsmit_is_surreal_construction_full (QOU/Observations/HoefsmitBridge.lean) faithfully proves items 1-2 (injective sign-sequence map and injective Gonshor evaluation into Q, length n-1, n=0,1 evaluate to 0, one-row tableau to n-1>0, extendRow1/extendRow2 append +/-, a missed word for n>=3); sorry-free, standard axioms. But the statement's codomain (dyadic surreals of birthday <= max(n-1,0)) and item 3's birthday bound are not in the Lean, which lands in Q; the narrative proof discloses this and leans on Gonshor as cited. (Re-recorded to correct evidence line.)"
+      },
+      {
+        "field_hash": {
+          "md": "71c5b405ffcb",
+          "ts": "ec079b6a866a",
+          "lean": "d683132d905f",
+          "lean_statement": "61d31ee16d7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:28.200Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "Statement narrowed to Phi = g o s into Q (Gonshor's finite sign-word evaluation), with items 1-3 = injectivity of s and Phi, length n-1, values 0 at n=0,1 and n-1 on the one-row tableau, +/- append rule, and a missed word for n>=3: exactly hoefsmit_is_surreal_construction_full. The birthday reading moved to the context remark as a consequence of Gonshor's cited theorem; the result stays meaningful. Sorry-free, standard axioms."
       }
     ],
     "proof-statement-integrity": [
@@ -2102,6 +2157,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-12-08T01:25:28.200Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

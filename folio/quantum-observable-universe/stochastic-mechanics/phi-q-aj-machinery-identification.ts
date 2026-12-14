@@ -33,6 +33,7 @@ export default conjecture({
     "conditional-class-3b-cond",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [details note](#rem:phi-q-aj-machinery-identification-details)" },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:quantum-langlands-dual` (owner: propagation runs both ways). Flip back when `conj:quantum-langlands-dual` is proved." },
   ],
 });

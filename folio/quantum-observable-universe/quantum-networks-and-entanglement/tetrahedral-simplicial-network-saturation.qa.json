@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1605a26554d2",
+          "ts": "d15443897f97",
+          "lean": "5a800c0158cd",
+          "lean_statement": "bbab4392919a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:47:21.277Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Substantive and aligned: FCC unit-cube clause (decided finite checks incl. no 4-clique among the 12 neighbours = no 5-clique with origin), item 1 inequalities (1/A<ε, B_tree/A<B2, 68/100 bound), item 3 bulk bound and ρ≥6/5 K4 bound, quartet |N-Z| bound, Z* clause, item 4 Sherman-Morrison identity/ceiling and kenyonRhoSq = [2][3]/[4] = 1+(q^2+q^-2)^-1, item 5 magic-closure lists and Q_α kink, in tetrahedral-simplicial-network-saturation.lean; q0 values kept out. Drift (Class C, definitional laundering of the combinatorial counts): in lean/QOU/Nuclear/ThreeDimTetrahedralVsOneDimChainSaturation.lean the chain counts are constants, 'def chainCycleRank : ℕ := 0', 'def chainTwoFacets : ℕ := 0', 'def chainNpn (Z N : ℕ) : ℕ := if 1 ≤ Z ∧ 1 ≤ N then 1 else 0' (:92-101), and the stack counts are formulas, 'def polytetStackBeta1 (T : ℕ) : ℕ := 2 * T + 1', 'def polytetStackE (T : ℕ) : ℕ := 3 * T + 3' (:230-234); no path graph or face-glued complex is built, so 'β_1 = 0', 'β_1 = 2T+1', 'E = 3V-6' are true by definition. The shell missing-port counts 12(3R^2+3R+1), 6(R+1)(R+2) appear only as bare polynomial identities ('4 * (10 * rad ^ 3 + ...) - 2 * (...) = 12 * (...)') with no cuboctahedral/tetrahedral shell; item 5 'β_1(C_m)=1, β_1(P_v)=0' is 'equatorialBeltLen N + 1 - equatorialBeltLen N = 1' and '(v - 1) + 1 - v = 0'. Also wording: .md calls Z* the 'maximizer of c_sym(A-2Z)^2 + c_C Z^2' but Lean (and the narrative's completed square) show it maximizes B_iso = a_V A - c_sym(A-2Z)^2 - c_C Z^2, i.e. minimizes the stated expression. Fix: either build the graphs (SimpleGraph path/cycle/stack, shell port count by Finset.card) so the counts are theorems, or narrow the .md to say these counts are the stated formulas and only the arithmetic consequences are proved; correct 'maximizer' to 'minimizer' (or name B_iso)."
+      },
+      {
+        "field_hash": {
+          "md": "7dfa7eec5fa6",
+          "ts": "d15443897f97",
+          "lean": "5a800c0158cd",
+          "lean_statement": "bbab4392919a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:36.698Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "tetrahedral-simplicial-network-saturation.lean theorem tetrahedral_simplicial_network_saturation: .md preamble declares simplex counts as stated formulas, and Lean proves the identities/inequalities on them: item1 n_pn=1, bond sum = A-1, beta1=0, F=T=0, isobaric flatness of chain1DBinding=(Z+N-2)b_like+B2, n_pn/A<eps, B_tree/A<B2, 68/100 bound under B_sat>=19/5 B2; item2 alphaTetCounts=(4,6,4,1,3,4), Euler 1, stack E=3V-6, beta1=2T+1, 2F_int+F_bdry=4T, decidable FCC checks (pairwise distSq 2, Nodup Wigner colours, hinge [(0,0,0),(1,1,0)], 12 neighbours with no 4-clique = no 5-clique with origin); item3 B_strong/A bound, 153/50 and >3 w1 at rho>=6/5, port deficits 12(3R^2+3R+1) and 6(R+1)(R+2), quartet bound, (Z+N)^2-4ZN, weight sum, Z*=2c_sym A/(4c_sym+c_C) strict maximiser in (0,A/2); item4 Sherman-Morrison identity and <alpha/beta ceiling, kenyonRhoSq=1+(q^2+q^-2)^-1 for q>0, q0 enclosures labelled evaluation; item5 closures lists, Magic(K)=localTetrahedralClosure(K-1)+2(K+1) for K>=3, hoop/arc cycle ranks, Q_alpha kink +-(dBp+dBn) and 2(dBp+dBn). Narrative explains each step (port counting, completing the square, telescoping). lean-verify sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

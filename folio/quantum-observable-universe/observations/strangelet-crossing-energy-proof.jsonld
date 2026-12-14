@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy",
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition"
   ],
+  "leanRef": "qou:QOU.Observations.strangelet_crossing_energy_unit",
   "text": "strangelet-crossing-energy-proof.md",
   "provenance": "authored"
 }

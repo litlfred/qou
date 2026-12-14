@@ -12,10 +12,10 @@
   ],
   "label": "prf:b1-soft-sharpness-theorem",
   "kind": "proof",
-  "title": "Proof of non-vanishing of the depth-2 Borel regulator for non-real shape parameters",
+  "title": "Argument for non-vanishing of the depth-2 Borel regulator for non-real shape parameters",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-b1-soft-sharpness-theorem",
-    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/conj-b1-soft-sharpness-theorem",
+    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
   ],
   "cites": [

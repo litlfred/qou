@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "93207893ef39",
+          "ts": "526780917760",
+          "lean": "8caa4248e4c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:02:58.203Z",
+        "reviewed_sha": "a64d4ba27daa4d118b87ee749a31a7b5c73bd1e3",
+        "notes": "Independent agreement review (reviewer did not author). Item 1: tetrahedral_drift_cancels_and_isotropic and unimodular_uniaxial_cometric. Item 2: sweedler_geometric_mean_unique (linearly, strictly ordered CommRing; (M_Z s^7)^2 = M_Z M_R and uniqueness among positive x). Item 3: euler is the R-linear map T n -> n T n; euler_leibniz; euler_quantum_pressure_identities gives all five displayed identities (hbar hbarbar = Q_bulk = -q hbar^2, E(-Q_bulk) = h, E(h) = d, E(hbar) = q^-1, -Q_bulk q^-2 = (q-1)^2 q^-3). Narrative proof explains (monomial check for Leibniz, coordinate sign counts for the second moment). Compiled here: lean-direct-cone -j 1 QOU.StandardModel.TransferChannelAndQuantumPressureCalculus (1/1); no sorry, no custom axiom."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T19:02:58.203Z"
+}

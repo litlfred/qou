@@ -1,0 +1,52 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:unified-2548-nuclide-topological-atlas-weld-comparison",
+  title:
+    "Proton-anchored zero-parameter evaluation of the unified $2{,}548$-nuclide ($A = 2\\dots 270$) simplicial topological atlas weld across $1{,}119$ exothermic $Q_\\alpha$ emitters, $1{,}013$ isobaric $Q_{\\beta^-}$ transitions including ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$, and ${}^8\\mathrm{Be} / {}^5\\mathrm{He} / {}^5\\mathrm{Li}$ unbound resonances",
+  interprets: "thm:unified-2548-nuclide-topological-atlas-weld",
+  uses: [
+    "conj:unified-2548-nuclide-topological-atlas-weld",
+    "prop:simplicial-jm4-topological-regime-boundary",
+    "thm:droplet-isobaric-and-davies-nix-slope-laws",
+    "thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
+  ],
+  cites: [
+    "ame2020",
+    "nubase2020",
+    "codata2022",
+    "pdg2024",
+    "wigner1937",
+    "ikeda-takigawa-horiuchi1968",
+    "saito1969",
+    "froman1957",
+    "cottingham1963",
+    "nolen-schiffer1969",
+    "davies-nix1976",
+    "walker-loud-carlson-miller2012",
+  ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/nuclear/unified_2548_nuclide_topological_atlas_weld_probe.py",
+    witness:
+      "computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json",
+    status: "verified",
+    requires: ["mpmath"],
+  },
+  tags: [
+    "simplicial-homology",
+    "nuclear-binding",
+    "alpha-decay",
+    "beta-decay",
+    "beryllium-8",
+    "tritium",
+    "comparison-boundary",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "85-dps proton-pinned zero-float64 four-arm comparison witness (`computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json`, `0` fitted parameters, `selected = none`, pre-registered in `computations/nuclear/PREREGISTRATION_unified_2548_nuclide_topological_atlas_weld.md`) for bean `qou-w8a5`: evaluates all `2,548` measured non-estimated `A >= 2` AME2020 nuclides (`A = 2..270`: `2,542` canonical bulk rows plus `3He, 4He, 4H, 4Li, 5H, 6H`), achieving `0.5604%` median (`1.1312%` mean, `0.9951%` energy-weighted, `0.005706%` nuclear rest-mass median) across all `2,548` nuclides on single-Yukawa, cutting `A = 2..11` binding median error from `14.090%` (unspliced) to `2.6396%` (`1.8818%` on `|N - Z| <= 2`; `A = 2..16` median `1.9797%`, valley `1.1865%`), certifying `B(4He) = 29.1029 MeV > 0`, `B(8Be) = 56.8477 MeV` (`+0.6164%`), `Q_alpha(8Be -> 2 4He) = +1.3580 MeV > 0`, `S_n(5He) = -2.3337 MeV < 0`, `S_p(5Li) = -2.0827 MeV < 0`, `S_n(4H) = -10.7157 MeV < 0`, `S_p(4Li) = -11.5252 MeV < 0`, self-consistent `Q_alpha` across `1,051` (`18.77%` median on single-Yukawa; `0.8289 dex` 6-emitter prolate+BCS WKB on double-Yukawa; `208Pb < 0` stable) and `1,119` exothermic emitters (`19.93%`), and unified isobaric `Q_{beta^-}` across all `1,013` measured `A >= 2` transitions (`9.745%` median, `622.58 keV` mean vs `673.89 keV` unspliced, `1,006 / 1,013` exothermic, `3H -> 3He = 24.639 keV` vs AME2020 `18.592 keV`).",
+    },
+  ],
+});

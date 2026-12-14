@@ -74,4 +74,20 @@ alias markovTrace_timeReversal := markovTrace_orientationReversal
 instance tFromTraceCyclicity : TFromTraceCyclicity n d where
   trace_reversal_invariant := markovTrace_orientationReversal
 
+/-- **Bundled package for `prop:t-from-trace-cyclicity`:** for every strand count `n`,
+    dimension `d`, Hecke representation `ρ : HeckeRep n d`, and signed braid word `w`,
+    orientation reversal `orientationReversal` (word reversal) preserves the Markov
+    character/trace, is an involution (`R² = id`), and preserves crossing count and the
+    multiset of signed generators while reversing crossing order. -/
+theorem t_from_trace_cyclicity_package (ρ : HeckeRep n d) (w : Archimedean.BraidWord n) :
+    MathlibExt.MarkovTrace.markovTrace ρ (orientationReversal w)
+      = MathlibExt.MarkovTrace.markovTrace ρ w ∧
+    orientationReversal (orientationReversal w) = w ∧
+    (orientationReversal w).length = w.length ∧
+    (orientationReversal w).Perm w :=
+  ⟨markovTrace_orientationReversal ρ w,
+    orientationReversal_involutive w,
+    orientationReversal_crossings w,
+    orientationReversal_perm w⟩
+
 end QOU.BraidsAndKnots.TFromTraceCyclicityAll

@@ -22,7 +22,7 @@
     "graded-mikusinski",
     "theorem-level"
   ],
-  "leanRef": "qou:QOU.BringsSurface.JointGaloisBraidDischarged.joint_action_discharged",
+  "leanRef": "qou:QOU.BringsSurface.JointGaloisBraidDischarged.centralCell_galois_braid_commute",
   "text": "joint-galois-braid-discharged.md",
   "provenance": "authored"
 }

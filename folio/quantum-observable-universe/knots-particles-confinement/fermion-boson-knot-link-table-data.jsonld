@@ -14,7 +14,8 @@
   "kind": "table",
   "title": "Component parity, spin-statistics classification, and particle assignments for $T(2,n)$ closures",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
+    "papers/quantum-observable-universe/blocks/conj-fermion-boson-weight"
   ],
   "tags": [
     "extracted-table"

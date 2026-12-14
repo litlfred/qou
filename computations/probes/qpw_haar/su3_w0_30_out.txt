@@ -1,0 +1,7 @@
+P8 Delta(D)=D(x)D: True
+monomials 48620
+ideal pivots 5005
+rows 799963 built in 90.7s
+weight-0 unknowns 1760
+modular rank 1760 of 1760 in 1.5s
+block 30 h(cS(c)) = 1/5797 predicted 1/5797

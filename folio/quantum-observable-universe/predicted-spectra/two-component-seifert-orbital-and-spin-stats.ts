@@ -17,7 +17,7 @@ export default theorem({
     "selection-rules",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.seifert_orbital_readout_two_component",
+    ref: "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete",
     validation: "leanok",
   },
   computation: {
@@ -46,7 +46,11 @@ export default theorem({
   ],
   proofs: ["prf:two-component-seifert-orbital-and-spin-stats"],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `seifert_orbital_readout_two_component` proves the genus, Euler-characteristic and first-Betti-number readout $g = \\ell$, $\\chi = -2\\ell$, $b_1 = 2\\ell + 1$ for the two-component closures; the remaining items (cycle structure of $\\pi(e_n)$, dipole selection rule, spin sign) are separate declarations in the same module and are not part of this one." },
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "Bundled all four items in `two-component-seifert-orbital-and-spin-stats.lean` (`two_component_seifert_orbital_and_spin_stats_complete`), deriving $g = \\ell$ and $b_1 = 2\\ell + 1$ from the connected bordered disk-band cellular Seifert surface (`SeifertDiskBandComplex`) and deriving $\\varepsilon_{2\\pi}(2j) = (-1)^{m_{\\mathrm{matter}}}$ by induction over iterated `IsAdmissibleClebschGordan` couplings (`IteratedClebschGordanSpin`).",
+    },
     {
       kind: "note",
       date: "2026-11-28",

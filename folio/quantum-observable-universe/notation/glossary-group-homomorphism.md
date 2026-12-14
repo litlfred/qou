@@ -1,1 +1,1 @@
-**:defterm[Group homomorphism]{#group-homomorphism}.** A group homomorphism $f \colon G \to H$ is a map with $f(1) = 1$ and $f(gh) = f(g) f(h)$; Mathlib uses monoid homomorphisms, which between groups also preserve inverses.
+**:defterm[Group homomorphism]{#group-homomorphism}.** A group homomorphism $f \colon G \to H$ is a map with $f(1) = 1$ and $f(gh) = f(g) f(h)$; between groups these two identities automatically force $f(g^{-1}) = f(g)^{-1}$.

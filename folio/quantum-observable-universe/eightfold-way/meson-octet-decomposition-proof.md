@@ -20,12 +20,10 @@ $\operatorname{im} p = \operatorname{im} c$, which is one-dimensional, and
 $e(1-p) = 0$, so $\operatorname{im}(1-p) \subseteq \ker e$; since $e$ is
 onto $\mathbf{1}$, $\dim \ker e = 9 - 1 = 8$ and the inclusion is an
 equality. Hence $V \otimes V^* = \operatorname{im} c \oplus \ker e$, of
-dimensions $1 + 8 = 9$. Only the idempotent algebra is used, and it holds in
-any $k$-linear category; it is checked in Lean in
-`QOU.Eightfold.TraceSplitting`. At $q = 1$, $V \otimes V^* = \operatorname{End}(V)$,
-$c(1) = \mathrm{id}$ and $e = \operatorname{tr}$, so the splitting is
-$X = \tfrac13 \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac13\operatorname{tr}(X)\,\mathrm{id})$,
-checked in `QOU.EightfoldWay.MesonOctetTracelessSplit`.
+dimensions $1 + 8 = 9$. The idempotent decomposition holds in any $k$-linear
+category, while the rank--nullity count $\dim \ker e = 8$ uses the vector-space dimension just given. At $q = 1$, $V \otimes V^* = \operatorname{End}(V)$,
+$c(1) = \mathrm{id}$ and $e = \operatorname{tr}$, so the splitting reduces to
+$X = \tfrac13 \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac13\operatorname{tr}(X)\,\mathrm{id})$.
 
 *Weights.* The weights of $V$ in the coordinates of
 [the $A_2$ proposition](#prop:a2-from-three-strands) are $w_u = (1,0)$,

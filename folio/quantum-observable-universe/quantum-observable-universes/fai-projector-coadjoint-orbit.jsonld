@@ -12,7 +12,7 @@
   ],
   "label": "lem:fai-projector-coadjoint-orbit",
   "kind": "lemma",
-  "title": "Rank-1 projectors embed $\\mathbb{P}(V)$ as a coadjoint orbit in $\\mathrm{Ad}(A)$",
+  "title": "Rank-1 projectors give an involution and land in one adjoint orbit in $\\mathrm{Ad}(A)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-involutive-structure"
   ],
@@ -25,7 +25,7 @@
     "involution",
     "categorical-trace"
   ],
-  "leanRef": "qou:QOU.Core.fai_projector_coadjoint_orbit",
+  "leanRef": "qou:QOU.Core.fai_projector_involution_and_orbit",
   "text": "fai-projector-coadjoint-orbit.md",
   "provenance": "authored"
 }

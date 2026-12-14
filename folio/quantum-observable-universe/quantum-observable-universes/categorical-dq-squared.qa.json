@@ -1264,6 +1264,42 @@
         "severity": "major",
         "evidence": "This is the same defect as prop:dq-squared. The \"iff [ξ,α] = 0\" claim fails (ω_V ∧ [ξ,α] can vanish with [ξ,α] ≠ 0), and the middle-term computation is asserted. It duplicates prop:dq-squared with a different formula (ω_V∧[ξ,α] here, dΘ∧ℒ_ξα there), so consolidate the two.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "80b1d9bc09ce",
+          "ts": "5933e823e3e8",
+          "lean": "780c4a0a2bb4",
+          "lean_statement": "27cf06fdedae"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:14.134Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "minor",
+        "evidence": "categorical-dq-squared.md:9 'a horizontal form alpha has pi_V d alpha = Theta_A wedge [xi, alpha] ... So d_q^2 alpha = 0 whenever q = 1 or [xi, alpha] = 0, and on xi-invariant horizontal forms d_q reduces to q^-1 d and d_q^2 = 0'; categorical-dq-squared.lean:23-25 'theorem categorical_dq_squared (d πV : Module.End R M) (hd : d * d = 0) (q : Rˣ) (α : M) : dq d πV ↑q⁻¹ (dq d πV ↑q⁻¹ α) = (1 - ↑q⁻¹) • (↑q⁻¹ • d (πV (d α)) + (1 - ↑q⁻¹) • πV (d (πV (d α))))' and :30-31 'categorical_dq_squared_vanishes ... (h : q = 1 ∨ πV (d α) = 0)'",
+        "notes": "The first paragraph agrees exactly: expansion over any commutative ring from d^2 = 0 alone, and both vanishing cases (q = 1, pi_V d alpha = 0); narrative proof gives the same a/b expansion argument. But the second paragraph of the statement (pi_V = Theta wedge iota_xi, the Cartan-formula identity pi_V d alpha = Theta wedge [xi, alpha] for horizontal alpha, and the xi-invariant reduction d_q = q^-1 d) has no Lean counterpart - Lean's pi_V is an arbitrary endomorphism with no xi, Theta or L_xi (class B, partial). Smallest fix: strengthen the Lean with abstract theta, iota, L := iota*d + d*iota, piV = theta*iota and prove iota alpha = 0 -> piV (d alpha) = theta (L alpha), giving the [xi, alpha] = 0 vanishing case; or narrow by moving paragraph 2 to a remark. Also the .ts authorNote still calls the Lean an archimedean specialisation over R; the Lean is generic."
+      },
+      {
+        "field_hash": {
+          "md": "f89be067b41a",
+          "ts": "02870186415d",
+          "lean": "780c4a0a2bb4",
+          "lean_statement": "27cf06fdedae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:18.246Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "notes": "Compared .md d_q²α = (1−q⁻¹)(q⁻¹dβ + (1−q⁻¹)π_V dβ), β = π_V dα, for d² = 0, π_V arbitrary, q ∈ R^× with categorical_dq_squared (Module.End, hd : d*d = 0, q : Rˣ) and the vanishing corollary; same generality and conclusion. Lean expands via dq_sq; narrative explains the four-term expansion, removal of the d² terms and the two vanishing cases, matching the Lean."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2424,6 +2460,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:14.800Z",
+  "updated_at": "2026-12-08T00:35:18.246Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

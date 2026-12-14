@@ -1,0 +1,167 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "greene2024",
+  "type": "article-journal",
+  "title": "UNCOVER Spectroscopy Confirms the Surprising Ubiquity of Active Galactic Nuclei in Red Sources at z > 5",
+  "author": [
+    {
+      "family": "Greene",
+      "given": "Jenny E."
+    },
+    {
+      "family": "Labbé",
+      "given": "Ivo"
+    },
+    {
+      "family": "Goulding",
+      "given": "Andy D."
+    },
+    {
+      "family": "Furtak",
+      "given": "Lukas J."
+    },
+    {
+      "family": "Chemerynska",
+      "given": "Iryna"
+    },
+    {
+      "family": "Kokorev",
+      "given": "Vasily"
+    },
+    {
+      "family": "Dayal",
+      "given": "Pratika"
+    },
+    {
+      "family": "Volonteri",
+      "given": "Marta"
+    },
+    {
+      "family": "Williams",
+      "given": "Christina C."
+    },
+    {
+      "family": "Wang",
+      "given": "Bingjie"
+    },
+    {
+      "family": "Setton",
+      "given": "David J."
+    },
+    {
+      "family": "Burgasser",
+      "given": "Adam J."
+    },
+    {
+      "family": "Bezanson",
+      "given": "Rachel"
+    },
+    {
+      "family": "Atek",
+      "given": "Hakim"
+    },
+    {
+      "family": "Brammer",
+      "given": "Gabriel"
+    },
+    {
+      "family": "Cutler",
+      "given": "Sam E."
+    },
+    {
+      "family": "Feldmann",
+      "given": "Robert"
+    },
+    {
+      "family": "Fujimoto",
+      "given": "Seiji"
+    },
+    {
+      "family": "Glazebrook",
+      "given": "Karl"
+    },
+    {
+      "family": "de Graaff",
+      "given": "Anna"
+    },
+    {
+      "family": "Khullar",
+      "given": "Gourav"
+    },
+    {
+      "family": "Leja",
+      "given": "Joel"
+    },
+    {
+      "family": "Marchesini",
+      "given": "Danilo"
+    },
+    {
+      "family": "Maseda",
+      "given": "Michael V."
+    },
+    {
+      "family": "Matthee",
+      "given": "Jorryt"
+    },
+    {
+      "family": "Miller",
+      "given": "Tim B."
+    },
+    {
+      "family": "Naidu",
+      "given": "Rohan P."
+    },
+    {
+      "family": "Nanayakkara",
+      "given": "Themiya"
+    },
+    {
+      "family": "Oesch",
+      "given": "Pascal A."
+    },
+    {
+      "family": "Pan",
+      "given": "Richard"
+    },
+    {
+      "family": "Papovich",
+      "given": "Casey"
+    },
+    {
+      "family": "Price",
+      "given": "Sedona H."
+    },
+    {
+      "family": "van Dokkum",
+      "given": "Pieter"
+    },
+    {
+      "family": "Weaver",
+      "given": "John R."
+    },
+    {
+      "family": "Whitaker",
+      "given": "Katherine E."
+    },
+    {
+      "family": "Zitrin",
+      "given": "Adi"
+    }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        3,
+        1
+      ]
+    ]
+  },
+  "volume": "964",
+  "issue": "1",
+  "page": "39",
+  "DOI": "10.3847/1538-4357/ad1e5f",
+  "URL": "https://arxiv.org/abs/2309.05714"
+}

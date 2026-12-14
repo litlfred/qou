@@ -10,13 +10,13 @@ Formalizes the 5-step categorical construction of an atom from
 `confinement_universality` records that the crossing coefficients do not depend on the
 photon polarization parameters. This is true by definition: `crossingCoeffsWithPol`
 discards its polarization argument (definitional reading of
-`prop:confinement-universality`, owner E1 = (a), 2026-11-15).
+`rem:confinement-universality`, owner E1 = (a), 2026-11-15).
 
 ## References
 
 - [def:derived-atom]
 - [conj:four-term-pair-nucleon]
-- [prop:confinement-universality]
+- [rem:confinement-universality]
 -/
 
 namespace QOU.Interactions

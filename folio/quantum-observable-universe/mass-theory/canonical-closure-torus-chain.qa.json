@@ -491,6 +491,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "curvature_floor is omega on naturals: it assumes mu = A+1, knotted = A and mu + knotted <= b, and concludes 2A+1 <= b. The chain form, component count, connected-sum decomposition, bridge number and curvature infimum are not formalised (no braid closure or bridge number in Lean here); the hypotheses carry the claim."
+      },
+      {
+        "field_hash": {
+          "md": "86503f287ab7",
+          "ts": "5ad179529dd1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:28:21.672Z",
+        "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
+        "evidence": "conjecture(), tracking qou-72du; lean ref and lean-formalised tag removed from .ts; statement 'What is proved' and proof.md last paragraph say chain form, component count, bridge bound unformalised and topological inputs cited with unchecked locators. No proved-claim backed only by curvature_floor.",
+        "notes": "Pass as honest conjecture. Stale: canonical-closure-torus-chain.jsonld:34,37 still carry lean-formalised + leanRef curvature_floor (regenerate); .ts JSDoc lines 10-14 still say bookkeeping is in Lean."
       }
     ],
     "proof-substantive": [
@@ -1926,5 +1942,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:12:32.101Z"
+  "updated_at": "2026-12-14T14:28:21.672Z"
 }

@@ -319,6 +319,235 @@ theorem classicalJonesAtOne_selectivity :
 
 end RossoJonesAndSelectivity
 
+/-! ## Section 3b: the ring-level linchpin identities
+
+The `[10]_q` / Alexander / Burau / Rosso–Jones identities, stated over a commutative ring. The
+inverse `q⁻¹` is `Ring.inverse q` (the inverse `qIntBal` already uses), a quotient `a / b` is
+`a * Ring.inverse b`, and every nonvanishing hypothesis `x ≠ 0` of the field statements is
+`IsUnit x` (equivalent over a field). Each field statement follows by `isUnit_iff_ne_zero` and
+`Ring.inverse_eq_inv'`. -/
+
+section RingLevelLinchpin
+
+variable {R : Type*} [CommRing R]
+
+/-- A unit `q − q⁻¹` forces `q` to be a unit (otherwise `Ring.inverse q = 0`). -/
+theorem isUnit_of_isUnit_sub_ringInverse {q : R} (hsub : IsUnit (q - Ring.inverse q)) :
+    IsUnit q := by
+  by_contra h
+  rw [Ring.inverse_non_unit q h, sub_zero] at hsub
+  exact h hsub
+
+/-- If `a * b = 1` then `Ring.inverse a = b`. -/
+theorem ringInverse_eq_of_mul_eq_one {a b : R} (hab : a * b = 1) : Ring.inverse a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b hab
+  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [hab, mul_one]
+    _ = (Ring.inverse a * a) * b := by ring
+    _ = b := by rw [Ring.inverse_mul_cancel a ha, one_mul]
+
+/-- `(q − q⁻¹) [n]_q = qⁿ − q⁻ⁿ` over a commutative ring, for `q − q⁻¹` a unit. -/
+theorem mul_qIntBal_eq_sub (q : R) (hsub : IsUnit (q - Ring.inverse q)) (n : ℕ) :
+    (q - Ring.inverse q) * qIntBal q n = q ^ n - Ring.inverse q ^ n := by
+  simp only [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  rw [mul_comm, mul_assoc, Ring.inverse_mul_cancel _ hsub, mul_one]
+
+/-- `[n]_q` is the unique `p` with `(q − q⁻¹) p = qⁿ − q⁻ⁿ`. -/
+theorem qIntBal_eq_of_mul_eq_sub (q : R) (hsub : IsUnit (q - Ring.inverse q)) (n : ℕ) (p : R)
+    (hp : (q - Ring.inverse q) * p = q ^ n - Ring.inverse q ^ n) : qIntBal q n = p :=
+  hsub.mul_left_cancel ((mul_qIntBal_eq_sub q hsub n).trans hp.symm)
+
+/-- `Δ_{T(3,5)}(q²)` as the torus-knot Alexander quotient
+`(q − q⁻¹)(q¹⁵ − q⁻¹⁵) / ((q³ − q⁻³)(q⁵ − q⁻⁵))`, over a commutative ring. -/
+theorem deltaT35_at_q_sq (q : R) (hq : IsUnit q)
+    (hq3 : IsUnit (q ^ 3 - Ring.inverse q ^ 3)) (hq5 : IsUnit (q ^ 5 - Ring.inverse q ^ 5)) :
+    (q - Ring.inverse q) * (q ^ 15 - Ring.inverse q ^ 15) *
+        Ring.inverse ((q ^ 3 - Ring.inverse q ^ 3) * (q ^ 5 - Ring.inverse q ^ 5)) =
+      deltaT35Laurent q (Ring.inverse q) := by
+  rw [mul_comm _ (Ring.inverse _), Ring.inverse_mul_eq_iff_eq_mul _ _ _ (hq3.mul hq5)]
+  exact (deltaT35Laurent_cleared q _ (Ring.mul_inverse_cancel q hq)).symm
+
+/-- `Δ_{T(3,5)}(q⁴)` as the skein Alexander quotient
+`(q² − q⁻²)(q³⁰ − q⁻³⁰) / ((q⁶ − q⁻⁶)(q¹⁰ − q⁻¹⁰))`, over a commutative ring. -/
+theorem deltaT35_at_q_fourth (q : R) (hq : IsUnit q)
+    (hq6 : IsUnit (q ^ 6 - Ring.inverse q ^ 6)) (hq10 : IsUnit (q ^ 10 - Ring.inverse q ^ 10)) :
+    (q ^ 2 - Ring.inverse q ^ 2) * (q ^ 30 - Ring.inverse q ^ 30) *
+        Ring.inverse ((q ^ 6 - Ring.inverse q ^ 6) * (q ^ 10 - Ring.inverse q ^ 10)) =
+      deltaT35SkeinLaurent q (Ring.inverse q) := by
+  rw [mul_comm _ (Ring.inverse _), Ring.inverse_mul_eq_iff_eq_mul _ _ _ (hq6.mul hq10)]
+  exact (deltaT35SkeinLaurent_cleared q _ (Ring.mul_inverse_cancel q hq)).symm
+
+/-- The `(2,1)` Hecke block of `σ₀σ₁` in Young seminormal form, `⎡ 0  q ⎤ ⎣ −q⁻¹  −1 ⎦`, over a
+commutative ring (`QOU.Braiding.WeakVertexT35.stdGen_M` over a field). -/
+noncomputable def heckeM21 (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![0, q; -Ring.inverse q, -1]
+
+/-- The `(2,1)` character of `T(3,5) = (σ₀σ₁)⁵` is `−1`, independent of the unit `q`. -/
+theorem trace_heckeM21_pow_five (q : R) (hq : IsUnit q) : (heckeM21 q ^ 5).trace = -1 := by
+  have hqu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  simp only [heckeM21, pow_succ, pow_zero, Matrix.one_fin_two, Matrix.mul_fin_two,
+    Matrix.trace_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+  linear_combination (-5 * q * Ring.inverse q) * hqu
+
+/-- **3-strand reduced Burau determinant of `T(3,5)` from `H₃(q)`**, over a commutative ring:
+`det(1 − q¹⁰ M) = 1 + q¹⁰ + q²⁰` and `(1 − q¹⁰) det(1 − q¹⁰ M) = 1 − q³⁰` for the `(2,1)` block
+`M = σ₀σ₁`. -/
+theorem burau_det_T35_from_hecke (q : R) (hq : IsUnit q) :
+    Matrix.det (1 - (q ^ 10) • heckeM21 q) = 1 + q ^ 10 + q ^ 20 ∧
+    (1 - q ^ 10) * Matrix.det (1 - (q ^ 10) • heckeM21 q) = 1 - q ^ 30 := by
+  have hqu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hdet : Matrix.det (1 - (q ^ 10) • heckeM21 q) = 1 + q ^ 10 + q ^ 20 := by
+    rw [Matrix.det_fin_two]
+    simp only [heckeM21, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq,
+      Matrix.one_apply_ne, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, smul_eq_mul, ne_eq,
+      not_false_eq_true, one_ne_zero, zero_ne_one]
+    linear_combination q ^ 20 * hqu
+  exact ⟨hdet, by rw [hdet]; ring⟩
+
+/-- `[9]_q`, `[10]_q` are their division-free Laurent sums, and
+`(q¹⁰ − q⁻¹⁰)(q + q⁻¹)/(q − q⁻¹) = [10]_q [2]_q`, over a commutative ring. -/
+theorem qIntBal_9_10_laurent_and_cyclotomic (q : R) (hsub : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 9 = qInt9Laurent q (Ring.inverse q) ∧
+    qIntBal q 10 = qInt10Laurent q (Ring.inverse q) ∧
+    (q ^ 10 - Ring.inverse q ^ 10) * Ring.inverse (q - Ring.inverse q) = qIntBal q 10 ∧
+    (q ^ 10 - Ring.inverse q ^ 10) * (q + Ring.inverse q) * Ring.inverse (q - Ring.inverse q) =
+      qIntBal q 10 * qIntBal q 2 := by
+  have hqu : q * Ring.inverse q = 1 :=
+    Ring.mul_inverse_cancel q (isUnit_of_isUnit_sub_ringInverse hsub)
+  have h10def : (q ^ 10 - Ring.inverse q ^ 10) * Ring.inverse (q - Ring.inverse q) =
+      qIntBal q 10 := rfl
+  have h2 : qIntBal q 2 = q + Ring.inverse q :=
+    qIntBal_eq_of_mul_eq_sub q hsub 2 _ (by ring)
+  refine ⟨qIntBal_eq_of_mul_eq_sub q hsub 9 _ (mul_qInt9Laurent_eq_sub_pow9 q _ hqu),
+    qIntBal_eq_of_mul_eq_sub q hsub 10 _ (mul_qInt10Laurent_eq_sub_pow10 q _ hqu), h10def, ?_⟩
+  rw [h2, ← h10def]
+  ring
+
+/-- **`U_q(sl₂)` Clebsch–Gordan expansion** `[9]_q [10]_q = [2]_q + [4]_q + ⋯ + [18]_q`, over a
+commutative ring, for `q − q⁻¹` a unit. -/
+theorem qIntBal_nine_mul_ten_clebsch_gordan (q : R) (hsub : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 9 * qIntBal q 10 =
+      qIntBal q 2 + qIntBal q 4 + qIntBal q 6 + qIntBal q 8 + qIntBal q 10 +
+        qIntBal q 12 + qIntBal q 14 + qIntBal q 16 + qIntBal q 18 := by
+  have hqu : q * Ring.inverse q = 1 :=
+    Ring.mul_inverse_cancel q (isUnit_of_isUnit_sub_ringInverse hsub)
+  apply (hsub.pow 2).mul_left_cancel
+  have h := mul_qIntBal_eq_sub q hsub
+  set u := Ring.inverse q with hu
+  calc (q - u) ^ 2 * (qIntBal q 9 * qIntBal q 10)
+      = ((q - u) * qIntBal q 9) * ((q - u) * qIntBal q 10) := by ring
+    _ = (q - u) * ((q - u) * qIntBal q 2 + (q - u) * qIntBal q 4 + (q - u) * qIntBal q 6 +
+          (q - u) * qIntBal q 8 + (q - u) * qIntBal q 10 + (q - u) * qIntBal q 12 +
+          (q - u) * qIntBal q 14 + (q - u) * qIntBal q 16 + (q - u) * qIntBal q 18) := by
+        simp only [h]
+        linear_combination (q ^ 17 + q ^ 15 + q ^ 13 + q ^ 11 - q ^ 9 * u ^ 8 + q ^ 9 -
+          q ^ 8 * u ^ 9 - q ^ 8 * u ^ 7 - q ^ 7 * u ^ 8 - q ^ 7 * u ^ 6 + q ^ 7 - q ^ 6 * u ^ 7 -
+          q ^ 6 * u ^ 5 - q ^ 5 * u ^ 6 - q ^ 5 * u ^ 4 + q ^ 5 - q ^ 4 * u ^ 5 - q ^ 4 * u ^ 3 -
+          q ^ 3 * u ^ 4 - q ^ 3 * u ^ 2 + q ^ 3 - q ^ 2 * u ^ 3 - q ^ 2 * u - q * u ^ 2 +
+          u ^ 17 + u ^ 15 + u ^ 13 + u ^ 11 + u ^ 9 + u ^ 7 + u ^ 5 + u ^ 3) * hqu
+    _ = (q - u) ^ 2 * (qIntBal q 2 + qIntBal q 4 + qIntBal q 6 + qIntBal q 8 + qIntBal q 10 +
+          qIntBal q 12 + qIntBal q 14 + qIntBal q 16 + qIntBal q 18) := by ring
+
+/-- Classical limit of the guarded force-carrier tree complexity over a commutative ring:
+`1 · qIntBalCl 1 9 · qIntBalCl 1 10 = 90`. -/
+theorem tree_complexity_at_one :
+    (1 : R) * qIntBalCl (1 : R) 9 * qIntBalCl (1 : R) 10 = 90 := by
+  simp only [qIntBalCl_one]
+  norm_num
+
+/-- General 3-irrep weighted trace on `T(3, 5) = (σ₀ σ₁)⁵ ∈ H₃(q)`, over a commutative ring:
+`w₃ χ_{(3)} + w₂₁ χ_{(2,1)} + w₁₁₁ χ_{(1,1,1)}`, with the `(2,1)` block `heckeM21 q` of `σ₀σ₁`.
+Over a field and `q ≠ 0`, `heckeM21 q` is `stdGen0 q * stdGen1 q` of
+`QOU.Braiding.WeakVertexT35` (`stdGen_M` and `Ring.inverse_eq_inv'`). -/
+noncomputable def t35WeightedTrace (q w3 w21 w111 : R) : R :=
+  w3 * q ^ 10 + w21 * (heckeM21 q ^ 5).trace + w111 * Ring.inverse q ^ 10
+
+/-- `t35WeightedTrace q w3 w21 w111 = w3 q¹⁰ − w21 + w111 q⁻¹⁰` for a unit `q`. -/
+theorem t35WeightedTrace_eq (q w3 w21 w111 : R) (hq : IsUnit q) :
+    t35WeightedTrace q w3 w21 w111 = w3 * q ^ 10 - w21 + w111 * Ring.inverse q ^ 10 := by
+  unfold t35WeightedTrace
+  rw [trace_heckeM21_pow_five q hq]
+  ring
+
+/-- **Exact characterization of the `[10]_q` collapse in `H₃(q)`**, over a commutative ring in
+which `2` and `2²⁰ − 1 = 1048575` are units (any characteristic-zero field): a weight triple
+satisfies `t35WeightedTrace q w3 w21 w111 = q¹⁰ − q⁻¹⁰` for every unit `q` **iff**
+`(w3, w21, w111) = (1, 0, −1)`. -/
+theorem t35_weighted_trace_eq_binomial_iff (w3 w21 w111 : R) (h2 : IsUnit (2 : R))
+    (hN : IsUnit (1048575 : R)) :
+    (∀ q : R, IsUnit q → t35WeightedTrace q w3 w21 w111 = q ^ 10 - Ring.inverse q ^ 10) ↔
+      (w3 = 1 ∧ w21 = 0 ∧ w111 = -1) := by
+  constructor
+  · intro hall
+    set h := Ring.inverse (2 : R) with hh
+    have h2h : (2 : R) * h = 1 := Ring.mul_inverse_cancel 2 h2
+    have hinvh : Ring.inverse h = 2 := ringInverse_eq_of_mul_eq_one (by rw [mul_comm, h2h])
+    have hab : (2 : R) ^ 10 * h ^ 10 = 1 := by rw [← mul_pow, h2h, one_pow]
+    have E1 := hall 1 isUnit_one
+    rw [t35WeightedTrace_eq 1 w3 w21 w111 isUnit_one, Ring.inverse_one] at E1
+    have E2 := hall 2 h2
+    rw [t35WeightedTrace_eq 2 w3 w21 w111 h2, ← hh] at E2
+    have hhu : IsUnit h := isUnit_of_mul_eq_one h 2 (by rw [mul_comm, h2h])
+    have E3 := hall h hhu
+    rw [t35WeightedTrace_eq h w3 w21 w111 hhu, hinvh] at E3
+    have h1023 : IsUnit (1023 : R) :=
+      isUnit_of_mul_isUnit_left (y := (1025 : R)) (by norm_num; exact hN)
+    have k21 : (1023 : R) * 1023 * w21 = 0 := by
+      linear_combination (2 : R) ^ 10 * (E2 + E3 - ((2 : R) ^ 10 + h ^ 10) * E1) - w21 * hab
+    have hw21 : w21 = 0 := ((h1023.mul h1023).mul_right_eq_zero).mp k21
+    have kd : (1048575 : R) * (w3 - w111 - 2) = 0 := by
+      linear_combination (2 : R) ^ 10 * (E2 - E3) + (w3 - w111 - 2) * hab
+    have hdiff : w3 - w111 - 2 = 0 := (hN.mul_right_eq_zero).mp kd
+    have k3 : (2 : R) * (w3 - 1) = 0 := by linear_combination E1 + hw21 + hdiff
+    have hw3 : w3 = 1 := sub_eq_zero.mp ((h2.mul_right_eq_zero).mp k3)
+    refine ⟨hw3, hw21, ?_⟩
+    linear_combination hw3 - hdiff
+  · rintro ⟨rfl, rfl, rfl⟩ q hq
+    rw [t35WeightedTrace_eq q 1 0 (-1) hq]
+    ring
+
+/-- Under any `N = 2` Temperley–Lieb / Convention-D trace (`w111 = 0`), `t35WeightedTrace` never
+collapses to `q¹⁰ − q⁻¹⁰` for all units `q`, over a nontrivial commutative ring in which `2` and
+`1048575` are units. -/
+theorem t35_rowCap_excludes_binomial [Nontrivial R] (w3 w21 : R) (h2 : IsUnit (2 : R))
+    (hN : IsUnit (1048575 : R)) :
+    ¬ (∀ q : R, IsUnit q → t35WeightedTrace q w3 w21 0 = q ^ 10 - Ring.inverse q ^ 10) := by
+  intro hall
+  have ⟨_, _, h111⟩ := (t35_weighted_trace_eq_binomial_iff w3 w21 0 h2 hN).mp hall
+  exact one_ne_zero (neg_eq_zero.mp h111.symm)
+
+/-- **Exact `U_q(sl₃)` Rosso–Jones / HOMFLY-PT closed form for `T(3, 5)`**, over a commutative
+ring: with `d_{(3)} = [4][5]/[2]`, `d_{(2,1)} = [2][4]`, `d_{(1,1,1)} = 1`, normalised by `[3]`,
+the weighted characters give `homflySl3T35Unframed q q⁻¹`. -/
+theorem homflySl3_T35_exact (q : R) (hsub : IsUnit (q - Ring.inverse q))
+    (hq2 : IsUnit (qIntBal q 2)) (hq3 : IsUnit (qIntBal q 3)) :
+    ((qIntBal q 4 * qIntBal q 5 * Ring.inverse (qIntBal q 2)) * q ^ 10 -
+        (qIntBal q 2 * qIntBal q 4) + Ring.inverse q ^ 10) * Ring.inverse (qIntBal q 3) =
+      homflySl3T35Unframed q (Ring.inverse q) := by
+  have hqu : q * Ring.inverse q = 1 :=
+    Ring.mul_inverse_cancel q (isUnit_of_isUnit_sub_ringInverse hsub)
+  set u := Ring.inverse q with hu
+  have hb2 : qIntBal q 2 = q + u := qIntBal_eq_of_mul_eq_sub q hsub 2 _ (by ring)
+  have hb3 : qIntBal q 3 = q ^ 2 + 1 + u ^ 2 :=
+    qIntBal_eq_of_mul_eq_sub q hsub 3 _ (by linear_combination (-q + u) * hqu)
+  have hb4 : qIntBal q 4 = (q + u) * (q ^ 2 + u ^ 2) :=
+    qIntBal_eq_of_mul_eq_sub q hsub 4 _ (by ring)
+  have hb5 : qIntBal q 5 = q ^ 4 + q ^ 2 + 1 + u ^ 2 + u ^ 4 :=
+    qIntBal_eq_of_mul_eq_sub q hsub 5 _ (by linear_combination (-q ^ 3 - q + u ^ 3 + u) * hqu)
+  have hdiv2 : qIntBal q 4 * qIntBal q 5 * Ring.inverse (qIntBal q 2) =
+      (q ^ 2 + u ^ 2) * (q ^ 4 + q ^ 2 + 1 + u ^ 2 + u ^ 4) := by
+    rw [mul_comm _ (Ring.inverse _), Ring.inverse_mul_eq_iff_eq_mul _ _ _ hq2, hb4, hb5, hb2]
+    ring
+  rw [hdiv2, mul_comm _ (Ring.inverse _), Ring.inverse_mul_eq_iff_eq_mul _ _ _ hq3, hb2, hb4, hb3]
+  unfold homflySl3T35Unframed
+  linear_combination ((q ^ 11 * u ^ 3 + 2 * q ^ 11 * u + q ^ 10 * u ^ 2 + 2 * q ^ 10 +
+    q ^ 9 * u ^ 5 + q ^ 9 * u ^ 3 + q ^ 9 * u + q ^ 8 * u ^ 4 + q ^ 8 * u ^ 2 + q ^ 8 +
+    q ^ 7 * u ^ 3 + q ^ 6 * u ^ 2 + q ^ 5 * u + q ^ 4 - 2 * q ^ 2 - q * u ^ 7 + q * u ^ 5 -
+    2 * q * u - u ^ 6 + u ^ 4 - 2 * u ^ 2 - 2)) * hqu
+
+end RingLevelLinchpin
+
 /-! ## Section 4: `U(1)_EM` Cartan-Commutant Inner Derivation, `2 ln t = -α_EM(q)`, & `c_em` Pinning -/
 
 section CartanInnerDerivationAndTwoTerm

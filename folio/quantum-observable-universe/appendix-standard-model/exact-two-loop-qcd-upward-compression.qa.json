@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ca4441591d95",
+          "ts": "ddd33fb57a8f",
+          "lean": "ca9b0f1df847"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:18:32.032Z",
+        "reviewed_sha": "0d70ca3aa651d3c648b0412b58e7b1037a534d4d",
+        "notes": "Exposition: ok. Items (1)-(4) in exact-two-loop-qcd-upward-compression.md and their narrative proofs in exact-two-loop-qcd-upward-compression-proof.md match QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master, qcd_beta_flavor_step_decrements, and cks_two_loop_upward_matching_diff (StrongCouplingBetaCascade.lean) plus QOU.Transcendental.StandardModel.qcdTwoLoopExactPotential_hasDerivAt (QCDTwoLoopExactIntegralReal.lean) 1-to-1. 0 sorry, 0 custom axioms."
+      },
+      {
+        "field_hash": {
+          "md": "ca4441591d95",
+          "ts": "d953156f4766",
+          "lean": "ca9b0f1df847"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:48:44.605Z",
+        "reviewed_sha": "77b8aacf755294fa4b8c720ef0aa5c4b55299b80",
+        "notes": "Exposition: ok. Items (1)-(4) in exact-two-loop-qcd-upward-compression.md and their narrative proofs in exact-two-loop-qcd-upward-compression-proof.md match QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master, qcd_beta_flavor_step_decrements, and cks_two_loop_upward_matching_diff (StrongCouplingBetaCascade.lean) plus QOU.Transcendental.StandardModel.qcdTwoLoopExactPotential_hasDerivAt (QCDTwoLoopExactIntegralReal.lean) 1-to-1. 0 sorry, 0 custom axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T06:48:44.605Z"
+}

@@ -5,5 +5,12 @@ export default remark({
   title: "Cemetery-vertex condensation and the JWST hydrogen cocoon",
   interprets: "conj:tilting-module-rigidity",
   uses: ["conj:tilting-module-rigidity"],
-  tags: ["cemetery-group", "tilting-module", "jwst"],
+  cites: [
+    "andersen1992",
+    "lusztig1993",
+    "bakalovkirillov2001",
+    "matthee2024",
+    "greene2024",
+  ],
+  tags: ["cemetery-group", "tilting-module", "jwst", "little-red-dots"],
 });

@@ -6,7 +6,7 @@
 $$
   |\mathrm{Tr}_W(x)| \;\le\; \sum_{i=1}^{d_q} |\lambda_i| \;\le\; d_q\,\|x\|_{\mathrm{op}} .
 $$
-Equivalently, without eigenvalues: in any orthonormal basis $e_1, \ldots, e_{d_q}$ of $W$, $\mathrm{Tr}_W(x) = \sum_i \langle e_i, x e_i\rangle$ and $|\langle e_i, x e_i\rangle| \le \|x e_i\| \le \|x\|_{\mathrm{op}}$. This is the form checked in Lean.
+Equivalently, without eigenvalues: in any orthonormal basis $e_1, \ldots, e_{d_q}$ of $W$, $\mathrm{Tr}_W(x) = \sum_i \langle e_i, x e_i\rangle$ and $|\langle e_i, x e_i\rangle| \le \|x e_i\| \le \|x\|_{\mathrm{op}}$.
 
 **Step 2 — the residual.** Step 1 applies to each of the two level-$n$ masses, and the hypothesis bounds the two norms that appear. By the triangle inequality,
 $$

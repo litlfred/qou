@@ -591,16 +591,21 @@ witness = {
 # was done and thrown away. Same cwd-assumption class as the `parents[2]` bug
 # fixed in 12 scripts, and as `ocneanu_param_from_fibre_dimension` on this branch.
 _OUT = pathlib.Path(__file__).resolve().parent / "gswz_epsm_descent_m4to24.witness.json"
-with open(_OUT, "w") as f:
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    from qou_substrate.witness import WitnessBuilder as _WB
-    import os as _os  # noqa: E402 -- provenance stamp
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
-    json.dump(witness, f, indent=1)
+# Provenance stamp (bean qou-4un2): this producer writes its
+# witness directly, so nothing else records which script made
+# it -- and a re-run of an unstamped producer DELETES the
+# scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+from qou_substrate.witness import WitnessBuilder as _WB
+import os as _os  # noqa: E402 -- provenance stamp
+witness.setdefault("scriptFile", _os.path.basename(__file__))
+_WB.stamp_staleness_metadata(
+    witness, script_path=__file__, engine=None, q0_anchor=False)
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
+_atomic_write_json(
+    _OUT,
+    witness,
+    indent=1,
+    ensure_ascii=True,
+)
 
 sys.exit(0 if npass == len(checks) else 1)

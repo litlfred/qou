@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1133",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N23: Derived: the chart is evaluated on the conjugation average $E_Z(W)$ of the word, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant and…",
+  "decides": "Can named choice N23 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N23: Derived: the chart is evaluated on the conjugation average $E_Z(W)$ of the word, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant and no presentation is fixed (colour–fidelity chart).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L38",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L38"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 34"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 33,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N23]{#named-choice-n23}",
+    "statementCell": "Derived: the chart is evaluated on the conjugation average $E_Z(W)$ of the word, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant and no presentation is fixed ([colour–fidelity chart](#def:mass-tower-colour-fidelity)).",
+    "restsOnCell": "—",
+    "ids": [
+      "N23"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "summary": "N23: Derived: the chart is evaluated on the conjugation average $E_Z(W)$ of the word, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant and…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L38",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

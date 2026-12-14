@@ -2,7 +2,7 @@
 
 The idea is that the silver ratio is the point where the quantum integers become rational. Since $q^{-1} = \sqrt{2} - 1$, the sum $q + q^{-1}$ is $2\sqrt{2}$, and its square is the integer $8$. The Hoefsmit amplitude depends on $q$ only through $[2]_q^2$. So it lands in $\mathbb{Q}$, and every monomial in $c_3$ and $b^2$ becomes a rational number that can be computed by hand.
 
-**Step 1: $b^2$ at the silver ratio.** From $(1 + \sqrt{2})(\sqrt{2} - 1) = 2 - 1 = 1$ we get $q^{-1} = \sqrt{2} - 1$, so
+**Step 1: $b^2$ at the silver ratio.** The identity $(1 + \sqrt{2})(\sqrt{2} - 1) = 2 - 1 = 1$ gives $q^{-1} = \sqrt{2} - 1$, so
 $$
 [2]_q = q + q^{-1} = 2\sqrt{2}, \qquad [2]_q^2 = 8 .
 $$
@@ -16,7 +16,7 @@ The two values sum to $1$, which is the second Hoefsmit identity and gives an in
 $$
 b^4 = \frac{49}{64}, \qquad b^6 = \frac{343}{512},
 $$
-and with $c_3 = -2$ we have $c_3^2 = 4$ and $c_3^3 = -8$.
+and with $c_3 = -2$ one has $c_3^2 = 4$ and $c_3^3 = -8$.
 
 **Step 3: the three rungs.** Substituting into the pattern:
 $$

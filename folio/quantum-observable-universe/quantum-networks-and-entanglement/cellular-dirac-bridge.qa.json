@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "aa09e9ad3d2e",
+          "ts": "cec956cfbaaf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:dirac-sibling-author-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T14:22:11.069Z",
+        "reviewed_sha": "8fcab99138668b38112b082fe71e6474d84f4710",
+        "notes": "Author review (not independent), 2026-12-10: every numbered item of the statement matched to a conjunct of the bundled Lean theorem (same hypotheses; Lean is over a preadditive category, which contains the R-linear case); composition order and biproduct legs checked (D = i1 x+ p0 + i0 x- p1 is fst>>x+>>inr + snd>>x->>inl); Lean compiled with lean-direct, axioms propext/Quot.sound (+Classical.choice only via Mathlib Mat R in the cellular bridge). Independent re-review requested in the PR."
+      },
+      {
+        "field_hash": {
+          "md": "aa09e9ad3d2e",
+          "ts": "cec956cfbaaf",
+          "lean": "e50b34c365a6",
+          "lean_statement": "a96b1e91813f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:49:51.213Z",
+        "reviewed_sha": "421f7fa4d624f895fcbd5ef2a1a0b73ccbe34923",
+        "notes": "Independent agreement review (reviewer did not author). CellDiracBridge.cell_dirac_bridge: item 1 blockBicone + blockBicone_total; item 2 hodgePlus_block = B = diracB d0 d1, hodgeMinus_block = B^T; item 3 oddDirac_block = fromBlocks 0 B B^T 0 (row-source convention, as the narrative says); item 4 cellDirac_hodge_sq with d1 d0 = 0, including BB^T and B^T B (dirac_even_sq, dirac_odd_sq). The graph remark (F empty, unit conductances) is a gloss, not a claim the Lean needs. Axioms propext, Classical.choice (Mat R instance), Quot.sound. Compiled here: lean-direct-cone -j 1 (T2OddDirac 2/2, CellDiracBridge 3/3); no sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T18:49:51.213Z"
+}

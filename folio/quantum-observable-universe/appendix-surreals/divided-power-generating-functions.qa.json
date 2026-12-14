@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6446c19844bc",
+          "ts": "51998b117433",
+          "lean": "6dbc85fc3542",
+          "lean_statement": "9ebfa4d042b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:29.869Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "DividedPowers.divided_power_generating_functions (MathlibExt/RingTheory/DividedPowers/ExpLog.lean) states items 1-4 over any CommRing with DividedPowers I, a in I: dpSeries product = binomial convolution, derivative shift, moment-cumulant ODE under the stated recursion, involution ODE, and the integer Todd recursion giving F_b(1-exp(-aX)) = aX; Q-algebra readings are in the companion _rat theorem. Narrative proof follows the same route (mul_dpow, (n+1)gamma_{n+1}=a gamma_n). Sorry-free, standard axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:53:29.869Z"
+}

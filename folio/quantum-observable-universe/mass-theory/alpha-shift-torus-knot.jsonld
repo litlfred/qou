@@ -26,7 +26,7 @@
     "delta-q",
     "force-carrier"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot",
+  "leanRef": "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot_seminormal",
   "text": "alpha-shift-torus-knot.md",
   "leanSource": "alpha-shift-torus-knot.lean",
   "provenance": "authored"

@@ -1,4 +1,4 @@
-import Mathlib.NumberTheory.Bernoulli
+import QOU.Core.PolylogZetaNeg
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.FieldSimp
@@ -10,8 +10,8 @@ import Mathlib.Tactic.Positivity
 
 The algebraic part of `QOU.Transcendental.MathlibExt.Polylog.BernoulliJet`, moved here unchanged
 (same names, namespace `Polylog.BernoulliJet`): the rational `ζ(−m) = (−1)^m B_{m+1}/(m+1)`
-from Mathlib's `bernoulli`, the vanishing of the even-index ones for `m ≥ 2`, the absolute
-value formula, and the terms `ζ(−m)(−x)^{m+s}/(m+s)!` of the tail with their value at `x = 0`
+from Mathlib's `bernoulli` and the vanishing of the even-index ones for `m ≥ 2` (both now in
+`QOU.Core.PolylogZetaNeg`, same names), the absolute value formula, and the terms `ζ(−m)(−x)^{m+s}/(m+s)!` of the tail with their value at `x = 0`
 and their odd-index form. The tail sum, its convergence and the jet identities stay in the
 analytic module.
 -/
@@ -20,9 +20,6 @@ set_option autoImplicit false
 
 namespace Polylog
 namespace BernoulliJet
-
-/-- `ζ(−m)` as a rational number: `(−1)^m B_{m+1}/(m+1)`. -/
-def zetaNeg (m : ℕ) : ℚ := (-1) ^ m * bernoulli (m + 1) / (m + 1)
 
 /-- The `m`-th tail term `ζ(−m) (−x)^{m+s}/(m+s)!`. -/
 noncomputable def tailTerm (s : ℕ) (x : ℝ) (m : ℕ) : ℝ :=
@@ -54,14 +51,6 @@ theorem tailTerm_zero_odd (x : ℝ) (i : ℕ) :
   have he : (-1 : ℝ) ^ (2 * i) = 1 := Even.neg_one_pow ⟨i, by ring⟩
   field_simp
   linear_combination ((bernoulli (2 * i + 2) : ℝ) * x * x ^ (2 * i) * 2 * ((i : ℝ) + 1)) * he
-
-/-- **Odd Bernoulli coefficients vanish.** For even `m ≥ 2` the tail coefficient `ζ(−m)` is
-zero (the trivial zeros of `ζ`). -/
-theorem zetaNeg_even_eq_zero {m : ℕ} (hm : Even m) (h2 : 2 ≤ m) : zetaNeg m = 0 := by
-  obtain ⟨j, rfl⟩ := hm
-  rw [zetaNeg, bernoulli_eq_bernoulli'_of_ne_one (by omega),
-    bernoulli'_odd_eq_zero ⟨j, by ring⟩ (by omega)]
-  simp
 
 end BernoulliJet
 end Polylog

@@ -22,7 +22,7 @@ the probe-verified table, and the theorems are about those polynomials.
 ## What this settles
 
 1. **The coefficients are integer polynomials in `φ, ψ, h`**, so they are defined over
-   any commutative ring. The reality of `φ` in `prop:confinement-universality` is not
+   any commutative ring. The reality of `φ` in `rem:confinement-universality` is not
    used by this stage.
 2. **At the conjecture's reference point `φ = ψ = 0` the product is the vacuum**
    (`pair_vacuum_at_zero`). Every crossing channel vanishes, so at that point the chain

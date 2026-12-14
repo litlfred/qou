@@ -10,7 +10,8 @@ export default conjecture({
   },
   uses: [
     "prop:q-dilogarithm-exists",
-    "prop:categorical-laplace-unique",
+    "conj:categorical-laplace-unique",
+    "conj:categorical-laplace-monoidal",
     "def:q-resolvent",
     "lem:surreal-squeeze",
     "rem:figure-8-archimedean-illustration",
@@ -23,6 +24,9 @@ export default conjecture({
     "bloch2000",
     "suslin1991",
     "neumann-zagier1985",
+    "gangl2016-weight4",
+    "lewin1981",
+    "goncharov1995",
   ],
   tags: [
     "tier:keystone",

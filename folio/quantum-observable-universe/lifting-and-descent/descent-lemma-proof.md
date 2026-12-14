@@ -22,8 +22,6 @@ The archimedean case is the same computation with adjoints. There $\ell_n$ is an
 $$
   \mathfrak{d}_n\bigl(\rho_n(a) \circ \varphi \circ \rho_n(b)\bigr) = r_n \rho_n(a)\, \varphi\, \rho_n(b) \ell_n = \rho_{n-1}(a) \circ \mathfrak{d}_n(\varphi) \circ \rho_{n-1}(b).
 $$
-The adjoint action on endomorphisms, $\varphi \mapsto \sum \rho_n(h_{(1)}) \circ \varphi \circ \rho_n(S h_{(2)})$, and group conjugation are finite sums of such sandwiches, so $\mathfrak{d}_n$ intertwines them. The two intertwining relations also give $\rho_n(x) e_n = \ell_n \rho_{n-1}(x) r_n = e_n \rho_n(x)$, so each $\rho_n(x)$ commutes with $e_n$ and the actions preserve the block-diagonal subalgebra.
-
-The Lean file proves Steps 3 and 4 for endomorphisms of modules over a commutative ring: `QOU.descentHom_surjective` (the algebra homomorphism on the commutant of $e_n$), `descentCompression_not_multiplicative`, `not_surjective_matrix_algHom`, `hopf_r_equivariant`, `hopf_l_equivariant`, `descentCompression_hopf_intertwines`, and the archimedean `archDescentHom_surjective`, all without `sorry`. The construction of the tower in Steps 1 and 2 and the identification of the section algebras are not formalised. $\square$
+The adjoint action on endomorphisms, $\varphi \mapsto \sum \rho_n(h_{(1)}) \circ \varphi \circ \rho_n(S h_{(2)})$, and group conjugation are finite sums of such sandwiches, so $\mathfrak{d}_n$ intertwines them. The two intertwining relations also give $\rho_n(x) e_n = \ell_n \rho_{n-1}(x) r_n = e_n \rho_n(x)$, so each $\rho_n(x)$ commutes with $e_n$ and the actions preserve the block-diagonal subalgebra. $\square$
 
 *Interpretation.* In the gauge-theoretic reading the comultiplication of $A_n$ encodes a connection on $\mathcal{S}_n$, and restricting along $r_n$ recovers the comultiplication of $A_{n-1}$, which corresponds to the connection on $\mathcal{S}_{n-1}$. This reading is not used in the proof.

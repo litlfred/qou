@@ -46,7 +46,6 @@ theorem two_mul_card_le_of_valence (E : Finset ι) (ends : ι → Finset V)
     (htwo : ∀ e ∈ E, (ends e).card = 2) (k : ℕ)
     (hval : ∀ v : V, (E.filter fun e => v ∈ ends e).card ≤ k) :
     2 * E.card ≤ k * Fintype.card V := by
-  classical
   have h1 : 2 * E.card = ∑ e ∈ E, (ends e).card := by
     rw [Finset.sum_congr rfl htwo, Finset.sum_const, smul_eq_mul, mul_comm]
   have h2 : ∑ e ∈ E, (ends e).card = ∑ v : V, (E.filter fun e => v ∈ ends e).card := by
@@ -80,7 +79,6 @@ theorem card_le_of_proper_colouring {k : ℕ} (E : Finset ι) (ends : ι → Fin
     (htwo : ∀ e ∈ E, (ends e).card = 2) (col : ι → Fin k)
     (hproper : ∀ e ∈ E, ∀ e' ∈ E, e ≠ e' → col e = col e' → Disjoint (ends e) (ends e')) :
     E.card ≤ k * (Fintype.card V / 2) := by
-  classical
   have hsplit : E.card = ∑ c : Fin k, (E.filter fun e => col e = c).card :=
     Finset.card_eq_sum_card_fiberwise (fun e _ => Finset.mem_univ (col e))
   rw [hsplit]

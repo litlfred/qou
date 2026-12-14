@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "870f75d4db8e",
+          "ts": "4942dd91d0e8",
+          "lean": "2df4ff2c7e0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:ws2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T12:03:00.000Z",
+        "reviewed_sha": "438997c4c352cf4631c15af1994d28d9ecefca4c",
+        "notes": "Verified 1-to-1 clause-by-clause correspondence between all 5 items of thm:weinberg-dim5-rg-and-chiral-ckm-alpha / prf:weinberg-dim5-rg-and-chiral-ckm-alpha and weinberg_dim5_rg_and_chiral_quark_ratio_package (plus ordered-ring theorems weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain) in QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T12:03:00.000Z"
+}

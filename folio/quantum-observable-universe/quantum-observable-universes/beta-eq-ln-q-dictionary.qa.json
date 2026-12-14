@@ -401,9 +401,28 @@
         "reviewed_at": "2026-10-10T12:00:00.000Z",
         "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9e3c6db51b4a",
+          "ts": "c8d1174988ac",
+          "lean": "48617efe5c9f",
+          "lean_statement": "3b928cd1e43c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:17.387Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "notes": "Compared the .md claims (E = -ln y/ln q solves e^{-beta E}=y uniquely, order reversal E1<=E2 iff y2<=y1, sum d e^{-beta E} = sum d y, beta = ln q > 0 for q>1) with QOU.Thermo.boltzmann_energyOf / energyOf_unique / energyOf_le_iff / partition_sum_eq (Core/QBetaEnergyDictionary.lean, abstract exp/log maps) and their Real specialisations plus logPos_of_one_lt (Transcendental/Core/QBetaEnergyDictionaryReal.lean); all sorry-free, hypotheses y>0 and beta!=0 match. Narrative proof is explanatory and matches step for step. Note: the closing remark ln q * t_P = 1 + hbar_q/2 + O(hbar_q^2) is argued in the proof but not formalised (proof says so); lean.ref names only the first of the four decls."
+      }
     ]
   },
-  "updated_at": "2026-10-10T12:00:00.000Z",
+  "updated_at": "2026-12-07T23:53:17.387Z",
   "paths": {
     "ts": "folio/quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.ts",
     "md": "folio/quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md",

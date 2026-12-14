@@ -1,0 +1,465 @@
+{
+  "engine": "/Users/litlfred/space_cats/qou-wt/ws1-precision/computations/chemistry/organic_toolbox_95dps.py",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-09T18:27:46.472697+00:00",
+  "commitSha": "ae2f8600eb3894337aa041d1cb93a9f5214638df",
+  "assertions": [
+    {
+      "name": "oc1_tl4_catalan14_and_cleared_jones_wenzl_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.linkState4_catalan14_bijection_and_closure, tl4_temperley_lieb_relations, cleared_jones_wenzl_f2_idem, cleared_jones_wenzl_f3_idem & carbon_hybridization_partition"
+    },
+    {
+      "name": "b1_bond_order_concavity_exothermicity_and_bde_ratios",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.bond_multiplicity_energy_concavity"
+    },
+    {
+      "name": "b2_crt_markov_alkyl_folding_bit_exact_and_asymptotic_linearity",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.markov_alkyl_subtree_folding & alkane_methylene_asymptotic_linearity"
+    },
+    {
+      "name": "b3_pre_archimedean_isodesmic_branching_order_and_sub_2kJ_residual",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.pre_archimedean_isodesmic_core_cancellation & alkane_branching_geminal_stabilization"
+    },
+    {
+      "name": "b4_chair_cyclohexane_zero_defect_vs_c3_c4_tier_c1_strain",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.cycloalkane_baeyer_puckering_relief"
+    },
+    {
+      "name": "b5_huckel_4m_plus_2_vs_4m_dichotomy_and_polyene_peierls_gap",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.polyene_peierls_gap_pos_of_q_gt_one & huckel_4m_plus_2_vs_4m_cyclic_parity"
+    },
+    {
+      "name": "b6_carbonyl_polarization_n_pi_star_and_amide_planarity_barrier",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.carbonyl_polarization_and_n_pi_star & amide_peptide_planarity_barrier"
+    },
+    {
+      "name": "b7_woodward_hoffmann_4plus2_allowed_vs_2plus2_forbidden",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.woodward_hoffmann_cycloaddition_parity"
+    },
+    {
+      "name": "b8_gb_cascade_sub_millisecond_c20_and_jet_r4_below_0p06_kcal",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "OrganicConfinementAndToolbox.jet_inductive_attenuation_bound & markov_alkyl_subtree_folding"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 800,
+  "computation": "organic-toolbox-95dps",
+  "scriptFile": "organic_toolbox_95dps.py",
+  "scriptHash": "132237adff19",
+  "scriptCommitSha": "101b176b90437918dbefc85a9a4a04d27b5f9bab",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/chemistry/organic_toolbox_95dps.py"
+    ],
+    "reproduce": "python3 -u computations/chemistry/organic_toolbox_95dps.py"
+  },
+  "description": "95-dps zero-fit QOU Organic Chemistry Groebner-Shirshov Confinement Toolbox (`GB-L0..L4`) and NIST gas-phase benchmark witness (`OC-6`, Tracks B1-B8) backing Stage-T2 Lean module `QOU.Molecular.OrganicConfinementAndToolbox`.",
+  "data": {
+    "substrate_and_atomic_scales": {
+      "selected": "none",
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "ten_times_hbar_q": "0.990817160442585078391771175189",
+      "step_h": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d_loop_2q": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q_int3": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "alpha_EM_inv_q0": "137.03541544437177808907128375560483",
+      "E_Hartree_eV": "27.211618072145341347570801232176556",
+      "E_Hartree_kJmol": "2625.5220073036083373437107194358004",
+      "E_Rydberg_kJmol": "1312.7610036518041686718553597179002",
+      "a0_Bohr_Angstrom": "0.52917495640863593170463151707602278",
+      "E_sigma_CC_kJmol": "378.06536698183404457037226013754715",
+      "E_sigma_CH_kJmol": "434.42250776467074742158844216172751",
+      "w_gem_r2_kJmol": "7.4635205361682399426065860759632857",
+      "w_gauche_r3_kJmol": "0.73949842245511356037106351207050578"
+    },
+    "oc1_tl4_catalan_and_b1_hybridization": {
+      "selected": "none",
+      "catalan14_distinct_states": 14,
+      "tl4_generator_closure": true,
+      "tl4_relations_max_resid": "0.0",
+      "cleared_jw_f2_f3_max_resid": "2.4332908759266855739e-96",
+      "gram_partition_residuals_sp3_sp2_sp": [
+        0,
+        0,
+        0
+      ],
+      "arm_A1_tl4_jones_wenzl": {
+        "D0_CC_single_kJmol": "378.065366981834044570372260138",
+        "D0_CC_double_kJmol": "718.671368626205622169204678150",
+        "D0_CC_triple_kJmol": "968.449241320690135715184544980",
+        "rel_err_vs_NIST_377_728_965_pct": [
+          "0.282590711362",
+          "-1.28140540849",
+          "0.357434333750"
+        ],
+        "ratio_E2_E1_rel_err_pct": "-1.55958886658",
+        "ratio_E3_E1_rel_err_pct": "0.0746327172618",
+        "concavity_margin_kJmol": "90.82812894988706405285255",
+        "alkene_polymerization_exotherm_kJmol": "37.45936533746246697153984"
+      },
+      "arm_A2_slater_cusachs_overlap": {
+        "E_sigma_sp3_kJmol": "1297.113312932574350621756",
+        "E_pi_2_kJmol": "1094.830654427412019959690",
+        "E_pi_3_kJmol": "1044.390797525861507088083"
+      },
+      "slater_hybrid_bond_lengths_Angstrom": {
+        "Re_CC_single_A": "1.523273221085930028282200",
+        "Re_CC_double_A": "1.379821824952573273833984",
+        "Re_CC_triple_A": "1.236370428819216519385768",
+        "rel_err_vs_NIST_1p535_1p339_1p203_pct": [
+          "-0.763959538376",
+          "3.04867998152",
+          "2.77393423269"
+        ]
+      }
+    },
+    "b2_homologous_alkanes_and_crt_folding": {
+      "crt_primes": [
+        998244353,
+        1004535809,
+        469762049
+      ],
+      "crt_modulus": "471064322751194440790966273",
+      "dfH_CH2_asymptotic_pred_kJmol": "-20.49826852607990856849518",
+      "dfH_CH2_NIST_kJmol": "-20.6",
+      "max_second_diff_N_ge_5_kJmol": "0.0005838329649838674780096220",
+      "max_crt_unpruned_diff_C1_to_C8": 0,
+      "series": [
+        {
+          "N_carbons": "1",
+          "formula": "C1H4",
+          "folded_leaves": "0",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-27.96178906224814851110176"
+        },
+        {
+          "N_carbons": "2",
+          "formula": "C2H6",
+          "folded_leaves": "1",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-41.73603547461493069736142"
+        },
+        {
+          "N_carbons": "3",
+          "formula": "C3H8",
+          "folded_leaves": "2",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-61.56807635094860038674925"
+        },
+        {
+          "N_carbons": "4",
+          "formula": "C4H10",
+          "folded_leaves": "3",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-82.00033389821551840089759"
+        },
+        {
+          "N_carbons": "5",
+          "formula": "C5H12",
+          "folded_leaves": "4",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-102.4920619432368746747530"
+        },
+        {
+          "N_carbons": "6",
+          "formula": "C6H14",
+          "folded_leaves": "5",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-122.9896824272297469134874"
+        },
+        {
+          "N_carbons": "7",
+          "formula": "C7H16",
+          "folded_leaves": "6",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-143.4878867441876030196997"
+        },
+        {
+          "N_carbons": "8",
+          "formula": "C8H18",
+          "folded_leaves": "7",
+          "crt_unpruned_diff": "0",
+          "tier": "Tier C0",
+          "E_chain_kJmol": "-163.9861489083175129349899"
+        }
+      ]
+    },
+    "b3_isodesmic_alkane_branching": {
+      "core_1s2_and_bond_cancellation_exact": true,
+      "counts": {
+        "n_butane": {
+          "cores_1s2": 4,
+          "n_CC": 3,
+          "n_CH": 10,
+          "P_gem": 2,
+          "G_gauche": 0
+        },
+        "isobutane": {
+          "cores_1s2": 4,
+          "n_CC": 3,
+          "n_CH": 10,
+          "P_gem": 3,
+          "G_gauche": 0
+        },
+        "n_pentane": {
+          "cores_1s2": 5,
+          "n_CC": 4,
+          "n_CH": 12,
+          "P_gem": 3,
+          "G_gauche": 0
+        },
+        "isopentane": {
+          "cores_1s2": 5,
+          "n_CC": 4,
+          "n_CH": 12,
+          "P_gem": 4,
+          "G_gauche": 1
+        },
+        "neopentane": {
+          "cores_1s2": 5,
+          "n_CC": 4,
+          "n_CH": 12,
+          "P_gem": 6,
+          "G_gauche": 0
+        }
+      },
+      "dH_iso_isobutane_vs_nbutane_kJmol": "-7.463520536168239942606586",
+      "dH_iso_isopentane_vs_npentane_kJmol": "-6.724022113713126382235523",
+      "dH_iso_neopentane_vs_npentane_kJmol": "-22.39056160850471982781976",
+      "max_abs_resid_vs_NIST_kJmol": "1.7905616085047198278"
+    },
+    "b4_cycloalkane_ring_strain": {
+      "selected": "none",
+      "chair_Z3_exact_zero_defect_and_staggered_torsion": true,
+      "chair_gram_defects": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "chair_cleared_torsion_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "strain_C6_chair_kJmol": "0.0",
+      "strain_C3_coulson_dewar_kJmol": "115.0706340414522896899421",
+      "strain_C3_unrelaxed_kJmol": "133.1808820618757997745386",
+      "strain_C4_pred_kJmol": "103.3582098818580459240395",
+      "tiers": {
+        "C3": "Tier C1",
+        "C4": "Tier C1",
+        "C6_chair": "Tier C0"
+      }
+    },
+    "b5_conjugation_and_huckel_aromaticity": {
+      "beta_therm_kJmol": "71.20719247536033801550751",
+      "benzene_6pi_tier": "Tier C0",
+      "benzene_6pi_holonomy": 1,
+      "benzene_ASE_pred_kJmol": "142.4143849507206760310150",
+      "cyclobutadiene_4pi_planar_tier": "Tier C2",
+      "cyclobutadiene_4pi_holonomy": -1,
+      "cyclobutadiene_D2h_peierls_gain_kJmol": "6.157828512630517201568017",
+      "cyclooctatetraene_8pi_planar_tier": "Tier C2",
+      "cyclooctatetraene_D2d_tub_tier": "Tier C1",
+      "cyclooctatetraene_D2d_tub_stabilization_kJmol": "43.20526315148328718849902",
+      "peierls_gap_floor_kJmol": "150.2456510608655937334729",
+      "linear_polyenes_N1_to_N11": [
+        {
+          "N_double_bonds": "1",
+          "formula": "C2H4",
+          "gap_kJmol": "718.6713686262056221692047",
+          "lambda_max_nm": "166.45517111301120480",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "2",
+          "formula": "C4H6",
+          "gap_kJmol": "488.6166729903345391614209",
+          "lambda_max_nm": "244.82702341404419319",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "3",
+          "formula": "C6H8",
+          "gap_kJmol": "383.4009336274448504644619",
+          "lambda_max_nm": "312.01427838707230507",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "4",
+          "formula": "C8H10",
+          "gap_kJmol": "324.1239504396557732708252",
+          "lambda_max_nm": "369.07660009829681248",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "5",
+          "formula": "C10H12",
+          "gap_kJmol": "286.4528327945484721942479",
+          "lambda_max_nm": "417.61348446673012154",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "6",
+          "formula": "C12H14",
+          "gap_kJmol": "260.5921788262743052224674",
+          "lambda_max_nm": "459.05662317842217341",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "7",
+          "formula": "C14H16",
+          "gap_kJmol": "241.8642829821920026775388",
+          "lambda_max_nm": "494.60203120402395584",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "8",
+          "formula": "C16H18",
+          "gap_kJmol": "227.7595352728585184008729",
+          "lambda_max_nm": "525.23186568405586382",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "9",
+          "formula": "C18H20",
+          "gap_kJmol": "216.8131956197724218891763",
+          "lambda_max_nm": "551.74946938417610713",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "10",
+          "formula": "C20H22",
+          "gap_kJmol": "208.1141233535878424908795",
+          "lambda_max_nm": "574.81233714950885393",
+          "exceeds_peierls_floor": "True"
+        },
+        {
+          "N_double_bonds": "11",
+          "formula": "C22H24",
+          "gap_kJmol": "201.0665779125802259360663",
+          "lambda_max_nm": "594.95997236650775201",
+          "exceeds_peierls_floor": "True"
+        }
+      ]
+    },
+    "b6_functional_groups_and_amide_planarity": {
+      "delta_N_jucys_murphy": "0.2090602987956393154308462",
+      "delta_O_jucys_murphy": "0.4181205975912786308616924",
+      "D_CO_carbonyl_pred_kJmol": "753.5660462068604427870740",
+      "D_CC_alkene_pred_kJmol": "718.6713686262056221692047",
+      "carbonyl_stronger_than_alkene": true,
+      "n_to_pi_star_gap_kJmol": "402.7079042162732604463750",
+      "pi_to_pi_star_gap_kJmol": "734.2086159571861828772425",
+      "n_to_pi_star_lambda_nm": "297.05542003578818488",
+      "amide_planar_rotational_barrier_kJmol": "76.54774900378637897286017",
+      "amide_vieta_vs_eigsy_resid": "4.7940365872048110870e-94"
+    },
+    "b7_woodward_hoffmann_pericyclic": {
+      "diels_alder_4plus2": {
+        "p": 2,
+        "q": 1,
+        "S_reactants": 2,
+        "S_products": 2,
+        "parity_odd": true,
+        "allowed": true,
+        "holonomy": 1,
+        "tier": "Tier C0"
+      },
+      "diels_alder_dH_pred_kJmol": "-172.3172471219419010211260",
+      "thermal_2plus2": {
+        "p": 1,
+        "q": 1,
+        "S_reactants": 2,
+        "S_products": 1,
+        "parity_odd": false,
+        "allowed": false,
+        "holonomy": -1,
+        "tier": "Tier C2"
+      }
+    },
+    "b8_gb_cascade_acceleration_scaling": {
+      "n_C20H42_folded_leaves": 19,
+      "n_C20H42_crt_unpruned_diff": 0,
+      "n_C20H42_crt_reconstructed": "407438123168784051332934106",
+      "n_C20H42_elapsed_ns": 59166,
+      "n_C20H42_elapsed_ms": "0.0591660000000",
+      "taxol_C47_heavy_atoms": 62,
+      "taxol_C47_folded_alkyl_leaves": 6,
+      "taxol_C47_crt_unpruned_diff": 0,
+      "taxol_C47_tier": "Tier C0",
+      "taxol_C47_elapsed_ms": "0.0806670000000",
+      "r4_jet_cutoff_bound_kJmol": "0.08132898844849526989566947",
+      "r4_jet_cutoff_bound_kcalmol": "0.01943809475346445265192865"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

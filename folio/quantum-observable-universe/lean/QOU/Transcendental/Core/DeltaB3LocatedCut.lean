@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
+import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent.DeltaB3Summable
 
 /-!
 # The two-loop series `δB₃(q)` as a located cut

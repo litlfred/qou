@@ -38,6 +38,7 @@ from pathlib import Path
 
 import numpy as np
 import mpmath as mp
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 
 # Reuse Plancherel + seminormal infrastructure from mass_at_3A_proper
 from mass_at_3A_proper import (
@@ -129,15 +130,8 @@ def per_generator_V_hat_general(
 
 def li2q_mpmath(z_arg: mp.mpf, q: mp.mpf, max_terms: int = 500) -> mp.mpf:
     """Symmetric q-dilogarithm Li_2^q(z) at high precision."""
-    h = q - 1 / q
-    s = mp.mpf(0)
-    for n in range(1, max_terms + 1):
-        q_int_n = (q**n - q**(-n)) / h
-        t = z_arg**n / (n * q_int_n)
-        s += t
-        if mp.fabs(t) < mp.mpf(10) ** (-55):
-            break
-    return s
+    # Was a local loop stopping at |t| < 1e-55; now the certified series.
+    return _li_2_q_cert(z_arg, q)
 
 
 def per_braid_mass_li2q(V_hats: list[float], q: mp.mpf, z: mp.mpf) -> dict:

@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e87f2b406320",
+          "ts": "f14afd6f4fc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:49:51.891Z",
+        "reviewed_sha": "daabcee334f3a0f8128d84458aaaa6ef3a1bc6bb",
+        "evidence": "QOU/Information/BoundaryPairing.lean (ring-first, lean-verify exit 0, sorry-free): dq_eq_smul/boundaryPairing_eq_reweighted/boundaryPairing_classical (a), crossing_eq_flux_add_flux (b), green_doubled (c), terminal_response/terminal_pairing/energy_eq_terminal_flux (d), energy_eq_madelung (e), wilson_eq_curvature_product/trace_wilson (f), action_eq_interior_add_dtn (g), boundaryPairing_nonneg/boundaryPairing_le_classical (h)",
+        "notes": "Statement (a)-(h) matches the Lean: charges in an R-algebra A with an R-bilinear pairing; (d) as an identity among corner blocks in a ring; (g) in a ring with involution with the two cross terms separate, which the narrative states and reduces to 2f^T L_IS^T phi over commutative scalars. Proof sketch follows the Lean step by step."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:49:51.891Z"
+}
