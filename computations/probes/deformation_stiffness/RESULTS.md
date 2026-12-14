@@ -36,3 +36,5 @@ Routes left, from the plan:
 - (2) prove the Bohr–Wheeler spheroid geometry in Lean (Hasse–Myers).
 
 Diagnostic only; nothing wired.
+
+**Sibling result, not run here.** The FCC site-sum Coulomb (branch `claude/coulomb-site-sum-radii-2026-12-14`, `computations/probes/coulomb_fcc_site_radii/sitesum.py`) gives an effective c = 0.877 at A = 208, which matches the c ≈ 0.88 that T4/T9 inferred from the isobar slope. Inside arm_4 it takes κ_C from +0.135 to −0.020 and leaves a bulk gap of g_v −0.86, g_s +2.54 (T10 here: −0.99, +2.47 at c_fcc). Any later stiffness or fissility step should use that Coulomb, not c = 1.
