@@ -131,3 +131,51 @@ Run on B0 (site sum) and B2 (site sum + exchange): **M0**, **M2**.
 * **PM3** light nuclei (A ≤ 16) lose binding (their sites are all surface).
 
 A volume term is still missing after M; that part stays open and is reported as such.
+
+## Addendum 3: the two derivations the owner chose (card 2026-12-14 21:50Z, "Do both derivations"), pushed before they run
+
+Base: **B2** (site sum + Coulomb exchange). Target from the B2 residual: about +0.9 MeV per nucleon volume binding,
++3.4 MeV × A^(2/3) surface cost. Both routes were opened on 2026-12-05 and left without a weight; the values used
+below were computed then (disclosed: they are known before this addendum), and only their effect on the bulk terms
+at the site-sum geometry is new.
+
+### Route 1: the inter-quartet junction (arms JL, JM)
+
+Corpus object: J(a, b) = M(a) + M(b) − M(a+b), the trace increment of the junction word (s₂s₃⁻¹)³ between two
+blocks of a and b nucleons (`quartet_junction_weight/`, Arb-exact, proton q₀). J(1,1) = b1_k2_markov is exactly the
+pair bond. So J(4,4)/J(1,1) is the corpus's own weight of a bond between two quartets **relative to an ordinary
+pair bond**: it replaces, it does not add.
+
+* **JL** lowest-spin (Wigner-singlet analogue, reading S of 2026-12-05): r = J₀(4,4)/J(1,1) = −0.13129.
+* **JM** full Markov trace: r = J(4,4)/J(1,1) = 0.86438.
+
+Each arm multiplies the edge share of every inter-quartet edge (the two ends in different quartets of tiling 000,
+the tiling fixed on 2026-12-05) by r, in the TFCG complexes of the eight heavy shells that give a_vol and a_surf.
+Light nuclei are untouched (stated limit).
+
+Prediction: **both lower a_vol** (JM by 0.4–0.9 MeV, JL by 3–7 MeV), so both worsen binding. Route 1 then fails in
+sign: the corpus junction trace makes an inter-quartet bond weaker than an ordinary one, while the residual asks for
+more binding.
+
+### Route 2: the octahedral Turaev–Viro weight (arm O1; O2, O3 for sensitivity)
+
+Corpus object: Z_oct(j) = Σ_k d_k Π 6j (octahedron split about a diagonal; diagonal-independent in modulus), and
+n_eff(j) = ln Z_oct / ln |{j j j; j j j}|, the number of tetrahedron weights an octahedron is worth
+(`octahedral_tv_weight/`, 2026-12-05). n_eff = 2.2647 (j = 1), 1.7100 (j = 2), 2.6309 (j = 3).
+
+Edge label, fixed before scoring: **j = 1**. Reason: a bond uses one strand pair (P1 of the port-cap derivation),
+so an edge carries ½ ⊗ ½ = 0 ⊕ 1. Label ½ has no invariant on a triangle; label 0 gives Z = 1 and no energy. So j = 1
+is the only label with nonzero energy that one strand pair can carry. j = 2 and 3 are run only to show how
+sensitive the answer is, and are not selected whatever they give.
+
+* **O1** w_oct = n_eff(1)·w_tet = 2.2647·b·ρ², in place of production's b·ρ⁴ = 1.4893·b·ρ² (everything else held,
+  same caps). **O2**, **O3**: the same with n_eff(2), n_eff(3).
+
+Prediction for O1: Δa_vol ≈ +0.58, Δa_surf ≈ +1.05 MeV (octahedra carry 1.115 / 2.024 per nucleon now); binding
+better than B2's 2.33 % but not closed (residual volume about −0.3, surface about +2.3); Q_α still far off.
+
+### What would count
+
+Same bar as the main preregistration (|g_v| ≤ 0.3, |g_s| ≤ 0.8, binding ≤ 1.0 %, Q_α and Q_β no worse than
+production). Assumption carried from 2026-12-05 and stated again: the energy reading −ln Z (in units of the
+tetrahedron's −ln |W|) of a Turaev–Viro weight is a reading, not derived.
