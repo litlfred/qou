@@ -35,3 +35,14 @@ SUPPORTED iff the control passes and P2 and P3 hold for both E1 and E2. REFUTED 
 **SUPPORTED** (`run.log`). The control passed. For E1 and E2, at the pin and at q = 1.01, 1.05, 1.1, 1.15, the ILP optimum over k = 1..12 is k = 3 alone (P2), and the local minima on k = 0..12 are exactly {0, 3, 6, 9, 12} (P3). P1: the writhe of every V^k is 0, so E0 selects nothing. At the pin, E1(V^{3j}) = 3.0324, 3.0368, 3.0499, 3.0720, 3.1033 for j = 0..4, against 7.9 to 19.2 on the unconfined powers.
 
 Reading: on the one-particle system, the twist-exponent cost reproduces the crossing-count optimum and the Lagrangian height's minima, with no word length and no multiplier μ*. The two costs are strictly decreasing in χ_(2,1), so this is the reason stated in the preregistration and not a coincidence of the window. Scope (a): only the one-particle system was tested; the bonded two- and three-particle systems were not.
+
+## Part 2 preregistration: the bonded two-particle system (pushed before running)
+
+Owner, 2026-12-14, asked what this would do to binding. Binding uses the bonded systems, so this is the run that would show a change. System of `rem:collision-lagrangian-height` "Two bonded particles" (`collision_two_particle_probe.py`): states (k₀, k₁; m) with k_i ∈ 1..6 and m ∈ 1..3. The group word is V^{k₀} on window 0, V^{k₁} on window 1, and the bond to the power m, in H₆. Reading 3 applies on the bonded group (H₆ live blocks) and on each particle alone (H₃). Moves change one coordinate by ±1.
+
+The cost is E1 of the group word in H₆: Σ_λ y_λ χ_λ(w) e_λ / Σ_λ y_λ χ_λ(w), with e_λ = 2·(sum of contents) over the H₆ live blocks. The control is χ_λ(Δ₆²) = dim(λ)·q^{e_λ} on every H₆ live block, to 1e-30. E2 is not run here.
+
+- **P4.** The ILP "min E1 subject to all reading-3 constraints" has the unique optimum (3, 3; 1), the same as the crossing count.
+- **P5.** The confined states that are local minima of E1 under ±1 moves are exactly (3,3;1), (3,6;1), (6,3;1) and (6,6;1), the corpus's metastable set under the Lagrangian height.
+
+I expect P4 with moderate confidence and P5 with low confidence: the bond word mixes the H₆ blocks, and I have no argument written in advance for the ordering among them. Each prediction is reported separately as SUPPORTED or REFUTED. No accuracy target is used.
