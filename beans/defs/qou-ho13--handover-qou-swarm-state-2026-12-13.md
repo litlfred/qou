@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T09:44:04Z
+updated_at: 2026-12-14T09:46:39Z
 parent: qou-s028
 ---
 
@@ -260,10 +260,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 09:34Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 09:45Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T09:35Z — PR 14135 handed to merge steward on owner "Merge"; EPW 32^3 convergence run started (/tmp/na/ncchain/epw_r32.out, ~3 h). 14144 still draft, waiting on owner.
+Updated: 2026-12-14T09:50Z — 14144 merged into 14135 branch (owner "All of these"); 14135 head 5ea37547d clean, with merge steward. EPW 32^3 run going, check ~12:40Z.
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -352,7 +352,7 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 02:34Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 09:46Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
 Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no further timed refreshes until then.
@@ -381,9 +381,11 @@ Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no 
 - The Cromwell 1989 bibliography metadata is unverified: doi.org is blocked from the sandbox.
 
 #### Next step
-Owner option 3: a concrete Hecke tower with an Ocneanu trace in Lean. Scoped 01:20Z. Mathlib has the Coxeter length function but no exchange condition and no Hecke algebra. A full build has three stages: (1) the exchange condition; (2) the Hecke algebra of a Coxeter group, with associativity; (3) the type-A tower and the existence of the Ocneanu trace. That is likely several thousand lines over several sessions. A scope card for the owner is posted in the thread; the one-dimensional model is done (in #14229). The card is unanswered as of 02:34Z.
+Owner chose option A (full build in stages), card 09:22Z. Finding: the corpus already had stages 1-3 (HeckeTemperleyLieb strong_exchange; SeminormalRep.ocneanuMarkovTraceColimit, the Ocneanu trace at every z). My stage-1 file duplicated strong_exchange and is in the Recycle Bin (fsh-guts 641f43ae5). Stage 4 done: QOU/StandardModel/MFWOcneanuInstance.lean makes the genuine Ocneanu trace a model of the MFW axioms (a = z, delta = 1, Hecke parameter q - q^-1), sorry-free. PR #14230 (repurposed), branch claude/project-thread-z5xvy2.
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
+
+Updated 2026-12-14 ~09:55Z.
 
 <!-- file:section-n43-gamma0-grading.md (modified 2026-12-14 01:38Z) -->
 #### Section: Find a γ0 grading for the N43 vector well
@@ -757,3 +759,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T09:13:46Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T09:35:27Z keeper: added §2b (state 2026-12-14 per owner request) and pulled section files.
 - 2026-12-14T09:44:04Z keeper: added Bring swarm threads to §2b.
+- 2026-12-14T09:46:39Z keeper: pulled section files (15-min cycle).
