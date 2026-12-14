@@ -9,7 +9,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
-# QOU.MassTheory.ConeJacksonLimit — the archimedean half of `rem:hbar-square-cone-jackson`
+# QOU.Transcendental.ConeJacksonLimit — the archimedean half of `rem:hbar-square-cone-jackson`
 
 `ConeJacksonVolume` proves the finite cone identity over any commutative ring. This file
 proves the remaining assertions of the remark that need an order or a limit, over `ℝ`, with
@@ -38,9 +38,9 @@ open Finset Filter Topology QOU.MassTheory.ConeJacksonVolume
 theorem inv_hbar_eq_one_add_lightSpeed (q : ℝ) (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
     (1 - q⁻¹)⁻¹ = 1 + (q - 1)⁻¹ := by
   have h : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  rw [show (1 : ℝ) - q⁻¹ = (q - 1) / q by field_simp]
-  field_simp
-  ring
+  have hq' : 1 - q⁻¹ = (q - 1) * q⁻¹ := by rw [sub_mul, mul_inv_cancel₀ hq0, one_mul]
+  rw [hq', mul_inv, inv_inv]
+  linear_combination inv_mul_cancel₀ h
 
 /-- The cat map `RL`. -/
 def catMap : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; 0, 1] * !![1, 0; 1, 1]
