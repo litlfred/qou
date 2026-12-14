@@ -56,8 +56,25 @@
         "reviewed_at": "2026-12-08T00:51:31.262Z",
         "reviewed_sha": "81bd5a45b1a084ee323b60033bdc69bd0363976a",
         "evidence": "lean.ref PointCopoint.higgs_vacuum_residual_idempotent (lean/QOU/Core/HiggsVacuumResidual.lean:476) now splits into (forall K-linear preadditive C, items 1-3, (b) with 'forall c : K, c + c = 1 ->' local to (b), and (c)8 over any CyclicTrace incl. VacuumPairing tr_proj = 1) and (forall symmetric monoidal-preadditive C, items 4, 6, and 'forall c, c + c = 1 ->' items 5, 7). Composition orders checked against .md: copt >> pt = rho o rho*, symPart >> altPart = P- o P+, (R>>P+)>>(R>>P-) = (P- o R) o (P+ o R), symPart >> sigma = sigma o P+. PointCopoint has pt >> copt = t . id, t != 0 (:77-87); CyclicTrace is additive, homogeneous, cyclic (:176) as the .md hypothesises. No sorry/axiom in module. R1 issue (global hc, symmetric section for (a)/(c)) resolved. Narrative proof explains the two cancellations (loop t, involution c) and derives every item."
+      },
+      {
+        "field_hash": {
+          "md": "f6e897e52797",
+          "ts": "9cc5795da200",
+          "lean": "362a22bfa63a",
+          "lean_statement": "2b15ff52e6f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:40.551Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only change (line 47): the closing sentence naming QOU.QuantumObservableUniverses.PointCopoint.higgs_vacuum_residual_idempotent and Mathlib's diagrammatic order moved to a .ts authorNote. Items 1-8 and the proof are unchanged; the prose composition convention is self-consistent and the Lean (lean/QOU/Core/HiggsVacuumResidual.lean) proves the same eight items in g >> f order. Earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:51:31.262Z"
+  "updated_at": "2026-12-14T21:14:40.551Z"
 }

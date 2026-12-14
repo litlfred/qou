@@ -37,8 +37,25 @@
         "reviewed_at": "2026-12-08T00:39:05.301Z",
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "lean.ref QOU.ParticleSPolyRelations.electron_higgs_conjugation (lean/QOU/StandardModel/ParticleSPolyRelations.lean:251) conjoins all four items in conjugation form: V·V⁻¹=1, e·e⁻¹=1, 'electron h * vtx h * electronTimeReversed h = vtxInv h', the 4_1 and V^3 (borromean) clauses, 'electron h * higgs h * electronTimeReversed h = higgs' h', the [e,4_1] commutator with (1+h^2), and for IsUnit q, IsUnit (q^2+1): Hecke relations of s0,s1 with h=q-Ring.inverse q, braid relation, electron_sq, electron_trace (ElectronTwoOneInvolution.lean, matrices match the .md entrywise). Proved by gs_reduce in the H3 regular-representation model M6 R over any CommRing and any h (more general than the statement), no sorry/axiom; olean srcsha matches the source. Narrative proof argues the half-twist exchange Δσ0=σ1Δ, multiplicativity of conjugation, normal-basis reduction and the matrix check, i.e. what the Lean proves."
+      },
+      {
+        "field_hash": {
+          "md": "2492869b0894",
+          "ts": "9ca53f5ee03b",
+          "lean": "5e2c0e171c86",
+          "lean_statement": "c5c7e4609d0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:31.175Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Changes: line 21 'checked together in Lean as QOU.ParticleSPolyRelations.electron_higgs_conjugation' became 'verified together by direct computation' (name moved to .ts), with the same rings and unit hypotheses (q, q^2+1 units) matching the Lean in lean/QOU/StandardModel/ParticleSPolyRelations.lean. Line 25: 'not formalised here' was removed by this branch; to keep the scope caveat in mathematical words this re-review adds 'and is not part of items 1-4' after the (2,1)-character remark. Items 1-4 and proof unchanged and agree with the Lean."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:39:05.301Z"
+  "updated_at": "2026-12-14T21:14:31.175Z"
 }
