@@ -114,3 +114,26 @@ These run only if the confinement route is closed or does not reach a label.
 A Lean lemma for Finding 2 (the three `χ_(2,1)` values over any commutative ring, as for the
 existing `lepton-ladder` proposition) and the `def:confined-particle` restatement are math changes;
 they are offered to the owner on a card, not made.
+
+## 8. Result of P-C (run 2026-12-14 19:45Z, owner card "Run the q-order probe first")
+
+Script `computations/probes/particle_labels_confinement/q_order_probe.py`, output `.out.json`
+beside it: exact Hecke algebra on the `T_x` basis, `T_i² = h T_i + 1`, integer polynomials in `h`.
+
+| Word | order in q (lowest power of `h` in `w − T_{π(w)}`) |
+|---|---|
+| electron `σ₀σ₁σ₀ ∈ B₃` | none: `w = T_{s₀s₁s₀}` exactly, no `h` at all |
+| electron `σ₀²σ₁ ∈ B₃` (conjugate of the above) | 1 |
+| electron `σ₀² ∈ B₂` (N26) | 1 |
+| pion, kaon `σ₀² ∈ B₂` | 1 |
+| `σ₀²σ₁⁻¹ ∈ B₃` | 1 |
+
+**Verdict: fail.** The order separates the electron from the pion only on the representative
+`σ₀σ₁σ₀`; on its conjugate `σ₀²σ₁` (a cyclic rotation) it is 1, as for the pion. It depends on the
+word chosen, so by the 2026-12-13 representative-dependence ruling it is not a physical label. It
+never separates the pion from the kaon.
+
+**Not preregistered, noted only.** The maximum of the order over the conjugacy class is a class
+invariant, and it is "none" exactly when the class contains a positive permutation braid
+(`σ₀σ₁σ₀ = Δ₃`). That separates the `B₃` electron from the `B₂` meson, but it is the same
+`n₀ = 3` datum as Finding 2, seen differently. It would need its own preregistration before use.
