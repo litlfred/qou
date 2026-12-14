@@ -76,3 +76,32 @@ rare-earth and sub-lead region, where Q_α is small.
   onto the A − 4 FCC surface over its admissible placements (the conditional expectation), and
   compare with S_reg.
 - **Coulomb/surface step:** handed to the bulk-terms thread (PR 14430); not acted on here.
+
+## 6. Stage S1: the shell step as one trace (addendum 2; `stage_s1.py` → `stage-s1.json`)
+
+**Negative result.** On the producer's spherical Nilsson spectrum with the producer's own
+Strutinsky smoothing (Gaussian, γ = ħω, order 0), the trace over the removed orbitals minus the
+smooth part makes Q_α much worse:
+
+| row | median | A < 150 | 150–209 | A ≥ 210 | N126 jump (AME 2.36) | Z82 jump (AME 2.40) |
+|---|---|---|---|---|---|---|
+| arm_4 | 18.44 % | 30.2 % | 24.2 % | 8.2 % | 3.11 | 4.21 |
+| S1-o (ordinary trace) | 45.2 % | 169 % | 47.5 % | 21.1 % | 3.11 | 5.35 |
+| S1-o, deformation step removed | 46.9 % | 186 % | 49.4 % | 22.5 % | 3.32 | 5.92 |
+| S1-q (q-weighted) | 289 % | 240 % | 308 % | 257 % | 13.7 | −19.5 |
+| S1-q, deformation step removed | 287 % | 225 % | 305 % | 258 % | 13.8 | −19.0 |
+
+The identity Σ_removed e − ∫λ̃ = δE(M) − δE(M−2) holds to 6 × 10⁻²⁸ (units of ħω).
+
+**Why.** The shell energies come out positive and growing at the closures: δE/ħω = 4.8, 6.6, 8.9, 11.9
+at 28, 50, 82, 126. A shell correction should be a pure fluctuation that is negative at the magic
+numbers. With order-0 Gaussian smoothing the smooth part does not reproduce the average energy, so a
+smooth drift survives into δE and gives the α step a spurious +2.0 MeV (median, 150–209). Spearman
+0.96 between the residual and the new step confirms that the step is mostly drift. The literature
+already says this: the plateau needs a curvature correction of order 2p ≥ 2 and γ ≈ 1.0–1.2 ħω
+(Brack et al. 1972). The order-0 smoothing is the producer's own choice, inherited here.
+The q-weighted row fails worse: the weight [d]_q/d grows with the multiplet size d (2.0 at d = 14),
+so it multiplies exactly the high-j intruder levels near 82 and 126.
+
+**Reading.** The construction (shell step = removed orbitals minus smooth chemical potential)
+stands; the smoothing it inherited does not. Nothing is adopted.
