@@ -72,3 +72,33 @@ What stays open (beans kept open):
 - `qou-gu23`: the analytic step from a Riemann surface to a hypermap (backup route).
 - `qou-khmu` (G2): no change. Why the base carries all of S₅ is still a named choice.
 - Parent `qou-qhcr`: stays open.
+
+## Addendum 1 — the H¹ bridge (owner card 2026-12-14: "Open it and attack the H1 bridge")
+
+Preregistration, committed before any Lean for it.
+
+Goal (`qou-w8es`): for a connected free S₅-hypermap of genus 4, the character of S₅ on
+`H¹` of its cellular cochain complex over ℚ is `2ψ`.
+
+Literature: Hopf trace formula (Hatcher 2002, Thm 2C.3) — the alternating sum of traces of a
+chain map on a finite complex of vector spaces equals the alternating sum on homology. The
+cellular complex of a hypermap is its Walsh map (Walsh 1975, `walsh1975`; Jones–Singerman 1994):
+black vertices = cycles of σ, white vertices = cycles of τ, edges = darts, faces = cycles of
+στ. Mathlib (pinned) has no trace additivity on invariant submodules and no Hopf trace formula;
+both are proved here.
+
+Stages, each a sorry-free Lean statement:
+
+- **S1.** For a cochain complex `C⁰ → C¹ → C²` of finite-dimensional vector spaces with an
+  endomorphism commuting with the differentials,
+  `tr C⁰ − tr C¹ + tr C² = tr H⁰ − tr H¹ + tr H²`.
+- **S2.** On the hypermap cochain complex, `g ∈ S₅` acts with trace on `C⁰` = number of σ- and
+  τ-cycles it fixes, on `C²` = number of στ-cycles it fixes, on `C¹` = number of darts it fixes
+  (0 for `g ≠ 1`, by freeness).
+- **S3.** Connected ⇒ `H⁰` and `H²` are one-dimensional with trivial action.
+- **S4.** The number of cycles fixed by `g` over a branch value with monodromy `c` is
+  `fixCount c (orderOf c) g`; combined with S1–S3 and the genus-4 signature this gives
+  `tr(g | H¹) = 2ψ(g)`, `dim H¹ = 8`.
+
+Prediction: all four hold. If S3 or S4 fails, that is a negative result and is reported as one.
+Not claimed: anything about the analytic curve (only cellular cohomology), G2.
