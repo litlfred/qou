@@ -1376,6 +1376,24 @@
         "reviewed_at": "2026-12-11T15:36:30.935Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "brane-tower-q-laplacian-decay.lean:59 brane_tower_q_laplacian_decay in eigen-coordinates x_k = hbar^2 lambda_k >= 0, c_k square-summable: item 1 sum (r(x_k)c_k)^2 <= sum c_k^2; item 2 sum ((r(x_k)-x_k)c_k)^2 <= sum (x_k^2 c_k)^2 under summability of the Delta^2 coordinates (domain of Delta^2); item 3 HasSum of the alternating tower to r(x) for x<1 and non-summability of x^n for x>=1. The .md statement uses only lambda_k >= 0 and Parseval, which the proof states; 'for every q>1' is not used by either. Numbers moved to the comparison remark; none in the proof. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "e62594aa90b5",
+          "ts": "5346d52b3b35",
+          "lean": "f205153b6bf8",
+          "lean_statement": "0060f61ce176"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14456",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:58.454Z",
+        "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
+        "evidence": "Statement: the link on the conjectural discrete spectrum is removed; the parenthetical still says it is conjectural and that the statement uses only lambda_k >= 0. Hypotheses unchanged.",
+        "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2408,6 +2426,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T15:36:30.935Z",
+  "updated_at": "2026-12-14T23:09:58.454Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
