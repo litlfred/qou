@@ -297,3 +297,17 @@ question (§7) is to fix an edge length `a` and a step duration `c`. Two ways to
 Expected verdict, stated before the run: the Dirichlet form does not derive the q-connection chart K3. It fixes the
 spatial weight. Read as a space–time action, it picks K3′, which contradicts the owner's 2026-12-07 choice by the
 factor `t_P`. Whatever the run shows, the choice goes to the owner as a ruling card.
+
+## 14. Results of §13 (probe `dirichlet_chart.py`, 8/8 checks as registered)
+
+1. **The spatial Dirichlet form cannot fix the step duration** (G1). It has no time derivative, so it is unchanged
+   under any rescaling of time. It fixes only the horizontal conductance `q⁻²`, which is the edge weight already
+   counted in `Δ_q` (R5).
+2. **Read as a space–time action, it picks K3′, not K3** (G2–G5). Its waves travel `q⁻¹` edges per Reeb step,
+   which is the light speed of K3′ (`a = q⁻¹`, `c = 1`), giving `ν = q⁻²/2`. In its own light units that is `ν = ½`.
+   The q-connection chart chosen on 2026-12-07 gives a viscosity larger by exactly `t_P = 1/ℏ_q`, and the K3′
+   light speed is never `c_q`.
+3. **Verdict.** The Dirichlet form does not derive `ν_q = ℏ_q/2`. The extra `ℏ_q` comes only from reading the
+   "temporal weight `ℏ_q`" of `rem:speed-of-light-regimes-lieb-robinson` as the duration of a step. The
+   Dirichlet form's vertical weight is 1 (`def:categorical-q-ext-deriv`). The two readings remain a choice,
+   and it goes back to the owner as a ruling card. No content changed.
