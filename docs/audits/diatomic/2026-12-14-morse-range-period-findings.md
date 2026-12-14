@@ -33,6 +33,7 @@ g_obs = a_obs a0, read from the measured w_e x_e:
 - P5 (g_obs not monotone in pbar) held: period 2 sits at 1.23 to 1.33, above both period 1 (1.01) and periods 3 to 5 (0.80 to 0.88). No rule in pbar alone can pass all 12.
 
 ## Reading
+- Prior use: a = 1/a0 is already the range of the R22 ladder (the Herring-Flicker exchange exponent, an unadopted candidate; bean qou-zf3f). M0 is that rule; this test measures how far it reaches.
 - The one clean result: for the hydrogen family the Morse range is the Bohr radius, a a0 = 1.008 (H2), 1.011 (HD), 1.017 (D2), with no input but the reduced mass. The spread across isotopes is 0.9%, so the mass scaling hbar^2 a^2/(2 mu) carries the isotope shift, as it should. This is in-sample and the value was recalled beforehand, so it is a reading, not evidence. It agrees with the Conditional H2 ladder R28 (w_e x_e -0.73%), which already covers H2/D2 by another route.
 - The shell step of the length rule does not carry over to the width: M1 (range grows by the same step as r_e) is far too narrow for heavy atoms. Since M1 is the same as a = |Q|/(alpha r_e^pred), this repeats, with predicted r_e, the earlier finding that a r_e is not constant.
 - Period 2 is the outlier, as the morse-period test found: the multiply bonded N2, CO, NO and also F2 are 23 to 33% wider than a0. So the second variable is not bond order alone (F2 is single-bonded); it is something of the first p-shell itself.
