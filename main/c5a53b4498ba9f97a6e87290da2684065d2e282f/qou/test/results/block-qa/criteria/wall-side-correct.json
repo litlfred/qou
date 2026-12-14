@@ -1,0 +1,17 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "wall-side-correct",
+ "family": "statement",
+ "commit": "c5a53b4498ba9f97a6e87290da2684065d2e282f",
+ "counts": {
+  "pass": 1165,
+  "fail": 5
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 2238,
+  "script:pass": 1164,
+  "script:fail": 5,
+  "agent:pass": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-triples",
+ "family": "one-voice",
+ "commit": "c5a53b4498ba9f97a6e87290da2684065d2e282f",
+ "counts": {
+  "pass": 3319,
+  "warn": 2,
+  "fail": 18
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 62,
+  "agent:pass": 2935,
+  "script:pass": 384,
+  "agent:fail": 18,
+  "agent:warn": 2
+ }
+}

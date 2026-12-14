@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "expo-milnor-clarity",
+ "family": "exposition",
+ "commit": "c5a53b4498ba9f97a6e87290da2684065d2e282f",
+ "counts": {
+  "pass": 39,
+  "warn": 9,
+  "fail": 1,
+  "unknown": 2440
+ },
+ "stale": 2440,
+ "by_reviewer": {
+  "agent:unknown": 2440,
+  "agent:pass": 39,
+  "agent:warn": 9,
+  "agent:n/a": 38,
+  "agent:fail": 1
+ }
+}
