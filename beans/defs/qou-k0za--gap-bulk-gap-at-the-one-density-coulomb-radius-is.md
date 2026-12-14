@@ -1,5 +1,6 @@
 ---
 # qou-k0za
+$schema: bean/1.0.0
 title: 'GAP: bulk gap at the one-density Coulomb radius is not one vertex class (g_v -0.99, g_s +2.47 MeV)'
 status: todo
 type: task

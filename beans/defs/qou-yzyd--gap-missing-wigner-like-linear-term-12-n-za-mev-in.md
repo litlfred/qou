@@ -1,5 +1,6 @@
 ---
 # qou-yzyd
+$schema: bean/1.0.0
 title: 'GAP: missing Wigner-like linear term ~12 |N-Z|/A MeV in arm_4 (not the [3,2,1] channel)'
 status: todo
 type: task

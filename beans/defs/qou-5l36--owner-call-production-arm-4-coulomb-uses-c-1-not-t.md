@@ -1,5 +1,6 @@
 ---
 # qou-5l36
+$schema: bean/1.0.0
 title: 'OWNER CALL: production arm_4 Coulomb uses c = 1, not the ruled c = q0^2 (2026-12-04); within-isobar slope wants ~0.88'
 status: todo
 type: task

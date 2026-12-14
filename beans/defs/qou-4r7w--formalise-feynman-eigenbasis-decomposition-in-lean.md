@@ -1,5 +1,6 @@
 ---
 # qou-4r7w
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result lem:feynman-eigenbasis-decomposition (provedIn jimbo1986)
 status: in-progress
 type: task

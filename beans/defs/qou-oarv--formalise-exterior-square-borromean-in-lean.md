@@ -1,5 +1,6 @@
 ---
 # qou-oarv
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:exterior-square-borromean (provedIn fulton-harris1991)
 status: in-progress
 type: task

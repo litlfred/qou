@@ -1,5 +1,6 @@
 ---
 # qou-hgo4
+$schema: bean/1.0.0
 title: 'GAP: derive a deformation stiffness (surface + Coulomb) so the deformed shell energy can be minimised'
 status: todo
 type: task

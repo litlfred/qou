@@ -1,5 +1,6 @@
 ---
 # qou-16oq
+$schema: bean/1.0.0
 title: Formalise content-genfun-palindromic C_n(1) = I(n) in Lean
 status: completed
 type: task
