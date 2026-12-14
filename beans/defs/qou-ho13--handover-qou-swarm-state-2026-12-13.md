@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T00:32:47Z
+updated_at: 2026-12-14T00:48:51Z
 parent: qou-s028
 ---
 
@@ -218,12 +218,12 @@ Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS
 #### Handover received 2026-12-12 (from the 4ljd thread, PR 11832)
 `QOU/Core/HasseDavenportProduct` has a `classical` tactic that could not be verified (missing Mathlib oleans). When next touching that file: replace it with an explicit Decidable instance and run `scripts/local-classical-ratchet.py --check`; never raise the baseline. Not started.
 
-<!-- file:section-lean-verify-helper.md (modified 2026-12-13 23:13Z) -->
+<!-- file:section-lean-verify-helper.md (modified 2026-12-14 00:33Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
-- Updated at: 2026-12-13T23:16Z
+- Updated at: 2026-12-14T00:36Z
 - Status: answering merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) requests for lean-direct + #print axioms + KG check per PR head. All green so far, no sorryAx; ratchets not run by me.
-- Latest verified (PR: head): 14225 40cab895, 14208 43ac4edb, 14204 e403da4c, 14207 7ab2e7d6, 14202 4e928f23, 14083 a6679137 (earlier: 14109, 14111, 14190, 14193, 14183, 14187, 14214, 14117, 14160).
+- Latest verified (PR: head): 14190 700d30fe, 14212 8fd180d0 (earlier: 14225, 14208, 14204, 14207, 14202, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160).
 - Own branch: claude/project-thread-8plxkn (audit doc only). Own PR: 14048 (docs-only, A-operator linearity assertion diagnosis), issue 14047.
 - Beans: none claimed (no tracker access from this thread).
 - Open question for owner: apply the proposed fix for the A-operator probe assertion linearity_identity_exact_in_reduced_basis (use weight d_pn/(-H) instead of /2, then regenerate witness)? Diagnosis: not native; canonical bring_color_weighted pn offset differs from colour-blind by h*delta/4 = 7.19e-5.
@@ -281,10 +281,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 00:25Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 00:45Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T00:25Z
+Updated: 2026-12-14T00:45Z
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -372,10 +372,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 00:16Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 00:34Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-14 00:15Z.
+Updated 2026-12-14 00:35Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -387,7 +387,7 @@ Updated 2026-12-14 00:15Z.
 - Mixed-sign homogeneous equality is cited to Cromwell 1989 (owner card). A preregistered probe checks the Cromwell product formula on 150 of 150 words.
 
 #### PRs
-- #14190 (issue #14189), FROZEN at head 700d30fea (main merged in again 00:16Z to clear an owner-rulings conflict). Mergeable, clean and checks green; with the merge steward. No more pushes until it merges.
+- #14190 (issue #14189) MERGED 2026-12-14 00:33Z. Branch claude/project-thread-z5xvy2 restarted from main (b37aa221f).
 
 #### Branch
 - claude/project-thread-z5xvy2.
@@ -406,11 +406,11 @@ After #14190 merges, restart the branch from main and open a follow-up PR with:
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
-<!-- file:section-n43-gamma0-grading.md (modified 2026-12-14 00:01Z) -->
+<!-- file:section-n43-gamma0-grading.md (modified 2026-12-14 00:48Z) -->
 #### Section: Find a γ0 grading for the N43 vector well
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCjWxRhcuWQkYNiwxpm66gg
-Updated: 2026-12-14 00:01Z
+Updated: 2026-12-14 00:55Z
 
 #### Status
 Work is done. The thread is waiting on the merge steward.
@@ -422,7 +422,7 @@ Work is done. The thread is waiting on the merge steward.
 - Owner ruling, card tap 22:22Z: "Leave N43 counted". Recorded in docs/coordination/owner-rulings.md.
 
 #### PRs
-- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 8fd180d0a (main merged in 23:29Z to clear an owner-rulings append conflict). The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 00:01Z 12-14 (coordinator asked to check the merge steward queue at 23:45Z).
+- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 1ddbfb577 (Lean file restated at pre-transcription T2 to clear the merge steward hold; ratchets clean). The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 00:55Z 12-14; new head sent to the merge steward via the coordinator.
 
 #### Branches
 - claude/project-thread-c45men (qou)
@@ -445,10 +445,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 00:29Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 00:45Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T00:29Z
+Updated: 2026-12-14T00:45Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -573,11 +573,11 @@ Updated: 2026-12-13 23:52Z (final: thread done)
 #### Next step
 - None in this thread. Open math stays on beans qou-z4wf and qou-apwi (conj:sm-colour-stabilizer-action).
 
-<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-14 00:28Z) -->
+<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-14 00:44Z) -->
 #### Section: structural-gaps-synthesis
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n ("Structural gaps synthesis")
-Updated 2026-12-14 00:28Z
+Updated 2026-12-14 00:44Z (thread idle; section stable; refreshed again on the next event)
 
 #### Status
 The synthesis audit is written and kept current:
@@ -663,7 +663,7 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-14 
 - After the merge, reset the branch from main if more work comes.
 - Δρ: look for a derived custodial-breaking source (Furey–Hughes: f ≠ b, the Yukawa splitting).
 
-<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-14 00:29Z) -->
+<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-14 00:45Z) -->
 #### Section: Derive weak-mixing running period (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC
 
 Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
@@ -706,6 +706,7 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - Open questions to owner: (1) is the production strong readout a weight-trace readout (charge symmetry wiring); (2) optional fallback table of Λ/f_π fixed point in free (a,b).
 - Next: idle until owner answers.
 - 00:30Z: no change. PR 14202 head ccca703cf, PR 14065 head 8503fcff8. Waiting on owner (charge-symmetry identification; optional (a,b) table).
+- 00:45Z: no change. Thread idle waiting on owner; 15-min refresh paused until work resumes (heads unchanged: 14202 ccca703cf, 14065 8503fcff8).
 
 #### Stale section files (not updated in 48 h; kept on disk, not inlined)
 
@@ -739,3 +740,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T00:00:26Z: pulled section files (also appended F1/F2 negatives from PR 14208 to qou-h1e0 and qou-brng at 23:52Z).
 - 2026-12-14T00:16:38Z: pulled section files.
 - 2026-12-14T00:32:47Z: pulled section files.
+- 2026-12-14T00:48:51Z: pulled section files.
