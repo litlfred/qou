@@ -278,3 +278,24 @@ symmetry *softer* than production and fails; S2 stiffens it by c_S and may close
 
 **What counts.** S1 succeeds if the three-term asymmetry residual on O1 drops below 0.5 MeV in size, with binding rms
 no worse than O1's 2.33 % and Q_β no worse than O1's. S2 is reported, never adopted (it keeps the unread virial half).
+
+## Addendum 8: the same cells with delocalized isospin (arm S3), pushed after S1/S2, before S3 runs
+
+S1/S2 showed that the cell count's isospin cost, read on the ordered p_pref sublattice, is linear in D (a fixed cost
+per p → n swap). The other reading of the same cell weights is the delocalized (mean-field) one: every site has proton
+occupancy p = Z/A. Production's spline already uses fractional occupancies inside a star (nodes ¼, ½, ¾), so this is
+the same weight formula with p spread evenly rather than star by star. With pq = (1 − δ²)/4, δ = D/A, every cell
+weight is a polynomial in δ², so the shape is D²/A by construction:
+edge b_like + 2pq·(b_pair − b_like); face 3pq; tetrahedron 6p²q²; hinge p²q²(p² + q²) + 8p³q³; octahedron
+Z-independent.
+
+**Derivation.** On the eight heavy shells, with the production caps and shares (the same `comp` complexes):
+ΔE_MF(A, D) = E_MF(A, p = ½) − E_MF(A, p = (A − D)/(2A)), for the same points as addendum 7. Regress on (D, D²/A).
+**Arm S3:** symmetry = a_kin/(1+κu)·D²/A (kinetic half) + c_W·D + c_S·D²/A (mean-field cells), replacing the virial
+half in both copies (binding and Q_β). a_vol and a_surf stay as production's (ordered, at Z = A/2). This mixes the two
+readings, and the write-up will say so.
+
+**Predictions.** c_W ≈ 0 (to fit noise) and the D²/A shape is good (rms well under 1 MeV). c_S is of order the
+bond-letter difference times the cell counts: a few MeV, well below the ≈ 13 MeV of the virial half. So S3 softens the
+symmetry term and **fails**: the asymmetry residual rises above +1.56. It is run to settle whether any bond-count
+reading can carry the potential half. The test is the same as addendum 7's.
