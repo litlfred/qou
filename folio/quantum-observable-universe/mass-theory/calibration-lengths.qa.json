@@ -19,6 +19,25 @@
         "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
         "evidence": "Each item maps to a conjunct of calibration_lengths_statement (compiles; axioms propext/Classical.choice/Quot.sound only). Item 1 = conjunct 1 (omega, exact iff). Item 2 trace identity = conjunct 2 with t = 2 tr. Item 2 f_beta|tr| = q(q-1) (equivalently L_beta/lambda_C = f_beta) = conjunct 6, f t + 2q(q-1) = 0 times q^2(q^2+1)(q+1)(q^4+1), ring-first, cancellable since the factor is nonzero at real q; |tr| = -tr because the conjunct-2 product is negative for q>1. Item 3 f-1 factor = conjunct 3; f(1)=1 and slope 3/2 in hbar_q = conjunct 4 (q(1-x)=1 encodes x = 1 - q^{-1}; explicit x^2 remainder). Item 4 bar weight = conjunct 5, q^3 g = f times the denominator. Dimensional readings (L_beta, Q_beta, E_0, absolute value, q>1) are definitions/readings and the proof says so in its last paragraph.",
         "notes": "Suggested tightening, not blocking: the statement leaves q>1 implicit in 'fixed by CAL-2' (q_0>1); f_beta|tr| = q(q-1) and L_beta>0 fail for 0<q<1 (E_0<0). Adding '(so q > 1)' after 'fixed by CAL-2' makes the absolute-value reading explicit. Lean conjuncts 4-6 carry a denominator factor; the narrative may say 'wherever the denominators are units'."
+      },
+      {
+        "field_hash": {
+          "md": "a6e210af3a2c",
+          "ts": "e00e832654e7",
+          "lean": "b0c2231a2f5d",
+          "lean_statement": "65f86b44082a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:53.919Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "severity": "major",
+        "evidence": "calibration-lengths.md item 1: 'a monomial ħ^a c^b m_e^d m_π^e is a length exactly when a = 1, b = -1 and d + e = -1; the lengths are λ_C (m_e/m_π)^e'. With d = -1-e the monomial is ħ c^-1 m_e^(-1-e) m_π^e = λ_C (m_π/m_e)^e, not λ_C (m_e/m_π)^e (check e = -1: must give λ̄_π = ħ/(m_π c); the stated formula gives λ_C m_π/m_e). The Lean conjunct (length_exponents_two_masses, CalibrationLengths.lean:148) proves only the exponent iff, so this wrong closed form is a claim of the italic statement that is neither a conjunct nor true as written. Items 2-4 agree with conjuncts (ii)-(vi) under the ring-first encoding (t = 2 tr, f carried with its defining equation, nonvanishing factors, x = ħ_q via q(1-x)=1); compiles, axioms propext/Classical.choice/Quot.sound only.",
+        "notes": "Change '(m_e/m_π)^e' to '(m_π/m_e)^e' in calibration-lengths.md item 1, calibration-lengths-proof.md Item 1, and the CalibrationLengths.lean module docstring line 18; optionally add a field-valued conjunct ħ c⁻¹ m_e^(-1-e) m_π^e = (ħ/(m_e c))·(m_π/m_e)^e."
       }
     ],
     "proof-substantive": [
@@ -38,6 +57,23 @@
         "reviewed_at": "2026-12-14T14:23:52.963Z",
         "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
         "evidence": "All six conjuncts are non-trivial ring identities or an integer iff proved by omega/linear_combination; no True, no sorry, no axiom."
+      },
+      {
+        "field_hash": {
+          "md": "a6e210af3a2c",
+          "ts": "e00e832654e7",
+          "lean": "b0c2231a2f5d",
+          "lean_statement": "65f86b44082a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:54.664Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "calibration_lengths_statement: six genuine conjuncts discharged by omega and explicit linear_combination certificates (trace_zD_delta_short, calTwo_sub_one, calTwo_hbar_form+calTwo_first_order, calTwo_bar, calTwo_mul_trace); no sorry; axioms standard only."
       }
     ],
     "da-vacuous": [
@@ -57,6 +93,23 @@
         "reviewed_at": "2026-12-14T14:23:53.608Z",
         "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
         "evidence": "Hypotheses hq,hh,hz,ht,hf,hg,hx are jointly satisfiable non-degenerately (R = Q(q), qi=1/q, h=q-1/q, z=q^3/(q^2+1), f,g the rational functions, x=1-1/q); conjunct 1 is hypothesis-free; no conclusion follows from inconsistent hypotheses."
+      },
+      {
+        "field_hash": {
+          "md": "a6e210af3a2c",
+          "ts": "e00e832654e7",
+          "lean": "b0c2231a2f5d",
+          "lean_statement": "65f86b44082a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:55.404Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "Hypotheses jointly satisfiable (R = ℚ, q = 2, qi = 1/2, h = 3/2, z = 8/5, x = 1/2, f, g the closed forms); conclusions are non-trivial polynomial identities; nonvanishing multiplier factors are nonzero for q > 1."
       }
     ],
     "proof-no-trivial-true": [
@@ -76,6 +129,23 @@
         "reviewed_at": "2026-12-14T14:23:54.218Z",
         "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
         "evidence": "No True / trivial conclusion in calibration_lengths_statement or its cone."
+      },
+      {
+        "field_hash": {
+          "md": "a6e210af3a2c",
+          "ts": "e00e832654e7",
+          "lean": "b0c2231a2f5d",
+          "lean_statement": "65f86b44082a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:56.125Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "No True / trivial conclusion in calibration_lengths_statement or its cone."
       }
     ],
     "lean-no-definitional-laundering": [
@@ -95,8 +165,25 @@
         "reviewed_at": "2026-12-14T14:23:54.888Z",
         "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
         "evidence": "f_beta and g are carried as data with their defining equations as hypotheses (hf, hg), not as definitions that make the claims rfl; every conjunct needs a real linear_combination/omega step."
+      },
+      {
+        "field_hash": {
+          "md": "a6e210af3a2c",
+          "ts": "e00e832654e7",
+          "lean": "b0c2231a2f5d",
+          "lean_statement": "65f86b44082a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:56.857Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "f is carried as data with its closed-form defining equation, and the theorem proves the independent relation f·t = -2q(q-1) (i.e. f_β|tr| = q(q-1), the definition of L_β/λ_C), the trace identity, the q-1 factor, first order in ħ_q and bar weight: nothing claimed is assumed."
       }
     ]
   },
-  "updated_at": "2026-12-14T14:23:54.888Z"
+  "updated_at": "2026-12-14T14:27:56.857Z"
 }

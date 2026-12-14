@@ -16,8 +16,93 @@
         "reviewed_at": "2026-12-14T14:23:54.921Z",
         "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
         "evidence": "Narrative proof opens with the mechanism (dimension count, then a rational function examined at q=1 and q->1/q), shows the key cancellation for each ring identity (item 2 product, item 3 factor q-1 with cofactor 6 over 4, item 4 clearing q^5), and states where |.| and q>1 enter. Arithmetic re-checked by hand; matches the Lean conjuncts."
+      },
+      {
+        "field_hash": {
+          "md": "878a6d982732",
+          "ts": "32ca33305b62"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:53.955Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "severity": "major",
+        "evidence": "calibration-lengths-proof.md Item 1 repeats 'the one-parameter family λ_C (m_e/m_π)^e'; correct family for m_π exponent e is λ_C (m_π/m_e)^e. Items 2-4 of the proof are correct and match the linear_combination certificates in CalibrationLengths.lean.",
+        "notes": "Change '(m_e/m_π)^e' to '(m_π/m_e)^e' in calibration-lengths.md item 1, calibration-lengths-proof.md Item 1, and the CalibrationLengths.lean module docstring line 18; optionally add a field-valued conjunct ħ c⁻¹ m_e^(-1-e) m_π^e = (ħ/(m_e c))·(m_π/m_e)^e."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "878a6d982732",
+          "ts": "32ca33305b62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:56.890Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "calibration_lengths_statement: six genuine conjuncts discharged by omega and explicit linear_combination certificates (trace_zD_delta_short, calTwo_sub_one, calTwo_hbar_form+calTwo_first_order, calTwo_bar, calTwo_mul_trace); no sorry; axioms standard only."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "878a6d982732",
+          "ts": "32ca33305b62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:56.911Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "Hypotheses jointly satisfiable (R = ℚ, q = 2, qi = 1/2, h = 3/2, z = 8/5, x = 1/2, f, g the closed forms); conclusions are non-trivial polynomial identities; nonvanishing multiplier factors are nonzero for q > 1."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "field_hash": {
+          "md": "878a6d982732",
+          "ts": "32ca33305b62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:56.932Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "No True / trivial conclusion in calibration_lengths_statement or its cone."
+      }
+    ],
+    "lean-no-definitional-laundering": [
+      {
+        "field_hash": {
+          "md": "878a6d982732",
+          "ts": "32ca33305b62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:27:56.951Z",
+        "reviewed_sha": "3350a75a50968562299acfa213ec6e7bf006cc78",
+        "notes": "f is carried as data with its closed-form defining equation, and the theorem proves the independent relation f·t = -2q(q-1) (i.e. f_β|tr| = q(q-1), the definition of L_β/λ_C), the trace identity, the q-1 factor, first order in ħ_q and bar weight: nothing claimed is assumed."
       }
     ]
   },
-  "updated_at": "2026-12-14T14:23:54.921Z"
+  "updated_at": "2026-12-14T14:27:56.951Z"
 }

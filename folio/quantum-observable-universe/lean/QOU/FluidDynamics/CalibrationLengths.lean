@@ -15,7 +15,7 @@ CAL-1 (`m_e`) and CAL-3 (`m_π`) are masses, so each gives one length; CAL-2 fix
 `ħc/Q_β ÷ λ_C = 2q³(q²+1)/((q+1)(q⁴+1))`, carried as data `f` with its defining equation.
 
 * `length_exponents_two_masses`: with `ħ, c, m_e, m_π`, a monomial is a length iff
-  `a = 1, b = -1, d + e = -1`; the lengths are `λ_C · (m_e/m_π)^e`, two units and no third.
+  `a = 1, b = -1, d + e = -1`; the lengths are `λ_C · (m_π/m_e)^e`, two units and no third.
 * `trace_zD_delta_short`: the convention-D Markov trace of `Δ_S`, doubled (`h² − 2hz`), at
   `z(q²+1) = q³` and `hq = q² − 1`, satisfies `q²(q²+1)(h² − 2hz) = −(q²−1)(q⁴+1)`.
 * `calTwo_sub_one`: `(f − 1)(q+1)(q⁴+1) = (q−1)(q⁴+2q²+2q+1)`, so `f = 1` at `q = 1` (the
@@ -209,26 +209,47 @@ theorem hecke_rescale_sign [IsDomain R] {A : Type*} [Ring A] [Algebra R A] (s : 
   subst hm
   linear_combination -h2
 
-/-- **Statement of `prop:no-free-scale`.** (i) one residual unit, of weight `−1` on energies;
-(ii) braid rigidity; (iii) Hecke rigidity, `λ = ±1`, the sign sending `h ↦ −h`;
-(iv) thermal time and Reeb pressure satisfy `τ² P = q`. -/
-theorem no_free_scale_statement [IsDomain R] {A : Type*} [Ring A] [Algebra R A]
+/-- The sign over a ring without zero divisors (stated as a hypothesis, so no global domain
+instance is needed). -/
+theorem hecke_rescale_sign_of_noZeroDiv {A : Type*} [Ring A] [Algebra R A] (s : A)
+    (h h' l : R) (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1)
+    (hind : ∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0)
+    (hdom : ∀ a c : R, a * c = 0 → a = 0 ∨ c = 0) :
+    (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h) := by
+  obtain ⟨h1, h2⟩ := hecke_rescale_rigid s h h' l hs hl hind
+  refine ⟨?_, fun hm => ?_⟩
+  · rcases hdom (l - 1) (l + 1) (by linear_combination h1) with h3 | h3
+    · exact Or.inl (sub_eq_zero.mp h3)
+    · exact Or.inr (by linear_combination h3)
+  · subst hm
+    linear_combination -h2
+
+/-- **Statement of `prop:no-free-scale`.** Over a commutative ring `R`: (i) one residual unit,
+weight `l` on lengths and `−l` on energies; (ii) braid rigidity; (iii) Hecke rigidity
+`λ² = 1`, `λh' = λ²h`, and, without zero divisors, `λ = ±1` with the sign sending `h ↦ −h`,
+so that `h q = q² − 1` becomes `h' (−q) = (−q)² − 1`; (iv) `τ² P = q`. -/
+theorem no_free_scale_statement {A : Type*} [Ring A] [Algebra R A]
     (s₀ s₁ : A) (l₀ l₁ : R) (hb : s₀ * s₁ * s₀ = s₁ * s₀ * s₁)
     (hl₀₁ : (l₀ • s₀) * (l₁ • s₁) * (l₀ • s₀) = (l₁ • s₁) * (l₀ • s₀) * (l₁ • s₁))
     (hfree : ∀ c : R, c • (s₀ * s₁ * s₀) = 0 → c = 0) (hu : IsUnit (l₀ * l₁))
     (s : A) (h h' l : R) (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1)
     (hind : ∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0)
-    (q qi b P t : R) (hq : q * qi = 1) (hbq : b * q = q - 1) (hP : P = q + qi - 2)
-    (ht : t * b = 1) :
+    (q qi b P t : R) (hq : q * qi = 1) (hhq : h * q = q ^ 2 - 1) (hbq : b * q = q - 1)
+    (hP : P = q + qi - 2) (ht : t * b = 1) :
     (∀ m n k : ℤ, (m + 2 * n - k = 0 ∧ n - k = 0) ↔ (m = -n ∧ k = n)) ∧
       (∀ n : ℤ, -n + 2 * n - 2 * n = -n) ∧
       l₀ = l₁ ∧
       ((l ^ 2 - 1) • (1 : A) = (l * h' - l ^ 2 * h) • s) ∧
-      (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h) ∧
-      t ^ 2 * P = q :=
-  ⟨residual_unit_torus, fun n => by ring, braid_rescale_eq s₀ s₁ l₀ l₁ hb hl₀₁ hfree hu,
-    hecke_rescale s h h' l hs hl, (hecke_rescale_sign s h h' l hs hl hind).1,
-    (hecke_rescale_sign s h h' l hs hl hind).2,
+      (l ^ 2 = 1 ∧ l * h' = l ^ 2 * h) ∧
+      ((∀ a c : R, a * c = 0 → a = 0 ∨ c = 0) →
+        (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h ∧ h' * (-q) = (-q) ^ 2 - 1)) ∧
+      t ^ 2 * P = q := by
+  refine ⟨residual_unit_torus, fun n => by ring, braid_rescale_eq s₀ s₁ l₀ l₁ hb hl₀₁ hfree hu,
+    hecke_rescale s h h' l hs hl, hecke_rescale_rigid s h h' l hs hl hind, fun hdom => ?_,
     thermalTime_sq_mul_reebPressure q qi b P t hq hbq hP ht⟩
+  obtain ⟨h1, h2⟩ := hecke_rescale_sign_of_noZeroDiv s h h' l hs hl hind hdom
+  refine ⟨h1, fun hm => ⟨h2 hm, ?_⟩⟩
+  rw [h2 hm]
+  linear_combination hhq
 
 end QOU.FluidDynamics.CalibrationLengths

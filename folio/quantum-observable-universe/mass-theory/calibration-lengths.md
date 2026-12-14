@@ -4,7 +4,7 @@ $$
 $$
 where $\mathrm{tr}_M^{z}(\Delta_S) = h^2/2 - h z$ is the [Jones–Markov trace](#thm:jones-markov-trace) of the short nucleon difference. Then:*
 
-1. *A monomial $\hbar^a c^b m_e^d m_\pi^e$ is a length exactly when $a = 1$, $b = -1$ and $d + e = -1$; the lengths are $\lambda_C\,(m_e/m_\pi)^e$. The calibration masses give two length units and no third.*
+1. *A monomial $\hbar^a c^b m_e^d m_\pi^e$ is a length exactly when $a = 1$, $b = -1$ and $d + e = -1$; the lengths are $\lambda_C\,(m_\pi/m_e)^e$. The calibration masses give two length units and no third.*
 2. *$2q^2(q^2+1)\,\mathrm{tr}_M^{z_D}(\Delta_S) = -(q^2-1)(q^4+1)$, and the CAL-2 length is $\lambda_C$ times a rational function of $q$:*
 $$
   \frac{L_\beta}{\lambda_C} \;=\; f_\beta(q) \;=\; \frac{2q^3(q^2+1)}{(q+1)(q^4+1)}, \qquad f_\beta(q)\,\bigl|\mathrm{tr}_M^{z_D}(\Delta_S)\bigr| = q(q-1).
