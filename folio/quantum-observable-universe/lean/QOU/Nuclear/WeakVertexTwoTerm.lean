@@ -243,7 +243,7 @@ theorem Econn_eq (q : R) (Q : Fin 3 → R) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3
   have e3 := Ring.mul_inverse_cancel _ h3
   have htr : (diagonal Q * (1 - P3 q)).trace =
       (diagonal Q).trace - (diagonal Q * P3 q).trace := by
-    rw [Matrix.mul_sub, mul_one, Matrix.trace_sub]
+    rw [_root_.mul_sub, mul_one, Matrix.trace_sub]
   simp only [Econn, Eproj, kappa, htr]
   ext i j
   simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
@@ -260,7 +260,7 @@ theorem Econn_eq (q : R) (Q : Fin 3 → R) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3
 theorem trace_Econn_AB_pow_five (q : R) (Q : Fin 3 → R) (hq : IsUnit q) (hn : IsUnit (nrm q))
     (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     (Econn q Q * (A q * B q) ^ 5).trace = kappa q Q * (2 * q ^ 10 + 1) * Ring.inverse 2 := by
-  rw [Econn_eq q Q h2 h3, Matrix.smul_mul, Matrix.trace_smul, Matrix.sub_mul, Matrix.trace_sub,
+  rw [Econn_eq q Q h2 h3, Matrix.smul_mul, Matrix.trace_smul, _root_.sub_mul, Matrix.trace_sub,
     Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul, one_mul,
     trace_P3_AB_pow_five q hq hn, trace_AB_pow_five q hq]
   simp only [smul_eq_mul]; ring
@@ -269,7 +269,7 @@ theorem trace_Econn_AB_pow_five (q : R) (Q : Fin 3 → R) (hq : IsUnit q) (hn : 
 theorem trace_Econn_BA_pow_five (q : R) (Q : Fin 3 → R) (hq : IsUnit q) (hn : IsUnit (nrm q))
     (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     (Econn q Q * (B q * A q) ^ 5).trace = kappa q Q * (2 * q ^ 10 + 1) * Ring.inverse 2 := by
-  rw [Econn_eq q Q h2 h3, Matrix.smul_mul, Matrix.trace_smul, Matrix.sub_mul, Matrix.trace_sub,
+  rw [Econn_eq q Q h2 h3, Matrix.smul_mul, Matrix.trace_smul, _root_.sub_mul, Matrix.trace_sub,
     Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul, one_mul,
     trace_P3_BA_pow_five q hq hn, trace_BA_pow_five q hq]
   simp only [smul_eq_mul]; ring
