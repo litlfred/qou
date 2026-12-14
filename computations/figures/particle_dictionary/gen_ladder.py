@@ -1,4 +1,4 @@
-"""Main-paper figure draft: the linking-number ladder, generated from particle-dictionary.json.
+"""Main-paper figure draft: the linking-number ladder, generated from crates/qou-particles/catalogue.json.
 Rows lk = 1..4; left the B2 word, right the B3 word; between them the shared closure T(2,2k).
 The B3 lepton word is a Markov stabilisation of the B2 word (checked: same closure Jones and lk)."""
 import json, os, sys
@@ -12,7 +12,9 @@ import matplotlib.pyplot as plt
 from draw_braids import draw, braid_paths
 import qou_figure_style as S
 S.apply(); FS = 8.5
-d = json.load(open(os.path.join(HERE, 'particle-dictionary.json')))
+sys.path.insert(0, HERE)
+from catalogue_source import load  # the one source: crates/qou-particles/catalogue.json
+d = load()
 wit = json.load(open(os.path.join(HERE, 'dictionary.witness.json')))
 lad = {}
 for r in d['rows']:
@@ -61,7 +63,7 @@ for i, k in enumerate(ks):
         fig.text(.47, y + .45 / H, '← Markov equivalent →', ha='center', va='center', fontsize=FS - .5, color=S.CONTEXT)
 fig.text(.02, 1 - (T0 + .05) / H, '$B_2$: bosons, the meson and the electron', fontsize=FS + .5, weight='bold'); fig.text(.98, 1 - (T0 + .05) / H, '$B_3$: muon and tau', fontsize=FS + .5, weight='bold', ha='right')
 if REVIEW:
-    fig.text(.01, 1 - .12 / H, 'The linking-number ladder (draft, generated from particle-dictionary.json)', fontsize=FS + 1.5, weight='bold', va='top')
+    fig.text(.01, 1 - .12 / H, 'The linking-number ladder (draft, generated from crates/qou-particles/catalogue.json)', fontsize=FS + 1.5, weight='bold', va='top')
     fig.text(.01, 1 - .4 / H, 'Each row is one closure class: the linking number of its two components (the generation, for the leptons).\n'
              'The two words in a row have the same closure up to Markov moves; they differ in the number of strands.\n'
              'Each word is drawn closed and open. The electron is the class of $\\sigma_0^2$ in $B_2$ (ruling 2026-12-13),\n'

@@ -1,5 +1,5 @@
 {
- "generated_from": "particle-dictionary.json",
+ "generated_from": "crates/qou-particles/catalogue.json",
  "tiles": [
   {
    "id": "electron",
@@ -100,7 +100,7 @@
    "antiparticle_of": "neutrino"
   },
   {
-   "id": "W+",
+   "id": "w-boson",
    "name": "W boson",
    "tex": "W^+",
    "family": "gauge",
@@ -117,7 +117,7 @@
    "antiparticle_of": null
   },
   {
-   "id": "W-",
+   "id": "w-minus",
    "name": "W⁻ boson",
    "tex": "W^-",
    "family": "gauge",
@@ -131,10 +131,10 @@
    "writhe": -4,
    "id_status": "Conditional",
    "block": "def:w-boson",
-   "antiparticle_of": "W+"
+   "antiparticle_of": "w-boson"
   },
   {
-   "id": "Z",
+   "id": "z-boson",
    "name": "Z boson",
    "tex": "Z",
    "family": "gauge",
@@ -183,7 +183,7 @@
    "antiparticle_of": null
   },
   {
-   "id": "pi+",
+   "id": "pion-plus",
    "name": "pion π⁺",
    "tex": "\\pi^+",
    "family": "hadron",
@@ -200,7 +200,7 @@
    "antiparticle_of": null
   },
   {
-   "id": "pi-",
+   "id": "pion-minus",
    "name": "pion π⁻",
    "tex": "\\pi^-",
    "family": "hadron",
@@ -214,7 +214,7 @@
    "writhe": -2,
    "id_status": "Ruled",
    "block": "def:categorical-meson",
-   "antiparticle_of": "pi+"
+   "antiparticle_of": "pion-plus"
   },
   {
    "id": "proton",
@@ -255,7 +255,7 @@
    "antiparticle_of": null
   },
   {
-   "id": "anti-muon",
+   "id": "antimuon",
    "name": "antimuon",
    "tex": "\\mu^+",
    "family": "lepton",
@@ -272,7 +272,7 @@
    "antiparticle_of": "muon"
   },
   {
-   "id": "anti-tau",
+   "id": "antitau",
    "name": "antitau",
    "tex": "\\tau^+",
    "family": "lepton",
@@ -289,7 +289,7 @@
    "antiparticle_of": "tau"
   },
   {
-   "id": "anti-proton",
+   "id": "antiproton",
    "name": "antiproton",
    "tex": "\\bar p",
    "family": "hadron",
@@ -308,7 +308,7 @@
    "antiparticle_of": "proton"
   },
   {
-   "id": "anti-neutron",
+   "id": "antineutron",
    "name": "antineutron",
    "tex": "\\bar n",
    "family": "hadron",

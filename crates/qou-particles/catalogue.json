@@ -1,4 +1,5 @@
 {
+ "$schema": "../../schemas/particle-catalogue/particle-catalogue.schema.json",
  "$comment": "The particle catalogue: every particle, nucleus, atom and molecule definition of the paper, with the structural data its Lean definition fixes. Source of crates/qou-particles/src/generated.rs and tools/qou-substrate/python/qou_substrate/_particles_generated.py (scripts/gen-particle-catalogue.py; --check). A braid letter i > 0 is sigma_{i-1}, i < 0 its inverse (Lean BraidCrossing gen = |i| - 1, positive = i > 0). Charges are exact rationals [num, den] read from Lean. 'comparison' lists data-refs to measured values: comparison only, never an input. 'elementSymbols' are the IUPAC element symbols indexed by Z = 0..118 (Z = 0 is the bare neutron 'n'); nomenclature, not data.",
  "particles": [
   {
@@ -11,10 +12,9 @@
     "qou:QOU.StandardModel.Particles.StrandWeight.charge_electron"
    ],
    "word": {
-    "strands": 3,
+    "strands": 2,
     "letters": [
      1,
-     2,
      1
     ]
    },
@@ -26,7 +26,31 @@
    "generation": 0,
    "comparison": [
     "qou.library.codata-2022.electron-mass-energy-equivalent-in-mev"
-   ]
+   ],
+   "dictionary": {
+    "tex": "e^-",
+    "name": "electron",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "T(2,2)",
+    "components": 2,
+    "lk": 1,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-13",
+     "key": "electron becomes the class of `σ₀²` in `B₂`"
+    },
+    "ladder": {
+     "lk": 1,
+     "column": "B2"
+    },
+    "note": "lepton label distinguishes it from the pion π⁺, which has the same class",
+    "leanFlag": "electronWord in Words.lean is still σ₀σ₁σ₀ ∈ B₃; the migration to σ₀² ∈ B₂ is pending (ruling 2026-12-13)",
+    "block": "def:electron-knot",
+    "lean": [],
+    "generation": 1,
+    "order": 0
+   }
   },
   {
    "id": "positron",
@@ -38,10 +62,9 @@
     "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
    ],
    "word": {
-    "strands": 3,
+    "strands": 2,
     "letters": [
      -1,
-     -2,
      -1
     ]
    },
@@ -53,7 +76,28 @@
    "generation": 0,
    "comparison": [
     "qou.library.codata-2022.electron-mass-energy-equivalent-in-mev"
-   ]
+   ],
+   "dictionary": {
+    "tex": "e^+",
+    "name": "positron",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "mirror T(2,2)",
+    "components": 2,
+    "lk": -1,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-07",
+     "key": "CP image"
+    },
+    "weights": "dual of electron",
+    "antiparticleOf": "electron",
+    "block": "def:positron-knot",
+    "lean": [
+     "QOU.StandardModel.Particles.antiparticleCP"
+    ],
+    "order": 1
+   }
   },
   {
    "id": "muon",
@@ -74,11 +118,36 @@
     ]
    },
    "charge": null,
-   "antiparticle": null,
+   "antiparticle": "antimuon",
    "generation": 1,
    "comparison": [
     "qou.library.codata-2022.muon-mass-energy-equivalent-in-mev"
-   ]
+   ],
+   "dictionary": {
+    "tex": "\\mu^-",
+    "name": "muon",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "T(2,4)",
+    "components": 2,
+    "lk": 2,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-11-28",
+     "key": "least-crossing"
+    },
+    "ladder": {
+     "lk": 2,
+     "column": "B3"
+    },
+    "markovOf": "w-boson",
+    "block": "def:muon",
+    "lean": [
+     "QOU.StandardModel.Particles.muonWord"
+    ],
+    "generation": 2,
+    "order": 2
+   }
   },
   {
    "id": "tau",
@@ -101,11 +170,36 @@
     ]
    },
    "charge": null,
-   "antiparticle": null,
+   "antiparticle": "antitau",
    "generation": 2,
    "comparison": [
     "qou.library.pdg-2024.tau-mass"
-   ]
+   ],
+   "dictionary": {
+    "tex": "\\tau^-",
+    "name": "tau lepton",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "T(2,6)",
+    "components": 2,
+    "lk": 3,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-11-29",
+     "key": "T(2,6)"
+    },
+    "ladder": {
+     "lk": 3,
+     "column": "B3"
+    },
+    "markovOf": "z-boson",
+    "block": "def:tau-lepton",
+    "lean": [
+     "QOU.StandardModel.Particles.tauWord"
+    ],
+    "generation": 3,
+    "order": 3
+   }
   },
   {
    "id": "neutrino",
@@ -127,7 +221,26 @@
    ],
    "antiparticle": "antineutrino",
    "generation": null,
-   "comparison": []
+   "comparison": [],
+   "dictionary": {
+    "tex": "\\nu",
+    "name": "neutrino",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "unknot",
+    "components": 1,
+    "framing": 1,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-07",
+     "key": "unknot with framing"
+    },
+    "open": "lepton number (2026-12-04)",
+    "leanFlag": "Lepton.neutrino = [] is stale (empty word)",
+    "block": "def:neutrino-knot",
+    "lean": [],
+    "order": 4
+   }
   },
   {
    "id": "antineutrino",
@@ -137,11 +250,34 @@
    "leanData": [
     "qou:QOU.Archimedean.Antineutrino"
    ],
-   "word": null,
+   "word": {
+    "strands": 2,
+    "letters": [
+     -1
+    ]
+   },
    "charge": null,
    "antiparticle": "neutrino",
    "generation": null,
-   "comparison": []
+   "comparison": [],
+   "dictionary": {
+    "tex": "\\bar\\nu",
+    "name": "antineutrino",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "unknot",
+    "components": 1,
+    "framing": -1,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-07",
+     "key": "unknot with framing"
+    },
+    "antiparticleOf": "neutrino",
+    "block": "def:antineutrino-knot",
+    "lean": [],
+    "order": 5
+   }
   },
   {
    "id": "up-quark",
@@ -160,7 +296,22 @@
    "antiparticle": null,
    "generation": 0,
    "isospinWeight": 1,
-   "comparison": []
+   "comparison": [],
+   "dictionary": {
+    "tex": "u",
+    "name": "up quark",
+    "family": "quark",
+    "rowKind": "strand-weight",
+    "idStatus": "Defined",
+    "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+    "block": "def:up-quark",
+    "weight2T3": 1,
+    "lean": [
+     "QOU.StandardModel.Particles.upQuark"
+    ],
+    "generation": 1,
+    "order": 20
+   }
   },
   {
    "id": "down-quark",
@@ -179,7 +330,22 @@
    "antiparticle": null,
    "generation": 0,
    "isospinWeight": -1,
-   "comparison": []
+   "comparison": [],
+   "dictionary": {
+    "tex": "d",
+    "name": "down quark",
+    "family": "quark",
+    "rowKind": "strand-weight",
+    "idStatus": "Defined",
+    "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+    "block": "def:down-quark",
+    "weight2T3": -1,
+    "lean": [
+     "QOU.StandardModel.Particles.downQuark"
+    ],
+    "generation": 1,
+    "order": 21
+   }
   },
   {
    "id": "strange-quark",
@@ -194,7 +360,22 @@
    "antiparticle": null,
    "generation": 1,
    "isospinWeight": -1,
-   "comparison": []
+   "comparison": [],
+   "dictionary": {
+    "tex": "s",
+    "name": "strange quark",
+    "family": "quark",
+    "rowKind": "strand-weight",
+    "idStatus": "Defined",
+    "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+    "block": "def:strange-quark",
+    "weight2T3": -1,
+    "lean": [
+     "QOU.StandardModel.Particles.strangeQuark"
+    ],
+    "generation": 2,
+    "order": 22
+   }
   },
   {
    "id": "photon",
@@ -209,7 +390,50 @@
    "charge": null,
    "antiparticle": "photon",
    "generation": null,
-   "comparison": []
+   "comparison": [],
+   "dictionary": {
+    "tex": "\\gamma",
+    "name": "photon",
+    "family": "gauge",
+    "rowKind": "operator",
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "AGENTS.md",
+     "key": "photon"
+    },
+    "note": "a sum of four words; no single closure",
+    "block": "def:photon",
+    "order": 6,
+    "terms": [
+     {
+      "coef": "1",
+      "strands": 3,
+      "letters": []
+     },
+     {
+      "coef": "phi_0",
+      "strands": 3,
+      "letters": [
+       1
+      ]
+     },
+     {
+      "coef": "phi_1",
+      "strands": 3,
+      "letters": [
+       2
+      ]
+     },
+     {
+      "coef": "phi_01",
+      "strands": 3,
+      "letters": [
+       1,
+       -2
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "gluon",
@@ -224,7 +448,22 @@
    "charge": null,
    "antiparticle": null,
    "generation": null,
-   "comparison": []
+   "comparison": [],
+   "dictionary": {
+    "tex": "g",
+    "name": "gluon octet",
+    "family": "gauge",
+    "rowKind": "block",
+    "idStatus": "Open",
+    "ruling": {
+     "date": "2026-12-01",
+     "key": "(3,1)"
+    },
+    "note": "not a single word; the word stays open (2026-11-22)",
+    "blockOf": "(3,1) of H_4",
+    "order": 26,
+    "block": "def:gluon"
+   }
   },
   {
    "id": "w-boson",
@@ -244,11 +483,31 @@
     ]
    },
    "charge": null,
-   "antiparticle": null,
+   "antiparticle": "w-minus",
    "generation": null,
    "comparison": [
     "qou.library.pdg-2024.w-mass"
-   ]
+   ],
+   "dictionary": {
+    "tex": "W^+",
+    "name": "W boson",
+    "family": "gauge",
+    "rowKind": "word",
+    "closure": "T(2,4)",
+    "components": 2,
+    "lk": 2,
+    "idStatus": "Conditional",
+    "condition": "conj:electroweak-higgs-torus-link-triplet",
+    "ladder": {
+     "lk": 2,
+     "column": "B2"
+    },
+    "block": "def:w-boson",
+    "lean": [
+     "QOU.StandardModel.Particles.wBosonWord"
+    ],
+    "order": 7
+   }
   },
   {
    "id": "z-boson",
@@ -274,7 +533,27 @@
    "generation": null,
    "comparison": [
     "qou.library.pdg-2024.z-mass"
-   ]
+   ],
+   "dictionary": {
+    "tex": "Z",
+    "name": "Z boson",
+    "family": "gauge",
+    "rowKind": "word",
+    "closure": "T(2,6)",
+    "components": 2,
+    "lk": 3,
+    "idStatus": "Conditional",
+    "condition": "conj:electroweak-higgs-torus-link-triplet",
+    "ladder": {
+     "lk": 3,
+     "column": "B2"
+    },
+    "block": "def:z-boson",
+    "lean": [
+     "QOU.StandardModel.Particles.zBosonWord"
+    ],
+    "order": 9
+   }
   },
   {
    "id": "higgs-boson",
@@ -302,7 +581,30 @@
    "generation": null,
    "comparison": [
     "qou.library.pdg-2024.h-mass"
-   ]
+   ],
+   "dictionary": {
+    "tex": "H",
+    "name": "Higgs boson",
+    "family": "scalar",
+    "rowKind": "word",
+    "closure": "T(2,8)",
+    "components": 2,
+    "lk": 4,
+    "idStatus": "Open",
+    "ruling": {
+     "date": "2026-12-04",
+     "key": "Higgs"
+    },
+    "ladder": {
+     "lk": 4,
+     "column": "B2"
+    },
+    "block": "def:higgs-boson",
+    "lean": [
+     "QOU.StandardModel.Particles.higgsBosonWord"
+    ],
+    "order": 10
+   }
   },
   {
    "id": "pion-plus",
@@ -329,7 +631,30 @@
    "generation": null,
    "comparison": [
     "qou.library.pdg-2024.pi-pm-mass"
-   ]
+   ],
+   "dictionary": {
+    "tex": "\\pi^+",
+    "name": "pion π⁺",
+    "family": "hadron",
+    "rowKind": "word",
+    "closure": "T(2,2)",
+    "components": 2,
+    "lk": 1,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-01",
+     "key": "Meson = Hopf"
+    },
+    "ladder": {
+     "lk": 1,
+     "column": "B2"
+    },
+    "block": "def:categorical-meson",
+    "lean": [
+     "QOU.StandardModel.Particles.pionPlusWord"
+    ],
+    "order": 12
+   }
   },
   {
    "id": "pion-minus",
@@ -356,7 +681,27 @@
    "generation": null,
    "comparison": [
     "qou.library.pdg-2024.pi-pm-mass"
-   ]
+   ],
+   "dictionary": {
+    "tex": "\\pi^-",
+    "name": "pion π⁻",
+    "family": "hadron",
+    "rowKind": "word",
+    "closure": "mirror T(2,2)",
+    "components": 2,
+    "lk": -1,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-01",
+     "key": "Meson = Hopf"
+    },
+    "antiparticleOf": "pion-plus",
+    "block": "def:categorical-meson",
+    "lean": [
+     "QOU.StandardModel.Particles.antiparticleCP"
+    ],
+    "order": 13
+   }
   },
   {
    "id": "kaon-plus",
@@ -411,11 +756,35 @@
    ],
    "isospinWeight": 1,
    "charge": null,
-   "antiparticle": null,
+   "antiparticle": "antiproton",
    "generation": null,
    "comparison": [
     "qou.library.codata-2022.proton-mass-energy-equivalent-in-mev"
-   ]
+   ],
+   "dictionary": {
+    "tex": "p",
+    "name": "proton",
+    "family": "hadron",
+    "rowKind": "word",
+    "closure": "Borromean",
+    "components": 3,
+    "lk": 0,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-05",
+     "key": "Borromean proton stays"
+    },
+    "weights": [
+     "u",
+     "u",
+     "d"
+    ],
+    "block": "def:categorical-proton",
+    "lean": [
+     "QOU.StandardModel.Particles.components_borromean"
+    ],
+    "order": 14
+   }
   },
   {
    "id": "neutron",
@@ -444,11 +813,31 @@
    ],
    "isospinWeight": -1,
    "charge": null,
-   "antiparticle": null,
+   "antiparticle": "antineutron",
    "generation": null,
    "comparison": [
     "qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev"
-   ]
+   ],
+   "dictionary": {
+    "tex": "n",
+    "name": "neutron",
+    "family": "hadron",
+    "rowKind": "word",
+    "closure": "Borromean",
+    "components": 3,
+    "lk": 0,
+    "idStatus": "Defined",
+    "weights": [
+     "u",
+     "d",
+     "d"
+    ],
+    "block": "def:categorical-neutron",
+    "lean": [
+     "QOU.StandardModel.Particles.components_borromean"
+    ],
+    "order": 15
+   }
   },
   {
    "id": "deuteron",
@@ -529,6 +918,331 @@
    "comparison": [
     "qou.library.codata-2022.alpha-particle-mass-energy-equivalent-in-mev"
    ]
+  },
+  {
+   "id": "w-minus",
+   "label": "def:w-boson",
+   "symbol": "W⁻",
+   "kind": "gauge-boson",
+   "leanData": [],
+   "word": {
+    "strands": 2,
+    "letters": [
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "charge": null,
+   "antiparticle": "w-boson",
+   "generation": null,
+   "comparison": [],
+   "dictionary": {
+    "tex": "W^-",
+    "name": "W⁻ boson",
+    "family": "gauge",
+    "rowKind": "word",
+    "closure": "mirror T(2,4)",
+    "components": 2,
+    "lk": -2,
+    "idStatus": "Conditional",
+    "condition": "conj:electroweak-higgs-torus-link-triplet",
+    "antiparticleOf": "w-boson",
+    "block": "def:w-boson",
+    "lean": [
+     "QOU.StandardModel.Particles.antiparticleCP"
+    ],
+    "order": 8
+   }
+  },
+  {
+   "id": "antimuon",
+   "label": "def:antiparticle",
+   "symbol": "μ⁺",
+   "kind": "lepton",
+   "leanData": [],
+   "word": {
+    "strands": 3,
+    "letters": [
+     -1,
+     -1,
+     -1,
+     -1,
+     2
+    ]
+   },
+   "charge": null,
+   "antiparticle": "muon",
+   "generation": null,
+   "comparison": [],
+   "dictionary": {
+    "tex": "\\mu^+",
+    "name": "antimuon",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "mirror T(2,4)",
+    "components": 2,
+    "lk": -2,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-07",
+     "key": "CP image"
+    },
+    "antiparticleOf": "muon",
+    "note": "",
+    "block": "def:antiparticle",
+    "lean": [
+     "QOU.StandardModel.Particles.antiparticleCP"
+    ],
+    "order": 16
+   }
+  },
+  {
+   "id": "antitau",
+   "label": "def:antiparticle",
+   "symbol": "τ⁺",
+   "kind": "lepton",
+   "leanData": [],
+   "word": {
+    "strands": 3,
+    "letters": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     2
+    ]
+   },
+   "charge": null,
+   "antiparticle": "tau",
+   "generation": null,
+   "comparison": [],
+   "dictionary": {
+    "tex": "\\tau^+",
+    "name": "antitau",
+    "family": "lepton",
+    "rowKind": "word",
+    "closure": "mirror T(2,6)",
+    "components": 2,
+    "lk": -3,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-07",
+     "key": "CP image"
+    },
+    "antiparticleOf": "tau",
+    "note": "",
+    "block": "def:antiparticle",
+    "lean": [
+     "QOU.StandardModel.Particles.antiparticleCP"
+    ],
+    "order": 17
+   }
+  },
+  {
+   "id": "antiproton",
+   "label": "def:antiparticle",
+   "symbol": "p̄",
+   "kind": "baryon",
+   "leanData": [],
+   "word": {
+    "strands": 3,
+    "letters": [
+     -1,
+     2,
+     -1,
+     2,
+     -1,
+     2
+    ]
+   },
+   "charge": null,
+   "antiparticle": "proton",
+   "generation": null,
+   "comparison": [],
+   "dictionary": {
+    "tex": "\\bar p",
+    "name": "antiproton",
+    "family": "hadron",
+    "rowKind": "word",
+    "closure": "Borromean",
+    "components": 3,
+    "lk": 0,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-07",
+     "key": "CP image"
+    },
+    "weights": [
+     "ū",
+     "ū",
+     "d̄"
+    ],
+    "antiparticleOf": "proton",
+    "note": "the Borromean closure is amphichiral: only the dual weights tell it from the particle",
+    "block": "def:antiparticle",
+    "lean": [
+     "QOU.StandardModel.Particles.antiparticleCP"
+    ],
+    "order": 18
+   }
+  },
+  {
+   "id": "antineutron",
+   "label": "def:antiparticle",
+   "symbol": "n̄",
+   "kind": "baryon",
+   "leanData": [],
+   "word": {
+    "strands": 3,
+    "letters": [
+     -1,
+     2,
+     -1,
+     2,
+     -1,
+     2
+    ]
+   },
+   "charge": null,
+   "antiparticle": "neutron",
+   "generation": null,
+   "comparison": [],
+   "dictionary": {
+    "tex": "\\bar n",
+    "name": "antineutron",
+    "family": "hadron",
+    "rowKind": "word",
+    "closure": "Borromean",
+    "components": 3,
+    "lk": 0,
+    "idStatus": "Ruled",
+    "ruling": {
+     "date": "2026-12-07",
+     "key": "CP image"
+    },
+    "weights": [
+     "ū",
+     "d̄",
+     "d̄"
+    ],
+    "antiparticleOf": "neutron",
+    "note": "the Borromean closure is amphichiral: only the dual weights tell it from the particle",
+    "block": "def:antiparticle",
+    "lean": [
+     "QOU.StandardModel.Particles.antiparticleCP"
+    ],
+    "order": 19
+   }
+  },
+  {
+   "id": "charm-quark",
+   "label": "def:quark",
+   "symbol": "c",
+   "kind": "quark",
+   "leanData": [],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": 1,
+   "comparison": [],
+   "dictionary": {
+    "tex": "c",
+    "name": "charm quark",
+    "family": "quark",
+    "rowKind": "strand-weight",
+    "idStatus": "Defined",
+    "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+    "block": "def:quark",
+    "weight2T3": 1,
+    "lean": [
+     "QOU.StandardModel.Particles.charmQuark"
+    ],
+    "generation": 2,
+    "order": 23
+   }
+  },
+  {
+   "id": "bottom-quark",
+   "label": "def:quark",
+   "symbol": "b",
+   "kind": "quark",
+   "leanData": [],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": 2,
+   "comparison": [],
+   "dictionary": {
+    "tex": "b",
+    "name": "bottom quark",
+    "family": "quark",
+    "rowKind": "strand-weight",
+    "idStatus": "Defined",
+    "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+    "block": "def:quark",
+    "weight2T3": -1,
+    "lean": [
+     "QOU.StandardModel.Particles.bottomQuark"
+    ],
+    "generation": 3,
+    "order": 24
+   }
+  },
+  {
+   "id": "top-quark",
+   "label": "def:quark",
+   "symbol": "t",
+   "kind": "quark",
+   "leanData": [],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": 2,
+   "comparison": [],
+   "dictionary": {
+    "tex": "t",
+    "name": "top quark",
+    "family": "quark",
+    "rowKind": "strand-weight",
+    "idStatus": "Defined",
+    "ruling": {
+     "date": "2026-12-05",
+     "key": "top quark row"
+    },
+    "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+    "block": "def:quark",
+    "also": "prop:quark-top-row-from-weight-symmetry",
+    "weight2T3": 1,
+    "lean": [],
+    "generation": 3,
+    "order": 25
+   }
+  },
+  {
+   "id": "graviton",
+   "label": "def:graviton",
+   "symbol": "G",
+   "kind": "gauge-boson",
+   "leanData": [],
+   "word": null,
+   "charge": null,
+   "antiparticle": null,
+   "generation": null,
+   "comparison": [],
+   "dictionary": {
+    "tex": "G",
+    "name": "graviton",
+    "family": "gauge",
+    "rowKind": "idempotent",
+    "idStatus": "Open",
+    "note": "existence is a conjecture",
+    "block": "def:graviton",
+    "order": 27
+   }
   }
  ],
  "families": [
@@ -759,5 +1473,116 @@
   "3H",
   "3He",
   "4He"
- ]
+ ],
+ "dictionaryRows": [
+  {
+   "id": "higgs-field",
+   "word": {
+    "strands": 3,
+    "letters": [
+     1,
+     -2,
+     1,
+     -2
+    ]
+   },
+   "dictionary": {
+    "tex": "\\Phi",
+    "name": "Higgs field",
+    "family": "scalar",
+    "rowKind": "word",
+    "closure": "4_1",
+    "components": 1,
+    "idStatus": "Open",
+    "ruling": {
+     "date": "2026-12-04",
+     "key": "Higgs"
+    },
+    "block": "rem:knot-particle-dictionary",
+    "order": 11
+   }
+  }
+ ],
+ "bringGenerators": {
+  "ruling": {
+   "date": "2026-12-07",
+   "key": "Separate table"
+  },
+  "rows": [
+   {
+    "id": "T34",
+    "name": "T(3,4), Hopf² colour",
+    "word": {
+     "strands": 3,
+     "letters": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+     ]
+    },
+    "closure": "T(3,4)",
+    "components": 1,
+    "idStatus": "Open"
+   },
+   {
+    "id": "T35",
+    "name": "T(3,5)",
+    "word": {
+     "strands": 3,
+     "letters": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+     ]
+    },
+    "closure": "T(3,5)",
+    "components": 1,
+    "idStatus": "Open"
+   },
+   {
+    "id": "T29",
+    "name": "T(2,9)",
+    "word": {
+     "strands": 2,
+     "letters": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "closure": "T(2,9)",
+    "components": 1,
+    "idStatus": "Open"
+   }
+  ]
+ },
+ "dictionaryConventions": {
+  "closureNames": "T(p,q) torus link/knot, 4_1, Borromean, unknot; \"mirror X\" is the mirror image",
+  "antiparticle": "CP image: mirror word (every crossing reversed, same order) with dual strand weights (ruling 2026-12-07)",
+  "idStatus": {
+   "Ruled": "an owner ruling (a working conjecture)",
+   "Defined": "a definition block of the paper",
+   "Conditional": "on a named conjecture or choice",
+   "Open": "not identified",
+   "Superseded": "replaced"
+  }
+ }
 }

@@ -1,4 +1,4 @@
-"""Annex grid generated from particle-dictionary.json: one panel per word (drawn by draw_braids.draw from the
+"""Annex grid generated from crates/qou-particles/catalogue.json: one panel per word (drawn by draw_braids.draw from the
 same crossing list braidlib checks), the photon as its four terms, the Bring-generator table as its own row,
 and the rows that are not words (quarks, gluon, graviton, Hopf² colour) as a text strip."""
 import json, os, re, sys
@@ -12,7 +12,9 @@ import matplotlib.pyplot as plt
 from draw_braids import draw, braid_paths
 import qou_figure_style as S
 S.apply()
-d = json.load(open(os.path.join(HERE, 'particle-dictionary.json')))
+sys.path.insert(0, HERE)
+from catalogue_source import load  # the one source: crates/qou-particles/catalogue.json
+d = load()
 wit = json.load(open(os.path.join(HERE, 'dictionary.witness.json')))  # written by check_dictionary.py
 FS = 8
 def wtxt(w):
@@ -61,9 +63,10 @@ def panel(ax, r, generator=False):
     ax.set_title(name + ('\n' + wtxt(r['word']) if r['kind'] == 'word' else '\nfour weighted terms'), fontsize=FS + .5, loc='left')
     ax.text(0, -.02, f"{top}\n{mid}", transform=ax.transAxes, fontsize=FS, va='top', color=S.INK)
     st = r['id_status']; src = (r.get('block') or '').replace('rem:knot-particle-dictionary', 'dictionary remark')
-    if 'antiparticle_of' in r: src = f"CP image of {r['antiparticle_of']}"
+    if 'antiparticle_of' in r: src = 'CP image of ' + NAMES[r['antiparticle_of']]
     ax.text(0, -.37, (f"identification: {st}" if not r.get('condition') else 'identification:\nConditional on the\nelectroweak conjecture') + (f"\n{src}" if src else ''), transform=ax.transAxes, fontsize=FS, va='top',
             color=S.INK if st in ('Ruled', 'Defined') else S.CONTEXT, style='normal' if st in ('Ruled', 'Defined') else 'italic')
+NAMES = {r['id']: (f"${r['tex']}$" if r.get('tex') else r['name']) for r in d['rows']}
 words = [r for r in d['rows'] if r['kind'] in ('word', 'operator')]
 gens = [r for r in d['bring_generators']['rows'] if r['kind'] == 'word']
 others = [r for r in d['rows'] if r['kind'] not in ('word', 'operator')] + [r for r in d['bring_generators']['rows'] if r['kind'] != 'word']
@@ -82,7 +85,7 @@ strip = ['Rows that are not words:', '• quarks u, d, s, c, b, t: strand weight
 strip += [f"• {r['name']}: {re.sub(r' *\(20[0-9-]+\)', '', r.get('note', ''))}" + (f" ({r['block']})" if r.get('block') else '') + f"; identification {r['id_status']}" for r in others if r.get('family') != 'quark']
 fig.text(.01, 1 - (yg + U + .1) / H, '\n'.join(strip), fontsize=FS, va='top', linespacing=1.4)
 if REVIEW:
-    fig.text(.01, 1 - .12 / H, 'Annex draft: the particle dictionary, generated from particle-dictionary.json', fontsize=FS + 2, weight='bold', va='top')
+    fig.text(.01, 1 - .12 / H, 'Annex draft: the particle dictionary, generated from crates/qou-particles/catalogue.json', fontsize=FS + 2, weight='bold', va='top')
     fig.text(.01, 1 - .42 / H, 'Each word is drawn closed (left) and open (right). Under each: the topology of the closure, computed from the word\n(braidlib; SnapPy for 4₁ and the Borromean rings) and checked against every stored claim; then the\nidentification, why the word is that particle:\nRuled (owner ruling), Defined (a definition block); Conditional and Open in grey italic.', fontsize=FS, va='top')
 os.makedirs(OUT, exist_ok=True)
 for ext in ('svg', 'pdf'):

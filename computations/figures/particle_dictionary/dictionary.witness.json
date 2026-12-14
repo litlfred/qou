@@ -49,7 +49,7 @@
   "jones": "1",
   "closure_by_jones": "unknot"
  },
- "W+": {
+ "w-boson": {
   "components": 2,
   "lk": [
    2
@@ -58,7 +58,7 @@
   "jones": "-s**11 + s**9 - s**7 - s**3",
   "closure_by_jones": "T(2,4)"
  },
- "W-": {
+ "w-minus": {
   "components": 2,
   "lk": [
    -2
@@ -67,7 +67,7 @@
   "jones": "(-s**8 - s**4 + s**2 - 1)/s**11",
   "closure_by_jones": "mirror T(2,4)"
  },
- "Z": {
+ "z-boson": {
   "components": 2,
   "lk": [
    3
@@ -99,7 +99,7 @@
    "otet02_00001(0,0)"
   ]
  },
- "pi+": {
+ "pion-plus": {
   "components": 2,
   "lk": [
    1
@@ -108,7 +108,7 @@
   "jones": "-s**5 - s",
   "closure_by_jones": "T(2,2)"
  },
- "pi-": {
+ "pion-minus": {
   "components": 2,
   "lk": [
    -1
@@ -151,7 +151,7 @@
    "ooct02_00005(0,0)(0,0)(0,0)"
   ]
  },
- "anti-muon": {
+ "antimuon": {
   "components": 2,
   "lk": [
    -2
@@ -160,7 +160,7 @@
   "jones": "(-s**8 - s**4 + s**2 - 1)/s**11",
   "closure_by_jones": "mirror T(2,4)"
  },
- "anti-tau": {
+ "antitau": {
   "components": 2,
   "lk": [
    -3
@@ -169,7 +169,7 @@
   "jones": "(-s**12 - s**8 + s**6 - s**4 + s**2 - 1)/s**17",
   "closure_by_jones": "mirror T(2,6)"
  },
- "anti-proton": {
+ "antiproton": {
   "components": 3,
   "lk": [
    0,
@@ -186,7 +186,7 @@
    "ooct02_00005(0,0)(0,0)(0,0)"
   ]
  },
- "anti-neutron": {
+ "antineutron": {
   "components": 3,
   "lk": [
    0,
