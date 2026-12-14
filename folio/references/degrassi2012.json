@@ -1,0 +1,50 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "degrassi2012",
+  "type": "article-journal",
+  "title": "Higgs mass and vacuum stability in the Standard Model at NNLO",
+  "author": [
+    {
+      "family": "Degrassi",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Di Vita",
+      "given": "Stefano"
+    },
+    {
+      "family": "Elias-Miró",
+      "given": "Joan"
+    },
+    {
+      "family": "Espinosa",
+      "given": "José R."
+    },
+    {
+      "family": "Giudice",
+      "given": "Gian F."
+    },
+    {
+      "family": "Isidori",
+      "given": "Gino"
+    },
+    {
+      "family": "Strumia",
+      "given": "Alessandro"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2012,
+        8
+      ]
+    ]
+  },
+  "volume": "2012",
+  "issue": "8",
+  "page": "098",
+  "DOI": "10.1007/JHEP08(2012)098",
+  "URL": "https://doi.org/10.1007/JHEP08(2012)098"
+}

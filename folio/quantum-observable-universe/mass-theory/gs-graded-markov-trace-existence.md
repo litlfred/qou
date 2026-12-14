@@ -5,7 +5,7 @@ $$
   \mathrm{tr}_{M, \ell} \colon J^\ell(q) / J^{\ell+1}(q) \;\longrightarrow\; \mathbb{R}
 $$
 
-*obtained as the :refterm[descent]{#descent} of the Markov trace $\mathrm{tr}_M$ ([Jones–Markov trace](#thm:jones-markov-trace)) along the projection $J^\ell(q) \twoheadrightarrow J^\ell(q) / J^{\ell+1}(q)$. The sequence $\ell \mapsto \mathrm{tr}_{M, \ell}(T_w)$ depends only on the GS-normal form of $T_w$.*
+*obtained as the :refterm[descent]{#descent} of the Markov trace $\mathrm{tr}_M$ ([Jones–Markov trace](#thm:markov-trace-ring-level)) along the projection $J^\ell(q) \twoheadrightarrow J^\ell(q) / J^{\ell+1}(q)$. The sequence $\ell \mapsto \mathrm{tr}_{M, \ell}(T_w)$ depends only on the GS-normal form of $T_w$.*
 
 **Categorical statement.** The Markov trace acts as a cyclic 0-cocycle on the Hochschild complex. It preserves the filtration, inducing a sequence of functionals on the associated graded pieces. 
 

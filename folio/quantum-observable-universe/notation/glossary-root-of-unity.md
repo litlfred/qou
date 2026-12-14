@@ -1,1 +1,1 @@
-**:defterm[Root of unity]{#root-of-unity}.** A root of unity of order $k$ is an element $\zeta$ with $\zeta^k = 1$. It is primitive when $k$ is the least such exponent, so that $\zeta^l = 1$ exactly when $k$ divides $l$; Mathlib states the primitive condition.
+**:defterm[Root of unity]{#root-of-unity}.** A root of unity of order $k$ is an element $\zeta$ with $\zeta^k = 1$. It is primitive when $k$ is the least such exponent, so that $\zeta^l = 1$ exactly when $k$ divides $l$.

@@ -69,7 +69,7 @@ theorem inserted_identity (q qi d : R) (hq : q * qi = 1) :
   simp [Matrix.trace_fin_three, q3]; ring
 
 /-- The Markov (N33) proton-sector value on the identity: `q·tr(1)·d = 3qd`. -/
-theorem sector_identity (q d : R) :
+theorem sector_identity (q qi d : R) :
     refinedLabelledMass q qi d 1 .uud (1 : Matrix (Fin 3) (Fin 3) R) = 3 * q * d := by
   simp [refinedLabelledMass, sectorWeight, Matrix.trace_fin_three]; ring
 

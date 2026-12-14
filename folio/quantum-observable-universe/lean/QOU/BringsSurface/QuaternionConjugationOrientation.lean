@@ -115,4 +115,26 @@ theorem leftMul_star_flips (w p : BringCone R) (hw : star w * w = 1) (hww : w * 
     _ = -((w * star w) * (qI * (p * qI))) := by noncomm_ring
     _ = -(qI * (p * qI)) := by rw [hww, one_mul]
 
+/-- Conjugation intertwines the `Spin(4)` action `p ↦ a p b̄` with the action in which the two
+factors are exchanged: `conj(a p b̄) = b p̄ ā`. -/
+theorem star_spin4_swap (a b p : BringCone R) :
+    star (a * p * star b) = b * star p * star a := by
+  rw [StarMul.star_mul, StarMul.star_mul, star_star, mul_assoc]
+
+/-- **`prop:quaternion-conjugation-orientation`, as stated.** -/
+theorem quaternion_conjugation_orientation_statement :
+    (∀ q p : BringCone R, star (q * p) = star p * star q) ∧
+    (∀ a b p : BringCone R, star (a * p * star b) = b * star p * star a) ∧
+    (∀ p : BringCone R, coord (star p) = Matrix.diagonal ![1, -1, -1, -1] *ᵥ coord p) ∧
+    (Matrix.diagonal ![(1 : R), -1, -1, -1]).det = -1 ∧
+    (∀ q p : BringCone R, coord (q * p) = leftMulMat q *ᵥ coord p) ∧
+    (∀ q : BringCone R, (leftMulMat q).det = (Quaternion.normSq q) ^ 2) ∧
+    (∀ p : BringCone R, star (chiralGammaU qI (star p)) = chiralGammaU qI p) ∧
+    (∀ u p : BringCone R, star u = -u → star (chiralGammaU u (star p)) = qI * p * u) ∧
+    (∀ w p : BringCone R, star w * w = 1 → w * star w = 1 → w * qI = -(qI * w) →
+      w * star (chiralGammaU qI (star (star w * p))) = -(chiralGammaU qI p)) :=
+  ⟨star_leftMul, star_spin4_swap, coord_star, star_coord_det, coord_leftMul, leftMul_det,
+    star_chiralGamma, fun u p hu => star_chiralGammaU u p hu,
+    fun w p hw hww hanti => leftMul_star_flips w p hw hww hanti⟩
+
 end QOU.Tetraplectic

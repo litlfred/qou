@@ -21,10 +21,12 @@ import { chapter, section } from "../../schema/builders";
  *                                two-photon hadron and Eightfold tables, then
  *                                Classification (the former
  *                                Physics and For physicists sections, merged
- *                                on owner card 2026-12-03).
+ *                                on owner card 2026-12-03), then the Named
+ *                                choices register (moved back here from
+ *                                Mathematics, owner 2026-12-11).
  *   0.5  Mathematics           — why commutative rings replace the reals,
- *                                highlights, then the Named choices table
- *                                (N1–N29) at the end (owner, 2026-12-03).
+ *                                the transcription boundary, and the
+ *                                results-for-mathematicians tables.
  * (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
 export default chapter({
@@ -80,10 +82,13 @@ export default chapter({
         "intro-structure-to-numbers",
         "intro-model-and-measurement",
         "intro-observation-as-cut",
+        "intro-physics-notation-translation",
         "intro-sm-26-parameters",
+        "intro-sm-completeness-synopsis",
         "intro-gg-hadron-highlights",
         "intro-eightfold-status",
         "intro-classification",
+        "intro-named-choices",
       ],
     }),
     section({
@@ -92,8 +97,10 @@ export default chapter({
       renamedFrom: ["sec:introduction-why-not-the-reals"],
       blocks: [
         "intro-why-not-the-reals",
+        "intro-functor-boundary-architecture",
+        "pre-transcription-functor-boundary-spine",
+        "pre-transcription-functor-boundary-spine-proof",
         "intro-math-highlights",
-        "intro-named-choices",
       ],
     }),
   ],

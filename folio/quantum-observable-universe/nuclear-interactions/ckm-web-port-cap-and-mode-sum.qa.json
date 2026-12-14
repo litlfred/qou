@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9f58b947fc54",
+          "ts": "e13b439a024d",
+          "lean": "74fd6ef7e581"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:59.173Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "All three items formalised sorry-free in lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean at matching generality: handshake identity :158 and both 3A port-cap bounds :278 (ordered comm ring, more general than the stated strict ordered field), q-identities/elliptic square :362-:437, S3/S4 invariance :501-:536, finite mode-sum identity :577, PowerSeries Q identities :645, M1 closed form :725; q0 evaluation is correctly outside the proposition."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:17:59.173Z"
+}

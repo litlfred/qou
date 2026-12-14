@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ea229b664d9e",
+          "ts": "475125e70383",
+          "lean": "48e03d9b4e40",
+          "lean_statement": "672c39b7c5b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:11.389Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement (K a field, σ_i²=hσ_i+1, braid relation, R_i(u)=(u−u⁻¹)σ_i+u⁻¹h, u,v∈K^×) matches baxter_ybe exactly (hu, hv, H0, H1, Hb; baxter def line 244; baxter_eq gives the uσ−u⁻¹σ⁻¹ form). Narrative proof expands both sides, cancels cubic and mixed terms, reduces squares by the quadratic, and checks the residual coefficient vanishes, which is what match_scalars/field_simp/ring do.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:11.389Z"
+}

@@ -23,6 +23,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture, tracked by bean qou-o3qr (result-completeness case (b))." },
     {
       kind: "deprecated",
       date: "2026-11-28",

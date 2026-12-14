@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "747a6190ccaf",
+          "ts": "031544d77309",
+          "lean": "ffeea1604065",
+          "lean_statement": "bf354937e27b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot13-ac7c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:20:16.531Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:cabibbo-flavor-breaking-and-exchange-moment (and prf:cabibbo-flavor-breaking-and-exchange-moment) and the four conjuncts of QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment.cabibbo_flavor_breaking_and_exchange_moment_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "ac57b47c6d05",
+          "ts": "031544d77309",
+          "lean": "ffeea1604065",
+          "lean_statement": "71b17f3c3859"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T14:00:37.703Z",
+        "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
+        "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T14:00:37.703Z"
+}

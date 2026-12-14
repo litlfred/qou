@@ -1254,6 +1254,57 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ae25c65a3c10",
+          "ts": "b528895371a3",
+          "lean": "cc947ba58a12",
+          "lean_statement": "3e9799fa412a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:37.218Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "QOU/StandardModel/su2_emergence_volume_determinant.lean:58-62: theorem su2_emergence_volume_determinant (g : Matrix (Fin 2) (Fin 2) C) (h_det : g.det = 1) : exists s : SpecialLinearGroup, (s : Matrix) = g := <<g, h_det>, rfl>",
+        "notes": "The narrative claim (every tensor automorphism g of tau satisfies det(g_V)=1, via naturality against epsilon: Lambda^2 V -> 1) is taken as the hypothesis h_det; the Lean only repackages it as SL(2) subtype membership (definitional), over C rather than a ring, with no fibre functor, naturality, or epsilon. Narrative proof argument is absent from Lean. Proposed fix: prove over a CommRing R: for g in End(R^2) and a nonzero-divisor-valued epsilon on Lambda^2 R^2 with epsilon o Lambda^2 g = epsilon, det g = 1 (Lambda^2 g = det g on the rank-1 top power), and connect it to the QOU volumeIso field; until then mark the lemma conditional on det(g_V)=1."
+      },
+      {
+        "field_hash": {
+          "md": "e466d7512202",
+          "ts": "bc42b270e442"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:26.237Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "severity": "minor",
+        "evidence": "su2-emergence-volume-determinant-proof.md:32-36 'This forces rank(V) = 2: epsilon is an isomorphism only when Lambda^2 V has rank 1, and rank(Lambda^2 V) = binom(r,2) equals 1 precisely for r = 2'",
+        "notes": "The statement matches su2_emergence_volume_determinant_of_preserves exactly (preservation of c(v0w1 - v1w0), c not a zero divisor, gives det g = 1 and a lift to SL(2,R)), with no sorry/axiom. But the proof spends its middle on deriving rank(V) = 2 from C(r,2) = 1 as if unconditional, though the lemma assumes rank two and that count holds only under rank-naturality; it also opens with Tannaka-Krein setup rather than the mechanism. Fix: delete the rank paragraph (rank two is a hypothesis) or mark it as conditional on conj:fibre-rank-naturality, and open with the identity eps(gv, gw) = det g * eps(v, w)."
+      },
+      {
+        "field_hash": {
+          "md": "e466d7512202",
+          "ts": "bc42b270e442"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:42.865Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "notes": "su2_emergence_volume_determinant_of_preserves matches exactly: over a commutative ring, g preserving eps(v,w) = c(v0w1 - v1w0), c not a zero divisor, gives det g = 1 and an SL(2,R) lift (G subset via gauge_group_special_linear_of_preserves). Naturality is a marked remark; the proof opens with the det-scaling mechanism, keeps the rank-two count explicitly out of scope, and does the c(det g - 1) = 0 computation."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2397,6 +2448,6 @@
       }
     ]
   },
-  "updated_at": "2026-10-10T12:00:00.000Z",
+  "updated_at": "2026-12-08T01:04:42.865Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c006d5545211",
+          "ts": "d83230c84dd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:56.917Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Knot.FigureEightQuarticCoefficient (FigureEightQuarticCoefficient.lean:72-112, sorry-free): a2_eq_neg_tau_div_four, a4_eq_neg_v3_div_eight, V41quartic_even, and imV41quartic matching the explicitly scoped statement and proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:26:56.917Z"
+}

@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:categorical-archimedean-bridge",
-  lean: { ref: "qou:QOU.categorical_archimedean_bridge",
+  lean: { ref: "qou:QOU.categorical_archimedean_bridge_square",
     validation: "not_checked",
   },
   title: "Categorical--geometric correspondence",
@@ -26,6 +26,6 @@ export default proposition({
     "rem:gr-aether-geometry",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration categorical_archimedean_bridge proves the commuting square only by projecting the field bridge of the structure CategoricalArchimedeanBridge, so it assumes the conclusion; the correspondence between $\\pi_V \\circ d$ and $\\varTheta \\wedge \\mathcal{L}_\\xi$ under $\\tau$ is not formalised." },
+    { kind: "note", date: "2026-12-11", body: "The Lean declaration `categorical_archimedean_bridge_square` derives the statement from its hypotheses: forms are modules over a commutative ring, $\\tau$ is linear and intertwines $d$, $\\iota_\\xi$ and wedging with the contact form, and $\\mathcal{L}_\\xi$ satisfies Cartan's formula. It proves $\\tau \\circ \\pi_V = (\\varTheta \\wedge \\iota_\\xi) \\circ \\tau$, the commuting square, the Cartan rewriting of the bottom arrow, and on horizontal images the arrow $\\varTheta \\wedge \\mathcal{L}_\\xi$ and the image of $d_q$, with the coefficients $q^{-1}$ and $1 - q^{-1}$ as ring elements. The older `categorical_archimedean_bridge`, which assumed the square as a structure field, stays in the file and is no longer the linked declaration." },
   ],
 });

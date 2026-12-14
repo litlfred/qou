@@ -1,0 +1,3 @@
+Whereas destructive interference in [the skein finiteness bound](#prop:skein-finiteness-bound) caps the extent of the periodic nuclear chart from above, resolving individual reaction $\mathcal{Q}_q$-values within the chart requires expanding the transition operator over an orthogonal geometric basis on Bring's curve $\Sigma_4$.
+
+Because the embeddable torus-knot modes on $\Sigma_4$ form a self-dual basis stratified by jet order, the spectral expansion of $\mathcal{Q}_q$ terminates exactingly at degree two. Descending the categorical trace through the Rosso--Jones inner product then yields explicit, constructive shell-filling rules across the torus-knot hierarchy.

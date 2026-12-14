@@ -12,11 +12,15 @@
   ],
   "label": "prop:electroweak-triplet-bring-embedding",
   "kind": "proposition",
-  "title": "The even-twist triplet $T(2,4), T(2,6), T(2,8)$ co-embeds in Bring's genus-$4$ fiber",
+  "title": "The even-twist triplet $T(2,4), T(2,6), T(2,8)$ has canonical Seifert genera $1, 2, 3 \\leq g(\\Sigma_4)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface",
     "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
     "papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content"
+  ],
+  "cites": [
+    "references/seifert1935",
+    "references/bennequin1983"
   ],
   "tags": [
     "electroweak",

@@ -1,0 +1,12 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:weak-vertex-left-projector-scope",
+  title: "Scope of the weak vertex insertion: the knot level and the origin of the vertex",
+  interprets: "prop:weak-vertex-left-projector",
+  uses: ["prop:weak-vertex-left-projector", "rem:force-knot-identification"],
+  tags: ["weak", "chirality", "left-line", "markov-trace", "scope-a"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Moved here from `prop:weak-vertex-left-projector` under the result-completeness standing rule (3): the knot-level trace values, the trace characterisation and the provenance of $W$ are exact symbolic computations (`computations/probes/weak_knot_left_line_split_probe.py`) without a Lean proof. The percentage at $q_0$ is a numerical evaluation, not part of any proof." },
+  ],
+});

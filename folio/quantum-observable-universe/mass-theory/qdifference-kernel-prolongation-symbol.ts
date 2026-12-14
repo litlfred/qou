@@ -100,7 +100,7 @@ export default conjecture({
   cites: ["pugliese2023", "garoufalidis-wheeler-modular"],
   uses: [
     "prop:binding-genfun-qdifference",
-    "prop:mi-sw-abelianisation",
+    "conj:mi-sw-abelianisation",
     "prop:sw-period-residue-sum",
   ],
   tags: [

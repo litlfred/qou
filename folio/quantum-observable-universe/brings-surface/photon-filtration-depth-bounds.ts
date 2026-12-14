@@ -2,12 +2,13 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:photon-filtration-depth-bounds",
-  title: "Bounds on the photon stopping depth $L(n)$",
-  lean: { ref: "qou:QOU.PhotonStoppingDepth.depth_lower_bound" },
+  title: "Lower bound on the photon stopping depth $L(n)$",
+  lean: { ref: "qou:QOU.PhotonStoppingDepth.photon_depth_lower_bound" },
   uses: ["def:photon"],
-  cites: ["iwahori1964", "kassel2008"],
+  cites: ["iwahori1964"],
   tags: ["photon", "hecke-algebra", "filtration", "sliding-photon", "gamma-gamma"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11, rules 2 and 4): the Iwahori–Matsumoto filtration facts are now stated as hypotheses (the Lean carries them as hypotheses, and the source was not checked); the statement keeps the proved lower bound, now also for any $k$ with $F_k = H_n(q)$, so it no longer presumes that $L(n)$ exists. The upper bound moved to `rem:photon-filtration-depth-upper-bound`. `lean.ref` is `photon_depth_lower_bound` in the sibling `.lean`. Supersedes the 2026-11-29 caveat." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration depth_lower_bound proves, for an abstract multiplicative filtration $C_\\bullet$ with $F_1 \\subseteq C_2$ and an element outside $C_{N-1}$, that membership in $F_1^k$ forces $N \\le 2k$; the Iwahori–Matsumoto facts about $H_n(q)$ enter as hypotheses, and the upper bound $L(n) \\le \\lfloor n^2/4 \\rfloor$ is not formalised beyond the identity $\\sum_j \\lceil j/2 \\rceil = \\lfloor n^2/4 \\rfloor$." },
     {
       kind: "status",

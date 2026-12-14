@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kostant1999",
+  "type": "article-journal",
+  "title": "A cubic Dirac operator and the emergence of Euler number multiplets of representations for equal rank subgroups",
+  "author": [
+    {
+      "family": "Kostant",
+      "given": "Bertram"
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": "100",
+  "issue": "3",
+  "page": "447-501",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1215/S0012-7094-99-10016-0",
+  "URL": "https://doi.org/10.1215/S0012-7094-99-10016-0"
+}

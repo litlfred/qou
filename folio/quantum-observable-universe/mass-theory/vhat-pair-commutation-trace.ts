@@ -5,7 +5,7 @@ export default lemma({
   uses: [
     "thm:markov-trace-factorization",
     "def:algebraic-quantum-volume",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   title:
     "Pair commutation at the traced-volume level: $\\hat V_i \\hat V_j = \\hat V_j \\hat V_i$ in $\\mathbb{Z}[q^{\\pm 1/2}, z]$",

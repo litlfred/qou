@@ -79,8 +79,8 @@ theorem divided_power_corpus_bridges_and_recurrences {A : Type*} [CommRing A] {I
         garoufalidisMomentSeq
           (fun k => if k = 0 then (0 : ℚ) else (Nat.factorial k : ℚ) * scaledCumulant k) n =
         garoufalidisExpCoeff n) ∧
-      ((∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), scaled24DenExpected k ∣ 1925) ∧
-        (∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), oeisA301733 n ∣ 1925) ∧
+      ((∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), (scaledCumulant k).den ∣ 1925) ∧
+        (∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), (garoufalidisExpCoeff n).den ∣ 1925) ∧
         Nat.Coprime 1925 6)) ∧
     -- Item 4: cleared Habiro heat-kernel jets
     (PowerSeries.derivative A (hI.exp a) = PowerSeries.C a * hI.exp a ∧

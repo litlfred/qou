@@ -114,6 +114,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref names a structure that takes the trace and pairing as data. The claim needs the Markov-trace radical of H_n to be the >=3-row blocks, H_n/I_n = TL_n, non-degeneracy on TL_n, and an LP strong-duality reading; none is formalised. Not provable in this pass."
+      },
+      {
+        "field_hash": {
+          "md": "f48ed17c1c58",
+          "ts": "ac0539047616",
+          "lean": "ebbef15d9328",
+          "lean_statement": "2e91fcf524bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R2-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:03:22.093Z",
+        "reviewed_sha": "ea7bd5d59e6d2db88a38d8b39c66b5a609c05644",
+        "evidence": "Conjecture, tracking qou-zyed (bean exists). Steps 1-2 (radical = three-row part, H_n/I_n = TL_n(q), non-degenerate symmetric descended pairing, Obs_tau iso onto the dual) now cite prop:markov-quotient-frobenius-self-duality (.md:1, proof .md:3, uses[] updated) and carry its hypotheses (char 0 field, q not a root of unity); index convention H_n/TL_n here is the n-strand one, consistent with the prop's H_{n+1}/TL_{n+1}. Only the LP shadow-price reading remains conjectural and is stated as such (.md:3-5)."
       }
     ],
     "proof-statement-integrity": [
@@ -2724,6 +2741,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:40:19.486Z",
+  "updated_at": "2026-12-11T21:03:22.093Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

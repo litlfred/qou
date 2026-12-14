@@ -190,7 +190,64 @@
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "052bf94961a3",
+          "ts": "e765918b5aa5",
+          "lean": "d0078624b07a",
+          "lean_statement": "54af4bb7f280"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:18.117Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "hyperreal-limit-transfer.md:15 'Eventual domination transfers to the hyperreal order, and the limit-comparison inequality follows from monotonicity of the standard part.' vs lean/QOU/Transcendental/HyperrealLimitTransfer.lean:129-130 'theorem st_ofSeq_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoReal a L) : Hyperreal.st (Hyperreal.ofSeq a) = L'",
+        "notes": "st_ofSeq_of_tendstoReal (QOU/Transcendental/HyperrealLimitTransfer.lean) proves exactly the displayed claim st(ofSeq a) = L from epsilon-N convergence via Mathlib's Hyperreal.isSt_of_tendsto; sorry-free, standard axioms, non-vacuous. The statement's other two theorem clauses (eventual domination transfers; limit comparison L <= M) are proved in sibling declarations ofSeq_le_ofSeq_of_eventuallyLE and tendstoReal_le_of_eventuallyLE' of the same module but are not part of the ref'd declaration, so the ref'd Lean states less than the statement."
+      },
+      {
+        "field_hash": {
+          "md": "052bf94961a3",
+          "ts": "e765918b5aa5",
+          "lean": "d0078624b07a",
+          "lean_statement": "54af4bb7f280"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:27.787Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "hyperreal-limit-transfer.md:13 'Eventual domination transfers to the hyperreal order, and the limit-comparison inequality follows from monotonicity of the standard part.' vs lean/QOU/Transcendental/HyperrealLimitTransfer.lean:129-130 'theorem st_ofSeq_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoReal a L) : Hyperreal.st (Hyperreal.ofSeq a) = L'",
+        "notes": "st_ofSeq_of_tendstoReal (QOU/Transcendental/HyperrealLimitTransfer.lean) proves exactly the displayed claim st(ofSeq a) = L from epsilon-N convergence via Mathlib's Hyperreal.isSt_of_tendsto; sorry-free, standard axioms, non-vacuous. The statement's other two theorem clauses (eventual domination transfers; limit comparison L <= M) are proved in sibling declarations ofSeq_le_ofSeq_of_eventuallyLE and tendstoReal_le_of_eventuallyLE' of the same module but are not part of the ref'd declaration. (Re-recorded to correct evidence line.)"
+      },
+      {
+        "field_hash": {
+          "md": "052bf94961a3",
+          "ts": "eff0bcab3613",
+          "lean": "9ec94fc3410f",
+          "lean_statement": "5b6b2b6e301c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:20.711Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "lean.ref now hyperreal_limit_transfer (hyperreal-limit-transfer.lean), bundling st(ofSeq a)=L from epsilon-N convergence, EventuallyLE -> ofSeq a <= ofSeq b, and the limit comparison L <= M: exactly the statement's three clauses, proved by the narrative's tail-in-ultrafilter route on Mathlib's hyperreals. Sorry-free, standard axioms."
+      }
     ]
   },
-  "updated_at": "2026-08-22T07:03:43.343Z"
+  "updated_at": "2026-12-08T01:25:20.711Z"
 }

@@ -42,7 +42,7 @@ theorem ratioB_eq_third (q : ℝ) (hq : 1 < q) :
   have hl : 0 < log q := log_pos hq
   rw [log_zpow]
   push_cast
-  field_simp
+  rw [div_eq_iff (by intro h; linarith)]
   ring
 
 /-- Normalisation A ratio `2 log q / (3 log [2]_q)`. -/
@@ -133,7 +133,9 @@ lemma log_mul_euler_lt (q : ℝ) (hq : 1 < q) : log q * electronEulerA' q < elec
   have hfrac : (q ^ 2 - 1) / (q ^ 2 + 1) < 1 := by
     rw [div_lt_one hden]; linarith
   have hsplit : electronEulerA' q = 6 + 3 * ((q ^ 2 - 1) / (q ^ 2 + 1)) := by
-    unfold electronEulerA'; field_simp; ring
+    unfold electronEulerA'
+    rw [div_eq_iff hden.ne', add_mul, mul_assoc, div_mul_cancel₀ _ hden.ne']
+    ring
   rw [hsplit]
   unfold electronLogA'
   have hfrac0 : 0 ≤ (q ^ 2 - 1) / (q ^ 2 + 1) := by

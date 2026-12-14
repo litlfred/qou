@@ -17,7 +17,9 @@
     "papers/quantum-observable-universe/blocks/tbl-braid-operation-dispersion-table-data",
     "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
     "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
-    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge"
+    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
   "cites": [

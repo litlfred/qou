@@ -43,7 +43,7 @@ Note also that the divisibility structure is what makes the verdict level-depend
 
 The regularity content therefore sits in the filtration — whether the vortex-knot complexity stays bounded — not in the non-vanishing of the class alone.
 
-**Proof.**
+**Supporting argument.** The arithmetic of items 1–3 is elementary once the Kummer criterion $\kappa_0 \bmod n = 0 \Leftrightarrow n \mid \chi_{\mathrm{eu}}(\mathcal{S})$ holds; what the argument does not establish is that the $q = 1$ specialisation sends $\kappa_0$ to the Kummer class $\partial_n[\xi]$, and that the order of a root of unity is the Kummer level, as used in (b).
 
 **(a) Divisibility of the Euler class.**
 

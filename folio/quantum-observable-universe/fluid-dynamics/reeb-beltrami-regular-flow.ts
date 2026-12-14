@@ -15,8 +15,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration reeb_beltrami_regular_flow (module QOU/Transcendental/FluidDynamics/ReebBeltramiRegularFlow.lean) proves items 1 and 2 (with V_killing, nab_VV, curl_V, curl_curl_V, ric_V, rough_V of BeltramiSteadyEuler.L3, plus div V = 0 and curl(V/s) = -s V/s) and item 3 (the three flows annihilate the Navier--Stokes residual with constant pressure) on the left-invariant Lie algebra. The descent of left-invariant data to $M = \\Gamma\\backslash\\mathrm{PSL}_2(\\mathbb{R})$ and the identification of the manifold operators with the Lie-algebra formulas are standard and not formalised.",
+      date: "2026-12-08",
+      body: "The Lean declaration reeb_beltrami_regular_flow (module QOU/Transcendental/FluidDynamics/ReebBeltramiRegularFlow.lean) proves items 1 and 2 (with V_killing, nab_VV, curl_V, curl_curl_V, ric_V, rough_V of BeltramiSteadyEuler.L3, plus div V = 0 and curl(V/s) = -s V/s) and item 3 (the three flows annihilate the Navier--Stokes residual with constant pressure) on the left-invariant Lie algebra, which is how the statement scopes items 1-3. The descent of left-invariant data to $M = \\Gamma\\backslash\\mathrm{PSL}_2(\\mathbb{R})$ and the identification of the manifold operators with the Lie-algebra formulas (including $\\Delta_H = \\mathrm{curl}\\,\\mathrm{curl}$, which the Lean takes as the definition of $L_H$) are stated in the block as cited standard facts and are not formalised.",
     },
     {
       kind: "note",

@@ -1,0 +1,3 @@
+Passing from bare quark crossings to color-singlet composites requires an explicit stabilizer ledger counting which gluon-exchange words fix a three-strand baryonic state under Reidemeister equivalence. Within that ledger, the categorical neutron and categorical meson acquire intrinsic normal-form definitions independent of downstream continuum mass scales.
+
+Because Seifert-fibered torus links carry zero hyperbolic volume, meson-sector ratios decouple from hyperbolic volume calibration and depend purely on algebraic Hecke trace quotients, whereas two-photon endpoint selection pins the pion threshold at the onset of non-trivial linking.

@@ -23,6 +23,7 @@
   "tags": [
     "groebner-shirshov"
   ],
+  "leanRef": "leitner2005:GroebnerShirshov.isGroebnerBasis_of_LM",
   "text": "field-gs-criterion.md",
   "provenance": "authored"
 }

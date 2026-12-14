@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2f165dd0fb51",
+          "ts": "14c73a0be752",
+          "lean": "1394fd1e571f",
+          "lean_statement": "52d7eb04803c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a1-qou-pt01-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T22:42:58.139Z",
+        "reviewed_sha": "6f15dd74db8d60a7e0c1c73aa55137834ea32bbe",
+        "evidence": "QOU/PreTranscription/T2BraidedPreFibre.lean:422 pre_transcription_functor_boundary_spine (together with HopfHaarData.leftInvShift_counit, leftInvShift_comp, adjointSection_unit, RingFreeQuantumUniverse.convActionApp_naturality, ObservableQuotient.quotient_factorization, BruguieresTensorCongruence.transparent_double_braiding_trivialized, gerbe_braided_fibre_obstruction, hom_dirac_split, biprodOddDirac_sq, braidedWedgeProj_idem, and braided_comp_wedgeProj) proves clauses (1)-(3) of thm:pre-transcription-functor-boundary-spine constructively over arbitrary [CommRing R] (0 sorry, 0 custom axioms, 0 classical, 0 Real, 0 Matrix, 0 ModuleCat, 0 Field). Narrative proof prf:pre-transcription-functor-boundary-spine matches step-for-step."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T22:42:58.139Z"
+}

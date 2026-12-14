@@ -95,6 +95,44 @@
         "reviewed_at": "2026-12-07T18:40:34.733Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Parts 1 and 3 are bar_apply_transfer (both iffs). Part 2 is now formal in the sibling .lean (verified exit 0, sorry-free): two_sided_extension_fails (the bar-invariant property q in (a, a^{-1}) holds on the interval and fails at a^{-1} + 1) and two_sided_extension_of_clopen (truth set clopen in Ioi 0 and P on a non-empty (a, a^{-1}) gives P on all of R_{>0}), with continuity read as in the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "ef645c82ba54",
+          "ts": "0ce92602e4ed",
+          "lean": "aec45a82e74e",
+          "lean_statement": "04c288519bcd"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:42.020Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "lean.ref bar_apply_transfer (bar-apply-transfer.lean:82, sorry-free) states parts 1 and 3 exactly (lower-bound iff and negation iff for BarInvariant P, a>0). Part 2 of the md (md:14-18: extension does not follow in general; does follow for continuous P) is proved only by separate declarations two_sided_extension_fails (.lean:101) and two_sided_extension_of_clopen (.lean:125, continuity read as clopen truth set, matching the proof's reading), not by the referenced declaration, so the ref is weaker than the statement. Mathematics and narrative agree otherwise.",
+        "notes": "Conjoin two_sided_extension_fails and two_sided_extension_of_clopen into bar_apply_transfer (or a bundled theorem named by lean.ref). Optionally state the clopen reading of 'continuous P' in the md statement, since the proof already defines it there. two_sided_extension_fails has a trivial middle conjunct (q in I -> q in I) that can be dropped."
+      },
+      {
+        "field_hash": {
+          "md": "ef645c82ba54",
+          "ts": "7faa14f8fbab",
+          "lean": "d6865feae35b",
+          "lean_statement": "b799fb4e1411"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:16:55.252Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "minor",
+        "evidence": "bar_apply_transfer_statement (bar-apply-transfer.lean:152; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) for BarInvariant P, a>0 states: part 1 lower-bound iff; part 2 for a<1, a bar-invariant Q holding on (a,a^-1) but not on R>0\\{a,a^-1} exists (does not follow in general), and P with clopen truth set in R>0 holding on (a,a^-1) holds on all of R>0; part 3 negation iff. Matches md parts 1-3; the clopen reading of 'continuous P' is the one the proof block defines (indicator continuous into discrete {0,1}). The clopen clause does not need bar-invariance (slightly more general, not overreach). Proof block argues the same three parts.",
+        "notes": "Optional: say in the md statement that 'P continuous' means its truth set is clopen in R>0 (currently only defined in the proof). Base ring R is genuine here (order, inverse, connectedness of R>0); parts 1 and 3 would hold over any linear ordered field."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2339,6 +2377,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:40:34.733Z",
+  "updated_at": "2026-12-08T00:16:55.252Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -13,11 +13,15 @@
   "label": "lem:qou-exists-axiom-1",
   "kind": "lemma",
   "title": "Axiom 1 — Haar state gives a non-degenerate Frobenius pairing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-qou-exists-axiom-1"
   ],
   "cites": [
-    "references/woronowicz1987"
+    "references/woronowicz1987",
+    "references/woronowicz1988"
   ],
   "tags": [
     "haar-state",

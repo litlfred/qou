@@ -79,60 +79,74 @@ namespace QOU.QuarkState.RightHandedSingletChannel
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+/-- `Ring.inverse a = b` from `a * b = 1`. -/
+private theorem inv_of_mul_eq_one {a b : K} (h : a * b = 1) : ri a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc ri a = ri a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
+
+/-- `[2]⁻¹ = q/(q² + 1)`. -/
+theorem inv_qTwo {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ri (q + ri q) = q * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  apply inv_of_mul_eq_one
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
 /-- The Jimbo crossing on `V ⊗ V` (basis `uu, ud, du, dd`). -/
-def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - q⁻¹, 0; 0, 0, 0, q]
+noncomputable def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - ri q, 0; 0, 0, 0, q]
 
 /-- The singlet vector `s = q·ud − du`. -/
 def sing (q : K) : Fin 4 → K := ![0, q, -1, 0]
 
 /-- The dual singlet `s* = ud* − q⁻¹ du*`. -/
-def cosing (q : K) : Fin 4 → K := ![0, 1, -q⁻¹, 0]
+noncomputable def cosing (q : K) : Fin 4 → K := ![0, 1, -ri q, 0]
 
 /-- The right-line projector `P_R = [2]⁻¹ (q − Rc)`. -/
-def PR (q : K) : Matrix (Fin 4) (Fin 4) K := (q + q⁻¹)⁻¹ • (q • (1 : Matrix (Fin 4) (Fin 4) K) - Rc q)
+noncomputable def PR (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  ri (q + ri q) • (q • (1 : Matrix (Fin 4) (Fin 4) K) - Rc q)
 
 /-- The two-strand weight grading `diag(a₁, b₁) ⊗ diag(a₂, b₂)`. -/
 def KK (a₁ b₁ a₂ b₂ : K) : Matrix (Fin 4) (Fin 4) K :=
   !![a₁ * a₂, 0, 0, 0; 0, a₁ * b₂, 0, 0; 0, 0, b₁ * a₂, 0; 0, 0, 0, b₁ * b₂]
 
-local macro "mat4" : tactic =>
-  `(tactic| (ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> (try field_simp) <;> (try ring)))
-
 /-! ## 1. The right line -/
 
-theorem Rc_mulVec_sing (q : K) (hq : q ≠ 0) : Rc q *ᵥ sing q = (-q⁻¹) • sing q := by
-  ext i; fin_cases i <;> simp [Rc, sing, mulVec, dotProduct, Fin.sum_univ_four] <;> field_simp <;> ring
+theorem Rc_mulVec_sing (q : K) (hq : IsUnit q) : Rc q *ᵥ sing q = (-ri q) • sing q := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i; fin_cases i <;> simp [Rc, sing, mulVec, dotProduct, Fin.sum_univ_four]
+  · linear_combination (-1) * e
 
-theorem cosing_vecMul_Rc (q : K) (hq : q ≠ 0) : cosing q ᵥ* Rc q = (-q⁻¹) • cosing q := by
-  ext i; fin_cases i <;> simp [Rc, cosing, vecMul, dotProduct, Fin.sum_univ_four] <;> field_simp <;> ring
+theorem cosing_vecMul_Rc (q : K) (hq : IsUnit q) : cosing q ᵥ* Rc q = (-ri q) • cosing q := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i; fin_cases i <;> simp [Rc, cosing, vecMul, dotProduct, Fin.sum_univ_four]
+  · linear_combination (-1) * e
 
 /-- **Forced up to one scalar.** A functional supported on the right line of the crossing
 (`φ ∘ Rc = −q⁻¹ φ`) is `φ(ud) • s*`. So the shape of the three-point vertex is forced and only its
 strength (a Yukawa coupling) is free. -/
-theorem functional_eq_of_rightLine (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (φ : Fin 4 → K)
-    (hφ : φ ᵥ* Rc q = (-q⁻¹) • φ) : φ = φ 1 • cosing q := by
+theorem functional_eq_of_rightLine (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (φ : Fin 4 → K) (hφ : φ ᵥ* Rc q = (-ri q) • φ) : φ = φ 1 • cosing q := by
   have e0 := congrFun hφ 0
   have e1 := congrFun hφ 1
   have e3 := congrFun hφ 3
   simp [Rc, vecMul, dotProduct, Fin.sum_univ_four] at e0 e1 e3
-  have hq2 : q + q⁻¹ ≠ 0 := by
-    intro h; apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
+  have hq2 : IsUnit (q + ri q) := by
+    have e := Ring.mul_inverse_cancel q hq
+    have e2 := Ring.mul_inverse_cancel _ h2
+    refine isUnit_of_mul_eq_one _ (q * ri (q ^ 2 + 1)) ?_
+    · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
   have z0 : φ 0 = 0 := by
-    have : (q + q⁻¹) * φ 0 = 0 := by linear_combination e0
-    rcases mul_eq_zero.mp this with h | h
-    · exact absurd h hq2
-    · exact h
+    have : (q + ri q) * φ 0 = 0 := by linear_combination e0
+    exact (hq2.mul_right_eq_zero).mp this
   have z3 : φ 3 = 0 := by
-    have : (q + q⁻¹) * φ 3 = 0 := by linear_combination e3
-    rcases mul_eq_zero.mp this with h | h
-    · exact absurd h hq2
-    · exact h
+    have : (q + ri q) * φ 3 = 0 := by linear_combination e3
+    exact (hq2.mul_right_eq_zero).mp this
   ext i; fin_cases i <;> simp [cosing, z0, z3]
   linear_combination e1
 
@@ -146,58 +160,82 @@ theorem gradings_mulVec_sing (q a₁ b₁ a₂ b₂ : K) (h : a₁ * b₂ = b₁
 
 /-- With the hypercharge form `a = x r`, `b = x r⁻¹` (centre `x`, `T³` factor `r`) the singlet has
 weight `x₁x₂`: the `T³` factor cancels (`T³ = 0`) and the hypercharges add. -/
-theorem singlet_weight_hypercharge (q x₁ x₂ r : K) (hr : r ≠ 0) :
-    KK (x₁ * r) (x₁ * r⁻¹) (x₂ * r) (x₂ * r⁻¹) *ᵥ sing q = (x₁ * x₂) • sing q := by
-  have h : x₁ * r * (x₂ * r⁻¹) = x₁ * r⁻¹ * (x₂ * r) := by ring
+theorem singlet_weight_hypercharge (q x₁ x₂ r : K) (hr : IsUnit r) :
+    KK (x₁ * r) (x₁ * ri r) (x₂ * r) (x₂ * ri r) *ᵥ sing q = (x₁ * x₂) • sing q := by
+  have h : x₁ * r * (x₂ * ri r) = x₁ * ri r * (x₂ * r) := by ring
   rw [gradings_mulVec_sing q _ _ _ _ h]
-  congr 1; field_simp
+  have e := Ring.mul_inverse_cancel r hr
+  congr 1; linear_combination (x₁ * x₂) * e
 
 /-! ## 3. Projector, quantum dimension, weak blindness -/
 
-theorem PR_eq (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    PR q = (q + q⁻¹)⁻¹ • vecMulVec (sing q) (cosing q) := by
-  have hq2 : q + q⁻¹ ≠ 0 := by
-    intro h; apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
+theorem PR_eq (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    PR q = ri (q + ri q) • vecMulVec (sing q) (cosing q) := by
+  have e := Ring.mul_inverse_cancel q hq
   simp only [PR, Rc, sing, cosing]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [vecMulVec, Matrix.one_apply] <;> field_simp <;> (try ring)
+    simp [vecMulVec, Matrix.one_apply]
+  · linear_combination (-(ri (q + ri q))) * e
 
-theorem PR_idem (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : PR q * PR q = PR q := by
-  have hq2 : q ^ 2 + 1 ≠ 0 := h2
+theorem PR_idem (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) : PR q * PR q = PR q := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
+  simp only [PR, Rc, hi]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply, Matrix.smul_apply]
+  · linear_combination (q^2*(ri (q ^ 2 + 1))) * e2
+  · linear_combination (-q*(ri (q ^ 2 + 1))^2) * e + (-q*(ri (q ^ 2 + 1))) * e2
+  · linear_combination (-q*(ri (q ^ 2 + 1))^2) * e + (-q*(ri (q ^ 2 + 1))) * e2
+  · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q*(ri (q ^ 2 + 1)) + (ri (q ^ 2 + 1)) - 1)) * e
+      + ((ri (q ^ 2 + 1))) * e2
+
+theorem Rc_mul_PR (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    Rc q * PR q = (-ri q) • PR q := by
+  have e := Ring.mul_inverse_cancel q hq
   simp only [PR, Rc]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply, Matrix.smul_apply] <;>
-    field_simp <;> ring
-
-theorem Rc_mul_PR (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : Rc q * PR q = (-q⁻¹) • PR q := by
-  simp only [PR, Rc]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply, Matrix.smul_apply] <;>
-    field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply, Matrix.smul_apply]
+  · linear_combination (-(ri (q + ri q))) * e
+  · ring
+  · ring
+  · linear_combination ((ri (q + ri q))) * e
 
 /-- **Quantum dimension 1.** With `K = diag(q, q⁻¹)` on both strands, `Tr((K⊗K) P_R) = 1`. -/
-theorem qtrace_PR (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trace (KK q q⁻¹ q q⁻¹ * PR q) = 1 := by
+theorem qtrace_PR (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trace (KK q (ri q) q (ri q) * PR q) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
   simp only [trace, diag, Matrix.mul_apply, Fin.sum_univ_four]
-  simp [PR, Rc, KK]
-  field_simp
+  simp [PR, Rc, KK, hi]
+  · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q + q^2 + 1)) * e + (1) * e2
 
 /-- The left (triplet) line has quantum dimension `q² + 1 + q⁻² = [3]`. -/
-theorem qtrace_PL (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trace (KK q q⁻¹ q q⁻¹ * (1 - PR q)) = q ^ 2 + 1 + q⁻¹ ^ 2 := by
+theorem qtrace_PL (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trace (KK q (ri q) q (ri q) * (1 - PR q)) = q ^ 2 + 1 + ri q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
   simp only [trace, diag, Matrix.mul_apply, Fin.sum_univ_four]
-  simp [PR, Rc, KK, Matrix.one_apply, Matrix.sub_apply]
-  field_simp
-  ring_nf
+  simp [PR, Rc, KK, Matrix.one_apply, Matrix.sub_apply, hi]
+  · linear_combination (-(ri q)*q*(ri (q ^ 2 + 1)) - q^2*(ri (q ^ 2 + 1)) - (ri (q ^ 2 + 1))
+      + 2) * e + (-1) * e2
 
 /-- **The weak insertion does not see the line.** `−h·P_L` with `P_L = 1 − P_R` kills `s`. -/
-theorem weak_insertion_kills_singlet (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (-(q - q⁻¹)) • (1 - PR q) *ᵥ sing q = 0 := by
+theorem weak_insertion_kills_singlet (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    (-(q - ri q)) • (1 - PR q) *ᵥ sing q = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
   ext i; fin_cases i <;>
-    simp [PR, Rc, sing, mulVec, dotProduct, Fin.sum_univ_four, Matrix.one_apply, Matrix.sub_apply] <;>
-    field_simp <;> (try ring_nf) <;> simp
+    simp [PR, Rc, sing, mulVec, dotProduct, Fin.sum_univ_four, Matrix.one_apply,
+      Matrix.sub_apply, hi]
+  all_goals first
+    | linear_combination (norm := ring1) (ri q - q) * ri (q ^ 2 + 1) * e + (ri q - q) * e2
+    | linear_combination (norm := ring1) (q - ri q) * ri (q ^ 2 + 1) * e + (q - ri q) * e2
+    | skip
+  · linear_combination (-q^2*(ri (q ^ 2 + 1)) - (ri (q ^ 2 + 1)) + 1) * e + ((q - 1)*(q + 1)) * e2
 
 /-! ## 4–5. Charges of the four channels (integer tables, `6Q`, `6T³`, `6Y`)
 
@@ -236,15 +274,23 @@ theorem eR_ne_eL_isospin :
 /-! ## 6. The induced energy -/
 
 /-- Diagonal of `P_R`: `0, q²/(q²+1), 1/(q²+1), 0`. -/
-theorem PR_diag (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    PR q 0 0 = 0 ∧ PR q 1 1 = q ^ 2 / (q ^ 2 + 1) ∧ PR q 2 2 = 1 / (q ^ 2 + 1) ∧ PR q 3 3 = 0 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [PR, Rc, Matrix.one_apply] <;> field_simp <;> ring
+theorem PR_diag (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    PR q 0 0 = 0 ∧ PR q 1 1 = q ^ 2 * ri (q ^ 2 + 1) ∧ PR q 2 2 = 1 * ri (q ^ 2 + 1) ∧
+      PR q 3 3 = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [PR, Rc, Matrix.one_apply, hi]
+  · ring
+  · linear_combination ((ri (q ^ 2 + 1))) * e
 
-theorem PR_diag_sum (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 2 / (q ^ 2 + 1) + 1 / (q ^ 2 + 1) = 1 := by field_simp
+theorem PR_diag_sum (q : K) (h2 : IsUnit (q ^ 2 + 1)) :
+    q ^ 2 * ri (q ^ 2 + 1) + 1 * ri (q ^ 2 + 1) = 1 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  linear_combination e2
 
-theorem PR_diag_at_one (h2 : (1 : K) + 1 ≠ 0) :
-    (1 : K) ^ 2 / (1 ^ 2 + 1) = 1 / 2 ∧ (1 : K) / (1 ^ 2 + 1) = 1 / 2 := by
+theorem PR_diag_at_one :
+    (1 : K) ^ 2 * ri (1 ^ 2 + 1) = 1 * ri 2 ∧ (1 : K) * ri (1 ^ 2 + 1) = 1 * ri 2 := by
   constructor <;> norm_num
 
 /-! ## 7. The split is free -/

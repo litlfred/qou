@@ -90,7 +90,7 @@ into a substrate-derived prediction. -/
 opaque blindSDPCount : ℝ → ℕ
 
 /-- Conjectural witness for (M2). -/
-class CatalogBlindSDPCount where
+class CatalogBlindSDPCount (q₀ : ℝ) where
   /-- `blindSDPCount` is constant on each open metallic interval. -/
   piecewise_constant : ∀ n : ℕ, ∀ q₁ q₂ : ℝ,
     metallic n < q₁ → q₁ < q₂ → q₂ < metallic (n + 1) →
@@ -98,9 +98,9 @@ class CatalogBlindSDPCount where
   /-- `blindSDPCount` jumps at every metallic ratio. -/
   jumps_at_metallic : ∀ n : ℕ, ∃ ε > 0,
     blindSDPCount (metallic n - ε) ≠ blindSDPCount (metallic n + ε)
-  /-- At the substrate value `q₀ ≈ 1.1097`
-      (`QOU.MassDerivation.substrate_q`), the count equals 252. -/
-  count_at_substrate : blindSDPCount QOU.MassDerivation.substrate_q = 252
+  /-- At the substrate value `q₀` (a parameter of the class; the decimal muon-pin literal
+      `substrate_q` was retired 2026-12-11), the count equals 252. -/
+  count_at_substrate : blindSDPCount q₀ = 252
 
 /-! ## (M3) Sharpened conjecture: Δ_λ closure is piecewise
 

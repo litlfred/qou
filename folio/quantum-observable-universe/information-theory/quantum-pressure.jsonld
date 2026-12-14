@@ -14,7 +14,10 @@
   "kind": "definition",
   "title": "Quantum pressure",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-temperature"
+    "papers/quantum-observable-universe/blocks/def-quantum-temperature",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/def-quantum-volume"
   ],
   "tags": [
     "pressure",
@@ -26,7 +29,7 @@
   "defines": [
     "quantum-pressure"
   ],
-  "leanRef": "qou:QOU.Information.boundaryPressure",
+  "leanRef": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ",
   "text": "quantum-pressure.md",
   "leanSource": "quantum-pressure.lean",
   "provenance": "authored"

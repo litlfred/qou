@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
     "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder"
   ],
-  "leanRef": "qou:QOU.MassTheory.MTower.MassiveKenyonChain.casoratian",
+  "leanRef": "qou:QOU.MassTheory.MTower.KenyonChainKron.colour_ladder_massive_kenyon_chain",
   "text": "colour-ladder-massive-kenyon-chain-proof.md",
   "provenance": "authored"
 }

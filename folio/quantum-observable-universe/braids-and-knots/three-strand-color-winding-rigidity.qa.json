@@ -1806,9 +1806,45 @@
         "reviewed_at": "2026-11-21T07:53:40.689Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: sentences about the Lean sibling reworded. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Re-review after #8075 (label a_{-2} now used consistently). The Lean's constrained variable satisfies a·(1−q⁴) = h, which is a_{−2}, as the narrative now says; Lean needs only 1−q² invertible, weaker than the statement's 1−q⁴."
+      },
+      {
+        "field_hash": {
+          "md": "db195206d3ad",
+          "ts": "fbc8fb4b963b",
+          "lean": "5a73a54658d6",
+          "lean_statement": "9ba009834ba8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:11.798Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.BraidsAndKnots.threeStrand_cubes_to_one (three-strand-color-winding-rigidity.lean:176) concludes only 'M2.mul M (M2.mul M M) = M2.one' (from ha : a*(1 − q^4) = h, IsUnit (1 − q^2), hβ). The statement asserts four things: tr M = −1, det M = 1, M^3 = Id, and that the eigenvalues are the primitive cube roots of unity. tr and det are sibling lemmas (threeStrand_trace, threeStrand_det) used as proof steps, not conclusions of the referenced declaration, and M^3 = Id does not imply them (M = Id). The eigenvalue claim (threeStrand_eigenvalue_primitive_cube_root, line 282) is a standalone lemma about roots of λ²+λ+1, not tied to M, and 'primitive' needs IsDomain and 3 ≠ 0, which the statement does not state. Sorry-free and non-vacuous otherwise; the hypothesis/variable conventions agree with the narrative (Lean's a is a_{−2}). Fix: bundle tr = −1 ∧ det = 1 ∧ M^3 = 1 into the referenced theorem, and either add the characteristic hypothesis for primitivity or say 'cube roots of unity, primitive when 3 is a non-zero-divisor'.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "bde63eedc96a",
+          "ts": "c41242691ea7",
+          "lean": "e596a01687b4",
+          "lean_statement": "f1aa0a834aad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:59.784Z",
+        "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
+        "evidence": "QOU.BraidsAndKnots.threeStrand_color_winding_rigidity (braids-and-knots/three-strand-color-winding-rigidity.lean:297): CommRing R, q unit, 1-q^4 unit, a(1-q^4)=h (narrative a_-2), beta^2 = a_2 a_-2 + 1 with a_2 = -q^4 a (= h/(1-q^-4)): M = diag(q,-q^-1)*[[a,beta],[beta,a_2]] has tr -1, det 1, M^2 = -M-1, M^3 = Id, and roots of lam^2+lam+1 satisfy lam^3=1, lam!=1 over a domain with 3!=0. Entries match prf matrix exactly; more general than the statement. Sorry-free, Mathlib-only.",
+        "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
       }
     ]
   },
-  "updated_at": "2026-11-21T07:53:40.689Z",
+  "updated_at": "2026-12-08T00:19:59.784Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -13,5 +13,3 @@ for all $g \in G$ and $a, b \in H$. Axiom (i) says the boundary is equivariant; 
 *The action is trivial.* The action is conjugation through $\partial$: $g \cdot a$ is the unit whose scalar is $g\,\partial(a)\,g^{-1}$. Since $\partial(a)$ is central, $g\,\partial(a)\,g^{-1} = \partial(a)$, so $g \cdot a = a$. The trivial action is an action by automorphisms.
 
 *The axioms.* For (i), the left side is $\partial(g \cdot a) = \partial(a)$ because the action is trivial, and the right side is $\partial(a)$ because $\partial(a)$ is central. For (ii), the left side is $b$ because the action is trivial, and the right side is $a b a^{-1} = b$ because $\mathcal{O}_M$ is commutative, so $H$ is abelian. Both axioms hold, and $(G, H, \partial, \cdot)$ is a crossed module. $\square$
-
-The Lean declaration `QOU.LiftingDescent.scalar_crossed_module` formalises this computation for the units of any algebra $A$ over a commutative ring $S$, with $\partial(a) = a \cdot \mathbf{1}$: the image of $\partial$ is central, and axioms (i) and (ii) hold for the trivial action.

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garland1973",
+  "type": "article-journal",
+  "title": "p-adic curvature and the cohomology of discrete subgroups of p-adic groups",
+  "author": [
+    {
+      "family": "Garland",
+      "given": "Howard"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "97",
+  "issue": "3",
+  "page": "375-423",
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970829",
+  "URL": "https://doi.org/10.2307/1970829"
+}

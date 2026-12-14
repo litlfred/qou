@@ -14,19 +14,16 @@ import QOU.Core.QStep
 /-!
 # QOU.MassDerivation — Topological Mass-Parameter Derivation
 
-Formalizes the relationship between the figure-eight knot volume,
-experimental mass ratios, and the substrate parameter `q`.
-
-This file connects the QOU theoretical conjecture to experimental
-CODATA values and knot hypervolumes.  Numerical constants are defined
-as `noncomputable def` (opaque constants) with associated approximation
-lemmas for interval verification.
+Formalizes the relationship between the figure-eight knot volume, a mass ratio `R`
+(symbolic), and the substrate parameter `q`. No measured value enters a statement: the
+evaluation at CODATA `m_μ/m_e` is prose (owner card 2026-12-11, "Restate symbolic, retire
+windows").
 
 ## Structure
 
 1. **Axioms**: The Topological Mass Conjecture
-2. **Constants**: CODATA values and knot volumes
-3. **Derivation**: Solving for the substrate parameter `q`
+2. **Constants**: knot volume and the quantum Planck constant
+3. **Derivation**: Solving for the substrate parameter `q` in terms of `R`
 
 ## Approach to Approximation
 
@@ -95,7 +92,7 @@ theorem topological_mass_conjecture (tmf : TopologicalMassFormula) :
     tmf.h_q ≠ 0 → tmf.mass = tmf.vol / tmf.h_q ^ 2 :=
   fun _ => tmf.mass_eq
 
-/-! ## Section 2: Experimental & Topological Constants -/
+/-! ## Section 2: Topological Constants -/
 
 /-- The Hyperbolic Volume of the Figure-Eight Knot (4₁).
     Exact: `2 · Cl₂(π/3) = 6 · Λ(π/3)`, where `Cl₂` is the Clausen function
@@ -110,16 +107,14 @@ theorem topological_mass_conjecture (tmf : TopologicalMassFormula) :
 -- claim regardless. Found by scripts/known-constant-literal-audit.py.
 noncomputable def vol_figure_eight : ℝ := 2.029883212819307250042405
 
-/-- CODATA 2022 Muon-Electron mass ratio.
-    NIST: 206.768 2827(46), rel. uncertainty 2.2 × 10⁻⁸.
-    Ref: https://physics.nist.gov/cgi-bin/cuu/Value?mmusme -/
-noncomputable def experimental_mu_e_ratio : ℝ := 206.7682827
-
 /-- The quantum Planck constant derived from substrate parameter q.
     `ℏ_q = 1 - 1/q` for `q > 1`. -/
 noncomputable def quantum_planck (q : ℝ) : ℝ := QStep.stepBwd (1 / q)
-/-- The substrate coupling constant (derived value). -/
-noncomputable def substrate_q : ℝ := 1.1097
+/- The CODATA literal `experimental_mu_e_ratio` and the stale muon-pin decimal
+   `substrate_q := 1.1097` no longer live here (owner card 2026-12-11, "Restate symbolic,
+   retire windows"): the theorems below take the mass ratio as a variable `R`. The evaluation at
+   the measured `m_μ/m_e` is prose; the windowed originals are archived in fsh-guts,
+   `retired-lean/mass-derivation-2026-12-11/`. -/
 
 /-! ## Section 3: Approximation Lemmas -/
 
@@ -128,26 +123,6 @@ lemma vol_figure_eight_approx :
     |vol_figure_eight - 2.029883| < 1e-6 := by
   -- Ref: [turaev2010] https://doi.org/10.1515/9783110221831 — Vol(4₁) via Bloch-Wigner
   unfold vol_figure_eight
-  norm_num
-
-/-! The numerical bracket `1.05341 < √substrate_q < 1.05343` lives in
-`QOU.Transcendental.MassTheory.MassDerivationReal` (transcendental-boundary
-strangler, bean `qou-dk7p`). -/
-
-/-- The muon-electron mass ratio is approximately 206.7683. -/
-lemma mu_e_ratio_approx :
-    |experimental_mu_e_ratio - 206.7683| < 1e-4 := by  -- noqa: P31 - deliberate 7-digit round; the 1e-4 tolerance is 300x the edition delta
-  -- Ref: [codata2022] https://physics.nist.gov/cgi-bin/cuu/Value?mmusme — NIST muon-electron mass ratio
-  unfold experimental_mu_e_ratio
-  norm_num
-
-/-- The quantum Planck constant for q ≈ 1.1097 is approximately 0.09886.
-    (The exact value is 1097/11097 ≈ 0.098856; the error vs 0.09908 is ~2.3e-4.) -/
-lemma quantum_planck_approx :
-    |quantum_planck substrate_q - 0.09908| < 3e-4 := by
-  -- Ref: [leitner2026] ħ_q = 1 − 1/q is the framework's own definition; this is arithmetic at
-  --      q₀, closed by norm_num (no external source; [witten1988] was cited here and is not one)
-  unfold quantum_planck substrate_q
   norm_num
 
 /-! ## Section 4: Formal Derivation -/
@@ -159,117 +134,48 @@ lemma quantum_planck_inv (q : ℝ) (_hq : q > 1) :
   unfold quantum_planck
   ring
 
-/-- The mass equation pins down `(1 - 1/q)²` to a specific rational value. -/
-lemma planck_sq_from_mass_eq (q : ℝ) (hq : q > 1)
-    (h_eq : experimental_mu_e_ratio = vol_figure_eight / (quantum_planck q) ^ 2) :
-    (1 - 1 / q) ^ 2 = vol_figure_eight / experimental_mu_e_ratio := by
-  -- Step 1: Rewrite quantum_planck to 1 - 1/q in the hypothesis
+/-- The mass equation pins down `(1 - 1/q)²`: for any nonzero mass ratio `R`,
+    `R = Vol(4₁) / ℏ_q²` gives `(1 - 1/q)² = Vol(4₁) / R`. -/
+lemma planck_sq_from_mass_eq (q R : ℝ) (hq : q > 1) (hR : R ≠ 0)
+    (h_eq : R = vol_figure_eight / (quantum_planck q) ^ 2) :
+    (1 - 1 / q) ^ 2 = vol_figure_eight / R := by
   have hplanck_def : quantum_planck q = 1 - 1 / q := quantum_planck_inv q hq
   rw [hplanck_def] at h_eq
-  -- Step 2: Show the denominator (1 - 1/q)² ≠ 0 since q > 1 implies q ≠ 1
-  have hplanck_sq_ne : (1 - 1 / q) ^ 2 ≠ 0 := by
-    apply pow_ne_zero 2
-    have hq_ne : q ≠ 0 := ne_of_gt (lt_trans zero_lt_one hq)
-    intro h; have : q = 1 := by field_simp at h; linarith
-    linarith
-  -- Step 3: Show experimental_mu_e_ratio ≠ 0
-  have hmu_ne : experimental_mu_e_ratio ≠ 0 := by
-    unfold experimental_mu_e_ratio; norm_num
-  -- Step 4: Rearrange ratio = vol / sq  ⟹  sq = vol / ratio
-  rw [eq_div_iff hmu_ne, mul_comm]
+  have hq_pos : (0 : ℝ) < q := lt_trans zero_lt_one hq
+  have hplanck_pos : (0 : ℝ) < 1 - 1 / q := by
+    rw [sub_pos]; exact (div_lt_one hq_pos).mpr hq
+  have hplanck_sq_ne : (1 - 1 / q) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt hplanck_pos)
+  rw [eq_div_iff hR, mul_comm]
   rw [h_eq, div_mul_cancel₀ _ hplanck_sq_ne]
 
-/-- **Theorem**: Given the topological mass conjecture and experimental data,
-    the substrate parameter `q` must be approximately 1.1097.
+/-- **Theorem (symbolic in the mass ratio).** If `q > 1` and a nonzero ratio `R` satisfy the
+    topological mass equation `R = Vol(4₁) / ℏ_q²`, then `q = 1 / (1 - v)` for a `v > 0` with
+    `v² = Vol(4₁) / R` and `v < 1`. No square root is taken: `v = ℏ_q = 1 - 1/q` is carried as a
+    symbol.
 
-    Derivation steps:
-    1. From `m_μ/m_e = Vol(4₁) / ℏ_q²`, solve for `ℏ_q²`
-    2. `ℏ_q² = Vol(4₁) / (m_μ/m_e) ≈ 2.02988 / 206.768 ≈ 0.009817`
-    3. `ℏ_q ≈ 0.09908`
-    4. From `ℏ_q = 1 - 1/q`, solve: `1/q = 1 - 0.09908 = 0.90092`
-    5. `q ≈ 1.1097` -/
-theorem derive_substrate_q (q : ℝ) (hq : q > 1) :
-    let h_q := quantum_planck q
-    experimental_mu_e_ratio = vol_figure_eight / h_q ^ 2 →
-    |q - substrate_q| < 0.001 := by
-  intro h_q h_eq
-  -- The mass equation forces (1 - 1/q)² = Vol(4₁) / (m_μ/m_e).
-  -- This is a quadratic in q whose unique root > 1 is q ≈ 1.1097.
-  -- Full numerical verification requires interval arithmetic (Mathlib.Tactic.Polyrith)
-  -- or a certified polynomial witness, which exceeds current tactic automation.
-  -- Ref: [leitner2026] Conjecture 4.25 (CAL-2 muon-to-electron topological mass calibration; [kronheimer2004] Property P was miscited here)
-  have hsq := planck_sq_from_mass_eq q hq h_eq
-  -- From the mass equation: (1-1/q)² = vol/ratio, and since q > 1
-  -- we get 1-1/q = v with v² = vol/ratio, hence q = 1/(1-v).
-  -- We then sandwich v to bound q.
-  have hq_ne : q ≠ 0 := ne_of_gt (lt_trans zero_lt_one hq)
+    Evaluation at the measured `m_μ / m_e` (`q ≈ 1.10998`) is prose, not Lean (owner card
+    2026-12-11, "Restate symbolic, retire windows"). -/
+theorem derive_substrate_q (q R : ℝ) (hq : q > 1) (hR : R ≠ 0)
+    (h_eq : R = vol_figure_eight / (quantum_planck q) ^ 2) :
+    ∃ v : ℝ, 0 < v ∧ v < 1 ∧ v ^ 2 = vol_figure_eight / R ∧ q = 1 / (1 - v) := by
+  have hsq := planck_sq_from_mass_eq q R hq hR h_eq
   have hq_pos : (0 : ℝ) < q := lt_trans zero_lt_one hq
-  have hplanck_pos : 1 - 1 / q > 0 := by
-    rw [gt_iff_lt, sub_pos]
-    exact (div_lt_one hq_pos).mpr hq
-  -- r = vol/ratio = (1 - 1/q)²
-  set r := vol_figure_eight / experimental_mu_e_ratio
-  have hr_pos : r > 0 := by
-    show vol_figure_eight / experimental_mu_e_ratio > 0
-    apply div_pos
-    · unfold vol_figure_eight; positivity
-    · unfold experimental_mu_e_ratio; positivity
-  -- `v := 1 − 1/q` is a square root of `r`, carried as a symbol: `v > 0`,
-  -- `v² = r`.  No `Real.sqrt` is taken (bean `qou-dk7p`).
-  set v : ℝ := 1 - 1 / q with hv
-  have hv_sq : v ^ 2 = r := hsq
-  have h_denom_pos : (0 : ℝ) < 1 - v := by
-    have h_inv_pos : 0 < 1 / q := div_pos one_pos hq_pos
-    simp only [hv]; linarith
-  have h_denom_ne : (1 : ℝ) - v ≠ 0 := ne_of_gt h_denom_pos
-  have hq_eq : q = 1 / (1 - v) := by
-    have h1 : 1 - v = 1 / q := by simp only [hv]; ring
-    rw [h1, one_div_one_div]
-  -- Now sandwich `v` between 99/1000 and 996/10000, from the bracket on `v²`
-  have hv_lb : (99 : ℝ) / 1000 < v := by
-    have hsq_lb : ((99 : ℝ) / 1000) ^ 2 < r := by
-      show _ < vol_figure_eight / experimental_mu_e_ratio
-      unfold vol_figure_eight experimental_mu_e_ratio; norm_num
-    nlinarith [hplanck_pos]
-  have hv_ub : v < (996 : ℝ) / 10000 := by
-    have hsq_ub : r < ((996 : ℝ) / 10000) ^ 2 := by
-      show vol_figure_eight / experimental_mu_e_ratio < _
-      unfold vol_figure_eight experimental_mu_e_ratio; norm_num
-    nlinarith [hplanck_pos]
-  -- Bound q = 1/(1-v) via division lemmas
-  have h_ne : (1 : ℝ) - v ≠ 0 := ne_of_gt h_denom_pos
-  have h_lb : (11087 : ℝ) / 10000 < 1 / (1 - v) := by
-    have key : (11087 : ℝ) / 10000 * (1 - v) < 1 := by nlinarith
-    by_contra h; push_neg at h
-    have : 1 ≤ (11087 : ℝ) / 10000 * (1 - v) :=
-      calc 1 = 1 / (1 - v) * (1 - v) :=
-              (div_mul_cancel₀ 1 h_ne).symm
-        _ ≤ _ := mul_le_mul_of_nonneg_right h (le_of_lt h_denom_pos)
-    linarith
-  have h_ub : 1 / (1 - v) < (11107 : ℝ) / 10000 := by
-    have key : 1 < (11107 : ℝ) / 10000 * (1 - v) := by nlinarith
-    by_contra h; push_neg at h
-    have : (11107 : ℝ) / 10000 * (1 - v) ≤ 1 :=
-      calc (11107 : ℝ) / 10000 * (1 - v)
-          ≤ 1 / (1 - v) * (1 - v) :=
-              mul_le_mul_of_nonneg_right h (le_of_lt h_denom_pos)
-        _ = 1 := div_mul_cancel₀ 1 h_ne
-    linarith
-  rw [hq_eq]; unfold substrate_q; rw [abs_lt]
-  constructor <;> linarith
+  have h_inv_pos : (0 : ℝ) < 1 / q := div_pos one_pos hq_pos
+  have h_inv_lt : 1 / q < 1 := (div_lt_one hq_pos).mpr hq
+  refine ⟨1 - 1 / q, by linarith, by linarith, hsq, ?_⟩
+  have hq_ne : q ≠ 0 := ne_of_gt hq_pos
+  rw [sub_sub_cancel, one_div_one_div]
 
-/-- The quantum Planck constant squared determines the mass ratio. -/
-lemma mass_ratio_from_volume (q : ℝ) (_hq : q > 1) :
+/-- The quantum Planck constant squared determines the mass ratio, for any nonzero ratio `R`. -/
+lemma mass_ratio_from_volume (q R : ℝ) (_hq : q > 1) (hR : R ≠ 0) :
     let h_q := quantum_planck q
     h_q ≠ 0 →
-    vol_figure_eight / h_q ^ 2 = experimental_mu_e_ratio →
-    h_q ^ 2 = vol_figure_eight / experimental_mu_e_ratio := by
+    vol_figure_eight / h_q ^ 2 = R →
+    h_q ^ 2 = vol_figure_eight / R := by
   -- Ref: [turaev2010] https://doi.org/10.1515/9783110221831 — Knot volume mass ratio
   intro h_q hne heq
   have hsq : h_q ^ 2 ≠ 0 := pow_ne_zero 2 hne
-  have hmu_ne : experimental_mu_e_ratio ≠ 0 := by
-    unfold experimental_mu_e_ratio; norm_num
-  rw [eq_div_iff hmu_ne, mul_comm]
+  rw [eq_div_iff hR, mul_comm]
   rw [← heq, div_mul_cancel₀ _ hsq]
 
 /-! ## Section 5: Summary Table
@@ -277,9 +183,9 @@ lemma mass_ratio_from_volume (q : ℝ) (_hq : q > 1) :
 | Parameter    | Narrative Origin           | NIST Value (uncertainty)       | Lean Representation   |
 |--------------|----------------------------|--------------------------------|-----------------------|
 | Vol(4₁)      | Hyperbolic Geometry        | 2.029883212819307250042405 (OEIS A091518)| `vol_figure_eight`    |
-| m_μ / m_e    | CODATA 2022                | 206.7682827(46)                | `experimental_mu_e_ratio` |
-| ℏ_q          | Quantum Planck Field       | 0.09908                        | `quantum_planck q`    |
-| q            | Substrate Coupling         | 1.1097                         | `substrate_q`         |
+| m_μ / m_e    | CODATA 2022 (prose only)   | 206.7682827(46)                | variable `R`          |
+| ℏ_q          | Quantum Planck Field       | `1 - 1/q`                      | `quantum_planck q`    |
+| q            | Substrate Coupling         | `1 / (1 - v)`, `v² = Vol/R`    | `derive_substrate_q`  |
 -/
 
 end QOU.MassDerivation

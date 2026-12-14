@@ -8,7 +8,7 @@ export default proposition({
     "prop:delta-lambda-dt-index-unification",
   ],
   lean: {
-    ref: "qou:QOU.BraidKnot.mirror_baseline_cancels",
+    ref: "qou:QOU.BraidKnot.mirror_baseline_cancellation_complete",
   },
   computation: {
     engine: "python+mpmath",

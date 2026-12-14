@@ -1,4 +1,4 @@
-*The degree-2 baryon weight is the coefficient of $\Phi_2$ in the [Wedderburn mass formula](#thm:wedderburn-mass-formula), chosen to be*
+*The degree-2 baryon weight is the coefficient of $\Phi_2$ in the [three-invariant Wedderburn functional](#thm:wedderburn-mass-formula), chosen to be*
 
 $$
   \beta_2 \;:=\; -2[3]_q

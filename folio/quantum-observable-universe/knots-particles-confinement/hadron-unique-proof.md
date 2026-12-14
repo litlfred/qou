@@ -1,9 +1,27 @@
-**Proof.** The proposition is a statement about representatives. A braid word
-can be rewritten in many ways, but its image in the Hecke algebra has exactly
-one reduced form, so comparing normal forms is the same as comparing elements
-of $H_n(R, q)$. Anything computed from the element, the Markov trace included,
-then agrees. The converse direction, from equal elements back to isotopic
-braids, is not claimed, because the map from braids to the Hecke algebra is not
-injective.
+**Proof.** A Hecke normal form is a representative: it is a word in the
+generators that evaluates back to the element it was computed from. So two
+elements with the same normal form are the same element, and anything computed
+from the element, the Markov trace included, agrees. The braid word is only
+needed up to the braid relations, because those already hold in the Hecke
+algebra.
 
-Let $\beta, \beta'$ be braid words for the two hadrons, with images $T_\beta, T_{\beta'} \in H_n(R, q)$. Gröbner–Shirshov reduction for the Hecke presentation terminates and is confluent, so every element of $H_n(R, q)$ has exactly one reduced representative, its :refterm[Hecke normal form]{#hecke-normal-form}, and two elements with the same normal form are equal. Hence equal normal forms give $T_\beta = T_{\beta'}$, so the two hadrons, which share crossing partition and localisation point $p$ by hypothesis, define the same Hecke class. Conversely, braid isotopy preserves the image in $H_n(R, q)$, since the braid relations hold there, so isotopic braids have the same normal form. Consequently any invariant that factors through $H_n(R, q)$, such as the Markov trace $\mathrm{tr}_M$, takes equal values on the two hadrons. $\square$
+*The Hecke class of a hadron.* The generators $\sigma_i$ of $H_n(R, q)$ are units,
+with $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$, and satisfy the braid and
+far-commutation relations, so $\sigma_i \mapsto \sigma_i$ defines a homomorphism
+from the braid group to the units of $H_n(R, q)$. The
+Hecke class $T_\beta$ of a hadron is the image of its linking braid $\beta$.
+Isotopic linking braids are equal in the braid group and so have the same Hecke
+class.
+
+*Equal normal forms give equal classes.* Write $\mathrm{nf}(x)$ for the
+:refterm[Hecke normal form]{#hecke-normal-form} of $x \in H_n(R, q)$; it is a
+word that evaluates to $x$. If $\mathrm{nf}(T_\beta) = \mathrm{nf}(T_{\beta'})$, evaluating both
+sides gives $T_\beta = T_{\beta'}$.
+
+*The invariants.* A linear functional on $H_n(R, q)$, in particular a Markov
+trace on the Hecke tower, applied to equal elements gives equal values. Only
+the Hecke class enters: the constituents and localisation points of the two
+hadrons play no part in the argument and are not compared.
+
+The converse, from equal Hecke classes back to isotopic braids, is not claimed:
+it would need the map from braids to $H_n(R, q)$ to be injective. $\square$

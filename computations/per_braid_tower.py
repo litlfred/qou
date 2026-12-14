@@ -74,8 +74,8 @@ from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 
 
 def _consts(dps: int = 50):
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
+    # Called inside `deuteron_tower`'s scoped working precision; it used to raise the
+    # caller's global mp precision as a side effect (bean qou-sdx10).
     q = mp.mpf(str(Q0))
     me = mp.mpf(str(M_E))
     qi = mp.mpf(1) / q
@@ -89,12 +89,52 @@ def _consts(dps: int = 50):
     return q, qi, me, E0, z
 
 
+def deuteron_tower_ball(prec: int = 400) -> dict:
+    """The deuteron tower of `deuteron_tower` as certified Arb balls (bean qou-sdx10).
+
+    Same formulas: q₀ is the pinned 50-digit string read as the rational it is,
+    m_e is its published decimal (`certified_cut.src`), E₀ = m_e/(q₀(q₀−1)) via
+    `qbeta_e0.order_zero_scaled`, the traces come from `tr_m_atom_zn` at a ball q,
+    and Li_2^q from `li_2_q_ball` (certified tail). Returns the `_mpf` block's keys
+    as balls under `_ball`; no working precision is set.
+    """
+    from fractions import Fraction
+    from flint import arb, ctx, fmpq
+    from q_parameter import Q_50_DIGIT_STR
+    from certified_cut import src
+    from _li_2_q_util import li_2_q_ball
+    import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
+    with ctx.workprec(prec):
+        f0 = Fraction(Q_50_DIGIT_STR)
+        q = arb(fmpq(f0.numerator, f0.denominator))
+        fe = src(M_E)
+        me = arb(fmpq(fe.numerator, fe.denominator))
+        E0 = _qbeta_e0.order_zero_scaled(me, q)
+        z = q ** 3 / (q ** 2 + 1)
+        z2 = z * z
+        ta, tf, _, _ = tr_m_atom_zn(1, 1, q=q)
+        dtr = tf - ta
+        raw = {"B_can0_MeV": E0 * dtr, "E0_MeV": E0, "z2": z2,
+               "tr_M_free": tf, "tr_M_atom": ta, "Delta_tr": dtr}
+        for name, g in (("neg_arg", lambda x: -li_2_q_ball(-x, q)),
+                        ("pos_arg", lambda x: li_2_q_ball(x, q))):
+            pair = z2 * (g(tf) - g(ta))
+            raw[f"pair_corr_MeV_{name}"] = E0 * pair
+            raw[f"B_tower_MeV_{name}"] = E0 * (dtr + pair)
+    return {"_ball": raw}
+
+
 def deuteron_tower(dps: int = 50) -> dict:
     """Exact deuteron (A=2) per-braid tower — the single pair = whole atom,
     so the ambient trace is well-defined. Reports level-0 B_can⁰ and the
     n=0 pair-augmented B_tower under both documented Li_2^q sign conventions
     (the `_li_2_q_util` docstring carries both: outer-minus/negative-arg vs
     bare-positive)."""
+    with mp.workdps(max(mp.mp.dps, dps)):
+        return _deuteron_tower_mpf(dps)
+
+
+def _deuteron_tower_mpf(dps: int) -> dict:
     q, qi, me, E0, z = _consts(dps)
     z2 = z * z
     ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=dps)
@@ -109,10 +149,10 @@ def deuteron_tower(dps: int = 50) -> dict:
         return li_2_q(x, q, qi)
 
     out = {
-        "q0": str(q), "E0_MeV": float(E0), "z2": float(z2),
-        "hbar_q_sq_tail": float((1 - qi) ** 2),
-        "tr_M_free": float(tf), "tr_M_atom": float(ta), "Delta_tr": float(dtr),
-        "B_can0_MeV": float(B0),
+        "q0": str(q), "E0_MeV": float(E0), "z2": float(z2),  # float64-ok: display copy; full values under _mpf
+        "hbar_q_sq_tail": float((1 - qi) ** 2),  # float64-ok: display copy; full values under _mpf
+        "tr_M_free": float(tf), "tr_M_atom": float(ta), "Delta_tr": float(dtr),  # float64-ok: display copy; full values under _mpf
+        "B_can0_MeV": float(B0),  # float64-ok: display copy; full values under _mpf
     }
     # The float fields above are for this module's terminal printout only. Callers that
     # carry the values on (deuteron_from_scratch_ledger) read `_mpf`, the same quantities
@@ -121,16 +161,37 @@ def deuteron_tower(dps: int = 50) -> dict:
     raw = {"B_can0_MeV": E0 * dtr}
     for name, g in (("neg_arg", g_neg), ("pos_arg", g_pos)):
         pair = z2 * (g(tf) - g(ta))
-        out[f"pair_corr_MeV_{name}"] = float(E0 * pair)
-        out[f"B_tower_MeV_{name}"] = float(E0 * (dtr + pair))
+        out[f"pair_corr_MeV_{name}"] = float(E0 * pair)  # float64-ok: display copy; full values under _mpf
+        out[f"B_tower_MeV_{name}"] = float(E0 * (dtr + pair))  # float64-ok: display copy; full values under _mpf
         raw[f"pair_corr_MeV_{name}"] = E0 * pair
         raw[f"B_tower_MeV_{name}"] = E0 * (dtr + pair)
     out["_mpf"] = raw
     return out
 
 
+def _main_display() -> dict:
+    """The printout's float64 display copies, each the rounding of a certified ball
+    (`deuteron_tower_ball`); no mpmath working precision is set (bean qou-sdx10)."""
+    import certified_cut
+    from flint import ctx
+    with ctx.workprec(400):
+        b = deuteron_tower_ball(400)["_ball"]
+        from q_parameter import Q_50_DIGIT_STR
+        from fractions import Fraction
+        from flint import arb, fmpq
+        f0 = Fraction(Q_50_DIGIT_STR)
+        q = arb(fmpq(f0.numerator, f0.denominator))
+
+        def fl(x):
+            return float(certified_cut.to_mpf(x, 30))  # float64-ok: display copy of a certified ball
+
+        r = {k: fl(v) for k, v in b.items()}
+        r["hbar_q_sq_tail"] = fl((1 - 1 / q) ** 2)
+    return r
+
+
 if __name__ == "__main__":
-    r = deuteron_tower()
+    r = _main_display()
     B_AME = _NI.AME2020_B_H2_MEV
     print(f"Deuteron per-braid brane tower  (E₀={r['E0_MeV']:.4f} MeV, "
           f"z²={r['z2']:.5f}, ℏ_q² tail={r['hbar_q_sq_tail']:.5f}/level)")
@@ -143,4 +204,4 @@ if __name__ == "__main__":
         print(f"  B_tower [{name}] = B_can⁰ + {r[f'pair_corr_MeV_{name}']:+.4f} "
               f"= {bt:.4f} MeV   err={B_AME / bt:.3f}  ({(bt / B_AME - 1) * 100:+.1f}%)")
     print(f"  B_AME = {B_AME} MeV   → the n=0 pair term ADDS binding under "
-          f"both conventions (deuteron is already over-bound at level 0).")
+          f"both conventions (the deuteron stays under-bound: level 0 is {(r['B_can0_MeV'] / B_AME - 1) * 100:+.1f}% vs AME).")

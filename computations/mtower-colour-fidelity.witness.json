@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+python-flint-arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T21:53:54.380106+00:00",
-  "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
+  "computedAt": "2026-12-11T14:40:18.071183+00:00",
+  "commitSha": "82523a7fc5a981c0bf59b8a3d53d7fac5ed874f1",
   "assertions": [
     {
       "name": "fusion_engine_matches_f6b_k_le_3",
@@ -22,7 +22,7 @@
     },
     {
       "name": "f_equals_production_li2q",
-      "computed": "1.8412e-86",
+      "computed": "1.2273e-91",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
@@ -1370,7 +1370,7 @@
     "cross_checks": {
       "fusion_vs_f6b_max_rel_dev_k_le_3": "1.1845e-70",
       "arb_max_rel_radius": "5.4336e-57",
-      "f_vs_production_li2q_max_abs_dev": "1.8412e-86"
+      "f_vs_production_li2q_max_abs_dev": "1.2273e-91"
     }
   },
   "q0Anchor": "proton",

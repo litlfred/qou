@@ -13,6 +13,9 @@
   "label": "prose:sm-params-gauge-couplings",
   "kind": "prose",
   "title": "Gauge couplings (3)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression"
+  ],
   "tags": [
     "appendix",
     "standard-model",

@@ -1039,7 +1039,6 @@ noncomputable def heckeJMPowerSum (q qi : R) (n r : ℕ) : Hecke R q qi n :=
 theorem sigma_comm_heckeJMPowerSum {q qi : R} (hqi : q * qi = 1) (n r : ℕ) (i : Fin n) :
     Hecke.σ R q qi n i * heckeJMPowerSum R q qi n r =
       heckeJMPowerSum R q qi n r * Hecke.σ R q qi n i := by
-  classical
   set P : Finset (Fin (n + 1)) := {i.castSucc, i.succ} with hP
   have hsub : P ⊆ Finset.univ := Finset.subset_univ P
   have hsplit := Finset.sum_sdiff (f := fun k : Fin (n + 1) => heckeJMFin R q qi n k ^ r) hsub

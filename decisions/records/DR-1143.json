@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1143",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N39: Replaced by the even lepton ladder $T(2,2g)$ in N26 (former N5, in place of odd windings $T(2,2g+1)$); nothing current rests on it",
+  "decides": "Can named choice N39 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N39: Replaced by the even lepton ladder $T(2,2g)$ in N26 (former N5, in place of odd windings $T(2,2g+1)$); nothing current rests on it.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L48",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L48"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 44"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 43,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N39]{#named-choice-n39}",
+    "statementCell": "Replaced by the even lepton ladder $T(2,2g)$ in :refterm[N26]{#named-choice-n26} (former :refterm[N5]{#named-choice-n5}, in place of odd windings $T(2,2g+1)$); nothing current rests on it.",
+    "restsOnCell": ":refterm[N26]{#named-choice-n26}",
+    "ids": [
+      "N39"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "replaced",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N26, N5.",
+  "summary": "N39: Replaced by the even lepton ladder $T(2,2g)$ in N26 (former N5, in place of odd windings $T(2,2g+1)$); nothing current rests on it",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L48",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

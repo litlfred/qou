@@ -1,6 +1,6 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:qbeta-toroidal-harmonics-basis",
+  "label": "conj:qbeta-toroidal-harmonics-basis",
   "kind": "proposition",
   "paths": {
     "ts": "folio/quantum-observable-universe/mass-endomorphism/qbeta-toroidal-harmonics-basis.ts",

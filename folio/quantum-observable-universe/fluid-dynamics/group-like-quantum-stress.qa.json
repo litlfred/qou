@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3b8ba90cbd44",
+          "ts": "481be80c85d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:38:25.317Z",
+        "reviewed_sha": "024bbd4c46cfc6df73403ffa24cd47f7771e0d78",
+        "notes": "Narrative: H a bialgebra over commutative R, ξ linear, ∂_ξ = (id⊗ξ)∘Δ; group-like ρ ⇒ ∂ρ = ξ(ρ)ρ, ∂²ρ = ξ(ρ)²ρ, stress (∂ρ)² - ρ∂²ρ = 0, also for rρ. Lean Coalgebra.quantumStress_of_comul_eq: A a Ring with Algebra R A and Coalgebra R A (weaker than bialgebra, so the narrative is an instance), hρ: comul ρ = ρ⊗ρ; conjuncts are exactly these four. Non-commutativity of H allowed in both."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "3b8ba90cbd44",
+          "ts": "481be80c85d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:38:28.301Z",
+        "reviewed_sha": "024bbd4c46cfc6df73403ffa24cd47f7771e0d78",
+        "notes": "Uses only R-linearity and centrality of R;  no True/sorry/axiom; compiled v4.24.0 single-threaded, standard axioms only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:38:28.301Z"
+}

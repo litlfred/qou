@@ -23,7 +23,7 @@
     "stability-margin",
     "proof-reuse"
   ],
-  "leanRef": "qou:QOU.Archimedean.BarApplyTransfer.bar_apply_transfer",
+  "leanRef": "qou:QOU.Archimedean.BarApplyTransfer.bar_apply_transfer_statement",
   "text": "bar-apply-transfer.md",
   "leanSource": "bar-apply-transfer.lean",
   "provenance": "authored"

@@ -21,7 +21,7 @@ geometry rests on two owner-ruled premises, both already Lean classes:
 The class `ShellTerm` (no instance) adds what production assumes and nothing else. The shell
 energy `δE` itself (Strutinsky smoothing of the folded-Yukawa levels, Kruppa continuum
 subtraction) is an opaque function here: its numerical evaluation is a Reading in the producer,
-not part of this file, which is generic over an ordered field and uses no measured value.
+not part of this file, which is generic over an ordered commutative ring and uses no measured value.
 
 Proved here, under the class:
 
@@ -37,7 +37,7 @@ namespace QOU.Nuclear.FoldedYukawaShellTerm
 open QOU.Nuclear.CrossingStrandBondRange QOU.Nuclear.StrandPairBondRange
 open QOU.MassTheory.FramingSpinOrbitDiracScale
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **Conjecture (no instance).** The production binding of `(Z, N)` is the radial placement
 binding plus the shell term of one folded-Yukawa well (depth `V`, mass number `A = Z + N`)
@@ -45,11 +45,11 @@ shared by both species, with the well's range the strand-pair bond range and its
 coupling the corpus `C`. The range, the coupling, the shell energy, the depth and both bindings
 are parameters, so an instance is a claim about them, not a choice of them (2026-12-07,
 issue #12798). -/
-class ShellTerm (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F] (lam q : F)
+class ShellTerm (F : Type*) [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] (lam q : F)
     [CrossingStrandBondRangeHypothesis F lam] [RadialSpinOrbitReductionHypothesis F q]
     (range spinOrbit : F) (shellEnergy : F → ℕ → ℕ → F) (depth : ℕ → ℕ → F)
     (placeBinding binding : ℕ → ℕ → F) : Prop where
-  range_eq : range = lam / 2
+  range_eq : range = lam * Ring.inverse 2
   spinOrbit_eq_class : spinOrbit = (RadialSpinOrbitReductionHypothesis.spinOrbitCoupling (q := q))
   binding_eq : ∀ Z N : ℕ, binding Z N = placeBinding Z N
     - (shellEnergy (depth Z N) (Z + N) Z + shellEnergy (depth Z N) (Z + N) N)
@@ -70,13 +70,14 @@ variable {lam q : F} [CrossingStrandBondRangeHypothesis F lam]
   [RadialSpinOrbitReductionHypothesis F q] {range spinOrbit : F} {shellEnergy : F → ℕ → ℕ → F}
   {depth : ℕ → ℕ → F} {placeBinding binding : ℕ → ℕ → F}
 
-/-- A two-strand bond at the shell range has the amplitude a one-strand bond has at `lam`. -/
-theorem range_pair
+/-- A two-strand bond at the shell range has the amplitude a one-strand bond has at `lam`
+(`2` a unit, automatic over an ordered field). -/
+theorem range_pair (hu : IsUnit (2 : F))
     [h : ShellTerm F lam q range spinOrbit shellEnergy depth placeBinding binding] :
     bondAmp (lam := lam) 2 range =
       CrossingStrandBondRangeHypothesis.amp (F := F) (lam := lam) lam := by
-  rw [h.range_eq, div_eq_mul_inv, ← Ring.inverse_eq_inv]
-  exact pair_range (two_ne_zero : (2 : F) ≠ 0).isUnit
+  rw [h.range_eq]
+  exact pair_range hu
 
 /-- The shell term's spin–orbit coupling is the corpus `C = −(q − 1)`. -/
 theorem spinOrbit_eq

@@ -1,4 +1,4 @@
-Let $V$ be the two-dimensional object of the preceding remark, with basis a hole $|0\rangle$ and a particle $|1\rangle$, viewed in the ribbon category of $U_q(\mathfrak{sl}_2)$-modules. The pivotal element $K$ acts by $q^{-1}$ on a hole and by $q$ on a particle, and the quantum dimension of $V$ is $[2] = q + q^{-1}$.
+Let $V$ be the two-dimensional carrier object of [the asymmetric-exclusion convention-$D$ derivation](#rem:exclusion-forces-convention-d) in the ribbon category $\mathbf{C}$ of $U_q(\mathfrak{sl}_2)$-modules, with :refterm[categorical bra–ket]{#categorical-bra-ket} basis states $|0\rangle, |1\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ representing a hole and a particle. The pivotal element $K$ acts by $q^{-1}$ on a hole and by $q$ on a particle, and the quantum dimension of $V$ is $[2] = q + q^{-1}$.
 
 **The measure is the trace.** Write $\mu_\rho$ for the product measure of density $\rho = q^{2}/(1 + q^{2})$ on configurations $c \in \{0,1\}^{n}$. For every operator $M$ on $V^{\otimes n}$,
 $$

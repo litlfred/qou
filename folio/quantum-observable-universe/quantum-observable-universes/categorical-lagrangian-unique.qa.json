@@ -1239,6 +1239,23 @@
         "reviewed_at": "2026-11-15T21:55:14.015Z",
         "reviewed_sha": "2ddd93430a21609842c768a1e983ab7fda5cf639",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. The structure extensionality matches the claim. The proof's variational paragraph is not carried out, and it inherits the ψ*⊗Dψ type error from lagrangian-exists."
+      },
+      {
+        "field_hash": {
+          "md": "465f9f233777",
+          "ts": "35e9fb23b3ac",
+          "lean": "96b200611085",
+          "lean_statement": "ace64e3ad42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:25.119Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "notes": "Compared .md 'For fixed (∇,ψ), L_q(∇,ψ) is uniquely determined by its defining formula' with categorical-lagrangian-unique.lean:97 CategoricalLagrangian.unique: two CategoricalLagrangians with equal dirac and state are equal, the costate forced by costate_formula and the Lagrangian by lagrangian_formula; no sorry. Minor (class C/D): Lean fixes the whole Dirac-operator record rather than ∇, while the narrative proof passes from ∇ to D_∇ through prop:categorical-dirac-operator-unique, a step the Lean does not take; the md's second sentence is definitional. Narrative proof is brief but explains each step (D² by composition, ψ* a fixed composite of ψ); it could say explicitly that the costate is forced by its formula, as the Lean does."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2403,6 +2420,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:14.015Z",
+  "updated_at": "2026-12-07T23:53:25.119Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

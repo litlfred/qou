@@ -1,0 +1,19 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:post-landing-sm-class-discharges",
+  of: "thm:post-landing-sm-class-discharges",
+  title:
+    "Proof of the pre-fibre Standard Model hypothesis reductions and generic-parameter exclusions",
+  uses: [
+    "thm:post-landing-sm-class-discharges",
+    "def:quantum-observable-universe",
+    "def:aether-parameter",
+    "def:hecke-normal-form",
+    "conj:borromean-diquark-quadrupole-split",
+  ],
+  lean: {
+    ref: "qou:QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package",
+    validation: "leanok",
+  },
+});

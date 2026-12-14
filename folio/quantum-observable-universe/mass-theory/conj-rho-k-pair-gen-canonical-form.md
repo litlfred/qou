@@ -53,7 +53,7 @@ w_{\text{alt}}\, \lambda_i^{\text{alt}} \lambda_j^{\text{alt}},
 $$
 
 where:
-- $w_{\text{sym}}, w_{\text{std}}, w_{\text{alt}}$ denote Wedderburn–Markov weights from [Three-invariant atomic mass formula](../mass-theory/wedderburn-mass-formula.md).
+- $w_{\text{sym}}, w_{\text{std}}, w_{\text{alt}}$ denote Wedderburn–Markov weights from [three-invariant Wedderburn functional](../mass-theory/wedderburn-mass-formula.md).
 - $\lambda_i^\bullet$ denote per-generator eigenvalues within each Wedderburn channel.
 - $M_i$ denotes the per-generator $2 \times 2$ standard-representation transfer matrix.
 

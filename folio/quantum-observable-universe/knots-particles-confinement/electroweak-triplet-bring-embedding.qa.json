@@ -57,6 +57,42 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Census `hasProof=True` refers to an inline proof; there is no `prf:` block. Lean defines genus := k−1 (claimed value as definition) and reduces \"co-embeds in the genus-4 Seifert fiber of Bring's surface\" to `k−1 ≤ 4`. The Hoefsmit orthogonality is cited and unencoded. The genus arithmetic is right. \"Seifert fiber of Bring's surface\" is undefined, and any T(2,2k) already embeds on a torus, so the g ≤ 4 bound does no work"
+      },
+      {
+        "field_hash": {
+          "md": "51c91a86bd87",
+          "ts": "1cce2a063735",
+          "lean": "79d1b43fa0d7",
+          "lean_statement": "dd6e98ca1394"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-C",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:30.414Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "electroweak-triplet-bring-embedding.lean:33 'def torusLinkGenus (k : ℕ) : ℕ := k - 1' and :36 'def bringsGenus : ℕ := 4' define the genus values; :65-70 the theorem is numeric facts about k-1 for k=2,3,4 closed by omega. The statement's substantive claims (co-embedding in the genus-4 Seifert fibre of Bring's surface alongside T(2,9),T(3,5); pairwise-orthogonal Hoefsmit idempotents in End(V^⊗6)) are not formalised (.ts caveat 2026-11-29 admits this). Definitional laundering: the genus is a definition, not derived from the link.",
+        "notes": "Narrow the statement to the arithmetic (genera k-1 of T(2,2k) at k=2,3,4 are 1,2,3, increasing, ≤ 4) and cite prop:torus-embeddable-complete and thm:hoefsmit-ew-cell-content as separate results; or formalise genus from a Seifert-surface/Euler-characteristic computation and import the Hoefsmit orthogonality theorem as a conjunct."
+      },
+      {
+        "field_hash": {
+          "md": "3e5de9de3689",
+          "ts": "13b73e130508",
+          "lean": "33a03ec220c6",
+          "lean_statement": "baf41667d2ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:36.846Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "Statement (genera 1,2,3 of canonical Seifert surfaces of T(2,4),T(2,6),T(2,8); strictly increasing; <=4; k in {2,3,4} only even twists with genus in {1,2,3}) matches electroweak_triplet_bring_embedding (.lean:82-89) conjunct by conjunct. Genus is not defined as k-1: IsSeifertGenus (.lean:46) solves chi=2-2g-mu with chi=s-c (Seifert algorithm) and mu=closureComponents computed from cycles of swap^c (closureComponents_even, .lean:50); isSeifertGenus_iff derives g=k-1. No sorry/axiom; sibling compiles (lean-verify-siblings pass). Bennequin minimality, Bring co-embedding, Hoefsmit orthogonality placed in 'Consequences proved elsewhere' marked not proved here. Narrative proof explains the chi/components mechanism."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2124,6 +2160,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:56:01.603Z",
+  "updated_at": "2026-12-08T00:38:36.846Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

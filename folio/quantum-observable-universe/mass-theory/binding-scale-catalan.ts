@@ -15,6 +15,7 @@ export default conjecture({
     requires: ["mpmath"],
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-asae holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "status",
       date: "2026-07-27",

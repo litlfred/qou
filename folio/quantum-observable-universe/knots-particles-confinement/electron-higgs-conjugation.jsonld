@@ -29,7 +29,7 @@
     "hecke-algebra",
     "wedderburn"
   ],
-  "leanRef": "qou:QOU.ParticleSPolyRelations.electron_figEight",
+  "leanRef": "qou:QOU.ParticleSPolyRelations.electron_higgs_conjugation",
   "text": "electron-higgs-conjugation.md",
   "provenance": "authored"
 }

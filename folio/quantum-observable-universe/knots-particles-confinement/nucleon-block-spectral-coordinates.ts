@@ -17,7 +17,7 @@ export default proposition({
   },
   uses: ["def:nucleon-hecke-element"],
   authorNotes: [
-    { kind: "caveat", date: "2026-12-07", body: "Lean ref repointed to QOU.Confinement.nucleon_block_spectral_coordinates (nucleon-block-spectral-coordinates.lean), which states items 1, 2, 4 and 5 and item 3 for the sum. Not formalised: that the trace of $x^k$ on $S^\\lambda$ equals that sum (the Gelfand-Tsetlin splitting and the Schur-Weyl identification of the two nucleon types with spins 3/2 and 1/2), and that the blocks of a braid letter have eigenvalues $q$, $-q^{-1}$ (bean qou-3egm). Sorry-free; axioms propext, Classical.choice, Quot.sound." },
+    { kind: "caveat", date: "2026-12-08", body: "Lean: QOU.Confinement.nucleon_block_spectral_coordinates states all five items, with the block trace nucleonBlockTrace defined with the coupling counts $M(j, r)$ (not an arbitrary weight): item 2 through p3_word and p21_word_det on the explicit $p_{21}$ matrices, item 5 for the block traces through nucleonBlockTrace_eq_sum and nucleonBlockTrace_jet_relation. Not formalised: that the block trace is the trace of $x^k$ on the Specht module $S^\\lambda$ (Gelfand-Tsetlin splitting and the Schur-Weyl identification of the two nucleon types with spins 3/2 and 1/2), a remark after the proof. Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     {
       kind: "status",
       date: "2026-12-05",

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-trilog-imaginary-closed-form"
   ],
   "cites": [
+    "references/lewin1981",
     "references/bloch2000",
     "references/zagier1986"
   ],

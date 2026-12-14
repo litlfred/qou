@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a694ce46a528",
+          "ts": "38cece3a8e53",
+          "lean": "ba053161a765",
+          "lean_statement": "1f4a2370e0d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:41.438Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "stern_brocot_lawvere_cuts bundles all claims: braid relation, RL!=LR (nontrivial R), J^2=1, JLJ=R, q-braid relation and L_q L_q^adj = q*1 over any CommRing; nodeAt w N (= L w_0...w_{N-1}, checked by the step rules) has ad=bc+1, monotone/antitone brackets, width 1/(cd) <= 1/(N+1), and limitCut located. Same route as narrative (mediant step, c+d >= N+2); sorry-free, standard axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:55:41.438Z"
+}

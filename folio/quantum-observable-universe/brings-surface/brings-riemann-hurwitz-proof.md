@@ -9,4 +9,4 @@ $$
   R_{\mathrm{tot}}=6-4\cdot(-2)=14 .
 $$
 
-The formula fixes only the total $R_{\mathrm{tot}}$. How the $14$ units are distributed over branch points, and hence how many branch points there are, depends on the particular map: a general degree-$4$ map has $14$ simple branch points, while more special maps have fewer. The count of $6$ branch points, like the existence of the covering itself, is therefore a hypothesis of the lemma, and the Lean declaration likewise carries the genera, the degree and the branch count as fields and derives only $R_{\mathrm{tot}}=14$ by arithmetic. $\square$
+The formula fixes only the total $R_{\mathrm{tot}}$. How the $14$ units are distributed over branch points, and hence how many branch points there are, depends on the particular map: a general degree-$4$ map has $14$ simple branch points, while more special maps have fewer. The count of $6$ branch points, like the existence of the covering itself, is therefore a hypothesis of the lemma. $\square$

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huckel1931",
+  "type": "article-journal",
+  "title": "Quantentheoretische Beiträge zum Benzolproblem. I. Die Elektronenkonfiguration des Benzols und verwandter Verbindungen",
+  "author": [
+    {
+      "family": "Hückel",
+      "given": "Erich"
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "70",
+  "issue": "3-4",
+  "page": "204-286",
+  "issued": {
+    "date-parts": [
+      [
+        1931
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01339530",
+  "URL": "https://doi.org/10.1007/BF01339530",
+  "note": "CrossRef-verified DOI 10.1007/BF01339530. Establishes the 4m + 2 closed-shell cyclic pi-electron aromaticity rule separating benzene (6 pi) from open-shell 4m cyclobutadiene and cyclooctatetraene."
+}

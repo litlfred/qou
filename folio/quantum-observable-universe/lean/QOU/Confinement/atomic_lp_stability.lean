@@ -116,9 +116,12 @@ namespace QOU.ParticleInteractions
     eigenvalue ratio of `σ₀` in the degree-2 representation). -/
 def bareAnnihilationRatio : ℝ := 0.537
 
-/-- Dressed (𝓑₃-twisted) annihilation ratio `q⁻¹⁰` at the substrate
-    value `q_0 ≈ 1.109978595554181`. Numerically `≈ 0.352`. -/
-noncomputable def dressedAnnihilationRatio : ℝ := (1.109978595554181 : ℝ) ^ (-10 : ℤ)
+/-- Dressed (𝓑₃-twisted) annihilation ratio `q⁻¹⁰`, symbolic in `q`. Its value at the
+    proton pin `q₀` (`≈ 0.352`) lives in the block's "Evaluation at q₀" paragraph, not in Lean
+    (owner card 2026-12-11, "Extend the Dec 7 rule to all"; the decimal-`q₀` definition and its
+    instance `annihilation_ratios_distinct` are archived in fsh-guts,
+    `retired-lean/q0-windows-2026-12-11/`). -/
+noncomputable def dressedAnnihilationRatio (q : ℝ) : ℝ := q ^ (-10 : ℤ)
 
 /-- **The mechanism, pin-independently.**  For *any* `q > 1.1` the dressed
     ratio `q⁻¹⁰` differs from the bare ratio `0.537`.
@@ -141,14 +144,12 @@ theorem bare_ne_dressed_ratio (q : ℝ) (hq : (1.1 : ℝ) < q) :
   rw [← hc] at hinv
   norm_num at hinv
 
-/-- The bare and dressed annihilation ratios are numerically distinct.
-
-    The substrate instance of `bare_ne_dressed_ratio`; sorry-free, and no
-    longer sensitive to which `q₀` pin the literal records. -/
+/-- The bare and dressed annihilation ratios are distinct for every `q > 1.1`
+    (symbolic in `q`; the proton pin `q₀ ≈ 1.10998` satisfies the premise). -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/atomic-lp-stability.md
-theorem annihilation_ratios_distinct :
-    bareAnnihilationRatio ≠ dressedAnnihilationRatio :=
-  bare_ne_dressed_ratio _ (by norm_num)
+theorem annihilation_ratios_distinct (q : ℝ) (hq : (1.1 : ℝ) < q) :
+    bareAnnihilationRatio ≠ dressedAnnihilationRatio q :=
+  bare_ne_dressed_ratio q hq
 
 /-- **The claim of `prop:atomic-lp-stability`**, as a proposition over
 caller-supplied data:

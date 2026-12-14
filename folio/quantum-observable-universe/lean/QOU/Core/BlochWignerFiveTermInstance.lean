@@ -21,14 +21,19 @@ include hx0 hx1 hy0 hy1 hxy
 
 set_option linter.unusedSectionVars false in
 theorem f4_eq : (1 - x⁻¹) / (1 - y⁻¹) = (1 - x) * y / ((1 - y) * x) := by
-  have : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  have : y - 1 ≠ 0 := sub_ne_zero.2 hy1
-  field_simp; ring
+  have hB : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
+  have hB' : (1 : ℂ) - y⁻¹ ≠ 0 := sub_ne_zero.2 fun h => hy1 (inv_eq_one.mp h.symm)
+  rw [div_eq_div_iff hB' (mul_ne_zero hB hx0)]
+  have ex := mul_inv_cancel₀ hx0
+  have ey := mul_inv_cancel₀ hy0
+  linear_combination (y - 1) * ex + (1 - x) * ey
 
 set_option linter.unusedSectionVars false in
 theorem one_sub_f4 : 1 - (1 - x) * y / ((1 - y) * x) = (x - y) / ((1 - y) * x) := by
-  have : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  field_simp; ring
+  have hB : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
+  have hD : (1 - y) * x ≠ 0 := mul_ne_zero hB hx0
+  rw [eq_div_iff hD, sub_mul, div_mul_cancel₀ _ hD]
+  ring
 
 end Args
 

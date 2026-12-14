@@ -30,9 +30,9 @@ $\mathfrak{p}$-$\mathfrak{p}$ crossing, $\hat V_0 = (q^4+1)/(q^2+1)$ and
 $\hat V_0^2 \neq z^2$.
 
 This is also why the pentagon identity
-$\Phi_q(v)\,\Phi_q(u) = \Phi_q(u)\,\Phi_q(uv)\,\Phi_q(v)$, which needs
+$\Phi_q(v)\,\Phi_q(u) = \Phi_q(u)\,\Phi_q(-vu)\,\Phi_q(v)$, which needs
 $uv = q\,vu$, says nothing about the traced volumes. For commuting $u, v$
 the factors $\Phi_q(u)$ and $\Phi_q(v)$ cancel and the identity reduces to
-$\Phi_q(uv) = 1$, which fails for generic $uv$. Any use of the pentagon
+$\Phi_q(-uv) = 1$, which fails for generic $uv$. Any use of the pentagon
 must therefore take place on non-commuting operator lifts of the
 $\hat V_i$, not on the $\hat V_i$ themselves. $\square$

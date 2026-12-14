@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume"
   ],
+  "cites": [
+    "references/martelli2016",
+    "references/thurston1978"
+  ],
   "text": "degree-one-braid-trivial-volume-proof.md",
   "provenance": "authored"
 }

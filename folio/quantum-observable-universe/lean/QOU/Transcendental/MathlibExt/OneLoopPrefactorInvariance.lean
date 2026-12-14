@@ -217,9 +217,8 @@ Separate arc, same file because it is the same question asked on the other side
 of the hyperbolic/Seifert divide. At `r = 5` the quantum dimensions are
 `[1] = [4] = 1`, `[2] = [3] = φ`, `[5] = 0`, `[6] = −1`, and the corpus's
 `Σ(2,3,5)` keystone (`lr_modulus_identification_sigma235.py`) builds a tower of
-global dimensions on them. The ratios in that tower are **not** numerical
-coincidences — they are forced by the affine `Ê₈` McKay marks, and that is what
-is proved here.
+global dimensions on them. The ratios in that tower are exact identities in
+`ℚ(√5)` forced by the affine `Ê₈` McKay marks (`2 cos(π/5) = φ`), proved below.
 
 `golden_quantum_dimension` grounds it: `[2] = 2cos(π/5) = φ`, from Mathlib's
 `Real.cos_pi_div_five`, so the tower's input is a theorem rather than a table.

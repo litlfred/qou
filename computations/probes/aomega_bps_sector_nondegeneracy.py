@@ -22,9 +22,12 @@ This script does pure integer bookkeeping (no fit, no mpmath): it records the
 two sector counts and the honest verdict. det values via the Alexander
 polynomial at t = -1 (calibrated on the trefoil against the KRSS worked example).
 """
-import json
 import datetime
 from fractions import Fraction
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401 — puts tools/qou-substrate/python on sys.path for qou_substrate.witness
 
 from pathlib import Path as _PathW  # noqa: E402 — witness output root
 _HERE_W = _PathW(__file__).resolve().parent
@@ -172,17 +175,22 @@ def main():
         ),
     }
     out = _HERE_W / "aomega-bps-sector-nondegeneracy.witness.json"
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"open-sector 4_1 count = {open_count_4_1} (det); reproduces {{3,4}}? {open_reproduces}")
     print(f"closed-sector reduced-Stokes = {reduced_stokes} ∈ {ggm_dt_spectrum}? {closed_reproduces}")
     print(f"allPassed={all_passed}  ->  {out}")

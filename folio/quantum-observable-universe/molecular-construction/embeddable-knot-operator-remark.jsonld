@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Axial and transverse channels in an order-k bond",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator"
+    "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator",
+    "papers/quantum-observable-universe/blocks/prop-bond-order-le-three"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator",
   "tags": [

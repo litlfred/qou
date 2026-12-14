@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f91902cb4c89",
+          "ts": "5a0550803a69",
+          "lean": "37108187efa8",
+          "lean_statement": "6fd758263826"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-C",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:30.378Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Statement has 4 items (e V e^-1 = V^-1, e 4_1 e^-1 = 4_1^-1, e V^3 e^-1 = V^-3; e σ0^8 e^-1 = σ1^8; commutator [e,4_1]; e^2=1 and tr e = 0 on (2,1)). lean.ref is the single declaration ParticleSPolyRelations.lean:180 'theorem electron_figEight (h : R) : electron h * figEight h = figEightInv h * electron h', i.e. only the 4_1 clause of item 1. electron_vtx (:176), electron_higgs (:184), electron_figEight_commutator (:188) and QOU.ElectronTwoOneInvolution exist but are not under the ref; no V^3 conjugation lemma found. Lean ref is a special case of the statement.",
+        "notes": "Add a conjunction theorem (e.g. electron_higgs_conjugation) bundling electron_vtx, electron_figEight, a V^3 clause (e·V^3 = V^-3·e, gs_reduce), electron_higgs, electron_figEight_commutator and the (2,1)-block electron_sq/electron_trace, and repoint lean.ref to it."
+      },
+      {
+        "field_hash": {
+          "md": "7cc6b87924d4",
+          "ts": "8a2ed1c2663d",
+          "lean": "5e2c0e171c86",
+          "lean_statement": "c5c7e4609d0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:39:05.301Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "lean.ref QOU.ParticleSPolyRelations.electron_higgs_conjugation (lean/QOU/StandardModel/ParticleSPolyRelations.lean:251) conjoins all four items in conjugation form: V·V⁻¹=1, e·e⁻¹=1, 'electron h * vtx h * electronTimeReversed h = vtxInv h', the 4_1 and V^3 (borromean) clauses, 'electron h * higgs h * electronTimeReversed h = higgs' h', the [e,4_1] commutator with (1+h^2), and for IsUnit q, IsUnit (q^2+1): Hecke relations of s0,s1 with h=q-Ring.inverse q, braid relation, electron_sq, electron_trace (ElectronTwoOneInvolution.lean, matrices match the .md entrywise). Proved by gs_reduce in the H3 regular-representation model M6 R over any CommRing and any h (more general than the statement), no sorry/axiom; olean srcsha matches the source. Narrative proof argues the half-twist exchange Δσ0=σ1Δ, multiplicativity of conjugation, normal-basis reduction and the matrix check, i.e. what the Lean proves."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:39:05.301Z"
+}

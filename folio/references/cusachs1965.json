@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cusachs1965",
+  "type": "article-journal",
+  "title": "Semiempirical Molecular Orbitals for General Polyatomic Molecules. II. One-Electron Model Prediction of the H–O–H Angle",
+  "author": [
+    {
+      "family": "Cusachs",
+      "given": "Louis Chopin"
+    }
+  ],
+  "container-title": "The Journal of Chemical Physics",
+  "volume": "43",
+  "issue": "10",
+  "page": "S157-S159",
+  "issued": {
+    "date-parts": [
+      [
+        1965,
+        11
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1701478",
+  "URL": "https://doi.org/10.1063/1.1701478"
+}

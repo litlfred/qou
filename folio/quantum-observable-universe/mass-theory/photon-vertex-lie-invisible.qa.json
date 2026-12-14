@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bdf1d1484209",
+          "ts": "66a3ddaa72ed",
+          "lean": "d0ddaec131d3",
+          "lean_statement": "1bdb795b8793"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2d3ced3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:01:05.677Z",
+        "reviewed_sha": "4d9f099f131eb66fe0fa11651b349607efedba7c",
+        "evidence": "PhotonVertexLieInvisible.lean:113 proves (i) aba=bab and [a,b] commuting with b imply a=b, (ii) every map from B_3 to a group with gamma_3 = bot kills sigma0 sigma1^-1, (iii) gamma_2(B_3) = gamma_3(B_3), with B_3 the Artin presentation. Narrative algebra matches TransferMatrixLie.lean:137-149 and the cyclic-quotient argument. Minor: narrative compresses cyclic => abelian => gamma_2 <= gamma_3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:01:05.677Z"
+}

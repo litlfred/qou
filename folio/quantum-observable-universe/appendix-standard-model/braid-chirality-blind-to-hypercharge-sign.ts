@@ -22,5 +22,11 @@ export default proposition({
         "source of the hypercharge sign. A source seeing the base orientation directly is " +
         "not excluded. Bean qou-h0zz.",
     },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Statement scoped to the Lean: the lift orientation sign eps*eps is the definition liftSign in BraidChiralityBlindToHyperchargeSign.lean, not a proved Jacobian, so the statement now takes it as an explicit modelling input and the Jacobian computation sits in a labelled 'The input' remark. Proving the lift's derivative would remove the input. Review sm1 (vacuous).",
+    },
   ],
 });

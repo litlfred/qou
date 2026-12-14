@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gasser-leutwyler1975",
+  "type": "article-journal",
+  "title": "Implications of scaling for the proton-neutron mass difference",
+  "author": [
+    {
+      "family": "Gasser",
+      "given": "J."
+    },
+    {
+      "family": "Leutwyler",
+      "given": "H."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "94",
+  "issue": "2",
+  "page": "269-310",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "DOI": "10.1016/0550-3213(75)90493-9",
+  "URL": "https://doi.org/10.1016/0550-3213(75)90493-9"
+}

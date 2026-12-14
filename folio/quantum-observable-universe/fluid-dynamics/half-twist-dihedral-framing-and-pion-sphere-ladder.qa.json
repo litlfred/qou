@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c1fc465c4cef",
+          "ts": "d23631a4a7d8",
+          "lean": "54ef4249bc3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:08:55.766Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:half-twist-dihedral-framing-and-pion-sphere-ladder / prf:half-twist-dihedral-framing-and-pion-sphere-ladder and halfTwist_dihedral_framing_and_pionSphere_ladder_package in QOU/Nuclear/HalfTwistDihedralFramingAndPionSphereLadder.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T01:08:55.766Z"
+}

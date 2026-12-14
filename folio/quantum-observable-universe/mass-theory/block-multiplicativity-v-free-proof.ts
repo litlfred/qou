@@ -5,7 +5,7 @@ export default proof({
   title: "Proof of block-multiplicativity of per-generator $\\hat{V}$",
   uses: [
     "prop:block-multiplicativity-v-free",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
     "prop:connected-sum-multiplicativity",
   ],
 });

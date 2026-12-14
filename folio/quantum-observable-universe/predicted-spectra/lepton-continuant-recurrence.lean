@@ -76,4 +76,22 @@ theorem lepton_continuant_recurrence (h s : R) (hs : s ^ 2 = h * s + 1)
     form terms). -/
 def mvNet (h : R) (n : ℕ) : R := mvA h n + mvB h n
 
+namespace LeptonContinuant
+
+/-- **Bundled statement of `prop:lepton-continuant-recurrence`** (unambiguous namespace, avoiding
+collision with the recursion-only library stub): for any `h, s` in a commutative ring `R` satisfying
+`s ^ 2 = h * s + 1`, `s ^ n = mvA h n + mvB h n * s` for every `n`, with `mvA h (n + 1) = mvB h n`,
+`mvB h 0 = 0`, `mvB h 1 = 1`, `mvB h (n + 2) = h * mvB h (n + 1) + mvB h n`, and
+`mvNet h n = mvA h n + mvB h n`. -/
+theorem lepton_continuant_recurrence_statement (h s : R) (hs : s ^ 2 = h * s + 1) :
+    (∀ n : ℕ, s ^ n = mvA h n + mvB h n * s) ∧
+    mvB h 0 = 0 ∧
+    mvB h 1 = 1 ∧
+    (∀ n : ℕ, mvA h (n + 1) = mvB h n) ∧
+    (∀ n : ℕ, mvB h (n + 2) = h * mvB h (n + 1) + mvB h n) ∧
+    (∀ n : ℕ, mvNet h n = mvA h n + mvB h n) :=
+  ⟨lepton_continuant_recurrence h s hs, rfl, rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+
+end LeptonContinuant
+
 end QOU.Archimedean

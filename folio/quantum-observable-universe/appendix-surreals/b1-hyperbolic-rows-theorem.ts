@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.AppendixSurreals.B1HyperbolicRowsTheorem.b1_hyperbolic_rows",
     validation: "not_checked",
   },
-  uses: ["prop:b1-torus-knot-rows-theorem"],
+  uses: ["conj:b1-torus-knot-rows-theorem"],
   cites: [
     "murakami-murakami2001",
     "bloch2000",

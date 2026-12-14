@@ -10,7 +10,7 @@ E2.3. The Iwasawa decomposition $\mathrm{GL}_n(\mathbb{H})=\mathcal{R}\,\mathcal
 
 **Quatrisson and tetraplectic structures**
 
-E3.1 *(settled)*. [Lemma 3.6](#lem:rank-divisible-by-four): false. $\xi=e_{0123}+e_{2345}$ on $\mathbb{R}^8$ is quatrisson of rank $6$. **Settled 2026-12-04 by the author:** false as stated; the lemma is withdrawn.
+E3.1 *(settled)*. [Lemma 3.6](#rem:rank-divisible-by-four-withdrawn): false. $\xi=e_{0123}+e_{2345}$ on $\mathbb{R}^8$ is quatrisson of rank $6$. **Settled 2026-12-04 by the author:** false as stated; the lemma is withdrawn.
 
 **Quatrisson structures on $\mathbb{HP}^1$**
 

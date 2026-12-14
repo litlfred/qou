@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
-    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two"
@@ -29,7 +30,7 @@
     "unitarity",
     "volume-constraint"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.rank_two_and_emergent_unitarity",
+  "leanRef": "qou:QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement",
   "text": "transcription-fibre-rank-two.md",
   "provenance": "authored"
 }

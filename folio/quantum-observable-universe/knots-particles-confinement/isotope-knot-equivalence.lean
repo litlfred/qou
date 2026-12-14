@@ -33,4 +33,10 @@ theorem AtomKnot.isIsotope_trans (K₁ K₂ K₃ : AtomKnot)
     K₁.isIsotope K₃ :=
   ⟨h₁₂.1.trans h₂₃.1, h₁₂.2.trans h₂₃.2⟩
 
+/-- **The isotope relation is an equivalence relation.** The library form, with the
+fixed-`Z` restriction, is `QOU.BraidsAndKnots.IsotopeKnot.equivalence`. -/
+theorem AtomKnot.isIsotope_equivalence : Equivalence AtomKnot.isIsotope :=
+  ⟨AtomKnot.isIsotope_refl, fun h => AtomKnot.isIsotope_symm _ _ h,
+    fun h₁ h₂ => AtomKnot.isIsotope_trans _ _ _ h₁ h₂⟩
+
 end QOU.BraidKnot
