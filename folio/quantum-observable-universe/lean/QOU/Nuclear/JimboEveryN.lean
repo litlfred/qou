@@ -142,6 +142,12 @@ theorem stepB (ρ : UqRep q A) :
 
 /-! ### Step C: the tower `V^{⊗n}` and the telescoped operator identity -/
 
+/-- Entry-wise simp for `2 × 2` blocks. -/
+local macro "blk_simp" : tactic => `(tactic| simp [Matrix.mul_apply, Fin.sum_univ_two])
+
+/-- Entry-wise check of a `2 × 2` block identity. -/
+local macro "blk_ext" : tactic => `(tactic| (ext i j; fin_cases i <;> fin_cases j <;> blk_simp))
+
 variable (R) in
 /-- The coordinate doubling: `2 × 2` blocks over `A`, with matrix units and entry maps. This is
 the only place the tower picks a basis. -/
@@ -150,7 +156,7 @@ def blocks2 (A : Type*) [Ring A] [Algebra R A] : Doubling (R := R) A (Matrix (Fi
     { toFun := fun a => !![a, 0; 0, a]
       map_one' := by ext i j; fin_cases i <;> fin_cases j <;> rfl
       map_mul' := fun a b => by
-        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+        blk_ext
       map_zero' := by ext i j; fin_cases i <;> fin_cases j <;> rfl
       map_add' := fun a b => by ext i j; fin_cases i <;> fin_cases j <;> simp
       commutes' := fun r => by
@@ -160,37 +166,37 @@ def blocks2 (A : Type*) [Ring A] [Algebra R A] : Doubling (R := R) A (Matrix (Fi
   u01 := !![0, 1; 0, 0]
   u10 := !![0, 0; 1, 0]
   u11 := !![0, 0; 0, 1]
-  c00 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  c01 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  c10 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  c11 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0000 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0001 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0010 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0011 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0100 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0101 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0110 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m0111 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1000 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1001 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1010 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1011 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1100 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1101 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1110 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  m1111 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  c00 a := by blk_ext
+  c01 a := by blk_ext
+  c10 a := by blk_ext
+  c11 a := by blk_ext
+  m0000 := by blk_ext
+  m0001 := by blk_ext
+  m0010 := by blk_ext
+  m0011 := by blk_ext
+  m0100 := by blk_ext
+  m0101 := by blk_ext
+  m0110 := by blk_ext
+  m0111 := by blk_ext
+  m1000 := by blk_ext
+  m1001 := by blk_ext
+  m1010 := by blk_ext
+  m1011 := by blk_ext
+  m1100 := by blk_ext
+  m1101 := by blk_ext
+  m1110 := by blk_ext
+  m1111 := by blk_ext
   sum_one := by ext i j; fin_cases i <;> fin_cases j <;> simp
   e00 := Matrix.entryAddMonoidHom A 0 0
   e01 := Matrix.entryAddMonoidHom A 0 1
   e10 := Matrix.entryAddMonoidHom A 1 0
   e11 := Matrix.entryAddMonoidHom A 1 1
   decomp x := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  e00_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
-  e01_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
-  e10_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
-  e11_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
+    blk_ext
+  e00_blk a b c d := by blk_simp
+  e01_blk a b c d := by blk_simp
+  e10_blk a b c d := by blk_simp
+  e11_blk a b c d := by blk_simp
 
 variable (R q) in
 /-- A level of the tower: an `R`-algebra carrying a `U_q(sl₂)` representation. -/
