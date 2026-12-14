@@ -36,4 +36,17 @@ No measured value enters any claim. No probe is run; the claims are Lean stateme
 
 ## Results
 
-(Filled in after the Lean compiles.)
+All four claims hold as preregistered. Lean: `QOU/StandardModel/HyperchargeClassInstances.lean`, sorry-free, axioms `propext`, `Classical.choice`, `Quot.sound` only, compiled with `scripts/lean-direct-cone.sh` (exit 0). `scripts/strangler-ratchet-diff.py`: clean (13 ratchets). Over any commutative ring except where the class itself is stated over `ℚ`.
+
+| # | Outcome | Lean |
+|---|---|---|
+| C1 | Holds. Every witness has `a·w + b·B = 2Q − w`, so the non-factoring clause is equivalent to `Q` not factoring through `w`. Conversely, `I3 = w/2`, `2Q − w` an integer invariant, and `Q` not a function of `w` give an instance with `a = 0`, `b = 1`. | `witness_eq`, `not_factor_Q`, `of_charge` |
+| C2 | Holds. `Q = I3` pointwise excludes every instance; with `I3 = w/2` this is the Coulomb reading `Q = w/2`. | `not_of_Q_eq_I3` |
+| C3 | Holds. A state with `2Q ∉ ℤ`, in particular an up quark with `Q = 2/3`, excludes every instance. | `not_of_nonintegral`, `not_of_up_quark` |
+| C4 | Holds. `HyperchargeInputs ℚ (1/2) (−1/3) (1/2)` is an instance, and over any commutative ring the convention `Qℓ = −1` forces `2 yV = 1`, `3 yW = −1`, `2 h = 1`. | `hyperchargeInputs_rat`, `hyperchargeInputs_unique` |
+
+## What this changes
+
+- `SecondCrossingInvariant` is not where the hypercharge can be derived. Its content is exactly "the charge is not a function of the writhe", the witness `B` is forced to be `(2Q − (1 + a)w)/b`, and nothing in the class points at `μ̄₁₂₃`. Its integrality clause also excludes single quarks. A label count or `μ̄₁₂₃` would be an instance only by being equal to `2Q − w` on the states in question.
+- The derivation of the hypercharge lives in the determinant route: the abelian charge preserving `Λ⁵(V ⊕ W*) ≅ 𝟙` is fixed up to scale by the two volume forms (N34 and `Λ²V ≅ 𝟙`), and the scale by one neutral lepton, equivalently one neutral line of `V`. That premise is now the only input of the hypercharge rows, and it is satisfiable (C4).
+- Proposed, for an owner card: (a) restate eightfold item 2 and the SM ledger's hypercharge row as "derived up to the neutral-lepton premise", pointing at `QuarkHyperchargeFromDeterminant`; (b) retire `SecondCrossingInvariant` to fsh-guts, or keep it with a docstring that names C1 to C3. Nothing is changed in the paper until the owner chooses.
