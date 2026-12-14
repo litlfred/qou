@@ -117,3 +117,23 @@ Reported, whichever way they move: per nuclide `S`, `S_gs` (or its bound), gain;
 absolute binding error (AME 2020) with the production shell term recomputed, production versus
 ground-state, on the same sample, overall and by band. No accuracy figure decides wiring; the owner
 decides after seeing them.
+
+## Addendum 4 (2026-12-14 11:02Z, owner chose "Confirm exact maximum first"; written before running)
+
+Question: for the 28 sampled nuclides with A > 16 in `ground-state-readout.witness.json`, does the swap
+search already reach the maximum of `S_P` over charge-min(Z, N) arrangements?
+
+Method: a 0-1 integer program with the same cells. Proton indicators x_i with sum = min(Z, N); for each
+edge an unlike indicator (<= x_i + x_j, <= 2 - x_i - x_j); for each face a mixed indicator (<= s, <= 3 - s);
+for each tetrahedron an exactly-two indicator (2y <= s <= 4 - 2y); for each hinge an indicator <= both of
+its tetrahedra's indicators. Valid because every weight is positive and the objective is maximised.
+Solved with HiGHS (highspy), time limit 300 s per nuclide.
+
+Precision, stated now: HiGHS works in floating point. Its arrangement is re-scored exactly in mpmath. The
+optimality certificate (HiGHS's dual bound) is a floating-point bound with HiGHS's default tolerances, so a
+"swap search is optimal" verdict is certified only up to those tolerances, and is reported that way.
+
+Reported for each nuclide: the swap-search value, the integer-program arrangement re-scored exactly,
+HiGHS's dual bound and status, and whether the swap search was optimal (exact value of the IP arrangement
+not above the swap value + 1e-9 MeV, and dual bound not above it + 1e-6 MeV). If the IP finds a better
+arrangement, the binding-error table of Addendum 3 is recomputed with the better values.
