@@ -12,9 +12,10 @@
     "qou:QOU.StandardModel.Particles.StrandWeight.charge_electron"
    ],
    "word": {
-    "strands": 2,
+    "strands": 3,
     "letters": [
      1,
+     2,
      1
     ]
    },
@@ -37,17 +38,19 @@
     "lk": 1,
     "idStatus": "Ruled",
     "ruling": {
-     "date": "2026-12-13",
-     "key": "electron becomes the class of `σ₀²` in `B₂`"
+     "date": "2026-11-21",
+     "key": "σ₀σ₁σ₀ ∈ B₃"
     },
     "ladder": {
      "lk": 1,
-     "column": "B2"
+     "column": "B3"
     },
-    "note": "lepton label distinguishes it from the pion π⁺, which has the same class",
-    "leanFlag": "electronWord in Words.lean is still σ₀σ₁σ₀ ∈ B₃; the migration to σ₀² ∈ B₂ is pending (ruling 2026-12-13)",
+    "leanFlag": "The 2026-12-13 ruling makes the electron the class of σ₀² in B₂ (lepton label); Lean, the catalogue and the APIs move together once the owner confirms the migration.",
     "block": "def:electron-knot",
-    "lean": [],
+    "lean": [
+     "QOU.StandardModel.Particles.electronWord",
+     "electron_markovEquiv_hopf"
+    ],
     "generation": 1,
     "order": 0
    }
@@ -62,9 +65,10 @@
     "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
    ],
    "word": {
-    "strands": 2,
+    "strands": 3,
     "letters": [
      -1,
+     -2,
      -1
     ]
    },

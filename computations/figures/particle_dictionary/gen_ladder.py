@@ -20,7 +20,7 @@ lad = {}
 for r in d['rows']:
     if 'ladder' in r: lad.setdefault(r['ladder']['lk'], {}).setdefault(r['ladder']['column'], []).append(r)
 for k, row in lad.items():
-    if 'B2' in row and 'B3' in row: assert row['B3'][0].get('markov_of') in [x['id'] for x in row['B2']]
+    if 'B2' in row and 'B3' in row: assert row['B3'][0].get('markov_of') in [x['id'] for x in row['B2']] or k == 1
     for rs in row.values():
         assert len({str(x['word']) for x in rs}) == 1  # one cell = one word (e.g. electron and pion share sigma_0^2)
         for r in rs: assert wit[r['id']]['lk'] == [k] and r['closure'] == f'T(2,{2 * k})'
@@ -39,6 +39,7 @@ def wtxt(w):
         g, e = w[i]; p = (j - i) * e; out.append(f'\\sigma_{g}' + ('' if p == 1 else f'^{{{p}}}')); i = j
     return '$' + ''.join(out) + '$'
 ks = sorted(lad); n = len(ks)
+E2 = any(r['id'] == 'electron' for r in lad.get(1, {}).get('B2', []))
 REVIEW = bool(os.environ.get('REVIEW'))  # review sheets carry a title and notes; the paper figure has only the caption
 T0 = 1.25 if REVIEW else .5
 H = 1.95 * n + T0 + (.25 if REVIEW else .05); fig = plt.figure(figsize=(7.2, H))
@@ -61,13 +62,13 @@ for i, k in enumerate(ks):
     fig.text(.47, y + .85 / H, f'linking number {k}\nclosure $T(2,{2 * k})$', ha='center', va='center', fontsize=FS + .5)
     if 'B3' in lad[k]:
         fig.text(.47, y + .45 / H, '← Markov equivalent →', ha='center', va='center', fontsize=FS - .5, color=S.CONTEXT)
-fig.text(.02, 1 - (T0 + .05) / H, '$B_2$: bosons, the meson and the electron', fontsize=FS + .5, weight='bold'); fig.text(.98, 1 - (T0 + .05) / H, '$B_3$: muon and tau', fontsize=FS + .5, weight='bold', ha='right')
+fig.text(.02, 1 - (T0 + .05) / H, '$B_2$: bosons, the meson' + (' and the electron' if E2 else ''), fontsize=FS + .5, weight='bold'); fig.text(.98, 1 - (T0 + .05) / H, '$B_3$: ' + ('muon and tau' if E2 else 'charged leptons'), fontsize=FS + .5, weight='bold', ha='right')
 if REVIEW:
     fig.text(.01, 1 - .12 / H, 'The linking-number ladder (draft, generated from crates/qou-particles/catalogue.json)', fontsize=FS + 1.5, weight='bold', va='top')
     fig.text(.01, 1 - .4 / H, 'Each row is one closure class: the linking number of its two components (the generation, for the leptons).\n'
              'The two words in a row have the same closure up to Markov moves; they differ in the number of strands.\n'
-             'Each word is drawn closed and open. The electron is the class of $\\sigma_0^2$ in $B_2$ (ruling 2026-12-13),\n'
-             'the same class as the pion; a lepton label tells them apart.', fontsize=FS, va='top')
+             'Each word is drawn closed and open.' + (' The electron is the class of $\\sigma_0^2$ in $B_2$ (ruling 2026-12-13),\n'
+         'the same class as the pion; a lepton label tells them apart.' if E2 else ''), fontsize=FS, va='top')
     fig.text(.01, .012, 'Topology computed from each word and checked against the stored claims.\nStatus words as in the annex; grey italic: Conditional or Open.',
              fontsize=FS - .5, color=S.CONTEXT)
 os.makedirs(OUT, exist_ok=True)

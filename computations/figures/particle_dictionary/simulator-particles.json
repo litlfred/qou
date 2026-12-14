@@ -6,14 +6,14 @@
    "name": "electron",
    "tex": "e^-",
    "family": "lepton",
-   "strands": 2,
-   "word": "s0 s0",
+   "strands": 3,
+   "word": "s0 s1 s0",
    "closure": "T(2,2)",
    "components": 2,
    "lk": [
     1
    ],
-   "writhe": 2,
+   "writhe": 3,
    "id_status": "Ruled",
    "block": "def:electron-knot",
    "antiparticle_of": null
@@ -23,14 +23,14 @@
    "name": "positron",
    "tex": "e^+",
    "family": "lepton",
-   "strands": 2,
-   "word": "s0^-1 s0^-1",
+   "strands": 3,
+   "word": "s0^-1 s1^-1 s0^-1",
    "closure": "mirror T(2,2)",
    "components": 2,
    "lk": [
     -1
    ],
-   "writhe": -2,
+   "writhe": -3,
    "id_status": "Ruled",
    "block": "def:positron-knot",
    "antiparticle_of": "electron"

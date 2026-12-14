@@ -13,9 +13,10 @@ export const PARTICLES = Object.freeze([
    "qou:QOU.StandardModel.Particles.StrandWeight.charge_electron"
   ],
   "word": {
-   "strands": 2,
+   "strands": 3,
    "letters": [
     1,
+    2,
     1
    ]
   },
@@ -44,9 +45,10 @@ export const PARTICLES = Object.freeze([
    "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
   ],
   "word": {
-   "strands": 2,
+   "strands": 3,
    "letters": [
     -1,
+    -2,
     -1
    ]
   },
@@ -162,7 +164,12 @@ export const PARTICLES = Object.freeze([
   "leanData": [
    "qou:QOU.Archimedean.Antineutrino"
   ],
-  "word": null,
+  "word": {
+   "strands": 2,
+   "letters": [
+    -1
+   ]
+  },
   "element": null,
   "charge": null,
   "isospinWeight": null,
