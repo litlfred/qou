@@ -8,15 +8,29 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T11:14:27Z
-parent: qou-s028
+updated_at: 2026-12-14T11:23:18Z
+parent: qou-swrm
+related:
+    - qou-s028
+    - qou-cohd
 ---
 
 User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes".
 
-**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still apply. Repo-level rulings: `docs/coordination/owner-rulings.md`. Parent epic: qou-s028. Keeper thread: "Update the swarm handover bean" (cmsg_011bkBLBMGfXd4kzKFRJBWKu9jWNCgV8jBLEnU2mfficiy).
+**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still apply. Repo-level rulings: `docs/coordination/owner-rulings.md`. Parent: milestone **qou-swrm** (swarm management, owner 2026-12-14); related: qou-s028 (previous parent epic). Keeper thread: "Update the swarm handover bean" (cmsg_011bkBLBMGfXd4kzKFRJBWKu9jWNCgV8jBLEnU2mfficiy).
 
 **How siblings contribute (every 15 minutes while active).** Write `/mnt/project-files/handoff/section-<name>.md` with: thread title + id, updated-at (UTC), status, PRs with head SHAs, branches, beans, open questions, next step. Do not edit this bean directly; the keeper pulls the files into section 3 every 15 minutes with `python3 /mnt/project-files/handoff/pull_sections.py <bean> <updated_at> --stale-hours 48` and pushes with `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id beans`. Section files older than 48 h are listed, not inlined; nothing is deleted. An idle thread may update only when its state changes.
+
+**Swarm work item rules (owner 2026-12-14, in force).** This bean is the swarm-manager work item for the current QOU swarm, under milestone qou-swrm.
+- The keeper pushes it at least every 30 minutes, even with no change, and adds a heartbeat line to the keeper log.
+- If `updated_at` on the state branch is more than 30 minutes old, the manager is stale.
+- At each heartbeat, the keeper lists the other in-progress swarm items under qou-swrm that were pushed in the last 30 minutes, under "Peers" below.
+- Shared decisions go in one coordination bean under qou-swrm.
+
+## Peers (generated at each heartbeat)
+<!-- peers:begin -->
+- none pushed within 30 min as of 2026-12-14T11:23:18Z
+<!-- peers:end -->
 
 ## 1. Merge queue (2026-12-13 ~22:50Z)
 
@@ -827,3 +841,4 @@ Updated 2026-12-14 11:13Z (replaces earlier text; history is in git and the bean
 - 2026-12-14T10:18:42Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T10:51:48Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T11:14:27Z keeper: added §2c (owner request 11:14Z) and pulled section files.
+- 2026-12-14T11:23:18Z keeper: heartbeat (0 live peer(s) under qou-swrm).
