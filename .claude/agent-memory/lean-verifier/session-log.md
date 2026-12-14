@@ -663,6 +663,13 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
 - 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.
 
+## 2026-12-07 — /home/claude/qou, AetherTLCellMarkov{,JW}.lean (authoring, Markov + JW indicator)
+- **TRAP** this agent's own prompt said MEMORY.md is "419 lines"; it was 837. Quote the measured `wc -l` in the compliance line, not the prompt's figure.
+- **TRAP** `.olean.srcsha` showed `AetherJonesTrace` stale vs its source while the rest of the Aether cone matched; `lean-direct-cone.sh QOU.FluidDynamics.AetherTLCellTower -j4 -B` rebuilt the 8-module cone in 2m34s (user 35 s). Compare srcsha (`sha256sum`) per module before trusting a restored olean.
+- **TRAP** `induction hz using Submodule.span_induction` silently generalises every hypothesis mentioning the element (e.g. `hyz : y + z = x` from `Submodule.mem_sup`), leaving goals like `y + v = x`; `clear` them first.
+- **TRAP** `rw [hδ]` with `hδ : δ = q + t` fails (motive not type correct) once a `TLFin K δ n` term is in the goal; close with `congrArg (fun s => _ * s) hδ` instead.
+- **BASELINE** lean-direct on each new ~500-line file: ~2 s wall warm; strangler-ratchet-diff 3m06s, clean (note `divided-power-survey.py` lists files with `git ls-files`, so it cannot see untracked files — grep them by hand).
+
 ## 2026-12-14 — fresh container, no elan; `CalibrationLengths.lean` (Mathlib-only)
 
 - STABLE: repo at `/home/claude/qou` here (older entries say `/home/user/qou`). `scripts/setup-lean-toolchain.sh`
