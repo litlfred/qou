@@ -640,6 +640,10 @@ def eps_flavour_v3_per_state(q=None) -> mp.mpf:
     ``dim W = 3`` instead of the Markov normalisation ``[2]³``. ``[2]³ = (q²+1)³/q³``.
     Classical value 2 (``QBetaGapClassicalLocalization.classical_value_sector_normalised``);
     Lean ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``.
+
+    Galois reading (owner card 2026-12-14 "PR and write it into the paper", rem:np-split-galois-pairing):
+    this functional is exactly -(q - 1/q) t/3, the odd half of the nucleon weight-sector pair (q^-1 t, q t)
+    divided by 3 (Lean QOU.Nuclear.NPSplitGaloisPairing; probe np_c3_proof/probe_split_options_1_4.py, R7).
     """
     with mp.workdps(max(50, mp.mp.dps)):
         q0 = _q_0() if q is None else _resolve_q(q)

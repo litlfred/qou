@@ -920,6 +920,8 @@ import QOU.Core.ConjectureCutForms
 import QOU.Core.ContactSpectralFunctionalRealAlgebra
 import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.ConfigurationDiscriminant
+import QOU.Core.HalfTwistPositions
+import QOU.Core.TwoTwistPositions
 import QOU.Core.ConvolutionFlowFibre
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.CoordinationSurfaceDeficit
@@ -2719,6 +2721,8 @@ import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleCovering
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleDegree
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationDegree
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationNontrivial
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.HalfTwist
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FarCommute
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
@@ -3737,6 +3741,10 @@ import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.MassTheory.BridgeASl3Tower
 import HeckeTemperleyLieb.Sl3JimboTower
 import HeckeTemperleyLieb.Sl3ThreeBoxWeights
+import HeckeTemperleyLieb.Sl3MarkovUniqueness
+import HeckeTemperleyLieb.Sl3AltFirstColumn
+import BraidKnotOctonion.Sl3AltBlockUnits
+import BraidKnotOctonion.Sl3JimboFaithful
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
 import QOU.MassTheory.BridgeAFusionSemisimple
