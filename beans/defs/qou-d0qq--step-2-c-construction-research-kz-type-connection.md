@@ -7,10 +7,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T08:13:53Z
-updated_at: 2026-12-14T23:50:45Z
+updated_at: 2026-12-14T23:51:08Z
 parent: qou-wp3h
-blocked_by:
-    - qou-tjsm
 ---
 
 2026-09-06 first measurement (exact, mpmath 40 dps at the proton pin): KZ at REAL level cannot give q0 (unit modulus, Lean KZUnitModulusPrune); at IMAGINARY level it can — with q = e^{2πi/(k+2)}, k+2 = 2πi/ln q0 = 60.2179598524791980753 i (ln q0 = 0.10434072031951951232); with q = e^{iπ/(k+2)}, k+2 = 30.1089799262395990377 i. So the prune does not kill C; it fixes the level to be non-unitary. Next: write the KZ connection on Conf of the six branch points at that level and compute its monodromy exactly (Kohno–Drinfeld gives Hecke; the question is whether the framework's connection IS this one).
@@ -89,4 +87,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
-This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, but this bean has newer work (December 2026) on the gamma-gamma word, so it is not recorded as blocked.

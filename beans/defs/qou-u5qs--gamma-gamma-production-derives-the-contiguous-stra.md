@@ -7,10 +7,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T19:44:28Z
-updated_at: 2026-12-14T23:50:41Z
+updated_at: 2026-12-14T23:51:08Z
 parent: qou-v2om
-blocked_by:
-    - qou-tjsm
 ---
 
 ## 2026-09-14 — the measurement (probe 15/15, exact combinatorics, read-only)
@@ -674,4 +672,4 @@ is the reason to do it.
 
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
-This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, but this bean has newer work (December 2026) on the gamma-gamma word, so it is not recorded as blocked.
