@@ -203,3 +203,9 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   `karoubiTLEquivComod : Karoubi (TLCat K δ) ≌ Karoubi (TPComod K p)`, with every [k] a unit and
   K a domain. Not proved: a functor into an actual comodule-module category (the corpus has none),
   M9b (every finite comodule is such a summand: needs a bi-invariant Haar functional), M10.
+- **M4b / M10 part 1: done.** `HeckeTemperleyLieb/TLRectMonoidal.lean`: `tensD` (juxtaposition of
+  TL diagrams, planar), `tensD_comp` (interchange, loops add), `tensD_assoc`, `tensL` (bilinear
+  tensor of morphisms), `MonoidalCategory (TLCat K δ)` (strict up to `eqToIso` on ℕ). Kauffman
+  crossing `kauf = A·𝟙 + A⁻¹·U` with δ = −(A² + A⁻²): invertible (`kaufIso`), braid relation
+  (`kauf_braid`), not symmetric (`kauf_sq_ne_id_rat`). Not proved: a `BraidedCategory` instance
+  (β_{n,m}, naturality, hexagons), a monoidal Karoubi, ρ monoidal, p_n ↦ V_n.
