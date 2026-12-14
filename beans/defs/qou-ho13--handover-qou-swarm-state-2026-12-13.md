@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T10:51:48Z
+updated_at: 2026-12-14T11:14:27Z
 parent: qou-s028
 ---
 
@@ -47,6 +47,24 @@ Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue
   - reducible or periodic centralisers for n ≥ 5: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB (bean qou-60sp);
   - the surface gaps G2, G3 and qou-gu23: a new thread (its id is not relayed yet);
   - the original E4 theta thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj) keeps n = 4, δ². PR 14219 is with the merge steward.
+
+## 2c. Update 2026-12-14 ~11:14Z (owner: "Update handover document. Push to repo Branch")
+
+- **Merged since 09:44Z:**
+  - 14135: sodium conductance, plus the 14144 blocks.
+  - 14232: matrix-free charge-symmetry tower.
+  - 14241: sodium probe exclusion on main.
+- **Open:**
+  - 14234: abelian Bring for n ≥ 6, plus the finding that S5 needs 15 strands.
+  - 14235: Bring n ≥ 5 with its conjecture block. Waiting on the owner's tap.
+  - 14236: genus-4 S5 signature and the H¹ bridge. Being restated ring-first, as the owner asked.
+  - 14240: Schur–Weyl commutants at q = 1 and Jimbo. Neither strand reading has been adopted.
+  - 14238: averaged and ground-state strong readout. The exact max run is still going.
+  - 14230: MFW Ocneanu. Six N26 rework commits wait on it.
+  - 14223: the section-pull script.
+- **N26:** the character rework covers 59 net blocks. The silver-ratio proposition was retired to fsh-guts and leaves no trace in the paper.
+- **Weak-mixing thread:** using the Jones-closure binding route with placement averaging, plus a one-sided weak-vertex arm. The backups are kept.
+- **Owner standing:** merge everything that is green and ready. The owner also asked about a merge train.
 
 ## 3. Thread sections (generated from section files; do not hand-edit between the markers)
 
@@ -231,12 +249,12 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
 
-<!-- file:section-lean-verify-helper.md (modified 2026-12-14 10:15Z) -->
+<!-- file:section-lean-verify-helper.md (modified 2026-12-14 11:11Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
-- Updated at: 2026-12-14T10:30Z
+- Updated at: 2026-12-14T11:20Z
 - Status: answering merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) requests for lean-direct + #print axioms + KG check per PR head. All green so far, no sorryAx; ratchets not run by me.
-- Latest verified (PR: head): 14232 4cdc8dd3, 14135 977c9776, 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
+- Latest verified (PR: head): 14238 63fa9d72, 14232 4cdc8dd3, 14135 977c9776, 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
 - Own branch: claude/project-thread-8plxkn (audit doc only). Own PR: 14048 (docs-only, A-operator linearity assertion diagnosis), issue 14047.
 - Beans: none claimed (no tracker access from this thread).
 - Open question for owner: apply the proposed fix for the A-operator probe assertion linearity_identity_exact_in_reduced_basis (use weight d_pn/(-H) instead of /2, then regenerate witness)? Diagnosis: not native; canonical bring_color_weighted pn offset differs from colour-blind by h*delta/4 = 7.19e-5.
@@ -686,50 +704,56 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-14 
 - After the merge, reset the branch from main if more work comes.
 - Δρ: look for a derived custodial-breaking source (Furey–Hughes: f ≠ b, the Yukawa splitting).
 
-<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-14 00:45Z) -->
+<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-14 11:13Z) -->
 #### Section: Derive weak-mixing running period (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC
 
-Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
+Updated 2026-12-14 11:13Z (replaces earlier text; history is in git and the beans).
 
 #### PRs
-- PR 14202 (open, math, owner-approved): branch claude/project-thread-khcufq, head 4e928f23e. Issue 14201.
-  Charge-symmetry bridge (EquivariantReadoutChargeSymmetric.lean, LoweringIntertwinerChargeSymmetry.lean),
-  port-cap work (probes in computations/probes/port_cap_channel_weighted/, PREREGISTRATION.md with Addenda A-D
-  and results), VacuumRingStrandCycle.lean (TL_3 tree/cycle traces, sorry-free).
-- PR 14065 (open): branch claude/weinberg-period-prune-2026-12-13, Λ/f_π options A/B/C.
+- PR 14238 (open, issue 14237): branch claude/project-thread-khcufq, head 63fa9d72d. Handed to merge steward; CI green.
+  Probe dir computations/probes/averaged_strong_readout_budget/ (PREREGISTRATION.md items 1-5 + addenda 1-4,
+  RESULTS.md, averaged_strong_readout_probe.py, ground_state_check.py, ground_state_readout.py, exact_maximum_ip.py).
+  Lean QOU/Nuclear/ArrangementComplementSymmetry.lean (sorry-free): averaged and max readouts are mirror symmetric.
+- PR 14232 merged (matrix-free tower, charge-symmetry H1/H2). PR 14202 merged (port cap, vacuum ring negatives).
+- PR 14065 open: Λ/f_π options; step 3 blocked (no structural pivot), bean qou-377n.
 
-#### Status
-- Vacuum-ring port cap: star no saturation (L(k)=k ln[2]_q, k<=4); strand tree = rank; cycle = -q^{-+3} d^-2;
-  deuteron all bonds tr = d^-5(2q^12+q^8+q^4); 4He all bonds tr = q^54 tr(2H)^2, ratio 2.0 vs AME 12.7. All scope (a).
-- Classical arms: LP occupancy better than the RETIRED capped rule, but vs live contact-budget production it helps A<=16 and is ~20% worse for A>=40. NOT wired (correction posted).
+#### Results this session (2026-12-14)
+- Averaged (uniform over C(A,Z) arrangements) strong readout: mean |err| 9.35% -> 30.35% (3547 AME nuclides). Worse.
+- Uniform average IS the z_D Markov/quantum trace in the fixed-Z sector for any diagonal (cell-count) operator
+  (each strand weight q^{+-1}, constant at fixed Z). So "weight by y_lambda" adds nothing for cell counts.
+- Ground-state (max over arrangements) readout, swap search, lower bound: A 17-56 9.67->8.10%, 57-150 7.47->6.54%,
+  151-300 2.26->1.81%; A 2-16 mean dominated by 5Be (AME 0.09 MeV). Light nuclei overbind neutron-rich (13Li +59%).
+- Exact integer program (HiGHS, /tmp/ip.log, still running at 11:13Z): swap search is NOT optimal; IP beats it by
+  1.5-10 MeV for most nuclides. RESULTS.md and the Addendum-3 table must be redone with IP values when it finishes.
 
+#### Owner direction 2026-12-14 ~11:00-11:12Z
+- Owner asked where the error comes from (definitions of mass via non-abelian Stokes + trace, and binding),
+  whether binding uses complex geometry / Jones polynomial, whether strand averaging is weighted properly.
+  Answer: production strong part is letter-level cell counting with one fixed arrangement; no volume, no
+  link invariant beyond b_pair; violates owner ruling 2026-12-13 19:14Z (no word dependence).
+- Owner chose route A (card): binding from the Jones polynomial / Markov trace at z_D of the nucleus closure, A<=6,
+  "do things properly".
+- Existing corpus negative: gamma_gamma_bond_is_pair_independent witness, bond G^3 gives mu ~1.0006-1.0011 for all
+  pairs (every pair slightly unbound; deuteron ~ -0.003 MeV vs +2.22), b3 ~ -6e-7 for 3He/3H.
+- Definition gap found: G^3 = (s2 s3^-1)^3 sits partly inside the second block, so pn and np are DIFFERENT links;
+  the nucleon "ud" letter is (s + s^-1)/2 (skein average); bonds between non-adjacent nucleons are undefined.
+- Owner card 11:12Z chose "1: average over bond placements": the nucleus link is the average over its bond
+  placements (deuteron = average of pn and np links; chains averaged over orderings). Backup: N26 nucleon classes.
+  Route-A prereg being written next.
+
+#### Coordination
+- N26 thread (cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U): reuse its trace normalisation
+  (convention D, tr(1)=1, Ocneanu y_lambda, two-row TL exact; QOU/MassTheory/NucleonCharacterChannels.lean on
+  branch claude/project-thread-z5xvy2, unpushed until PR 14230 merges); do not use `net`; exact sympy with
+  q0 = Rational(Q_50_DIGIT_STR), no mp.dps.
 
 #### Beans
-- qou-6ldx (port cap, in progress), qou-i9et (charge symmetry H1/H2, open), qou-e2gh.
-
-- Hybrid low-coordination cap (Addendum F, owner go 22:56Z): F1 reaches only 4He, F2 overbinds A>=16; both fail prereg. Not wired.
-
-#### Open questions
-- None pending. Port-cap line exhausted for degree-local occupancy rules; owner told.
+- qou-i9et (charge symmetry, open), qou-377n (Λ/f_π), qou-6ldx (port cap), qou-brng (extensive term, open).
 
 #### Next
-- Waiting on owner. Remaining open beans: qou-i9et (charge symmetry H1/H2), PR 14065 (Λ/f_π).
-
-
-#### Update 2026-12-14 ~00:30Z (thread "Derive weak-mixing running period (Opus)")
-- Hybrid cap (prereg addendum F): negative, both arms fail (PR 14202).
-- Charge symmetry, bean qou-i9et: H1 (Hecke generators commute with U_q(sl2), every n) and H2 (weight traces of commutant elements are even, every n, generic q, any CommRing) are PROVED in Lean. strongChargeSymmetric_tower gives StrongChargeSymmetric for weight-trace readouts. Files: QOU/Nuclear/HeckeCommutesCoproductEveryN.lean, LoweringBijectiveEveryN.lean. Commits c1f3df810, ef978af6b, 313f38f11, ccca703cf on claude/project-thread-khcufq.
-- Open: whether the production strong readout is such a readout (owner call). Bean kept open.
-- Also fixed red DecidableEq in JimboEveryNMinPoly.diag2_sum (red on main too).
-- Next: Λ/f_π option B (qou-377n), Lean fixed-point map first.
-
-#### Update 2026-12-14 00:15Z
-- PR 14202 head ccca703cf (CI suites green through 313f38f11). H1+H2+strongChargeSymmetric_tower in Lean, no sorry. Bean qou-i9et open (identification = owner call).
-- PR 14065 head 8503fcff8: TowerGapEquation.lean (least fixed point on untruncated tower, pivots >= 2; unique, truncation-independent for > 2; Laplacian pivot 1+p proved to have NO fixed point). Bean qou-377n in-progress, step 3 blocked: no structural pivot.
-- Open questions to owner: (1) is the production strong readout a weight-trace readout (charge symmetry wiring); (2) optional fallback table of Λ/f_π fixed point in free (a,b).
-- Next: idle until owner answers.
-- 00:30Z: no change. PR 14202 head ccca703cf, PR 14065 head 8503fcff8. Waiting on owner (charge-symmetry identification; optional (a,b) table).
-- 00:45Z: no change. Thread idle waiting on owner; 15-min refresh paused until work resumes (heads unchanged: 14202 ccca703cf, 14065 8503fcff8).
+1. Write route-A prereg (placement average, A=2 and chains A=3,4) in a new probe dir, commit before running.
+2. When /tmp/ip.log finishes: commit ground-state-exact-maximum witness, update RESULTS.md, gates, PR comment.
+- 11:12Z owner (in N26 thread): placement average is only a start; keep symmetric bond and N26 classes as backups; look at the weak vertex's one-sided averaging from braiding ((1+o)^-2, PR 12419): test a braiding-oriented pn/np weighting too, report all.
 
 #### Stale section files (not updated in 48 h; kept on disk, not inlined)
 
@@ -802,3 +826,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T10:02:35Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T10:18:42Z keeper: pulled section files (15-min cycle).
 - 2026-12-14T10:51:48Z keeper: pulled section files (15-min cycle).
+- 2026-12-14T11:14:27Z keeper: added §2c (owner request 11:14Z) and pulled section files.
