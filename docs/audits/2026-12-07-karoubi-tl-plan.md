@@ -232,4 +232,9 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   strict monoidal, `karoubiMap ρ` monoidal), `TLRectFibreBraided.lean` (R-matrix braiding `brLin`
   from the R-form, `brLin_one_one_eq`: ρ(Kauffman crossing) = R-matrix braiding at q = s⁻²,
   `tpBraided`, `rhoSBraided`, `karoubiTLEquivComodBraided`: the Karoubi equivalence is braided
-  monoidal; non-symmetry over ℚ). Not proved: trace ρ(p_n) = n+1 and quantum trace [n+1].
+  monoidal; non-symmetry over ℚ). p_n ↦ V_n: next bullet.
+- **p_n ↦ V_n: done.** `HeckeTemperleyLieb/TLRectFibreTrace.lean`: for the JW projector on N strands,
+  `trace_weight` (trace 1 on each weight space k = 0..N), `rank_one`, `trace_char` (character
+  z^0 + … + z^N), `trace_jw` (trace N+1), `qtrace_jw` (pivotal trace [N+1]_q), `markov_trace_jw`
+  and `markov_sign` (Markov weights give (−1)^N [N+1]_q, the TL quantum dimension). Not proved:
+  the statement for the comodule objects of `karoubiTLEquivComod`, packaging as a `MarkovTower`.
