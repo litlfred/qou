@@ -112,3 +112,38 @@ Predictions (before any run):
 - Q3 (H2e): the shell term lowers the heavy RMS, but by less than the 1.07 MeV it gives at c = 1.
 
 Decision rule as for G2. No depth, range, C or c is changed after the run.
+
+## Addendum 2026-12-14 (written before any run on the re-derived bulk): J, joint score with gap 3
+
+Owner card tap (22:07Z, this thread), verbatim option: *"Wait, then score jointly with gap 3"*.
+Input: thread "Re-derive the bulk binding terms", branch `claude/bulk-terms-rederive-2026-12-14`
+(PR 14430, head b46d32d82), `computations/probes/bulk_terms_site_geometry/arm-<ARM>.json`. Arm O1
+(site-sum Coulomb at spacing (3/2) λ̄_π, Slater exchange, octahedral Turaev–Viro weight j = 1) is
+that thread's best candidate and is **not a closed bulk** (heavy nuclei still underbound); arm C0
+is production arm_4 with the ball Coulomb. Both are labelled so.
+
+arm_4's B_model already contains its own microscopic terms (sh_d, the E_td closure-table shell
+energy; db_def; dpair). The depth must not read a shell energy, so the depth uses the
+macroscopic part B_mac = B_model − sh_d − db_def − dpair, read per nucleus by re-running that
+branch's `bulk_arms.py` unchanged except for one line that also records (sh_d, db_def, dpair)
+(the re-run reproduces B_model exactly; max difference 0.0 MeV, checked before this addendum).
+
+Arms:
+- **J1 (primary).** Closure test at c_fcc (as H: radius, E_F, ħω at c_fcc; range λ̄_π/2;
+  C = −(q₀ − 1)), depth E_F(c_fcc) + B_mac(O1)/A, doubly magic reference nuclei, A = 40, 100, 208;
+  plus the isobar sweep at A = 208.
+- **J2.** Closure test at c = 1 with depth E_F(1) + B_mac(C0)/A (production density, production
+  arm), A = 40, 100, 208.
+- **J3 (RMS).** D1 basis refitted (A ≥ 16, AME as comparison only), heavy (A > 40) and light
+  bands, for O1: (i) B_mac alone; (ii) B_mac + the folded-Yukawa shell term at c_fcc (production
+  `ShellTerm` scaled as in H, depth from B_mac); (iii) B_model, that is arm_4's own microscopic
+  terms. The same three for C0 with the shell term at c = 1.
+
+Predictions (before any run; B_mac/A at O1 is about 8.0 to 8.8 MeV, so V₀ ≈ 1.23 to 1.25 E_F(c)):
+- R1 (J1, A = 208): 6 of 7. Reason: at c_fcc the well binds 112 states at every depth in
+  1.07–1.22 E_F (H), and a little more depth should not bind 126.
+- R2 (J2, A = 208): 7 of 7.
+- R3 (J3): on O1, the folded-Yukawa term gives a lower heavy RMS than arm_4's own microscopic
+  terms do.
+
+Decision rule as for G2. Nothing is wired; no depth, range, C, c or arm is changed after the run.
