@@ -9,3 +9,5 @@ $$
 **Proof.** $1 - (qq')^{-1} = 1 - (1 - \hbar_q)(1 - \hbar_{q'})$; expand. The logarithm statement follows from $1 - \hbar_q = q^{-1}$. $\square$
 
 The quantities that measure how far a construction sits from classical calculus are therefore functions on one formal group: $\hbar_q$ is its coordinate, $d_q = q^{-1}d + \hbar_q\,\pi_V \circ d$ is linear in that coordinate, and the $q$-integers $[n]_q$ are polynomials in $q^{\pm 1}$. The non-Archimedean models of the paper (Witt-vector lifts, the $p$-adic realisation) meet $\widehat{\mathbb{G}}_m$ again at a prime.
+
+This formal group moves the parameter, not an element of an algebra. Once $q$ is the eigenvalue of a braiding on its $q$-symmetric summand, multiplying $q$ changes the braiding itself, so $\widehat{\mathbb{G}}_m$ acts on a family of braided categories. A tangent direction inside the endomorphism algebra of one fixed object, for one fixed braiding, is a different kind of object, and is not a coordinate on this group.
