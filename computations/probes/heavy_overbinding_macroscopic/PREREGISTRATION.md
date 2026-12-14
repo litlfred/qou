@@ -44,3 +44,9 @@ A table of T1–T3 numbers and a one-line verdict per prediction, committed with
 - The two are not exclusive.
 
 κ_C and κ_S are diagnostic numbers. They are not candidates for any production coefficient.
+
+**Erratum to Addendum 1** (written before T4 was run). The signs in P4a and P4b were wrong. E_C and E_sym enter as positive magnitudes. If the model term is too weak by a fraction f, then B_pred − B_true = +f·E, so a too-weak term gives κ > 0. Corrected:
+- **P4a:** κ_C > 0, with κ_C ≥ 0.02, and the term accounts for at least half of the A > 208 median.
+- **P4b:** κ_S > 0, with κ_S ≥ 0.05.
+
+The thresholds are unchanged.
