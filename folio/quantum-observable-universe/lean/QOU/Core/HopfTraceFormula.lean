@@ -1,33 +1,40 @@
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.FreeModule.Basic
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+import Mathlib.Algebra.Module.Projective
 
 /-!
-# Trace is additive over an invariant subspace and its quotient
+# Trace is additive over an invariant submodule and its quotient
 
-For an endomorphism `f` of a finite-dimensional vector space `V` preserving a subspace `W`,
+Over a commutative ring `K`, let `f` be an endomorphism of a finite free module `V` preserving a
+submodule `W`, with `W` and `V ⧸ W` finite free. Then
 `tr f = tr (f|_W) + tr (f on V/W)` (`trace_eq_restrict_add_mapQ`).
 
-Proof: pick a linear section `s` of `π : V → V/W` and the retraction `r = id − s ∘ π` onto `W`,
-so `ι ∘ r + s ∘ π = id`. Then `tr f = tr (ι ∘ (r ∘ f)) + tr (s ∘ (π ∘ f))`, and cyclicity turns
-the two terms into `tr (r ∘ f ∘ ι) = tr (f|_W)` and `tr (π ∘ f ∘ s) = tr (f on V/W)`.
+Proof: `V ⧸ W` is free, hence projective, so the quotient map `π : V → V/W` has a linear section
+`s`; the retraction `r = id − s ∘ π` lands in `W`, and `ι ∘ r + s ∘ π = id`. Then
+`tr f = tr (ι ∘ (r ∘ f)) + tr (s ∘ (π ∘ f))`, and cyclicity turns the two terms into
+`tr (r ∘ f ∘ ι) = tr (f|_W)` and `tr (π ∘ f ∘ s) = tr (f on V/W)`.
 
-Bean `qou-h0zz` (step 3, the Hopf trace formula). Linear algebra over a field; no analysis.
+Over a field every hypothesis holds automatically, so the field statement is the special case.
+
+Bean `qou-h0zz` (step 3, the Hopf trace formula); ring-first restatement for bean `qou-w8es`
+(owner 2026-12-14, "Then restate. Not an exception."). Linear algebra; no analysis.
 -/
 
 namespace QOU.Core.TraceQuotient
 
 open LinearMap Submodule
 
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V] [Module.Free K V] [Module.Finite K V]
 
 /-- **Trace adds over an invariant subspace and its quotient.** -/
-theorem trace_eq_restrict_add_mapQ (W : Submodule K V) (f : V →ₗ[K] V)
+theorem trace_eq_restrict_add_mapQ (W : Submodule K V) [Module.Free K W] [Module.Finite K W]
+    [Module.Free K (V ⧸ W)] [Module.Finite K (V ⧸ W)] (f : V →ₗ[K] V)
     (hf : W ≤ W.comap f) :
     trace K V f =
       trace K W (f.restrict (p := W) (q := W) (fun x hx => Submodule.mem_comap.mp (hf hx))) + trace K (V ⧸ W) (W.mapQ W f hf) := by
-  obtain ⟨s, hs⟩ := W.mkQ.exists_rightInverse_of_surjective (W.range_mkQ)
+  obtain ⟨s, hs⟩ := Module.projective_lifting_property W.mkQ LinearMap.id W.mkQ_surjective
   have hsx : ∀ y, W.mkQ (s y) = y := fun y => by
     simpa using congrArg (fun g => g y) hs
   have hmem : ∀ x : V, x - s (W.mkQ x) ∈ W := fun x => by
@@ -53,9 +60,9 @@ theorem trace_eq_restrict_add_mapQ (W : Submodule K V) (f : V →ₗ[K] V)
         rw [trace_comp_comm' W.subtype, trace_comp_comm' s]
     _ = _ := by rw [comp_assoc, comp_assoc, h1, h2]
 
-/-- Intertwined endomorphisms have the same trace. -/
-theorem trace_eq_of_intertwine {M N : Type*} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-    [AddCommGroup N] [Module K N] [FiniteDimensional K N] (e : M ≃ₗ[K] N)
+/-- Intertwined endomorphisms have the same trace (no freeness needed). -/
+theorem trace_eq_of_intertwine {M N : Type*} [AddCommGroup M] [Module K M]
+    [AddCommGroup N] [Module K N] (e : M ≃ₗ[K] N)
     (g : M →ₗ[K] M) (h : N →ₗ[K] N) (he : ∀ x, h (e x) = e (g x)) :
     trace K M g = trace K N h := by
   rw [← trace_conj' g e]
@@ -63,24 +70,36 @@ theorem trace_eq_of_intertwine {M N : Type*} [AddCommGroup M] [Module K M] [Fini
   refine LinearMap.ext fun y => ?_
   rw [LinearEquiv.conj_apply_apply, ← he, LinearEquiv.apply_symm_apply]
 
+/-- **Pulling back along a permutation has trace the number of fixed points.** For a finite set
+`X` and `e : Perm X`, the map `y ↦ y ∘ e` on `X → K` is the sum of the rank-one maps
+`y ↦ y (e x) • δ_x`, and the trace of `y ↦ y (e x) • δ_x` is `δ_x (e x)`, which is `1` exactly
+when `e x = x`. No basis or matrix is used. -/
+theorem trace_funLeft {X : Type*} [Fintype X] [DecidableEq X] (e : Equiv.Perm X) :
+    trace K (X → K) (LinearMap.funLeft K K e) =
+      ((Finset.univ.filter (fun x => e x = x)).card : K) := by
+  have hsum : LinearMap.funLeft K K e =
+      ∑ x, (LinearMap.proj (R := K) (φ := fun _ : X => K) (e x)).smulRight
+        (Pi.single x (1 : K)) := by
+    apply LinearMap.ext; intro y; funext z
+    simp only [LinearMap.funLeft_apply, Function.comp_apply, LinearMap.coeFn_sum,
+      Finset.sum_apply, LinearMap.smulRight_apply, LinearMap.coe_proj, Function.eval,
+      Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  rw [hsum, map_sum]
+  simp only [LinearMap.trace_smulRight, LinearMap.coe_proj, Function.eval, Pi.single_apply]
+  rw [Finset.sum_boole]
+
 /-- **A permutation of cells has trace the number of fixed cells.** For a finite set `X` of
 cells and `σ : Perm X`, the map `y ↦ y ∘ σ⁻¹` on `X → K` has trace `#{x | σ x = x}`. This is
 why the chain-level characters `χ_{C_k}(g)` are fixed-cell counts. -/
 theorem trace_funLeft_perm {X : Type*} [Fintype X] [DecidableEq X] (σ : Equiv.Perm X) :
     trace K (X → K) (LinearMap.funLeft K K σ.symm) =
       ((Finset.univ.filter (fun x => σ x = x)).card : K) := by
-  rw [trace_eq_matrix_trace K (Pi.basisFun K X), LinearMap.toMatrix_eq_toMatrix',
-    Matrix.trace]
-  simp only [Matrix.diag, LinearMap.toMatrix'_apply, LinearMap.funLeft_apply, Function.comp_apply,
-    Pi.single_apply]
-  rw [Finset.sum_boole]
+  rw [trace_funLeft]
   congr 2
   ext x
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  constructor
-  · intro h; rw [← Equiv.Perm.inv_def] at h
-    have := congrArg σ h; simpa using this.symm
-  · intro h; rw [Equiv.symm_apply_eq]; exact h.symm
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.symm_apply_eq]
+  exact eq_comm
 
 end QOU.Core.TraceQuotient
 
@@ -99,10 +118,9 @@ namespace QOU.Core.HopfTrace
 
 open LinearMap Submodule QOU.Core.TraceQuotient
 
-variable {K C₀ C₁ C₂ : Type*} [Field K]
-  [AddCommGroup C₀] [Module K C₀] [FiniteDimensional K C₀]
-  [AddCommGroup C₁] [Module K C₁] [FiniteDimensional K C₁]
-  [AddCommGroup C₂] [Module K C₂] [FiniteDimensional K C₂]
+variable {K C₀ C₁ C₂ : Type*} [CommRing K]
+  [AddCommGroup C₀] [Module K C₀] [AddCommGroup C₁] [Module K C₁]
+  [AddCommGroup C₂] [Module K C₂]
 
 /-- A two-step chain complex with a chain endomorphism. -/
 structure ChainEnd (K C₀ C₁ C₂ : Type*) [CommRing K]
@@ -158,10 +176,27 @@ def h₁ : (c.Z₁ ⧸ c.B₁) →ₗ[K] (c.Z₁ ⧸ c.B₁) := c.B₁.mapQ _ c.
 def h₂ : ker c.d₂ →ₗ[K] ker c.d₂ :=
   c.f₂.restrict (p := ker c.d₂) (q := ker c.d₂) (fun x hx => mem_comap.mp (c.ker_d₂_inv hx))
 
-/-- **Hopf trace formula** for a two-step complex. -/
-theorem hopf_trace :
+/-- **Hopf trace formula** for a two-step complex over a commutative ring, when the boundaries
+`im d₁`, the cycles `ker d₁`, `ker d₂`, the boundaries `B₁` and the homology `H₀`, `H₁` are finite
+free (automatic over a field), with finite free chain groups. -/
+theorem hopf_trace
+    [Module.Free K C₀] [Module.Finite K C₀] [Module.Free K C₁] [Module.Finite K C₁]
+    [Module.Free K C₂] [Module.Finite K C₂]
+    [Module.Free K (range c.d₁)] [Module.Finite K (range c.d₁)]
+    [Module.Free K (C₀ ⧸ range c.d₁)] [Module.Finite K (C₀ ⧸ range c.d₁)]
+    [Module.Free K (ker c.d₁)] [Module.Finite K (ker c.d₁)]
+    [Module.Free K (ker c.d₂)] [Module.Finite K (ker c.d₂)]
+    [Module.Free K c.B₁] [Module.Finite K c.B₁]
+    [Module.Free K (c.Z₁ ⧸ c.B₁)] [Module.Finite K (c.Z₁ ⧸ c.B₁)] :
     trace K C₀ c.f₀ - trace K C₁ c.f₁ + trace K C₂ c.f₂ =
       trace K _ c.h₀ - trace K _ c.h₁ + trace K _ c.h₂ := by
+  -- the two remaining quotients are free through `C / ker d ≅ im d`
+  haveI : Module.Free K (C₁ ⧸ ker c.d₁) := Module.Free.of_equiv c.d₁.quotKerEquivRange.symm
+  haveI : Module.Finite K (C₁ ⧸ ker c.d₁) := Module.Finite.equiv c.d₁.quotKerEquivRange.symm
+  have eB : (C₂ ⧸ ker c.d₂) ≃ₗ[K] c.B₁ :=
+    c.d₂.quotKerEquivRange.trans (Submodule.comapSubtypeEquivOfLe c.range_d₂_le).symm
+  haveI : Module.Free K (C₂ ⧸ ker c.d₂) := Module.Free.of_equiv eB.symm
+  haveI : Module.Finite K (C₂ ⧸ ker c.d₂) := Module.Finite.equiv eB.symm
   -- split each chain group
   have e0 := trace_eq_restrict_add_mapQ (range c.d₁) c.f₀ c.range_d₁_inv
   have e1 := trace_eq_restrict_add_mapQ (ker c.d₁) c.f₁ c.ker_d₁_inv
