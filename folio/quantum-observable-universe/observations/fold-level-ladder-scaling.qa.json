@@ -55,8 +55,23 @@
         "reviewed_at": "2026-12-08T00:26:29.909Z",
         "reviewed_sha": "985f7afd110853c1fc1c02a661eb351df8387411",
         "notes": "Independent reviewer (did not write the part-5 restatement; owner card 2026-12-08 00:20Z). lean-verify exit 0, no sorry/axiom/admit/native_decide. Bundle fold_level_ladder_scaling matches parts 1-5 one to one (part 2 in division-free form 3(cl n d) = 2(n+2) omega under d n(n+1) = omega, equivalent for n >= 1). Part 5: sd_exp, sd_exp_succ, sd_exp_pos / sd_exp_strictMono (strict ordered ring, more general than stated), qCasimir_linkage / qCasimir_bar. Narrative algebra correct. Remarks, not mismatches: UniformLayerSpacing is never used as a hypothesis and its field does not express uniformity; the proof's lemma list omits closure_mul_spacing_flat and foldClosure_five."
+      },
+      {
+        "field_hash": {
+          "md": "1b355ad9025d",
+          "ts": "0c174b774b61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:09.905Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) changed only the closing paragraph (fold-level-ladder-scaling.md:9): the Lean class names UniformLayerSpacing / FermiGasSpacing became 'uniform layer spacing' / 'Fermi-gas spacing' (names moved to a .ts author note) and 'which have no instance' became 'neither reading is proved'. The scope caveat (part 2's spacing statements are conditional on two unproved readings) is still in the prose in mathematical words. Parts 1-5 are unchanged and still match fold_level_ladder_scaling (lean/QOU/Nuclear/FoldLevelLadder.lean:263; classes at :185, :190; strict growth sd_exp_strictMono :241) as in the 2026-12-08 independent pass. Lean file unchanged vs main."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:26:29.909Z"
+  "updated_at": "2026-12-14T21:12:09.905Z"
 }

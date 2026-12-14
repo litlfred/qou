@@ -34,8 +34,25 @@
         "reviewed_at": "2026-12-14T17:04:04.993Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "be41eaae068c",
+          "ts": "25962d5754cf",
+          "lean": "5e361595bd88",
+          "lean_statement": "af1bbef89195"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:42.748Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Changes: line 29 'Its Lean statement is pending' became 'it is cited' (H5 remains a named hypothesis, Morton's formula); line 33 a raw label became a linked phrase. Statement still lists H5 as a hypothesis, matching QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau (lean/QOU/BringsSurface/LeptonColouredBurau.lean), which takes it as a hypothesis. Earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-14T17:04:04.993Z"
+  "updated_at": "2026-12-14T21:14:42.748Z"
 }

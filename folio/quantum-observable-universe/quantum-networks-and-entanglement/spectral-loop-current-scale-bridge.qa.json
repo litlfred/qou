@@ -36,8 +36,25 @@
         "reviewed_at": "2026-12-08T00:33:36.130Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "spectral-loop-current-scale-bridge.lean theorem spectral_loop_current_scale_bridge: item1 twistedLoopDeriv1 .. 1 = loopCurrentOp, LogDeriv2 at 1 = stiffness, D(u)-D(u^-1) = (u-u^-1)J, second difference = (u+u^-1-2)K, (u+u^-1-2)u=(u-1)^2, Gu-Gu_inv=(u-u_inv)Gu J Gu_inv with left/right inverses exactly as .md; trace(G1 J G1)=trace(G1^2 J). item2 vacuum decoupling and (Delta^2/Gamma0) S2. item3 cubic identity over CommRing, (1-x)^3 M1=1+x for x!=1, closed forms at q^-1, q^-2 and ratio with hypotheses q!=0,+-1, 1+q^2!=0 as stated. item4 ratio invariance. Numerical values at q0 are explicitly labelled evaluation, not part of the proposition, no Lean; flux-derivative reading moved to Remark and not claimed proved. Narrative explains reversal u->u^-1 swaps D+/D-, induction step shown. lean-verify sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "fac3b3c20aaa",
+          "ts": "37c13de9aadf",
+          "lean": "6d494aae5f98",
+          "lean_statement": "eef72003c54d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:58.685Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:35 'with no Lean' was dropped; the paragraph still says the q_0 values are an evaluation of the closed forms, not part of the proposition. spectral-loop-current-scale-bridge.lean:24 unchanged; the agreement holds."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:58.000Z"
+  "updated_at": "2026-12-14T21:12:58.685Z"
 }

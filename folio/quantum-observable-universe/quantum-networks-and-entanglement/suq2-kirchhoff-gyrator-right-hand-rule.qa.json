@@ -53,8 +53,23 @@
         "reviewed_at": "2026-12-14T17:04:26.147Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e306076a3605",
+          "ts": "b1f061f6b356"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:59.532Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:3 'its Lean statement is pending' became 'taken from those sources as a hypothesis'; .md:32 the Temperley--Lieb loop rule is 'a cited input'. Both are still marked as cited inputs, and the items remain statements about the concrete matrices (Suq2NetworkElectrodynamics.lean:679 suq2_network_electrodynamics_full). The agreement holds."
       }
     ]
   },
-  "updated_at": "2026-12-14T17:04:26.147Z"
+  "updated_at": "2026-12-14T21:12:59.532Z"
 }

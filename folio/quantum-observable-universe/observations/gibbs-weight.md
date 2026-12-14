@@ -2,4 +2,4 @@
 
 This is the Boltzmann weight of a two-level system with energy ratio fixed by $q$: at $q=1$ both weights are $1/2$ and the classical counting of two equally likely states is recovered. With $o=\tanh\ln q$, $2p_\pm=1\pm o$. The Markov parameter $z_D=q^3/(q^2+1)$ is $q\,p_+$: the Gibbs mean of the braiding on one leg.
 
-Lean: `gibbsUp`, `gibbsDown` in [`GibbsVertexState.lean`](../lean/QOU/Nuclear/GibbsVertexState.lean).
+Formal statement: [Gibbs weights of the doublet](../lean/QOU/Nuclear/GibbsVertexState.lean).

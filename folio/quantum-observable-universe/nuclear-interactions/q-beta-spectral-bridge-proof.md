@@ -4,7 +4,7 @@
 
 *Form A side.* The normal form counit reads $\lvert\Delta(\mathrm{net})\rvert = h(2 - h)/2 = h - h^2/2 + O(h^3)$, obtained via direct expansion of the single-wrap symbolic closed form ([the symbolic free-neutron $Q$-value](#prop:neutron-qvalue-symbolic)).
 
-*Form B side (corrected 2026-12-11).* The Hecke perturbation carries the half-factor $\Delta_\beta(q) = \tfrac{1}{2}(q - q^{-1})\,\mathbb{I} = \tfrac{h}{2}\,\mathbb{I}$ ([the $\beta$-decay transfer-matrix perturbation](#prop:beta-decay-transfer-matrix)). The traced volume reads the second row, $\hat V = z\,M_{21} + M_{22}$ ([the transfer-matrix proposition](#prop:skein-polynomial-transfer-matrix)), so the change per generator is
+*Form B side.* The Hecke perturbation carries the half-factor $\Delta_\beta(q) = \tfrac{1}{2}(q - q^{-1})\,\mathbb{I} = \tfrac{h}{2}\,\mathbb{I}$ ([the $\beta$-decay transfer-matrix perturbation](#prop:beta-decay-transfer-matrix)). The traced volume reads the second row, $\hat V = z\,M_{21} + M_{22}$ ([the transfer-matrix proposition](#prop:skein-polynomial-transfer-matrix)), so the change per generator is
 $$
   \Delta \hat V_i
   \;=\;
@@ -32,7 +32,7 @@ $$
   \;=\;
   4 \ln q
 $$
-exactly. The first-column readout used before 2026-12-11, $\hat V = z M_{11} + M_{21}$, gave $1$, $1 + zh/2$ and $1 + zh$ instead, and so $\ln(1 + zh)$.
+exactly. The first-column readout $\hat V = z M_{11} + M_{21}$ would give $1$, $1 + zh/2$ and $1 + zh$ instead, and so $\ln(1 + zh)$.
 
 *Ratio.* With Form A $= h(2-h)/2$ and Form B $= 4 \ln q / z$ (both in units of $E_0$),
 $$
