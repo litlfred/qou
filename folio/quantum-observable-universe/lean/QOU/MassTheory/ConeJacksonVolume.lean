@@ -1,0 +1,98 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# QOU.MassTheory.ConeJacksonVolume — the `1/ħ_q²` of the muon relation as a double Jackson sum
+
+Human statement. Let `p = q⁻¹` and `ħ_q = 1 − p`. For a function `F` (the geometric volume
+function of the connector bundle along its shape path, `F(1) = Vol(4₁)`), write
+`Δ_p F (x) = F x − F (p x)` for the q-difference with step `ħ_q`, so that the Jackson rotation
+generator is `θ_p = Δ_p / ħ_q`. Then:
+
+* `jacksonDiff_monomial`: `Δ_p (xᵐ) = ħ_q · [m]_p · xᵐ` with `[m]_p = Σ_{i<m} pⁱ`, so `θ_p` has
+  eigenvalue `[m]_p` on `xᵐ`: the angular momentum of the ħ_q chart.
+* `cone_double_telescope`: for every `F` and `N`, summing `Δ_p² F` over the square
+  `{(a, b) : a, b < N}` of the invariant cone `ℕ²`, at the points `p^(a+b)`, gives
+  `F 1 − 2 F (pᴺ) + F (p^(2N))`.
+
+So `ħ_q² · Σ_{cone} (θ_p² F)(p^{|γ|}) = F(1) − 2F(pᴺ) + F(p²ᴺ)`; as `N → ∞` with `F(pᴺ) → F(0) = 0`
+(the archimedean step, not in this file) the cone sum of the squared angular momentum of the
+volume function is `F(1)/ħ_q² = Vol(4₁)/ħ_q²`, exactly, for any such `F`.
+
+Base ring (§7c): any commutative ring, values in any additive commutative group; no division,
+no `ℝ`, no limits. No measured value.
+-/
+
+namespace QOU.MassTheory.ConeJacksonVolume
+
+open Finset
+
+variable {R M : Type*} [CommRing R] [AddCommGroup M]
+
+/-- The q-difference with ratio `p` (step `ħ_q = 1 − p`): `Δ_p F x = F x − F (p x)`. -/
+def jacksonDiff (p : R) (F : R → M) : R → M := fun x => F x - F (p * x)
+
+/-- **Double telescoping over the cone.** For any `F`, `p` and `N`,
+`Σ_{a<N} Σ_{b<N} Δ_p² F (p^(a+b)) = F 1 − 2 • F (pᴺ) + F (p^(2N))`. -/
+theorem cone_double_telescope (p : R) (F : R → M) (N : ℕ) :
+    ∑ a ∈ range N, ∑ b ∈ range N, jacksonDiff p (jacksonDiff p F) (p ^ (a + b)) =
+      F 1 - 2 • F (p ^ N) + F (p ^ (2 * N)) := by
+  -- inner sum telescopes in `b`
+  have inner : ∀ a : ℕ, ∑ b ∈ range N, jacksonDiff p (jacksonDiff p F) (p ^ (a + b)) =
+      jacksonDiff p F (p ^ a) - jacksonDiff p F (p ^ (a + N)) := by
+    intro a
+    have h := Finset.sum_range_sub' (fun b => jacksonDiff p F (p ^ (a + b))) N
+    simp only [add_zero] at h
+    rw [← h]
+    refine Finset.sum_congr rfl (fun b _ => ?_)
+    simp only [jacksonDiff]
+    rw [show p ^ (a + (b + 1)) = p * p ^ (a + b) by ring]
+  simp only [inner, Finset.sum_sub_distrib]
+  have h1 := Finset.sum_range_sub' (fun a => F (p ^ a)) N
+  have h2 := Finset.sum_range_sub' (fun a => F (p ^ (a + N))) N
+  have e1 : ∑ a ∈ range N, jacksonDiff p F (p ^ a) = F (p ^ 0) - F (p ^ N) := by
+    rw [← h1]
+    refine Finset.sum_congr rfl (fun a _ => ?_)
+    simp only [jacksonDiff, pow_succ']
+  have e2 : ∑ a ∈ range N, jacksonDiff p F (p ^ (a + N)) =
+      F (p ^ (0 + N)) - F (p ^ (N + N)) := by
+    rw [← h2]
+    refine Finset.sum_congr rfl (fun a _ => ?_)
+    simp only [jacksonDiff]
+    rw [show p ^ (a + 1 + N) = p * p ^ (a + N) by ring]
+  rw [e1, e2, pow_zero, zero_add, two_mul, two_nsmul]
+  abel
+
+/-- `1 − pᵐ = ħ_q · [m]_p` with `ħ_q = 1 − p` and `[m]_p = Σ_{i<m} pⁱ`. -/
+theorem one_sub_pow_eq (p : R) (m : ℕ) :
+    1 - p ^ m = (1 - p) * ∑ i ∈ range m, p ^ i := by
+  exact (mul_neg_geom_sum p m).symm
+
+/-- **The angular momentum of the ħ_q chart.** On the monomial `xᵐ`, `Δ_p (xᵐ) = ħ_q [m]_p xᵐ`:
+the Jackson rotation generator `θ_p = Δ_p / ħ_q` has eigenvalue the Jackson integer `[m]_p`. -/
+theorem jacksonDiff_monomial (p : R) (m : ℕ) (x : R) :
+    jacksonDiff p (fun y : R => y ^ m) x = ((1 - p) * ∑ i ∈ range m, p ^ i) * x ^ m := by
+  simp only [jacksonDiff]
+  rw [← one_sub_pow_eq, mul_pow]
+  ring
+
+/-- Squared: `Δ_p² (xᵐ) = ħ_q² [m]_p² xᵐ`. -/
+theorem jacksonDiff_sq_monomial (p : R) (m : ℕ) (x : R) :
+    jacksonDiff p (jacksonDiff p (fun y : R => y ^ m)) x =
+      ((1 - p) * ∑ i ∈ range m, p ^ i) ^ 2 * x ^ m := by
+  have h : jacksonDiff p (fun y : R => y ^ m) =
+      fun y => ((1 - p) * ∑ i ∈ range m, p ^ i) * y ^ m := by
+    funext y; exact jacksonDiff_monomial p m y
+  rw [h]
+  simp only [jacksonDiff]
+  rw [← one_sub_pow_eq, mul_pow]
+  ring
+
+end QOU.MassTheory.ConeJacksonVolume
