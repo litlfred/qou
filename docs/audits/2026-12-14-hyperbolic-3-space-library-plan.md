@@ -80,7 +80,7 @@ One PR per milestone; each is useful on its own. Sizes are rough Lean line count
 
 | # | Content | Size |
 |---|---|---|
-| **H1** | Upper half-space `ℍ³ = ℂ × ℝ_{>0}` (quaternion picture `z + t j`); Poincaré extension of the `SL(2,ℂ)` action, kernel `±1`, so `PSL(2,ℂ)` acts; extension to the sphere at infinity `ℂ̂` agreeing with A3. | 600 |
+| **H1** | Bruhat generation of `SL(2, K)` by upper-triangular elements and `S` (moved here from A3: it is needed only for the `ℍ³` action, and is matrix-bound). Upper half-space `ℍ³ = ℂ × ℝ_{>0}` (quaternion picture `z + t j`); Poincaré extension of the `SL(2,ℂ)` action, kernel `±1`, so `PSL(2,ℂ)` acts; extension to the sphere at infinity `ℂ̂` agreeing with A3. | 600 |
 | **H2** | The metric `cosh d = 1 + (|z−w|² + (s−t)²)/(2st)`: metric space axioms (template: Mathlib's `UpperHalfPlane.Metric` proof, which goes through in dimension 3), `PSL(2,ℂ)` acts by isometries (checked on the generators of A3), geodesics, completeness and properness of `ℍ³`. | 900 |
 | **H3** | The volume measure `t⁻³ dx dy dt` and its `PSL(2,ℂ)`-invariance (change of variables, on generators). | 500 |
 | **H4** | **Ideal tetrahedron volume:** the convex hull of `0, 1, ∞, z` has measure `Λ(α)+Λ(β)+Λ(γ)` (Milnor's computation: integrate `t⁻³` over the prism above the hemisphere, split the base triangle at its circumcentre into six right triangles). Turns `IdealTetrahedron.volume` from a definition into a theorem. | 1200 |
@@ -91,6 +91,10 @@ One PR per milestone; each is useful on its own. Sizes are rough Lean line count
 
 Dependencies: A1 → A2 → A3; A3 → H1 → H2 → H3 → H4; H2, H3 → H5; A2, A3, H4, H5 → H6; H6 + A2 → H7 → H8.
 H4 does not need H5–H6 and can run in parallel with them.
+
+**Status.** A1+A3 chosen by the owner (2026-12-14) and done in PR #14426: basis-free
+(`Module.End R (R × R)`, no `Matrix`), ring-first; the field appears only in the `OnePoint K`
+bridge. The full face-pairing holonomy moves to A2.
 
 ## 5. Decisions for the owner
 
