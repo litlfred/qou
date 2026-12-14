@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from ame_2020_binding_energies import _binding_mev_exact  # noqa: E402
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 NUCLIDES = [("H2", 1, 2), ("He4", 2, 4), ("C12", 6, 12), ("O16", 8, 16), ("Ca40", 20, 40),
             ("Fe56", 26, 56), ("Pb208", 82, 208), ("U238", 92, 238)]
 

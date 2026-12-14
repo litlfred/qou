@@ -9,7 +9,8 @@ import mpmath as mp
 import tl_star_saturation_probe as P
 
 HERE = Path(__file__).resolve().parent
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 
 
 def word_trace(n, bonds, sign):

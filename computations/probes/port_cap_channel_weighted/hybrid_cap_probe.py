@@ -28,14 +28,15 @@ from ame_2020_binding_energies import _binding_mev_exact  # noqa: E402
 from mass_table_comprehensive import borromean_mass_prediction  # noqa: E402
 from classical_arms_probe import NUCLIDES, CAP, certify_lp, halves  # noqa: E402
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 HALF = mp.mpf(1) / 2
 
 
 def main():
     q = q_at(60)
     m_p = borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
-    mp.mp.dps = 50
+    set_compute_dps()
     ev = TetrahedralSimplicialEvaluator(q, mp.mpf(str(M_E_MEV)), m_p, max_a=430)
     shell = ShellTerm(m_p, q)
     a = ev.b_pair_mev
