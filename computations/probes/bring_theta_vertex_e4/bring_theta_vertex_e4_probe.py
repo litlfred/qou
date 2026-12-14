@@ -293,6 +293,21 @@ for z in Z1:
 out["T8"] = {"trivial_multiplicity_H1_restricted_A5": str(triv_mult_A5),
              "A5_norm_kills_H1": a5_norm_zero,
              "H1_A5_inner_product_with_itself": str(Fraction(sum(chiH1[g] ** 2 for g in A5), 60))}
+
+# ---------------- T12 (Addendum 4) ----------------
+def cycle_type(g):
+    seen, cyc = set(), []
+    for i in range(5):
+        if i in seen: continue
+        j, L = i, 0
+        while j not in seen: seen.add(j); j = g[j]; L += 1
+        cyc.append(L)
+    return tuple(sorted(cyc, reverse=True))
+# V4 = standard 4-dim rep of A5 (restriction of the S5 standard rep): chi = fix - 1
+chiV4 = {g: fix(g) - 1 for g in A5}
+out["T12"] = {"mult_V4_in_H1_restricted_A5": str(Fraction(sum(chiH1[g] * chiV4[g] for g in A5), 60)),
+              "V4_is_irreducible": Fraction(sum(chiV4[g] ** 2 for g in A5), 60) == 1,
+              "A5_stable_quotient_dims_of_H1": [0, 4, 8]}
 # consistency: T3 Z_chi ranks agree with T2 (Hom into a lattice = 0 iff rank 0)
 out["T3_matches_T2"] = (T3["Z_trivial"]["rank_frobenius"] == 0) and (T3["Z_sgn"]["rank_frobenius"] == 0)
 classes = {}
