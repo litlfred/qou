@@ -920,6 +920,7 @@ import QOU.Core.ConjectureCutForms
 import QOU.Core.ContactSpectralFunctionalRealAlgebra
 import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.ConfigurationDiscriminant
+import QOU.Core.FccBallCoulombLimit
 import QOU.Core.HalfTwistPositions
 import QOU.Core.TwoTwistPositions
 import QOU.Core.BlockRotationPositions

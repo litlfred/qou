@@ -31,7 +31,7 @@
     "fcc",
     "lattice-sum"
   ],
-  "leanRef": "qou:QOU.Nuclear.FccBallCoulombLimit.FccBallSiteSumBound.tendsto",
+  "leanRef": "qou:QOU.Nuclear.FccBallCoulombLimit.fccSiteSumBall_limit",
   "text": "fcc-site-sum-ball-limit.md",
   "provenance": "authored"
 }
