@@ -2,11 +2,11 @@
 # qou-q1tk
 $schema: bean/1.0.0
 title: 'AGENTS.md''s own re-measure-don''t-quote figures drift: 3 instances measured in one session, 12 of 13 numbers stale'
-status: todo
+status: scrapped
 type: task
 priority: normal
 created_at: 2026-09-27T10:52:15Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-14T23:49:34Z
 parent: qou-5vkl
 ---
 
@@ -185,3 +185,7 @@ the document reads as less reliable than it measures.
 This bean was written on branch `claude/bk-crossing-coordination-woiqj3` (PR #7477), which was closed unmerged in the 2026-11-27 old-PR cleanup. It never reached the beans store, so it is copied here unchanged above this note. The branch is kept.
 
 The AGENTS.md corrections this bean cites (`5a6afef6f3`, `105f45b017`, `c75f4df1fc`) did **not** land. `main`'s AGENTS.md has been re-measured differently since then, so the specific figures above are history. The class finding still stands: figures backed by a shell command drift, and figures quoted from a witness file stay current. The owner decision is also still open: should AGENTS.md stop restating numbers it tells readers to re-measure? Recommendation (judgement): keep the magnitude, drop the precision, and stamp the date.
+
+## 2026-12-14 — scrapped as superseded (Stability backlog drain, qou-sfms batch D, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Superseded by #10342, which rebuilt AGENTS.md as a 125-line index (re-measured 2026-12-14 at main bef0c2941d). It no longer quotes any of the re-count-don't-quote figures this bean measured, so the drift it describes cannot recur there; each figure now lives in the skill that owns it. The owner question ("should AGENTS.md stop restating numbers?") was answered by that restructure.

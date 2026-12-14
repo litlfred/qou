@@ -2,11 +2,11 @@
 # qou-bes8
 $schema: bean/1.0.0
 title: 'Handover 2026-11-25: swarm state (all sessions append here)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T16:25:07Z
-updated_at: 2026-12-04T17:45:00Z
+updated_at: 2026-12-14T23:49:34Z
 parent: qou-5vkl
 ---
 
@@ -219,3 +219,7 @@ The ledger keys on `computations/` paths, so **any** run with a `--root` disjoin
 **Blockers.** None.
 
 **Route to resume cold.** Read `qou-cds1` §2026-11-27 ("salvaged from closed #7817; owner ruled routes A + C") for where the research went; it is ahead of anything this session measured. For items 1-3, the reproduction command is in each. **Treat every other figure from this session as stale** — it measured `main` at `fee4ad592` on 2026-11-14 and `main` is now 9550 commits on.
+
+## 2026-12-14 — closed on evidence (Stability backlog drain, qou-sfms batch D, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Archived: this is the handover ledger of the 2026-11-25 swarm, and that swarm has ended (its last section, 2026-12-04, is itself an ARCHIVING entry). Later swarms keep their own ledgers (qou-ho13 for the project swarm, qou-sfms for the 2026-12-14 backlog drain). Nothing in the body was changed; it stays readable as history.
