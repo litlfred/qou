@@ -6,9 +6,7 @@
   standard Young tableaux. The diagonal entry for generator T_i is
   a_ρ = h/(1 - q^{-2ρ}) where ρ is the axial distance.
 
-  These are the R-matrix evaluations for topological crossings.
-
-  **Pre-Archimedean stub.** The Hoefsmit form is rational in
+  **Algebraic form.** The Hoefsmit form is rational in
   `q^±1` over any field `R ⊇ ℚ(q)`; the off-diagonal entry is the
   formal square root `b` of `a · a' + 1`, supplied as data — there
   is no `Real.sqrt` in the algebraic statement.  The Archimedean
@@ -289,9 +287,9 @@ theorem hoefsmit_product_rho2 (q : ℝ) (hq : q > 1) :
   field_simp
   ring
 
-/-- The figure-eight trace via Hoefsmit matrices:
-    `tr(ρ_{[2,1]}(T₁ T₂⁻¹ T₁⁻¹ T₂)) = 2 - [3]_q`.  Proved
-    symbolically (SymPy, exact cancellation). -/
+/-- The arithmetic step behind the figure-eight trace
+    `tr(ρ_{[2,1]}(T₁ T₂⁻¹ T₁⁻¹ T₂)) = 2 - [3]_q`: rewriting `2 - [3]_q` as
+    `-1 - h²`. The trace value itself is not computed here. -/
 theorem figure_eight_hoefsmit_trace (q : ℝ) (hq : 1 < q) :
     let h := q - q⁻¹
     let n3 := (q ^ 3 - q⁻¹ ^ 3) / h

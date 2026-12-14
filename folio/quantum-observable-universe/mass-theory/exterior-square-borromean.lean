@@ -26,9 +26,10 @@ theorem exterior_square_C10 : exterior_square_dim 10 = 45 := by
   unfold exterior_square_dim
   rfl
 
-/-- **Decomposition theorem (S_10 representation).**
-    Λ²(C^10) = V_(9,1) ⊕ V_(8,1,1) under S_10, with dimensions
-    9 and 36 respectively, summing to 45. -/
+/-- **Dimension count only.** `9 + 36 = (10 choose 2)`: the dimensions of
+    `V_(9,1)` and `V_(8,1,1)` add up to `dim Λ²(C^10)`. The decomposition
+    `Λ²(C^10) ≅ V_(9,1) ⊕ V_(8,1,1)` itself is cited (Fulton–Harris,
+    Prop. 3.12 and Ex. 4.6), not formalised here. -/
 theorem exterior_square_decomposition :
     -- 9 (V_(9,1)) + 36 (V_(8,1,1)) = 45 (Λ²(C^10))
     9 + 36 = exterior_square_dim 10 := by

@@ -9,7 +9,7 @@ export default proposition({
       body: "Proved elsewhere: the decomposition is cited to Fulton–Harris (Prop. 3.12 and Ex. 4.6). The Lean reference checks only the dimension count $9 + 36 = \\binom{10}{2}$.",
     },
   ],
-  title: "$45 = \\dim_q \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
+  title: "$45 = \\dim \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
   lean: {
     ref: "qou:QOU.WedderburnMass.exterior_square_decomposition",
   },

@@ -44,6 +44,3 @@ $$
 $\tiny\begin{smallmatrix}1&3\\2\end{smallmatrix}$, together with the scalars
 $\rho_{(3)}(\sigma_i) = q$ and $\rho_{(1,1,1)}(\sigma_i) = -q^{-1}$, satisfy both the Hecke
 relation and the braid relation $\sigma_1 \sigma_2 \sigma_1 = \sigma_2 \sigma_1 \sigma_2$.*
-
-These matrices are the explicit $R$-matrix evaluations that dictate topological crossings
-in braid and knot diagrams.

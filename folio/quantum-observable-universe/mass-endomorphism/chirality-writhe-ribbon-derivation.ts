@@ -12,7 +12,7 @@ export default proposition({
   provedIn: {
     cite: "mathas1999",
     locator:
-      "Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}, giving ribbon-twist eigenvalue q^{2κ_λ/n}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV",
+      "Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV",
   },
   tracking: ["qou-lpa6"],
   proofs: ["prf:chirality-writhe-ribbon-derivation"],
@@ -40,7 +40,7 @@ export default proposition({
     {
       kind: "note",
       date: "2026-08-08",
-      body: `**Base ring (§7c) — \`ℝ\` is load-bearing.** \`RibbonTwistEigenvalue\` carries \`q_pos : 0 < q\` as a class field, and \`log_q_first_order\` takes \`0 < q\` and expands a logarithm to first order. An ordering hypothesis in the class signature and a \`log\` in the statement are archimedean by construction; the \`linarith\` / \`nlinarith\` in the proofs consume that order.`,
+      body: `[Superseded 2026-12-14: applies to the older \`ChiralityWritheRibbon.lean\`; the \`lean.ref\` now names the ring-first \`RibbonTwistRemainder.lean\`, which uses no order and no logarithm.] **Base ring (§7c) — \`ℝ\` is load-bearing.** \`RibbonTwistEigenvalue\` carries \`q_pos : 0 < q\` as a class field, and \`log_q_first_order\` takes \`0 < q\` and expands a logarithm to first order. An ordering hypothesis in the class signature and a \`log\` in the statement are archimedean by construction; the \`linarith\` / \`nlinarith\` in the proofs consume that order.`,
     },
   ],
 });

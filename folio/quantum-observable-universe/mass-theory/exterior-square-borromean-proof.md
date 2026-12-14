@@ -6,8 +6,10 @@ $$
 = V_{(10)} \otimes V_{(9,1)} \;\oplus\; \Lambda^2 V_{(9,1)}.
 $$
 
-Since $V_{(10)} \otimes V_{(9,1)} = V_{(9,1)}$ (trivial tensor anything = same),
-this gives
+Here $\Lambda^2 V_{(10)} = 0$ because $V_{(10)}$ is one-dimensional, so
+$\Lambda^2(A \oplus B) = \Lambda^2 A \oplus (A \otimes B) \oplus \Lambda^2 B$
+leaves only the two summands shown. Since $V_{(10)} \otimes V_{(9,1)} = V_{(9,1)}$
+(tensoring with the trivial representation changes nothing), this gives
 
 $$
 \Lambda^2 V_{\mathrm{nat}} = V_{(9,1)} \;\oplus\; \Lambda^2 V_{(9,1)}.

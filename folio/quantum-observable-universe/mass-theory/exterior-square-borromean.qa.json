@@ -84,6 +84,24 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref QOU.MassTheory.exterior_square_borromean does not resolve; the actual decl QOU.WedderburnMass.exterior_square_borromean projects dimension equalities 45/9/36 out of a Context class (vacuous). The S_10-module isomorphism Lambda^2 C^10 = V(9,1) + V(8,1,1) needs Specht modules and irreducibility of Lambda^2 of the standard rep, not in Mathlib."
+      },
+      {
+        "field_hash": {
+          "md": "faaeb5332bbd",
+          "ts": "227a314e6b32",
+          "lean": "3f15b27c4178",
+          "lean_statement": "9593fa1e4eee"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14a",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:28:37.730Z",
+        "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
+        "evidence": "exterior-square-borromean.lean:29-34 docstring 'Decomposition theorem (S_10 representation). Λ²(C^10) = V_(9,1) ⊕ V_(8,1,1) under S_10' but the theorem proves only 9 + 36 = choose 10 2 (lean.ref target), so the Lean is not honestly described; .ts:12 title says dim_q (quantum dimension), but 45 is the classical dimension; proof.md omits Λ²V_(10)=0 when expanding Λ²(A⊕B).",
+        "notes": "Fix: retitle the Lean docstring 'Dimension count only; the S_10 decomposition is cited (Fulton-Harris), not formalised'; change dim_q to dim in title; add 'Λ² of a line is 0'. Citation and locators (FH Prop 3.12, Ex 4.6) plausible."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2157,6 +2175,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:44:51.896Z",
+  "updated_at": "2026-12-14T14:28:37.730Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
