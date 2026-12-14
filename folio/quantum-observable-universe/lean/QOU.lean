@@ -1195,6 +1195,7 @@ import QOU.Core.QStep
 import QOU.Core.QStepIdentities
 import QOU.Core.QTetFccDeficitClosedForm
 import QOU.Core.QThetaPairing
+import QOU.Core.QWalkBesselAlgebra
 import QOU.Core.QWalkDoobTransform
 import QOU.Core.QWalkHeatFactor
 import QOU.Core.QWalkKernelFactor
