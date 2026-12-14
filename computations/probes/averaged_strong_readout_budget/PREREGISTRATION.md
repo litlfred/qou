@@ -71,3 +71,30 @@ No `min(Z, N)` mirror rule is applied to `S_avg`.
   bijection in H0, which is elementary and is what a Lean statement for wiring would prove.
 - Site positions and the radial ordering of the first A FCC sites are unchanged; only labels move.
 - The shell term keeps its current float-intentional levels; its input changes, its code does not.
+
+## Addendum (2026-12-14 10:20Z, after the text above was committed in 6d041c54a and before this probe's full run)
+
+A sibling thread ("Find SM Conditional rows now tractable") had already preregistered and run an
+averaged readout on branch claude/project-thread-klezt3 (`computations/probes/averaged_strong_readout/`,
+prereg af904133e). Its uniform arm uses the cells of `evaluate()` (port-capped bonds) and reported a
+median strong-part drop of 19.9 % and median |B - AME|/AME 4.40 % -> 26.48 %. This directory was renamed
+from `averaged_strong_readout` to `averaged_strong_readout_budget` to avoid a path clash. This probe
+differs in scoring the column production actually uses (`strong_contact_budget_mev`, bond share 1/2 at
+every contact) and in recomputing the shell term. Nothing in the preregistered items 1-5 was changed.
+The self-test (exact average equals brute-force enumeration, A <= 11) passed at 3.6e-94 MeV.
+
+## Addendum 2 (2026-12-14, written before the check below ran): is production's placement the ground state?
+
+Post hoc relative to items 1-5, prompted by the averaged result. A binding energy is a ground-state
+energy, so the derivationally natural charge-symmetric readout may be the MAXIMUM of `S_P` over
+charge-Z arrangements, not their average. Both are mirror symmetric by the same complementation
+bijection (Lean: `QOU.Nuclear.ArrangementComplement.sum_powersetCard_compl_symm` and
+`sup'_powersetCard_compl_symm`).
+
+Checks, fixed now:
+- G1: for every scored nuclide with A <= 16, brute-force max of `S_P` over all C(A, Z) arrangements,
+  compared with production `S` (which places min(Z, N) protons on `p_pref`).
+- G2: for every scored nuclide, whether any single proton-neutron swap from production's placement
+  raises `S_P` (production is then not even a local maximum). Report the count and the largest gain.
+- No accuracy figure decides anything here; the question is only whether production equals, or is
+  below, the ground-state readout.
