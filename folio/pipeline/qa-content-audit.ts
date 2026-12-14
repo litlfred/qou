@@ -53,7 +53,8 @@ const TIER_RES: { sub: string; re: RegExp }[] = [
 
 const AUDIT_RES: { sub: string; re: RegExp }[] = [
   { sub: "owner-ruling", re: /\bowner(?:'s)? (?:ruling|card|directive|decision)\b/gi },
-  { sub: "bean-id", re: /\bbean `?qou-[a-z0-9]{4}\b|\bqou-[a-z0-9]{4}\b/gi },
+  // a bean id is exactly four characters; a block label such as `prop:qou-flat-d4-…` continues with `-` and is not one
+  { sub: "bean-id", re: /\bbean `?qou-[a-z0-9]{4}(?![\w-])|(?<![:#\w-])qou-[a-z0-9]{4}(?![\w-])/gi },
   { sub: "pr-number", re: /\bPR #\d{2,}\b|\b(?:this|the) PR\b/gi },
   { sub: "agent-process", re: /\b(?:sibling (?:session|agent)|swarm|subagent|session_[0-9A-Za-z]+)\b/gi },
   { sub: "repo-artefact", re: /\b(?:witness file|probe script|probe file|\.witness\.json)\b/gi },
