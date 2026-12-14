@@ -29,7 +29,7 @@ NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
 arm = sys.argv[1]
-ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2", "S3")
+ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2", "S3", "S4")
 assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
@@ -41,11 +41,16 @@ _JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.wit
 _JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
 _OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
 JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
-NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3") else arm)
-SYM = arm if arm in ("S1", "S2", "S3") else None  # addendum 7: cell-count symmetry term
+NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3", "S4") else arm)
+SYM = arm if arm in ("S1", "S2", "S3", "S4") else None  # addendum 7: cell-count symmetry term
 
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
+# Addendum 9: j = 1 octahedral weights in tetrahedron units, same colour and mixed colour
+_U1 = [u for u in _OT["uniform"] if u["j"] == 1][0]
+_LNW = mp.log(mp.mpf(_U1["W_tet"]))
+N_SAME = mp.log(mp.mpf(_U1["Z_same_k0"])) / _LNW
+N_MIXED = mp.log(mp.mpf(_U1["Z_full"]) - mp.mpf(_U1["Z_same_k0"])) / _LNW
 
 _SS = S.SiteSum(340)
 _D = S.spacings(_SS.C)["D2"]
@@ -152,11 +157,16 @@ def _symfit(H, ev, wts):
     for ac, poly in H["polys"].items():
         if ac == 4:
             continue
-        if SYM == "S3":
+        if SYM in ("S3", "S4"):
             comp, sh = H["comps"][ac]
             e0 = _e_mf(comp, sh, wts, mp.mpf(1) / 2)
             for d in range(0, ac // 4 + 1, 2):
-                pts.append((ac, d, e0 - _e_mf(comp, sh, wts, mp.mpf(ac - d) / (2 * ac))))
+                pz = mp.mpf(ac - d) / (2 * ac)
+                de = e0 - _e_mf(comp, sh, wts, pz)
+                if SYM == "S4":  # addendum 9: same-colour octahedra weigh n_same, the rest n_mixed
+                    s_ = pz ** 2 + (1 - pz) ** 2
+                    de += (N_MIXED - N_SAME) * wts[3] * comp["oct_caps_sum"] * (s_ ** 3 - mp.mpf(1) / 8)
+                pts.append((ac, d, de))
             continue
         e0 = ev(poly, mp.mpf(ac) / 2)
         for d in range(0, ac // 4 + 1, 2):

@@ -240,3 +240,20 @@ So the about 14.7 MeV of potential symmetry the data ask for, on top of the kine
 somewhere outside the pair, face, tetrahedron and hinge cells. Candidates still to try: the isospin dependence of the
 octahedral weight (taken as Z-independent here), and the D-dependence of the Fermi momentum in the kinetic surface
 term.
+
+## 13. Arm S4: isospin in the octahedral weight (addendum 9, owner card 22:41Z)
+
+Witness `arm-S4.json`. Same-colour octahedra weigh n_same = 2.494 and the rest n_mixed = 2.876 (j = 1, tetrahedron units).
+
+| Arm | c_W | c_S | fit rms | Binding | Q_α | Q_β (1009 / 1013) | κ_S | Asymmetry residual |
+|---|---|---|---|---|---|---|---|---|
+| S3 (cells, mean field) | 0.005 | 5.115 | 0.75 | 4.47 % | 60.0 % | 109.2 / 108.7 % | 0.434 | +6.78 |
+| S4 (S3 + octahedra) | 0.004 | 5.199 | 0.77 | 4.45 % | 59.8 % | 107.8 / 107.2 % | 0.426 | +6.70 |
+
+* The sign is right: asymmetry costs binding. But the octahedral share is **0.084 MeV**, below the predicted 0.3–0.5
+  MeV. The heavy shells have fewer complete octahedra with full caps than the "about one per nucleon" estimate
+  assumed.
+* **S4 fails** as predicted. Isospin in the octahedron does not reach the missing about 9.5 MeV.
+* With S1–S4 together, every cell of the complex (pair, face, tetrahedron, hinge, octahedron) has been read with
+  isospin. Mean field, they carry c_S ≈ 5.2 MeV of potential symmetry in all. The data ask for about 14.7 MeV on top of
+  the kinetic half.
