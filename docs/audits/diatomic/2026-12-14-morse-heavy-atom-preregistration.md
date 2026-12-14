@@ -12,7 +12,7 @@ HCl -5.6%, HBr -2.2%, HI 0.0%, ICl -3.6%; Cl2, Br2, I2 and H2/HD/D2 unchanged (+
 - Mixed halogens: BrCl (pmax 4), IBr (5).
 - Hydrides of periods 3 to 5: SiH, PH, SH (3); GeH, AsH, SeH (4); TeH (5).
 Whichever of these the NIST "Constants of diatomic molecules" pages give w_e x_e for are scored; none are dropped after reading. The ground states of the hydrides are open-shell (2Pi, 3Sigma-); the rule does not use the state, and this is recorded before scoring.
-Pass |error| <= 15%; also report 30%. The geometric-mean rule of the previous test is scored alongside as the rival.
+Pass |error| <= 15%; also report 30%. Rivals scored alongside (amendment 2026-12-14 20:35Z, owner question "why geometric mean? corpus uses quantum replacement elsewhere", still before any target value is read): (i) the q-mean of periods, [pbar_q]_q = ([p_A]_q + [p_B]_q)/2 with [n]_q = (q^n - 1)/(q - 1), as in 2026-12-12-morse-period-preregistration.md; (ii) the arithmetic (K0-linear) mean of the atom weights (g_A + g_B)/2, the only K0-linear mean (2026-12-12-n15-average-is-k0-additivity.md); (iii) the geometric mean of the previous test. Post-hoc on the used hydrogen halides they agree within 4 points (HI: q-mean +20.6, K0 mean +24.6, geometric +23.3, heavy atom 0.0%), so the test separates "any mean" from "heavier atom", not one mean from another.
 
 ## Contamination
 I do not recall w_e x_e for any of these nine molecules. I know the hydrides' w_e is roughly 2000 to 2700 cm-1, which says nothing about the anharmonicity.
