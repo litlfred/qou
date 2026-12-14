@@ -59,10 +59,4 @@ are therefore $c_{V,V\otimes V}$ composed with one more crossing on the same
 pair of strands, and they agree.
 
 So the generators satisfy every Artin relation, for every $n \geq 2$, and
-define $\rho_n$. The Lean sibling follows this argument with the generators
-indexed from $0$ (`gen V n i` braids factors $i$ and $i+1$ of $V^{\otimes n}$):
-`far_comm` and `braid_rel` are the two relations, proved by the induction
-on $n$ above; `topGen_braid` is the reduction to Yang--Baxter through the
-coherence isomorphism; and `braid_action_tensor V m` is the homomorphism
-$B_{m+1} \to \mathrm{Aut}(V^{\otimes(m+1)})$ out of the Artin presentation of the
-braid group already in the corpus.
+define $\rho_n$. The far-commutation relation and the braid relation are the two relations proved by the induction on $n$ above, and the top-generator case reduces to Yang--Baxter through the coherence isomorphism. The result is a homomorphism $B_{m+1} \to \mathrm{Aut}(V^{\otimes(m+1)})$ out of the Artin presentation of the braid group.

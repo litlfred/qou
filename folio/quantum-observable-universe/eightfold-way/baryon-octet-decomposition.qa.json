@@ -1563,8 +1563,23 @@
         "reviewed_at": "2026-12-10T23:33:22.946Z",
         "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
         "notes": "Re-review after SM-0 cut (#13372): only the pointer sentence to prop:borromean-decuplet was removed (now rem:baryon-decuplet-pointer). Statement, scope note and weight table unchanged; the 2026-12-07 re-review pass (scoped statement vs OctetWeightDegeneracy) still applies."
+      },
+      {
+        "field_hash": {
+          "md": "d449c80a9375",
+          "ts": "178ad01495c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:54.119Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:20,25 'machine-checked' became 'proved' in the Scope note; the note still says the decomposition is cited Schur--Weyl duality, the weight table comes from the subtraction count, what is proved starts from that table, and the diquark identities are proved on an explicit two-dimensional model of S^(2,1). Statement, proof and Lean (QOU/EightfoldWay/OctetWeightDegeneracy.lean:138 weight_function_cannot_separate_lambda_sigma0) unchanged, so the 2026-12-10 pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-10T23:33:22.946Z"
+  "updated_at": "2026-12-14T21:12:54.119Z"
 }

@@ -34,9 +34,25 @@
         "reviewed_at": "2026-12-08T00:52:04.898Z",
         "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
         "evidence": "LightNucleiV3BondDeficitClosedForm.lean:621-646 states item 1 (t3,t4 computed as Markov traces lean:276-281, difference, one-row locus) and item 2 (cleared defect -(3+h^2), cleared t3,t4, 1-r2 closed form over field with units, exact h^6 remainder giving 3/4,13/16 jet); q0 enclosure explicitly outside the proposition (md:18)"
+      },
+      {
+        "field_hash": {
+          "md": "1d7753dccd65",
+          "ts": "74e6ff4d1ca9",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:09.975Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) changed only the 'Evaluation at the input q_0' paragraph (light-nuclei-v3-bond-deficit.md:18): dropped ', with no Lean' (moved to a .ts author note). The paragraph still says the q_0 values are an evaluation of the item-2 closed form and not part of the proposition; the proof block (light-nuclei-v3-bond-deficit-proof.md:18) keeps it outside the proof. Items 1-2 unchanged and still match lightNuclei_v3_bond_deficit_package (lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean:500). Lean file unchanged vs main."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:52:04.898Z",
+  "updated_at": "2026-12-14T21:12:09.975Z",
   "source_hashes": null
 }

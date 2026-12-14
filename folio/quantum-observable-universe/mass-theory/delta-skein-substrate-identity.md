@@ -23,7 +23,7 @@ $$
   \;}
 $$
 
-This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, recorded in the witness file, with no calibration to the proton or neutron individually.
+This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, with no calibration to the proton or neutron individually.
 
 ## Normalisation
 

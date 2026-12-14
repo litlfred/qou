@@ -16,8 +16,25 @@
         "reviewed_at": "2026-12-09T23:26:56.450Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.Knot.FigureEightComplexVolume (FigureEightComplexVolume.lean:109-280, sorry-free): items 1-5 (V41(0) = 2*Cl_2(pi/3), V41(-u)=V41(u) and zero cubic coefficient nzPoly41_no_u3, imV41 = kappa*(Re^2 u - Im^2 u) with imV41_pos_iff / neg_iff / zero_on_diagonal, signflip_forces_diagonal_cross, and imV41_le_cuspModulus_reSq / imV41_leading_unreachable_of_lt)."
+      },
+      {
+        "field_hash": {
+          "md": "952be8205fe2",
+          "ts": "2d40e9a27ed7",
+          "lean": "6a6aef271b40",
+          "lean_statement": "15c9db4bb538"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:36.354Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Change (line 42): this branch removed 'and is not formalised' from the sentence on identifying tau from the A-polynomial (moved to .ts); this re-review restores the scope in mathematical words: 'is computational and is not part of the proposition'. Items 1-5 and the proof (lines 1-30) are unchanged; they involve only kappa = sqrt3/4 and Vol(4_1), matching QOU.Knot.FigureEightComplexVolume.imV41 (lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume.lean). Earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-09T23:26:56.450Z"
+  "updated_at": "2026-12-14T21:14:36.354Z"
 }

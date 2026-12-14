@@ -14,8 +14,7 @@ $$
 *Proof.* Both edge equations are :refterm[polynomial]{#polynomial} identities modulo $w^2 - w + 1$, so they reduce to
 the minimal polynomial $w^2 - w + 1$ of the shape over $\mathbb{Q}$, whose splitting field is
 $\mathbb{Q}(\sqrt{-3})$. The other two dihedral angles are also $\pi/3$, since
-$1/(1-w) = w$ and $1 - 1/w = w$ for this $w$; that is a one-line computation and not stated in the
-formalisation. The shape lies on the unit
+$1/(1-w) = w$ and $1 - 1/w = w$ for this $w$; that is a one-line computation. The shape lies on the unit
 circle, where the [Kummer–Bloch–Wigner identity](#thm:kummer-bloch-wigner-identity) gives the
 volume of one tetrahedron as $\mathrm{Cl}_2(\arg w) = \mathrm{Cl}_2(\pi/3)$ with no radial
 argument; there are two tetrahedra. $\square$

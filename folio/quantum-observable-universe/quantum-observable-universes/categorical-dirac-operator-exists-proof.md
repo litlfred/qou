@@ -10,7 +10,7 @@ $$
 $$
 where both coefficients simplify by $q q^{-1} = 1$. This holds for every categorical Dirac operator, not only the one just built, since it uses only the defining condition and the unit relation. That is property 1.
 
-**Uniqueness.** Suppose $q\,E = N + (q - 1)\,P$. Since $q^{-1}q = 1$, we have $E = q^{-1}(q\,E) = q^{-1}N + q^{-1}(q - 1)\,P = q^{-1}N + (1 - q^{-1})\,P$. So any solution is the defining combination; as $\mathcal{D}_\nabla$ is itself a solution by property 1, every solution equals $\mathcal{D}_\nabla$. That is property 2: the equation $q\,\mathcal{D} = N + (q - 1)P$, which involves no inverse, characterises the Dirac morphism once $q$ is known to be a unit.
+**Uniqueness.** Suppose $q\,E = N + (q - 1)\,P$. Since $q^{-1}q = 1$, it follows that $E = q^{-1}(q\,E) = q^{-1}N + q^{-1}(q - 1)\,P = q^{-1}N + (1 - q^{-1})\,P$. So any solution is the defining combination; as $\mathcal{D}_\nabla$ is itself a solution by property 1, every solution equals $\mathcal{D}_\nabla$. That is property 2: the equation $q\,\mathcal{D} = N + (q - 1)P$, which involves no inverse, characterises the Dirac morphism once $q$ is known to be a unit.
 
 **The undeformed value.** If $q = 1$, the unit relation reads $1 \cdot q^{-1} = 1$, so $q^{-1} = 1$. The coefficient $1 - q^{-1}$ of the Reeb term vanishes and $\mathcal{D}_\nabla = N$, which is property 3. The Reeb term is thus purely a deformation effect: it enters with weight $1 - q^{-1}$, which vanishes exactly when $q^{-1} = 1$.
 

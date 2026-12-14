@@ -14,9 +14,10 @@ export default proposition({
     "prop:kron-reduction",
     "prop:discrete-quantum-pressure",
   ],
-  cites: ["curtis-ingerman-morrow1998", "dorfler-bullo2013"],
+  cites: ["curtis-ingerman-morrow1998", "dorfler-bullo2013", "yekutieli2015"],
   tags: ["quantum-pressure", "boundary", "frobenius", "kron-reduction", "electrical-network", "dirichlet-to-neumann"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): (Yekutieli; `MathlibExt/NonAbelianStokes.lean`); gauge- and basepoint-invariance: `classFun_gaugeHol_closed`; not determined by face holonomies: `perm3_fixCount_product_not_determined`." },
     {
       kind: "note",
       date: "2026-12-07",

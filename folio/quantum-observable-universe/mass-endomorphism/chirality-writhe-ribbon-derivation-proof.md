@@ -12,7 +12,7 @@ which is defined whenever $U := \mathrm{tr}_M(\beta) = \sum_\lambda y_\lambda\ch
 [Hoefsmit's seminormal form](#prop:hoefsmit-seminormal-form) (the seminormal modules are the irreducible $H_n(q)$-modules \cite[Thm. 3.23]{ram1997}), with basis $v_T$ indexed by the
 standard tableaux $T$ of shape $\lambda$, and write $c_T(k)$ for the content of the box
 holding $k$. The multiplicative Jucys–Murphy elements are $L_1 = 1$ and
-$L_{k+1} = \sigma_k L_k \sigma_k$. We show by induction on $k$ that $L_k v_T = q^{2c_T(k)} v_T$.
+$L_{k+1} = \sigma_k L_k \sigma_k$. The claim, proved by induction on $k$, is $L_k v_T = q^{2c_T(k)} v_T$.
 For $k = 1$ the entry $1$ sits in the corner box, of content $0$. For the step, fix $T$ and
 let $x = c_T(k)$, $y = c_T(k{+}1)$, $\rho = y - x$. If the swap $s_k T$ is not standard,
 $\sigma_k$ acts on $v_T$ by $a_{\pm 1}$, that is by $q$ when $\rho = 1$ and by $-q^{-1}$ when
