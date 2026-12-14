@@ -1,16 +1,17 @@
-import QOU.BringsSurface.HypermapCochainTrace
+import QOU.BringsSurface.HypermapCycles
 import QOU.BringsSurface.S5GenusFourSignature
 
 /-!
-# `QOU.BringsSurface.S5H1Character` — the character of `H¹` of a genus-4 `S₅`-hypermap
+# `QOU.BringsSurface.S5H1Character` — the Lefschetz count of a genus-4 free `S₅`-hypermap
 
 Thread "Close remaining Bring surface gaps" (2026-12-14), bean `qou-w8es` (gap G3); parent
 `qou-qhcr`. Stage S4 of the preregistered H¹ bridge, Addendum 1 of
 `docs/audits/2026-12-14-s5-genus-four-signature.md`.
 
-`HypermapCochainTrace.trace_H1` gives, for a symmetry `h` of a connected hypermap,
-`tr(h | H¹) = 2 − (fixed black + white + face cells) + (fixed darts)`. This file counts the fixed
-cells of `g ∈ S₅` on a free `S₅`-hypermap and closes the bridge:
+For a symmetry `h` of a connected hypermap, the Hopf trace formula gives
+`tr(h | H¹) = 2 − (fixed black + white + face cells) + (fixed darts)` (`BringH1Standard`,
+`HypermapCochain.trace_H1`). This file is the ring-free half of the bridge: it counts the fixed
+cells of `g ∈ S₅` on a free `S₅`-hypermap.
 
 * `sameCycle_lift_iff`: two sheets `(a, e)`, `(b, e)` of a voltage lift lie on one lifted cycle iff
   `a⁻¹ b` is a power of the local monodromy `m` at `e`.
@@ -18,12 +19,11 @@ cells of `g ∈ S₅` on a free `S₅`-hypermap and closes the bridge:
   cycles fixed by `g` number `#{a : a⁻¹ g a ∈ ⟨m⟩} / ord m`, i.e. `fixCount m (ord m) g`.
 * `sum_list_fc`: the product-one list of `genus0_product_one` meets every base cell once, so the
   total is the sum of `fixCount` over the branch data.
-* `free_hypermap_H1_character` (capstone): for a connected free `S₅`-hypermap of genus 4,
-  `tr(g | H¹(−; ℚ)) = 2ψ(g)` for **every** `g ∈ S₅`, `ψ` the character of `W ⊗ sgn`. At `g = 1`
-  this is `dim H¹ = 8`.
+* `free_hypermap_lefschetz`: for a connected free `S₅`-hypermap of genus 4 and **every**
+  `g ∈ S₅`, `2 − (fixed cells) + (fixed darts) = 2ψ(g)` in `ℤ`, `ψ` the character of `W ⊗ sgn`.
 
-With `ψ` of norm one (`ChevalleyWeilS5.psi_norm`), the `H¹` character is twice an irreducible
-character: the Chevalley–Weil decomposition `H¹ ≅ 2·(W ⊗ sgn)`, derived for map surfaces.
+`BringH1Standard.HypermapCochain.free_hypermap_H1_character` turns this into
+`tr(g | H¹) = 2ψ(g)` over any commutative ring. No rings, modules or matrices here.
 
 No `sorry`, no axiom, no `native_decide`, no `classical`. No measured value enters.
 
@@ -36,7 +36,7 @@ set_option linter.unusedSectionVars false
 namespace QOU.BringsSurface.S5H1Character
 
 open Equiv Function VoltageGraph VoltageLift
-open QOU.BringsSurface.HypermapCochainTrace
+open QOU.BringsSurface.HypermapCycles
 
 /-! ## 1. Lifted cycles over one base cycle -/
 
@@ -380,7 +380,7 @@ theorem signature_list (s : Sys S5 E) (e₀ : E)
 
 section Transport
 
-open QOU.BringsSurface.HypermapCochainTrace
+open QOU.BringsSurface.HypermapCycles
 
 variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
@@ -406,30 +406,26 @@ end Transport
 
 universe u
 
-open QOU.BringsSurface.HypermapCochainTrace QOU.BringsSurface.HopfTraceThreeTerm
-open LinearMap (trace ker)
+open QOU.BringsSurface.HypermapCycles
 open QOU.BringsSurface.ChevalleyWeilS5 (fixCount psi psi_one)
 
 theorem commute_of_equivariant {D : Type u} [MulAction S5 D] {π : Perm D}
     (hπ : Equivariant π S5) (g : S5) : Commute (MulAction.toPerm g : Perm D) π :=
   Equiv.ext fun x => (hπ g x).symm
 
-/-- **Stage 4, capstone: the character of `H¹` of a genus-4 free `S₅`-hypermap.** For a connected
-free `S₅`-hypermap of genus 4, the trace of every `g ∈ S₅` on its cellular `H¹(−; ℚ)` is `2ψ(g)`,
-where `ψ` is the character of `W ⊗ sgn`. At `g = 1` this is `dim H¹ = 8`. -/
-theorem free_hypermap_H1_character {D : Type u} [Fintype D] [DecidableEq D]
+/-- **Stage 4, the Lefschetz count of a genus-4 free `S₅`-hypermap.** For a connected free
+`S₅`-hypermap of genus 4 and every `g ∈ S₅`,
+`2 − (#fixed black + white vertices + faces) + #fixed darts = 2ψ(g)`, `ψ` the character of
+`W ⊗ sgn`. -/
+theorem free_hypermap_lefschetz {D : Type u} [Fintype D] [DecidableEq D]
     [MulAction S5 D] (hfree : IsFree S5 D) {σ τ : Perm D} (hσ : Equivariant σ S5)
     (hτ : Equivariant τ S5) (hconn : numComp σ τ = 1)
     (hg : numCycles σ + numCycles τ + numCycles (σ * τ) + 2 * 4 = Nat.card D + 2) (g : S5) :
-    trace ℚ (ker (d1 σ τ (K := ℚ)) ⧸ B1 (d0 σ τ (K := ℚ)) (d1 σ τ (K := ℚ)))
-        (gH1 (d0 σ τ (K := ℚ)) (d1 σ τ (K := ℚ))
-          (g0 _ (commute_of_equivariant hσ g) (commute_of_equivariant hτ g))
-          (pull (MulAction.toPerm g))
-          (g2 _ (commute_of_equivariant hσ g) (commute_of_equivariant hτ g))
-          (d0_g0 _ (commute_of_equivariant hσ g) (commute_of_equivariant hτ g))
-          (d1_g1 _ (commute_of_equivariant hσ g) (commute_of_equivariant hτ g))) =
-      2 * (psi g : ℚ) := by
-  rw [trace_H1 _ _ _ hconn]
+    (2 : ℤ) - ((fixN (cycPerm σ _ (commute_of_equivariant hσ g)) : ℤ)
+        + fixN (cycPerm τ _ (commute_of_equivariant hτ g))
+        + fixN (cycPerm (σ * τ) _
+            ((commute_of_equivariant hσ g).mul_right (commute_of_equivariant hτ g))))
+      + fixN (MulAction.toPerm g : Perm D) = 2 * psi g := by
   let E := orbitRel.Quotient S5 D
   letI : Setoid D := orbitRel S5 D
   letI hdec : ∀ x y : D, Decidable (x ≈ y) := fun x y =>
@@ -485,30 +481,29 @@ theorem free_hypermap_H1_character {D : Type u} [Fintype D] [DecidableEq D]
   · -- the identity: `dim H¹ = 8`
     subst h1
     have hcyc : ∀ (π : Perm D) (hc : Commute (MulAction.toPerm (1 : S5) : Perm D) π),
-        fixK (K := ℚ) (cycPerm π _ hc) = (numCycles π : ℚ) := by
+        fixN (cycPerm π _ hc) = numCycles π := by
       intro π hc
-      unfold fixK numCycles
+      unfold fixN numCycles
       rw [Finset.filter_true_of_mem, Finset.card_univ, ← Nat.card_eq_fintype_card]
       intro C _
       induction C using Quotient.inductionOn with
       | h x =>
         change cycPerm π _ hc (cyc π x) = cyc π x
         rw [cycPerm_cyc, MulAction.toPerm_apply, one_smul]
-    have hd : fixK (K := ℚ) (MulAction.toPerm (1 : S5) : Perm D) = (Nat.card D : ℚ) := by
-      unfold fixK
+    have hd : fixN (MulAction.toPerm (1 : S5) : Perm D) = Nat.card D := by
+      unfold fixN
       rw [Finset.filter_true_of_mem, Finset.card_univ, ← Nat.card_eq_fintype_card]
       intro x _
       rw [MulAction.toPerm_apply, one_smul]
     rw [hcyc, hcyc, hcyc, hd, psi_one]
-    have hq : ((numCycles σ + numCycles τ + numCycles (σ * τ) + 2 * 4 : ℕ) : ℚ) =
-        ((Nat.card D + 2 : ℕ) : ℚ) := by rw [hg]
+    have hq : ((numCycles σ + numCycles τ + numCycles (σ * τ) + 2 * 4 : ℕ) : ℤ) =
+        ((Nat.card D + 2 : ℕ) : ℤ) := by rw [hg]
     push_cast at hq ⊢
     linarith
   · -- `g ≠ 1`: no fixed darts, and the fixed cells are counted by the branch data
-    have hd : fixK (K := ℚ) (MulAction.toPerm g : Perm D) = 0 := by
-      unfold fixK
-      rw [Finset.card_eq_zero.2, Nat.cast_zero]
-      rw [Finset.filter_eq_empty_iff]
+    have hd : fixN (MulAction.toPerm g : Perm D) = 0 := by
+      unfold fixN
+      rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
       intro x _ hx
       exact h1 (hfree g x hx)
     have hh : (MulAction.toPerm g : Perm (Lift S5 E)) = e.permCongr (MulAction.toPerm g) := by
@@ -535,10 +530,9 @@ theorem free_hypermap_H1_character {D : Type u} [Fintype D] [DecidableEq D]
       exact (sum_list_fc s e₀ (hall e₀) L hcov g).symm
     have hz := lefschetz_eq_two_psi _ hp ho g h1
     rw [← hsum] at hz
-    have hq : (2 : ℚ) - ((N .P + N .T + N .M : ℕ) : ℚ) = 2 * (psi g : ℚ) := by exact_mod_cast hz
     rw [hd]
-    unfold fixK
-    rw [hcount .P σ _ hP, hcount .T τ _ hT, hcount .M (σ * τ) _ hM, ← hq]
+    unfold fixN
+    rw [hcount .P σ _ hP, hcount .T τ _ hT, hcount .M (σ * τ) _ hM, ← hz]
     push_cast
     ring
 
