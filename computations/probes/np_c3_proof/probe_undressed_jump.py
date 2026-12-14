@@ -1,8 +1,6 @@
-"""Undressed K-jump reading, U1-U3 (PREREGISTRATION-undressed-jump.md, commit 5cad8068b). Exact sympy; mpmath at q0."""
+"""Undressed K-jump reading, U1-U3 (PREREGISTRATION-undressed-jump.md, commit 5cad8068b). Exact sympy; values at q0 are closed forms in the exact rational q0 and Vol(4_1), evaluated once at the end."""
 import itertools, json, pathlib
 import sympy as sp
-import mpmath as mp
-mp.mp.dps = 50
 
 q = sp.symbols("q", positive=True)
 h = q - 1/q; two = q + 1/q
@@ -49,15 +47,16 @@ out["U2_ratio_(3):(2,1)"] = "1 : (t - 1)"
 diff = sp.simplify(trM - two*t/6)
 out["U3_trM_minus_pair_mean"] = str(sp.factor(diff))
 out["U3_series_in_(q-1)"] = str(sp.series(diff, q, 1, 4).removeO())
-q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-me = mp.mpf("0.51099895069")
-vol = 2*mp.clsin(2, mp.pi/3); hb = 1 - 1/q0
-ev = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 60)), 55)))
-fac3 = ev(sp.simplify(1*(q + 1/q)*(q**2 + 1 + q**-2)))
+q0 = sp.Rational("1.1099785827513808075916690956107688798744991218736")   # proton pin, exact rational
+me = sp.Rational("0.51099895069")                                         # MeV, comparison only
+vol = 2*sp.im(sp.polylog(2, sp.exp(sp.I*sp.pi/3))); hb = 1 - 1/q0       # Vol(4_1) = 2 Cl2(pi/3)
+at = lambda e: e.subs(q, q0)
+show = lambda e, n: str(sp.N(e, n))
+fac3 = at(1*(q + 1/q)*(q**2 + 1 + q**-2))
 had = 2*(vol/hb**2)*fac3/q0**3
-dmp = had*(abs(ev(two*t/6)) - abs(ev(trM)))*me
-out["U3_trM_at_q0"] = mp.nstr(ev(trM), 20)
-out["U3_pair_mean_at_q0"] = mp.nstr(ev(two*t/6), 20)
-out["U3_m_p_change_MeV"] = mp.nstr(dmp, 12)
+dmp = had*(sp.Abs(at(two*t/6)) - sp.Abs(at(trM)))*me
+out["U3_trM_at_q0"] = show(at(trM), 20)
+out["U3_pair_mean_at_q0"] = show(at(two*t/6), 20)
+out["U3_m_p_change_MeV"] = show(dmp, 12)
 pathlib.Path(__file__).with_name("result_undressed_jump.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str) + "\n")
 print(json.dumps(out, indent=2, ensure_ascii=False, default=str))
