@@ -265,3 +265,8 @@ expected value changed.
 3. Side observation, not edited: `rem:schrodinger-jet-coaction` writes `Ĥ_q = −½ℏ_q Δ_q + V_q`, while
    `obs:brane-tower-q-laplacian-decay` takes `Δ_q ≥ 0`. With a non-negative `Δ_q`, the kinetic term needs a
    plus sign.
+
+**Applied (owner card 17:11Z, *"Drop the t_P clause"*).** `def:q-heat-equation` keeps `∂_t u = −Δ_q u` as an
+independent definition with a formal time parameter; only the clause "`t` … in units of the Planck step
+`t_P(q) = q/(q − 1)`" is removed. The old text is in fsh-guts at 407cd7237a. The Lean `QOU.QHeatEquation` never
+used `t_P`, so nothing downstream moves.
