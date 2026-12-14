@@ -231,3 +231,17 @@ None of these is a production candidate without an owner card. Items 1 and 2 are
   - The decay medians want more: Q_α worsens from 18.4 to 20.3 %, and Q_β from 9.6 to 10.5 %.
 
   No single exponent satisfies both, so a deformed-shape shell energy (Strutinsky at the deformed spectrum) remains the derivation to build. A tuned exponent would be a fit, and none is selected.
+
+## T14: U_q(3) ⊃ SO_q(3) q-oscillator shells (Addendum 11)
+
+`t14_q_oscillator.py`, witness `t14-q-oscillator.json`. Model-internal; no measured value enters.
+
+| q | 10 largest gaps (particle number) | Nuclear magic hits | δB ²⁰⁸Pb | δB ¹³²Sn |
+|---|---|---|---|---|
+| q₀ (primary) | 2, 58, 34, 8, 132, 106, 90, 18, 154, 178 | 2, 8 | −4.3 MeV | −9.2 MeV |
+| q₀^(1/2) (secondary, not selected) | 2, 8, 20, 92, 164, 50, 58, 114, 28, 138 | 2, 8, 20, 28, 50 | +0.02 MeV | +6.6 MeV |
+
+- **P14a fails at q₀.** Only 2 of 7 nuclear magic numbers appear. The q₀ gaps at 58, 34, 132, 106, 90 and 18 are the **metal-cluster** pattern, which is what the q-oscillator was built to describe. At q₀^(1/2), 5 of 7 appear, but 82 and 126 do not.
+- **P14b fails.** δB(²⁰⁸Pb) = −4.3 MeV at q₀, with the wrong sign and outside 8–16 MeV.
+- **Reading.** Without a spin–orbit term much stronger than the corpus C = −(q₀ − 1) ≈ −0.11ħω, a u_q(3) oscillator gives cluster magic numbers, not nuclear ones. This agrees with the literature: the cluster fits omit spin–orbit, and the nuclear paper adds its own.
+- **Staging.** Per the addendum, no arm_4 comparison arm is built. Whether a q-deformed spin–orbit term, in the so_q(3) Casimir, could supply the missing strength is open. The nuclear formula of Raychev et al. (1998) would be needed first.

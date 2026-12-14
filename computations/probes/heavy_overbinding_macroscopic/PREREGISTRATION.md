@@ -304,3 +304,15 @@ with l = n, n − 2, …, and [x] = (q^x − q^(−x))/(q − q⁻¹) (Bonatsos,
 - **Staging.** Only if P14a holds is the T14 shell energy put into arm_4 as a comparison arm, in place of the triangular table, keeping the production damping. That arm would be preregistered separately.
 
 **Status.** The u_q(3) spectrum is a cited model, and q = q₀ is an identification, not a derivation. Anything that holds is Conditional on that identification and on the C premise. Nothing is wired.
+
+## Addendum 12 (written 2026-12-14, after T14 and before T15 is run): Hahn–Exton (Jackson third-kind) q-Bessel well
+
+**Setup.** The corpus defines Jackson's first- and second-kind q-Bessel coefficients (`prop:jackson-q-bessel-contiguity-recurrence`) and names J_ν^(3) as the E_q(2) matrix coefficient. For a spherical well of radius R, the natural q-analogue of the classical levels j_{l+½,k} is the zeros of the Hahn–Exton function:
+J_ν^(3)(x; p) ∝ x^ν Σ_k (−1)^k p^(k(k+1)/2) x^(2k) / ((p; p)_k (p^(ν+1); p)_k), with 0 < p < 1.
+Its positive zeros are real and simple (Koelink–Swarttouw). Levels are ε ∝ x²_{l,k} + C·ħω·⟨ℓ·s⟩/(ħ²/2mR²), with R = λ̄_π·A^(1/3), A = 208 and C = −(q₀ − 1). The base is p = q₀^(−2), the Hecke convention in which (q;q) carries q² (primary). The secondary base p = q₀^(−1) is reported, labelled, and not selected.
+
+**T15a.** The particle numbers at the 10 largest gaps up to 184, as T14a, with ν = l + ½, l ≤ 12 and the first 8 zeros per l.
+- **P15a.** At p = q₀^(−2), at least 5 of {2, 8, 20, 28, 50, 82, 126} are among the 10 largest gaps.
+- **Staging.** A Strutinsky δB and any arm_4 arm follow only if P15a holds.
+
+The identification of q-Bessel zeros with well levels is a reading, not a derivation. Nothing is wired.
