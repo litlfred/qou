@@ -299,3 +299,25 @@ readings, and the write-up will say so.
 bond-letter difference times the cell counts: a few MeV, well below the ≈ 13 MeV of the virial half. So S3 softens the
 symmetry term and **fails**: the asymmetry residual rises above +1.56. It is run to settle whether any bond-count
 reading can carry the potential half. The test is the same as addendum 7's.
+
+## Addendum 9: isospin in the octahedral weight (arm S4), owner card 2026-12-14 22:41Z, pushed before it runs
+
+Owner chose "Isospin in the octahedral weight". The octahedron is the one cell treated as isospin-blind in S1–S3.
+
+**Rule, from the 2026-12-05 octahedral Turaev–Viro probe (no new choice).** That probe reads "opposite corners of the
+same colour" as the diagonal carrying the trivial label k = 0, and gives Z_same (k = 0 term) and Z_full (the sum over
+k). Read colour as isospin. An octahedron whose three diagonals all join same-isospin corners weighs Z_same; any other
+octahedron weighs the rest, Z_full − Z_same. In tetrahedron units at j = 1 (n = ln Z / ln W_tet, the probe's own
+map): n_same = 2.4942, n_mixed = ln(Z_full − Z_same)/ln W_tet = 2.8755. O1 used n_full = 2.2647 for every octahedron.
+On production's ordered layering every octahedron is "same colour" (the equatorial pair shares a z layer; the polar
+pair has z = c ± 1, the same parity), which is a consistency check on the reading.
+
+**Mean-field arm S4.** With proton occupancy p on every site, a diagonal is same-isospin with probability
+s = p² + q² = (1 + δ²)/2. So E_oct(p) = w_tet·Σ caps·[n_same·s³ + n_mixed·(1 − s³)], and only its δ-dependence
+enters: ΔE_oct = (n_mixed − n_same)·w_tet·Σ caps·(s(δ)³ − ⅛). Added to S3's mean-field cell ΔE before the same
+(D, D²/A) regression; symmetry replaced as in S3; a_vol, a_surf as O1.
+
+**Predictions.** Right sign (n_mixed > n_same, so asymmetry, which makes more same-colour diagonals, costs binding).
+Size: 0.381 × 3.39 MeV × (3/8) per octahedral cell with cap 1, about one cell per nucleon, so c_S(oct) ≈ 0.3–0.5 MeV,
+and S4's total c_S ≈ 5.5 MeV, far below the ≈ 14.7 needed. **S4 fails** as S3 did. The bound behind this: any rule that
+keeps each octahedron's weight between the j = 1 values n_same and n_mixed gives at most about 0.5 MeV.
