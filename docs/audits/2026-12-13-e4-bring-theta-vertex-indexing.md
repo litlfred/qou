@@ -203,6 +203,8 @@ freeness, and the finite orders in B_n/Z.
   image of rank up to 5, where A5 ⊂ GL(4, ℤ) can act and Hom_{A5} is non-zero
   rationally. Whether such an image can be realised with the normaliser acting through
   A5 is not settled.
+  *Correction (§8):* "rank up to 5" is wrong. A free abelian subgroup of B_n has rank at
+  most cd(B_n) = n − 1, so 3 for n = 4, and §8 shows abelian images vanish for n ≤ 5.
 - n = 5 and n = 6, the first braid groups with periodic braids of order 5 (δ in B_5,
   ε in B_6). Here claim (a) fails, so a non-abelian equivariant map is possible in
   principle.
@@ -256,3 +258,62 @@ cited; the group theory is in Lean.
 than the centre. These are reducible images, for example a braid on n strands acting
 only on a sub-bundle of strands, or abelian images. For n = 3 this case is closed
 (claim b). For n ≥ 4 it is not.
+
+## 8. Reducible images: abelian images, and what can commute with the image (Addendum 4)
+
+Owner: "Work it". Preregistered in
+[Addendum 4](../../computations/probes/bring_theta_vertex_e4/PREREGISTRATION.md).
+G = f(π1 X) is the image of an A5-equivariant map. §7 excluded C(G) = Z(B_n); here
+C(G) is larger.
+
+**Literature.**
+
+- González-Meneses and Wiest, *On the structure of the centralizer of a braid*, arXiv
+  math/0305156.
+  - Prop. 4.1: the centraliser of a pseudo-Anosov braid is ℤ².
+  - Thm 3.2, 3.4 and Cor. 3.6, after Bessis–Digne–Michel: the centraliser of a
+    non-central periodic braid is the braid group B_d(D*) of an annulus on d < n
+    strands.
+- Arnold 1970, also Fox–Neuwirth 1962: cd(B_n) = n − 1, so a free abelian subgroup of
+  B_n has rank at most n − 1.
+
+| test | prediction | result |
+|---|---|---|
+| T12: multiplicity of V4 in H1 ⊗ ℚ restricted to A5 | 2 | **2** (V4 irreducible; so A5-stable quotients have dimension 0, 4 or 8) |
+| T13: e ∘ f = 0 (from T8: e ∘ f is A5-invariant) | yes | **yes**: every equivariant f lands in [B_n, B_n] |
+
+**Claim (c): abelian images vanish for n ≤ 5.**
+
+1. Suppose G is abelian. B_n is torsion-free, so G is free abelian.
+2. A5 acts on G by conjugation through the b_δ. This is well defined, because C(G)
+   acts trivially on G, and π1 X acts trivially because G is abelian.
+3. f maps H1 onto G equivariantly, so G ⊗ ℚ is an A5-quotient of 2·V4. By T12 its rank
+   is 0, 4 or 8, and it has no fixed vector.
+4. A central element of G would be a fixed vector, so G ∩ Z(B_n) = 1. Then
+   G × Z(B_n) is free abelian of rank rk G + 1 ≤ n − 1.
+5. A non-zero G has rank at least 4, so n ≥ 6.
+
+**Claim (d): if G is non-abelian, C(G) contains no pseudo-Anosov braid.** The centraliser
+of such a braid is abelian and would contain G.
+
+**Consequence for n ≤ 5.** The remaining case has three conditions:
+
+- G is non-abelian;
+- every element of C(G) is periodic or reducible;
+- C(G) is strictly larger than the centre.
+
+If C(G) contains a non-central periodic p, then G lies in C(p) ≅ B_d(D*) with d < n.
+For n = 4 that leaves only p conjugate to δ² (d = 2), because the other periodic
+centralisers are cyclic. The obstacle to an induction on n is that the b_δ need not
+centralise p. They only normalise C(G), and C(G) may contain several conjugates of p.
+
+**Status.**
+
+- Abelian images are excluded for n ≤ 5, a scope (b) negative. The invariants are
+  cd(B_n) and the absence of a trivial A5 part in H1.
+- Non-abelian images with a periodic or reducible centraliser are **open** for
+  n ≥ 4.
+- Abelian images are open for n ≥ 6. A route for n = 6 is through
+  Birman–Lubotzky–McCarthy: the normaliser permutes the at most n − 2 interior
+  reduction curves, which is too few for A5 to move. That argument is not written out
+  here.
