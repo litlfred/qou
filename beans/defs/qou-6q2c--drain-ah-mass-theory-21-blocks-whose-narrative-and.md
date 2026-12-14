@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T23:30:26Z
-updated_at: 2026-12-14T13:58:19Z
+updated_at: 2026-12-14T15:03:22Z
 ---
 
 Claimed by session cse_01Qmmkt6GDuj7Rv61te1Yp3G, thread 'Drain mass-theory proofs, blocks a–h' (claude.ai/code/session_01Qmmkt6GDuj7Rv61te1Yp3G), 2026-12-07T23:45Z. Scope: mass-theory blocks a–h in docs/audits/result-completeness-baseline.json (agreement disagree). Excluded: blocks touched by open PRs #13027, #13061, #13189.
@@ -64,3 +64,6 @@ Also noted: binding-error-amplification.lean has a second theorem using AME/CODA
 
 ## Batch 4 (2026-12-14, owner: "Work those")
 Claimed on branch claude/mass-theory-ah-fixes-b4-1214: canonical-closure-torus-chain, confinement-nf-partial-proof, confinement-sdp, exterior-square-borromean, content-genfun-palindromic, feynman-eigenbasis-decomposition, hoefsmit-seminormal-form, chirality-writhe-ribbon-derivation, borromean-markov-trace-closed-form. The other 14 of the older 21 were fixed by siblings by 2026-12-11.
+
+
+Batch 4 done 2026-12-14: PR #14269 (all 9 independently passed; gates clean). Handed to the merge steward.
