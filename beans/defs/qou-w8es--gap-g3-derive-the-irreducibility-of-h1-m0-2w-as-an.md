@@ -58,3 +58,5 @@ Irreducibility follows from the signature via Chevalley-Weil; on the S5 route G3
 
 
 2026-12-14 (PR #14236, commit d2f71bf59): H1 bridge closed for map surfaces. QOU/BringsSurface/S5H1Character.lean `free_hypermap_H1_character`: connected free S5-hypermap of genus 4 => tr(g | H1(-;Q)) = 2psi(g) for every g, dim H1 = 8 (with HopfTraceThreeTerm.hopf_trace and HypermapCochainTrace.trace_H1). Sorry-free, standard axioms. Character-level Chevalley-Weil H1 = 2(W x sgn) for map surfaces; no H1-irreducibility hypothesis needed. STILL OPEN: Riemann surface -> hypermap (qou-gu23), G2 (S5 base symmetry, owner-named choice). Strangler field-class/pre-transcription crossings await owner card. Keep open.
+
+2026-12-14 (PR 14236, 5bf4c750a): the H¹ bridge was restated ring-first, per the owner's "Then restate. Not an exception." `HypermapCochain.free_hypermap_H1_character` now holds over a commutative ring, and `free_hypermap_H1_character_rat` gives the ℚ case. Both are sorry-free. This covers map surfaces only. The analytic step (a Riemann surface to a hypermap) is still open in qou-gu23, so this bean stays open.
