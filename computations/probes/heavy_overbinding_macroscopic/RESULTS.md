@@ -273,3 +273,30 @@ None of these is a production candidate without an owner card. Items 1 and 2 are
 - **P13b fails.** Under R, Q_α worsens to 21.3 % (bar 18.94 %) and Q_β to 10.5 % (bar 10.13 %).
 - **P13c holds.** F's binding median is worse than D0's (0.775 %).
 - **Reading.** The deformed-well shell energy does fix the Pb problem: Pb, nearly spherical, keeps its shell energy, while Hg and Po get the well's deformed value. But at arm_4's deformations it makes rare earths and actinides 3–5 MeV *more* overbound, and the decay medians get worse. So the fault is not only in the damping function. The deformations it is applied at are also suspect. arm_4's β₂ comes from the FCC polarisation profile, while the well selects its own β* (rare-earth median 0.35 in D18). Plan step 2 (arm_4's β₂ against the well's β*) is now the deciding test: if the two disagree in the rare earths, the deformation source is the next fault to fix.
+
+## T16: arm_4's deformation against the well's own (Addendum 13)
+
+`t16_beta_star.py` → `t16-beta-star.json`. `t13_arms.py Rs|Fs` (shell term at β*) → `t16_score.py` → `t16-at-beta-star.json`.
+
+| Group | n | Median β₂ (arm_4, FCC polarisation) | Median β* (well, zero stiffness) |
+|---|---|---|---|
+| Magic-adjacent | 58 | 0.006 | 0.05 |
+| Rare earths | 128 | 0.256 | 0.35 |
+| Actinides | 66 | 0.202 | 0.25 |
+| Hg, N 108–122 | 15 | 0.169 | 0.15 |
+| Pb, N 108–122 | 15 | 0.022 | 0.10 |
+| Po, N 108–122 | 15 | 0.127 | 0.15 |
+
+Over 2,150 bulk nuclides, Spearman ρ(β₂, β*) = 0.53. 12 % of β* values sit at the grid edge, 0.55.
+
+| Arm | Binding median | Q_α | Q_β | Pb Q_α | S | Rare earths ΔB | Actinides ΔB |
+|---|---|---|---|---|---|---|---|
+| D0 | 0.556 % | 18.4 % | 9.63 % | −3.43 | +1.43 | +7.6 | +30.1 |
+| R* | 0.826 % | 22.2 % | 11.95 % | +0.70 | −2.87 | +12.2 | +35.4 |
+| F* | 0.865 % | 24.8 % | 13.04 % | −0.66 | −0.62 | +11.8 | +35.4 |
+
+- **P16a holds.** In the rare earths, β* − β₂ = 0.094.
+- **P16b holds.** ρ = 0.53.
+- **P16c holds.** F* rare earths are at +11.8 MeV, compared with +10.3 under F.
+- **P16d holds.** R* Pb Q_α is +0.70 MeV.
+- **Reading.** The two deformation sources disagree materially. Using the shell's own zero-stiffness preference makes everything worse, because β* maximises the shell binding with nothing to oppose it. A consistent deformed-shell treatment therefore needs a **stiffness**: a macroscopic deformation energy minimised together with δE(β) (Brack et al. 1972). The corpus has no derived surface or Coulomb stiffness (`DeformedShellQuadrupole.lean` §1; `bw-mass-decomposition-dictionary`). That missing derivation, not the damping function or the well, is what blocks the deformed-shell route.

@@ -10,6 +10,9 @@ HERE = Path(__file__).resolve().parent
 NUC = HERE.parents[1] / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
+STAR = arm.endswith("s")  # T16b: shell term at the well's beta* (Addendum 13)
+BSTAR = {tuple(map(int, k.split(","))): v for k, v in json.loads((HERE / "t16-beta-star.json").read_text())["beta_star"].items()} if STAR else {}
+base = arm[:-1] if STAR else arm
 T = {}
 for c in range(4):
     for A, byb in json.loads((HERE / f"t13-dE-{c}.json").read_text()).items():
@@ -40,9 +43,11 @@ def ratio(z, n, b):
     return eb / e0
 
 def SHD(z, n, b2, sph, damp):
-    if arm == "D0":
+    if STAR:
+        b2 = BSTAR.get((z, n), b2)
+    if base == "D0":
         return sph * damp
-    if arm == "R":
+    if base == "R":
         r = ratio(z, n, b2)
         if r is None:
             STATS["fallback"] += 1
@@ -57,9 +62,11 @@ def SHD(z, n, b2, sph, damp):
     return -mp.mpf(e)
 
 def DSHQ(za, na, b2_i, b2_f, sh_i, sh_f, exp_mid):
-    if arm == "D0":
+    if STAR:
+        b2_i, b2_f = BSTAR.get((za, na), b2_i), BSTAR.get((za + 1, na - 1), b2_f)
+    if base == "D0":
         return (sh_f - sh_i) * exp_mid
-    if arm == "R":
+    if base == "R":
         ri, rf = ratio(za, na, b2_i), ratio(za + 1, na - 1, b2_f)
         if ri is None or rf is None:
             return (sh_f - sh_i) * exp_mid
