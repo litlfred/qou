@@ -1382,7 +1382,7 @@
 | [ex:self-dual-curvature](#ex:self-dual-curvature) | Self-duality of the curvature | Ch 4 | [`QOU.self_dual_curvature`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Propositions/QOU.self_dual_curvature) |
 | [ex:half-life-shell-worked](#ex:half-life-shell-worked) | Shell structure in half-lives: ${}^3\mathrm{H}$ and ${}^{14}\mathrm{C}$ as worked examples | Ch 16 | — |
 | [ex:single-magic-O18-diagram](#ex:single-magic-O18-diagram) | Single-magic illustration: $^{18}\mathrm{O}$ at $Z = 8$, $N = 10$ | Ch 16 | — |
-| [ex:nucleon-hecke-element-normal-form](#ex:nucleon-hecke-element-normal-form) | Six-term normal form and net of the nucleon | Ch 8 | — |
+| [ex:nucleon-hecke-element-normal-form](#ex:nucleon-hecke-element-normal-form) | Six-term normal form and Markov trace of the nucleon | Ch 8 | — |
 | [ex:spin-labels-su2](#ex:spin-labels-su2) | Spin decomposition of $\mathrm{Rep}(\mathrm{SU}(2))$ | Ch 3 | [`QOU.Examples.su2SpinLabels`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.SpinLabelsSu2/QOU.Examples.su2SpinLabels) |
 | [ex:rieffel-quotient-temperley-lieb](#ex:rieffel-quotient-temperley-lieb) | Temperley--Lieb trace-radical quotient on two-dimensional strands | Ch 3 | [`QOU.SchurWeyl.JimboKernelGeneric.traceQuotTLEquivComplex`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.JimboKernelGeneric/QOU.SchurWeyl.JimboKernelGeneric.traceQuotTLEquivComplex) |
 | [ex:nitrogen-14-threading](#ex:nitrogen-14-threading) | The ${}^{14}\mathrm{N}$ maximal braid shortcut vs ${}^{14}\mathrm{C}$ broken alternation | Ch 16 | — |

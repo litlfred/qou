@@ -179,3 +179,17 @@ neutron–proton family.
   and its witness quote the retired proposition in two `source` strings, and
   `computations/probes/c5_decomposition_probe.py` names it in a docstring. These are records of
   what those producers checked; changing them means re-running producers.
+
+## Batch 3 (2026-12-14)
+
+Done:
+- `prop:lepton-continuant-recurrence`: the net coefficient a_n + b_n is replaced by the two character values a_n + q b_n = q^n and a_n - q^-1 b_n = (-q^-1)^n (Lean `mv_character_symmetric`, `mv_character_antisymmetric`, generic CommRing, lean-direct clean) and the convention-D trace a_n + z_D b_n. Comparison table recomputed exactly (sympy at Q_50_DIGIT_STR).
+- `prop:delta-pre-archimedean` and its proof: Delta(net) replaced by the element difference x_n - x_p and, for the nucleons, tr_M(n - p).
+- `ex:nucleon-hecke-element-normal-form`: the net of the nucleon replaced by its Markov trace in characters.
+- `hadron-q-self-correction` family: no change; there "l_net" is the net signed-crossing count (exponent sum), which is a conjugacy invariant, not the augmentation.
+
+Parked for an owner decision:
+- `conj:q-beta-spectral-bridge` (+ proof, table): Form A is |Delta(net)| E0. In characters Form A becomes |tr_M(n - p)| E0 = 0.10624 E0 at q0 (0.4447 MeV), and the ratio A/(B) tends to 1/8 as q -> 1 (sympy limit), 0.156 at q0. Still refuted. Card posted: retire (recommended) vs restate.
+- Pauli witnesses (`def:witness-4he/8be/12c`, 24 library files under `QOU/MassTheory/PauliWitness/`, `witness-computation-method`): here "net" means sum_w c_w q^l(w), which is the trivial character, and tr_alt is the sign character. But both are evaluated after stripping the ad-hoc ideals I_8 and I_9, which are not two-sided ideals of H_A(q) compatible with characters, so F_Pauli depends on the reduction route. Under convention D the sign channel has y_(1^A) = 0 and does not enter the trace at all. Restating needs a decision on what the witness is meant to measure.
+- `conj:four-term-pair-nucleon`: net(p) = 0.999 and net(n) = 0.811 come from the Breit-Wheeler weights (a = 0.0487 fitted, b = 0.02 unsourced; producer `four_term_pair_nucleon_table.py`) and the construction predates the gamma-gamma ruling. A character restatement would recompute on fitted weights.
+- `conj:binding-qbeta-complex-volume` "net-route" paragraph and the remaining remarks and tables: next.
