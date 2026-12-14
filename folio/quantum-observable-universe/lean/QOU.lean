@@ -2701,6 +2701,10 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.OrbitLoop
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.Unordered
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FullRotation
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleCovering
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.CircleDegree
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationDegree
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationNontrivial
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues

@@ -203,12 +203,17 @@ Open item 4 asked to formalise the two inputs of §3 against Mathlib (pin `f897e
 | for a continuous monoid action and a loop `α` at `1`, the orbit loop `t ↦ α(t)·x` commutes up to homotopy rel endpoints with every loop at `x`: its class is central in `π₁(X, x)` | [`orbitLoop_central`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/OrbitLoop.lean) |
 | the loop rotating a configuration of `n` points of `ℂ` once about the origin is central in `π₁(UConf n ℂ, x)` (and lifts to a loop of `Conf n ℂ`: a pure braid) | [`fullRotation_central`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/FullRotation.lean) |
 | `D(x) = ∏_{i≠j}(xᵢ − xⱼ)` is invariant under relabelling, nonzero exactly on injective `x` (over a domain), and `D(c·x) = c^{n(n−1)} D(x)` | [`offDiagDisc_perm`, `offDiagDisc_ne_zero_iff`, `offDiagDisc_smul`](../../folio/quantum-observable-universe/lean/QOU/Core/ConfigurationDiscriminant.lean) (Core, any commutative ring) |
+| `Circle.exp : ℝ → S¹` is a covering map (Mathlib's `todo`), fibre `ℤ` | [`isCoveringMap_circleExp`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/CircleCovering.lean) |
+| the degree of a loop at `1` in `S¹` (end point of its lift, over `2π`) is a homotopy invariant | [`degree_eq_of_homotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/CircleDegree.lean) |
+| every loop homotopic to the full rotation of `n` points of `ℂ` has discriminant degree `n(n − 1)` | [`rotation_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationDegree.lean) |
+| for `n ≥ 2` the full rotation is not null-homotopic: a nontrivial central element of `π₁(UConf n ℂ)` | [`fullRotation_not_nullhomotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationNontrivial.lean) |
 
 Reading: with Chow's theorem (`Z(B_n) = ⟨Δ²⟩`, cited) and the cited `π₁(UConf_n ℂ) ≅ B_n`, the
-first line already places the rotation loop in `⟨Δ²⟩`. The discriminant `D : UConf_n ℂ → ℂ^×`
-sends the rotation loop to a loop winding `n(n − 1)` times, which is the exponent sum of
-`Δ² = (σ₁⋯σ_{n−1})^n`; since each `σᵢ` winds once, the rotation loop is `Δ²` itself and not a
-higher power. That last step needs winding numbers, so it stays cited with the rest. A cluster
+centrality line already places the rotation loop in `⟨Δ²⟩`. The discriminant phase
+`UConf_n ℂ → S¹` sends the rotation loop to a loop of degree `n(n − 1)` (now proved), which is
+the exponent sum of `Δ² = (σ₁⋯σ_{n−1})^n`; since each `σᵢ` has degree one, the rotation loop is
+`Δ²` itself and not a higher power. What stays cited in that step is only the identification
+`π₁ ≅ B_n` and the degree of a half-twist (which needs the half-twist loops, item 5 below). A cluster
 of `k + 1` points far from the others is the same statement in a small disc, pushed into
 `UConf_n` by an embedding; only the `k + 1 = n` case is written here.
 
@@ -217,10 +222,10 @@ products of paths, covering maps with path and homotopy lifting
 (`Mathlib/Topology/Homotopy/Lifting.lean`) and the open quotient by a group action. It has
 none of the following, and each one is on the path to `π₁(Conf_n(ℂ)/S_n) ≅ B_n`:
 
-1. **`π₁(S¹) ≅ ℤ` / winding numbers.** `IsCoveringMap Circle.exp` is a `todo` comment in
-   `Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean`. With it, the lifting library gives
-   the degree map; this is the smallest missing piece, and it would also turn the discriminant
-   paragraph above into a theorem (`n(n−1)` for the rotation, `1` for each `σᵢ`).
+1. **Winding numbers. Closed here.** `IsCoveringMap Circle.exp` was a `todo` comment in
+   `Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean`; it is now `isCoveringMap_circleExp`,
+   and with Mathlib's lifting library it gives the homotopy-invariant degree used above. (That
+   the degree is a group isomorphism `π₁(S¹) ≅ ℤ` is not written, as nothing here needs it.)
 2. **Quotients by free finite actions are coverings.** Mathlib gives an open quotient map, not
    `IsCoveringMap` for a free properly discontinuous action. Needed to pass from `Conf_n` to
    `UConf_n` (`1 → P_n → B_n → S_n → 1`).
@@ -236,13 +241,17 @@ none of the following, and each one is on the path to `π₁(Conf_n(ℂ)/S_n) �
    decomposition. The algebraic half (`B_n → π₁`, half-twists satisfy the braid relations)
    needs explicit homotopies in `Conf_n`, also not in Mathlib.
 
-Items 1 and 2 are each a modest Mathlib contribution; 3–5 are a multi-month formalisation
+Item 1 is closed here and item 2 is a modest Mathlib contribution; 3–5 are a multi-month formalisation
 project, and no proof assistant library we found contains this theorem (literature check: the
 Lean braid-group work, e.g. arXiv:2611.09787, is combinatorial; arXiv:2511.19142 computes `π₁`
 of the circle, torus, Klein bottle and `ℝP²` in its own computational-path framework, with no
 configuration spaces). **Verdict:** keep
 `π₁(Conf_n/S_n) = B_n` and "the rotation loop is exactly `Δ²`" cited; the centrality of the
-rotation loop and the discriminant's degree are now proved and narrow what the citation carries.
+rotation loop, its discriminant degree `n(n − 1)` and its nontriviality are now proved and narrow
+what the citation carries. Neither uploaded reference is importable: arXiv:2511.19142 postulates
+the circle as an axiomatic higher inductive type (`axiom Circle`), against the no-new-axiom
+rule, and arXiv:2611.09787's braid groups are a presentation on another Mathlib pin, with no
+topology.
 
 ## 4. What is missing, exactly
 
@@ -319,6 +328,6 @@ P1 as given) and no statement identifying the action's `n`-body sector with the 
 * `𝔰𝔩₃` colour tower and Markov weights (§2b reaches only its Hecke type).
 * No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
   hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
-* Topology of `Conf_n`: the identification `π₁(Conf_n/S_n) = B_n` and "rotation = `Δ²` exactly" stay cited; centrality of the rotation loop and the discriminant degree are proved (§3b), and §3b lists the five Mathlib gaps.
+* Topology of `Conf_n`: the identification `π₁(Conf_n/S_n) = B_n` and "rotation = `Δ²` exactly" stay cited; centrality of the rotation loop, `IsCoveringMap Circle.exp`, the degree, the rotation's degree `n(n − 1)` and its nontriviality are proved (§3b), and §3b lists the remaining Mathlib gaps.
 * That `1, e` span `End(V ⊗ V)` under the fusion rule, which would discharge the Kauffman-form
   hypothesis of `loopValue_cupCap` (§2e); the TL relations themselves are proved there.
