@@ -49,3 +49,26 @@ Scope (b) for the reduction and the channel identity; nothing wired, no scored r
 ## Not claimed
 
 N and E are not proved. No reading is selected by residual; the −1.33 % remainder is not touched.
+
+## Part 2: a Stokes reading of a 2p2n tetrahedron (owner 17:33Z, *"Preregister and test it"*, on premise N)
+
+Preregistration `computations/probes/np_c3_proof/PREREGISTRATION-tetra-stokes.md` (commit `aaab4d411`, pushed first).
+Probe `probe_tetra_stokes.py`, output `result_tetra_stokes.json` (sympy exact). Reading premise S: a face's nucleon
+labels sit on the strands as weights (`p ↦ u`, `n ↦ d`), so a face omitting a `p` is in `udd` and one omitting an `n` in `uud`.
+
+**Result: negative; all five predictions held.**
+
+| id | reading | result |
+|---|---|---|
+| S1 | additive Stokes (coboundary) `Σ(−1)ⁱ 𝔪̂(fᵢ)` | `0` for ppnn, pnnp, nppn, nnpp; `+2ε` for pnpn; `−2ε` for npnp. Depends on the vertex order, so it is not a property of the cell, and where it is nonzero it is `2ε` for the whole cell. |
+| S2 | unsigned face sum | `2(a + b)` for all six orders: symmetric under `p ↔ n`, no split. |
+| S3 | non-abelian Stokes, sector-projected faces `P_s V³`, all 24 product orders | the zero operator in every case: holonomies preserve sectors and the 2p2n boundary mixes two sectors. |
+| S4 | non-abelian Stokes, unprojected, `K^{⊗3}`-trace | one polynomial in `q`, the same for every labelling (`V³` commutes with `K^{⊗3}`). |
+| S5 | control: faces omitting a `p` minus faces omitting an `n`, halved | exactly `ε`, but only because the labels are used to pick sectors, which is premise N restated. |
+
+**What this says.** Every braid holonomy commutes with `K^{⊗3}`, so it keeps each weight sector separate. A Stokes
+functional that traces over the whole space (S2, S4) cannot see the isospin label. One that does see it (S1, S3, S5)
+sees it only through a boundary condition that picks the sector. That condition is N, in other words. So the
+tetrahedral Stokes reading does not derive N; it moves N to "a nucleon's boundary label selects its weight sector".
+Nothing is wired. Premise S, which puts nucleon labels on quark strands, crosses a layer; it was needed only to state
+the test.
