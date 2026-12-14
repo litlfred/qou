@@ -1,0 +1,51 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "muon",
+ "label": "def:muon",
+ "symbol": "μ⁻",
+ "kind": "lepton",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.muonWord"
+ ],
+ "word": {
+  "strands": 3,
+  "letters": [
+   1,
+   1,
+   1,
+   1,
+   -2
+  ]
+ },
+ "charge": null,
+ "antiparticle": "antimuon",
+ "generation": 1,
+ "comparison": [
+  "qou.library.codata-2022.muon-mass-energy-equivalent-in-mev"
+ ],
+ "dictionary": {
+  "tex": "\\mu^-",
+  "name": "muon",
+  "family": "lepton",
+  "rowKind": "word",
+  "closure": "T(2,4)",
+  "components": 2,
+  "lk": 2,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-11-28",
+   "key": "least-crossing"
+  },
+  "ladder": {
+   "lk": 2,
+   "column": "B3"
+  },
+  "markovOf": "w-boson",
+  "block": "def:muon",
+  "lean": [
+   "QOU.StandardModel.Particles.muonWord"
+  ],
+  "generation": 2,
+  "order": 2
+ }
+}

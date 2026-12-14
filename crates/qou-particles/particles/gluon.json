@@ -1,0 +1,31 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "gluon",
+ "label": "def:gluon",
+ "symbol": "g",
+ "kind": "gauge-boson",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.IsGluon"
+ ],
+ "element": "a common ad-eigenvector of the Jucys–Murphy elements on the (3,1) block of H₄(q)",
+ "word": null,
+ "charge": null,
+ "antiparticle": null,
+ "generation": null,
+ "comparison": [],
+ "dictionary": {
+  "tex": "g",
+  "name": "gluon octet",
+  "family": "gauge",
+  "rowKind": "block",
+  "idStatus": "Open",
+  "ruling": {
+   "date": "2026-12-01",
+   "key": "(3,1)"
+  },
+  "note": "not a single word; the word stays open (2026-11-22)",
+  "blockOf": "(3,1) of H_4",
+  "order": 26,
+  "block": "def:gluon"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "strange-quark",
+ "label": "def:strange-quark",
+ "symbol": "s",
+ "kind": "quark",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.strangeQuark"
+ ],
+ "word": null,
+ "charge": null,
+ "antiparticle": null,
+ "generation": 1,
+ "isospinWeight": -1,
+ "comparison": [],
+ "dictionary": {
+  "tex": "s",
+  "name": "strange quark",
+  "family": "quark",
+  "rowKind": "strand-weight",
+  "idStatus": "Defined",
+  "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+  "block": "def:strange-quark",
+  "weight2T3": -1,
+  "lean": [
+   "QOU.StandardModel.Particles.strangeQuark"
+  ],
+  "generation": 2,
+  "order": 22
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "electron",
+ "label": "def:electron-knot",
+ "symbol": "e⁻",
+ "kind": "lepton",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.electronWord",
+  "qou:QOU.StandardModel.Particles.StrandWeight.charge_electron"
+ ],
+ "word": {
+  "strands": 3,
+  "letters": [
+   1,
+   2,
+   1
+  ]
+ },
+ "charge": [
+  -1,
+  1
+ ],
+ "antiparticle": "positron",
+ "generation": 0,
+ "comparison": [
+  "qou.library.codata-2022.electron-mass-energy-equivalent-in-mev"
+ ],
+ "dictionary": {
+  "tex": "e^-",
+  "name": "electron",
+  "family": "lepton",
+  "rowKind": "word",
+  "closure": "T(2,2)",
+  "components": 2,
+  "lk": 1,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-11-21",
+   "key": "σ₀σ₁σ₀ ∈ B₃"
+  },
+  "ladder": {
+   "lk": 1,
+   "column": "B3"
+  },
+  "leanFlag": "The 2026-12-13 ruling makes the electron the class of σ₀² in B₂ (lepton label); Lean, the catalogue and the APIs move together once the owner confirms the migration.",
+  "block": "def:electron-knot",
+  "lean": [
+   "QOU.StandardModel.Particles.electronWord",
+   "electron_markovEquiv_hopf"
+  ],
+  "generation": 1,
+  "order": 0
+ }
+}

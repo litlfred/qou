@@ -1,0 +1,42 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "neutrino",
+ "label": "def:neutrino-knot",
+ "symbol": "ν",
+ "kind": "lepton",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.Lepton.word"
+ ],
+ "word": {
+  "strands": 2,
+  "letters": [
+   1
+  ]
+ },
+ "charge": [
+  0,
+  1
+ ],
+ "antiparticle": "antineutrino",
+ "generation": null,
+ "comparison": [],
+ "dictionary": {
+  "tex": "\\nu",
+  "name": "neutrino",
+  "family": "lepton",
+  "rowKind": "word",
+  "closure": "unknot",
+  "components": 1,
+  "framing": 1,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-12-07",
+   "key": "unknot with framing"
+  },
+  "open": "lepton number (2026-12-04)",
+  "leanFlag": "Lepton.neutrino = [] is stale (empty word)",
+  "block": "def:neutrino-knot",
+  "lean": [],
+  "order": 4
+ }
+}

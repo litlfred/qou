@@ -1,0 +1,54 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "neutron",
+ "label": "def:categorical-neutron",
+ "symbol": "n",
+ "kind": "baryon",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.neutronContent",
+  "qou:QOU.BraidKnot.borromeanBraidWord3"
+ ],
+ "word": {
+  "strands": 3,
+  "letters": [
+   1,
+   -2,
+   1,
+   -2,
+   1,
+   -2
+  ]
+ },
+ "content": [
+  "up-quark",
+  "down-quark",
+  "down-quark"
+ ],
+ "isospinWeight": -1,
+ "charge": null,
+ "antiparticle": "antineutron",
+ "generation": null,
+ "comparison": [
+  "qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev"
+ ],
+ "dictionary": {
+  "tex": "n",
+  "name": "neutron",
+  "family": "hadron",
+  "rowKind": "word",
+  "closure": "Borromean",
+  "components": 3,
+  "lk": 0,
+  "idStatus": "Defined",
+  "weights": [
+   "u",
+   "d",
+   "d"
+  ],
+  "block": "def:categorical-neutron",
+  "lean": [
+   "QOU.StandardModel.Particles.components_borromean"
+  ],
+  "order": 15
+ }
+}

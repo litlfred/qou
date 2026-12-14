@@ -1,0 +1,51 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "pion-plus",
+ "label": "def:pion",
+ "symbol": "π⁺",
+ "kind": "meson",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.pionPlus",
+  "qou:QOU.StandardModel.Particles.pionPlusWord"
+ ],
+ "word": {
+  "strands": 2,
+  "letters": [
+   1,
+   1
+  ]
+ },
+ "content": [
+  "up-quark",
+  "anti:down-quark"
+ ],
+ "charge": null,
+ "antiparticle": "pion-minus",
+ "generation": null,
+ "comparison": [
+  "qou.library.pdg-2024.pi-pm-mass"
+ ],
+ "dictionary": {
+  "tex": "\\pi^+",
+  "name": "pion π⁺",
+  "family": "hadron",
+  "rowKind": "word",
+  "closure": "T(2,2)",
+  "components": 2,
+  "lk": 1,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-12-01",
+   "key": "Meson = Hopf"
+  },
+  "ladder": {
+   "lk": 1,
+   "column": "B2"
+  },
+  "block": "def:categorical-meson",
+  "lean": [
+   "QOU.StandardModel.Particles.pionPlusWord"
+  ],
+  "order": 12
+ }
+}

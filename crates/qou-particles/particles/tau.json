@@ -1,0 +1,53 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "tau",
+ "label": "def:tau-lepton",
+ "symbol": "τ⁻",
+ "kind": "lepton",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.tauWord"
+ ],
+ "word": {
+  "strands": 3,
+  "letters": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   -2
+  ]
+ },
+ "charge": null,
+ "antiparticle": "antitau",
+ "generation": 2,
+ "comparison": [
+  "qou.library.pdg-2024.tau-mass"
+ ],
+ "dictionary": {
+  "tex": "\\tau^-",
+  "name": "tau lepton",
+  "family": "lepton",
+  "rowKind": "word",
+  "closure": "T(2,6)",
+  "components": 2,
+  "lk": 3,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-11-29",
+   "key": "T(2,6)"
+  },
+  "ladder": {
+   "lk": 3,
+   "column": "B3"
+  },
+  "markovOf": "z-boson",
+  "block": "def:tau-lepton",
+  "lean": [
+   "QOU.StandardModel.Particles.tauWord"
+  ],
+  "generation": 3,
+  "order": 3
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "w-boson",
+ "label": "def:w-boson",
+ "symbol": "W⁺",
+ "kind": "gauge-boson",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.wBosonWord"
+ ],
+ "word": {
+  "strands": 2,
+  "letters": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "charge": null,
+ "antiparticle": "w-minus",
+ "generation": null,
+ "comparison": [
+  "qou.library.pdg-2024.w-mass"
+ ],
+ "dictionary": {
+  "tex": "W^+",
+  "name": "W boson",
+  "family": "gauge",
+  "rowKind": "word",
+  "closure": "T(2,4)",
+  "components": 2,
+  "lk": 2,
+  "idStatus": "Conditional",
+  "condition": "conj:electroweak-higgs-torus-link-triplet",
+  "ladder": {
+   "lk": 2,
+   "column": "B2"
+  },
+  "block": "def:w-boson",
+  "lean": [
+   "QOU.StandardModel.Particles.wBosonWord"
+  ],
+  "order": 7
+ }
+}

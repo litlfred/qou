@@ -1,0 +1,49 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "antiproton",
+ "label": "def:antiparticle",
+ "symbol": "p̄",
+ "kind": "baryon",
+ "leanData": [],
+ "word": {
+  "strands": 3,
+  "letters": [
+   -1,
+   2,
+   -1,
+   2,
+   -1,
+   2
+  ]
+ },
+ "charge": null,
+ "antiparticle": "proton",
+ "generation": null,
+ "comparison": [],
+ "dictionary": {
+  "tex": "\\bar p",
+  "name": "antiproton",
+  "family": "hadron",
+  "rowKind": "word",
+  "closure": "Borromean",
+  "components": 3,
+  "lk": 0,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-12-07",
+   "key": "CP image"
+  },
+  "weights": [
+   "ū",
+   "ū",
+   "d̄"
+  ],
+  "antiparticleOf": "proton",
+  "note": "the Borromean closure is amphichiral: only the dual weights tell it from the particle",
+  "block": "def:antiparticle",
+  "lean": [
+   "QOU.StandardModel.Particles.antiparticleCP"
+  ],
+  "order": 18
+ }
+}

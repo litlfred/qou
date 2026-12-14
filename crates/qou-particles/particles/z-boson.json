@@ -1,0 +1,47 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "z-boson",
+ "label": "def:z-boson",
+ "symbol": "Z",
+ "kind": "gauge-boson",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.zBosonWord"
+ ],
+ "word": {
+  "strands": 2,
+  "letters": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "charge": null,
+ "antiparticle": null,
+ "generation": null,
+ "comparison": [
+  "qou.library.pdg-2024.z-mass"
+ ],
+ "dictionary": {
+  "tex": "Z",
+  "name": "Z boson",
+  "family": "gauge",
+  "rowKind": "word",
+  "closure": "T(2,6)",
+  "components": 2,
+  "lk": 3,
+  "idStatus": "Conditional",
+  "condition": "conj:electroweak-higgs-torus-link-triplet",
+  "ladder": {
+   "lk": 3,
+   "column": "B2"
+  },
+  "block": "def:z-boson",
+  "lean": [
+   "QOU.StandardModel.Particles.zBosonWord"
+  ],
+  "order": 9
+ }
+}

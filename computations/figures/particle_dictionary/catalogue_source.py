@@ -1,4 +1,4 @@
-"""Read the particle dictionary from the one source, crates/qou-particles/catalogue.json (owner card
+"""Read the particle dictionary from the one source, crates/qou-particles/catalogue.json and the per-particle files it links (owner card
 2026-12-14, "Catalogue, with a JSON Schema"), validated against schemas/particle-catalogue/.
 
 Returns the shape the figure, Lean and simulator generators use: rows in dictionary order with
@@ -8,16 +8,16 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 QOU = os.environ.get('QOU', os.path.abspath(os.path.join(HERE, '..', '..', '..')))
 CAT = os.path.join(QOU, 'crates/qou-particles/catalogue.json')
-SCHEMA = os.path.join(QOU, 'schemas/particle-catalogue/particle-catalogue.schema.json')
 BACK = {'rowKind': 'kind', 'idStatus': 'id_status', 'markovOf': 'markov_of', 'antiparticleOf': 'antiparticle_of', 'leanFlag': 'lean_flag',
         'weight2T3': 'weight_2T3', 'blockOf': 'block_of'}
 
 def pairs(letters): return [[abs(x) - 1, 1 if x > 0 else -1] for x in letters]
 
-def validate(cat):
-    import jsonschema
-    errs = list(jsonschema.Draft202012Validator(json.load(open(SCHEMA))).iter_errors(cat))
-    if errs: raise SystemExit('catalogue.json fails its schema: ' + '; '.join(f"{list(e.absolute_path)}: {e.message}" for e in errs[:5]))
+def _catalogue():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('load_catalogue', os.path.join(QOU, 'crates/qou-particles/load_catalogue.py'))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod.load(validate=True)  # the index and every particle file, checked against their schemas
 
 def row(pid, word, dd):
     r = {'id': pid}
@@ -31,7 +31,7 @@ def row(pid, word, dd):
     return r, dd['order']
 
 def load():
-    cat = json.load(open(CAT, encoding='utf-8')); validate(cat)
+    cat = _catalogue()
     rows = [row(p['id'], p.get('word'), p['dictionary']) for p in cat['particles'] if 'dictionary' in p]
     rows += [row(r['id'], r.get('word'), r['dictionary']) for r in cat.get('dictionaryRows', [])]
     rows = [r for r, _ in sorted(rows, key=lambda x: x[1])]
