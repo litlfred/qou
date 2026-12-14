@@ -2074,6 +2074,7 @@ import QOU.Nuclear.LightNucleiV3BondDeficitClosedForm
 import QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference
 import QOU.Nuclear.LoweringBijectiveEveryN
 import QOU.Nuclear.LoweringIntertwinerChargeSymmetry
+import QOU.Nuclear.ArrangementComplementSymmetry
 import QOU.Nuclear.MBetaV21Spectrum
 import QOU.Nuclear.McPhailSnyderBridgeExclusion
 import QOU.Nuclear.MeridianLinearBarOdd
