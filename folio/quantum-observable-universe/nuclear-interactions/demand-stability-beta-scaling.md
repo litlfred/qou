@@ -23,7 +23,7 @@ $$
   = \mathbf{1} - h\,C_{nn}.
 $$
 
-In both cases a repeated same-type crossing reduces to a combination of one crossing and the identity. This is why iterated same-type nucleon pairs are expected not to increase the NF complexity beyond linear growth in the number of nucleons; that growth bound is not proved here.
+In both cases a repeated same-type crossing reduces to a combination of one crossing and the identity. This is why iterated same-type nucleon pairs are expected not to increase the NF complexity beyond linear growth in the number of nucleons; that growth bound is pending.
 
 ## Multi-precision $(Z, N)$ grid evaluation
 

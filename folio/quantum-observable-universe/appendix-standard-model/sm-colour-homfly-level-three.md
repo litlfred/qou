@@ -67,7 +67,7 @@ $\mathrm{End}\bigl((K^N)^{\otimes n}\bigr)$, the $U_q(\mathfrak{gl}_N)$ commutan
 formula \cite{wenzl1988}, as restated by Orellana \cite{orellana1998}, and the quantum Schur–Weyl
 decomposition
 $(K^N)^{\otimes n} = \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N} L^N_\lambda \otimes V_\lambda$
-\cite{crampe-poulain-dandecy2020}. That identification is literature, not proved here. At $N = 3$
+\cite{crampe-poulain-dandecy2020}. That identification is cited from the literature; its Lean statement is pending. At $N = 3$
 the surviving shapes at $n = 3$ are $(3)$, $(2,1)$ and $(1,1,1)$, matching
 $(K^3)^{\otimes 3} = \mathrm{Sym}^3 \oplus 2\cdot\mathrm{ad} \oplus \Lambda^3$ of
 [the three-strand commutant](#prop:sm-colour-schur-weyl-commutant). The colour singlet $\Lambda^3$
