@@ -216,3 +216,27 @@ Wigner-like cost per swap, not a D²/A symmetry energy.
 * **Reading.** Read on the ordered sublattice, the cell count's isospin dependence is the wrong shape to be the
   potential half of the symmetry term. A D²/A shape needs the cost per swap to fall as 1/A, which an ordered,
   fixed-site isospin assignment cannot give.
+
+## 12. Arm S3: the same cells with delocalized isospin (addendum 8)
+
+Witness `arm-S3.json`. The mean-field cell count gives the D²/A shape as predicted: c_W = 0.005 MeV (zero to fit noise),
+c_S = **5.12 MeV**, regression rms 0.75 MeV. The diagnostic with a surface shape is c_S = 6.25 with −7.15·D²/A^(4/3),
+rms 0.37 MeV. The ratio ΔE·A/D² is 5.27–5.29 on A = 312 and 4.73 on A = 104.
+
+| Arm | Binding | Q_α | Q_β (1009 / 1013) | κ_S | Three-term residual (vol, surf, asym); rms |
+|---|---|---|---|---|---|
+| O1 | 2.33 % | 47.8 % | 25.4 / 25.5 % | 0.086 | −0.30, +2.33, +1.56; 1.97 MeV |
+| S3 | 4.47 % | 60.0 % | 109.2 / 108.7 % | 0.434 | −0.31, +2.46, +6.78; 1.90 MeV |
+
+**S3 fails, as predicted**: the cells carry about 5 MeV of potential symmetry, where the virial half supplies about
+13 MeV and the residual asks for about 1.6 MeV more than that.
+
+**What arms S1–S3 settle together.** Read either way, the bond letter cannot be the potential half of the symmetry
+term.
+* Read on the ordered sublattice, its isospin cost has the wrong shape: it is linear in D.
+* Read delocalized, it has the right shape but about a third of the size.
+
+So the about 14.7 MeV of potential symmetry the data ask for, on top of the kinetic a_kin·D²/A, has to come from
+somewhere outside the pair, face, tetrahedron and hinge cells. Candidates still to try: the isospin dependence of the
+octahedral weight (taken as Z-independent here), and the D-dependence of the Fermi momentum in the kinetic surface
+term.

@@ -29,7 +29,7 @@ NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
 arm = sys.argv[1]
-ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2")
+ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2", "S3")
 assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
@@ -41,8 +41,8 @@ _JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.wit
 _JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
 _OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
 JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
-NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2") else arm)
-SYM = arm if arm in ("S1", "S2") else None  # addendum 7: cell-count symmetry term
+NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3") else arm)
+SYM = arm if arm in ("S1", "S2", "S3") else None  # addendum 7: cell-count symmetry term
 
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
@@ -102,9 +102,9 @@ if NEFF is not None:
 if SYM is not None:
     # Addendum 7. Keep the heavy-shell spline in Z; regress Delta E_cell(A, D) = E(A, A/2) - E(A, (A-D)/2) on (D, D^2/A).
     edits.append(("        if ac == 4:\n            b_k4_tfcg = eval_poly_continuous(p_tfcg, two)\n",
-                  "        _H.setdefault('polys', {})[ac] = p_tfcg\n        if ac == 4:\n            b_k4_tfcg = eval_poly_continuous(p_tfcg, two)\n"))
+                  "        _H.setdefault('polys', {})[ac] = p_tfcg\n        _H.setdefault('comps', {})[ac] = (comp, sh_tfcg)\n        if ac == 4:\n            b_k4_tfcg = eval_poly_continuous(p_tfcg, two)\n"))
     edits.append(("    _H['a_vol'] = a_vol_tfcg\n",
-                  "    _H['a_vol'] = a_vol_tfcg\n    _cW, _cS = _SYMFIT(_H, eval_poly_continuous)\n"))
+                  "    _H['a_vol'] = a_vol_tfcg\n    _cW, _cS = _SYMFIT(_H, eval_poly_continuous, (b_pair, b_like, w_face, w_tet, w_hinge))\n"))
     _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
     _cell = "(_cW * d_iso + _cS * mp.mpf(d_iso * d_iso) / am)"
     _new = (_es + "            e_sym_val = e_sym_val - " + _cell + "\n") if SYM == "S2" else (
@@ -133,11 +133,30 @@ if MINCAP:
     exec(compile(usrc, U.__file__, "exec"), U.__dict__)
 
 
-def _symfit(H, ev):
-    """Addendum 7: pooled least squares of Delta E_cell on (D, D^2/A); diagnostic third shape D^2/A^(4/3)."""
+def _e_mf(comp, sh, wts, p):
+    """Addendum 8: the cell count with every site at proton occupancy p (octahedra are Z-independent, left out)."""
+    b_pair, b_like, w_face, w_tet, w_hinge = wts
+    q = 1 - p
+    pq = p * q
+    e = sum(sh[e_] for e_ in comp["edges"]) * (b_like + 2 * pq * (b_pair - b_like))
+    e += w_face * sum(c[3] for c in comp["tri_caps"]) * 3 * pq
+    e += w_tet * sum(c[4] for c in comp["tet_caps"]) * 6 * pq * pq
+    e += w_hinge * sum(c[6] for c in comp["hinge_caps"]) * (pq * pq * (p * p + q * q) + 8 * pq ** 3)
+    return e
+
+
+def _symfit(H, ev, wts):
+    """Addendum 7: pooled least squares of Delta E_cell on (D, D^2/A); diagnostic third shape D^2/A^(4/3).
+    Addendum 8 (S3): the same with the mean-field cell count."""
     pts = []
     for ac, poly in H["polys"].items():
         if ac == 4:
+            continue
+        if SYM == "S3":
+            comp, sh = H["comps"][ac]
+            e0 = _e_mf(comp, sh, wts, mp.mpf(1) / 2)
+            for d in range(0, ac // 4 + 1, 2):
+                pts.append((ac, d, e0 - _e_mf(comp, sh, wts, mp.mpf(ac - d) / (2 * ac))))
             continue
         e0 = ev(poly, mp.mpf(ac) / 2)
         for d in range(0, ac // 4 + 1, 2):
