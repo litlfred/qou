@@ -102,8 +102,9 @@ A scope-(a) note: the EPW route as preregistered was unrun at this point; the ne
 
 ## EPW retry (2026-12-14, owner "All": retry the preregistered EPW step)
 
-**Result: EPW ran end to end. ρ(295 K) = 3.35 μΩ·cm against 4.77 μΩ·cm, −29.8 %. That is
-outside the 25 % bar, so the preregistered EPW route FAILS, narrowly.** It is a scope-(a)
+**Result: EPW ran end to end. ρ(295 K) = 3.35 μΩ·cm (20³ fine grids) and 3.02 μΩ·cm (24³),
+against 4.77 μΩ·cm: −30 % and −37 %. Both are outside the 25 % bar, so the preregistered EPW
+route FAILS.** It is a scope-(a)
 negative for this chain alone: one DFT setup and one transport formula, at one grid size.
 
 | Quantity | EPW (norm-conserving, 20³ fine grids) | ph.x fallback (above) |
@@ -146,8 +147,19 @@ the reallocation guard is kept. All three are in `nc_epw/qe741_patches.md`.
    (s, p) with a frozen window up to E_F + 4 eV; fine grids 20³ k and 20³ q; Fermi window
    0.5 eV; electron smearing 0.05 eV. The resistivity is EPW's isotropic lowest-order
    (Ziman/Allen) formula with the free-electron density, which is the preregistered formula.
-7. **Convergence.** One refinement step (24³ k and q, reusing the Wannier matrix elements)
-   is running. Its result will be added here.
+7. **Convergence (the preregistered refinement step).** Going from 20³ to 24³ fine k and q
+   grids, with the same Wannier matrix elements, gives:
+
+   | fine grids | λ | λ_tr | ρ(80 K) | ρ(200 K) | ρ(295 K) |
+   |---|---|---|---|---|---|
+   | 20³ | 0.178 | 0.107 | 0.71 | 2.22 | 3.35 (−29.8 %) |
+   | 24³ | 0.160 | 0.097 | 0.64 | 1.99 | **3.02 (−36.8 %)** |
+
+   The fine-grid average is not converged at the 10 % level: ρ moves by −10 % in one step.
+   It moves away from the bar, so the verdict (fail, low side) does not depend on the grid,
+   but the size of the miss does. Our Allen script reproduces the 24³ figure from EPW's
+   α²F_tr (3.015). Converging further (32³ or more, with a smaller Fermi window) would take
+   roughly 4 h or more on this container. It was not run.
 
 Files: `computations/probes/sodium_qe_chain/nc_epw/` (inputs, EOS, N-point check,
 `epw_res_rho_T.dat`, `epw_a2f_tr.dat`, `epw_a2f.dat`, run excerpt, patch notes).
