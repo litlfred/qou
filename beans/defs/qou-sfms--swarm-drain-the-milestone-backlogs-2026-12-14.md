@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:40:43Z
+updated_at: 2026-12-14T23:47:30Z
 parent: qou-swrm
 ---
 
@@ -39,3 +39,6 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 - 2026-12-14 23:39Z wave 2 started on owner's "work": B cmsg_01H9cBvdoT3vcjHkS7QAyTqgQYpUn9sZyy4NmmB9BuGWLf, E cmsg_01H9cBvdoT3vcjHkS7QAyTqgE5TdKRdvftBerw3txAmnvW.
 
 • 2026-12-14 23:55Z batch C (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgXVD9VhVXMz5YKFphAU5uPt): filed all 346 unfiled beans. 13 unfiled epics re-parented (7 result-completeness drains → qou-lpep; qou-pcit, qou-d61a → qou-rtxm; qou-asep → b9cj; qou-lcdm → qou-0uga; qou-n72n → qou-sdx0; qou-7xl8 → qou-mfx1) and 162 loose beans put under the nearest open epic or milestone. Result by milestone: Exposition 127, Lean/Mathlib 105, Open conjectures 69, Compute 18, Physics 14, Stability 7, exact forms 3, SM closure 1, tiny Transcendental 1, N-table 1. Map: /mnt/project-files/milestone-drain-2026-12-14/batch-C-filing-map.tsv. Reconcile next.
+
+
+- 2026-12-14 23:58Z batch B (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgQYpUn9sZyy4NmmB9BuGWLf) reconcile pass 1: 526 beans checked against main and 11,469 merged PRs (PR-text scan for every bean id, then by-hand check of the 76 beans with merged-PR evidence newer than their last note). Completed 10 with evidence: qou-7028, qou-tlgn, qou-styr, qou-ga7i, qou-bt3u, qou-86d0, qou-efxy, qou-uinl, qou-ulfe, qou-pu8v. Scrapped 0 (the 'superseded' hits are the 2026-11-20 batch-PR triage, not the beans). Still todo/open 516. Left open on purpose: qou-img9/csgy/oyty (issue #12956 open), qou-o3so (main theorem differs from the titled statement: owner call); the rest name open items in their own bodies. PRs 0, cards 0.
