@@ -206,3 +206,25 @@ Run the production source once, with the bulk Coulomb radius set to c_fcc·λ̄_
 - **P10a.** Under c_fcc, g_v < 0 and |g_v| is between 0.3 and 0.7 MeV per nucleon (estimate 0.5 from T5 C1).
 - **P10b.** At least one of the 12 candidates lies within 2·se(g_v) of |g_v|. If more than 2 do, the test does not single anything out, and that is reported as the result (look-elsewhere).
 - If P10b holds for exactly one or two candidates, they are named as **leads for a derivation**, not as a fix. Wiring one would need a derivation and an owner card.
+
+## Addendum 8 (written 2026-12-14, after T10 and before T11 is run): the [3,2,1] channel as the linear term
+
+**Corpus status, read before writing.**
+- `wigner-2-coefficient` proves the trace identity tr(σ_g^(λ))/dim(λ) = (q − q⁻¹)/2 for self-conjugate λ.
+- Its interpretation says that for [3,2,1] the pn crossings cancel and the energy scales as (Z − N)(A − 1).
+- The block's own caveat (2026-10-11) is decisive on three points:
+  1. [3,2,1] has three rows, so its Markov weight is **zero under convention D**, which production uses.
+  2. Two inconsistent definitions of C_λ exist in the corpus: m_e·H_q(λ) (q-hook product) and w_λ·h/2. No map relates them.
+  3. Neither is derived.
+- One number was computed before writing: m_e·H_q([3,2,1]) = m_e·[5][3]² ≈ 24.7 MeV at q₀. That is about 2 × κ_L = 11.9 from T9. **This is not a test.** The shape (Z − N)(A − 1) has no stated normalisation that would turn it into MeV·D/A, so a coefficient comparison is not well posed, and a factor 2 would be a selection.
+
+**T11 is therefore a shape test only.** Use the T9 data and selection. Replace L = D/A by L′ = D·(A − 1), with D = |N − Z| and N ≥ Z throughout A ≥ 100, so that (Z − N) = −D. Then fit:
+- **M2′:** {E_C, E_sym, L′};
+- **M4:** {E_C, E_sym, L, L′}.
+
+**Predictions:**
+- **P11a.** The [3,2,1] shape fits worse than D/A: rms(M2′) > rms(M2) = 1.0918 MeV.
+- **P11b.** In M2′, κ_C ≥ 0.10. The [3,2,1] shape does not absorb the Coulomb slope either.
+- **P11c.** In M4, L stays significant (|κ_L/se| ≥ 3).
+
+Whatever the outcome, convention D gives [3,2,1] zero Markov weight. So a positive shape result would raise a question about the convention, not hand over a ready vertex. Diagnostic only.
