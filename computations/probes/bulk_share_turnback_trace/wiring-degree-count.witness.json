@@ -1,0 +1,2755 @@
+{
+ "description": "Addendum C W2: photon-wiring share quantisation vs site degrees in the evaluator complexes (bean qou-rnv9, PR 14142). Scope (a).",
+ "result": {
+  "first_A_with_incompatible_degree": 6,
+  "site_degree_histogram_A2_208": {
+   "1": 2,
+   "2": 4,
+   "3": 162,
+   "4": 85,
+   "5": 1661,
+   "6": 3461,
+   "7": 3330,
+   "8": 1599,
+   "9": 2964,
+   "10": 1189,
+   "11": 701,
+   "12": 6577
+  },
+  "incompatible_bond_end_fraction_by_band": {
+   "A 2-4": {
+    "ends": 20,
+    "incompatible": 0,
+    "fraction": "0",
+    "percent": "0.0"
+   },
+   "A 5-12": {
+    "ends": 314,
+    "incompatible": 147,
+    "fraction": "147/314",
+    "percent": "46.82"
+   },
+   "A 13-40": {
+    "ends": 5092,
+    "incompatible": 3525,
+    "fraction": "3525/5092",
+    "percent": "69.23"
+   },
+   "A 41-100": {
+    "ends": 34632,
+    "incompatible": 18262,
+    "fraction": "9131/17316",
+    "percent": "52.73"
+   },
+   "A 101-208": {
+    "ends": 151152,
+    "incompatible": 68750,
+    "fraction": "34375/75576",
+    "percent": "45.48"
+   }
+  },
+  "A_ge_13_with_incompatible": 196,
+  "A_ge_13_total": 196
+ },
+ "per_A": {
+  "2": {
+   "bond_ends": 2,
+   "incompatible_ends": 0,
+   "degrees": [
+    1
+   ]
+  },
+  "3": {
+   "bond_ends": 6,
+   "incompatible_ends": 0,
+   "degrees": [
+    2
+   ]
+  },
+  "4": {
+   "bond_ends": 12,
+   "incompatible_ends": 0,
+   "degrees": [
+    3
+   ]
+  },
+  "5": {
+   "bond_ends": 16,
+   "incompatible_ends": 0,
+   "degrees": [
+    2,
+    3,
+    4
+   ]
+  },
+  "6": {
+   "bond_ends": 22,
+   "incompatible_ends": 10,
+   "degrees": [
+    3,
+    5
+   ]
+  },
+  "7": {
+   "bond_ends": 28,
+   "incompatible_ends": 5,
+   "degrees": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "8": {
+   "bond_ends": 36,
+   "incompatible_ends": 10,
+   "degrees": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "9": {
+   "bond_ends": 42,
+   "incompatible_ends": 17,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "10": {
+   "bond_ends": 50,
+   "incompatible_ends": 34,
+   "degrees": [
+    4,
+    5,
+    7
+   ]
+  },
+  "11": {
+   "bond_ends": 56,
+   "incompatible_ends": 35,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "12": {
+   "bond_ends": 64,
+   "incompatible_ends": 36,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    9
+   ]
+  },
+  "13": {
+   "bond_ends": 72,
+   "incompatible_ends": 60,
+   "degrees": [
+    4,
+    5,
+    7,
+    9
+   ]
+  },
+  "14": {
+   "bond_ends": 78,
+   "incompatible_ends": 67,
+   "degrees": [
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ]
+  },
+  "15": {
+   "bond_ends": 86,
+   "incompatible_ends": 74,
+   "degrees": [
+    4,
+    5,
+    8,
+    9
+   ]
+  },
+  "16": {
+   "bond_ends": 96,
+   "incompatible_ends": 96,
+   "degrees": [
+    5,
+    9
+   ]
+  },
+  "17": {
+   "bond_ends": 102,
+   "incompatible_ends": 87,
+   "degrees": [
+    3,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  "18": {
+   "bond_ends": 110,
+   "incompatible_ends": 78,
+   "degrees": [
+    4,
+    5,
+    6,
+    9,
+    11
+   ]
+  },
+  "19": {
+   "bond_ends": 120,
+   "incompatible_ends": 72,
+   "degrees": [
+    5,
+    6,
+    9,
+    12
+   ]
+  },
+  "20": {
+   "bond_ends": 126,
+   "incompatible_ends": 75,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "21": {
+   "bond_ends": 134,
+   "incompatible_ends": 78,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    11,
+    12
+   ]
+  },
+  "22": {
+   "bond_ends": 144,
+   "incompatible_ends": 72,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "23": {
+   "bond_ends": 150,
+   "incompatible_ends": 87,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "24": {
+   "bond_ends": 158,
+   "incompatible_ends": 90,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    11,
+    12
+   ]
+  },
+  "25": {
+   "bond_ends": 168,
+   "incompatible_ends": 96,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "26": {
+   "bond_ends": 174,
+   "incompatible_ends": 111,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    10,
+    12
+   ]
+  },
+  "27": {
+   "bond_ends": 182,
+   "incompatible_ends": 126,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    11,
+    12
+   ]
+  },
+  "28": {
+   "bond_ends": 192,
+   "incompatible_ends": 144,
+   "degrees": [
+    5,
+    7,
+    12
+   ]
+  },
+  "29": {
+   "bond_ends": 200,
+   "incompatible_ends": 136,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+   ]
+  },
+  "30": {
+   "bond_ends": 210,
+   "incompatible_ends": 138,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "31": {
+   "bond_ends": 218,
+   "incompatible_ends": 142,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "32": {
+   "bond_ends": 228,
+   "incompatible_ends": 144,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "33": {
+   "bond_ends": 236,
+   "incompatible_ends": 160,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "34": {
+   "bond_ends": 246,
+   "incompatible_ends": 162,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "35": {
+   "bond_ends": 254,
+   "incompatible_ends": 166,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "36": {
+   "bond_ends": 264,
+   "incompatible_ends": 180,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "37": {
+   "bond_ends": 272,
+   "incompatible_ends": 196,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "38": {
+   "bond_ends": 282,
+   "incompatible_ends": 210,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "39": {
+   "bond_ends": 290,
+   "incompatible_ends": 226,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "40": {
+   "bond_ends": 300,
+   "incompatible_ends": 252,
+   "degrees": [
+    5,
+    7,
+    9,
+    12
+   ]
+  },
+  "41": {
+   "bond_ends": 306,
+   "incompatible_ends": 255,
+   "degrees": [
+    3,
+    5,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "42": {
+   "bond_ends": 312,
+   "incompatible_ends": 258,
+   "degrees": [
+    3,
+    5,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "43": {
+   "bond_ends": 318,
+   "incompatible_ends": 261,
+   "degrees": [
+    3,
+    5,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "44": {
+   "bond_ends": 324,
+   "incompatible_ends": 264,
+   "degrees": [
+    3,
+    5,
+    7,
+    10,
+    12
+   ]
+  },
+  "45": {
+   "bond_ends": 332,
+   "incompatible_ends": 261,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12
+   ]
+  },
+  "46": {
+   "bond_ends": 342,
+   "incompatible_ends": 261,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12
+   ]
+  },
+  "47": {
+   "bond_ends": 352,
+   "incompatible_ends": 253,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "48": {
+   "bond_ends": 362,
+   "incompatible_ends": 257,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "49": {
+   "bond_ends": 372,
+   "incompatible_ends": 243,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "50": {
+   "bond_ends": 384,
+   "incompatible_ends": 219,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "51": {
+   "bond_ends": 392,
+   "incompatible_ends": 228,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "52": {
+   "bond_ends": 402,
+   "incompatible_ends": 240,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "53": {
+   "bond_ends": 412,
+   "incompatible_ends": 232,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "54": {
+   "bond_ends": 422,
+   "incompatible_ends": 236,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "55": {
+   "bond_ends": 432,
+   "incompatible_ends": 222,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "56": {
+   "bond_ends": 444,
+   "incompatible_ends": 198,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "57": {
+   "bond_ends": 452,
+   "incompatible_ends": 207,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "58": {
+   "bond_ends": 462,
+   "incompatible_ends": 231,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "59": {
+   "bond_ends": 472,
+   "incompatible_ends": 223,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "60": {
+   "bond_ends": 482,
+   "incompatible_ends": 227,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "61": {
+   "bond_ends": 492,
+   "incompatible_ends": 225,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "62": {
+   "bond_ends": 504,
+   "incompatible_ends": 201,
+   "degrees": [
+    3,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "63": {
+   "bond_ends": 512,
+   "incompatible_ends": 210,
+   "degrees": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "64": {
+   "bond_ends": 522,
+   "incompatible_ends": 234,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "65": {
+   "bond_ends": 532,
+   "incompatible_ends": 226,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "66": {
+   "bond_ends": 542,
+   "incompatible_ends": 230,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "67": {
+   "bond_ends": 552,
+   "incompatible_ends": 240,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "68": {
+   "bond_ends": 564,
+   "incompatible_ends": 228,
+   "degrees": [
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "69": {
+   "bond_ends": 570,
+   "incompatible_ends": 231,
+   "degrees": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "70": {
+   "bond_ends": 578,
+   "incompatible_ends": 234,
+   "degrees": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "71": {
+   "bond_ends": 588,
+   "incompatible_ends": 252,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "72": {
+   "bond_ends": 594,
+   "incompatible_ends": 255,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "73": {
+   "bond_ends": 602,
+   "incompatible_ends": 258,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "74": {
+   "bond_ends": 612,
+   "incompatible_ends": 276,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "75": {
+   "bond_ends": 618,
+   "incompatible_ends": 279,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "76": {
+   "bond_ends": 626,
+   "incompatible_ends": 282,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "77": {
+   "bond_ends": 636,
+   "incompatible_ends": 300,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "78": {
+   "bond_ends": 642,
+   "incompatible_ends": 303,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "79": {
+   "bond_ends": 650,
+   "incompatible_ends": 306,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "80": {
+   "bond_ends": 660,
+   "incompatible_ends": 324,
+   "degrees": [
+    5,
+    6,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "81": {
+   "bond_ends": 670,
+   "incompatible_ends": 322,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "82": {
+   "bond_ends": 680,
+   "incompatible_ends": 332,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "83": {
+   "bond_ends": 690,
+   "incompatible_ends": 354,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "84": {
+   "bond_ends": 700,
+   "incompatible_ends": 352,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "85": {
+   "bond_ends": 710,
+   "incompatible_ends": 362,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "86": {
+   "bond_ends": 720,
+   "incompatible_ends": 384,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "87": {
+   "bond_ends": 730,
+   "incompatible_ends": 382,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "88": {
+   "bond_ends": 740,
+   "incompatible_ends": 380,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "89": {
+   "bond_ends": 750,
+   "incompatible_ends": 390,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "90": {
+   "bond_ends": 760,
+   "incompatible_ends": 412,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "91": {
+   "bond_ends": 770,
+   "incompatible_ends": 422,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "92": {
+   "bond_ends": 780,
+   "incompatible_ends": 444,
+   "degrees": [
+    5,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "93": {
+   "bond_ends": 788,
+   "incompatible_ends": 448,
+   "degrees": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "94": {
+   "bond_ends": 798,
+   "incompatible_ends": 462,
+   "degrees": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "95": {
+   "bond_ends": 806,
+   "incompatible_ends": 466,
+   "degrees": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "96": {
+   "bond_ends": 816,
+   "incompatible_ends": 480,
+   "degrees": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "97": {
+   "bond_ends": 824,
+   "incompatible_ends": 484,
+   "degrees": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "98": {
+   "bond_ends": 834,
+   "incompatible_ends": 498,
+   "degrees": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "99": {
+   "bond_ends": 842,
+   "incompatible_ends": 502,
+   "degrees": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "100": {
+   "bond_ends": 852,
+   "incompatible_ends": 516,
+   "degrees": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "101": {
+   "bond_ends": 860,
+   "incompatible_ends": 520,
+   "degrees": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "102": {
+   "bond_ends": 870,
+   "incompatible_ends": 534,
+   "degrees": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "103": {
+   "bond_ends": 878,
+   "incompatible_ends": 538,
+   "degrees": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "104": {
+   "bond_ends": 888,
+   "incompatible_ends": 552,
+   "degrees": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "105": {
+   "bond_ends": 898,
+   "incompatible_ends": 550,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "106": {
+   "bond_ends": 910,
+   "incompatible_ends": 526,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "107": {
+   "bond_ends": 920,
+   "incompatible_ends": 536,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "108": {
+   "bond_ends": 932,
+   "incompatible_ends": 512,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "109": {
+   "bond_ends": 942,
+   "incompatible_ends": 522,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "110": {
+   "bond_ends": 954,
+   "incompatible_ends": 510,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "111": {
+   "bond_ends": 964,
+   "incompatible_ends": 520,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "112": {
+   "bond_ends": 976,
+   "incompatible_ends": 508,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "113": {
+   "bond_ends": 986,
+   "incompatible_ends": 518,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "114": {
+   "bond_ends": 998,
+   "incompatible_ends": 494,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "115": {
+   "bond_ends": 1008,
+   "incompatible_ends": 504,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "116": {
+   "bond_ends": 1020,
+   "incompatible_ends": 492,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "117": {
+   "bond_ends": 1030,
+   "incompatible_ends": 502,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "118": {
+   "bond_ends": 1042,
+   "incompatible_ends": 490,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "119": {
+   "bond_ends": 1052,
+   "incompatible_ends": 512,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "120": {
+   "bond_ends": 1064,
+   "incompatible_ends": 500,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "121": {
+   "bond_ends": 1074,
+   "incompatible_ends": 510,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "122": {
+   "bond_ends": 1086,
+   "incompatible_ends": 498,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "123": {
+   "bond_ends": 1096,
+   "incompatible_ends": 520,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "124": {
+   "bond_ends": 1108,
+   "incompatible_ends": 508,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "125": {
+   "bond_ends": 1118,
+   "incompatible_ends": 518,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "126": {
+   "bond_ends": 1130,
+   "incompatible_ends": 506,
+   "degrees": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "127": {
+   "bond_ends": 1140,
+   "incompatible_ends": 528,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "128": {
+   "bond_ends": 1152,
+   "incompatible_ends": 528,
+   "degrees": [
+    6,
+    7,
+    9,
+    12
+   ]
+  },
+  "129": {
+   "bond_ends": 1158,
+   "incompatible_ends": 531,
+   "degrees": [
+    3,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "130": {
+   "bond_ends": 1166,
+   "incompatible_ends": 534,
+   "degrees": [
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "131": {
+   "bond_ends": 1176,
+   "incompatible_ends": 540,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "132": {
+   "bond_ends": 1182,
+   "incompatible_ends": 543,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "133": {
+   "bond_ends": 1190,
+   "incompatible_ends": 546,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "134": {
+   "bond_ends": 1200,
+   "incompatible_ends": 552,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "135": {
+   "bond_ends": 1206,
+   "incompatible_ends": 555,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "136": {
+   "bond_ends": 1214,
+   "incompatible_ends": 558,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "137": {
+   "bond_ends": 1224,
+   "incompatible_ends": 564,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "138": {
+   "bond_ends": 1230,
+   "incompatible_ends": 567,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "139": {
+   "bond_ends": 1238,
+   "incompatible_ends": 570,
+   "degrees": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "140": {
+   "bond_ends": 1248,
+   "incompatible_ends": 576,
+   "degrees": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  "141": {
+   "bond_ends": 1258,
+   "incompatible_ends": 574,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "142": {
+   "bond_ends": 1268,
+   "incompatible_ends": 572,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "143": {
+   "bond_ends": 1278,
+   "incompatible_ends": 582,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "144": {
+   "bond_ends": 1288,
+   "incompatible_ends": 604,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "145": {
+   "bond_ends": 1298,
+   "incompatible_ends": 614,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "146": {
+   "bond_ends": 1308,
+   "incompatible_ends": 636,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "147": {
+   "bond_ends": 1318,
+   "incompatible_ends": 634,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "148": {
+   "bond_ends": 1328,
+   "incompatible_ends": 644,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "149": {
+   "bond_ends": 1338,
+   "incompatible_ends": 666,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "150": {
+   "bond_ends": 1348,
+   "incompatible_ends": 664,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "151": {
+   "bond_ends": 1358,
+   "incompatible_ends": 674,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "152": {
+   "bond_ends": 1368,
+   "incompatible_ends": 696,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "153": {
+   "bond_ends": 1378,
+   "incompatible_ends": 694,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "154": {
+   "bond_ends": 1390,
+   "incompatible_ends": 682,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "155": {
+   "bond_ends": 1400,
+   "incompatible_ends": 692,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "156": {
+   "bond_ends": 1412,
+   "incompatible_ends": 680,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "157": {
+   "bond_ends": 1422,
+   "incompatible_ends": 678,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "158": {
+   "bond_ends": 1434,
+   "incompatible_ends": 666,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "159": {
+   "bond_ends": 1444,
+   "incompatible_ends": 676,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "160": {
+   "bond_ends": 1456,
+   "incompatible_ends": 664,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "161": {
+   "bond_ends": 1466,
+   "incompatible_ends": 674,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "162": {
+   "bond_ends": 1478,
+   "incompatible_ends": 674,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "163": {
+   "bond_ends": 1488,
+   "incompatible_ends": 684,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "164": {
+   "bond_ends": 1500,
+   "incompatible_ends": 684,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "165": {
+   "bond_ends": 1510,
+   "incompatible_ends": 682,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "166": {
+   "bond_ends": 1522,
+   "incompatible_ends": 670,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "167": {
+   "bond_ends": 1532,
+   "incompatible_ends": 680,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "168": {
+   "bond_ends": 1544,
+   "incompatible_ends": 668,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "169": {
+   "bond_ends": 1554,
+   "incompatible_ends": 678,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "170": {
+   "bond_ends": 1566,
+   "incompatible_ends": 678,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "171": {
+   "bond_ends": 1576,
+   "incompatible_ends": 676,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "172": {
+   "bond_ends": 1588,
+   "incompatible_ends": 664,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "173": {
+   "bond_ends": 1598,
+   "incompatible_ends": 674,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "174": {
+   "bond_ends": 1610,
+   "incompatible_ends": 662,
+   "degrees": [
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "175": {
+   "bond_ends": 1620,
+   "incompatible_ends": 672,
+   "degrees": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  "176": {
+   "bond_ends": 1632,
+   "incompatible_ends": 672,
+   "degrees": [
+    6,
+    7,
+    8,
+    9,
+    12
+   ]
+  },
+  "177": {
+   "bond_ends": 1638,
+   "incompatible_ends": 675,
+   "degrees": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "178": {
+   "bond_ends": 1644,
+   "incompatible_ends": 678,
+   "degrees": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "179": {
+   "bond_ends": 1650,
+   "incompatible_ends": 681,
+   "degrees": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "180": {
+   "bond_ends": 1656,
+   "incompatible_ends": 684,
+   "degrees": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "181": {
+   "bond_ends": 1664,
+   "incompatible_ends": 688,
+   "degrees": [
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "182": {
+   "bond_ends": 1674,
+   "incompatible_ends": 702,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "183": {
+   "bond_ends": 1682,
+   "incompatible_ends": 706,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "184": {
+   "bond_ends": 1692,
+   "incompatible_ends": 720,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "185": {
+   "bond_ends": 1700,
+   "incompatible_ends": 724,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "186": {
+   "bond_ends": 1710,
+   "incompatible_ends": 738,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "187": {
+   "bond_ends": 1718,
+   "incompatible_ends": 741,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "188": {
+   "bond_ends": 1728,
+   "incompatible_ends": 747,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  "189": {
+   "bond_ends": 1738,
+   "incompatible_ends": 745,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "190": {
+   "bond_ends": 1748,
+   "incompatible_ends": 755,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "191": {
+   "bond_ends": 1758,
+   "incompatible_ends": 747,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "192": {
+   "bond_ends": 1770,
+   "incompatible_ends": 729,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "193": {
+   "bond_ends": 1778,
+   "incompatible_ends": 733,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "194": {
+   "bond_ends": 1788,
+   "incompatible_ends": 747,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "195": {
+   "bond_ends": 1796,
+   "incompatible_ends": 751,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "196": {
+   "bond_ends": 1806,
+   "incompatible_ends": 765,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "197": {
+   "bond_ends": 1814,
+   "incompatible_ends": 769,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "198": {
+   "bond_ends": 1824,
+   "incompatible_ends": 783,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "199": {
+   "bond_ends": 1832,
+   "incompatible_ends": 786,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "200": {
+   "bond_ends": 1842,
+   "incompatible_ends": 792,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "201": {
+   "bond_ends": 1852,
+   "incompatible_ends": 790,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "202": {
+   "bond_ends": 1862,
+   "incompatible_ends": 800,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "203": {
+   "bond_ends": 1872,
+   "incompatible_ends": 792,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "204": {
+   "bond_ends": 1884,
+   "incompatible_ends": 774,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "205": {
+   "bond_ends": 1892,
+   "incompatible_ends": 777,
+   "degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "206": {
+   "bond_ends": 1902,
+   "incompatible_ends": 795,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "207": {
+   "bond_ends": 1912,
+   "incompatible_ends": 781,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "208": {
+   "bond_ends": 1922,
+   "incompatible_ends": 779,
+   "degrees": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

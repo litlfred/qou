@@ -151,18 +151,20 @@ def certified_eigs(M: arb_mat, symmetric_part: bool = False):
 
 
 def _selftest() -> int:
-    import numpy as np
-    from hecke_characters import build_seminormal_matrices
-    from q_parameter import Q
+    from mpmath import mp, mpf
+    from hecke_characters import build_seminormal_matrices_mp
+    from q_parameter import Q_50_DIGIT_STR
     q = pin_ball()
-    for shape in [(2, 1), (3, 2, 1), (4, 2), (3, 3, 2, 1)]:
-        mats, dim = hoefsmit_arb(shape, q)
-        ref = build_seminormal_matrices(shape, q=float(Q), sparse=False)[0]
-        for A, R in zip(mats, ref):
-            R = np.asarray(R.todense() if hasattr(R, "todense") else R)
-            d = max(abs(float(A[i, j].mid()) - R[i, j]) for i in range(dim) for j in range(dim))
-            assert d < 1e-12, (shape, d)
-    print("certified_spectra selftest: arb Hoefsmit == float Hoefsmit (4 shapes)")
+    with mp.workdps(60):
+        q_mp = mpf(Q_50_DIGIT_STR)  # same pin as the ball, no float64 reference
+        for shape in [(2, 1), (3, 2, 1), (4, 2), (3, 3, 2, 1)]:
+            mats, dim = hoefsmit_arb(shape, q)
+            ref = build_seminormal_matrices_mp(shape, q_mp)[0]
+            for A, R in zip(mats, ref):
+                d = max(abs(mpf(A[i, j].mid().str(50, radius=False)) - R[i, j])
+                        for i in range(dim) for j in range(dim))
+                assert d < mpf(10) ** -45, (shape, d)
+    print("certified_spectra selftest: arb Hoefsmit == mpmath Hoefsmit to 1e-45 (4 shapes)")
     return 0
 
 
