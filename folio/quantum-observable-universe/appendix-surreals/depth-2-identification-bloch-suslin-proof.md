@@ -35,7 +35,7 @@ $$
   \mathfrak{B}(F) \otimes \mathbb{Q}
 $$
 
-cited \cite{suslin1991}; Lean statement pending. The composed map
+cited \cite{suslin1991} and used here as an input. The composed map
 
 $$
   \mathrm{reg}_2 \;\colon\;

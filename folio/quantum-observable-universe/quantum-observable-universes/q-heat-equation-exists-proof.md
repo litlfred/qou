@@ -11,4 +11,4 @@ categorically without convergence hypotheses.  Over $\mathbb{C}$ the
 sum converges to a smooth solution; over $\mathbb{F}_p, \mathbb{Q}_p$
 the formal sum has the same categorical meaning.
 
-Coefficient by coefficient, $\partial_t$ of the term $(-t)^{n+1}\Delta_q^{\,n+1}u_0/(n+1)!$ is $-\Delta_q$ applied to the term $(-t)^n\Delta_q^{\,n}u_0/n!$, and the constant term is $u_0$; this is the content of the conjecture, and it is not yet formalised.
+Coefficient by coefficient, $\partial_t$ of the term $(-t)^{n+1}\Delta_q^{\,n+1}u_0/(n+1)!$ is $-\Delta_q$ applied to the term $(-t)^n\Delta_q^{\,n}u_0/n!$, and the constant term is $u_0$; this coefficient identity is the content of the conjecture, which remains open.

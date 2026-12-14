@@ -722,6 +722,16 @@
    ]
   },
   {
+   "term": "Markov trace",
+   "slug": "markov-trace",
+   "mathlib": null,
+   "aliases": [
+    "Markov traces",
+    "Jones–Ocneanu trace",
+    "Ocneanu–Jones trace"
+   ]
+  },
+  {
    "term": "Temperley-Lieb algebra",
    "slug": "temperley-lieb-algebra",
    "mathlib": null,

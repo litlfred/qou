@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Data.Nat.Factorial.Basic
+import QOU.Core.QWalkBesselAlgebra
 
 /-!
 # q-walk heat kernel: the algebraic pieces
@@ -7,8 +8,12 @@ import Mathlib.Data.Nat.Factorial.Basic
 Moved out of `QOU.Transcendental.MassTheory.QWalkHeatKernel` by the per-theorem strangler
 (names and namespace unchanged): `[2]_q = q + q⁻¹` and its mass identity
 `[2]_q − 2 = (q − 1)²/q`, the Bessel term `t^{2k+n}/(k!(k+n)!)`, and the rewriting of the fibre
-term as `qⁿ zⁿ` times the Bessel term. Finite ring and field identities over `ℝ` as a carrier;
-no sum, limit or exponential occurs.
+term as `qⁿ zⁿ` times the Bessel term. Finite field identities over `ℝ` as a carrier; no sum,
+limit or exponential occurs.
+
+`qTwo` and `qTwo_sub_two` are stated over a commutative ring, with `q⁻¹` as `Ring.inverse q`
+and `q ≠ 0` as `IsUnit q`, in `QOU.Core.QWalkBesselAlgebra` (same namespace). The Bessel term
+stays here because it divides by `k!(k+n)!`.
 -/
 
 open scoped Nat
@@ -18,9 +23,6 @@ namespace QOU.Transcendental.MassTheory.QWalkHeatKernel
 /-- The `k`-th term of `I_n(2t)`: `t^{2k+n} / (k! (k+n)!)`. -/
 noncomputable def besselTerm (n : ℕ) (t : ℝ) (k : ℕ) : ℝ :=
   t ^ (2 * k + n) / ((k ! : ℝ) * ((k + n) ! : ℝ))
-
-/-- `[2]_q = q + q⁻¹`. -/
-noncomputable def qTwo (q : ℝ) : ℝ := q + q⁻¹
 
 /-- The fibre term equals `qⁿ zⁿ` times the Bessel term. -/
 theorem fibre_term (q t z : ℝ) (hq : q ≠ 0) (hz : z ≠ 0) (n : ℤ) (m : ℕ) :
@@ -50,9 +52,5 @@ theorem fibre_term (q t z : ℝ) (hq : q ≠ 0) (hz : z ≠ 0) (n : ℤ) (m : �
     simp only [mul_pow, inv_pow]
     field_simp
     ring
-
-/-- The mass is `[2]_q − 2 = (q − 1)²/q`, and vanishes at `q = 1`. -/
-theorem qTwo_sub_two (q : ℝ) (hq : q ≠ 0) : qTwo q - 2 = (q - 1) ^ 2 / q := by
-  unfold qTwo; field_simp; ring
 
 end QOU.Transcendental.MassTheory.QWalkHeatKernel

@@ -45,6 +45,8 @@ export default chapter({
         "calibration-inputs",
         "rem-cal2-carrier-stokes-relation",
         "rem-vol41-from-connector",
+        "rem-hbar-square-cone-jackson",
+        "rem-cone-nonabelian-stokes",
         "proton-muon-stokes-ahat-and-factor-two",
         "proton-muon-stokes-ahat-and-factor-two-proof",
         "three-calibration-inputs",

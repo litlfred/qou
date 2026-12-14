@@ -13,6 +13,7 @@ export default proposition({
   ],
   cites: ["ebin-marsden1970", "etnyre-ghrist2000"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): which are cited inputs, with Lean statements pending:" },
     {
       kind: "caveat",
       date: "2026-12-08",

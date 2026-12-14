@@ -21,7 +21,7 @@ quotient read as multiplication by the inverse when the denominator is a unit an
 The point $z_3$ is the level-$3$ member of the family $z_N = q^{2N-1}/[N]_Q$. At every level $N$,
 for $q$ and $[N]_Q$ units, the Ocneanu weight at $z_N$ is Wenzl's normalised level-$N$ weight, in hook-content form
 $Q^{n(\mu)} [N]_Q^{-|\mu|} \prod_{x} (1 - Q^{N + c(x)})/(1 - Q^{h(x)})$ with $c(i,j) = j - i$ and
-$n(\mu) = \sum i$ (`ocneanuWeight_wenzlZR`, already in the corpus). At $N = 2$, $z_2 = q^3/(q^2+1)$
+$n(\mu) = \sum i$. At $N = 2$, $z_2 = q^3/(q^2+1)$
 is convention D, which keeps only shapes with at most two rows; the proposition is the same
 statement one level up, so the flavour point and the colour point sit on one family of traces.
 
@@ -47,27 +47,21 @@ identity the numerators are $(q^6 - 1)u$, $q^2(q^4 - 1)u$ and $q^4(q^2 - 1)u$, a
 are $q^6 - 1$, $q^4 - 1$ and $q^2 - 1$. Every factor is a unit, so the weight is a unit, and a unit
 of a nonzero ring is nonzero. $\square$
 
-*Consequence (not stated formally here).* Over a field with $q \neq 0$ and $q^2$ not a root of unity, the bridge
+*Consequence (not part of the proposition).* Over a field with $q \neq 0$ and $q^2$ not a root of unity, the bridge
 together with the vanishing criterion for the principal Schur specialisation
-(`wenzlWeight_eq_zero_iff`) gives the full row cap at every level $N \ge 1$: $w_\mu(q, z_N) = 0$ exactly when
+gives the full row cap at every level $N \ge 1$: $w_\mu(q, z_N) = 0$ exactly when
 $\mu$ has more than $N$ rows.
 
-**Formal statements.** Item (1) is `ocneanuWeight_colourPoint_eq_zero_of_four_rows`. Item (2) is
-`ocneanuWeight_colourPoint_oneCubed_isUnit` and `ocneanuWeight_colourPoint_oneCubed_ne_zero`. The
-identification $z_{N+1} = q^{2N+1}/[N+1]_Q$ of the corpus parameter $Q^{N+1}/(q[N+1]_Q)$ is
-`wenzlZR_succ`. These are in `BraidKnotOctonion/OcneanuWeightColourPoint.lean`, over a generic
-commutative ring. The cell identity is `ocneanuNumFactor_wenzlZR` and the level-$N$ bridge is
-`ocneanuWeight_wenzlZR`, both in `BraidKnotOctonion/OcneanuMarkovTraceEveryZ.lean`; the vanishing
-criterion `wenzlWeight_eq_zero_iff` is in `HeckeTemperleyLieb/WenzlWeightLevelR.lean`.
+Items (1) and (2), and the identification $z_{N+1} = q^{2N+1}/[N+1]_Q$ of the parameter $Q^{N+1}/(q[N+1]_Q)$, hold over a generic commutative ring.
 
 **Scope.** The weight family is the Markov trace on the Hecke tower at Markov parameter $z$; over a field with $q$ generic it
-is a Markov trace at every $z$ (`markov_ocneanuWeight`, `BraidKnotOctonion/OcneanuMarkovTraceEveryZ.lean`). In HOMFLY variables, level $N$ is the point
+is a Markov trace at every $z$. In HOMFLY variables, level $N$ is the point
 $a = q^N$. Two cited facts identify it as the trace that factors through the image of $H_n(q)$ in
 $\mathrm{End}\bigl((K^N)^{\otimes n}\bigr)$, the $U_q(\mathfrak{gl}_N)$ commutant: Wenzl's weight
 formula \cite{wenzl1988}, as restated by Orellana \cite{orellana1998}, and the quantum Schur–Weyl
 decomposition
 $(K^N)^{\otimes n} = \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N} L^N_\lambda \otimes V_\lambda$
-\cite{crampe-poulain-dandecy2020}. That identification is cited from the literature; its Lean statement is pending. At $N = 3$
+\cite{crampe-poulain-dandecy2020}. That identification is cited from the literature and used here as an input. At $N = 3$
 the surviving shapes at $n = 3$ are $(3)$, $(2,1)$ and $(1,1,1)$, matching
 $(K^3)^{\otimes 3} = \mathrm{Sym}^3 \oplus 2\cdot\mathrm{ad} \oplus \Lambda^3$ of
 [the three-strand commutant](#prop:sm-colour-schur-weyl-commutant). The colour singlet $\Lambda^3$

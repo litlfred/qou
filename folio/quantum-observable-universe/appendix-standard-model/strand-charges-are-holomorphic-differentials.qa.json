@@ -71,8 +71,23 @@
         "reviewed_at": "2026-12-14T17:04:03.440Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "70bdc489ca70",
+          "ts": "1663a0b0e2ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14399",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:13:54.136Z",
+        "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
+        "notes": "PR #14399 changed only the last sentence of 'The input' paragraph at .md:11: 'The trace formula and the Hodge splitting are cited; their Lean statements are pending' became 'cited and used as inputs, not reproved'; old wording kept as a .ts authorNote. The inputs remain marked as cited inputs, not proved. Statement, proof, lean.ref h0K_is_signed_strand_charges (lean/QOU/StandardModel/StrandChargesAreHolomorphicDifferentials.lean) unchanged; agreement carries over."
       }
     ]
   },
-  "updated_at": "2026-12-14T17:04:03.440Z"
+  "updated_at": "2026-12-14T21:13:54.136Z"
 }
