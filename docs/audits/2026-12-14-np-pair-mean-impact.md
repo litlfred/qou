@@ -23,3 +23,38 @@ not checked one by one.
 **This does not decide the definition.** The numbers are a comparison. The question for the owner is which object is
 a nucleon's dressed mass: the four-sector average (current: it includes the `uuu` and `ddd` sectors), or the
 nucleon-pair mean (needed if the K-jump is undressed).
+
+## Part 2: the averaging in the ribbon category (owner 19:56Z)
+
+Preregistration `PREREGISTRATION-ribbon-averaging.md` (commit `a8941de04`, pushed first). Probe
+`probe_ribbon_averaging.py`, output `result_ribbon_averaging.json`. All predictions held.
+
+Schur–Weyl–Jimbo duality: `V^{⊗3} = V_{3/2} ⊗ M_{(3)} ⊕ V_{1/2} ⊗ M_{(2,1)}`, with dimensions `8 = 4·1 + 2·2` and quantum
+dimensions `[2]³ = [4] + 2[2]`. On `V³`, `χ_{(3)} = 1` and `χ_{(2,1)} = t − 1`. A uud or udd weight sector holds one Δ
+state (from `V_{3/2}`) and two nucleon states (one from each `V_{1/2}` copy).
+
+| id | averaging | weight on Δ block : nucleon block | `− A1` | `q₀` re-solved | muon carrier | n–p (K2 unit) |
+|---|---|---|---|---|---|---|
+| A1 | whole object, quantum dims = the current `tr_M` (proved equal) | `[4] : [2]` over `[2]³` | 0 | 1.10997858 | +0.21 ppm | −1.333 % |
+| A2 | whole object, classical dims | `4 : 2` over 8 | 0 to 4th order | 1.10997775 | +14 ppm | −1.333 % |
+| A3 | weight sector per state (the `t/3` of C3) | `1 : 1` over 3 | `−4(q−1)⁴ + …` | 1.10995195 | +0.044 % | −1.338 % |
+| A4 | nucleon pair mean `[2]t/6` | `[2] : [2]` over 6 | `−(q−1)²/2 + …` | 1.11024242 | −0.43 % | −1.281 % |
+| A5 = A6 | nucleon isotypic block alone, per state or categorical | `0 : 1` over 2 | `−12(q−1)⁴ + …` | 1.10990048 | +0.128 % | −1.444 % |
+
+**What the ribbon picture says.**
+1. **The current production average is the ribbon trace.** `[2]³ tr_M(V³) = [4]χ_{(3)} + [2]χ_{(2,1)}` exactly. The
+   Markov trace in convention D is the categorical trace of the whole object `V^{⊗3}` divided by its quantum dimension.
+   So the label-blind nucleon mass already averages the Δ quartet (weight `[4]/[2]³ ≈ ½`) with the nucleon doublet.
+2. **The categorically clean nucleon is the `V_{1/2}` isotypic block** (A5 = A6). There the proton and neutron are
+   the two weight vectors of the simple object `V_{1/2}`. The braid acts only on the multiplicity space, and the
+   K-weight is the n–p jump. Restricting to it drops the Δ and moves the muon carrier by +0.13 % and n–p to −1.44 %.
+3. **Two different weightings are in use now.** The production mass uses A1 (`[4] : [2]`); the C3 split uses A3,
+   the weight sector, where the Δ and nucleon states count `1 : 1` per state. The ribbon category would read both
+   from one weighting. A1 and A2 agree to fourth order, and the per-state options differ from them only at fourth
+   order (A3, A5) or second order (A4).
+4. **Combinatorial possibilities.** There are four natural weightings of the two blocks: by quantum dimension (A1,
+   canonical), by classical dimension (A2), by weight-sector state count (A3, A4), or by projecting to one simple
+   object (A5). Only A1 keeps the muon carrier at sub-ppm. Its consistency with a split read on the same weighting
+   (the K-jump of A1, sector by sector) is not computed here.
+
+Nothing is wired or selected; the CODATA columns are comparisons.
