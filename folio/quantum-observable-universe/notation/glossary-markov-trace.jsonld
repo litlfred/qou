@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-markov-trace",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-markov-trace",
+  "kind": "remark",
+  "title": "Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-hecke-algebra"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "glossary",
+    "algebra",
+    "knot-invariant"
+  ],
+  "defines": [
+    "markov-trace"
+  ],
+  "text": "glossary-markov-trace.md",
+  "provenance": "authored"
+}
