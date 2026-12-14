@@ -59,7 +59,9 @@ BETAS = [round(-0.25 + 0.025 * k, 3) for k in range(23)]
 AXES = {"100": (0.0, 0.0, 1.0), "110": (1.0, 1.0, 0.0), "111": (1.0, 1.0, 1.0)}
 LEB26 = {"100": 6 / 21, "110": 12 * 4 / 105, "111": 8 * 9 / 280}
 LEB14 = {"100": 6 / 15, "110": 0.0, "111": 8 * 3 / 40}
-MP = (0.25, 0.75, 1.25, 1.75)
+_NMP = int(os.environ.get("PROBE_MP", "4"))  # offsets per axis on [0, 2); addendum 2 uses 8
+MP = tuple((i + 0.5) * 2 / _NMP for i in range(_NMP))
+TAG = "" if _NMP == 4 else f"-mp{_NMP}"
 HEAVY_FCC_SHELLS = (68, 104, 140, 180, 216, 240, 276, 312)
 FN = ("M_raw", "M_port", "M_gm", "M_tet", "B_arm4", "S_coul")
 
@@ -257,7 +259,7 @@ def _work(task):
         vals["B_arm4"] = float(arm4_bond(sorted(pts, key=hole_key), C))
         vals["S_coul"] = coul.S(pts)
         for k in FN:
-            acc[k] += vals[k] / 64
+            acc[k] += vals[k] / len(MP) ** 3
     return (A, ax, beta), acc, md
 
 
@@ -279,7 +281,7 @@ def main():
     lines.append(f"G0 {'PASS' if g0_ok else 'FAIL'}; y(A) = " + ", ".join(f"{y:.5f}" for y in ys_g0))
     print("\n".join(lines), flush=True)
     if not g0_ok or gate_only:
-        (HERE / "stiffness.out.txt").write_text("\n".join(lines) + "\n")
+        (HERE / f"stiffness{TAG}.out.txt").write_text("\n".join(lines) + "\n")
         return 0 if g0_ok else 1
 
     coul = Coul()
@@ -378,7 +380,7 @@ def main():
     out.append(f"runtime {time.time() - t0:.0f}s")
     txt = "\n".join(out) + "\n"
     print(txt)
-    (HERE / "stiffness.out.txt").write_text(txt)
+    (HERE / f"stiffness{TAG}.out.txt").write_text(txt)
     wit = {
         "probe": "lattice_stiffness_fcc",
         "preregistration": "PREREGISTRATION.md",
@@ -388,7 +390,7 @@ def main():
         "offsets_canonical": [list(u) for u in offsets],
         "results": {str(A): res[A] for A in res},
     }
-    (HERE / "stiffness.witness.json").write_text(json.dumps(wit, indent=1, default=float) + "\n")
+    (HERE / f"stiffness{TAG}.witness.json").write_text(json.dumps(wit, indent=1, default=float) + "\n")
     return 0
 
 

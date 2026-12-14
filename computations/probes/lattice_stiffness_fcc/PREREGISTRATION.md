@@ -102,3 +102,12 @@ compared with data. a_vol and a_surf are production's own model numbers. No Lean
 * Gate G0 also checks that the selection rule at u = (1/2, 1/2, 1/2), β = 0 returns production's own site sets at
   its closed shells (G0b). G0 and G0b passed: a_vol = 14.760050, a_surf = 15.926586.
 * Runtime arithmetic for B_arm4 is mpmath at 30 digits (production uses 95); the gate agrees to the quoted digits.
+
+## Addendum 2 (2026-12-14, after the 4³ results, before the 8³ run)
+
+The 4³ run left the bond curvatures unresolved (RESULTS.md, item 3). Rerun everything unchanged except the
+offsets: the 8³ grid u ∈ {(i + 1/2)/4 : i = 0…7}³ on [0, 2)³ (`PROBE_MP=8`, still O_h-invariant mod 2ℤ³).
+Decision rule, fixed now: for B_arm4 and M_raw, compare the post-hoc κ standard error (uncertainty.py) at 8³ with 4³.
+If the averaged error falls by a factor ≥ 2 (≈ √8 expected for independent cubature noise), the scatter was cubature
+noise; if it falls by < 1.4, it is shell structure of the clusters and a finer average will not give a smooth C₂(A).
+Between the two: "mixed".
