@@ -23,6 +23,7 @@ export default proposition({
     "provable",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Items 1–3 are the statement, and `QOU.Conjectures.weak_spectral_completeness` proves them. The former item 4 (ranks on the seminormal module) and the pure-vector trace, which have no Lean proof, are in `rem:weak-spectral-completeness-ranks` (result-completeness standing rule 3)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): from\nthe [weak-sector symmetric-channel Plancherel normalization](#prop:weak-symmetric-normalization) (a downstream block that itself uses this conjecture)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): — the substrate-level\n[bar T-duality](#prop:bar-t-duality-aether) at the trace level" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): each $\\sigma_i^{2k}$ is bar-self-dual on its own (`prop:even-twist-torus-link-psd-feasibility`) [label does not resolve to any block]" },

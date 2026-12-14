@@ -256,7 +256,6 @@ def degOf (E : Finset ι) (ends : ι → Finset V) (v : V) : ℕ := (E.filter fu
 
 theorem two_mul_card_eq_sum_degOf (E : Finset ι) (ends : ι → Finset V)
     (htwo : ∀ e ∈ E, (ends e).card = 2) : 2 * E.card = ∑ v, degOf E ends v := by
-  classical
   have h1 : 2 * E.card = ∑ e ∈ E, (ends e).card := by
     rw [Finset.sum_congr rfl htwo]
     simp [Finset.sum_const, mul_comm]

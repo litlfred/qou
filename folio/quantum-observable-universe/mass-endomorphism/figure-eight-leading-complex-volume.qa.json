@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "92ab668872f5",
+          "ts": "d8f8cd5c2d9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:56.450Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Knot.FigureEightComplexVolume (FigureEightComplexVolume.lean:109-280, sorry-free): items 1-5 (V41(0) = 2*Cl_2(pi/3), V41(-u)=V41(u) and zero cubic coefficient nzPoly41_no_u3, imV41 = kappa*(Re^2 u - Im^2 u) with imV41_pos_iff / neg_iff / zero_on_diagonal, signflip_forces_diagonal_cross, and imV41_le_cuspModulus_reSq / imV41_leading_unreachable_of_lt)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:26:56.450Z"
+}

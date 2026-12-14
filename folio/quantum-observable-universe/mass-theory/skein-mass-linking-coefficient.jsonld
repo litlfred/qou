@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-skein-mass-linking-coefficient",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:skein-mass-linking-coefficient",
+  "kind": "remark",
+  "title": "The linking coefficient $Q(q)$ and the scope of linearity in the skein-mass lemma",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking",
+  "tags": [
+    "skein",
+    "linking",
+    "hadron-mass"
+  ],
+  "text": "skein-mass-linking-coefficient.md",
+  "provenance": "authored"
+}

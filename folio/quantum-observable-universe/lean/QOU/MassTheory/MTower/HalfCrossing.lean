@@ -37,19 +37,25 @@ namespace QOU.MTower.HalfCrossing
 
 section Curl
 
-variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
+variable {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
 include hq h2
 
 /-- `[2] z_D = q²`: the loop-normalised curl on a fundamental strand. -/
-theorem curl_D : (q + q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) = q ^ 2 := by
-  field_simp
+theorem curl_D : (q + Ring.inverse q) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) = q ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (-q^2*(q^2*Ring.inverse (q ^ 2 + 1) - 1)) * e + (q^3*Ring.inverse q) * e2
 
 /-- `[2] z̄_D = q⁻²`, `z̄_D = z_D − h`: the bar image of the curl. -/
-theorem curl_D_bar : (q + q⁻¹) * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = (q⁻¹) ^ 2 := by
-  field_simp; ring
+theorem curl_D_bar :
+    (q + Ring.inverse q) * (q ^ 3 * Ring.inverse (q ^ 2 + 1) - (q - Ring.inverse q)) =
+      (Ring.inverse q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (-q^2*(q^2*Ring.inverse (q ^ 2 + 1) - 1)) * e + (q^3*Ring.inverse q) * e2
 
 /-- The prefactor is half a curl: `q² = [2] z_D`. -/
-theorem prefactor_sq_eq_curl : q ^ 2 = (q + q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) :=
+theorem prefactor_sq_eq_curl : q ^ 2 = (q + Ring.inverse q) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) :=
   (curl_D q hq h2).symm
 
 end Curl

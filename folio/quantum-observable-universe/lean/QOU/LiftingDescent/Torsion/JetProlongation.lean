@@ -57,7 +57,9 @@ structure JetProlongationQOU where
     inst.parallelAdjointSections
 
 /-- **ℂ jet prolongation preserves CR dimension.**
-    LaTeX: `\label{cor:jet-prolongation-C}`
+    Not the formal backing of `cor:jet-prolongation-C` (since 2026-12-11 that is
+    `MathlibExt.DerivationConnection.jet_prolongation_metric` in
+    `MathlibExt.DerivationConnection`).
 
     **Definitional, not derived — accessor for a defining field (2026-09-02).**
     This was labelled *"Corollary"*, which oversells it: `prolonged` and `base`

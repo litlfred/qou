@@ -1,19 +1,9 @@
-The jet prolongation ([jet prolongation](#prop:jet-prolongation))
-produces a central extension
-$1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$
-of gerbes, with $\mathcal{B}$ the sheaf of units. The extension is given;
-what is to be lifted is a global object $g$ of $\mathfrak{G}_n$, the
-Frobenius--Hopf object of level $n$.
+**Proof.** The class exists for the same reason any central extension produces a degree-$2$ obstruction: local lifts always exist, but on triple overlaps they fail to compose by an element of the kernel, and centrality makes that failure a cocycle. Degree $2$ appears because the thing being lifted is an object, glued by isomorphisms on double overlaps, so the first place the gluing can fail is on triple overlaps.
 
-Choose a cover $\{U_\alpha \to \mathcal{S}\}$ on which $g$ has local lifts
-$\xi_\alpha$ to $\mathfrak{G}_{n+1}$, and on double overlaps lifts $\xi_{\alpha\beta}\colon \xi_\beta \to \xi_\alpha$ of the gluing isomorphisms of $g$. On triple overlaps the composites
-$\xi_{\alpha\beta}\,\xi_{\beta\gamma}$ and $\xi_{\alpha\gamma}$ both lie over $g$,
-so they differ by a section $c_{\alpha\beta\gamma}$ of $\mathcal{B}$. This $c$ is a
-Čech $2$-cocycle, and changing the local lifts changes it by a coboundary
-\cite{yekutieli2010}. Its class is $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$, and
-$g$ lifts to a global object of $\mathfrak{G}_{n+1}$ if and only if
-$\kappa_n = 0$ (Yekutieli, Theorem 4.17).
+*The setting.* The [jet prolongation](#prop:jet-prolongation) produces a central extension $1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$ of gerbes, with $\mathcal{B}$ the sheaf of units. The extension is given; what is to be lifted is a global object $g$ of $\mathfrak{G}_n$, the Frobenius–Hopf object of level $n$.
 
-The cocycle $c$ takes values in the kernel $\mathcal{B}$ of the extension, not
-in the band of $\mathfrak{G}_n$. The cocycle-level statement is proved
-for gerbes modelled by their Čech cocycle data on a fixed cover.
+*The cocycle.* Choose a cover $\{U_\alpha \to \mathcal{S}\}$ on which $g$ has local lifts $\xi_\alpha$ to $\mathfrak{G}_{n+1}$, and on double overlaps lifts $\xi_{\alpha\beta}\colon \xi_\beta \to \xi_\alpha$ of the gluing isomorphisms of $g$. Downstairs the gluing isomorphisms of $g$ compose correctly, so on a triple overlap the two composites $\xi_{\alpha\beta}\,\xi_{\beta\gamma}$ and $\xi_{\alpha\gamma}$ have the same image in $\mathfrak{G}_n$. They therefore differ by a section $c_{\alpha\beta\gamma}$ of the kernel $\mathcal{B}$. On a quadruple overlap, the composite $\xi_{\alpha\beta}\xi_{\beta\gamma}\xi_{\gamma\delta}$ can be compared with $\xi_{\alpha\delta}$ in two ways, through $\xi_{\alpha\gamma}$ or through $\xi_{\beta\delta}$; because $\mathcal{B}$ is central the defects can be moved past the other factors, and equating the two answers gives $c_{\beta\gamma\delta}\, c_{\alpha\beta\delta} = c_{\alpha\beta\gamma}\, c_{\alpha\gamma\delta}$, the Čech cocycle identity. So $c$ is a $\mathcal{B}$-valued Čech $2$-cocycle, and it takes values in the kernel of the extension, not in the band of $\mathfrak{G}_n$.
+
+*The class.* Changing the local lifts changes $c$ by a coboundary, which is the [uniqueness](#prop:quantum-characteristic-classes-unique) statement, so the class $\kappa_n = [c] \in H^2(\mathcal{S}, \mathcal{B})$ is well defined. That $g$ lifts to a global object of $\mathfrak{G}_{n+1}$ exactly when $\kappa_n = 0$ is Yekutieli's lifting theorem \cite[Theorem 4.17]{yekutieli2010}.
+
+The Lean declaration `QOU.QuantumCharClasses.defect_is_band_cocycle` checks the cocycle step on the Čech data of a fixed cover, with the gerbes modelled by group-valued transition data: for lifts $\xi$ through a homomorphism with central kernel of a cocycle $g$, the defect lies in the kernel and satisfies the $2$-cocycle identity. The passage from gerbes to this Čech model and the lifting theorem are cited and not formalised. $\square$

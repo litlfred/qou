@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8bd6bd84be1b",
+          "ts": "c8eeb8d91893"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:11:39.217Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "severity": "major",
+        "evidence": "First agreement review. lean.ref lem_2_2_4 aliases PoissonAlgebra.skewedBracket_cohomologous (Leitner2005/Algebra/Lie/SkewedPoisson.lean:116-119): for an alternating bracket br (br β α = -br α β) on a finite index type and Invertible (2:k), there is a k-linear φ with π_<(a,b) − ½·KKS(a,b) = φ(ab) − aφ(b) − φ(a)b for all a,b, i.e. π_< − ½{ , } = −δφ. The md says 'π_< and the KKS-Poisson bracket are co-homologous'; its proof block and erratum E2.8 read this as π_< differing from ½{ , } by the coboundary of φ, exactly the Lean (the md's prop 2.2.5 uses ½{ , } throughout). The Lean hypotheses (2 invertible, any skew br) are weaker than the md's (Q-algebra, structure constants of a Lie algebra), so it covers the statement. Not compiled by this reviewer."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T01:11:39.217Z"
+}

@@ -48,6 +48,7 @@ from pyhecke.lp_dual_solver import (  # noqa: E402
     solve_frobenius_dual_lp,
     solve_operator_selection_lp,
 )
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402  (canonical, not the witness_base shim)
 
 try:
@@ -179,7 +180,7 @@ def main() -> int:
     w.add_data("b_permitted_count_frobenius", n_frob_feasible)
     w.add_data("b_permitted_ZN_frobenius", permitted_ZN)
     w.add_data("sample_duals", sample_duals)
-    w.add_data("rows", rows)
+    w.add_data("rows", f64_repr_strings(rows))  # nf_net is a float64 numpy sum: record at 53 bits
 
     n_finite = n_total - n_overflow - n_build_fail
     w.add_data("n_f64_finite", n_finite)

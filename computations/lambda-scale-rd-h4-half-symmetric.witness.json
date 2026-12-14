@@ -1,15 +1,15 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-24T17:54:24.803517+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-10T19:46:25.947531+00:00",
+  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 1839,
+  "durationMs": 1295,
   "computation": "lambda-scale-rd-h4-half-symmetric",
   "scriptFile": "lambda_scale_rd_h4_half_symmetric.py",
-  "scriptHash": "c4b0aecf75fa",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "4200b396ca3f",
+  "scriptCommitSha": "cd202d5190cdd2d05983c145ef79bdc89c126c8c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -23,8 +23,9 @@
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

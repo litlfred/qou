@@ -57,6 +57,4 @@ $$
 Both expressions equal $e_{\lambda_K'} \cdot g(g_{\mathrm{mot}}(z_K))$.
 Joint commutativity holds. $\square$
 
-The Lean theorem `centralCell_galois_braid_commute` checks Steps 1 to 3 over any commutative ring $R$ and $R$-algebra $H$, with Step 1 as `braidConjAct_central_smul`.
-
 Both hypotheses are used: without the central factorisation, centrality of $e_{\lambda_K}$ alone does not make the braid action trivial, and without the conjugation hypothesis the computation in Step 1 is not the action in the statement.

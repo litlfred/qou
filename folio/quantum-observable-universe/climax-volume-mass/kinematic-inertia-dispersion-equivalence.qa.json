@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e9b20b21134c",
+          "ts": "c08e072ee1fa",
+          "lean": "2de51e56411a",
+          "lean_statement": "db00cbc1dbfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:05:40.439Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read .ts/.md/-proof.md; Lean sibling + lean/QOU/Core/KinematicInertiaDispersion.lean (exit 0 sorry-free). m_kin=2e2: kinematicInertia_eq_dderiv_zero; refutation: not_braidKinematicInertialEquivalence_constant; item 1: braidKinematicInertialEquivalence_iff_causalCone_restEnergy (+ kinematicInertia_eq_of_causalConeDispersion, coefficient-of-v^2 computation checked); item 2: dirac_velocity_hamiltonian_inertia_and_q1_obstruction; item 3: kinematic_eq_holonomy_iff_resolvent_susceptibility, hbar generic disclosed. Each component lemma carries exactly its item's hypotheses. Note (non-blocking): the master conjunction bundles all items' hypotheses together, and item 2's 'in particular' (m_kin=0 at q=1 via item 1) is not spelled out."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:05:40.439Z"
+}

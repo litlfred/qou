@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lewis-vinroot2026",
+  "type": "article",
+  "title": "Counting factorizations of Singer cycles in linear and unitary groups",
+  "author": [
+    {
+      "family": "Lewis",
+      "given": "Joel Brewster"
+    },
+    {
+      "family": "Vinroot",
+      "given": "C. Ryan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.48550/arXiv.2509.02725",
+  "URL": "https://arxiv.org/abs/2509.02725"
+}

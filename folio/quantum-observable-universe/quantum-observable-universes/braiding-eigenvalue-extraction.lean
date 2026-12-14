@@ -4,6 +4,7 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import QOU.Core.BraidingQuadraticOfFinrankTwo
+import Mathlib.Algebra.Algebra.Spectrum.Basic
 
 
 /-!
@@ -240,6 +241,133 @@ theorem braiding_eigenvalue_extraction
   · rw [mul_neg, hdet, neg_neg]
   · have hzero : lamSym * lamAnti + 1 = 0 := by rw [hdet]; ring
     rw [hzero, mul_zero]
+
+/-! ## Part 4: The Hecke roots from the braiding's quadratic relation
+
+Here the scalars are not inputs.  The braiding `β` satisfies a quadratic
+relation `β² = a·β + b` (`spectral_decomposition_of_braiding`); the Hecke
+normalisation is `b = 1`.  Its eigenvalues are then *read off* the braiding
+as the points of its spectrum, and they are the roots of `X² − aX − 1`.
+
+The ring layer works over any commutative ring `R` and any `R`-algebra `A`:
+a root `q` of `X² − aX − 1` is automatically a unit, with inverse `q − a`
+(no inverse is assumed), the other root is `a − q = −q⁻¹`, and `β` satisfies
+the operator Hecke relation.  The field layer adds only what a ring lacks:
+that a nonzero scalar is invertible, which turns "not in the spectrum"
+into "not a root". -/
+
+namespace BraidingHecke
+
+section RingLayer
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+
+/-- A root of `X² − aX − 1` is a unit with inverse `q − a`. -/
+theorem root_mul_sub (a q : R) (hq : q ^ 2 = a * q + 1) : q * (q - a) = 1 := by
+  linear_combination hq
+
+/-- **Operator Hecke relation.** If `β² = a·β + 1` and `q² = a·q + 1`, then
+    `(β − q)(β + (q − a)) = 0`, i.e. `(β − q)(β + q⁻¹) = 0` with `q⁻¹ = q − a`. -/
+theorem hecke_of_quadratic (β : A) (a q : R) (hβ : β ^ 2 = a • β + 1)
+    (hq : q ^ 2 = a * q + 1) :
+    (β - algebraMap R A q) * (β + algebraMap R A (q - a)) = 0 := by
+  have hc : β * algebraMap R A (q - a) = algebraMap R A (q - a) * β :=
+    (Algebra.commutes _ _).symm
+  have hs : algebraMap R A q * algebraMap R A (q - a) = 1 := by
+    rw [← map_mul, root_mul_sub a q hq, map_one]
+  calc (β - algebraMap R A q) * (β + algebraMap R A (q - a))
+      = β ^ 2 + (algebraMap R A (q - a) - algebraMap R A q) * β
+          - algebraMap R A q * algebraMap R A (q - a) := by
+        rw [sq, sub_mul, mul_add, mul_add, hc]; noncomm_ring
+    _ = 0 := by
+        rw [hβ, hs, ← map_sub, Algebra.smul_def]
+        have : q - a - q = -a := by ring
+        rw [this, map_neg]; noncomm_ring
+
+/-- **Every root of `X² − aX − 1` is an eigenvalue of a non-scalar `β`**
+    satisfying `β² = a·β + 1`: `β − q` is not invertible. -/
+theorem root_mem_spectrum (β : A) (hns : β ∉ Set.range (algebraMap R A)) (a q : R)
+    (hβ : β ^ 2 = a • β + 1) (hq : q ^ 2 = a * q + 1) : q ∈ spectrum R β := by
+  rw [spectrum.mem_iff]
+  intro hu
+  have h0 := hecke_of_quadratic β a q hβ hq
+  have h1 : (algebraMap R A q - β) * (β + algebraMap R A (q - a)) = 0 := by
+    rw [← neg_sub, neg_mul, h0, neg_zero]
+  have h2 : β + algebraMap R A (q - a) = 0 := (hu.mul_right_eq_zero).mp h1
+  exact hns ⟨a - q, by rw [eq_neg_of_add_eq_zero_left h2, ← map_neg, neg_sub]⟩
+
+/-- **Every eigenvalue is a root, up to a unit.** If `λ` is in the spectrum
+    of `β`, with `β² = a·β + 1`, then `λ² − aλ − 1` is not a unit of `R`:
+    otherwise `β + (λ − a)` would invert `λ − β`. -/
+theorem spectrum_not_isUnit (β : A) (a l : R) (hβ : β ^ 2 = a • β + 1)
+    (hl : l ∈ spectrum R β) : ¬ IsUnit (l ^ 2 - a * l - 1) := by
+  rw [spectrum.mem_iff] at hl
+  intro hu
+  apply hl
+  have hc : Commute (algebraMap R A l - β) (β + algebraMap R A (l - a)) :=
+    ((Algebra.commute_algebraMap_left l β).sub_left (Commute.refl β)).add_right
+      ((Algebra.commute_algebraMap_left l _).sub_left (Algebra.commute_algebraMap_right _ β))
+  have hprod : (algebraMap R A l - β) * (β + algebraMap R A (l - a))
+      = algebraMap R A (l ^ 2 - a * l - 1) := by
+    have hcb : β * algebraMap R A (l - a) = algebraMap R A (l - a) * β :=
+      (Algebra.commutes _ _).symm
+    calc (algebraMap R A l - β) * (β + algebraMap R A (l - a))
+        = (algebraMap R A l - algebraMap R A (l - a)) * β - β ^ 2
+            + algebraMap R A l * algebraMap R A (l - a) := by
+          rw [sq, sub_mul, mul_add, mul_add, hcb]; noncomm_ring
+      _ = algebraMap R A (l ^ 2 - a * l - 1) := by
+          rw [hβ, ← map_sub, ← map_mul, Algebra.smul_def]
+          have : l - (l - a) = a := by ring
+          rw [this]
+          have : l ^ 2 - a * l - 1 = l * (l - a) - 1 := by ring
+          rw [this, map_sub, map_one]; noncomm_ring
+  exact ((hc.isUnit_mul_iff).mp (hprod ▸ hu.map (algebraMap R A))).1
+
+end RingLayer
+
+/-- **Extraction of `q` from the braiding (field instantiation).**
+    Let `A = End(V ⊗ V)` be 2-dimensional over a field `R` and let the braiding
+    `β = c_{V,V}` be non-scalar, so that it satisfies a quadratic relation
+    `β² = a·β + b` (`spectral_decomposition_of_braiding`); assume the Hecke
+    normalisation `b = 1`.  Let `q` be any eigenvalue of `β`.  Then `q` is a
+    unit, the relation reads `β² = (q − q⁻¹)·β + 1`, the spectrum of `β` is
+    exactly `{q, −q⁻¹}`, and `β` satisfies the
+    Hecke relation `(β − q)(β + q⁻¹) = 0`. -/
+-- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2  §VIII.3
+theorem braiding_hecke_extraction {R A : Type*} [Field R] [Ring A] [Algebra R A]
+    [FiniteDimensional R A] (h2 : Module.finrank R A = 2) (β : A)
+    (hns : β ∉ Set.range (algebraMap R A))
+    (hnorm : ∀ a b : R, β ^ 2 = a • β + algebraMap R A b → b = 1)
+    (q : R) (hq : q ∈ spectrum R β) :
+    ∃ qinv : R, q * qinv = 1 ∧ β ^ 2 = (q - qinv) • β + 1 ∧ spectrum R β = {q, -qinv}
+      ∧ (β - algebraMap R A q) * (β + algebraMap R A qinv) = 0 := by
+  obtain ⟨a, b, hab⟩ := spectral_decomposition_of_braiding h2 β hns
+  have hb : b = 1 := hnorm a b hab
+  have hβ : β ^ 2 = a • β + 1 := by rw [hab, hb, map_one]
+  have root_of_mem : ∀ l ∈ spectrum R β, l ^ 2 = a * l + 1 := by
+    intro l hl
+    have h := spectrum_not_isUnit β a l hβ hl
+    rw [isUnit_iff_ne_zero, not_not] at h
+    linear_combination h
+  have hq2 := root_of_mem q hq
+  refine ⟨q - a, root_mul_sub a q hq2, by rw [sub_sub_cancel]; exact hβ, ?_,
+    hecke_of_quadratic β a q hβ hq2⟩
+  have hneg : -(q - a) = a - q := by ring
+  rw [hneg]
+  ext l
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  constructor
+  · intro hl
+    have hl2 := root_of_mem l hl
+    have hfac : (l - q) * (l - (a - q)) = 0 := by linear_combination hl2 - hq2
+    rcases mul_eq_zero.mp hfac with h | h
+    · exact Or.inl (sub_eq_zero.mp h)
+    · exact Or.inr (sub_eq_zero.mp h)
+  · rintro (rfl | rfl)
+    · exact hq
+    · exact root_mem_spectrum β hns a (a - q) hβ (by linear_combination hq2)
+
+end BraidingHecke
 
 end   -- noncomputable section
 

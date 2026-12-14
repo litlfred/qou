@@ -33,7 +33,7 @@ structure ConnFamily {ι : Type} (U : ι → Opens X) : Prop where
   pre3 : ∀ i j k, IsPreconnected ((U i ⊓ U j ⊓ U k : Opens X) : Set X)
   pre2 : ∀ i j, IsPreconnected ((U i ⊓ U j : Opens X) : Set X)
 
-variable {ι : Type}
+variable {ι : Type} [DecidableEq ι]
 
 variable {U : ι → Opens X} {v : ι} {A B : Opens X}
 

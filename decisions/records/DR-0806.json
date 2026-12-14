@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0806",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Refresh the stale generation row and separate the leptons from the bosons on T(2,4)/T(2,6) by strand count (annular label, N31)",
+  "decides": "Refresh the stale generation row and separate the leptons from the bosons on T(2,4)/T(2,6) by strand count (annular label, N31)",
+  "statement": "Refresh the stale generation row and separate the leptons from the bosons on T(2,4)/T(2,6) by strand count (annular label, N31).",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L116",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L116",
+      "quote": "Fix issues and resolving anomalies"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12663",
+      "url": "https://github.com/litlfred/qou/pull/12663"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12662",
+      "url": "https://github.com/litlfred/qou/pull/12662"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-anomaly-forcing-lepton-number-generations.md` §5; PR #12663; issue #12662"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 116"
+    }
+  ],
+  "summary": "Refresh the stale generation row and separate the leptons from the bosons on T(2,4)/T(2,6) by strand count (annular label, N31)",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L116",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12663",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12662",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

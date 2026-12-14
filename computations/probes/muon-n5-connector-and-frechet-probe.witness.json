@@ -1,0 +1,160 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-08T23:14:33.376731+00:00",
+  "commitSha": "7ca8b98388c041620f808a64ac8c13a55f3fef6c",
+  "assertions": [
+    {
+      "name": "stage_t0_artin_b3_n5_conjugation_and_sl2z_cat_map_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.MassTheory.MuonN5ConnectorAndFrechet (conj_muonElectronConnector_eq_V, sq=4_1, cube=Bor)"
+    },
+    {
+      "name": "stage_t2_cleared_dualjet_frechet_identities_85dps",
+      "computed": "2.45454673265e-91",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "muonCarrier_log_derivative_cleared & proton_pin_frechet_jacobian_cleared"
+    },
+    {
+      "name": "frechet_jacobian_matches_central_difference_crosscheck",
+      "computed": "2.82934475985e-61",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-40",
+      "source": "Analytical J_{mu,12} = 5.62997e-3 vs +/-1e-25 symmetric root perturbation"
+    },
+    {
+      "name": "type_b_counterterm_linear_frechet_matches_nonlinear_within_0p25_ppb",
+      "computed": "0.000170571343514",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.25",
+      "source": "First-order J_{mu,12} Type-B shift vs exact nonlinear Type-B root (-1.025 ppb, -0.047 sigma)"
+    },
+    {
+      "name": "accelerated_li2q_carrier_eval_matches_reference_85dps",
+      "computed": "2.02903853212e-93",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "_li_2_q_util.li_2_q(-F_Bor(q_0), q_0) accelerated vs unaccelerated reference"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "muon-n5-connector-and-frechet-probe",
+  "scriptFile": "muon_n5_connector_and_frechet_probe.py",
+  "scriptHash": "277d4dd64874",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/muon_n5_connector_and_frechet_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/muon_n5_connector_and_frechet_probe.py"
+  },
+  "description": "85-dps proton-pinned probe for Stage-T0 Artin B_3 N5-to-4_1 lepton conjugation, exact Stage-T2 proton-pin Frechet Jacobian J_{mu,12} = +5.62997e-3 (eta_p = +0.15328), the 11.99955 counterterm decomposition (delta_{12} = 4.52e-4), and Type-B Markov boundary counterterm consistency (-1.025 ppb, -0.047 sigma).",
+  "contentBlock": "thm:muon-n5-connector-and-frechet",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "stage_t0_artin_b3_and_cat_map": {
+      "sl2z_conjugation_and_powers_exact": true,
+      "writhe_positive_crossings": 4,
+      "writhe_negative_crossings": 4,
+      "net_writhe": 0,
+      "sl2z_V_cat_map": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "sl2z_V_trace": 3,
+      "sl2z_figure_eight_V2": [
+        5,
+        3,
+        3,
+        2
+      ],
+      "sl2z_figure_eight_trace": 7,
+      "sl2z_borromean_V3": [
+        13,
+        8,
+        8,
+        5
+      ],
+      "sl2z_borromean_trace": 18
+    },
+    "stage_t2_proton_pin_frechet_jacobian": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "M_mu_bare_ratio_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "C_p_borromean_carrier_85dps": "8.938277471535045058778150261705022255983948194972940641903034360998560141847432760877",
+      "C_p_at_q_eq_1_exact": "12",
+      "proton_pin_residual_at_q0": "7.67045853953e-93",
+      "d_ln_M_mu_dq_85dps": "-16.38352234438900779788629494635257725540080948411469616821757423025306840463725903756",
+      "d_ln_M_mu_dq_closed_diff": "0.0",
+      "d_ln_C_p_dq_85dps": "-2.410221003637420074549763823193010872058647993645601771458395322773664473218836679278",
+      "q0_d_ln_C_p_dq_effective_exponent": "-2.67529369373507",
+      "eta_p_carrier_elasticity_85dps": "0.1471125044403450390994801949276295580876562635632627375912605804157857196805705157784",
+      "J_mu_12_frozen_carrier_85dps": "0.006492970073600621169377891207283944093127981432910266883335685497070943542253437008664",
+      "J_mu_12_exact_85dps": "0.005660273119216341470010542749686190227393127821839449289696923649951892924401522812455",
+      "J_mu_12_vs_finite_diff_defect": "2.82934475985e-61",
+      "cleared_muon_log_jet_defect": "4.79403658720e-94",
+      "cleared_jacobian_identity_defect": "2.45454673265e-91"
+    },
+    "counterterm_11p99955_and_type_b_consistency": {
+      "m_mu_bare_pred_MeV": "105.6583978113418139261706788652251516295752535419977054482899417518861032579397928303",
+      "m_mu_exp_codata2022_direct_MeV": "105.6583755000000000000000",
+      "m_mu_sigma_codata2022_direct_MeV": "0.000002300000000000000000000000",
+      "bare_rel_ppb_vs_direct_MeV": "211.164914360492",
+      "bare_rel_ppb_vs_ratio": "211.205864458677",
+      "bare_pull_sigma_vs_direct_MeV": "9.70058339736",
+      "K12_exact_for_codata_ratio": "11.999552235419898463",
+      "delta_12_exact_for_codata_ratio": "0.00044776458010153651923",
+      "K12_exact_for_codata_direct_MeV": "11.999552322235667225",
+      "delta_12_exact_for_codata_direct_MeV": "0.00044767776433277450408",
+      "delta_12_linear_frechet_direct": "0.00044767776816914212576",
+      "type_b_delta_k_at_q0_85dps": "0.0004498505574973766487476190683230749344320440680725859625723199625739151012912548073549",
+      "type_b_twelve_minus_delta_k_85dps": "11.99955014944250262335125238093167692506556795593192741403742768003742608489870874519",
+      "type_b_linear_frechet_shift_ppb": "-212.189751522241",
+      "type_b_linear_frechet_residual_ppb_direct": "-1.02483716174886",
+      "type_b_nonlinear_exact_q0_85dps": "1.109978595702802917592311108081164763982804370202507986291787360452580721878049038023",
+      "type_b_nonlinear_m_mu_pred_MeV": "105.6583753916993480465222160291809861191188688823490782609073553321301505858491045300",
+      "type_b_nonlinear_rel_ppb_direct": "-1.02500773309237",
+      "type_b_nonlinear_rel_ppb_ratio": "-0.984057643596229",
+      "type_b_nonlinear_pull_sigma_direct": "-0.0470872399798",
+      "frechet_vs_nonlinear_type_b_diff_ppb": "0.000170571343514263",
+      "li2q_neg_F_Bor_accelerated_85dps": "-0.8220533273507488662151391475273073454882301695919730974604630811048162368349738180770",
+      "li2q_neg_one_accelerated_85dps": "-0.8230513145803342988987928131949641199745203617167966915185453211332146584359534240557",
+      "li2q_accelerated_vs_ref_diff": "2.02903853212e-93"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

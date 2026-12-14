@@ -97,6 +97,25 @@
         "severity": "minor",
         "evidence": "The Lean is extensionality on `project`; the intertwining hypothesis is unused. The proof depends on Laplace-unique and asserts Peter–Weyl.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "902548f258a4",
+          "ts": "9d2cfd1935c9",
+          "lean": "367373fbdd2b",
+          "lean_statement": "7cb309755a4c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:24.891Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "categorical-fourier-transform-unique.md:1 'F, once it exists, is unique up to natural monoidal isomorphism: any two functors F and F' that intertwine the q-convolution ... and preserve the Peter-Weyl projections are equivalent'; categorical-fourier-transform-unique.lean:48-50 'theorem CategoricalFourier.unique (F₁ F₂ : CategoricalFourier A Irreps) (hproj : F₁.project = F₂.project) : F₁ = F₂' (cases; subst; rfl) and :63-65 'theorem CategoricalFourier.project_const ... : F.project j f = F.project j g'",
+        "notes": "Class A/C: the Lean is structure extensionality (equal projection fields give equal structures, closed by cases/subst/rfl), which assumes the conclusion as a hypothesis; the .md claims uniqueness up to natural monoidal isomorphism of any two transforms with the stated intertwining property. The file itself proves project_const, i.e. the structure is degenerate (every projection constant in its argument). The narrative proof argues via Wick rotation and uniqueness of the Laplace transform plus Peter-Weyl uniqueness, none of which the Lean does. Smallest fix: first repair the CategoricalFourier/CategoricalLaplace structures (fix one q-convolution), then prove F determined by L (F.project j = L.transform . (-i xi_j)) and import prop:categorical-laplace-unique; or narrow the .md to a conjecture with a bean until that exists."
       }
     ],
     "proof-statement-integrity": [
@@ -2158,6 +2177,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:13.706Z",
+  "updated_at": "2026-12-07T23:53:24.891Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

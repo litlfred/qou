@@ -360,7 +360,45 @@
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates; re-recorded after the inline fixes",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9c8f5b2e0f11",
+          "ts": "f2d49beb7e05",
+          "lean": "168b248e5b46",
+          "lean_statement": "6a6b6db2f0a8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:45.714Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "appendix-surreals/diophantine-birthday-trajectory.md:44 'a run of $k$ identical signs **freezes one endpoint**' and :55 '\\Bigl(\\text{runs of length } \\ge n t \\text{ for infinitely many } n\\Bigr)' vs lean/QOU/Observations/DiophantineBirthdayTrajectory.lean:330-333 '(∀ (α : ℝ) (t : ℕ), Irrational α → (∀ N : ℕ, ∃ n, N ≤ n ∧ Bracketed (expandState α n) ∧ (expandState α n).gap ≤ 1 ∧ ∀ j, j < n * t → ((expandState α (n + j)).value : ℝ) < α) → LiouvilleWith (t : ℝ) α)'",
+        "notes": "Lean diophantine_birthday_trajectory (QOU/Observations/DiophantineBirthdayTrajectory.lean:320, sorry-free, std axioms) matches the birthday-predicate collapse, rational-shift invariance, LiouvilleWith 2 separation, Liouville direction with liouvilleNumber 2, and the Roth-conditional separation (Roth taken as the explicit hypothesis RothExponent, as the narrative says). But the run implication is proved only for runs of + signs (value < alpha at every step) with t : ℕ, while the statement asserts it for runs of k identical signs of either kind. Fix: add the symmetric − case (value > alpha, frozen lower endpoint) to liouvilleWith_of_frequent_runs and the bundle (or an Or of both), or narrow the .md to + runs and natural t."
+      },
+      {
+        "field_hash": {
+          "md": "9c8f5b2e0f11",
+          "ts": "f2d49beb7e05",
+          "lean": "92f4777c3f52",
+          "lean_statement": "3e0ae9506021"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:17.508Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "diophantine_birthday_trajectory now takes runs of either sign (Or of value<alpha / alpha<=value, via liouvilleWith_of_frequent_sign_runs and the new minus-run chain freezing lo), matching the statement's 'run of k identical signs freezes one endpoint'; other clauses unchanged and faithful (Roth as explicit RothExponent hypothesis). Minor: t ranges over N in Lean, which the .md leaves implicit. Sorry-free, standard axioms."
+      }
     ]
   },
-  "updated_at": "2026-08-22T07:08:00.383Z"
+  "updated_at": "2026-12-08T01:25:17.508Z"
 }

@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1118",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N3: Derived from N1: with the photon $V$ neutral term by term, $V^k$ is a product of two neutral photons for no $k \\le 2$, and for $k = 3$ exactly when the two photon weights $x, y$…",
+  "decides": "Can named choice N3 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N3: Derived from N1: with the photon $V$ neutral term by term, $V^k$ is a product of two neutral photons for no $k \\le 2$, and for $k = 3$ exactly when the two photon weights $x, y$ satisfy $x + y = t$ and $xy = -t$, so the Borromean word $V^3$ is the least two-photon bound state. The zero-linking form of minimality is the same word read on the braid group.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L23",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L23"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 19"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 18,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N3]{#named-choice-n3}",
+    "statementCell": "Derived from :refterm[N1]{#named-choice-n1}: with the photon $V$ neutral term by term, $V^k$ is a product of two neutral photons for no $k \\le 2$, and for $k = 3$ exactly when the two photon weights $x, y$ satisfy $x + y = t$ and $xy = -t$, so the Borromean word $V^3$ is the least two-photon bound state. The zero-linking form of [minimality](#thm:borromean-word-minimal) is the same word read on the braid group.",
+    "restsOnCell": ":refterm[N1]{#named-choice-n1}",
+    "ids": [
+      "N3"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N1.",
+  "summary": "N3: Derived from N1: with the photon $V$ neutral term by term, $V^k$ is a product of two neutral photons for no $k \\le 2$, and for $k = 3$ exactly when the two photon weights $x, y$…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L23",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

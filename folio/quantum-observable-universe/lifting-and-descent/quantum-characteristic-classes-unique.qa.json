@@ -1241,6 +1241,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[first real review 2026-11-21; the earlier entry was an unhashed heuristic pass] The md claims kappa_n is unique as a cohomology class: cocycles from different local lifts are cohomologous. The Lean QuantumCharClasses.unique is structure extensionality: two terms with equal level, obstruction space, group instance and kappa are equal. No cocycle, coboundary or quotient appears, so the cohomologous-cocycles claim is not encoded. The Lean docstring says this honestly and records that the earlier Subsingleton axiom was false."
+      },
+      {
+        "field_hash": {
+          "md": "1afce32077d2",
+          "ts": "8526b0b17d15",
+          "lean": "a67c91a49527",
+          "lean_statement": "311d7e326fa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:06.134Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read .ts/.md/-proof.md; Lean QuantumCharClasses.defect_cohomologous (sibling, exit 0 sorry-free): beta = xi' xi^-1 kernel-valued and defect' = (delta beta) * defect, the displayed identity of the proof; refinement-independence is cited (yekutieli2010) and disclosed. Correct. Note: .ts caveat 2026-11-29 (about QuantumCharClasses.unique) is stale."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2463,6 +2480,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T07:50:33.088Z",
+  "updated_at": "2026-12-08T00:06:06.134Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

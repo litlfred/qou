@@ -61,21 +61,16 @@ Analytic (over `ℂ`):
 -- Ref: [drinfeld1990] V. G. Drinfeld, On quasitriangular quasi-Hopf algebras and a group closely
 --   connected with Gal(Q̄/Q), Leningrad Math. J. 2 (1991) 829–860 (KZ with `ħ/(2πi)`).
 No measured value enters.
+
+Archimedean step: T1 hasDerivAt_legendreXC
+
+The other archimedean statements of this file are one per module in the `PhiKohnoNormalisation/` chain; import `QOU.Transcendental.MassTheory.PhiKohnoNormalisation.InvariantPeriodEq` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Archimedean
 namespace PhiKohnoNormalisation
-
-/-! ## Algebra: the Legendre nodal fibre is `G_m`, and `dx/y = ε⁻¹ dt/t` -/
-
-
-
-/-! ## Analysis: the vanishing period of `dx/y` -/
-
 section Analysis
-
 open Complex Real
 open QOU.Transcendental.FormalGroups.GmPeriod
 
@@ -141,27 +136,9 @@ theorem legendrePeriod_ne_gm (ε : ℂ) (hε : ε ^ 2 = -1) :
 noncomputable def invariantPeriod (ε : ℂ) : ℂ :=
   ∮ z in C(0, 1 / 2), legendreXDerivC z / (2 * legendreYC ε z)
 
-/-- **`∮ dx/(2y) = πi/ε`**: half the `dx/y` period. -/
-theorem invariantPeriod_eq (ε : ℂ) (hε : ε ≠ 0) : invariantPeriod ε = π * I / ε := by
-  have hc : invariantPeriod ε = ∮ z in C(0, 1 / 2), (1 / 2 : ℂ) *
-      (legendreXDerivC z / legendreYC ε z) := by
-    apply circleIntegral.integral_congr (by norm_num)
-    intro z _
-    simp only
-    ring
-  rw [hc, circleIntegral.integral_const_mul]
-  change (1 / 2 : ℂ) * legendrePeriod ε = _
-  rw [legendrePeriod_eq ε hε]; ring
-
 /-- The total `dx/y` period of `g` vanishing cycles (each a node of the Legendre type). -/
 noncomputable def kohnoPeriodSum (ε : ℂ) (g : ℕ) : ℂ := ∑ _j : Fin g, legendrePeriod ε
 
-/-! The norm laws (`‖∮ dx/y‖ = 2π`, `‖∮ dx/(2y)‖ = π`, the branch values `±2π`, the total over `g`
-cycles `π·b₁`, equality of norms with `dq/q`) and the `ħ = 1/(2πi)` normalisation are the
-Core lemmas of `QOU.Core.PeriodPhaseAlgebra` applied to `legendrePeriod_eq`, `invariantPeriod_eq`
-and `gm_period`: the only `π` is in those period identities. -/
-
 end Analysis
-
 end PhiKohnoNormalisation
 end QOU.Archimedean

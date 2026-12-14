@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wedhorn2004",
+  "type": "article-journal",
+  "title": "On Tannakian duality over valuation rings",
+  "author": [
+    {
+      "family": "Wedhorn",
+      "given": "Torsten"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "volume": "282",
+  "issue": "2",
+  "page": "575-609",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.jalgebra.2004.07.024",
+  "note": "Tannakian reconstruction for fiber functors over commutative valuation and Dedekind base rings landing in finitely generated projective modules."
+}

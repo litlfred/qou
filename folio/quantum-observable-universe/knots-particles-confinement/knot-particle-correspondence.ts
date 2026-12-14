@@ -5,9 +5,9 @@ export default proposition({
   title:
     "Knot--particle correspondence via $q$-Schur--Weyl duality",
   tags: ["knot", "particle", "dictionary", "schur-weyl", "markov-trace"],
-  lean: { ref: "qou:QOU.Braiding.no_surjection_onto_infinite",
+  lean: { ref: "qou:QOU.Braiding.knot_particle_correspondence",
     validation: "not_checked",
   },
-  cites: ["jones1987"],
+  cites: ["jones1987", "jimbo1986", "rolfsen"],
   uses: ["def:hadron", "prop:knot-eigenbasis-complete", "def:localized-knot"],
 });

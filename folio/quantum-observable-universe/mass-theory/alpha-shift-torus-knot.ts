@@ -50,7 +50,7 @@ export default proposition({
     status: "verified",
     requires: ["sympy", "numpy"],
   },
-  lean: { ref: "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot" },
+  lean: { ref: "qou:QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot_seminormal" },
   tags: [
     "alpha-shift",
     "torus-knot",

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b7e384df7112",
+          "ts": "088b416b3058",
+          "lean": "eb3c2c403e48",
+          "lean_statement": "6e04c124f007"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:09.897Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1 = trSign_add_trSym (l.112); item 2 = trace_sign_eq_zero_iff (l.61, ↔ z = q), trace_sym_eq_zero_iff (l.73, ↔ z = −q⁻¹); item 3 = zD_trace_sign (l.86, q²/(q²+1)²), zD_trace_sym (l.94, (q⁴+q²+1)/(q²+1)²), zD_keeps_both (l.103). Lean works over a CommRing with IsUnit hypotheses, which over a field are exactly md's q≠0, q²+1≠0, q⁴+q²+1≠0. trSign/trSym (l.42-47) hard-code the (1,σ)-coefficients of p∓ as written in md:3; idempotency of p± is cited from hecke-sign-channel-is-fermi, not reproved here (statement says 'the idempotents of ... [that prop]'). No sorry/axiom. Proof is terse: item 3 'i"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:09.897Z"
+}

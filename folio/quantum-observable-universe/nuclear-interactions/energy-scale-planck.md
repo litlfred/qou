@@ -27,7 +27,7 @@ $$
   \quad u(q) = \frac{q(q+1)}{q^4+1},
 $$
 
-where $f$ is the rewrite share of the electron's mass, a link invariant that is even in $q$, and $u(1) = 1$ (`QOU.Observations.E0BraidClassUnit`). U-1 takes the unit to be the scale whose rewrite share is $m_e$, namely $m_e/f$. The form $E_0 = m_e/(q(q-1))$ is its truncation $u \to 1$ and is kept as the documented backup. The truncation is also what breaks the symmetry $q \mapsto -q$ of the Hecke algebra: $f$ respects it and $q(q-1)$ does not (`QOU.Observations.E0ParityNoGo`). U-1 is a convention, chosen by structure; the electron's open word $\sigma_0\sigma_1\sigma_0$ is reduced, and the rewrite comes from closing it.
+where $f$ is the rewrite share of the electron's mass, a link invariant that is even in $q$, and $u(1) = 1$. U-1 takes the unit to be the scale whose rewrite share is $m_e$, namely $m_e/f$. The form $E_0 = m_e/(q(q-1))$ is its truncation $u \to 1$ and is kept as the documented backup. The truncation is also what breaks the symmetry $q \mapsto -q$ of the Hecke algebra: $f$ respects it and $q(q-1)$ does not. U-1 is a convention, chosen by structure; the electron's open word $\sigma_0\sigma_1\sigma_0$ is reduced, and the rewrite comes from closing it.
 
 ## What the pole does
 
@@ -75,11 +75,11 @@ $$
   t_P = \frac{1}{\hbar_q} = \frac{q}{q-1}.
 $$
 
-Read this way, $E_0$ is the electron's rest energy per information-theoretic Planck time. The reading is not dimensionally consistent: with $c_q$ a speed and $\hbar_q$ an action, $m_e c_q^2 \hbar_q$ has the dimension of energy times action, not energy, and $1/\hbar_q$ is not a time (`QOU.Transcendental.Observations.E0PlanckReading.e0_not_energy`, `inv_hbar_not_time`). The only energy linear in $m_e$ built from $c_q$, $\hbar_q$ and $G_q$ is $m_e c_q^2 \approx 42.25$ MeV (`energy_monomial_unique`).
+Read this way, $E_0$ is the electron's rest energy per information-theoretic Planck time. The reading is not dimensionally consistent: with $c_q$ a speed and $\hbar_q$ an action, $m_e c_q^2 \hbar_q$ has the dimension of energy times action, not energy, and $1/\hbar_q$ is not a time. The only energy linear in $m_e$ built from $c_q$, $\hbar_q$ and $G_q$ is $m_e c_q^2 \approx 42.25$ MeV.
 
-The corpus also carries a second Planck time, $t_P^2 = q(q-1)^2$ from $G_q = c_q^2/\hbar_q^2$; the two differ for $1 < q < 3/2$ (`planck_times_differ`), so "one Planck tick" does not name a single quantity.
+The corpus also carries a second Planck time, $t_P^2 = q(q-1)^2$ from $G_q = c_q^2/\hbar_q^2$; the two differ for $1 < q < 3/2$, so "one Planck tick" does not name a single quantity.
 
-A further reading writes $E_0/m_e = \sum_{k \geq 2} q^{-k}$, the $q^{-1}$ eigenvalue channel of $\sigma^{-1}$ summed over the powers that can be rewritten (`e0_resolvent`). It is a reading; it does not derive $E_0$.
+A further reading writes $E_0/m_e = \sum_{k \geq 2} q^{-k}$, the $q^{-1}$ eigenvalue channel of $\sigma^{-1}$ summed over the powers that can be rewritten. It is a reading; it does not derive $E_0$.
 
 ## Historical calibration by free neutron decay
 

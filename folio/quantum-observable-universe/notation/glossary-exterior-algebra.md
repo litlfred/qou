@@ -1,1 +1,1 @@
-**:defterm[Exterior algebra]{#exterior-algebra}.** The exterior algebra $\Lambda(M)$ of an $R$-module $M$ is the quotient of the tensor algebra of $M$ by the relations $x \otimes x = 0$ for $x \in M$; Mathlib builds it as the Clifford algebra of the zero quadratic form.
+**:defterm[Exterior algebra]{#exterior-algebra}.** The exterior algebra $\Lambda(M)$ of an $R$-module $M$ is the quotient of the tensor algebra of $M$ by the relations $x \otimes x = 0$ for $x \in M$ (equivalently, the Clifford algebra of the zero quadratic form).

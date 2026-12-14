@@ -138,7 +138,8 @@ theorem hDef_factors (q : R) (hq : q ≠ 0) : hDef q = hbarQ q * (q + 1) := by
 theorem mass_multiplier_split (q : R) (hq : q ≠ 0) (hb : hbarQ q ≠ 0) :
     lw q / hbarQ q ^ 2 = (10 / 4) / hbarQ q ^ 2 + (3 / 4) * (q + 1) ^ 2 := by
   rw [lw_eq_closed q hq, hDef_factors q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (3*4⁻¹*(q + 1)^2*((hbarQ q)*(hbarQ q)⁻¹ + 1)) * (mul_inv_cancel₀ hb)
 
 theorem lw_bar_even (q : R) (hq : q ≠ 0) : lw q = lw q⁻¹ := by
   rw [lw_eq_closed q hq, lw_eq_closed q⁻¹ (inv_ne_zero hq)]

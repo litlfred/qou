@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T15:34:17.558878+00:00",
-  "commitSha": "740a99bd6058f78f9afa99c782c3057755a3d148",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-10T19:47:11.588789+00:00",
+  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
   "assertions": [
     {
       "name": "eisenstein_prime_obstruction_and_pentagon_pole_signatures",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 11,
   "computation": "categorical-polyjets-qbessel-qjacobi-probe",
   "scriptFile": "categorical_polyjets_qbessel_qjacobi_probe.py",
-  "scriptHash": "030e84add3df",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "e5edd20148e0",
+  "scriptCommitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -140,7 +140,7 @@
       "jackson_qbessel_J0_err_m12_85dps": "0.00000000000000000001456299086005822971561440387745098554035397063906480773831704916587107164389946714905",
       "jackson_qbessel_J0_err_m35_85dps": "2.136483876390290072125515700769276705451653456333079571713835044745486315572511914641e-48",
       "jackson_qbessel_J0_err_m80_85dps": "3.537760726811436350339070298653797015305487921895412174674342050187290686958270799199e-88",
-      "horner_m35_vs_direct_speedup_factor": "9.14137",
+      "horner_m35_vs_direct_speedup_factor": "8.70051",
       "perturbation_convergence_verified": true
     }
   },

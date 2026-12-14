@@ -1,0 +1,16 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:hyperbolic-knot-shape-field-degrees",
+  title: "Shape fields of $4_1$, $5_2$, $6_1$, $7_2$: minimal polynomials, discriminants and degrees",
+  interprets: "prop:hyperbolic-knot-shape-fields",
+  uses: ["prop:hyperbolic-knot-shape-fields"],
+  tags: ["shape-field", "invariant-trace-field", "hyperbolic-knots"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Split from prop:hyperbolic-knot-shape-fields by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4). The Lean Backing.HyperbolicKnotShapeFields.hyperbolic_knot_shape_fields proves the edge equations at every root of each tabulated polynomial and the 4_1 cusp equations; irreducibility over Q (the minimal-polynomial reading, argued here modulo small primes), the discriminants and the degree remark are not formalised.",
+    },
+  ],
+});

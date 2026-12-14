@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (was prop:photon-threading-mass) under the owner standing rule of 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", case (1): no real proof. The only Lean declaration, photon_threading_mass, rewrites with the PhotonThreadingMassContext fields crossing_energy_eq and mass_energy_equiv, which together are the claim; the reduction cost is not computed from the braid word and there is no narrative proof. The lean.ref now names that class as the carrier of the conjectured identity. Tracking bean qou-j9b5. Dependents updated: rem:photon-threading-mass-interpretation, the intro of the gravitational Julia-Hausdorff section and the Feynman dictionary now read the identity as conjectural." },
     {
       kind: "caveat",
       date: "2026-12-07",
@@ -22,8 +23,9 @@ export default proposition({
         "Not a gratuitous specialisation.",
     },
   ],
-  label: "prop:photon-threading-mass",
-  lean: { ref: "qou:QOU.InformationTheory.photon_threading_mass", validation: "not_checked" },
+  label: "conj:photon-threading-mass",
+  tracking: ["qou-j9b5"],
+  lean: { ref: "qou:QOU.Information.PhotonThreadingMassContext" },
   title: "Mass as photon threading cost",
   tags: [
     "mass",

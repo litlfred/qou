@@ -1,0 +1,3 @@
+Across cyclotomic roots $\zeta_K$, linear independence of Clausen trilogarithm values $\mathrm{Cl}_3(2\pi r / K)$ restricts the dimension of the depth-three period span to a linear function of Euler's totient $\varphi(K)$ minus parity relations. Jonquière's inversion formula explains the wrong-parity half of that collapse: the real or imaginary part of $\mathrm{Li}_s(\zeta_K)$ of parity $(-1)^{s-1}$ reduces to an exact rational multiple of $(2\pi i)^s$ given by Bernoulli polynomials.
+
+Summing the surviving Clausen functions $\mathrm{Cl}_s(2\pi r / K)$ over Galois orbits of $(\mathbb{Z}/K\mathbb{Z})^\times$ yields closed index-power formulas at every polylogarithm depth $s \ge 2$, unifying the depth-two Bloch-Wigner and depth-three trilogarithm dimension counts.

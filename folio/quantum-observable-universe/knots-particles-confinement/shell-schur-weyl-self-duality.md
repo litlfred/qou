@@ -1,23 +1,12 @@
-*Let $H_n(R, q)$ be the Iwahori–Hecke algebra with generators $\sigma_i$ satisfying $\sigma_i^2 = h\,\sigma_i + 1$, where $h = q - q^{-1}$. The assignment*
+*Let $H_n(R, q)$ be the Iwahori–Hecke algebra over a commutative ring $R$ with generators $\sigma_i$ satisfying $\sigma_i^2 = h\,\sigma_i + 1$, where $h = q - q^{-1}$. The assignment*
 
 $$
   \#\colon \sigma_i \;\longmapsto\; -\sigma_i^{-1} \;=\; h - \sigma_i
 $$
 
-*extends to an algebra automorphism of $H_n(R, q)$. When $H_n(R, q)$ is split semisimple, $\#$ maps the central primitive idempotent $e_\lambda$ to $e_{\lambda^*}$, where $\lambda^*$ is the conjugate partition. Under quantum Schur–Weyl duality*
+*extends to an algebra automorphism of $H_n(R, q)$, and $\# \circ \# = \mathrm{id}$.*
 
-$$
-  V^{\otimes n}
-  \;=\;
-  \bigoplus_{\lambda\,\vdash\,n}
-    V_{\mathcal{U}_q(\mathfrak{gl}_k)}(\lambda)
-    \;\otimes\;
-    V_{H_n(R, q)}(\lambda),
-$$
-
-*this is the Hecke-side form of the transpose $\lambda \leftrightarrow \lambda^*$.*
-
-*Consequently, for*
+*Let $e_\lambda$, for $\lambda \vdash A_{\mathrm{magic}}$, be linearly independent elements of $H_{A_{\mathrm{magic}}}(q)$ with $\#(e_\lambda) = e_{\lambda^*}$, where $\lambda^*$ is the conjugate partition. When the algebra is split semisimple, the central primitive idempotents $e_\lambda$ have both properties: nonzero orthogonal idempotents are linearly independent, and $\#(e_\lambda) = e_{\lambda^*}$ is the cited input of step 2 of the proof. Then for*
 
 $$
   \sigma_{\mathrm{shell}}
@@ -35,5 +24,3 @@ $$
 $$
 
 *holds if and only if $\#(\sigma_{\mathrm{shell}}) = \sigma_{\mathrm{shell}}$.*
-
-*The transpose is **not** representation duality on the quantum-group side: in general $V_{\mathcal{U}_q(\mathfrak{gl}_k)}(\lambda^*) \not\cong V_{\mathcal{U}_q(\mathfrak{gl}_k)}(\lambda)^*$. For $k = 2$ and $\lambda = (2)$ the two sides have dimensions $1$ and $3$.*

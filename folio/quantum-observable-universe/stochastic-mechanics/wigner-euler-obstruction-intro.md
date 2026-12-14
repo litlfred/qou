@@ -1,0 +1,3 @@
+How many independent parameters survive inside [the classical-limit deformation obstruction](#def:classical-limit-obstruction) once observability kills the degree-zero adjoint invariants? Under the one-dimensional Wigner hypothesis on the surviving Hochschild cohomology group, the entire obstruction tower collapses to a single integral invariant identified with the categorical Euler characteristic.
+
+Tabulating the twisted Hochschild degrees alongside Kummer-level reductions at $\chi = -6$ makes explicit where observability sharpens generic pre-universe cohomological bounds. The same cohomological bookkeeping extends directly from global algebra deformations to finite-depth skein resolution trees on closed links.

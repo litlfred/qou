@@ -1242,6 +1242,23 @@
         "severity": "minor",
         "evidence": "The costate is unconstrained instead of being ∫∘S(ψ). There is a type error: ψ*⊗Dψ lands in Hom(A, Ω¹(A)), not End(A), and with D: A → Ω¹ the square D² is ill-typed.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "24489f3ca863",
+          "ts": "a83573cb9f4e",
+          "lean": "cd97599a0ab6",
+          "lean_statement": "3bd8634f86b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:25.099Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "notes": "Compared .md 'L_q(∇,ψ) = D_∇^2 + ψ* ⊗ D_∇ψ ∈ End_C(A) exists as an endomorphism of A' with categorical-lagrangian-exists.lean:39 CategoricalLagrangian.exists: for any CategoricalDiracOperator and state, ∃ L with L.state = state ∧ L.lagrangian = dirac ≫ dirac + adjointSection fh state ≫ state ≫ dirac; the costate is pinned to the adjoint section (QDifferentialGeometry.lean:69,91), matching the proof's formula and its right-to-left reading A →ψ* 1 →ψ A →D A. Lean is more general (any R-linear braided monoidal C with FrobeniusHopfData, not a full QOU); no sorry/axiom. Class D note: the .md writes the matter term as a tensor 'ψ* ⊗ D_∇ψ' where both Lean and proof use the composite D∘ψ∘ψ*. Narrative proof is explanatory."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2499,6 +2516,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:12.475Z",
+  "updated_at": "2026-12-07T23:53:25.099Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

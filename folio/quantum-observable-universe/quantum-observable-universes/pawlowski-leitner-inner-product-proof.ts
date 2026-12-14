@@ -5,7 +5,8 @@ export default proof({
   title: "Proof of the inner product on intertwiner spaces",
   uses: [
     "prop:pawlowski-leitner-inner-product",
-    "prop:pawlowski-leitner-basis",
-    "rem:spin-half-representation",
+  ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): In Lean, `pl_conj`, `pl_nonneg` with `pl_eq_zero_iff`, and `pl_gt` are these three steps for matrices $N \\times m$ with $m$ of size $2j+1$, and `pawLei_pos_def` bundles them." },
   ],
 });

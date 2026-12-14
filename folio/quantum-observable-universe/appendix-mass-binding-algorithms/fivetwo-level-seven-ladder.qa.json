@@ -1399,7 +1399,26 @@
         "reviewed_at": "2026-08-24T19:27:42.380Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4318b09d8130",
+          "ts": "b3369808e7f5",
+          "lean": "81a1afd3afc1",
+          "lean_statement": "030e8516917b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:42:57.477Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean level_seven_ladder over any CommRing with abstract L: the four reflection hypotheses and hA, hB, hC give 7T1=17L1, 7T2=5L1, 7T3=-L1 and 7(T1+T2+T3)=21L1. Certificate rows and the solved system rechecked with sympy; hA-4hB+2hC = -3L1-7Lq+14Lw, so char 7 forces 3L1=0 as stated. Minor: the statement block names T_k and hA-hC only in the proof. Axioms standard."
+      }
     ]
   },
-  "updated_at": "2026-08-24T19:27:42.380Z"
+  "updated_at": "2026-12-07T23:42:57.477Z"
 }

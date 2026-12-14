@@ -12,7 +12,7 @@ $$
 
 *Proof.* We establish the five steps directly over the ground field:
 
-1. Expanding the singlet and doublet projections gives $9\lVert u \rVert^2 w_{\mathrm{s}} = 3(\sum_i u_i)^2(w_{\mathrm{s}} + w_{\mathrm{m}})$, hence $Q(u) = (w_{\mathrm{s}} + w_{\mathrm{m}})/(3 w_{\mathrm{s}})$. Over any ordered field, $3\lVert u \rVert^2 - (\sum_i u_i)^2 = (u_0 - u_1)^2 + (u_1 - u_2)^2 + (u_2 - u_0)^2 \ge 0$, so $Q(u) \ge 1/3$ with equality if and only if $u_0 = u_1 = u_2$.
+1. Expanding the singlet and doublet projections gives $9\lVert u \rVert^2 w_{\mathrm{s}} = 3(\sum_i u_i)^2(w_{\mathrm{s}} + w_{\mathrm{m}})$, hence $Q(u) = (w_{\mathrm{s}} + w_{\mathrm{m}})/(3 w_{\mathrm{s}})$. Over any ordered commutative ring, $3\lVert u \rVert^2 - (\sum_i u_i)^2 = (u_0 - u_1)^2 + (u_1 - u_2)^2 + (u_2 - u_0)^2 \ge 0$, so $Q(u) \ge 1/3$ with equality if and only if $u_0 = u_1 = u_2$.
 2. Every cyclic linear functional $f(AB) = f(BA)$ on the full matrix algebra $\operatorname{End}_R(\tau(V)^{\otimes 3})$ vanishes on off-diagonal commutators and agrees on diagonal matrix units, so $f = c\,\operatorname{tr}_R$. By contrast, the ribbon-twisted pivotal functional is cyclic on $\operatorname{End}_R(\tau(V)^{\otimes 3})$ only at $q^2 = 1$ (where it is the unique weight covariant under $U_q(\mathfrak{sl}_2)$), and the symmetrising Plancherel trace $\tau_0$ gives $Q = (1 + 2q^2 + 2q^4)/3$ ($5/3$ at $q = 1$).
 3. For a multiplicative dimension state assigning rank $n = \dim\tau(V)$ to the fundamental object $V = V_{1/2}$, the Schur–Weyl decomposition $V^{\otimes 3} \cong V_{3/2} \oplus 2\,V_{1/2}$ gives $w_{\mathrm{s}} = n^3 - 2n$ and $w_{\mathrm{m}} = 2n$, hence
 $$

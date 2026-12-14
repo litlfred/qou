@@ -1,0 +1,56 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e69d8c6bd45e",
+          "ts": "c0ef67a99719",
+          "lean": "bde3a2c63c30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:23:50.020Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      },
+      {
+        "field_hash": {
+          "md": "5812bb484cc2",
+          "ts": "c0ef67a99719",
+          "lean": "bde3a2c63c30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:31:34.440Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      },
+      {
+        "field_hash": {
+          "md": "5812bb484cc2",
+          "ts": "c0ef67a99719",
+          "lean": "bde3a2c63c30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:11:46.582Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T05:11:46.582Z"
+}

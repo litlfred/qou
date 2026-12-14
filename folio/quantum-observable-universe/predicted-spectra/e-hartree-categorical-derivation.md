@@ -26,7 +26,7 @@ Every mechanism question is resolved. The coupling-parity routes are refuted. Th
 
 ## Rigorous results
 
-1. **The bare LP/SDP framework.** Strong duality ([operator-selection LP](#prop:operator-selection-lp)) gives $y_{\mathrm{cov}}^{*}$ as the binding energy per shared electron.
+1. **The bare LP/SDP framework.** Strong duality for the [operator-selection LP](#prop:operator-selection-lp) (classical, and holding when the feasible set is non-empty, as recorded in [its degeneracy remark](#rem:operator-selection-lp-degeneracy)) gives $y_{\mathrm{cov}}^{*}$ as the binding energy per shared electron.
 
 2. **The bare formula.** The singlet-idempotent / Bring force-carrier complexity ([EM coupling projection](#prop:em-coupling-projection)) rigorously derives the leading expression $1/\alpha_{EM} = q\,[9]_q\,[10]_q$. It lies in $R$.
 

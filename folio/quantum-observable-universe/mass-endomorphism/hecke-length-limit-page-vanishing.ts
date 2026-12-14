@@ -9,8 +9,18 @@ export default corollary({
     "prop:spectral-sequence-collapse",
   ],
   cites: ["dipper-james1986", "weibel1994"],
+  provedIn: {
+    cite: "weibel1994",
+    locator:
+      "§9.2 (separable algebras have HH^k = 0 for k >= 1) and §5.5 (bounded-filtration spectral-sequence convergence), with semisimplicity of H_n(R, q) from dipper-james1986, Thm. 4.3",
+  },
   tags: ["spectral-sequence", "hochschild", "coxeter-length", "shell-condensation"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-09",
+      body: "provedIn (result-completeness case c): vanishing of HH^k(H_n, H_n) for k >= 1 on a separable algebra (weibel1994, §9.2) combined with bounded-filtration spectral-sequence convergence E_infty^{p,q'} ~= gr^p HH^{p+q'} (weibel1994, §5.5) and semisimplicity of H_n(R, q) in characteristic 0 when [k]_q != 0 for 1 <= k <= n (dipper-james1986, Thm. 4.3).",
+    },
     {
       kind: "note",
       date: "2026-11-20",

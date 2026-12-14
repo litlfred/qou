@@ -44,17 +44,24 @@ to `[Field K]` rational-function inversion and the archimedean carriers `ℝ` an
    Conditional on `[GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi vol41 catalanG vol52)]`,
    discharges 4-period algebraic independence, `Transcendental ℚ q₀_proton`, and `cds1` Route-5
    exclusion against every rational function $A(\zeta)/B(\zeta)$ of every root of unity $\zeta \in \mathbb{C}$.
+
+Archimedean step: T3 `isAlgebraic_vol_of_isAlgebraic_q0`. The remaining 3 statement(s) of this file are one per module in the `GrothendieckPeriodDischarge/` chain; import `QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.GpcDischargesProtonPinQ0TranscendentalAndCds1` for all of them.
+
 -/
 
 namespace QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge
 
 open Polynomial QOU.Core.GrothendieckPeriod
 
+
 /-! ## §1 — Field-Generic Proton-Pin Lock & `(SC4)` Unconditional Equivalence `Transcendental ℚ V ↔ Transcendental ℚ q₀` -/
+
 
 section FieldProtonPinLock
 
+
 variable {K : Type*} [Field K] [Algebra ℚ K]
+
 
 /-- **Forward direction (`q₀ ∈ ℚ̄ ⟹ V ∈ ℚ̄`, `0 sorry`):**
 If `r_p ∈ ℚ` relates `V : K` and `q₀ : K` via
@@ -102,6 +109,9 @@ theorem isAlgebraic_vol_of_isAlgebraic_q0
     ((isAlgebraic_algebraMap 2).mul (isAlgebraic_aeval P hq0_alg)).inv
   exact ((halg_rp12.mul halg_1sub).mul halg_Q).mul halg_2P_inv
 
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
+
 /-- **Contrapositive transcendence transfer:** under the rational proton-pin lock,
 `Transcendental ℚ V → Transcendental ℚ q₀`. -/
 theorem transcendental_q0_of_transcendental_vol
@@ -113,6 +123,12 @@ theorem transcendental_q0_of_transcendental_vol
     (hV_tr : Transcendental ℚ V) :
     Transcendental ℚ q₀ :=
   fun hq0_alg => hV_tr (isAlgebraic_vol_of_isAlgebraic_q0 hq0_ne0 hq0_ne1 hP hQ hpin hq0_alg)
+
+
+end FieldProtonPinLock
+
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
 
 /-- **`(SC4a)` Reverse direction (`V ∈ ℚ̄ ⟹ q₀ ∈ ℚ̄`, `0 sorry`, zero GPC):**
 Along the rational proton-pin equation, whenever the cleared polynomial
@@ -187,6 +203,12 @@ theorem isAlgebraic_q0_of_isAlgebraic_vol
   have hq0_S : IsAlgebraic S q₀ := ⟨Ψ, hΨ_ne, hΨ_eval⟩
   exact hq0_S.restrictScalars ℚ
 
+
+end FieldProtonPinLock
+
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
+
 /-- Automatic `V`-independent discharge of `hnondeg` at `X = 0`: whenever `r_p + 12 ≠ 0` and
 `Q.eval 0 ≠ 0`, the cleared proton-pin polynomial evaluates to `(r_p + 12) * Q(0) ≠ 0` at `0`. -/
 theorem protonPinPoly_ne_zero_of_eval_zero
@@ -209,6 +231,12 @@ theorem protonPinPoly_ne_zero_of_eval_zero
   apply hmap_ne
   rw [map_mul]
   linear_combination hev
+
+
+end FieldProtonPinLock
+
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
 
 /-- Automatic discharge of `hnondeg` at `X = 1`: whenever `V ≠ 0` and `P.eval 1 ≠ 0`, the cleared
 proton-pin polynomial evaluates to `-2 * V * P(1) ≠ 0` at `1`. -/
@@ -236,6 +264,12 @@ theorem protonPinPoly_ne_zero_of_eval_one
   apply hrhs_ne
   linear_combination -hev
 
+
+end FieldProtonPinLock
+
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
+
 /-- **`(SC4b)` Unconditional Bidirectional Algebraicity & Transcendence Equivalence (`cds1`, `0 sorry`):**
 With **zero** conjecture hypotheses, `IsAlgebraic ℚ V ↔ IsAlgebraic ℚ q₀` and
 **`Transcendental ℚ V ↔ Transcendental ℚ q₀`** along any non-degenerate rational proton-pin lock. -/
@@ -255,6 +289,12 @@ theorem unconditional_cds1_transcendental_iff
      isAlgebraic_vol_of_isAlgebraic_q0 hq0_ne0 hq0_ne1 hP hQ hpin⟩
   exact ⟨halg_iff, not_congr halg_iff⟩
 
+
+end FieldProtonPinLock
+
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
+
 /-- Specialization of `unconditional_cds1_transcendental_iff` when `r_p + 12 ≠ 0` and `Q.eval 0 ≠ 0`
 (no hypothesis on `V` needed for non-degeneracy). -/
 theorem unconditional_cds1_transcendental_iff_of_eval_zero
@@ -268,6 +308,12 @@ theorem unconditional_cds1_transcendental_iff_of_eval_zero
   (unconditional_cds1_transcendental_iff hq0_ne0 hq0_ne1 hP hQ
     (protonPinPoly_ne_zero_of_eval_zero P Q V hrp hQ0) hpin).2
 
+
+end FieldProtonPinLock
+
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
+
 /-- Every rational-function value `A(ζ) / B(ζ)` (`A, B : Polynomial ℚ`) at any `n`-th root of
 unity `ζ : K` (`1 ≤ n`, `ζ^n = 1`) is algebraic over `ℚ`. -/
 theorem isAlgebraic_ratFunc_root_of_unity {ζ : K} {n : ℕ} (hn : 1 ≤ n) (hζ : ζ ^ n = 1)
@@ -276,6 +322,12 @@ theorem isAlgebraic_ratFunc_root_of_unity {ζ : K} {n : ℕ} (hn : 1 ≤ n) (hζ
   rw [div_eq_mul_inv]
   have hζ_alg : IsAlgebraic ℚ ζ := isAlgebraic_of_pow_eq_one hn hζ
   exact (isAlgebraic_aeval A hζ_alg).mul (isAlgebraic_aeval B hζ_alg).inv
+
+
+end FieldProtonPinLock
+
+section FieldProtonPinLock
+variable {K : Type*} [Field K] [Algebra ℚ K]
 
 /-- Any `Transcendental ℚ q₀` in `K` is distinct from `A(ζ) / B(ζ)` for every root of unity `ζ`. -/
 theorem transcendental_ne_ratFunc_root_of_unity {q₀ ζ : K}
@@ -286,9 +338,14 @@ theorem transcendental_ne_ratFunc_root_of_unity {q₀ ζ : K}
   rw [heq] at ht
   exact ht (isAlgebraic_ratFunc_root_of_unity hn hζ A B)
 
+
 end FieldProtonPinLock
 
+end FieldProtonPinLock
+
+
 /-! ## §2 — `(SC2)` Pure Tate Collapses (`Algebra.trdeg = 1`), Baker Prime Logs & Rational Cosine Exclusion -/
+
 
 /-- **`(SC2a)` Unconditional Polynomial Dependencies & `ℚ[π]` Collapse of Pure Tate Periods (`0 sorry`):**
 Without *any* transcendence hypothesis on `Real.pi`, Bring's zero mode $A_0 = \pi^2/5$, Euler's
@@ -364,6 +421,7 @@ theorem unconditional_tate_triple_dependencies :
         exact Subalgebra.mul_mem _ (Subalgebra.algebraMap_mem _ _) (Subalgebra.pow_mem _ hpi_mem 3)
     · exact Algebra.adjoin_mono (by intro x hx; rw [Set.mem_singleton_iff.mp hx]; simp)
   exact ⟨hrel1, hrel2, hrel3, hdep1, hdep2, hdep3, hadj⟩
+
 
 /-- **`(SC2b)` Pure Tate Transcendence Transfer & `Algebra.trdeg = 1` from Lindemann (`0 sorry`):**
 Given `hpi : Transcendental ℚ Real.pi`, Bring's $A_0 = \pi^2/5$, Euler's $\zeta(2) = \pi^2/6$, and
@@ -500,6 +558,7 @@ theorem unconditional_tate_collapses_and_trdeg_one
     exact (hbasis.cardinalMk_eq_trdeg.symm.trans (by simp))
   exact ⟨hA0, hZ2, hS3, hgpc, htrdeg⟩
 
+
 /-- **`(SC2c)` Unconditional Baker Special Case: `ℚ`-Linear Independence of Prime Logarithms (`0 sorry`):**
 For any injective family of primes `p : ι → ℕ`, the real logarithms `i ↦ Real.log (p i)` are
 linearly independent over `ℚ` (proved unconditionally via unique prime factorization, covering
@@ -601,108 +660,6 @@ theorem baker_prime_logs_linearIndependent
     rw [← hprod_nat] at hdvd_rhs
     exact hnot_dvd_other aPos haPos_zero hdvd_rhs
 
-/-- **`(SC2d)` Unconditional Irrationality / Non-Vanishing of $4_1$ 1-Loop Torsion Log (`0 sorry`):**
-`ln|τ_DG(4₁)| = (1/2) ln 3 - ln 2 ≠ 0` and `(ln 2, ln 3, ln 5)` is `ℚ`-linearly independent. -/
-theorem fourOne_torsion_log_nonzero_and_prime_triple_independent :
-    LinearIndependent ℚ ![Real.log 2, Real.log 3, Real.log 5] ∧
-    (1 / 2 : ℝ) * Real.log 3 - Real.log 2 ≠ 0 := by
-  have hind : LinearIndependent ℚ ![Real.log 2, Real.log 3, Real.log 5] := by
-    have hp : ∀ i : Fin 3, Nat.Prime (![2, 3, 5] i) := by
-      intro i; fin_cases i <;> decide
-    have hinj : Function.Injective (![2, 3, 5] : Fin 3 → ℕ) := by
-      intro i j hij; fin_cases i <;> fin_cases j <;> simp at hij ⊢
-    have hraw := baker_prime_logs_linearIndependent hp hinj
-    have hvec : (fun i : Fin 3 => Real.log ((![2, 3, 5] i : ℕ) : ℝ)) =
-        ![Real.log 2, Real.log 3, Real.log 5] := by
-      ext i
-      fin_cases i <;> norm_num
-    rwa [hvec] at hraw
-  refine ⟨hind, ?_⟩
-  intro h0
-  rw [linearIndependent_iff'] at hind
-  let c : Fin 3 → ℚ := ![-1, 1 / 2, 0]
-  have hsum : ∑ i : Fin 3, c i • (![Real.log 2, Real.log 3, Real.log 5] i) = 0 := by
-    simp [Fin.sum_univ_three, c, Rat.smul_def]
-    linarith
-  have hc0 := hind Finset.univ c hsum 0 (Finset.mem_univ 0)
-  simp [c] at hc0
 
-/-- **`(SC2f)` Unconditional Exclusion of All Rational-Angle Cosines from `Transcendental ℚ V` (`0 sorry`):** -/
-theorem unconditional_vol_transcendental_excludes_rational_cos
-    {r_p : ℚ} {P Q : Polynomial ℚ} {q₀_proton vol41 : ℝ}
-    (hq0_ne0 : q₀_proton ≠ 0) (hq0_ne1 : q₀_proton ≠ 1)
-    (hP : Polynomial.aeval q₀_proton P ≠ 0) (hQ : Polynomial.aeval q₀_proton Q ≠ 0)
-    (hpin : algebraMap ℚ ℝ r_p =
-      2 * (vol41 / (1 - q₀_proton⁻¹) ^ 2) *
-        (Polynomial.aeval q₀_proton P / Polynomial.aeval q₀_proton Q) - 12)
-    (hvol_tr : Transcendental ℚ vol41)
-    (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
-    q₀_proton ≠ Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ)) := by
-  /- **`(SC2e)` Every Rational Cosine `Real.cos (2 * π * k / N)` (`N ≠ 0`) is Algebraic over `ℚ` (`0 sorry`):** -/
-  have isAlgebraic_real_cos_rat_pi (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
-      IsAlgebraic ℚ (Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ))) := by
-    apply isAlgebraic_real_of_complex
-    set θ : ℝ := 2 * Real.pi * (k : ℝ) / (N : ℝ)
-    let ζ : ℂ := Complex.exp ((θ : ℂ) * Complex.I)
-    have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.mpr hN
-    have hζ_pow : ζ ^ N = 1 := by
-      dsimp [ζ, θ]
-      rw [← Complex.exp_nat_mul]
-      have hN_ne : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
-      have hexp : (N : ℂ) * (((2 * Real.pi * (k : ℝ) / (N : ℝ) : ℝ) : ℂ) * Complex.I) =
-          (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by
-        push_cast
-        field_simp [hN_ne]
-      rw [hexp, Complex.exp_int_mul, Complex.exp_two_pi_mul_I, one_zpow]
-    have hζ_inv : ζ⁻¹ = Complex.exp (-(θ : ℂ) * Complex.I) := by
-      rw [neg_mul, Complex.exp_neg]
-    have hcos_eq : (Real.cos θ : ℂ) = algebraMap ℚ ℂ (1 / 2) * (ζ + ζ⁻¹) := by
-      rw [Complex.ofReal_cos, Complex.cos, hζ_inv]
-      have hhalf : algebraMap ℚ ℂ (1 / 2) = (2 : ℂ)⁻¹ := by norm_num
-      rw [hhalf]
-      ring
-    rw [hcos_eq]
-    have hζ_alg : IsAlgebraic ℚ ζ := isAlgebraic_of_pow_eq_one hN1 hζ_pow
-    exact (isAlgebraic_algebraMap (1 / 2)).mul (hζ_alg.add hζ_alg.inv)
-  have hq0_tr := transcendental_q0_of_transcendental_vol hq0_ne0 hq0_ne1 hP hQ hpin hvol_tr
-  intro heq
-  rw [heq] at hq0_tr
-  exact hq0_tr (isAlgebraic_real_cos_rat_pi k hN)
-
-/-! ## §3 — Master Conditional `ℝ`/`ℂ` Discharge of `q₀^{(p)}` Transcendence & `cds1` under GPC -/
-
-/-- **Master Conditional Discharge (`gpc_discharges_proton_pin_q0_transcendental_and_cds1`):**
-Assuming `[GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi vol41 catalanG vol52)]`
-and a rational proton-pin mass-ratio lock on `q₀_proton : ℝ` against `vol41`:
-1. `(π, Vol(4₁), G_Catalan, Vol(5₂))` are algebraically independent over `ℚ`;
-2. `Vol(4₁)`, `G_Catalan`, and `Vol(5₂)` are transcendental over `ℚ`;
-3. `q₀_proton` is transcendental over `ℚ`;
-4. (`cds1` Route-5 exclusion) `(q₀_proton : ℂ)` cannot equal `A(ζ) / B(ζ)` for any root of unity
-   `ζ ∈ ℂ` (`ζ^n = 1`, `1 ≤ n`) and any `A, B : Polynomial ℚ`, nor `Real.cos (2π k / N)` for any
-   `k ∈ ℤ`, `N ≠ 0`. -/
-theorem gpc_discharges_proton_pin_q0_transcendental_and_cds1
-    (vol41 catalanG vol52 q₀_proton : ℝ)
-    [GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi vol41 catalanG vol52)]
-    {r_p : ℚ} {P Q : Polynomial ℚ}
-    (hq0_ne0 : q₀_proton ≠ 0) (hq0_ne1 : q₀_proton ≠ 1)
-    (hP : Polynomial.aeval q₀_proton P ≠ 0) (hQ : Polynomial.aeval q₀_proton Q ≠ 0)
-    (hpin : algebraMap ℚ ℝ r_p =
-      2 * (vol41 / (1 - q₀_proton⁻¹) ^ 2) *
-        (Polynomial.aeval q₀_proton P / Polynomial.aeval q₀_proton Q) - 12) :
-    AlgebraicIndependent ℚ ![Real.pi, vol41, catalanG, vol52] ∧
-    Transcendental ℚ vol41 ∧
-    Transcendental ℚ catalanG ∧
-    Transcendental ℚ vol52 ∧
-    Transcendental ℚ q₀_proton ∧
-    (∀ (n : ℕ) (_ : 1 ≤ n) (ζ : ℂ), ζ ^ n = 1 → ∀ A B : Polynomial ℚ,
-      (q₀_proton : ℂ) ≠ Polynomial.aeval ζ A / Polynomial.aeval ζ B) := by
-  obtain ⟨hind, _, hvol41, hcat, hvol52⟩ :=
-    gpc_four_knot_periods_independent_and_transcendental Real.pi vol41 catalanG vol52
-  have hq0_tr : Transcendental ℚ q₀_proton :=
-    transcendental_q0_of_transcendental_vol hq0_ne0 hq0_ne1 hP hQ hpin hvol41
-  have hq0_C : Transcendental ℚ (q₀_proton : ℂ) := transcendental_complex_of_real hq0_tr
-  refine ⟨hind, hvol41, hcat, hvol52, hq0_tr, ?_⟩
-  intro n hn ζ hζ A B
-  exact transcendental_ne_ratFunc_root_of_unity hq0_C hn hζ A B
 
 end QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge

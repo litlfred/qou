@@ -891,18 +891,19 @@ end KashaevGaloisConjugatePositivity
 /-! ## Bundled statement of `thm:staged-surreal-lawvere-cuts` -/
 
 /-- **`thm:staged-surreal-lawvere-cuts`, parts 1–3.**
-1. The cleared Pachner pentagon at `y = 1 - T⁻¹` is supported in grades `[-N, N]`, with extreme
-   coefficients `p_N (x^N - 1)(1 - x)^N` and `(-1)^N p_N (1 - x^N)`; at `x = 2` both are non-zero
-   whenever `p_N ≠ 0`.
+1. Over any commutative ring, the cleared Pachner pentagon at `y = 1 - T⁻¹` is supported in
+   grades `[-N, N]`, with extreme coefficients `p_N (x^N - 1)(1 - x)^N` and
+   `(-1)^N p_N (1 - x^N)`; over `ℚ` at `x = 2` both are non-zero whenever `p_N ≠ 0`.
 2. Staged cuts satisfy cross-stage soundness `l_M ≤ u_N`; the staged Liouville criterion excludes
    rational roots when `q_N^d L w_N < 1`; no morphism goes from a `W₀` cut to a `W₂` cut.
 3. Under `c_j ≤ 2`, every conjugate satisfies `σ(J_N(4₁)) ≥ 1`, so `max(1, σ) = σ`; the norms are
    `13`, `27`, `2096`, `1332731` at `N = 3, 4, 5, 7`. -/
 theorem staged_surreal_lawvere_cuts :
-    -- Part 1
-    (∀ (P : Polynomial ℚ) (N : ℕ) (x : ℚ) (m : ℤ), (m < -(N : ℤ) ∨ (N : ℤ) < m) →
+    -- Part 1: support and extreme coefficients over any commutative ring
+    (∀ (R : Type) [CommRing R] (P : Polynomial R) (N : ℕ) (x : R) (m : ℤ),
+      (m < -(N : ℤ) ∨ (N : ℤ) < m) →
       laurentCoeff (pachnerLaurentPentagon P N x) m = 0) ∧
-    (∀ (P : Polynomial ℚ) (N : ℕ) (x : ℚ), 1 ≤ N →
+    (∀ (R : Type) [CommRing R] (P : Polynomial R) (N : ℕ) (x : R), 1 ≤ N →
       laurentCoeff (pachnerLaurentPentagon P N x) (N : ℤ) =
           P.coeff N * (x ^ N - 1) * (1 - x) ^ N ∧
         laurentCoeff (pachnerLaurentPentagon P N x) (-(N : ℤ)) =
@@ -932,8 +933,8 @@ theorem staged_surreal_lawvere_cuts :
     (∀ (R : Type) [CommRing R] (c : R), c ^ 3 + c ^ 2 - 2 * c - 1 = 0 →
       kashaevFigureEight c 7 * kashaevFigureEight (c ^ 2 - 2) 7 *
         kashaevFigureEight (-c ^ 2 - c + 1) 7 = 1332731) := by
-  refine ⟨fun P N x m hm => pachnerLaurentPentagon_support_subset P N x m hm,
-    fun P N x hN => ⟨pachnerLaurentPentagon_top_pole_leader P hN x,
+  refine ⟨fun _ _ P N x m hm => pachnerLaurentPentagon_support_subset P N x m hm,
+    fun _ _ P N x hN => ⟨pachnerLaurentPentagon_top_pole_leader P hN x,
       pachnerLaurentPentagon_bottom_jet_leader P hN x⟩, ?_,
     fun S M N => S.cross_stage_ev M N,
     fun S P d N hdeg p_N q_N hq hlo hP L hL hL0 hsmall r hr1 hr2 =>

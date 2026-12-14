@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-brings-surface"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-brings-surface",
+  "cites": [
+    "references/narasimhan-seshadri1965"
+  ],
   "text": "brings-surface-def-remark.md",
   "provenance": "authored"
 }

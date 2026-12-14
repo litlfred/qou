@@ -51,43 +51,22 @@
   -- Ref: [neumann-zagier1985] eq. (37)–(39)
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
-import BraidKnotOctonion.GluingData
-import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import BraidKnotOctonion.IdealTetrahedronShape
 
 namespace QOU.MathlibExt
 
 open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 open scoped UpperHalfPlane
 
-/-! ### Ideal tetrahedra -/
+/-! ### Ideal tetrahedra: angles and volume
 
-/-- An **ideal tetrahedron**, as its shape parameter.
-
-Four ideal vertices on the sphere at infinity, normalised to `0, 1, ∞, z`.  The
-condition `0 < Im z` says the tetrahedron is nondegenerate and positively
-oriented; degenerate (flat) tetrahedra are exactly the real shapes, and are
-excluded.
-
-The shape is a point of Mathlib's upper half plane `ℍ` (bean `qou-m8xt`), so the
-positivity is carried by the type rather than by a separate field: `im_pos` below is
-`UpperHalfPlane.im_pos`, and `shape_ne_zero` is `UpperHalfPlane.ne_zero`.  Wherever a
-complex number is expected, `T.shape` coerces to `(T.shape : ℂ)`. -/
-structure IdealTetrahedron where
-  /-- The shape parameter, a point of the upper half plane. -/
-  shape : ℍ
+The shape algebra (`IdealTetrahedron`, `param`, `rotate`, `IdealTriangulation`,
+`SatisfiesEdgeEquations`) is in `BraidKnotOctonion.IdealTetrahedronShape`, with the same
+names; this file adds the dihedral angles (arguments) and the volume. -/
 
 namespace IdealTetrahedron
 
-/-- Build an ideal tetrahedron from a complex shape with positive imaginary part. -/
-def ofIm (z : ℂ) (hz : 0 < z.im) : IdealTetrahedron := ⟨UpperHalfPlane.mk z hz⟩
-
-@[simp] theorem ofIm_shape (z : ℂ) (hz : 0 < z.im) : ((ofIm z hz).shape : ℂ) = z := rfl
-
 variable (T : IdealTetrahedron)
-
-/-- **Nondegenerate and positively oriented** — `UpperHalfPlane.im_pos`, read through the
-coercion `ℍ → ℂ`. -/
-theorem im_pos : 0 < (T.shape : ℂ).im := T.shape.im_pos
 
 /-- The three dihedral angles, one per pair of opposite edges. -/
 noncomputable def angle₁ : ℝ := tetAngle₁ T.shape
@@ -134,39 +113,6 @@ theorem law_of_sines :
     ‖(T.shape : ℂ)‖ = Real.sin T.angle₂ / Real.sin T.angle₃ :=
   QOU.Knot.IdealTet.norm_eq_sin_div_sin T.im_pos
 
-/-! #### Edge parameters
-
-Each of the three edge-pairs carries its own shape: `z`, `z′ = 1/(1−z)`,
-`z″ = 1 − 1/z`.  These are what the gluing equations multiply. -/
-
-/-- The three edge parameters, indexed to match `angle`. -/
-noncomputable def param : Fin 3 → ℂ
-  | 0 => T.shape
-  | 1 => 1 / (1 - T.shape)
-  | 2 => 1 - 1 / T.shape
-
-@[simp] theorem param_zero : T.param 0 = T.shape := rfl
-@[simp] theorem param_one : T.param 1 = 1 / (1 - T.shape) := rfl
-@[simp] theorem param_two : T.param 2 = 1 - 1 / T.shape := rfl
-
-theorem shape_ne_zero : (T.shape : ℂ) ≠ 0 := T.shape.ne_zero
-
-theorem one_sub_shape_ne_zero : (1 : ℂ) - T.shape ≠ 0 :=
-  QOU.Knot.IdealTet.one_sub_ne_zero T.im_pos
-
-/-- **`z · z′ · z″ = −1`** — pure algebra, and the source of the `π` in the angle
-sum. -/
-theorem param_prod : T.param 0 * T.param 1 * T.param 2 = -1 := by
-  simpa only [param_zero, param_one, param_two, Ring.inverse_eq_inv, one_div] using
-    tet_shape_prod (T.shape : ℂ) T.shape_ne_zero.isUnit T.one_sub_shape_ne_zero.isUnit
-
-/-- Every edge parameter lies in the upper half plane: the upper half plane is
-preserved by the two Möbius maps. -/
-theorem param_im_pos : ∀ i, 0 < (T.param i).im
-  | 0 => T.im_pos
-  | 1 => (tet_im_pos _ T.im_pos).1
-  | 2 => (tet_im_pos _ T.im_pos).2
-
 /-- The argument of the `i`-th edge parameter is the `i`-th dihedral angle. -/
 theorem arg_param : ∀ i, (T.param i).arg = ![T.angle₁, T.angle₂, T.angle₃] i
   | 0 => rfl
@@ -179,33 +125,6 @@ theorem arg_param : ∀ i, (T.param i).arg = ![T.angle₁, T.angle₂, T.angle�
 called "first".  The three dihedral angles are **cyclically permuted**, so the
 volume is unchanged.  This is not a coincidence to be checked numerically; it is
 `Lob a + Lob b + Lob c` being symmetric under cycling its arguments. -/
-
-/-- `1/(1 − 1/(1−z)) = 1 − 1/z`: the second edge parameter of the rotated
-tetrahedron is the third of the original. -/
-theorem shape_cycle₂ (hz0 : (T.shape : ℂ) ≠ 0) (h1z : (1:ℂ) - T.shape ≠ 0) :
-    (1 : ℂ) / (1 - 1 / (1 - T.shape)) = 1 - 1 / T.shape := by
-  have h : (1:ℂ) - 1 / (1 - T.shape) = -(T.shape : ℂ) / (1 - T.shape) := by
-    field_simp; ring
-  rw [h]
-  field_simp
-  ring
-
-/-- `1 − 1/(1/(1−z)) = z`: the third edge parameter of the rotated tetrahedron is
-the first of the original.
-
-Needs **no** non-vanishing hypothesis, which the unused-variable linter caught:
-Lean's `1/0 = 0` makes both sides `1` in the degenerate case `1 − z = 0`, so the
-identity holds unconditionally. -/
-theorem shape_cycle₃ :
-    (1 : ℂ) - 1 / (1 / (1 - T.shape)) = T.shape := by
-  field_simp
-  ring
-
-/-- The same tetrahedron, relabelled: shape `1/(1−z)`. -/
-noncomputable def rotate : IdealTetrahedron :=
-  ofIm (1 / (1 - T.shape)) (tet_im_pos _ T.im_pos).1
-
-@[simp] theorem rotate_shape : (T.rotate.shape : ℂ) = 1 / (1 - T.shape) := rfl
 
 /-- **The dihedral angles cycle under relabelling.** -/
 theorem rotate_angles :
@@ -230,17 +149,6 @@ end IdealTetrahedron
 
 /-! ### Ideal triangulations -/
 
-/-- An **ideal triangulation** by `n` ideal tetrahedra.
-
-Only the geometric data is carried here — the shapes.  The *combinatorial* data
-(face pairings, edge classes) lives separately in `GluingData`, and the
-conditions it imposes are `SatisfiesEdgeEquations` / `SatisfiesAngleEquations`
-below.  Neither certifies that the triangulation is *of* a given manifold; see
-the module header. -/
-structure IdealTriangulation (n : ℕ) where
-  /-- The tetrahedra. -/
-  tet : Fin n → IdealTetrahedron
-
 namespace IdealTriangulation
 
 variable {n : ℕ} (T : IdealTriangulation n)
@@ -256,10 +164,6 @@ theorem volume_eq_dilog :
     T.volume = ∑ i, ((cLiTwoExt (T.tet i).shape).im
       + Real.log ‖((T.tet i).shape : ℂ)‖ * Complex.arg (1 - (T.tet i).shape)) :=
   Finset.sum_congr rfl fun i _ => (T.tet i).volume_eq_dilog
-
-/-- A triangulation all of whose tetrahedra have the same shape. -/
-noncomputable def const (n : ℕ) (S : IdealTetrahedron) : IdealTriangulation n :=
-  ⟨fun _ => S⟩
 
 @[simp] theorem volume_const (n : ℕ) (S : IdealTetrahedron) :
     (const n S).volume = n * S.volume := by
@@ -287,22 +191,10 @@ see the module header. -/
 
 variable {n e : ℕ}
 
-/-- **The edge gluing equations**, in product form. -/
-def SatisfiesEdgeEquations (T : IdealTriangulation n) (G : GluingData n e) : Prop :=
-  ∀ k, (∏ i, ∏ j, (T.tet i).param j ^ G.exp k i j) = 1
-
 /-- **The angle (Casson–Rivin) form**: the dihedral angles around each edge sum
 to `2π`. -/
 def SatisfiesAngleEquations (T : IdealTriangulation n) (G : GluingData n e) : Prop :=
   ∀ k, (∑ i, ∑ j, (G.exp k i j : ℝ) * ![(T.tet i).angle₁, (T.tet i).angle₂,
     (T.tet i).angle₃] j) = 2 * π
-
-/-- Every edge parameter is nonzero, so the products above are units. -/
-theorem param_ne_zero (T : IdealTriangulation n) (i : Fin n) (j : Fin 3) :
-    (T.tet i).param j ≠ 0 := by
-  intro h
-  have := (T.tet i).param_im_pos j
-  rw [h] at this
-  simp at this
 
 end QOU.MathlibExt

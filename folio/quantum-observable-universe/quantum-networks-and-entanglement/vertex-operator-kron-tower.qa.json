@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "06bd50b25bff",
+          "ts": "79c5a9bb412b",
+          "lean": "98251389baaf",
+          "lean_statement": "90c97ec1f51a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:46:01.283Z",
+        "reviewed_sha": "18152ff8da9cea1838ca8a980b2b99a6802fbd6a",
+        "notes": "Independent agreement review (reviewer did not author this block). Item 1 = VertexOperatorTowerGraph.mode_zero_elim: hypotheses E_n o iota = id and the bimodule property, L_cu = iota x0, L_ud = iota y0; conclusion exactly (L/u)_{cd,0}(x) = (E(L_cd) - x0 E(p) y0) x (Lean is for any matrix L over H_{n+1}, more general than an electrical network). Item 2 = MarkovKron.newStrand_pivot_mul_inv (p = alpha^-1), condExp_newStrand_moments (E(alpha)=a+bz, E(p)=Delta^-1(a+bh-bz)), peeled_pivot_defect and peeled_pivot_inv_iff (the 'exactly when'). Item 3 = markov_defect_factor and MarkovKronLadder.defect_factor_eq; 'vanishes only when b^2(q^4+q^2+1)=0' is the one-way consequence, correctly stated. Minor: item 2's 'exactly when' read in H_n needs k -> H_n injective (true for the Hecke algebra), unstated. Non-vacuous, no sorry, axioms [propext, Quot.sound]; compiled 8/8. Narrative proof explains each item, including why a trace of an inverse is not the inverse of a trace."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T18:46:01.283Z"
+}

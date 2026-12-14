@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prf-qou-exists-axiom-2"
   ],
   "cites": [
+    "references/kassel1995",
     "references/woronowicz1988"
   ],
   "tags": [

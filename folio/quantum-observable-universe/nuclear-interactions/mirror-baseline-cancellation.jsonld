@@ -26,7 +26,8 @@
     "z-correction",
     "writhe"
   ],
-  "leanRef": "qou:QOU.BraidKnot.mirror_baseline_cancels",
+  "leanRef": "qou:QOU.BraidKnot.mirror_baseline_cancellation_complete",
   "text": "mirror-baseline-cancellation.md",
+  "leanSource": "mirror-baseline-cancellation.lean",
   "provenance": "authored"
 }

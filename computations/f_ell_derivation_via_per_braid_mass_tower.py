@@ -51,6 +51,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import mpmath as mp
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
@@ -91,13 +92,9 @@ def main() -> int:
         Convergent for |z| < |q|. At q_0 ≈ 1.110 with |V̂| near 1
         we need many terms; 200 suffices to 50-dps for |z| < 0.99.
         """
-        s = mp.mpf(0)
-        for n in range(1, max_terms + 1):
-            t = z_arg**n / (n * q_int(n))
-            s += t
-            if mp.fabs(t) < mp.mpf(10)**(-55):
-                break
-        return s
+        # Was a local loop stopping at |t| < 1e-55 (200 terms); now the
+        # certified series (h = q0 - 1/q0 above).
+        return _li_2_q_cert(z_arg, q0)
 
     print("=== Canonical per-braid mass tower formula ===")
     print("  m(W) = |∏V̂_i| − Σ Li_2^q(−|V̂_i|) − z² Σ Li_2^q(−|V̂_i V̂_j|)")

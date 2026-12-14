@@ -12,7 +12,7 @@ import { table } from "../../schema/builders";
  */
 export default table({
   label: "tbl:intro-gg-hadron-highlights",
-  title: "Highlights of the two-photon hadron and nuclear junction datum",
+  title: "From two photons to nucleons and nuclei",
   uses: [
     "prop:gamma-gamma-generates-particles",
     "def:borromean-baryon",
@@ -20,6 +20,8 @@ export default table({
     "prose:master-atlas-calibration-jacobian",
     "tbl:master-atlas-hadrons",
     "app:knot-periodic-table",
+    "ex:nucleon-hecke-element-normal-form",
+    "rem:calibration-inputs",
   ],
   cites: ["codata2022", "pdg2024", "ame2020tables"],
   tags: ["introduction", "hadrons", "gamma-gamma", "summary-table"],

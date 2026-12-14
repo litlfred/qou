@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Habiro completion ≡ Gröbner–Shirshov residue spectral sum (equivalence)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-habiro-residue-sum-equivalence"
@@ -32,7 +33,7 @@
     "equivalence",
     "computational-witness"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HabiroResidueSumEquivalence",
+  "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.habiro_residue_sum_equivalence",
   "text": "habiro-residue-sum-equivalence.md",
   "leanSource": "habiro-residue-sum-equivalence.lean",
   "provenance": "authored"

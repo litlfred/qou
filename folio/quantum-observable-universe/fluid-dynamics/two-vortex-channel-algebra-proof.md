@@ -14,4 +14,4 @@ $$
 $$
 The inverse witness $qu = 1$ turns the two coefficients into $q^2$ and $u^2$, so the right-hand side equals the spectral square, and $\sigma^2 = (q - u)\sigma + 1$.
 
-These three steps are the Lean theorems `idem_plus`, `idem_minus`, `braiding_sq` and `hecke_relation`, bundled as `channel_algebra`. For the companion ratio identity, multiply $qu = 1$ by $-u$ to get $-u^2 q = -u$, which is $(-q^{-1})/q = -q^{-2}$ with $u$ in place of $q^{-1}$ (`eigenvalue_ratio`). $\square$
+For the companion ratio identity, multiply $qu = 1$ by $-u$ to get $-u^2 q = -u$, which is $(-q^{-1})/q = -q^{-2}$ with $u$ in place of $q^{-1}$. $\square$

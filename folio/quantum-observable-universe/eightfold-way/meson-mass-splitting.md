@@ -131,7 +131,7 @@ for $q = q_0$).
 **Conditional on $N = 3$ and on $Y$.**
 Mass splittings between isospin multiplets (for example $\pi$ against
 $K$) depend on the hypercharge $Y$, which is open
-([the flavour-representations section](#sec:flavor-representations)).
+([the $q$-deformed lattice and flavour-charges section](#sec:q-deformed-eightfold)).
 Within an isospin multiplet (for example $K^+$ against $K^0$), the
 model supplies one splitting term, from the writhe difference, which is
 derived. The model reads this term as electromagnetic. In QCD the

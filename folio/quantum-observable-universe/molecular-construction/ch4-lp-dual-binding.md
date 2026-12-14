@@ -19,4 +19,4 @@ $$
 
 *The symmetry premium $y_{\mathrm{sym}} > 0$ is the braid-theoretic origin of the **regular tetrahedron**. Breaking $S_4$ symmetry (e.g., compressing one H--C--H angle) costs $\Phi_1$ through increased H--H repulsion.*
 
-**What is proved and what is conjectured.** Once every C--H bond has the same energy, the total binding energy is four times that energy; this step is unconditional. The conjecture is that the $S_4$-symmetric ordering is the minimiser and that the symmetry premium is positive. In the Lean formalisation both are the hypothesis class `Ch4BondSymmetry`, which has no instance.
+**What is proved and what is conjectured.** Once every C--H bond has the same energy, the total binding energy is four times that energy; this step is unconditional. The conjecture is that the $S_4$-symmetric ordering is the minimiser and that the symmetry premium is positive.

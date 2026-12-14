@@ -72,7 +72,6 @@ from __future__ import annotations
 
 import datetime as _dt
 from fractions import Fraction
-import json
 import os
 import sys
 
@@ -472,14 +471,18 @@ def main() -> None:
         os.path.dirname(__file__),
         "five-two-disc-neg23-cyclotomic-asymmetry.witness.json",
     )
-    with open(out_path, "w", encoding="utf-8") as fh:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False
-        )
-        json.dump(witness, fh, indent=2)
-        fh.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False
+    )
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print(f"disc(K_5_2) = {disc_x}, disc(Alex_5_2) = {disc_alex}")
     print(f"1-loop GSWZ odd datum Im(P_1^sigma1 - P_1^sigma2) = {mp.nstr(im_delta_p1, 16)}")

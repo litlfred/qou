@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kraehmer2004",
+  "type": "article-journal",
+  "title": "Dirac operators on quantum flag manifolds",
+  "author": [
+    {
+      "family": "Krähmer",
+      "given": "Ulrich"
+    }
+  ],
+  "container-title": "Letters in Mathematical Physics",
+  "volume": "67",
+  "page": "49-59",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1023/B:MATH.0000027748.64886.23",
+  "URL": "https://arxiv.org/abs/math/0305071",
+  "note": "arXiv:math/0305071. Author, title and arXiv id verified from the arXiv listing; DOI read off the Springer article URL (2026-12-10). UNVERIFIED: volume and pages. Constructs a Dirac operator on quantized flag manifolds, relates it to the Heckenberger-Kolb calculi and recovers the Dabrowski-Sitarz spectral triple on the Podles sphere. Cited in rem:braiding-dirac-transcription as a post-transcription quantum-group Dirac operator."
+}

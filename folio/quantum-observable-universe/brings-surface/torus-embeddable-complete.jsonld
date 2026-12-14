@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-embeddable-complete"
+  ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-archimedean-chirality",
     "papers/quantum-observable-universe/blocks/rem-light-cone-affine",
@@ -35,7 +38,7 @@
     "seifert-genus",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.Archimedean.torus_embeddable_complete",
+  "leanRef": "qou:QOU.Archimedean.torus_embeddable_iff",
   "text": "torus-embeddable-complete.md",
   "leanSource": "torus-embeddable-complete.lean",
   "provenance": "authored"

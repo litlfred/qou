@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "prop:gb-spectral-sequence",
     "prop:graded-markov-trace-from-gs-filtration",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   computation: {
     engine: "python",

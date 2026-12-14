@@ -1,15 +1,15 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T13:49:16.808156+00:00",
-  "commitSha": "acb646cc6fe482bb452007b31eba2d1d358cefe0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-10T19:46:20.218485+00:00",
+  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 6,
   "computation": "habiro-exact-mass-endomorphism",
   "scriptFile": "habiro_exact_mass_endomorphism.py",
-  "scriptHash": "51ad806a09ec",
-  "scriptCommitSha": "e5dfad62ada1c5d6099540f90efa326bc9ed708e",
+  "scriptHash": "e2cb3b24459a",
+  "scriptCommitSha": "a773d820ae7d5bdb99b4677b545819717f573fa6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +17,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -36,7 +37,7 @@
   "contentBlock": "conj:mass-endomorphism-tower",
   "parameters": {
     "q_0_mpf50": "1.1099785956427390391632225954426977052808226110852",
-    "m_e_MeV": "0.5109989506900000000000000000000000000000000000000005654434719000544678",
+    "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000",
     "mpmath_dps": 70,
     "vhat_weights": "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; convention-D z*a+b gives m_p/m_e = inf (PR #8590)"
   },
@@ -86,16 +87,16 @@
       "m_n_over_m_e": "241.229939974653881084226768881",
       "m_n_over_m_p": "0.0259098367972794922822223366325",
       "delta_np_over_m_e": "-9069.13128931656228990344443795",
-      "m_p_over_m_e_codata": "1836.152673431236317280978642081602588349142819254501160322856296009831",
-      "m_n_over_m_e_codata": "1838.683662013998802170417036086693025690526002594595531093317568789903",
-      "m_p_over_m_e_diff_pct": "407.058120166709982896209404472926226433936742977297887201621",
-      "m_n_over_m_e_diff_pct": "-86.8802913215412429644466872867039832751511574173334076550610"
+      "m_p_over_m_e_codata": "1836.152673431236317280978642081602588349142819254503192108912219593983",
+      "m_n_over_m_e_codata": "1838.683662013998802170417036086693025690526002594597565680026937247409",
+      "m_p_over_m_e_diff_pct": "407.058120166709982896209404472926226433936742977297326118857",
+      "m_n_over_m_e_diff_pct": "-86.8802913215412429644466872867039832751511574173334221726126"
     },
     "comparison_to_f64": {
-      "habiro_50dps_diff_pct": "407.058120166709982896209404472926226433936742977297887201621",
+      "habiro_50dps_diff_pct": "407.058120166709982896209404472926226433936742977297326118857",
       "f64_m_p_over_m_e_measured": "9310.32782814957000000000000000000000000000000000000000000000",
-      "f64_diff_pct_measured": "407.056301083682221705187027754344271095153469314256462812352",
-      "diff_change_from_f64_to_50dps": "0.00181908302776119102237671858195533878327366304142438926952029",
+      "f64_diff_pct_measured": "407.056301083682221705187027754344271095153469314255901731600",
+      "diff_change_from_f64_to_50dps": "0.00181908302776119102237671858195533878327366304142438725662257",
       "relative_gap_f64_vs_50dps": "0.00000358753657902178005080258289268419623933334641111847651717546",
       "reading": "The two routes agree to ~3.6e-6 relative while both sit near 407 % off CODATA, so the residual is STRUCTURAL, not a precision artefact. This is the question the script was built to answer.",
       "baseline_source": "computed live from mass_endomorphism's f64 tower, not hardcoded -- the previous literals 1869.85 / 1.84 were stale and that module has never produced them."

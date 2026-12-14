@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gelfand-tsetlin1950",
+  "type": "article-journal",
+  "title": "Finite-dimensional representations of the group of unimodular matrices",
+  "author": [
+    {
+      "family": "Gelfand",
+      "given": "Israel M."
+    },
+    {
+      "family": "Tsetlin",
+      "given": "Mikhail L."
+    }
+  ],
+  "container-title": "Doklady Akademii Nauk SSSR",
+  "volume": "71",
+  "issue": "5",
+  "page": "825-828",
+  "issued": {
+    "date-parts": [
+      [
+        1950
+      ]
+    ]
+  },
+  "URL": "https://zbmath.org/?q=an:0037.15303",
+  "note": "Original Russian: Konechno-mernye predstavleniya gruppy unimodulyarnykh matrits, Dokl. Akad. Nauk SSSR 71 (1950), no. 5, 825-828 (Zbl 0037.15303). Introduces Gelfand-Tsetlin patterns and branching bases for GL(n) / SL(n), lifted to symmetric groups and Iwahori-Hecke algebras via Jucys-Murphy subalgebras by Okounkov-Vershik and Cherednik (bean qou-5p3j)."
+}

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vacuum-monoid",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vacuum-monoid",
+  "kind": "proposition",
+  "title": "Closed diagrams commute and act on every hom-set",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
+    "papers/quantum-observable-universe/blocks/rem-glossary-vacuum-monoid"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vacuum-monoid"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/egno2015",
+    "references/joyal1993"
+  ],
+  "tags": [
+    "category-theory",
+    "monoidal",
+    "pre-transcription",
+    "vacuum-monoid"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0VacuumScalars.unit_endomorphisms_commute_and_act",
+  "text": "vacuum-monoid.md",
+  "provenance": "authored"
+}

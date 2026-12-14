@@ -1241,6 +1241,23 @@
         "severity": "major",
         "evidence": "Statement: ∇₂−∇₁ ∈ Ω¹(A)⊗Ad(A), connections form an affine space. Lean `unique_up_to_gauge`: under an extra `[Epi fh.mul]` and equal `leibniz_rhs` fields, ∇₁ = ∇₂ (after transport). Different claim (determination, not an affine torsor) with extra hypotheses. Narrative: ω(ab)=ω(a)b+aω(b) checks; but the key step \"Der(A,Ω¹) ≅ Ω¹(A)⊗Ad(A)\" is asserted with no argument (the universal property gives Der(A,Ω¹) ≅ Hom_A(Ω¹_A,Ω¹), not Ω¹⊗Ad)",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "592a17278d37",
+          "ts": "4d9063861b12",
+          "lean": "fe4d7ba1fadd",
+          "lean_statement": "1f9abff77922"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r2-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:52:20.571Z",
+        "reviewed_sha": "3d9f1eaab854df1b48891d401098580cc790b504",
+        "evidence": "r2 at 3d9f1eaab854: statement .md:1-7 (difference is a derivation, affine over Der, unique translation; Ad identification only where made) matches CategoricalConnection.affine_over_derivations (categorical-connection-unique.lean:90-105) for noncommutative A and bimodule M; proof .md explains Leibniz additivity in the same order; nonemptiness cited to prop:categorical-connection-exists. Lean models morphisms elementwise as functions A -> M (no linearity needed). Axioms [propext, Quot.sound]."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2518,6 +2535,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:54:54.756Z",
+  "updated_at": "2026-12-11T19:52:20.571Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

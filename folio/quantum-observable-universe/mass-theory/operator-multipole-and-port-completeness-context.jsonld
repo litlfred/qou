@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-operator-multipole-and-port-completeness-context",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:operator-multipole-and-port-completeness-context",
+  "kind": "remark",
+  "title": "Exhaustion of effective operators, $S_d$-Haar three-port saturation, and absence of unmodeled terms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-operator-multipole-and-port-completeness"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-operator-multipole-and-port-completeness",
+  "cites": [
+    "references/humphreys1990",
+    "references/macdonald1995",
+    "references/stanley1999",
+    "references/wigner1937"
+  ],
+  "tags": [
+    "mass-theory",
+    "operator-completeness",
+    "port-cap",
+    "haar-averaging",
+    "comparison-boundary"
+  ],
+  "leanRef": "qou:QOU.Nuclear.S3HaarUniformThreePortPlacement.card_mul_occupancy_haarThreePortWeight_factorial",
+  "text": "operator-multipole-and-port-completeness-context.md",
+  "provenance": "authored"
+}

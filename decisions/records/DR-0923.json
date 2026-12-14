@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0923",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`thm:wedderburn-mass-formula` is restated and reproved so the statement claims exactly what the narrative proof and the Lean prove; `prop:three-parameters-wedderburn` is re-tagged…",
+  "decides": "The neutral theorem states the Wedderburn functional for any braid word with typed crossings … Is that a pure name removal you accept?",
+  "statement": "`thm:wedderburn-mass-formula` is restated and reproved so the statement claims exactly what the narrative proof and the Lean prove; `prop:three-parameters-wedderburn` is re-tagged structural (title/tag edit only).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "mass",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L31",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L31",
+      "quote": "fix so it is correctlt stated/proved … Re-tag structural (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13360",
+      "url": "https://github.com/litlfred/qou/pull/13360"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13360; `folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula.{md,lean}`, `rem:wedderburn-functional-atomic-reading`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 31"
+    }
+  ],
+  "summary": "`thm:wedderburn-mass-formula` is restated and reproved so the statement claims exactly what the narrative proof and the Lean prove; `prop:three-parameters-wedderburn` is re-tagged…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L31",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13360",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

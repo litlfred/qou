@@ -88,5 +88,32 @@ theorem diagram_commutes (d : MainCommutativeDiagram) :
     (1 - d.qInv) * d.einsteinValue = d.schrodingerValue := by
   rw [← d.euler_lagrange, ← d.q_linearisation, d.parallel_transport]
 
+/-- **Main commutative diagram, in the sense of the statement**
+    (`prop:main-commutative-diagram`).
+
+    The corners are types: jets `J`, Levi forms solving the field equation
+    `Lv`, sections of the linearised bundle `S`, and aether values `Q`; the
+    lower-right corner is the family of solution spaces `Sol q ⊆ S` of the
+    transport equation `J ħ_q ι_{ξ_q} D_A ψ = Ĥ_q ψ`, one for each aether value.
+    The top row `EL` sends a jet to the Levi form solving its field equation,
+    the right column `coupling` evaluates `1 + |⟨L_ϑ, F_A^+⟩|`, the left column
+    `ev` is jet evaluation and the bottom row `transport` is parallel
+    transport along `A`.  Hypothesis 1 (`h₁`): the aether datum `q` satisfies
+    the coupling on every Levi form the top row produces.  Hypothesis 2
+    (`h₂`): every transported section solves the transport equation at `q`.
+
+    Conclusion: for every jet, the left-bottom image lies in the solution
+    space that the top-right path selects. -/
+-- Ref: [leitner2026] models-of-qous/main-commutative-diagram
+theorem main_commutative_diagram_square {J Lv S Q : Type*}
+    (EL : J → Lv) (coupling : Lv → Q) (ev : J → S) (transport : S → S)
+    (Sol : Q → Set S) (q : Q)
+    (h₁ : ∀ j, coupling (EL j) = q)
+    (h₂ : ∀ s, transport s ∈ Sol q) :
+    ∀ j, transport (ev j) ∈ Sol (coupling (EL j)) := by
+  intro j
+  rw [h₁ j]
+  exact h₂ (ev j)
+
 end
 end QOU

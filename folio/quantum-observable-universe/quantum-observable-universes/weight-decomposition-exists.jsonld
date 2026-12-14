@@ -12,7 +12,7 @@
   ],
   "label": "thm:weight-decomposition-exists",
   "kind": "theorem",
-  "title": "Existence of the weight decomposition",
+  "title": "Weight projectors are complementary idempotents",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-weight-decomposition"
   ],

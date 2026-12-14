@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4cbd6bfe8302",
+          "ts": "4fd6bb7dc3f2",
+          "lean": "f2a5c717505a",
+          "lean_statement": "d9b164f1ef43"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot13-w4e2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:30:00.000Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:electroweak-unitarity-triangle-and-weinberg-rg (and prf:electroweak-unitarity-triangle-and-weinberg-rg) and the four conjuncts of QOU.StandardModel.ElectroweakTriangleAndWeinbergRG.electroweak_triangle_and_weinberg_rg_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T05:30:00.000Z"
+}

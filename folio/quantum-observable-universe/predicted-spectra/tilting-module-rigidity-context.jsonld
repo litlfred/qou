@@ -17,10 +17,18 @@
     "papers/quantum-observable-universe/blocks/conj-tilting-module-rigidity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-tilting-module-rigidity",
+  "cites": [
+    "references/andersen1992",
+    "references/lusztig1993",
+    "references/bakalovkirillov2001",
+    "references/matthee2024",
+    "references/greene2024"
+  ],
   "tags": [
     "cemetery-group",
     "tilting-module",
-    "jwst"
+    "jwst",
+    "little-red-dots"
   ],
   "text": "tilting-module-rigidity-context.md",
   "provenance": "authored"

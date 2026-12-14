@@ -12,11 +12,12 @@ operations.
 
 LaTeX: `\label{prop:categorical-q-ext-deriv-exists}`
 
-**Block reference (2026-12-07).** The block cites
-`QOU.CategoricalQExtDeriv.exists_universal` (in `QOU.Core.QExtDerivUniversal`,
-imported above): for every `CategoricalQExtDeriv`, `d_q` satisfies the two
-component conditions `π_H ∘ D = q⁻¹ π_H ∘ d` and `π_V ∘ D = π_V ∘ d`. The
-inhabitation theorem below is kept, but it is not the block's content.
+**Block reference.** The block cites `QOU.QExtDeriv.dq_conditions` (in
+`QOU.Core.QExtDerivUniversal`, imported above): for `d : X ⟶ Y` and an
+idempotent `π_V : Y ⟶ Y` in an `R`-linear preadditive category, `d_q`
+satisfies the two component conditions `π_H ∘ d_q = q⁻¹ π_H ∘ d` and
+`π_V ∘ d_q = π_V ∘ d`. The inhabitation theorem below is kept, but it is not
+the block's content.
 
 ## References
 

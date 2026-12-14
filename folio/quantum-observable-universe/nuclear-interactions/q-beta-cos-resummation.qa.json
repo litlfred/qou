@@ -1349,6 +1349,23 @@
         "reviewed_at": "2026-11-21T19:30:00.000Z",
         "reviewed_sha": "da84b0638b865e5ad2fb78f8eb09caff44827982",
         "evidence": "Full read of the .md (unchanged since 2026-11-15) and the .ts at da84b06 (change since the last review: uses[] edge to conj:q-beta-spectral-bridge dropped, with a comment; uses[] is now empty). The .md does not cite the bridge; the conditional input (the posited spectrum of M_β on V_(2,1)) is carried as the Lean class TransferMatrixEigenphase. The .md and Lean now agree in scope: both are conditional on the posited eigenphase, and the .md says the cosine is 'the definition being tested'. The main theorem `q_beta_cos_resummation` (.lean:404-408) is one rewrite of the class field trace_eq, so the displayed '½tr = cos α' is assumed (as trace) rather than derived from the spectrum; for a 2×2 block this is equivalent. The contraction lemma is genuine. Downgraded from the earlier fail/major because the CODATA comparison the earlier evidence cited is no longer in the proposition block."
+      },
+      {
+        "field_hash": {
+          "md": "9647b9617005",
+          "ts": "db95268dd09c",
+          "lean": "fd2a8578aa19",
+          "lean_statement": "d2f70bb0296c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:25.930Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "q-beta-cos-resummation.lean:513 q_beta_cos_resummation (formA*(tr M/2) = formA*cos alpha under class TransferMatrixEigenphase: tr=2cos alpha, det=1) matches the conditional trace identity; contraction :526 and bar defect markovZD_bar_ne :167, eigenphase_bar_even_sum :183, eigenphase_not_bar_odd :195 match the proof. Note: the class has no instance (only a circular rotation witness), and the narrative proof correctly states the posit as an open input; the ref decl itself is a one-line restatement of the class field."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2841,6 +2858,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z",
+  "updated_at": "2026-12-08T00:18:25.930Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

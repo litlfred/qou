@@ -1,0 +1,12 @@
+# Paths removed from the built site before it is published (GitHub Pages' 1 GB
+# artifact limit). Deploy only; nothing is deleted from sources or history.
+# One path or glob per line, relative to the site root.
+lean
+branches
+en/lean
+en/beans
+assets/js/search/doc-es-*
+assets/js/search/doc-fr-*
+assets/js/search/doc-ru-*
+assets/js/search/doc-ar-*
+assets/js/search/doc-zh-*

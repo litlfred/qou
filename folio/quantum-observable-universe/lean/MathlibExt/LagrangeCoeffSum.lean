@@ -19,7 +19,9 @@ products over nodes into a single coefficient.
 
 ## Base ring (§7c)
 
-Generic `[Field F]` — Mathlib's `Lagrange` API needs the inverses.  No ordering, no `ℝ`.
+The `RingForm` section works over any commutative ring with unit node differences
+(`sum_eval_mul_inverse_prod_eq_coeff`, `sum_prod_qratio_weighted_ring`); the field statements use
+Mathlib's `Lagrange` API.  No ordering, no `ℝ`.
 
 LaTeX label: `lem:lagrange-coeff-sum`
 -/
@@ -27,6 +29,280 @@ LaTeX label: `lem:lagrange-coeff-sum`
 namespace LagrangeCoeffSum
 
 open Polynomial Finset
+
+/-! ## Over a commutative ring, with unit node differences
+
+Mathlib's `Lagrange` API wants a field, but the interpolation argument only ever divides by node
+differences `v i − v j`.  With those differences units, everything below holds over any
+commutative ring, with `Ring.inverse` for the divisions.  Over a field the hypotheses are exactly
+injectivity on the nodes. -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R] {ι : Type*} [DecidableEq ι]
+
+/-- **Few roots, ring form.**  A polynomial of degree `< |s|` that vanishes at nodes whose pairwise
+differences are units is zero. -/
+theorem eq_zero_of_eval_eq_zero_of_isUnit_sub {s : Finset ι} {v : ι → R}
+    (hv : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → IsUnit (v i - v j)) {f : R[X]}
+    (hdeg : f.degree < s.card) (hroot : ∀ i ∈ s, eval (v i) f = 0) : f = 0 := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · exact Subsingleton.elim _ _
+  induction s using Finset.induction_on generalizing f with
+  | empty =>
+    rw [Finset.card_empty, Nat.cast_zero] at hdeg
+    exact Polynomial.degree_eq_bot.mp (Nat.WithBot.lt_zero_iff.mp hdeg)
+  | insert a s ha ih =>
+    have hra : f.IsRoot (v a) := hroot a (Finset.mem_insert_self a s)
+    obtain ⟨g, rfl⟩ := Polynomial.dvd_iff_isRoot.mpr hra
+    have hg : g = 0 := by
+      refine ih (fun i hi j hj hij => hv i (Finset.mem_insert_of_mem hi) j
+        (Finset.mem_insert_of_mem hj) hij) ?_ ?_
+      · rw [Finset.card_insert_of_notMem ha] at hdeg
+        rw [mul_comm, (monic_X_sub_C (v a)).degree_mul, degree_X_sub_C] at hdeg
+        rcases eq_or_ne g 0 with hg0 | hg0
+        · rw [hg0, degree_zero]; exact WithBot.bot_lt_coe _
+        · rw [degree_eq_natDegree hg0] at hdeg ⊢
+          have : (g.natDegree + 1 : ℕ) < s.card + 1 := by exact_mod_cast hdeg
+          exact_mod_cast (by omega : g.natDegree < s.card)
+      · intro i hi
+        have h := hroot i (Finset.mem_insert_of_mem hi)
+        rw [eval_mul, eval_sub, eval_X, eval_C] at h
+        have hu := hv i (Finset.mem_insert_of_mem hi) a (Finset.mem_insert_self a s)
+          (by rintro rfl; exact ha hi)
+        exact hu.mul_right_eq_zero.mp h
+    rw [hg, mul_zero]
+
+/-- **Coefficient extraction as a node sum, ring form.**  For `deg f < |s|` and unit node
+differences, `∑_i f(v i) · (∏_{j≠i}(v i − v j))⁻¹ = f.coeff (|s| − 1)`. -/
+theorem sum_eval_mul_inverse_prod_eq_coeff {s : Finset ι} {v : ι → R}
+    (hv : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → IsUnit (v i - v j)) {f : R[X]}
+    (hdeg : f.degree < s.card) :
+    ∑ i ∈ s, eval (v i) f * Ring.inverse (∏ j ∈ s.erase i, (v i - v j))
+      = f.coeff (s.card - 1) := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · exact Subsingleton.elim _ _
+  set c : ι → R := fun i => eval (v i) f * Ring.inverse (∏ j ∈ s.erase i, (v i - v j)) with hc
+  set B : ι → R[X] := fun i => ∏ j ∈ s.erase i, (X - C (v j)) with hB
+  set P : R[X] := ∑ i ∈ s, C (c i) * B i with hP
+  have hBm : ∀ i, (B i).Monic := fun i => monic_prod_of_monic _ _ fun j _ => monic_X_sub_C _
+  have hBdeg : ∀ i ∈ s, (B i).natDegree = s.card - 1 := by
+    intro i hi
+    rw [hB, natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C _]
+    simp only [natDegree_X_sub_C, Finset.sum_const, smul_eq_mul, mul_one,
+      Finset.card_erase_of_mem hi]
+  have hDu : ∀ i ∈ s, IsUnit (∏ j ∈ s.erase i, (v i - v j)) := fun i hi =>
+    IsUnit.prod_iff.mpr fun j hj =>
+      hv i hi j (Finset.mem_of_mem_erase hj) (Finset.ne_of_mem_erase hj).symm
+  have hPeval : ∀ k ∈ s, eval (v k) P = eval (v k) f := by
+    intro k hk
+    rw [hP, eval_finset_sum, ← Finset.add_sum_erase s _ hk]
+    have hzero : ∑ i ∈ s.erase k, eval (v k) (C (c i) * B i) = 0 := by
+      refine Finset.sum_eq_zero fun i hi => ?_
+      rw [eval_mul, hB, eval_prod]
+      refine mul_eq_zero_of_right _ (Finset.prod_eq_zero (i := k)
+        (Finset.mem_erase.mpr ⟨(Finset.ne_of_mem_erase hi).symm, hk⟩) ?_)
+      simp
+    rw [hzero, add_zero, eval_mul, eval_C, hB, eval_prod]
+    simp only [eval_sub, eval_X, eval_C, hc]
+    rw [mul_assoc, Ring.inverse_mul_cancel _ (hDu k hk), mul_one]
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · rw [Finset.card_empty, Nat.cast_zero] at hdeg
+    rw [Polynomial.degree_eq_bot.mp (Nat.WithBot.lt_zero_iff.mp hdeg)]
+    simp
+  have hcard : 1 ≤ s.card := Finset.card_pos.mpr hs
+  have hPdeg : P.degree < s.card := by
+    refine lt_of_le_of_lt (degree_sum_le _ _) ?_
+    refine (Finset.sup_lt_iff (WithBot.bot_lt_coe _)).mpr fun i hi => ?_
+    refine lt_of_le_of_lt (degree_mul_le _ _) ?_
+    refine lt_of_le_of_lt (add_le_add degree_C_le (degree_le_natDegree)) ?_
+    rw [hBdeg i hi, zero_add]
+    exact_mod_cast (by omega : s.card - 1 < s.card)
+  have hfP : f = P := by
+    have h0 := eq_zero_of_eval_eq_zero_of_isUnit_sub hv
+      (lt_of_le_of_lt (degree_sub_le f P) (max_lt hdeg hPdeg))
+      (fun i hi => by rw [eval_sub, hPeval i hi, sub_self])
+    exact sub_eq_zero.mp h0
+  rw [hfP, hP, finset_sum_coeff]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [coeff_C_mul, ← hBdeg i hi, coeff_natDegree, (hBm i).leadingCoeff, mul_one]
+
+theorem sub_one_mul_geom_sum_ring (Q : R) (n : ℕ) :
+    (Q - 1) * ∑ k ∈ Finset.range n, Q ^ k = Q ^ n - 1 := by
+  induction n with
+  | zero => simp
+  | succ m ih => rw [Finset.sum_range_succ, mul_add, ih]; ring
+
+/-- `C Q · X − C v = C Q · (X − C (v/Q))` for a unit `Q`. -/
+theorem C_mul_X_sub_C_eq {Q : R} (hQ : IsUnit Q) (a : R) :
+    (C Q * X - C a : R[X]) = C Q * (X - C (a * Ring.inverse Q)) := by
+  rw [mul_sub, ← C_mul, mul_left_comm, Ring.mul_inverse_cancel _ hQ, mul_one]
+
+/-- **The weighted `q`-ratio node sum, ring form.**  With unit node differences, unit nodes, unit
+`Q`, `Q − 1` and `Q·v_i − v_b` (`i ≠ b`):
+
+`∑_i (∏_{j≠i}(Q·v_i − v_j)) (∏_{j≠i}(v_i − v_j))⁻¹ · Q·v_i (Q·v_i − v_b)⁻¹ = Q^{|s|} (Q − 1)⁻¹`.
+
+Over a field the hypotheses are those of `sum_prod_qratio_weighted`. -/
+theorem sum_prod_qratio_weighted_ring {s : Finset ι} {v : ι → R}
+    (hv : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → IsUnit (v i - v j)) (hv0 : ∀ i ∈ s, IsUnit (v i))
+    {Q : R} (hQ : IsUnit Q) (hQ1 : IsUnit (Q - 1)) {b : ι} (hb : b ∈ s)
+    (hne : ∀ i ∈ s, i ≠ b → IsUnit (Q * v i - v b)) :
+    (∑ i ∈ s, (∏ j ∈ s.erase i, (Q * v i - v j)) * Ring.inverse (∏ j ∈ s.erase i, (v i - v j))
+        * (Q * v i * Ring.inverse (Q * v i - v b)))
+      = Q ^ s.card * Ring.inverse (Q - 1) := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · exact Subsingleton.elim _ _
+  have hcard : 1 ≤ s.card := Finset.card_pos.mpr ⟨b, hb⟩
+  set h : R[X] := ∏ j ∈ s.erase b, (C Q * X - C (v j)) with hh
+  have hh' : h = C (Q ^ (s.card - 1)) * ∏ j ∈ s.erase b, (X - C (v j * Ring.inverse Q)) := by
+    rw [hh, Finset.prod_congr rfl fun j _ => C_mul_X_sub_C_eq hQ (v j), Finset.prod_mul_distrib,
+      Finset.prod_const, ← C_pow, Finset.card_erase_of_mem hb]
+  have hm : (∏ j ∈ s.erase b, (X - C (v j * Ring.inverse Q))).Monic :=
+    monic_prod_of_monic _ _ fun j _ => monic_X_sub_C _
+  have hmdeg : (∏ j ∈ s.erase b, (X - C (v j * Ring.inverse Q))).natDegree = s.card - 1 := by
+    rw [natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C _]
+    simp only [natDegree_X_sub_C, Finset.sum_const, smul_eq_mul, mul_one,
+      Finset.card_erase_of_mem hb]
+  have hdegree : h.degree < (s.card : WithBot ℕ) := by
+    rw [hh']
+    refine lt_of_le_of_lt (degree_mul_le _ _) ?_
+    refine lt_of_le_of_lt (add_le_add degree_C_le (degree_le_natDegree)) ?_
+    rw [hmdeg, zero_add]
+    exact_mod_cast (by omega : s.card - 1 < s.card)
+  have hcoeff : h.coeff (s.card - 1) = Q ^ (s.card - 1) := by
+    rw [hh', coeff_C_mul, ← hmdeg, coeff_natDegree, hm.leadingCoeff, mul_one]
+  have hq1 : (Q - 1) * Ring.inverse (Q - 1) = 1 := Ring.mul_inverse_cancel _ hQ1
+  have hterm : ∀ i ∈ s,
+      (∏ j ∈ s.erase i, (Q * v i - v j)) * Ring.inverse (∏ j ∈ s.erase i, (v i - v j))
+          * (Q * v i * Ring.inverse (Q * v i - v b))
+        = Q * Ring.inverse (Q - 1)
+          * (eval (v i) h * Ring.inverse (∏ j ∈ s.erase i, (v i - v j))) := by
+    intro i hi
+    have hev : eval (v i) h = ∏ j ∈ s.erase b, (Q * v i - v j) := by
+      rw [hh, eval_prod]
+      exact Finset.prod_congr rfl fun j _ => by simp
+    rw [hev]
+    generalize Ring.inverse (∏ j ∈ s.erase i, (v i - v j)) = D
+    by_cases hib : i = b
+    · subst hib
+      have hself : Q * v i - v i = (Q - 1) * v i := by ring
+      have hvi : v i * Ring.inverse (v i) = 1 := Ring.mul_inverse_cancel _ (hv0 i hi)
+      rw [hself, Ring.mul_inverse_rev]
+      linear_combination (norm := ring1)
+        (Q * D * (∏ j ∈ s.erase i, (Q * v i - v j)) * Ring.inverse (Q - 1)) * hvi
+    · have hbe : b ∈ s.erase i := Finset.mem_erase.mpr ⟨fun hc => hib hc.symm, hb⟩
+      have hie : i ∈ s.erase b := Finset.mem_erase.mpr ⟨hib, hi⟩
+      rw [← Finset.mul_prod_erase _ _ hbe, ← Finset.mul_prod_erase _ _ hie,
+        Finset.erase_right_comm]
+      generalize ∏ j ∈ (s.erase b).erase i, (Q * v i - v j) = P
+      have hnb : (Q * v i - v b) * Ring.inverse (Q * v i - v b) = 1 :=
+        Ring.mul_inverse_cancel _ (hne i hi hib)
+      linear_combination (norm := ring1) (Q * v i * P * D) * hnb - (Q * v i * P * D) * hq1
+  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum,
+    sum_eval_mul_inverse_prod_eq_coeff hv hdegree, hcoeff]
+  rw [show Q ^ s.card = Q * Q ^ (s.card - 1) by rw [← pow_succ']; congr 1; omega]
+  ring
+
+/-- **The `q`-ratio node sum, ring form.**  With unit node differences, unit nodes, unit `Q`
+and unit `Q − 1`: `∑_i (∏_{j≠i}(Q·v_i − v_j)) (∏_{j≠i}(v_i − v_j))⁻¹ = 1 + Q + ⋯ + Q^{|s|−1}`.
+Over a field the hypotheses are those of `sum_prod_qratio`. -/
+theorem sum_prod_qratio_ring {s : Finset ι} {v : ι → R}
+    (hv : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → IsUnit (v i - v j)) (hv0 : ∀ i ∈ s, IsUnit (v i))
+    {Q : R} (hQ : IsUnit Q) (hQ1 : IsUnit (Q - 1)) :
+    ∑ i ∈ s, (∏ j ∈ s.erase i, (Q * v i - v j)) * Ring.inverse (∏ j ∈ s.erase i, (v i - v j))
+      = ∑ k ∈ Finset.range s.card, Q ^ k := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · exact Subsingleton.elim _ _
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp
+  have hcard : 1 ≤ s.card := Finset.card_pos.mpr hs
+  set f : R[X] := ∏ j ∈ s, (X - C (v j)) with hf
+  set m : R[X] := ∏ j ∈ s, (X - C (v j * Ring.inverse Q)) with hm
+  set g : R[X] := ∏ j ∈ s, (C Q * X - C (v j)) with hg
+  have hfm : f.Monic := monic_prod_of_monic _ _ fun j _ => monic_X_sub_C _
+  have hmm : m.Monic := monic_prod_of_monic _ _ fun j _ => monic_X_sub_C _
+  have hfdeg : f.natDegree = s.card := by
+    rw [hf, natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C _]
+    simp only [natDegree_X_sub_C, Finset.sum_const, smul_eq_mul, mul_one]
+  have hmdeg : m.natDegree = s.card := by
+    rw [hm, natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C _]
+    simp only [natDegree_X_sub_C, Finset.sum_const, smul_eq_mul, mul_one]
+  have hgm : g = C (Q ^ s.card) * m := by
+    rw [hg, hm, Finset.prod_congr rfl fun j _ => C_mul_X_sub_C_eq hQ (v j),
+      Finset.prod_mul_distrib, Finset.prod_const, ← C_pow]
+  have hgdeg : g.degree ≤ s.card := by
+    rw [hgm]
+    refine le_trans (degree_mul_le _ _) ?_
+    refine le_trans (add_le_add degree_C_le degree_le_natDegree) ?_
+    rw [hmdeg, zero_add]
+  have hgcoeff : g.coeff s.card = Q ^ s.card := by
+    rw [hgm, coeff_C_mul, ← hmdeg, coeff_natDegree, hmm.leadingCoeff, mul_one]
+  have hfne : f ≠ 0 := hfm.ne_zero
+  have hgne : g ≠ 0 := fun h0 => by
+    have := hgcoeff
+    rw [h0, coeff_zero] at this
+    exact (hQ.pow s.card).ne_zero this.symm
+  have hfeval : ∀ i ∈ s, eval (v i) f = 0 := by
+    intro i hi
+    rw [hf, eval_prod]
+    exact Finset.prod_eq_zero hi (by simp)
+  have hgeval : ∀ i ∈ s, eval (v i) g = (Q - 1) * v i * ∏ j ∈ s.erase i, (Q * v i - v j) := by
+    intro i hi
+    rw [hg, eval_prod, ← Finset.mul_prod_erase s _ hi]
+    simp only [eval_sub, eval_mul, eval_C, eval_X]
+    ring
+  have hc : g.coeff 0 = f.coeff 0 := by
+    rw [coeff_zero_eq_eval_zero, coeff_zero_eq_eval_zero, hf, hg, eval_prod, eval_prod]
+    simp
+  have hevalDivX : ∀ (p : R[X]) (x : R), x * eval x (divX p) + p.coeff 0 = eval x p := by
+    intro p x
+    have h : eval x (X * divX p) + eval x (C (p.coeff 0)) = eval x p := by
+      rw [← eval_add, X_mul_divX_add p]
+    rw [eval_mul, eval_X, eval_C] at h
+    exact h
+  have hdivfdeg : (divX f).degree < (s.card : WithBot ℕ) := by
+    rw [← hfdeg, ← degree_eq_natDegree hfne]
+    exact degree_divX_lt hfne
+  have hdivgdeg : (divX g).degree < (s.card : WithBot ℕ) :=
+    lt_of_lt_of_le (degree_divX_lt hgne) hgdeg
+  have hcoefff : (divX f).coeff (s.card - 1) = 1 := by
+    rw [coeff_divX, Nat.sub_add_cancel hcard, ← hfdeg, coeff_natDegree]
+    exact hfm
+  have hcoeffg : (divX g).coeff (s.card - 1) = Q ^ s.card := by
+    rw [coeff_divX, Nat.sub_add_cancel hcard, hgcoeff]
+  have hA := sum_eval_mul_inverse_prod_eq_coeff hv hdivfdeg
+  rw [hcoefff] at hA
+  have hB := sum_eval_mul_inverse_prod_eq_coeff hv hdivgdeg
+  rw [hcoeffg] at hB
+  have hsplit : ∀ i ∈ s, eval (v i) (divX g) * Ring.inverse (∏ j ∈ s.erase i, (v i - v j))
+      = (Q - 1) * ((∏ j ∈ s.erase i, (Q * v i - v j))
+            * Ring.inverse (∏ j ∈ s.erase i, (v i - v j)))
+        + eval (v i) (divX f) * Ring.inverse (∏ j ∈ s.erase i, (v i - v j)) := by
+    intro i hi
+    have hvi : v i * Ring.inverse (v i) = 1 := Ring.mul_inverse_cancel _ (hv0 i hi)
+    have h1 : v i * eval (v i) (divX f) + f.coeff 0 = 0 := by
+      rw [hevalDivX f (v i)]; exact hfeval i hi
+    have h2 : v i * eval (v i) (divX g) + f.coeff 0
+        = (Q - 1) * v i * ∏ j ∈ s.erase i, (Q * v i - v j) := by
+      rw [← hc, hevalDivX g (v i)]; exact hgeval i hi
+    generalize Ring.inverse (∏ j ∈ s.erase i, (v i - v j)) = D
+    generalize ∏ j ∈ s.erase i, (Q * v i - v j) = N at h2 ⊢
+    generalize eval (v i) (divX f) = ef at h1 ⊢
+    generalize eval (v i) (divX g) = eg at h2 ⊢
+    linear_combination (norm := ring1)
+      (Ring.inverse (v i) * D) * h2 - (Ring.inverse (v i) * D) * h1
+        - (D * (eg - ef - (Q - 1) * N)) * hvi
+  rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib, ← Finset.mul_sum, hA] at hB
+  have hq1 : (Q - 1) * Ring.inverse (Q - 1) = 1 := Ring.mul_inverse_cancel _ hQ1
+  have hgeom := sub_one_mul_geom_sum_ring Q s.card
+  linear_combination (norm := ring1) Ring.inverse (Q - 1) * hB
+    - Ring.inverse (Q - 1) * hgeom
+    - ((∑ i ∈ s, (∏ j ∈ s.erase i, (Q * v i - v j))
+        * Ring.inverse (∏ j ∈ s.erase i, (v i - v j)))
+      - ∑ k ∈ Finset.range s.card, Q ^ k) * hq1
+
+end RingForm
 
 variable {F : Type*} [Field F] {ι : Type*} [DecidableEq ι]
 
@@ -91,109 +367,11 @@ theorem sum_prod_qratio {s : Finset ι} {v : ι → F} (hv : Set.InjOn v s)
     (hv0 : ∀ i ∈ s, v i ≠ 0) {Q : F} (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) :
     ∑ i ∈ s, ∏ j ∈ s.erase i, (Q * v i - v j) / (v i - v j)
       = ∑ k ∈ Finset.range s.card, Q ^ k := by
-  rcases s.eq_empty_or_nonempty with rfl | hs
-  · simp
-  have hcard : 1 ≤ s.card := Finset.card_pos.mpr hs
-  set f : F[X] := ∏ j ∈ s, (X - C (v j)) with hf
-  set g : F[X] := ∏ j ∈ s, (C Q * X - C (v j)) with hg
-  -- shape of `f`
-  have hfm : f.Monic := monic_prod_of_monic _ _ fun j _ => monic_X_sub_C _
-  have hfdeg : f.natDegree = s.card := by
-    rw [hf, natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C _]
-    simp
-  have hfne : f ≠ 0 := hfm.ne_zero
-  have hfeval : ∀ i ∈ s, eval (v i) f = 0 := by
-    intro i hi
-    rw [hf, eval_prod]
-    exact Finset.prod_eq_zero hi (by simp)
-  -- shape of `g`
-  have hgfac : ∀ j : ι, (C Q * X - C (v j) : F[X]) = C Q * X + C (-(v j)) := by
-    intro j; rw [map_neg]; ring
-  have hgfacne : ∀ j : ι, (C Q * X - C (v j) : F[X]) ≠ 0 := by
-    intro j h
-    have hd := natDegree_linear (a := Q) (b := -(v j)) hQ0
-    rw [← hgfac j, h] at hd
-    simp at hd
-  have hgdeg : g.natDegree = s.card := by
-    have h1 : ∀ j ∈ s, (C Q * X - C (v j) : F[X]).natDegree = 1 := by
-      intro j _; rw [hgfac j]; exact natDegree_linear hQ0
-    rw [hg, natDegree_prod _ _ fun j _ => hgfacne j, Finset.sum_congr rfl h1]
-    simp
-  have hglead : g.leadingCoeff = Q ^ s.card := by
-    have h2 : ∀ j ∈ s, (C Q * X - C (v j) : F[X]).leadingCoeff = Q := by
-      intro j _; rw [hgfac j]; exact leadingCoeff_linear hQ0
-    rw [hg, leadingCoeff_prod, Finset.prod_congr rfl h2]
-    simp
-  have hgne : g ≠ 0 := by
-    intro h
-    rw [h, leadingCoeff_zero] at hglead
-    exact pow_ne_zero _ hQ0 hglead.symm
-  have hgeval : ∀ i ∈ s, eval (v i) g
-      = (Q - 1) * v i * ∏ j ∈ s.erase i, (Q * v i - v j) := by
-    intro i hi
-    rw [hg, eval_prod, ← Finset.mul_prod_erase s _ hi]
-    simp only [eval_sub, eval_mul, eval_C, eval_X]
-    ring
-  -- the two constant terms agree
-  have hc : g.coeff 0 = f.coeff 0 := by
-    rw [coeff_zero_eq_eval_zero, coeff_zero_eq_eval_zero, hf, hg, eval_prod, eval_prod]
-    simp
-  have hcne : f.coeff 0 ≠ 0 := by
-    rw [coeff_zero_eq_eval_zero, hf, eval_prod]
-    simp only [eval_sub, eval_X, eval_C, zero_sub]
-    exact Finset.prod_ne_zero_iff.mpr fun j hj => neg_ne_zero.mpr (hv0 j hj)
-  -- `divX` bookkeeping
-  have hevalDivX : ∀ (p : F[X]) (x : F), x * eval x (divX p) + p.coeff 0 = eval x p := by
-    intro p x
-    have h : eval x (X * divX p) + eval x (C (p.coeff 0)) = eval x p := by
-      rw [← eval_add, X_mul_divX_add p]
-    rw [eval_mul, eval_X, eval_C] at h
-    exact h
-  have hdivfdeg : (divX f).degree < (s.card : WithBot ℕ) := by
-    rw [← hfdeg, ← degree_eq_natDegree hfne]
-    exact degree_divX_lt hfne
-  have hdivgdeg : (divX g).degree < (s.card : WithBot ℕ) := by
-    rw [← hgdeg, ← degree_eq_natDegree hgne]
-    exact degree_divX_lt hgne
-  have hcoefff : (divX f).coeff (s.card - 1) = 1 := by
-    rw [coeff_divX, Nat.sub_add_cancel hcard, ← hfdeg, coeff_natDegree]
-    exact hfm
-  have hcoeffg : (divX g).coeff (s.card - 1) = Q ^ s.card := by
-    rw [coeff_divX, Nat.sub_add_cancel hcard, ← hgdeg, coeff_natDegree, hglead, hgdeg]
-  -- the two node values
-  have hAf : ∀ i ∈ s, eval (v i) (divX f) = -(f.coeff 0) / v i := by
-    intro i hi
-    have hvi : v i ≠ 0 := hv0 i hi
-    have h : v i * eval (v i) (divX f) + f.coeff 0 = 0 := by
-      rw [hevalDivX f (v i)]; exact hfeval i hi
-    field_simp
-    linear_combination h
-  have hAg : ∀ i ∈ s, eval (v i) (divX g)
-      = (Q - 1) * (∏ j ∈ s.erase i, (Q * v i - v j)) + -(f.coeff 0) / v i := by
-    intro i hi
-    have hvi : v i ≠ 0 := hv0 i hi
-    have h : v i * eval (v i) (divX g) + f.coeff 0
-        = (Q - 1) * v i * ∏ j ∈ s.erase i, (Q * v i - v j) := by
-      rw [← hc, hevalDivX g (v i)]; exact hgeval i hi
-    field_simp
-    linear_combination h
-  -- assemble
-  have hA := sum_eval_div_prod_eq_coeff hv hdivfdeg
-  rw [hcoefff] at hA
-  have hB := sum_eval_div_prod_eq_coeff hv hdivgdeg
-  rw [hcoeffg] at hB
-  have hBsplit : ∑ i ∈ s, eval (v i) (divX g) / (∏ j ∈ s.erase i, (v i - v j))
-      = (Q - 1) * (∑ i ∈ s, ∏ j ∈ s.erase i, (Q * v i - v j) / (v i - v j))
-        + ∑ i ∈ s, eval (v i) (divX f) / (∏ j ∈ s.erase i, (v i - v j)) := by
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i hi => ?_
-    rw [hAg i hi, hAf i hi, Finset.prod_div_distrib, add_div]
-    ring
-  rw [hBsplit, hA] at hB
-  have hQ1' : Q - 1 ≠ 0 := sub_ne_zero.mpr hQ1
-  refine mul_left_cancel₀ hQ1' ?_
-  rw [sub_one_mul_geom_sum]
-  linear_combination hB
+  have h := sum_prod_qratio_ring (s := s) (v := v)
+    (fun i hi j hj hij => (sub_ne_zero.mpr fun he => hij (hv hi hj he)).isUnit)
+    (fun i hi => (hv0 i hi).isUnit) hQ0.isUnit (sub_ne_zero.mpr hQ1).isUnit
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+  simpa only [Finset.prod_div_distrib] using h
 
 /-- **Branching, for any weight family whose box-addition ratio is the `q`-ratio.**
 
@@ -255,72 +433,11 @@ theorem sum_prod_qratio_weighted {s : Finset ι} {v : ι → F} (hv : Set.InjOn 
     (hne : ∀ i ∈ s, i ≠ b → Q * v i - v b ≠ 0) :
     (∑ i ∈ s, (∏ j ∈ s.erase i, (Q * v i - v j) / (v i - v j)) * (Q * v i / (Q * v i - v b)))
       = Q ^ s.card / (Q - 1) := by
-  classical
-  have hQ1' : Q - 1 ≠ 0 := sub_ne_zero.mpr hQ1
-  have hcard : 1 ≤ s.card := Finset.card_pos.mpr ⟨b, hb⟩
-  -- the interpolated polynomial, of degree `|s| − 1`
-  set h : F[X] := ∏ j ∈ s.erase b, (C Q * X - C (v j)) with hh
-  have hfac : ∀ j : ι, (C Q * X - C (v j) : F[X]) = C Q * X + C (-(v j)) := by
-    intro j; rw [map_neg]; ring
-  have hfacne : ∀ j : ι, (C Q * X - C (v j) : F[X]) ≠ 0 := by
-    intro j hzero
-    have hd := natDegree_linear (a := Q) (b := -(v j)) hQ0
-    rw [← hfac j, hzero] at hd
-    simp at hd
-  have hdeg : h.natDegree = s.card - 1 := by
-    have h1 : ∀ j ∈ s.erase b, (C Q * X - C (v j) : F[X]).natDegree = 1 := by
-      intro j _; rw [hfac j]; exact natDegree_linear hQ0
-    rw [hh, natDegree_prod _ _ fun j _ => hfacne j, Finset.sum_congr rfl h1]
-    simp [Finset.card_erase_of_mem hb]
-  have hlead : h.leadingCoeff = Q ^ (s.card - 1) := by
-    have h2 : ∀ j ∈ s.erase b, (C Q * X - C (v j) : F[X]).leadingCoeff = Q := by
-      intro j _; rw [hfac j]; exact leadingCoeff_linear hQ0
-    rw [hh, leadingCoeff_prod, Finset.prod_congr rfl h2]
-    simp [Finset.card_erase_of_mem hb]
-  have hne0 : h ≠ 0 := fun hz => by
-    rw [hz, leadingCoeff_zero] at hlead
-    exact pow_ne_zero _ hQ0 hlead.symm
-  have hdegree : h.degree < (s.card : WithBot ℕ) := by
-    rw [degree_eq_natDegree hne0, hdeg]
-    exact_mod_cast Nat.sub_lt (Finset.card_pos.mpr ⟨b, hb⟩) one_pos
-  -- termwise: every summand is `Q/(Q−1)` times a residue term
-  have hterm : ∀ i ∈ s,
-      (∏ j ∈ s.erase i, (Q * v i - v j) / (v i - v j)) * (Q * v i / (Q * v i - v b))
-        = Q / (Q - 1) * (eval (v i) h / ∏ j ∈ s.erase i, (v i - v j)) := by
-    intro i hi
-    have hvi : v i ≠ 0 := hv0 i hi
-    have hev : eval (v i) h = ∏ j ∈ s.erase b, (Q * v i - v j) := by
-      rw [hh, eval_prod]
-      exact Finset.prod_congr rfl fun j _ => by simp
-    rw [Finset.prod_div_distrib, hev]
-    by_cases hib : i = b
-    · subst hib
-      have hself : Q * v i - v i = (Q - 1) * v i := by ring
-      rw [hself]
-      field_simp
-    · -- peel the `j = b` factor out of both products
-      have hbe : b ∈ s.erase i := Finset.mem_erase.mpr ⟨fun hc => hib hc.symm, hb⟩
-      have hie : i ∈ s.erase b := Finset.mem_erase.mpr ⟨hib, hi⟩
-      have hnum : (∏ j ∈ s.erase i, (Q * v i - v j))
-          = (Q * v i - v b) * ∏ j ∈ (s.erase i).erase b, (Q * v i - v j) :=
-        (Finset.mul_prod_erase _ _ hbe).symm
-      have hnum' : (∏ j ∈ s.erase b, (Q * v i - v j))
-          = (Q * v i - v i) * ∏ j ∈ (s.erase b).erase i, (Q * v i - v j) :=
-        (Finset.mul_prod_erase _ _ hie).symm
-      have hswap : (s.erase i).erase b = (s.erase b).erase i := Finset.erase_right_comm
-      rw [hnum, hnum', hswap]
-      have hdne : (∏ j ∈ s.erase i, (v i - v j)) ≠ 0 :=
-        Finset.prod_ne_zero_iff.mpr fun j hj => sub_ne_zero.mpr fun hc =>
-          Finset.ne_of_mem_erase hj (hv (Finset.mem_of_mem_erase hj) hi hc.symm)
-      have hself : Q * v i - v i = (Q - 1) * v i := by ring
-      have hnb : Q * v i - v b ≠ 0 := hne i hi hib
-      rw [hself]
-      field_simp
-  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum,
-    sum_eval_div_prod_eq_coeff hv hdegree, ← hdeg, coeff_natDegree, hlead]
-  field_simp
-  rw [← pow_succ']
-  congr 1
-  omega
+  have h := sum_prod_qratio_weighted_ring (s := s) (v := v)
+    (fun i hi j hj hij => (sub_ne_zero.mpr fun he => hij (hv hi hj he)).isUnit)
+    (fun i hi => (hv0 i hi).isUnit) hQ0.isUnit (sub_ne_zero.mpr hQ1).isUnit hb
+    (fun i hi hib => (hne i hi hib).isUnit)
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+  simpa only [Finset.prod_div_distrib] using h
 
 end LagrangeCoeffSum

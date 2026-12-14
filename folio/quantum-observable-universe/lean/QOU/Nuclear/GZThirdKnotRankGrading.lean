@@ -529,7 +529,8 @@ theorem control_fires_where_hypothesis_fails :
 /-! ## Part H — a THIRD, independent route to `r(6₁) = 4`, from the saddle analysis itself
 
 Parts F–G got `r(6₁) = 4` twice: from Dimofte–Garoufalidis's **trace field**
-(a number field) and from the Culler census **A-polynomial** (a Newton polygon).
+(a number field) and from the Culler census **A-polynomial** (its boundary
+`L`-exponent polytope).
 This part adds a third, and it is the one closest to the resurgence side.
 
 Ohtsuki–Yokota, *On the asymptotic expansions of the Kashaev invariant of the
@@ -540,7 +541,7 @@ explicitly, including the gluing-equation quartic
   `2z⁴ − z³ − 2z² + z + 1 = 0`.
 
 That polynomial comes from a **stationary-phase analysis of an integral**, not
-from a character variety and not from a knot polynomial. Measured here, exactly:
+from a character variety and not from a knot polynomial. Certified here over `ℤ[α]/(dg)`, exactly:
 
 * it is **irreducible** over `ℚ`, with **discriminant 257** and **0 real roots**,
   i.e. signature `[0,2]` — matching DG's trace field `x⁴ − 2x³ + x² + 3x + 1`
@@ -649,8 +650,8 @@ theorem gamma_is_not_rational :
     gamma.2.1 ≠ 0 ∧ gamma.2.2.1 ≠ 0 ∧ gamma.2.2.2 ≠ 0 := by decide
 
 /-- **Three independent routes now give `r(6₁) = 4`**: the trace-field degree
-(DG, a number field), the geometric `A`-polynomial `L`-degree (Culler census, a
-Newton polygon), and the gluing-equation quartic's degree (Ohtsuki–Yokota, a
+(DG, a number field), the geometric `A`-polynomial `L`-degree (Culler census
+boundary exponent polytope), and the gluing-equation quartic's degree (Ohtsuki–Yokota, a
 saddle-point analysis). -/
 theorem three_routes_agree_on_sixOne :
     predictedRankFromTraceField DGKnot.sixOne = 4 ∧
@@ -685,8 +686,8 @@ about a number field — and nothing so far distinguishes the two readings.
   `x¹⁷ − 8x¹⁶ + 32x¹⁵ − 89x¹⁴ + 195x¹³ − 353x¹² + 542x¹¹ − 719x¹⁰ + 834x⁹`
   `− 851x⁸ + 764x⁷ − 605x⁶ + 421x⁵ − 253x⁴ + 130x³ − 55x² + 18x − 3`,
 
-irreducible, of type `[1, 8]` — **degree 17**. Measured here by exact Sturm
-sequence: exactly **1** real root, so `[r₁, r₂] = [1, 8]` and
+irreducible, of type `[1, 8]` — **degree 17**. Certified by exact Sturm
+sign-change sequence over `ℚ`: exactly **1** real root, so `[r₁, r₂] = [1, 8]` and
 `r₁ + 2r₂ = 17`, matching DG's stated type.
 
 `10 ≠ 17`. The coincidence dies at the fourth knot, and the rank rule — which
@@ -695,7 +696,7 @@ point of recording it: a rule that agreed with a coincidence on three points had
 to be separated from it before the agreements could count as evidence.
 
 **Sharper than the corpus's existing guard.** `docs/audits/` already carries a
-refutation of "trace-field degree ≈ tetrahedron count" (PR #5277) — but its
+refutation of the heuristic equating trace-field degree with ideal-tetrahedron count (PR #5277) — but its
 counterexamples are the **Whitehead link** and **Borromean rings**, both *links*,
 so a reader could have rescued the heuristic by restricting it to knots. `9₁₂` is
 a **knot**, and it kills the knot-restricted version too.
