@@ -83,7 +83,7 @@ theorem U_tensL_right_zero {a r m r' j : ℕ} (hj : j + 1 < a) {Q : obj δ a ⟶
     Uh (δ := δ) (a + r) j (by omega) ≫ tensL δ Q g = 0 := by
   have hU : Uh (δ := δ) (a + r) j (by omega) = tensL δ (Uh a j hj) (𝟙 (obj δ r)) := by
     rw [id_eq_dg, tensL_dg_dg, tensD_U_id]
-  rw [hU, tensL_comp, hQ, Category.id_comp, map_zero, LinearMap.zero_apply]
+  rw [hU, tensL_comp, hQ, Category.id_comp, map_zero]; rfl
 
 /-- A generator killed by `Q` stays killed when strands are put to the left: if `Uⱼ ≫ Q = 0` then
 `U_{l+j} ≫ (f ⊗ Q) = 0` on `l + a` strands. -/
