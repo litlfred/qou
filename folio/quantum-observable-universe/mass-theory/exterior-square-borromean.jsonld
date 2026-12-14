@@ -20,7 +20,7 @@
   "cites": [
     "references/fulton-harris1991"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.exterior_square_decomposition",
+  "leanRef": "qou:QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10",
   "text": "exterior-square-borromean.md",
   "leanSource": "exterior-square-borromean.lean",
   "provenance": "authored"
