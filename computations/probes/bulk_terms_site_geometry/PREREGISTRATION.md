@@ -98,3 +98,36 @@ labelled exploratory because they were chosen after seeing G3:
 Expectation written now: G4 shows C0 with a small (A, Z²/A^(1/3)) Coulomb coefficient of the opposite sign, so the
 deficit on X½ is mostly the Coulomb change itself, and the bulk terms were compensating the A-trend of the weak ball
 Coulomb, not its isobar slope. No new arm is scored for binding from these.
+
+## Addendum 2: the admissible cell-cap rule (arm M), pushed before M runs
+
+**What G4 showed.** On every site-sum arm the residual is best described by (A, A^(2/3), (N−Z)²/A), rms 1.95–1.98 MeV.
+On B2 (site sum + exchange) the coefficients are volume −0.88, surface +3.36, asymmetry +1.56 MeV: the model needs
+about 0.9 MeV per nucleon more volume binding, 21 % more surface cost and a slightly stiffer symmetry term. The total
+bulk target is then a_s/a_v ≈ 19.3/15.6 = 1.23, the surface-to-volume ratio of a raw contact count (1.23–1.27, strong
+volume deficit map), against the TFCG's 1.08. The surface is where the shape is wrong.
+
+**Corpus fact used.** `docs/audits/2026-12-07-port-cap-spectral-measure.md`, T3 (Lean `geomean_not_joint`,
+`joint_le_left`, `joint_le_right`): for any placement of strands, the probability that all ends of a cell are
+occupied is at most the smallest end cap, and the geometric mean that production uses for cell caps,
+(Π c_i)^(1/k) with c_i = min(1, 3/deg_i), exceeds that bound whenever the caps differ. So production's cell cap is
+not a joint occupancy on any cell that touches the surface. In the bulk every cap is 1/4 and the geometric mean is
+already admissible.
+
+**Arm M.** Replace the cell cap (Π c_i)^(1/k) by min_i c_i for every cell (edge caps used by hinges, triangles,
+tetrahedra, hinges, octahedra) wherever arm_4 builds the complex (light and heavy). Reason for min and not another
+admissible value: every admissible joint occupancy is ≤ min (Fréchet–Hoeffding upper bound, attained by the
+comonotone placement), and min equals production's value wherever production is admissible. So min is the
+admissible rule closest to production: the projection, not a choice among several. The independent-ends product
+(T4) is not this arm, because it changes the bulk value (1/4 → 1/4^k) and so is not a correction of production.
+
+Run on B0 (site sum) and B2 (site sum + exchange): **M0**, **M2**.
+
+**Predictions.**
+* **PM1** a_vol moves by less than 0.3 MeV (bulk caps are equal); a_surf rises by 0.5 to 3 MeV.
+* **PM2** the residual surface coefficient g_s (three-term fit) falls by roughly the same amount as a_surf rises,
+  and the volume coefficient barely moves, so the binding median gets **worse** on both M0 and M2: M fixes shape,
+  not size.
+* **PM3** light nuclei (A ≤ 16) lose binding (their sites are all surface).
+
+A volume term is still missing after M; that part stays open and is reported as such.
