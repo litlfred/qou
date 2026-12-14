@@ -1,0 +1,78 @@
+# Results: the binding slope across the α step
+
+Preregistration: `PREREGISTRATION.md` (pushed 25da3177c before any run; addendum 1 pushed 3c03f2b58
+before its run). Producer: main `2da3d7240`, arm_4. Diagnostic only: nothing fitted, wired or
+adopted; no measured value in any proof. Every number below is printed by a script in this folder
+(`stage_d_t2.py` → `stage-d-t2.json`, `stage_t1.py` → `stage-t1.json`, `addendum1.py` → `addendum1.json`).
+
+## 1. Short answer
+
+1. **Across the closures the shell term carries the jump and overshoots it.** The model's Q_α jump
+   is 3.11 MeV across N = 126 (AME 2.36) and 4.21 MeV across Z = 82 (AME 2.40). The shell term's
+   own α step supplies 4.35 and 3.50 MeV of that (140 % and 83 % of the model jump); symmetry
+   (−0.49) and deformation (−0.10, −0.35) pull it back.
+2. **The largest error is not at the closures but in 150 ≤ A ≤ 209** (544 emitters, median
+   24.2 %, residual −1.03 MeV on a median Q_α of 4.27 MeV). Two things sit there:
+   - the shell step is too steep: residual and shell step correlate (Spearman 0.73), and the
+     ℓ1-best single scale of the shell step is 0.38;
+   - the deformation step compensates it (Spearman −0.68; its best scale runs to the grid edge,
+     2.0). This is PR 14423's compensation, now located: the gain-sign deformation is offsetting
+     the shell table's slope.
+3. **A smooth slope error rides underneath.** Binding residuals δB = B_pred − B_AME grow along the
+   α line: medians +5.6 MeV (A < 150), +17.8 MeV (150–209), +30.1 MeV (A ≥ 210). The parent is
+   overbound relative to its daughter by 1.81 MeV per α step in 150–209, about 0.45 MeV per
+   nucleon. A 4 % larger Coulomb step or a 13 % larger surface step would each halve the ℓ1
+   residual there. This is the bulk/Coulomb gap of PR 14430, not a shell or pairing effect.
+4. **⁴He is overbound by 0.81 MeV** (29.10 against 28.30), which raises every Q_α by 0.81 MeV
+   and partly hides item 3.
+5. **Pairing does not enter the α step** at the median (an α removes two pairs; the 1/√A drift is
+   below 0.1 MeV), and the Pauli blocking step is under 0.03 MeV.
+
+## 2. Difference before the trace
+
+- **Statement (T0).** For a Markov trace with trace-preserving conditional expectation
+  E: H_A → H_{A−4}, tr_A = tr_{A−4} ∘ E, so ΔB = tr_{A−4}(E(X_A) − X_{A−4}): the α step is one
+  trace of one operator, the α-insertion operator.
+- **The producer already does this for Q_β.** Its shared-core (Hellmann–Feynman, midpoint-shape)
+  Q_β has median 9.67 % on 1,013 transitions; the two-mass subtraction of the same bindings has
+  11.99 % (arm_4 witness).
+- **T2: the same construction for Q_α** (shape terms by the midpoint identity, shell damping at
+  the midpoint θ̄², no new constant): median **18.44 % → 17.39 %**; A ≥ 210 8.19 % → 10.23 %;
+  150–209 24.17 % → 22.37 %. The residual jumps across the closures halve: N126 1.36 → 0.76 MeV,
+  Z82 1.44 → 0.78 MeV. With the Bohr–Wheeler cost sign: 17.80 %.
+- **T1: the structural trace's own step on the fixed filling order is not usable as it stands.**
+  S_dir(A) = Y(A) − Y(A−4) swings by ±13 MeV (sd 12.9 MeV) around the regression step
+  S_reg ≈ 51–52 MeV, with mean difference +0.12 MeV (+0.25 MeV in 150–209). So on average
+  arm_4's smooth bulk step agrees with the structural trace; the jitter comes from adding four
+  sites in one fixed FCC order. A fixed order is not a conditional expectation: E is an average over
+  insertion positions. The structural version of the α step is the average over the placements of
+  one K₄ tetrahedron (the α) glued onto the A − 4 surface.
+
+## 3. Closure window (parents, MeV)
+
+| | Q_AME | Q_pred | shell step | sym step |
+|---|---|---|---|---|
+| ²⁰⁸Pb | 0.52 | −0.16 | −2.69 | −3.42 |
+| ²¹⁰Po | 5.41 | 5.32 | 1.69 | −3.06 |
+| ²¹²Po | 8.95 | 9.09 | 5.89 | −3.29 |
+| ²¹²Rn | 6.39 | 5.31 | 1.16 | −2.73 |
+
+Near ²⁰⁸Pb itself the model is within about 0.3 MeV for Po; the percentage error is driven by the
+rare-earth and sub-lead region, where Q_α is small.
+
+## 4. Deviations from the preregistration
+
+- T1 ran at the producer's 85 dps, not 30 dps.
+- D1's identity was first evaluated in floats (3.7 × 10⁻¹³ MeV, rounding); in mpf it is
+  1.3 × 10⁻⁹² MeV.
+
+## 5. What this suggests (not run; each needs its own addendum and the owner's go)
+
+- **Shell step by difference before the trace.** Write the shell part of ΔB as the trace over the
+  four orbitals the α removes (two proton, two neutron top levels of the producer's Nilsson/LN
+  spectrum) minus the Strutinsky-smooth part, instead of differencing the interpolated shell
+  table. No new constant.
+- **Bulk step as a K₄ insertion average.** Average the incident-simplex energy of one K₄ glued
+  onto the A − 4 FCC surface over its admissible placements (the conditional expectation), and
+  compare with S_reg.
+- **Coulomb/surface step:** handed to the bulk-terms thread (PR 14430); not acted on here.
