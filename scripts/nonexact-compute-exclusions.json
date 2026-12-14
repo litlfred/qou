@@ -179,6 +179,9 @@
   },
   "computations/probes/continuum_and_scales/kl_mue_probe.py": {
    "*": "comparison-only estimate of BR(K_L -> mu e) against the measured E871 limit; the measured-inverse root find computes no value used in the paper (owner card 2026-12-13, 'Exclude it, comparison only')"
+  },
+  "computations/probes/lamb_verma_continuum/verma_continuum_probe.py": {
+   "quadrature": "Scope (a) probe: ln k0 (Bethe logarithm) has no closed form, so its continuum moment is a quadrature; the structural facts it tests (continuation identity, threshold bound) are exact in Lean QOU/StandardModel/LambVermaContinuum.lean; nothing wired. Owner card tap 2026-12-14 20:52Z \"Admit it (exclusion line)\", PR #14383."
   }
  },
  "rust": {
