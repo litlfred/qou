@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-13T16:01:18.175852+00:00",
-  "commitSha": "4f2790eaa7950c29a956e6cbcdc7ca113a19f0bb",
+  "computedAt": "2026-12-14T14:38:53.620089+00:00",
+  "commitSha": "15cc59e508b5748bae5c268c787efe9fb94f7c6c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "61aa5a9526a5",
-  "scriptCommitSha": "d00978cd8beba8e175041fce7c05645cc5cabb5a",
+  "scriptHash": "b869d5155b80",
+  "scriptCommitSha": "15cc59e508b5748bae5c268c787efe9fb94f7c6c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,8 +31,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -491,6 +490,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11"
         ],
         "name": "binding with Pauli ladder"
@@ -746,6 +746,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
@@ -795,6 +796,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11",
           "A12"
         ],
@@ -894,6 +896,12 @@
             "title": "A nuclear bond keeps the bulk share at every contact"
           },
           {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
+          },
+          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -953,6 +961,12 @@
             "title": "A nuclear bond keeps the bulk share at every contact"
           },
           {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
+          },
+          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -982,6 +996,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A8",
           "A9",
           "A15"
@@ -1001,6 +1016,12 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact"
+          },
+          {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -1049,6 +1070,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A8",
           "A9",
           "A15",
@@ -1291,6 +1313,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A13"
         ]
       },
@@ -1321,6 +1344,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A13",
           "A6",
           "A7"
@@ -2305,7 +2329,7 @@
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."
+          "status": "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the production strong part rests on it."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",

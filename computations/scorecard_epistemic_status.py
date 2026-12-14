@@ -527,11 +527,11 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
     "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
-    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
-    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
@@ -648,8 +648,9 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
     "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-            "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration "
-            "with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."),
+            "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in "
+            "production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the "
+            "production strong part rests on it."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),
@@ -720,8 +721,8 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`", "Open."),
 }
 # Production strong binding: every scored binding and rest-mass row passes through these. A10 (mirror
-# placement) is ruled to join them but is not wired on main, so it sits on no row here.
-_PROD = ["A1", "A2", "A3", "A4"]
+# placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717).
+_PROD = ["A1", "A2", "A3", "A4", "A10"]
 # Mass and binding rows (calibration pins included, so their status shows), in scorecard order, with
 # the inventory items each rests on beyond the conjectures in CONJECTURES.
 RESTS_ON: dict[str, list[str]] = {
