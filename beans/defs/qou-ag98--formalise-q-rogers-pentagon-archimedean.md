@@ -1,14 +1,14 @@
 ---
 # qou-ag98
 title: Formalise the O((q-1)^2) q-deformed Rogers five-term relation (conj:q-rogers-pentagon-archimedean)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:31:46Z
-updated_at: 2026-12-14T23:39:05Z
+updated_at: 2026-12-14T23:46:15Z
 parent: qou-r9ih
 ---
 
@@ -17,3 +17,5 @@ Demoted from prop:q-rogers-pentagon-archimedean by the result-completeness drain
 ## Done when
 
 Lean: the Rogers five-term identity for the real dilogarithm on (0,1)^2 (or a citation with provedIn), the bound |1/[n]_q - 1/n| <= C n h^2 uniformly, and the resulting O(h^2) estimate uniform on compacts; then restore the block to a proposition.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. prop:q-rogers-pentagon-archimedean is restored to a proposition with Lean QOU.Transcendental.MassTheory.QRogersPentagonEstimate.qRogers_pentagon_estimate (folio/quantum-observable-universe/mass-theory/q-rogers-pentagon-archimedean.ts, status note 2026-12-11).

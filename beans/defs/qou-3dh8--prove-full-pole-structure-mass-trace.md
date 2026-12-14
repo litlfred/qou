@@ -1,14 +1,14 @@
 ---
 # qou-3dh8
 title: Prove or cite the Habiro completion of the cleared Markov trace (conj:full-pole-structure-mass-trace)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:38:11Z
-updated_at: 2026-12-14T23:39:06Z
+updated_at: 2026-12-14T23:46:15Z
 parent: b9cj
 ---
 
@@ -17,3 +17,5 @@ Demoted from prop:full-pole-structure-mass-trace by the result-completeness drai
 ## Done when
 
 Item 1 proved in Lean or provedIn jones1987 with a checked locator plus a Lean bean; item 3 proved in Lean; item 2 proved or cited; then the block returns to a proposition.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. prop:full-pole-structure-mass-trace is proved in Lean (full_pole_structure_mass_trace in QOU/MassTheory/MarkovTracePoleStructure.lean, fill-lean wave 2026-12-11); the result-completeness ratchet reports no finding.

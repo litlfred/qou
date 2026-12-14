@@ -1,14 +1,14 @@
 ---
 # qou-rw26
 title: Prove the cyclotomic pole structure and residue decomposition of tr_M(T_w) (conj:gb-residue-spectral-sum)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:38:11Z
-updated_at: 2026-12-14T23:39:07Z
+updated_at: 2026-12-14T23:46:16Z
 parent: b9cj
 ---
 
@@ -17,3 +17,5 @@ Demoted from prop:gb-residue-spectral-sum by the result-completeness drain 2026-
 ## Done when
 
 Lean: tr_M(T_w)|_{q=u^2} written as N(u)/(c u^e (u^4+1)^{n-1}) with N in Z[u]; the partial-fraction decomposition over the coprime factors; item 3 for n = 2; then the block returns to a proposition.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. prop:gb-residue-spectral-sum is proved in Lean (gb_residue_spectral_sum_decomposition in QOU/MassTheory/MarkovTracePoleStructure.lean, fill-lean wave 2026-12-11); the result-completeness ratchet reports no finding.
