@@ -130,3 +130,13 @@ Reading.
 3. So on this route the spherical folded-Yukawa well reproduces the magic numbers as integers (at
    c = 1) but is not the better shell energy. Which shell model the deformed and bulk work should
    build on stays the owner choice named in the gap analysis (gap 1, route 4).
+
+## Cross-check from another probe (not run here)
+
+The O_h splitting probe (branch `claude/oh-splitting-probe-2026-12-14`,
+`computations/probes/oh_splitting_shell_closures/FINDINGS.md`) imported the G2a well unchanged as
+its comparator. It reports that at A = 208 the closures 28 and 50 are spin–orbit partners of one
+orbital (1f7/2|1f5/2, 1g9/2|1g7/2), 82 = 3s1/2|1h9/2 and 126 = 3p1/2|1i11/2, with gaps 0.385,
+0.495, 0.584 and 0.460 ħω; and that the cubic spread of the FCC cluster multiplets leaves 126
+standing at c = 1 but likely fragments it at c_fcc. That is the same density sensitivity as
+addenda H and J, reached by a different route.
