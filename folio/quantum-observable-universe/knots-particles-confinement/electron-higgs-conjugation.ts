@@ -8,6 +8,7 @@ export default proposition({
   cites: ["kassel2008"],
   tags: ["electron", "higgs", "figure-eight", "hecke-algebra", "wedderburn"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward link to a later chapter; the word is given in place; original wording: \"Let $e = \\\\sigma_0\\\\sigma_1\\\\sigma_0$ be the [electron](#def:electron-knot) word\"." },
     {
       kind: "status",
       date: "2026-12-04",
