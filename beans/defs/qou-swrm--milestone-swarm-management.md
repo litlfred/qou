@@ -6,6 +6,7 @@ status: in-progress
 type: milestone
 priority: high
 tags:
+    - swarm-management
     - swarm
     - handoff
     - stability
