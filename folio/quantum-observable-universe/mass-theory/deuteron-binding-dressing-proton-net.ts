@@ -3,14 +3,15 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:deuteron-binding-dressing-proton-net",
   lean: {
-    ref: "qou:QOU.Mass.binding_dressing_eq_qbeta_over_h",
+    ref: "qou:QOU.MassTheory.NucleonCharacterChannels.markov_trace_neutron_sub_proton",
     validation: "not_checked",
   },
   title:
-    "The deuteron binding dressing $(1-\\tfrac{h}{2})$ is the proton NF net coefficient",
+    "The neutron–proton trace difference is the proton's trivial channel times $-h/q$",
   uses: [
     "def:borromean-quark",
     "prop:neutron-qvalue-symbolic",
+    "def:bar-involution",
   ],
   proofs: ["prf:deuteron-binding-dressing-proton-net"],
   authorNotes: [

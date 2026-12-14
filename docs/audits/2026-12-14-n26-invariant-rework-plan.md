@@ -120,3 +120,37 @@ What this changes in the prose:
   they are the next batch. The paper's scale is `E₀ = m_e/(q₀(q₀−1))`
   (Reading U-1), so withdrawing the `net` ratio does not remove a scale the
   paper depends on.
+
+## Theme 2, full rework: batch 1 (owner card 2026-12-14 10:44Z, "Full rework in characters")
+
+The owner chose to restate every result that uses `net` through $y_\lambda\chi_\lambda$,
+proofs included, accepting that numbers and statements may change. Batch 1 is the
+neutron–proton family.
+
+- **New Lean, sorry-free, generic `CommRing`:** `QOU/MassTheory/NucleonCharacterChannels.lean`.
+  For the single-wrap nucleons $2p$, $2n$ (coefficients over $q, q^{-1}$):
+  $\chi_{(2,1)}(n) = \chi_{(2,1)}(p)$;
+  $\chi_{(3)}(n-p) = -(h/q)\,\chi_{(3)}(p)$;
+  $\chi_{(1,1,1)}(n-p) = hq\,\chi_{(1,1,1)}(p)$;
+  the convention-D split $(q^2+1)^2\,\mathrm{tr}_M = (q^4+1)\chi_{(3)} + q^2\chi_{(2,1)}$
+  (stated with $z = q^3 w$, $w(q^2+1) = 1$, because $(q^2+1)$ is not a unit in a
+  generic ring); and so $\mathrm{tr}_M(n) - \mathrm{tr}_M(p) = -(h/q)\,y_{(3)}\chi_{(3)}(p)$.
+  Axioms: propext, Classical.choice, Quot.sound. Certificates for every
+  `linear_combination` were computed with sympy `reduced` against the ideal.
+- **Consequence for $Q_\beta$:** $Q_\beta = (h/q)\,E_0\,y_{(3)}\chi_{(3)}(p)$, the
+  same number as before (only the trivial channel survives the difference).
+- **Blocks rewritten:** `prop:deuteron-binding-dressing-proton-net` and its proof
+  (new title: the neutron–proton trace difference is the proton's trivial channel
+  times $-h/q$; the deuteron magnitude is not claimed); `prop:neutron-qvalue-symbolic`
+  (character sentence added; its retired Form A sections went to fsh-guts, 13989894f).
+- **Retired to fsh-guts** (`retired-lean/n26-character-channels`):
+  `QOU/MassTheory/DeuteronBindingDressing.lean` (no importers; 691a39649), and the
+  `BorromeanQuark` net class with its Form A theorems from
+  `QOU/Confinement/neutron_qvalue_symbolic.lean` (6e3296b17). The `z_D` statement
+  in that file is unchanged and still checks.
+- **Ref change:** `def:borromean-quark` pointed at the retired net class. It now points
+  at `QOU.Archimedean.BorromeanBaryon` in its sibling file, the structure that holds
+  what the definition says (colour tubes and strand orientations).
+- **Still open in the family:** the numerical observation that the witness proton and
+  neutron form a trivial–sign pair ($\chi_{(3)}(n) = -\chi_{(1,1,1)}(p)$ and the reverse)
+  is not proved and is not claimed in any block.
