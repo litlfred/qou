@@ -36,6 +36,7 @@ as EXPLORATORY scaffolding until R5-full lands.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import argparse
 import json
 import sys
@@ -131,14 +132,7 @@ KNOT_VOL = {
 # `workdps(>= 50)`, and the old `float(...)` threw that away at the first
 # opportunity -- which is what put a binary64 `B_AME_MeV` into this producer's
 # witness and, from there, into every consumer that lifts it with `mp.mpf`.
-_AME_NUCLIDES = [
-    ("2H",     1,  1), ("3H",     1,  2), ("3He",    2,  1),
-    ("4He",    2,  2), ("6Li",    3,  3), ("7Li",    3,  4),
-    ("8Be",    4,  4), ("9Be",    4,  5), ("11B",    5,  6),
-    ("12C",    6,  6), ("14N",    7,  7), ("16O",    8,  8),
-    ("19F",    9, 10), ("20Ne",  10, 10), ("24Mg",  12, 12),
-    ("40Ca",  20, 20),
-]
+_AME_NUCLIDES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "8Be", "9Be", "11B", "12C", "14N", "16O", "19F", "20Ne", "24Mg", "40Ca")]
 AME_TABLE = [(sym, Z, N, ame_binding_mev(Z, Z + N)) for sym, Z, N in _AME_NUCLIDES]
 
 # Atom → (knot, nu_sdp, source-label) hypothesis table.

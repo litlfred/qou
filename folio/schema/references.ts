@@ -3129,6 +3129,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chamseddine-connes-2008-why-sm" },
   { id: "chamseddine-connes-marcolli-2007" },
   { id: "furey2018" },
+  { id: "furey-hughes2022" },
   { id: "li-zhou-zhou-2019" },
   { id: "zhao-tang-wan-2021" },
   { id: "zhao-wu-ababekri-2023" },
@@ -3272,6 +3273,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "schmudgen-schuler1995" },
   { id: "brzezinski-majid1993" },
   { id: "majid2005" },
+  { id: "mesland-rennie2024" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },
@@ -4261,6 +4263,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "maria2019" },
   { id: "traldi2005" },
   { id: "makowsky2023" },
+  { id: "besshosato2021" },
   { id: "willand2013" },
   { id: "sartoni-stella1995" },
   { id: "martayan2016" },
@@ -4283,6 +4286,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gurevich-saponov2012-braided-algebras" },
   { id: "banica-vergnioux2008-growth-estimates" },
   { id: "kyed2008-l2-betti-coamenable" },
+  { id: "lindemann1882" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

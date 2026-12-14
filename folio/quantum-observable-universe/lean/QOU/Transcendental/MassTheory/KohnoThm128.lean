@@ -256,7 +256,7 @@ theorem invol_sq {q : ℂ} (hq : 1 + q ^ 2 ≠ 0) {T : A}
 `1 + q² ≠ 0`, then `U = 1 + P'P` satisfies `U (s e₊(P) − s q² e₋(P)) = (s T) U`. -/
 theorem intertwine {q s : ℂ} (hq : 1 + q ^ 2 ≠ 0) {P T : A} (hP : P * P = 1)
     (hT : T * T = (1 - q ^ 2) • T + q ^ 2 • (1 : A)) :
-    (1 + invol q T * P) * (s • eP P - (s * q ^ 2) • eM P) = (s • T) * (1 + invol q T * P) := by
+    (1 + invol q T * P) * (s • eP ℂ P - (s * q ^ 2) • eM ℂ P) = (s • T) * (1 + invol q T * P) := by
   set P' := invol q T with hP'
   have h2 := invol_sq hq hT
   have hUP : (1 + P' * P) * P = P' * (1 + P' * P) := by
@@ -266,6 +266,7 @@ theorem intertwine {q s : ℂ} (hq : 1 + q ^ 2 ≠ 0) {P T : A} (hP : P * P = 1)
     rw [hP', invol, smul_smul, mul_inv_cancel₀ hq, one_smul, sub_add_cancel, smul_smul]
     norm_num
   unfold eP eM
+  rw [Ring.inverse_eq_inv']
   rw [mul_sub, mul_smul_comm, mul_smul_comm, mul_smul_comm, mul_smul_comm, mul_add, mul_sub,
     mul_one, hUP, hT']
   simp only [smul_mul_assoc, add_mul, sub_mul, one_mul, smul_add, smul_sub, smul_smul]

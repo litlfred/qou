@@ -119,7 +119,8 @@ theorem jones_kolmogorov_proved {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q 
     specMeasure_isProb _ hann (trM_one hq hδ) hpos
   exact ⟨atomic Λ w, hP, fun t => integrable_atomic Λ w _, hmom,
     fun a => kolmogorov_of_moments_atomic (n := n) T hpos hmom hn
-      (QOU.Observations.QCltMarkovJonesPositivity.jones_variance_pos (two_le_delta hq hδ)) a⟩
+      (QOU.Observations.QCltMarkovJonesPositivity.jones_variance_pos (two_le_delta hq hq.ne'.isUnit
+          (hδ.trans (by rw [Ring.inverse_eq_inv])))) a⟩
 
 end Jones
 
@@ -145,7 +146,7 @@ theorem lawS_kolmogorov_proved {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q +
   have hmom := lawS_moment hΛ hpos
   exact ⟨Λ, hΛ, lawS_isProb_jones hq hδ T hΛ, hmom, fun a =>
     kolmogorov_of_moments_atomic (Λ := Λ) (w := wS T n Λ) T hpos hmom hn
-      (jones_variance_pos (two_le_delta hq hδ)) a⟩
+      (jones_variance_pos (two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) a⟩
 
 end LawS
 

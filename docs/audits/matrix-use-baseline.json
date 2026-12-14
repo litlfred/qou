@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33284,
+  "type": 33259,
   "literal": 1954
  },
  "files": {
@@ -3246,7 +3246,7 @@
    "literal": 1
   },
   "lean/QOU/Nuclear/WeakVertexTwoTerm.lean": {
-   "type": 55,
+   "type": 52,
    "literal": 3
   },
   "lean/QOU/Nuclear/WeightShiftZeroTrace.lean": {
@@ -4153,7 +4153,7 @@
    "type": 8
   },
   "lean/QOU/Transcendental/StandardModel/AlphaEmT35Linchpin.lean": {
-   "type": 43
+   "type": 21
   },
   "lean/QOU/Transcendental/StandardModel/RibbonPantBernKosowerGluonVertex.lean": {
    "type": 33,

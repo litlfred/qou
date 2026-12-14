@@ -34,7 +34,7 @@ omit [CompleteSpace A] in
 theorem isHeckeQuad_P_usol {P : A} (hP : P * P = 1) (θ : ℂ) :
     IsHeckeQuad (Complex.exp (θ * c)) (Complex.exp θ) (Complex.exp θ)⁻¹ (P * Usol P θ c 1) := by
   have hβ : Complex.exp (θ * c) • (P * Usol P θ c 1) =
-      Complex.exp θ • eP P - (Complex.exp θ)⁻¹ • eM P := by
+      Complex.exp θ • eP ℂ P - (Complex.exp θ)⁻¹ • eM ℂ P := by
     rw [Usol, mul_add, mul_smul_comm, mul_smul_comm, P_mul_eP hP, P_mul_eM hP, smul_neg,
       ← sub_eq_add_neg, smul_sub, smul_smul, smul_smul, ← Complex.exp_add, ← Complex.exp_add,
       ← Complex.exp_neg]
@@ -42,7 +42,7 @@ theorem isHeckeQuad_P_usol {P : A} (hP : P * P = 1) (θ : ℂ) :
     congr 3 <;> ring
   unfold IsHeckeQuad
   rw [hβ]
-  exact split_hecke hP (Complex.exp_ne_zero θ)
+  exact split_hecke (two_ne_zero (α := ℂ)).isUnit hP _ _
 
 end Analytic
 

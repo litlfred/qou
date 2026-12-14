@@ -1,9 +1,4 @@
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
-import QOU.Core.RiemannXiAlgebra
+import QOU.Transcendental.Zeta.WeilPositivity.DifferentiableRiemannXi
 
 /-!
 # Weil positivity and the Riemann hypothesis
@@ -44,22 +39,20 @@ decays faster than any power on vertical lines and the sum converges absolutely 
 unique); that is not used.
 
 This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are cited
-equivalences turning RH into a positivity or growth statement. Archimedean step: T2 (the
+equivalences turning RH into a positivity or growth statement. 
 Mellin transform and the zeros of `ξ` live at the real place).
 
-Archimedean step: T1 differentiable_riemannXi
-
 The other archimedean statements of this file are one per module in the `WeilPositivity/` chain; import `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity` for all of them.
+
+The earlier steps of this file are a chain of modules under `WeilPositivity/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 riemannZeta_nat_ne_zero
 -/
 
 namespace QOU.Transcendental.Zeta.Weil
 open Complex ComplexConjugate
 open scoped ComplexOrder
-
-theorem differentiable_riemannXi : Differentiable ℂ riemannXi := by
-  unfold riemannXi
-  exact (((differentiable_id.mul (differentiable_id.sub_const 1)).mul
-    differentiable_completedZeta₀).add_const 1).div_const 2
 
 /-- The multiplicity of `ρ` as a zero of `ξ` (`0` when `ξ(ρ) ≠ 0`). -/
 noncomputable def zeroMult (ρ : ℂ) : ℕ := analyticOrderNatAt riemannXi ρ
