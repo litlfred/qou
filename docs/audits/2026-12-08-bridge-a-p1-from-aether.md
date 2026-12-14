@@ -1,0 +1,333 @@
+# Bridge A's P1 from the aether colimit
+
+**Date:** 2026-12-08 · **Base:** main `0c251307f` · bean `qou-xp08` (structural gap 9)
+**Lean:** [`QOU/MassTheory/BridgeAP1FromAether.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAP1FromAether.lean),
+[`QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean),
+[`QOU/MassTheory/BridgeAHeckeNStrand.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeNStrand.lean),
+[`QOU/MassTheory/BridgeAAetherInstance.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAAetherInstance.lean)
+(all sorry-free, no new axiom; axioms among `propext, Classical.choice, Quot.sound`)
+**Earlier:** [`2026-12-07-bridge-a-one-postulate.md`](2026-12-07-bridge-a-one-postulate.md) (PR #13161),
+[`2026-11-15-bridge-a2-lagrangian-kz.md`](2026-11-15-bridge-a2-lagrangian-kz.md) §P1,
+aether colimit (PR #13145), aether network shunt (PR #13152),
+`QOU/BraidsAndKnots/HeckeReebHolonomyLaplacian.lean`.
+
+No measured value enters anything here. No content block changes. §5 is a proposal.
+
+## 1. Result in one paragraph
+
+P1 says the action's `n`-body sector is a factorizable local system on `Conf_n / S_n`. It has
+three parts. **The algebraic part is now proved** from the aether colimit: level `n` of the
+Temperley–Lieb tower `TL_∞ = colim TL_{n+1}(q + t)` carries the representation `σᵢ ↦ gᵢ = q − eᵢ`
+of the Artin group, and every half-twist goes to the image of **one** two-body element under an
+algebra map `TL_2 → TL_{n+1}`. The Hecke quadratic, and the two-idempotent shape that #13161
+takes from Levelt–Deligne, follow from the loop relation `eᵢ² = (q + t)eᵢ`. **The topological
+part is cited**: `B_n = π₁(Conf_n/S_n)` (Artin; Fox–Neuwirth) and the loop that rotates a cluster
+once is the full twist `Δ²`. With it, the Reeb-loop holonomy of a cluster is `Δ²_k`, and on the
+top channel it is `q^{k(k+1)}`. Drinfeld–Kohno is not needed for that reading.
+
+**The identification is derived from the fusion rule** (§2b, owner "derive what you can",
+2026-12-08). Read the `n`-body sector in the aether's own braided category `C` as
+`End(V^{⊗n})`. Its braid action comes from the braiding. If `V ⊗ V` is two non-isomorphic simple
+objects, each once (`V₁ ⊗ V₁ = V₀ ⊕ V₂`; for the `𝔰𝔩₃` fundamental `S²V ⊕ Λ²V`), Schur makes
+`End(V ⊗ V) = K × K`. Then the braiding and both three-strand crossings satisfy one two-parameter
+Hecke quadratic, and each crossing is an algebra image of the one two-body braiding. For
+self-dual `V` the braiding lies in the span of `1` and the cup-cap, and the braid relation forces
+the loop value to be `δ = q + t` and the braiding to be a scalar times `q − e`: the aether tower's
+generator. **What is left** is the fusion rule itself, with semisimplicity, which is the
+hypothesis of `thm:su2-emergence` and `thm:braiding-eigenvalue-extraction` (rank two from N46).
+§2c extends all of this to every number of strands, so no Joyal–Street citation is needed.
+
+## 2. Proved
+
+All in `QOU.MassTheory.BridgeAP1FromAether`, over a commutative ring `K` with `q t = 1`.
+`E i` is the generator `eᵢ` of `TLFin K (q + t) n` (`n` generators, `n + 1` strands).
+
+| Statement | Lean |
+|---|---|
+| `gᵢ = q − eᵢ` has inverse `t − eᵢ` | `heckeGen_mul_inv`, `heckeGenInv_mul` |
+| Hecke quadratic `(gᵢ − q)(gᵢ + t) = 0`, from `eᵢ² = (q+t)eᵢ` | `heckeGen_quad` |
+| far commutation, braid relation, from the TL relations | `heckeGen_far_comm`, `heckeGen_braid` |
+| with `u(q + t) = 1`: `Π₋ = u eᵢ`, `Π₊ = 1 − u eᵢ` complementary orthogonal idempotents and `gᵢ = qΠ₊ − tΠ₋` | `heckeGen_normalForm` |
+| **P1, algebraic:** `BraidGroup n →* (TL_{n+1})ˣ`, `σᵢ ↦ gᵢ` | `monodromy`, `monodromy_σ` |
+| **Cluster factorization:** `pairEmbed i : TL_2 →ₐ TL_{n+1}`, `e₀ ↦ eᵢ`, and `ρ(σᵢ) = pairEmbed i (g₀)` (one two-body element, trivial transport) | `pairEmbed`, `monodromy_local_factor` |
+| the tower inclusion keeps `gᵢ`: a cluster's monodromy does not see the spectators added above | `incl_heckeGen` |
+| the Artin full twist goes to `Δ² = (g₀⋯g_{n−1})^{n+1}` | `monodromy_fullTwist` |
+| on the Jones–Wenzl projector `p_n`: `p_n gᵢ = q p_n`, so `p_n Δ² = q^{n(n+1)} p_n` | `jw_mul_heckeGen`, `jw_mul_heckeFullTwist` |
+
+`#print axioms`: `heckeGen_quad` and `incl_heckeGen` use `propext, Quot.sound`. The others use
+`propext, Classical.choice, Quot.sound`. No `Ring.inverse` in the new file, no field, no `exp`.
+
+**Why the TL tower is the aether's.** #13145 defines the aether colimit as
+`TL_∞ = colim_n TL_{n+1}(δ)` with a tracial Markov state (`MarkovColimitState.markovState_comm`).
+#13152 proves that the Markov weights on its Bratteli diagram, the half-line, are forced to be
+`[j+1]` at `δ = q + t` (`markov_weights_unique`, `tl_weights_unique'`), and that the aether
+network is that half-line. So `δ = q + t` is the aether's loop value. The file uses nothing
+beyond the TL relations at that value.
+
+**What this changes in #13161.** Both of its cited inputs lose their role on this route. The
+braid relations come from the TL relations, so Artin is needed only to read `B_n` as
+`π₁(Conf_n/S_n)`, not to prove anything. The quadratic comes from the loop relation, so the
+Levelt–Deligne normal form is not needed: `heckeGen_normalForm` gives its shape directly, with
+`c = 1`.
+
+## 2b. Proved: Hecke type in the aether's category, from the fusion rule
+
+All in `QOU.MassTheory.BridgeAHeckeTypeFromFusion`. Part 1 is over any `K`-linear braided monoidal
+category `C` (Mathlib's `Linear`, `MonoidalPreadditive`, `MonoidalLinear`, `BraidedCategory`),
+`K` a commutative ring. Part 2 is in any `K`-algebra.
+
+| Statement | Lean |
+|---|---|
+| in `A₂ ≃ₐ K × K`, every `c` has `(c − λ)(c − μ) = 0`, `(λ, μ) = φ c`, and `c = λΠ₁ + μΠ₂` with complementary orthogonal idempotents (no square root: both scalars are in `K`) | `quad_of_algEquiv_prod`, `normalForm_of_algEquiv_prod` |
+| `f ↦ X ◁ f` and `f ↦ α⁻¹(f ▷ X)α` are `K`-algebra maps `End(X⊗X) → End(X⊗(X⊗X))` | `whiskerLeftAlg`, `conjWhiskerRightAlg` |
+| **cluster factorization in `C`:** both three-strand crossings are these images of the one braiding `β_{X,X}` | `cross₀_eq`, `cross₁_eq` |
+| **Hecke type from the fusion rule:** given `End(X⊗X) ≃ₐ K × K`, the braiding and both crossings satisfy `(σ − λ)(σ − μ) = 0` with the same `λ, μ`; with Yang–Baxter this is the two-parameter Hecke algebra `H₃(λ, μ)` | `braiding_quad`, `cross₀_quad`, `cross₁_quad`, `three_strand_hecke` |
+| for TL elements and `g = a + bE`: `gᵢgⱼgᵢ − gⱼgᵢgⱼ = b(a² + abd + b²)(Eᵢ − Eⱼ)` | `kauffman_braid_defect` |
+| **the loop value is forced:** braid relation, `b` a unit, `Eᵢ − Eⱼ` faithful on scalars ⟹ `a` a unit, `q = −ab⁻¹`, `t = −ba⁻¹` have `qt = 1`, `d = q + t`, and `a + bE = (−b)(q − E)` | `loopValue_of_braid` |
+
+`normalForm_of_algEquiv_prod` uses `propext, Quot.sound`; the others `propext, Classical.choice,
+Quot.sound`.
+
+**What this answers.** #13161 §4.1 found that reading P1 off the braiding of `C` leaves "β_{V,V}
+has two eigenvalues" posited, since `def:frobenius-hopf-aether` takes an arbitrary braiding. That is
+now a consequence of the fusion rule: any braiding on a multiplicity-free two-summand `V ⊗ V`
+is of Hecke type, with its two eigenvalues the two Schur scalars. And for `𝔰𝔩₂` the TL loop value
+is not a second choice: the braid relation forces `δ = q + t`, so the cup-cap algebra of `C` is
+the aether tower of §2, generated by `heckeGen q t` up to the scalar `−b` (the writhe
+normalisation `c` of #13161).
+
+**Relation to the corpus.** `thm:braiding-eigenvalue-extraction` states the same spectral step
+in prose; its Lean `QOU.braiding_eigenvalue_extraction` rests on
+`axiom spectral_decomposition_of_braiding`, whose hypotheses are bare `Prop`s, and
+`QOU.Core.BraidingQuadratic` proves the quadratic over a field from `finrank = 2`. Part 1 is the
+ring-first, braiding-carrying form, with the crossings and the cluster factorization. It could
+back that block's Lean reference (owner's call; not applied).
+
+**`𝔰𝔩₃`.** Part 1 covers the colour fundamental: `V ⊗ V = S²V ⊕ Λ²V` is two summands, so the
+three-strand colour braid action is two-parameter Hecke with cluster factorization. Not reached:
+the `𝔰𝔩₃` analogue of §2, a tower with a Markov trace whose quotient is the `A₂` web (Kuperberg)
+relations, and the Markov weights the colour rows would use.
+
+## 2c. Proved: every number of strands
+
+All in `QOU.MassTheory.BridgeAHeckeNStrand`, any braided monoidal category (Part 1) and any
+`K`-linear one (Part 2). `tpow X n = X^{⊗(n+1)}`, bracketed to the right; the crossing of strands
+`i, i+1` is `α⁻¹(β ▷ Y)α` for `i = 0` and `X ◁` the crossing one level down otherwise.
+
+| Statement | Lean |
+|---|---|
+| Yang–Baxter on `X⊗(X⊗(X⊗Y))`, from Mathlib's `yang_baxter'` whiskered by `Y` (coherence by the `monoidal` tactic) | `first_braid_whiskered` |
+| the first crossing commutes with `X ◁ X ◁ f` (interchange law) | `first_comm_whiskered` |
+| braid relation and far commutation for the crossings on `X^{⊗(n+2)}`, every `n` | `crossN_braid`, `crossN_far` |
+| **P1, topological half, every `n`:** `BraidGroup (n+1) →* Aut(X^{⊗(n+2)})`, `σᵢ ↦` crossing `i` | `monodromyN`, `monodromyN_σ` |
+| **cluster factorization, every `n`:** each crossing is `ψ(β_{X,X})` for a `K`-algebra map `ψ : End(X⊗X) → End(X^{⊗(n+2)})` | `crossN_eq_algHom` |
+| **Hecke type, every `n`:** with `End(X⊗X) ≃ₐ K × K`, every crossing satisfies `(σ − λ)(σ − μ) = 0` | `crossN_quad` |
+
+Axioms: `propext, Classical.choice, Quot.sound`. So P1, read in the aether's category, is a
+theorem for every `n`: a braid group representation on `V^{⊗n}`, factorizing through the one
+two-body braiding, of two-parameter Hecke type once the fusion rule holds. The postulate class
+of #13161 needs nothing else on this route except a Markov trace (the tower side, §2).
+
+## 2d. Proved: the postulate class has an instance on the aether colimit
+
+All in `QOU.MassTheory.BridgeAAetherInstance`, on `TL_∞ = colim TL_{n+1}(q + q⁻¹)`, `q : Kˣ`.
+#13161 (merged) gave `BridgeAFactorizableAction` a two-eigenvalue toy model. This is the aether.
+
+| Statement | Lean |
+|---|---|
+| the Markov state of any `MarkovTower (q + q⁻¹) ε` is an Ocneanu `MarkovTrace` on `TL_∞`: tower = level images, `gₙ = q − eₙ`, inverse `q⁻¹ − eₙ`, Markov parameters `q − ε`, `q⁻¹ − ε` | `aetherTrace` |
+| the stable braid group `B_∞` (Artin presentation on `ℕ`) satisfies `ArtinBraidRelations` | `BraidInf`, `braidInf_artin` |
+| `B_∞ →* TL_∞ˣ`, `σᵢ ↦ gᵢ` | `monodromyInf`, `monodromyInf_s` |
+| **instance of `BridgeAFactorizableAction`**: monodromy as above, pair embedding `TL_2 → TL_∞` at strands `i, i+1`, one two-body element `g₀`, transport `1`, scalar `1` | `aetherFactorizable` |
+| with `u[2] = 1`, the Levelt–Deligne normal form of the two-body element (derived) | `aether_levelt` |
+| `heckeMonodromy_of_factorizable` applied: `HeckeMonodromy (aetherTrace MT) q ε'` for any shadow with `ε'(q) = 1` | `aether_heckeMonodromy` |
+| non-vacuity: `spinMarkovTower` (any field, `[2] ≠ 0`) is a Markov tower it applies to | docstring |
+
+Axioms: `propext, Classical.choice, Quot.sound`. On the aether colimit both cited inputs of #13161
+(Artin, Levelt–Deligne) are proved, and every field of the postulate is constructed. The only
+remaining content of Bridge A is the identification of §4, now split into the sibling items.
+
+## 2e. Proved: the TL relations of the cup-caps, from rigidity, every `n`
+
+All in `QOU.MassTheory.BridgeACupCapTL`. `V` self-dual: Mathlib's `ExactPairing V V`, with
+`η : 𝟙 ⟶ V ⊗ V`, `ε : V ⊗ V ⟶ 𝟙` and the two zigzag identities. The cup-cap is `e = ε ≫ η`, and
+`Eᵢ` is `e` on strands `i, i+1` of `V^{⊗(n+2)}`, by the same recursion as the crossings of §2c
+(`localN`, with `crossN = localN β` by `crossN_eq_localN`).
+
+| Statement | Lean |
+|---|---|
+| two-strand operators two or more strands apart commute (interchange), so `EᵢEⱼ = EⱼEᵢ`, `\|i − j\| ≥ 2` | `localN_far`, `cupCapN_far` |
+| the zigzag identities give `(e ⊗ 1)(1 ⊗ e)(e ⊗ 1) = e ⊗ 1` and `(1 ⊗ e)(e ⊗ 1)(1 ⊗ e) = 1 ⊗ e` on `V^{⊗3}` (coherence by the `monoidal` tactic) | `cupCap_zigzag₁`, `cupCap_zigzag₂` |
+| any three-strand relation of this shape lifts to every position on `V^{⊗(n+2)}`, so `EᵢEᵢ₊₁Eᵢ = Eᵢ` and `Eᵢ₊₁EᵢEᵢ₊₁ = Eᵢ₊₁` | `localN_word010`, `localN_word101`, `cupCapN_iji`, `cupCapN_jij` |
+| in a `K`-linear category with loop value `η ≫ ε = d • 𝟙`: `Eᵢ² = d Eᵢ` | `cupCap_sq`, `cupCapN_sq` |
+| with a Kauffman-form braiding `β_{V,V} = a + b e`, every crossing is `a + b Eᵢ` | `crossE_eq_skein` |
+| **the loop value is forced, every `n`:** `b` a unit and `Eᵢ − Eᵢ₊₁` faithful on scalars ⟹ `a` a unit, `qt = 1`, `d = q + t`, every crossing `= (−b)(q − Eᵢ)`, `q = −ab⁻¹`, `t = −ba⁻¹` | `loopValue_cupCap` |
+
+Axioms: `propext, Quot.sound` for `cupCapN_far`, `cupCapN_sq`; `propext, Classical.choice,
+Quot.sound` for the rest. No braiding is used for the TL relations themselves; the braiding enters
+only in `crossE_eq_skein` and `loopValue_cupCap`. So for every `n` the cup-caps of the category
+generate a quotient of `TL_{n+2}(d)` in `End(V^{⊗(n+2)})`, and the crossings are `heckeGen q t`
+of §2 up to the scalar `−b`.
+
+## 3. Cited, not formalised
+
+| Input | Use | Source |
+|---|---|---|
+| `π₁(Conf_n(ℂ)/S_n) = B_n` | the representation above is the monodromy of a local system on `Conf_n/S_n` (the associated bundle of the universal cover) | Artin 1925; Fox–Neuwirth 1962 |
+| the loop rotating a cluster of `k+1` points once about its centre, far from the rest, is `Δ²_k`, and `Δ²` generates the centre of `B_{k+1}` | the Reeb loop of a cluster has holonomy `ρ(Δ²_k)` | Chow 1948; Kassel–Turaev 2008, ch. 1 |
+
+Both stay cited; §3b says what is now formalised around them and what Mathlib lacks for the
+rest. Neither is a physical input.
+
+**The geometric reading of the Reeb Laplacian.** `HeckeReebHolonomyLaplacian` says its Murphy
+elements are relative full twists, `Δ²_{k+1} = Δ²_k · L_{k+1}`, and its docstring leaves "`Δ²_k` is
+the holonomy of the Reeb loop of a cluster" to Bridge A and Drinfeld–Kohno. On this route the
+reading needs only the two cited facts above: the local system is the one built from `ρ`, so its
+holonomy along the cluster's rotation loop is `ρ(Δ²_k)` by construction. Drinfeld–Kohno would be
+needed only to identify this local system with the KZ local system of a connection, which is the
+analytic half of Bridge A (P3), not P1. On the top channel the value is `q^{k(k+1)}`
+(`jw_mul_heckeFullTwist`), which is `Π_{j≤k} q^{2j}`, the product of the Murphy eigenvalues
+`L_j ↦ q^{2c_j}` on the one-row shape. Not done here: feeding `heckeGen` into
+`HeckeGeneratorsBelow` (that file is over a field).
+
+## 3b. The topology of `Conf_n`: formalised part and scoping verdict (2026-12-14)
+
+Open item 4 asked to formalise the two inputs of §3 against Mathlib (pin `f897ebc`, October
+2025), or to say exactly what stays cited and why.
+
+**Proved** (sorry-free, axioms `propext, Classical.choice, Quot.sound`, strangler diff clean):
+
+| Statement | Lean |
+|---|---|
+| `Conf n X` (injective `Fin n → X`, subspace topology) and `UConf n X = Conf n X / S_n` (quotient topology); a group acting on `X` acts on both, continuously when it acts continuously | [`ConfigurationSpace/Unordered.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/Unordered.lean) (definitions and instances) |
+| for a continuous monoid action and a loop `α` at `1`, the orbit loop `t ↦ α(t)·x` commutes up to homotopy rel endpoints with every loop at `x`: its class is central in `π₁(X, x)` | [`orbitLoop_central`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/OrbitLoop.lean) |
+| the loop rotating a configuration of `n` points of `ℂ` once about the origin is central in `π₁(UConf n ℂ, x)` (and lifts to a loop of `Conf n ℂ`: a pure braid) | [`fullRotation_central`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/FullRotation.lean) |
+| `D(x) = ∏_{i≠j}(xᵢ − xⱼ)` is invariant under relabelling, nonzero exactly on injective `x` (over a domain), and `D(c·x) = c^{n(n−1)} D(x)` | [`offDiagDisc_perm`, `offDiagDisc_ne_zero_iff`, `offDiagDisc_smul`](../../folio/quantum-observable-universe/lean/QOU/Core/ConfigurationDiscriminant.lean) (Core, any commutative ring) |
+| `Circle.exp : ℝ → S¹` is a covering map (Mathlib's `todo`), fibre `ℤ` | [`isCoveringMap_circleExp`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/CircleCovering.lean) |
+| the degree of a loop at `1` in `S¹` (end point of its lift, over `2π`) is a homotopy invariant | [`degree_eq_of_homotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/CircleDegree.lean) |
+| every loop homotopic to the full rotation of `n` points of `ℂ` has discriminant degree `n(n − 1)` | [`rotation_degree`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationDegree.lean) |
+| for `n ≥ 2` the full rotation is not null-homotopic: a nontrivial central element of `π₁(UConf n ℂ)` | [`fullRotation_not_nullhomotopic`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/RotationNontrivial.lean) |
+
+Reading: with Chow's theorem (`Z(B_n) = ⟨Δ²⟩`, cited) and the cited `π₁(UConf_n ℂ) ≅ B_n`, the
+centrality line already places the rotation loop in `⟨Δ²⟩`. The discriminant phase
+`UConf_n ℂ → S¹` sends the rotation loop to a loop of degree `n(n − 1)` (now proved), which is
+the exponent sum of `Δ² = (σ₁⋯σ_{n−1})^n`; since each `σᵢ` has degree one, the rotation loop is
+`Δ²` itself and not a higher power. What stays cited in that step is only the identification
+`π₁ ≅ B_n` and the degree of a half-twist (which needs the half-twist loops, item 5 below). A cluster
+of `k + 1` points far from the others is the same statement in a small disc, pushed into
+`UConf_n` by an embedding; only the `k + 1 = n` case is written here.
+
+**What stays cited, and the precise reason.** Mathlib at the pin has the fundamental groupoid,
+products of paths, covering maps with path and homotopy lifting
+(`Mathlib/Topology/Homotopy/Lifting.lean`) and the open quotient by a group action. It has
+none of the following, and each one is on the path to `π₁(Conf_n(ℂ)/S_n) ≅ B_n`:
+
+1. **Winding numbers. Closed here.** `IsCoveringMap Circle.exp` was a `todo` comment in
+   `Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean`; it is now `isCoveringMap_circleExp`,
+   and with Mathlib's lifting library it gives the homotopy-invariant degree used above. (That
+   the degree is a group isomorphism `π₁(S¹) ≅ ℤ` is not written, as nothing here needs it.)
+2. **Quotients by free finite actions are coverings.** Mathlib gives an open quotient map, not
+   `IsCoveringMap` for a free properly discontinuous action. Needed to pass from `Conf_n` to
+   `UConf_n` (`1 → P_n → B_n → S_n → 1`).
+3. **Seifert–van Kampen**, or another way to compute `π₁` of `ℂ` minus `k` points as a free
+   group `F_k`. Absent.
+4. **Fibrations and their long exact sequence.** The Fadell–Neuwirth map `Conf_n → Conf_{n−1}`
+   (forget the last point) is a fibration with fibre `ℂ \ {n−1 points}` and a section; with the
+   exact sequence it gives `P_n = F_{n−1} ⋊ P_{n−1}`. Mathlib has no Serre fibrations and no
+   homotopy long exact sequence.
+5. **Comparison with the Artin presentation.** Even with 1–4, identifying the iterated
+   semidirect product with the presented group `BraidGroup n` (here `PresentedGroup`) needs
+   Markov's presentation of `P_n` and a Reidemeister–Schreier step, or the Fox–Neuwirth cell
+   decomposition. The algebraic half (`B_n → π₁`, half-twists satisfy the braid relations)
+   needs explicit homotopies in `Conf_n`, also not in Mathlib.
+
+Item 1 is closed here and item 2 is a modest Mathlib contribution; 3–5 are a multi-month formalisation
+project, and no proof assistant library we found contains this theorem (literature check: the
+Lean braid-group work, e.g. arXiv:2611.09787, is combinatorial; arXiv:2511.19142 computes `π₁`
+of the circle, torus, Klein bottle and `ℝP²` in its own computational-path framework, with no
+configuration spaces). **Verdict:** keep
+`π₁(Conf_n/S_n) = B_n` and "the rotation loop is exactly `Δ²`" cited; the centrality of the
+rotation loop, its discriminant degree `n(n − 1)` and its nontriviality are now proved and narrow
+what the citation carries. Neither uploaded reference is importable: arXiv:2511.19142 postulates
+the circle as an axiomatic higher inductive type (`axiom Circle`), against the no-new-axiom
+rule, and arXiv:2611.09787's braid groups are a presentation on another Mathlib pin, with no
+topology.
+
+## 4. What is missing, exactly
+
+*Updated by §2b and §2c.* The identification below now follows, for every `n`, from the fusion
+rule `V ⊗ V = two simple summands, each once` with semisimplicity (Schur), the hypothesis
+`thm:su2-emergence` already uses. What remains: that hypothesis; the Kauffman form `β_{V,V} = a + b e` of the braiding
+(a hypothesis of §2e; it follows from the fusion rule once `1, e` span `End(V ⊗ V)`, not done in
+Lean); and the `𝔰𝔩₃` tower. The Temperley–Lieb relations of the cup-caps on `V^{⊗n}` are now
+proved from rigidity for every `n` (§2e). The
+earlier wording follows.
+
+**The identification.** `def:categorical-lagrangian` is an endomorphism of one object `A`. It
+assigns no state space to `n` points. P1 needs:
+
+> the `n`-body sector of `ℒ_q` is `End(V₁^{⊗n})`, level `n` of the aether colimit `TL_∞`,
+> with `V₁` the generating object.
+
+Everything after that line is proved (§2) or cited topology (§3). There are two ways to get it.
+
+1. **As a definition.** Define the `n`-body sector of the action as level `n` of the aether
+   colimit. P1 then holds by §2 and §3, and the postulate class of #13161 has an instance on the
+   aether tower (one step remains: a `MarkovTrace` on `TL_∞` with `g = c⁻¹ρ(σ)`, which is the
+   `MarkovTower` link #13152 lists as open).
+2. **As a consequence of the aether conjecture.** The aether-colimit verdict states as conjecture
+   that the Frobenius–Hopf aether is the coend of the category the networks generate, and the
+   Karoubi plan (milestones M4 onward, after #13145) aims at `Karoubi(TL) ≃ Rep U_q(𝔰𝔩₂)`. If
+   `def:frobenius-hopf-aether`'s braided category `C` is `Karoubi(TL)` at `V₁`, the
+   identification follows, and Bridge A's postulate is no longer a separate assumption: it is
+   that conjecture.
+
+**Scope.** §2 covers the `𝔰𝔩₂` sector, where the producers' weights are `[j+1]`
+(`markov_fn = qint(j+1)` in `tetrahedral_3d_simplicial_binding.py`, Tier 1 of #13161 §6). The
+colour sector (`𝔰𝔩₃`, three-row Hecke) is not a TL quotient. §2b reaches its Hecke type and
+cluster factorization; the tower with Markov trace needs the `A₂` web relations in place of TL,
+which is not done.
+
+**What P1 does not need.** No value of `q`, no measured quantity, and no Sugawara relation. The
+Sugawara/Ward-identity gap of #13161 §4(b) concerns deriving the eigenvalues from a connection
+(P3). On this route the eigenvalues are those of the aether's TL tower.
+
+## 5. Proposal (not applied)
+
+Option (1) of §4 is a content decision for the owner: it would add one sentence to the Bridge A
+conjecture block proposed in #13161 §5, making P1 a theorem from the aether colimit plus cited
+topology, and leaving as the only postulate the identification of the action's `n`-body sector
+with the aether tower (option 1) or the aether-coend conjecture (option 2).
+
+## 6. Literature
+
+* **Artin 1925**, *Theorie der Zöpfe*, Abh. Math. Sem. Hamburg 4; **Fox–Neuwirth 1962**, *The braid
+  groups*, Math. Scand. 10.
+* **Chow 1948**, *On the algebraical braid group*, Ann. Math. 49: the centre of `B_n` is generated
+  by `Δ²`.
+* **Kassel–Turaev 2008**, *Braid Groups*, GTM 247, ch. 1: configuration spaces, the full twist.
+* **Jones 1983**, *Index for subfactors*, Invent. Math. 72; **Jones 1987**, *Hecke algebra
+  representations of braid groups and link polynomials*, Ann. Math. 126: `g = q − e` and the
+  braid representation of the TL tower.
+* **Goodman–de la Harpe–Jones 1989**, *Coxeter Graphs and Towers of Algebras*, MSRI 14.
+* **Kohno 1987**; **Drinfeld 1990**: needed only for the analytic identification with KZ.
+* **Joyal–Street 1993**, *Braided tensor categories*, Adv. Math. 102.
+* **Kassel 1995**, *Quantum Groups*, GTM 155, ch. VIII, XIII: Schur's lemma, the braiding on
+  `V ⊗ V`.
+* **Kauffman 1987**, *State models and the Jones polynomial*, Topology 26: the crossing
+  `A + A⁻¹e` and the loop value `−A² − A⁻²`, which `loopValue_of_braid` shows is forced.
+* **Kuperberg 1996**, *Spiders for rank 2 Lie algebras*, CMP 180: the `A₂` web relations.
+
+The corpus grep (`folio/`, `docs/`; "n-body sector", "Conf_n", "aether colimit", "TL_∞",
+"Reeb loop") found the P1 hypotheses of `BridgeAStokesNBody` and `BridgeAP2Regular` (which take
+P1 as given) and no statement identifying the action's `n`-body sector with the aether tower.
+
+## 7. Not done
+
+* No content block, ACCURACY.md, computation or bean status changed.
+* `𝔰𝔩₃` colour tower and Markov weights (§2b reaches only its Hecke type).
+* No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
+  hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
+* Topology of `Conf_n`: the identification `π₁(Conf_n/S_n) = B_n` and "rotation = `Δ²` exactly" stay cited; centrality of the rotation loop, `IsCoveringMap Circle.exp`, the degree, the rotation's degree `n(n − 1)` and its nontriviality are proved (§3b), and §3b lists the remaining Mathlib gaps.
+* That `1, e` span `End(V ⊗ V)` under the fusion rule, which would discharge the Kauffman-form
+  hypothesis of `loopValue_cupCap` (§2e); the TL relations themselves are proved there.

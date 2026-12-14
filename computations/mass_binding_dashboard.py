@@ -62,6 +62,7 @@ for _p in (str(HERE), str(HERE / "alpha"), str(HERE / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import codata_constants as _codata  # noqa: E402
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -92,17 +93,7 @@ GROUPS: dict[str, list[tuple[str, int, int]]] = {
     "mid": [("16O", 8, 8), ("24Mg", 12, 12), ("40Ca", 20, 20)],
     "high": [("56Fe", 26, 30)],
 }
-SWEEP: list[tuple[str, int, int]] = [
-    ("2H", 1, 1),
-    ("4He", 2, 2),
-    ("7Li", 3, 4),
-    ("9Be", 4, 5),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("24Mg", 12, 12),
-    ("40Ca", 20, 20),
-    ("56Fe", 26, 30),
-]
+SWEEP: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "4He", "7Li", "9Be", "12C", "16O", "24Mg", "40Ca", "56Fe")]
 
 # Exact rational nuclear spins (zero float64 literals; Fraction(1, 2) == 0.5).
 NUCLEAR_SPINS: dict[str, Fraction] = {
