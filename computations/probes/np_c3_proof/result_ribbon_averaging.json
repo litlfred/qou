@@ -15,21 +15,21 @@
       "minus_A1_series_(q-1)": "0",
       "q0_resolved": "1.10997774563276625",
       "muon_carrier_vs_CODATA_%": "0.00139249",
-      "np_cell_MeV_(K2 unit, at this q0)": "1.27608731",
+      "np_cell_MeV_(K2 unit, at this q0)": "1.276087310",
       "np_vs_CODATA_%": "-1.33336"
     },
     "A3 weight sector per state t/3": {
       "value_at_q=1": "1",
       "minus_A1_series_(q-1)": "-4*q**4 + 16*q**3 - 24*q**2 + 16*q - 4",
-      "q0_resolved": "1.1099519494812134",
-      "muon_carrier_vs_CODATA_%": "0.043671",
+      "q0_resolved": "1.10995194948121340",
+      "muon_carrier_vs_CODATA_%": "0.0436710",
       "np_cell_MeV_(K2 unit, at this q0)": "1.276021799",
       "np_vs_CODATA_%": "-1.33842"
     },
     "A4 nucleon pair mean [2]t/6": {
       "value_at_q=1": "1",
       "minus_A1_series_(q-1)": "-7*q**4/2 + 27*q**3/2 - 19*q**2 + 23*q/2 - 5/2",
-      "q0_resolved": "1.1102424162385625",
+      "q0_resolved": "1.11024241623856250",
       "muon_carrier_vs_CODATA_%": "-0.430732",
       "np_cell_MeV_(K2 unit, at this q0)": "1.276759573",
       "np_vs_CODATA_%": "-1.28138"

@@ -24,7 +24,7 @@
       "classical_value": "2",
       "ell_coeff": "0",
       "ell2_coeff": "7/2",
-      "np_MeV_at_q0": "1.05934626",
+      "np_MeV_at_q0": "1.059346260",
       "vs_CODATA_%_(comparison)": "-18.0917"
     },
     "G4 half weights in eps": {
@@ -38,7 +38,7 @@
       "classical_value": "2",
       "ell_coeff": "1",
       "ell2_coeff": "9/8",
-      "np_MeV_at_q0": "1.14497885",
+      "np_MeV_at_q0": "1.144978850",
       "vs_CODATA_%_(comparison)": "-11.4706"
     },
     "G6 framing a = q^-1": {

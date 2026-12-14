@@ -1,8 +1,6 @@
-"""Weak vertex over the quadratic extension, G0-G6 (PREREGISTRATION-quadratic-extension.md). sympy exact; mpmath at q0."""
+"""Weak vertex over the quadratic extension, G0-G6 (PREREGISTRATION-quadratic-extension.md). sympy exact; values at q0 are exact rationals, evaluated once."""
 import json, pathlib
 import sympy as sp
-import mpmath as mp
-mp.mp.dps = 50
 q, u, l = sp.symbols("q u ell", positive=True)
 br = lambda n, x: sp.simplify((x**n - x**-n)/(x - 1/x))
 h = q - 1/q
@@ -32,18 +30,18 @@ out["G1_mrw_over_h_bar_invariant"] = sp.simplify(bar(m_rw/h) - m_rw/h) == 0
 out["G1_different_f'(q)=h"] = sp.simplify(2*q - br(2, q) - h) == 0
 out["G2_m_odd"] = str(sp.factor(m_odd))
 out["G2_m_odd_equals_-[4][3]h/2"] = sp.simplify(m_odd + br(4, q)*br(3, q)*h/2) == 0
-q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736"); me = mp.mpf("0.51099895069")
-CMP = mp.mpf("1.29333205")
+q0 = sp.Rational("1.1099785827513808075916690956107688798744991218736"); me = sp.Rational("0.51099895069")
+CMP = sp.Rational("1.29333205")
 res = {}
 for name, c in cells.items():
     lc = sp.series(sp.log(c.subs(q, sp.exp(l))), l, 0, 3).removeO()
     c1 = sp.limit(c, q, 1)
-    val = mp.mpf(str(sp.N(c.subs(q, sp.Float(str(q0), 60)), 50)))*me
+    val = c.subs(q, q0)*me   # exact rational; evaluated once below
     res[name] = {"classical_value": str(c1),
                  "ell_coeff": str(sp.nsimplify(sp.simplify(lc.coeff(l, 1)))),
                  "ell2_coeff": str(sp.nsimplify(sp.simplify(lc.coeff(l, 2)))),
-                 "np_MeV_at_q0": mp.nstr(val, 10),
-                 "vs_CODATA_%_(comparison)": mp.nstr(100*(val/CMP - 1), 6)}
+                 "np_MeV_at_q0": str(sp.N(val, 10)),
+                 "vs_CODATA_%_(comparison)": str(sp.N(100*(val/CMP - 1), 6))}
 out["cells"] = res
 pathlib.Path(__file__).with_name("result_quadratic_extension.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
 print(json.dumps(out, indent=2, default=str))
