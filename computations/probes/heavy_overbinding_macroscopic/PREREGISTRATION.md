@@ -228,3 +228,28 @@ Run the production source once, with the bulk Coulomb radius set to c_fcc·λ̄_
 - **P11c.** In M4, L stays significant (|κ_L/se| ≥ 3).
 
 Whatever the outcome, convention D gives [3,2,1] zero Markov weight. So a positive shape result would raise a question about the convention, not hand over a ready vertex. Diagnostic only.
+
+## Addendum 9 (written 2026-12-14, after T11 and before T12 is run): bracketing the shell damping
+
+**What T12 can and cannot do.** The intended replacement is the shell energy of the deformed shape, a Strutinsky correction computed on a deformed single-particle spectrum. The corpus has no deformed spectrum: `nuclear_shell_term.py` is spherical, and the Nilsson probe covers odd–odd Q_β only. So that replacement is a **derivation task** and is not attempted here. T12 instead **brackets** it: it measures what removing or weakening the damping does, which tells a future deformed-shell term what it must achieve.
+
+**T12 arms.** Each arm runs the production source once. Only the shell damping factor changes, in the binding loop (sh_d) and in the Q_β midpoint shell (exp_mid). The octupole factor exp(−4θ²) and the Pauli damping are untouched.
+
+| Arm | Factor |
+|---|---|
+| D0 | exp(−θ²) (production, control) |
+| D1 | exp(−θ²/2), damping of the amplitude rather than the energy |
+| D2 | 1 (undamped shell, deformation energy kept) |
+
+**Report per arm:**
+- the binding median (2,548), the Q_α 1051 median and the Q_β 1009 median;
+- the Pb Q_α signed median for N = 108–122, as production dQ plus the arm's change in B(d) + B(⁴He) − B(p);
+- the Z = 82 spike S median for N = 104–124, using the T4 κ's;
+- the signed ΔB median for deformed rare earths (Z 62–70, N 90–104) and actinides (Z 90–96, N 140–150).
+
+**Predictions:**
+- **P12a.** D2 lowers the S median below 0.5 MeV and moves the Pb Q_α median to within ±1.5 MeV of zero.
+- **P12b.** D2 raises the signed ΔB in rare earths and actinides by ≥ 2 MeV (more overbinding), so its binding median is worse than D0.
+- **P12c.** D1 lands between D0 and D2 on S and on Pb Q_α.
+
+If P12a and P12b both hold, a deformed-shell term must keep shell binding near Pb while still removing it in mid-shell deformed nuclei. That is the job of a Strutinsky correction at the deformed shape, not of a single damping exponent. Diagnostic only.
