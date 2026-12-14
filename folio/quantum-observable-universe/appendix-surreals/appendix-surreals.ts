@@ -148,7 +148,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Speculative reformulations",
+      title: "Conjectural reformulations",
       label: "sec:surreal-speculative",
       blocks: [
         "surreal-speculative-intro",
