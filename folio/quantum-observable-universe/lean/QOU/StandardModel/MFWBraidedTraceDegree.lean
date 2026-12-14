@@ -42,7 +42,7 @@ monomial is `u · σ_m σ_{m−1} ⋯ σ_{m+1−d}` with `u` of level `m`.
 so its `z`-degree is exactly `k − m`, i.e. `d(β) = p`. For the Ocneanu trace take `ρ j` to be
 the coefficient of `z ^ j` evaluated at a real `a > 1`; then `ρ a = a` and `ρ δ = a − a⁻¹`. This
 is the positivity argument of Cromwell and Morton for positive links. Equality on homogeneous
-words with both signs (Cromwell 1989) is not proved here.
+words with both signs (Cromwell 1989) is proved in `QOU.StandardModel.MFWHomogeneousColumns`.
 -/
 
 namespace QOU.StandardModel.MFWBraidedTraceDegree
