@@ -2,13 +2,13 @@
 # qou-cdh4
 $schema: bean/1.0.0
 title: 'H4 (hygiene): convention-label hygiene — history must say it is history'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-14T23:54:42Z
 parent: qou-10v9
 ---
 
@@ -149,3 +149,7 @@ Was in-progress with no bean update since 2026-08-16 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8328, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-16: "H4(qou-cdh4): registries were already labelled — and one sentence describing a closed question as open"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-14 — closed on evidence (milestone drain, qou-sfms batch A non-math, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Closed on evidence at main bef0c2941d. The bean's own 2026-08-16 section records the producer sites and both registries done; its one deliberately open item was `prf:interface-knot-markov-z` carrying the convention-C value 0.49932033 at md:56. That value is gone: `grep 0.4993 folio/quantum-observable-universe/mass-theory/interface-knot-markov-z*.md` finds nothing, and `bun folio/pipeline/trace-convention-audit.ts` no longer lists the block. The audit now reports 20 FAILs on OTHER blocks (e.g. rem:gg-hadron-datum-table, tm-worked-examples, cor:spectral-decomposition-qvalue); those are new surfaces, not this bean's scope.

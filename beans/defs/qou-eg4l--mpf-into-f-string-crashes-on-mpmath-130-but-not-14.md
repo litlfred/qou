@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T19:29:11Z
-updated_at: 2026-11-29T10:26:26Z
+updated_at: 2026-12-14T23:54:42Z
 parent: qou-9nnz
 ---
 
@@ -96,3 +96,7 @@ Full 41-bean triage table and the method behind it: [`docs/coordination/conventi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-14 — re-measured, stays open (milestone drain, qou-sfms batch A non-math, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Re-measured at main bef0c2941d. The one latent site this bean named (`computations/markov/markov_pipeline_cross_validator.py:254-255`) was converted to `mp.nstr` by adb97b5d36 (port #8226, 2026-11-21). One more site of the same shape exists: `computations/markov/markov_substrate_realizer.py:306`, `f"{mp.mpf(infty_val):.6e}"`, print-only (it feeds a console line, not the witness). `tools/qou-substrate/pyproject.toml` still allows `mpmath>=1.3,<1.5`, so it is live on 1.3. Not changed here: editing the producer moves its script hash, so its witness would read stale and need a re-run, which is witness work (batch D card W). The fix is `mp.nstr(mp.mpf(infty_val), 7, min_fixed=1, max_fixed=0)`.
