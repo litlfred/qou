@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-asp7",
+  "dcterms:title": "Lean: m-state Markov forcing z_m = q^m/[m]_q, 3-site braid relation, blocking-measure stationarity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-30T13:20:00Z",
+  "dcterms:modified": "2026-11-30T13:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-asep/",
+    "dcterms:identifier": "qou-asep",
+    "dcterms:title": "EPIC: ASEP reading of the corpus Hecke algebra (exclusion process, hop ratio q^2)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-asp7--lean-m-state-markov-forcing-z-m-q-m-m-q-3.md"
+  },
+  "dcterms:description": "Extend QOU/BraidsAndKnots/HeckeASEP.lean with the A6b, A1 and A3 identities, over a generic field (7c)."
+}

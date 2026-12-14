@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-slb9",
+  "dcterms:title": "Session: Phi_b 2-loop follow-up — (2) two-variable deformed gluing z*(q0) + (1) feed A1 to merged F1 accel, re-test k=21 gate",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T22:25:40Z",
+  "dcterms:modified": "2026-07-17T22:36:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-slb9--session-phi-b-2-loop-follow-up-2-two-variable-defo.md"
+  },
+  "dcterms:description": ""
+}

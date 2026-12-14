@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:dictionary-flavor-layer</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:dictionary-flavor-layer",
+  "kind": "remark",
+  "title": "The knot--particle--force dictionary: flavor supplement",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+  "leanRef": "qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
+  "text": "dictionary-flavor-layer.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:dictionary-flavor-layer</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:dictionary-flavor-layer">en/quantum-observable-universe/#rem:dictionary-flavor-layer</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The knot--particle--force dictionary: flavor supplement.</strong> The knot--particle dictionary of <a href="../../../../../en/quantum-observable-universe/#chap:knots-particles-confinement">the knots-particles
+chapter</a>
+maps each particle to a specific braid configuration: the charged lepton
+of generation <code class="language-math math-inline">g</code> to a torus link <code class="language-math math-inline">T(2, 2g)</code> of linking number <code class="language-math math-inline">g</code>, the
+<code class="language-math math-inline">W</code>, <code class="language-math math-inline">Z</code> and Higgs bosons to the torus links <code class="language-math math-inline">T(2,4)</code>, <code class="language-math math-inline">T(2,6)</code>, <code class="language-math math-inline">T(2,8)</code>,
+quarks to unknot strands in the Borromean braid, and composite hadrons to
+products under <code class="language-math math-inline">\bowtie_K</code>.  This chapter adds the <em>flavor layer</em>:
+each dictionary entry now carries the <code class="language-math math-inline">A_2</code> quantum numbers <code class="language-math math-inline">(I_3, Y)</code>
+from the hexagonal weight lattice.</p>
+<div class="fa-tex"><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{center}
+\begin{tabular}{l l c c l}
+\hline
+Particle &amp; Braid &amp; $I_3$ &amp; $Y$ &amp; Status \\
+\hline
+\multicolumn{5}{c}{\textit{Quarks (unknot strands in Borromean braid)}} \\
+$u$ &amp; $\sigma_i$ strand, weight $+\tfrac12$ &amp; $+\tfrac{1}{2}$ &amp; $+\tfrac{1}{3}$ &amp; conditional on $N=3$ \\
+$d$ &amp; $\sigma_i$ strand, weight $-\tfrac12$ &amp; $-\tfrac{1}{2}$ &amp; $+\tfrac{1}{3}$ &amp; conditional on $N=3$ \\
+$s$ &amp; $\sigma_i$ strand, weight $-\tfrac12$ (2nd gen) &amp; $0$ &amp; $-\tfrac{2}{3}$ &amp; conditional on $N=3$ \\
+\hline
+\multicolumn{5}{c}{\textit{Mesons ($q\bar{q}$ via $\bowtie_K$)}} \\
+$\pi^+$ &amp; $u \bowtie_K \bar{d}$ &amp; $+1$ &amp; $0$ &amp; octet (\S<a href="../../../../../en/quantum-observable-universe/#sec:meson-octet">sec:meson-octet</a>) \\
+$K^+$   &amp; $u \bowtie_K \bar{s}$ &amp; $+\tfrac{1}{2}$ &amp; $+1$ &amp; octet \\
+$\eta$   &amp; $(u\bar{u}+d\bar{d}-2s\bar{s})/\sqrt{6}$ &amp; $0$ &amp; $0$ &amp; octet \\
+$\eta'$  &amp; $(u\bar{u}+d\bar{d}+s\bar{s})/\sqrt{3}$ &amp; $0$ &amp; $0$ &amp; singlet \\
+\hline
+\multicolumn{5}{c}{\textit{Baryons ($qqq$ via Borromean $\bowtie_K$)}} \\
+$p$ &amp; Borromean $(uud)$ &amp; $+\tfrac{1}{2}$ &amp; $+1$ &amp; octet (\S<a href="../../../../../en/quantum-observable-universe/#sec:baryon-multiplets">sec:baryon-multiplets</a>) \\
+$n$ &amp; Borromean $(udd)$ &amp; $-\tfrac{1}{2}$ &amp; $+1$ &amp; octet \\
+$\Delta^{++}$ &amp; symmetric $(uuu)$ &amp; $+\tfrac{3}{2}$ &amp; $+1$ &amp; decuplet \\
+$\Omega^-$    &amp; symmetric $(sss)$ &amp; $0$ &amp; $-2$ &amp; decuplet \\
+\hline
+\multicolumn{5}{c}{\textit{Color charge (orthogonal to flavor)}} \\
+$r, g, b$ &amp; $G_2$ stabilizer (\S<a href="../../../../../en/quantum-observable-universe/#sec:color-algebra">sec:color-algebra</a>) &amp; --- &amp; --- &amp; passes the Sym$^2$ gate (complex type, proved) \\
+\hline
+\end{tabular}
+\end{center}</pre></details></div></div>
+<p><strong>Epistemic tiers.</strong>
+The isospin <code class="language-math math-inline">I_3</code> column is <em>imported</em>: every matter quark strand
+carries positive crossings, and the up/down distinction is the strand
+weight, so no writhe difference produces it.  The hypercharge <code class="language-math math-inline">Y</code> column is <em>open</em>
+(candidate: ribbon twist; battery: Gell-Mann--Nishijima consistency).
+The quark flavor assignments are <em>conditional on <code class="language-math math-inline">N = 3</code></em>
+(the central open problem of this chapter).  The color assignments
+follow from the octonionic <code class="language-math math-inline">G_2</code> route but remain at the
+discrete-skeleton level pending the continuous <code class="language-math math-inline">G_2</code> completion.</p>
+<p><strong>What the <code class="language-math math-inline">(I_3, Y)</code> columns are.</strong>  They are
+the standard <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> flavour assignments, imported from the
+eightfold-way classification and placed against the braid column to show
+that the dictionary is <em>consistent</em> with it.  They are not outputs
+of the braid construction.  This includes <code class="language-math math-inline">I_3</code> on the nucleon doublet:
+the proton and the neutron have the same writhe, and <code class="language-math math-inline">\Delta I_3 = 1</code>
+comes from the strand weights.  Every <code class="language-math math-inline">Y</code> entry, and every quark
+row, is either open or conditional on <code class="language-math math-inline">N = 3</code>.</p>
+<p><strong>Ordered <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> content and 3-strand clasp injectivity.</strong>  While unordered
+multiset content collides on the neutral charmed and strange mesons
+<code class="language-math math-inline">\bar D^0</code> and <code class="language-math math-inline">K^0</code>, keeping the antiquark-first orientation maps
+<code class="language-math math-inline">\bar D^0 = (-4, +2)</code> to <code class="language-math math-inline">(4, 2)</code> and <code class="language-math math-inline">K^0 = (+2, -4)</code> to <code class="language-math math-inline">(2, 4)</code> inside
+the 3-strand gluon clasp <code class="language-math math-inline">\beta_{\mathrm{clasp}}(n_1, n_2) =
+\sigma_1^{n_1}\sigma_2^{-n_2}\sigma_1\sigma_2^{-1} \in B_3</code> (<a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">the meson
+mass-splitting remark</a>).  Pairing <code class="language-math math-inline">(n_1, n_2)</code>
+with the <code class="language-math math-inline">(V_2, W_3^*)</code>-framed constituent strand charges
+(<a href="../../../../../en/quantum-observable-universe/#rem:flavor-charge-assignments">the flavour-charges remark</a>) separates
+<code class="language-math math-inline">\bar D^0</code> (<code class="language-math math-inline">((4,2), -\tfrac{2}{3}, +\tfrac{2}{3})</code>) from <code class="language-math math-inline">K^0</code>
+(<code class="language-math math-inline">((2,4), +\tfrac{1}{3}, -\tfrac{1}{3})</code>) and separates <code class="language-math math-inline">K^-</code>
+(<code class="language-math math-inline">((2,4), -\tfrac{2}{3}, -\tfrac{1}{3})</code>) from <code class="language-math math-inline">K^0</code>, making the framed
+clasp invariant injective across all five dictionary meson families
+without fitted parameters.</p>
+<p>No entry in this table is a <em>fit</em> --- nothing here was tuned to
+match data --- but neither is the table a derivation of the flavour
+quantum numbers.  It is a consistency ledger, and will be updated as the
+open problems of <a href="../../../../../en/quantum-observable-universe/#sec:eightfold-open-problems">the open-problems
+section</a> are resolved.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:dictionary-flavor-layer</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The knot--particle--force dictionary: flavor supplement</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary</li><li>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</li><li>papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments</li><li>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</li><li>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</li><li>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective</dd>
+<dt>text</dt><dd>dictionary-flavor-layer.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

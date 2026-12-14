@@ -1,0 +1,310 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "furey-hughes-2022-plb-831-137186",
+  "blocks": [
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Division algebraic symmetry breaking",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-000-division-algebraic-symmetry-breaking.md",
+      "narrative": null,
+      "content": "N. Fureya,b,c,∗, M.J. Hughesa,b,c\na Iris Adlershof, Humboldt-Universität zu Berlin, Zum Grossen Windkanal 2, Berlin, 12489, Germany\nb AIMS South Africa, 6 Melrose Road, Muizenberg, Cape Town, 7945, South Africa\nc Imperial College London, Prince Consort Rd, Kensington, London, SW7 2BW, United Kingdom of Great Britain and Northern Ireland\na r t i c l e i n f o a b s t r a c t\nArticle history:\nReceived 30 October 2021\nReceived in revised form 28 April 2022\nAccepted 14 May 2022\nAvailable online 19 May 2022\nEditor: A. Ringwald\nReframing certain well-known particle models in terms of normed division",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Why do symmetries break?",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-1-why-do-symmetries-break.md",
+      "narrative": null,
+      "content": "Consider the following sequence of well-known particle mod-\nels: the Spin(10) model, the Pati-Salam model, the Left-Right sym-\nmetric model, the Standard model pre-Higgs mechanism, and the \nStandard model post-Higgs mechanism. At the time of this writing, \neach of these models is known to be experimentally viable. Further-\nmore, readers may notice that their corresponding symmetries are \nnested one inside the other like a set of Russian dolls. With this \nset of models each written in a standard Spin(10) vocabulary, one \nmight understandably never be motivated to seek out another lan-\nguage.\nIn",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Physics Letters B 831 (2022) 137186\nContents lists available at ScienceDirect\nPhysics Letters B\nwww.elsevier.com/locate/physletb",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Cascade of particle models",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-002-2-cascade-of-particle-models.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Overview",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-003-21-overview.md",
+      "narrative": null,
+      "content": "It is straightforward to conﬁrm that the following Lie algebras \nare nested one inside the other:\nspin(10)\nSO (10) model\n⊃ su(4) ⊕ su(2)L ⊕ su(2)R\nPati-Salam\n⊃ su(3)C ⊕ su(2)L ⊕ su(2)R ⊕ u(1)B−L\nLeft-Right symmetric\n⊃ su(3)C ⊕ su(2)L ⊕ u(1)Y ⊕ u(1)B−L\nStandard model+ (B − L)\n⊃ su(3)C ⊕ u(1)EM ⊕ u(1)B−L\nStandard model post Higgs+ (B − L).\n(1)\nIn this section, we will identify certain complex structures, de-\nrived from O, H, and C, which induce one symmetry to break \ninto the next.\nWe deﬁne here a complex structure to be a real linear map J on \na real vector space for which J2 =−1.\nIncidentally,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Choosing a complex structure",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-004-22-choosing-a-complex-structure.md",
+      "narrative": null,
+      "content": "In this section we will identify a list of complex structures act-\ning on A, which induce the breaking of these symmetries listed \nabove.\nHowever, with literally an inﬁnite number of complex struc-\ntures available, how does one go about choosing? Could these \ncomplex structures be somehow chosen by A itself? Or will we \nbe left to choose by working backwards from the desired out-\ncome?\nHere we explain how C, H, and O can help to isolate a complex \nstructure, simply through the process of multiplication. The contents of \nthis current subsection are non-trivial, and not essential in under-\nstand",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Cascade of Lie algebras",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-005-23-cascade-of-lie-algebras.md",
+      "narrative": null,
+      "content": "In a new model, [1], we provided a solution to the division al-\ngebraic fermion doubling problem. In other words, just one copy of \nA now corresponds to one generation of standard model degrees \nof freedom, including a right-handed neutrino;\nR ⊗ C ⊗ H ⊗ O ↔ one generation.\nUnder spin(10) ⊕ spin(1, 3), this /Psi1 ∈ A now transforms as a \n(16; 2, 1), that is, as a left-handed Weyl spinor.\nIn this language, a generic element of the spin (10) Lie algebra \nmay be represented as\nsij Lei Le j + tmn Lϵm Lϵn + iunj Lϵn Le j , (6)\nwhere sij , tmn, unj ∈ R, i, j ∈{ 1, ... 7} with i < j, and m, n ∈\n{1, 2,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quaternionic triality Higgs",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-006-3-quaternionic-triality-higgs.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction to triality",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-007-31-introduction-to-triality.md",
+      "narrative": null,
+      "content": "It has been a long held intuition within the community that the \nphenomenon of triality should at some point materialize in funda-\nmental physics. Such ideas date as early as 1977 with Ramond, \nwho proposed that the existence of three generations might ulti-\nmately trace back to the triality of the octonions, [15]. Nonetheless, \nrealizing these algebraic dreams concretely has often proven to be \na precarious endeavour.\nHowever, some time ago, one of us (MJH) has indeed found a \npossible physical realization of triality. This appears in the form \nof a quaternionic triality left-right symmetric",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quaternionic triality Higgs",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/sec-008-32-quaternionic-triality-higgs.md",
+      "narrative": null,
+      "content": "Identity su(2)L su(2)R su(2)↑↓\nLR symm Higgs 22 1\nLH /Psi1 21 2\nRH /Psi1 12 2\nand hence we propose looking into this further as a possible gauge \ntheory.\nTypically when authors refer to triality, they mean octonionic\ntriality. However, triality is clearly a phenomenon inclusive of all \nfour of these division algebras. And it is in fact quaternionic triality \nwhich will absorb our attention for the remainder of this article.\n3.2. Quaternionic triality Higgs\nAs a little foreshadowing, we point out that the standard model \nHiggs is a 2 C-dimensional Lorentz scalar. It transforms as a dou-\nblet un",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Explicit demonstration of H-triality Higgs",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-009-33-explicit-demonstration-of-h-triality-higgs.md",
+      "narrative": null,
+      "content": "In this subsection, we will now give an explicit demonstration\nof how the Yukawa term ⟨~/Psi1(H/Psi1)⟩from [1] exhibits quaternionic \ntriality in a left-right symmetric setting.\nConsider one generation of states, /Psi1 ∈ A, as labeled in [1]. \nThere, we also deﬁned H as H := hˆk, with\nh := φ0∗ ϵ↑↑ − φ+∗ ϵ↓↑ + φ+ ϵ↑↓ + φ0 ϵ↓↓\n= Re(φ0)ϵ0 − Im(φ+)ϵ1\n−Re(φ+)ϵ2 + Im(φ0)ϵ3 ∈ H\n(19)\nand\nˆk := −8\n(\nfL ϵ↑↑ + bL ϵ↓↓\n)\ns∗ S∗ −8\n(\ndL ϵ↑↑ + gL ϵ↓↓\n)\ns∗ S, (20)\nwhere h is a pure quaternion, φ0, φ+ ∈ C, and f , b, d, g ∈ R. Com-\nplex quaternionic basis vectors, ϵ↑↑, ϵ↓↑, ϵ↑↓, ϵ↓↓ are deﬁned as\nϵ↑↑ := 1\n2 (1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-010-4-conclusion.md",
+      "narrative": null,
+      "content": "This paper, we believe, achieves a couple of ﬁrsts.\n(1) We demonstrate how a series complex structures induces a \ncascade of well-known particle models, up to a factor of U(1)B−L. \nComplex structures arising from the octonions, the quaternions, \nand the complex numbers send Spin(10) ↦→Pati-Salam ↦→LR \nSymmetric ↦→Standard model + (B-L), both pre- and post-Higgs \nmechanism. Our model includes so(3, 1) representations, without \nviolating the Coleman-Mandula theorem.\n(2) We provide a ﬁrst concrete demonstration of triality in a \nHiggs sector. Speciﬁcally, the quaternionic triality scalar takes th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Towards three generations",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-011-5-towards-three-generations.md",
+      "narrative": null,
+      "content": "We end in pointing out that there is an obvious connection \nbetween our results here, and a recent attempt to describe the \nstandard model’s full set of off-shell states. Please see [42] and the \nappendix of [30].\nIn this appendix, the idea is put forward that the standard \nmodel’s three generations, its gauge and Higgs bosons may ﬁnd \na compact description in terms of the algebra Cl(8), generated via \nthe left-multiplication algebra of R ⊗ C ⊗ H ⊗ O. (Or perhaps \nmore ﬁttingly, its real slice corresponding to Cl(0, 8), alternatively \nits 16 × 16 hermitian Jordan subalgebra H16(C).) Readers ma",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Declaration of competing interest",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-012-declaration-of-competing-interest.md",
+      "narrative": null,
+      "content": "The authors declare that they have no known competing ﬁnan-\ncial interests or personal relationships that could have appeared to \ninﬂuence the work reported in this paper.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgements",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-013-acknowledgements.md",
+      "narrative": null,
+      "content": "The results of this paper were ﬁrst presented in a recorded talk \nfor Rutgers University Department of Mathematics, 29th of Octo-\nber, 2020, and subsequently in a recorded talk for Nikhef, 5th of \nNovember, 2020. Preprints were circulated widely amongst col-\nleagues on the 16th of February, 2021. Subsequently, this work \nwas presented at the Perimeter Institute on the 22nd of Febru-\nary, 2021, http://pirsa .org /21020027/, again at Perimeter Institute, \nhttp://pirsa .org /21030013/, and most recently at the University of \nEdinburgh, empg .maths .ed .ac .uk /HTML /AY2020Seminars .html.\nThis wor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/furey-hughes-2022-plb-831-137186/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-014-references.md",
+      "narrative": null,
+      "content": "[1] N. Furey, M.J. Hughes, One generation of standard model Weyl representations \nas a single copy of R ⊗ C ⊗ H ⊗ O, Phys. Lett. B 827 (2022) 136959.\n[2] G. Dixon, (1, 9)-spacetime → (1, 3)-spacetime: reduction => U(1) × SU (2) ×\nSU (3), arXiv:hep -th /9902050.\n[3] K. Krasnov, SO(9) characterisation of the Standard Model gauge group, arXiv:\n1912 .11282.\n[4] I. Todorov, M. Dubois-Violette, Deducing the symmetry of the standard model \nfrom the automorphism and structure groups of the exceptional Jordan algebra, \nInternat. J. Modern Phys. A 33 (20) (2018) 1850118.\n[5] N. Furey, M.J. Hughes, Wide",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

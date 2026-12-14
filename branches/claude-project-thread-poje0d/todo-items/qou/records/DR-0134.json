@@ -1,0 +1,99 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0134",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Build a concrete Lean model of H₃(q)",
+  "decides": "Build a concrete Lean model of H₃(q)",
+  "statement": "Build a concrete Lean model of H₃(q).",
+  "topics": [
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L203",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L203",
+      "quote": "Fix - no lean model of H₃(q), only abstract algebras satisfying its relations."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9415",
+      "url": "https://github.com/litlfred/qou/pull/9415"
+    },
+    {
+      "kind": "file",
+      "ref": "`QOU/StandardModel/HeckeH3Model.lean`; audit `docs/audits/2026-11-25-photon-jet-and-hearing-the-shape.md` §11; PR #9415"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 203"
+    }
+  ],
+  "summary": "Build a concrete Lean model of H₃(q)",
+  "createdAt": "2026-11-25",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L203",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9415",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

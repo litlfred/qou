@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7k0l",
+  "dcterms:title": "Exact solutions for the 4 other paper-cited angle producers that use scipy.optimize.minimize",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n72n/",
+    "dcterms:identifier": "qou-n72n",
+    "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7k0l--other-4-cited-angle-producers-scipy-optimize-minimize-to-exa.md"
+  },
+  "dcterms:description": "These producers feed witnesses cited by the molecular-construction blocks (`domain-weight-vsepr-angles`, `symmetric-block-domain-weight`) and use scipy.optimize.minimize (three of them with random restarts):\n\n- `computations/h2o_angle_q2_symmetric_block.py` (minimize)\n- `computations/molecular_angle_derive_related.py` (minimize + random restarts)\n- `computations/molecular_angle_symmetric_block_general.py` (minimize + random restarts)\n- `computations/molecular_braid_angle_table.py` (minimize + random restarts)\n\nRoute: reuse `molecular_angle_master_table`'s closed-form routines (`nh3_cubic_c`, `h2o_ab`, `c2h4_psi`) where the molecule matches; otherwise derive the symmetric reduction's stationarity equation and solve with mpmath findroot/polyroots. Two-step SHA re-stamp; before/after table; stop if a rendered value changes.\n\n## Done when\n\nNone of the four imports numpy/scipy in its value path; the witnesses are re-stamped."
+}

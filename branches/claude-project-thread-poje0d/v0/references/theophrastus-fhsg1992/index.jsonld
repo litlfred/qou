@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/theophrastus-fhsg1992",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Theophrastus of Eresus: Sources for His Life, Writings, Thought and Influence, Part One",
+  "dcterms:creator": [
+    "Fortenbaugh, William W.",
+    "Huby, Pamela M.",
+    "Sharples, Robert W.",
+    "Gutas, Dimitri"
+  ],
+  "dcterms:issued": "1992",
+  "dcterms:publisher": "Brill",
+  "bibo:isbn": "978-90-04-09440-6"
+}

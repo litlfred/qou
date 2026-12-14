@@ -1,0 +1,33 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7tim",
+  "dcterms:title": "P4: Specht standard basis (specht_finrank_eq_numSYT)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T07:04:14Z",
+  "dcterms:modified": "2026-08-08T07:05:02Z",
+  "dcterms:requires": [
+    {
+      "@id": "../qou-uf0p/",
+      "dcterms:identifier": "qou-uf0p",
+      "dcterms:title": "P2: Frame-Robinson-Thrall hook-length formula (numSYT_mul_hookProduct)"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-jt65/",
+      "dcterms:identifier": "qou-jt65",
+      "dcterms:title": "P5: Specht simplicity and classification"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7tim--p4-specht-standard-basis-specht-finrank-eq-numsyt.md"
+  },
+  "dcterms:description": "`QOU/BraidKnot/Specht.lean:309` — dim_k S^μ = #SYT(μ). The standard\npolytabloids {e_t : t ∈ SYT(μ)} form a k-basis. Sagan Thm 2.5.2.\n\nBlocked on P2: the statement is *about* `numSYT`, so that side needs to\nbe developed first.\n\nMathlib has no Specht module theory at all — this builds from scratch on\nthe file's own `SpechtSubmodule` / `Mtab` scaffolding.\n\n## Reasons for Scrapping\n\nDuplicate. This work was already tracked, in more detail and further\nalong, before I filed this — I created it without checking for existing\nbeans first, which the project guidance explicitly requires.\n\nCanonical trackers:\n- `sp00` — EPIC: Specht/S_n formalization program, phase-ordered with\n  children sp01–sp09. Already records `specht_submodule_dichotomy` (James\n  submodule theorem) as fully sorry-free since 2026-07-05, and carries the\n  real critical path: sp01 form_nondegenerate → specht_isSimple;\n  sp02 straightening + sp03 triangular-relocation → sp04 finrank=numSYT;\n  sp05 pairwise_noniso + sp06 exhausts → sp07; sp09 is the FRT\n  hook-length brick.\n- `qou-0ap1` — EPIC: Sₙ rep-theory infra build-out (Specht / SYT /\n  hook-length / seminormal).\n- `qou-v4if` / `qou-n4pv` — the Hadamard chain, already carrying the\n  actual proof route for the PI-2 Weierstrass estimate.\n- `qou-lbth` — complex-analysis Mathlib gaps.\n\nNothing here is lost: `qou-joo5` keeps the cross-cutting audit of all 14\nsorries and now points at these."
+}

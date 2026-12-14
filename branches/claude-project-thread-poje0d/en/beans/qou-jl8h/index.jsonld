@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jl8h",
+  "dcterms:title": "Triage batch: QOU-core arXiv orphans (~40)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T15:38:27Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jl8h--triage-batch-qou-core-arxiv-orphans-40.md"
+  },
+  "dcterms:description": "## 2026-11-22 measurement (session https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu)\n\nMethod: every `library/arxiv-*` directory whose arXiv id (old-style ids as `math/NNNNNNN`) appears in no `folio/references/*.json`, excluding `duplicate_of` copies. Result: **194** documents, far above the ~40 in the title.\n\n- **6** are mentioned from `folio/` (all from Lean docstrings) and had no reference entry. Added on branch `claude/library-orphan-refs-batch1-2026-11-22` (issue #9068): brundan2017 (used as a key in 13 OrientedSkein files), tonini2014, tonini2020, chattopadhyay-dutta-mukherjee-neetu2019, dutta-mukherjee-neetu-parihar2021, aishwarya-rotem2023.\n- **151** are mentioned only in inventory files (`docs/audits/2026-09-15-library-slug-map.json`, `docs/audits/2026-10-04-workplan-and-migration/*_inventory.tsv`, `docs/coordination/satellite-cabling-source-ledger.md`): bookkeeping, not use.\n- **37** are mentioned nowhere outside `library/`.\n\nStill open: a relevance verdict (core / supporting / tangential / not-relevant) for the 188 nothing cites, per `paper-relevance-triage`.\n\n## 2026-11-22: relevance verdicts for the 188 uncited arXiv papers\n\nAll 188 read from abstracts and given a verdict: core 18 (17 works; ENO math/0203060 is held twice, v10 and v11, neither marked duplicate), supporting 83, tangential 72, not-relevant 15. Table: /mnt/project-files/library-triage/uncited-arxiv-verdicts.md. Next: reference entries for the core papers (needs owner OK for the PR).\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10229 (knot-energy & Habiro citation/library wiring) (`4a0813be74512d3830090fa536b3df320628ea75`)."
+}

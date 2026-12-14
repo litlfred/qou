@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6ufi",
+  "dcterms:title": "Α_EM B2 τ-identification attack (loop weight = Markov Gram at q₀)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:54:55Z",
+  "dcterms:modified": "2026-11-27T14:18:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6ufi--epic-%CE%B1-em-b2-%CF%84-identification-attack-loop-weight.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: α_EM B2 τ-identification attack (loop weight = Markov Gram at q₀)\n\n## Round 55 Implementation Progress (PR #8277)\n- **Status:** `in-progress` (per no-unilateral-closure policy)\n- **PR:** https://github.com/litlfred/qou/pull/8277 (head `8f4f568482d5a937ac700b4605cc7c48271faae8`, Commit 1 `0a62bee9d3e501101e220bcafa8c3a9fee1d0d25`)\n- **Lean 4 Module & Theorems:** `QOU/AlphaEM/TauLoopWeightMarkovGramAndNucleonCrossingAudit.lean` (`tau_loop_weight_markov_gram_q0_decomposition`)\n- **80-dps Witness:** `computations/probes/round55-tau-loop-markov-nucleon-stokes-monodromy.witness.json` (`scriptHash: 1de39a3b3d7c`, `allPassed: true`, `0` raw `float64`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8277, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

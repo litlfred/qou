@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ymc9",
+  "dcterms:title": "GAP: constant ~+3 MeV per beta- transition in the binding-difference residual",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-04T09:40:22Z",
+  "dcterms:modified": "2026-12-05T10:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2tzh/",
+    "dcterms:identifier": "qou-2tzh",
+    "dcterms:title": "Campaign 2026-12-04: strangle the accuracy and beta-decay unknowns"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ymc9--gap-constant-3-mev-per-beta-transition-in-the-bind.md"
+  },
+  "dcterms:description": "Diagnostic regression of the composite beta- dDB residual (1009 transitions, production B_pred) on asymmetry, pairing and Coulomb shape differences leaves a constant +3.0 MeV per transition (asym +14.0, pairing -9.2/sqrt(A), Coulomb ~0). A per-conversion constant is what a strong part that treats pn and like-nucleon edges differently (like edge = 0.788 x pn) would give. Preregister: compute the model's own change in strong part per n->p conversion at fixed A, split into edge/face/tet/hinge pieces, before comparing. Coefficients are comparison only.\n\n## 2026-12-05 — preregistered per-piece test (light-nucleus β thread)\n\nPreregistered per-piece test is negative (scope a). The +3 MeV constant comes from the |N−Z| cusp of the face/tetra mixed-simplex counts under p_pref-first placement. Audit: docs/audits/2026-12-05-beta-conversion-strong-split.md. Status stays todo: the cusp is identified, not removed."
+}

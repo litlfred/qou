@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wt0l",
+  "dcterms:title": "S3: cocenter / inaudible kernel — correct 'states not audible' (radical of the trace form, not [H,H]); mutants vs characters",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-25T15:36:29Z",
+  "dcterms:modified": "2026-11-29T10:25:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-y2o9/",
+    "dcterms:identifier": "qou-y2o9",
+    "dcterms:title": "Session: photon jet + can you hear the shape of a QOU (child, 2026-11-25)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wt0l--s3-cocenter-inaudible-kernel-correct-states-not-au.md"
+  },
+  "dcterms:description": "2026-11-25: done in PR #9430 (audit §14); see table sent to coordinator.\n\n\nHANDOVER 2026-11-25 (session_01EucfRopy82qV7K5FpozNB9).\nDONE: correction landed in #9430. Responses determine a state modulo the radical of the trace form (responses_determine_mod_radical); under convention D the radical is the sign line (sign_inaudible_D, PhotonAudibility.lean); det of trace form measured exactly. conj:bring-isospectrality-question item 3 corrected.\nNEXT: radical at z_D for H_4, H_5 (expected: the three-row Ocneanu blocks) — measure, then state. Any Geck–Pfeiffer cocenter formalisation goes through the 'formalise-literature-result' process (owner 2026-11-25) and ONLY if requested or needed by a conjecture (record the edge).\nBLOCKERS: none.\nROUTE: research child; heads to merge manager.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

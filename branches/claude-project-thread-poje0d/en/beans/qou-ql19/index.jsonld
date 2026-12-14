@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ql19",
+  "dcterms:title": "DEFECT (verified): tracked artifacts dashboard_raw_output_low.md + _sweep.md (repo ROOT, not computations/) carry a SUPERSEDED bond-type L: header says pn=0.534, but docs/audits/2026-06-16-b-sym-linear-chain-closed-form.md:62 and the current _bond_type_L code both give pn=0.929. Regenerate or delete. NOTE: the specific 'err=1.00 deuteron' row was reported by a subagent and NOT independently confirmed",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T02:01:31Z",
+  "dcterms:modified": "2026-11-27T14:18:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ql19--defect-verified-tracked-artifacts-dashboard-raw-ou.md"
+  },
+  "dcterms:description": ""
+}

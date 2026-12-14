@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-heisenberg-commutator",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:heisenberg-commutator",
+  "kind": "proof",
+  "title": "Proof of the limits of the q-deformed Heisenberg commutator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-heisenberg-commutator",
+    "papers/quantum-observable-universe/blocks/def-q-deformed-commutator",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
+  ],
+  "text": "heisenberg-commutator-prop-proof.md",
+  "provenance": "authored"
+}

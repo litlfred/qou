@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "js44",
+  "dcterms:title": "Author input needed on compound-beta-shell-calibration (unit mismatch and curve fitting)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-28T23:18:34Z",
+  "dcterms:modified": "2026-11-27T14:18:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/js44--author-input-needed-on-compound-beta-shell-calibra.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y87s",
+  "dcterms:title": "W3: block sizes — \\U0001D52B i = finrank R (SpechtSubmodule i.diagram)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T14:41:43Z",
+  "dcterms:modified": "2026-10-04T15:25:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y87s--w3-block-sizes-%F0%9D%94%AB-i-finrank-r-spechtsubmodule-id.md"
+  },
+  "dcterms:description": "## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] W3 block sizes: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, which is inhabi"
+}

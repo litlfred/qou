@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/qou-tower/src/action.rs`."><title>action.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="qou_tower" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/qou_tower/action.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">qou_tower/</div>action.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Generator actions on a normal-form basis, and word sweeps.
+<a href=#2 id=2 data-nosnippet>2</a>
+<a href=#3 id=3 data-nosnippet>3</a></span><span class="kw">use </span>gs_basis::RingScalar;
+<a href=#4 id=4 data-nosnippet>4</a><span class="kw">use </span>num_rational::BigRational;
+<a href=#5 id=5 data-nosnippet>5</a><span class="kw">use </span>qou_modular::prime::{add_mod, mul_mod, rational_mod_p};
+<a href=#6 id=6 data-nosnippet>6</a>
+<a href=#7 id=7 data-nosnippet>7</a><span class="kw">use </span><span class="kw">crate</span>::sparse::SparseVec;
+<a href=#8 id=8 data-nosnippet>8</a>
+<a href=#9 id=9 data-nosnippet>9</a><span class="doccomment">/// Right action of the algebra's generators on its normal-form basis.
+<a href=#10 id=10 data-nosnippet>10</a>///
+<a href=#11 id=11 data-nosnippet>11</a>/// `column(g, j)` is the normal form of `b_j · g_g`, as `(row, coefficient)`
+<a href=#12 id=12 data-nosnippet>12</a>/// pairs. For the Hecke and Temperley–Lieb towers each column has at most two
+<a href=#13 id=13 data-nosnippet>13</a>/// nonzeros; in the coloured tower, at most `k + 1`.
+<a href=#14 id=14 data-nosnippet>14</a></span><span class="kw">pub trait </span>GeneratorAction&lt;R: RingScalar&gt; {
+<a href=#15 id=15 data-nosnippet>15</a>    <span class="doccomment">/// Dimension of the basis.
+<a href=#16 id=16 data-nosnippet>16</a>    </span><span class="kw">fn </span>dim(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize;
+<a href=#17 id=17 data-nosnippet>17</a>    <span class="doccomment">/// Number of generators.
+<a href=#18 id=18 data-nosnippet>18</a>    </span><span class="kw">fn </span>num_generators(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize;
+<a href=#19 id=19 data-nosnippet>19</a>    <span class="doccomment">/// Normal form of `b_j · g`.
+<a href=#20 id=20 data-nosnippet>20</a>    </span><span class="kw">fn </span>column(<span class="kw-2">&amp;</span><span class="self">self</span>, g: usize, j: usize) -&gt; Vec&lt;(usize, R)&gt;;
+<a href=#21 id=21 data-nosnippet>21</a>}
+<a href=#22 id=22 data-nosnippet>22</a>
+<a href=#23 id=23 data-nosnippet>23</a><span class="doccomment">/// `v · g`.
+<a href=#24 id=24 data-nosnippet>24</a></span><span class="kw">pub fn </span>apply&lt;R: RingScalar, A: GeneratorAction&lt;R&gt;&gt;(a: <span class="kw-2">&amp;</span>A, g: usize, v: <span class="kw-2">&amp;</span>SparseVec&lt;R&gt;) -&gt; SparseVec&lt;R&gt; {
+<a href=#25 id=25 data-nosnippet>25</a>    <span class="kw">let </span><span class="kw-2">mut </span>out = SparseVec::zero();
+<a href=#26 id=26 data-nosnippet>26</a>    <span class="kw">for </span>(j, c) <span class="kw">in </span>v.iter() {
+<a href=#27 id=27 data-nosnippet>27</a>        <span class="kw">for </span>(i, m) <span class="kw">in </span>a.column(g, <span class="kw-2">*</span>j) {
+<a href=#28 id=28 data-nosnippet>28</a>            out.add_term(i, c.mul_val(<span class="kw-2">&amp;</span>m));
+<a href=#29 id=29 data-nosnippet>29</a>        }
+<a href=#30 id=30 data-nosnippet>30</a>    }
+<a href=#31 id=31 data-nosnippet>31</a>    out
+<a href=#32 id=32 data-nosnippet>32</a>}
+<a href=#33 id=33 data-nosnippet>33</a>
+<a href=#34 id=34 data-nosnippet>34</a><span class="doccomment">/// `v · g_{w_1} · g_{w_2} ⋯` (the word is read left to right).
+<a href=#35 id=35 data-nosnippet>35</a></span><span class="kw">pub fn </span>sweep&lt;R: RingScalar, A: GeneratorAction&lt;R&gt;&gt;(a: <span class="kw-2">&amp;</span>A, word: <span class="kw-2">&amp;</span>[usize], v: <span class="kw-2">&amp;</span>SparseVec&lt;R&gt;) -&gt; SparseVec&lt;R&gt; {
+<a href=#36 id=36 data-nosnippet>36</a>    word.iter().fold(v.clone(), |acc, <span class="kw-2">&amp;</span>g| apply(a, g, <span class="kw-2">&amp;</span>acc))
+<a href=#37 id=37 data-nosnippet>37</a>}
+<a href=#38 id=38 data-nosnippet>38</a>
+<a href=#39 id=39 data-nosnippet>39</a><span class="doccomment">/// The same sweep modulo the prime `p`, from an action with rational
+<a href=#40 id=40 data-nosnippet>40</a>/// coefficients, returning a dense `u32` vector of length `dim` (the layout a
+<a href=#41 id=41 data-nosnippet>41</a>/// GPU buffer uses). `None` if `p` divides a denominator met on the way.
+<a href=#42 id=42 data-nosnippet>42</a>///
+<a href=#43 id=43 data-nosnippet>43</a>/// The result is a candidate; lift it with `qou_modular::lift_vector` and check
+<a href=#44 id=44 data-nosnippet>44</a>/// it against [`sweep`] or another exact gate before use.
+<a href=#45 id=45 data-nosnippet>45</a></span><span class="kw">pub fn </span>sweep_mod_p&lt;A: GeneratorAction&lt;BigRational&gt;&gt;(
+<a href=#46 id=46 data-nosnippet>46</a>    a: <span class="kw-2">&amp;</span>A,
+<a href=#47 id=47 data-nosnippet>47</a>    word: <span class="kw-2">&amp;</span>[usize],
+<a href=#48 id=48 data-nosnippet>48</a>    v: <span class="kw-2">&amp;</span>SparseVec&lt;BigRational&gt;,
+<a href=#49 id=49 data-nosnippet>49</a>    p: u32,
+<a href=#50 id=50 data-nosnippet>50</a>) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;u32&gt;&gt; {
+<a href=#51 id=51 data-nosnippet>51</a>    <span class="kw">let </span>n = a.dim();
+<a href=#52 id=52 data-nosnippet>52</a>    <span class="kw">let </span><span class="kw-2">mut </span>cur = <span class="macro">vec!</span>[<span class="number">0u32</span>; n];
+<a href=#53 id=53 data-nosnippet>53</a>    <span class="kw">for </span>(j, c) <span class="kw">in </span>v.iter() {
+<a href=#54 id=54 data-nosnippet>54</a>        cur[<span class="kw-2">*</span>j] = rational_mod_p(c, p)<span class="question-mark">?</span>;
+<a href=#55 id=55 data-nosnippet>55</a>    }
+<a href=#56 id=56 data-nosnippet>56</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>g <span class="kw">in </span>word {
+<a href=#57 id=57 data-nosnippet>57</a>        <span class="kw">let </span><span class="kw-2">mut </span>next = <span class="macro">vec!</span>[<span class="number">0u32</span>; n];
+<a href=#58 id=58 data-nosnippet>58</a>        <span class="kw">for </span>(j, <span class="kw-2">&amp;</span>cj) <span class="kw">in </span>cur.iter().enumerate() {
+<a href=#59 id=59 data-nosnippet>59</a>            <span class="kw">if </span>cj == <span class="number">0 </span>{
+<a href=#60 id=60 data-nosnippet>60</a>                <span class="kw">continue</span>;
+<a href=#61 id=61 data-nosnippet>61</a>            }
+<a href=#62 id=62 data-nosnippet>62</a>            <span class="kw">for </span>(i, m) <span class="kw">in </span>a.column(g, j) {
+<a href=#63 id=63 data-nosnippet>63</a>                <span class="kw">let </span>mp = rational_mod_p(<span class="kw-2">&amp;</span>m, p)<span class="question-mark">?</span>;
+<a href=#64 id=64 data-nosnippet>64</a>                next[i] = add_mod(next[i], mul_mod(cj, mp, p), p);
+<a href=#65 id=65 data-nosnippet>65</a>            }
+<a href=#66 id=66 data-nosnippet>66</a>        }
+<a href=#67 id=67 data-nosnippet>67</a>        cur = next;
+<a href=#68 id=68 data-nosnippet>68</a>    }
+<a href=#69 id=69 data-nosnippet>69</a>    <span class="prelude-val">Some</span>(cur)
+<a href=#70 id=70 data-nosnippet>70</a>}
+</code></pre></div></section></main></body></html>

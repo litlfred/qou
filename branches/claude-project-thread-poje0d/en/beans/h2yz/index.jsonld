@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "h2yz",
+  "dcterms:title": "de-axiom BreitWheelerPairProduction — derive NF coeffs from σ₀² Hecke reduction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:10:20Z",
+  "dcterms:modified": "2026-07-06T04:44:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/h2yz--de-axiom-breitwheelerpairproduction-derive-nf-coef.md"
+  },
+  "dcterms:description": "MED. Derive nfSigma=q−q⁻¹, nfConst=1 from an actual σ₀² reduction (cf. TransferMatrixOperator), not as defs."
+}

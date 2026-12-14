@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e2gh",
+  "dcterms:title": "Settle conj:linear-spectral-measure: Linear spectral measure of the production pair weight",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:39:25Z",
+  "dcterms:modified": "2026-12-07T23:39:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dtrs/",
+    "dcterms:identifier": "qou-dtrs",
+    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e2gh--settle-conjlinear-spectral-measure-linear-spectral.md"
+  },
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/linear-spectral-measure.ts` (conj:linear-spectral-measure, \"Linear spectral measure of the production pair weight\"). Lean carrier: `QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1wcu",
+  "dcterms:title": "W8: library Lean — formal Laurent residue-of-exact-form (QOU/Mathlib)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T21:32:19Z",
+  "dcterms:modified": "2026-11-20T08:27:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1wcu--w8-library-lean-formal-laurent-residue-of-exact-fo.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-17 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Round 58 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8276 (`1909a7bd3bec6ebbdc594cc42f836c8a59fb6451`)\n- **Module:** `QOU.Foundations.IsotypicBlockSpolyLaurentHolonomy` (`folio/quantum-observable-universe/lean/QOU/Foundations/IsotypicBlockSpolyLaurentHolonomy.lean`), wired into `QOU.lean`.\n- **Theorem:** `laurent_residue_exact_zero_and_linear` — proves formal Laurent residue vanishing on exact differentials `laurentRes (laurentDeriv f) = 0`, `R`-linearity, and invariance of `laurentRes` under adding exact differentials `ω + d(f)` over generic `CommRingCarrier R`, verified at 80 dps in `isotypic-block-spoly-laurent-holonomy.witness.json`.\n- **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.\n\n## 2026-11-20 — W10 (qou-c8p8 workstream)\n\nStalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.\n\nSubject proved on main: `fresidue_fderiv` (Mathlib/FormalLaurentResidue.lean:49), plus `fresidue_jet_succ`, `fresidue_sum_jet_succ`. Re-checked 2026-11-20, generic `[CommRing R]`, axioms clean."
+}

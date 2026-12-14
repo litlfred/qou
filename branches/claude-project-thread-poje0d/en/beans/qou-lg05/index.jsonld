@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lg05",
+  "dcterms:title": "LG-5: Mass Analysis (mass-theory) Part B Semantic Lean Upgrades (54 blocks, m*-z*)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T19:55:00Z",
+  "dcterms:modified": "2026-11-19T19:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lg99/",
+    "dcterms:identifier": "qou-lg99",
+    "dcterms:title": "Epic: Corpus-Wide Semantic Lean Gap Elimination (351 flagged provable blocks + 5 conjecture refs across LG-1..LG-8)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lg05--lg-5-mass-analysis-mass-theory-part-b-semantic-lean.md"
+  },
+  "dcterms:description": "Upgrade the remaining 54 flagged `.lean` files in `folio/quantum-observable-universe/mass-theory/` (`m*` through `z*`), replacing tiny scalar/re-export stubs and self-assuming `Context` classes with genuine algebraic/polynomial/matrix theorems."
+}

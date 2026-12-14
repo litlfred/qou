@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:alpha-cluster-dumbbell-and-halo-geometry</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:alpha-cluster-dumbbell-and-halo-geometry",
+  "kind": "proposition",
+  "title": "Pre-fibre $\\Lambda_{\\mathrm{FCC}}$ few-body $\\alpha$-cluster simplicial census, touching-tetrahedra $2\\alpha$ dumb-bell barrier cube law, Wildermuth--Lane--Thomas resonance threshold factorization, and ${}^6\\mathrm{Li} / {}^{12}\\mathrm{C} / {}^{16}\\mathrm{O}$ hinge scaling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola",
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-alpha-cluster-dumbbell-and-halo-geometry"
+  ],
+  "cites": [
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/saito1969",
+    "references/teichmann-wigner1952",
+    "references/lane-thomas1958",
+    "references/gamow1928"
+  ],
+  "tags": [
+    "alpha-clustering",
+    "ikeda-diagram",
+    "halo-nuclei",
+    "beryllium-8",
+    "lithium-6",
+    "carbon-12",
+    "r-matrix",
+    "fcc-lattice"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package",
+  "text": "alpha-cluster-dumbbell-and-halo-geometry.md",
+  "leanSource": "alpha-cluster-dumbbell-and-halo-geometry.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:alpha-cluster-dumbbell-and-halo-geometry</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:alpha-cluster-dumbbell-and-halo-geometry">en/quantum-observable-universe/#prop:alpha-cluster-dumbbell-and-halo-geometry</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Pre-fibre <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> few-body <code class="language-math math-inline">\alpha</code>-cluster simplicial census, touching-tetrahedra <code class="language-math math-inline">2\alpha</code> dumb-bell barrier cube law, Wildermuth--Lane--Thomas resonance threshold factorization, and <code class="language-math math-inline">{}^6\mathrm{Li} / {}^{12}\mathrm{C} / {}^{16}\mathrm{O}</code> hinge scaling.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. On the face-centered cubic sublattice <code class="language-math math-inline">\Lambda_{\mathrm{FCC}} = \{(x, y, z) \in \mathbb{Z}^3 : x + y + z \equiv 0 \pmod 2\}</code> equipped with the nearest-neighbour bond metric <code class="language-math math-inline">\lVert u - v \rVert_2^2 = 2</code> and proper <code class="language-math math-inline">3</code>-edge-colouring bond cap <code class="language-math math-inline">n_{\mathrm{Tait}}(A) = \min\bigl(\binom{A}{2},\, 3\lfloor A / 2\rfloor\bigr)</code>, write <code class="language-math math-inline">(V, E, F, T, O)</code> for the counts of distinct sites, nearest-neighbour edges, equilateral triangles (<code class="language-math math-inline">K_3</code>), regular <code class="language-math math-inline">\alpha</code>-tetrahedra (<code class="language-math math-inline">K_4</code>), and regular six-vertex octahedral cages (<code class="language-math math-inline">K_{2,2,2}</code>) induced by a finite site configuration, and let <code class="language-math math-inline">\mathcal{T}_\alpha := [(0,0,0), (0,1,1), (1,0,1), (1,1,0)] \subset \Lambda_{\mathrm{FCC}}</code> denote the fundamental <code class="language-math math-inline">K_4</code> <code class="language-math math-inline">\alpha</code>-tetrahedron [@ikeda-takigawa-horiuchi1968]:</p>
+<ol>
+<li>
+<p>(<code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> few-body simplicial census and octahedral void dichotomy across <code class="language-math math-inline">A = 2\dots 16</code>.) <em>Coordinate reduction modulo <code class="language-math math-inline">2</code> maps <code class="language-math math-inline">\mathcal{T}_\alpha</code> bijectively onto the four even-parity <code class="language-math math-inline">(\mathbb{Z}/2\mathbb{Z})^2</code> Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> spin--isospin cosets; the dimer <code class="language-math math-inline">[(0,0,0),(0,1,1)]</code>, triangle <code class="language-math math-inline">[(0,0,0),(0,1,1),(1,0,1)]</code>, and tetrahedron <code class="language-math math-inline">\mathcal{T}_\alpha</code> satisfy <code class="language-math math-inline">(V, E, F, T, O) = (2, 1, 0, 0, 0)</code>, <code class="language-math math-inline">(3, 3, 1, 0, 0)</code>, and <code class="language-math math-inline">(4, 6, 4, 1, 0)</code>, and for any <code class="language-math math-inline">r_{K_4} \in R</code> the cleared <code class="language-math math-inline">\partial\Delta^3</code> <code class="language-math math-inline">2</code>-complex Yekutieli Stokes cheek combination obeys <code class="language-math math-inline">4 r_{K_4} + 2(r_{K_4} - 6) = 6(r_{K_4} - 2)</code>. At <code class="language-math math-inline">A = 6</code> (<code class="language-math math-inline">{}^6\mathrm{Li}</code>), the vertex-tethered <code class="language-math math-inline">\alpha + d</code> halo <code class="language-math math-inline">\mathcal{T}_\alpha \cup \{(-1,-1,0), (-1,0,-1)\}</code> (<code class="language-math math-inline">K_4 \vee_{v_0} K_3</code>) has <code class="language-math math-inline">(V, E, F, T, O) = (6, 9, 5, 1, 0)</code>, saturating <code class="language-math math-inline">E = 9 = n_{\mathrm{Tait}}(6)</code> with <code class="language-math math-inline">T = 1 = \lfloor 6 / 4 \rfloor</code> and <code class="language-math math-inline">O = 0</code>, whereas the compact regular octahedron has <code class="language-math math-inline">(6, 12, 8, 0, 1)</code> (<code class="language-math math-inline">O = 1</code>, <code class="language-math math-inline">E = 12 > n_{\mathrm{Tait}}(6)</code>) and the edge-glued radial bitetrahedron has <code class="language-math math-inline">(6, 11, 8, 2, 0)</code> (<code class="language-math math-inline">T = 2 > \lfloor 6 / 4 \rfloor</code>). Across <code class="language-math math-inline">4n</code> cluster configurations [@ikeda-takigawa-horiuchi1968], the touching <code class="language-math math-inline">2\alpha</code> dumb-bell <code class="language-math math-inline">\mathcal{T}_\alpha \cup (\mathcal{T}_\alpha + (3,1,0))</code> (<code class="language-math math-inline">{}^8\mathrm{Be}</code>) has <code class="language-math math-inline">(8, 12, 8, 2, 0)</code> with <code class="language-math math-inline">E = 12 = n_{\mathrm{Tait}}(8) = 2\,n_{\mathrm{Tait}}(4)</code> (<code class="language-math math-inline">0</code> excess Tait bonds), the Sierpiński corner-hinged <code class="language-math math-inline">3\alpha</code> triangle <code class="language-math math-inline">\bigcup_{s \in \{(0,2,2),(2,0,2),(2,2,0)\}}(\mathcal{T}_\alpha + s)</code> and antiparallel double-hinged <code class="language-math math-inline">C_3</code> <code class="language-math math-inline">3\alpha</code> ring <code class="language-math math-inline">\bigcup_{s \in \{(-1,0,1),(1,-1,0),(0,1,-1)\}}(\mathcal{T}_\alpha + s)</code> (<code class="language-math math-inline">{}^{12}\mathrm{C}</code>) have <code class="language-math math-inline">(12, 21, 12, 3, 0)</code> and <code class="language-math math-inline">(12, 24, 16, 3, 0)</code>, and the Sierpiński <code class="language-math math-inline">4\alpha</code> tetrahedral ring <code class="language-math math-inline">\mathcal{T}_\alpha \cup \bigcup_{s \in \{(0,2,2),(2,0,2),(2,2,0)\}}(\mathcal{T}_\alpha + s)</code> (<code class="language-math math-inline">{}^{16}\mathrm{O}</code>) has <code class="language-math math-inline">(16, 30, 16, 4, 0)</code> — each with <code class="language-math math-inline">O = 0</code> octahedral cages, in contrast to the greedy radial bulk clusters at <code class="language-math math-inline">A = 8, 12, 16</code> which have <code class="language-math math-inline">(8, 18, 14, 2, 1)</code>, <code class="language-math math-inline">(12, 32, 27, 4, 2)</code>, and <code class="language-math math-inline">(16, 48, 44, 7, 4)</code> (<code class="language-math math-inline">O = 1, 2, 4</code>).</em></p>
+</li>
+<li>
+<p>(Touching-tetrahedra <code class="language-math math-inline">2\alpha</code> dumb-bell barrier cube law and radical-free rational enclosure.) <em>For any <code class="language-math math-inline">R_\alpha, R_{\alpha\alpha}, R_8, V_{\mathrm{dumb}}, V_{\mathrm{sph}}, c_{\mathrm{EM}} \in R</code> satisfying the touching dumb-bell contact relation <code class="language-math math-inline">R_{\alpha\alpha} = 2 R_\alpha</code>, the equal-volume single-sphere collapse relation <code class="language-math math-inline">R_8^3 = 2 R_\alpha^3</code>, and the cleared Coulomb peak relations <code class="language-math math-inline">R_{\alpha\alpha} V_{\mathrm{dumb}} = c_{\mathrm{EM}}</code> and <code class="language-math math-inline">R_8 V_{\mathrm{sph}} = c_{\mathrm{EM}}</code>, one has</em></p>
+<pre><code class="language-math math-display">  R_{\alpha\alpha}^3 = 4 R_8^3
+  \qquad\text{and}\qquad
+  R_8^3\bigl(V_{\mathrm{sph}}^3 - 4 V_{\mathrm{dumb}}^3\bigr) = 0.</code></pre>
+<p><em>If <code class="language-math math-inline">R</code> carries a strict linear order making it a strict ordered commutative ring and <code class="language-math math-inline">R_\alpha, R_8, V_{\mathrm{dumb}}, V_{\mathrm{sph}} > 0</code>, then</em></p>
+<pre><code class="language-math math-display">  1587\,R_8 &#x3C; 1000\,R_{\alpha\alpha} &#x3C; 1588\,R_8
+  \qquad\text{and}\qquad
+  1587\,V_{\mathrm{dumb}} &#x3C; 1000\,V_{\mathrm{sph}} &#x3C; 1588\,V_{\mathrm{dumb}}.</code></pre>
+</li>
+<li>
+<p>(Wildermuth <code class="language-math math-inline">2n_r + L = 4</code> zero-point cluster quantum and Lane--Thomas R-matrix threshold factorization.) <em>Under Pauli exclusion between two <code class="language-math math-inline">(0s)^4</code> <code class="language-math math-inline">\alpha</code>-clusters [@saito1969; @ikeda-takigawa-horiuchi1968], promoting four nucleons to the <code class="language-math math-inline">0p</code> shell fixes <code class="language-math math-inline">N_{\mathrm{Wild}} = 2n_r + L = 4</code> oscillator quanta and three-dimensional mean-square radius weight <code class="language-math math-inline">w_{\mathrm{Wild}} := 2 N_{\mathrm{Wild}} + 3 = 11</code>. For any <code class="language-math math-inline">\mu, r_{\mathrm{ch}}, \hbar_{\mathrm{sq}}, \gamma_W^2, \hbar\omega, \Delta_S, \Gamma_{\mathrm{obs}}, P_0, \Gamma_{\mathrm{asym}}, k, e_{2G} \in R</code> satisfying the cleared Teichmann--Wigner single-cluster reduced-width sum rule <code class="language-math math-inline">2\mu r_{\mathrm{ch}}^2 \gamma_W^2 = 3\hbar_{\mathrm{sq}}</code> [@teichmann-wigner1952], the cleared Wildermuth oscillator relation <code class="language-math math-inline">2\mu r_{\mathrm{ch}}^2 \hbar\omega = w_{\mathrm{Wild}}\hbar_{\mathrm{sq}}</code>, the cleared Lane--Thomas R-matrix resonance width <code class="language-math math-inline">(1 + \Delta_S)\Gamma_{\mathrm{obs}} = 2 P_0 \gamma_W^2</code> [@lane-thomas1958], and the cleared classical asymptotic-velocity Gamow assault width <code class="language-math math-inline">2\mu r_{\mathrm{ch}}\Gamma_{\mathrm{asym}} = \hbar_{\mathrm{sq}} k e_{2G}</code> [@gamow1928], one has</em></p>
+<pre><code class="language-math math-display">  11\bigl(2\mu r_{\mathrm{ch}}^2 \gamma_W^2\bigr) = 3\bigl(2\mu r_{\mathrm{ch}}^2 \hbar\omega\bigr)
+  \qquad\text{and}\qquad
+  (2\mu r_{\mathrm{ch}})\Bigl((k r_{\mathrm{ch}})\bigl((1 + \Delta_S)\Gamma_{\mathrm{obs}}\bigr)e_{2G} - 6 P_0 \Gamma_{\mathrm{asym}}\Bigr) = 0.</code></pre>
+</li>
+<li>
+<p>(Cluster port conservation, <code class="language-math math-inline">{}^6\mathrm{Li}</code> halo <code class="language-math math-inline">p + {}^6\mathrm{Li}</code> fusion sign criterion, and Ikeda <code class="language-math math-inline">N_\alpha</code>-hinge threshold laws.) <em>Over any strict ordered commutative ring <code class="language-math math-inline">R</code>, attaching <code class="language-math math-inline">d_{\mathrm{hinge}} \ge 1</code> inter-cluster bonds of weight <code class="language-math math-inline">b > 0</code> to a degree-<code class="language-math math-inline">3</code> corner vertex of <code class="language-math math-inline">K_4</code> produces a strictly positive cleared global-cap deficit <code class="language-math math-inline">(3 + d_{\mathrm{hinge}})(3b) - 3(3b) = 3 d_{\mathrm{hinge}} b > 0</code>. Defining <code class="language-math math-inline">S_d(B_2, B_4, B_6) := B_6 - B_4 - B_2</code> and <code class="language-math math-inline">Q_{p+{}^6\mathrm{Li}}(B_3, B_4, B_6) := B_3 + B_4 - B_6</code>, one has identically <code class="language-math math-inline">Q_{p+{}^6\mathrm{Li}}(B_3, B_4, B_6) = (B_3 - B_2) - S_d(B_2, B_4, B_6)</code>, so <code class="language-math math-inline">{}^6\mathrm{Li}</code> is simultaneously bound against <code class="language-math math-inline">\alpha + d</code> breakup (<code class="language-math math-inline">S_d > 0</code>) and exothermic in <code class="language-math math-inline">p + {}^6\mathrm{Li} \to {}^3\mathrm{He} + {}^4\mathrm{He}</code> (<code class="language-math math-inline">Q_{p+{}^6\mathrm{Li}} > 0</code>) if and only if <code class="language-math math-inline">0 &#x3C; S_d &#x3C; B_3 - B_2</code> (whereas <code class="language-math math-inline">S_d > B_3 - B_2</code> forces <code class="language-math math-inline">Q_{p+{}^6\mathrm{Li}} &#x3C; 0</code>). Finally, for the Ikeda <code class="language-math math-inline">N_\alpha</code>-cluster clique-hinge functional <code class="language-math math-inline">B_{\mathrm{cl}}(N_\alpha) := N_\alpha B_\alpha + h(N_\alpha)(2 b_{\mathrm{pair}}) - \binom{N_\alpha}{2} V_{\mathrm{coul}}</code> in <code class="language-math math-inline">R</code> with <code class="language-math math-inline">h(2) = 0</code> (from <code class="language-math math-inline">n_{\mathrm{Tait}}(8) = 2\,n_{\mathrm{Tait}}(4)</code>) and <code class="language-math math-inline">h(N_\alpha) = \binom{N_\alpha}{2}</code> for <code class="language-math math-inline">N_\alpha \ge 3</code>,</em></p>
+<pre><code class="language-math math-display">  B_{\mathrm{cl}}(2) - 2 B_\alpha = -V_{\mathrm{coul}}, \qquad
+  B_{\mathrm{cl}}(3) - 3 B_\alpha = 3(2 b_{\mathrm{pair}} - V_{\mathrm{coul}}), \qquad
+  B_{\mathrm{cl}}(4) - 4 B_\alpha = 6(2 b_{\mathrm{pair}} - V_{\mathrm{coul}}) = 2\bigl(B_{\mathrm{cl}}(3) - 3 B_\alpha\bigr),</code></pre>
+<p><em>and the <code class="language-math math-inline">\alpha</code>-separation excess <code class="language-math math-inline">B_{\mathrm{cl}}(4) - B_{\mathrm{cl}}(3) - B_\alpha</code> equals <code class="language-math math-inline">B_{\mathrm{cl}}(3) - 3 B_\alpha</code>.</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:alpha-cluster-dumbbell-and-halo-geometry</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Pre-fibre $\Lambda_{\mathrm{FCC}}$ few-body $\alpha$-cluster simplicial census, touching-tetrahedra $2\alpha$ dumb-bell barrier cube law, Wildermuth--Lane--Thomas resonance threshold factorization, and ${}^6\mathrm{Li} / {}^{12}\mathrm{C} / {}^{16}\mathrm{O}$ hinge scaling</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization</li><li>papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola</li><li>papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-alpha-cluster-dumbbell-and-halo-geometry</dd>
+<dt>cites</dt><dd><ul><li>references/ikeda-takigawa-horiuchi1968</li><li>references/saito1969</li><li>references/teichmann-wigner1952</li><li>references/lane-thomas1958</li><li>references/gamow1928</li></ul></dd>
+<dt>tags</dt><dd><ul><li>alpha-clustering</li><li>ikeda-diagram</li><li>halo-nuclei</li><li>beryllium-8</li><li>lithium-6</li><li>carbon-12</li><li>r-matrix</li><li>fcc-lattice</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package</dd>
+<dt>text</dt><dd>alpha-cluster-dumbbell-and-halo-geometry.md</dd>
+<dt>leanSource</dt><dd>alpha-cluster-dumbbell-and-halo-geometry.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

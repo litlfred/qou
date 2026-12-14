@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-undc",
+  "dcterms:title": "KZPullbackGenerators n=3: parked alternatives B (construct substrate connection as KZ pull-back) and C (common conjugator for all lassos)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-03T22:42:44Z",
+  "dcterms:modified": "2026-12-03T22:42:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-undc--kzpullbackgenerators-n3-parked-alternatives-b-cons.md"
+  },
+  "dcterms:description": "Owner chose A on 2026-12-03 (~22:40Z): KZPullbackGenerators stays the single compiled open input for n = 3 (no instance). Parked alternatives from the card:\n- B: construct the connection. Build the substrate connection as the KZ pull-back in a research thread; may not close.\n- C: seek a common conjugator. Probe for one conjugator for all lassos, which would give the braid relation; current data says the lassos' conjugators differ.\nContext: PR #11127, docs/audits/2026-12-03-triple-collision-residue-eigenvalue-route.md, docs/coordination/owner-rulings.md (2026-12-03 rows). Not a blocker on the mass path (Deligne FF and global KZ are off-path, PR #10934).\n\n## 2026-12-04 — the class is equivalent to the Hecke quadratic (PR #11174, issue #11169)\nLean (sorry-free): `KZPullbackGenerators.iff_quad` (class ↔ ∀ i, T.g i² = h•T.g i + 1, via k := T.g i, u := 1), `of_heckeMonodromy`, `laurentModel` (rank-one Laurent tower inhabits it; theorem, not instance). So the named open content (substrate connection = pulled-back sl2 KZ) is not encoded in the type; B stays blocked on a framework connection object (qou-d0qq 2026-10-11); C is equivalent to the braid relation. Owner card pending: strengthen / keep / retire. Bean stays OPEN. Audit docs/audits/2026-12-04-kz-pullback-generators-equivalent-to-quad.md.\n\n## 2026-12-04 — owner chose STRENGTHEN; KZPullbackGeneratorsKZ (PR #11176)\nNew class ties phi(T.g (iota j)) to a conjugate of kzGen3 c t j = kzHeckeRep 2 c t (sigma_j) (KZ monodromy on V⊗3). Derived sorry-free: kzGen3_quad, kzGen3_braid, image_quad, image_braid_of_common. No substrate instance; the remaining open content is a framework connection realising phi (qou-d0qq). Bean stays OPEN."
+}

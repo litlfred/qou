@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tetrahedral-simplicial-network-saturation",
+  "kind": "proposition",
+  "title": "Tree saturation bound, unit-cube FCC $q$-tetrahedral hinges, three-dimensional simplicial saturation laws, and Kirchhoff resolvent ceiling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge",
+    "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tetrahedral-simplicial-network-saturation"
+  ],
+  "cites": [
+    "references/weyl1923",
+    "references/lyons-peres2016",
+    "references/wigner1937",
+    "references/kenyon2002",
+    "references/turaev-viro1992"
+  ],
+  "tags": [
+    "electrical-network",
+    "simplicial-complex",
+    "nuclear-binding",
+    "fcc-lattice",
+    "turaev-viro",
+    "wigner-su4"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation",
+  "text": "tetrahedral-simplicial-network-saturation.md",
+  "leanSource": "tetrahedral-simplicial-network-saturation.lean",
+  "provenance": "authored"
+}

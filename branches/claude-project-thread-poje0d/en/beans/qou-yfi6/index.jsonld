@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yfi6",
+  "dcterms:title": "verify_c_color_swap.py: numeric probe at q0 of weight-tensor invariance under flavor conjugation (NOT Hecke-generator invariance — that leg is vacuous)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:24:28Z",
+  "dcterms:modified": "2026-08-01T10:51:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yfi6--verify-c-color-swappy-numeric-probe-at-q0-of-weigh.md"
+  },
+  "dcterms:description": ""
+}

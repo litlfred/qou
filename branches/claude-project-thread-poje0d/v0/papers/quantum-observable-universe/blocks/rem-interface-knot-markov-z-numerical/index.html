@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:interface-knot-markov-z-numerical</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-interface-knot-markov-z-numerical",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:interface-knot-markov-z-numerical",
+  "kind": "remark",
+  "title": "Evaluation of the interface-knot factorisation at $q_0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-interface-knot-markov-z"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-interface-knot-markov-z",
+  "text": "interface-knot-markov-z-numerical.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-interface-knot-markov-z-numerical/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:interface-knot-markov-z-numerical</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-interface-knot-markov-z-numerical</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:interface-knot-markov-z-numerical">en/quantum-observable-universe/#rem:interface-knot-markov-z-numerical</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Evaluation of the interface-knot factorisation at <code class="language-math math-inline">q_0</code>.</strong> The values below evaluate <a href="../../../../../en/quantum-observable-universe/#prop:interface-knot-markov-z">the interface-knot factorisation</a> at <code class="language-math math-inline">q = q_0</code>; they illustrate the identity and are not part of its proof.</p>
+<h3>Evaluation of the full trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code> (four atoms)</h3>
+<p>The Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> is evaluated as <code class="language-math math-inline">\sum_\lambda y_\lambda\,\chi_\lambda</code> with the
+two-row weights at <code class="language-math math-inline">z = q^3/(q^2+1)</code> and Hoefsmit characters evaluated to fifty
+digits at <code class="language-math math-inline">q_0</code>, the value of <code class="language-math math-inline">q</code> fixed by a measured mass, for <code class="language-math math-inline">H_n</code> with
+<code class="language-math math-inline">n \in \{6, 9, 12\}</code>; averaged letters are expanded by linearity, and the
+result agrees with the trace computed by Markov ascent. Census word (<code class="language-math math-inline">p</code>-<code class="language-math math-inline">n</code> interface <code class="language-math math-inline">=\sigma_g</code>, as listed below):</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th align="center"><code class="language-math math-inline">A</code></th>
+<th align="center"><code class="language-math math-inline">p_+</code></th>
+<th align="center"><code class="language-math math-inline">p_-</code></th>
+<th align="right"><code class="language-math math-inline">\mathrm{tr}_M^{\mathrm{FULL}}/\mathrm{tr}_M^{\mathrm{CONSTIT}}</code></th>
+<th align="right">predicted <code class="language-math math-inline">z^{p_+}(z-h)^{p_-}</code></th>
+<th align="right">rel. err.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td align="center">2</td>
+<td align="center">1</td>
+<td align="center">0</td>
+<td align="right">0.61268804</td>
+<td align="right">0.61268804</td>
+<td align="right"><code class="language-math math-inline">4\times10^{-51}</code></td>
+</tr>
+<tr>
+<td>T</td>
+<td align="center">3</td>
+<td align="center">1</td>
+<td align="center">1</td>
+<td align="right">0.24729789</td>
+<td align="right">0.24729789</td>
+<td align="right"><code class="language-math math-inline">2\times10^{-50}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{3}</code>He</td>
+<td align="center">3</td>
+<td align="center">2</td>
+<td align="center">0</td>
+<td align="right">0.37538663</td>
+<td align="right">0.37538663</td>
+<td align="right"><code class="language-math math-inline">3\times10^{-50}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{4}</code>He</td>
+<td align="center">4</td>
+<td align="center">2</td>
+<td align="center">1</td>
+<td align="right">0.15151646</td>
+<td align="right">0.15151646</td>
+<td align="right"><code class="language-math math-inline">4\times10^{-51}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The canonical word carries the bar-invariant colour-weighted <code class="language-math math-inline">p</code>-<code class="language-math math-inline">n</code> letter
+<code class="language-math math-inline">\sigma_g - h(\tfrac12 - \tfrac{\delta}{4})</code> instead of <code class="language-math math-inline">\sigma_g</code>; with that factor in
+place of <code class="language-math math-inline">z</code> the ratios are <code class="language-math math-inline">\approx 0.50822979</code>, <code class="language-math math-inline">0.20513564</code>, <code class="language-math math-inline">0.31138631</code> and
+<code class="language-math math-inline">0.12568415</code>, again equal to the predicted product to <code class="language-math math-inline">\le 5\times10^{-50}</code> (and
+likewise for the colour-blind <code class="language-math math-inline">\sigma_g - h/2</code>). So the identity (<code class="language-math math-inline">\star</code>) is
+reproduced at <code class="language-math math-inline">z = q^3/(q^2+1)</code> on each of these words to within <code class="language-math math-inline">10^{-50}</code>.</p>
+<h3>Constit-side companion identity (conjectural)</h3>
+<p>The factorisation <code class="language-math math-inline">(\star)</code> isolates the <strong>interface</strong> contribution
+to the <code class="language-math math-inline">\mathrm{tr}_M</code> ratio.  The complementary <strong>constit</strong> factor —
+<code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_K^{\mathrm{vac}})</code> at varying <code class="language-math math-inline">Z</code> — admits its own
+clean categorical form at the aether point:</p>
+<pre><code class="language-math math-display">  \frac{\mathrm{tr}_M\!\bigl(\beta_{(Z+1, N)}^{\mathrm{constit}}\bigr)}
+       {\mathrm{tr}_M\!\bigl(\beta_{(Z, N)}^{\mathrm{constit}}\bigr)}
+  \;=\; (2q - 1) \,+\, O(h^4)
+  \quad\text{at }q_0.</code></pre>
+<p>This is the content of
+the conjectured constituent factor <code class="language-math math-inline">2q - 1</code>, which agrees to <code class="language-math math-inline">0.033\%</code> at the
+half-argument weight <code class="language-math math-inline">\sqrt{q}/(q+1)</code> on the grouped intra-nucleon word.</p>
+<p><strong>The step does not survive at <code class="language-math math-inline">z = q^3/(q^2+1)</code>.</strong> The constituent product is
+multiplicative over disjoint strand blocks (by the block-multiplicativity lemma of the proposition), so the constituent
+step is the single-proton trace <code class="language-math math-inline">\mathrm{tr}_M(\beta_p)</code>. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> and
+<code class="language-math math-inline">q_0</code> this is <code class="language-math math-inline">\approx 0.62932840</code> on the canonical (alternating) word and
+<code class="language-math math-inline">\approx 1.14575969</code> on the grouped word, against <code class="language-math math-inline">2q_0 - 1 \approx 1.21995717</code>:
+misses of <code class="language-math math-inline">48.4\%</code> and <code class="language-math math-inline">6.1\%</code>. The full per-<code class="language-math math-inline">Z</code> step on the canonical word is
+correspondingly <code class="language-math math-inline">\approx 0.38558198</code>, not <code class="language-math math-inline">q^3(2q-1)/(q^2+1) \approx 0.7475</code>. So the identification <code class="language-math math-inline">(2q-1)</code> for the constituent factor does not
+hold at <code class="language-math math-inline">z = q^3/(q^2+1)</code> for either intra-nucleon ordering; it says nothing about
+whether some other closed form describes the per-<code class="language-math math-inline">Z</code> step.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/interface-knot-markov-z-numerical.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/interface-knot-markov-z-numerical.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:interface-knot-markov-z-numerical</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Evaluation of the interface-knot factorisation at $q_0$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-interface-knot-markov-z</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-interface-knot-markov-z</dd>
+<dt>text</dt><dd>interface-knot-markov-z-numerical.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

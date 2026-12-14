@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-from-channel-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wigner-coefficient-from-channel-split",
+  "kind": "proposition",
+  "title": "The isospin coefficient of the contact energy from the spin--isospin channel split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spin-isospin-edge-channel-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wigner-coefficient-from-channel-split"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "wigner-su4",
+    "spin-isospin",
+    "symmetry-energy",
+    "bond-network"
+  ],
+  "leanRef": "qou:QOU.Nuclear.WignerCoefficientFromChannelSplit.contact_energy",
+  "text": "wigner-coefficient-from-channel-split.md",
+  "leanSource": "wigner-coefficient-from-channel-split.lean",
+  "provenance": "authored"
+}

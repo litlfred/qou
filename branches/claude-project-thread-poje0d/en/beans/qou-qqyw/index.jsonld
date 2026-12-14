@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qqyw",
+  "dcterms:title": "Lean: Jones-Wenzl projectors are bar-invariant for every colour k (general-k step of the P_f reduction)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-11-30T23:11:33Z",
+  "dcterms:modified": "2026-11-30T23:11:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx2/",
+    "dcterms:identifier": "qou-mfx2",
+    "dcterms:title": "EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qqyw--lean-jones-wenzl-projectors-are-bar-invariant-for.md"
+  },
+  "dcterms:description": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: prop:mtower-radial-trace-log (PR #10541): the general-k step is argued in prose. Lean has only e (bar_tl_generator) and P_2 (bar_P2), QOU/MassTheory/MTower/BarCovariance.lean. Task: prove by the JW recursion in the corpus TL algebra.\n\n2026-11-30 23:20Z: F8 proved the general-k step in Lean: QOU.MTower.JonesWenzlBar.bar_jw (QOU/MassTheory/MTower/JonesWenzlBar.lean, draft PR #10546, no sorry), over rings where the [k+1] are units. On merge: replace \"argued in prose\" in prop:mtower-radial-trace-log with this citation, then close this bean.\n\n2026-11-30: DONE by F8 PR #10546, QOU.MTower.JonesWenzlBar.bar_jw (QOU/MassTheory/MTower/JonesWenzlBar.lean, no sorry; [k+1] units). Remaining: cite it in prop:mtower-radial-trace-log after #10546 merges (tracked in F9 check-in)."
+}

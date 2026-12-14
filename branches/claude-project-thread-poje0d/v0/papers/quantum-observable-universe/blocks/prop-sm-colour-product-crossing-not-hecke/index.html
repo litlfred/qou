@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:sm-colour-product-crossing-not-hecke</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-colour-product-crossing-not-hecke",
+  "kind": "proposition",
+  "title": "A product of two Hecke crossings is cubic, not Hecke",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-homfly-level-three"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "color",
+    "hecke"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic",
+  "text": "sm-colour-product-crossing-not-hecke.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:sm-colour-product-crossing-not-hecke</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:sm-colour-product-crossing-not-hecke">en/quantum-observable-universe/#prop:sm-colour-product-crossing-not-hecke</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.15</span> <strong>A product of two Hecke crossings is cubic, not Hecke.</strong> <strong>Proposition.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R</code> a unit with inverse <code class="language-math math-inline">q^{-1}</code>, and let
+<code class="language-math math-inline">a, b \in R</code> each satisfy the Hecke relation
+<code class="language-math math-inline">(\sigma - q)(\sigma + q^{-1}) = 0</code>. Then</em></p>
+<ol>
+<li><em>the product <code class="language-math math-inline">ab</code> satisfies the cubic relation
+<code class="language-math math-inline">(x - q^2)(x + 1)(x - q^{-2}) = 0</code>;</em></li>
+<li><em>in the diagonal model on <code class="language-math math-inline">R^3</code> with <code class="language-math math-inline">a = (q, q, -q^{-1})</code> and <code class="language-math math-inline">b = (q, -q^{-1}, -q^{-1})</code>,
+if <code class="language-math math-inline">R</code> is nonzero and <code class="language-math math-inline">q^2 + 1</code>, <code class="language-math math-inline">q^2 - q^{-2}</code> and <code class="language-math math-inline">1 + q^{-2}</code> are units, then <code class="language-math math-inline">ab</code>
+satisfies no monic quadratic relation with coefficients in <code class="language-math math-inline">R</code>. In particular <code class="language-math math-inline">ab</code> does
+not satisfy the Hecke relation, which is the monic quadratic with <code class="language-math math-inline">c = q^{-1} - q</code> and
+<code class="language-math math-inline">d = -1</code>.</em></li>
+</ol>
+<p>Working in a commutative ring loses nothing: two crossings on different tensor factors commute,
+so they generate a commutative algebra. The three unit conditions hold exactly when <code class="language-math math-inline">q^4 - 1</code>
+is a unit, since <code class="language-math math-inline">q^2 - q^{-2} = q^{-2}(q^4 - 1)</code> and <code class="language-math math-inline">1 + q^{-2} = q^{-2}(q^2 + 1)</code>.</p>
+<p>This is the test of the product reading of colour and flavour. Let <code class="language-math math-inline">\check R_2</code> be the Hecke
+crossing on <code class="language-math math-inline">\mathbb C^2 \otimes \mathbb C^2</code> (the flavour factor, standard <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>
+R-matrix composed with the flip) and <code class="language-math math-inline">\check R_3</code> the Hecke crossing on
+<code class="language-math math-inline">\mathbb C^3 \otimes \mathbb C^3</code> (the colour factor). Each has eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>:
+<code class="language-math math-inline">\check R_2</code> with multiplicities 3 and 1, <code class="language-math math-inline">\check R_3</code> with 6 and 3. After reordering
+<code class="language-math math-inline">V \otimes W \otimes V \otimes W \cong V \otimes V \otimes W \otimes W</code>, the crossing of the
+product strand <code class="language-math math-inline">\mathbb C^2 \otimes \mathbb C^3</code> is <code class="language-math math-inline">\check R_2 \otimes \check R_3</code>. Its two
+factors commute, and on joint eigenvectors it takes all three products of eigenvalues; the
+diagonal model of part 2 is its restriction to three such eigenvectors. Part 1
+says it obeys a relation of degree three, and part 2 says that degree three is needed. So the
+product strand does not carry a generator of one Hecke tower, and the one Ocneanu trace of
+<a href="../../../../../en/quantum-observable-universe/sm-colour-homfly-level-three.md">prop:sm-colour-homfly-level-three</a> does not apply to it
+directly.</p>
+<p><strong>Proof.</strong> The eigenvalues explain both parts. Each factor has eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>,
+so the product has eigenvalues <code class="language-math math-inline">q \cdot q = q^2</code>, <code class="language-math math-inline">q \cdot (-q^{-1}) = -1</code> and
+<code class="language-math math-inline">(-q^{-1})(-q^{-1}) = q^{-2}</code>.</p>
+<p>For part 1 no eigenvectors are needed. The cubic in <code class="language-math math-inline">ab</code> lies in the ideal generated by the two
+Hecke relations and <code class="language-math math-inline">q q^{-1} - 1</code>, with explicit polynomial coefficients. The Lean proof
+writes those coefficients down and checks the identity by ring arithmetic.</p>
+<p>For part 2 the product takes the three values <code class="language-math math-inline">q^2</code>, <code class="language-math math-inline">-1</code>, <code class="language-math math-inline">q^{-2}</code> in the three coordinates.
+Suppose <code class="language-math math-inline">x^2 + cx + d</code> vanished at three values <code class="language-math math-inline">t_1, t_2, t_3</code>. Subtracting two of the
+equations gives <code class="language-math math-inline">(t_1 - t_2)(t_1 + t_2 + c) = 0</code>, so <code class="language-math math-inline">t_1 + t_2 + c = 0</code> when <code class="language-math math-inline">t_1 - t_2</code> is a
+unit. In the same way <code class="language-math math-inline">t_1 + t_3 + c = 0</code>, hence <code class="language-math math-inline">t_2 = t_3</code>. That contradicts <code class="language-math math-inline">t_2 - t_3</code> being
+a unit in a nonzero ring. Here the three differences are <code class="language-math math-inline">q^2 + 1</code>, <code class="language-math math-inline">q^2 - q^{-2}</code> and
+<code class="language-math math-inline">-(1 + q^{-2})</code>, which are units by hypothesis.</p>
+<p><strong>Formal statements.</strong> <code>prod_crossing_cubic</code>, <code>no_monic_quadratic_of_three_values</code>,
+<code>modelA_hecke</code>, <code>modelB_hecke</code>, <code>product_not_monic_quadratic</code> and <code>product_not_hecke</code>, in
+<code>lean/HeckeTemperleyLieb/ProductCrossingCubic.lean</code>, namespace
+<code>QOU.HeckeTemperleyLieb.ProductCrossing</code>. The Lean writes <code>qi</code> for <code class="language-math math-inline">q^{-1}</code>.</p>
+<p><strong>Scope.</strong> This shows that the product reading needs coupling data beyond the Hecke tower. It
+does not show that no such data exists: a braided category built as a product of the two
+representation categories is still well defined. It says only that its crossing on the joint
+strand is not a Hecke generator, so the single Ocneanu trace on one Hecke tower does not apply
+directly to the joint strand. A product of two traces, one on each tower
+<code class="language-math math-inline">H_n \otimes H_n</code>, is not excluded.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-colour-product-crossing-not-hecke.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-colour-product-crossing-not-hecke.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:sm-colour-product-crossing-not-hecke</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A product of two Hecke crossings is cubic, not Hecke</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-sm-colour-homfly-level-three</dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>color</li><li>hecke</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic</dd>
+<dt>text</dt><dd>sm-colour-product-crossing-not-hecke.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:loop-parameter-lift</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-loop-parameter-lift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:loop-parameter-lift",
+  "kind": "proposition",
+  "title": "Lifting a loop value to a parameter, and the branch points",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-trace",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/rem-q-generic-ground-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-loop-parameter-lift"
+  ],
+  "tags": [
+    "aether-parameter",
+    "ground-ring",
+    "pre-transcription",
+    "branch-point"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2LoopParameterLift.loop_parameter_lift",
+  "text": "loop-parameter-lift.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-loop-parameter-lift/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:loop-parameter-lift</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-loop-parameter-lift</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:loop-parameter-lift">en/quantum-observable-universe/#prop:loop-parameter-lift</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.47</span> <strong>Lifting a loop value to a parameter, and the branch points.</strong> Let <code class="language-math math-inline">S</code> be a commutative ring and let <code class="language-math math-inline">d, q \in S</code> satisfy <code class="language-math math-inline">q^2 + d\,q + 1 = 0</code>, so that <code class="language-math math-inline">q</code> is a parameter whose loop value is <code class="language-math math-inline">d = -(q + q^{-1})</code> (a <a href="../../../../../en/quantum-observable-universe/#def:categorical-trace">categorical dimension</a> read in <code class="language-math math-inline">S</code>). Then:</p>
+<ol>
+<li><code class="language-math math-inline">q</code> is a unit, with <code class="language-math math-inline">q^{-1} = -(q + d)</code>;</li>
+<li><code class="language-math math-inline">(2q + d)^2 = d^2 - 4</code>;</li>
+<li>if <code class="language-math math-inline">d^2 - 4</code> is a unit, then for every first-order variation <code class="language-math math-inline">d + \delta\varepsilon</code> of the loop value in the dual numbers <code class="language-math math-inline">S[\varepsilon]/(\varepsilon^2)</code> there is exactly one <code class="language-math math-inline">\eta \in S</code> such that <code class="language-math math-inline">q + \eta\varepsilon</code> is a root of <code class="language-math math-inline">t^2 + (d + \delta\varepsilon)\,t + 1</code>;</li>
+<li>if <code class="language-math math-inline">2q + d = 0</code>, a branch point such as <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">d = -2</code>, then <code class="language-math math-inline">t^2 + (d + \delta\varepsilon)\,t + 1</code> has a root of the form <code class="language-math math-inline">q + \eta\varepsilon</code> only when <code class="language-math math-inline">\delta = 0</code>.</li>
+</ol>
+<p>So a family of loop values <code class="language-math math-inline">d(x)</code> determines a family of <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameters</a> <code class="language-math math-inline">q(x)</code> to first order, uniquely, wherever <code class="language-math math-inline">d^2 - 4</code> is invertible. Through a branch point <code class="language-math math-inline">d = \pm 2</code> (where <code class="language-math math-inline">q = q^{-1}</code>) a non-constant <code class="language-math math-inline">d(x)</code> cannot be followed by a differentiable root. The two roots <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> meet there, and the choice between them can switch.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:loop-parameter-lift</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Lifting a loop value to a parameter, and the branch points</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-trace</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/rem-q-generic-ground-ring</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-loop-parameter-lift</dd>
+<dt>tags</dt><dd><ul><li>aether-parameter</li><li>ground-ring</li><li>pre-transcription</li><li>branch-point</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2LoopParameterLift.loop_parameter_lift</dd>
+<dt>text</dt><dd>loop-parameter-lift.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

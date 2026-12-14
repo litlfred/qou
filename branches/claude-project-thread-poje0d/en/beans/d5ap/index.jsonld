@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "d5ap",
+  "dcterms:title": "C: transfer-style tr_M(W.Wsharp) — quadratic trace beyond n=12",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T00:02:15Z",
+  "dcterms:modified": "2026-07-05T04:12:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/d5ap--c-transfer-style-tr-mwwsharp-quadratic-trace-beyon.md"
+  },
+  "dcterms:description": ""
+}

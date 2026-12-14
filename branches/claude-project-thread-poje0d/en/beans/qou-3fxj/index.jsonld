@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3fxj",
+  "dcterms:title": "Formalise the classical-limit identification L(A_q) = O(B_cl) and Serre-duality descent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T19:30:00Z",
+  "dcterms:modified": "2026-12-07T19:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3fxj--formalise-the-classical-limit-identification-l-a-q.md"
+  },
+  "dcterms:description": "`thm:quantum-gap-collapse` (folio/quantum-observable-universe/stochastic-mechanics) states four degenerations under the classical limit functor $\\mathcal{L}$; items 1-4 are now proved in Lean (`QOU.AlgebraicSubstrate.quantum_gap_collapse`, `braiding_monodromy_collapse`, branch `claude/lean-backing-stoch-fluid-1207`). The closing paragraph, that $\\mathcal{L}(A_q)$ is the coordinate ring $\\mathcal{O}(\\mathcal{B}_{\\mathrm{cl}})$ of the classical Bring's curve and that the self-duality $A_q \\simeq \\omega^\\bullet_{A_q}$ descends to Serre duality, has no proof and no Lean.\n\n## What is missing\n\n1. A definition of $\\mathcal{L}$ on the aether algebra $A_q$ (the Lean `ClassicalLimitFunctor` is an abstract monoidal functor with no object $A_q$).\n2. A proof that $A_q / (q - 1) \\cong \\mathcal{O}(\\mathcal{B}_{\\mathrm{cl}})$ as Hopf algebras (or a literature citation).\n3. The descent of self-duality to Serre duality (Hartshorne III.7 is the classical end).\n\n## Done when\n\nThe identification is proved (Lean or cited), or the owner confirms the narrowed statement on the branch (the paragraph now says it is outside the theorem) and the expectation is filed as a conjecture block."
+}

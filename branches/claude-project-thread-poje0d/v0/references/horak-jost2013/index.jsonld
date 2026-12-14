@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/horak-jost2013",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Spectra of combinatorial Laplace operators on simplicial complexes",
+  "dcterms:creator": [
+    "Horak, Danijela",
+    "Jost, Jürgen"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Advances in Mathematics",
+  "bibo:volume": "244",
+  "bibo:pages": "303-336",
+  "bibo:doi": "10.1016/j.aim.2013.05.007",
+  "dcterms:identifier": "https://doi.org/10.1016/j.aim.2013.05.007"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nk54",
+  "dcterms:title": "Derive the pair-preformation factor 1/20 at N = 126 (named choice N54)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:45:00Z",
+  "dcterms:modified": "2026-12-11T14:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nk54--derive-preformation-factor-n126-n54.md"
+  },
+  "dcterms:description": "Opened 2026-12-11 on the owner card (verbatim) *\"Named choices, no number change\"* and the owner's words in thread \"Audit the production nuclear constants\": *\"try derive fitted\"*, *\"make sure tracked\"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).\n\nFor α parents with N = 126 the producer sets s_bcs = 1/20. It enters only the 6-emitter WKB half-life check. No derivation found.\n\n**Task.** Derive the N = 126 preformation suppression from the BCS amplitudes already in the arm (shell-closed neutrons have no pair amplitude), or retire the special case.\n\n**Rules.** No fitting; preregister; owner card for production changes."
+}

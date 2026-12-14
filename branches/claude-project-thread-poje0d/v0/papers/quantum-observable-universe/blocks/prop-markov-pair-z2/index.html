@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:markov-pair-z2</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-pair-z2",
+  "kind": "proposition",
+  "title": "All-pairs Markov-trace identity $\\mathrm{tr}_M(\\sigma_i\\sigma_j) = z^2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-mass-endomorphism-jet-tower"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "markov-trace",
+    "hecke-algebra",
+    "pair-factorization",
+    "jet-tower"
+  ],
+  "leanRef": "qou:QOU.Hecke.markov_pair_z2_of_lt",
+  "text": "markov-pair-z2.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-markov-pair-z2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:markov-pair-z2</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-markov-pair-z2</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:markov-pair-z2">en/quantum-observable-universe/#prop:markov-pair-z2</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>All-pairs Markov-trace identity <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z^2</code>.</strong> Let <code class="language-math math-inline">H_n(R, q)</code> be the Iwahori--Hecke algebra with Markov trace
+<code class="language-math math-inline">\mathrm{tr}_M</code> normalised by <code class="language-math math-inline">\mathrm{tr}_M(1_k) = 1</code> for all <code class="language-math math-inline">k</code>
+and Markov axiom <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_{k-1}) = z\,\mathrm{tr}_M(x)</code>
+for <code class="language-math math-inline">x \in H_{k-1}(q)</code>, where
+<code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones--Markov trace</a>).</p>
+<p>For every pair of braid generators
+<code class="language-math math-inline">\sigma_i, \sigma_j</code> with <code class="language-math math-inline">0 \le i &#x3C; j</code>, embedded in any
+<code class="language-math math-inline">H_n(R, q)</code> with <code class="language-math math-inline">n > j</code>,</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\sigma_i\sigma_j) \;=\; z^2.</code></pre>
+<p>The identity holds whether <code class="language-math math-inline">(i,j)</code> are adjacent (<code class="language-math math-inline">j = i+1</code>)
+or non-adjacent (<code class="language-math math-inline">j \ge i+2</code>).</p>
+<h2>Operator interpretation</h2>
+<p>The value <code class="language-math math-inline">z^2 = \mathrm{tr}_M(\sigma_i\sigma_j)</code> is not a Hopf-link invariant,
+for three separate reasons.</p>
+<ol>
+<li><strong>It is not the Hopf link.</strong> The closure of <code class="language-math math-inline">\sigma_1\sigma_2</code> in <code class="language-math math-inline">B_3</code> is the
+<strong>unknot</strong>; the closure of <code class="language-math math-inline">\sigma_1\sigma_3</code> in <code class="language-math math-inline">B_4</code> is the <strong>two-component
+unlink</strong>. The Hopf link is the closure of <code class="language-math math-inline">\sigma_1^2</code> in <code class="language-math math-inline">B_2</code>, with trace
+<code class="language-math math-inline">\mathrm{tr}_M(\sigma_1^2) = hz + 1</code>, not <code class="language-math math-inline">z^2</code>.</li>
+<li><strong>A raw Markov-trace value is not a Jones polynomial.</strong> Without the loop factor
+<code class="language-math math-inline">\delta^{\,n-1}</code> and the framing correction it is not even an invariant of the
+closure: it changes under Markov stabilisation, which is exactly what <code class="language-math math-inline">z</code>
+measures.</li>
+<li><strong>The loop parameter is <code class="language-math math-inline">[2]_q</code>.</strong> <code class="language-math math-inline">q^{1/2}+q^{-1/2} = [2]_{\sqrt q} = 2.0027\ldots</code>
+at <code class="language-math math-inline">q_0</code>, whereas the Temperley–Lieb loop value of the production trace is
+<code class="language-math math-inline">\delta = [2]_q = q+q^{-1} = 2.010896866707122\ldots</code>.</li>
+</ol>
+<p><strong>The correct normalisation.</strong> For <code class="language-math math-inline">\beta \in B_n</code> with exponent sum <code class="language-math math-inline">e</code>,</p>
+<pre><code class="language-math math-display">  V_{\hat\beta}(t) \;=\; q^{-2e}\,[2]_q^{\,n-1}\,\mathrm{tr}_M(\beta),
+  \qquad t = q^{-2},</code></pre>
+<p>with <strong>no square roots anywhere</strong>. The reason is that the
+element <code class="language-math math-inline">e_i := q - \sigma_i</code> is a Temperley–Lieb generator,</p>
+<pre><code class="language-math math-display">  e_i^2 \;=\; q^2 - 2q\sigma_i + \sigma_i^2 \;=\; (q^2+1) - (q+q^{-1})\sigma_i
+       \;=\; [2]_q\,e_i ,</code></pre>
+<p>and <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> is <em>precisely</em> the condition <code class="language-math math-inline">\mathrm{tr}_M(e_i) = 1/\delta</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(e_i) = q - z, \qquad (q-z)\,[2]_q = 1 .</code></pre>
+<p>So <code class="language-math math-inline">\mathrm{tr}_M</code> is not merely compatible with the Jones–Temperley–Lieb trace —
+written in <code class="language-math math-inline">e_i</code> it <strong>is</strong> that trace, which is what the registry name
+"SU(2)/Temperley–Lieb (Jones) decomposition" means as an identity. The Kauffman
+variable is <code class="language-math math-inline">A^2 = -q</code>, giving <code class="language-math math-inline">\delta = -A^2-A^{-2}</code> and <code class="language-math math-inline">t = A^{-4} = q^{-2}</code>;
+the odd powers of <code class="language-math math-inline">A</code> in <code class="language-math math-inline">\rho(\sigma_i) = (A/q)\sigma_i</code> cancel against the
+writhe factor <code class="language-math math-inline">(-A^3)^{-e}</code>, leaving <code class="language-math math-inline">q^{-2e}</code>.</p>
+<p>Four closures, computed from the formula and checked against their known Jones
+polynomials:</p>
+<table>
+<thead>
+<tr>
+<th>closure</th>
+<th>braid</th>
+<th align="center"><code class="language-math math-inline">e</code></th>
+<th align="center"><code class="language-math math-inline">n</code></th>
+<th><code class="language-math math-inline">\mathrm{tr}_M</code></th>
+<th><code class="language-math math-inline">V</code> from the formula</th>
+<th>known</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unknot</td>
+<td><code class="language-math math-inline">\widehat{\sigma_1}</code>, <code class="language-math math-inline">B_2</code></td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td><code class="language-math math-inline">z</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td>unknot</td>
+<td><code class="language-math math-inline">\widehat{\sigma_1\sigma_2}</code>, <code class="language-math math-inline">B_3</code></td>
+<td align="center">2</td>
+<td align="center">3</td>
+<td><code class="language-math math-inline">z^2</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td>Hopf link</td>
+<td><code class="language-math math-inline">\widehat{\sigma_1^2}</code>, <code class="language-math math-inline">B_2</code></td>
+<td align="center">2</td>
+<td align="center">2</td>
+<td><code class="language-math math-inline">hz+1 = \tfrac{q^4+1}{q^2+1}</code></td>
+<td><code class="language-math math-inline">q^{-1}+q^{-5}</code></td>
+<td><code class="language-math math-inline">-t^{1/2}-t^{5/2}</code></td>
+</tr>
+<tr>
+<td>2-unlink</td>
+<td><code class="language-math math-inline">\widehat{\sigma_1\sigma_3}</code>, <code class="language-math math-inline">B_4</code></td>
+<td align="center">2</td>
+<td align="center">4</td>
+<td><code class="language-math math-inline">z^2</code></td>
+<td><code class="language-math math-inline">[2]_q</code></td>
+<td><code class="language-math math-inline">-t^{1/2}-t^{-1/2}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows are the point. Rows 2 and 4 have the <strong>same</strong> trace value
+<code class="language-math math-inline">z^2</code> and different links; only <code class="language-math math-inline">n</code> distinguishes them. Any account that reads a
+Jones polynomial off a raw trace value cannot tell them apart at all.</p>
+<p>For the Hopf row the sign sits entirely in the branch of <code class="language-math math-inline">t^{1/2}</code>: with
+<code class="language-math math-inline">t^{1/2} := A^{-2} = -q^{-1}</code>, <code class="language-math math-inline">-t^{1/2}-t^{5/2} = q^{-1}+q^{-5}</code>. In <code class="language-math math-inline">q</code> there is
+no ambiguity, which is one practical reason to state the normalisation in <code class="language-math math-inline">q</code>.</p>
+<p><strong>Why this is a link invariant, and why D is the only choice.</strong> The table above
+would be worth little if it rested on knowing which link each braid closes to. It
+does not. By <strong>Markov's theorem</strong>, two braids have the same closure exactly when
+they are related by conjugation and by stabilisation
+<code class="language-math math-inline">\beta \in B_n \mapsto \beta\sigma_n^{\pm 1} \in B_{n+1}</code>, so invariance under
+those moves <em>is</em> the statement that <code class="language-math math-inline">V</code> is a link invariant — and all three
+checks are algebra, with no knot theory in them:</p>
+<table>
+<thead>
+<tr>
+<th>move</th>
+<th>effect</th>
+<th>invariance condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conjugation</td>
+<td><code class="language-math math-inline">e</code>, <code class="language-math math-inline">n</code> fixed; <code class="language-math math-inline">\mathrm{tr}_M</code> cyclic</td>
+<td>automatic, any <code class="language-math math-inline">z</code></td>
+</tr>
+<tr>
+<td>positive stabilisation</td>
+<td><code class="language-math math-inline">e \mapsto e+1</code>, <code class="language-math math-inline">n \mapsto n+1</code>, <code class="language-math math-inline">\mathrm{tr}_M \mapsto z\,\mathrm{tr}_M</code></td>
+<td><code class="language-math math-inline">q^{-2}[2]_q\,z = 1</code></td>
+</tr>
+<tr>
+<td>negative stabilisation</td>
+<td><code class="language-math math-inline">e \mapsto e-1</code>, <code class="language-math math-inline">n \mapsto n+1</code>, <code class="language-math math-inline">\mathrm{tr}_M \mapsto (z-h)\,\mathrm{tr}_M</code></td>
+<td><code class="language-math math-inline">q^{2}[2]_q\,(z-h) = 1</code></td>
+</tr>
+</tbody>
+</table>
+<p>(The negative row uses <code class="language-math math-inline">\sigma^{-1} = \sigma - h</code>, which follows from the
+quadratic relation alone: <code class="language-math math-inline">\sigma(\sigma - h) = \sigma^2 - h\sigma = 1</code>.)</p>
+<p>Each stabilisation condition is not merely <em>satisfied by</em> <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> — each
+one, on its own, <strong>forces</strong> it, needing only <code class="language-math math-inline">q \neq 0</code>. Hence:</p>
+<blockquote>
+<p><strong>The parameter <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> is the unique Markov parameter for which
+<code class="language-math math-inline">q^{-2e}[2]_q^{\,n-1}\mathrm{tr}_M</code> is a link invariant.</strong></p>
+</blockquote>
+<p>That the two stabilisations independently pin the <em>same</em> <code class="language-math math-inline">z</code> is a genuine
+consistency check on the normalisation, not a restatement — and it passes.</p>
+<p>Under this statement the alternative prefactor <code class="language-math math-inline">q^{1/2}+q^{-1/2}</code> is not a
+near-miss. With it the quantity fails to survive a stabilisation move, so it is
+not an invariant of anything at all.</p>
+<p>All of the above holds over a general field under <code class="language-math math-inline">z(q^{2}+1) = q^{3}</code> and
+<code class="language-math math-inline">q \neq 0</code> alone: the Temperley–Lieb relation for <code class="language-math math-inline">e_i</code>, the inverse
+<code class="language-math math-inline">\sigma^{-1} = \sigma - h</code>, the equivalence of each stabilisation condition
+with <code class="language-math math-inline">z(q^{2}+1) = q^{3}</code>, the invariance under both stabilisations, the four closure
+values, and the Kauffman loop value. The condition <code class="language-math math-inline">q^2+1 \neq 0</code> is <em>derived</em>
+rather than assumed — in a general field it can vanish, so assuming it would
+have been a hidden hypothesis.</p>
+<p>The four closure rows are retained as sanity checks — they confirm the invariant
+is normalised so the unknot is <code class="language-math math-inline">1</code> — but they are no longer load-bearing.</p>
+<p><strong>The proposition is convention-independent.</strong> <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z^2</code>
+follows from the Markov axiom alone and holds for any Markov parameter. So the
+pair blow-up centre at coordinate <code class="language-math math-inline">\hat V_i\hat V_j</code> still carries weight <code class="language-math math-inline">z^2</code>
+regardless of its position in the braid, matching the empirically-verified
+all-pairs set on atoms <code class="language-math math-inline">A \ge 6</code>
+(<a href="../../../../../en/quantum-observable-universe/#rem:mass-endomorphism-jet-tower">jet-tower remark</a>).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/markov-pair-z2.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/markov-pair-z2.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:markov-pair-z2</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>All-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-mass-endomorphism-jet-tower</dd>
+<dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li></ul></dd>
+<dt>tags</dt><dd><ul><li>markov-trace</li><li>hecke-algebra</li><li>pair-factorization</li><li>jet-tower</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Hecke.markov_pair_z2_of_lt</dd>
+<dt>text</dt><dd>markov-pair-z2.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

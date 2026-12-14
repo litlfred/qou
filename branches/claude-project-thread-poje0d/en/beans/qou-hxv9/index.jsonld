@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hxv9",
+  "dcterms:title": "Add reference for phys-rep09.pdf at prop:mi-sw-abelianisation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:24Z",
+  "dcterms:modified": "2026-08-21T17:03:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hxv9--add-reference-for-phys-rep09pdf-at-propmi-sw-abeli.md"
+  },
+  "dcterms:description": "No ref() entry and no Magnus/BCH/Chen-Fliess material anywhere in the corpus, despite the mass identity being defined through a nonabelian multiplicative integral.\n\n**From the source**\n- Sects. 2.7.2-2.7.3 — Existence of the Magnus exponent and convergence of the Magnus series, with an improved radius of convergence in terms of the integrated operator norm.\n  Use here: A proved convergence criterion for the exponential representation of a path-ordered transport -- the kind of statement that could make a Lean-tractable sub-case of the MI machinery, in contrast to the current position that no instance is expected. What would need checking: whether the corpus's connection-curvature pair restricted to a path in the exceptional divisor satisfies the norm bound.\n\nSource: `library/phys-rep09/phys-rep09.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nRESOLVED 2026-08-21 (bean qou-kqbk, PR #5384). This bean's task was to add the reference; it exists.\n\n  library/phys-rep09/  ->  [blanes-casas-oteo-ros2009]\n  The Magnus expansion and some of its applications\n\nThe library registration backlog is drained to zero — every library document now has a references.ts entry, and 351 entries name the copy they point at. The 'no `references.ts` entry yet' line in the body above is stale and was true when paper-relevance-triage raised this.\n\nClosing only because adding the reference WAS the whole task. Sibling beans titled 'Cite X at Y' (81), 'Remark interpreting X' (70) and 'Cross-check' (33) carry that same stale line and are NOT closed: the entry existing is necessary for them and not sufficient — the citation site, the remark, or the check is still to be written."
+}

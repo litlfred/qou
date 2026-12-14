@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-rivin-concavity-one-tetrahedron",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:rivin-concavity-one-tetrahedron",
+  "kind": "proof",
+  "title": "Proof of Rivin concavity for one ideal tetrahedron",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron"
+  ],
+  "cites": [
+    "references/milnor1982"
+  ],
+  "text": "rivin-concavity-one-tetrahedron-proof.md",
+  "provenance": "authored"
+}

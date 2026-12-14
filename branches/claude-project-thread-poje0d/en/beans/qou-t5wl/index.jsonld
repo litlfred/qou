@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t5wl",
+  "dcterms:title": "Lean: graph proof of the Hecke basis theorem (regular representation + triangularity)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T17:10:48Z",
+  "dcterms:modified": "2026-11-29T17:14:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t5wl--lean-graph-proof-of-the-hecke-basis-theorem-regula.md"
+  },
+  "dcterms:description": "Alternative to the ~18,700-line critical-pair route in HeckeCompletion.lean: (1) define the regular representation on functions on S_n as the edge-local 2x2 rule; (2) check quadratic/braid/far-commutation on squares and hexagons only; (3) irreducible words of the completed system are reduced and map to distinct permutations, so T_w(delta_e)=delta_w gives independence; (4) termination is proved. Bourbaki/Matsumoto route; needs Mathlib Coxeter length + exchange condition.\n\nReport: /mnt/project-files/braid-graph-rewrites-2026-11-29/report.md (thread 'Explore braid relations as graph rewrites', 2026-11-29). Issue #10379."
+}

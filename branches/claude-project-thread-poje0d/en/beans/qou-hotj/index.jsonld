@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hotj",
+  "dcterms:title": "P3 Borromean cyclotomic/unified-WRT q=1 expansion vs c_2,c_3 shadow (forced candidate)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T12:30:31Z",
+  "dcterms:modified": "2026-07-11T17:46:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hotj--p3-borromean-cyclotomicunified-wrt-q1-expansion-vs.md"
+  },
+  "dcterms:description": ""
+}

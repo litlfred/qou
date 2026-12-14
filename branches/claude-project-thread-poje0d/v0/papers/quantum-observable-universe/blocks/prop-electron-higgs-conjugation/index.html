@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:electron-higgs-conjugation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electron-higgs-conjugation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electron-higgs-conjugation",
+  "kind": "proposition",
+  "title": "The electron word conjugates the Higgs words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-higgs-boson",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-relation"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "electron",
+    "higgs",
+    "figure-eight",
+    "hecke-algebra",
+    "wedderburn"
+  ],
+  "leanRef": "qou:QOU.ParticleSPolyRelations.electron_higgs_conjugation",
+  "text": "electron-higgs-conjugation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-electron-higgs-conjugation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:electron-higgs-conjugation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-electron-higgs-conjugation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:electron-higgs-conjugation">en/quantum-observable-universe/#prop:electron-higgs-conjugation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The electron word conjugates the Higgs words.</strong> <em>Let <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code> be the <a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a> word, <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> the photon vertex, <code class="language-math math-inline">4_1 = V^2</code> and <code class="language-math math-inline">H = \sigma_0^8</code> the <a href="../../../../../en/quantum-observable-universe/#def:higgs-boson">Higgs boson</a> word, all in <code class="language-math math-inline">H_3(q)</code> with <code class="language-math math-inline">h = q - q^{-1}</code>. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">e\,V\,e^{-1} = V^{-1}</code>, so <code class="language-math math-inline">e\,4_1\,e^{-1} = 4_1^{-1}</code> and <code class="language-math math-inline">e\,V^3\,e^{-1} = V^{-3}</code>;</em></li>
+<li><em><code class="language-math math-inline">e\,\sigma_0^8\,e^{-1} = \sigma_1^8</code>;</em></li>
+<li><em><code class="language-math math-inline">e\,4_1 - 4_1\,e = (1 + h^2)\bigl(\sigma_1 - \sigma_0 + h(\sigma_0\sigma_1 - \sigma_1\sigma_0)\bigr)</code>;</em></li>
+<li><em>if <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^2 + 1</code> are invertible, then</em>
+<pre><code class="language-math math-display">  \sigma_0 \mapsto \begin{pmatrix} q &#x26; 0 \\ 0 &#x26; -q^{-1} \end{pmatrix}, \qquad
+  \sigma_1 \mapsto \begin{pmatrix} -\dfrac{1}{q(q^2+1)} &#x26; \dfrac{q^4+q^2+1}{(q^2+1)^2} \\[4pt] 1 &#x26; \dfrac{q^3}{q^2+1} \end{pmatrix}</code></pre>
+<em>is a two-dimensional representation of <code class="language-math math-inline">H_3(q)</code>, and in it <code class="language-math math-inline">e^2 = 1</code> and <code class="language-math math-inline">\operatorname{tr} e = 0</code>.</em></li>
+</ol>
+<p><strong>Proof.</strong> The electron word is the half twist <code class="language-math math-inline">\Delta = \sigma_0\sigma_1\sigma_0</code>, and conjugation by <code class="language-math math-inline">\Delta</code> exchanges the two generators. Items 1 and 2 are that exchange applied to words; item 3 measures how far <code class="language-math math-inline">e</code> is from commuting with <code class="language-math math-inline">4_1</code>; item 4 is the half twist seen in a two-dimensional representation, where its square is the identity.</p>
+<p><em>Items 1 and 2.</em> The braid relation <code class="language-math math-inline">\sigma_1\sigma_0\sigma_1 = \sigma_0\sigma_1\sigma_0</code> gives <code class="language-math math-inline">\Delta\sigma_0 = \sigma_0\sigma_1\sigma_0\sigma_0 = \sigma_1\sigma_0\sigma_1\sigma_0 = \sigma_1\Delta</code>, and in the same way <code class="language-math math-inline">\Delta\sigma_1 = \sigma_0\Delta</code>. The word <code class="language-math math-inline">e</code> is invertible, with <code class="language-math math-inline">e^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code>, and <code class="language-math math-inline">V^{-1} = \sigma_1\sigma_0^{-1}</code> (using <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - h</code>). So <code class="language-math math-inline">e\sigma_0 e^{-1} = \sigma_1</code> and <code class="language-math math-inline">e\sigma_1^{-1}e^{-1} = \sigma_0^{-1}</code>, hence <code class="language-math math-inline">e V e^{-1} = \sigma_1\sigma_0^{-1} = V^{-1}</code>. Conjugation is multiplicative, so <code class="language-math math-inline">e V^k e^{-1} = V^{-k}</code>, which for <code class="language-math math-inline">k = 2, 3</code> gives <code class="language-math math-inline">e\,4_1\,e^{-1} = 4_1^{-1}</code> and <code class="language-math math-inline">e V^3 e^{-1} = V^{-3}</code>; and <code class="language-math math-inline">e\sigma_0^8 e^{-1} = (e\sigma_0 e^{-1})^8 = \sigma_1^8</code>.</p>
+<p><em>Item 3.</em> Both <code class="language-math math-inline">e\,4_1</code> and <code class="language-math math-inline">4_1\,e</code> are reduced to the normal basis <code class="language-math math-inline">1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0</code> with <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code> and the braid relation; their difference has no component on <code class="language-math math-inline">1</code> or on <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, and the remaining coefficients share the factor <code class="language-math math-inline">1 + h^2</code>.</p>
+<p><em>Item 4.</em> A direct matrix computation shows that both matrices satisfy <code class="language-math math-inline">X^2 = (q - q^{-1})X + 1</code> and that they satisfy the braid relation, so they define a representation of <code class="language-math math-inline">H_3(q)</code> with <code class="language-math math-inline">h = q - q^{-1}</code>. In it <code class="language-math math-inline">e</code> is the product of the three matrices; its square is the identity matrix and its diagonal entries cancel. The reason is structural: <code class="language-math math-inline">\Delta^2</code> is central and acts on the irreducible <code class="language-math math-inline">V_\lambda</code> by <code class="language-math math-inline">q^{2c(\lambda)}</code>, where <code class="language-math math-inline">c(\lambda)</code> is the sum of the contents of <code class="language-math math-inline">\lambda</code>, and <code class="language-math math-inline">c(2,1) = 0</code>; since <code class="language-math math-inline">e</code> is not scalar there, its eigenvalues are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">-1</code>.</p>
+<p>All four items are checked together in Lean as <code>QOU.ParticleSPolyRelations.electron_higgs_conjugation</code>: items 1–3 in <code class="language-math math-inline">H_3</code> over any commutative ring and any <code class="language-math math-inline">h</code>, item 4 in the matrix representation over any commutative ring in which <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^2 + 1</code> are units. <code class="language-math math-inline">\square</code></p>
+<p>Item 1 says that the electron acts on the figure-eight word by the mirror map. The knot <code class="language-math math-inline">4_1</code> is amphichiral, so its closure does not distinguish <code class="language-math math-inline">4_1</code> from <code class="language-math math-inline">4_1^{-1}</code>; the braid algebra does, and the electron exchanges them. Item 2 says that the electron moves the boson word from the strand pair <code class="language-math math-inline">(1,2)</code> to the strand pair <code class="language-math math-inline">(2,3)</code>. Both are automorphisms; neither is a coupling constant.</p>
+<p>Over a field the representation of item 4 is the irreducible block <code class="language-math math-inline">(2,1)</code> of <code class="language-math math-inline">H_3(q)</code>. Among the vertex, its powers, the lepton words and the trefoil word, the electron is the only word whose <code class="language-math math-inline">(2,1)</code> character vanishes; this comes from the character computation of the particle-word table and is not formalised here. With the Markov weight of the alternating block equal to zero, as in convention D, the Markov trace of <code class="language-math math-inline">e</code> is carried by the trivial block alone, <code class="language-math math-inline">\mathrm{tr}(e) = y_{(3)}\,q^3</code>. Whether this single-channel value is the electron's weight in the mass chart is not decided by the axioms.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/electron-higgs-conjugation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/electron-higgs-conjugation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:electron-higgs-conjugation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The electron word conjugates the Higgs words</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-electron-knot</li><li>papers/quantum-observable-universe/blocks/def-higgs-boson</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-lepton-ladder-relation</li></ul></dd>
+<dt>cites</dt><dd>references/kassel2008</dd>
+<dt>tags</dt><dd><ul><li>electron</li><li>higgs</li><li>figure-eight</li><li>hecke-algebra</li><li>wedderburn</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.ParticleSPolyRelations.electron_higgs_conjugation</dd>
+<dt>text</dt><dd>electron-higgs-conjugation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

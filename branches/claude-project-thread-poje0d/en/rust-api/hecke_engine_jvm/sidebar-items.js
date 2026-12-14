@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["HeckeError"],"fn":["chi_lambda_braid","gram_det","gram_matrix_flat","hecke_h","lr_coefficient","markov_z","tr_m_atomic_mpfr","trace_weights","version"]};

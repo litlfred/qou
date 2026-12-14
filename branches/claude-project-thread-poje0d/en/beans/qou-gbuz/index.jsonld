@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gbuz",
+  "dcterms:title": "Session: four-wall attack-options ledger (z(q0) A1-A4; A-binary B1-B4; swing C1-C3; Route C D1-D4)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T01:10:21Z",
+  "dcterms:modified": "2026-10-04T15:15:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gbuz--session-four-wall-attack-options-ledger-zq0-a1-a4.md"
+  },
+  "dcterms:description": "Per-wall attack options recorded 2026-08-15 (post O2/d999b21d7 landscape).\nFull option text lives in the gap beans; this milestone is the index:\n\n| Wall | Bean | Options | Recommended first |\n|---|---|---|---|\n| z(q0) argument map | qou-82w7 | A1 complex fibre-seeded Newton (grep first); A2 modular-involution prune (Lean); A3 swing-difference gate; A4 watch W2 | A2 then A3 (both small, proof-first) then A1 |\n| A=1 vs A=2 binary | qou-yh67 | B1 consistency-forcing search; B2 conditional-class; B3 normalization lit check; B4 blocked on M1 | B1 (either outcome is progress) |\n| swing / mu-p tension | qou-9jem (+ epics) | C1 registry pin (qou-9jem); C2 mu-p tension = binding-closure epics (coordinate); C3 first-principles c3 = Habiro-element keystone (coordinate) | C1 (cheap, closes re-litigation) |\n| Route C | qou-rtec | D1 build (Q,W) (M1, the real rung); D2 M3 conditional-class; D3 cross-knot DT data; D4 chirality=bar link | D2+D3 (small) before D1 |\n\nDiscipline notes: A1/D1 are the only derivation-route options and both carry\nanti-laundering tripwires (seed phase must be derived, quiver must not be\nfitted-and-relabeled). B3/D3 are import/evidence tier. Everything else is\nformalize-first or record-hardening. No option re-opens a recorded negative.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

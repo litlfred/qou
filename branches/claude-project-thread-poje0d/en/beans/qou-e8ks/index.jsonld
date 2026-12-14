@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e8ks",
+  "dcterms:title": "T1: central group extension lifting obstruction in H^2 (lift iff class = 0)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-10-12T19:14:51Z",
+  "dcterms:modified": "2026-10-12T19:22:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-533l/",
+    "dcterms:identifier": "qou-533l",
+    "dcterms:title": "Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e8ks--t1-central-group-extension-lifting-obstruction-in.md"
+  },
+  "dcterms:description": "Tier T1 of qou-533l.\n\nFormalize central extensions of groups (1 -> A -> E -> G -> 1, A central) and the obstruction to lifting a homomorphism G' -> G to G' -> E as a class in H^2(G', A).\n\nTheorem: a lift exists iff that class vanishes.\n\nFirst check what Mathlib already has (groupCohomology, H2 and extensions, GroupExtension). Sorry-free and generic.\n\n## 2026-10-12: done (group level)\n`QOU/MathlibExt/CentralExtensionObstruction.lean` is sorry-free; lean-direct `-DautoImplicit=false -s 65536` exits 0. Axioms are only `[propext, Classical.choice, Quot.sound]`. It proves three things, for any central abelian kernel:\n- `obstruction_cocycle`: the obstruction is a 2-cocycle.\n- `obstruction_section_change`: the class is independent of the chosen section.\n- `exists_lift_iff_coboundary`: φ lifts iff the obstruction is a coboundary.\nThe Eightfold ℤ/3 H² files are cited, not duplicated. Next: T2 (Čech level)."
+}

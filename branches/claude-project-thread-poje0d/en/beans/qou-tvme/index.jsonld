@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tvme",
+  "dcterms:title": "RC drain: bring-frobenius-traces (agreement unreviewed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:47:40Z",
+  "dcterms:modified": "2026-12-08T00:01:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kmab/",
+    "dcterms:identifier": "qou-kmab",
+    "dcterms:title": "Drain braids-and-knots result-completeness (48 items)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tvme--rc-drain-bring-frobenius-traces-agreement-unreview.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/bring-frobenius-traces.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in bring-frobenius-traces.qa.json. lean.ref bring_hasse_table is only the a_p^2<4p table; point-count link and root modulus are unreferenced siblings; no narrative proof. Fix: bundle and add narrative proof. Math fix: ask the owner on a card first."
+}

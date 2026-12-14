@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "exal",
+  "dcterms:title": "Session: energy=information follow-ups — Landauer tier-1, defect-weighted zero-point, KMS remark (post #3271)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:57:13Z",
+  "dcterms:modified": "2026-07-03T22:53:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/exal--session-energyinformation-follow-ups-landauer-tier.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-swrm",
+  "dcterms:title": "Milestone: Swarm management (one handover work item per live swarm)",
+  "schema:additionalType": "milestone",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-14T11:30:00Z",
+  "dcterms:modified": "2026-12-14T11:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-swrm--milestone-swarm-management.md"
+  },
+  "dcterms:description": "Owner, 2026-12-14 11:19Z, verbatim: \"I want to update the swarm management processes.  All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not. Updating of the swarm work item. Make sure this is documented as proper subprocesses and linked to existing processes\"\n\nOwner, 2026-12-14 11:22Z, verbatim: \"And swarm managers should see if they're active, other store managers and use work items to help coordinate if so\" (\"store\" = swarm).\n\nOwner, 2026-12-14 11:19Z: \"Make sure all skills and tools are defined\" and \"put your handover document into that swarm management milestone and let's start using this process\".\n\n## Rule\n\n1. Every live swarm has exactly one **swarm work item** (a `task` bean) whose parent is this milestone. It is created by that swarm's manager when the swarm starts, or when a manager adopts a swarm that has none.\n2. The swarm work item **is** the handover document: goal, manager thread, sibling sections, PRs, open questions, next step.\n3. The manager updates it and pushes it to the beans state branch (`cat/cat-harness/beans`) **at least every 30 minutes**, even when nothing changed (append a heartbeat log line).\n4. A swarm work item with `status: in-progress` whose `updated_at` on the state branch is older than 30 minutes marks a **stale (stalled) manager**. Any agent may then adopt the swarm (claim the work item, record the takeover, keep pushing).\n5. **Peer check.** At start and at every heartbeat, a manager lists the other swarm work items under this milestone that are `in-progress` and pushed within 30 minutes (active peers). If there are any, it coordinates through work items: add each active peer's id to its own item's `related`, record overlapping scope (shared files, PRs, beans) in a \"Peers\" section, and put any shared decision or contested resource in one coordination bean under this milestone that both items link.\n6. When the swarm ends, the manager sets the item `completed` with a closing summary. Nothing is deleted.\n\nProcess docs: cat-harness skill `swarm-handover-work-item` and its BPMN, linked from `swarm-monitor`, `epic-continuity-and-stall-handover` and the status-report process.\n\n## Swarm work items\n\n- qou-ho13 — the QOU project swarm (coordinator), keeper thread \"Update the swarm handover bean\". Supersedes qou-cohd."
+}

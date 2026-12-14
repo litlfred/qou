@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-categorical-mass-markov-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-mass-markov-comparison",
+  "kind": "remark",
+  "title": "Comparison of the Markov-trace mass with measurement",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table1-data",
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+  "text": "categorical-mass-markov-comparison.md",
+  "provenance": "authored"
+}

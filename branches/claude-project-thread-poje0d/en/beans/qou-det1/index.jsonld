@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-det1",
+  "dcterms:title": "Add reference for 4GEO-DEDI-REV.pdf at rem:q-dilogarithm-pentagon-associator",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:15Z",
+  "dcterms:modified": "2026-08-21T17:03:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-det1--add-reference-for-4geo-dedi-revpdf-at-remq-dilogar.md"
+  },
+  "dcterms:description": "No ref() entry; the corpus has no quantum-Teichmuller or quantum-hyperbolic-invariant reference at all despite working the root-of-unity state-sum face.\n\n**From the source**\n- Sect. 1 (Introduction, item on elementary intertwiners) — The elementary intertwiners associated to diagonal exchanges between ideal triangulations are identified with the Kashaev 6j-symbols.\n  Use here: Sources the parenthetical 'equivalently the 6j-symbol' in rem:q-dilogarithm-pentagon-associator's claim that the quantum dilogarithm is the quantum associator, which is currently asserted with only faddeev_kashaev1994 behind it.\n\nSource: `library/4geo-dedi-rev/4GEO-DEDI-REV.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nRESOLVED 2026-08-21 (bean qou-kqbk, PR #5384). This bean's task was to add the reference; it exists.\n\n  library/4geo-dedi-rev/  ->  [baseilhac-benedetti-fibred]\n  On the quantum Teichmüller invariants of fibred cusped 3-manifolds\n\nThe library registration backlog is drained to zero — every library document now has a references.ts entry, and 351 entries name the copy they point at. The 'no `references.ts` entry yet' line in the body above is stale and was true when paper-relevance-triage raised this.\n\nClosing only because adding the reference WAS the whole task. Sibling beans titled 'Cite X at Y' (81), 'Remark interpreting X' (70) and 'Cross-check' (33) carry that same stale line and are NOT closed: the entry existing is necessary for them and not sufficient — the citation site, the remark, or the check is still to be written."
+}

@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2xre",
+  "dcterms:title": "SW-1: define Iwahori-Hecke algebra H_n(q) in Lean (FreeAlgebra quotient; σ_i, quadratic (σ_i-q)(σ_i+q⁻¹)=0 + braid relations)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:30:46Z",
+  "dcterms:modified": "2026-08-30T02:57:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-u86i/",
+      "dcterms:identifier": "qou-u86i",
+      "dcterms:title": "SW-4: Hoefsmit seminormal reps ρ_λ : H_n(q) → M_{d_λ}(K) on the SYT basis (explicit σ_i matrices)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2xre--sw-1-define-iwahori-hecke-algebra-h-nq-in-lean-fre.md"
+  },
+  "dcterms:description": "Foundational, no deps. Define H_n(q) as a K-algebra: FreeAlgebra K (Fin (n-1)) quotient by the two-sided ideal of quadratic + braid + far-commutation relations, OR as MonoidAlgebra of the braid group quotient. Provide the AlgHom universal property (extend a map on generators satisfying the relations). Ref: [kassel1995]. Sorry-free target; honest sorry+Ref only if a Mathlib quotient lemma is missing.\n\n## ✅ LANDED (2026-08-02, background agent) — sorry-free, verified\n\n[`QOU/SchurWeyl/HeckeAlgebra.lean`](https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/content/quantum-observable-universe/lean/QOU/SchurWeyl/HeckeAlgebra.lean)\n(EXIT=0, 18 decls, sorry-free, independently re-verified). `H_n(q)` =\n`RingQuot` of an inductive relation (quadratic + braid + far-commutation) on\n`FreeAlgebra K (Fin n)`, generic `[CommRing K]` (§7c), QOU §7a normalization\nvia `qi` (intended `q⁻¹`), inverse-free until the guarded units section.\n\n**Ships the full universal property (this is the SW-4 interface):**\n`lift` (AlgHom from any relation-satisfying `g : Fin n → A`), `lift_σ`\n(`lift g (σ i) = g i`), `hom_ext` (uniqueness), plus `σ_quadratic/_braid/\n_commute/_factored` and the units (`σInv`, `isUnit_σ`, guarded by `q*qi=1`).\n\n**SW-4 handoff:** a Hoefsmit rep = a matrix family `g` + the three relation\nproofs → `Hecke.lift g`. SW-4 crosses the §7c wall to `K:=ℝ` only at the\nseminormal-matrix step (Real.sqrt/q⁻¹); check relations generically first.\n\n**Duplication note:** repo already has `QOU.Hecke.IwahoriHecke` (units, (σ−q)(σ+1)\nnormalization) and `QOU.IwahoriHecke.Quotient` (quadratic-only, Coxeter-general);\nneither ships lift+uniqueness. Consolidation is a possible follow-up (back-port\n`lift`/`hom_ext`), not done now. Wired into QOU.lean.\n\n\n## VERIFIED CLOSED (2026-08-19 measurement)\n\n`HeckeAlgebra.lean` is sorry-free on main. Measured across the whole SchurWeyl\ntree: 22 files, **0 sorries**. Universal property (`Hecke.lift`, `lift_sigma`,\n`hom_ext`) is in use by every downstream file (HeckeInclusion, HoefsmitRep,\nSeminormalRep), which is the real evidence it is adequate, not just present.\nStatus was stale at todo since 2026-08-02.\n\n\n---\n\n## This was closed early, and is only NOW true (2026-08-30)\n\nThis bean asks for the quotient by *\"quadratic + braid + far-commutation\nrelations\"* plus the AlgHom universal property, and was marked **completed** on\n2026-08-19. What existed at that date was\n`QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot`, whose ideal contains the **quadratic\nrelations only** — its own module header said the braid relations were deferred.\nSo the object it was closed against was the free product of one copy of\n`R[x]/((x−q)(x+1))` per generator, not a Hecke algebra, and the universal property\nit carried was the quadratic-fragment one.\n\nNow genuinely satisfied by `QOU/MathlibExt/IwahoriHeckeAlgebra.lean`\n(`HeckeAlgebra R q M`, both relation families, `lift` / `hom_ext` /\n`exists_unique_lift`) and the type-A instance in\n`QOU/BraidKnot/HeckeTypeAInstance.lean`. Status left `completed` because it now\nis; recorded because a completed bean is exactly what the corpus-grep checklist\nsays to trust, and this one would have sent a reader away satisfied."
+}

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["assemble_atom_word","evaluate_light_nuclei_t3","nucleon_pair_bond","tait_strand_pair_bond"],"struct":["LightNucleusT3Row"]};

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6x01",
+  "dcterms:title": "Cite 1806.09450v1.pdf at conj:sm-hypercharge-invariant",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:32Z",
+  "dcterms:modified": "2026-11-29T10:25:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6t49/",
+    "dcterms:identifier": "qou-6t49",
+    "dcterms:title": "Cite queue (P4.SM)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6x01--cite-180609450v1pdf-at-conjsm-hypercharge-invarian.md"
+  },
+  "dcterms:description": "conj:sm-hypercharge-invariant's Z_6 compatibility battery cites only baez-huerta2010 (the representation-kernel route); the geometric route the corpus claims agrees with it is unsourced there.\n\n**From the source**\n- eq. (1.4) = eq. (4.4), sec. 4 — The intersection of the maximal-rank subgroups Spin(9) and SU(3)xSU(3)/Z_3 inside the compact automorphism group of the exceptional Jordan algebra is S[U(2)xU(3)] = (SU(3)xSU(2)xU(1))/Z_6, i.e. the Standard Model gauge group in its Z_6 global form.\n  Use here: Sources the 'geometric F_4-stabilizer derivation' half of the Z_6 grounding claimed in prose:sm-open-problems and used as the battery condition tau/3 + w/2 + Y/2 in Z for conj:sm-hypercharge-invariant.\n\nSource: `library/arxiv-1806.09450v1/1806.09450v1.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-1806.09450v1/  ->  [todorov2018]\n  Deducing the symmetry of the standard model from the automorphism and structure groups of the exceptional Jordan algebra\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [todorov2018] as the citation key when you do it.\n\n## Progress (2026-11-16, PR #8216)\n- [x] Non-vacuous Lean 4 theorem proved (`0` `sorry`, `0` vacuity advisories) in `folio/quantum-observable-universe/lean/QOU/Eightfold/HyperchargeWritheRotationJordanGlobalGroupOctonionAndShellFilling.lean`\n- [x] 50-dps `mpmath` probe and witness stamped (`4e815f9543024d961ef648f5d19347ad79739059`, `scriptHash: 34801c11045c`)\n- [ ] Awaiting Merge Manager merge of `litlfred/qou#8216`\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

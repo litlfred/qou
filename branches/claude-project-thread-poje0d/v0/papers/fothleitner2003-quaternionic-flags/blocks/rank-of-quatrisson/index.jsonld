@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/rank-of-quatrisson",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "rank-of-quatrisson",
+  "kind": "prose",
+  "title": "Definition 3.5 and the rank of a quatrisson structure",
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "rank-of-quatrisson.md",
+  "provenance": "authored"
+}

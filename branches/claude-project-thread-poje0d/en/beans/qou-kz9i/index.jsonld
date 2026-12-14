@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kz9i",
+  "dcterms:title": "embeddability-closure: spectral-filter remark genus claims and localisation hypothesis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:53Z",
+  "dcterms:modified": "2026-11-29T16:33:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kz9i--embeddability-closure-spectral-filter-remark-genus.md"
+  },
+  "dcterms:description": "thm:embeddability-closure is restated without arbitrary crossing changes, and items 2-3 are conditional on the hypothesis that every knot of Seifert genus <= 4 admits a localized knot structure. Derive or state that hypothesis as a definition or conjecture. The companion remark embeddability-closure-spectral-filter still claims |g(L+)-g(L-)| <= 1 under a crossing change; check it, since crossing changes from the unknot reach knots of every genus. Re-read predicted-spectra/knot-formula-table and torus-embeddable-complete against the restricted moves.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

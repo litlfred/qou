@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/ex-non-commutative-one-dimensional",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:non-commutative-one-dimensional",
+  "kind": "example",
+  "title": "Examples over $\\mathbb{F}_p[\\epsilon]/\\epsilon^2$",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/prop-integration"
+  ],
+  "cites": [
+    "references/leitner2005"
+  ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.Concluding.H_iso_additive",
+  "text": "non-commutative-one-dimensional-examples.md",
+  "provenance": "authored"
+}

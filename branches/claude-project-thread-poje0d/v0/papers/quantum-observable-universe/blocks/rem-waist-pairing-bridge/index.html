@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:waist-pairing-bridge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-waist-pairing-bridge",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:waist-pairing-bridge",
+  "kind": "remark",
+  "title": "Pairing across the waist and the block-wise positivity cone",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+  ],
+  "tags": [
+    "ilp",
+    "positivity",
+    "hecke",
+    "waist",
+    "relaxation"
+  ],
+  "leanRef": "qou:QOU.Brings.TraceRelaxation.paired_sum_nonneg",
+  "text": "waist-pairing-bridge.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-waist-pairing-bridge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:waist-pairing-bridge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-waist-pairing-bridge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:waist-pairing-bridge">en/quantum-observable-universe/#rem:waist-pairing-bridge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Pairing across the waist and the block-wise positivity cone.</strong> Two balls glued across a shared facet pair a state <code class="language-math math-inline">x</code> on one side with its star <code class="language-math math-inline">x^\dagger</code> on the other, where the star reverses a word and keeps each generator, <code class="language-math math-inline">(\sigma_{i_1}\cdots\sigma_{i_k})^\dagger = \sigma_{i_k}\cdots\sigma_{i_1}</code>. The paired states, and the cone they span, are fixed by four facts.</p>
+<p><strong>Paired states are positive in every block.</strong> For real <code class="language-math math-inline">q > 0</code> and every word <code class="language-math math-inline">w</code>, <code class="language-math math-inline">\chi(w\,w^\dagger) > 0</code> on the four-strand weight-one module and <code class="language-math math-inline">\mathrm{tr}_D(W W^\dagger) \geq 0</code> on the three-channel photon block. In each seminormal block <code class="language-math math-inline">\rho_\lambda</code> with a positive diagonal symmetrizer <code class="language-math math-inline">G_\lambda</code> (<code class="language-math math-inline">G_\lambda \rho_\lambda(\sigma_k) = \rho_\lambda(\sigma_k)^{\mathsf T} G_\lambda</code>), the star is <code class="language-math math-inline">X^\dagger = G_\lambda^{-1} X^{\mathsf T} G_\lambda</code> and</p>
+<pre><code class="language-math math-display">  \chi_\lambda(x\,x^\dagger) = \sum_{i,j} \frac{g_i}{g_j}\, \rho_\lambda(x)_{ij}^2 \;>\; 0 \qquad (\rho_\lambda(x) \neq 0),</code></pre>
+<p>with no square roots. The one ratio <code class="language-math math-inline">G_\lambda</code> must carry, <code class="language-math math-inline">1 + a(d)a(-d)</code>, is positive for <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">|d| \geq 2</code>; one such <code class="language-math math-inline">G_\lambda</code> exists on all of <code class="language-math math-inline">\mathrm{SYT}(\lambda)</code> for every shape: with <code class="language-math math-inline">c_i(T)</code> the content of the cell holding <code class="language-math math-inline">i</code> and <code class="language-math math-inline">\varphi(d) = 1 + a(d)a(-d)</code> for <code class="language-math math-inline">d &#x3C; -1</code>, <code class="language-math math-inline">\varphi(d) = 1</code> otherwise, take <code class="language-math math-inline">g_T = \prod_{i&#x3C;j} \varphi(c_j(T) - c_i(T))</code>. The swap <code class="language-math math-inline">s_k</code> permutes the contents by <code class="language-math math-inline">(k\ k{+}1)</code>, so only the pair <code class="language-math math-inline">(k, k+1)</code> changes, and its difference changes sign. Non-negative sums <code class="language-math math-inline">\sum_\alpha n_\alpha X_\alpha X_\alpha^\dagger</code> and twisted pairs <code class="language-math math-inline">X \Theta X^\dagger</code> with <code class="language-math math-inline">\Theta > 0</code> diagonal have non-negative trace. The mirror <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> is not a star: for <code class="language-math math-inline">x = 1 + \sigma_1</code> on the singlet block, <code class="language-math math-inline">(1 - q^{-1})(1 - q) &#x3C; 0</code>.</p>
+<p><strong>Character positivity is an outer relaxation of block positivity.</strong> A positive semidefinite block has non-negative trace, but not conversely: <code class="language-math math-inline">\mathrm{diag}(5, 5, -1)</code> has trace <code class="language-math math-inline">9</code>. On a scalar block <code class="language-math math-inline">c\,\mathbf{1}</code> the trace, semidefinite and sign conditions coincide, so on central elements the per-block character inequalities and the block semidefinite program agree.</p>
+<p><strong>Integer data.</strong> The shared-facet count <code class="language-math math-inline">m</code> is invariant under interior subdivision, and with crossings only on interior patch edges a connected patch (<code class="language-math math-inline">\chi = 1</code>) with <code class="language-math math-inline">i</code> interior vertices has <code class="language-math math-inline">E_{\mathrm{int}} = m - 1 + i</code> hinges, each carrying an integer twist weight. Operators supported off the patch commute with any operator supported on it.</p>
+<p><strong>This cone is not the Gram cone of <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">the operator-selection LP</a>.</strong> That program asks <code class="language-math math-inline">\sum_j G_{ij} x_j = \mathrm{tr}_M(b_i\, x) \geq 0</code> for every basis element <code class="language-math math-inline">b_i</code>. Paired states need not satisfy it: in <code class="language-math math-inline">H_2(q)</code>, writing <code class="language-math math-inline">\mathrm{tr}_M = w_+ \chi_+ + w_- \chi_-</code> with <code class="language-math math-inline">w_\pm > 0</code>, the element <code class="language-math math-inline">x = q - \sigma</code> gives <code class="language-math math-inline">\mathrm{tr}_M(\sigma\, x x^\dagger) = -w_- q^{-1}(q + q^{-1})^2 &#x3C; 0</code>. The two cones are the same linear test taken in two bases: if <code class="language-math math-inline">p_\lambda</code> is the central idempotent of block <code class="language-math math-inline">\lambda</code>, then <code class="language-math math-inline">\mathrm{tr}_M(p_\lambda\, x) = w_\lambda\, \chi_\lambda(x)</code>, so asking <code class="language-math math-inline">\mathrm{tr}_M(b\, x) \geq 0</code> for <code class="language-math math-inline">b = p_\lambda</code> is the block-wise cone on the blocks with <code class="language-math math-inline">w_\lambda > 0</code>, while the operator-selection LP asks it for the words <code class="language-math math-inline">b_i</code>. In <code class="language-math math-inline">H_3(q_0)</code> the Markov weight of the sign block <code class="language-math math-inline">[1,1,1]</code> vanishes, so the Gram cone does not see that block, and imposing block-wise positivity instead changes the operator selected at every level of the confinement–gluon–electron–bond enumeration. Block-wise positivity is derived for paired elements only; imposing it on a selected operator word, and reading the trace as the physical cost, remain interpretations.</p>
+<p><strong>Three choices of constraint, compared.</strong> The selection rule can ask (i) the Gram rows <code class="language-math math-inline">\mathrm{tr}_M(b_i\,x) \geq 0</code>, as now; (ii) <code class="language-math math-inline">\chi_\lambda(x) \geq 0</code> on the blocks of positive Markov weight, <code class="language-math math-inline">[3]</code> and <code class="language-math math-inline">[2,1]</code>; or (iii) <code class="language-math math-inline">\chi_\lambda(x) \geq 0</code> on all three blocks. At <code class="language-math math-inline">q_0</code>, on the normal forms of the light-hadron table and of the atoms <code class="language-math math-inline">Z = 1, \dots, 20</code> (most abundant isotope): (i) keeps the pion, the proton, the neutron and the atoms with <code class="language-math math-inline">Z \leq 8</code> (8 of 20); (ii) loses the proton and the neutron (<code class="language-math math-inline">\chi_{[2,1]} = -0.281</code> and <code class="language-math math-inline">-0.372</code>), the deuteron and <code class="language-math math-inline">{}^3</code>He, and the atoms Be, B, N and F, and keeps 16 of 20, among them every even–even nucleus; (iii) keeps 10 of 20. The paired closures <code class="language-math math-inline">x^\dagger x</code> pass (ii) and (iii) for every atom, as they must, while the Gram rows reject them for <code class="language-math math-inline">Z \geq 8</code>. No mass on the accuracy scorecard depends on the choice; only the stability column of the light-hadron table does. The paper keeps (i) for selection and reports (ii) beside it, since (ii) does not keep the nucleons stable; whether a bound nucleon is a one-sided word or its paired closure is not derived.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/waist-pairing-bridge.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/waist-pairing-bridge.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:waist-pairing-bridge</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Pairing across the waist and the block-wise positivity cone</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</li></ul></dd>
+<dt>tags</dt><dd><ul><li>ilp</li><li>positivity</li><li>hecke</li><li>waist</li><li>relaxation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Brings.TraceRelaxation.paired_sum_nonneg</dd>
+<dt>text</dt><dd>waist-pairing-bridge.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "zkst",
+  "dcterms:title": "de-axiom BlowupCalculus — construct a BlowupField model (Levi-Civita/hyperreal)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-06T04:10:20Z",
+  "dcterms:modified": "2026-07-06T11:09:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/zkst--de-axiom-blowupcalculus-construct-a-blowupfield-mo.md"
+  },
+  "dcterms:description": "LOW. Mathlib Surreal/hyperreal cone absent from cache; ordered non-archimedean field construction needed."
+}

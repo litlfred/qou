@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-generator-volume-decomposition-jet-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generator-volume-decomposition-jet-reading",
+  "kind": "remark",
+  "title": "Jet reading of the generator volumes: beta decay, jet bundle, Reeb flow",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
+  "tags": [
+    "jet-expansion",
+    "beta-decay",
+    "double-beta-decay",
+    "jet-bundle",
+    "reeb-flow",
+    "generator-volume"
+  ],
+  "text": "generator-volume-decomposition-jet-reading.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i7f7",
+  "dcterms:title": "PR #4009 READY: audit capstone exchange-det no-go — rebase onto main + /prepare-merge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-18T23:14:01Z",
+  "dcterms:modified": "2026-07-19T00:09:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w1z0/",
+    "dcterms:identifier": "qou-w1z0",
+    "dcterms:title": "Session: stalled-PR triage (4012/4009/4010/4006/3948/3683/3671) + follow-up work beans"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i7f7--pr-4009-ready-audit-capstone-exchange-det-no-go-re.md"
+  },
+  "dcterms:description": "Audit doc only (1 file, +93). Cites 3 merged machine-verified Lean lemmas (IsospinMirrorInvariance #3986, SaturationRhoCap #4004, B4CumulantBarEven #4005). scope-(b), no fit, nothing wired. Base f387d531 is behind main ecce2267 — needs rebase. CI/Gemini unavailable today (billing + Gemini daily quota). Ready for /prepare-merge; merge awaits owner OK."
+}

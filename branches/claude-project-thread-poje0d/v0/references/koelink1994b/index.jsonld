@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/koelink1994b",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Askey-Wilson polynomials and the quantum SU(2) group: survey and applications",
+  "dcterms:creator": [
+    "Koelink, E."
+  ],
+  "dcterms:issued": "1994",
+  "dcterms:identifier": "https://arxiv.org/abs/math/9407214"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gru6",
+  "dcterms:title": "Lean: construct an Ocneanu MarkovTraceFamily at general z on the presented Hecke tower (discharges trm-hopf-sigma1-sq existence)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:15:36Z",
+  "dcterms:modified": "2026-12-11T20:15:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gru6--lean-construct-an-ocneanu-markovtracefamily-at-gen.md"
+  },
+  "dcterms:description": "Owner ruling 2026-12-11 (Formalise now). prop:trm-hopf-sigma1-sq-closed-form is now computed in QOU/BraidsAndKnots/TrMHopfSigma1SqFromHecke.lean for EVERY MarkovTraceFamily on QOU.SchurWeyl.Hecke (trM_sigma0_sq_conventionD). Remaining gap: no MarkovTraceFamily instance exists at z != 0 (MarkovTraceUnique.lean proves uniqueness only). Construct the Ocneanu trace (Jones 1987 / Ocneanu) as a MarkovTraceFamily, e.g. by packaging the seminormal/ocneanuWeight trace (cyclicity + consistency), at convention D z = q^3/(q^2+1). Then instantiate trM_sigma0_sq_conventionD."
+}

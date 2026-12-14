@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sq2r",
+  "dcterms:title": "Review cor:spectral-decomposition-qvalue text after the second-row readout moved the six Q_bare values",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:30:00Z",
+  "dcterms:modified": "2026-12-11T20:25:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sq2r--review-spectral-decomposition-qvalue-text-after-second.md"
+  },
+  "dcterms:description": "Owner's tap 2026-12-11 19:27Z (\"PR + flag block for review\").\n\ncomputations/spectral_decomposition_qvalue_d.py now reads V = z·M21 + M22\n(owner ruling 2026-12-11, CorrectedReadout.readout). Q_bare_D (MeV, err vs NNDC):\n³H 0.0368 (+97%) → 0.0455 (+145%); ¹⁴C 0.1438 (−8%) → 0.3017 (+93%);\n⁶⁰Co 0.0855 → 0.1608, combined 0.3151 (−1%) → 0.5925 (+86%);\n⁹⁰Sr 0.0548 → 0.0893, combined −63% → −40%; ¹³⁷Cs 0.1531 → 0.2973 (combined 0, Pauli);\n²¹⁰Bi 0.5231 → 0.4465, combined +66% → +41%.\n\nTo do: read cor:spectral-decomposition-qvalue and its table / interpretation\nsiblings (predicted-spectra/spectral-decomposition-qvalue*, observations/qvalue-observation-table-data.ts)\nfor any claim of agreement that relied on the retired readout (¹⁴C, ⁶⁰Co combined), and\npropose wording on a card. No fitting; no choice of ordering or normalisation by residual.\n\nRefs: PR for the producer (stacked on litlfred/qou#13572); result table\n/mnt/project-files/beta-decay-second-row-2026-12-11/result.md.\n\n## Finding 2026-12-11 19:55Z (probe computations/probes/qvalue_per_crossing_breakdown_probe.py, branch claude/qvalue-per-crossing-probe-2026-12-11)\nΔln P ≈ ln q·(Z − N + 1) at leading order: proton strands give ≈ ln q each, the converting strand\n(T_nn^(N−1) → T_mix^(N−1)) gives ≈ (N−1)·ln((1+q⁻²)/2), plus a parity term from T_mix² = ((q+q⁻¹)/2)²·I\nthat can flip the sign of the converting strand's V. So Q_bare ≈ |Z − N + 1|·ℏ_q·m_e/3 is a cancellation of\ntwo large terms; |·| hides that ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi totals are negative. The readout change moves only the converting strand.\n\n## Finding 2026-12-11 20:25Z: ¹⁴C miss in the production binding arm (branch claude/qbeta-six-benchmarks-production-2026-12-11)\nProduction arm 4 scores the six benchmarks g.s.→g.s.: ³H +32.6%, ¹⁴C +1503%, ⁶⁰Co +50.5%, ⁹⁰Sr −17.1%, ¹³⁷Cs −4.4%, ²¹⁰Bi −1.4%.\nΔB(¹⁴N − ¹⁴C) = +1.725 MeV vs AME2020 −0.626. Per term: incident-star bond polynomial +4.713 (min(Z,N) 6→7),\nexplicit kinetic −a_kin_k2(N−Z)²/A +2.292, pairing −2.720, Coulomb −2.560.\nIsospin curvature (N−Z)²/A convention: A=10 bond 11.09 + kinetic 8.02 = 19.11; A=14 16.50 + 8.02 = 24.52 MeV;\nDanielewicz & Lee 2014 (IAS) a_a ≈ 10 MeV near A ≈ 10.\nDerivation trace: a_kin_k2 = ε_F/3 at sphere density r0 = λ_π (8.02 MeV), with no surface factor in the light branch,\nwhereas the bulk branch uses 2a_kin_fcc/(1+κ_ss A^(−1/3)). The light bond polynomial already weights like bonds by\nw_like/pn = 0.788, i.e. it carries a potential symmetry part. No record found of why both are added in the light branch.\nSame shape of issue as qou-8d6i §3j–3n (kinetic scale / density, sector-share double count). Any change needs owner's tap."
+}

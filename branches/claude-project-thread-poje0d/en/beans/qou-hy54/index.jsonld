@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hy54",
+  "dcterms:title": "Check whether {5/2,5,4} (stellated-dodecahedron cells, vertex figure {5,4}) is a usable hyperbolic honeycomb",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T18:40:00Z",
+  "dcterms:modified": "2026-11-29T18:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hy54--hyperbolic-stellated-honeycomb-5-2-5-4.md"
+  },
+  "dcterms:description": "Options doc 5b, marked [P, unchecked]. The vertex figure {5,4} is the type of the Bring map but is hyperbolic, so the vertices are hyperideal. Check the literature (Coxeter 1954, star honeycombs in H^3) before claiming anything."
+}

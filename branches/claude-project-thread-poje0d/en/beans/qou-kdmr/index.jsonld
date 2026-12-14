@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kdmr",
+  "dcterms:title": "Outreach Survey: 10–15 Page PBS Space Time Accessible Article + Per-Section Narrated Slide Decks & Visual Storyboards",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-23T21:31:07Z",
+  "dcterms:modified": "2026-11-24T01:19:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hksc/",
+    "dcterms:identifier": "qou-hksc",
+    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kdmr--outreach-survey-1015-page-pbs-space-time-accessibl.md"
+  },
+  "dcterms:description": "Queued for active work (owner override 2026-11-23: ignore 'do not start'). Author a 10–15 page survey article aimed at a PBS Space Time audience using accessible language and only the key mathematical formulas (honestly distinguishing mathematical constructions, the 3 calibrations, verified predictions, and open conjectures). Pair EVERY section with a structured slide deck including speaker narration and detailed visual/diagram/animation storyboards. Create a GitHub issue, comment on PR each push, and hold merge for owner OK.\n\nClaimed by Worker 29 on branch `claude/outreach-pbs-spacetime-survey-slides-20261123` (2026-11-23); linked Issue #9231, PR #9232; cross-linked with `qou-w478`.\n\nCompleted on PR #9232 (b714b750bac, Issue #9231): 6,724-word lay-accessible survey + 20 60-dps inline SVG visuals, 0 commentary/jargon audit issues; merge held for owner OK."
+}

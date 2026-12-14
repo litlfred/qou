@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/garoufalidis-zagier2018-nahm",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Asymptotics of Nahm sums at roots of unity",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv 1812.07690v1; licence not recorded.",
+    "written_by": "Bost–Connes ingest thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "garoufalidis-zagier2018-nahm",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/1812.07690v1.pdf",
+    "source_sha256": "c8e810047d40b52ffc139553e8c9833853675f139070f3d1d4cf365267ae5b66",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

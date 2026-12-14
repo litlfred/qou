@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f20r",
+  "dcterms:title": "Lean: square the cat_eigenspace_decomposition proposition and prove it under the orthogonality hypothesis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:51Z",
+  "dcterms:modified": "2026-11-29T16:33:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f20r--lean-square-the-cat-eigenspace-decomposition-propo.md"
+  },
+  "dcterms:description": "lem:topological-mass-cat-eigenspace now states m(ρ)^2 = ‖tr τ̂α‖^2 + ‖tr(α−τ̂α)‖^2 under Re(tr τ̂α · conj tr(α−τ̂α)) = 0, plus the unconditional Frobenius-norm identity. lean/QOU/MassTheory/cat_eigenspace_decomposition.lean defines the linear sum m = ‖·‖ + ‖·‖. Change the def to the squared form and add a theorem proving it from m = |tr α|, additivity of tr, and the orthogonality hypothesis (over ℝ scalars: a·b = 0); keep the free-data refutation. Not done here: no Lean toolchain in the container.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

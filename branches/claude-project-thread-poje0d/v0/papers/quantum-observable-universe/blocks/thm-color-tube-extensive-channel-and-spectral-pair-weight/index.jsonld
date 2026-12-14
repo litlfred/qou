@@ -1,0 +1,46 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-color-tube-extensive-channel-and-spectral-pair-weight",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:color-tube-extensive-channel-and-spectral-pair-weight",
+  "kind": "theorem",
+  "title": "Two-endpoint pivotal spectral pair weight $q\\mathcal{M}_1(q^{-1})$, $\\Lambda_{\\mathrm{FCC}}$ tetrahedral--octahedral Hodge-$2$ and Euler void identities, four-hinge polar triangulation, and flavor-blind $Q_{\\beta^-}$ invariance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge",
+    "papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube",
+    "papers/quantum-observable-universe/blocks/prop-ckm-web-port-cap-and-mode-sum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-color-tube-extensive-channel-and-spectral-pair-weight"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/eckmann1944",
+    "references/horak-jost2013",
+    "references/turaev-viro1992",
+    "references/balsam2010"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "color-tube",
+    "spectral-measure",
+    "pivotal-framing",
+    "simplicial-hodge",
+    "turaev-viro",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ColorTubeExtensiveChannelAndSpectralPairWeight.colorTube_extensive_and_spectralPairWeight_package",
+  "text": "color-tube-extensive-channel-and-spectral-pair-weight.md",
+  "leanSource": "color-tube-extensive-channel-and-spectral-pair-weight.lean",
+  "provenance": "authored"
+}

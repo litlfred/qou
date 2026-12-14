@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c4kv",
+  "dcterms:title": "GAP: 45 class-(a) q0 literal transcriptions blocked on the A->C muon re-pin (#5500)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T09:37:26Z",
+  "dcterms:modified": "2026-11-29T10:24:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c4kv--gap-45-class-a-q0-literal-transcriptions-blocked-o.md"
+  },
+  "dcterms:description": "Ledger: computations/audits/q0-literal-classification.json (45 rows, substate a-blocked). Validator: computations/audits/q0_literal_classification_audit.py --strict. Audit doc: docs/audits/2026-08-23-q0-literal-transcription-classification.md. Opened by PR #5535.\n\nBLOCKED ON: owner ruling 2026-08-22 (#5500) moves the muon anchor A -> C (CODATA 2022). 66 of the 69 live divergent literals are B (CODATA 2018), which #5500 declares out of its own scope. Migrating them now pins them to a superseded value and collides with #5500's 53-witness regeneration.\n\nWHEN #5500 LANDS: (1) re-run hardcoded_q0_literal_families_audit -- its reference becomes C, so the 222 currently-'clean' A-prefix transcriptions become divergent and BASELINE_DIVERGENT must be re-baselined; (2) migrate the 45 to read the anchor, not to retype C; (3) fix the two mislabels (habiro_interpolation_wlambda Q0_PROTON, brane_tower_full_channel_trace_audit) and gap_a3_overshoot_robustness_check's now-expired 'do not fix this' comment in the same pass.\n\n\nCORRECTED under review (same PR, before merge). The title says 45; the measured\nnumber is 37, and the original blanket reason -- 'blocked on #5500' -- was\nwrong. It argues against TRANSCRIBING C; it does not argue against READING the\nanchor, which is what the migration is. Re-measured, the 45 split three ways:\n\n  migratable now  10 -> 8 migrated here.  Emits NO witness, so reading the\n                  anchor costs no regeneration at all and nothing deferred it.\n                  Established by scanning for WitnessBuilder / json.dump /\n                  .save( , not assumed from the family label. All 8 re-run at\n                  exit 0, assertions intact, no witness file touched.\n  cost-deferred   32.  Emits a witness: reading the anchor regenerates it B->A\n                  now and #5500 regenerates it A->C, i.e. twice, and each\n                  regeneration is a place an unexplained number slips through\n                  (measured happening 3x in this PR).\n  correctness     5.  Reading the anchor does NOT close the defect: 2 carry a\n                  frozen tr_M from the same run (moving q0 alone CREATES a\n                  straddle -- gap_a3_overshoot_robustness_check says so in its\n                  own comment, and I migrated then reverted it), 2 read\n                  y_lambda from a B-built witness, 1 computes nothing.\n\nSo THIS BEAN now covers the 32 cost-deferred only. The 5 correctness cases are\nindependent of #5500 and need their frozen companions recomputed, not a re-pin.\nRatchet 71 -> 61.\n\n## Progress Update (2026-11-16, PR #8184)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean` (wired into `QOU.lean`, `0` `sorry`, `0` vacuity advisories across all 7 static audits).\n- [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py` and stamped witness `computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c`).\n- [ ] Awaiting merge of PR [`litlfred/qou#8184`](https://github.com/litlfred/qou/pull/8184) (`0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

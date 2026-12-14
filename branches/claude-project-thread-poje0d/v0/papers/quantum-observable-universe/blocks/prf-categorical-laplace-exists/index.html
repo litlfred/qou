@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:categorical-laplace-exists</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-laplace-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-laplace-exists",
+  "kind": "proof",
+  "title": "Proof of existence of the categorical Laplace transform",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
+  ],
+  "text": "categorical-laplace-transform-exists-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-categorical-laplace-exists/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:categorical-laplace-exists</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-laplace-exists</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-laplace-exists">en/quantum-observable-universe/#prf:categorical-laplace-exists</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Laplace transform.</strong> <strong>Proof.</strong> Everything rests on one property of the <code class="language-math math-inline">q</code>-exponential: its Jackson derivative is itself, so differentiating <code class="language-math math-inline">\exp_q(-sX)</code> in <code class="language-math math-inline">s</code> brings down a factor <code class="language-math math-inline">-X</code>. Pairing with <code class="language-math math-inline">f</code> under the trace turns this into the <code class="language-math math-inline">q</code>-difference equation of item 2, the <code class="language-math math-inline">q</code>-analogue of the classical rule <code class="language-math math-inline">\frac{d}{ds}\mathcal{L}[f] = -\mathcal{L}[x f]</code>. The equation lowers the power of <code class="language-math math-inline">s</code> by one while raising the power of <code class="language-math math-inline">X</code> by one, so it reads as a recursion on coefficients, and a recursion with a given starting value has exactly one solution. That gives item 3.</p>
+<p><em>Coefficients.</em> Write <code class="language-math math-inline">a_n = 1/[n]_q!</code>, so <code class="language-math math-inline">a_0 = 1</code> and <code class="language-math math-inline">a_{n+1} = [n+1]_q^{-1} a_n</code>, and write <code class="language-math math-inline">\ell_n(f) = (-1)^n a_n\, \mathrm{tr}(X^n \circ f)</code> for the coefficient of <code class="language-math math-inline">s^n</code> in <code class="language-math math-inline">\mathcal{L}[f]</code>. In the endomorphism ring <code class="language-math math-inline">X^n \circ (X \circ f) = X^{n+1} \circ f</code>, which is what lets a factor <code class="language-math math-inline">X</code> move between <code class="language-math math-inline">f</code> and the power of <code class="language-math math-inline">X</code>.</p>
+<p><em>Linearity.</em> For each <code class="language-math math-inline">n</code> the coefficient <code class="language-math math-inline">\ell_n</code> is the composite of three <code class="language-math math-inline">R</code>-linear operations: left composition with <code class="language-math math-inline">X^n</code> (composition in an <code class="language-math math-inline">R</code>-linear category is bilinear, so <code class="language-math math-inline">X^n \circ (c f + g) = c\,(X^n \circ f) + X^n \circ g</code>), the trace, and multiplication by the scalar <code class="language-math math-inline">(-1)^n a_n</code>. So each coefficient, and hence the series <code class="language-math math-inline">\mathcal{L}[f]</code>, is <code class="language-math math-inline">R</code>-linear in <code class="language-math math-inline">f</code>.</p>
+<p><em>Initial value and <code class="language-math math-inline">q</code>-difference equation.</em> At <code class="language-math math-inline">s = 0</code> only the constant coefficient survives: <code class="language-math math-inline">\ell_0(f) = a_0\,\mathrm{tr}(X^0 \circ f) = \mathrm{tr}(f)</code>. The coefficient of <code class="language-math math-inline">s^n</code> in <code class="language-math math-inline">D_{q,s}\mathcal{L}[f]</code> is</p>
+<pre><code class="language-math math-display">  [n+1]_q\,\ell_{n+1}(f) \;=\; [n+1]_q\,(-1)^{n+1}\,[n+1]_q^{-1} a_n\, \mathrm{tr}(X^{n+1} \circ f) \;=\; -(-1)^n a_n\,\mathrm{tr}\bigl(X^n \circ (X \circ f)\bigr),</code></pre>
+<p>where the Jackson integer cancels against its inverse in <code class="language-math math-inline">a_{n+1}</code>; this is the coefficient form of <code class="language-math math-inline">D_q \exp_q = \exp_q</code>. The right-hand side is <code class="language-math math-inline">-\ell_n(X \circ f)</code>, the coefficient of <code class="language-math math-inline">s^n</code> in <code class="language-math math-inline">-\mathcal{L}[X \circ f]</code>.</p>
+<p><em>Uniqueness.</em> Let <code class="language-math math-inline">\Lambda</code> satisfy the two conditions; no linearity of <code class="language-math math-inline">\Lambda</code> is assumed. We show <code class="language-math math-inline">\Lambda[g]</code> and <code class="language-math math-inline">\mathcal{L}[g]</code> have the same coefficient of <code class="language-math math-inline">s^n</code> for every <code class="language-math math-inline">g</code>, by induction on <code class="language-math math-inline">n</code>, for all <code class="language-math math-inline">g</code> at once. For <code class="language-math math-inline">n = 0</code> both are <code class="language-math math-inline">\mathrm{tr}(g)</code>. If the claim holds at <code class="language-math math-inline">n</code> for every endomorphism, then comparing coefficients of <code class="language-math math-inline">s^n</code> in <code class="language-math math-inline">D_{q,s}\Lambda[g] = -\Lambda[X \circ g]</code> gives <code class="language-math math-inline">[n+1]_q</code> times the <code class="language-math math-inline">(n+1)</code>-st coefficient of <code class="language-math math-inline">\Lambda[g]</code> equal to <code class="language-math math-inline">-\ell_n(X \circ g)</code>, by the induction hypothesis applied to <code class="language-math math-inline">X \circ g</code>. The sign stays outside <code class="language-math math-inline">\Lambda</code>, so this step needs no linearity of <code class="language-math math-inline">\Lambda</code>; the hypothesis is used at the single endomorphism <code class="language-math math-inline">X \circ g</code>, which is why the induction runs over all endomorphisms at once. Multiplying by <code class="language-math math-inline">[n+1]_q^{-1}</code> recovers the <code class="language-math math-inline">(n+1)</code>-st coefficient of <code class="language-math math-inline">\Lambda[g]</code> as <code class="language-math math-inline">-[n+1]_q^{-1}\ell_n(X \circ g)</code>, and the computation of the previous step, read backwards, shows this is <code class="language-math math-inline">\ell_{n+1}(g)</code>. This is the same coefficient recursion <code class="language-math math-inline">a_{n+1} = [n+1]_q^{-1} a_n</code> that makes the <code class="language-math math-inline">q</code>-exponential unique, carried through the trace.</p>
+<p><em>Remark.</em> Only the defining recursion of the <code class="language-math math-inline">q</code>-exponential enters, never its grouplike property, and no shift law <code class="language-math math-inline">\mathcal{L}_{s+t} = \mathcal{L}_s \circ E_t</code> is claimed: <code class="language-math math-inline">\exp_q(-(s+t)X)</code> and <code class="language-math math-inline">\exp_q(-sX)\exp_q(-tX)</code> differ in general for commuting <code class="language-math math-inline">s, t</code> (their coefficients of <code class="language-math math-inline">st\,X^2</code> are <code class="language-math math-inline">2/[2]_q</code> and <code class="language-math math-inline">1</code>), the product rule for <code class="language-math math-inline">\exp_q</code> holding instead for the <code class="language-math math-inline">q</code>-shuffle coproduct. Monoidality, <code class="language-math math-inline">\mathcal{L}[f \ast_q g] = \mathcal{L}[f]\cdot\mathcal{L}[g]</code>, needs <code class="language-math math-inline">\ast_q</code> to be fixed as the product dual to that coproduct and is stated separately as <a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-monoidal">a conjecture</a>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-transform-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-transform-exists-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:categorical-laplace-exists</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of existence of the categorical Laplace transform</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists</li><li>papers/quantum-observable-universe/blocks/prop-q-exponential-exists</li><li>papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal</li></ul></dd>
+<dt>text</dt><dd>categorical-laplace-transform-exists-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

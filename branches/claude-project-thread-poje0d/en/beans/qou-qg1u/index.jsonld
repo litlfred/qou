@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qg1u",
+  "dcterms:title": "[LEANNODES L7] Upstream tools and skills",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:49Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ahxm/",
+    "dcterms:identifier": "qou-ahxm",
+    "dcterms:title": "Migration: Lean as compiled content nodes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qg1u--leannodes-l7.md"
+  },
+  "dcterms:description": "From the LEANNODES migration analysis (2026-10-04), story L7. Full report: docs/audits/2026-10-04-workplan-and-migration/LEANNODES_report.md.\n\n| L7 | Upstream tools and skills | 111 rows done; stale `content/` paths fixed in the copies; qou callers pinned | L | G-L1..G-L6 |\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain."
+}

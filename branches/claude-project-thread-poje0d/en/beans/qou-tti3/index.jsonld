@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tti3",
+  "dcterms:title": "Session: 8we6 critical-eye — H4 screen calibration verify + derived-cancellation obstruction map",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T14:46:44Z",
+  "dcterms:modified": "2026-07-18T01:40:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tti3--session-8we6-critical-eye-h4-screen-calibration-ve.md"
+  },
+  "dcterms:description": "8we6 item1 sharpened: no derivable constant-coupling 4th strand passes c4 gate (grid + resultant, scope-a). Wall is now the whole constant-coupling family. q-dependent/non-net-route still open. PR #3833."
+}

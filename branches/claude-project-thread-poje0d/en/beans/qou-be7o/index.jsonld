@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-be7o",
+  "dcterms:title": "[REST S-REST-2] Library archival bytes decision",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:58Z",
+  "dcterms:modified": "2026-10-04T16:36:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lsb/",
+    "dcterms:identifier": "qou-5lsb",
+    "dcterms:title": "Migration: content data, QA sidecars and library"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-be7o--rest-s-rest-2-2-s-rest-2-library-archival-bytes-de.md"
+  },
+  "dcterms:description": "From the REST migration analysis (2026-10-04), story S-REST-2. Full report: docs/audits/2026-10-04-workplan-and-migration/REST_report.md.\n\n2. S-REST-2: Library archival bytes decision. - Scope: write a `folio-materialization/v1` record with sha256 for each of the 719 PDFs; the owner picks keep, release assets, LFS or history rewrite. - Done when: every record's digest matches the file before any removal, the derived `sections/`/`blocks/` tree hash is unchanged, and `bun run health` repository-size is below major (or the owner accepts major). - Size M. Depends on: owner ruling.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check."
+}

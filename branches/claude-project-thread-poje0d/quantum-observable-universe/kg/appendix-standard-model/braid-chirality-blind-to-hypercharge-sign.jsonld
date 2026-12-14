@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-chirality-blind-to-hypercharge-sign",
+  "kind": "proposition",
+  "title": "Braid chirality on the unit tangent bundle cannot fix the hypercharge sign",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_UT",
+  "text": "braid-chirality-blind-to-hypercharge-sign.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j3js",
+  "dcterms:title": "R8: formalize 'classical flow embeds in an NS-singular QOU ⇒ classical blowup' (transport; antecedent open)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:29:03Z",
+  "dcterms:modified": "2026-07-24T16:33:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vn3a/",
+    "dcterms:identifier": "qou-vn3a",
+    "dcterms:title": "Session: q-NS in-QOU conditional reframing + gap-closing"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j3js--r8-formalize-classical-flow-embeds-in-an-ns-singul.md"
+  },
+  "dcterms:description": ""
+}

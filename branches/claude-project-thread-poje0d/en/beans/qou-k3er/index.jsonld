@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k3er",
+  "dcterms:title": "Migration: computations, witnesses and Tool nodes",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-10-04T16:35:37Z",
+  "dcterms:modified": "2026-12-03T14:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k3er--migration-computations-witnesses-and-tool-nodes.md"
+  },
+  "dcterms:description": "Producers become Tool nodes, CI workflows become BPMN processes, witnesses get a graph kind. Source: TOOLS analysis 2026-10-04 (4,500 .py, 3,509 witnesses, 14 dispatch-only workflows).\n\nOwner hard rule: no math or physics content is changed; every story ends with a content-parity check.\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nEpic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up."
+}

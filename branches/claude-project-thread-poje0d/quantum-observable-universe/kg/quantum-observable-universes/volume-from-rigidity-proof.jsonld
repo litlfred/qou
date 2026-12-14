@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-volume-from-rigidity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:volume-from-rigidity",
+  "kind": "proof",
+  "title": "Proof of Volume form from rigidity and symplectic self-duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-volume-from-rigidity",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
+  "text": "volume-from-rigidity-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4quq",
+  "dcterms:title": "A1-s1 (parent qou-2c4t): coordination — locate general-rank Machinery sibling, post intent if open PR exists",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:22:24Z",
+  "dcterms:modified": "2026-07-19T13:32:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4quq--a1-s1-parent-qou-2c4t-coordination-locate-general.md"
+  },
+  "dcterms:description": ""
+}

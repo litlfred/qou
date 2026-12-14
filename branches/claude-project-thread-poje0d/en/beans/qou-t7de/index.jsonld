@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t7de",
+  "dcterms:title": "Prior-art positioning: q-Langlands (Aganagic-Frenkel-Okounkov) not cited in text",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-23T16:24:49Z",
+  "dcterms:modified": "2026-11-24T13:03:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tt2u/",
+    "dcterms:identifier": "qou-tt2u",
+    "dcterms:title": "Session: prior-art and attribution audit (2026-11-23)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t7de--prior-art-positioning-q-langlands-aganagic-frenkel.md"
+  },
+  "dcterms:description": "aganagic2018 is held (Trans Moscow Math Soc 79 1-83, authors Aganagic, Frenkel, Okounkov) but no .md block cites it; Aganagic named once. The q-Geometric Langlands conjecture and q-opers blocks should cite it and say how QOU's statement relates (same correspondence, a special case, or different). Math positioning - ask owner before PR.\n\n2026-11-23 (Worker 24): DOI-verified bibliography entries and scholarly positioning wired on branch `claude/prior-art-doi-verified-pkg-20261123` (commit `63446514c77`), gated on owner OK before opening PR (`qou-cvu9`).\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): 50/50 live-verified DOI/metadata reference entries and regenerated references.bib landed by owner in PR #9243 (a27d2544abd, 72434abd670)."
+}
