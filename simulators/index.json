@@ -104,10 +104,10 @@
         }
       ],
       "url": "simulators/braid_closure.html?word=s0+s1%5E-1+s0+s1%5E-1+s0+s1%5E-1+s0+s0+s1+s0+s0",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#top",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -593,7 +593,7 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/ring-mesh-stepper-sim.ts",
       "uses": [
-        "prop:kron-reduction"
+        "quantum-observable-universe:prop:kron-reduction"
       ],
       "views": [
         {
@@ -639,6 +639,35 @@
       "mirrors": [
         "crates/qou-mesh",
         "crates/qou-mesh-wasm"
+      ]
+    },
+    {
+      "ref": "sim:torus-at-q",
+      "title": "Torus at $q$: shears, traces and quantum traces of Bring's systole torus",
+      "page": "simulators/torus_at_q.html",
+      "block": "folio/quantum-observable-universe/brings-surface/torus-at-q-sim.ts",
+      "uses": [
+        "rem:bring-systole-torus-skein"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Bring's systole torus at $N = 5$",
+          "params": {
+            "N": 5,
+            "depth": 5
+          }
+        }
+      ],
+      "url": "simulators/torus_at_q.html?N=5&depth=5",
+      "contract": true,
+      "figure": "#disk",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/torus_at_q/torus_at_q_snapshot.py"
       ]
     },
     {
@@ -784,18 +813,17 @@
     },
     {
       "page": "simulators/q_tetrahedra.html",
-      "contract": false,
+      "contract": true,
       "registers": null,
-      "figure": null,
+      "figure": "#f3",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
     }
   ],
   "findings": [
-    "sim:braid-closure: simulators/braid_closure.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
