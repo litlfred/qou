@@ -65,7 +65,12 @@ compares against an origin/main that is ahead of HEAD.
   file to Core over a commutative ring (keep names with `export`), re-prove
   convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
   per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
-  See `qou-lean-rules` §7e.
+  See `qou-lean-rules` §7e. A statement is archimedean when it uses an analytic token,
+  names an analytic definition, raises to a real or complex exponent (`x ^ y` with
+  y : ℝ/ℂ, `Real.rpow`, `cpow`) or takes a norm `‖·‖` (owner card 2026-12-14, "Teach the
+  audit real powers"); `x ^ n` with n : ℕ/ℤ and `|x|` stay algebraic. Debt is
+  algebraic + analytic-proof + (archimedean − 1), so a module with several archimedean
+  statements still owes the split. `--selftest` runs the fixtures.
   Grown modules (owner 2026-12-11, card "Core moves, then split per
   precedent"): after the Core moves, the leftover archimedean statements may be
   split one per module as in c32c2d784 (chain under `<File>/`, names unchanged,
