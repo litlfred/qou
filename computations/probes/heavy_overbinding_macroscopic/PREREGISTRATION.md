@@ -76,3 +76,17 @@ Report for each arm: the binding median over 2,548 (production metric), the sign
 - **P5e (decays).** Q_β 1009 worsens for every c ≠ 1 (the Coulomb difference between neighbours is rescaled by 1/c). Q_α 1051: no fixed prediction; reported only.
 
 **Reading, fixed now.** If P5b and P5d both hold, the within-isobar shape asks for c ≈ 0.88 while the overall level asks for c ≈ 1. The level is then held near zero by another term compensating a weak Coulomb. The suspects are the volume coefficient (T1 band ±11 MeV at A = 208, too small to cover it) and the symmetry half κ_S. No single c fixes both. That would send the next step to the symmetry term and to the Z = 82 shell step, not to a Coulomb rewire.
+
+## Addendum 3 (written 2026-12-14, after T5 and before T6 is run): is the Pb Q_α failure the Z = 82 shell step?
+
+**Known before writing.** The parents ¹⁹⁰⁻²⁰⁰Pb have Q_α residuals of −1.8 to −4.1 MeV (error map). For ²⁰⁰Pb → ¹⁹⁶Hg the production terms differ by: shell +5.14 MeV, Coulomb 28.8 MeV in magnitude, symmetry 2.5 MeV. One back-of-envelope number was looked at before writing this: κ_C·28.8 ≈ 3.9 MeV for ²⁰⁰Pb alone. No other T6 quantity has been computed.
+
+**T6a. Slope-corrected Q_α residuals.** Take κ_C = 0.1353 and κ_S = 0.1121 from T4. These were fitted within isobar chains on binding residuals; no Q_α enters them. For every Q_α parent with A ≥ 100 whose parent and daughter are both in the error-map binding table, form
+dQ′ = dQ − κ_C·(E_C(d) − E_C(p)) − κ_S·(E_sym(d) − E_sym(p)),
+where E_C and E_sym are the production magnitudes and ⁴He cancels (its terms do not change). Report the median signed and |·| dQ and dQ′ over all such parents, and over Pb parents with N = 108–122.
+- **P6a.** For Pb parents with N = 108–122, the median signed residual moves toward zero by at least 2.5 MeV. If it moves by less than 1 MeV, the slope is not the cause and the shell step is the lead suspect.
+
+**T6b. Isotonic spike at Z = 82.** On the slope-corrected binding residual dB′ = dB − κ_C·E_C − κ_S·E_sym, for each even N from 104 to 124 with measured Z = 80, 82, 84, form S(N) = dB′(82) − ½[dB′(80) + dB′(84)].
+- **P6b.** If the Z = 82 shell step is too strong, the median S ≥ +1.5 MeV. A median |S| < 1 MeV means the step is not too strong.
+
+Both are diagnostic. κ_C and κ_S are not production candidates. AME2020 is the comparison side only. Inputs: `binding-mass-residuals.csv` and `qalpha-residuals.csv` from the error map (production arm_4 at main 8e94c409b, which T5's C0 reproduces).
