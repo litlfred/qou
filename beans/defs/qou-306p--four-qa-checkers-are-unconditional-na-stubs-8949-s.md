@@ -2,13 +2,13 @@
 # qou-306p
 $schema: bean/1.0.0
 title: Four QA checkers are unconditional n/a stubs — 8949 sidecar entries with zero information, two of them named proof-build-green / proof-no-axiom-growth; and they dilute the published M5 by 30-47 pp
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T10:33:43Z
-updated_at: 2026-12-14T16:35:00Z
+updated_at: 2026-12-14T17:06:00Z
 parent: qou-5vkl
 ---
 
@@ -333,3 +333,6 @@ Second commit on cat-harness-tools#2648 removes the checker, its dispatch entry 
 
 ## 2026-12-14
 - cat-harness-tools#2648 merged (xchapter-fwd implemented, archimedean-wall retired). Closes when qou re-pins cat-harness-tools past 425f072.
+
+## 2026-12-14 done
+- qou re-pinned cat-harness-tools to 425f072 (#14288 merged), so #2648 is live: detangler-no-xchapter-fwd implemented, detangler-archimedean-wall retired. Closed.
