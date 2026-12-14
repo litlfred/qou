@@ -152,3 +152,29 @@ Splitting the halves lowers the rms from 1.109 to 1.094 MeV.
 - The Coulomb radius cannot fix it: T5 shows every c ≠ 1 is worse, including the ruled q₀².
 - The volume and surface extrapolation is not the cause: T1–T3 shift A > 208 by only −2.5 MeV.
 - The Pb Q_α failure is the Z = 82 step. Its N-profile is exactly the exp(−θ²) damping of Hg and Po (T7, r = 0.99), which explains about 60 % of the excess.
+
+## T9: Coulomb slope or a term linear in D? (Addendum 6)
+
+`t9_linear_d.py`, witness `t9-linear-d.json`. 1,671 nuclides, 153 isobars.
+
+| Model | rms (MeV) | κ_C | κ_S | κ_L (MeV) |
+|---|---|---|---|---|
+| M1 {E_C, E_sym} | 1.109 | 0.135 ± 0.003 | 0.112 ± 0.003 | — |
+| M2 {E_C, E_sym, D/A} | 1.092 | 0.139 ± 0.003 | 0.104 ± 0.003 | +11.9 ± 1.7 |
+| M3 {E_sym, D/A}, no Coulomb | 1.708 (+54 %) | — | −0.034 | −2.2 ± 2.6 |
+
+In M2 the correlation between κ_C and κ_L is 0.18, so the two are well separated.
+
+- **P9b holds; P9a fails.** The within-isobar Z-slope has the Coulomb shape. κ_C stays at 0.139 when a linear term is allowed. Dropping Coulomb rescaling makes the fit 54 % worse. A term linear in D cannot stand in for it.
+- **A small linear term is there as well.** κ_L = +11.9 ± 1.7 MeV: the model lacks a binding-reducing term of about 12·|N − Z|/A MeV. That has the sign of the Wigner term a_W|N − Z|/A and is smaller than the literature's a_W. It improves the rms by only 1.6 %, and it does not touch the Coulomb slope.
+- **Post hoc, not preregistered.** With the Coulomb attribution, the isobar intercepts of T8 are close to a volume term: α_A/A is −0.38, −0.41, −0.42, −0.42, −0.45 MeV over A = 100–130, 131–160, 161–190, 191–220 and 221–260. That is α_A ≈ −0.43·A, with rms 4.3 MeV, or −0.69·A + 1.53·A^(2/3) with rms 2.0 MeV.
+
+## Where this leaves the heavy overbinding (updated after T9)
+
+The data now support one picture, and every part of it is diagnostic.
+1. **Coulomb.** The model's Coulomb energy has the right Z-shape but is about 14 % too weak in strength. Changing only the radius cannot fix this, because it also moves the A-dependence (T5).
+2. **Bulk.** The Z-independent part underbinds by about 0.43 MeV per nucleon, nearly uniformly in A. That is roughly 3 % of a_vol.
+3. **Net.** 1 and 2 nearly cancel. The +30 MeV at A > 208 is what is left over.
+4. **Smaller effects.** A Wigner-like term of about 12·|N − Z|/A is missing, and the Z = 82 shell step is too strong through the exp(−θ²) damping (T7).
+
+None of these is a production candidate without an owner card. Items 1 and 2 are statements about the model's FCC volume energy and Coulomb normalisation, and they need derivations, not fits.
