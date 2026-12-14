@@ -394,3 +394,39 @@ parabola and the group velocity at k_F falls below 8t k. Hence m_k/m_b > 1 at fi
 
 **No nearest-neighbour dispersion yields m* < m.** The arm is scored in the producer (kinetic half × m/m_k, both copies)
 only if m_k/m < 1. Not expected.
+
+## Addendum 13: the Lane potential from two-body exchange (arms L1, L2), owner card 2026-12-14 23:50Z, pushed before the producer runs
+
+Owner chose "Lane potential from cells". Hugenholtz–Van Hove: the potential half of the symmetry energy is ½U_sym,1. For
+a two-body contact force in Hartree–Fock, the isovector potential comes from the exchange (Fock) term, and its size is
+fixed by the force's spin–isospin mixture. No new strength enters.
+
+**Derivation (algebra, no AME).** Contact force with exchange parameter x₀ (the t₀, x₀ form). With species densities
+ρ_n, ρ_p:
+E_pot/V = (t₀/4)[(2 + x₀)ρ² − (2x₀ + 1)(ρ_n² + ρ_p²)].
+At δ = 0 this is (3/8)t₀ρ² for every x₀. The δ² coefficient per nucleon is −(t₀/8)(2x₀ + 1)ρ. Hence:
+**c_pot = ((2x₀ + 1)/3) · (−E_pot/A)|_(δ=0)**.
+The channel strengths are V(S=1, T=0) ∝ 1 + x₀ and V(S=0, T=1) ∝ 1 − x₀.
+
+−E_pot/A is read from the model itself: binding plus Fermi-gas kinetic energy, a_vol + (3/5)ε_F, with ε_F = 3a_kin
+(production's a_kin = ε_F/3). On O1, a_vol = 15.3407 and a_kin = 13.1426, so −E_pot/A = 38.997 MeV.
+
+Two readings of x₀:
+* **L1 (Wigner, x₀ = 0):** a pure central force with no spin or isospin exchange. c_pot = 13.00 MeV.
+* **L2 (the corpus spin reading of the bond letter, `2026-12-03-spin-reading-14c.md`):**
+  (1 − x₀)/(1 + x₀) = w(S=0)/w(S=1) = 0.43571, so x₀ = 0.39304 and c_pot = 23.22 MeV.
+
+**Arms (on O1).** The kinetic half is unchanged: a_kin/(1+κ_ss u)·D(D+2)… specifically the production split, with
+a_kin/(1+κ_ss u)·D²/A kept. The virial half a_kin/(1+κ_ss u)·D(D+4)/A becomes c_pot/(1+κ_ss u)·D(D+4)/A. Both copies
+(binding and Q_β) change.
+
+**Predictions.** The residual's +1.4 MeV asks for c_pot ≈ 14.5, which is x₀ ≈ 0.06 (stated only to show the bracket; it
+is not a choice).
+* L1 (13.00) is 0.14 below production's a_kin, so the asymmetry residual stays near +1.6: fails.
+* L2 (23.22) overshoots by about 8.7 MeV in D(D+4)/A, so the residual goes strongly negative (about −5) and Q_β worsens:
+  fails.
+
+The two readings bracket the target. Neither passes, by addendum 10's test.
+
+Note for the record: L1's c_pot = a_vol/3 + ε_F/5. The a_vol/3 part (5.11) is S3's mean-field cell c_S = 5.115,
+which is the same Wigner exchange read on the cells.
