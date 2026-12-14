@@ -50,3 +50,29 @@ A table of T1–T3 numbers and a one-line verdict per prediction, committed with
 - **P4b:** κ_S > 0, with κ_S ≥ 0.05.
 
 The thresholds are unchanged.
+
+## Addendum 2 (written 2026-12-14, after T4 and before T5 is run): Coulomb radius arms
+
+Owner answer on the card "Next attack on the heavy overbinding?": "Go. Try" (option "Both, Coulomb arm first").
+
+**What this reopens, said up front.** The owner confirmed the Coulomb cell coefficient c = q₀² on 2026-12-04 (Conditional on CellFibreSteps). Production `arm_4` uses c = 1, which is neither q₀² nor the one-density cell value. T5 therefore reports **comparison columns only**. It selects no value, wires nothing and changes no production number, content block, Lean file or scorecard row. Choosing c is an owner card (prop:no-free-scale says nothing in the model fixes it).
+
+**T5. Coulomb radius arms on production `arm_4`.** Run the production producer's own source four times, with only the Coulomb radius parameter r₀ = c·λ̄_π changed everywhere the producer uses it: the bulk binding loop, the ⁴He singlet, and the Q_β Coulomb difference. The single-Yukawa form and the diffuseness λ̄_π/2 stay fixed. Arms:
+
+| Arm | c | Source |
+|---|---|---|
+| C0 | 1 | production (control) |
+| C1 | c_fcc = (3/(4π√2))^(1/3)·3/2 ≈ 0.8290 | one-density cell, 2d = 3λ̄_π (A13, Conjecture) |
+| C2 | q₀² ≈ 1.2315 | owner ruling 2026-12-04 |
+| C3 | (3/2)^(1/3) ≈ 1.1447 | the c³ = 3/2 arm of 2026-11-28 |
+
+Report for each arm: the binding median over 2,548 (production metric), the signed median ΔB by band (A 57–150, 151–208, > 208), the Q_α (1,051) and Q_β (1,009 canonical, 1,013 unified) medians, and κ_C, κ_S refitted by the T4 method on that arm's own residuals and terms.
+
+**Predictions, fixed now.** These come from a first-order estimate: rescale the production Coulomb term by 1/c on the residual table of the error map. No arm has been run.
+- **P5a (control).** C0 reproduces production: binding 0.556 %, Q_β 1009 9.627 %, to the printed digits.
+- **P5b (level).** Every arm with c ≠ 1 makes the binding median worse than C0, by at least a factor 5 (above 2.8 %). Estimate: C1 about 6.5 %, C2 about 6.7 %, C3 about 4.6 %.
+- **P5c (sign).** C1 turns the A > 208 overbinding into underbinding: signed median ≤ −100 MeV (estimate −137). C2 and C3 make it worse: ≥ +100 MeV (estimates +182, +132).
+- **P5d (shape).** The isobar slope moves the way the rescaling says: κ_C(C1) within ±0.05 of −0.06, κ_C(C2) within ±0.08 of +0.40, κ_C(C3) within ±0.08 of +0.30.
+- **P5e (decays).** Q_β 1009 worsens for every c ≠ 1 (the Coulomb difference between neighbours is rescaled by 1/c). Q_α 1051: no fixed prediction; reported only.
+
+**Reading, fixed now.** If P5b and P5d both hold, the within-isobar shape asks for c ≈ 0.88 while the overall level asks for c ≈ 1. The level is then held near zero by another term compensating a weak Coulomb. The suspects are the volume coefficient (T1 band ±11 MeV at A = 208, too small to cover it) and the symmetry half κ_S. No single c fixes both. That would send the next step to the symmetry term and to the Z = 82 shell step, not to a Coulomb rewire.
