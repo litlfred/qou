@@ -3855,10 +3855,6 @@
   "QOU/Nuclear/TwoRowNormalisation.lean": {
    "field-class": 1
   },
-  "QOU/Nuclear/WeakVertexTwoTerm.lean": {
-   "field-class": 1,
-   "field-tactic": 11
-  },
   "QOU/Nuclear/WeightSpaceMarkov.lean": {
    "field-class": 1,
    "field-tactic": 15

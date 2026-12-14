@@ -1,7 +1,7 @@
 The idea is that $T^{\mathrm{Dem}}$ is $y_\lambda$ rescaled by the ratio
 $D_w(\lambda)/D_{w_0}(\lambda)$. The ratio is defined because its denominator is a
 nonempty sum of positive terms, and at $w = w_0$ numerator and denominator coincide,
-so the ratio is $1$. Two classical facts are cited and not proved here. First, the
+so the ratio is $1$. Two classical facts are cited, with Lean statements pending. First, the
 irreducible polynomial $\mathrm{GL}_n$-module of highest weight $\lambda$ is the Schur
 functor $S_\lambda \mathbb{C}^n$, whose character is the Schur polynomial
 $s_\lambda(x_1, \dots, x_n)$. The character formula for $S_\lambda \mathbb{C}^n$ is
