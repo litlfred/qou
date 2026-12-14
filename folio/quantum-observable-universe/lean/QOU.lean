@@ -3725,7 +3725,7 @@ import QOU.FluidDynamics.NuQWhichHalf
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.ConeJacksonVolume
-import QOU.MassTheory.ConeJacksonLimit
+import QOU.Transcendental.ConeJacksonLimit
 import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.AssociatorChargeReflection
 import QOU.MassTheory.BridgeAClusterFactorization
