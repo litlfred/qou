@@ -23,7 +23,7 @@ import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.Data.Fintype.Perm
 
-namespace QOU.MathlibExt.A5OrbitBound
+namespace alternatingGroup
 
 open Equiv
 
@@ -79,6 +79,10 @@ theorem index_ge_five_of_ne_top (K : Subgroup (alternatingGroup (Fin 5)))
   rw [QuotientGroup.eq] at h2
   simpa using h2
 
+end alternatingGroup
+
+namespace Finset
+
 /-- k pairwise disjoint subsets of `Fin n`, each of size at least m, force `k * m ≤ n`. -/
 theorem card_le_of_pairwise_disjoint {n k m : ℕ} (s : Fin k → Finset (Fin n))
     (hdisj : Pairwise (Function.onFun Disjoint s)) (hcard : ∀ i, m ≤ (s i).card) :
@@ -109,4 +113,4 @@ theorem fifteen_le_of_five_disjoint_triples {n : ℕ} (s : Fin 5 → Finset (Fin
     15 ≤ n :=
   card_le_of_pairwise_disjoint s hdisj hcard
 
-end QOU.MathlibExt.A5OrbitBound
+end Finset

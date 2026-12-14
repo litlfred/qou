@@ -153,7 +153,8 @@ it failed as written and was restated with x_1 before any conclusion was drawn.
 ## 5. Lean (P4, held)
 
 [`MathlibExt/A5OrbitBound.lean`](../../folio/quantum-observable-universe/lean/MathlibExt/A5OrbitBound.lean),
-sorry-free, lean-direct (see the PR for the run):
+sorry-free, lean-direct (see the PR for the run). The A5 lemmas sit in
+namespace `alternatingGroup` and the counting lemmas in `Finset`, as Mathlib would place them:
 
 - `hom_eq_one_of_card_lt`: a homomorphism from A5 to a group of order < 60 is trivial;
 - `perm_hom_eq_one`: A5 acts trivially on at most four points;
