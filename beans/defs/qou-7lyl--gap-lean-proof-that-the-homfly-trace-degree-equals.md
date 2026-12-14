@@ -21,3 +21,6 @@ Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg
 
 
 2026-12-14 09:25Z: Cromwell's algebraic proof (MFWHomogeneousColumns) and the scalar consistency model (MFWScalarModel) merged in #14229. The owner chose option A, the full Ocneanu trace build in stages (owner-rulings row 2026-12-14). Stage 1, the exchange condition, has started on branch claude/project-thread-z5xvy2. Issue #14228.
+
+## 2026-12-14 ~09:55Z (option A outcome)
+Stages 1-3 already existed in the corpus: `HeckeTemperleyLieb/CoxeterReflectionCocycle.strong_exchange` (any word) and `BraidKnotOctonion/OcneanuMarkovTraceEveryZ.ocneanuMarkovTraceColimit` (Ocneanu trace at every z over a field, q, q^2 not roots of unity). My `MathlibExt/CoxeterExchange.lean` duplicated the first and is retired to fsh-guts (641f43ae5) — a corpus-grep miss on my part. Stage 4 done: `QOU/StandardModel/MFWOcneanuInstance.lean` adapts any braided `OcneanuTrace.MarkovTrace` to the MFW `HeckeTower`/`MarkovTrace` and instantiates it at the Ocneanu trace (a = z, delta = 1, h = q - q^-1). Sorry-free. PR #14230. The MFW homogeneous equality therefore holds for the genuine HOMFLY/Ocneanu trace. Bean stays open until the PR merges.
