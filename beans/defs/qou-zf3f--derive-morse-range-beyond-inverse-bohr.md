@@ -8,7 +8,7 @@ priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T21:15:00Z
-updated_at: 2026-12-14T20:40:00Z
+updated_at: 2026-12-14T20:55:00Z
 parent: qou-zfe3
 ---
 
@@ -22,3 +22,6 @@ Preregistered (908cb29d0, pushed before scoring) a = g(pbar)/a0 with four frozen
 
 ## Progress 2026-12-14b (PR litlfred/qou#14376, held-out test)
 Preregistered (59b1baf85) per-atom width g_X = q^{-(p_X-1)/2}, a = sqrt(g_A g_B)/a0, scope H and periods 3-5. Held out: HBr +14.4% (pass), ICl +7.0% (pass), HI +23.3% (fail at 15%); Li2/Na2 fail +490% as predicted (alkali range about 2.6 a0). In-sample in scope all within 5%; first-row p-block all -40 to -49%. Lead seen after scoring: in hydrogen halides the width tracks the heavy atom alone (HI g_obs 0.812 = g_I); needs its own preregistration and new molecules. Findings: docs/audits/diatomic/2026-12-14-morse-atom-width-findings.md.
+
+## Progress 2026-12-14c (PR litlfred/qou#14376, heavy-atom rule)
+Preregistered (4af77aee6 + amendments) a = min(g_A, g_B)/a0, rivals q-mean / K0 mean / geometric. Held out on owner-uploaded NIST sheets: BrCl -1.4% (pass), PH +12.5% (pass), SiH +41.5%, GeH +19.7%, SH -16.5% (fail); means also pass 2 of 5. Within period 3 the hydride width rises across the row (SiH 0.76, PH 0.85, HCl 0.93, SH 0.99 a0^-1), so the group (or open-shell state) is a second variable. Isotope check SD vs SH agrees to 0.03 points. Halogen pairs (Cl2, Br2, I2, ICl, BrCl) stay within 7%. Open: derive q^{-1/2} per period, the group dependence, first-row excess, alkali deficit. Findings: docs/audits/diatomic/2026-12-14-morse-heavy-atom-findings.md.
