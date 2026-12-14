@@ -200,6 +200,7 @@ out = {
                  "required_surface_over_volume": cg[1] / abs(cg[0])},
     "G3_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g3.items()},
     "G4_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g4.items()},
+    "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())},
     "bulk_rows_A_Z_dB_EC": [[a, z, d, ec] for a, d, ec, _es, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"],
 }
 (HERE / f"arm-{arm}.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
