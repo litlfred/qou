@@ -36,3 +36,13 @@ K2 reads the electron's count on its minimal representative.
    if the Borromean rings have no flype-inequivalent 3-braid forms; that is not checked here. And R_min still does
    not explain why the production mass (a whole-space trace) and the sector functional are added together. That
    is the remaining content of N.
+
+## Lean (owner card 19:43Z, *"PR and Lean for B2/B4"*)
+
+`QOU/Nuclear/NPSectorMinimalRep.lean`, lean-direct exit 0, no `sorry`, axioms ⊆ {propext}. In any ring with a
+cyclic functional: `sector_conj_invariant` and `eps3_conj` (B2: conjugation leaves a sector trace and the cleared
+`3ε` unchanged when the inverse conjugator commutes with the weight projection and the pivot); `reversed_is_conj`
+(`(σ₁⁻¹σ₀)³ = σ₁⁻¹V³σ₁`), `flip_is_conj` and `mirror_is_conj` (both `Δ`-conjugates, through `conj_pow`); and
+`eps_minimal_reps` (B4: the same `ε` on all four representatives). So B4 is not a separate fact: all four minimal
+representatives tried are conjugates of `V³` in `B₃`, and B2 does the rest. The commutation of `σ₁` and `Δ⁻¹` with
+the weight projections and `K^{⊗3}` is a hypothesis here; the probe checks it on the Jimbo weight space.
