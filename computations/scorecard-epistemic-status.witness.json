@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-12T10:09:25.150650+00:00",
-  "commitSha": "946758e925c6aaea8e34941ac3056d6b16719eb0",
+  "computedAt": "2026-12-13T16:01:18.175852+00:00",
+  "commitSha": "4f2790eaa7950c29a956e6cbcdc7ca113a19f0bb",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f0d5b5968d12",
-  "scriptCommitSha": "56405cb206a270a45ffa190569b6f82e682a40b5",
+  "scriptHash": "61aa5a9526a5",
+  "scriptCommitSha": "d00978cd8beba8e175041fce7c05645cc5cabb5a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -584,6 +584,87 @@
           "A14"
         ],
         "name": "binding with one-cell edge share"
+      },
+      "binding_turnback_bulk_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/TurnbackTraceShare.lean",
+        "basis_excerpt": "class ClosedEdgeCarriesTurnback",
+        "gloss": "conditional on ClosedEdgeCarriesTurnback (an edge in at most one tetrahedron carries sigma, share tr sigma = z_D; an edge in two or more carries the turnback E = q - sigma, share tr E = 1/[2]; no instance) and on the production port cap and spectral measure; the trace values are proved (tr E = 1/[2] under convention D, tr sigma + tr E = q, 1/[2] mirror-invariant); the element assignment is a READING; numerically the same as PR 12539's decoy D1 (Gibbs level average 0.494 is indistinguishable at q0, but its classical limit is 3/8, tr E's is 1/2); the port count gives 1/4 = tr(E/[2]) at q=1, and that the loop factor [2] uses no ports is not derived; light nuclei unchanged from the one-cell row; shell term fixed per nucleus; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:closed-edge-carries-turnback",
+            "md": "folio/quantum-observable-universe/observations/closed-edge-carries-turnback.md",
+            "lean_ref": "qou:QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback",
+            "title": "A closed edge carries the turnback"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "binding_one_cell_edge_share",
+            "verified": true,
+            "note": "same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]"
+          }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A7"
+        ],
+        "name": "binding with turnback bulk share"
+      },
+      "binding_light_full_bond_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProductionBindingHypotheses.lean",
+        "basis_excerpt": "class ThreeStrandPortCap",
+        "gloss": "comparison column, A<=4 only (2H, 3H, 3He, 4He): bond share 1 on every edge, the cap3Strand occupancy min(1, 3/d) at degree <= 3 (occupancy_eq_cap3Strand, sorry-free, premises: one strand pair per bond from the K4-saturation reading of 4He, saturation by energy minimisation, symmetry; ThreeStrandPortCap has an instance only from those premises, whose class SymmetricSaturatedStrandPlacement has none); unpolarised pair weight; the spin-isospin split alone does NOT give share 1 (2H -45.2 %, PR 14128); the scored rows and the bulk 1/2 are unchanged and the jump from share 1 to the bulk 1/2 is underived; 3He uses the min(Z,N) mirror labelling; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:strong-charge-symmetric",
+            "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
+            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
+            "title": "The strong part of the binding is charge symmetric"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with bond share 1 (the cap3Strand occupancy) on every A<=4 edge"
+          }
+        ],
+        "rests_on": [
+          "A1",
+          "A2"
+        ],
+        "name": "binding with full bond share on A<=4"
       },
       "binding_edge_share_unknown_mechanism": {
         "status": "Conditional",
@@ -2169,7 +2250,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 58,
+      "Conditional": 60,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
@@ -2362,6 +2443,8 @@
         "binding_contact_budget",
         "binding_min_port_budget",
         "binding_one_cell_edge_share",
+        "binding_light_full_bond_share",
+        "binding_turnback_bulk_share",
         "binding_edge_share_unknown_mechanism",
         "binding_pauli_ladder",
         "binding_pauli_ladder_edge_share",
