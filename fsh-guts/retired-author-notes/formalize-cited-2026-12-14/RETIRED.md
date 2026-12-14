@@ -1,0 +1,21 @@
+# Retired to the Recycle Bin: retired-author-notes/formalize-cited-2026-12-14
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-14 | `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition-proof.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition.ts` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form-proof.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation-proof.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic-proof.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic.ts` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-theory/confinement-nf-partial-proof-proof.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-theory/confinement-nf-partial-proof.ts` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-theory/exterior-square-borromean-proof.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-theory/exterior-square-borromean.md` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/mass-theory/exterior-square-borromean.ts` | c80cea81bcf | superseded statement/proof wording and authorNotes replaced when the cited results were formalised in Lean | Do the formalizations | kept |
