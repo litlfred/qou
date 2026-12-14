@@ -190,3 +190,21 @@ Predictions: a_vol ≈ 15.1 (O1's +0.58, M's −0.23), a_surf ≈ 21.2 (O1 +1.05
 about −2 MeV and residual volume returns to about −0.5; binding median above 10 % and A ≤ 16 above 15 %. So the
 allowed cap and the octahedral weight together still do not give the bulk: a binding term that grows with the
 surface (cells the count does not have, or a surface share) would be needed.
+
+## Addendum 5: kinetic surface term at the site-sum surface (arm K), pushed before it runs
+
+Owner, 2026-12-14 22:01Z: "try derove". Target on the placement-consistent base MO1: the surface has too much cost,
+residual −2.08 MeV × A^(2/3) (and +2.33 on O1 with production's cap).
+
+Corpus object: the extended Thomas–Fermi kinetic surface energy, σ = ∫[τ(ρ) − (3/5)ε_F ρ] dz with
+τ = τ_TF + ξ(ħ²/8m)(ρ′)²/ρ, ξ = 1/9 (Kirzhnits); `2026-12-05-kinetic-surface-term-sign.md`, Lean
+`QOU.Nuclear.KineticSurfaceSign` (TF part ≤ 0 for any diffuse profile). There it was evaluated at the D12 surface
+(2.31 fm), giving a_s,kin = −20.1 MeV. New here: the profile is the site-sum cluster's own density, the A sites at
+d = (3/2)λ̄_π folded with the nucleon spread of each Coulomb arm (Y½: Yukawa range λ̄_π/2; Y4: 4ƛ_p/√6), angle-
+averaged about the centroid, at A = 208. ε_F and ρ₀ are taken at the cluster's central density; a_s,kin = 4πr₀²σ with
+(4π/3)r₀³ρ₀ = 1. Spin–isospin degeneracy 4; m = the arm's m_n average.
+
+Predictions: Y½ profile 10–90 % thickness 2.0–2.8 fm and a_s,kin between −10 and −25 MeV, which overshoots the
+needed |2| MeV by 5× or more in either base; Y4 profile thinner (1.0–1.8 fm) and a_s,kin between −10 and +10.
+A pass needs a_s,kin within ±1 MeV of +2.08 − 0 (MO1) or −2.33 (O1), i.e. it must land in [1, 3] on MO1 or [−3.3, −1.3]
+on O1. Not expected. No binding arm is scored unless one lands in its window.
