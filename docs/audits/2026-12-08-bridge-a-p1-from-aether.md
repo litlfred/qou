@@ -141,7 +141,7 @@ All in `QOU.MassTheory.BridgeAAetherInstance`, on `TL_∞ = colim TL_{n+1}(q + q
 | **instance of `BridgeAFactorizableAction`**: monodromy as above, pair embedding `TL_2 → TL_∞` at strands `i, i+1`, one two-body element `g₀`, transport `1`, scalar `1` | `aetherFactorizable` |
 | with `u[2] = 1`, the Levelt–Deligne normal form of the two-body element (derived) | `aether_levelt` |
 | `heckeMonodromy_of_factorizable` applied: `HeckeMonodromy (aetherTrace MT) q ε'` for any shadow with `ε'(q) = 1` | `aether_heckeMonodromy` |
-| non-vacuity: over any field with `[2] ≠ 0`, the `U_q(𝔰𝔩₂)` spin-chain Markov tower gives an instance | closing `example` |
+| non-vacuity: `spinMarkovTower` (any field, `[2] ≠ 0`) is a Markov tower it applies to | docstring |
 
 Axioms: `propext, Classical.choice, Quot.sound`. On the aether colimit both cited inputs of #13161
 (Artin, Levelt–Deligne) are proved, and every field of the postulate is constructed. The only
