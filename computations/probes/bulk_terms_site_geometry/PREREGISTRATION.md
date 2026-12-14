@@ -179,3 +179,14 @@ better than B2's 2.33 % but not closed (residual volume about −0.3, surface ab
 Same bar as the main preregistration (|g_v| ≤ 0.3, |g_s| ≤ 0.8, binding ≤ 1.0 %, Q_α and Q_β no worse than
 production). Assumption carried from 2026-12-05 and stated again: the energy reading −ln Z (in units of the
 tetrahedron's −ln |W|) of a Turaev–Viro weight is a reading, not derived.
+
+## Addendum 4: min cell cap with the octahedral weight (arm MO1), pushed before it runs
+
+The Fréchet–Hoeffding bound (`2026-12-07-strong-cell-cap.md`) puts every cell cap that a strand placement allows at
+or below the min rule, so no allowed rule lies between production's geometric mean and min. The one placement-
+consistent surface test is therefore min cap together with the j = 1 octahedral weight: **MO1** = B2 + M + O1.
+
+Predictions: a_vol ≈ 15.1 (O1's +0.58, M's −0.23), a_surf ≈ 21.2 (O1 +1.05, M +4.3); residual surface overshoots to
+about −2 MeV and residual volume returns to about −0.5; binding median above 10 % and A ≤ 16 above 15 %. So the
+allowed cap and the octahedral weight together still do not give the bulk: a binding term that grows with the
+surface (cells the count does not have, or a surface share) would be needed.
