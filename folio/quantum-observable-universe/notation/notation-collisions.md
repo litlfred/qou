@@ -406,5 +406,5 @@ $P^2 = \det P_{\alpha\dot\alpha} = P_0P_3 - P_1P_2$, never $\square$.
 
 | Symbol | Paper use | Avoided use | Resolution |
 |--------|-----------|-------------|------------|
-| $\square$ | **Young-diagram cell** ($d_\square$, $c(\square)$, $h(\square)$) | d'Alembertian | Write the wave operator as $P^2$ (Lean `transSq`) |
+| $\square$ | **Young-diagram cell** ($d_\square$, $c(\square)$, $h(\square)$) | d'Alembertian | Write the wave operator as $P^2$ |
 | $P_\mu$ | **Translation generators** (four-momentum of a free field) | — | Distinct from the braid q-momentum $p_q(\beta)$ of [the q-momentum](#def:q-momentum), which is a braid exponent sum |
