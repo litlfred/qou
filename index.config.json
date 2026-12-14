@@ -111,7 +111,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "b6c228cb7630f9e748d4ff43474e497156bdbd8a",
+          "ref": "cfe6a410bfb9ddcd7f7d726e9b5d4385134e0fb8",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -133,8 +133,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-14",
-              "ref": "b6c228cb7630f9e748d4ff43474e497156bdbd8a",
-              "evidence": "litlfred 2026-12-14T16:36Z tapped \"Yes, all four to main\" on the card \"Also move qou's core and cat-harness pins to main in this re-pin?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJXoCdBuLGmNJQWwodDUJgF) in the project thread \"Finish the cat-harness migration\". Brings folio-assistant-core glossary Used-in excerpts and the Source link on the download line."
+              "ref": "cfe6a410bfb9ddcd7f7d726e9b5d4385134e0fb8",
+              "evidence": "litlfred 2026-12-14T20:23Z tapped \"Yes, re-pin after 977 merges\" on the card \"Re-pin qou to core once PR 977 merges, so the bibliography page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgSJJPjABpCgzKnf1vCHNEUH) in the project thread \"Finish the library ingests blocking the site\", then 20:26Z \"Merge core PR 977\". Brings folio-assistant-core #977 (the bibliography duplicate-key check is scoped to its layer, so qou and folio-assistant-sci may both hold codata-2022)."
             }
           }
         }
