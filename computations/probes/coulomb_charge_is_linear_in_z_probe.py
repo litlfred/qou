@@ -138,6 +138,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _Path, _bridge
 
 import sys
@@ -147,8 +148,7 @@ from q_parameter import Q_50_DIGIT_STR as Q50
 from _precision import set_compute_dps  # noqa: E402
 
 A_COULOMB = "0.697"
-CASES = [("4He", 2, 2), ("12C", 6, 6), ("40Ca", 20, 20),
-         ("56Fe", 26, 30), ("90Zr", 40, 50), ("208Pb", 82, 126)]
+CASES = [(_lab, *_nuclide(_lab).zn) for _lab in ("4He", "12C", "40Ca", "56Fe", "90Zr", "208Pb")]
 
 
 def main() -> int:

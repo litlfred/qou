@@ -22,3 +22,5 @@ $$
 so the product is unchanged by any simultaneous change of basis of $\sigma_0$ and $M$, in particular by the diagonal rescalings that fix the flag. It is not invariant under a change of basis of $M$ alone.
 
 The coincidence in item 4 is structural for this block. Both values are $-([2]_q^2 - 1)/[2]_q^2$, and $[2]_q^2 - 1 = [1]_q[3]_q$ is the case $n = 1$ of the Chebyshev identity $[n+1]_q^2 - 1 = [n]_q[n+2]_q$. That identity is both Hoefsmit's off-diagonal product at axial distance $2$ and the quantum-dimension ratio of $V_{1/2}\otimes V_{1/2} = V_0 \oplus V_1$.
+
+In terms of the loop value $\delta = [2]_q$ ([vacuum-ring descent](#prop:q-integers-over-vacuum-ring)), $[3]_q = \delta^2 - 1$, $\operatorname{tr}V = -(1 + h^2) = 3 - \delta^2$ and $\det V = 1$ lie in the vacuum ring, and $V_{01}V_{10} = -(\delta^2 - 1)/\delta^2$ lies there once $\delta$ is inverted. The Chebyshev identity is the Cassini identity $u_{n+1}^2 - u_n u_{n+2} = 1$ of the recursion $u_{n+2} = \delta u_{n+1} - u_n$, an identity in $\delta$ alone.

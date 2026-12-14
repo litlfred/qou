@@ -53,6 +53,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -150,8 +151,7 @@ def main() -> int:
     print(f"{'nucleus':<8}{'A':<3}{'#bonds':<8}{'V_std_full':<14}"
           f"{'std_factzd':<14}{'C_std(conn)':<14}{'C_std/bond':<13}")
 
-    nuclei = [("2H", 1, 1), ("3He", 2, 1), ("3H", 1, 2),
-              ("4He", 2, 2), ("6Li", 3, 3), ("12C", 6, 6)]
+    nuclei = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3He", "3H", "4He", "6Li", "12C")]
     rows = {}
     for name, Zn, Nn in nuclei:
         A = Zn + Nn
