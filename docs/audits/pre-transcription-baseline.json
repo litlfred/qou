@@ -4420,6 +4420,12 @@
   "QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
    "stage": 4
   },
+  "QOU/StandardModel/SchurWeylCommutantJimbo.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/SchurWeylCommutantQ.lean": {
+   "stage": 3
+  },
   "QOU/StandardModel/SectorTracialStateUniqueness.lean": {
    "stage": 4
   },
