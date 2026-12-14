@@ -427,6 +427,9 @@ export default chapter({
         "internal-coend-reflection-equation-algebra",
         "aether-coend-growth-and-tl-trace",
         "aether-coend-growth-and-tl-trace-proof",
+        "vacuum-restriction-braided",
+        "vacuum-restriction-braided-proof",
+        "transparency-does-not-give-restriction",
       ],
     }),
 
@@ -711,6 +714,7 @@ export default chapter({
         "categorical-dirac-operator-remark",
         "braiding-dirac-transcription-remark",
         "dirac-operator-origin-remark",
+        "twist-casimir-origin-remark",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
         "dirac-power-expansion-action-terms",

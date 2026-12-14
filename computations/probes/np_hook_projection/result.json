@@ -1,0 +1,39 @@
+{
+ "chi21_V3": "-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/q**6",
+ "chi21_eq_2_minus_h4_[3]": true,
+ "chi21_eq_t_minus_1": true,
+ "3chi21_minus_2t": "-(q - 1)**4*(q + 1)**4*(q**2 - q + 1)*(q**2 + q + 1)/q**6",
+ "D_y21": "q**2/(q**2 + 1)**2",
+ "D_y3": "(q**4 + 1)/(q**2 + 1)**2",
+ "D_y21_times_[2]^2": "1",
+ "log_ratio_to_wired_series_ell": {
+  "wired": "0",
+  "H1_per_state_hook": "-8*ell**4",
+  "H2_markov_share": "-47*ell**4/6 - ell**2",
+  "H3_mixed_inverse_decoy": "-49*ell**4/6 + ell**2"
+ },
+ "H4_chi21_sigma": "q - 1/q",
+ "H4_chi21_sigma_inv": "-q + 1/q",
+ "H4_ratio": "-1",
+ "q0": "1.10997858275138",
+ "ln_F_need_over_ell2": "1.23281",
+ "cells": {
+  "wired": {
+   "m_n_minus_m_p_MeV": "1.276089436",
+   "vs_target_pct": "-1.33319"
+  },
+  "H1_per_state_hook": {
+   "m_n_minus_m_p_MeV": "1.274850464",
+   "vs_target_pct": "-1.42899"
+  },
+  "H2_markov_share": {
+   "m_n_minus_m_p_MeV": "1.261071303",
+   "vs_target_pct": "-2.49439"
+  },
+  "H3_mixed_inverse_decoy": {
+   "m_n_minus_m_p_MeV": "1.288780184",
+   "vs_target_pct": "-0.351949"
+  }
+ },
+ "hits_within_0.1pct": []
+}

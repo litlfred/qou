@@ -109,7 +109,7 @@
     "ruled_trace_2h_rel_pct": "-99.692722547707853983",
     "triton_halflife_hall_post_mec_rel_pct": "0.32648034177478745445",
     "u238_qalpha_hartree_tfs_tietz_rel_pct": "0.42773687227990537959",
-    "u238_wkb_hartree_tfs_tietz_dex": "-0.13738562281381418107",
+    "u238_wkb_hartree_tfs_tietz_dex": "-0.13689006954954597164",
     "v_weak_err_ppb": "29.373874469956058981",
     "v_weak_pred_GeV": "246.21964356171226358",
     "v_weak_pull": "-0.11420353839410179044",
@@ -117,7 +117,7 @@
     "v_weak_sigma": "0.11420353839410179044",
     "water_lvap_clementi_raimondi_polar_kJmol": "40.103869040317549302",
     "wkb_6_emitter_hartree_tfs_tietz_median_abs_dex": "0.78909285038189021858",
-    "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": "0.35876689715855643442",
+    "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": "0.35851912052642232971",
     "wkb_6_emitter_octupole_y40_median_abs_dex": "0.82893188989405860112"
   }
 }
