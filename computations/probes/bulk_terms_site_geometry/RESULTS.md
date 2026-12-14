@@ -257,3 +257,31 @@ Witness `arm-S4.json`. Same-colour octahedra weigh n_same = 2.494 and the rest n
 * With S1–S4 together, every cell of the complex (pair, face, tetrahedron, hinge, octahedron) has been read with
   isospin. Mean field, they carry c_S ≈ 5.2 MeV of potential symmetry in all. The data ask for about 14.7 MeV on top of
   the kinetic half.
+
+## 14. Arm F1: surface softening of the kinetic symmetry half from split Fermi momenta (addendum 10, owner card 23:08Z)
+
+Witnesses `fermi-split.json` (script `fermi_split.py`) and `arm-F1.json`.
+
+**Derived κ_k.** The fit A/∫ρ^(5/3) = (1 + κ_k u)/F_∞ over the eight heavy shells gives:
+* Y½ spread (primary): **κ_k = 1.598**, relative fit rms 0.75 %.
+* Y4 spread (diagnostic): κ_k = 0.470, relative fit rms 2.1 %.
+
+Normalisation check: ∫ρ reproduces A to 10⁻⁵ on every shell. Production's κ_ss = 2.03 for both halves.
+
+| Arm | Binding | A ≤ 16 | Q_α | Q_β (1009 / 1013) | κ_S | Three-term residual (vol, surf, asym); rms |
+|---|---|---|---|---|---|---|
+| O1 | 2.33 % | 4.77 % | 47.8 % | 25.4 / 25.5 % | 0.086 | −0.30, +2.33, +1.56; 1.97 MeV |
+| F1 | 2.11 % | 4.77 % | 46.5 % | **17.8 / 18.0 %** | 0.051 | −0.30, +2.28, +0.98; 1.98 MeV |
+
+* **F1 fails its preregistered test.** The asymmetry residual falls from +1.56 to +0.98 but stays above 0.5.
+* It **improves every score**: binding 2.33 → 2.11 %, Q_α 47.8 → 46.5 %, Q_β 25.4 → 17.8 % (the best Q_β in this
+  probe), κ_S 0.086 → 0.051. The residual rms is unchanged.
+* **The predictions missed in their details.**
+  * κ_k = 1.60 is above the predicted [0, 1.2].
+  * Y4 gives the *smaller* κ_k, not the larger one.
+  * The stiffening is about 0.6 MeV in D²/A, not 1.5–3.5. It follows from 13.14·[1/(1+1.60u) − 1/(1+2.03u)] at
+    u ≈ 0.17, and matches the observed residual move of 0.58.
+* **Reading.** This is the first derived piece of the symmetry term in this probe that improves the scores. It replaces
+  a reading (κ_ss for the kinetic half) with a derivation (κ_k from the site-sum density), and it moves Q_β by 7.6
+  points. About +1.0 MeV in (N−Z)²/A is still missing. The virial half (κ_ss and the D(D+4) shape) is still the
+  reading the owner labelled on 2026-12-11. The local-density caveat of arm K applies.

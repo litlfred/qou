@@ -29,7 +29,7 @@ NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
 arm = sys.argv[1]
-ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2", "S3", "S4")
+ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2", "S3", "S4", "F1")
 assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
@@ -41,7 +41,7 @@ _JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.wit
 _JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
 _OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
 JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
-NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3", "S4") else arm)
+NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3", "S4", "F1") else arm)
 SYM = arm if arm in ("S1", "S2", "S3", "S4") else None  # addendum 7: cell-count symmetry term
 
 import mpmath as mp  # noqa: E402
@@ -121,6 +121,15 @@ if SYM is not None:
     _qn = (_qb + "            d_sym = d_sym - " + _cd + "\n") if SYM == "S2" else (
         "            d_sym = (-(a_eff / two) * (mp.mpf(df * df) / am)) - (-(a_eff / two) * (mp.mpf(di * di) / am)) - " + _cd + "\n")
     edits.append((_qb, _qn))
+if arm == "F1":
+    # Addendum 10: the kinetic half softens with kappa_k (fermi-split.json, Y_half), the virial half keeps kappa_ss.
+    _KK = json.loads((HERE / "fermi-split.json").read_text())["Y_half"]["kappa_k"]
+    _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
+    edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)) * (mp.mpf(d_iso * d_iso) / am)"
+                  " - (a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 4)) / am)\n"))
+    _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
+    edits.append((_qb, "            _ak = a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)\n"
+                  "            d_sym = (-_ak * (mp.mpf(df * df - di * di) / am)) - (a_eff / two) * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)\n"))
 if USE_RHO:
     edits.append((akin, akin + "    a_kin_fcc = a_kin_fcc * _AKIN_SCALE\n    _H['a_kin_fcc'] = a_kin_fcc\n"))
 for a, b in edits:
