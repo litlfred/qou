@@ -244,4 +244,33 @@ theorem sum3_relabel {α M : Type*} [AddCommMonoid M] (F : α → M) (θ : Fin 2
       F (θ i 0) + F (θ i 1) + F (θ i 2) := by
   fin_cases i <;> simp [slotRelabel, slotPerm, Equiv.swap_apply_of_ne_of_ne] <;> abel
 
+/-! ### The completeness equations of the `RL` layering pin the shapes
+
+The probe `computations/probes/nz_gluing_from_braid_monodromy_probe.py` reads the cusp
+triangulation of the `RL` layering and gives, for shapes `a = z₀`, `b = z₁` on the type-`0`
+edges, the meridian equation `a (1 − b) = 1` and the longitude equation
+`a (1 − a) = b (1 − b)`. Over any integral domain they force `a = b` and `b² − b + 1 = 0`. -/
+
+/-- **The completeness equations of the `RL` layering pin the shapes.** Over an integral domain,
+shapes `a, b` with `b ≠ 0`, `b ≠ 2` that solve the meridian equation `a (1 − b) = 1` and the
+longitude equation `a (1 − a) = b (1 − b)` are equal, and are roots of `x² − x + 1`. -/
+theorem rl_cusp_shapes {K : Type*} [CommRing K] [IsDomain K] {a b : K} (hb0 : b ≠ 0)
+    (hb2 : b ≠ 2) (hm : a * (1 - b) = 1) (hl : a * (1 - a) = b * (1 - b)) :
+    a = b ∧ b ^ 2 - b + 1 = 0 := by
+  have h1 : -b * ((2 - b) * (b ^ 2 - b + 1)) = 0 := by
+    linear_combination (1 - b) ^ 2 * hl - ((1 - b) - a * (1 - b) - 1) * hm
+  have hq : b ^ 2 - b + 1 = 0 := by
+    rcases mul_eq_zero.mp h1 with h | h
+    · exact absurd (neg_eq_zero.mp h) hb0
+    · rcases mul_eq_zero.mp h with h | h
+      · exact absurd (sub_eq_zero.mp h).symm hb2
+      · exact h
+  have hc : (1 : K) - b ≠ 0 := by
+    intro h; rw [h, mul_zero] at hm; exact zero_ne_one hm
+  refine ⟨?_, hq⟩
+  have h2 : (a - b) * (1 - b) = 0 := by linear_combination hm + hq
+  rcases mul_eq_zero.mp h2 with h | h
+  · exact sub_eq_zero.mp h
+  · exact absurd h hc
+
 end QOU.Observations.LayeredTriangulation

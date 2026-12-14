@@ -1,5 +1,6 @@
 import QOU.Observations.ConnectorVol41Chain
 import QOU.Transcendental.Observations.LayeredRLSliceMax
+import QOU.Transcendental.Observations.LayeredRLComplete
 import QOU.Transcendental.Observations.MappingTorusHomeomorph
 import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
@@ -22,7 +23,10 @@ Status of the topological inputs of `PuncturedTorusBundleCitations`:
   gluing up to relabelling (`QOU.Observations.LayeredTriangulation.layeredExp_RL_relabel`,
   carried to the angle slices by `layeredRL_slice_max`); what stays cited is only that the
   layered complex triangulates its bundle (`triangulates_layered_RL`).
-* (C5) Casson–Rivin: cited.
+* (C5) narrowed from Casson–Rivin to Thurston's gluing theorem: the complete shapes `e^{iπ/3}` of
+  the layered `RL` triangulation, and their uniqueness in the upper half plane, are **proved**
+  (`layeredRL_complete_shapes`); cited is that such shapes glue to the complete hyperbolic metric
+  of volume `Σ D(zᵢ)` (`thurston_layered_RL`).
 
 -- Ref: [gueritaud2006] F. Guéritaud, Geom. Topol. 10 (2006) 1239-1284
 -- Ref: [futer-gueritaud-angled] D. Futer, F. Guéritaud, Thm 1.2
@@ -101,15 +105,17 @@ structure PuncturedTorusBundleCitations (M : Type*) where
   classes. What is cited is that the face-paired complex is homeomorphic to the bundle.
   Locator: [gueritaud2006] §3.2, p. 1243-1244. -/
   triangulates_layered_RL : Triangulates layeredRLGluingData (bundle LR)
-  /-- Cited result (Casson–Rivin): a positive angle structure maximising the volume functional is
-  the complete hyperbolic structure, and the hyperbolic volume is that maximum.
-  Locator: [futer-gueritaud-angled] Thm 1.2; [gueritaud2006] proof of Thm B.1; [rivin1994]. -/
-  casson_rivin : ∀ {n e : ℕ} (G : GluingData n e) (m : M) (θ : Fin n → Fin 3 → ℝ),
-    Triangulates G m →
-    θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
-    (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
-      cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-    vol m = cassonRivinVolume θ
+  /-- (C5) Cited result, narrowed from Casson–Rivin to Thurston's gluing theorem: shapes in the
+  upper half plane that solve the edge equations and the completeness equations (`RLComplete`:
+  the trivial holonomy of a meridian and a longitude of the cusp) of the layered `RL`
+  triangulation of `m` glue to the complete hyperbolic metric on `m`, whose volume is
+  `Σ D(zᵢ)`. The Casson–Rivin maximisation is not used: the solution is found and shown unique
+  directly (`layeredRL_complete_shapes`). Also cited with it: that `RLComplete` is the holonomy
+  of a meridian and a longitude, read from the cusp triangulation by
+  `computations/probes/nz_gluing_from_braid_monodromy_probe.py`.
+  Locator: [futer-gueritaud-angled] Def 2.4, Prop 2.5; [thurston1978] Ch. 4. -/
+  thurston_layered_RL : ∀ (m : M) (T : IdealTriangulation 2), Triangulates layeredRLGluingData m →
+    SatisfiesEdgeEquations T layeredRLGluingData → RLComplete T → vol m = T.volume
 
 namespace PuncturedTorusBundleCitations
 
@@ -121,14 +127,15 @@ theorem bundle_eq_of_isConj {A B : SpecialLinearGroup (Fin 2) ℤ} (h : IsConj A
   obtain ⟨P, hP⟩ := isConj_iff.mp h
   rw [← hP, C.bundle_conj]
 
-/-- `vol (bundle RL) = 2·Cl₂(π/3)`, from (C1) + (C3) + (C5) + the proved maximum on the layered
-`RL` slice. -/
+/-- `vol (bundle RL) = 2·Cl₂(π/3)`, from (C1) + (C3) + (C5, Thurston's gluing theorem) and the
+proved complete shapes `e^{iπ/3}` of the layered `RL` triangulation. -/
 theorem vol_bundle_RL :
     C.vol (C.bundle RL) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   rw [← C.bundle_eq_of_isConj RL_isConj_LR,
-    C.casson_rivin layeredRLGluingData _ m004RegAngles C.triangulates_layered_RL
-      layeredRL_slice_max.1 layeredRL_slice_max.2,
-    cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]
+    C.thurston_layered_RL _ QOU.Knot.FigureEightTri.figureEightTriangulation
+      C.triangulates_layered_RL layeredRL_complete_shapes.1.1 layeredRL_complete_shapes.1.2,
+    QOU.Knot.FigureEightTri.figureEightTriangulation_volume]
+  rfl
 
 /-- **The connecting braid `g = μ e⁻¹` has bundle volume `2·Cl₂(π/3) = Vol(4₁)`**,
 conditional on the cited (C1)-(C3). -/
@@ -170,12 +177,9 @@ def PuncturedTorusBundleCitations.ofInvariant {M : Type*}
     (fig8 : M) (vol : M → ℝ) (Triangulates : ∀ {n e : ℕ}, GluingData n e → M → Prop)
     (bundle_RL_fig8 : bundle RL = fig8)
     (triangulates_layered_RL : Triangulates layeredRLGluingData (bundle LR))
-    (casson_rivin : ∀ {n e : ℕ} (G : GluingData n e) (m : M) (θ : Fin n → Fin 3 → ℝ),
-      Triangulates G m →
-      θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
-      (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
-        cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-      vol m = cassonRivinVolume θ) :
+    (thurston_layered_RL : ∀ (m : M) (T : IdealTriangulation 2),
+      Triangulates layeredRLGluingData m → SatisfiesEdgeEquations T layeredRLGluingData →
+        RLComplete T → vol m = T.volume) :
     PuncturedTorusBundleCitations M where
   bundle := bundle
   fig8 := fig8
@@ -184,25 +188,19 @@ def PuncturedTorusBundleCitations.ofInvariant {M : Type*}
   bundle_conj A P := mappingTorus_invariant_conj s bundle hinv A P
   bundle_RL_fig8 := bundle_RL_fig8
   triangulates_layered_RL := triangulates_layered_RL
-  casson_rivin := casson_rivin
+  thurston_layered_RL := thurston_layered_RL
 
-/-- **Non-vacuity**: the citation bundle is satisfiable, using only proved facts
-(`m004_max_value`) for the triangulation field. -/
+/-- **Non-vacuity**: the citation bundle is satisfiable, using only the proved uniqueness of the
+complete shapes (`layeredRL_complete_shapes`) for the Thurston field. -/
 theorem citations_nonempty : Nonempty (PuncturedTorusBundleCitations Unit) :=
   ⟨{ bundle := fun _ => ()
      fig8 := ()
      vol := fun _ => 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
-     Triangulates := fun {n _} G _ => ∀ θ : Fin n → Fin 3 → ℝ,
-        θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
-        (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
-          cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-        cassonRivinVolume θ = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
+     Triangulates := fun _ _ => True
      bundle_conj := fun _ _ => rfl
      bundle_RL_fig8 := rfl
-     triangulates_layered_RL := fun _ hθ hmax => by
-        rw [le_antisymm (layeredRL_slice_max.2 _ hθ) (hmax _ layeredRL_slice_max.1),
-          cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]
-     casson_rivin := fun _ _ θ hT hθ hmax => (hT θ hθ hmax).symm }⟩
+     triangulates_layered_RL := trivial
+     thurston_layered_RL := fun _ T _ _ hc => (layeredRL_complete_shapes.2 T hc).symm }⟩
 
 /-! ### `τ`: zero volume under the hyperbolisation obstruction -/
 
@@ -228,24 +226,17 @@ theorem citations_with_nonAnosov_nonempty :
   ⟨{ bundle := fun A => decide (2 < |trace (A : Matrix (Fin 2) (Fin 2) ℤ)|)
      fig8 := true
      vol := fun b => if b then 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) else 0
-     Triangulates := fun {n _} G m => m = true ∧ ∀ θ : Fin n → Fin 3 → ℝ,
-        θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
-        (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
-          cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-        cassonRivinVolume θ = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
+     Triangulates := fun _ m => m = true
      bundle_conj := fun A P => by simp only [trace_conj]
      bundle_RL_fig8 := decide_eq_true (by rw [trace_RL]; norm_num)
-     triangulates_layered_RL := ⟨by
+     triangulates_layered_RL := by
           obtain ⟨P, hP⟩ := isConj_iff.mp RL_isConj_LR
           rw [← hP]; simp only [trace_conj]
-          exact decide_eq_true (by rw [trace_RL]; norm_num),
-        fun _ hθ hmax => by
-          rw [le_antisymm (layeredRL_slice_max.2 _ hθ) (hmax _ layeredRL_slice_max.1),
-            cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]⟩
-     casson_rivin := fun _ m θ hT hθ hmax => by
-        obtain ⟨rfl, h⟩ := hT
+          exact decide_eq_true (by rw [trace_RL]; norm_num)
+     thurston_layered_RL := fun m T hm _ hc => by
+        subst hm
         simp only [if_true]
-        exact (h θ hθ hmax).symm },
+        exact (layeredRL_complete_shapes.2 T hc).symm },
    fun A hA => by
      have : ¬ 2 < |trace (A : Matrix (Fin 2) (Fin 2) ℤ)| := not_lt.mpr hA
      simp [this]⟩

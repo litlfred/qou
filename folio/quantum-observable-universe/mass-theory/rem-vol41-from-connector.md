@@ -27,23 +27,26 @@ relation. The steps are below, each marked as proved or cited.
    and $\sigma_1 \mapsto L^{-1}$ sends $V$ to the Arnold cat map
    $RL = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, and
    sends $g$ to $R^{2}(RL)R^{-2}$. Both have trace $3$.
-3. **The bundle's volume (maximisation proved, two facts cited).** The
-   two-tetrahedron triangulation of the figure-eight complement has a
-   volume functional whose unique strict maximum is the regular angle
-   structure, with value $6\Lambda(\pi/3) = 2\,\mathrm{Cl}_2(\pi/3)
-   \approx 2.02988$. That is proved. Two topological facts are also
-   proved. First, conjugate monodromies give homeomorphic bundles: if
-   $B = PAP^{-1}$, the action of $P$ on the punctured torus carries the
-   gluing by $A$ to the gluing by $B$, so it induces a homeomorphism of
-   the mapping tori. Second, the layered triangulation of the word $RL$
-   is the figure-eight gluing. Each letter flips one edge of a Farey
-   triangle and adds one tetrahedron, so $RL$ gives two tetrahedra, and
-   counting which of their edges lie on which edge of the bundle gives
-   the same two edge equations as the figure-eight triangulation, after
-   relabelling the angles of each tetrahedron. Two facts remain cited:
-   that this layered complex is an ideal triangulation of the bundle
-   \cite{gueritaud2006}, and the Casson–Rivin theorem, that the maximal
-   angle structure is the complete hyperbolic structure. Under these two
+3. **The bundle's volume (shapes proved, two facts cited).** Conjugate
+   monodromies give homeomorphic bundles: if $B = PAP^{-1}$, the action
+   of $P$ on the punctured torus carries the gluing by $A$ to the gluing
+   by $B$, so it induces a homeomorphism of the mapping tori. That is
+   proved. The bundle of $RL$ has a layered triangulation: each letter
+   flips one edge of a Farey triangle and adds one tetrahedron, so $RL$
+   gives two tetrahedra. Counting which of their edges lie on which edge
+   of the bundle gives one edge equation, $z_0 z_1 (1-z_0)(1-z_1) = 1$, and
+   the cusp gives two completeness equations, $z_0 (1 - z_1) = 1$ and
+   $z_0 (1 - z_0) = z_1 (1 - z_1)$. In the upper half plane these have
+   exactly one solution, $z_0 = z_1 = e^{i\pi/3}$, the regular ideal
+   tetrahedron. That is proved, and so is the value of its volume,
+   $2D(e^{i\pi/3}) = 6\Lambda(\pi/3) = 2\,\mathrm{Cl}_2(\pi/3)
+   \approx 2.02988$. The same regular structure is the unique maximum of
+   the volume functional on the angle structures, as the Casson–Rivin
+   theorem predicts. Two facts remain cited: that the layered complex is
+   an ideal triangulation of the bundle \cite{gueritaud2006}, and
+   Thurston's gluing theorem, that shapes solving the edge and
+   completeness equations glue to the complete hyperbolic metric, whose
+   volume is the sum of the tetrahedra's volumes. Under these two
    citations, the bundle of $\rho(g)$ has volume
    $2\,\mathrm{Cl}_2(\pi/3) = \mathrm{Vol}(4_1)$.
 

@@ -3605,6 +3605,7 @@ import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.E0PlanckReading
 import QOU.Transcendental.Observations.EnergyScaleMap
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
+import QOU.Transcendental.Observations.LayeredRLComplete
 import QOU.Transcendental.Observations.LayeredRLSliceMax
 import QOU.Transcendental.Observations.MappingTorusHomeomorph
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
