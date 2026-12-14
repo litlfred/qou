@@ -41,16 +41,24 @@ open part of structural gap 2 and is not attacked here. What was left for this b
 ## 2. The reading, stated as a conjecture
 
 Lean: `QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace`
-(`lean/QOU/Nuclear/WeakAmplitudeWeightTrace.lean`). Its five fields are the reading:
+(`lean/QOU/Nuclear/WeakAmplitudeWeightTrace.lean`), stated on `End_R(W)` for any `R`-module `W`,
+with no coordinates (matrix-to-End strangler, 2026-12-14). Its five fields are the reading:
 
 | Field | Content | Source of the field |
 |---|---|---|
-| `proton_selected`, `neutron_selected` | `M_p = V³` on `W_p = (2,1)`, `M_n = V³` on `W_n = (1,2)` | C2, reading 3 (ruled); the selection itself is transported to all `k` (`2026-12-04-flavour-c1-labelled-trace.md` §6) |
+| `cartan_proton`, `cartan_neutron` | `K^{⊗3}` acts as `q` on `W_p = (2,1)` and as `q⁻¹` on `W_n = (1,2)` | Cartan weights of the two sectors |
 | `state_tracial`, `state_unital` | the sector reading `φ` is a state on `End(W)`: linear, `φ(AB) = φ(BA)`, `φ(1) = 1` | per-state ruling, owner 2026-12-05 01:43Z |
-| `amplitude_eq` | `ε = φ(K^{⊗3} M_n) − φ(K^{⊗3} M_p)`, `K^{⊗3} = q⁻¹` on `W_n`, `q` on `W_p` | N33 (owner 2026-12-04), convention D |
+| `amplitude_eq` | `ε = φ(K^{⊗3} M_n) − φ(K^{⊗3} M_p)` | N33 (owner 2026-12-04), convention D |
+
+The selected elements `M_p = V³|_{W_p}`, `M_n = V³|_{W_n}` (C2, reading 3, ruled; transported to
+all `k` in `2026-12-04-flavour-c1-labelled-trace.md` §6) are parameters of the class. Two facts
+about the coordinate realisation `W = R³` are proved on main and enter the theorems below as
+hypotheses, not as fields: the state is `tr/3` (`BetaReadingNormalisation.sector_state_eq`), and
+`tr V³ = −P(q)q⁻⁶` on both weight spaces (`NucleonWeightSpaceTwoTerm.trace_borromeanV3A/B`).
+Keeping that step out of the module keeps `Matrix` out of it (matrix-use ratchet).
 
 No normaliser, no unit and no vertex factor is a field. The class is inhabited
-(`toyInstance`, over `ℚ` at `q = 2`, with `ε = 1509/128 ≠ 0`, `toy_amplitude`), and C3 (R2) is
+(`toyInstance`, on `End(ℚ³)` at `q = 2`, with `ε = −1 ≠ 0`, `toy_amplitude`), and C3 (R2) is
 inhabited beside it (`toySplitScale`), so neither is vacuous.
 
 ### Proposed conjecture block (proposal only, not applied)
@@ -80,8 +88,9 @@ All in namespace `QOU.Nuclear.WeakAmplitude`. Commutative ring unless stated; `q
 
 | Statement | Lean name |
 |---|---|
-| Under the reading, with `3·third = 1`, `ε = third·(q⁻¹ tr M_n − q tr M_p)`: the normaliser `1/3` is forced by the state fields, not chosen | `amplitude_eq_trace_third` |
-| Closed form `ε = third·(q − q⁻¹)·P(q)·q⁻⁶` (needs `q` a unit) | `amplitude_closed` |
+| Under the reading, `ε = q⁻¹φ(M_n) − qφ(M_p)` | `amplitude_eq_weighted` |
+| With the state `tr/3` (forced on `End(R³)` by `sector_state_eq`), `ε = third·(q⁻¹ tr M_n − q tr M_p)`: the normaliser is not chosen | `amplitude_eq_trace_third` |
+| Closed form `ε = third·(q − q⁻¹)·P(q)·q⁻⁶`, given the selected traces | `amplitude_closed` |
 | `3ε = [2]³·(Markov share)`: the reading is the per-state rescaling of the whole-space share and nothing else | `three_amplitude_eq_markov` |
 | At `q = 1`, `ε = 0` | `amplitude_classical_zero` |
 | The closed form is bar-odd: exchanging `q` and `q⁻¹` negates it | `closedForm_bar_odd` |
@@ -91,7 +100,7 @@ All in namespace `QOU.Nuclear.WeakAmplitude`. Commutative ring unless stated; `q
 | θ (`q ↦ −q`) leaves `o`, hence `(1+o)^k`, unchanged for every `k` | `theta_blind` |
 | Ordered ring, `q > 1`: `(1+o)^k = (1−o)^k` forces `k = 0` (no division used) | `handed_invariant_forces_zero` |
 | Premise R (a static factor on a nonzero bar-odd functional keeps it bar-odd) and `G = (1+o)^{−k}` force `k = 0` | `premiseR_forces_exponent_zero` |
-| Non-vacuity: instance over `ℚ`, `q = 2`; `ε = 1509/128`; `ε ≠ 0`; C3 (R2) inhabited | `toyInstance`, `toy_amplitude`, `toy_amplitude_ne_zero`, `toySplitScale` |
+| Non-vacuity: instance on `End(ℚ³)`, `q = 2`; `ε = −1 ≠ 0`; C3 (R2) inhabited | `toyInstance`, `toy_amplitude`, `toy_amplitude_ne_zero`, `toySplitScale` |
 
 Imports reused: `BetaReadingNormalisation.sector_state_eq` (tracial unital states on `End(W)`
 divide by `dim W`), `NeutronStaticReading.static_factor_bar_invariant`,
