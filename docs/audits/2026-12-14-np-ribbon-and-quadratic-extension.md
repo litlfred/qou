@@ -53,3 +53,23 @@ which is even in `ℓ`.
    framing power: it is what distinguishes the weak (K-jump) channel from the vacuum-ring parts, and it is fixed at
    `a⁻¹ = q²` by the first order.
 4. **Not narrowed: the second order.** No reading here reaches the data's `≈ 2.73 ℓ²`. Nothing is selected.
+
+## 3. What is proved (owner 20:04Z, *"keep going on this. what can you prove"*)
+
+`QOU/Nuclear/NPRibbonQuadraticExtension.lean`: lean-direct exit 0, no `sorry`, axioms ⊆ {propext, Classical.choice,
+Quot.sound}. Ring-first (`q * qi = 1`), no fractions, no measured value.
+
+| theorem | statement |
+|---|---|
+| `split_zero_iff` | with `v_s N_s = K_s t` (`t ≠ 0`, normalisers nonzero), the n–p split vanishes **iff** `K_n N_p = K_p N_n` |
+| `ribbon_split_zero` | normalising by the quantum dimension `3K_s` gives zero split |
+| `classical_split` | normalising by `3` gives `3(v_n − v_p) = (q − q⁻¹)t` |
+| `defect_eq` | per-state value minus categorical value is `(K − 1)t/3` |
+| `root_eq`, `different_eq`, `different_sq` | `q` is a root of `x² − δx + 1`; `f'(q) = q − q⁻¹`; `(q − q⁻¹)² = δ² − 4` |
+| `electron_odd_part` | `[4]q⁻³ − [4]q³ = −[4](q² + 1 + q⁻²)(q − q⁻¹)` |
+| `cell_framing` | `3X = [2]q²t`: the different cancels, leaving the framing monomial `q²` |
+
+**Proved:** the n–p split exists exactly when the sector normalisers are not proportional to the pivot. In particular,
+any reading that is fully categorical (ribbon) has no split. **Not proved, and not provable from these definitions:**
+which normaliser is the physical one (N), the electron's channel (E), the minimal-representative reading, and the
+second order. Those are choices about definitions.
