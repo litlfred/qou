@@ -1,33 +1,24 @@
 The [neutron definition](#def:categorical-neutron) establishes the $\mathcal{B}_3(\mathfrak{u},\mathfrak{d},\mathfrak{d})$ baryon, determining its normal form, mass, $\beta$-decay transition, and :refterm[Coulomb charge]{#coulomb-charge}.
 
 **Step 1: Borromean braid NF.**
-As in the [proton](#def:categorical-proton) construction, $\mathrm{net}(\mathcal{B}_3) = +1.000$, establishing intrinsic Hopf link content without an independent $\mathcal{L}_H$ factor.
+The Borromean element $\mathcal{B}_3$ is the same as in the [proton](#def:categorical-proton) construction, with the same class invariants: $\chi_{(3)} = \chi_{(1,1,1)} = 1$ and $\chi_{(2,1)} \approx 1.994$ at $q_0$.
 
 **Step 2: Typed crossings and gluon stabilisation.**
 The two down quarks induce stronger $-h_{\mathrm{A}}$ shifts than the single down quark of the proton.
 
 Under the Markov recursion $\mathrm{tr}_M(e^-) = h_{\mathrm{A}} z^2 + z$ at $z = q^3/(q^2+1)$, every channel of $Gx$ remains strictly positive throughout the typed build: the bare nine-crossing neutron and proton elements give $\mathrm{tr}_M \approx +0.4083$ ($\min(Gx) \approx +0.2175$) and $\mathrm{tr}_M \approx +0.5444$ ($\min(Gx) \approx +0.3391$). Because neither bare nucleon exhibits a Frobenius-positivity violation, the minimum-crossing feasible stabiliser has zero gluon crossings for both nucleons, and among non-trivial words the single crossing $\sigma_0$ minimizes $|\mathrm{tr}_M|$ ($|\mathrm{tr}_M| \approx 0.2175$ for the neutron and $0.3391$ for the proton). In particular, no Frobenius-instability depth separates the neutron from the proton.
 
-The eleven-crossing neutron word applies a single two-crossing factor $L_- = \sigma_1\sigma_0$ as an adopted construction input (6 crossings from $\mathcal{B}_3$, 3 from quarks, 2 from $L_-$), yielding $\mathrm{net}(\mathfrak{n}) = +0.7976$ (whereas $L_-$ ranks 18th of 41 feasible configurations under $|\mathrm{tr}_M|$). Every non-trivial braid word inside the crossing cap, including the :refterm[electron]{#electron-knot} word $e^- = \sigma_0\sigma_1\sigma_0$, is Frobenius-admissible and competes on the same objective; whether an independent variational constraint selects the two-crossing stabiliser is open.
+The eleven-crossing neutron word applies a single two-crossing factor $L_- = \sigma_1\sigma_0$ as an adopted construction input (6 crossings from $\mathcal{B}_3$, 3 from quarks, 2 from $L_-$), although $L_-$ ranks 18th of 41 feasible configurations under $|\mathrm{tr}_M|$. Every non-trivial braid word inside the crossing cap, including the :refterm[electron]{#electron-knot} word $e^- = \sigma_0\sigma_1\sigma_0$, is Frobenius-admissible and competes on the same objective; whether an independent variational constraint selects the two-crossing stabiliser is open.
 
-**Step 3: Neutron NF (eleven-crossing word).**
-At $q_0 \approx 1.1100$:
+**Step 3: Neutron invariants.**
+For the bare nine-crossing typed elements the class invariants at $q_0$ are ([confinement remark](#rem:confinement-operator-selection-interpretation)):
 
-$$
-  \mathrm{net}(\mathfrak{n}) = +0.7976
-$$
+| | $\chi_{(3)}$ | $\chi_{(2,1)}$ | $\chi_{(1,1,1)}$ | $\mathrm{tr}_M$ |
+|---|---|---|---|---|
+| proton | $1.122$ | $-0.092$ | $-0.911$ | $0.544$ |
+| neutron | $0.911$ | $-0.182$ | $-1.122$ | $0.415$ |
 
-Relative to the eleven-crossing proton ($\mathrm{net} = +1.0065$), the additional down quark carries a larger negative $L_+$ component ($-0.2206$ versus $-0.1114$), while the $e^-$ channel ($e^- \approx +1.0$) dominates both nucleons.
-
-**Transition: proton $\to$ neutron.**
-The normal-form difference between the two eleven-crossing words yields the dimensionless $\beta$-decay transition:
-
-$$
-  \Delta\mathrm{net}(\mathfrak{n} - \mathfrak{p})
-  = 0.7976 - 1.0065 = -0.2089
-$$
-
-Dividing $\mathfrak{Q}_\beta$ by $|\Delta\mathrm{net}|$ defines the conversion ratio $\mathfrak{E}_0 = \mathfrak{Q}_\beta / |\Delta\mathrm{net}| \approx 4.155\;\text{MeV}$.
+The eleven-crossing neutron and proton words have no linked computation on record, so their invariants are not given here. The difference of coefficient sums $\Delta\mathrm{net}$ between them is a basis functional, not a class function at $q_0$, and is not used as a decay scale; the energy scale $E_0$ is the one built from CAL-1 and CAL-2 in [the energy-scale remark](#rem:energy-scale-planck).
 
 **Mass.**
 
