@@ -316,3 +316,7 @@ Its positive zeros are real and simple (Koelink–Swarttouw). Levels are ε ∝ 
 - **Staging.** A Strutinsky δB and any arm_4 arm follow only if P15a holds.
 
 The identification of q-Bessel zeros with well levels is a reading, not a derivation. Nothing is wired.
+
+**Erratum to Addendum 12** (written after a first T15 run, before any scored rerun). The addendum left out the length scale of the q-Bessel argument. The first run used x_{l,k} as kR directly. That made every level tiny (≈ 0.03ħω apart), so the spin–orbit term alone set the ordering. The run is invalid as a test and is kept only as `t15-first-run-invalid-scale.json`.
+
+The scale is fixed by the standard classical limit, not chosen from any result: J_ν^(3)((1 − p)x; p) → J_ν(2x) as p → 1 (Koelink–Swarttouw; Hahn–Exton). So kR = 2x/(1 − p). P15a and the staging are unchanged.
