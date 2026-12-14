@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b91e2ca13ad9",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:30:29.851Z",
+        "reviewed_sha": "9e6a1470b6a624f1fb72edb56546d1dfc4693b06",
+        "evidence": "Hypotheses match (qi with q*qi=1, h=q-qi, z*(q+qi)=q^2, Markov values 1,z,z,z^2,z^2,((q-qi)z+1)z identical); items 1-3 are a_mul_antisym/b_mul_antisym/adjoin_mul_antisym, trace_antisym_eq_zero/photons_cannot_hear_antisym, trace_factors_through_TL, and the converse is marked cited. Minor: the identification H_3(q)/(e) = TL_3 in item 3 is standard but neither proved in Lean nor explicitly cited there; Lean proves t(xey)=0 for x,y in adjoin{a,b}."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "b91e2ca13ad9",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:30:34.103Z",
+        "reviewed_sha": "9e6a1470b6a624f1fb72edb56546d1dfc4693b06",
+        "evidence": "No sorry, axioms only propext/Classical.choice/Quot.sound; hypotheses are satisfied by the Ocneanu trace on H_3(q) over Q(q) at z=q^2/[2]_q, so not vacuous, and the proofs are real ring/module computations over any commutative ring."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T17:30:34.103Z"
+}
