@@ -915,6 +915,7 @@ import QOU.Core.ConjPoly
 import QOU.Core.ConjectureCutForms
 import QOU.Core.ContactSpectralFunctionalRealAlgebra
 import QOU.Core.ContactSpectralLogCuts
+import QOU.Core.ConfigurationDiscriminant
 import QOU.Core.ConvolutionFlowFibre
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.CoordinationSurfaceDeficit
@@ -2697,6 +2698,9 @@ import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal
 import QOU.Transcendental.BraidKnotOctonion.nonabelian_stokes_surface_boundary_stokes
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.OrbitLoop
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.Unordered
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FullRotation
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
