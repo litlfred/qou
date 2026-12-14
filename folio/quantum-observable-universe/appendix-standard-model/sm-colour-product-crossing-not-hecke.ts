@@ -23,5 +23,6 @@ export default proposition({
         "It shows the product option puts the colour-flavour crossing outside the one Hecke tower; " +
         "it does not rule out a product category with extra coupling data.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «The Lean proof writes those coefficients down and checks the identity by ring arithmetic.» | «**Formal statements.** `prod_crossing_cubic`, `no_monic_quadratic_of_three_values`, `modelA_hecke`, `modelB_hecke`, `product_not_monic_quadratic` and `product_not_hecke`, in `lean/HeckeTemperleyLieb/ProductCrossingCubic.lean`, namespace `QOU.HeckeTemperleyLieb.ProductCrossing`. The Lean writes `qi` for $q^{-1}$.»" },
   ],
 });
