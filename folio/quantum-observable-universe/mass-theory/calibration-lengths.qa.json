@@ -1,0 +1,102 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c9b0ec98347a",
+          "ts": "e00e832654e7",
+          "lean": "5979aeca5acc",
+          "lean_statement": "4416f34d7ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:23:52.313Z",
+        "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
+        "evidence": "Each item maps to a conjunct of calibration_lengths_statement (compiles; axioms propext/Classical.choice/Quot.sound only). Item 1 = conjunct 1 (omega, exact iff). Item 2 trace identity = conjunct 2 with t = 2 tr. Item 2 f_beta|tr| = q(q-1) (equivalently L_beta/lambda_C = f_beta) = conjunct 6, f t + 2q(q-1) = 0 times q^2(q^2+1)(q+1)(q^4+1), ring-first, cancellable since the factor is nonzero at real q; |tr| = -tr because the conjunct-2 product is negative for q>1. Item 3 f-1 factor = conjunct 3; f(1)=1 and slope 3/2 in hbar_q = conjunct 4 (q(1-x)=1 encodes x = 1 - q^{-1}; explicit x^2 remainder). Item 4 bar weight = conjunct 5, q^3 g = f times the denominator. Dimensional readings (L_beta, Q_beta, E_0, absolute value, q>1) are definitions/readings and the proof says so in its last paragraph.",
+        "notes": "Suggested tightening, not blocking: the statement leaves q>1 implicit in 'fixed by CAL-2' (q_0>1); f_beta|tr| = q(q-1) and L_beta>0 fail for 0<q<1 (E_0<0). Adding '(so q > 1)' after 'fixed by CAL-2' makes the absolute-value reading explicit. Lean conjuncts 4-6 carry a denominator factor; the narrative may say 'wherever the denominators are units'."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c9b0ec98347a",
+          "ts": "e00e832654e7",
+          "lean": "5979aeca5acc",
+          "lean_statement": "4416f34d7ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:23:52.963Z",
+        "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
+        "evidence": "All six conjuncts are non-trivial ring identities or an integer iff proved by omega/linear_combination; no True, no sorry, no axiom."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "c9b0ec98347a",
+          "ts": "e00e832654e7",
+          "lean": "5979aeca5acc",
+          "lean_statement": "4416f34d7ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:23:53.608Z",
+        "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
+        "evidence": "Hypotheses hq,hh,hz,ht,hf,hg,hx are jointly satisfiable non-degenerately (R = Q(q), qi=1/q, h=q-1/q, z=q^3/(q^2+1), f,g the rational functions, x=1-1/q); conjunct 1 is hypothesis-free; no conclusion follows from inconsistent hypotheses."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "field_hash": {
+          "md": "c9b0ec98347a",
+          "ts": "e00e832654e7",
+          "lean": "5979aeca5acc",
+          "lean_statement": "4416f34d7ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:23:54.218Z",
+        "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
+        "evidence": "No True / trivial conclusion in calibration_lengths_statement or its cone."
+      }
+    ],
+    "lean-no-definitional-laundering": [
+      {
+        "field_hash": {
+          "md": "c9b0ec98347a",
+          "ts": "e00e832654e7",
+          "lean": "5979aeca5acc",
+          "lean_statement": "4416f34d7ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:23:54.888Z",
+        "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
+        "evidence": "f_beta and g are carried as data with their defining equations as hypotheses (hf, hg), not as definitions that make the claims rfl; every conjunct needs a real linear_combination/omega step."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T14:23:54.888Z"
+}

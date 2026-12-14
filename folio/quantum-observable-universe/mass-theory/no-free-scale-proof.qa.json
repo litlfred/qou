@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6af620cc4391",
+          "ts": "f6e6ccf85212"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:24:16.425Z",
+        "reviewed_sha": "18683f5a55a52dd3cdb90edbd389f43c37be6dbb",
+        "severity": "major",
+        "evidence": "Exposition is good (opens with the homogeneity mechanism, each step connected), but item 2's 'the rescaled relation holds exactly when lambda0^2 lambda1 = lambda0 lambda1^2' silently assumes sigma0 sigma1 sigma0 is torsion-free, which the Lean does not formalise (hb is already the scalar equation); item 3's lambda^2=1 from independence is not in the referenced Lean; item 1 writes lambda^{-l} lambda^{2l} lambda^{-2l} = lambda^{-1} (it is lambda^{-l}). Closing sentence 'All four items are checked in Lean' overstates coverage.",
+        "notes": "See the statement block's entry for the Lean/statement fix; then change the closing sentence to match what the bundled theorem proves."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T14:24:16.425Z"
+}

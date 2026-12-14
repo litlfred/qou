@@ -1,4 +1,4 @@
-*Let $\hbar$, $c$, $m_e$ (CAL-1) and $m_\pi$ (CAL-3) carry their dimensions, and let $q$ be the aether parameter fixed by CAL-2, with $h = q - q^{-1}$ and the convention-D Markov parameter $z_D = q^3/(q^2+1)$. Write $\lambda_C = \hbar/(m_e c)$ and $\bar\lambda_\pi = \hbar/(m_\pi c)$, and define the **:defterm[width length]{#width-length}**
+*Let $\hbar$, $c$, $m_e$ (CAL-1) and $m_\pi$ (CAL-3) carry their dimensions, and let $q > 1$ be the aether parameter fixed by CAL-2, with $h = q - q^{-1}$ and the convention-D Markov parameter $z_D = q^3/(q^2+1)$. Write $\lambda_C = \hbar/(m_e c)$ and $\bar\lambda_\pi = \hbar/(m_\pi c)$, and define the **:defterm[width length]{#width-length}**
 $$
   L_\beta \;=\; \frac{\hbar c}{Q_\beta}, \qquad Q_\beta = \bigl|\mathrm{tr}_M^{z_D}(\Delta_S)\bigr|\,E_0, \qquad E_0 = \frac{m_e c^2}{q(q-1)},
 $$

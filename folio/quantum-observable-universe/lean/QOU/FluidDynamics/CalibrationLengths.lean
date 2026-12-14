@@ -177,19 +177,58 @@ theorem residual_unit_torus (m l t : ℤ) :
     (m + 2 * l - t = 0 ∧ l - t = 0) ↔ (m = -l ∧ t = l) := by
   omega
 
-/-- **Statement of `prop:no-free-scale`.** (i) one residual unit `𝔾_m`; (ii) the braid relation
-forces equal generator scalings; (iii) the Hecke relation under the sign `σ ↦ −σ` sends
-`h ↦ −h`; (iv) thermal time and Reeb pressure satisfy `τ² P = q`. -/
-theorem no_free_scale_statement {A : Type*} [Ring A] [Algebra R A]
-    (l₀ l₁ : R) (hu : IsUnit (l₀ * l₁)) (hb : l₀ * l₁ * l₀ = l₁ * l₀ * l₁)
-    (s : A) (h h' : R) (hs : s * s = h • s + 1)
-    (hl : ((-1 : R) • s) * ((-1 : R) • s) = h' • ((-1 : R) • s) + 1)
-    (hfree : ∀ c : R, c • s = 0 → c = 0)
+/-- Braid rigidity in an algebra: if `s₀ s₁ s₀ = s₁ s₀ s₁`, the rescaled generators satisfy
+the braid relation, `s₀ s₁ s₀` is torsion-free and `λ₀ λ₁` is a unit, then `λ₀ = λ₁`. -/
+theorem braid_rescale_eq {A : Type*} [Ring A] [Algebra R A] (s₀ s₁ : A) (l₀ l₁ : R)
+    (hb : s₀ * s₁ * s₀ = s₁ * s₀ * s₁)
+    (hl : (l₀ • s₀) * (l₁ • s₁) * (l₀ • s₀) = (l₁ • s₁) * (l₀ • s₀) * (l₁ • s₁))
+    (hfree : ∀ c : R, c • (s₀ * s₁ * s₀) = 0 → c = 0) (hu : IsUnit (l₀ * l₁)) : l₀ = l₁ := by
+  rw [smul_mul_smul_comm, smul_mul_smul_comm, smul_mul_smul_comm, smul_mul_smul_comm, ← hb]
+    at hl
+  have h0 : (l₀ * l₁ * l₀ - l₁ * l₀ * l₁) • (s₀ * s₁ * s₀) = 0 := by rw [sub_smul, hl, sub_self]
+  exact braid_scaling_eq l₀ l₁ hu (sub_eq_zero.mp (hfree _ h0))
+
+/-- Hecke rigidity with `1, s` independent: `λ² = 1` and `λ h' = λ² h`. -/
+theorem hecke_rescale_rigid {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' l : R)
+    (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1)
+    (hind : ∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0) :
+    l ^ 2 = 1 ∧ l * h' = l ^ 2 * h := by
+  have e := hecke_rescale s h h' l hs hl
+  have h0 : (l ^ 2 - 1) • (1 : A) + (-(l * h' - l ^ 2 * h)) • s = 0 := by
+    rw [e, neg_smul, add_neg_cancel]
+  obtain ⟨h1, h2⟩ := hind _ _ h0
+  exact ⟨sub_eq_zero.mp h1, by linear_combination -h2⟩
+
+/-- Over a domain the rescaling is a sign, and the sign `−1` sends `h ↦ −h`. -/
+theorem hecke_rescale_sign [IsDomain R] {A : Type*} [Ring A] [Algebra R A] (s : A)
+    (h h' l : R) (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1)
+    (hind : ∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0) :
+    (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h) := by
+  obtain ⟨h1, h2⟩ := hecke_rescale_rigid s h h' l hs hl hind
+  refine ⟨mul_self_eq_one_iff.mp (by rw [← sq]; exact h1), fun hm => ?_⟩
+  subst hm
+  linear_combination -h2
+
+/-- **Statement of `prop:no-free-scale`.** (i) one residual unit, of weight `−1` on energies;
+(ii) braid rigidity; (iii) Hecke rigidity, `λ = ±1`, the sign sending `h ↦ −h`;
+(iv) thermal time and Reeb pressure satisfy `τ² P = q`. -/
+theorem no_free_scale_statement [IsDomain R] {A : Type*} [Ring A] [Algebra R A]
+    (s₀ s₁ : A) (l₀ l₁ : R) (hb : s₀ * s₁ * s₀ = s₁ * s₀ * s₁)
+    (hl₀₁ : (l₀ • s₀) * (l₁ • s₁) * (l₀ • s₀) = (l₁ • s₁) * (l₀ • s₀) * (l₁ • s₁))
+    (hfree : ∀ c : R, c • (s₀ * s₁ * s₀) = 0 → c = 0) (hu : IsUnit (l₀ * l₁))
+    (s : A) (h h' l : R) (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1)
+    (hind : ∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0)
     (q qi b P t : R) (hq : q * qi = 1) (hbq : b * q = q - 1) (hP : P = q + qi - 2)
     (ht : t * b = 1) :
-    (∀ m l n : ℤ, (m + 2 * l - n = 0 ∧ l - n = 0) ↔ (m = -l ∧ n = l)) ∧
-      l₀ = l₁ ∧ h' = -h ∧ t ^ 2 * P = q :=
-  ⟨residual_unit_torus, braid_scaling_eq l₀ l₁ hu hb,
-    hecke_sign_swaps_h s h h' hs hl hfree, thermalTime_sq_mul_reebPressure q qi b P t hq hbq hP ht⟩
+    (∀ m n k : ℤ, (m + 2 * n - k = 0 ∧ n - k = 0) ↔ (m = -n ∧ k = n)) ∧
+      (∀ n : ℤ, -n + 2 * n - 2 * n = -n) ∧
+      l₀ = l₁ ∧
+      ((l ^ 2 - 1) • (1 : A) = (l * h' - l ^ 2 * h) • s) ∧
+      (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h) ∧
+      t ^ 2 * P = q :=
+  ⟨residual_unit_torus, fun n => by ring, braid_rescale_eq s₀ s₁ l₀ l₁ hb hl₀₁ hfree hu,
+    hecke_rescale s h h' l hs hl, (hecke_rescale_sign s h h' l hs hl hind).1,
+    (hecke_rescale_sign s h h' l hs hl hind).2,
+    thermalTime_sq_mul_reebPressure q qi b P t hq hbq hP ht⟩
 
 end QOU.FluidDynamics.CalibrationLengths
