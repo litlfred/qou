@@ -275,3 +275,32 @@ Everything else is unchanged, including the octupole factor and the Pauli dampin
 - **P13c.** F has a worse binding median than D0. Its spherical baseline is not the one arm_4's macroscopic part was built with, so this is a baseline mismatch, not a verdict on deformation.
 
 If P13a and P13b both hold, the deformed-shape shell ratio does what no damping exponent could (T12). It would then be a lead for the Lean class of plan step 3, not a fix. Diagnostic only.
+
+## Addendum 11 (written 2026-12-14, before T14 is run): U_q(3) ⊃ SO_q(3) q-oscillator shells at q₀
+
+Owner card tap 16:36Z: "Both, U_q(3) first". The owner uploaded Bonatsos et al., quant-ph/0105143 and quant-ph/9909002.
+
+**Literature.** The 3D q-deformed oscillator with u_q(3) ⊃ so_q(3) symmetry has the spectrum
+E_q(n, l) = ħω₀{[n]_q·q^(n+1) − (q(q − q⁻¹)/[2]_q)·[l]_q[l + 1]_q},
+with l = n, n − 2, …, and [x] = (q^x − q^(−x))/(q − q⁻¹) (Bonatsos, Karoussos, Raychev, Roussev, Terziev, eq. 3).
+- To first order in τ = ln q, this is the Nilsson oscillator without spin–orbit, with an l² term (eq. 4).
+- The cluster fits use a **fitted** τ of 0.020–0.050 and no spin–orbit.
+- The nuclear application (Raychev, Roussev, Lo Iudice, Terziev, J. Phys. G 24 (1998) 1931, nucl-th/9709034) adds a spin–orbit term; its formula was not available to me.
+
+**T14 (no fitting).**
+- Levels: ε(n, l, j) = ħω{[n]q^(n+1) − (q(q − q⁻¹)/[2])[l][l + 1] + C·⟨ℓ·s⟩}.
+  - q = q₀ (primary).
+  - C = −(q₀ − 1) is the corpus spin–orbit premise (`RadialSpinOrbitReductionHypothesis`, the same as D12a/D18).
+  - ⟨ℓ·s⟩ = l/2 for j = l + ½ and −(l + 1)/2 for j = l − ½.
+  - Degeneracy 2j + 1, n ≤ 14.
+  - ħω = the corpus ħω(A).
+- A secondary arm with q = q₀^(1/2) is reported, labelled, and not selected.
+- **T14a, model-internal magic numbers.** The particle numbers at the 10 largest single-particle gaps up to 184 (A = 208 scale; gaps in units of ħω, so they do not depend on A).
+- **T14b, Strutinsky shell energy.** δE(n) = Σ_{i≤n} ε_i − Ẽ(n), using the D12a Kruppa–Strutinsky routine with γ = 1.2ħω and no continuum subtraction (an oscillator has none). Report δB(²⁰⁸Pb) = −[δE(82) + δE(126)] and δB at ¹³²Sn, ⁴⁸Ca, ⁴⁰Ca.
+
+**Predictions:**
+- **P14a.** At q₀, at least 5 of {2, 8, 20, 28, 50, 82, 126} are among the 10 largest gaps.
+- **P14b.** At q₀, δB(²⁰⁸Pb) lies between 8 and 16 MeV, the band around the literature's 10–14 MeV.
+- **Staging.** Only if P14a holds is the T14 shell energy put into arm_4 as a comparison arm, in place of the triangular table, keeping the production damping. That arm would be preregistered separately.
+
+**Status.** The u_q(3) spectrum is a cited model, and q = q₀ is an identification, not a derivation. Anything that holds is Conditional on that identification and on the C premise. Nothing is wired.
