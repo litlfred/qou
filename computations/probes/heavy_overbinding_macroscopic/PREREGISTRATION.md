@@ -30,3 +30,17 @@ So a two-term truncation is a known approximation, not a theorem.
 ## What would count as done
 
 A table of T1–T3 numbers and a one-line verdict per prediction, committed with the probe and its witness. This file is committed alone, before the probe exists.
+
+## Addendum 1 (written 2026-12-14, after T1–T3 and before T4 is run): Coulomb against symmetry
+
+**T4. Within-isobar attribution.** This uses the `arm_4` per-nuclide residuals ΔB = B_pred − B_AME. AME is the comparison side only.
+- At fixed A, both A^(1/3) and the volume and surface terms are constant. So across the isobars of one A, ΔB can vary only through the Z-dependent terms (Coulomb ∝ Z(Z−1), symmetry ∝ D(D+2) with D = |N − Z|), plus shell and pairing.
+- For every A ≥ 100 with at least 5 measured isobars, fit ΔB = α_A + κ_C·E_C^model(Z, A) + κ_S·E_sym^model(Z, A) jointly across all those A. Each A gets its own intercept α_A. The E^model values are the production terms.
+- Report κ_C and κ_S, with their standard errors, and the share of the A > 208 median overbinding that the κ_C and κ_S terms account for.
+
+**Predictions, fixed now:**
+- **P4a:** if the Coulomb term is too weak, κ_C < 0 (more model Coulomb reduces ΔB) with |κ_C| ≥ 0.02, and the κ_C term accounts for at least half of the A > 208 median.
+- **P4b:** if the symmetry half is too weak, κ_S < 0 with |κ_S| ≥ 0.05.
+- The two are not exclusive.
+
+κ_C and κ_S are diagnostic numbers. They are not candidates for any production coefficient.
