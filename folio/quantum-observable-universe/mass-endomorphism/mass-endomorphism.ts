@@ -286,7 +286,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$",
       label: "sec:mass-endomorphism-zadachi",
       blocks: [
         "mass-identity-su2",

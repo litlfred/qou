@@ -219,8 +219,22 @@ export default chapter({
       ],
     }),
 
+    // ── Causal cone and the energy–momentum relation (owner, 2026-12-10: end of Volume I) ─
     section({
-      title: "Задачи: Worked Problems",
+      title: "The causal cone and the energy--momentum relation",
+      label: "sec:causal-cone-energy-momentum",
+      blocks: [
+        "causal-cone-energy-momentum-intro",
+        "information-speed-of-light",
+        "energy-momentum-relation",
+        "energy-momentum-relation-proof",
+        "mass-energy-equivalence",
+        "mass-energy-legendre-proof",
+      ],
+    }),
+
+    section({
+      title: "Задачи: descent and lifting for $\\mathrm{SU}(2)$",
       label: "sec:lifting-zadachi",
       blocks: [
         "jet-prolongation-su2",
@@ -240,7 +254,7 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: the brane tower and the direct limit algebra",
       label: "sec:lifting-complements",
       blocks: [
         "prolongation-categorical",
@@ -272,20 +286,6 @@ export default chapter({
         "blowup-cohomological-address",
         "localized-knot-remark",
         "yekutieli-archimedean-band",
-      ],
-    }),
-
-    // ── Causal cone and the energy–momentum relation (owner, 2026-12-10: end of Volume I) ─
-    section({
-      title: "The causal cone and the energy--momentum relation",
-      label: "sec:causal-cone-energy-momentum",
-      blocks: [
-        "causal-cone-energy-momentum-intro",
-        "information-speed-of-light",
-        "energy-momentum-relation",
-        "energy-momentum-relation-proof",
-        "mass-energy-equivalence",
-        "mass-energy-legendre-proof",
       ],
     }),
   ],

@@ -648,7 +648,7 @@ export default chapter({
     // Reidemeister invariance (braids-and-knots) and shell/skein content
     // (archimedean-universe). They belong in the Descartes chapter.
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs",
       label: "sec:qou-zadachi",
       blocks: [
         "frobenius-su2",
