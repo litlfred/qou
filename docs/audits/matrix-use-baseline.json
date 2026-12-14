@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33358,
+  "type": 33394,
   "literal": 1959
  },
  "files": {
@@ -544,6 +544,9 @@
   "lean/BraidKnotOctonion/SkeinFromHecke.lean": {
    "type": 7,
    "literal": 1
+  },
+  "lean/BraidKnotOctonion/Sl3AltBlockUnits.lean": {
+   "type": 36
   },
   "lean/BraidKnotOctonion/SnIsotypicSpechtSplitInstance.lean": {
    "type": 4
