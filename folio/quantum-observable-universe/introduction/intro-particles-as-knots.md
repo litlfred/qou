@@ -65,11 +65,11 @@ mechanics, Samson Abramsky and Bob Coecke \cite{abramsky-coecke2004} and
 Peter Selinger \cite{selinger2007} formulated finite-dimensional quantum
 processes inside $\dagger$-compact closed categories, within which Bob
 Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special
-$\dagger$-Frobenius algebras correspond to orthonormal bases
+$\dagger$-Frobenius algebras (algebras with a compatible inner product) correspond to orthonormal bases
 \cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses
 as external parameters. This paper differs in working inside a braided
 category with $\sigma_i^2 \neq 1$ and testing whether dimensionless
-invariants can be read off closed braids through a Markov trace. Four
+invariants can be read off closed braids through a :refterm[Markov trace]{#markov-trace}. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
 $m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
@@ -83,7 +83,7 @@ the derived ratios agree with experiment within those boundaries is the
 subject of the comparison chapters.
 
 The algebra that describes how such strands cross is the
-Iwahori–Hecke algebra $H_n(q)$. Its generator $\sigma_i$ crosses
+:refterm[Iwahori–Hecke algebra]{#hecke-algebra} $H_n(q)$. Its generator $\sigma_i$ crosses
 strand $i$ over strand $i+1$, and the only rule beyond the braid
 relations is one quadratic equation,
 

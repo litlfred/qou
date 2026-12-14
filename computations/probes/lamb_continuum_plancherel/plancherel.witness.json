@@ -1,0 +1,11 @@
+{
+  "H_A_best_spread": "6.25121",
+  "H_A_best_b": "1.0",
+  "H_A_best_c": "0.05",
+  "H_A_fails_as_predicted": true,
+  "H_B_max_rel_err": "7.2965e-71",
+  "H_B_holds": true,
+  "H_C_b": "(0.12886559434 - 0.12886559434j)",
+  "H_C_abs_b": "0.182243471239",
+  "H_C_holds_q0_outside_modular_double": true
+}
