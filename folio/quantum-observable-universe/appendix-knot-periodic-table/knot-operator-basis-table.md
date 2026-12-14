@@ -8,8 +8,7 @@ selection that this appendix examines.
 This appendix gives the complete NF decomposition of
 $b_i \cdot \beta(T) \cdot b_j$ for every pair of NF basis
 elements and every tabulated operator $T$, **symbolic in
-$h = q - q^{-1}$**.  All results are exact in $q$ — numerical
-values appear only in the witness file for comparison at $q_0$.
+$h = q - q^{-1}$**.  All results are exact in $q$; numerical values at $q_0$ do not enter them.
 
 **Notation.**  $h = q - q^{-1}$ (Hecke amplitude).  The NF basis
 is $\{\ \gamma,\ \sigma_0,\ \sigma_1,\ L_+,\ L_-,\ e^-\ \}$,
