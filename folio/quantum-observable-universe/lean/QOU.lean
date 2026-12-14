@@ -2519,6 +2519,7 @@ import QOU.StandardModel.Sl5BrokenRoots
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
+import QOU.StandardModel.Sm36HiggsChainOrder
 import QOU.StandardModel.Sm36SecondDoublet
 import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
