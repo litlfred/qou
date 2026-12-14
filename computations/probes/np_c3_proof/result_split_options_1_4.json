@@ -12,6 +12,7 @@
   "R3_oN_equals_ht": true,
   "R4_oN_over_h_equals_t": true,
   "R4_t_bar_even": true,
+  "R7_production_eps_equals_minus_ht/3": true,
   "R6_nucleon_sectors_are_t_times_roots": true,
   "R5_X4_classical": "3/4",
   "cells": {

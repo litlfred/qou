@@ -28,6 +28,12 @@ out["R3_oDelta_equals_h[3]"] = zero(oD - h*br(3))
 out["R3_oN_equals_ht"] = zero(oN - h*t)
 out["R4_oN_over_h_equals_t"] = zero(oN/h - t)
 out["R4_t_bar_even"] = zero(bar(t) - t)
+# R7 (post-hoc, not preregistered): the production functional in master_atlas_jacobian_80dps._qbeta_base_mev_at
+# and derived_masses.eps_flavour_v3_per_state, ([2]^3/3)*eps_flavour with
+# eps_flavour = (q^2-1) poly / (q^4 (q^2+1)^3), is exactly the option 1+4 split -(q - 1/q) t/3.
+poly = q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1
+prod_eps = (q**2 + 1)**3/(3*q**3)*(q**2 - 1)*poly/(q**4*(q**2 + 1)**3)
+out["R7_production_eps_equals_minus_ht/3"] = zero(prod_eps + h*t/3)
 out["R6_nucleon_sectors_are_t_times_roots"] = zero(Tr[1] - t/q) and zero(Tr[2] - q*t)
 q0 = sp.Rational("1.1099785827513808075916690956107688798744991218736"); me = sp.Rational("0.51099895069")
 CMP = sp.Rational("1.29333205")
