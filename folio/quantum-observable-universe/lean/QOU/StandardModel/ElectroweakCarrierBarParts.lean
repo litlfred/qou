@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import QOU.Core.WeakSpectralCompleteness
+import QOU.StandardModel.ElectroweakConditionalDischarge
 
 /-!
 # `QOU.StandardModel.ElectroweakCarrierBarParts` — bar-odd and bar-even parts of a carrier word
@@ -170,5 +171,67 @@ theorem two_not_isUnit_of_hom_int {A : Type*} [CommRing A] (f : A →+* ℤ) :
   have h2 := h.map f
   rw [map_ofNat] at h2
   exact absurd (Int.isUnit_iff.mp h2) (by norm_num)
+
+/-! ## The `2` of the prefactor is the number of vacuum channels
+
+`ew_carrier_product_clebsch_gordan` (proved) decomposes `V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇` with vacuum term
+`2 [1]_q`: the trivial object occurs twice, `dim Hom(𝟙, V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇) = 2`. Hence the tree
+`q ([2]/2) [4][6][8] = q · qdim X / dim Hom(𝟙, X)` for `X = V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇`, the inverse of the
+Plancherel weight of the vacuum channel times the half twist `q`. Without the Hopf carrier `V₁`
+there is no vacuum channel at all (`three_carrier_no_vacuum`). -/
+
+open QOU.StandardModel.ElectroweakConditionalDischarge (chebB qBalU)
+
+/-- `V₃ ⊗ V₅ ⊗ V₇ ≅ 2V₁ ⊕ 3V₃ ⊕ 4V₅ ⊕ 4V₇ ⊕ 4V₉ ⊕ 3V₁₁ ⊕ 2V₁₃ ⊕ V₁₅`: every summand has odd
+highest weight, so the trivial object `V₀` (`[1]_q`) does not occur. -/
+theorem three_carrier_no_vacuum (q : Rˣ) :
+    qBalU q 4 * qBalU q 6 * qBalU q 8 =
+      qBalU q 16 + 2 * qBalU q 14 + 3 * qBalU q 12 + 4 * qBalU q 10 +
+      4 * qBalU q 8 + 4 * qBalU q 6 + 3 * qBalU q 4 + 2 * qBalU q 2 := by
+  set x : R := (q : R) + (↑q⁻¹ : R)
+  have u0 : chebB x 0 = 0 := rfl
+  have u1 : chebB x 1 = 1 := rfl
+  have u2 : chebB x 2 = x := by rw [chebB, u1, u0]; ring
+  have u3 : chebB x 3 = x ^ 2 - 1 := by rw [chebB, u2, u1]; ring
+  have u4 : chebB x 4 = x ^ 3 - 2 * x := by rw [chebB, u3, u2]; ring
+  have u5 : chebB x 5 = x ^ 4 - 3 * x ^ 2 + 1 := by rw [chebB, u4, u3]; ring
+  have u6 : chebB x 6 = x ^ 5 - 4 * x ^ 3 + 3 * x := by rw [chebB, u5, u4]; ring
+  have u7 : chebB x 7 = x ^ 6 - 5 * x ^ 4 + 6 * x ^ 2 - 1 := by rw [chebB, u6, u5]; ring
+  have u8 : chebB x 8 = x ^ 7 - 6 * x ^ 5 + 10 * x ^ 3 - 4 * x := by rw [chebB, u7, u6]; ring
+  have u9 : chebB x 9 = x ^ 8 - 7 * x ^ 6 + 15 * x ^ 4 - 10 * x ^ 2 + 1 := by
+    rw [chebB, u8, u7]; ring
+  have u10 : chebB x 10 = x ^ 9 - 8 * x ^ 7 + 21 * x ^ 5 - 20 * x ^ 3 + 5 * x := by
+    rw [chebB, u9, u8]; ring
+  have u11 : chebB x 11 = x ^ 10 - 9 * x ^ 8 + 28 * x ^ 6 - 35 * x ^ 4 + 15 * x ^ 2 - 1 := by
+    rw [chebB, u10, u9]; ring
+  have u12 : chebB x 12 = x ^ 11 - 10 * x ^ 9 + 36 * x ^ 7 - 56 * x ^ 5 + 35 * x ^ 3 - 6 * x := by
+    rw [chebB, u11, u10]; ring
+  have u13 : chebB x 13 =
+      x ^ 12 - 11 * x ^ 10 + 45 * x ^ 8 - 84 * x ^ 6 + 70 * x ^ 4 - 21 * x ^ 2 + 1 := by
+    rw [chebB, u12, u11]; ring
+  have u14 : chebB x 14 =
+      x ^ 13 - 12 * x ^ 11 + 55 * x ^ 9 - 120 * x ^ 7 + 126 * x ^ 5 - 56 * x ^ 3 + 7 * x := by
+    rw [chebB, u13, u12]; ring
+  have u15 : chebB x 15 =
+      x ^ 14 - 13 * x ^ 12 + 66 * x ^ 10 - 165 * x ^ 8 + 210 * x ^ 6 - 126 * x ^ 4 +
+        28 * x ^ 2 - 1 := by
+    rw [chebB, u14, u13]; ring
+  have u16 : chebB x 16 =
+      x ^ 15 - 14 * x ^ 13 + 78 * x ^ 11 - 220 * x ^ 9 + 330 * x ^ 7 - 252 * x ^ 5 +
+        84 * x ^ 3 - 8 * x := by
+    rw [chebB, u15, u14]; ring
+  change chebB x 4 * chebB x 6 * chebB x 8 =
+    chebB x 16 + 2 * chebB x 14 + 3 * chebB x 12 + 4 * chebB x 10 +
+    4 * chebB x 8 + 4 * chebB x 6 + 3 * chebB x 4 + 2 * chebB x 2
+  rw [u2, u4, u6, u8, u10, u12, u14, u16]
+  ring
+
+/-- The tree times the vacuum multiplicity `2` is `q · qdim(V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇)`, and that
+quantum dimension is the proved nine-channel sum whose vacuum term is `2 [1]_q`. -/
+theorem tree_times_vacuum_multiplicity (q : Rˣ) (T : R)
+    (hT : 2 * T = (q : R) * (qBalU q 2 * qBalU q 4 * qBalU q 6 * qBalU q 8)) :
+    2 * T = (q : R) * (qBalU q 17 + 3 * qBalU q 15 + 5 * qBalU q 13 + 7 * qBalU q 11 +
+      8 * qBalU q 9 + 8 * qBalU q 7 + 7 * qBalU q 5 + 5 * qBalU q 3 + 2 * qBalU q 1) := by
+  rw [hT, QOU.StandardModel.ElectroweakConditionalDischarge.ew_carrier_product_clebsch_gordan]
 
 end QOU.StandardModel.ElectroweakCarrierBarParts
