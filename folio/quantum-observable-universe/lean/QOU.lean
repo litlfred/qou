@@ -68,6 +68,7 @@ import QOU.Core.MatrixPolynomialConj
 import QOU.Core.CutApplyOrder
 import QOU.Core.LogCutOrder
 import QOU.Core.ContactSpectralLogCuts
+import QOU.Core.ConfigurationDiscriminant
 import QOU.Core.ExpCutAdd
 import QOU.Core.ExpLogCut
 import QOU.Core.LogCutAdd
@@ -678,6 +679,9 @@ import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.Core.Glossary
 import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.OrbitLoop
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.Unordered
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FullRotation
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
 import QOU.Transcendental.BraidsAndKnots.MobiusEnergyClassicalLimit
 import QOU.Transcendental.BraidsAndKnots.NonSelfIntersectionDivergence
