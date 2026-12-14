@@ -35,7 +35,7 @@ export default definition({
     },
   ],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/quantum-universe-0.svg", blockIndex: 0, hash: "7d5b5776ad75" },
+    { mime: "image/svg+xml", url: "rendered/quantum-universe-0.svg", blockIndex: 0, hash: "314a93fa1bf4" },
   ],
 
 });

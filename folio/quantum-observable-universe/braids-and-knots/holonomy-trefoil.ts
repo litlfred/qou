@@ -14,7 +14,7 @@ export default remark({
   tags: ["holonomy", "trefoil", "braid-group", "branched-cover"],
   uses: ["def:braid-twist-flip", "def:su2-generators"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/holonomy-trefoil-0.svg", blockIndex: 0, hash: "6771329130f7" },
+    { mime: "image/svg+xml", url: "rendered/holonomy-trefoil-0.svg", blockIndex: 0, hash: "624996a5f67c" },
   ],
 
 });

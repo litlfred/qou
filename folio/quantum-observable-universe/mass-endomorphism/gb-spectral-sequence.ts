@@ -45,4 +45,9 @@ export default proposition({
     },
     { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): n = 2 = QOU.BraidKnot.LengthSpectralSequence.hecke2_lengthDerivation_no_lift; n = 3 degree-one row = ...H3.h3_degree_one_row; every n = lengthClass_dies_any_n" },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/gb-spectral-sequence-0.svg", blockIndex: 0, hash: "b5be1802e092" },
+    { mime: "image/svg+xml", url: "rendered/gb-spectral-sequence-1.svg", blockIndex: 1, hash: "c1785a6bc12f" },
+  ],
+
 });
