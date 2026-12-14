@@ -20,10 +20,8 @@
        [leitner2026] §5.5, prop:hoefsmit-seminormal-form
 -/
 
-import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic
 
 namespace QOU.BraidKnot
@@ -315,8 +313,8 @@ end QOU.BraidKnot
 
 /-! ## The Hoefsmit form of `H₃(q)`, checked against the Hecke and braid relations
 
-For every partition of `3` the Hoefsmit matrices are written out on the standard
-tableaux and the defining relations of `H₃(q)` are proved, over any commutative ring in
+For every partition of `3` the Hoefsmit generators are written out as endomorphisms of
+`R × R` on the standard tableaux and the defining relations of `H₃(q)` are proved, over any commutative ring in
 which `q` and `1 + q²` are units and `a₋₂ a₂ + 1` has a square root `b`
 (`real_instance` shows such data exist over `ℝ`). Ring-first: `qi = q⁻¹` and
 `u = (1 + q²)⁻¹` are carried with their defining equations, so no division appears.
@@ -345,13 +343,24 @@ def aNeg2 (qi u : R) : R := -qi * u
 /-- Hoefsmit diagonal entry at axial distance `ρ = +2`: `a₂ = q³ (1 + q²)⁻¹`. -/
 def aPos2 (q u : R) : R := q ^ 3 * u
 
-/-- `ρ_{(2,1)}(σ₁)` on the standard tableaux `s = [[1,2],[3]]`, `t = [[1,3],[2]]`:
-`1, 2` share a row in `s` (entry `q`) and a column in `t` (entry `−q⁻¹`). -/
-def sigma1 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, -qi]
+/-- `ρ_{(2,1)}(σ₁)` on the standard tableaux `s = [[1,2],[3]]`, `t = [[1,3],[2]]`, as an
+endomorphism of `R × R` (first coordinate `v_s`, second `v_t`): `1, 2` share a row in `s`
+(eigenvalue `q`) and a column in `t` (eigenvalue `−q⁻¹`), so `(x, y) ↦ (q x, −q⁻¹ y)`. -/
+def sigma1 (q qi : R) : Module.End R (R × R) :=
+  (q • LinearMap.fst R R R).prod ((-qi) • LinearMap.snd R R R)
 
 /-- `ρ_{(2,1)}(σ₂)`: `t = s₂ s` is the swap of `2, 3`; the axial distance
-`c(3) − c(2)` is `−2` in `s` and `+2` in `t`; `b` is the off-diagonal entry. -/
-def sigma2 (q qi u b : R) : Matrix (Fin 2) (Fin 2) R := !![aNeg2 qi u, b; b, aPos2 q u]
+`c(3) − c(2)` is `−2` in `s` and `+2` in `t`; `b` is the off-diagonal coefficient, so
+`(x, y) ↦ (a₋₂ x + b y, b x + a₂ y)`. -/
+def sigma2 (q qi u b : R) : Module.End R (R × R) :=
+  (aNeg2 qi u • LinearMap.fst R R R + b • LinearMap.snd R R R).prod
+    (b • LinearMap.fst R R R + aPos2 q u • LinearMap.snd R R R)
+
+@[simp] theorem sigma1_apply (q qi : R) (v : R × R) :
+    sigma1 q qi v = (q * v.1, -qi * v.2) := rfl
+
+@[simp] theorem sigma2_apply (q qi u b : R) (v : R × R) :
+    sigma2 q qi u b v = (aNeg2 qi u * v.1 + b * v.2, b * v.1 + aPos2 q u * v.2) := rfl
 
 section
 variable {q qi u b : R} (hq : q * qi = 1) (hu : u * (1 + q ^ 2) = 1)
@@ -374,8 +383,11 @@ theorem trace_block : aNeg2 qi u + aPos2 q u = q - qi := by
 omit hu in
 /-- Hecke relation for `σ₁`. -/
 theorem hecke_sigma1 : sigma1 q qi * sigma1 q qi = (q - qi) • sigma1 q qi + 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sigma1, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hq
+  refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;>
+    simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply,
+      Module.End.one_apply, sigma1_apply, Prod.smul_mk, Prod.fst_add, Prod.snd_add, smul_eq_mul]
+  · linear_combination v.1 * hq
+  · linear_combination v.2 * hq
 
 variable (hb : b ^ 2 = aNeg2 qi u * aPos2 q u + 1)
 include hb
@@ -384,12 +396,11 @@ include hb
 theorem hecke_sigma2 :
     sigma2 q qi u b * sigma2 q qi u b = (q - qi) • sigma2 q qi u b + 1 := by
   have htr := trace_block hq hu
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sigma2, Matrix.mul_apply, Fin.sum_univ_two]
-  · linear_combination hb + aNeg2 qi u * htr
-  · linear_combination b * htr
-  · linear_combination b * htr
-  · linear_combination hb + aPos2 q u * htr
+  refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;>
+    simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply,
+      Module.End.one_apply, sigma2_apply, Prod.smul_mk, Prod.fst_add, Prod.snd_add, smul_eq_mul]
+  · linear_combination v.1 * (hb + aNeg2 qi u * htr) + v.2 * (b * htr)
+  · linear_combination v.1 * (b * htr) + v.2 * (hb + aPos2 q u * htr)
 
 /-- **Braid relation** `σ₁σ₂σ₁ = σ₂σ₁σ₂` in the Hoefsmit form of `(2,1)`. -/
 theorem braid :
@@ -400,12 +411,12 @@ theorem braid :
     unfold aNeg2; linear_combination (-qi) * hu
   have hcq : aPos2 q u * qi = aNeg2 qi u * q + 1 := by
     unfold aNeg2 aPos2; linear_combination (q * qi) * hu + hq
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sigma1, sigma2, Matrix.mul_apply, Fin.sum_univ_two]
-  · linear_combination qi * hb + aNeg2 qi u * hcq + haq
-  · linear_combination b * hcq - b * hq
-  · linear_combination b * hcq - b * hq
-  · linear_combination -q * hb + aPos2 q u * hcq + qi * hcq + htr + aNeg2 qi u * hq
+  refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;>
+    simp only [Module.End.mul_apply, sigma1_apply, sigma2_apply]
+  · linear_combination v.1 * (qi * hb + aNeg2 qi u * hcq + haq)
+      + v.2 * (b * hcq - b * hq)
+  · linear_combination v.1 * (b * hcq - b * hq)
+      + v.2 * (-q * hb + aPos2 q u * hcq + qi * hcq + htr + aNeg2 qi u * hq)
 
 end
 
