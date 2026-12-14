@@ -211,6 +211,8 @@ export default chapter({
         "q-casimir-normalisation",
         "hoefsmit-seminormal-form",
         "hoefsmit-seminormal-form-proof",
+        "murphy-basis",
+        "murphy-basis-proof",
         "hoefsmit-ew-cell-content",
         "hoefsmit-ew-cell-content-table1-data",
         "hoefsmit-ew-cell-content-table2-data",
