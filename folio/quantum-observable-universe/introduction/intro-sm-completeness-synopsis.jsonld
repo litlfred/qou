@@ -12,7 +12,7 @@
   ],
   "label": "prose:intro-sm-completeness-synopsis",
   "kind": "prose",
-  "title": "Standard Model operator exhaustion, $G_{\\mathrm{QOU}}^{\\mathrm{local}}$ multi-index and transfer-matrix synthesis, and beyond-Standard-Model operator ledger (Rows 28--36)",
+  "title": "The model's operators compared with the Standard Model",
   "uses": [
     "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
     "papers/quantum-observable-universe/blocks/app-standard-model",
@@ -20,8 +20,6 @@
     "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
     "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
     "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "papers/quantum-observable-universe/blocks/prop-two-port-transfer-channel-calculus",
-    "papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator",
     "papers/quantum-observable-universe/blocks/rem-gqou-row-channel-dictionary",
     "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
     "papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-completeness-branch",
@@ -31,30 +29,8 @@
     "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant",
     "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action",
     "papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling",
-    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
-    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-identities",
-    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
-    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
-    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
-    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
     "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
-    "papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge",
-    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
-    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
-    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp",
-    "papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges"
-  ],
-  "cites": [
-    "references/codata2022",
-    "references/pdg2024",
-    "references/madelung1927",
-    "references/bohm1952",
-    "references/reshetikhin-turaev1990",
-    "references/lohitsiri-tong2020-hypercharge-flt",
-    "references/minkowski1977",
-    "references/babu-leung-pantaleone1993",
-    "references/antusch-drees-kersten-lindner-ratz2001",
-    "references/amaldi-deboer-furstenau1991"
+    "papers/quantum-observable-universe/blocks/prose-sm-operator-ledger-tables"
   ],
   "tags": [
     "introduction",
@@ -66,24 +42,7 @@
     "open-problem"
   ],
   "defines": [
-    "gqou-operator-multi-index",
-    "gqou-index-ym",
-    "gqou-index-psi",
-    "gqou-index-j",
-    "gqou-index-h",
-    "gqou-index-y",
-    "gqou-index-k",
-    "gqou-index-d",
-    "gqou-index-z",
-    "chiral-torsion-energy",
-    "chiral-torsion-coupling",
-    "neutral-kron-schur-coupling",
-    "colour-weak-kron-schur-coupling",
-    "quantum-star-mesh-coupling",
-    "q-tetrahedral-packing-energy",
-    "quantum-pressure-gradient",
-    "chiral-quantum-pressure",
-    "balanced-writhe-knot-energy"
+    "gqou-operator-multi-index"
   ],
   "text": "intro-sm-completeness-synopsis.md",
   "provenance": "authored"
