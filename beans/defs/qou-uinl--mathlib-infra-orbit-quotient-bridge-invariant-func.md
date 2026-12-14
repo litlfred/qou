@@ -1,14 +1,13 @@
 ---
 # qou-uinl
-$schema: bean/1.0.0
 title: 'Mathlib infra: orbit-quotient bridge + invariant-function count = the q=1 Schur-Weyl trace d^c(sigma)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T06:17:38Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-14T23:45:45Z
 parent: qou-59vq
 ---
 
@@ -92,3 +91,7 @@ Was in-progress with no bean update since 2026-09-05 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-14 — reconciled: completed (milestone drain wave 2, batch B, qou-sfms)
+Verified on main @ bef0c2941dd. Session https://claude.ai/code/session_01Qmmkt5rgZTGsBSSqJSYpHA.
+Done on main: the orbit-quotient bridge and invariant-function count (PR #6733) and the PiTensorProduct trace packaging (PR #6762, bean qou-mex9) are on main, now at `MathlibExt/OrbitQuotientCount.lean`, `MathlibExt/PiTensorMonomialBasis.lean`, `MathlibExt/TensorTraceCharacter.lean`, `QOU/MassTheory/TensorPowerTrace.lean`. The q ≠ 1 leg is bean qou-mpq5, not this one. The 2026-11-20 reset only undid the batch-PR #8340 claim.
