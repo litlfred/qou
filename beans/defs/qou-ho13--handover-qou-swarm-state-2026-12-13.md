@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-13T23:44:25Z
+updated_at: 2026-12-14T00:00:26Z
 parent: qou-s028
 ---
 
@@ -150,13 +150,13 @@ Updated: 2026-12-06T18:50Z
 - Sibling: reduced-mass thread PR 13813 (ShellChainInertiaU).
 - Open: name clash tau (electron trace here vs localisation coefficient in PR 11298); Roberts-Grant primary paper.
 
-<!-- file:section-e4-bring-theta.md (modified 2026-12-13 22:53Z) -->
+<!-- file:section-e4-bring-theta.md (modified 2026-12-13 23:48Z) -->
 #### E4: Bring H1 / theta indexing of braid words (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj)
 
-Updated 2026-12-13T22:55Z.
+Updated 2026-12-14T00:05Z.
 
 - **Status:** work is done and pushed. The PR is open and ready for review. The thread is idle and waiting on review or merge.
-- **PR:** litlfred/qou#14219, head `a674b77f5` on branch `claude/project-thread-wjooh0`. Issue #14215. CI: the dispatch check was skipped; no failures. Merge goes through the merge steward (rebase-merge).
+- **PR:** litlfred/qou#14219, head `0ec9fc212` on branch `claude/project-thread-wjooh0`. Issue #14215. CI: the dispatch check was skipped; no failures. Merge goes through the merge steward (rebase-merge).
 - **Results:**
   - H1(Bring) cannot index braid words through the abelianization: its trivial and sign parts vanish.
   - The coinvariants of H1 ⊗ sgn are Z/5; the surviving label is the signed dart count mod 5.
@@ -166,12 +166,9 @@ Updated 2026-12-13T22:55Z.
 - **Lean (sorry-free):** `MathlibExt/TwistedNormEquivariantVanishing.lean`, `MathlibExt/TorsionGeneratedToTorsionFree.lean`.
 - **Audit:** `docs/audits/2026-12-13-e4-bring-theta-vertex-indexing.md`, §1–6. Preregistration and addenda 1–2: `computations/probes/bring_theta_vertex_e4/PREREGISTRATION.md`.
 - **Bean:** qou-60sp (todo; open conjecture, never close). The gap is the S5-equivariant non-abelian map π1(Bring) → B_n.
-- **Open questions:**
-  - n = 4 with reducible image: abelian rank up to 5, where A5 ⊂ GL(4,Z) is possible.
-  - n = 5 and n = 6: the first braid groups with order-5 periodic braids.
-- **Next step:**
-  - Test n = 5: look for a lift Δ(2,5,5) → B_5/Z that sends the order-5 generators to conjugates of δ^k.
-  - Add the cited references (math/0609616, Dyer–Grossman 1981, arXiv 1910.00712) to `folio/references`.
+- **Addendum 3 (new):** for every n ≥ 3, including 5 and 6, there is no A5-equivariant map whose image has centraliser Z(B_n). The exponent sum detects all torsion in B_n/Z, and Ab Δ(2,5,5) = ℤ/5. Lean is sorry-free.
+- **Open questions:** reducible images (centraliser larger than the centre) for n ≥ 4.
+- **Next step:** attack reducible images, starting with n = 4. Add the cited references to `folio/references`.
 
 <!-- file:section-haag-duality-e2.md (modified 2026-12-13 23:05Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
@@ -233,6 +230,21 @@ Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS
 - Tooling: scratch /tmp/vpg.sh <pr> <branch> (cone, axiom check, KG check). Long cones need background runs (over 600 s).
 - Next step: keep answering steward verification requests at live heads.
 
+<!-- file:section-light-nuclei-cluster.md (modified 2026-12-13 23:56Z) -->
+#### Light-nuclei cluster term (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu1T1GPUnPHvMcjU6qY4KPsf)
+
+Updated-at: 2026-12-14T00:55Z
+Status: first rule done, scope-(a) negative. Waiting on owner for next step.
+PR: litlfred/qou#14227 (head bb6a602eb), issue #14226. Branch claude/project-thread-22knl5.
+Beans: qou-6ldx (parent context, PR 14202). No new bean yet (beans mount not available in this container).
+Result: rule S6 (bulk load 6, LP occupancy) fixes only He4 (-28.7 -> -6.3 %); over-binds the rest by 10-38 %. Light 17.79 -> 15.10 %, heavy 5.76 -> 16.66 %.
+Finding: preshell deficit is flat 10-14 % for A = 9..58 plus light spikes (He4, B11, C12, N14); Li6/Li7 none. The "+20 at A=12 to 0 by A=40" target is a ten-nuclide sampling artefact.
+Open question: test an N = Z quartet term (complete pnpn tetrahedra) against the flat-plus-spike shape? Forecast: overbinds heavy unless restricted.
+Next step: Addenda A-C done, all negative. Best combo C2+Q6 fails on Li6 and U238. Open: a derived term for the two non-quartet nucleons in Li6; a derived fall-off for C2 at U238.
+Addendum A: C2 flat 11.11->8.28 (fail, U238 +5.1); Q6 spikes 22.1->11.2, heavy unchanged, Li6 +21.5 (fail).
+Addendum B: Q6s Li6 +8.8 but spikes 23.8, Ca40 -22.9 (fail); Q6s+ much worse (fail).
+Addendum C: C2o U238 +4.3; C2+Q6 spikes 9.9 flat 6.9 light 7.7 but Li6 +22.6, U238 +5.1; D Li6 +8.8, C12 -24.9. All fail.
+
 <!-- file:section-mathlib-torsor-h1.md (modified 2026-12-13 22:53Z) -->
 #### Section: Build Mathlib torsor and H1 classification
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCifiNXhJTeSmT5VRCjGzeX
@@ -269,10 +281,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-13 23:00Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-13 23:45Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-13T23:00Z
+Updated: 2026-12-13T23:45Z
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -291,14 +303,14 @@ Updated: 2026-12-13T23:00Z
 - Optional: retry the EPW step with a pure QE 7.4 chain, to remove deviation 3.
 
 #### Next step
-- Report the sodium result to the owner; await calls on #14144.
+- Owner approved (23:44Z) retrying the preregistered EPW step: pure QE 7.4 chain running in /tmp/na/e74b; record a crash as the result if it fails.
 
-<!-- file:section-muger-centre.md (modified 2026-12-13 23:18Z) -->
+<!-- file:section-muger-centre.md (modified 2026-12-13 23:51Z) -->
 #### Müger centre / vacuum restriction (E1 + F2)
 
 - Thread: [Prove restriction via the Müger centre](#cmsg_011bkBLBMGfXd4kzKFRJBWKuG9VKoMM4GHDqjjhge95g75)
-- Updated: 2026-12-13T23:19Z
-- Status: idle, waiting on the merge steward. PR open, mergeable_state clean, no new comments. All strangler ratchets clean, KG-update passes, blind agreement review passed.
+- Updated: 2026-12-13T23:52Z
+- Status: DONE. PR 14208 merged 2026-12-13T23:51Z.
 - PR: https://github.com/litlfred/qou/pull/14208 (issue 14206), head 43ac4edb1, branch claude/project-thread-mphc4u
 - Results:
   - E1, scope (b): a multiplicative restriction End(X⊗X)→End X forces End X to be commutative, with no transparency hypothesis (`comm_of_restriction`). Concrete instance: ℚ² in ModuleCat ℚ.
@@ -309,7 +321,7 @@ Updated: 2026-12-13T23:00Z
 - Paper (owner card: proposition + remark): prop:vacuum-restriction-braided (+ proof) and rem:transparency-does-not-give-restriction, in the QOU chapter. Scoped to the vacuum/End(1) route; open objects do not factor in braided models, consistent with PR 14220.
 - Beans: should append to qou-h1e0 and qou-brng (F1/F2 negatives). Not done yet: the beans are not mounted in this container.
 - Open questions: none for the owner.
-- Next step: merge steward picks up PR 14208.
+- Next step: none in this thread. Bean appends (qou-h1e0, qou-brng) are left for a session with beans mounted.
 
 <!-- file:section-n-table.md (modified 2026-12-13 22:53Z) -->
 #### Section: N-table (thread "Close the N-table choices")
@@ -360,10 +372,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-13 23:42Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-13 23:59Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-13 23:42Z.
+Updated 2026-12-13 23:58Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -394,11 +406,11 @@ After #14190 merges, restart the branch from main and open a follow-up PR with:
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
-<!-- file:section-n43-gamma0-grading.md (modified 2026-12-13 23:29Z) -->
+<!-- file:section-n43-gamma0-grading.md (modified 2026-12-13 23:45Z) -->
 #### Section: Find a γ0 grading for the N43 vector well
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCjWxRhcuWQkYNiwxpm66gg
-Updated: 2026-12-13 23:29Z
+Updated: 2026-12-13 23:45Z
 
 #### Status
 Work is done. The thread is waiting on the merge steward.
@@ -410,7 +422,7 @@ Work is done. The thread is waiting on the merge steward.
 - Owner ruling, card tap 22:22Z: "Leave N43 counted". Recorded in docs/coordination/owner-rulings.md.
 
 #### PRs
-- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 8fd180d0a (main merged in 23:29Z to clear an owner-rulings append conflict). The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 23:29Z.
+- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 8fd180d0a (main merged in 23:29Z to clear an owner-rulings append conflict). The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 23:45Z.
 
 #### Branches
 - claude/project-thread-c45men (qou)
@@ -433,10 +445,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-13 23:41Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-13 23:57Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-13T23:41Z
+Updated: 2026-12-13T23:57Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -535,14 +547,14 @@ Rows wired as Conditional Readings (Lean, sorry-free, lean-direct; no instances)
 3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
 4. Beans not mountable in this container; no bean claimed.
 
-<!-- file:section-strong-cp-colour.md (modified 2026-12-13 23:40Z) -->
+<!-- file:section-strong-cp-colour.md (modified 2026-12-13 23:51Z) -->
 #### Section: Fix strong-CP and colour-bridge classes
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuELju2fLMBeqZHNiJUR7G2a
-Updated: 2026-12-13 23:40Z
+Updated: 2026-12-13 23:52Z (final: thread done)
 
 #### Status
 - PR 14214 MERGED 22:54Z.
-- PR 14225 (follow-up, issue 14224) [open merged=false clean 40cab8956], branch claude/project-thread-8fb8bj (pushed). Handed to the merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2).
+- PR 14225 (follow-up, issue 14224) MERGED 23:51Z at head 40cab8956.
 - Owner tap 22:22Z: "3: Full tower, HOMFLY skein" (card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es).
 - T8 DONE on local branch local/homfly-level-r (commit 9056f0baf, not pushed): Lean BraidKnotOctonion/OcneanuWeightColourPoint.lean (sorry-free, CommRing). At z3 = q^5/(1+q^2+q^4), shapes with >=4 rows vanish, (1,1,1) is a unit. Block prop:sm-colour-homfly-level-three; ruling row in owner-rulings.md. Strangler, KG, result-completeness clean; blind review PASS.
 - T9 DONE (local commit 6a8a4dc08): product sl2 x gl3 crossing is cubic, not Hecke; Lean HeckeTemperleyLieb/ProductCrossingCubic.lean sorry-free; block prop:sm-colour-product-crossing-not-hecke; checks clean.
@@ -550,7 +562,7 @@ Updated: 2026-12-13 23:40Z
 - Backup 4: already proved in PR 14214.
 
 #### Branches
-- claude/project-thread-8fb8bj = PR 14225, head 40cab8956 (pushed; carries T8 and T9)
+- claude/project-thread-8fb8bj: merged, nothing pending
 
 #### Beans
 - qou-z4wf (open; T8 result, T9/T10 preregistered), qou-apwi (open). Both track open conjectures: do not close.
@@ -559,13 +571,13 @@ Updated: 2026-12-13 23:40Z
 - None waiting on the user. conj:sm-colour-stabilizer-action stays open.
 
 #### Next step
-- Wait for the steward to merge 14225; then resolve the thread (beans stay open).
+- None in this thread. Open math stays on beans qou-z4wf and qou-apwi (conj:sm-colour-stabilizer-action).
 
-<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-13 23:40Z) -->
+<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-13 23:56Z) -->
 #### Section: structural-gaps-synthesis
 
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n ("Structural gaps synthesis")
-Updated 2026-12-13 23:40Z
+Updated 2026-12-13 23:56Z
 
 #### Status
 The synthesis audit is written and kept current:
@@ -603,10 +615,10 @@ Fold in the vev-sign result when the q-order thread (cmsg_011bkBLBMGfXd4kzKFRJBW
 - Next step: once main's jsonld gate is fixed and 2662 merges, re-pin qou. If the user says yes, open a qou PR restoring en/beans.
 - Follow-ups not started: en/lean's bulk is about 243 MB of doc-gen4 signature data (folio-assistant-sci); translation-status repeats a 5 KB style on 1,089 pages.
 
-<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-13 23:40Z) -->
+<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-13 23:57Z) -->
 #### Section: Settle weak carrier and EM exponent
 
-Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 23:40Z.
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 23:57Z.
 
 #### Status
 - Work is done and waits on the owner's merge tap for PR 14160. No compute is running.
@@ -709,3 +721,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-13T23:11:59Z: pulled section files.
 - 2026-12-13T23:28:37Z: pulled section files.
 - 2026-12-13T23:44:25Z: pulled section files.
+- 2026-12-14T00:00:26Z: pulled section files (also appended F1/F2 negatives from PR 14208 to qou-h1e0 and qou-brng at 23:52Z).
