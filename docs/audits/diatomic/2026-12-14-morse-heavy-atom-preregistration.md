@@ -21,3 +21,6 @@ I do not recall w_e x_e for any of these nine molecules. I know the hydrides' w_
 P1: both BrCl and IBr pass at 15% under the heavy-atom rule.
 P2: at least 5 of the 7 hydrides pass at 15% under the heavy-atom rule, and the geometric-mean rule does worse on every hydride (its error is the heavy-atom error plus about +11% per period above 1, half-way).
 P3: if a hydride fails, its error is positive (width too large), as the open-shell bond is weaker.
+
+## Amendment (2026-12-14 20:40Z, before any target value is read)
+The owner's upload (litlfred/qou-private 197f99cbf) also holds the deuterides SiD, PD, SD, GeD, AsD, SeD. Where their pages give w_e x_e they are scored as a secondary set, reported separately and not counted in P1-P2. Prediction P4: each deuteride's error is within 3 points of its hydride's (the rule changes only through mu, and so does the measured value to first order).
