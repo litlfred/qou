@@ -305,7 +305,7 @@ def stage3_trace(q) -> dict:
     """Deuteron H₆ Markov trace, two independent routes + conventions."""
     # the transfer route evaluates χ at the pinned 50-digit q (as its mpf route
     # did), read here as the rational it is
-    ta, tf, _, _ = tr_m_atom_zn(1, 1, q=_q(Q_50_DIGIT_STR))
+    ta, tf, _, _ = tr_m_atom_zn(1, 1, q=_q(Q_50_DIGIT_STR), max_rows=2)
     tau_p = compute_tau_M_nucleon_H3("p", q)
     tau_n = compute_tau_M_nucleon_H3("n", q)
     cf = {}
