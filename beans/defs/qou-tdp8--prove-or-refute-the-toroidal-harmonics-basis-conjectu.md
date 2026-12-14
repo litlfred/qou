@@ -1,7 +1,7 @@
 ---
 # qou-tdp8
 title: Prove or refute the toroidal-harmonics basis conjecture (conj:qbeta-toroidal-harmonics-basis)
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - tracking
     - mass-endomorphism
 created_at: 2026-12-11T00:26:34Z
-updated_at: 2026-12-14T23:39:03Z
+updated_at: 2026-12-14T23:46:58Z
 parent: b9cj
 ---
 
@@ -20,3 +20,5 @@ conj:qbeta-toroidal-harmonics-basis (folio/quantum-observable-universe/mass-endo
 ## Done when
 
 Each step is proved (narrative proof + Lean) and the block returns to a proposition by owner card, or a step is refuted and the conjecture is narrowed or retired to fsh-guts with the owner's consent. Literature first (toroidal harmonics: Hobson; Liouville-Green: Olver).
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): scrapped as a duplicate. qou-0ctx tracks the same conjecture (conj:qbeta-toroidal-harmonics-basis) and is the bean the block's tracking note names; the work continues there.
