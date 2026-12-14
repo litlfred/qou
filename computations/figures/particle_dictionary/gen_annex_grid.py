@@ -48,8 +48,12 @@ def panel(ax, r, generator=False):
         top, mid = '$1+\\phi_0\\sigma_0+\\phi_1\\sigma_1$', '$+\\phi_{01}\\sigma_0\\sigma_1^{-1}$: no closure'
     else:
         w = [tuple(x) for x in r['word']]; n = r['strands']
+        xo = 2 * (n - 1 + .6) + 2.2  # the open braid, drawn beside its closure from the same word
+        mini(ax, w, n, xo, len(w) + n)
+        ax.text(xo + (n - 1) / 2, -.9, 'open', ha='center', va='top', fontsize=FS - 1, color=S.CONTEXT)
         draw(ax, w, n, closed=True, labels=False)
-        ax.set_xlim(-1, 2 * (n - 1 + .6) + .9); ax.set_ylim(-n - .6, len(w) + n + .6)
+        ax.text((n - 1 + .6), -n - .3, 'closed', ha='center', va='top', fontsize=FS - 1, color=S.CONTEXT)
+        ax.set_xlim(-1, xo + n - .4); ax.set_ylim(-n - 1.4, len(w) + n + .6)
         wi = wit[r['id']]
         top = f"$B_{n}$, {wi['components']} comp." + (f", lk {wi['lk'][0]}".replace('-', '−') if wi['lk'] else '') + (f", framing {r['framing']:+d}".replace('-', '−') if 'framing' in r else '')
         mid = 'closure ' + cname(r['closure']) + ('\nstrand weights ' + ''.join(f'${x}$' for x in r['weights']) if isinstance(r.get('weights'), list) else '')
@@ -77,7 +81,7 @@ strip = ['Rows that are not words:', '• quarks u, d, s, c, b, t: strand weight
 strip += [f"• {r['name']}: {r.get('note', '')}" + (f" ({r['block']})" if r.get('block') else '') + f"; identification {r['id_status']}" for r in others if r.get('family') != 'quark']
 fig.text(.01, 1 - (yg + U + .1) / H, '\n'.join(strip), fontsize=FS, va='top', linespacing=1.4)
 fig.text(.01, 1 - .12 / H, 'Annex draft: the particle dictionary, generated from particle-dictionary.json', fontsize=FS + 2, weight='bold', va='top')
-fig.text(.01, 1 - .42 / H, 'Under each closure: its topology, computed from the word (braidlib; SnapPy for 4₁ and the Borromean\nrings) and checked against every stored claim; then the identification, why the word is that particle:\nRuled (owner ruling), Defined (a definition block); Conditional and Open in grey italic.', fontsize=FS, va='top')
+fig.text(.01, 1 - .42 / H, 'Each word is drawn closed (left) and open (right). Under each: the topology of the closure, computed from the word\n(braidlib; SnapPy for 4₁ and the Borromean rings) and checked against every stored claim; then the\nidentification, why the word is that particle:\nRuled (owner ruling), Defined (a definition block); Conditional and Open in grey italic.', fontsize=FS, va='top')
 os.makedirs(OUT, exist_ok=True)
 for ext in ('svg', 'pdf'):
     plt.savefig(os.path.join(OUT, f'annex-grid.{ext}'), metadata={'Date': None} if ext == 'svg' else {'CreationDate': None, 'ModDate': None})

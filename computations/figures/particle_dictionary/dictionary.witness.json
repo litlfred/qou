@@ -4,7 +4,7 @@
   "lk": [
    1
   ],
-  "writhe": 3,
+  "writhe": 2,
   "jones": "-s**5 - s",
   "closure_by_jones": "T(2,2)"
  },
@@ -13,7 +13,7 @@
   "lk": [
    -1
   ],
-  "writhe": -3,
+  "writhe": -2,
   "jones": "(-s**4 - 1)/s**5",
   "closure_by_jones": "mirror T(2,2)"
  },

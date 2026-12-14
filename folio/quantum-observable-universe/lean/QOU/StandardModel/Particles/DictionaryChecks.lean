@@ -9,17 +9,16 @@ namespace QOU.StandardModel.Particles.Dictionary
 open QOU.BraidKnot QOU.Knot.BraidClosure QOU.StandardModel.Particles
 
 /-- electron: closure T(2,2). -/
-def w_electron : BraidWord 3 := [⟨0, true⟩, ⟨1, true⟩, ⟨0, true⟩]
+def w_electron : BraidWord 2 := [⟨0, true⟩, ⟨0, true⟩]
 
-theorem w_electron_writhe : BraidWord.writhe w_electron = 3 := by decide
+theorem w_electron_writhe : BraidWord.writhe w_electron = 2 := by decide
 theorem w_electron_components : components w_electron = 2 := by decide
 theorem w_electron_linking : linkingSum w_electron = 2 := by decide
-theorem w_electron_eq_electronWord : w_electron = electronWord := rfl
 
 /-- positron: closure mirror T(2,2). -/
-def w_positron : BraidWord 3 := [⟨0, false⟩, ⟨1, false⟩, ⟨0, false⟩]
+def w_positron : BraidWord 2 := [⟨0, false⟩, ⟨0, false⟩]
 
-theorem w_positron_writhe : BraidWord.writhe w_positron = -3 := by decide
+theorem w_positron_writhe : BraidWord.writhe w_positron = -2 := by decide
 theorem w_positron_components : components w_positron = 2 := by decide
 theorem w_positron_linking : linkingSum w_positron = -2 := by decide
 

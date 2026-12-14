@@ -22,14 +22,10 @@
    "name": "electron",
    "family": "lepton",
    "kind": "word",
-   "strands": 3,
+   "strands": 2,
    "word": [
     [
      0,
-     1
-    ],
-    [
-     1,
      1
     ],
     [
@@ -43,18 +39,17 @@
    "generation": 1,
    "ladder": {
     "lk": 1,
-    "column": "B3"
+    "column": "B2"
    },
    "block": "def:electron-knot",
-   "lean": [
-    "QOU.StandardModel.Particles.electronWord",
-    "electron_markovEquiv_hopf"
-   ],
+   "lean": [],
    "ruling": {
-    "date": "2026-11-21",
-    "key": "σ₀σ₁σ₀ ∈ B₃"
+    "date": "2026-12-13",
+    "key": "electron becomes the class of `σ₀²` in `B₂`"
    },
-   "id_status": "Ruled"
+   "id_status": "Ruled",
+   "lean_flag": "electronWord in Words.lean is still σ₀σ₁σ₀ ∈ B₃; the migration to σ₀² ∈ B₂ is pending (ruling 2026-12-13)",
+   "note": "lepton label distinguishes it from the pion π⁺, which has the same class"
   },
   {
    "id": "positron",
@@ -62,14 +57,10 @@
    "name": "positron",
    "family": "lepton",
    "kind": "word",
-   "strands": 3,
+   "strands": 2,
    "word": [
     [
      0,
-     -1
-    ],
-    [
-     1,
      -1
     ],
     [
