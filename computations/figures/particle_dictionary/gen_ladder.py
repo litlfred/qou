@@ -37,9 +37,11 @@ def wtxt(w):
         g, e = w[i]; p = (j - i) * e; out.append(f'\\sigma_{g}' + ('' if p == 1 else f'^{{{p}}}')); i = j
     return '$' + ''.join(out) + '$'
 ks = sorted(lad); n = len(ks)
-fig = plt.figure(figsize=(7.2, 1.95 * n + 1.5)); H = 1.95 * n + 1.5
+REVIEW = bool(os.environ.get('REVIEW'))  # review sheets carry a title and notes; the paper figure has only the caption
+T0 = 1.25 if REVIEW else .5
+H = 1.95 * n + T0 + (.25 if REVIEW else .05); fig = plt.figure(figsize=(7.2, H))
 for i, k in enumerate(ks):
-    y = 1 - (1.25 + 1.95 * (i + 1)) / H
+    y = 1 - (T0 + 1.95 * (i + 1)) / H
     for col, x in (('B2', .0), ('B3', .8)):
         rs = lad[k].get(col)
         if not rs: continue
@@ -54,17 +56,18 @@ for i, k in enumerate(ks):
         sts = ' / '.join(dict.fromkeys(x['id_status'] for x in rs))
         fig.text(xa + (.24 if col == 'B2' else -.01), y + .85 / H, names + '\n' + wtxt(r['word']) + f" in $B_{nn}$\n{sts}",
                  ha='left' if col == 'B2' else 'right', va='center', fontsize=FS, color=S.CONTEXT if grey else S.INK, style='italic' if grey else 'normal')
-    fig.text(.53, y + .85 / H, f'linking number {k}\nclosure $T(2,{2 * k})$', ha='center', va='center', fontsize=FS + .5)
+    fig.text(.47, y + .85 / H, f'linking number {k}\nclosure $T(2,{2 * k})$', ha='center', va='center', fontsize=FS + .5)
     if 'B3' in lad[k]:
-        fig.text(.53, y + .45 / H, '← Markov equivalent →', ha='center', va='center', fontsize=FS - .5, color=S.CONTEXT)
-fig.text(.02, 1 - 1.3 / H, '$B_2$: bosons, the meson and the electron', fontsize=FS + .5, weight='bold'); fig.text(.98, 1 - 1.3 / H, '$B_3$: muon and tau', fontsize=FS + .5, weight='bold', ha='right')
-fig.text(.01, 1 - .12 / H, 'The linking-number ladder (draft, generated from particle-dictionary.json)', fontsize=FS + 1.5, weight='bold', va='top')
-fig.text(.01, 1 - .4 / H, 'Each row is one closure class: the linking number of its two components (the generation, for the leptons).\n'
-         'The two words in a row have the same closure up to Markov moves; they differ in the number of strands.\n'
-         'Each word is drawn closed and open. The electron is the class of $\\sigma_0^2$ in $B_2$ (ruling 2026-12-13),\n'
-         'the same class as the pion; a lepton label tells them apart.', fontsize=FS, va='top')
-fig.text(.01, .012, 'Topology computed from each word and checked against the stored claims.\nStatus words as in the annex; grey italic: Conditional or Open.',
-         fontsize=FS - .5, color=S.CONTEXT)
+        fig.text(.47, y + .45 / H, '← Markov equivalent →', ha='center', va='center', fontsize=FS - .5, color=S.CONTEXT)
+fig.text(.02, 1 - (T0 + .05) / H, '$B_2$: bosons, the meson and the electron', fontsize=FS + .5, weight='bold'); fig.text(.98, 1 - (T0 + .05) / H, '$B_3$: muon and tau', fontsize=FS + .5, weight='bold', ha='right')
+if REVIEW:
+    fig.text(.01, 1 - .12 / H, 'The linking-number ladder (draft, generated from particle-dictionary.json)', fontsize=FS + 1.5, weight='bold', va='top')
+    fig.text(.01, 1 - .4 / H, 'Each row is one closure class: the linking number of its two components (the generation, for the leptons).\n'
+             'The two words in a row have the same closure up to Markov moves; they differ in the number of strands.\n'
+             'Each word is drawn closed and open. The electron is the class of $\\sigma_0^2$ in $B_2$ (ruling 2026-12-13),\n'
+             'the same class as the pion; a lepton label tells them apart.', fontsize=FS, va='top')
+    fig.text(.01, .012, 'Topology computed from each word and checked against the stored claims.\nStatus words as in the annex; grey italic: Conditional or Open.',
+             fontsize=FS - .5, color=S.CONTEXT)
 os.makedirs(OUT, exist_ok=True)
 for ext in ('svg', 'pdf'):
     plt.savefig(os.path.join(OUT, f'ladder.{ext}'), metadata={'Date': None} if ext == 'svg' else {'CreationDate': None, 'ModDate': None})

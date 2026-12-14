@@ -32,6 +32,11 @@ export default chapter({
       ],
     }),
     section({
+      title: "The particle dictionary, drawn",
+      label: "sec:particle-dictionary-atlas",
+      blocks: ["particle-dictionary-atlas-figure"],
+    }),
+    section({
       title: "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5",
       label: "sec:master-atlas-calibration",
       blocks: [
