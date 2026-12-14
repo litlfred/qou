@@ -31,8 +31,7 @@
   "defines": [
     "categorical-proton"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.CategoricalProton",
+  "leanRef": "qou:QOU.StandardModel.Particles.protonContent",
   "text": "categorical-proton.md",
-  "leanSource": "categorical-proton.lean",
   "provenance": "authored"
 }
