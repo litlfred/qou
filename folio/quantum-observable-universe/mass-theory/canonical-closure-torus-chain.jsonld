@@ -31,11 +31,8 @@
     "bridge-number",
     "total-curvature",
     "fary-milnor",
-    "lean-formalised",
     "draft"
   ],
-  "leanRef": "qou:QOU.Mass.TorusKnotPages.curvature_floor",
-  "sorryFree": true,
   "text": "canonical-closure-torus-chain.md",
   "provenance": "authored"
 }

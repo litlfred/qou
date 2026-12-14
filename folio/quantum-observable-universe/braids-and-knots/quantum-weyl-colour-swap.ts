@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:quantum-weyl-colour-swap",
   lean: {
-    ref: "qou:BraidKnotOctonion.QuantumWeylColourSwap.Tw_eps",
+    ref: "qou:QOU.Braiding.QuantumWeylColourSwap.quantum_weyl_colour_swap",
     validation: "not_checked",
   },
   title: "An explicit colour swap that commutes with the braiding and fixes the colour singlet",

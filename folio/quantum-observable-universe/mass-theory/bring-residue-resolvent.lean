@@ -32,7 +32,7 @@
   follow-ups), and the resolvent form is proved sorry-free as a
   consumer of the class instance.
 
-  Ref: [leitner2026] prop:bring-residue-resolvent
+  Ref: [leitner2026] conj:bring-residue-resolvent
        [leitner2026] prop:alpha-shift-torus-knot
        [leitner2026] prop:em-coupling-bring-zero-mode
        [suslin1991] Bloch-Suslin K-theory
