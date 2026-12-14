@@ -321,3 +321,32 @@ enters: ΔE_oct = (n_mixed − n_same)·w_tet·Σ caps·(s(δ)³ − ⅛). Added
 Size: 0.381 × 3.39 MeV × (3/8) per octahedral cell with cap 1, about one cell per nucleon, so c_S(oct) ≈ 0.3–0.5 MeV,
 and S4's total c_S ≈ 5.5 MeV, far below the ≈ 14.7 needed. **S4 fails** as S3 did. The bound behind this: any rule that
 keeps each octahedron's weight between the j = 1 values n_same and n_mixed gives at most about 0.5 MeV.
+
+## Addendum 10: surface softening of the kinetic symmetry half from split Fermi momenta (arm F1), owner card 2026-12-14 23:08Z, pushed before it runs
+
+Owner chose "Kinetic surface with Fermi split". Production softens **both** symmetry halves by 1/(1 + κ_ss A^(−1/3)),
+κ_ss = 9/(4q) ≈ 2.03. That κ is a reading. For the kinetic half there is a derivation from the same ETF functional as
+arm K.
+
+**Derivation.** Protons and neutrons share the site-sum profile ρ(r), with ρ_p = (1 − δ)ρ/2 and ρ_n = (1 + δ)ρ/2,
+spin degeneracy 2 each. Thomas–Fermi: Σ_q c ρ_q^(5/3) = c 2^(−2/3) ρ^(5/3)[1 + (5/9)δ² + O(δ⁴)]. The Weizsäcker term
+Σ_q (ρ_q′)²/ρ_q = (ρ′)²/ρ does not depend on δ when the two species share the profile. So the kinetic symmetry energy
+is (5/9)·E_TF(δ=0)·δ². In the volume limit this is (ε_F/3)·D²/A, production's a_kin. With a surface it is
+a_kin·F(A)/F_∞·D²/A, where F(A) = ∫ρ^(5/3) d³r / A. Write A/∫ρ^(5/3) = (1 + κ_k u)/F_∞ with u = A^(−1/3), and fit by
+least squares over the eight heavy shells (the model's own numbers; same kind of regression as a_vol). This gives
+κ_k and does not depend on ρ₀, which avoids arm K's central-density problem.
+
+Profile: the first A sites of the site-sum FCC ball at d = (3/2)λ̄_π, angle-averaged, folded with the Y½ spread
+(primary: the spread the O1 Coulomb uses). Y4 is reported as a diagnostic.
+
+**Arm F1 (on O1).** The kinetic half is a_kin/(1 + κ_k u)·D²/A. The virial half is unchanged:
+a_kin/(1 + κ_ss u)·D(D+4)/A. Both the binding copy and the Q_β copy are changed.
+
+**Predictions.** With the Y½ spread (range ≈ 0.7 fm against d = 2.12 fm), each site's own peak dominates ρ^(5/3), and
+surface sites keep their peaks. So F(A) depends weakly on A and κ_k is between 0 and 1.2, well below 2.03. The kinetic
+half then stiffens by a_kin·[1/(1+κ_k u) − 1/(1+κ_ss u)] ≈ 1.5–3.5 MeV in D²/A on heavy nuclei. That moves the
+asymmetry residual from +1.56 toward 0, possibly past it. Y4 (more overlap) gives a larger κ_k.
+
+**What counts.** F1 passes if the O1 asymmetry residual is below 0.5 in size, with binding no worse than 2.33 % and Q_β
+no worse than 25.4 %. A caveat stands whatever the result: the local density reading of a peaked site density is
+outside its usual range (as in arm K).
