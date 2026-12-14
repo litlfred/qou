@@ -186,3 +186,33 @@ The term Cook names (Section 9), derived from corpus structure with no fit. Witn
   weaken like bonds and unbind. It was not scored in the producer.
 * Both readings are negative. The open pieces stay as in Section 7: about 0.3 MeV per nucleon of volume, a surface binding
   piece, and a symmetry term about 1.6 MeV stiffer.
+
+## 11. Arm S: the isospin dependence of the cell count (addendum 7)
+
+Witnesses `arm-S1.json`, `arm-S2.json` (the fit and all 198 (A, D, ΔE) points are under `cell_symmetry_fit`).
+Implementation note: the Q_β evaluator carries its own copy of the symmetry term. The first run replaced only the
+binding copy, so Q_β was unchanged. Both copies are now replaced and the numbers below are from the rerun.
+
+**The derived cell term.** The pooled fit gives c_W = 2.63 MeV and c_S = 3.89 MeV, but the shape is wrong: the
+regression rms is 12 MeV. The raw points show why. On every shell ΔE_cell rises **linearly in D**, at 2.4–3.9 MeV
+per unit of D, almost independent of A (A = 104: 2.63–2.68; A = 312: 3.11 up to D = 32). Each p → n swap on the
+ordered p_pref sublattice breaks a fixed number of pn cells, whatever the size of the nucleus. That is a
+Wigner-like cost per swap, not a D²/A symmetry energy.
+
+| Arm | Binding | Q_α | Q_β (1009 / 1013) | κ_S | Three-term residual (vol, surf, asym); rms |
+|---|---|---|---|---|---|
+| O1 (base) | 2.33 % | 47.8 % | 25.4 / 25.5 % | 0.086 | −0.30, +2.33, +1.56; 1.97 MeV |
+| S1 (primary) | 1.01 % | 62.6 % | 26.9 / 27.3 % | 0.152 | −0.61, +3.00, +0.13; 4.18 MeV |
+| S2 (diagnostic) | 4.46 % | 39.0 % | 168.6 / 168.2 % | −0.246 | −0.60, +2.87, −10.2; 4.53 MeV |
+
+* **S1 fails** its preregistered test. The asymmetry residual does drop (+1.56 → +0.13) and binding falls to 1.01 %,
+  but Q_β gets worse (25.4 → 26.9 %), Q_α gets worse (47.8 → 62.6 %), and the bulk residual rms doubles (1.97 → 4.18
+  MeV). The 1.01 % comes from the linear term matching the virial half along the valley of stability (at ²⁰⁸Pb,
+  c_W·D ≈ 116 MeV against a_kin·D²/A ≈ 121 MeV). Across an isobar chain the two shapes differ, and the isobar and Q
+  scores show that difference.
+* The prediction was half right. c_S is a few MeV, as predicted, but the linear c_W, which was not foreseen, makes S1
+  stiffer along the valley rather than softer.
+* **S2** double counts and breaks Q_β, as expected.
+* **Reading.** Read on the ordered sublattice, the cell count's isospin dependence is the wrong shape to be the
+  potential half of the symmetry term. A D²/A shape needs the cost per swap to fall as 1/A, which an ordered,
+  fixed-site isospin assignment cannot give.

@@ -29,7 +29,7 @@ NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
 arm = sys.argv[1]
-ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1")
+ARMS3 = ("JL", "JM", "O1", "O2", "O3", "MO1", "S1", "S2")
 assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
@@ -41,7 +41,8 @@ _JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.wit
 _JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
 _OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
 JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
-NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm == "MO1" else arm)
+NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2") else arm)
+SYM = arm if arm in ("S1", "S2") else None  # addendum 7: cell-count symmetry term
 
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
@@ -98,6 +99,23 @@ if JR is not None:
                                                "for e_j, s_j in sh_tfcg.items()}\n        p_tfcg ="), 1)
 if NEFF is not None:
     edits.append(("    w_oct = b_pair * (rho_q1 ** 4)\n", "    w_oct = b_pair * (rho_q1 ** 4)\n    w_oct = _NEFF * w_tet\n"))
+if SYM is not None:
+    # Addendum 7. Keep the heavy-shell spline in Z; regress Delta E_cell(A, D) = E(A, A/2) - E(A, (A-D)/2) on (D, D^2/A).
+    edits.append(("        if ac == 4:\n            b_k4_tfcg = eval_poly_continuous(p_tfcg, two)\n",
+                  "        _H.setdefault('polys', {})[ac] = p_tfcg\n        if ac == 4:\n            b_k4_tfcg = eval_poly_continuous(p_tfcg, two)\n"))
+    edits.append(("    _H['a_vol'] = a_vol_tfcg\n",
+                  "    _H['a_vol'] = a_vol_tfcg\n    _cW, _cS = _SYMFIT(_H, eval_poly_continuous)\n"))
+    _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
+    _cell = "(_cW * d_iso + _cS * mp.mpf(d_iso * d_iso) / am)"
+    _new = (_es + "            e_sym_val = e_sym_val - " + _cell + "\n") if SYM == "S2" else (
+        "            e_sym_val = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * d_iso) / am) - " + _cell + "\n")
+    edits.append((_es, _new))
+    # The Q_beta evaluator carries its own copy of the symmetry term; give it the same replacement.
+    _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
+    _cd = "((_cW * df + _cS * mp.mpf(df * df) / am) - (_cW * di + _cS * mp.mpf(di * di) / am))"
+    _qn = (_qb + "            d_sym = d_sym - " + _cd + "\n") if SYM == "S2" else (
+        "            d_sym = (-(a_eff / two) * (mp.mpf(df * df) / am)) - (-(a_eff / two) * (mp.mpf(di * di) / am)) - " + _cd + "\n")
+    edits.append((_qb, _qn))
 if USE_RHO:
     edits.append((akin, akin + "    a_kin_fcc = a_kin_fcc * _AKIN_SCALE\n    _H['a_kin_fcc'] = a_kin_fcc\n"))
 for a, b in edits:
@@ -115,6 +133,32 @@ if MINCAP:
     exec(compile(usrc, U.__file__, "exec"), U.__dict__)
 
 
+def _symfit(H, ev):
+    """Addendum 7: pooled least squares of Delta E_cell on (D, D^2/A); diagnostic third shape D^2/A^(4/3)."""
+    pts = []
+    for ac, poly in H["polys"].items():
+        if ac == 4:
+            continue
+        e0 = ev(poly, mp.mpf(ac) / 2)
+        for d in range(0, ac // 4 + 1, 2):
+            pts.append((ac, d, e0 - ev(poly, mp.mpf(ac - d) / 2)))
+
+    def fit(shapes):
+        M = mp.matrix([[f(a, d) for f in shapes] for a, d, _ in pts])
+        y = mp.matrix([v for *_, v in pts])
+        c = mp.lu_solve(M.T * M, M.T * y)
+        r = y - M * c
+        return [c[i] for i in range(len(shapes))], mp.sqrt(sum(x ** 2 for x in r) / (len(pts) - len(shapes)))
+
+    two_, rms2 = fit([lambda a, d: mp.mpf(d), lambda a, d: mp.mpf(d * d) / a])
+    three_, rms3 = fit([lambda a, d: mp.mpf(d), lambda a, d: mp.mpf(d * d) / a,
+                        lambda a, d: mp.mpf(d * d) / mp.mpf(a) ** (mp.mpf(4) / 3)])
+    H["symfit"] = {"n_points": len(pts), "c_W": two_[0], "c_S": two_[1], "rms_MeV": rms2,
+                   "diag_three_shape": {"c_W": three_[0], "c_S": three_[1], "c_S_surf": three_[2], "rms_MeV": rms3},
+                   "points_A_D_dE": [[a, d, v] for a, d, v in pts]}
+    return two_[0], two_[1]
+
+
 def _wkb_or_nan(*a):
     from radial_star_qalpha_and_prolate_wkb_probe import froman_prolate_wkb_half_life as _f
     try:
@@ -126,7 +170,7 @@ def _wkb_or_nan(*a):
 g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_terms_probe", "__file__": str(PROD), "_H": {},
      "_SITE": _site_ec, "_AKIN_SCALE": AKIN_SCALE,
      "_JR": mp.mpf(JR) if JR is not None else None, "_NEFF": mp.mpf(NEFF) if NEFF is not None else None,
-     "_inter": lambda p, r: tuple(c // 2 for c in p) != tuple(c // 2 for c in r)}
+     "_SYMFIT": _symfit, "_inter": lambda p, r: tuple(c // 2 for c in p) != tuple(c // 2 for c in r)}
 exec(compile(src, str(PROD), "exec"), g)
 g["main"]()
 H = g["_H"]
@@ -200,6 +244,7 @@ out = {
                  "required_surface_over_volume": cg[1] / abs(cg[0])},
     "G3_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g3.items()},
     "G4_residual_shapes": {k: {"coef": v[0], "se": v[1], "rms_MeV": v[2]} for k, v in g4.items()},
+    "cell_symmetry_fit": H.get("symfit"),
     "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())},
     "bulk_rows_A_Z_dB_EC": [[a, z, d, ec] for a, d, ec, _es, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"],
 }
