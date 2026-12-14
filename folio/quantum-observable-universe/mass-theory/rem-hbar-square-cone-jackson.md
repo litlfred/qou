@@ -6,22 +6,22 @@ $$
   \theta_p\, x^{m} = [m]_p\, x^{m}, \qquad [m]_p = 1 + p + \cdots + p^{m-1},
 $$
 
-because $1 - p^{m} = \hbar_q [m]_p$. For $q > 1$ the values $[m]_p$ increase with $m$ and approach $1/\hbar_q = 1 + c_q$, where $c_q = 1/(q-1)$ is the light speed. So in this chart the angular momentum has a ceiling, and the ceiling is the $q$-velocity.
+because $1 - p^{m} = \hbar_q [m]_p$. For $q > 1$, so $0 < p < 1$, the values $[m]_p$ increase with $m$, stay strictly below $1/\hbar_q$, and tend to it. Moreover $1/\hbar_q = 1 + c_q$, where $c_q = 1/(q-1)$ is the light speed. So in this chart the angular momentum has a ceiling, and the ceiling is the $q$-velocity.
 
-**The cone.** The connector's mapping torus is the $4_1$ bundle with fibre the punctured torus ([connector remark](#rem:vol41-from-connector)). Its monodromy is the cat map $RL$, a positive matrix, so it maps the quadrant $\mathbb{N}^{2} \subset H_1(\text{fibre}) = \mathbb{Z}^{2}$ into itself. For any function $F$ and any $N$,
+**The cone.** The connector's mapping torus is the $4_1$ bundle with fibre the punctured torus ([connector remark](#rem:vol41-from-connector)). Its monodromy is the cat map $RL = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, of trace $3$ and determinant $1$. Its entries are non-negative, so it maps the quadrant $\mathbb{N}^{2} \subset H_1(\text{fibre}) = \mathbb{Z}^{2}$ into itself. For any function $F$ and any $N$,
 
 $$
   \sum_{a,b<N} \bigl(\Delta_p^{2} F\bigr)\bigl(p^{a+b}\bigr) = F(1) - 2F\bigl(p^{N}\bigr) + F\bigl(p^{2N}\bigr).
 $$
 
-The proof is two telescoping sums: summing over $b$ undoes one difference, and summing over $a$ undoes the other. It holds over any commutative ring. If $F(p^{N}) \to F(0) = 0$, dividing by $\hbar_q^{2}$ gives
+The proof is two telescoping sums: summing over $b$ undoes one difference, and summing over $a$ undoes the other. It holds over any commutative ring. Now take $F : \mathbb{R} \to \mathbb{R}$ continuous at $0$ with $F(0) = 0$. Then $F(p^{N}) \to 0$, and dividing by $\hbar_q^{2}$, the sums over the squares $[0,N)^{2}$ of the cone converge:
 
 $$
-  \sum_{\gamma \in \mathbb{N}^{2}} \bigl(\theta_p^{2} F\bigr)\bigl(q^{-|\gamma|_1}\bigr) = \frac{F(1)}{\hbar_q^{2}} .
+  \lim_{N \to \infty} \sum_{a,b<N} \bigl(\theta_p^{2} F\bigr)\bigl(p^{a+b}\bigr) = \frac{F(1)}{\hbar_q^{2}} .
 $$
 
 Each $1/\hbar_q$ is one Jackson integration along one edge direction of the cone, that is, one factor of the $q$-velocity $1 + c_q$.
 
-**The geometric volume.** Take $F(x) = 2D(\zeta_6 x)$, the hyperbolic volume of two ideal tetrahedra of shape $\zeta_6 x$, with $D$ the Bloch–Wigner function. It vanishes at $x = 0$, where the tetrahedra are flat, and $F(1) = \mathrm{Vol}(4_1)$ at the regular shape. Hence $\mathrm{Vol}(4_1)/\hbar_q^{2}$ is exactly the cone sum of the squared $\hbar_q$-chart angular momentum of the geometric volume. No one-loop term appears, because the classical volume function is summed, not a quantum partition function.
+**The geometric volume.** Take $F(x) = 2D(\zeta_6 x)$, the hyperbolic volume of two ideal tetrahedra of shape $\zeta_6 x$, with $D$ the Bloch–Wigner function. Three facts are cited, not proved here. $D$ is continuous on $\mathbb{C}$ and vanishes on $\mathbb{R}$, so $F(0) = 0$ \cite{zagier-dilogarithm}. And $2D(e^{i\pi/3}) = \mathrm{Vol}(4_1)$, because the figure-eight complement is two regular ideal tetrahedra \cite{thurston1978}. Given these, $\mathrm{Vol}(4_1)/\hbar_q^{2}$ is the limit of the cone sums of the squared $\hbar_q$-chart angular momentum of the geometric volume. The function summed is the classical volume function, not a quantum partition function.
 
-**What is proved and what is not.** The finite identity is proved over any ring. The limit $N \to \infty$ is an archimedean step and is not formalised. The identity is the $q$-analogue of the fundamental theorem of calculus applied twice, so it holds for every $F$; the figure-eight enters only through $F(1)$. That the mass ratio of the transition equals this cone sum is not derived; it is the remaining step of the relation. The [proton calibration](#conj:proton-borromean-assembly) contains the same $\mathrm{Vol}(4_1)/\hbar_q^{2}$, so the reading applies to it as well, while its factors $2$, $q^{-3}$ and $12$ are untouched.
+**What is proved and what is not.** Every step above is proved in Lean except the three cited facts about $D$ and the identification of the connector's bundle. The finite identity holds over any commutative ring; the ordering, the ceiling of $[m]_p$ and the limit are proved over $\mathbb{R}$. The identity is the $q$-analogue of the fundamental theorem of calculus applied twice, so it holds for every $F$; the figure-eight enters only through $F(1)$. That the mass ratio of the transition equals this cone sum is not derived; it is the remaining step of the relation. The [proton calibration](#conj:proton-borromean-assembly) contains the same $\mathrm{Vol}(4_1)/\hbar_q^{2}$, so the reading applies to it as well, while its factors $2$, $q^{-3}$ and $12$ are untouched.

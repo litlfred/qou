@@ -20,6 +20,10 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
+  "cites": [
+    "references/zagier-dilogarithm",
+    "references/thurston1978"
+  ],
   "tags": [
     "cal-2",
     "muon",
