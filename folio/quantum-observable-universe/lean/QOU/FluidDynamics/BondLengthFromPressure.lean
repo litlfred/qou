@@ -14,10 +14,12 @@ No measured value enters.
   `q * (1 - qi)^2` (the bulk quantum pressure of `QOU.FluidDynamics.QuantumPressureStability`,
   up to sign). It is `0` at `q = 1`.
 * **Conjecture (class `BondLengthIsPressure`).** The bond length of a single bond between two
-  first-shell atoms, in units of the reduced Compton length of CAL-1, is that pressure, and a
+  first-shell atoms, in units of a unit length `ℓ` carried as data, is that pressure, and a
   general bond length factorises through a shell-depth profile and a bond-order profile.
   The class carries the factorisation as hypotheses; downstream results (ratio laws, vanishing at
   `q = 1`) are derived from it, not assumed. No instance is given: the class is open.
+  Units (2026-12-12, `docs/audits/diatomic/UNITS.md`): the tested rule scored H2 with `ℓ = ħc/E_h = λ_C/α²`,
+  not with the Compton length `λ_C`; no theorem here depends on which.
 -/
 
 set_option autoImplicit false
