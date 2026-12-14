@@ -141,3 +141,30 @@ in 150–209 the Spearman correlation and ℓ1-best scale of the new shell step 
 **Expectation written now.** The closure jumps come out the right size from the 126 and 82 gaps;
 150–209 (deformed rare earths) does not improve much, because a spherical spectrum misplaces the
 deformed levels there. If so, the next step is the deformed Nilsson spectrum at arm_4's β₂.
+
+## Addendum 3: stage S2, plateau Strutinsky shell step (2026-12-14; after S1's negative result, before S2 runs)
+
+S1 failed because the inherited smoothing (Gaussian, order 0, γ = ħω) leaves a smooth drift in δE.
+S2 keeps S1's construction and replaces only the smoothing by the standard one (Brack et al.,
+Rev. Mod. Phys. 44 (1972) 320, §III; Bohr–Mottelson II, §6A): smoothing function
+f(u) = π^{−1/2} e^{−u²} Σ_{n=0}^{p} c_n H_{2n}(u), c_n = (−1)^n / (2^{2n} n!), the curvature
+correction of order 2p, with **p = 3** (primary) and p = 2 (secondary row). Closed forms for the
+smooth number and energy moments use ∫_{−∞}^{x} e^{−u²} H_{2n} = −e^{−x²} H_{2n−1} (n ≥ 1) and
+u H_{2n} = H_{2n+1}/2 + 2n H_{2n−1}; checked against numerical quadrature at one level.
+
+**Width by the plateau condition, from the spectrum only.** One global γ* (units of ħω) is the grid
+point of γ ∈ {0.8, 0.9, …, 2.0} that minimises Σ_{M ∈ {8, 12, …, 148}} |δE(M; γ + 0.05) − δE(M; γ − 0.05)|
+(ordinary weights). The same γ* serves both species and parent and daughter (one operator). No data
+enter. M is capped at 148 for the plateau sum because the spectrum stops at 196 states; emitters
+with Z or N > 150 are reported separately as truncation-affected.
+
+**Weights.** As addendum 2: S2-o ordinary (primary), S2-q with [d]_{q₀}/d (secondary, owner card
+2026-12-14). λ̃ from the unweighted number equation.
+
+**Rows and metrics.** As addendum 2 (shell step replaced; and also with the deformation step
+removed), plus δE/ħω at 28, 50, 82, 126 (expected negative), γ*, and the median and bands restricted
+to emitters with Z, N ≤ 150.
+
+**Expectation.** δE negative at the closures, a few ħω·10⁻¹ in size; the N126 and Z82 jumps within
+a factor two of AME; the median below S1's 45 %. Whether it beats arm_4's 18.44 % is open.
+Precision: mpmath at 20 dps (diagnostic; well above the MeV-level differences reported).
