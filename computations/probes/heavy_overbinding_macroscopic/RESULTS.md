@@ -258,3 +258,18 @@ None of these is a production candidate without an owner card. Items 1 and 2 are
 - **P15a fails.** The q-Bessel zeros, with the corpus spin–orbit, do not produce 20, 50, 82 or 126 at either base.
 - Per the staging, no Strutinsky δB and no arm_4 arm are built.
 - **Reading for T14 and T15 together.** Neither q-native spectrum gives nuclear shells at q₀ with the corpus spin–orbit C = −(q₀ − 1). Both give cluster-like or scrambled gaps. The binding constraint in both is spin–orbit strength: nuclear magic numbers past 20 need the high-j intruder pushed down by about 1ħω, while C ≈ −0.11ħω does about a fifth of that. A q-native shell model would first need a derived spin–orbit term (for example from the so_q(3) Casimir or the Raychev et al. nuclear form). The q-structure of the central potential is not what is missing.
+
+## T13: the deformed folded-Yukawa shell energy at arm_4's shape (Addendum 10)
+
+`t13_pass1_betas.py` → `t13-betas.json`. `t13_de_table.py` (4 chunks) → `t13-dE-*.json`. `t13_arms.py D0|R|F` → `t13-*-raw.json`. Scored by `t13_score.py` into `t13-deformed-well.json`. All 2,477 nuclides had a table entry, with no fallback. The ratio arm used R = 1 for 301 nuclides where |δE(0)| < 0.5 MeV.
+
+| Arm | Binding median | Q_α 1051 | Q_β 1009 | Pb Q_α (N 108–122) | Z = 82 spike S | Rare earths ΔB | Actinides ΔB |
+|---|---|---|---|---|---|---|---|
+| D0, production exp(−θ²) | 0.556 % | 18.44 % | 9.63 % | −3.43 MeV | +1.43 | +7.6 | +30.1 |
+| R, ratio δE(β)/δE(0) | 0.734 % | 21.34 % | 10.46 % | +0.52 | −0.37 | +10.3 | +34.5 |
+| F, full −δE(β) | 0.775 % | 20.60 % | 13.07 % | +0.13 | −1.75 | +10.3 | +34.9 |
+
+- **P13a holds.** R brings Pb Q_α to +0.52 MeV and S to −0.37 MeV, overshooting slightly.
+- **P13b fails.** Under R, Q_α worsens to 21.3 % (bar 18.94 %) and Q_β to 10.5 % (bar 10.13 %).
+- **P13c holds.** F's binding median is worse than D0's (0.775 %).
+- **Reading.** The deformed-well shell energy does fix the Pb problem: Pb, nearly spherical, keeps its shell energy, while Hg and Po get the well's deformed value. But at arm_4's deformations it makes rare earths and actinides 3–5 MeV *more* overbound, and the decay medians get worse. So the fault is not only in the damping function. The deformations it is applied at are also suspect. arm_4's β₂ comes from the FCC polarisation profile, while the well selects its own β* (rare-earth median 0.35 in D18). Plan step 2 (arm_4's β₂ against the well's β*) is now the deciding test: if the two disagree in the rare earths, the deformation source is the next fault to fix.
