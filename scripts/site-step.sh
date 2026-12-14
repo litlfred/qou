@@ -305,7 +305,7 @@ lean)
     cat > "$DIR/en/lean/index.html" <<HTML
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
-<body><main><h1>Lean</h1>
+<body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul></main></body></html>
 HTML
