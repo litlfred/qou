@@ -1,6 +1,5 @@
 ---
 # qou-vyij
-$schema: bean/1.0.0
 title: 'Lean build coverage: 582 block lean.refs resolve only to .lean files no CI Lake target compiles'
 status: todo
 type: task
@@ -10,7 +9,7 @@ tags:
     - orphan-census
     - needs-owner
 created_at: 2026-10-04T15:31:23Z
-updated_at: 2026-11-29T10:23:58Z
+updated_at: 2026-12-14T23:48:03Z
 parent: qou-6qbv
 ---
 
@@ -22,3 +21,7 @@ Found by the orphaned-content census 2026-10-04 (inventory: 3,383 rows). Report 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-14 23:59Z — note from batch B drain (no claim kept)
+On main bef0c2941 the lakefile has a generated `QOUBlocks` lean_lib (srcDir blocks-shadow, 975 chapter-dir modules, from `scripts/gen-lean-blocks-shadow.py --write`), so most chapter-dir siblings now have a Lake target. Left to thread 'Validate the Lean build and slim its site HTML', which owns build coverage.
