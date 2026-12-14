@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T00:48:51Z
+updated_at: 2026-12-14T01:05:29Z
 parent: qou-s028
 ---
 
@@ -57,10 +57,10 @@ None for the owner. Both cards answered 23:34Z (admit; narrow statements).
 #### Next step
 Wait for the steward's two QA entries, then the merge; afterwards rebase PR 14221 (renames + Decidable membership instance).
 
-<!-- file:section-chiral-bits-torsor.md (modified 2026-12-13 23:08Z) -->
+<!-- file:section-chiral-bits-torsor.md (modified 2026-12-14 01:02Z) -->
 #### Section: chiral bits / one-bit torsors (thread "Test whether three chiral choices are one bit")
 
-Updated: 2026-12-13 23:08Z (no change since 22:53Z).
+Updated: 2026-12-14 01:02Z.
 
 #### Status
 - E3 (issue #14203): DONE. Root (d^2-4), colour (-1) and ruling (5) bits are independent Kummer classes. Mirror lifts to SL(2) carry the sqrt(-1) torsor.
@@ -71,7 +71,7 @@ Updated: 2026-12-13 23:08Z (no change since 22:53Z).
   - Positive result: on triples, mirror = conj(flipA.c0) . Delta . Phi (Lean: any group).
 
 #### PRs
-- litlfred/qou PR #14207, head 7ab2e7d6f, branch claude/project-thread-ou25kv. Green and mergeable. Waiting on owner review. Holds E3 plus the stacked #14218 work.
+- litlfred/qou PR #14207, head 7ab2e7d6f, branch claude/project-thread-ou25kv. MERGED 2026-12-14 01:01Z. Holds E3 plus the stacked #14218 work.
 
 #### Files
 - docs/audits/2026-12-13-one-bit-torsors-e3.md
@@ -86,7 +86,7 @@ Updated: 2026-12-13 23:08Z (no change since 22:53Z).
 - Orientation link (sqrt(-1) torsor vs Bring orientation bit) stays open. The only route left is a four-point Hurwitz space, which changes the object and is the owner's call.
 
 #### Next step
-- Owner review of PR #14207. Issue #14218 stays open.
+- None active. Issue #14218 stays open for the orientation link (owner call: four-point Hurwitz space).
 
 <!-- file:section-dim6-q-order.md (modified 2026-12-13 22:53Z) -->
 #### Section: Assess q-order of dimension 6+ operators (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)
@@ -182,42 +182,6 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
 
-<!-- file:section-hasse-padic-strangler.md (modified 2026-12-12 01:05Z) -->
-#### Handoff section: Hasse and p-adic strangler rewrite (thread "Rewrite Hasse and p-adic strangler modules")
-
-Umbrella qou-ifwe, issue #12458. Branch claude/project-thread-esjjjm.
-
-#### Done
-- PR 12459 (merged): `Core/PadicNatDensity` (N dense in Z_p, uniform embedding) moved out of PadicZetaKummer, 9 to 6 debt; `Core/GammaLocatedCut` (log Gamma(y+m) as a located cut, rate 1/(n+1)).
-- PR 12507 (open, with the steward): `Core/NewtonDifference` (forward differences, shift recurrence, Newton kernel x(1-x)^n and its bounds, generic CommRing). HasseConvergence debt 26 to 23. Nine-ratchet diff clean, no baseline edit.
-- Design note: /mnt/project-files/strangler-umbrella/zeta-gamma-cut-design-2026-12-06.md.
-
-#### Open
-- HasseConvergence (23): the Mellin/Gamma bound chain (mellin_kernel, norm_delta_le, summable_hasse, hasseConvergesEverywhere, hasseZetaIdentity). Needs one restated archimedean bound. Hermite-Genocchi with a sup bound gives only |(s)_n| (factorial), so it is NOT enough; the decay of (x+1)^(-s-n) along the simplex must be used, or Sondow's base-n differences. Blocked on the Sondow 1994 PDF (not in uploads; bib key sondow1994-zeta-euler-transformation). Hasse 1930 is also missing.
-- HasseFractionalDividedPower (14), ZetaGrowth (7), PadicZetaKummer (6): not yet started beyond the merged move. PadicZetaKummer's epsilon-delta continuity could become congruence statements.
-- Gamma-thread note: no cut yet for the Wallis/Stirling constant (2 pi)^((n-1)/2) n^(1/2), nor for sin at rational arguments (PR 12475/12476 added logSinCut and CutLe on main; check whether they cover it).
-
-#### Normalising the functional equation on the adeles; exp, log, zeta as domains of analytic continuation
-I have NOT worked on the adelic functional equation, nor on exp/log domains. What exists in my modules that bears on it:
-- `hasseZetaIdentity` (HasseConvergence): the Hasse-Sondow series is entire and equals (1 - 2^(1-s)) zeta(s) on C minus {1}, by the identity principle. This is the continuation of zeta currently in the corpus; it uses Gamma/Mellin, which is exactly the archimedean debt to restate.
-- `padicZeta`, `padicZeta_unique`, `zetaReg_eq_riemannZeta` (PadicZetaKummer): the p-adic zeta continuation by density of N in Z_p.
-- Open lead: a located-cut restatement of the continuation would let the adelic normalisation be stated place by place (archimedean cut for Gamma, p-adic congruences for padicZeta) without a global analytic step. Nothing is written for this; it is a lead, not a result.
-
-#### Update 2026-12-06 evening: control results written up
-- PR 12507 now also carries `QOU/Transcendental/Core/HasseControl{Def,Shift,Majorant,Summable,Tsum}.lean`: hypothesis `PolyGrowth f C i` (‖Δ_n f‖ ≤ C(n+1)^i), then shift (i to i+1, C to 2C), summability, and tsum bound C, each derived from the hypothesis, one statement per module. The admitted crossing is the single instance PolyGrowth (k+1)^(-s) (Γ(Re s)/‖Γ(s)‖) 0 for Re s > 0, i.e. `HasseConvergence.norm_delta_le`. Ratchet clean (9/9), no baseline edit.
-- Critical strip: the adelic thread (PR 12569, issue 12568) owns the eta strip continuation, strip functional equation, Stirling/Wallis cut, Gauss multiplication and reflection. Not duplicated here.
-- Still unwritten from me: the p-adic zeta congruence-control statement (Kummer congruences as the control for `uniformContinuous_padicZeta`).
-
-#### Sondow 1994 read (2026-12-06 evening): UNBLOCKS the Hasse restatement
-Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS 120, 421-424), section 3, eq (6) and proof of the Theorem.
-- The only archimedean input is: |Δ^k n^{-s}| ≤ |(s)_k| / n^{σ+k} for fixed k, n ≥ 1, σ+k > 0, from the k-fold integral Δ^k n^{-s} = (s)_k ∫_{[0,1]^k} (n+x_1+…+x_k)^{-s-k} dx (iterated FTC; no Gamma, no Mellin).
-- Convergence everywhere then needs NO polynomial growth in n of Δ_n(s). Fix k with σ+k>1. Σ_n (-1)^{n-1} Δ^k n^{-s} is dominated by Σ M_n, M_n = max|(s)_k|/n^{σ+k} (summable). The Euler transform (Σ_j 2^{-j-1} Δ^j of the series) of a series dominated by a positive summable series is dominated by the Euler transform of the majorant, and Σ_j 2^{-j-1} Σ_i C(j,i) M_{i+1} = Σ_i M_{i+1} (Fubini on positive terms; Σ_{j≥i} C(j,i)2^{-j-1} = 1). Δ^jΔ^k = Δ^{j+k} gives the tail of the Hasse series; the first k terms are finite.
-- So the restatement is: ONE archimedean statement (the Sondow bound, real-analytic, cpow derivative) + generic Core (Euler-transform domination, Δ^jΔ^k = Δ^{j+k}, positive-term double series). This replaces the Mellin/Gamma chain (mellin_kernel, norm_Gamma_mul_delta_le, norm_delta_le, hasSum_mellin_*, eta kernels) for convergence; the identification with (1-2^{1-s})ζ(s) still needs the Re s>1 identity or the adelic thread's eta cut.
-- Caveat: Sondow proves convergence and entire-ness (uniform on compacts) but not the uniform-in-n Γ bound; PolyGrowth/HasseControl stays valid but is no longer on the critical path.
-
-#### Handover received 2026-12-12 (from the 4ljd thread, PR 11832)
-`QOU/Core/HasseDavenportProduct` has a `classical` tactic that could not be verified (missing Mathlib oleans). When next touching that file: replace it with an explicit Decidable instance and run `scripts/local-classical-ratchet.py --check`; never raise the baseline. Not started.
-
 <!-- file:section-lean-verify-helper.md (modified 2026-12-14 00:33Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
@@ -281,10 +245,10 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 00:45Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 00:59Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T00:45Z
+Updated: 2026-12-14T00:59Z
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
@@ -372,10 +336,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 00:34Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 00:57Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-14 00:35Z.
+Updated 2026-12-14 00:57Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -384,25 +348,24 @@ Updated 2026-12-14 00:35Z.
   - the bound d ≤ p + m;
   - equality on positive words;
   - a concrete Laurent-polynomial filtration instance.
-- Mixed-sign homogeneous equality is cited to Cromwell 1989 (owner card). A preregistered probe checks the Cromwell product formula on 150 of 150 words.
+- Mixed-sign homogeneous equality: cited to Cromwell 1989 AND now proved in Lean for any Markov trace (`MFWHomogeneousColumns.lean`, `homogeneous_top`/`homogeneous_sharp`, sorry-free). Each negative column contributes (−1)^(c−1)(α−β).
 
 #### PRs
 - #14190 (issue #14189) MERGED 2026-12-14 00:33Z. Branch claude/project-thread-z5xvy2 restarted from main (b37aa221f).
+- #14229 (issue #14228) OPEN: algebraic Cromwell proof. Awaiting the merge steward; ratchet result posted on the PR.
 
 #### Branch
 - claude/project-thread-z5xvy2.
 
 #### Beans
-- qou-7lyl: the Lean MFW gap. Open items are the Ocneanu trace existence and an algebraic Cromwell proof.
+- qou-7lyl: the Lean MFW gap. Algebraic Cromwell proof done (#14229). Open: the concrete Ocneanu trace (existence).
 
 #### Open questions
 - None waiting on the owner.
 - The Cromwell 1989 bibliography metadata is unverified: doi.org is blocked from the sandbox.
 
 #### Next step
-After #14190 merges, restart the branch from main and open a follow-up PR with:
-1. A concrete Hecke tower and Ocneanu trace (owner option 3, part 2).
-2. An algebraic Lean proof of Cromwell's column product formula (owner option 2, the backup).
+Owner option 3: a concrete Hecke tower with an Ocneanu trace in Lean. This is large: it needs a basis of H_n and a proof that the trace is well defined.
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
@@ -445,10 +408,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 00:45Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 01:02Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T00:45Z
+Updated: 2026-12-14T01:02Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -722,6 +685,7 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 | `section-gamma-strangler.md` | 2026-12-06 18:42Z |
 | `section-gibbs-gap-survey.md` | 2026-12-06 19:18Z |
 | `section-gibbs-vertex-state.md` | 2026-12-06 18:36Z |
+| `section-hasse-padic-strangler.md` | 2026-12-12 01:05Z |
 | `section-ingest-17.md` | 2026-12-06 19:20Z |
 | `section-lean-verify-queue.md` | 2026-12-06 18:36Z |
 | `section-memory-migration.md` | 2026-12-06 20:06Z |
@@ -741,3 +705,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T00:16:38Z: pulled section files.
 - 2026-12-14T00:32:47Z: pulled section files.
 - 2026-12-14T00:48:51Z: pulled section files.
+- 2026-12-14T01:05:29Z: pulled section files.
