@@ -30,7 +30,12 @@ The main claim of P5 (n = 60) is unaffected.
 
 Coordination: the n = 4 thread (which owns §6–§8) handed its δ² case to this
 argument; a sibling thread on abelian images for n ≥ 6 reached the same n = 10
-construction independently.
+construction independently: branch `claude/project-thread-u6aw74` (head `ce6b62202`),
+`docs/audits/2026-12-14-bring-theta-abelian-images.md` §3 (abelian obstruction for
+n ≤ 9), §4 (n = 10 example) and Lean `MathlibExt/A5OrbitBound.lean`. Case C of §2
+below feeds that statement only maps from π1(X) itself, with the b_δ defined up to
+C(G), so its A5-module input (0, V4 or 2·V4, no fixed vector) is unchanged. Both
+n = 10 examples are A5-equivariant and not S5-equivariant.
 
 ## 1. Literature first
 
@@ -182,6 +187,10 @@ over arbitrary groups, sorry-free:
 | `perm_action_trivial` | the case M = Sym(T), \|T\| ≤ 4 |
 | `zpow_exponent_eq_one_of_conj`, `commute_of_conj_zpow` | e(p) ≠ 0, b p b⁻¹ = p^k ⇒ k = 1, b commutes with p |
 | `induced_equivariant` | the induced (wreath) equivariance identity of §4 |
+
+Verified 2026-12-14 with `lean -DautoImplicit=false -s 65536` against the restored
+`qou-v4-24-0` cache: exit 0, and `#print axioms` on all eleven declarations shows only
+`propext`, `Classical.choice`, `Quot.sound` (no `sorryAx`).
 
 The braid-group inputs of §1 are cited, not formalised.
 
