@@ -51,7 +51,7 @@ Two consequences follow:
 
 CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$). This is independent of $(m_e, q_0)$. The parameter $\mathfrak{Q}_\beta$ proxies CAL-2.
 
-The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta = |\Delta(\mathrm{net})| \cdot \mathfrak{E}_0$.
+The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta = |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \cdot \mathfrak{E}_0$, the convention-D Markov trace of the neutron–proton difference.
 
 - Values and status of the reproduction: see [calibration inputs](#rem:calibration-inputs).
 - Higher-order corrections correspond to traces over Khovanov-Rozansky strata.

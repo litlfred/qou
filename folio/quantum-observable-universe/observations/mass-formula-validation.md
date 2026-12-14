@@ -4,7 +4,7 @@ The atomic mass formula recombines CODATA \cite{codata2022} nucleon masses and A
 
 Converting dimensionless mass ratios into physical units requires one external input: $m_e \approx 0.511$ MeV. This fixes the absolute energy scale.
 
-The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. This agrees with the calibrated scale $E_0^{(\mathrm{cal})} \approx 4.155$ MeV to $0.75\%$. The neutron $Q$-value is a prediction: $\mathfrak{Q}_\beta = |\Delta\mathrm{net}| \times E_0 \approx 0.788$ MeV.
+The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. The neutron $Q$-value is $\mathfrak{Q}_\beta = |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \times E_0 \approx 0.4447$ MeV, the convention-D Markov trace of the neutron–proton difference; it falls $43\%$ short of the measured $0.7823$ MeV, and the gap is open.
 
 ## Genuine predictions of the aether parameter $q$
 

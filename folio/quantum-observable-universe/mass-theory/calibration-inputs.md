@@ -19,9 +19,7 @@ The QOU framework requires exactly three calibration inputs from experiment: the
 > ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)).
 > The same trace on the nucleon difference $\Delta$ gives $0.4491$ MeV
 > ($-42.59\%$; $0.4447$ MeV with the order-zero $\mathfrak{E}_0$), kept as
-> an unscored comparison. The retired
-> Form A gave $0.17\%$ (subject to the net-ansatz caveat below) and is kept
-> only as a historical cross-check. Either way it is a cross-check, not a
+> an unscored comparison. Either way it is a cross-check, not a
 > fourth calibration.
 
 The first input is a **dimensionless ratio** — it fixes $q_0$
@@ -77,26 +75,20 @@ provides a cross-check ratio for $\mathfrak{E}_0$:
 $$
   \mathfrak{E}_0^{(\text{cal})}
   =
-  \frac{\mathfrak{Q}_\beta(n)}{|\Delta(\mathrm{net})|}
+  \frac{\mathfrak{Q}_\beta(n)}{|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})|}
   =
-  \frac{0.78233}{|h(h-2)/2|}
-  \approx  4.179 \text{ MeV}
+  \frac{0.78233}{h(q^4+1)/(2q(q^2+1))}
+  \approx  7.364 \text{ MeV},
 $$
 
-(The typed-crossings 6-term decomposition yields $\lvert\Delta(\text{net,typed})\rvert \approx 0.18829$ and a slightly smaller $\mathfrak{E}_0 \approx 4.155$ MeV; the 0.6% gap is finite-size noise in the typed decomposition — see
-[`beta-decay-energy-scale`](../nuclear-interactions/beta-decay-energy-scale.md) §"three values".)
-
-where $\Delta(\mathrm{net}) = h(h-2)/2$ is the symbolic NF
-difference between neutron and proton.
+where $\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})$ is the convention-D Markov trace of the
+neutron–proton difference ([in characters](#prop:deuteron-binding-dressing-proton-net)).
 The free neutron is the simplest hadronic decay — one
 crossing change ($\mathfrak{d} \to \mathfrak{u}$) inside
 one nucleon, no nuclear environment. Once $\mathfrak{E}_0$ is chosen under Convention U-1, every $\mathfrak{E}_0$-scaled decay amplitude is determined without introducing a fourth empirical parameter.
 
 **$\mathfrak{Q}_\beta$ cross-check gap.**
-With the tower form $\mathfrak{E}_0^{\text{full}}$ active, the candidate backup value overshoots the typed-crossings cross-check ratio ($4.155$ MeV) by $+1.75\%$ ($+1.16\%$ against the untyped $4.179$ MeV ratio). The geometric series direction does not close the $\mathfrak{Q}_\beta$ residual; it widens it. This leaves an explicit residual requiring categorical-derivation review.
-
-**Fitting constraint.**
-The relation $\mathfrak{Q}_\beta = |\Delta(\mathrm{net})| \cdot \mathfrak{E}_0$ constitutes an ansatz. The unweighted $\mathrm{net}$ sum differs structurally from the Markov-trace weighted sums of the mass tower. Until resolved by direct per-braid computation, the $\mathfrak{Q}_\beta$-from-$q_0$ reproduction remains an unclosed cross-check.
+The candidate backup values fall short of the cross-check ratio: $\mathfrak{E}_0^{(N=0)}$ by $-43.2\%$ and $\mathfrak{E}_0^{\text{full}}$ by $-42.6\%$. The tower factor $1/(1-\hbar_q^2)$ moves the value by about $1\%$ and does not close the factor $1.76$. This is an explicit open residual.
 
 ## Necessity of exactly three inputs
 

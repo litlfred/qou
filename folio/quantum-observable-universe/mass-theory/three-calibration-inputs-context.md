@@ -49,12 +49,12 @@ $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderbur
       (order-zero backup, CAL-1 + CAL-2 only),
     - $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2) \approx 4.228$ MeV
       (tower-summed backup, CAL-1 + CAL-2 only),
-    - $\mathfrak{E}_0^{(\text{cal})} = \mathfrak{Q}_\beta(n)/|\Delta(\mathrm{net})| \approx 4.155$ MeV
+    - $\mathfrak{E}_0^{(\text{cal})} = \mathfrak{Q}_\beta(n)/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \approx 7.364$ MeV
       (CAL-2 cross-check via CODATA).
   See the [notation register](../notation/notation-register.md) energy
   row and the [collisions note](../notation/notation-collisions.md)
   for the convention $\mathfrak{E}_0 \neq \mathfrak{Q}_\beta(n)$ (they differ by
-  the dimensionless factor $1/|\Delta(\mathrm{net})| \approx 5.31$).
+  the dimensionless factor $1/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \approx 9.41$).
 - $m_e$ enters as the unique dimensional bridge from $\mathbb{Q}(q_0)$
   to MeV.
 

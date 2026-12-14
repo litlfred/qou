@@ -61,9 +61,9 @@ This yields $\sigma_{E_0} \approx 5.7 \times 10^{-8}$ MeV. This error is negligi
 
 ## Calibration-cross-check
 
-A historical calibrated $E_0$ definition used the measured $\mathfrak{Q}_\beta$ as input via $E_0^{(\text{cal})} = \mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\Delta(\mathrm{net})\rvert \approx 4.155$ MeV. This form is no longer used in the prediction pipeline, because it consumes the measured value rather than predicting it.
+Dividing the measured $\mathfrak{Q}_\beta$ by the trace of the nucleon difference, $\lvert\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})\rvert = h(q^4+1)/(2q(q^2+1)) \approx 0.1062$ at $q_0$, gives $\mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})\rvert \approx 7.364$ MeV. This consumes the measured value, so it is a cross-check, not a prediction.
 
-The candidate $E_0 \approx 4.186$ MeV and the cross-check $\approx 4.155$ MeV differ by 0.74%. One reading attributes the gap to the brane-tower truncation residual at $N=0$, which the structural bound puts at $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$; this reading is not a derivation of the gap.
+The candidate $E_0 \approx 4.186$ MeV is $0.568$ times this cross-check. The gap is a factor of $1.76$, far beyond the brane-tower truncation residual $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$, so the truncation does not account for it.
 
 ## A Planck-unit reading
 
@@ -80,10 +80,6 @@ Read this way, $E_0$ is the electron's rest energy per information-theoretic Pla
 The corpus also carries a second Planck time, $t_P^2 = q(q-1)^2$ from $G_q = c_q^2/\hbar_q^2$; the two differ for $1 < q < 3/2$, so "one Planck tick" does not name a single quantity.
 
 A further reading writes $E_0/m_e = \sum_{k \geq 2} q^{-k}$, the $q^{-1}$ eigenvalue channel of $\sigma^{-1}$ summed over the powers that can be rewritten. It is a reading; it does not derive $E_0$.
-
-## Historical calibration by free neutron decay
-
-The free neutron decay $n \to p + e^- + \bar\nu_e$ involves one crossing change $\mathfrak{d} \to \mathfrak{u}$ inside one nucleon. Dividing the measured Q-value $\mathfrak{Q}_\beta = 0.782$ MeV by the dimensionless Hecke NF difference $\lvert\Delta\mathrm{net}\rvert \approx 0.188$ gives $E_0 = \mathfrak{Q}_\beta / \lvert\Delta\mathrm{net}\rvert \approx 4.179$ MeV. This uses a measured value and is kept as a record, not as a calibration.
 
 ## Calibration inputs in Planck units
 
