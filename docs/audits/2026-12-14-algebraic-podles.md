@@ -63,3 +63,17 @@ C_V ⊗ C_V. The possible quotients there include the binary dihedral pattern (t
 k ⊕ (k ⊕ M₂) ⊂ k ⊕ M₃). That pattern is excluded only by a degree-three identity, the b·(ad − da)
 computation above. So the proof must use associativity in degree three, not the coalgebra
 structure alone.
+
+## Working notes on step 3 (semi-invariant case)
+
+Self-duality W ≅ W^∨ reduces step 4 to step 3. A one-dimensional subcomodule k·w ⊂ W with
+group-like g gives a nonzero H-map ψ : V ⊗ k_g → V.
+
+- If V has no one-dimensional subcomodule, ψ is an isomorphism, given by P ∈ GL₂ with
+  u·g = P⁻¹ u P. Applying the antipode, with S(u) = E uᵀ E⁻¹ and E = [[0, −q], [1, 0]], gives
+  g·u = Q⁻¹ u Q with Q = (E⁻¹ P E)ᵀ. If g = 1, then ψ is a scalar and w ∈ k·η, which contradicts
+  w ∈ W. So g ≠ 1, and the remaining task is to show that these two conjugation relations together
+  with the q-relations force π(b) = π(c) = 0 in an adapted basis when q² ≠ 1. At q = 1 they do not:
+  P = diag(1, −1) is the binary dihedral case.
+- If V has a one-dimensional subcomodule (the Borel-type case), the exact Borel check covers
+  π(c) = 0. A general Borel-type quotient still has to be reduced to that one.
