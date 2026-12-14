@@ -343,3 +343,25 @@ profile (relative fit rms 1.3 %) and 0.574 on Y4. F1 was rerun with the extended
 derivation of an isoscalar m* < m or of a Lane potential near 2a_kin. The virial half stays a reading. The next
 derivable object is the isoscalar momentum dependence ∂U₀/∂k of the cell potential: an m* < m that the corpus does not
 yet have.
+
+## 17. Arm MK: k-mass from the lattice dispersion (addendum 12, owner card in the project chat ~23:48Z)
+
+Witness `k-mass.json`, script `k_mass.py`. Nearest-neighbour FCC band at filling ¼ per species. The Fermi level is
+ε_F = −1.669t, and the mean k_F is 1.968 (√2/d units), against 1.95 for the continuum sphere.
+
+| | m_k/m_b | m_b/m | m_k/m | needed |
+|---|---|---|---|---|
+| N1 (t from the free mass) | 2.466 (grid 96: 2.457) | 1 | **2.47** | 0.90 |
+| N2 (t = b_pair, a reading) | 2.466 | 1.012 | **2.50** | 0.90 |
+
+* The direction was predicted correctly (m_k > m, both ways of fixing t), but the size was not: 2.47 against the
+  predicted 1.2–1.6. At filling ¼ the Fermi surface is far enough out that the band's flattening is large.
+* The k-mass agrees with the 2026-12-06 audit's density-of-states mass at the same filling (2.437). Both measure the
+  same flattening.
+* N2 makes a side observation: the corpus pair bond used as a hopping amplitude gives a band-bottom mass within 1.2 % of
+  the nucleon mass, ħ²/(4 b_pair d²) = 1.012 m. This is a reading, recorded only.
+* **Not scored**: the arm enters the producer only if m_k/m < 1.
+* **Conclusion: a k-mass below m cannot be derived from the lattice dispersion.** Any nearest-neighbour band at this
+  filling is flatter than its parabola. Using it would multiply the kinetic half by m/m_k ≈ 0.41, the opposite of what
+  is needed. An m* < m needs a momentum dependence of the potential that rises with k (a positive ∂U₀/∂k), and nothing
+  in the corpus has one. Choosing a next-neighbour hopping to make one would be a fit.

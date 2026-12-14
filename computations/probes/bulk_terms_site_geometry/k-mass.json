@@ -1,0 +1,11 @@
+{
+ "m_k_over_m_b": 2.466157556219289,
+ "m_k_over_m_b_grid96": 2.4571287361979337,
+ "eF_over_t": -1.6686504773120456,
+ "mean_kF_units_sqrt2_over_d": 1.9680671883332743,
+ "shell_states": 79072,
+ "N1_m_k_over_m": 2.466157556219289,
+ "N2_m_b_over_m": "1.011833205",
+ "N2_m_k_over_m": "2.495340105",
+ "needed_m_star_over_m": 0.9
+}
