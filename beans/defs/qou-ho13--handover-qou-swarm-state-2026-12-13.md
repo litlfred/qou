@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T06:12:51Z
+updated_at: 2026-12-14T06:29:34Z
 parent: qou-s028
 ---
 
@@ -245,18 +245,18 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 06:00Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 06:25Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
-Updated: 2026-12-14T06:00Z — EPW done (rho 3.35, -29.8 %, fails); 24^3 refinement ~80% done.
+Updated: 2026-12-14T06:25Z — EPW done; 20^3: 3.35 (-29.8 %), 24^3: 3.02 (-36.8 %); fails 25 % bar. Idle, waiting on owner.
 
 #### Status
 - Draft review, gaps B (factor 2 = spin, not weak isospin) and C (incoherent law as Kron elimination) done, Lean sorry-free.
 - Preregistered sodium QE chain finished: lattice −0.65 % (pass); ρ(295 K) 5.71–5.87 μΩ·cm vs 4.77, +20 to +23 % (inside the 25 % bar) via declared fallback (ph.x α²F, α²F_tr ≈ α²F, free-electron ω_p) because EPW crashed in both conda QE builds.
-- EPW retry (2026-12-14): EPW runs (crash cause: my nscf used nosym). rho(295 K) = 3.35 muOhm cm, -29.8 %, FAILS the 25 % bar; lambda_tr/lambda = 0.60, so the fallback pass came from a2F_tr ~ a2F. 24^3 convergence refinement running (/tmp/na/ncchain/go3.sh, epw_r24.out).
+- EPW retry (2026-12-14): EPW runs (crash cause: my nscf used nosym). rho(295 K) = 3.35 muOhm cm, -29.8 %, FAILS the 25 % bar; lambda_tr/lambda = 0.60, so the fallback pass came from a2F_tr ~ a2F. 24^3 refinement: 3.02 muOhm cm (-36.8 %); grid not converged at 10 %, sign robust.
 
 #### PRs and branches
-- PR #14135 (issue #14134), branch claude/project-thread-2q0cso, head 2906e7bb2. Audit, Lean (IncoherentTransmission, DoubletChargeTrace, KahlerDiracLattice), sodium probe.
+- PR #14135 (issue #14134), branch claude/project-thread-2q0cso, head 85f1c102b. Audit, Lean (IncoherentTransmission, DoubletChargeTrace, KahlerDiracLattice), sodium probe.
 - Draft PR #14144, branch claude/incoherent-transmission-blocks-2026-12-13, head 814cd241f. Content blocks (remark on material boundary, incoherent-transmission prop). Math PR: needs the owner's OK before ready.
 
 #### Beans
@@ -409,10 +409,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 06:07Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 06:24Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T06:07Z
+Updated: 2026-12-14T06:23Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -726,3 +726,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T05:40:35Z: pulled section files.
 - 2026-12-14T05:56:42Z: pulled section files.
 - 2026-12-14T06:12:51Z: pulled section files.
+- 2026-12-14T06:29:34Z: pulled section files.
