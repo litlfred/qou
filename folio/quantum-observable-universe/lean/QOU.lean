@@ -2440,6 +2440,7 @@ import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
+import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
@@ -2486,7 +2487,9 @@ import QOU.StandardModel.Particles.Graviton
 import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PhotonBraidedConjecture
+import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
+import QOU.StandardModel.PhotonLieClosure
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading

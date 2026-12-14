@@ -8,6 +8,7 @@ export default proposition({
   cites: ["iwahori1964", "kassel2008"],
   tags: ["photon", "hecke-algebra", "lie-bracket", "tangent-space"],
   authorNotes: [
+    { kind: "status", date: "2026-12-14", body: "Issue #14247 item 6: the Lie-closure paragraph (rank 5, 1 not in it, formerly an exact sympy computation over Q(q)) moved to prop:photon-lie-closure-trace-kernel, now proved in Lean over any commutative ring (`QOU.StandardModel.PhotonLieClosure`)." },
     {
       kind: "status",
       date: "2026-12-03",
