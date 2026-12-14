@@ -26,7 +26,9 @@ ring (`q⁻¹` as `Ring.inverse q`, quotients as `* Ring.inverse`, nonvanishing 
 and `Ring.inverse_eq_inv'`. The objects of `QOU.QBeta.WeakVertexTwoTerm` (`nrm`, `P3`, `Econn`,
 `kappa`, `twoTerm`) are defined over a commutative ring as well, and the gauge-scaling covariance
 `twoTerm_gauge_scale_invariance` and the Hilbert–Schmidt variance identity
-`innerDeriv_P3_hilbert_schmidt_variance` are in Core. This file keeps the statements over a field
+`innerDeriv_P3_hilbert_schmidt_variance` are in Core, where they are read off basis-free
+`Module.End` statements (`QOU.Core.RankOneTrace`: the variance identity for a rank-one idempotent
+and the linearity of the connected expectation in the charge operator). This file keeps the statements over a field
 of characteristic zero or an ordered field (the shift invariance, the Wedderburn form of `E(Q)^conn`
 and the positivity criterion), and the real place: `weakVertex_shift_invariance` and the
 hadron-line bridge `t = exp(-α/2)`.

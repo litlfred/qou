@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
 import QOU.BraidsAndKnots.WeakVertexT35TraceClosedForm
+import QOU.Core.HopfTraceFormula
 
 /-!
 # The weak-vertex form factor under the two-term Lagrangian trace (bean `qou-99qc`)
@@ -53,6 +54,16 @@ expectation onto the commutant of `H_N(q)` on `W_m`, and `E(Q)^conn = E(Q) − (
   projection the connected part is `0` for every word (`BetaRoutesTwoTerm.pairSum_union`), so
   `𝒲` is unchanged there. Which projection defines "two-term" with lepton strands is an open owner
   decision (audit §4).
+
+**Basis-free form (Matrix-to-End strangler, `skills/local/matrix-to-end.md`).** The entry tables
+(`A`, `B`, `vvT`, the charge vectors) are coordinates on `W_{±1} = Fin 3 → R` and stay matrices.
+The structure is proved once over `Module.End R M` for a finite free module over a commutative
+ring (`QOU.Core.RankOneTrace`) and read back through `Matrix.toLinAlgEquiv'`: `P₃` is the
+rank-one map `φ(·) v` with `φ v = 1` (`toLinAlgEquiv'_P3`), so it is idempotent of trace `1` and
+compresses every operator to a scalar (`P3_mul_mul_P3`); `E(Q)^conn` is the basis-free connected
+expectation with block weights `2`, `3` (`toLinAlgEquiv'_Econn`), whence `Econn_eq`,
+`trace_Econn_mul` and the charge scaling `Econn_smul`, `tTwo_smul`; and `P₃ (σ₀σ₁)ⁿ = q²ⁿ P₃` is
+absorption in any `R`-algebra.
 
 No numerical value enters.
 -/
@@ -145,38 +156,86 @@ theorem B_mul_P3 (q : R) (hq : IsUnit q) : B q * P3 q = q • P3 q := by
 theorem P3_mul_B (q : R) (hq : IsUnit q) : P3 q * B q = q • P3 q := by
   rw [P3, Matrix.smul_mul, vvT_mul_B q hq, smul_comm]
 
+/-! ### `P₃` as a rank-one map
+
+Basis-free, `P₃` is the rank-one map `x ↦ φ(x) v` with `v = (1, q, q²)` and
+`φ(x) = (x₀ + q x₁ + q² x₂) (q⁴ + q² + 1)⁻¹`, and `φ v = 1`. The idempotency, the trace and the
+compression `P₃ X P₃ = Tr(X P₃) P₃` are then the `Module.End` statements of
+`QOU.Core.RankOneTrace`, read back through `Matrix.toLinAlgEquiv'` (an `R`-algebra isomorphism)
+and `Matrix.trace_toLin'_eq`. -/
+
+/-- `v = (1, q, q²)`. -/
+def vP3 (q : R) : Fin 3 → R := ![1, q, q ^ 2]
+
+/-- `φ(x) = (x₀ + q x₁ + q² x₂) (q⁴ + q² + 1)⁻¹`. -/
+noncomputable def phiP3 (q : R) : Module.Dual R (Fin 3 → R) :=
+  Ring.inverse (nrm q) •
+    (LinearMap.proj 0 + q • LinearMap.proj 1 + q ^ 2 • LinearMap.proj 2 : (Fin 3 → R) →ₗ[R] R)
+
+theorem phiP3_vP3 (q : R) (hn : IsUnit (nrm q)) : phiP3 q (vP3 q) = 1 := by
+  have e := Ring.inverse_mul_cancel _ hn
+  simp only [phiP3, vP3, nrm] at e ⊢
+  simp
+  linear_combination e
+
+/-- **`P₃` is the rank-one map `φ(·) v`.** -/
+theorem toLinAlgEquiv'_P3 (q : R) :
+    Matrix.toLinAlgEquiv' (P3 q) = (phiP3 q).smulRight (vP3 q) := by
+  refine LinearMap.ext fun x => funext fun i => ?_
+  fin_cases i <;>
+    simp [Matrix.toLinAlgEquiv'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three, P3, vvT,
+      phiP3, vP3] <;> ring
+
+/-- `P₃` is symmetric. -/
+theorem P3_symm (q : R) (i j : Fin 3) : P3 q j i = P3 q i j := by
+  fin_cases i <;> fin_cases j <;> simp [P3, vvT] <;> ring
+
+/-- The trace of a matrix is the trace of its linear map. -/
+theorem trace_toLinAlgEquiv' (X : Matrix (Fin 3) (Fin 3) R) :
+    LinearMap.trace R (Fin 3 → R) (Matrix.toLinAlgEquiv' X) = X.trace :=
+  Matrix.trace_toLin'_eq X
+
 /-- `P₃` is an idempotent. -/
 theorem P3_idem (q : R) (hn : IsUnit (nrm q)) : P3 q * P3 q = P3 q := by
-  rw [P3, Matrix.smul_mul, Matrix.mul_smul, vvT_mul_vvT, smul_smul, smul_smul]
-  congr 1
-  rw [mul_assoc, Ring.inverse_mul_cancel _ hn, mul_one]
+  apply Matrix.toLinAlgEquiv'.injective
+  rw [map_mul, toLinAlgEquiv'_P3]
+  exact QOU.Core.RankOneTrace.smulRight_mul_self _ _ (phiP3_vP3 q hn)
 
 theorem trace_P3 (q : R) (hn : IsUnit (nrm q)) : (P3 q).trace = 1 := by
-  rw [P3, Matrix.trace_smul, smul_eq_mul]
-  have : (vvT q).trace = nrm q := by
-    simp [vvT, nrm, Matrix.trace_fin_three]
-  rw [this, Ring.inverse_mul_cancel _ hn]
+  rw [← trace_toLinAlgEquiv', toLinAlgEquiv'_P3]
+  exact QOU.Core.RankOneTrace.trace_smulRight_eq_one _ _ (phiP3_vP3 q hn)
+
+/-- **`P₃` compresses every operator to a scalar:** `P₃ X P₃ = Tr(X P₃) P₃`. -/
+theorem P3_mul_mul_P3 (q : R) (X : Matrix (Fin 3) (Fin 3) R) :
+    P3 q * X * P3 q = (X * P3 q).trace • P3 q := by
+  apply Matrix.toLinAlgEquiv'.injective
+  rw [map_mul, map_mul, map_smul, ← trace_toLinAlgEquiv', map_mul, toLinAlgEquiv'_P3]
+  exact QOU.Core.RankOneTrace.smulRight_mul_mul_smulRight _ _ _
+
+/-- **Hilbert–Schmidt variance on `P₃`**, for any operator `D` (the `Module.End` statement
+`QOU.Core.RankOneTrace.neg_inv_two_trace_commutator_sq` read back on `Fin 3 → R`):
+`-2⁻¹ Tr([D, P₃]²) = Tr(D² P₃) − Tr(D P₃)²`. -/
+theorem neg_inv_two_trace_commutator_P3_sq (q : R) (D : Matrix (Fin 3) (Fin 3) R)
+    (hn : IsUnit (nrm q)) (h2 : IsUnit (2 : R)) :
+    -Ring.inverse (2 : R) * ((D * P3 q - P3 q * D) * (D * P3 q - P3 q * D)).trace =
+      (D * D * P3 q).trace - (D * P3 q).trace ^ 2 := by
+  have hpp := congrArg Matrix.toLinAlgEquiv' (P3_idem q hn)
+  have hc := congrArg Matrix.toLinAlgEquiv' (P3_mul_mul_P3 q D)
+  rw [map_mul, map_mul, map_smul, ← trace_toLinAlgEquiv', map_mul] at hc
+  rw [map_mul] at hpp
+  have := QOU.Core.RankOneTrace.neg_inv_two_trace_commutator_sq hpp hc h2
+  simpa only [← map_mul, ← map_sub, trace_toLinAlgEquiv'] using this
 
 /-! ## 2. Traces of the vertex on `W_{±1}` -/
 
 /-- `P₃ (σ₀σ₁)ⁿ = q²ⁿ P₃`. -/
 theorem P3_mul_AB_pow (q : R) (hq : IsUnit q) (hn : IsUnit (nrm q)) (n : ℕ) :
-    P3 q * (A q * B q) ^ n = (q ^ (2 * n)) • P3 q := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ, ← mul_assoc, ih, smul_mul_assoc, ← mul_assoc, P3_mul_A q hq,
-      smul_mul_assoc, P3_mul_B q hq, smul_smul, smul_smul]
-    congr 1; ring
+    P3 q * (A q * B q) ^ n = (q ^ (2 * n)) • P3 q :=
+  QOU.Core.RankOneTrace.mul_mul_pow_of_left_eigen (P3_mul_A q hq) (P3_mul_B q hq) n
 
 theorem P3_mul_BA_pow (q : R) (hq : IsUnit q) (hn : IsUnit (nrm q)) (n : ℕ) :
-    P3 q * (B q * A q) ^ n = (q ^ (2 * n)) • P3 q := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ, ← mul_assoc, ih, smul_mul_assoc, ← mul_assoc, P3_mul_B q hq,
-      smul_mul_assoc, P3_mul_A q hq, smul_smul, smul_smul]
-    congr 1; ring
+    P3 q * (B q * A q) ^ n = (q ^ (2 * n)) • P3 q :=
+  QOU.Core.RankOneTrace.mul_mul_pow_of_left_eigen (P3_mul_B q hq) (P3_mul_A q hq) n
 
 theorem trace_P3_AB_pow_five (q : R) (hq : IsUnit q) (hn : IsUnit (nrm q)) :
     (P3 q * (A q * B q) ^ 5).trace = q ^ 10 := by
@@ -236,43 +295,62 @@ theorem kappa_const (q : R) (Q : Fin 3 → R) (hn : IsUnit (nrm q)) (h3 : IsUnit
   refine (h3.mul hn).mul_left_cancel ?_
   linear_combination (3 * Q 0 * (1 + q ^ 2 + q ^ 4)) * en + (-(3 * Q 0) * (1 + q ^ 2 + q ^ 4)) * e3
 
+/-- **`E(Q)^conn` is the basis-free connected expectation** of `QOU.Core.RankOneTrace` with
+block weights `2 = Tr(1 − P₃)` and `3 = Tr 1`, applied to `P₃` and the charge operator
+`diag(Q)`. -/
+theorem toLinAlgEquiv'_Econn (q : R) (Q : Fin 3 → R) :
+    Matrix.toLinAlgEquiv' (Econn q Q) =
+      QOU.Core.RankOneTrace.econn 2 3 (Matrix.toLinAlgEquiv' (P3 q))
+        (Matrix.toLinAlgEquiv' (diagonal Q)) := by
+  simp only [Econn, Eproj, QOU.Core.RankOneTrace.econn, QOU.Core.RankOneTrace.eproj,
+    ← map_one Matrix.toLinAlgEquiv', ← map_sub, ← map_mul, trace_toLinAlgEquiv']
+  rw [map_sub, map_add, map_smul, map_smul, map_smul]
+
+theorem kappa_eq_rankOne (q : R) (Q : Fin 3 → R) :
+    kappa q Q = QOU.Core.RankOneTrace.kappa 3 (Matrix.toLinAlgEquiv' (P3 q))
+      (Matrix.toLinAlgEquiv' (diagonal Q)) := by
+  simp only [kappa, QOU.Core.RankOneTrace.kappa, ← map_mul, trace_toLinAlgEquiv']
+
 theorem Econn_eq (q : R) (Q : Fin 3 → R) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     Econn q Q = kappa q Q • ((3 * Ring.inverse 2 : R) • P3 q -
       (Ring.inverse 2 : R) • (1 : Matrix (Fin 3) (Fin 3) R)) := by
-  have e2 := Ring.mul_inverse_cancel _ h2
-  have e3 := Ring.mul_inverse_cancel _ h3
-  have htr : (diagonal Q * (1 - P3 q)).trace =
-      (diagonal Q).trace - (diagonal Q * P3 q).trace := by
-    rw [_root_.mul_sub, mul_one, Matrix.trace_sub]
-  simp only [Econn, Eproj, kappa, htr]
-  ext i j
-  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-  generalize (diagonal Q * P3 q).trace = t
-  generalize (diagonal Q).trace = T
-  generalize P3 q i j = P
-  generalize (1 : Matrix (Fin 3) (Fin 3) R) i j = I
-  refine ((h2.mul h3)).mul_left_cancel ?_
-  linear_combination
-    (-3 * (I * Ring.inverse 3 * T - I * T - 3 * Ring.inverse 3 * P * T + P * T + 2 * P * t)) * e2 +
-    (-3 * T * (I - P)) * e3
+  apply Matrix.toLinAlgEquiv'.injective
+  rw [toLinAlgEquiv'_Econn, QOU.Core.RankOneTrace.econn_eq h2 h3 (by norm_num),
+    ← kappa_eq_rankOne]
+  simp only [map_smul, map_sub, map_one]
+
+/-- **Trace of `E(Q)^conn` against any operator `X`:**
+`Tr(E(Q)^conn X) = κ(Q) (3·2⁻¹ Tr(P₃ X) − 2⁻¹ Tr X)`. -/
+theorem trace_Econn_mul (q : R) (Q : Fin 3 → R) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R))
+    (X : Matrix (Fin 3) (Fin 3) R) :
+    (Econn q Q * X).trace =
+      kappa q Q * (3 * Ring.inverse 2 * (P3 q * X).trace - Ring.inverse 2 * X.trace) := by
+  rw [← trace_toLinAlgEquiv', map_mul, toLinAlgEquiv'_Econn,
+    QOU.Core.RankOneTrace.trace_econn_mul h2 h3 (by norm_num), ← kappa_eq_rankOne, ← map_mul,
+    trace_toLinAlgEquiv', trace_toLinAlgEquiv']
+
+/-- **Charge scaling:** `E(sQ)^conn = s E(Q)^conn` (`QOU.Core.RankOneTrace.econn_smul`). -/
+theorem Econn_smul (q s : R) (Q : Fin 3 → R) :
+    Econn q (fun i => s * Q i) = s • Econn q Q := by
+  have hdiag : diagonal (fun i => s * Q i) = s • diagonal Q := by
+    ext i j; simp [diagonal_apply]
+  apply Matrix.toLinAlgEquiv'.injective
+  rw [map_smul, toLinAlgEquiv'_Econn, toLinAlgEquiv'_Econn, hdiag, map_smul,
+    QOU.Core.RankOneTrace.econn_smul]
 
 /-- **Connected trace of the vertex on `W_{+1}`**: `κ(Q)(2q¹⁰ + 1) 2⁻¹`. -/
 theorem trace_Econn_AB_pow_five (q : R) (Q : Fin 3 → R) (hq : IsUnit q) (hn : IsUnit (nrm q))
     (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     (Econn q Q * (A q * B q) ^ 5).trace = kappa q Q * (2 * q ^ 10 + 1) * Ring.inverse 2 := by
-  rw [Econn_eq q Q h2 h3, Matrix.smul_mul, Matrix.trace_smul, _root_.sub_mul, Matrix.trace_sub,
-    Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul, one_mul,
-    trace_P3_AB_pow_five q hq hn, trace_AB_pow_five q hq]
-  simp only [smul_eq_mul]; ring
+  rw [trace_Econn_mul q Q h2 h3, trace_P3_AB_pow_five q hq hn, trace_AB_pow_five q hq]
+  ring
 
 /-- **Connected trace of the vertex on `W_{−1}`**: the same form. -/
 theorem trace_Econn_BA_pow_five (q : R) (Q : Fin 3 → R) (hq : IsUnit q) (hn : IsUnit (nrm q))
     (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     (Econn q Q * (B q * A q) ^ 5).trace = kappa q Q * (2 * q ^ 10 + 1) * Ring.inverse 2 := by
-  rw [Econn_eq q Q h2 h3, Matrix.smul_mul, Matrix.trace_smul, _root_.sub_mul, Matrix.trace_sub,
-    Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul, one_mul,
-    trace_P3_BA_pow_five q hq hn, trace_BA_pow_five q hq]
-  simp only [smul_eq_mul]; ring
+  rw [trace_Econn_mul q Q h2 h3, trace_P3_BA_pow_five q hq hn, trace_BA_pow_five q hq]
+  ring
 
 /-! ## 4. The two-term form factor -/
 
@@ -329,6 +407,12 @@ theorem tTwo_eq (q : R) (Qp Qm : Fin 3 → R) (hq : IsUnit q) (hn : IsUnit (nrm 
         Ring.inverse (2 * qd2 q ^ 3) := by
   rw [tTwo, trace_Econn_AB_pow_five q Qp hq hn h2 h3, trace_Econn_BA_pow_five q Qm hq hn h2 h3,
     Ring.mul_inverse_rev]
+  ring
+
+/-- **Charge scaling of the connected term:** `t₂(sQ₊, sQ₋) = s t₂(Q₊, Q₋)`. -/
+theorem tTwo_smul (q s : R) (Qp Qm : Fin 3 → R) :
+    tTwo q (fun i => s * Qp i) (fun i => s * Qm i) = s * tTwo q Qp Qm := by
+  simp only [tTwo, Econn_smul, smul_mul_assoc, Matrix.trace_smul, smul_eq_mul]
   ring
 
 /-- **One charge type on the vertex strands: the two-term form factor is the one-term one**, for
