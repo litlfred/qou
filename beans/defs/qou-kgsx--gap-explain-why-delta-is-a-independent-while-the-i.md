@@ -7,10 +7,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T19:46:56Z
-updated_at: 2026-12-14T23:50:42Z
+updated_at: 2026-12-14T23:53:06Z
 parent: qou-v2om
-blocked_by:
-    - qou-tjsm
 ---
 
 From qou-e58e. Measured: the bar mirror law L(Z,N;q) - L(N,Z;1/q) = delta(q) has delta EXACTLY nucleus-independent (22-30 digits, A=2..6). Symbolically the ONLY non-bar-odd letter is the color-weighted interface, defect (q-1)^4 (q+1)^2 (q^2+1)^2 / (12 q^5) -- and interface letters are also exactly what separates the atom word from the free word. But the NUMBER of interfaces grows with A while delta does not. Nothing explains how a growing set of interface defects nets to an A-independent amount. This is the real open step; any closed form for delta comes through it. Blocked in practice by qou-j320 (symbolic trace). Audit: docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md section 4b.
@@ -104,4 +102,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
-This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)

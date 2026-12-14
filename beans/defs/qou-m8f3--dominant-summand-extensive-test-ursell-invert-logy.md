@@ -7,10 +7,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T05:08:33Z
-updated_at: 2026-12-14T23:50:40Z
+updated_at: 2026-12-14T23:53:05Z
 parent: qou-v2om
-blocked_by:
-    - qou-tjsm
 ---
 
 Claimed 2026-09-12 by branch claude/dominant-summand-extensive-test-2026-09-12. Front: the live remainder named in qou-brng (2026-09-11, PR #7181 section) — the dominant summand's own log-weight L(A) = log|y_λ* χ^λ*(β_A)|, Ursell-inverted alone, on the live post-2026-09-05 alternating-core atom word (qou-hu1f), proton pin, convention D. Caches chi-<atom>-h<n>-at-q0-50dps (computedAt 2026-09-06) verified against a live recompute of the deuteron: max |cache − live| over χ and y_λ = 1.4e-49.
@@ -58,4 +56,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
-This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)
