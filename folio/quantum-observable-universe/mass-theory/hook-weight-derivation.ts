@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Hook weight $\\beta_4 = -\\tfrac{1}{2} w_{[2,2]}(4)$ from baryon Wedderburn-Artin decomposition",
   lean: { ref: "qou:QOU.EightfoldWay.beta4_hook",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:degree-two-baryon-weight",
