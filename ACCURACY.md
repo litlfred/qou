@@ -1056,7 +1056,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `e80e079b1431` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `cc547695c9c3` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha-em-seifert-kappa-pairing.witness.json`](computations/alpha/alpha-em-seifert-kappa-pairing.witness.json) | `c2ae68691f97` | `allPassed: true` | §3.3a, §5.1 |
-| [`computations/atom-electron-mass.witness.json`](computations/atom-electron-mass.witness.json) | `755687e8dfb7` | `allPassed: true` | §3.3a |
+| [`computations/atom-electron-mass.witness.json`](computations/atom-electron-mass.witness.json) | `172b0396a35a` | `allPassed: true` | §3.3a |
 | [`computations/probes/electroweak-bring-schwinger-bridge.witness.json`](computations/probes/electroweak-bring-schwinger-bridge.witness.json) | `ee5a578acbe9` | `allPassed: true` | §2, §3.4a, §5.1 |
 | [`computations/mass-table-comprehensive.witness.json`](computations/mass-table-comprehensive.witness.json) | `5a0e2c58687a` | `allPassed: true` | §2, §3.1b–c, §3.2b, §3.4b, §3.5b, §4 |
 | [`computations/data/ame2020.json`](computations/data/ame2020.json) | `a74f4204c189` | Reference dataset (`3558` entries) | §2, §3.1b–c, §3.2a–b, §3.4b, §3.5b |
