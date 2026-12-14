@@ -26,7 +26,8 @@
   "interprets": "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz",
   "cites": [
     "references/lichnerowicz1963",
-    "references/woronowicz1989"
+    "references/woronowicz1989",
+    "references/mesland-rennie2024"
   ],
   "tags": [
     "lichnerowicz",

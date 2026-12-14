@@ -58,7 +58,7 @@ The NF basis has word lengths (degrees):
 |   $2$  |      $L_+, L_-$      | $n = 2, 5, 8, \ldots$ |
 |   $3$  |         $e^-$        | $n = 3, 6, 9, \ldots$ |
 
-In the brane-tower reading, which is not derived here, the :refterm[descent projection]{#descent-involution} at level $n$ kills elements of degree
+In the brane-tower reading, which is pending, the :refterm[descent projection]{#descent-involution} at level $n$ kills elements of degree
 $\leq (n-1) \bmod 3$, so the transient contribution at level
 $n$ lives in degree $(n \bmod 3)$ elements.  The tower cycles
 through degrees $1 \to 2 \to 3 \to 1 \to 2 \to 3 \to \cdots$,
