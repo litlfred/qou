@@ -197,3 +197,18 @@ None of these is a production candidate without an owner card. Items 1 and 2 are
 - **P10a fails.** |g_v| = 0.99, outside 0.3–0.7. The first-order estimate missed it because the two-term gap also moves the surface: the model needs about 6.7 % more volume binding **and** about 15 % more surface cost (g_s/a_surf).
 - **P10b fails.** None of the 12 candidates is within 2·se = 0.021 MeV of 0.987. The nearest are b_like/2 = 0.884 and the oct caps = 1.115, both about 10 se away. No vertex class counted once too few, or off by a factor ½, explains the gap.
 - **Reading.** At c_fcc the bulk needs a change in volume and surface together, not one missing vertex class. A uniform rescaling of the whole FCC cell energy does not fit either: that would need g_s/a_surf = −g_v/a_vol, but the observed ratio is 2.3×. So relaxing c = q₀² to c_fcc is not, on present evidence, offset by a single structural correction to the cell energy. The 12-candidate list is exhausted without a lead.
+
+## T11: the [3,2,1] shape (Addendum 8)
+
+`t11_321_shape.py`, witness `t11-321-shape.json`.
+
+| Model | rms (MeV) | κ_C | Linear term(s) |
+|---|---|---|---|
+| M2 {E_C, E_sym, D/A} | 1.0918 | 0.139 ± 0.003 | κ_L = 11.9 ± 1.7 |
+| M2′ {E_C, E_sym, D(A−1)} | 1.1092 | 0.140 ± 0.006 | κ_L′ = 0.00025 ± 0.00027 (not significant) |
+| M4 {E_C, E_sym, D/A, D(A−1)} | 0.775 | 0.72 ± 0.02 | κ_L = 172 ± 4, κ_L′ = 0.026 ± 0.001 |
+
+- **P11a holds.** The [3,2,1] shape D(A − 1) is no better than no linear term at all: rms 1.1092 against M1's 1.1091. D/A is better (1.0918).
+- **P11b holds.** κ_C = 0.140 with the [3,2,1] shape included.
+- **P11c holds as written, but M4 is degenerate.** In M4 the correlations are C~L′ 0.99, C~L 0.96 and L~L′ 0.96. So κ_C = 0.72 and κ_L = 172 MeV are not physical. The lower rms (0.775) comes from four collinear regressors that make an A-dependent Z-slope flexible, not from any term. It is not evidence for either shape.
+- **Reading.** The model's own [3,2,1] channel, with shape (Z − N)(A − 1), is not the missing linear term. It also has zero Markov weight under convention D. The about 12·|N − Z|/A term remains unaccounted for in the corpus; the literature reads it as isovector np pairing (Neergård; Bentley–Frauendorf).
