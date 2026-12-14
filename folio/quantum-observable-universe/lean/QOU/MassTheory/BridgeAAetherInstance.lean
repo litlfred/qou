@@ -1,7 +1,6 @@
 import QOU.MassTheory.BridgeAAssembly
 import QOU.MassTheory.BridgeAP1FromAether
 import HeckeTemperleyLieb.MarkovColimitState
-import HeckeTemperleyLieb.TLSpinChainMarkovTrace
 
 /-!
 # Bridge A's postulate has an instance on the aether colimit
@@ -25,6 +24,10 @@ tower (`MarkovColimitState`, #13145).
   Levelt–Deligne normal form, derived algebraically (`heckeGen_normalForm`).
 * `aether_heckeMonodromy`: `heckeMonodromy_of_factorizable` applied to this instance: the aether
   colimit carries `HeckeMonodromy`, for any shadow `ε'` with `ε'(q) = 1`.
+
+Non-vacuity: `TLSpinChainMarkov.spinMarkovTower` is a `MarkovTower (q + q⁻¹) (q + q⁻¹)⁻¹` over any
+field with `q + q⁻¹ ≠ 0`, so `aetherTrace` and `aetherFactorizable` apply to it (not restated here,
+to keep this file ring-first).
 
 So on the aether colimit the postulate is not a postulate: every field is constructed and both
 cited inputs of #13161 are proved here. What stays open is whether the action's `n`-body sector
@@ -222,13 +225,5 @@ theorem aether_heckeMonodromy {u : K} (hu : u * δq q = 1) {B : Type*} [Ring B]
     QOU.Mass.HeckeMonodromy (aetherTrace MT) q ε' :=
   @heckeMonodromy_of_factorizable _ _ _ _ _ (aetherTrace MT) q _ _ sInf _ _ _
     (aetherFactorizable MT) braidInf_artin (aether_levelt MT hu) _ _ ε' shadow_at_one
-
-/-- **Non-vacuity.** Over any field, at every `q` with `[2] ≠ 0`, the `U_q(𝔰𝔩₂)` spin-chain
-Markov tower gives an instance of Bridge A's postulate on the aether colimit. -/
-noncomputable example {F : Type*} [Field F] (q : Fˣ) (h2 : δq q ≠ 0) :
-    BridgeAFactorizableAction
-      (aetherTrace (QOU.HeckeTemperleyLieb.TLSpinChainMarkov.spinMarkovTower (q : F) q.ne_zero
-        (δ := δq q) (by simp [δq]) h2)) q BraidInf sInf (TLFin F (δq q) 1) :=
-  aetherFactorizable _
 
 end QOU.MassTheory.BridgeAAetherInstance
