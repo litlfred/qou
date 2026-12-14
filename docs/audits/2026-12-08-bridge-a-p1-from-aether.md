@@ -304,6 +304,7 @@ Open item 4 asked to formalise the two inputs of §3 against Mathlib (pin `f897e
 | `σᵢ ⬝ (σᵢ₊₁ ⬝ σᵢ) ≃ Δ` rel end points (that straight line) | [`halfTwist_braid_turn`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidTurn.lean) |
 | **braid relation**: `σᵢ₊₁ ⬝ (σᵢ ⬝ σᵢ₊₁) ≃ σᵢ ⬝ (σᵢ₊₁ ⬝ σᵢ)` rel end points (`σᵢ` cancels in the fundamental groupoid) | [`halfTwist_braid`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidRelation.lean) |
 | **`B_n → π₁`**: `σᵢ ↦ [halfTwist i (i+1)]` is a group homomorphism `BraidGroup n →* FundamentalGroup (UConf (n+1) ℂ) x₀` (Artin presentation, `HeckeTemperleyLieb/BraidGroup.lean`) | [`braidToPi1`, `braidToPi1_σ`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidToFundamentalGroup.lean) |
+| **Fadell–Neuwirth** (plane): forgetting the last point `Conf_{n+1}(ℂ) → Conf_n(ℂ)` is locally trivial, `forgetLast⁻¹ U ≃ₜ U × (ℂ ∖ {x₀, …, xₙ₋₁})` over `U`; trivialised by push maps (tents of radius `R` about the base points, onto by Banach's fixed point) | [`fadellNeuwirth_locallyTrivial`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/FadellNeuwirth.lean) |
 
 Reading: with Chow's theorem (`Z(B_n) = ⟨Δ²⟩`, cited) and the cited `π₁(UConf_n ℂ) ≅ B_n`, the
 centrality line already places the rotation loop in `⟨Δ²⟩`. The discriminant phase
@@ -332,8 +333,10 @@ none of the following, and each one is on the path to `π₁(Conf_n(ℂ)/S_n) �
    group `F_k`. Absent.
 4. **Fibrations and their long exact sequence.** The Fadell–Neuwirth map `Conf_n → Conf_{n−1}`
    (forget the last point) is a fibration with fibre `ℂ \ {n−1 points}` and a section; with the
-   exact sequence it gives `P_n = F_{n−1} ⋊ P_{n−1}`. Mathlib has no Serre fibrations and no
-   homotopy long exact sequence.
+   exact sequence it gives `P_n = F_{n−1} ⋊ P_{n−1}`. **Local triviality is closed here**
+   (`fadellNeuwirth_locallyTrivial`, an explicit trivialisation by push maps). Mathlib has no
+   homotopy long exact sequence, so the step from local triviality to `P_n = F_{n−1} ⋊ P_{n−1}`
+   stays cited.
 5. **Comparison with the Artin presentation.** Even with 1–4, identifying the iterated
    semidirect product with the presented group `BraidGroup n` (here `PresentedGroup`) needs
    Markov's presentation of `P_n` and a Reidemeister–Schreier step, or the Fox–Neuwirth cell
@@ -342,7 +345,7 @@ none of the following, and each one is on the path to `π₁(Conf_n(ℂ)/S_n) �
    `halfTwist_braid`), so `σᵢ ↦ [σᵢ]` is a homomorphism `B_n → π₁` (`braidToPi1`). Injectivity
    and surjectivity are what need 2–4.
 
-Item 1 and the algebraic half of item 5 are closed here, and item 2 is a modest Mathlib contribution; 3–5 are a multi-month formalisation
+Item 1, local triviality in item 4 and the algebraic half of item 5 are closed here, and item 2 is a modest Mathlib contribution; 3–5 are a multi-month formalisation
 project, and no proof assistant library we found contains this theorem (literature check: the
 Lean braid-group work, e.g. arXiv:2611.09787, is combinatorial; arXiv:2511.19142 computes `π₁`
 of the circle, torus, Klein bottle and `ℝP²` in its own computational-path framework, with no

@@ -2731,6 +2731,7 @@ import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidMix
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidTurn
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidRelation
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidToFundamentalGroup
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FadellNeuwirth
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
