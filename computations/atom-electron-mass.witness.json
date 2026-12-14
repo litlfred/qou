@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-14T16:42:49.637847+00:00",
-  "commitSha": "1af616529bd75dae066f1d4b34c8e1a8880ef91a",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-14T20:31:01.713377+00:00",
+  "commitSha": "4724c66ffeaa10d0978de1e17750c19f5301a281",
   "assertions": [
     {
       "name": "h_shell_binding_equals_rydberg",
@@ -67,11 +67,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "atom-electron-mass",
   "scriptFile": "atom_electron_mass.py",
-  "scriptHash": "ec5ec41faa06",
-  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
+  "scriptHash": "0b4deb33cfec",
+  "scriptCommitSha": "5c40b2635cbb5e96abe0ce428d8baa77d3616aa9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -83,8 +83,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
