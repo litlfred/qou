@@ -3292,6 +3292,9 @@
   "QOU/MassTheory/tau_leptonic_universality.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/ConformalEOMRank.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
    "stage": 4
   },

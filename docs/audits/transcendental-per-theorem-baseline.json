@@ -640,7 +640,7 @@
   "QOU/Transcendental/RpowSqrtHelpers.lean": 6,
   "QOU/Transcendental/SqueezeModulus.lean": 5,
   "QOU/Transcendental/StandardModel/AlphaEmDysonChain.lean": 7,
-  "QOU/Transcendental/StandardModel/AlphaEmT35Linchpin.lean": 12,
+  "QOU/Transcendental/StandardModel/AlphaEmT35Linchpin.lean": 10,
   "QOU/Transcendental/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean": 3,
   "QOU/Transcendental/StandardModel/ElectroweakGmPeriodZeroModeScaleReal.lean": 3,
   "QOU/Transcendental/StandardModel/ElectroweakVevFixedPointDecompositionReal.lean": 10,

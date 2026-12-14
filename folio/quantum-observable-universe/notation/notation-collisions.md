@@ -48,7 +48,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
     - **transcendence depth** $n$ — the iterated-integral index of $\mathcal{H}_q^{(n,K)}$, where $G^{(n)}$ adjoins $\mathrm{Li}_n^q$ and $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$. This is the sense moved *additively* by the $q$-shuffle ($\mathcal{H}^{(n_1)} \ast_q \mathcal{H}^{(n_2)} \subseteq \bigoplus \mathcal{H}^{(n_1+n_2)}$), and the sense the $K$-theory period rosetta indexes.
     - **cell** $\lambda_K \vdash n_K$ — the Hecke/knot partition cell of an atom's braid. A partition, not an integer; write the partition, never "the depth of $K$".
     - **:refterm[curvature-rank]{#curvature-rank}** $k$ — the combinatorial partition-hook index, $k = \mathrm{depth}(\lambda) - 1$ with $\mathrm{depth}(\lambda)$ the *partition* depth (max hook length; [unified curvature-rank mass formula](#conj:unified-curvature-rank-mass-formula), a conjecture). **Scope note**: all three candidate readings of an underlying algebra filtration $J^\bullet$ fail — the image of the $\ell$-th power of the presentation ideal vanishes identically for every $\ell \ge 1$, the Coxeter-length span fails the centre dimension count for every $n \ge 2$, and the rewrite-step count is not well defined on normal forms — so this index is not yet attached to a well-defined filtration. Renaming it does not supply one.
-    - **cascade depth** $N_{\mathrm{eff}} = \lfloor \log_q(\mathrm{Re}_q^{3/4}) \rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.
+    - **cascade depth** $N_{\mathrm{eff}} = \lfloor \log_q(\mathrm{Re}(N)^{3/4}) \rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.
     - **Kummer divisibility level** $n$ — the torsion/monodromy divisibility index of $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X)$ ([Kummer filtration on $q$-local systems](speculative-open-problems:conj:q-gl-kummer-filtration), [the Kummer tower](#rem:kummer-tower)), ordered by the multiplicative divisibility poset $(\mathbb{N}_+, \mid)$ rather than the linear order $(\mathbb{N}, \le)$: $m \mid n$ implies $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X) \subseteq \mathrm{LocSys}_{\check{G}_q}^{(m)}(X)$, whereas non-dividing levels $m < n$ need not nest.
     - **triangulation size** $n$ — the number of ideal tetrahedra in a hyperbolic
       triangulation of the $\Phi_q$-piece $K_S$. This is the sense the
@@ -395,3 +395,16 @@ symbol: $|\mathrm{dem}|$.** In prose, *deficit-free*, *deficit closure*, and
 (as in [Li-6: post-magic operator transition](#ex:li6-derived-nf) and
 [O-16: doubly magic at $Z = N = 8$](#ex:o16-derived-nf)), whereas the mathematical
 symbol is always $|\mathrm{dem}|$ and never $|\mathrm{def}|$.
+
+## Translation generators $P_\mu$ and the mass-shell quadric $P^2$
+
+The four-momentum of a free field is written $P_\mu$ and called the
+*translation generators*; in light-cone coordinates
+$P_{\alpha\dot\alpha}$ has entries $P_0, P_1, P_2, P_3$. The wave operator is the
+mass-shell quadric
+$P^2 = \det P_{\alpha\dot\alpha} = P_0P_3 - P_1P_2$, never $\square$.
+
+| Symbol | Paper use | Avoided use | Resolution |
+|--------|-----------|-------------|------------|
+| $\square$ | **Young-diagram cell** ($d_\square$, $c(\square)$, $h(\square)$) | d'Alembertian | Write the wave operator as $P^2$ (Lean `transSq`) |
+| $P_\mu$ | **Translation generators** (four-momentum of a free field) | — | Distinct from the braid q-momentum $p_q(\beta)$ of [the q-momentum](#def:q-momentum), which is a braid exponent sum |
