@@ -1297,6 +1297,24 @@
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "severity": "minor",
         "notes": "Compared the .md scaling-law statement (iff, unique solution, item 1 equality of q-connections, item 2 definition obeys the law) with categorical-q-connection-unique.lean: scaling_iff (L39-57, general CommRing R, genuine cancellation of the unit q both directions), CategoricalQConnection.unique (L96-115: N1=N2 and the closed formula; every Core CategoricalQConnection satisfies q•(nabla_q-Θ)=nabla-Θ, derived from nabla_q_formula via scaling_iff, not a field restating the law) and CategoricalQConnectionScaling.nabla_q_eq (L120-133, structure equality). No sorry/axiom. Minor: the lean.ref theorem itself is specialised to Archimedean.R_q and adds an unused [BraidedCategory C]; the general-R iff lives in scaling_iff. Proof .md explains the argument (multiplication by a unit is a bijection) and tracks the Lean steps."
+      },
+      {
+        "field_hash": {
+          "md": "6db21f90bff5",
+          "ts": "2e48a29db833",
+          "lean": "b48ac3fe6534",
+          "lean_statement": "61cf18991a6e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14454",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:01:47.968Z",
+        "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
+        "evidence": "Only change: the closing sentence keeps 'How nabla_q behaves under a gauge translation is not part of this statement' and drops the forward link to the gauge-inheritance conjecture. Statement unchanged.",
+        "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2461,6 +2479,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T01:08:20.432Z",
+  "updated_at": "2026-12-14T23:01:47.968Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

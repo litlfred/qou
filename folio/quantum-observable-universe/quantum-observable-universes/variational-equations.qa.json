@@ -171,6 +171,24 @@
         "reviewed_at": "2026-12-11T14:30:38.246Z",
         "reviewed_sha": "3a664931c3a01a0b33765a95fb6b543c88dffa72",
         "evidence": "variational_equations: (gauge) gaugeAction expansion S(A + t a) = S(A) + 2t<d1^T d1 A - J, a> + t^2 |d1 a|^2 and (for all a, <d1^T d1 A - J, a> = 0) iff d1^T d1 A = J; (matter) transport_of_first_variation: if B(D psi, psi* + delta) - B(D psi, psi*) = 0 for all delta and B is non-degenerate then D psi = 0. Matches items 1 and 2 of the narrowed statement; the Einstein and Yang-Mills parts moved to conj:variational-einstein-yang-mills (bean qou-veym). Reviewer corrected the narrative's characteristic-2 sentence to read the first variation as the coefficient of 2t. Compiled rc=0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "f98a9b0d796b",
+          "ts": "0fb56e7132c2",
+          "lean": "ae05581d7880",
+          "lean_statement": "086abec38cf3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14454",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:01:49.460Z",
+        "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
+        "evidence": "Only change: the trailing sentence pointing to the Einstein/Yang-Mills conjecture is removed; it was outside the claim. Statement unchanged.",
+        "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ],
     "proof-statement-integrity": [
@@ -3813,6 +3831,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T14:30:38.246Z",
+  "updated_at": "2026-12-14T23:01:49.460Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
