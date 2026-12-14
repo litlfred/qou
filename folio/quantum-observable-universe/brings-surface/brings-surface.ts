@@ -186,6 +186,7 @@ export default chapter({
         "photon-lie-closure",
         "photon-lie-closure-trace-kernel",
         "photon-response-determines-q",
+        "photon-response-hears-chirality",
         "photon-gauge-blind-readout",
         "photon-structure-ladder",
       ],
