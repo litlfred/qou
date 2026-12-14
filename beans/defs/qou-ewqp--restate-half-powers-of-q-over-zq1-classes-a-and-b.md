@@ -2,14 +2,14 @@
 # qou-ewqp
 $schema: bean/1.0.0
 title: 'Restate half-powers of q over Z[q^±1]: classes (a) and (b) of the 2026-12-11 survey'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - strangler
     - half-power
 created_at: 2026-12-11T21:44:32Z
-updated_at: 2026-12-11T21:44:32Z
+updated_at: 2026-12-14T23:46:36Z
 parent: qou-dk7p
 ---
 
@@ -153,3 +153,6 @@ Rules for the drain:
 - [ ] folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable-proof.md (2)
 
 Done when: every file above is restated or moved to class (c) with a reason in the survey, and the baseline holds no class (a) or (b) file.
+
+## 2026-12-14 — reconciled (milestone drain batch E, session https://claude.ai/code/session_01Qmmkt5DCoqzswwWafzPcYV)
+Claimed. The ratchet this bean names (scripts/half-power-audit.py, docs/audits/half-power-baseline.json, the survey docs/audits/2026-12-11-half-power-survey.md, a half-power row in scripts/lean-qa.py) is NOT on main bef0c2941 and no PR carries it. Building it first, as a tooling PR (no content change). The restatements themselves still go to the owner on a card.
