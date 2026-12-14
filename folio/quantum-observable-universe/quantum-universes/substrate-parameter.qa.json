@@ -3,9 +3,9 @@
   "label": "def:aether-parameter",
   "kind": "definition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.ts",
-    "md": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md",
-    "lean": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.lean"
+    "ts": "folio/quantum-observable-universe/quantum-universes/substrate-parameter.ts",
+    "md": "folio/quantum-observable-universe/quantum-universes/substrate-parameter.md",
+    "lean": "folio/quantum-observable-universe/quantum-universes/substrate-parameter.lean"
   },
   "source_hashes": {
     "md": "5ef8ef368526",
@@ -195,7 +195,7 @@
         "reviewed_at": "2026-11-24T10:28:12.946Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408",
         "severity": "major",
-        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.lean:37: wall.  We therefore split:"
+        "evidence": "folio/quantum-observable-universe/quantum-universes/substrate-parameter.lean:37: wall.  We therefore split:"
       }
     ],
     "voice-title-scholarly": [
@@ -1072,7 +1072,7 @@
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
         "evidence": "substrate-parameter.lean:1 — Lean file exists",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md."
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/quantum-universes/substrate-parameter.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/quantum-universes/substrate-parameter.md."
       }
     ],
     "da-false-claim": [
