@@ -79,3 +79,23 @@ Verdicts:
 - **P5e holds.** Q_β worsens in every arm. Q_α (reported only) goes from 18 % to 88–124 %; under C2 some WKB benchmark emitters get Q_α < 0, so their half-life is reported as NaN (the WKB benchmark is not scored in T5).
 
 **Reading (as fixed in the addendum).** No single c fixes both the level and the shape. The isobar slope asks for c ≈ 0.88; the overall level asks for c ≈ 1. Neither the one-density cell value nor the ruled q₀² is consistent with production's other terms: with every other term held, both are an order of magnitude worse than c = 1. So production's c = 1 is held in place by compensation from another Z-independent term, and κ_S ≈ 0.11 does not move with c. The next suspects are the symmetry term (both halves) and the Z = 82 shell step. A Coulomb rewire on its own is not a candidate.
+
+## T6: Pb Q_α and the Z = 82 step (Addendum 3)
+
+`t6_pb_shell.py`, witness `t6-pb-shell.json`; inputs copied from the error map (`binding-mass-residuals.csv`, `qalpha-residuals.csv`).
+
+| Set | n | Median dQ | Median dQ′ (slope-corrected) |
+|---|---|---|---|
+| Pb parents, N = 108–122 | 15 | −3.43 MeV | +0.25 MeV |
+| All parents, A ≥ 100 | 1,051 | −0.74 MeV (|·| 0.77) | +2.80 MeV (|·| 2.80) |
+
+Isotonic spike S(N) = dB′(82) − ½[dB′(80) + dB′(84)], MeV:
+
+| N | 104 | 106 | 108 | 110 | 112 | 114 | 116 | 118 | 120 | 122 | 124 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| S | −0.13 | 0.36 | 0.84 | 1.32 | 1.78 | 2.23 | 2.65 | 2.57 | 2.17 | 1.43 | 0.51 |
+
+Verdicts:
+- **P6a holds as written.** The Pb median moves 3.7 MeV toward zero. But the same correction moves the median over all 1,051 parents by +3.5 MeV and makes it worse (0.77 → 2.80 MeV). So the isobar slope does not carry over to the Q_α direction (ΔZ = 2, ΔA = 4) as a whole. Measured against the other parents, Pb is still about 3 MeV too low after the correction. The slope does not explain the Pb failure; something specific to Z = 82 does.
+- **P6b: inconclusive under the fixed rule.** The median S is 1.43 MeV, just under the 1.5 MeV threshold and above the 1 MeV "not too strong" bound.
+- **Post hoc, not preregistered.** S is not flat. It rises from about 0 at N = 104 to 2.6 MeV at N = 116–118 and falls to 0.5 at N = 124. That is the same N window where the Pb Q_α residual is worst (¹⁹⁶⁻²⁰²Pb). The Z = 82 step is too strong by up to about 2.6 MeV in mid-shell N, and about right near N = 104 and N = 126. Because the excess depends on N at fixed Z, the next place to look is the deformation damping exp(−θ²) applied to the Z shell term in Hg and Po against Pb, not the shell amplitude 15·E_td itself.
