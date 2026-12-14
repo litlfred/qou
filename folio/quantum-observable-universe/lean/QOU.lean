@@ -642,6 +642,7 @@ import QOU.BraidsAndKnots.QuantumTorusSymbol
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RepresentationTheory
+import QOU.BraidsAndKnots.RibbonTwistRemainder
 import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes
 import QOU.BraidsAndKnots.SkeinResolutionObstruction
@@ -1553,6 +1554,7 @@ import QOU.MassTheory.B4MultiplicativeCumulant
 import QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ
 import QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine
 import QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation
+import QOU.MassTheory.Backing.BorromeanHeckeTrace
 import QOU.MassTheory.Backing.ChiLambdaW0SignWeighting
 import QOU.MassTheory.Backing.ChiralityDualSpaceDerivation
 import QOU.MassTheory.Backing.DeuteronFusionFrame
@@ -2519,6 +2521,7 @@ import QOU.StandardModel.Sl5BrokenRoots
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
+import QOU.StandardModel.Sm36HiggsChainOrder
 import QOU.StandardModel.Sm36SecondDoublet
 import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
@@ -3692,7 +3695,10 @@ import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.AssociatorChargeReflection
 import QOU.MassTheory.BridgeAClusterFactorization
+import QOU.MassTheory.BridgeAAssembly
+import QOU.MassTheory.BridgeAAssemblyModel
 import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.OneStateBAndQ
+import QOU.Nuclear.WeakAmplitudeWeightTrace
