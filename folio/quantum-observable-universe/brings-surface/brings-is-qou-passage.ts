@@ -21,6 +21,7 @@ export default remark({
       date: "2026-12-11",
       body: "Moved out of `prop:brings-is-qou` by the result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4): the construction of the quantum observable universe, the rank-3 Woronowicz calculus (cited) and the Haar-form and gerbe hypotheses. The Lean of the proposition (`brings_qou_data`) proves the data, not this passage; `thm:qu-to-qou` itself formalises only part of its statement.",
     },
+    { kind: "note", date: "2026-12-14", body: "This construction is not formalised in Lean (moved from prose)." },
   ],
   tags: ["brings-surface", "qou", "conditional"],
 });

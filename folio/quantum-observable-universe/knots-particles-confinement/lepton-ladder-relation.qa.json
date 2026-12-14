@@ -37,8 +37,25 @@
         "reviewed_at": "2026-12-08T00:39:08.101Z",
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "lean.ref QOU.ParticleSPolyRelations.lepton_ladder (ParticleSPolyRelations.lean:192) conjoins the recurrence '∀ n, ladder h (n + 2) = h • ladder h (n + 1) + ladder h n' (ladder h n = a h ^ n * bInv h = σ0^n σ1^{-1}), vtx/muon/tau = ladder 1/4/6, '(1 + h ^ 2) • tau h = (1 + 3 * h ^ 2 + h ^ 4) • muon h + h • vtx h', and the two evaluations under q * qi = 1 with h = q - qi as ring identities (no fractions). Matches the .md exactly; the Φ12/Φ20 identification is outside the statement in a remark saying it is not formalised. Substantive (Hecke-relation rewriting, gs_reduce, linear_combination), no sorry; olean srcsha matches. Narrative proof derives recurrence from σ0^2=hσ0+1 and eliminates x3 by hand, explaining the mechanism."
+      },
+      {
+        "field_hash": {
+          "md": "1c87d7bc0144",
+          "ts": "4070c176e93b",
+          "lean": "5e2c0e171c86",
+          "lean_statement": "c5c7e4609d0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:47.901Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Changes: line 23 'checked together in Lean, as QOU.ParticleSPolyRelations.lepton_ladder' became 'verified together by direct computation' (name moved to .ts), same 'over any commutative ring' and normal-basis method as lean/QOU/StandardModel/ParticleSPolyRelations.lean lepton_ladder; line 25 'not formalised here' became 'used without proof' for the Phi_12/Phi_20 identification, so the scope caveat stays in prose. Earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:39:08.101Z"
+  "updated_at": "2026-12-14T21:14:47.901Z"
 }

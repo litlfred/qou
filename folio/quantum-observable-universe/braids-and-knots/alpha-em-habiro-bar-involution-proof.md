@@ -10,4 +10,4 @@ $$
 
 Only the symmetric combinations $q^k + q^{-k}$ occur, which is what bar-invariance means term by term. The odd modes $q^k - q^{-k}$, where a bar-antisymmetric quantity such as the $\mathfrak{Q}_\beta$ residue lives, are absent.
 
-*Item 2.* The special values come from the same two factors. At $q = \pm 1$ we have $q = q^{-1}$, so $h = 0$ and the correction factor $1 - h^2\alpha$ is $1$. Then $H(\pm 1) = [2]_{\pm 1} = \pm 2$. At $\zeta_4 = i$ it is the other factor that matters: $i^{-1} = -i$, so $[2]_{\zeta_4} = 0$ and $H(\zeta_4) = 0$, whatever $\alpha$ is. $\square$
+*Item 2.* The special values come from the same two factors. At $q = \pm 1$, $q = q^{-1}$, so $h = 0$ and the correction factor $1 - h^2\alpha$ is $1$. Then $H(\pm 1) = [2]_{\pm 1} = \pm 2$. At $\zeta_4 = i$ it is the other factor that matters: $i^{-1} = -i$, so $[2]_{\zeta_4} = 0$ and $H(\zeta_4) = 0$, whatever $\alpha$ is. $\square$

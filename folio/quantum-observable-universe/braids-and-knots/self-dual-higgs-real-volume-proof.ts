@@ -18,4 +18,7 @@ export default proof({
     ref: "qou:QOU.Knot.SelfDuality.cs_mod_period_zero_or_half",
     validation: "not_checked",
   },
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "The cited inputs (mirror formula, Mostow-Prasad, CS sign change, Neumann CS(4_1)=0, Neumann-Reid) are not formalised (moved from prose)." },
+  ],
 });
