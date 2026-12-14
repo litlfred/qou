@@ -1,0 +1,50 @@
+# Algebraic replacement for the Podleś citation in the fusion rule
+
+Owner card, 2026-12-14: *"Algebraic lemma we need"* on "Which version of Podleś should I formalize?".
+Thread "Prove the fusion rule with semisimplicity". Stacked on PR #14406.
+
+## Target lemma
+
+Let k be a field and q ∈ k with q² ≠ 1 (or q not a root of unity, if needed). Let O = O_q(SL₂) with the
+fundamental comodule V, and let π : O → H be a Hopf quotient. If End_H(V) = k, then
+End_H(V ⊗ V) = span{id, e}, where e = η∘ε is the cup–cap.
+
+This is the step that `prf:fusion-rule-semisimple` currently cites from Podleś (1995). Podleś's
+statement is for compact quantum groups (C*-algebras, real q). The lemma above is ring-level and
+covers non-compact quotients such as the quantum Borel.
+
+## Reduction
+
+V ⊗ V = 𝟙 ⊕ W as H-comodules: e is an H-map and δ is a unit. ε identifies V with V^∨, so
+Hom_H(𝟙, V⊗V) ≅ End_H(V) = k, and likewise Hom_H(V⊗V, 𝟙) ≅ k. The summand 𝟙 already uses
+these, so Hom_H(𝟙, W) = Hom_H(W, 𝟙) = 0. Hence
+
+  dim End_H(V⊗V) = 1 + dim End_H(W),
+
+and the lemma is equivalent to **End_H(W) = k** for the three-dimensional W.
+
+## Exact checks so far
+
+- **Quantum Borel** (π(c) = 0): End_H(V) = 1 and End_H(V⊗V) = 2 at generic q, at q = 1 and at
+  q = 2 (sympy, exact rank). Exploratory check, not a production probe. So the Borel quotient, which the
+  compact setting never sees, does not break the lemma.
+- **Quantum normaliser of the torus collapses for q² ≠ 1.** The classical counterexample is the
+  binary dihedral family (Q₈ among them), cut out by ab = ac = bd = cd = 0. That ideal is a Hopf
+  ideal of O_q as well. But in the quotient, multiplying ad − da = κ·bc (κ = ±(q − q⁻¹) ≠ 0) on the
+  right by b gives κ·b²c = 0, since db and ab vanish. Multiplying the determinant relation
+  ad − μ·bc = 1 by b then gives b = −μ·b²c = 0, and likewise c = 0. So at q² ≠ 1 the quantum
+  normaliser is the torus, under which V splits and End_H(V) ≠ k. At q = 1, κ = 0 and the
+  argument stops, which is where the binary dihedral groups live.
+
+## Proof plan (to formalise)
+
+1. The reduction above (ring-level, from `BridgeAFusionSemisimple`).
+2. Over an algebraically closed field, a non-scalar f ∈ End_H(W) gives a proper nonzero
+   subcomodule U ⊂ W of dimension 1 or 2 (kernel or image of f − λ).
+3. Case dim U = 1: U = k·w with w a g-semi-invariant for a group-like g ∈ H. Write out the
+   coaction on V⊗V in a, b, c, d and show, using the q-commutation relations and q² ≠ 1, that
+   either π(b) = π(c) = 0 (torus, End_H(V) ≠ k) or w ∈ k·η (excluded since w ∈ W).
+4. Case dim U = 2: dualise (W ≅ W^∨ via ε) to a one-dimensional quotient, and argue as in step 3.
+
+Steps 3–4 are the substantive part. Each is a finite computation in the eight-generator
+presentation, of the same kind as the normaliser collapse above.
