@@ -922,6 +922,7 @@ import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.ConfigurationDiscriminant
 import QOU.Core.HalfTwistPositions
 import QOU.Core.TwoTwistPositions
+import QOU.Core.BlockRotationPositions
 import QOU.Core.ConvolutionFlowFibre
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.CoordinationSurfaceDeficit
@@ -1197,6 +1198,7 @@ import QOU.Core.QStep
 import QOU.Core.QStepIdentities
 import QOU.Core.QTetFccDeficitClosedForm
 import QOU.Core.QThetaPairing
+import QOU.Core.QWalkBesselAlgebra
 import QOU.Core.QWalkDoobTransform
 import QOU.Core.QWalkHeatFactor
 import QOU.Core.QWalkKernelFactor
@@ -2440,6 +2442,7 @@ import QOU.StandardModel.ElectroweakConditionalDischarge
 import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakTriangleAndWeinbergRG
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
+import QOU.StandardModel.ElectroweakCarrierBarParts
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.StandardModel.EvenLeptonLadderS5Equivariance
 import QOU.StandardModel.FeynmanPathIntegrals
@@ -2722,6 +2725,7 @@ import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationDegree
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.RotationNontrivial
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.HalfTwist
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FarCommute
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.Conjugation
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
@@ -3724,6 +3728,9 @@ import QOU.FluidDynamics.AetherTLCellMarkovTower
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.MassTheory.MuonQuantumVolume
+import QOU.MassTheory.ConeJacksonVolume
+import QOU.Transcendental.ConeJacksonLimit
+import QOU.MassTheory.NonAbelianLatticeStokes
 import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.AssociatorChargeReflection
 import QOU.MassTheory.BridgeAClusterFactorization
@@ -3741,7 +3748,11 @@ import QOU.MassTheory.BridgeASl3Tower
 import HeckeTemperleyLieb.Sl3JimboTower
 import HeckeTemperleyLieb.Sl3ThreeBoxWeights
 import HeckeTemperleyLieb.Sl3MarkovUniqueness
+import HeckeTemperleyLieb.Sl3AltFirstColumn
+import BraidKnotOctonion.Sl3AltBlockUnits
+import BraidKnotOctonion.Sl3JimboFaithful
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
 import QOU.MassTheory.BridgeAFusionSemisimple
 import QOU.MassTheory.BridgeAFusionTLBraided
+import QOU.MassTheory.BridgeAFusionFreeness
