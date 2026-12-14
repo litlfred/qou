@@ -236,6 +236,12 @@
   },
   "computations/probes/heavy_overbinding_macroscopic/t9_linear_d.py": {
    "fit": "linear-in-D regression of residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/fcc_site_sum_ball_limit/ce_limit.py": {
+   "*": "Checks the proved limit c_E(A) -> c_fcc of prop:fcc-site-sum-ball-limit (Lean fccSiteSumBall_limit) by direct float64 lattice sums; no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_site_sum_ball_limit/madelung_coefficient.py": {
+   "*": "Numerical support for the conjectured A^(-2/3) coefficient (FCC Wigner-lattice Madelung constant, cited) in prop:fcc-site-sum-ball-limit; float64 lattice sums, no paper or Lean use of its numbers beyond the quoted table."
   }
  },
  "rust": {
