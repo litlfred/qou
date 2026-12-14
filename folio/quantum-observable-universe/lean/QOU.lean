@@ -779,6 +779,7 @@ import QOU.Confinement.EmCouplingBarParity
 import QOU.Confinement.Encounter
 import QOU.Confinement.FlavorDressing
 import QOU.Confinement.GamowTellerSpin
+import QOU.Confinement.GoldmanTucker
 import QOU.Confinement.HadronDisplay
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Confinement.HyperchargeGradingNoGo
@@ -1668,6 +1669,7 @@ import QOU.MassTheory.DoorVParityNoIdentity
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
+import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
 import QOU.MassTheory.FigureEightGluingFromMonodromy

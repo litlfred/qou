@@ -12,23 +12,23 @@ The conjecture has three claims:
        with Δ_struct LR-determined and |Δ_resid| ≤ duality_gap(β)
   T3.  duality_gap(β) = 0  (strong duality)
 
-Theorems T1 and T3 follow from standard LP theory (complementary
-slackness + finite-dim strong duality), here axiomatised as the
-`HasFiniteLPDuality` class hypothesis (AGENTS.md §3b-cond
-conditional-class exception) — Mathlib does not yet ship an
-LP-duality library; when it does, populate the class instance and
-the rest of the file is unchanged.  Theorem T2 reduces to
-**Sub-lemma 2.1** (Hecke-branching block-decomposition of ρ_λ(I)),
-which is taken as a hypothesis here (an argument is sketched in
-docs/audits/2026-05-04-sub-lemma-2-1-categorical-proof.md).  The
-Lean formalisation of Sub-lemma 2.1 itself is left as the
-`HasBranchingBlockLemma` class hypothesis (same §3b-cond pattern).
+Theorems T1 and T3 are proved for the block's partition-indexed program in
+`QOU.Confinement.GoldmanTucker` (strong duality with attainment, and Goldman–Tucker
+strict complementarity, both from the Farkas lemma
+`FinitelyGeneratedConeClosed.farkas_inequality`); `confinement_nf_partial_proof`
+at the end of this file states all three parts together.  Theorem T2 is the
+implication from Sub-lemma 2.1 (Hecke-branching block-decomposition of ρ_λ(I)),
+taken as a hypothesis, and the vanishing gap of T3.  The earlier statements
+against the library classes `HasFiniteLPDuality` / `HasStrictComplementarity`
+are kept below; `HasBranchingBlockLemma` has no instance
+(`hasBranchingBlockLemma_isEmpty`).
 
 This file is **sorry-free**: every theorem is either a direct
 consequence of definitions or a class-conditional invocation.
 -/
 
 import ToricConicOpt.LpDualityHypothesisClass
+import QOU.Confinement.GoldmanTucker
 
 /-!
 ## One LP, one duality class (repaired 2026-12-07, bean `qou-k7ra` item 7)
@@ -170,5 +170,43 @@ example : ∃ shift alphaShift deltaStruct deltaResid gap : ℝ,
     shift = alphaShift + deltaStruct + deltaResid ∧ |deltaResid| ≤ gap ∧ gap = 0 ∧
       shift ≠ 0 :=
   ⟨2, 1, 1, 0, 0, by norm_num, by norm_num, rfl, by norm_num⟩
+
+/-! ## The whole statement, for the program indexed by the partitions of `n`
+
+Parts 1 and 2 come from `QOU.Confinement.GoldmanTucker.PartitionLP.strict_complementary_optimum`
+(Farkas → strong duality with attainment → Goldman–Tucker); part 3 is
+`theorem_2_shift_decomposition_of_zero_gap` fed with the zero gap of part 1. The only
+hypothesis is `b ≥ 0`, which is in the statement of the program. -/
+
+open QOU.Confinement.GoldmanTucker.PartitionLP in
+/-- **`prop:confinement-nf-partial-proof`, all three parts.** For the program in the
+variables `t_λ`, `λ ⊢ n`, maximising `∑ c_λ t_λ` subject to `t ≥ 0`, `∑ t_λ ≤ 1` and
+`a_λ ⋅ t ≤ b_λ` with `b ≥ 0`, there are a primal optimum `t` and a dual optimum `(u, y)`
+such that
+1. (`T₃`) the duality gap is zero;
+2. (`T₁`) every `λ` whose constraint is tight at every primal optimum is in the active set
+   `{λ : y_λ > 0}`;
+3. (`T₂`) a shift decomposition `shift = α + Δ_struct + Δ_resid` with
+   `|Δ_resid| ≤ duality gap` (Sub-lemma 2.1, a hypothesis) has `shift = α + Δ_struct`. -/
+theorem confinement_nf_partial_proof (n : ℕ) (c : n.Partition → ℝ)
+    (a : n.Partition → n.Partition → ℝ) (b : n.Partition → ℝ) (hb : ∀ l, 0 ≤ b l) :
+    ∃ t u y, PrimalOptimal c a b t ∧ DualOptimal c a b u y ∧ dualityGap c b t u y = 0 ∧
+      (∀ l, (∀ t', PrimalOptimal c a b t' → Tight a b t' l) → l ∈ activeSet y) ∧
+      ∀ shift alphaShift deltaStruct deltaResid : ℝ,
+        shift = alphaShift + deltaStruct + deltaResid →
+        |deltaResid| ≤ dualityGap c b t u y → shift = alphaShift + deltaStruct := by
+  obtain ⟨t, u, y, ht, hy, hgap, hact⟩ := strict_complementary_optimum (c := c) (a := a) hb
+  exact ⟨t, u, y, ht, hy, hgap, hact, fun shift α δs δr hdec hres =>
+    (theorem_2_shift_decomposition_of_zero_gap shift α δs δr _ hdec hres hgap).2⟩
+
+open QOU.Confinement.GoldmanTucker.PartitionLP in
+/-- The "in particular" of part 2: a Wedderburn maximiser `lamStar` whose constraint is
+tight at every primal optimum is in the active set of the dual optimum of
+`confinement_nf_partial_proof`. -/
+theorem maximizer_mem_activeSet (n : ℕ) (c : n.Partition → ℝ)
+    (a : n.Partition → n.Partition → ℝ) (b : n.Partition → ℝ) (hb : ∀ l, 0 ≤ b l) :
+    ∃ u y, DualOptimal c a b u y ∧ ∀ lamStar : n.Partition,
+      (∀ t', PrimalOptimal c a b t' → Tight a b t' lamStar) → 0 < y lamStar :=
+  tight_everywhere_mem_activeSet (c := c) (a := a) hb
 
 end QOU.BraidKnot.ConfinementNFPartial
