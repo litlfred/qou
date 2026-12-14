@@ -15,7 +15,7 @@ export default conjecture({
     "Uniform per-level binding bound $|\\Delta^{(n)}(\\varrho)| \\le \\Delta_{\\max}(\\varrho)$ for the brane tower",
   lean: {
     ref: "qou:BraidKnotOctonion.JetTowerUniformDeltaMax",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:jet-tower-convergence",
