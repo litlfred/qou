@@ -1196,6 +1196,24 @@
         "reviewed_sha": "dfc83932883eadee6bfe8ec1ca2a298e3a6ff6ad",
         "evidence": "hoefsmit-seminormal-form.lean:2 header title still 'Hoefsmit seminormal matrices as R-matrix evaluations in H_n(q)'; hoefsmit-seminormal-form-proof.ts:5 proof title same R-matrix claim, which neither statement nor proof establishes; .lean:4-5 asserts general-λ representation without marking it cited. Statement (i) cited (Ram Thms 3.22-3.23, Hoefsmit 2.3.1), (ii) offdiag_product:336 + HoefsmitOrth42 hoefsmitBlock_quadratic_and_intertwine, (iii) HoefsmitH3.braid:394/hecke_sigma1/2/real_instance all compile, std axioms; figure_eight docstring fixed.",
         "notes": "Math is right; R-matrix overclaim survives in Lean header and proof title."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "82ca75cde97a",
+          "lean": "fae937c9b4ed",
+          "lean_statement": "cd2d17ab4ca7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14d",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:02.472Z",
+        "reviewed_sha": "87100febc2362665c59eb9c84e98d1e60f012c92",
+        "evidence": ".lean:1-8 header 'checked on H_3(q)', general-lambda 'cited ... not formalised here' (no R-matrix claim); .lean:323 general-lambda cited Hoefsmit Thm 2.3.1 / Ram 3.22-3.23; proof.ts:95 title no 'R-matrix evaluations'; proof.md:99-103 part (i) 'We use it as cited'; proof.md:158 R-matrix remark limited to l(lambda)<=2, :184-185 likewise; .lean:337-431 offdiag_product, entries_hoefsmit, trace_block, hecke_sigma1/2, braid, real_instance match proof.md (ii)-(iii)",
+        "notes": "Prior defects fixed; (i) cited via provedIn, (ii)-(iii) proved in ring-first Lean consistent with narrative. Nit: statement (i) writes H_n(R,q) without defining R."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2179,6 +2197,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:33:04.651Z",
+  "updated_at": "2026-12-14T14:35:02.472Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
