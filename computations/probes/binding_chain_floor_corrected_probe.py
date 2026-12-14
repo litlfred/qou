@@ -159,7 +159,7 @@ def c0(A: int) -> mp.mpf:
 
 
 def delta_tr(Z: int, N: int, q) -> mp.mpf:
-    ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=50, q=q)
+    ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=50, q=q, max_rows=2)
     return tf - ta
 
 

@@ -557,7 +557,7 @@ def compute_tr_m_via_branching(
                  else mp.mpf(str(q_val)))
         try:
             tr_atom_mp, _tr_free, _chi, _wall = tr_m_atom_zn(
-                Z, N, dps=mp.mp.dps, q=q_arg)
+                Z, N, dps=mp.mp.dps, q=q_arg, max_rows=2)
         except ValueError as e:
             # CORRECTED 2026-08-23 (bean `qou-e58e`): this comment used to
             # say the word is "q0-baked" and can only re-lift at q0. That is

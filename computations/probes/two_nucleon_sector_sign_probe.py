@@ -136,7 +136,7 @@ def main() -> int:
         print(f"  (transfer trace unavailable: {exc})")
     else:
         for lbl, Z, N, key, nat, nat_bound in SYSTEMS:
-            ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+            ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
             raw = float(alpha * mp.log(tf / ta))
             print(f"  {lbl:<15} B_exact_raw = {raw:>+9.4f} MeV"
                   f"   {'(still bound)' if raw > 0 else '(unbound)'}")

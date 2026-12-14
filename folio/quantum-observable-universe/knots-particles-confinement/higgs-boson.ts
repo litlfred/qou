@@ -6,5 +6,5 @@ export default definition({
   tags: ["higgs", "boson", "torus-link", "braid-word"],
   defines: ["higgs-boson"],
   lean: { ref: "qou:QOU.StandardModel.Particles.higgsBosonWord", validation: "not_checked" },
-  uses: [],
+  uses: ["conj:electroweak-higgs-torus-link-triplet"],
 });
