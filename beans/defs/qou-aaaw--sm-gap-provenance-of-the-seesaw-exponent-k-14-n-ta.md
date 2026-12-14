@@ -1,5 +1,6 @@
 ---
 # qou-aaaw
+$schema: bean/1.0.0
 title: 'SM gap: provenance of the seesaw exponent k = 14 (N-table F2, labelled Fit)'
 status: todo
 type: task

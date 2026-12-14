@@ -1,5 +1,6 @@
 ---
 # qou-tnur
+$schema: bean/1.0.0
 title: 'Diatomic lead: Tait edge weights from jet/GS filtration, relabelling and cable averages'
 status: completed
 type: task

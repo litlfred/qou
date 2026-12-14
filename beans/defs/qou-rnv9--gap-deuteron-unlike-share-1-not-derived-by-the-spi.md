@@ -1,5 +1,6 @@
 ---
 # qou-rnv9
+$schema: bean/1.0.0
 title: 'GAP: deuteron unlike share 1 not derived by the spin-isospin split (PR 14128)'
 status: todo
 type: task

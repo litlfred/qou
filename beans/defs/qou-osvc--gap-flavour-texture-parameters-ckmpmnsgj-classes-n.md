@@ -1,5 +1,6 @@
 ---
 # qou-osvc
+$schema: bean/1.0.0
 title: 'GAP: flavour texture parameters (CKM/PMNS/GJ classes) need named premises'
 status: in-progress
 type: task

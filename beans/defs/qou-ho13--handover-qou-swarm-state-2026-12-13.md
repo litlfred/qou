@@ -1,5 +1,6 @@
 ---
 # qou-ho13
+$schema: bean/1.0.0
 title: 'Handover: QOU swarm state (2026-12-13; each thread keeps its own section)'
 status: in-progress
 type: task

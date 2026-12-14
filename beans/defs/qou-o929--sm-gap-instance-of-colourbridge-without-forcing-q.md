@@ -1,5 +1,6 @@
 ---
 # qou-o929
+$schema: bean/1.0.0
 title: 'SM gap: instance of ColourBridge without forcing q = 1'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-f6am
+$schema: bean/1.0.0
 title: 'Diatomic lead: period factor (p-1)/r underived'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hkm8
+$schema: bean/1.0.0
 title: 'SM gap: electron-vertex tower-stability criterion C2 (g = 2 stable) (N-table F12)'
 status: todo
 type: task

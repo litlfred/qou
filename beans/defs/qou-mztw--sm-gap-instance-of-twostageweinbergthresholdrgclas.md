@@ -1,5 +1,6 @@
 ---
 # qou-mztw
+$schema: bean/1.0.0
 title: 'SM gap: instance of TwoStageWeinbergThresholdRGClass, with its free log-lengths and multiplet counts (N-table F6)'
 status: todo
 type: task

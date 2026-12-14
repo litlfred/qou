@@ -1,5 +1,6 @@
 ---
 # qou-5e3y
+$schema: bean/1.0.0
 title: 'SM gap: fused vertex words for g g g and g g g g'
 status: in-progress
 type: task

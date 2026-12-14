@@ -1,5 +1,6 @@
 ---
 # qou-r127
+$schema: bean/1.0.0
 title: 'SM gap: replace the empirical hypothesis 127 < invAEM in sm_orderedRing_rg_threshold_obstructions'
 status: completed
 type: task

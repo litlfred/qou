@@ -1,5 +1,6 @@
 ---
 # qou-u5ud
+$schema: bean/1.0.0
 title: 'SM gap (named choice N24): derive or justify "attractive tower term (one sign bit)"'
 status: todo
 type: task

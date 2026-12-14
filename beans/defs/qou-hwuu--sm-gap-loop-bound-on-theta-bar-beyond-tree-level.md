@@ -1,5 +1,6 @@
 ---
 # qou-hwuu
+$schema: bean/1.0.0
 title: 'SM gap: loop bound on theta-bar beyond tree level'
 status: todo
 type: task

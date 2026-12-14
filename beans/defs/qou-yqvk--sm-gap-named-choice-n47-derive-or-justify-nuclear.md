@@ -1,5 +1,6 @@
 ---
 # qou-yqvk
+$schema: bean/1.0.0
 title: 'SM gap (named choice N47): derive or justify "nuclear length = pion Compton length (rests on CAL-3)"'
 status: todo
 type: task

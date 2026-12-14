@@ -1,5 +1,6 @@
 ---
 # qou-z4wf
+$schema: bean/1.0.0
 title: 'Strong-CP and colour-bridge classes: drop EDM input, U_q colour bridge'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-051k
+$schema: bean/1.0.0
 title: 'SM gap (named choice N32): derive or justify "antiparticles at q^-1"'
 status: in-progress
 type: task

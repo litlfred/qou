@@ -1,5 +1,6 @@
 ---
 # qou-jaj4
+$schema: bean/1.0.0
 title: 'GAP: units survey remaining gaps - step length in metres (M3) and charge unit (M5)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4iop
+$schema: bean/1.0.0
 title: 'EPIC: SM closure, every gap derived, instantiated or named'
 status: todo
 type: epic

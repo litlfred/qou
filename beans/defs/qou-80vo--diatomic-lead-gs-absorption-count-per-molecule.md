@@ -1,5 +1,6 @@
 ---
 # qou-80vo
+$schema: bean/1.0.0
 title: 'Diatomic lead: GS absorption count per molecule'
 status: todo
 type: task

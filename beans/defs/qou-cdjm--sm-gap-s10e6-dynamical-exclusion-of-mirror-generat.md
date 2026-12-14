@@ -1,5 +1,6 @@
 ---
 # qou-cdjm
+$schema: bean/1.0.0
 title: 'SM gap (S10/E6): dynamical exclusion of mirror generations and vector-like 5 + 5bar'
 status: todo
 type: task

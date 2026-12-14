@@ -1,5 +1,6 @@
 ---
 # qou-mr0u
+$schema: bean/1.0.0
 title: Derive the electroweak threshold M_R / M_U (sin^2 theta_W running scale) instead of listing candidates
 status: in-progress
 type: task

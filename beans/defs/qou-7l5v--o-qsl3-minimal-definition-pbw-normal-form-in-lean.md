@@ -1,5 +1,6 @@
 ---
 # qou-7l5v
+$schema: bean/1.0.0
 title: 'O_q(SL3): minimal definition + PBW normal form in Lean (base for SU(3) Haar rows)'
 status: todo
 type: task

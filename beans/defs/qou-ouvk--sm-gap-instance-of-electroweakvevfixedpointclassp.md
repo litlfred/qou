@@ -1,5 +1,6 @@
 ---
 # qou-ouvk
+$schema: bean/1.0.0
 title: 'SM gap: instance of ElectroweakVevFixedPointClassP and the vev complexity N_v (N-table F1)'
 status: todo
 type: task

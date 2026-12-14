@@ -1,5 +1,6 @@
 ---
 # qou-gp0a
+$schema: bean/1.0.0
 title: 'SM gap (named choice N43): derive or justify "spin-orbit radial normalisation class"'
 status: todo
 type: task

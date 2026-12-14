@@ -1,5 +1,6 @@
 ---
 # qou-apwi
+$schema: bean/1.0.0
 title: Formalise Schur–Weyl commutant on (K^3)^{⊗3} (instance of SchurWeylCommutant)
 status: todo
 type: task

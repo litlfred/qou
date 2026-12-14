@@ -1,5 +1,6 @@
 ---
 # qou-0qdl
+$schema: bean/1.0.0
 title: 'SM gap (rows 2, 3, 5-10, 33): 4D continuum limit of the gauge and fermion kinetic actions'
 status: todo
 type: task

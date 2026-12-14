@@ -1,5 +1,6 @@
 ---
 # qou-ese5
+$schema: bean/1.0.0
 title: 'Result-completeness: main-equivalence (Leitner Thm 1.0.1) needs the two natural isomorphisms written and formalised'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-mib7
+$schema: bean/1.0.0
 title: 'Diatomic bond length and spectroscopic constants: derivation leads (issue 13793)'
 status: todo
 type: epic

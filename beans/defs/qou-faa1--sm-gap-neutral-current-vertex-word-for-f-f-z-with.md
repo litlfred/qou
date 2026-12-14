@@ -1,5 +1,6 @@
 ---
 # qou-faa1
+$schema: bean/1.0.0
 title: 'SM gap: neutral-current vertex word for f f Z, with the vector/axial split'
 status: todo
 type: task

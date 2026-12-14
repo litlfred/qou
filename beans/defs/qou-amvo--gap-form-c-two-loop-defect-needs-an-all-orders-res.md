@@ -1,5 +1,6 @@
 ---
 # qou-amvo
+$schema: bean/1.0.0
 title: 'GAP: Form C two-loop defect needs an all-orders resummation premise (H-resum)'
 status: todo
 type: task

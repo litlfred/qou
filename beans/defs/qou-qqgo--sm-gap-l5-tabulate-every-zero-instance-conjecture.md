@@ -1,5 +1,6 @@
 ---
 # qou-qqgo
+$schema: bean/1.0.0
 title: 'SM gap (L5): tabulate every zero-instance conjecture class behind the SM rows'
 status: completed
 type: task

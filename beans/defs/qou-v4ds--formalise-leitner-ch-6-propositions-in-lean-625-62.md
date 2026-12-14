@@ -1,5 +1,6 @@
 ---
 # qou-v4ds
+$schema: bean/1.0.0
 title: Formalise Leitner Ch. 6 propositions in Lean (6.2.5, 6.2.9, 6.3.1-6.3.3)
 status: todo
 type: task

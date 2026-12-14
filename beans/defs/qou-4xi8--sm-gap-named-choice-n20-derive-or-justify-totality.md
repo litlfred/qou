@@ -1,5 +1,6 @@
 ---
 # qou-4xi8
+$schema: bean/1.0.0
 title: 'SM gap (named choice N20): derive or justify "totality across the Borromean Markov zero"'
 status: todo
 type: task

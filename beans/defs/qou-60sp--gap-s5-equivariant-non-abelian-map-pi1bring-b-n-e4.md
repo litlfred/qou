@@ -1,5 +1,6 @@
 ---
 # qou-60sp
+$schema: bean/1.0.0
 title: 'GAP: S5-equivariant non-abelian map pi1(Bring) -> B_n (E4 follow-up)'
 status: todo
 type: task

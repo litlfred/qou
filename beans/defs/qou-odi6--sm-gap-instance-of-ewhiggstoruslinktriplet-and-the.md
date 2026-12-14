@@ -1,5 +1,6 @@
 ---
 # qou-odi6
+$schema: bean/1.0.0
 title: 'SM gap: instance of EWHiggsTorusLinkTriplet, and the weak carrier reading T(2,4) versus T(3,5) (ledger C6)'
 status: in-progress
 type: task

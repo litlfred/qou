@@ -1,5 +1,6 @@
 ---
 # qou-zslg
+$schema: bean/1.0.0
 title: 'GAP: no computed proton decay width; tau_p >~ 10^34 yr is the experimental bound restated'
 status: todo
 type: task

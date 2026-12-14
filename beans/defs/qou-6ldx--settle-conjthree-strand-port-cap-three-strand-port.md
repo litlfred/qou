@@ -1,5 +1,6 @@
 ---
 # qou-6ldx
+$schema: bean/1.0.0
 title: 'Settle conj:three-strand-port-cap: Three-strand port cap of the production binding'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-kr86
+$schema: bean/1.0.0
 title: 'SM gap: instance of HeavyQuarkGeorgiJarlskogBridgeClass and the coefficient c10 (N-table F11)'
 status: todo
 type: task

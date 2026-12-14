@@ -1,5 +1,6 @@
 ---
 # qou-a43z
+$schema: bean/1.0.0
 title: 'SM gap (row 36): instance or refutation of PhysicsSmCompletenessAgainstQouQuestion'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1504
+$schema: bean/1.0.0
 title: 'Result-completeness scope mismatches left: buchberger, skewed-biderivation, integration, cohomologous, rank-divisible-by-four, q-gl-obstruction-calc, q-hecke-eigenvalue'
 status: todo
 type: task

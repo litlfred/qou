@@ -1,5 +1,6 @@
 ---
 # qou-8sx5
+$schema: bean/1.0.0
 title: 'Diatomic lead: follow-on paper remark for fusion-graph Laplacian'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-esvm
+$schema: bean/1.0.0
 title: 'SM gap (L1): graded Molien/Hilbert series with Weyl integration for SU(2), SU(3)'
 status: todo
 type: task

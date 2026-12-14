@@ -1,5 +1,6 @@
 ---
 # qou-ni4b
+$schema: bean/1.0.0
 title: 'GAP: SU(3) colour action on the QOU three-strand Hecke state space — abstract module exists, framework-native action open'
 status: todo
 type: task

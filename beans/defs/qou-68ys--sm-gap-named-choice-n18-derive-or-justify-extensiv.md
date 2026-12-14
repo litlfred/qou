@@ -1,5 +1,6 @@
 ---
 # qou-68ys
+$schema: bean/1.0.0
 title: 'SM gap (named choice N18): derive or justify "extensivity"'
 status: todo
 type: task

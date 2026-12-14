@@ -1,5 +1,6 @@
 ---
 # qou-4mo9
+$schema: bean/1.0.0
 title: 'SM gap (named choice N44): derive or justify "few-cell bond edge-share crossover"'
 status: todo
 type: task

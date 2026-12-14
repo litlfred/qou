@@ -1,5 +1,6 @@
 ---
 # qou-qaq2
+$schema: bean/1.0.0
 title: 'SM gap (ledger C2/E9): eightfold intro row still shows odd windings {3,5,7}; N5 is the even ladder T(2,2g)'
 status: todo
 type: task

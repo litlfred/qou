@@ -1,5 +1,6 @@
 ---
 # qou-m6pc
+$schema: bean/1.0.0
 title: 'Diatomic lead: bound weight W as Gibbs factor of a bonded pair'
 status: todo
 type: task

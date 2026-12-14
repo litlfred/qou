@@ -1,5 +1,6 @@
 ---
 # qou-cm42
+$schema: bean/1.0.0
 title: 'SM gap (named choice N28): derive or justify "coframe soldering of gravity"'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wja6
+$schema: bean/1.0.0
 title: 'SM gap: remove the measured EDM bound from StrongCPNearestNeighborSU3Class'
 status: todo
 type: task

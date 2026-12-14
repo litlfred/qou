@@ -1,5 +1,6 @@
 ---
 # qou-03xy
+$schema: bean/1.0.0
 title: 'SM gap (ledger C7): beans qou-h1e0 and qou-brng are completed while the strong deficit and saturated-fraction kernel stay open'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6tx5
+$schema: bean/1.0.0
 title: 'SM gap (rows 5-20): Lean operator definitions for the fermion kinetic and gauge-current rows'
 status: todo
 type: task

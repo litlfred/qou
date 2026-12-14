@@ -1,5 +1,6 @@
 ---
 # qou-v1me
+$schema: bean/1.0.0
 title: 'SM gap: four electroweak quartic vertices WWWW, WWgammagamma, WWgammaZ, WWZZ'
 status: in-progress
 type: task

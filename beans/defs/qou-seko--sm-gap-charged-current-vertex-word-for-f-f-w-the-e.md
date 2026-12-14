@@ -1,5 +1,6 @@
 ---
 # qou-seko
+$schema: bean/1.0.0
 title: 'SM gap: charged-current vertex word for f f'' W, the exponent 2 and the contact range'
 status: todo
 type: task

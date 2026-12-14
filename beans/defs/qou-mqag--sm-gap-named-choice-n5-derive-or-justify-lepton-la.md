@@ -1,5 +1,6 @@
 ---
 # qou-mqag
+$schema: bean/1.0.0
 title: 'SM gap (named choice N5): derive or justify "lepton ladder T(2,2g) and its genus-shift pairing m = g+1"'
 status: in-progress
 type: task

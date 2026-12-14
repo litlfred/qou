@@ -1,5 +1,6 @@
 ---
 # qou-lpa6
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:chirality-writhe-ribbon-derivation (provedIn mathas1999)
 status: todo
 type: task

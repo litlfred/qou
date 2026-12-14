@@ -1,5 +1,6 @@
 ---
 # qou-6lg3
+$schema: bean/1.0.0
 title: 'SM gap: gravity cell value S_cell = (q-1)^2/q^3, the Planck-clock dilation lambda and the E0 step energy (N-table F14)'
 status: in-progress
 type: task

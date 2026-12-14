@@ -1,5 +1,6 @@
 ---
 # qou-943d
+$schema: bean/1.0.0
 title: Restate U_q(sl3) fundamental-rep Lean files over Module.End (matrix-use ratchet admit follow-up)
 status: todo
 type: task

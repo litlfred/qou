@@ -1,5 +1,6 @@
 ---
 # qou-pe7z
+$schema: bean/1.0.0
 title: 'SM gap (named choice N1): derive or justify "four-term photon"'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-50aa
+$schema: bean/1.0.0
 title: 'SM gap (rows 31, 32, 35): scale origins of the Pati-Salam d=6 contact, the 3N cumulant, and an observable for the chiral pressure'
 status: todo
 type: task

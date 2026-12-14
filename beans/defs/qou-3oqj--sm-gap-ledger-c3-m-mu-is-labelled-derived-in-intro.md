@@ -1,5 +1,6 @@
 ---
 # qou-3oqj
+$schema: bean/1.0.0
 title: 'SM gap (ledger C3): m_mu is labelled derived in intro rows 24/29 and Conditional on the scorecard'
 status: todo
 type: task

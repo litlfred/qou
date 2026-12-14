@@ -1,5 +1,6 @@
 ---
 # qou-huev
+$schema: bean/1.0.0
 title: 'SM gap: Higgs-gauge vertex words H W W, H Z Z, H H W W, H H Z Z and the custodial relation rho = 1'
 status: in-progress
 type: task

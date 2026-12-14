@@ -1,5 +1,6 @@
 ---
 # qou-8nat
+$schema: bean/1.0.0
 title: 'SM gap: PMNS generator pair (t1, t2), Dirac masses m_D,i and the tri-bimaximal pattern (N-table F10)'
 status: todo
 type: task

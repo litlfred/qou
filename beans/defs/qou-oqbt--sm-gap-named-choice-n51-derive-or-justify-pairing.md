@@ -1,5 +1,6 @@
 ---
 # qou-oqbt
+$schema: bean/1.0.0
 title: 'SM gap (named choice N51): derive or justify "pairing gaps 27/26, 33/26 E_TD at a chamber point"'
 status: todo
 type: task

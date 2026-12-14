@@ -1,5 +1,6 @@
 ---
 # qou-bcuu
+$schema: bean/1.0.0
 title: 'SM gap: the factor 4 in m_nu2/m_nu3 = 4 h0^2 (N-table F3)'
 status: todo
 type: task

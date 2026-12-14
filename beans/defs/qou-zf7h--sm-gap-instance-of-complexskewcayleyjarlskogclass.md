@@ -1,5 +1,6 @@
 ---
 # qou-zf7h
+$schema: bean/1.0.0
 title: 'SM gap: instance of ComplexSkewCayleyJarlskogClass and the CKM texture parameters a_u, a_d, c_d, w_23 (N-table F9)'
 status: todo
 type: task

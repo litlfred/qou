@@ -1,5 +1,6 @@
 ---
 # qou-tmrx
+$schema: bean/1.0.0
 title: 'SM gap: vertex graph completeness P3/P5/P6 and the strand bound N (N-table F13)'
 status: todo
 type: task

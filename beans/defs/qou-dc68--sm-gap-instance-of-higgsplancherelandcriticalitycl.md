@@ -1,5 +1,6 @@
 ---
 # qou-dc68
+$schema: bean/1.0.0
 title: 'SM gap: instance of HiggsPlancherelAndCriticalityClass and the Higgs prefactor 1/6 (N-table F4)'
 status: todo
 type: task

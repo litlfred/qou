@@ -1,5 +1,6 @@
 ---
 # qou-kewy
+$schema: bean/1.0.0
 title: 'SM gap (named choice N50): derive or justify "Nilsson D_N = 11/500 (rounded literature fit)"'
 status: todo
 type: task

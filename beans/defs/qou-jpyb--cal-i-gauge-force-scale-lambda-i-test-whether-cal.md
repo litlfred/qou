@@ -1,5 +1,6 @@
 ---
 # qou-jpyb
+$schema: bean/1.0.0
 title: 'CAL_i <-> gauge force scale Lambda_i: test whether CAL-3 (m_pi) sets alpha_s'
 status: in-progress
 type: task

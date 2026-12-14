@@ -1,5 +1,6 @@
 ---
 # qou-4b84
+$schema: bean/1.0.0
 title: 'SM gap: gamma-Z mixing has no object'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8zve
+$schema: bean/1.0.0
 title: 'SM gap (ledger C9): W36 witness precision metadata and provenance hash disagree'
 status: todo
 type: task

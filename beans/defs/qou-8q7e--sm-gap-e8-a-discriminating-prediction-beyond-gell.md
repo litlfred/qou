@@ -1,5 +1,6 @@
 ---
 # qou-8q7e
+$schema: bean/1.0.0
 title: 'SM gap (E8): a discriminating prediction beyond Gell-Mann-Okubo'
 status: todo
 type: task

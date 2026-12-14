@@ -1,5 +1,6 @@
 ---
 # qou-79ra
+$schema: bean/1.0.0
 title: 'SM gap: flavour-changing neutral currents (tree-level absence, GIM)'
 status: todo
 type: task

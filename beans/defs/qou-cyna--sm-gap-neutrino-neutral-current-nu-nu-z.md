@@ -1,5 +1,6 @@
 ---
 # qou-cyna
+$schema: bean/1.0.0
 title: 'SM gap: neutrino neutral current nu nu Z'
 status: todo
 type: task

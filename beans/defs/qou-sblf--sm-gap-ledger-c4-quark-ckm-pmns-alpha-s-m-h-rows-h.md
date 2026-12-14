@@ -1,5 +1,6 @@
 ---
 # qou-sblf
+$schema: bean/1.0.0
 title: 'SM gap (ledger C4): quark, CKM, PMNS, alpha_s, m_H rows have no named conjecture or stale bean bodies'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ov94
+$schema: bean/1.0.0
 title: 'SM gap: exponent a in the electromagnetic factor q^(a Q1 Q2) (N-table F8)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-aemx
+$schema: bean/1.0.0
 title: The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)
 status: todo
 type: task

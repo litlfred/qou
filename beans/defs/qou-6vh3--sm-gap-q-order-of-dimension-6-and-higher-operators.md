@@ -1,5 +1,6 @@
 ---
 # qou-6vh3
+$schema: bean/1.0.0
 title: 'SM gap: q-order of dimension-6 and higher operators'
 status: todo
 type: task

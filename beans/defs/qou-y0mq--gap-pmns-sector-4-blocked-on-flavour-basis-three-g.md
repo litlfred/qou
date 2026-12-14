@@ -1,5 +1,6 @@
 ---
 # qou-y0mq
+$schema: bean/1.0.0
 title: 'GAP: PMNS sector (4) — blocked on flavour basis + three-generation structure'
 status: todo
 type: task

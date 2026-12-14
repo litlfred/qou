@@ -1,5 +1,6 @@
 ---
 # qou-zazc
+$schema: bean/1.0.0
 title: 'SM gap: instance of BringA4SeesawPMNSClass'
 status: todo
 type: task

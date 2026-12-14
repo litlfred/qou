@@ -1,5 +1,6 @@
 ---
 # qou-muuc
+$schema: bean/1.0.0
 title: 'SM gap: two-loop coefficient delta of the alpha_EM ladder, and the instance of AlphaEmTwoLoopBlochSchwingerClass (N-table F7)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nqnx
+$schema: bean/1.0.0
 title: 'Lead tracker: basis-free confinement level, ribbon twist jets, braided Cartan (PR 13853)'
 status: in-progress
 type: epic
