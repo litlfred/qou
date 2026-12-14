@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8b9fa9868258",
+          "ts": "92d561b5c25b",
+          "lean": "a19e617f6b11",
+          "lean_statement": "394921e60239"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:blind-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T22:58:14.047Z",
+        "reviewed_sha": "2a5e998e02e1a45fc611b3e2be8595b060a3385b",
+        "evidence": "Lean MathlibExt.MugerCentre.vacuum_restriction (MugerCentre.lean:216-224) matches the .md item by item. vacIn=(rho_X)^-1 >> X◁eta = iota, vacOut = X◁eps >> rho_X = pi, vacuumRestrict F = vacIn>>F>>vacOut = pi∘F∘iota. Split vacuum eta>>eps=𝟙 = eps∘eta=id. Item 2: Lean r((f▷Y)>>F>>(g▷Y)) = f>>rF>>g is .md r((g⊗Y)∘F∘(f⊗Y)) = g∘r(F)∘f (left/right placement correct). Item 3: StabilisesVacuum (vacIn>>F = g>>vacIn) is F∘iota = iota∘h; conclusion r(F>>G)=rF>>rG is r(G∘F)=r(G)∘r(F). Item 4: doubleBraiding = (β_X Y).hom>>(β_Y X).hom = β_{Y,X}∘β_{X,Y}. Non-vacuous: genuine equations, no sorry/axiom/native_decide in file; item 2 needs no hv in Lean and none in prose. Narrative proof explains via retract pi∘iota=id, interchange slides, stabiliser, braiding-with-unit = unitor; no wrong step (minor: in (4) the appeal to (3) is redundant since r(D)=pi∘D∘iota=pi∘iota directly, but not incorrect). Not compiled in this review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T22:58:14.047Z"
+}

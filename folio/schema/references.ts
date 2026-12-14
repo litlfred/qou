@@ -654,6 +654,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "atiyah1978" },
 
   { id: "jimbo1986" },
+  { id: "crampe-poulain-dandecy2020" },
+  { id: "ariki-terasoma-yamada1993" },
 
   { id: "gellmann1962" },
 
@@ -1096,6 +1098,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+
+  // ── Cromwell 1989 ─────────────────────────────────────────────
+  { id: "cromwell1989" },
 
   // ── Murphy 1992 ───────────────────────────────────────────────
   { id: "murphy1992" },
@@ -3443,6 +3448,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "huygens1690" },
   { id: "landau1976mechanics" },
   { id: "firestone1933" },
+  { id: "landauer1970" },
+  { id: "buttiker1986" },
+  { id: "datta1995" },
+  { id: "beenakker1997" },
+  { id: "giannozzi2009" },
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
@@ -3524,6 +3534,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cottingham1963" },
   { id: "foot1994" },
   { id: "franks1987" },
+  // 2026-12-13: MFW equality case and Morton-inequality application (upload light ingest).
+  { id: "gonzalez-meneses-manchon2013" },
+  { id: "brittenham-jensen2006" },
   { id: "geck2000" },
   { id: "harrison2002" },
   { id: "joyal1993" },
@@ -3702,6 +3715,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "augustine-confessions" },
   // Electrical networks (chapter quantum-networks-and-entanglement, F7, 2026-11-30)
   { id: "weyl1923" },
+  { id: "henning-lu-melia-murayama2017a" },
+  { id: "henning-lu-melia-murayama2017b" },
+  { id: "hochster1972" },
+  { id: "hochster-roberts1974" },
+  { id: "anderson1992-bicomplex" },
+  { id: "giachetta-mangiarotti-sardanashvily2000" },
+  { id: "barnich-brandt-henneaux2000" },
   { id: "kennelly1899" },
   { id: "curtis-ingerman-morrow1998" },
   { id: "dorfler-bullo2013" },
@@ -4216,6 +4236,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "diekert-rozenberg1995" },
   { id: "elrifai-morton1994" },
   { id: "diekert1990" },
+  // 2026-12-13: trace-monoid gluing, string diagrams, measures (upload light ingest).
+  { id: "diekert-metivier1997" },
+  { id: "earnshaw-sobocinski2023" },
+  { id: "abbes2022" },
   { id: "birkhoff1937" },
   { id: "nielsen-plotkin-winskel1981" },
   { id: "johnstone2002" },

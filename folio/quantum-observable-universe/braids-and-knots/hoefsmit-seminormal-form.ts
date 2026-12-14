@@ -14,7 +14,7 @@ export default proposition({
   title:
     "Hoefsmit seminormal matrices as $R$-matrix evaluations in $H_n(q)$",
   lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_seminormal_form",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
   ],
