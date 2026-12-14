@@ -197,6 +197,80 @@ theorem exists_least_fixedPoint (h : Admissible ch p Δ D) (hD : 2 ≤ D) :
       funext l; apply Subtype.ext; show selfEnergy ch p Δ s' l = s' l; rw [hfix']
     exact OrderHom.lfp_le_fixed f hb' μ
 
+/-! ### The graph-Laplacian pivot has no fixed point on a branching tower
+
+Kron reduction of the graph Laplacian pivots on the vertex degree. In the star at `μ`, the leaf
+`λ` has conductance `1` to its own children and `p_{μλ}` to `μ`, so its pivot is `1 + p_{μλ}`,
+which lies in `(1, 2]`, below the bound of `exists_least_fixedPoint`. The next theorem shows the
+bound is not an artefact of the proof: with this pivot, a tower that branches once (a vertex with
+two children of positive conductance, which itself has a parent) has no fixed point with all
+shifted pivots positive. -/
+
+theorem lowerBound_laplacian (ch : V → Finset V) (p : V → V → ℝ) (hp : ∀ μ l, 0 ≤ p μ l)
+    (hsum : ∀ μ, ∑ l ∈ ch μ, p μ l = 1) (s : V → ℝ)
+    (hfix : selfEnergy ch p (fun μ l => 1 + p μ l) s = s)
+    (hpos : ∀ μ, ∀ l ∈ ch μ, 0 < 1 + p μ l - s l) :
+    ∀ (k : ℕ) (μ : V), (k : ℝ) / (k + 1) ≤ s μ
+  | 0, μ => by
+    rw [← hfix]
+    simp only [Nat.cast_zero, zero_div]
+    exact sum_nonneg fun l hl => div_nonneg (hp μ l) (hpos μ l hl).le
+  | k + 1, μ => by
+    have ih := lowerBound_laplacian ch p hp hsum s hfix hpos k
+    have hk : (0 : ℝ) < 2 - (k : ℝ) / (k + 1) := by
+      rw [sub_pos, div_lt_iff₀ (by positivity)]; linarith
+    rw [← hfix]
+    have hterm : ∀ l ∈ ch μ, p μ l / (2 - (k : ℝ) / (k + 1)) ≤ p μ l / (1 + p μ l - s l) := by
+      intro l hl
+      have hpl : p μ l ≤ 1 := by
+        rw [← hsum μ]; exact single_le_sum (fun j _ => hp μ j) hl
+      exact div_le_div_of_nonneg_left (hp μ l) (hpos μ l hl) (by linarith [ih l])
+    refine le_trans ?_ (sum_le_sum hterm)
+    rw [show ∑ l ∈ ch μ, p μ l / (2 - (k : ℝ) / (k + 1)) =
+        (∑ l ∈ ch μ, p μ l) / (2 - (k : ℝ) / (k + 1)) by
+      simp only [div_eq_mul_inv, ← sum_mul], hsum μ]
+    rw [div_le_div_iff₀ (by positivity) hk]
+    push_cast
+    field_simp
+    ring_nf
+    nlinarith
+
+theorem one_le_laplacian (ch : V → Finset V) (p : V → V → ℝ) (hp : ∀ μ l, 0 ≤ p μ l)
+    (hsum : ∀ μ, ∑ l ∈ ch μ, p μ l = 1) (s : V → ℝ)
+    (hfix : selfEnergy ch p (fun μ l => 1 + p μ l) s = s)
+    (hpos : ∀ μ, ∀ l ∈ ch μ, 0 < 1 + p μ l - s l) (μ : V) : 1 ≤ s μ := by
+  by_contra h
+  push_neg at h
+  obtain ⟨k, hk⟩ := exists_nat_one_div_lt (sub_pos.mpr h)
+  have := lowerBound_laplacian ch p hp hsum s hfix hpos k μ
+  have e : (k : ℝ) / (k + 1) = 1 - 1 / (k + 1) := by field_simp; ring
+  linarith
+
+/-- **No fixed point for the Laplacian pivot.** If some vertex `μ₀` has a parent and two distinct
+children of positive conductance, the self-consistent equation with pivot `1 + p_{μλ}` has no
+solution keeping every shifted pivot positive. -/
+theorem laplacian_no_fixedPoint (ch : V → Finset V) (p : V → V → ℝ) (hp : ∀ μ l, 0 ≤ p μ l)
+    (hsum : ∀ μ, ∑ l ∈ ch μ, p μ l = 1) (s : V → ℝ)
+    (hfix : selfEnergy ch p (fun μ l => 1 + p μ l) s = s)
+    (hpos : ∀ μ, ∀ l ∈ ch μ, 0 < 1 + p μ l - s l)
+    {ν μ₀ l₁ l₂ : V} (hpar : μ₀ ∈ ch ν) (h1 : l₁ ∈ ch μ₀) (h2 : l₂ ∈ ch μ₀) (hne : l₁ ≠ l₂)
+    (hp1 : 0 < p μ₀ l₁) (hp2 : 0 < p μ₀ l₂) : False := by
+  classical
+  have hone := one_le_laplacian ch p hp hsum s hfix hpos
+  have hge1 : ∀ l ∈ ch μ₀, 0 < p μ₀ l → 1 ≤ p μ₀ l / (1 + p μ₀ l - s l) := by
+    intro l hl hpl
+    rw [le_div_iff₀ (hpos μ₀ l hl)]; linarith [hone l]
+  have hsub : ({l₁, l₂} : Finset V) ⊆ ch μ₀ := by
+    intro x hx; simp only [mem_insert, mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption
+  have hs2 : 2 ≤ s μ₀ := by
+    rw [← hfix]
+    refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg hsub
+      (fun l hl _ => div_nonneg (hp μ₀ l) (hpos μ₀ l hl).le))
+    rw [sum_pair hne]
+    linarith [hge1 l₁ h1 hp1, hge1 l₂ h2 hp2]
+  have hpν : p ν μ₀ ≤ 1 := by rw [← hsum ν]; exact single_le_sum (fun j _ => hp ν j) hpar
+  linarith [hpos ν μ₀ hpar]
+
 end
 
 end QOU.QuantumObservableUniverses.TowerGapEquation

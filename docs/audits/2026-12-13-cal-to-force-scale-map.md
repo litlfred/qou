@@ -437,3 +437,12 @@ children, conductances `p_{μλ} ≥ 0` and pivots `Δ_{μλ}`. The map is
 Step 2 is done. The condition "pivot ≥ 2 against a conductance sum of 1" is the tower version of the discriminant condition `Δ² ≥ 4w` for the one-term equation `s(Δ − s) = w`. The least fixed point is the Stieltjes branch `(Δ − √(Δ² − 4w))/2`.
 
 **Step 3 is blocked on one choice, recorded here before any number is computed.** The proposition's pivots are `Δ_{μλ} = a + b κ_{μλ}`. Here `κ` is the eigenvalue of the new-strand Jucys–Murphy element, `q^{2c}` for the content `c` of the added box. With `a ≥ 2`, `b ≥ 0`, the data are admissible with `D = a`. The fixed point at the root is then a function of `(a, b, q₀)`. It becomes a dimensionless number only once the corpus fixes the pivot `α = a + bJ` from structure. Choosing `(a, b)` to land on Λ/f_π would be a fit. No such choice has been found yet, and no number is computed. Bean `qou-377n` stays open on this point.
+
+**Laplacian pivot: proved to have no fixed point (2026-12-14, scope (b) for this pivot).** One pivot candidate comes from structure rather than from the target: the vertex degree, which is the pivot Kron reduction of the graph Laplacian uses. In the star at `μ`, the leaf `λ` carries conductance 1 to its own children and `p_{μλ}` to `μ`, so its degree is `Δ_{μλ} = 1 + p_{μλ} ∈ (1, 2]`. `laplacian_no_fixedPoint` (same file, no `sorry`) proves the following. Suppose the conductances sum to 1. Suppose also that some vertex with a parent has two children of positive conductance; in the two-row Bratteli tower, the vertex `(1)` qualifies. Then the map `s_μ = Σ_λ p_{μλ}(1 + p_{μλ} − s_λ)⁻¹` has no fixed point that keeps every shifted pivot positive.
+
+The proof runs in three steps:
+1. Induction gives `s ≥ k/(k+1)` for every `k`, hence `s ≥ 1` everywhere.
+2. Then each branch with positive conductance contributes at least 1, so `s_{(1)} ≥ 2`.
+3. That makes the parent's shifted pivot `1 + p − s_{(1)}` non-positive, a contradiction.
+
+So the bound `Δ ≥ 2` in `exists_least_fixedPoint` is not an artefact of the proof. The degree pivot is excluded, and step 3 still has no structural pivot. Nothing is computed.
