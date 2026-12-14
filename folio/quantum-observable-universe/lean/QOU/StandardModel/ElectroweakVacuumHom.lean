@@ -185,10 +185,9 @@ theorem EndsInU.mono {N : ℕ} {I I' : ℕ → Prop} (hII : ∀ i, I i → I' i)
   | add _ _ ih ih' => exact .add ih ih'
   | gen Y hi hI => exact .gen Y hi (hII _ hI)
 
-theorem EndsInU.sum {N : ℕ} {I : ℕ → Prop} {ι : Type*} (s : Finset ι)
+theorem EndsInU.sum {N : ℕ} {I : ℕ → Prop} {ι : Type*} [DecidableEq ι] (s : Finset ι)
     (h : ι → (obj δ N ⟶ obj δ N)) (H : ∀ k ∈ s, EndsInU N I (h k)) :
     EndsInU N I (∑ k ∈ s, h k) := by
-  classical
   induction s using Finset.induction_on with
   | empty => simpa using (EndsInU.zero : EndsInU (δ := δ) N I 0)
   | insert a s ha ih =>
