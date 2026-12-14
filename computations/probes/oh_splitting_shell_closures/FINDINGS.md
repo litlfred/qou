@@ -24,7 +24,7 @@ At A ≈ 200 these are the spherical-box closures 2, 8, 18, 20, 34, 40, 58, 92. 
 and the faceted boundary do not destroy the orbital shell structure there, even on the corpus
 cluster, whose cut shell lifts all but one degeneracy. Every O_h-invariant eigenspace reduced to
 whole irreps (the probe asserts this). The free-boundary graph Laplacian (check N) gives
-different closures on every cluster; the Dirichlet boundary is what makes the shells.
+different closures on every cluster, so the boundary condition matters as much as the lattice.
 
 ## 2. The cubic spread of each orbital multiplet
 
