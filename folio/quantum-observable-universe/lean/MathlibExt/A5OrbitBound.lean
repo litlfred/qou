@@ -57,10 +57,10 @@ theorem perm_hom_eq_one {X : Type*} [Fintype X] [DecidableEq X]
   have h4 : (4 : ℕ).factorial = 24 := by decide
   omega
 
-/-- A proper subgroup of A₅ has index at least 5. -/
+/-- A proper subgroup of A₅ has index at least 5. Decidable equality on the
+coset space is taken as a hypothesis rather than supplied classically. -/
 theorem index_ge_five_of_ne_top (K : Subgroup (alternatingGroup (Fin 5)))
-    (hK : K ≠ ⊤) : 5 ≤ K.index := by
-  classical
+    [DecidableEq (alternatingGroup (Fin 5) ⧸ K)] (hK : K ≠ ⊤) : 5 ≤ K.index := by
   by_contra hlt
   push_neg at hlt
   apply hK
@@ -87,7 +87,6 @@ namespace Finset
 theorem card_le_of_pairwise_disjoint {n k m : ℕ} (s : Fin k → Finset (Fin n))
     (hdisj : Pairwise (Function.onFun Disjoint s)) (hcard : ∀ i, m ≤ (s i).card) :
     k * m ≤ n := by
-  classical
   have hU : (Finset.univ.biUnion s).card = ∑ i, (s i).card :=
     Finset.card_biUnion (fun i _ j _ hij => hdisj hij)
   have hsum : k * m ≤ ∑ i, (s i).card := by
