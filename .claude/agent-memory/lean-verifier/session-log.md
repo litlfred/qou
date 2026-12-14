@@ -663,6 +663,15 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
 - 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.
 
+## 2026-12-14 — fresh container, no elan; `CalibrationLengths.lean` (Mathlib-only)
+
+- STABLE: repo at `/home/claude/qou` here (older entries say `/home/user/qou`). `scripts/setup-lean-toolchain.sh`
+  alone does the whole job on a bare container: elan bootstrap from GitHub, toolchain zip, override, then
+  `lean-cache-restore.sh` (base + mathlib-gap + lean-direct-refresh addons). Then `source scripts/lean-direct-env.sh`.
+- BASELINE (re-measure): `time ./scripts/setup-lean-toolchain.sh` = **7m03s** wall, reported 3697 mathlib + 3465 QOU oleans.
+  3-Mathlib-import file lean-direct **5.8 s** first run.
+- BASELINE (re-measure): `time python3 scripts/strangler-ratchet-diff.py` = **10m43s** (runs every ratchet on tree AND base) —
+  not a "quick" check; run it in the background from the start.
 ## 2026-12-14 — SchurWeylCommutantQ.lean (new, uncommitted; branch claude/project-thread-klezt3)
 - BASELINE: fresh container, no elan, no `.lake`. mkdir trick + `setup-lean-toolchain.sh` 58 s in parallel with `scripts/lean-cache-restore.sh` 6m31s (base 3697 mathlib / 3465 QOU + gap + refresh). `lean-direct-cone.sh QOU.StandardModel.ColourBridge -k -j3`: 9-module cone, 1 rebuilt (ColourBridge, stale in cache), 174 s. New file compiles in ~13 s.
 - TRAP (authoring): `Pi.single w 1` in a lemma statement elaborates `1 : ℕ` ("failed to synthesize Field ℕ") — write `(1 : K)`; a tuple literal needs `((0,1,2) : SW3)` and the whole vector `(… : SW3 → K)` before `•`.
