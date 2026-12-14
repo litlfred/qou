@@ -2,14 +2,14 @@
 # qou-xjkq
 $schema: bean/1.0.0
 title: 'Standard Model comparison section: rewrite as narrative exposition, not audit notes'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-14T20:10:00Z
+updated_at: 2026-12-14T20:15:00Z
 parent: qou-ufju
 ---
 
@@ -19,3 +19,4 @@ Content rewrite; the draft goes to the owner before commit. The QA criterion Q4 
 
 ## 2026-12-14
 Owner card "Use it, move tables to appendix". qou PR #14359 (issue #14358): intro narrative, tables to Annex C block prose:sm-operator-ledger-tables. Close when it merges.
+Merged 2026-12-14 20:14Z.
