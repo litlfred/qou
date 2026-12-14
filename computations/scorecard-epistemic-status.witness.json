@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-14T14:23:19.617512+00:00",
-  "commitSha": "bfca5d821e74278e8cde6ed386b8435fe375eb53",
+  "computedAt": "2026-12-14T14:38:53.620089+00:00",
+  "commitSha": "15cc59e508b5748bae5c268c787efe9fb94f7c6c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 104,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "792430083595",
-  "scriptCommitSha": "bfca5d821e74278e8cde6ed386b8435fe375eb53",
+  "scriptHash": "b869d5155b80",
+  "scriptCommitSha": "15cc59e508b5748bae5c268c787efe9fb94f7c6c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -490,6 +490,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11"
         ],
         "name": "binding with Pauli ladder"
@@ -745,6 +746,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
@@ -794,6 +796,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11",
           "A12"
         ],
@@ -993,6 +996,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A8",
           "A9",
           "A15"
@@ -1066,6 +1070,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A8",
           "A9",
           "A15",
@@ -1308,6 +1313,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A13"
         ]
       },
@@ -1338,6 +1344,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A13",
           "A6",
           "A7"
@@ -2322,7 +2329,7 @@
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."
+          "status": "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the production strong part rests on it."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",
