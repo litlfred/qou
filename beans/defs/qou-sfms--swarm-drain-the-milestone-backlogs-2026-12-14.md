@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:51:21Z
+updated_at: 2026-12-14T23:51:45Z
 parent: qou-swrm
 ---
 
@@ -51,3 +51,6 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 - 2026-12-14 batch D (thread 'Drain the stability backlog chores'), first pass: 186 todo at start. Closed on evidence 5 (ommr, j50l, qphb, bes8, bs8k); scrapped as superseded 1 (q1tk); claimed 1 (ldcp, in PR #14483); re-measured and left open 2 (a3l1, trt3). PR #14483 (issue #14478): Lean direct-build search path + producer Tool list regen, tooling only. 120 of the 186 are math (witness, Lean, compute) and stay todo unless the owner asks. The 33 migration stories (CONTENT/REST/TOOLS/LEANNODES/SKILLS2/TARGET) were found owner-gated on 2026-11-21 and are unchanged.
 
 • 2026-12-15 00:20Z batch C reconcile pass done (scope now unfiled 346 + Exposition 196 = 542 rows; Physics and SM closure rows handed to thread 'Reconcile conjecture and Lean foundation beans' at its request). Before: 542 todo. After: 57 completed with evidence, 9 scrapped as duplicates, 476 todo (410 math, 66 non-math). Main evidence: 40 result-completeness agreement beans whose blocks now carry a fresh independent pass (result-completeness-ratchet.py reports 14 findings corpus-wide, none of them these blocks); 5 conjectures promoted to propositions with Lean; 5 citation/remark beans now cited; W14 voice waves 2 and 5 at zero L1-L3; gaps fixed on main (A3 measured literals retired, EDM bound removed, rank-5 rfl replaced). Also from the handed-off rows before the split: 3 completed, 1 scrapped. No PRs opened yet; no cards pending.
+
+
+- 2026-12-15 01:30Z batch A: 26 reconciled (18 completed, 8 scrapped as superseded; evidence in each bean), 504 todo. 22 beans now blocked-by qou-tjsm (bond letter). Nonmath rows handed to thread 'Drain the stability backlog chores' (the nonmath rows already closed here were listed to them). PRs 0, cards 0.
