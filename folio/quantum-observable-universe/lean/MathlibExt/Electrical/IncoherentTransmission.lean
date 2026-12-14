@@ -237,4 +237,34 @@ theorem incoh_of_series_network {T₁ T₂ T I V₀ V₁ V₂ V₃ : R} (hI : I 
   linear_combination (-(T * T₂)) * hs₁ + (-(T * T₁)) * hs₂ + (-(T * T₁ * T₂)) * hc
     + (T₁ * T₂) * hT
 
+/-- **Incoherent composition of transmissions** (`prop:incoherent-transmission-composition`):
+the six items of the paper proposition, as one statement. Each conjunct is one item, in order. -/
+theorem incoherent_transmission_composition :
+    -- 1. the denominator is positive; the composite lies in `(0, T₁]`, and below `T₂` when `T₁ ≤ 1`
+    (∀ {T₁ T₂ T₁₂ : R}, 0 < T₁ → 0 < T₂ → T₂ ≤ 1 → IsIncoh T₁ T₂ T₁₂ →
+        0 < T₁ + T₂ - T₁ * T₂ ∧ 0 < T₁₂ ∧ T₁₂ ≤ T₁ ∧ (T₁ ≤ 1 → T₁₂ ≤ T₂)) ∧
+    -- 2. reflection ratios add
+    (∀ {T₁ T₂ T₁₂ ρ₁ ρ₂ : R}, 0 < T₁ → 0 < T₂ → T₂ ≤ 1 → IsIncoh T₁ T₂ T₁₂ →
+        ρ₁ * T₁ = 1 - T₁ → ρ₂ * T₂ = 1 - T₂ → (ρ₁ + ρ₂) * T₁₂ = 1 - T₁₂) ∧
+    -- 3. whole resistances do not add
+    (∀ {T₁ T₂ T₁₂ : R}, 0 < T₁ → 0 < T₂ → T₂ ≤ 1 → IsIncoh T₁ T₂ T₁₂ →
+        T₁₂ * (T₁ + T₂) ≠ T₁ * T₂) ∧
+    -- 4. the Ohmic chain `(1 + M ρ) t_M = 1`
+    (∀ {ρ x y t : R} {M : ℕ}, 0 ≤ ρ → (1 + (M : R) * ρ) * x = 1 → (1 + ρ) * y = 1 →
+        (1 + ((M : R) + 1) * ρ) * t = 1 →
+        (0 < x ∧ x ≤ 1) ∧ t ≤ x ∧ IsIncoh x y t) ∧
+    -- 5. channel sums
+    (∀ {ι : Type*} (s : Finset ι) (T : ι → R), (∀ i ∈ s, 0 ≤ T i) → (∀ i ∈ s, T i ≤ 1) →
+        0 ≤ ∑ i ∈ s, T i ∧ ∑ i ∈ s, T i ≤ s.card) ∧
+    -- 6. series conductances
+    (∀ {c₁ c₂ c₁₂ : R}, 0 < c₁ → 0 < c₂ → c₁₂ * (c₁ + c₂) = c₁ * c₂ → 0 < c₁₂ ∧ c₁₂ ≤ c₁) :=
+  ⟨fun h₁ h₂ h₂' h => ⟨denom_pos h₁ h₂ h₂', incoh_pos h₁ h₂ h₂' h, incoh_le_left h₁ h₂ h₂' h,
+      fun h₁' => incoh_le_right h₁ h₁' h₂ h⟩,
+    fun h₁ h₂ h₂' h hρ₁ hρ₂ => refl_add h₁ h₂ h₂' h hρ₁ hρ₂,
+    fun h₁ h₂ h₂' h => whole_resistances_not_additive h₁ h₂ h₂' h,
+    fun hρ hx hy ht => ⟨⟨chain_pos hρ hx, chain_le_one hρ hx⟩, chain_antitone hρ hx ht,
+      chain_succ_incoh hρ hx hy ht⟩,
+    fun s T h0 h1 => channel_sum_bounds s T h0 h1,
+    fun h₁ h₂ h => series_le_left h₁ h₂ h⟩
+
 end MathlibExt.Electrical.Transmission

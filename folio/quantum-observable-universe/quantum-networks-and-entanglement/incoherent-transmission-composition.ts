@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:incoherent-transmission-composition",
-  lean: { ref: "qou:MathlibExt.Electrical.Transmission.refl_add" },
+  lean: { ref: "qou:MathlibExt.Electrical.Transmission.incoherent_transmission_composition" },
   title: "Incoherent composition of transmissions",
   uses: ["prop:kron-reduction"],
   proofs: ["prf:incoherent-transmission-composition"],

@@ -25,7 +25,7 @@
     "ordered-ring",
     "classical-recovery"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.Transmission.refl_add",
+  "leanRef": "qou:MathlibExt.Electrical.Transmission.incoherent_transmission_composition",
   "text": "incoherent-transmission-composition.md",
   "provenance": "authored"
 }
