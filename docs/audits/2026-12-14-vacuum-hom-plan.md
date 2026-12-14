@@ -35,9 +35,15 @@ Steps:
   `diagram_block_adj_of_arc` (`ElectroweakVacuumCount.lean`) restrict it to a block.
 - H2b **not needed**: main's `comp_U_right_loop` already gives `d ≫ Uᵢ = δ · d` when the top
   points `i, i+1` of `d` are joined, so no factorisation through a cup is required.
-- H2c: `Uᵢ ≫ (p_a ⊗ …) = 0` when `i, i+1` lie in one block (the generator is a whiskered block
-  generator, `tensL` interchange, and `p_n eⱼ = 0`). Then `δ · (d ≫ P) = d ≫ Uᵢ ≫ P = 0`, and `δ`
-  is a unit, as in main's `hom_jwR_eq_zero`.
+- H2c **done** (`ElectroweakVacuumHom.lean`): the generator on two points of a block is the block
+  generator with identity strands beside it (`tensD_id_U`, `tensD_U_id`); `U_jw_zero`,
+  `U_tensL_left_zero`, `U_tensL_right_zero` give `Uᵢ ≫ (p_a ⊗ …) = 0`; `cup_comp_zero` gives
+  `d ≫ P = 0` for a diagram with that cup (`δ (d ≫ P) = d ≫ Uᵢ ≫ P`, `δ` a unit).
+- H2d plan (in boundary positions the blocks are `[0,7)`, `[7,12)`, `[12,15)`, `[15,16)`): every
+  point of the 7-block goes right, with decreasing partners; so exactly 7 points of `[7,16)` go
+  left (a bijection, counted with `Finset.card`) and 2 are matched to each other; by `inside_iff`
+  every point between them is too, so they are adjacent, and in different blocks: `(11,12)` or
+  `(14,15)`. The decreasing partners are then forced, which gives the two diagrams.
 - H2d: the two admissible diagrams (from H1) written as `TLDiagram 0 16`; the matchings with no
   intra-block adjacent arc are exactly these two (H1's count connected to `partner`).
 - H2e: spanning, `Hom(𝟙, X) = span {d₁ ≫ P, d₂ ≫ P}`, so `finrank ≤ 2`.
