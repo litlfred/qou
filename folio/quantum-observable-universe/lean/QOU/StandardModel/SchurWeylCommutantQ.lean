@@ -1,4 +1,5 @@
 import QOU.StandardModel.ColourBridge
+import QOU.StandardModel.SchurWeylCommutantRing
 
 /-!
 # The commutant half of three-strand Schur–Weyl duality at `q = 1`
@@ -131,19 +132,16 @@ theorem sw_adjoin_commutes {y : Module.End K (SW3 → K)}
 
 theorem sw_kill_of {R : Module.End K (SW3 → K)} {i k : Fin 3} (hR : R ∘ₗ swX i k = swX i k ∘ₗ R)
     {w u : SW3} (hw : R (Pi.single w (1 : K)) = 0) (h : swX i k (Pi.single w (1 : K)) = Pi.single u (1 : K)) :
-    R (Pi.single u (1 : K)) = 0 := by
-  rw [← h, ← LinearMap.comp_apply, hR, LinearMap.comp_apply, hw, map_zero]
+    R (Pi.single u (1 : K)) = 0 :=
+  kill_of_commute R.toAddMonoidHom (swX i k).toAddMonoidHom (fun v => LinearMap.congr_fun hR v) hw h
 
 theorem sw_kill_swap {R : Module.End K (SW3 → K)} {i k : Fin 3}
     (h1 : R ∘ₗ swX i k = swX i k ∘ₗ R) (h2 : R ∘ₗ swX k i = swX k i ∘ₗ R)
     {w u : SW3} (hw : R (Pi.single w (1 : K)) = 0)
     (h : swX k i (swX i k (Pi.single w (1 : K))) = Pi.single w (1 : K) + Pi.single u (1 : K)) :
-    R (Pi.single u (1 : K)) = 0 := by
-  have hz : R (swX k i (swX i k (Pi.single w (1 : K)))) = 0 := by
-    rw [← LinearMap.comp_apply R, h2, LinearMap.comp_apply, ← LinearMap.comp_apply R, h1,
-      LinearMap.comp_apply, hw, map_zero, map_zero]
-  rw [h, map_add, hw, zero_add] at hz
-  exact hz
+    R (Pi.single u (1 : K)) = 0 :=
+  kill_swap R.toAddMonoidHom (swX i k).toAddMonoidHom (swX k i).toAddMonoidHom
+    (fun v => LinearMap.congr_fun h1 v) (fun v => LinearMap.congr_fun h2 v) hw h
 
 /-- **Weight step.** A weight-zero diagonal element kills `e₀₁₂`, so `T e₀₁₂` is annihilated by
 its weight. -/
