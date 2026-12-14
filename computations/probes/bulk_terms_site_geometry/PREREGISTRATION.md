@@ -212,3 +212,34 @@ on O1. Not expected. No binding arm is scored unless one lands in its window.
 Erratum to addendum 5 (pushed before the run): the windows had the sign reversed. a_s,kin is a cost coefficient
 (energy + a_s,kin·A^(2/3)). On MO1 the model underbinds by 2.08·A^(2/3), so a pass needs a_s,kin in [−3.1, −1.1];
 on O1 it overbinds by 2.33·A^(2/3), so a pass needs a_s,kin in [+1.3, +3.3]. Predictions unchanged.
+
+## Addendum 6: the opposite-spin attraction within each isospin layer (arm AF), pushed before it runs
+
+Owner, 2026-12-14 22:25Z: "try it", in answer to the offer to derive the strength of the term Cook (arXiv:1101.4251)
+names: "a small attractive magnetic force between nearest neighbors in each isospin layer", with spin alternating
+in layers along one axis and isospin along another.
+
+Geometry (production's own layering, no choice): isospin layers ⟂ z (p_pref = even z). Inside a layer the four
+nearest neighbours (±1, ±1, 0) change x-parity, so with Cook's spin layering every in-layer bond joins opposite
+spins: 2 in-layer bonds per nucleon in the bulk, all like-isospin, all antiparallel.
+
+**Reading AF-M (Cook's literal reading, primary).** Magnetic dipole–dipole energy of two antiparallel moments at
+the site spacing d = (3/2)λ̄_π, moments perpendicular to the layer (the orientation in which the in-plane pair
+attracts): U = −(μ₀/4π)μ_aμ_b/d³ = −α_q ħc (ƛ_p²/4) g_a g_b / d³, with g the moments in nuclear magnetons. Corpus-
+side moments, no measured input: the Dirac values g_p = 1, g_n = 0 (the anomalous parts are not derived in the
+corpus; the Miyazawa route gives only a ratio). The measured moments (2.793, −1.913) are reported as a comparison
+upper bound on the size, not as a model number.
+
+**Reading AF-S (corpus spin reading of the bond letter, secondary).** `2026-12-03-spin-reading-14c.md`: read on
+spin, the bond letter gives w(S = 0) = 0.0034676 and w(S = 1) = 0.0079585 (b1 units, where b1 = 0.00205537 is the
+pair bond). A like-isospin pair in an s-wave is S = 0 (Pauli). Production's like bond already carries
+b_like/b_pair = 0.394; the spin reading would put the S = 0 like bond at w(S=0)/w(S=1) = 0.4357 of the pn bond.
+The term is the difference: Δ per in-layer bond = (0.4357 − 0.394)·b_pair × the bulk edge share, 2 bonds per
+nucleon.
+
+Target: the volume still missing on O1, 0.30 MeV per nucleon (B2 needs 0.88).
+
+Predictions: AF-M gives about 0.002 MeV per nucleon (Dirac) and at most about 0.01 (measured moments), 30× or more
+short of 0.30. AF-S gives a few tenths of an MeV per nucleon or less, sign set by 0.4357 vs 0.394 (positive),
+order 0.1–0.4 MeV; if it lands in [0.2, 0.4] it is scored in the producer as an arm on O1 (multiplying the like
+part of every in-layer edge), otherwise not.
