@@ -30,3 +30,27 @@ Then rerun the T13 arms with the shell term at β_min: **Rm** (ratio) and **Fm**
 - **P18d.** Fm's binding median is below F*'s (0.865 %).
 
 If P18c holds, the deformed shell energy with arm_4's own stiffness keeps the Pb repair without costing the decay medians. It would be a candidate for an owner card, not wired. If it fails, the stiffness value is not enough, and routes (1) and (2) of the plan follow. Diagnostic only; float64 levels as in D18.
+
+## Addendum 1 — T19: arm_4 with the proved Bohr–Wheeler quadrupole energy
+
+Owner card 2026-12-14 23:09Z: "Preregistered probe, both fixes". Written and committed before any T19 run.
+
+**Why.** PR #14435 proves that the second-order quadrupole energy is E_def = c2_bw·α₂², with c2_bw = (2/5)E_s − (1/5)E_C. It is a cost: the drop resists deformation when E_C < 2E_s. Here α₂² = y20·β₂² with y20 = 5/(4π). The Coulomb half is conditional on the cited layer decomposition. arm_4 instead adds db_def = +(y20/2)·c2_bw·β₂² = +½·c2_bw·α₂² to the binding. That is half the proved magnitude, and with the opposite sign. The lattice probe (PR #14459) confirms the coefficient comparison.
+
+**Arms.** Only arm_4 is changed, and only in its quadrupole part, which becomes f·(y20/2)·c2_bw·β₂². Everything else is production, with arm_4's own β₂ and β₄. The β₄ term and `comp_42` are left as they are, because the proof covers only l = 2.
+- **K0:** f = +1 (production; control).
+- **K2:** f = +2 (full proved magnitude, production sign).
+- **KS:** f = −1 (production magnitude, cost sign).
+- **K2S:** f = −2 (the proved energy as a cost: −c2_bw·α₂² of binding).
+
+**Scoring** is as in T13:
+- binding median (2548), Q_α median (1051), Q_β canonical median (1009);
+- rare-earth median dB (Z 62–70, N 90–104) and actinide median dB (Z 90–96, N 140–150), where dB = B_pred − B_AME.
+
+**Predictions:**
+- **P19a.** K0 reproduces production's three headline medians to the digits printed.
+- **P19b.** K2 raises both regional median dB values, i.e. more overbinding, and worsens the binding median.
+- **P19c.** KS and K2S lower both regional median dB values, and K2S lowers them more than KS does.
+- **P19d.** No arm improves all three headline medians over K0 at once. This is the T18 compensation reading: arm_4's decay accuracy rests partly on the sign it uses.
+
+Diagnostic only: nothing is wired, and a change to production needs its own owner card.
