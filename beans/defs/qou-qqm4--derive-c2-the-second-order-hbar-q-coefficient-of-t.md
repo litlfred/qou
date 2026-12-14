@@ -1,6 +1,5 @@
 ---
 # qou-qqm4
-$schema: bean/1.0.0
 title: 'DERIVE c2: the second-order hbar_q coefficient of the trace difference -- and why the pairwise chain is nearly additive at that order'
 status: todo
 type: task
@@ -8,8 +7,10 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-11-29T10:26:01Z
+updated_at: 2026-12-14T23:50:38Z
 parent: qou-v2om
+blocked_by:
+    - qou-tjsm
 ---
 
 Successor to qou-pdg9 (c1 derived, PR #6492). Exact c2 = [eps^1]+[eps^2] of Dtr(1+eps) is in c1-leading-coefficient-derived-probe.witness.json: pp 357/32, pn 403/32, nn 217/16, T 3285/128, 3He 3451/128 (4He pending, order-4 series). Observation from that data: chain/atom at SECOND order is 3348/3285 = 1.019 (T) and 3040/3451 = 0.881 (3He), against 292/163 = 1.79 and 30/17 = 1.76 at first order -- the over-count nearly cancels one order up. qou-zrx2 called the q0 agreement 'higher-order terms partially cancelling'; this quantifies it exactly. Goal: (1) 4He c2 exact; (2) derive c2 by extending the [star] expansion to second order (the Y-terms Tr(Y P Y P') no longer vanish; K'' and the normaliser's second derivative enter); (3) explain the near-additivity structurally or refute it as coincidence at A=4.
@@ -2042,3 +2043,8 @@ OPEN: why c₂ = 0 on split words (no Lean model of the H₆ Markov trace); A > 
 
 
 2026-12-03 (later): Lean formalisation is in PR #11006 (after the merged #10976). GammaGammaBondTraceDifference.trace_diff_bond is exact and holds for generic R. GammaGammaSplitWordShadow.shadow_c2_split: the q=1 c2 shadow is 0 on all 36 two-nucleon permutations; cross-letter words give 3, -3, 3/2. Cited, not formalised: the q->1 Markov trace tr1 = z^(n-cyc). The bean stays open.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.

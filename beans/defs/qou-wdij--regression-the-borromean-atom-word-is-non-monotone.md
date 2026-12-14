@@ -1,17 +1,16 @@
 ---
 # qou-wdij
-$schema: bean/1.0.0
 title: 'REGRESSION: the Borromean atom word is non-monotone, so every monotone-transfer consumer is dead on main'
 status: todo
-pr: 8327
-branch: feat/qou-3lsb-3wxk-ebs6-se8k-wdij
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T18:12:11Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-14T23:50:44Z
 parent: qou-v2om
+blocked_by:
+    - qou-tjsm
 ---
 
 ## Measured, not assumed (branch claude/atom-trace-nonmonotone-regression-2026-09-05)
@@ -339,3 +338,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8327, closed o
 ## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)
 
 Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). **Superseded premise found:** this bean's numbers are computed on the pre-2026-11-15 interface letters of `atom_braid_word_3A`, which the γγ ruling superseded (`docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`; redo waits on the γγ-selected nucleon word, PR #7876). The window transfer it asked for is built and merged (#6893 and follow-ons, per this bean). What remains open is wiring on a superseded word, so nothing was done here.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.

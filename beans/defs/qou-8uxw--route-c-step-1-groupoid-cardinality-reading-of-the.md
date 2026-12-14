@@ -1,6 +1,5 @@
 ---
 # qou-8uxw
-$schema: bean/1.0.0
 title: 'Route C step 1: groupoid-cardinality reading of the q=1 component-count cross term (Baez–Hoffnung–Walker)'
 status: todo
 type: task
@@ -8,8 +7,10 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T03:31:25Z
-updated_at: 2026-11-29T10:24:05Z
+updated_at: 2026-12-14T23:50:44Z
 parent: qou-v2om
+blocked_by:
+    - qou-tjsm
 ---
 
 ## 2026-09-06 — MEASURED: POSITIVE and exact at q = 1
@@ -116,3 +117,8 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.

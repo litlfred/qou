@@ -1,6 +1,5 @@
 ---
 # qou-u5qs
-$schema: bean/1.0.0
 title: gamma-gamma production DERIVES the contiguous strand layout, uniquely — and that is why there is no 3-cell
 status: todo
 type: task
@@ -8,8 +7,10 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T19:44:28Z
-updated_at: 2026-12-05T09:27:23Z
+updated_at: 2026-12-14T23:50:41Z
 parent: qou-v2om
+blocked_by:
+    - qou-tjsm
 ---
 
 ## 2026-09-14 — the measurement (probe 15/15, exact combinatorics, read-only)
@@ -669,3 +670,8 @@ type-A tower, which is the one thing that would let `SandwichReduces` be proved
 against a non-degenerate filtration and so discharge R12, the disjoint-block law
 and its 16 consumers at once. The value argument in item 1 stands unchanged and
 is the reason to do it.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.

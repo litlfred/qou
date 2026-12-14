@@ -1,6 +1,5 @@
 ---
 # qou-vwu3
-$schema: bean/1.0.0
 title: Is the Markov-trace bond-multiplicativity defect CHARGE-sensitive? The n=4 cross term is derived on BARE generators; the production bonds are charge-dressed
 status: todo
 type: task
@@ -8,8 +7,10 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T17:46:48Z
-updated_at: 2026-11-29T10:25:17Z
+updated_at: 2026-12-14T23:50:43Z
 parent: qou-v2om
+blocked_by:
+    - qou-tjsm
 ---
 
 ## ANSWERED 2026-09-14 — the defect IS charge-sensitive, and its charge dependence is ONE bond factor
@@ -299,3 +300,8 @@ Three commits cherry-picked onto current main (the q0-anchor fix was dropped: ma
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.

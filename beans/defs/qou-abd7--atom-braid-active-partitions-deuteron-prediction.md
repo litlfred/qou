@@ -1,6 +1,5 @@
 ---
 # qou-abd7
-$schema: bean/1.0.0
 title: atom_braid_active_partitions deuteron prediction fails at exact h
 status: todo
 type: bug
@@ -8,8 +7,10 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-10-13T00:00:00Z
-updated_at: 2026-11-27T14:18:25Z
+updated_at: 2026-12-14T23:50:39Z
 parent: qou-v2om
+blocked_by:
+    - qou-tjsm
 ---
 
 **Finding (2026-10-13, owner ruling D on the PR #7788 follow-up, branch
@@ -71,3 +72,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8313, closed o
 ## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)
 
 Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). **Superseded premise found:** this bean's numbers are computed on the pre-2026-11-15 interface letters of `atom_braid_word_3A`, which the γγ ruling superseded (`docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`; redo waits on the γγ-selected nucleon word, PR #7876). The vacuous-PASS repair (2026-10-13) stands as code hygiene; the D/T/3He active-partition counts are on the old word.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, so the dependency is now recorded as blocked-by. Nothing else changed.
