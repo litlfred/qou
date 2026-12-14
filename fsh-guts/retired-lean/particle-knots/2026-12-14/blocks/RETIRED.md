@@ -1,0 +1,12 @@
+# Retired to the Recycle Bin: retired-lean/particle-knots/2026-12-14/blocks
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-14 | `folio/quantum-observable-universe/knots-particles-confinement/down-quark.lean` | c80cea81bcf | Owner card 2026-12-14 'StandardModel.Particles only' (relayed): particle blocks point at QOU.StandardModel.Particles; the QOU.Archimedean particle structures and the sibling Lean that used them move to fsh-guts. | StandardModel.Particles only | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/knots-particles-confinement/up-quark.lean` | c80cea81bcf | Owner card 2026-12-14 'StandardModel.Particles only' (relayed): particle blocks point at QOU.StandardModel.Particles; the QOU.Archimedean particle structures and the sibling Lean that used them move to fsh-guts. | StandardModel.Particles only | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/predicted-spectra/antineutrino-knot.lean` | c80cea81bcf | Owner card 2026-12-14 'StandardModel.Particles only' (relayed): particle blocks point at QOU.StandardModel.Particles; the QOU.Archimedean particle structures and the sibling Lean that used them move to fsh-guts. | StandardModel.Particles only | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/predicted-spectra/electron-knot.lean` | c80cea81bcf | Owner card 2026-12-14 'StandardModel.Particles only' (relayed): particle blocks point at QOU.StandardModel.Particles; the QOU.Archimedean particle structures and the sibling Lean that used them move to fsh-guts. | StandardModel.Particles only | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/predicted-spectra/neutrino-knot.lean` | c80cea81bcf | Owner card 2026-12-14 'StandardModel.Particles only' (relayed): particle blocks point at QOU.StandardModel.Particles; the QOU.Archimedean particle structures and the sibling Lean that used them move to fsh-guts. | StandardModel.Particles only | kept |
+| 2026-12-14 | `folio/quantum-observable-universe/predicted-spectra/positron-knot.lean` | c80cea81bcf | Owner card 2026-12-14 'StandardModel.Particles only' (relayed): particle blocks point at QOU.StandardModel.Particles; the QOU.Archimedean particle structures and the sibling Lean that used them move to fsh-guts. | StandardModel.Particles only | kept |
