@@ -98,3 +98,22 @@ Checks, fixed now:
   raises `S_P` (production is then not even a local maximum). Report the count and the largest gain.
 - No accuracy figure decides anything here; the question is only whether production equals, or is
   below, the ground-state readout.
+
+## Addendum 3 (2026-12-14 10:45Z, owner chose "Compute ground-state readout first"; written before any of it ran)
+
+Readout: `S_gs(Z, N) = max over charge-Z arrangements P of S_P` (same sites, weights, caps as
+production). Mirror symmetric by `QOU.Nuclear.ArrangementComplement.sup'_powersetCard_compl_symm`.
+
+Sample, fixed now and chosen without looking at binding errors:
+- every scored nuclide with A <= 16: exact maximum by enumeration;
+- for every A > 16 divisible by 10: the scored nuclide(s) whose Z is the median Z of the scored
+  nuclides at that A (lower median when there are two).
+
+Method above A = 16: best-improvement single proton-neutron swaps starting from production's placement,
+until no swap improves (a local maximum), capped at 2000 swaps. This is a LOWER BOUND on `S_gs`, and is
+reported as such, with the number of swaps taken and whether the cap was hit.
+
+Reported, whichever way they move: per nuclide `S`, `S_gs` (or its bound), gain; mean signed and mean
+absolute binding error (AME 2020) with the production shell term recomputed, production versus
+ground-state, on the same sample, overall and by band. No accuracy figure decides wiring; the owner
+decides after seeing them.
