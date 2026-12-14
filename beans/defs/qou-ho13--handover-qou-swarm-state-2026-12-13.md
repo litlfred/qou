@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-14T01:54:40Z
+updated_at: 2026-12-14T02:10:52Z
 parent: qou-s028
 ---
 
@@ -245,7 +245,7 @@ Platform: cat-harness-tools 2662 CI green (full re-run), merge-guard status stuc
 Disk: container near full (1.4G free).
 Open: search indexes as release assets plan; live site check (user).
 
-<!-- file:section-metallic-conductance.md (modified 2026-12-14 01:40Z) -->
+<!-- file:section-metallic-conductance.md (modified 2026-12-14 01:57Z) -->
 #### Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)
 
 Updated: 2026-12-14T01:40Z — EPW crash root-caused (gmapsym sized nsym=1, filled with 48) and patched; EPW running on norm-conserving Na chain in /tmp/na/ncchain
@@ -255,7 +255,7 @@ Updated: 2026-12-14T01:40Z — EPW crash root-caused (gmapsym sized nsym=1, fill
 - Preregistered sodium QE chain finished: lattice −0.65 % (pass); ρ(295 K) 5.71–5.87 μΩ·cm vs 4.77, +20 to +23 % (inside the 25 % bar) via declared fallback (ph.x α²F, α²F_tr ≈ α²F, free-electron ω_p) because EPW crashed in both conda QE builds.
 
 #### PRs and branches
-- PR #14135 (issue #14134), branch claude/project-thread-2q0cso, head 7bafad3dc. Audit, Lean (IncoherentTransmission, DoubletChargeTrace, KahlerDiracLattice), sodium probe.
+- PR #14135 (issue #14134), branch claude/project-thread-2q0cso, head de16c3d5b. Audit, Lean (IncoherentTransmission, DoubletChargeTrace, KahlerDiracLattice), sodium probe.
 - Draft PR #14144, branch claude/incoherent-transmission-blocks-2026-12-13, head 814cd241f. Content blocks (remark on material boundary, incoherent-transmission prop). Math PR: needs the owner's OK before ready.
 
 #### Beans
@@ -336,10 +336,10 @@ None waiting on the user.
 #### Next step
 None. Thread finished.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-14 01:46Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-14 02:02Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
-Updated 2026-12-14 01:46Z.
+Updated 2026-12-14 02:03Z.
 
 #### Status
 - N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
@@ -365,7 +365,7 @@ Updated 2026-12-14 01:46Z.
 - The Cromwell 1989 bibliography metadata is unverified: doi.org is blocked from the sandbox.
 
 #### Next step
-Owner option 3: a concrete Hecke tower with an Ocneanu trace in Lean. Scoped 01:20Z. Mathlib has the Coxeter length function but no exchange condition and no Hecke algebra. A full build has three stages: (1) the exchange condition; (2) the Hecke algebra of a Coxeter group, with associativity; (3) the type-A tower and the existence of the Ocneanu trace. That is likely several thousand lines over several sessions. A scope card for the owner is posted in the thread; the one-dimensional model is done (in #14229). The card is unanswered as of 01:31Z.
+Owner option 3: a concrete Hecke tower with an Ocneanu trace in Lean. Scoped 01:20Z. Mathlib has the Coxeter length function but no exchange condition and no Hecke algebra. A full build has three stages: (1) the exchange condition; (2) the Hecke algebra of a Coxeter group, with associativity; (3) the type-A tower and the existence of the Ocneanu trace. That is likely several thousand lines over several sessions. A scope card for the owner is posted in the thread; the one-dimensional model is done (in #14229). The card is unanswered as of 02:03Z.
 
 Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
 
@@ -408,10 +408,10 @@ Updated 2026-12-13 23:20Z.
 - Open questions: none for the user.
 - Next: send PR number to synthesis thread; wait for owner tap to merge.
 
-<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 01:51Z) -->
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-14 02:07Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
-Updated: 2026-12-14T01:51Z
+Updated: 2026-12-14T02:07Z
 
 #### Status
 - N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
@@ -709,3 +709,4 @@ Updated 2026-12-13 23:42Z (idle, waiting on owner; no change since 23:17Z).
 - 2026-12-14T01:21:26Z: pulled section files.
 - 2026-12-14T01:37:49Z: pulled section files.
 - 2026-12-14T01:54:40Z: pulled section files.
+- 2026-12-14T02:10:52Z: pulled section files.
