@@ -1006,8 +1006,12 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         if e.get("atomic_mass_unc_micro_u") is not None and not e.get("atomic_mass_estimated"):
             m_rel.append(_m(e["atomic_mass_unc_micro_u"]) / _m(e["atomic_mass_micro_u"]))
     b_med, m_med = _median(b_rel), _median(m_rel)
-    rows.append(f"| Binding energy $B$, nuclei $A \\ge 2$ (`{len(b_rel)}` measured), median | — | `5.43%` production ([other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `{_e(b_med, 3)}` | AME2020 |")
-    rows.append(f"| Atomic mass, nuclei (`{len(m_rel)}` measured), median | — | `0.058%` production | `{_e(m_med, 3)}` | AME2020 |")
+    # Production cells read the production arm's witness (owner ruling 2026-12-10), not typed numbers.
+    _pa = json.loads((root / PRODUCTION_NUCLEAR_ARM[0]).read_text(encoding="utf-8"))["data"]["ablation_arms"][PRODUCTION_NUCLEAR_ARM[1]]
+    _pb = _fmt_fixed(_m(_pa["binding_2548_median_pct"]), 3)
+    _pm = _fmt_rel_human(_m(_pa["rest_mass_2548_median_pct"]) / 100, signed=False)
+    rows.append(f"| Binding energy $B$, nuclei $A \\ge 2$ (`{len(b_rel)}` measured), median | — | `{_pb}%` production arm ({_PROD_WITNESS_LINK}; [other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `{_e(b_med, 3)}` | AME2020 |")
+    rows.append(f"| Nuclear rest mass, nuclei (`{len(m_rel)}` measured), median | — | `{_pm}` production arm ({_PROD_WITNESS_LINK}) | `{_e(m_med, 3)}` | AME2020 |")
     names = {"2-16": "Very low-$A$ ($2\\text{--}16$)", "17-56": "Low/mid-$A$ ($17\\text{--}56$)", "57-150": "High-$A$ ($57\\text{--}150$)", ">=151": "Very high-$A$ ($\\ge 151$)"}
     for k, lab in names.items():
         r = ef["bands"][k]

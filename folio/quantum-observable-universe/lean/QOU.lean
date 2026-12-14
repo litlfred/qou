@@ -2521,6 +2521,7 @@ import QOU.StandardModel.Sl5BrokenRoots
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
+import QOU.StandardModel.Sm36HiggsChainOrder
 import QOU.StandardModel.Sm36SecondDoublet
 import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
@@ -3700,3 +3701,4 @@ import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.OneStateBAndQ
+import QOU.Nuclear.WeakAmplitudeWeightTrace
