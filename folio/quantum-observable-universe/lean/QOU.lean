@@ -3533,6 +3533,7 @@ import QOU.Transcendental.Nuclear.EdgeShare.TraceNoGo
 import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Transcendental.Nuclear.EigenphaseQuantization
 import QOU.Transcendental.Nuclear.EllipticRTheta
+import QOU.Transcendental.Nuclear.FccBallCoulombLimit
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
