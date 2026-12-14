@@ -26,3 +26,97 @@ The level words `e_n = σ₀σ₁σ₀σ₂⋯σ_n` all close to the Hopf link. 
 The rest of the 66 (about 13) only name the word, for example in mirror and palindrome statements. They belong to the naming sweep, not to the rework.
 
 The theme counts are a keyword sort (script in the session log). Each block is read again before it is edited.
+
+## Theme 2: character channels (owner ruling 2026-12-14, option A)
+
+### Preregistration, and a process slip
+
+The probe is `computations/probes/n26_character_channels_probe.py`; its
+output is `n26_character_channels_probe.out.json`. This section was written
+**after** the probe's first run, so the probe was not preregistered in the
+strict sense. Its checks are exact identities (listed below) with no
+threshold or option that a run could tune, and no number below was chosen by
+looking at a result. The slip is recorded here rather than hidden.
+
+Exact checks, all asserted in the probe:
+
+1. The 2-dimensional representation satisfies the Hecke relation
+   `T² = (q − q⁻¹)T + 1` and the braid relation, over `ℚ(q)`.
+2. At convention D, `z_D = q³/(q²+1)`, the three trace conditions
+   `tr(1) = 1`, `tr(σ₀) = z`, `tr(σ₀σ₁) = z²` give
+   `y_(3) = (q⁴+1)/(q²+1)²`, `y_(21) = q²/(q²+1)²`, `y_(111) = 0`.
+3. The same weights give `tr(σ₀σ₁σ₀) = h z² + z`, the corpus value.
+4. For every element, `Σ_λ y_λ χ_λ(N)` equals the basis-weighted
+   `Σ_w c_w tr(T_w)` exactly.
+
+Inputs: the coefficient vectors displayed in the content blocks (three
+decimals, read as exact rationals), and the two nucleon vectors in
+`confinement-operator-selection.witness.json` (written by a float64
+producer, so about 16 digits at best). Values are evaluated at the
+proton-pinned `q₀` from `qou_substrate` with mpmath. No float64.
+
+### Two structural facts
+
+- **The coefficient on `e⁻ = T_{s₀s₁s₀}` never reaches the two-dimensional
+  channel**, because `χ_(21)(σ₀σ₁σ₀) = 0`. It enters `χ_(3)` as `q³ c` and
+  `χ_(111)` as `−q⁻³ c`, and the second is killed by `y_(111) = 0`.
+  So "the electron channel" of a normal form is not a block of the
+  class-function split; it is one input to the trivial character.
+- **`net` is the trivial character at the classical point:**
+  `net = Σ_w c_w = χ_(3)(N)|_{q=1}`. It is a class function only at `q = 1`.
+  At `q₀` the invariant replacing it is `χ_(3)(N)`, or the weighted
+  channel `y_(3) χ_(3)(N)`.
+
+### Results at q₀ (three significant figures)
+
+| element | χ_(3) | χ_(21) | χ_(111) | y_(3)χ_(3) | y_(21)χ_(21) | tr_M | old net | old c_e⁻ |
+|---|---|---|---|---|---|---|---|---|
+| hydrogen A(1,0) | 1.70 | 0.0628 | −0.600 | 0.861 | 0.0155 | 0.876 | 1.489 | 0.080 |
+| helium-4 N(2,2) | 1.05 | 0.458 | −1.05 | 0.531 | 0.113 | 0.644 | 0.749 | 1.040 |
+| helium-4 A(2,2) | 2.42 | 0.149 | −0.456 | 1.22 | 0.0369 | 1.26 | 1.888 | 1.190 |
+| lithium-6 | 3.38 | −1.20 | 0.341 | 1.71 | −0.296 | 1.41 | 2.754 | 0.589 |
+| proton (block) | 1.12 | −0.0918 | −0.912 | 0.567 | −0.0227 | 0.544 | 0.999 | −0.043 |
+| proton (witness) | 1.12 | −0.0920 | −0.911 | 0.567 | −0.0227 | 0.544 | 0.999 | −0.043 |
+| neutron (witness) | 0.911 | −0.182 | −1.12 | 0.460 | −0.0450 | 0.415 | 0.811 | −0.044 |
+
+What this changes in the prose:
+
+- **Helium-4 N(2,2).** The block reads the large `e⁻` coefficient (1.040)
+  as dominance of the electron channel. In the split, the trivial channel
+  carries 82 % of the trace and the two-dimensional channel 18 %; there is
+  no separate electron channel to dominate.
+- **Proton and neutron are a trivial–sign pair.** To the witness's
+  precision, `χ_(3)(n) = −χ_(111)(p)` and `χ_(111)(n) = −χ_(3)(p)`
+  (1.12211 and 0.910762 swap). This is an observation on two
+  float64-produced vectors, not a proof; whether it comes from the
+  involution exchanging the trivial and sign characters is not settled.
+- **Neutron `net`.** The content block quotes 0.7976; the witness gives
+  0.8108. The two disagree, and `E₀ = Q_β/|Δnet|` in
+  `categorical-neutron-properties` depends on which. Under this ruling
+  `net` is replaced, so that formula is withdrawn rather than corrected;
+  any replacement scale needs its own owner decision.
+- **Provenance of the nucleon vectors.** The witness candidates are
+  normal forms of `(candidate operator) · Δ₃`, where `Δ₃` is the typed
+  quark-crossing element (the "identity" candidate returns `Δ₃` itself).
+  The bare nine-crossing proton gives `tr_M = 0.5444`, the value
+  `categorical-proton-properties` quotes. The bare neutron gives 0.4153
+  against the quoted 0.4083, so the neutron block and the witness come from
+  different producer versions.
+- **The eleven-crossing nucleons have no linked producer.** Multiplying the
+  witness neutron on the left by `L₋ = σ₁σ₀` gives `net = 0.7984` and
+  `e⁻ = 1.007`, close to the quoted 0.7976 and "about 1.0" but not equal.
+  Multiplying the witness proton by `σ₀²` (the gluon named in
+  `hydrogen-derived-nf`) gives `net = 1.21` on either side, not the quoted
+  1.0065. So the quoted eleven-crossing proton cannot be rebuilt from what
+  is on record, and its character values are not computed here.
+- **Helium-4 trace.** `helium4-derived-nf` quotes `tr_M(𝒜(2,2)) = 1.037`;
+  the displayed vector gives 1.259 at convention D. The quoted value may come
+  from an earlier trace convention; the block's He-3 comparison
+  (1.037 against 1.230) rests on it.
+- **Wider use of `net`.** The scale `𝔈₀ = Q/|Δnet|` also appears in
+  `predicted-spectra/lepton-tower-witness`,
+  `predicted-spectra/meson-to-proton-via-borromean` and
+  `nuclear-interactions/beta-decay-energy-scale`. The ruling covers them;
+  they are the next batch. The paper's scale is `E₀ = m_e/(q₀(q₀−1))`
+  (Reading U-1), so withdrawing the `net` ratio does not remove a scale the
+  paper depends on.
