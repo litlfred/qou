@@ -4,11 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Lagrange
 import QOU.Nuclear.SpectralDualityTransfer
+import QOU.Core.TwoBlockUnits
 
 /-!
 # Jucys–Murphy = Casimir difference on `V^{⊗n}`, every `n`
 
 Bean `qou-brng`. Any commutative ring `R`, `q : Rˣ`, any `R`-algebra `A`. No `sorry`, no `ℝ`.
+
+The step `M ↦ M ⊗ V` is stated for any doubling `S : Doubling A B` (matrix units over `A`,
+`QOU.Core.TwoBlock`), with no basis: `End_A(A²)`, `A ⊗ End V` and `2 × 2` blocks are all
+instances. Only the tower itself picks one, the coordinate doubling `blocks2`.
 -/
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ universe u
 
 namespace QOU.Nuclear.JimboEveryN
 
-open Matrix QOU.Nuclear.TwoRowSpinDuality
+open QOU.Nuclear.TwoRowSpinDuality QOU.Core.TwoBlock
 
 variable {R : Type u} [CommRing R] (q : Rˣ)
 
@@ -32,8 +37,11 @@ structure UqRep (A : Type*) [Ring A] [Algebra R A] where
   K_E : K * E = qp q 2 • (E * K)
   K_F : K * F = qp q (-2) • (F * K)
 
+section Tower
+
 variable {q}
 variable {A : Type*} [Ring A] [Algebra R A]
+variable {B : Type*} [Ring B] [Algebra R B] (S : Doubling (R := R) A B)
 
 /-- `h = q − q⁻¹`. -/
 def hq (q : Rˣ) : R := qp q 1 - qp q (-1)
@@ -42,14 +50,11 @@ def hq (q : Rˣ) : R := qp q 1 - qp q (-1)
 def UqRep.cas (ρ : UqRep q A) : A :=
   hq q ^ 2 • (ρ.F * ρ.E) + qp q 1 • ρ.K + qp q (-1) • ρ.Ki
 
-/-- `x ↦ x ⊗ 1` on `M ⊗ V`, as a block-diagonal `2 × 2` matrix. -/
-def diag2 (a : A) : Matrix (Fin 2) (Fin 2) A := !![a, 0; 0, a]
-
 /-- The double braiding `R₂₁R` on `M ⊗ V` in blocks (`V`-index outside):
 `[[K + q⁻¹h² FE, q⁻¹h F], [h K⁻¹E, K⁻¹]]`. -/
-def UqRep.dbl (ρ : UqRep q A) : Matrix (Fin 2) (Fin 2) A :=
-  !![ρ.K + (qp q (-1) * hq q ^ 2) • (ρ.F * ρ.E), (qp q (-1) * hq q) • ρ.F;
-     hq q • (ρ.Ki * ρ.E), ρ.Ki]
+def UqRep.dbl (ρ : UqRep q A) : B :=
+  S.blk (ρ.K + (qp q (-1) * hq q ^ 2) • (ρ.F * ρ.E)) ((qp q (-1) * hq q) • ρ.F)
+    (hq q • (ρ.Ki * ρ.E)) ρ.Ki
 
 theorem qp_one_mul_neg (q : Rˣ) : qp q 1 * qp q (-1) = (1 : R) := by
   rw [mul_comm]; exact qp_neg_mul q 1
@@ -61,36 +66,38 @@ theorem qp_neg_two_eq (q : Rˣ) : qp q (-2) = (qp q (-1) : R) ^ 2 := by
   rw [show (-2 : ℤ) = -1 + -1 by norm_num, qp_add]; ring
 
 /-- **`M ⊗ V`**: the coproduct `Δ(E) = E ⊗ K + 1 ⊗ E`, `Δ(F) = F ⊗ 1 + K⁻¹ ⊗ F`, `Δ(K) = K ⊗ K`,
-written as `2 × 2` blocks over `End M` (`V`-index outside). -/
-def UqRep.tensorV (ρ : UqRep q A) : UqRep q (Matrix (Fin 2) (Fin 2) A) where
-  E := !![qp q 1 • ρ.E, 1; 0, qp q (-1) • ρ.E]
-  F := !![ρ.F, 0; ρ.Ki, ρ.F]
-  K := !![qp q 1 • ρ.K, 0; 0, qp q (-1) • ρ.K]
-  Ki := !![qp q (-1) • ρ.Ki, 0; 0, qp q 1 • ρ.Ki]
+written in the blocks of a doubling of `End M` (`V`-index outside). -/
+def UqRep.tensorV (ρ : UqRep q A) : UqRep q B where
+  E := S.blk (qp q 1 • ρ.E) 1 0 (qp q (-1) • ρ.E)
+  F := S.blk ρ.F 0 ρ.Ki ρ.F
+  K := S.blk (qp q 1 • ρ.K) 0 0 (qp q (-1) • ρ.K)
+  Ki := S.blk (qp q (-1) • ρ.Ki) 0 0 (qp q 1 • ρ.Ki)
   K_Ki := by
     have hxy := qp_one_mul_neg q
     have hyx : qp q (-1) * qp q 1 = (1 : R) := by rw [mul_comm]; exact hxy
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ρ.K_Ki, smul_smul, hxy, hyx]
+    rw [S.blk_mul, S.one_eq_blk]
+    refine S.blk_congr ?_ ?_ ?_ ?_ <;>
+      simp [ρ.K_Ki, smul_smul, hxy, hyx]
   Ki_K := by
     have hxy := qp_one_mul_neg q
     have hyx : qp q (-1) * qp q 1 = (1 : R) := by rw [mul_comm]; exact hxy
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ρ.Ki_K, smul_smul, hxy, hyx]
+    rw [S.blk_mul, S.one_eq_blk]
+    refine S.blk_congr ?_ ?_ ?_ ?_ <;>
+      simp [ρ.Ki_K, smul_smul, hxy, hyx]
   K_E := by
     have hxy := qp_one_mul_neg q
-    have hyx : qp q (-1) * qp q 1 = (1 : R) := by rw [mul_comm]; exact hxy
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ρ.K_E, qp_two_eq, smul_smul]
+    rw [S.blk_mul, S.blk_mul, S.blk_smul]
+    refine S.blk_congr ?_ ?_ ?_ ?_ <;>
+      simp [ρ.K_E, qp_two_eq, smul_smul]
     all_goals first
       | (congr 1; ring1; done)
       | (congr 1; linear_combination (-(qp q 1)) * hxy; done)
       | (rw [ρ.K_Ki, ρ.Ki_K]; congr 1; linear_combination (-(qp q (-1))) * hxy; done)
   K_F := by
     have hxy := qp_one_mul_neg q
-    have hyx : qp q (-1) * qp q 1 = (1 : R) := by rw [mul_comm]; exact hxy
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ρ.K_F, qp_neg_two_eq, smul_smul]
+    rw [S.blk_mul, S.blk_mul, S.blk_smul]
+    refine S.blk_congr ?_ ?_ ?_ ?_ <;>
+      simp [ρ.K_F, qp_neg_two_eq, smul_smul]
     all_goals first
       | (congr 1; ring1; done)
       | (congr 1; linear_combination (-(qp q 1)) * hxy; done)
@@ -99,45 +106,91 @@ def UqRep.tensorV (ρ : UqRep q A) : UqRep q (Matrix (Fin 2) (Fin 2) A) where
 /-- **Step A: the Jucys–Murphy step is a Casimir difference, for every module.** On `M ⊗ V`,
 `(q² − 1)·R₂₁R = Δ(C) − q⁻¹·(C ⊗ 1)`. -/
 theorem dbl_spec (ρ : UqRep q A) :
-    (qp q 2 - 1) • ρ.dbl = ρ.tensorV.cas - qp q (-1) • diag2 ρ.cas := by
+    (qp q 2 - 1) • ρ.dbl S = (ρ.tensorV S).cas - qp q (-1) • S.ι ρ.cas := by
   have hxy := qp_one_mul_neg q
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [UqRep.dbl, UqRep.cas, UqRep.tensorV, diag2, hq, Matrix.mul_apply, Fin.sum_univ_two,
-      qp_two_eq, smul_smul, smul_add, smul_sub, mul_add, add_mul, smul_mul_assoc, mul_smul_comm]
+  simp only [UqRep.dbl, UqRep.cas, UqRep.tensorV, S.blk_mul, S.blk_smul, S.blk_add, S.blk_sub,
+    S.ι_eq_blk]
+  refine S.blk_congr ?_ ?_ ?_ ?_ <;>
+    simp [hq, qp_two_eq, smul_smul, smul_add, smul_sub, mul_add, add_mul, smul_mul_assoc,
+      mul_smul_comm]
   all_goals match_scalars <;> grind
+
+variable {C : Type*} [Ring C] [Algebra R C] (S₂ : Doubling (R := R) B C)
 
 /-- The Hecke generator `Ř` on the last two tensor factors of `M ⊗ V ⊗ V` (outer index = last
 factor, inner = middle factor). -/
-def rcheck3 : Matrix (Fin 2) (Fin 2) (Matrix (Fin 2) (Fin 2) A) :=
-  !![!![algebraMap R A (qp q 1), 0; 0, algebraMap R A (hq q)], !![0, 0; 1, 0];
-     !![0, 1; 0, 0], !![0, 0; 0, algebraMap R A (qp q 1)]]
+def rcheck3 : C :=
+  S₂.blk (S.blk (algebraMap R A (qp q 1)) 0 0 (algebraMap R A (hq q))) (S.blk 0 0 1 0)
+    (S.blk 0 1 0 0) (S.blk 0 0 0 (algebraMap R A (qp q 1)))
 
 set_option maxHeartbeats 4000000 in
 /-- **Step B: the Hecke conjugation step.** Conjugating the double braiding on `M ⊗ V` (extended
 by `1` on the last factor) by `Ř` on the last two factors gives `q` times the double braiding of
 `M ⊗ V` against the last `V`. -/
 theorem stepB (ρ : UqRep q A) :
-    rcheck3 (q := q) (A := A) * diag2 ρ.dbl * rcheck3 (q := q) (A := A) = qp q 1 • ρ.tensorV.dbl := by
+    rcheck3 (q := q) S S₂ * S₂.ι (ρ.dbl S) * rcheck3 (q := q) S S₂ =
+      qp q 1 • (ρ.tensorV S).dbl S₂ := by
   have hxy := qp_one_mul_neg q
-  ext i j a b; fin_cases i <;> fin_cases j <;> fin_cases a <;> fin_cases b <;>
-    simp [rcheck3, UqRep.dbl, UqRep.tensorV, diag2, hq, Matrix.mul_apply, Fin.sum_univ_two,
-      smul_smul, smul_add, smul_sub, mul_add, add_mul, smul_mul_assoc, mul_smul_comm,
+  simp only [rcheck3, UqRep.dbl, UqRep.tensorV, S₂.ι_eq_blk, S₂.blk_mul, S₂.blk_smul]
+  refine S₂.blk_congr ?_ ?_ ?_ ?_ <;>
+    simp only [S.blk_mul, S.blk_smul, S.blk_add, S.blk_sub, mul_zero, zero_mul, add_zero,
+      zero_add, mul_one, one_mul, smul_zero, sub_zero] <;>
+    refine S.blk_congr ?_ ?_ ?_ ?_ <;>
+    simp [hq, smul_smul, smul_add, smul_sub, mul_add, add_mul, smul_mul_assoc, mul_smul_comm,
       Algebra.algebraMap_eq_smul_one]
   all_goals match_scalars <;> grind
 
 /-! ### Step C: the tower `V^{⊗n}` and the telescoped operator identity -/
 
-theorem diag2_one : diag2 (1 : A) = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [diag2]
-
-theorem diag2_add (a b : A) : diag2 (a + b) = diag2 a + diag2 b := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [diag2]
-
-theorem diag2_sub (a b : A) : diag2 (a - b) = diag2 a - diag2 b := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [diag2]
-
-theorem diag2_smul (c : R) (a : A) : diag2 (c • a) = c • diag2 a := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [diag2]
+variable (R) in
+/-- The coordinate doubling: `2 × 2` blocks over `A`, with matrix units and entry maps. This is
+the only place the tower picks a basis. -/
+def blocks2 (A : Type*) [Ring A] [Algebra R A] : Doubling (R := R) A (Matrix (Fin 2) (Fin 2) A) where
+  ι :=
+    { toFun := fun a => !![a, 0; 0, a]
+      map_one' := by ext i j; fin_cases i <;> fin_cases j <;> rfl
+      map_mul' := fun a b => by
+        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      map_zero' := by ext i j; fin_cases i <;> fin_cases j <;> rfl
+      map_add' := fun a b => by ext i j; fin_cases i <;> fin_cases j <;> simp
+      commutes' := fun r => by
+        ext i j; fin_cases i <;> fin_cases j <;>
+          simp [Matrix.algebraMap_eq_diagonal, Matrix.diagonal] }
+  u00 := !![1, 0; 0, 0]
+  u01 := !![0, 1; 0, 0]
+  u10 := !![0, 0; 1, 0]
+  u11 := !![0, 0; 0, 1]
+  c00 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  c01 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  c10 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  c11 a := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0000 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0001 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0010 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0011 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0100 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0101 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0110 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m0111 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1000 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1001 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1010 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1011 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1100 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1101 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1110 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  m1111 := by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  sum_one := by ext i j; fin_cases i <;> fin_cases j <;> simp
+  e00 := Matrix.entryAddMonoidHom A 0 0
+  e01 := Matrix.entryAddMonoidHom A 0 1
+  e10 := Matrix.entryAddMonoidHom A 1 0
+  e11 := Matrix.entryAddMonoidHom A 1 1
+  decomp x := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  e00_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
+  e01_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
+  e10_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
+  e11_blk a b c d := by simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 variable (R q) in
 /-- A level of the tower: an `R`-algebra carrying a `U_q(sl₂)` representation. -/
@@ -160,10 +213,15 @@ def trivialRep : UqRep q R where
   K_E := by simp
   K_F := by simp
 
-/-- `M ↦ M ⊗ V`. -/
+/-- `M ↦ M ⊗ V`, on the coordinate doubling. -/
 def Level.succ (X : Level R q) : Level R q where
   A := Matrix (Fin 2) (Fin 2) X.A
-  ρ := X.ρ.tensorV
+  ρ := X.ρ.tensorV (blocks2 R X.A)
+
+/-- The doubling that carries a level to the next. -/
+def Level.D (X : Level R q) : Doubling (R := R) X.A X.succ.A := blocks2 R X.A
+
+theorem Level.succ_ρ (X : Level R q) : X.succ.ρ = X.ρ.tensorV X.D := rfl
 
 variable (q) in
 /-- The tower: level `n` is `End(V^{⊗n})` with the tensor-power representation. -/
@@ -172,28 +230,26 @@ def tower : ℕ → Level R q
   | n + 1 => (tower n).succ
 
 /-- One Hecke step on a level: `L ↦ Ř (L ⊗ 1) Ř`. -/
-def Level.stepL (X : Level R q) (L : Matrix (Fin 2) (Fin 2) X.A) :
-    Matrix (Fin 2) (Fin 2) (Matrix (Fin 2) (Fin 2) X.A) :=
-  rcheck3 (q := q) * diag2 L * rcheck3 (q := q)
+def Level.stepL (X : Level R q) (L : X.succ.A) : X.succ.succ.A :=
+  rcheck3 (q := q) X.D X.succ.D * X.succ.D.ι L * rcheck3 (q := q) X.D X.succ.D
 
 /-- One summation step on a level: `J ↦ J ⊗ 1 + L`. -/
-def Level.addJ (X : Level R q) (J : X.A) (L : Matrix (Fin 2) (Fin 2) X.A) :
-    Matrix (Fin 2) (Fin 2) X.A :=
-  diag2 J + L
+def Level.addJ (X : Level R q) (J : X.A) (L : X.succ.A) : X.succ.A :=
+  X.D.ι J + L
 
 theorem Level.stepL_smul_dbl (X : Level R q) (c : R) :
-    X.stepL (c • X.ρ.dbl) = (c * qp q 1) • X.ρ.tensorV.dbl := by
-  rw [Level.stepL, diag2_smul, Matrix.mul_smul, Matrix.smul_mul, stepB, smul_smul]
+    X.stepL (c • X.ρ.dbl X.D) = (c * qp q 1) • (X.ρ.tensorV X.D).dbl X.succ.D := by
+  rw [Level.stepL, map_smul, mul_smul_comm, smul_mul_assoc, stepB, smul_smul]
 
 theorem Level.addJ_spec (X : Level R q) (m : ℤ) (J : X.A)
     (h : (qp q 2 - 1) • J + (1 + qp q (-2) : R) • (1 : X.A) = qp q (m - 1) • X.ρ.cas) :
-    (qp q 2 - 1) • X.addJ J (qp q m • X.ρ.dbl) + (1 + qp q (-2) : R) • (1 : Matrix (Fin 2) (Fin 2) X.A) =
-      qp q m • X.ρ.tensorV.cas := by
-  have hA := dbl_spec X.ρ
+    (qp q 2 - 1) • X.addJ J (qp q m • X.ρ.dbl X.D) + (1 + qp q (-2) : R) • (1 : X.succ.A) =
+      qp q m • (X.ρ.tensorV X.D).cas := by
+  have hA := dbl_spec X.D X.ρ
   have hm' : qp q (m - 1) = qp q m * qp q (-1) := by rw [← qp_add]; congr 1
-  have key : (qp q 2 - 1) • diag2 J + (1 + qp q (-2) : R) • (1 : Matrix (Fin 2) (Fin 2) X.A) =
-      (qp q m * qp q (-1)) • diag2 X.ρ.cas := by
-    rw [← diag2_one, ← diag2_smul, ← diag2_smul, ← diag2_add, h, diag2_smul, hm']
+  have key : (qp q 2 - 1) • X.D.ι J + (1 + qp q (-2) : R) • (1 : X.succ.A) =
+      (qp q m * qp q (-1)) • X.D.ι X.ρ.cas := by
+    rw [← map_one X.D.ι, ← map_smul, ← map_smul, ← map_add, h, map_smul, hm']
   rw [Level.addJ, smul_add, smul_smul, mul_comm, ← smul_smul, hA, smul_sub, smul_smul]
   linear_combination (norm := module) key
 
@@ -201,16 +257,17 @@ variable (q) in
 /-- **The Jucys–Murphy elements, Hecke side.** `L_1 = 1` on `V`, and
 `L_{n+2} = Ř_{n+1} (L_{n+1} ⊗ 1) Ř_{n+1}` on `V^{⊗(n+2)}`. -/
 def jmL : (n : ℕ) → (tower q (n + 1)).A
-  | 0 => (1 : Matrix (Fin 2) (Fin 2) R)
+  | 0 => (1 : (tower q 1).A)
   | n + 1 => (tower q n).stepL (jmL n)
 
 /-- **Every Jucys–Murphy element is a double braiding:** `L_{n+1} = q^n · R₂₁R` on
 `V^{⊗n} ⊗ V`. -/
-theorem jmL_eq (n : ℕ) : jmL q n = qp q n • (tower q n).ρ.dbl := by
+theorem jmL_eq (n : ℕ) : jmL q n = qp q n • (tower q n).ρ.dbl (tower q n).D := by
   induction n with
   | zero =>
-    show (1 : Matrix (Fin 2) (Fin 2) R) = qp q 0 • (trivialRep (q := q)).dbl
-    ext i j; fin_cases i <;> fin_cases j <;> simp [UqRep.dbl, trivialRep]
+    show (1 : (tower q 1).A) = qp q 0 • (trivialRep (q := q)).dbl (tower q 0).D
+    rw [(tower q 0).D.one_eq_blk, UqRep.dbl, (tower q 0).D.blk_smul]
+    refine (tower q 0).D.blk_congr ?_ ?_ ?_ ?_ <;> simp [trivialRep]
   | succ n ih =>
     have e := (tower q n).stepL_smul_dbl (qp q n)
     rw [← qp_add] at e
@@ -243,6 +300,9 @@ theorem jm_casimir_every_n (n : ℕ) :
     show (qp q 2 - 1) • (tower q n).addJ (jmJ q n) (jmL q n) + _ = _
     rw [jmL_eq]
     exact e.trans (by rw [show ((n + 1 : ℕ) : ℤ) - 1 = n by push_cast; ring]; rfl)
+
+
+end Tower
 
 /-! ### Step D: Lagrange idempotents in the Casimir, over a commutative ring
 
