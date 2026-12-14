@@ -9,5 +9,6 @@ export default remark({
   lean: { ref: "qou:QOU.Nuclear.NPSplitGaloisPairing.different_cancels" },
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Owner card 2026-12-14 20:14Z \"PR and write it into the paper\". Audit docs/audits/2026-12-14-np-split-options-1-4.md; probe computations/probes/np_c3_proof/probe_split_options_1_4.py (preregistered af5919ddb)." },
+    { kind: "note", date: "2026-12-14", body: "Owner card 2026-12-14 21:10Z \"PR and extend the remark\": tower paragraph. Audit docs/audits/2026-12-14-np-premise-n-galois.md; Lean QOU.Nuclear.NPTowerFraming; probes probe_premise_n_galois.py (preregistered d528c04f6), probe_tower_framing.py (preregistered 800102456)." },
   ],
 });
