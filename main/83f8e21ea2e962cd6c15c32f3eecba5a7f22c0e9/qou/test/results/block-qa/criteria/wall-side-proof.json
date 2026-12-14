@@ -1,0 +1,18 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "wall-side-proof",
+ "family": "statement",
+ "commit": "83f8e21ea2e962cd6c15c32f3eecba5a7f22c0e9",
+ "counts": {
+  "pass": 303,
+  "fail": 17,
+  "unknown": 70
+ },
+ "stale": 70,
+ "by_reviewer": {
+  "agent:pass": 303,
+  "agent:unknown": 70,
+  "agent:fail": 17,
+  "agent:n/a": 5
+ }
+}

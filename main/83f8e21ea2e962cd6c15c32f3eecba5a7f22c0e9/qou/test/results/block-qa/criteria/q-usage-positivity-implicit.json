@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-positivity-implicit",
+ "family": "q-usage",
+ "commit": "83f8e21ea2e962cd6c15c32f3eecba5a7f22c0e9",
+ "counts": {
+  "pass": 1193,
+  "warn": 17
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 2107,
+  "script:pass": 1193,
+  "script:warn": 17
+ }
+}

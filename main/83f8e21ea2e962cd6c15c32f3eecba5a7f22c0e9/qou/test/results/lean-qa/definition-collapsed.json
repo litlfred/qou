@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 10.3,
+  "output_sha256": "c58bf87b8fd52c99465ea97a2a0b077099f7398dcb75099d0666b33dd8838943",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:915  cellH1Trace_conj  (proof is `simp`/`unfold` over local def(s): cellH1Trace)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1156  zero_a  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1157  zero_b  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1158  one_a  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1159  one_b  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1160  add_a  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1161  add_b  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1162  neg_a  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1163  neg_b  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1164  sub_a  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1165  sub_b  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1166  mul_a  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean:1167  mul_b  (proof is `rfl`)\n  ... and 6835 more",
+  "counts": {
+    "warn": 1
+  }
+}

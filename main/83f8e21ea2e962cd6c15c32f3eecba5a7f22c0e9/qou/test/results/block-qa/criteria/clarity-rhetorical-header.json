@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "clarity-rhetorical-header",
+ "family": "statement",
+ "commit": "83f8e21ea2e962cd6c15c32f3eecba5a7f22c0e9",
+ "counts": {
+  "pass": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 2
+ }
+}

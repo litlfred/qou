@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 75.7,
+  "output_sha256": "c76390995091161c6ac2ee5691d9f2122e49851b4076ede08412f591d860de06",
+  "output_head": "GREW   QOU/Transcendental/MathlibExt/Polylog/Clausen.lean  0 -> 2\nGREW   QOU/Transcendental/MathlibExt/RothAuxiliaryInt.lean  0 -> 4\nGREW   QOU/Transcendental/MathlibExt/RothSiegelBound.lean  0 -> 10\nGREW   QOU/Transcendental/StandardModel/OneLoopEdgeLattice.lean  0 -> 2\nGREW   QOU/Transcendental/Zeta/ArchimedeanExpCut.lean  0 -> 1\nGREW   QOU/Transcendental/Zeta/CarlsonTheorem.lean  0 -> 2\nGREW   QOU/Transcendental/Zeta/GammaMultiplication.lean  0 -> 2\nGREW   QOU/Transcendental/Zeta/HasseConvergence.lean  0 -> 4\nGREW   QOU/Transcendental/Zeta/HasseFractionalDividedPower.lean  0 -> 3\nGREW   QOU/Transcendental/Zeta/KloostermanSelbergDual.lean  0 -> 2\nGREW   QOU/Transcendental/Zeta/SpectralLinearIndependence.lean  0 -> 1\nGREW   QOU/Transcendental/Zeta/WeilPositivity.lean  0 -> 2\nDRAINED QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean  51 -> 38  (lower the baseline)\nper-theorem debt: 4968 (baseline 4887), grew 33, drained 1, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

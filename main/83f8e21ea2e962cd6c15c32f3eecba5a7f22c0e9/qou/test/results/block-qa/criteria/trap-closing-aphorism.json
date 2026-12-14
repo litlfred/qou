@@ -1,0 +1,19 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-closing-aphorism",
+ "family": "one-voice",
+ "commit": "83f8e21ea2e962cd6c15c32f3eecba5a7f22c0e9",
+ "counts": {
+  "pass": 3272,
+  "warn": 4,
+  "fail": 63
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 62,
+  "agent:pass": 2888,
+  "script:pass": 384,
+  "agent:fail": 63,
+  "agent:warn": 4
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "uses-formal-coverage",
+ "family": "other",
+ "commit": "83f8e21ea2e962cd6c15c32f3eecba5a7f22c0e9",
+ "counts": {
+  "pass": 1057,
+  "warn": 99
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 2230,
+  "script:pass": 1057,
+  "script:warn": 99
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "nonexact-compute",
+  "title": "Compute in exact form (no new root finders, fits, quadrature, truncations, typed-in floats)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"strangle on non0exact is not just saddles, all comptue\"; milestone qou-sdx0",
+  "command": "python3 scripts/nonexact-compute-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 15.6,
+  "output_sha256": "9da52a179848297fd01df077163295dc7aac8632b3ba515d90a5ebf0561ae075",
+  "output_head": "[python] drained 2 (file, cluster) counts; --rebaseline to lock in\n[python] non-exact compute gate RED (milestone qou-sdx0). Produce the value in\n  exact form (closed form, algebraic number, exact rational, closed-form cut),\n  or list it with a reason in scripts/nonexact-compute-exclusions.json.\n  NEW   computations/probes/twist_exponent_ilp/twist_exponent_ilp_probe.py  {'fit': 5, 'precision': 1}\n  NEW   computations/probes/twist_exponent_ilp/twist_exponent_two_particle_probe.py  {'fit': 3, 'precision': 1}\n  NEW   computations/probes/twist_exponent_ilp/why_bond_power_two.py  {'precision': 1}\n[rust] non-exact compute gate green: 85 files in baseline, 0 new, 0 grown\n[lean] non-exact compute gate green: 0 files in baseline, 0 new, 0 grown",
+  "counts": {
+    "fail": 1
+  }
+}

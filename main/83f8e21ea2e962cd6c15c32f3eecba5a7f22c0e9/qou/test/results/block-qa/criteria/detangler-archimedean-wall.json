@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "detangler-archimedean-wall",
+ "family": "other",
+ "commit": "83f8e21ea2e962cd6c15c32f3eecba5a7f22c0e9",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 3408
+ }
+}
