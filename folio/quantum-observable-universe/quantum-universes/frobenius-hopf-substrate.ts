@@ -217,4 +217,9 @@ export default definition({
         "Frobenius) split of Collins--Duncan is recorded as a remark, not adopted.",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/frobenius-hopf-substrate-0.svg", blockIndex: 0, hash: "7f1d56a86dd6" },
+    { mime: "image/svg+xml", url: "rendered/frobenius-hopf-substrate-1.svg", blockIndex: 1, hash: "4bc72debb638" },
+  ],
+
 });

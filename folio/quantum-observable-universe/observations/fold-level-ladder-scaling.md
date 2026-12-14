@@ -6,4 +6,4 @@
 4. The flavour weight $K = q^{H}$, $w(t) = x^{2t}$, satisfies $w(t+1)\,w(t-1) = w(t)^2$: its logarithm has zero second difference along an isobar.
 5. For a unit $y$, the step-one second difference of the pure power $y^T$ is $y^{T+1} + y^{T-1} - 2y^T = y^{T-1}(y-1)^2$. Consecutive values differ by the factor $y$, so for $y > 1$ in an ordered field it is positive and grows strictly with $T$. For the $q$-Casimir $x^m + x^{-m}$: if $x^{2l} = 1$, its values at $m$ and $2l - m$ agree, and it is unchanged under $x \mapsto x^{-1}$.
 
-Parts 2 to 5 are statements over a generic field or ring; no measured number enters. The spacing statements in part 2 are conditional on the two named readings $\omega$ fixed (`UniformLayerSpacing`) and $\omega\,(n+2)$ fixed (`FermiGasSpacing`), which have no instance.
+Parts 2 to 5 are statements over a generic field or ring; no measured number enters. The spacing statements in part 2 are conditional on two named readings, $\omega$ fixed (uniform layer spacing) and $\omega\,(n+2)$ fixed (Fermi-gas spacing); neither reading is proved.

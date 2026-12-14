@@ -196,6 +196,37 @@
   },
   "computations/probes/twist_exponent_ilp/why_bond_power_two.py": {
    "precision": "Exploratory preregistered probe (computations/probes/twist_exponent_ilp/PREREGISTRATION.md): mpmath at 40 digits for Hecke block characters at the corpus q pin; no paper or Lean use. Owner card tap 2026-12-14 20:34Z \"Admit it (exclusion line)\" (thread \"Update the shape-of-a-drum work for the vacuum ring\")."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/probe.py": {
+   "precision": "sets mpmath precision for a float diagnostic of arm_4. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t10_bulk_vertex.py": {
+   "fit": "least-squares regression of bulk residual shares. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t11_321_shape.py": {
+   "fit": "least-squares shape regression of [3,2,1] channel residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t14_q_oscillator.py": {
+   "precision": "mpmath precision for q-oscillator spectrum at q0 (diagnostic magic-number comparison). Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t15_q_bessel_well.py": {
+   "rootfind": "numerical zeros of Hahn-Exton q-Bessel J3 (diagnostic shell spectrum). Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257.",
+   "precision": "mpmath precision for the q-Bessel zeros. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t17_q_spin_orbit.py": {
+   "precision": "mpmath precision for q-deformed spin-orbit spectrum (diagnostic). Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t4_isobar.py": {
+   "fit": "within-isobar Z-slope regression of residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t5_coulomb_arms.py": {
+   "fit": "regression of residuals across Coulomb-radius arms. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t8_symmetry_intercepts.py": {
+   "fit": "symmetry-term intercept regression of residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t9_linear_d.py": {
+   "fit": "linear-in-D regression of residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
   }
  },
  "rust": {

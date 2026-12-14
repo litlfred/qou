@@ -29,7 +29,11 @@
  *       (L4b) a `](#label)` link to a block later in reading order.
  *       Links to back matter, to the block's own table sibling, and links
  *       inside a "conditional on" banner (owner ruling 2026-11-21) are not
- *       counted.
+ *       counted; nor (owner, 2026-12-14 jargon audit, default 2) a
+ *       statement's link to the remark/proof/example right after it and its
+ *       own proof, a link to its own `tbl:` data tables (`uses`), or any
+ *       link from an introduction (`introduction(...)`, `position: "opening"`
+ *       or a `*-intro` / `intro-*` name) that opens its section.
  *       Both fail in EVERY chapter (owner ruling 2026-11-20: "All the
  *       chapters should be strict"), except the introduction, which
  *       previews the paper (PREVIEW_CHAPTERS, same ruling). This
@@ -81,6 +85,13 @@ export const PREVIEW_CHAPTERS = new Set(["introduction"]);
  */
 export const CODE_BY_DESIGN = new Set(["appendix-mass-binding-algorithms", "appendix-formalisation-notes"]);
 export const REFERENCE_TABLES = new Set(["glossary", "notation", "index-of-definitions"]);
+/**
+ * Single blocks outside those chapters whose TABLE ROWS are generated reference content: the
+ * accuracy dashboard's row-dependency table keys each row by its scorecard key (`m_mu`, …).
+ * Same rule as REFERENCE_TABLES (L2 in a table row only; the block's prose is still checked).
+ * Default 3 of the 2026-12-14 jargon audit (owner: "Yes, all 5 groups with defaults"), #14449.
+ */
+export const REFERENCE_TABLE_BLOCKS = new Set(["introduction/accuracy-dashboard"]);
 /** Public-release / author-meta front-matter chapters (Lean/compute provenance by design), exempt from L1–L5. */
 export const FENCED_CHAPTERS = new Set(["authors-note"]);
 
@@ -117,7 +128,11 @@ const L1_RES: { sub: string; re: RegExp }[] = [
   { sub: "formally", re: /\b(?:proved|proven|verified|checked|stated)\s+formally\b|\bformally\s+(?:proved|proven|verified|checked)\b/i },
   { sub: "formalised-in", re: /\bformali[sz](?:ed|ation)\s+(?:in|of|as)\b/i },
   { sub: "discharges-axiom", re: /\bdischarges?\s+the\s+(?:axiom|hypothes[ie]s|field)/i },
-  { sub: "formalise", re: /\bformali[sz](?:e|es|ed|ing|ation|ations)\b/i },
+  // Active "formalise(s) / formalising" + object is ordinary English ("The LP dual formalises the
+  // repulsion-minimisation principle", "Formalising adjacency between successive aeons"): the 2026-12-14
+  // jargon audit found every such hit false (owner, default 3: exempt in the checker). The participle and
+  // the noun ("not formalised", "formalization"), and a compound such as "formalize-first", still match.
+  { sub: "formalise", re: /\bformali[sz](?:ed|ation|ations)\b|\bformali[sz](?:e|es|ing)(?=-)/i },
   { sub: "proof-assistant", re: /\bproof\s+assistant\b|\bkernel[- ]checked\b|\bmachine[- ]checked\b/i },
 ];
 
@@ -156,7 +171,9 @@ export function stripQuotes(l: string): string {
   return l.replace(QUOTE_RE, " ");
 }
 
-const L3_RE = /\b(?:[Ww]e|[Oo]ur|[Oo]urs|[Oo]urselves|us|[Ll]et's|[Ll]et\s+us|[Yy]ou|[Yy]our|[Yy]ours|[Yy]ourself|the\s+reader)\b/g;
+// `(?<!_\{\s*)us`: the CKM index in $V_{us}$, $N_{us}^2$ is not the pronoun (display math that spans
+// lines is not stripped as math; 2026-12-14 jargon audit, owner default 3).
+const L3_RE = /\b(?:[Ww]e|[Oo]ur|[Oo]urs|[Oo]urselves|(?<!_\{\s*)us|[Ll]et's|[Ll]et\s+us|[Yy]ou|[Yy]our|[Yy]ours|[Yy]ourself|the\s+reader)\b/g;
 
 // ── L4a ─────────────────────────────────────────────────────────────
 const Q_TOKEN_RES: { sub: string; re: RegExp }[] = [
@@ -230,6 +247,8 @@ export interface BlockRec {
   label?: string;
   /** An introduction block (`introduction(...)` or `meta.position: "opening"`). */
   intro?: boolean;
+  /** The labels in the manifest's `uses: [...]`. */
+  uses?: string[];
 }
 function collect(node: any, chapter: string, section: string, base: string, out: BlockRec[]) {
   if (!node || typeof node !== "object") return;
@@ -259,11 +278,60 @@ export async function readingOrder(paperDir: string): Promise<BlockRec[]> {
     const src = readFileSync(ts, "utf8");
     b.label = src.match(/\blabel:\s*"([^"]+)"/)?.[1];
     b.intro = /\bintroduction\s*\(/.test(src) || /\bposition:\s*"opening"/.test(src);
+    const u = src.match(/\buses:\s*\[([^\]]*)\]/)?.[1];
+    if (u) b.uses = [...u.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
   }
   return out;
 }
 
 const LINK_RE = /\]\(#([^)\s]+)\)/g;
+
+/** A block named as an introduction (`foo-intro`, `intro-foo`, `intro`), the convention qa-content-audit uses for Q5. */
+export const INTRO_NAME_RE = /-intro$|^intro-|^intro$/;
+/**
+ * A table header row whose cell is exactly "Lean" (`| Label | Title | Chapter | Lean |`, written by
+ * scripts/gen-volume-indices.ts): in an index the Lean column is the reference content (2026-12-14 jargon
+ * audit, owner default 3). `next` is the following line, which must be the `|---|` separator.
+ */
+export function isLeanColumnHeader(line: string, next: string): boolean {
+  return /^\s*\|.*\|\s*Lean\s*\|\s*$/.test(line) && /^\s*\|[\s:|-]+\|\s*$/.test(next);
+}
+const STATEMENT_KINDS = new Set(["thm", "prop", "lem", "cor", "conj", "def"]);
+const COMPANION_KINDS = new Set(["rem", "prf", "ex"]);
+const kindOf = (b: BlockRec | undefined) => b?.label?.split(":")[0] ?? "";
+/**
+ * The companion of a statement: the remark, proof or example block that comes next in reading order, in
+ * the same section, after the statement and its own proof (`<name>-proof`). A link from the statement or
+ * from its own proof to that block reads as "see the remark that follows", not as a forward reference
+ * (2026-12-14 jargon audit, owner default 2). Returns its index, or undefined.
+ */
+export function companionIdx(order: BlockRec[], b: BlockRec): number | undefined {
+  let end: number;
+  if (STATEMENT_KINDS.has(kindOf(b))) {
+    const n = order[b.idx + 1];
+    end = n && kindOf(n) === "prf" && n.name.startsWith(b.name) ? b.idx + 1 : b.idx;
+  } else if (kindOf(b) === "prf") {
+    const p = order[b.idx - 1];
+    if (!p || !STATEMENT_KINDS.has(kindOf(p)) || !b.name.startsWith(p.name)) return undefined;
+    end = b.idx;
+  } else return undefined;
+  const c = order[end + 1];
+  if (!c || c.chapter !== b.chapter || c.section !== b.section || !COMPANION_KINDS.has(kindOf(c))) return undefined;
+  return c.idx;
+}
+/**
+ * A data table that belongs to `b`: a `tbl:` block whose `uses` names `b`'s label, reached from `b` through
+ * nothing but such tables (`rem:…-catalogue` followed by its `tbl:…-tableN-data` blocks; 2026-12-14 jargon
+ * audit, owner default 3). The name-prefix rule misses these because the names differ.
+ */
+export function isOwnDataTable(order: BlockRec[], b: BlockRec, t: number): boolean {
+  if (!b.label) return false;
+  for (let i = b.idx + 1; i <= t; i++) {
+    const x = order[i]!;
+    if (kindOf(x) !== "tbl" || !x.uses?.includes(b.label)) return false;
+  }
+  return t > b.idx;
+}
 /**
  * A "conditional on" banner: the bold heading that opens a statement block
  * and names the conjecture it depends on, e.g.
@@ -313,15 +381,19 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
     let hits = scanText(src, { premature, prematureAdvisory: false })
       .filter((h) => classes.has(h.cls))
       .filter((h) => !(CODE_BY_DESIGN.has(b.chapter) && (h.cls === "L1" || h.cls === "L2" || h.cls === "L5")))
-      .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && h.cls === "L2" && /^\s*\|/.test(srcLines[h.line - 1] ?? "")))
-      .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && (h.cls === "L1" || h.cls === "L2") && rowFromCodeChapter(srcLines[h.line - 1] ?? "")));
+      .filter((h) => !((REFERENCE_TABLES.has(b.chapter) || REFERENCE_TABLE_BLOCKS.has(`${b.chapter}/${b.name}`)) && h.cls === "L2" && /^\s*\|/.test(srcLines[h.line - 1] ?? "")))
+      .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && (h.cls === "L1" || h.cls === "L2") && rowFromCodeChapter(srcLines[h.line - 1] ?? "")))
+      .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && h.cls === "L1" && h.sub === "lean-word" && isLeanColumnHeader(srcLines[h.line - 1] ?? "", srcLines[h.line] ?? "")));
     const banners = bannerLines(src);
     // An introduction that opens its section, chapter or paper may name what follows (owner, 2026-12-01:
     // "need new content block called "intrdouction" that exists as first of section/chapter/paper and is
     // allowed forward refs/ w/o flags"). Only when it is really first: otherwise it is flagged as before.
     const prev = b.idx > 0 ? order[b.idx - 1] : undefined;
     const opensContainer = !prev || prev.section !== b.section || prev.chapter !== b.chapter;
-    const introExempt = !!b.intro && opensContainer;
+    // A block named `*-intro` / `intro-*` is an introduction too (the Q5 convention); most section intros
+    // are plain `prose(...)` blocks that carry neither marker (2026-12-14 jargon audit, owner default 2).
+    const introExempt = (!!b.intro || INTRO_NAME_RE.test(b.name)) && opensContainer;
+    const companion = companionIdx(order, b);
     if (classes.has("L4") && !preview && !introExempt)
       unfence(src).forEach((raw, i) => {
         if (banners.has(i)) return;
@@ -330,7 +402,9 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
           if (t === undefined || t <= b.idx) continue;
           const tb = order[t]!;
           // back matter, and a block's own table/data sibling, are not anachronisms
-          if (BACK_MATTER.has(tb.chapter) || tb.name.startsWith(b.name)) continue;
+          if (BACK_MATTER.has(tb.chapter) || tb.name.startsWith(b.name) || isOwnDataTable(order, b, t)) continue;
+          // a statement's pointer to the remark/proof/example right after it (owner default 2, 2026-12-14)
+          if (t === companion) continue;
           hits.push({
             cls: "L4", criterion: "leak-reading-order",
             sub: tb.chapter !== b.chapter ? "forward-link-cross-chapter"

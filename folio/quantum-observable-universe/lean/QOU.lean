@@ -1931,6 +1931,7 @@ import QOU.Nuclear.BirkhoffAmplitudeE
 import QOU.Nuclear.BirkhoffAmplitudeWellPosed
 import QOU.Nuclear.BirkhoffBarOddPythagorasBridge
 import QOU.Nuclear.BlockSimilarityInvariants
+import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo
@@ -2446,6 +2447,8 @@ import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakTriangleAndWeinbergRG
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakCarrierBarParts
+import QOU.StandardModel.ElectroweakVacuumCount
+import QOU.StandardModel.ElectroweakVacuumHom
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.StandardModel.EvenLeptonLadderS5Equivariance
 import QOU.StandardModel.FeynmanPathIntegrals
@@ -2733,6 +2736,7 @@ import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidMix
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidTurn
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidRelation
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.BraidToFundamentalGroup
+import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.FadellNeuwirth
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
@@ -3495,6 +3499,7 @@ import QOU.Transcendental.Nuclear.BarEvenForcesStationarity
 import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.Nuclear.BarOddLadderShape
 import QOU.Transcendental.Nuclear.BetaVertexBudget
+import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
 import QOU.Transcendental.Nuclear.BondWordOptionsReal
@@ -3739,6 +3744,7 @@ import QOU.FluidDynamics.AetherTLCellMarkovTower
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.MassTheory.MuonQuantumVolume
+import QOU.MassTheory.MuonReadoutSchwarzian
 import QOU.MassTheory.ConeJacksonVolume
 import QOU.Transcendental.ConeJacksonLimit
 import QOU.MassTheory.NonAbelianLatticeStokes

@@ -211,6 +211,8 @@ export default chapter({
         "q-casimir-normalisation",
         "hoefsmit-seminormal-form",
         "hoefsmit-seminormal-form-proof",
+        "murphy-basis",
+        "murphy-basis-proof",
         "hoefsmit-ew-cell-content",
         "hoefsmit-ew-cell-content-table1-data",
         "hoefsmit-ew-cell-content-table2-data",
@@ -312,7 +314,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: the braid group action and the trefoil operator algebra",
       label: "sec:braids-zadachi",
       blocks: [
         "braid-group-su2",

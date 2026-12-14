@@ -7,6 +7,7 @@ export default proof({
   uses: ["prop:incoherent-transmission-composition"],
   lean: { ref: "qou:MathlibExt.Electrical.Transmission.incoherent_transmission_composition" },
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): the Lean proof checks this as a polynomial identity" },
     {
       kind: "status",
       date: "2026-12-13",

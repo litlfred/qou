@@ -12,7 +12,7 @@
   ],
   "label": "rem:bar-involution-geometric-kac-sunada",
   "kind": "remark",
-  "title": "What the bar-involution lets the photon hear",
+  "title": "Photon readouts under the bar-involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution",
     "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring",
