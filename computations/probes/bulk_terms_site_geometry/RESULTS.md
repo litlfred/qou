@@ -387,3 +387,41 @@ L1 gives c_pot = 12.999 MeV and L2 gives 23.217 MeV, against production's a_kin 
   binding (1.65 %) and Q_α (30.9 %) come with Q_β at 113 %, so they are not an improvement.
 * The residual asks for x₀ ≈ 0.06 (stated as a bracket only, not chosen). The two corpus readings, x₀ = 0 and 0.39, lie
   on either side of it, and neither is it.
+
+## 19. Summary (owner card 23:54Z, "Pause and write up")
+
+**Goal.** Re-derive production arm_4's volume, surface and symmetry terms from corpus structure, consistent with the
+FCC site-sum Coulomb, with no fitting. Every arm was preregistered before it ran (addenda 1–13). Nothing is adopted in
+the producer.
+
+**Derived and helpful (on the site-sum base).**
+* Coulomb exchange (B2): the one clean gain of the first round. It takes κ_C to +0.001.
+* The octahedral Turaev–Viro weight at j = 1 (O1) closes about two thirds of the volume gap: binding 2.33 %,
+  Q_α 47.8 %, Q_β 25.4 %. This is the base for every later arm.
+* The kinetic symmetry half's surface factor κ_k = 1.60 from split Fermi momenta (F1) gives binding 2.11 %,
+  Q_β 17.8 % (best), and an asymmetry residual of +0.98. It fails its preregistered pass, and §15 and the reply of
+  23:53Z give why it is not offered for adoption.
+* The virial half's bulk coefficient as Wigner contact-force exchange, (a_vol + (3/5)ε_F)/3 = 13.00 MeV against the
+  reading's 13.14 (L1). This derives the "potential = kinetic" equality to 1 %. Its shape D(D+4) is still a reading.
+
+**Negative (each would change production the wrong way, or not enough).**
+* Junction trace JL/JM: fails in sign.
+* Min cell cap M/MO1: overshoots the surface.
+* Kinetic surface term K: about 10× too large.
+* Cook's spin-layer term AF: magnetic about 180× short; the spin reading has the wrong sign.
+* Isospin of the cells: ordered gives linear in D (S1); mean field gives 5.1 MeV (S3); octahedra add 0.08 (S4).
+* Virial-half surface factor κ_v = 2.35 (F2).
+* Lattice k-mass 2.47 m (MK).
+* Spin-letter exchange mixture x₀ = 0.39 (L2, too stiff).
+
+**Literature (§§9, 16).** Cook (arXiv:1101.4251) gives geometry but no weights. Hugenholtz–Van Hove (arXiv:1004.4403)
+splits the symmetry energy into bare kinetic, an effective-mass term and ½U_sym,1. Fitted interactions put the extra
+stiffness in m*/m ≈ 0.7 (arXiv:1112.2936). Comparison only.
+
+**Still open.**
+* About 0.3 MeV per nucleon of volume (O1).
+* About 2.3 MeV × A^(2/3) of surface cost.
+* About +1.0 to +1.6 MeV in (N−Z)²/A of symmetry stiffness. The residual brackets it at x₀ ≈ 0.06 or m*/m ≈ 0.90.
+  Neither has a corpus derivation, and choosing either would be a fit.
+
+The well-depth and α-step threads have the per-nucleus witnesses (`B_model_MeV_by_Z_N` in each `arm-*.json`).
