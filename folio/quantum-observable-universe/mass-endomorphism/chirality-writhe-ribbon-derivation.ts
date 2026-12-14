@@ -5,8 +5,7 @@ export default proposition({
   title:
     "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
   lean: {
-    ref: "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
-    validation: "not_checked",
+    ref: "qou:QOU.BraidKnot.RibbonTwistRemainder.chirality_writhe_ribbon_remainder",
   },
   uses: [],
   cites: ["mathas1999", "kassel1995", "jones1987"],
@@ -33,8 +32,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "The central full-twist Jucys–Murphy eigenvalue $q^{2\\kappa_\\lambda}$ on $V_\\lambda$ and ribbon-framing twist under writhe $w$ are cited (`provedIn`) to Mathas Ch. 3, Cor. 3.29 and Kassel Ch. XIV; `ChiralityWritheRibbon.lean` derives the first-order $h$-expansion $1 + w\\langle c\\rangle_\\beta h + O(h^2)$ and discharges $n = 2, 3$ unconditionally.",
+      date: "2026-12-14",
+      body: "The full-twist eigenvalue $q^{2\\kappa_\\lambda}$ on $V_\\lambda$ is cited (`provedIn`, Mathas Ch. 3, Cor. 3.29). `RibbonTwistRemainder.lean` proves, ring-first, $(q+1)^2(q^{-1}+1)^2(q^{2m} - 1 - m h) = h^2 r_m$ with $r_m$ an explicit Laurent polynomial ($r_m(1) = 8m^2$), and sums it over the channels: $(q+q^{-1}+2)^2 (T - U - w h K) = h^2 \\sum y\\chi r_{w\\kappa}$. This is the $O(h^2)$ with a remainder regular at $q = 1$.",
     },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:e-infinity-page-identifications` from uses: the first-order writhe expansion of the ribbon-twist factor does not use the E-infinity page identification (transitive step of the 2026-12-01 propagation pass)." },
     {
