@@ -33,6 +33,8 @@ q-spiroid step `V` with `V³ − 1 = Q (( Q − 2) V − 1)`, `Q = 2 − (q + q�
   period-3 defect measured in thermal time is free of `τ`:
   `τ² (V³ − 1) = q ((q + q⁻¹) V + 1)`.
 * `thermal_time_causal_step_statement`: the bundle.
+* `no_free_scale_causal_statement`: the statement of `prop:no-free-scale`, item (iv) with its
+  causal-cone reading.
 -/
 
 set_option autoImplicit false
@@ -138,5 +140,31 @@ theorem thermal_time_causal_step_statement (q qi P t : R) (hq : q * qi = 1)
   ⟨fun ω u => causalConeForm_eq_pressure q qi P ω u hq hP,
     thermalTime_sq_mul_pressure_iff_null q qi P t hq hP,
     thermalTime_first_step ε q₁ t₁ hq₁ ht₁⟩
+
+/-- **Statement of `prop:no-free-scale`**, with item (iv) read on the causal cone:
+the conclusion of `no_free_scale_statement`, together with `τ² P = q ↔ C_q(q, τ) = 0` and
+the forward null branch `q − (q − 1) τ = 0`. -/
+theorem no_free_scale_causal_statement {A B : Type*} [Ring A] [Algebra R A] [Ring B]
+    [Algebra R B]
+    (s₀ s₁ : B) (l₀ l₁ : R) (hb : s₀ * s₁ * s₀ = s₁ * s₀ * s₁)
+    (hl₀₁ : (l₀ • s₀) * (l₁ • s₁) * (l₀ • s₀) = (l₁ • s₁) * (l₀ • s₀) * (l₁ • s₁))
+    (hfree : ∀ c : R, c • (s₀ * s₁ * s₀) = 0 → c = 0) (hu : IsUnit (l₀ * l₁))
+    (s : A) (h h' l : R) (hs : s * s = h • s + 1) (hl : (l • s) * (l • s) = h' • (l • s) + 1)
+    (q qi b P t : R) (hq : q * qi = 1) (hhq : h * q = q ^ 2 - 1) (hbq : b * q = q - 1)
+    (hP : P = q + qi - 2) (ht : t * b = 1) :
+    ((∀ m n k : ℤ, (m + 2 * n - k = 0 ∧ n - k = 0) ↔ (m = -n ∧ k = n)) ∧
+      (∀ n : ℤ, -n + 2 * n - 2 * n = -n) ∧
+      l₀ = l₁ ∧
+      ((l ^ 2 - 1) • (1 : A) = (l * h' - l ^ 2 * h) • s) ∧
+      ((∀ a c : R, a • (1 : A) + c • s = 0 → a = 0 ∧ c = 0) →
+        (l ^ 2 = 1 ∧ l * h' = l ^ 2 * h) ∧
+        ((∀ a c : R, a * c = 0 → a = 0 ∨ c = 0) →
+          (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h ∧ h' * (-q) = (-q) ^ 2 - 1))) ∧
+      t ^ 2 * P = q) ∧
+      (t ^ 2 * P = q ↔ causalConeForm q q t = 0) ∧
+      q - (q - 1) * t = 0 :=
+  ⟨no_free_scale_statement s₀ s₁ l₀ l₁ hb hl₀₁ hfree hu s h h' l hs hl q qi b P t hq hhq hbq hP ht,
+    thermalTime_sq_mul_pressure_iff_null q qi P t hq hP,
+    thermalTime_forward_null_branch q b t hbq ht⟩
 
 end QOU.FluidDynamics.ThermalTimeCausalStep
