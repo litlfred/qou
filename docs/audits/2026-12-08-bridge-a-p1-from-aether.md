@@ -258,7 +258,7 @@ properties of the transcription functor on two strands:
 
 Nothing about `C` being `Karoubi(TL)` is assumed.
 
-`TLRectFibre.cupCapAlg_not_scalar` (2026-12-14) derives property 3 from monoidality of the
+`TLRectFibre.cupCap_not_scalar` (2026-12-14) derives property 3 from monoidality of the
 transcription on the cup-cap (it factors through `τ(𝟙) = K`) and `End(𝟙) = K`.
 
 **Property 2 is independent of rank two.** Take `C = Rep(Q₈)` with `V = ℂ²`, the quaternion group
