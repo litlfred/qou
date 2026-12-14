@@ -55,6 +55,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
@@ -213,19 +214,19 @@ def main() -> int:
     # 13-emitter even-even trans-lead & actinide benchmark spanning 24.2 orders of magnitude
     # (NUBASE2020 ground-state alpha half-lives in seconds; canonical 6-emitter subset flagged).
     benchmark_emitters: list[tuple[str, int, int, mp.mpf, bool]] = [
-        ("210Po", 84, 210, mp.mpf("11955712.32"), True),
-        ("212Po", 84, 212, mp.mpf("2.944e-7"), True),
-        ("214Po", 84, 214, mp.mpf("0.0001636"), True),
-        ("216Po", 84, 216, mp.mpf("0.145"), False),
-        ("218Po", 84, 218, mp.mpf("185.88"), False),
-        ("220Rn", 86, 220, mp.mpf("55.6"), False),
-        ("222Rn", 86, 222, mp.mpf("330177.6"), True),
-        ("224Ra", 88, 224, mp.mpf("313796.16"), False),
-        ("226Ra", 88, 226, mp.mpf("50492160000.0"), True),
-        ("230Th", 90, 230, mp.mpf("2.3794e12"), False),
-        ("232Th", 90, 232, mp.mpf("4.418e17"), False),
-        ("234U", 92, 234, mp.mpf("7.747e12"), False),
-        ("238U", 92, 238, mp.mpf("1.409993568e17"), True),
+        ("210Po", 84, 210, _nubase_t_half(210, 84), True),
+        ("212Po", 84, 212, _nubase_t_half(212, 84), True),
+        ("214Po", 84, 214, _nubase_t_half(214, 84), True),
+        ("216Po", 84, 216, _nubase_t_half(216, 84), False),
+        ("218Po", 84, 218, _nubase_t_half(218, 84), False),
+        ("220Rn", 86, 220, _nubase_t_half(220, 86), False),
+        ("222Rn", 86, 222, _nubase_t_half(222, 86), True),
+        ("224Ra", 88, 224, _nubase_t_half(224, 88), False),
+        ("226Ra", 88, 226, _nubase_t_half(226, 88), True),
+        ("230Th", 90, 230, _nubase_t_half(230, 90), False),
+        ("232Th", 90, 232, _nubase_t_half(232, 90), False),
+        ("234U", 92, 234, _nubase_t_half(234, 92), False),
+        ("238U", 92, 238, _nubase_t_half(238, 92), True),
     ]
 
     p_levels_c1 = [(mp.mpf(0), 4), (gap_p_c1, 5)]  # 2f_{7/2} (Omega=4), 1h_{9/2} (Omega=5)

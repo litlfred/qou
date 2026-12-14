@@ -136,7 +136,10 @@ theorem linearIndependent_of_algebraicIndependent
       intro heq
       have h1 := Finsupp.ext_iff.mp heq j
       simp [hji₀] at h1
-    rw [if_neg hne, mul_zero]
+    have hz : MvPolynomial.coeff (Finsupp.single i₀ 1) (MvPolynomial.X j : MvPolynomial ι ℚ) = 0 := by
+      rw [← MvPolynomial.notMem_support_iff, MvPolynomial.support_X]
+      simpa using hne.symm
+    rw [hz, mul_zero]
   · intro habs
     exact False.elim (habs hi₀)
 

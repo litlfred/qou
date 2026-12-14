@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "landauer1970",
+  "type": "article-journal",
+  "title": "Electrical resistance of disordered one-dimensional lattices",
+  "author": [
+    {
+      "family": "Landauer",
+      "given": "Rolf"
+    }
+  ],
+  "container-title": "Philosophical Magazine",
+  "volume": "21",
+  "issue": "172",
+  "page": "863-867",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  },
+  "DOI": "10.1080/14786437008238472",
+  "note": "Cited for the incoherent series composition of transmissions (rem:incoherent-transmission-premise). Not ingested in library/; bibliographic details not yet checked against the source."
+}
