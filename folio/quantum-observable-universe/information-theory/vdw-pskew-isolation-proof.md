@@ -13,5 +13,4 @@ sign, so the two terms are the bar-even and bar-odd parts. With
 $\lambda = \ln q$ (for real $q > 0$), $q^2 + q^{-2} = 2\cosh 2\lambda$ and
 $q^2 - q^{-2} = 2\sinh 2\lambda$, which is the stated form. Before the
 substitution, the identity holds over any commutative ring in which $q$ and
-$[2]_q$ are units; the factor $2$ on the left avoids dividing by $2$. It is
-checked in Lean as `QOU.VdwPskew.hopf_bar_even_odd_decomposition`. $\square$
+$[2]_q$ are units; the factor $2$ on the left avoids dividing by $2$. $\square$

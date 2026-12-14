@@ -56,8 +56,8 @@ theorem markov_forces_ratio (q a b : R) (hq : q ≠ 0) :
     linear_combination this
   · intro h
     subst h
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-a*q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **The Markov parameter is `z_D`, for every scale `a`.** -/
 theorem markov_z_eq_zD (q a : R) (hq : q ≠ 0) (ha : a ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :

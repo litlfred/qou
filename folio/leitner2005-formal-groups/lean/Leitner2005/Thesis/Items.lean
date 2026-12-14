@@ -28,6 +28,7 @@ namespace Leitner2005.Thesis
 
 alias prop_2_2_3_left := PoissonAlgebra.skewedBracket_mul_left
 alias prop_2_2_3_right := PoissonAlgebra.skewedBracket_mul_right
+alias prop_2_2_3 := PoissonAlgebra.skewedBracket_biderivation
 alias lem_2_2_4 := PoissonAlgebra.skewedBracket_cohomologous
 alias prop_3_2_1_of_jacobi := GroebnerShirshov.lie_isGrobnerShirshovBasis
 alias lie_normalForm_iff_sorted := GroebnerShirshov.lie_normalForm_iff_sorted

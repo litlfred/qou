@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "564108d79b26",
+          "ts": "fa82fb87f965",
+          "lean": "6d494aae5f98",
+          "lean_statement": "eef72003c54d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:23.645Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "Items 2, 3, 4 and the finite-holonomy/resolvent/trace parts of item 1 match spectral_loop_current_scale_bridge (spectral-loop-current-scale-bridge.lean) in the .md's generality (CommRing R, Algebra R A, u*u_inv=1, left/right inverses Gu/Gu_inv; Field K with x≠1, q≠0,±1, 1+q^2≠0; I0, M_spec, R_sep2-R_join2 ≠ 0); no sorry in SpectralLoopCurrentBridge.lean; q0 values correctly kept out of the Lean as an evaluation. Drift (definitional laundering, item 1 first sentence): the .md claims the formal Laurent derivatives '∂_u D(u)|_{u=1} = J_loop' and '∂_u(u ∂_u D(u))|_{u=1} = K_stiff', but Lean's twistedLoopDeriv1 is hand-defined as 'D_plus - (u_inv ^ 2) • D_minus' and twistedLoopLogDeriv2 as 'D_plus + (u_inv ^ 2) • D_minus' (SpectralLoopCurrentBridge.lean:101-108), never shown to be a derivative of twistedLoopOp, so those two conjuncts are evaluation of a definition at 1. Narrative proof is explanatory. Fix: either prove the derivative claim against a real derivative (e.g. Laurent/Polynomial.derivative of the twisted operator's coefficient form), or reword the .md to define J_loop and K_stiff as the coefficient combinations D_+ ∓ u^{-2}D_- at u=1 and drop 'derivative' from the claim."
+      },
+      {
+        "field_hash": {
+          "md": "b2e9ae5de5dc",
+          "ts": "fa82fb87f965",
+          "lean": "6d494aae5f98",
+          "lean_statement": "eef72003c54d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:36.130Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "spectral-loop-current-scale-bridge.lean theorem spectral_loop_current_scale_bridge: item1 twistedLoopDeriv1 .. 1 = loopCurrentOp, LogDeriv2 at 1 = stiffness, D(u)-D(u^-1) = (u-u^-1)J, second difference = (u+u^-1-2)K, (u+u^-1-2)u=(u-1)^2, Gu-Gu_inv=(u-u_inv)Gu J Gu_inv with left/right inverses exactly as .md; trace(G1 J G1)=trace(G1^2 J). item2 vacuum decoupling and (Delta^2/Gamma0) S2. item3 cubic identity over CommRing, (1-x)^3 M1=1+x for x!=1, closed forms at q^-1, q^-2 and ratio with hypotheses q!=0,+-1, 1+q^2!=0 as stated. item4 ratio invariance. Numerical values at q0 are explicitly labelled evaluation, not part of the proposition, no Lean; flux-derivative reading moved to Remark and not claimed proved. Narrative explains reversal u->u^-1 swaps D+/D-, induction step shown. lean-verify sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

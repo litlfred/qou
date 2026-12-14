@@ -1,0 +1,35 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:exact-two-loop-qcd-upward-compression",
+  title:
+    "Two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression",
+  lean: {
+    ref: "qou:QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master",
+    validation: "leanok",
+  },
+  proofs: ["prf:exact-two-loop-qcd-upward-compression"],
+  uses: [
+    "def:aether-parameter",
+    "def:gauge-action-groupoid",
+  ],
+  cites: [
+    "caswell1974",
+    "chetyrkin-kniehl-steinhauser1997",
+  ],
+  tags: [
+    "appendix",
+    "standard-model",
+    "strong-coupling",
+    "renormalization-group",
+    "asymptotic-freedom",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body:
+        "Wave-6 Sector 2 (bean qou-w6s2; Sector III Ops #3, #11-#13): algebraic beta cascade, 2/23 heavy-quark threshold suppression, upward relative/quadratic uncertainty compression, and [3]_q + (1 - q^{-2}) = q^2 + 2 Type-B reflection identity formalized at Stage T2 over [CommRing R] in QOU/StandardModel/StrongCouplingBetaCascade.lean (strong_coupling_beta_cascade_master, cks_two_loop_upward_matching_diff; 0 sorry, 0 Matrix, 0 [Field], 0 Real). Single Archimedean derivative step HasDerivAt (fun x => x - r * Real.log (1 + x / r)) (u / (u + r)) u formalized in Stage-T5 QOU/Transcendental/StandardModel/QCDTwoLoopExactIntegralReal.lean (qcdTwoLoopExactPotential_hasDerivAt, per-theorem debt = 0). Backed by 85-dps zero-float64 closed-form Lambert-W_{-1} witness computations/standard_model/strong-coupling-upward-rg-audit.witness.json (computations/standard_model/strong_coupling_upward_rg_probe.py, selected = none).",
+    },
+  ],
+});

@@ -1,0 +1,375 @@
+{
+ "generated_from": "particle-dictionary.json",
+ "tiles": [
+  {
+   "id": "electron",
+   "name": "electron",
+   "tex": "e^-",
+   "family": "lepton",
+   "strands": 3,
+   "word": "s0 s1 s0",
+   "closure": "T(2,2)",
+   "components": 2,
+   "lk": [
+    1
+   ],
+   "writhe": 3,
+   "id_status": "Ruled",
+   "block": "def:electron-knot",
+   "antiparticle_of": null
+  },
+  {
+   "id": "positron",
+   "name": "positron",
+   "tex": "e^+",
+   "family": "lepton",
+   "strands": 3,
+   "word": "s0^-1 s1^-1 s0^-1",
+   "closure": "mirror T(2,2)",
+   "components": 2,
+   "lk": [
+    -1
+   ],
+   "writhe": -3,
+   "id_status": "Ruled",
+   "block": "def:positron-knot",
+   "antiparticle_of": "electron"
+  },
+  {
+   "id": "muon",
+   "name": "muon",
+   "tex": "\\mu^-",
+   "family": "lepton",
+   "strands": 3,
+   "word": "s0 s0 s0 s0 s1^-1",
+   "closure": "T(2,4)",
+   "components": 2,
+   "lk": [
+    2
+   ],
+   "writhe": 3,
+   "id_status": "Ruled",
+   "block": "def:muon",
+   "antiparticle_of": null
+  },
+  {
+   "id": "tau",
+   "name": "tau lepton",
+   "tex": "\\tau^-",
+   "family": "lepton",
+   "strands": 3,
+   "word": "s0 s0 s0 s0 s0 s0 s1^-1",
+   "closure": "T(2,6)",
+   "components": 2,
+   "lk": [
+    3
+   ],
+   "writhe": 5,
+   "id_status": "Ruled",
+   "block": "def:tau-lepton",
+   "antiparticle_of": null
+  },
+  {
+   "id": "neutrino",
+   "name": "neutrino",
+   "tex": "\\nu",
+   "family": "lepton",
+   "strands": 2,
+   "word": "s0",
+   "closure": "unknot",
+   "components": 1,
+   "lk": [],
+   "writhe": 1,
+   "id_status": "Ruled",
+   "block": "def:neutrino-knot",
+   "antiparticle_of": null
+  },
+  {
+   "id": "antineutrino",
+   "name": "antineutrino",
+   "tex": "\\bar\\nu",
+   "family": "lepton",
+   "strands": 2,
+   "word": "s0^-1",
+   "closure": "unknot",
+   "components": 1,
+   "lk": [],
+   "writhe": -1,
+   "id_status": "Ruled",
+   "block": "def:antineutrino-knot",
+   "antiparticle_of": "neutrino"
+  },
+  {
+   "id": "W+",
+   "name": "W boson",
+   "tex": "W^+",
+   "family": "gauge",
+   "strands": 2,
+   "word": "s0 s0 s0 s0",
+   "closure": "T(2,4)",
+   "components": 2,
+   "lk": [
+    2
+   ],
+   "writhe": 4,
+   "id_status": "Conditional",
+   "block": "def:w-boson",
+   "antiparticle_of": null
+  },
+  {
+   "id": "W-",
+   "name": "W⁻ boson",
+   "tex": "W^-",
+   "family": "gauge",
+   "strands": 2,
+   "word": "s0^-1 s0^-1 s0^-1 s0^-1",
+   "closure": "mirror T(2,4)",
+   "components": 2,
+   "lk": [
+    -2
+   ],
+   "writhe": -4,
+   "id_status": "Conditional",
+   "block": "def:w-boson",
+   "antiparticle_of": "W+"
+  },
+  {
+   "id": "Z",
+   "name": "Z boson",
+   "tex": "Z",
+   "family": "gauge",
+   "strands": 2,
+   "word": "s0 s0 s0 s0 s0 s0",
+   "closure": "T(2,6)",
+   "components": 2,
+   "lk": [
+    3
+   ],
+   "writhe": 6,
+   "id_status": "Conditional",
+   "block": "def:z-boson",
+   "antiparticle_of": null
+  },
+  {
+   "id": "higgs-boson",
+   "name": "Higgs boson",
+   "tex": "H",
+   "family": "scalar",
+   "strands": 2,
+   "word": "s0 s0 s0 s0 s0 s0 s0 s0",
+   "closure": "T(2,8)",
+   "components": 2,
+   "lk": [
+    4
+   ],
+   "writhe": 8,
+   "id_status": "Open",
+   "block": "def:higgs-boson",
+   "antiparticle_of": null
+  },
+  {
+   "id": "higgs-field",
+   "name": "Higgs field",
+   "tex": "\\Phi",
+   "family": "scalar",
+   "strands": 3,
+   "word": "s0 s1^-1 s0 s1^-1",
+   "closure": "4_1",
+   "components": 1,
+   "lk": [],
+   "writhe": 0,
+   "id_status": "Open",
+   "block": "rem:knot-particle-dictionary",
+   "antiparticle_of": null
+  },
+  {
+   "id": "pi+",
+   "name": "pion π⁺",
+   "tex": "\\pi^+",
+   "family": "hadron",
+   "strands": 2,
+   "word": "s0 s0",
+   "closure": "T(2,2)",
+   "components": 2,
+   "lk": [
+    1
+   ],
+   "writhe": 2,
+   "id_status": "Ruled",
+   "block": "def:categorical-meson",
+   "antiparticle_of": null
+  },
+  {
+   "id": "pi-",
+   "name": "pion π⁻",
+   "tex": "\\pi^-",
+   "family": "hadron",
+   "strands": 2,
+   "word": "s0^-1 s0^-1",
+   "closure": "mirror T(2,2)",
+   "components": 2,
+   "lk": [
+    -1
+   ],
+   "writhe": -2,
+   "id_status": "Ruled",
+   "block": "def:categorical-meson",
+   "antiparticle_of": "pi+"
+  },
+  {
+   "id": "proton",
+   "name": "proton",
+   "tex": "p",
+   "family": "hadron",
+   "strands": 3,
+   "word": "s0 s1^-1 s0 s1^-1 s0 s1^-1",
+   "closure": "Borromean",
+   "components": 3,
+   "lk": [
+    0,
+    0,
+    0
+   ],
+   "writhe": 0,
+   "id_status": "Ruled",
+   "block": "def:categorical-proton",
+   "antiparticle_of": null
+  },
+  {
+   "id": "neutron",
+   "name": "neutron",
+   "tex": "n",
+   "family": "hadron",
+   "strands": 3,
+   "word": "s0 s1^-1 s0 s1^-1 s0 s1^-1",
+   "closure": "Borromean",
+   "components": 3,
+   "lk": [
+    0,
+    0,
+    0
+   ],
+   "writhe": 0,
+   "id_status": "Defined",
+   "block": "def:categorical-neutron",
+   "antiparticle_of": null
+  },
+  {
+   "id": "anti-muon",
+   "name": "antimuon",
+   "tex": "\\mu^+",
+   "family": "lepton",
+   "strands": 3,
+   "word": "s0^-1 s0^-1 s0^-1 s0^-1 s1",
+   "closure": "mirror T(2,4)",
+   "components": 2,
+   "lk": [
+    -2
+   ],
+   "writhe": -3,
+   "id_status": "Ruled",
+   "block": "def:antiparticle",
+   "antiparticle_of": "muon"
+  },
+  {
+   "id": "anti-tau",
+   "name": "antitau",
+   "tex": "\\tau^+",
+   "family": "lepton",
+   "strands": 3,
+   "word": "s0^-1 s0^-1 s0^-1 s0^-1 s0^-1 s0^-1 s1",
+   "closure": "mirror T(2,6)",
+   "components": 2,
+   "lk": [
+    -3
+   ],
+   "writhe": -5,
+   "id_status": "Ruled",
+   "block": "def:antiparticle",
+   "antiparticle_of": "tau"
+  },
+  {
+   "id": "anti-proton",
+   "name": "antiproton",
+   "tex": "\\bar p",
+   "family": "hadron",
+   "strands": 3,
+   "word": "s0^-1 s1 s0^-1 s1 s0^-1 s1",
+   "closure": "Borromean",
+   "components": 3,
+   "lk": [
+    0,
+    0,
+    0
+   ],
+   "writhe": 0,
+   "id_status": "Ruled",
+   "block": "def:antiparticle",
+   "antiparticle_of": "proton"
+  },
+  {
+   "id": "anti-neutron",
+   "name": "antineutron",
+   "tex": "\\bar n",
+   "family": "hadron",
+   "strands": 3,
+   "word": "s0^-1 s1 s0^-1 s1 s0^-1 s1",
+   "closure": "Borromean",
+   "components": 3,
+   "lk": [
+    0,
+    0,
+    0
+   ],
+   "writhe": 0,
+   "id_status": "Ruled",
+   "block": "def:antiparticle",
+   "antiparticle_of": "neutron"
+  },
+  {
+   "id": "T34",
+   "name": "T(3,4), Hopf² colour",
+   "tex": null,
+   "family": "bring-generator",
+   "strands": 3,
+   "word": "s0 s1 s0 s1 s0 s1 s0 s1",
+   "closure": "T(3,4)",
+   "components": 1,
+   "lk": [],
+   "writhe": 8,
+   "id_status": "Open",
+   "block": null,
+   "antiparticle_of": null
+  },
+  {
+   "id": "T35",
+   "name": "T(3,5)",
+   "tex": null,
+   "family": "bring-generator",
+   "strands": 3,
+   "word": "s0 s1 s0 s1 s0 s1 s0 s1 s0 s1",
+   "closure": "T(3,5)",
+   "components": 1,
+   "lk": [],
+   "writhe": 10,
+   "id_status": "Open",
+   "block": null,
+   "antiparticle_of": null
+  },
+  {
+   "id": "T29",
+   "name": "T(2,9)",
+   "tex": null,
+   "family": "bring-generator",
+   "strands": 2,
+   "word": "s0 s0 s0 s0 s0 s0 s0 s0 s0",
+   "closure": "T(2,9)",
+   "components": 1,
+   "lk": [],
+   "writhe": 9,
+   "id_status": "Open",
+   "block": null,
+   "antiparticle_of": null
+  }
+ ]
+}

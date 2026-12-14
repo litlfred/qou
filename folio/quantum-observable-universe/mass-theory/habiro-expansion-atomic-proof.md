@@ -1,4 +1,4 @@
-The idea is that the $q$-Pochhammer symbols form a staircase, $(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})$, so an integer polynomial can be expanded in them by dividing successively by $1 - u, 1 - u^2, 1 - u^3, \ldots$ and keeping the remainder at each stage. Each division takes the remainder as the next coefficient and lowers the degree of the quotient by the degree of the divisor, so the process stops, and the degree bound on the remainders makes the coefficients unique. The general existence of a cyclotomic expansion of the cleared numerator, with no termination claim, is part 2 of the [Habiro completion](#prop:full-pole-structure-mass-trace); the steps below give termination and the depth bound.
+The idea is that the $q$-Pochhammer symbols form a staircase, $(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})$, so an integer polynomial can be expanded in them by dividing successively by $1 - u, 1 - u^2, 1 - u^3, \ldots$ and keeping the remainder at each stage. Each division takes the remainder as the next coefficient and lowers the degree of the quotient by the degree of the divisor, so the process stops, and the degree bound on the remainders makes the coefficients unique. The general existence of a cyclotomic expansion of the cleared numerator, with no termination claim, is part 2 of the [Habiro completion](#prop:full-pole-structure-mass-trace); nothing below uses it, and the steps below prove existence, termination and the depth bound for the polynomial $p$ directly.
 
 ### Step 1: Integrality of $p(u)$
 
@@ -60,8 +60,8 @@ In these examples the number of Habiro terms is within one of the Step-3 bound,
 consistent with the cyclotomic structure of $p(u)$ inherited from
 Markov–Jones integrality.
 
-These finite Habiro expansions realise the atomic-braid Markov
-trace as the **finitely-supported** elements of the Habiro ring
+These finite Habiro expansions realise the cleared atomic-braid
+Markov trace $p(u)$ (not the trace itself) as **finitely-supported** elements of the Habiro ring
 predicted by ([Habiro ring](#def:habiro-ring), item 1); the
 infinite-support case is reserved for the colored-Jones
 Volume-Conjecture limit ([Kashaev volume density](#rem:kashaev-volume-density)). $\square$

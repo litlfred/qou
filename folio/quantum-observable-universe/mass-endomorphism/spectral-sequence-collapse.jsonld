@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],
+  "cites": [
+    "references/weibel1994"
+  ],
   "text": "spectral-sequence-collapse.md",
   "leanSource": "spectral-sequence-collapse.lean",
   "provenance": "authored"

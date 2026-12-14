@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c0162f5f701c",
+          "ts": "ed14717206ae",
+          "lean": "ab27e1bb782d",
+          "lean_statement": "a6beb5f63940"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:03.814Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: ⟨4₁⟩_N := Re F_{4₁}(ζ_N) = Σ_{k<N} Π_{j≤k}(2 − 2cos(2πj/N)), terms non-negative, ⟨4₁⟩_N ≥ 1, so log is defined and ≥ 0. Lean FigureEightVolume: kashaev_eq_evalRoot (the Habiro element at the root), kashaev_eq_sum, factor_nonneg / kashaevProd_nonneg, kashaev_ge_one, kashaev_pos. Sorry-free (the word appears only in comments). Inline proof: (q;q)_k(q⁻¹;q⁻¹)_k = Π|1 − ζ^j|² = Π(2 − 2cos), the same factorisation as kashaev_factor_eq.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:03.814Z"
+}

@@ -1,154 +1,303 @@
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Algebra.Group.Units.Defs
-
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
-# Three-Invariant Wedderburn Mass Formula
+# Three-invariant Wedderburn functional of a transfer chain
 
-The atomic mass is determined by three Wedderburn invariants
-of the transfer matrix chain. These are complete: no fourth
-invariant exists.
+Formal content of `thm:wedderburn-mass-formula`, over a generic commutative
+ring `R` with the Hecke parameter `q` a unit (ring-first, no fractions).
 
-**Pre-Archimedean stub.** The formal statement lives over an
-abstract commutative ring `R ⊇ ℤ[q, q⁻¹]`.  Real-valued
-specialisation (substitution `q ↦ q₀`, mass scale via `m_e`) is
-the Archimedean realisation and is performed downstream in
-`QOU.ArchimedeanMassFormula` (per
-`QOU.GroundRingAnnotations`).  See audit
-`docs/audits/2026-05-03-pre-archimedean-proof-audit.md` §1
-(Step 9) for the wall-discipline rationale.
+* The **crossing algebra** `A = R[σ]/((σ - q)(σ + q⁻¹))`, in which
+  `σ² = h σ + 1` with `h = q - q⁻¹`. An element `c σ + d` is stored as the
+  pair `⟨c, d⟩` (`Crossing`), with the product of `A` (`Crossing.mul`).
+* The **transfer matrix** `T(cσ + d) = !![c h + d, c; c, d]`, the matrix of
+  left multiplication by `cσ + d` in the basis `(σ, 1)`. It is multiplicative
+  (`transfer_mul`, `transfer_chain`), so the chained matrix of a word is the
+  transfer matrix of the chained crossing element.
+* The two **extremal characters** `ε_sym(σ) = q`, `ε_alt(σ) = -q⁻¹`, the
+  restrictions to each `R[σ_k]` of the one-dimensional representations `(n)` and
+  `(1ⁿ)` of `H_n(R, q)`. They are multiplicative (`epsSym_mul`, `epsAlt_mul`),
+  and they are the eigenvalues of the transfer matrix: `det T = ε_sym · ε_alt`,
+  `tr T = ε_sym + ε_alt` (`det_transfer`, `trace_transfer`).
+* The **Markov readout** `τ_z(cσ + d) = c z + d`, the restriction of a Markov
+  trace with `tr(1) = 1`, `tr(σ_k) = z` to `R[σ_k]`, read off the transfer
+  matrix as `z · T₀₁ + T₁₁` (`markov_readout`).
+* The **log readouts** `Φ₁, Φ₂, Φ₃` of a chain, for any readout map `L : R → G`
+  into an additive group that turns products of nonzero elements into sums (at a
+  real point, `L = ln |·|`): `Φ₂` is the sum of the two extremal-character
+  readouts and `Φ₃` their difference (`phi2_eq`, `phi3_eq`).
+* The weight relation `2 β₃ + β₂ + 6 = 0` for `β₂ = -2[3]_q`, `β₃ = h²`, with
+  `[3]_q = q² + 1 + q⁻²` (`qInt3_mul_h`, `weights_relation`), and the
+  functional `𝒲_α = α (Φ₁ + β₂ Φ₂ + β₃ Φ₃)` (`wedderburnFunctional`).
+* The partitions `(n-2, 2)` and `(n-2, 1, 1)` of `n ≥ 4` are distinct from
+  the three extremal partitions `(n)`, `(n-1, 1)`, `(1ⁿ)`
+  (`extra_partitions_of_four_le`).
 
 -- Ref: [leitner2026] thm:wedderburn-mass-formula
 -/
 
 namespace QOU.WedderburnMass
 
+open Matrix BigOperators
+
 universe u
 
-/-- The three Wedderburn invariants of a transfer matrix chain.
-    These correspond to the three extremal irreps of H_n(q):
-    symmetric (dim 1), standard (dim n-1), alternating (dim 1).
+variable {R : Type u} [CommRing R]
 
-    Polymorphic in the ground ring `R`.  The pre-Archimedean
-    convention is `R = ℤ[q, q⁻¹]` (Laurent polynomials); the
-    Archimedean specialisation evaluates at `q ↦ q₀ ∈ ℝ`. -/
-structure ThreeInvariants (R : Type u) where
-  Φ₁ : R  -- standard trace
-  Φ₂ : R  -- determinant
-  Φ₃ : R  -- chirality (sym / alt)
+/-- An element `c σ + d` of the crossing algebra `R[σ]/((σ - q)(σ + q⁻¹))`. -/
+@[ext]
+structure Crossing (R : Type u) where
+  c : R
+  d : R
 
-/-- The mass formula parameters, all derived from `q` and `m_e`.
+namespace Crossing
 
-    Parametrised over the ground ring `R`.  Pre-Arch: every field
-    is a Laurent polynomial in `q`.  Post-Arch: every field is the
-    real evaluation at `q = q₀`. -/
-structure MassParams (R : Type u) where
-  q : R
-  m_e : R
-  m_p : R      -- from PL thimble
-  m_n : R      -- from quark ΔΦ
-  α : R        -- m_e × 8G
-  β₂ : R       -- -2[3]_q
-  β₃ : R       -- ≈ HA²
+/-- The Hecke parameter `h = q - q⁻¹`. -/
+def hecke (q : Rˣ) : R := (q : R) - ((q⁻¹ : Rˣ) : R)
 
-/-- The atomic mass from the Wedderburn formula, valued in the
-    ground ring `R`. -/
-def atomicMass {R : Type u} [CommRing R]
-    (p : MassParams R) (Z N : ℕ)
-    (inv : ThreeInvariants R) : R :=
-  (Z : R) * p.m_p + (N : R) * p.m_n + (Z : R) * p.m_e +
-  p.α * (inv.Φ₁ + p.β₂ * inv.Φ₂ + p.β₃ * inv.Φ₃)
+/-- The unit `1 = 0 σ + 1`. -/
+def one : Crossing R := ⟨0, 1⟩
 
-/-- The quantum n-integer `[n]_q = (q^n - q^{-n})/(q - q^{-1})`,
-    in any commutative ring carrying a unit `q` and its inverse.
+/-- The product of the crossing algebra, using `σ² = h σ + 1`:
+`(cσ + d)(c'σ + d') = (c c' h + c d' + c' d) σ + (c c' + d d')`. -/
+def mul (q : Rˣ) (X Y : Crossing R) : Crossing R :=
+  ⟨X.c * Y.c * hecke q + X.c * Y.d + Y.c * X.d, X.c * Y.c + X.d * Y.d⟩
 
-    On `R = ℤ[q, q⁻¹]` this is the genuine Laurent-polynomial
-    `q`-integer.
+/-- The chained crossing element `X₁ X₂ ⋯ X_m` of a list of crossings. -/
+def chain (q : Rˣ) : List (Crossing R) → Crossing R
+  | [] => one
+  | X :: Xs => mul q X (chain q Xs)
 
-    Base ring (AGENTS.md §7c): stated over a bare `CommRing`.  Both
-    the substrate parameter and the denominator are carried as
-    **units** — `q : Rˣ` (so `q⁻¹` is the units inverse, never a
-    field inverse) and `d : Rˣ` pinned by `hd : ↑d = q - q⁻¹` — so
-    the quotient is the division-free product `(qⁿ - q⁻ⁿ) · d⁻¹`.
-    This replaces the old `[Field R]` + `hq : q * q ≠ 1` form, which
-    additionally admitted the junk case `q = 0` (there `hq` holds
-    while `q⁻¹ = 0`, so the "quotient" silently collapsed to `0/0`).
-    Over a field the two agree: take `d = Units.mk0 (q - q⁻¹) _`. -/
-def quantumInt {R : Type u} [CommRing R]
-    (q d : Rˣ) (_hd : (d : R) = (q : R) - (↑q⁻¹ : R)) (n : ℕ) : R :=
-  ((q : R) ^ n - (↑q⁻¹ : R) ^ n) * (↑d⁻¹ : R)
+/-- The transfer matrix: left multiplication by `cσ + d` in the basis `(σ, 1)`. -/
+def transfer (q : Rˣ) (X : Crossing R) : Matrix (Fin 2) (Fin 2) R :=
+  !![X.c * hecke q + X.d, X.c; X.c, X.d]
 
-/-- `β₂ = -2 [3]_q` is derived from the baryon quantum number. -/
-def beta2 {R : Type u} [CommRing R]
-    (q d : Rˣ) (hd : (d : R) = (q : R) - (↑q⁻¹ : R)) : R :=
-  -2 * quantumInt q d hd 3
+/-- The symmetric character `ε_sym(σ) = q`. -/
+def epsSym (q : Rˣ) (X : Crossing R) : R := X.c * (q : R) + X.d
 
-/-- The number of extremal irreps of S_n is exactly 3 for n ≥ 3:
-    trivial [n], sign [1^n], and standard [n-1,1].
-    For n = 2: trivial and sign only (standard = trivial).
-    The transfer matrix is 2×2 (standard rep), giving 2 invariants
-    (trace and determinant). The sym/alt ratio gives the third.
+/-- The alternating character `ε_alt(σ) = -q⁻¹`. -/
+def epsAlt (q : Rˣ) (X : Crossing R) : R := X.d - X.c * ((q⁻¹ : Rˣ) : R)
 
-    For n ≥ 4, additional irreps exist (one per partition of n),
-    but the three extremal invariants capture the dominant physics.
-    The interior partitions (hooks) contribute subdominant corrections
-    identifiable with meson exchange channels. -/
--- Ref: [leitner2026] prop:three-parameters-wedderburn
--- Ref: [kazhdan-lusztig1979] Kazhdan & Lusztig, "Representations of Coxeter groups and Hecke algebras," Invent. Math. 53 (1979)
-theorem extremal_irreps_count :
-    ∀ (n : ℕ), n ≥ 3 →
-    -- S_n has 3 extremal one-row/one-column/hook partitions
-    -- [n] → dim 1, [1^n] → dim 1, [n-1,1] → dim (n-1) ≥ 2
-    ∃ (d_sym d_alt d_std : ℕ),
-      d_sym = 1 ∧ d_alt = 1 ∧ d_std = n - 1 ∧ d_std ≥ 2 := by
-  intro n hn
-  refine ⟨1, 1, n - 1, rfl, rfl, rfl, ?_⟩
-  omega
+/-- The Markov readout `τ_z(cσ + d) = c z + d`. -/
+def markov (z : R) (X : Crossing R) : R := X.c * z + X.d
 
-/-- Number of distinct extremal irreps `{[n], [n-1,1], [1^n]}` of `H_n(q)`
-    for `n ≥ 1`:
-    - `n = 1`: `1` (`[1]`)
-    - `n = 2`: `2` (`[2], [1,1]`)
-    - `n ≥ 3`: `3` (`[n], [n-1,1], [1^n]`). -/
-def extremalIrrepCount (n : ℕ) : ℕ :=
-  if n ≤ 1 then 1 else if n = 2 then 2 else 3
+lemma unit_mul_inv (q : Rˣ) : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv q
 
-/-- Partition count `p(n)` on the low-strand window `n ∈ {1, 2, 3, 4}`:
-    `p(1) = 1`, `p(2) = 2`, `p(3) = 3`, `p(4) = 5` (adding `[2,2]` and `[2,1,1]`). -/
-def partitionCountLow (n : ℕ) : ℕ :=
-  if n ≤ 1 then 1 else if n = 2 then 2 else if n = 3 then 3 else 5
+/-- The transfer matrix is multiplicative. -/
+theorem transfer_mul (q : Rˣ) (X Y : Crossing R) :
+    transfer q (mul q X Y) = transfer q X * transfer q Y := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [transfer, mul, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- **Domain constraint (`qou-1jw9`).** On the low-strand window `1 ≤ n ≤ 4`,
-    the three extremal partition blocks `(n), (n-1,1), (1^n)` exhaust all
-    irreducible representations of `H_n(q)` if and only if `n ≤ 3`. At `n = 4`
-    (`p(4) = 5 > 3`), two non-extremal blocks `(2,2)` and `(2,1,1)` appear. -/
-theorem extremal_exhausts_iff_n_le_three (n : ℕ) (hn1 : 1 ≤ n) (hn4 : n ≤ 4) :
-    extremalIrrepCount n = partitionCountLow n ↔ n ≤ 3 := by
-  have h : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by omega
-  rcases h with rfl | rfl | rfl | rfl <;> decide
+theorem transfer_one (q : Rˣ) : transfer q (one : Crossing R) = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [transfer, one]
 
-/-- At `n = 4`, exactly `2` partitions (`(2,2)` and `(2,1,1)`) lie outside the
-    three extremal partition blocks. -/
-theorem non_extremal_irreps_at_n_eq_four :
-    partitionCountLow 4 - extremalIrrepCount 4 = 2 := rfl
+/-- The chained transfer matrix is the transfer matrix of the chained element. -/
+theorem transfer_chain (q : Rˣ) (Xs : List (Crossing R)) :
+    (Xs.map (transfer q)).prod = transfer q (chain q Xs) := by
+  induction Xs with
+  | nil => simp [chain, transfer_one]
+  | cons X Xs ih => simp [chain, ih, transfer_mul]
 
-/-- Number of inter-nucleon bridges in the adjacent-chain topology `M_1 … M_{A-1}`. -/
-def adjacentChainPairCount (A : ℕ) : ℕ := A - 1
+/-- `ε_sym` is a character of the crossing algebra. -/
+theorem epsSym_mul (q : Rˣ) (X Y : Crossing R) :
+    epsSym q (mul q X Y) = epsSym q X * epsSym q Y := by
+  simp only [epsSym, mul, hecke]
+  linear_combination (-(X.c * Y.c)) * unit_mul_inv q
 
-/-- Number of nucleon pairs in the complete graph `K_A` (`A(A-1)/2`). -/
-def allPairsCount (A : ℕ) : ℕ := A * (A - 1) / 2
+/-- `ε_alt` is a character of the crossing algebra. -/
+theorem epsAlt_mul (q : Rˣ) (X Y : Crossing R) :
+    epsAlt q (mul q X Y) = epsAlt q X * epsAlt q Y := by
+  simp only [epsAlt, mul, hecke]
+  linear_combination (-(X.c * Y.c)) * unit_mul_inv q
 
-/-- At `A = 2` (deuteron), the adjacent chain and complete pair graph coincide (`1 = 1`). -/
-theorem adjacentChainPairCount_eq_allPairsCount_at_two :
-    adjacentChainPairCount 2 = allPairsCount 2 := rfl
+theorem epsSym_one (q : Rˣ) : epsSym q (one : Crossing R) = 1 := by simp [epsSym, one]
 
-/-- **Adjacent-chain vs all-pairs growth constraint (`qou-1jw9`).** For every
-    multi-nucleon system with `A ≥ 3`, the linear chain `M_1 … M_{A-1}` carries
-    strictly fewer bridges (`A - 1`) than the all-pairs count `A(A-1)/2`
-    (`2(A - 1) < A(A - 1)`). -/
-theorem adjacentChain_twice_lt_allPairs_twice (A : ℕ) (hA : A ≥ 3) :
-    2 * adjacentChainPairCount A < A * (A - 1) := by
-  unfold adjacentChainPairCount
-  exact Nat.mul_lt_mul_of_pos_right (by omega) (by omega)
+theorem epsAlt_one (q : Rˣ) : epsAlt q (one : Crossing R) = 1 := by simp [epsAlt, one]
+
+theorem epsSym_chain (q : Rˣ) (Xs : List (Crossing R)) :
+    epsSym q (chain q Xs) = (Xs.map (epsSym q)).prod := by
+  induction Xs with
+  | nil => simp [chain, epsSym_one]
+  | cons X Xs ih => simp [chain, epsSym_mul, ih]
+
+theorem epsAlt_chain (q : Rˣ) (Xs : List (Crossing R)) :
+    epsAlt q (chain q Xs) = (Xs.map (epsAlt q)).prod := by
+  induction Xs with
+  | nil => simp [chain, epsAlt_one]
+  | cons X Xs ih => simp [chain, epsAlt_mul, ih]
+
+/-- Determinant = product of the two extremal characters (sym × alt). -/
+theorem det_transfer (q : Rˣ) (X : Crossing R) :
+    (transfer q X).det = epsSym q X * epsAlt q X := by
+  rw [transfer, Matrix.det_fin_two_of]
+  simp only [epsSym, epsAlt, hecke]
+  linear_combination (X.c * X.c) * unit_mul_inv q
+
+/-- Trace = sum of the two extremal characters; with `det_transfer`, the
+eigenvalues of the transfer matrix are `ε_sym` and `ε_alt`. -/
+theorem trace_transfer (q : Rˣ) (X : Crossing R) :
+    (transfer q X).trace = epsSym q X + epsAlt q X := by
+  rw [transfer, Matrix.trace_fin_two_of]
+  simp only [epsSym, epsAlt, hecke]
+  ring
+
+/-- The Markov readout is `z · T₀₁ + T₁₁`. -/
+theorem markov_readout (q : Rˣ) (z : R) (X : Crossing R) :
+    markov z X = z * transfer q X 0 1 + transfer q X 1 1 := by
+  simp [markov, transfer]
+  ring
+
+/-! ### The chain of a braid word and its three log readouts -/
+
+/-- The chained element `X_i = ∏_{j > i} X_j` of a word `X₀, …, X_{m-1}`. -/
+def chainAt (q : Rˣ) (Xs : List (Crossing R)) (i : ℕ) : Crossing R :=
+  chain q (Xs.drop (i + 1))
+
+/-- The chained transfer matrix `M_i = ∏_{j > i} T(X_j)`. -/
+def chainMat (q : Rˣ) (Xs : List (Crossing R)) (i : ℕ) : Matrix (Fin 2) (Fin 2) R :=
+  ((Xs.drop (i + 1)).map (transfer q)).prod
+
+theorem chainMat_eq (q : Rˣ) (Xs : List (Crossing R)) (i : ℕ) :
+    chainMat q Xs i = transfer q (chainAt q Xs i) :=
+  transfer_chain q _
+
+variable {G : Type*} [AddCommGroup G]
+
+/-- `Φ₁ = Σ_i L(z (M_i)₀₁ + (M_i)₁₁)`. -/
+def phi1 (L : R → G) (q : Rˣ) (z : R) (Xs : List (Crossing R)) : G :=
+  ∑ i ∈ Finset.range Xs.length, L (z * chainMat q Xs i 0 1 + chainMat q Xs i 1 1)
+
+/-- `Φ₂ = Σ_i L(det M_i)`. -/
+def phi2 (L : R → G) (q : Rˣ) (Xs : List (Crossing R)) : G :=
+  ∑ i ∈ Finset.range Xs.length, L (chainMat q Xs i).det
+
+/-- `Φ₃ = Σ_i (L(λ_i^sym) - L(λ_i^alt))`, the log of the eigenvalue ratio. -/
+def phi3 (L : R → G) (q : Rˣ) (Xs : List (Crossing R)) : G :=
+  ∑ i ∈ Finset.range Xs.length,
+    (L (epsSym q (chainAt q Xs i)) - L (epsAlt q (chainAt q Xs i)))
+
+/-- `Φ₁` is the Markov readout of the chained elements. -/
+theorem phi1_eq (L : R → G) (q : Rˣ) (z : R) (Xs : List (Crossing R)) :
+    phi1 L q z Xs = ∑ i ∈ Finset.range Xs.length, L (markov z (chainAt q Xs i)) := by
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [chainMat_eq, markov_readout q]
+
+/-- `Φ₂` is the sum of the two extremal-character readouts (sym × alt). -/
+theorem phi2_eq (L : R → G)
+    (hL : ∀ x y : R, x ≠ 0 → y ≠ 0 → L (x * y) = L x + L y)
+    (q : Rˣ) (Xs : List (Crossing R))
+    (hne : ∀ i ∈ Finset.range Xs.length,
+      epsSym q (chainAt q Xs i) ≠ 0 ∧ epsAlt q (chainAt q Xs i) ≠ 0) :
+    phi2 L q Xs = ∑ i ∈ Finset.range Xs.length,
+      (L (epsSym q (chainAt q Xs i)) + L (epsAlt q (chainAt q Xs i))) := by
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [chainMat_eq, det_transfer]
+  exact hL _ _ (hne i hi).1 (hne i hi).2
+
+/-- `(Φ₂, Φ₃)` recover the two one-dimensional block readouts:
+`Φ₂ + Φ₃ = 2 Σ L(λ^sym)` and `Φ₂ - Φ₃ = 2 Σ L(λ^alt)`. -/
+theorem phi2_add_phi3 (L : R → G)
+    (hL : ∀ x y : R, x ≠ 0 → y ≠ 0 → L (x * y) = L x + L y)
+    (q : Rˣ) (Xs : List (Crossing R))
+    (hne : ∀ i ∈ Finset.range Xs.length,
+      epsSym q (chainAt q Xs i) ≠ 0 ∧ epsAlt q (chainAt q Xs i) ≠ 0) :
+    phi2 L q Xs + phi3 L q Xs
+        = 2 • ∑ i ∈ Finset.range Xs.length, L (epsSym q (chainAt q Xs i)) ∧
+    phi2 L q Xs - phi3 L q Xs
+        = 2 • ∑ i ∈ Finset.range Xs.length, L (epsAlt q (chainAt q Xs i)) := by
+  rw [phi2_eq L hL q Xs hne, phi3, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib,
+    Finset.smul_sum, Finset.smul_sum]
+  constructor
+  · refine Finset.sum_congr rfl fun i _ => ?_
+    abel
+  · refine Finset.sum_congr rfl fun i _ => ?_
+    abel
+
+/-- **Headline (`thm:wedderburn-mass-formula`, ring part).** For every word of
+typed crossings `Xs` and every position `i`: the chained transfer matrix `M_i` is
+the transfer matrix of the chained element `X_i`; its determinant and trace are
+the product and sum of the two extremal characters at `X_i` (so these are its
+eigenvalues); and the Markov readout of `X_i` is `z (M_i)₀₁ + (M_i)₁₁`. -/
+theorem three_invariant_readouts (q : Rˣ) (z : R) (Xs : List (Crossing R)) (i : ℕ) :
+    chainMat q Xs i = transfer q (chainAt q Xs i) ∧
+    (chainMat q Xs i).det = epsSym q (chainAt q Xs i) * epsAlt q (chainAt q Xs i) ∧
+    (chainMat q Xs i).trace = epsSym q (chainAt q Xs i) + epsAlt q (chainAt q Xs i) ∧
+    markov z (chainAt q Xs i) = z * chainMat q Xs i 0 1 + chainMat q Xs i 1 1 := by
+  refine ⟨chainMat_eq q Xs i, ?_, ?_, ?_⟩
+  · rw [chainMat_eq, det_transfer]
+  · rw [chainMat_eq, trace_transfer]
+  · rw [chainMat_eq, markov_readout q]
+
+/-! ### The weights and the functional -/
+
+/-- `[3]_q = q² + 1 + q⁻²`, the quantum 3-integer. -/
+def qInt3 (q : Rˣ) : R := (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2
+
+/-- `[3]_q` is the quotient `(q³ - q⁻³)/(q - q⁻¹)`, stated without division. -/
+theorem qInt3_mul_h (q : Rˣ) :
+    qInt3 q * hecke q = (q : R) ^ 3 - ((q⁻¹ : Rˣ) : R) ^ 3 := by
+  simp only [qInt3, hecke]
+  linear_combination (((q⁻¹ : Rˣ) : R) - (q : R)) * unit_mul_inv q
+
+/-- `h² = [3]_q - 3`. -/
+theorem hecke_sq (q : Rˣ) : hecke q ^ 2 = qInt3 q - 3 := by
+  simp only [qInt3, hecke]
+  linear_combination (-2 : R) * unit_mul_inv q
+
+/-- The weights `β₂ = -2[3]_q`, `β₃ = h²` satisfy `2β₃ + β₂ + 6 = 0`. -/
+theorem weights_relation (q : Rˣ) :
+    2 * hecke q ^ 2 + (-2 * qInt3 q) + 6 = 0 := by
+  rw [hecke_sq]
+  ring
+
+/-- The three-invariant Wedderburn functional `𝒲_α = α (Φ₁ + β₂ Φ₂ + β₃ Φ₃)`
+with the weights `β₂ = -2[3]_q`, `β₃ = h²` (the choice (W)), for invariants
+valued in `R`. -/
+def wedderburnFunctional (q : Rˣ) (α Φ₁ Φ₂ Φ₃ : R) : R :=
+  α * (Φ₁ + (-2 * qInt3 q) * Φ₂ + hecke q ^ 2 * Φ₃)
+
+/-- Expanded form: the coefficient of `Φ₃` is `[3]_q - 3`. -/
+theorem wedderburnFunctional_eq (q : Rˣ) (α Φ₁ Φ₂ Φ₃ : R) :
+    wedderburnFunctional q α Φ₁ Φ₂ Φ₃
+      = α * (Φ₁ - 2 * qInt3 q * Φ₂ + (qInt3 q - 3) * Φ₃) := by
+  rw [wedderburnFunctional, hecke_sq]
+  ring
+
+end Crossing
+
+/-! ### Extremal and non-extremal partitions -/
+
+/-- The three extremal partitions `(n)`, `(n-1, 1)`, `(1ⁿ)`, as lists. -/
+def extremalPartitions (n : ℕ) : List (List ℕ) :=
+  [[n], [n - 1, 1], List.replicate n 1]
+
+/-- For `n ≥ 4`, `(n-2, 2)` and `(n-2, 1, 1)` are partitions of `n` (weakly
+decreasing, positive parts, sum `n`) that are not extremal. -/
+theorem extra_partitions_of_four_le (n : ℕ) (hn : 4 ≤ n) :
+    ([n - 2, 2].sum = n ∧ 2 ≤ n - 2 ∧ [n - 2, 2] ∉ extremalPartitions n) ∧
+    ([n - 2, 1, 1].sum = n ∧ 1 ≤ n - 2 ∧ [n - 2, 1, 1] ∉ extremalPartitions n) := by
+  have hrep : ∀ l : List ℕ, l.length < n → l ≠ List.replicate n 1 := by
+    intro l hl h
+    rw [h, List.length_replicate] at hl
+    exact lt_irrefl _ hl
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
+  · simp; omega
+  · omega
+  · simp only [extremalPartitions, List.mem_cons, List.not_mem_nil, or_false, not_or]
+    refine ⟨?_, ?_, hrep _ (by simp; omega)⟩
+    · intro h; simp at h
+    · intro h; simp at h
+  · simp; omega
+  · omega
+  · simp only [extremalPartitions, List.mem_cons, List.not_mem_nil, or_false, not_or]
+    refine ⟨?_, ?_, hrep _ (by simp; omega)⟩
+    · intro h; simp at h
+    · intro h; simp at h
 
 end QOU.WedderburnMass

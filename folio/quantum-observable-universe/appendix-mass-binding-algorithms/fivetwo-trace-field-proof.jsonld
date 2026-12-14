@@ -12,15 +12,10 @@
   ],
   "label": "prf:fivetwo-trace-field",
   "kind": "proof",
-  "title": "Proof that the $5_2$ saddle cubic has discriminant $-23$, and of the field consequences",
+  "title": "Proof that the $5_2$ saddle cubic is irreducible with discriminant $-23$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
     "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
-  ],
-  "cites": [
-    "references/neumann-reid",
-    "references/thurston1978",
-    "references/mostow1968"
   ],
   "tags": [
     "five-two",

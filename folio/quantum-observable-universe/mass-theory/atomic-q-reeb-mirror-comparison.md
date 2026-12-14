@@ -1,0 +1,3 @@
+**Remark (the $A = 3$ mirror comparison).** Under the [universal-$\rho$ conjecture](#conj:atomic-q-reeb-universal-rho) the $A = 3$ mirror ratio is $S({}^3\mathrm{H})/S({}^3\mathrm{He})$. Evaluated at $q_0$ it is $1.1173$; the measured ratio of binding energies \cite{ame2020} is $1.0990$, a difference of $1.7\,\%$. This is a comparison with measurement, not a proof of the conjecture.
+
+Matching the absolute binding would need $\rho \approx 18.5$ MeV/rad, a value read off the data, not derived. Removing the antisymmetric inter-nucleon (sinh) channel and keeping the symmetric (cosh) one moves the deuteron's phase sum toward the $A = 3$ scale, which suggests that the sinh channel carries the deviations; that too is an observation on the numbers.

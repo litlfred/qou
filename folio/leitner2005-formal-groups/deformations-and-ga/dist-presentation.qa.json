@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d61bcf8a5ef5",
+          "ts": "4cd28a629a69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:10:49.963Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "evidence": "First agreement review. lean.ref Leitner2005.Thesis.DistPresentationFull.dist_presentation (lean/Leitner2005/Thesis/DistPresentationFull.lean:558-563) proves, for a FormalGroupLaw G over a commutative ring R of prime characteristic p (Nontrivial R, CharP R p; so the md's field k of char p is a special case), the conjunction NormalFormBasis ∧ IsGrobnerShirshovBasis ∧ Nonempty (PresentedAlg ≃ₐ[R] DistConvAlg G). That is the md's item 1 (Dist(G) ≅ TX/I as algebras) and item 2 (the F_η, G_{η,ζ} form a Gröbner–Shirshov basis, with the p-restricted ordered words a normal-form basis). The generators are η_{i,r} = δ_{p^r e_i} of weight p^r (presData :485-496, wt x := p^x.2), ordered Lex (ι × ℕ), i.e. by i then r, as in the md; Fpow η and πtilde η ζ are the basis expansions of η^p and ηζ−ζη (:493-496), which are the md's R_<(η) and π_<(η,ζ) by definition, and are checked to lie in lower filtration (pow_mem_filtLt, commutator_mem_filtLt :~470). The Lean is a generalisation (formal group law over a ring, not only a smooth formal group over a field), which does not weaken the md's claim. Not compiled by this reviewer."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T01:10:49.963Z"
+}

@@ -14,11 +14,15 @@
   "kind": "remark",
   "title": "Closing the completeness gap and recovering the Kelvin dispersion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-quantum-peter-weyl",
-    "papers/quantum-observable-universe/blocks/prop-q-spectral-sobolev",
+    "papers/quantum-observable-universe/blocks/conj-quantum-peter-weyl",
+    "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev",
     "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-quantum-peter-weyl",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-quantum-peter-weyl",
+  "cites": [
+    "references/woronowicz1987",
+    "references/klimyk-schmudgen1997"
+  ],
   "text": "quantum-peter-weyl-interpretation.md",
   "provenance": "authored"
 }

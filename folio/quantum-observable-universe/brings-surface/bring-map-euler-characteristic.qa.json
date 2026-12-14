@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bdc0b818dcff",
+          "ts": "eaacbed52fd5",
+          "lean": "8f8d80e3d810",
+          "lean_statement": "d72550ba0803"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:13.654Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.BringsSurface.BringMapChain.bring_chi (BringMapChain.lean:117) proves numCycles sigma - numCycles alpha + numCycles(sigma alpha) = -6 via numCycles_mulRight and orders 4,2,5; non-vacuous, sorry-free.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:13.654Z"
+}

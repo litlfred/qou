@@ -1,4 +1,4 @@
-We establish the four parts in order.
+The four parts are established in order.
 
 1. **Step-carrier chord identity and subtraction residual.**
    For $q \in R^\times$, multiplying $(q + 1)(1 - q^{-1})$ out using

@@ -30,7 +30,7 @@
     "ladder-normalization",
     "classical-limit"
   ],
-  "leanRef": "qou:QOU.QBeta.OverE0ClassicalVanishing.qbeta_over_e0_numerator_at_one_eq_zero",
+  "leanRef": "qou:QOU.QBeta.OverE0ClassicalVanishing.qbeta_over_e0_classical_vanishing",
   "text": "q-beta-over-e0-classical-vanishing.md",
   "leanSource": "q-beta-over-e0-classical-vanishing.lean",
   "provenance": "authored"

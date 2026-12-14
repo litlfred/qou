@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sirlin1967",
+  "type": "article-journal",
+  "title": "General properties of the electromagnetic corrections to the beta decay of a physical nucleon",
+  "author": [
+    {
+      "family": "Sirlin",
+      "given": "Alberto"
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1967
+      ]
+    ]
+  },
+  "volume": "164",
+  "issue": "5",
+  "page": "1767-1775",
+  "DOI": "10.1103/PhysRev.164.1767",
+  "URL": "https://doi.org/10.1103/PhysRev.164.1767"
+}

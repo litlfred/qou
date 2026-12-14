@@ -1,15 +1,17 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-dilogarithm-unique",
-  title: "Uniqueness of the $q$-dilogarithm evaluation (conditional)",
+export default conjecture({
+  label: "conj:q-dilogarithm-unique",
+  renamedFrom: ["prop:q-dilogarithm-unique"],
+  tracking: ["qou-4vnx"],
+  title: "Uniqueness of the $q$-dilogarithm evaluation up to normalisation",
   lean: { ref: "qou:QOU.QDilogarithm.eval_unique_of_pentagon_rigid",
     validation: "not_checked",
   },
-  uses: ["prop:q-dilogarithm-exists"],
-  proofs: ["prf:q-dilogarithm-unique"],
+  uses: ["def:q-dilogarithm", "prop:q-dilogarithm-exists"],
   tags: ["uniqueness", "q-dilogarithm"],
   authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "Restated as a conjecture (result-completeness case b, bean qou-4vnx) after the proof-narrative-lean-equiv review by agent:rc-drain-nz-2026-12-07 found the Lean vacuous: the hypothesis pentagon_rigid of QDilogarithm.eval_unique_of_pentagon_rigid is self-assuming (Li2_eval itself solves the five-term relation, so it forces Li2_eval = 0); the substantive claim is that the solution space is one-dimensional and a normalisation fixes the evaluation map. The Lean is kept as partial progress and the conditional reduction as rem:q-dilogarithm-unique-argument." },
     {
       kind: "status",
       date: "2026-09-06",

@@ -19,6 +19,15 @@
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
+  "cites": [
+    "references/feynman1948",
+    "references/alexander1923",
+    "references/jones1987",
+    "references/wenzl1988",
+    "references/hoefsmit1974",
+    "references/okounkov-vershik1996",
+    "references/ram2006"
+  ],
   "tags": [
     "path-integral",
     "feynman",

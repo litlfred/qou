@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Markov locality of single Hecke crossings",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/rem-non-commutative-probability-dictionary"
   ],
   "proofs": [
@@ -27,7 +27,8 @@
     "issue-649",
     "established"
   ],
-  "leanRef": "qou:QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation",
+  "leanRef": "qou:QOU.Braiding.markov_locality_single_crossing",
   "text": "trace-locality-meets-gs-nonlocality.md",
+  "leanSource": "trace-locality-meets-gs-nonlocality.lean",
   "provenance": "authored"
 }

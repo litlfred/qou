@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "08c8990bf284",
+          "ts": "6578fe7425db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:25.445Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Narrative: preadditive C with ⊗ additive in each variable (MonoidalPreadditive); End(1) a commutative ring; action additive in s and in f. Lean vacuum_ring_and_hom_action: a*b = b*a in End(𝟙_), scalarSMul (s+t) f = …, scalarSMul s (f+g) = …, 0-laws. Module structure then follows with the vacuum-monoid action laws, as the narrative says."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "08c8990bf284",
+          "ts": "6578fe7425db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:28.301Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Genuine categorical identities proved from Mathlib monoidal/rigid API; no True/sorry/axiom; compiled v4.24.0 single-threaded, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T23:51:28.301Z"
+}

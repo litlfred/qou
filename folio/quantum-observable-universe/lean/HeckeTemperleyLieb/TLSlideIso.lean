@@ -24,21 +24,21 @@ open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLCupCap QOU.HeckeTemperleyLieb.TLCableBraiding
 open QOU.HeckeTemperleyLieb.TLQuotientTensor QOU.HeckeTemperleyLieb.TLZigzag
 
-variable {K : Type*} [Field K] {δ : K}
+variable {K : Type*} [CommRing K] {δ : K}
 
 /-- `capEmb` multiplies out: three factors. -/
-theorem capEmb_mul3 (hδ : δ ≠ 0) (n : ℕ) (u v w : TLFin K δ n) :
+theorem capEmb_mul3 (hδ : IsUnit δ) (n : ℕ) (u v w : TLFin K δ n) :
     capEmb δ n (u * v * w) = capEmb δ n u * capEmb δ n v * capEmb δ n w := by
   rw [capEmb_mul δ hδ, capEmb_mul δ hδ]
 
 /-- **One step of the slide.** With `V` and `U` on the tensor level of `x ⊗ ψ`, the words
 `δ⁻¹ capEmb V · zag` and `δ⁻¹ zig · capEmb U` conjugate `capEmb x ⊗ ψ` to `capEmb` of
 `V (x ⊗ ψ) U`. -/
-theorem slide_step (hδ : δ ≠ 0) {n m : ℕ} (x : TLFin K δ n) (ψ : TLFin K δ m)
+theorem slide_step (hδ : IsUnit δ) {n m : ℕ} (x : TLFin K δ n) (ψ : TLFin K δ m)
     (U V : TLFin K δ (n + m + 1)) :
-    (δ⁻¹ • (pl δ 0 (n + m + 1 + 1 + 1) (N := n + 1 + 1 + m + 1) (by omega) (capEmb δ _ V) *
+    (Ring.inverse δ • (pl δ 0 (n + m + 1 + 1 + 1) (N := n + 1 + 1 + m + 1) (by omega) (capEmb δ _ V) *
         zag δ (n + 1 + 1 + m + 1) (n + 1) (m + 2))) * tens δ (capEmb δ n x) ψ *
-      (δ⁻¹ • (zig δ (n + 1 + 1 + m + 1) (n + 1) (m + 2) *
+      (Ring.inverse δ • (zig δ (n + 1 + 1 + m + 1) (n + 1) (m + 2) *
         pl δ 0 (n + m + 1 + 1 + 1) (N := n + 1 + 1 + m + 1) (by omega) (capEmb δ _ U))) =
       pl δ 0 (n + m + 1 + 1 + 1) (N := n + 1 + 1 + m + 1) (by omega)
         (capEmb δ _ (V * tens δ x ψ * U)) := by
@@ -53,7 +53,7 @@ theorem slide_step (hδ : δ ≠ 0) {n m : ℕ} (x : TLFin K δ n) (ψ : TLFin K
   rw [hr]
   erw [hc]
   rw [mul_smul_comm, smul_mul_assoc, smul_smul,
-    show δ⁻¹ * δ⁻¹ * δ ^ 2 = 1 by field_simp, one_smul]
+    show Ring.inverse δ * Ring.inverse δ * δ ^ 2 = 1 by linear_combination (δ*Ring.inverse δ + 1) * (Ring.inverse_mul_cancel δ hδ), one_smul]
 
 /-! ## The slide words, level by level -/
 
@@ -71,7 +71,7 @@ noncomputable def slideU (a m : ℕ) (y : TLFin K δ m) : ∀ n, TLFin K δ (n +
   | 0 => slideBase δ a m y 0
   | 1 => slideBase δ a m y 1
   | n + 2 => if a ≤ n then
-      δ⁻¹ • (zig δ _ (n + 1) (m + 2) *
+      Ring.inverse δ • (zig δ _ (n + 1) (m + 2) *
         pl δ 0 (n + m + 1 + 1 + 1) (by omega) (capEmb δ _ (slideU a m y n)))
     else slideBase δ a m y (n + 2)
 
@@ -81,7 +81,7 @@ noncomputable def slideV (a m : ℕ) (y : TLFin K δ m) : ∀ n, TLFin K δ (n +
   | 0 => slideBase δ a m y 0
   | 1 => slideBase δ a m y 1
   | n + 2 => if a ≤ n then
-      δ⁻¹ • (pl δ 0 (n + m + 1 + 1 + 1) (by omega) (capEmb δ _ (slideV a m y n)) *
+      Ring.inverse δ • (pl δ 0 (n + m + 1 + 1 + 1) (by omega) (capEmb δ _ (slideV a m y n)) *
         zag δ _ (n + 1) (m + 2))
     else slideBase δ a m y (n + 2)
 
@@ -104,18 +104,18 @@ theorem slideV_self (a m : ℕ) (y : TLFin K δ m) :
   · rw [slideV.eq_3, if_neg (by omega)]; exact slideBase_self _ m y
 
 theorem slideU_step {a m n : ℕ} (y : TLFin K δ m) (h : a ≤ n) :
-    slideU δ a m y (n + 2) = δ⁻¹ • (zig δ _ (n + 1) (m + 2) *
+    slideU δ a m y (n + 2) = Ring.inverse δ • (zig δ _ (n + 1) (m + 2) *
       pl δ 0 (n + m + 1 + 1 + 1) (by omega) (capEmb δ _ (slideU δ a m y n))) := by
   rw [slideU.eq_3, if_pos h]
 
 theorem slideV_step {a m n : ℕ} (y : TLFin K δ m) (h : a ≤ n) :
-    slideV δ a m y (n + 2) = δ⁻¹ • (pl δ 0 (n + m + 1 + 1 + 1) (by omega)
+    slideV δ a m y (n + 2) = Ring.inverse δ • (pl δ 0 (n + m + 1 + 1 + 1) (by omega)
       (capEmb δ _ (slideV δ a m y n)) * zag δ _ (n + 1) (m + 2)) := by
   rw [slideV.eq_3, if_pos h]
 
 /-- **Adding two strands to the first factor.** Above both base levels, conjugating
 `capEmb x ⊗ ψ` by the slide words is `capEmb` of conjugating `x ⊗ ψ`. -/
-theorem slide_conj_succ (hδ : δ ≠ 0) {a a' m n : ℕ} (ha : a ≤ n) (ha' : a' ≤ n)
+theorem slide_conj_succ (hδ : IsUnit δ) {a a' m n : ℕ} (ha : a ≤ n) (ha' : a' ≤ n)
     (y y' : TLFin K δ m) (x : TLFin K δ n) (ψ : TLFin K δ m) :
     slideV δ a' m y' (n + 2) * tens δ (capEmb δ n x) ψ * slideU δ a m y (n + 2) =
       pl δ 0 (n + m + 1 + 1 + 1) (by omega)
@@ -130,7 +130,7 @@ theorem pl_zero_self {L : ℕ} (h : 0 + L ≤ L) (z : TLFin K δ L) : pl δ 0 L 
     rw [pl_e, AlgHom.id_apply, E_of_lt (by omega)]; congr 1; ext; simp) z
 
 /-- The cup after `x ⊗ ψ`, conjugated back by the slide, is `δ²` times `capEmb x ⊗ ψ`. -/
-theorem zig_capEmb_zag (hδ : δ ≠ 0) {n m : ℕ} (x : TLFin K δ n) (ψ : TLFin K δ m) :
+theorem zig_capEmb_zag (hδ : IsUnit δ) {n m : ℕ} (x : TLFin K δ n) (ψ : TLFin K δ m) :
     zig δ (n + 1 + 1 + m + 1) (n + 1) (m + 2) *
         pl δ 0 (n + m + 1 + 1 + 1) (N := n + 1 + 1 + m + 1) (by omega)
           (capEmb δ _ (tens δ x ψ)) * zag δ (n + 1 + 1 + m + 1) (n + 1) (m + 2) =
@@ -144,7 +144,7 @@ theorem zig_capEmb_zag (hδ : δ ≠ 0) {n m : ℕ} (x : TLFin K δ n) (ψ : TLF
     (p := n + 1) (k := 1) (by omega) (Or.inr (by omega)) ψ
   rw [zig_one] at hY
   have hcx : pl δ 0 (n + 1 + 1) (N := n + 1 + 1 + m + 1) (by omega) (capEmb δ n x) =
-      δ⁻¹ • (pl δ 0 n (by omega) x * gen δ _ (n + 1)) := by
+      Ring.inverse δ • (pl δ 0 n (by omega) x * gen δ _ (n + 1)) := by
     rw [capEmb, map_smul, map_mul, pl_incl, pl_incl, pl_e, gen_eq_E]; congr 3; simp
   have hT : tens δ (capEmb δ n x) ψ * gen δ _ (n + 1) = δ • tens δ (capEmb δ n x) ψ := by
     rw [TLQuotientBraiding.tens_eq_pl, hcx]
@@ -163,14 +163,14 @@ theorem zig_capEmb_zag (hδ : δ ≠ 0) {n m : ℕ} (x : TLFin K δ n) (ψ : TLF
     (TLQuotientBraiding.tens_eq_pl _ _).symm
   rw [e1, hT, smul_smul, smul_smul, smul_smul]
   congr 1
-  field_simp
+  linear_combination (δ^2) * (Ring.inverse_mul_cancel δ hδ)
 
 theorem capEmb_mul_last (n : ℕ) (V : TLFin K δ n) :
     capEmb δ n V * e K δ adjFin (Fin.last (n + 1)) = δ • capEmb δ n V := by
   rw [capEmb, smul_mul_assoc, mul_assoc, e_sq' δ, mul_smul_comm, smul_comm]
 
 /-- `V · U` one level up is `capEmb` of `V · U`: the slides cancel against each other. -/
-theorem slideV_mul_slideU_step (hδ : δ ≠ 0) {a a' m n : ℕ} (ha : a ≤ n) (ha' : a' ≤ n)
+theorem slideV_mul_slideU_step (hδ : IsUnit δ) {a a' m n : ℕ} (ha : a ≤ n) (ha' : a' ≤ n)
     (y y' : TLFin K δ m) :
     slideV δ a' m y' (n + 2) * slideU δ a m y (n + 2) =
       pl δ 0 (n + m + 1 + 1 + 1) (by omega)
@@ -183,17 +183,17 @@ theorem slideV_mul_slideU_step (hδ : δ ≠ 0) {a a' m n : ℕ} (ha : a ≤ n) 
         (e K δ adjFin (Fin.last (n + m + 1 + 1))) := by
     rw [pl_e, gen_eq_E]; congr 1; simp; omega
   rw [hg, ← map_mul, capEmb_mul_last, map_smul, smul_mul_assoc, smul_smul, ← map_mul,
-    ← capEmb_mul δ hδ, smul_smul, show δ⁻¹ * δ⁻¹ * δ * δ = 1 by field_simp, one_smul]
+    ← capEmb_mul δ hδ, smul_smul, show Ring.inverse δ * Ring.inverse δ * δ * δ = 1 by linear_combination (δ*Ring.inverse δ + 1) * (Ring.inverse_mul_cancel δ hδ), one_smul]
 
 /-- If `U · V = x ⊗ ψ` then one level up `U · V = capEmb x ⊗ ψ`. -/
-theorem slideU_mul_slideV_step (hδ : δ ≠ 0) {a a' m n : ℕ} (ha : a ≤ n) (ha' : a' ≤ n)
+theorem slideU_mul_slideV_step (hδ : IsUnit δ) {a a' m n : ℕ} (ha : a ≤ n) (ha' : a' ≤ n)
     (y y' : TLFin K δ m) (x : TLFin K δ n) (ψ : TLFin K δ m)
     (h : slideU δ a m y n * slideV δ a' m y' n = tens δ x ψ) :
     slideU δ a m y (n + 2) * slideV δ a' m y' (n + 2) = tens δ (capEmb δ n x) ψ := by
   rw [slideU_step y ha, slideV_step y' ha', smul_mul_assoc, mul_smul_comm, smul_smul,
     mul_assoc, ← mul_assoc (pl δ 0 _ _ _), ← map_mul, ← capEmb_mul δ hδ, h, ← mul_assoc]
   erw [zig_capEmb_zag hδ x ψ]
-  rw [smul_smul, show δ⁻¹ * δ⁻¹ * δ ^ 2 = 1 by field_simp, one_smul]
+  rw [smul_smul, show Ring.inverse δ * Ring.inverse δ * δ ^ 2 = 1 by linear_combination (δ*Ring.inverse δ + 1) * (Ring.inverse_mul_cancel δ hδ), one_smul]
 
 /-! ## Closed forms on the corners -/
 
@@ -215,7 +215,7 @@ theorem tens_one_P (a b j : ℕ) :
 
 /-- **`U · V` is the tensor corner.** For an idempotent second corner `y`, at every level
 `a + 2k` the slide words compose to `P_a ⊗ y`. -/
-theorem slideU_mul_slideV (hδ : δ ≠ 0) (a m : ℕ) {y : TLFin K δ m} (hy : y * y = y) :
+theorem slideU_mul_slideV (hδ : IsUnit δ) (a m : ℕ) {y : TLFin K δ m} (hy : y * y = y) :
     ∀ k, slideU δ a m y (a + 2 * k) * slideV δ a m y (a + 2 * k) =
       tens δ (TLRectHom.P δ a (a + 2 * k)) y
   | 0 => by
@@ -230,7 +230,7 @@ theorem slideU_mul_slideV (hδ : δ ≠ 0) (a m : ℕ) {y : TLFin K δ m} (hy : 
 /-- **`V · U` is the standard corner.** If `1_a ⊗ y` is the standard corner `P_c` of its level
 (as for `y = P_b`, `c = a + b + 1`), then at every level `a + 2k` the slide words compose the
 other way to `P_c`. -/
-theorem slideV_mul_slideU (hδ : δ ≠ 0) (a m c : ℕ) {y : TLFin K δ m} (hy : y * y = y)
+theorem slideV_mul_slideU (hδ : IsUnit δ) (a m c : ℕ) {y : TLFin K δ m} (hy : y * y = y)
     (hc : tens δ (1 : TLFin K δ a) y = TLRectHom.P δ c (a + m + 1)) (hca : c ≤ a + m + 1) :
     ∀ k, slideV δ a m y (a + 2 * k) * slideU δ a m y (a + 2 * k) =
       TLRectHom.P δ c (a + 2 * k + m + 1)
@@ -260,7 +260,7 @@ theorem pl_zig {N t M p : ℕ} (h : t + M ≤ N) :
 
 theorem pl_capEmb {N t L : ℕ} (h : t + (L + 1 + 1) ≤ N) (z : TLFin K δ L) :
     pl δ t (L + 1 + 1) h (capEmb δ L z) =
-      δ⁻¹ • (pl δ t L (by omega) z * gen δ N (t + L + 1)) := by
+      Ring.inverse δ • (pl δ t L (by omega) z * gen δ N (t + L + 1)) := by
   rw [capEmb, map_smul, map_mul, pl_incl, pl_incl, pl_e, gen_eq_E]
   simp [add_assoc]
 
@@ -315,7 +315,7 @@ theorem zig_capEmb_two {N L p j : ℕ} (hp : p + j = L + 1) (hN : L + 3 < N) (Y 
     _ = z * (Y * g1) * g3 := by
         rw [hY1, ← mul_assoc, hz1, smul_mul_assoc, smul_mul_assoc]
 
-theorem slideU_capEmb_right (hδ : δ ≠ 0) (a m : ℕ) (y : TLFin K δ m) :
+theorem slideU_capEmb_right (hδ : IsUnit δ) (a m : ℕ) (y : TLFin K δ m) :
     ∀ n, slideU δ a (m + 1 + 1) (capEmb δ m y) n = capEmb δ (n + m + 1) (slideU δ a m y n)
   | 0 => slideBase_capEmb_right a m y 0
   | 1 => slideBase_capEmb_right a m y 1
@@ -374,7 +374,7 @@ theorem zag_capEmb_two {N L p j : ℕ} (hp : p + j = L + 1) (hN : L + 3 < N) (Y 
         rw [← mul_assoc g1 g1, h11]
         simp only [smul_mul_assoc, mul_smul_comm]
 
-theorem slideV_capEmb_right (hδ : δ ≠ 0) (a m : ℕ) (y : TLFin K δ m) :
+theorem slideV_capEmb_right (hδ : IsUnit δ) (a m : ℕ) (y : TLFin K δ m) :
     ∀ n, slideV δ a (m + 1 + 1) (capEmb δ m y) n = capEmb δ (n + m + 1) (slideV δ a m y n)
   | 0 => slideBase_capEmb_right a m y 0
   | 1 => slideBase_capEmb_right a m y 1
@@ -404,7 +404,7 @@ theorem slideV_capEmb_right (hδ : δ ≠ 0) (a m : ℕ) (y : TLFin K δ m) :
 
 /-- **Adding two strands to the second factor.** Conjugating `x ⊗ capEmb ψ` by the slide words
 of `capEmb y`, `capEmb y'` is `capEmb` of conjugating `x ⊗ ψ`. -/
-theorem slide_conj_capEmb_right (hδ : δ ≠ 0) {a a' m n : ℕ} (y y' : TLFin K δ m)
+theorem slide_conj_capEmb_right (hδ : IsUnit δ) {a a' m n : ℕ} (y y' : TLFin K δ m)
     (x : TLFin K δ n) (ψ : TLFin K δ m) :
     slideV δ a' (m + 1 + 1) (capEmb δ m y') n * tens δ x (capEmb δ m ψ) *
         slideU δ a (m + 1 + 1) (capEmb δ m y) n =

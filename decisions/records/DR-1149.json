@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1149",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N48: Derived from N46 and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any…",
+  "decides": "Can named choice N48 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N48: Derived from N46 and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any hexagonal-close-packed mirror step ($ABA$) forms a face-sharing triangular bipyramid $T_+ \\cup T_-$ whose two apex vertices are forced into the same fourth spin–isospin Pauli state among the four states of $V \\otimes V$, whereas pure period-three $ABCABC$ face-centred cubic stacking $D_3 \\cong Q(A_3)$ is the unique close-packed tetrahedral–octahedral stacking admitting a proper four-colouring of every $K_4$ $\\alpha$-tetrahedron.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L54",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L54"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 50"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 49,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N48]{#named-choice-n48}",
+    "statementCell": "Derived from :refterm[N46]{#named-choice-n46} and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any hexagonal-close-packed mirror step ($ABA$) forms a face-sharing triangular bipyramid $T_+ \\cup T_-$ whose two apex vertices are forced into the same fourth spin–isospin Pauli state among the four states of $V \\otimes V$, whereas pure period-three $ABCABC$ face-centred cubic stacking $D_3 \\cong Q(A_3)$ is the unique close-packed tetrahedral–octahedral stacking admitting a proper four-colouring of every $K_4$ $\\alpha$-tetrahedron.",
+    "restsOnCell": ":refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N48"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N46.",
+  "summary": "N48: Derived from N46 and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L54",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

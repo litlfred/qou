@@ -1,28 +1,11 @@
-**Proof.** Existence, the grouplike property and uniqueness are shown below in the completed one-variable model, where uniqueness follows from the coefficient recursion $a_{n-1} = [n]_q\,a_n$ forced by $D_q f = f$ together with $a_0 = \epsilon(f) = 1$. For a general $\mathcal{H}_q$, uniqueness is pending; see [uniqueness of the $q$-exponential](#prop:q-exponential-unique), which is conditional on flow rigidity.
+**Proof.** Every claim comes from one relation: the defining coefficients $a_n = 1/[n]_q!$ satisfy $a_n\,[n]_q! = 1$, and the Jackson derivative and the coproduct are both read off coefficient by coefficient. The flow equation is the recursion $a_{n+1}[n+1]_q = a_n$; the grouplike identity reduces to the factorial identity $\binom{a+b}{a}_q\,[a]_q!\,[b]_q! = [a+b]_q!$; and uniqueness is the same recursion run backwards from the constant term.
 
-Over any base ring $R$ in which the Jackson integers $[n]_q$ are
-invertible (for instance
-$R = \mathbb{Z}[q, q^{-1}]\bigl[\tfrac{1}{[n]_q!} : n \ge 1\bigr]$)
-the element
+*The coefficients.* Write $w_n$ for the inverse of $[n+1]_q$ and define $a_0 = 1$, $a_{n+1} = w_n\, a_n$. Then $a_n\,[n]_q! = 1$ by induction: the case $n = 0$ is $1 \cdot 1$, and $a_{n+1}[n+1]_q! = (w_n [n+1]_q)(a_n [n]_q!) = 1$. No division in $R$ is used beyond the chosen inverses $w_n$.
 
-$$
-  \exp_q \;=\; \sum_{n \ge 0} \frac{x^n}{[n]_q!} \;\in\; \mathcal{H}_q
-$$
+*Flow equation and counit (item 1).* The coefficient of $x^n$ in $D_q \exp_q$ is $[n+1]_q\, a_{n+1} = [n+1]_q\, w_n\, a_n = a_n$, which is the coefficient of $x^n$ in $\exp_q$. The constant term of $\exp_q$ is $a_0 = 1$.
 
-is grouplike (via the $q$-binomial identity
-$\Delta_q(x^n) = \sum_{k} \binom{n}{k}_q x^k \otimes x^{n-k}$) and
-flow-invariant (via $D_q(x^n) = [n]_q x^{n-1}$, which shifts the
-series by one index while preserving the sum), with
-$\epsilon(\exp_q) = 1$ from its constant term.  Over $\mathbb{C}$, the non-root-of-unity condition
-$q \notin \mu_\infty$
-([existence of aether parameter](#thm:aether-parameter-exists),
-Step 3) keeps each $[n]_q! \ne 0$, and the resulting series converges
-to the analytic $q$-exponential
-(the Taylor series of $\exp_q$, derived in the information-theory chapter).  Over
-$\mathbb{F}_p$ the hypothesis fails
-(the finite-field obstruction, remarked below);
-a truncated existence result holds modulo $x^p = 0$.  Over
-$\mathbb{Q}_p$ and $\mathbb{C}_p$ existence follows from the
-Witt-vector lift (the $p$-adic $\exp_q$, remarked below).
+*The $q$-binomial identity.* The symmetric Jackson integers satisfy $[a+b]_q = q^{b}[a]_q + q^{-a}[b]_q$, by induction on $a$ from $[k+1]_q = q^k + q^{-1}[k]_q$. The $q$-Pascal rule $\binom{a+b+2}{a+1}_q = q^{a+1}\binom{a+b+1}{a+1}_q + q^{-(b+1)}\binom{a+b+1}{a}_q$, multiplied through by $[a+1]_q!\,[b+1]_q!$ and combined with the two induction hypotheses, turns into $[a+b+2]_q!$ exactly because $[a+b+2]_q = q^{a+1}[b+1]_q + q^{-(b+1)}[a+1]_q$. So $\binom{a+b}{a}_q\,[a]_q!\,[b]_q! = [a+b]_q!$ for all $a, b$, by a double induction.
 
-The Lean theorem `QOU.QExponentialExists.q_exponential_exists` proves this over any commutative ring in which every $[n]_q$, $n \geq 1$, is invertible, with the symmetric Jackson integers and no fractions: $D_q\exp_q = \exp_q$ and $\epsilon(\exp_q) = 1$ in $R[[x]]$; the grouplike identity coefficientwise, $a_{a+b}\binom{a+b}{a}_q = a_a\,a_b$, from `qbinom_mul_fac`, which proves $\binom{a+b}{a}_q[a]_q!\,[b]_q! = [a+b]_q!$ through the $q$-Pascal rule and $[a+b]_q = q^b[a]_q + q^{-a}[b]_q$; and uniqueness in the one-variable model. $\square$
+*Grouplike (item 2).* The coefficient of $x^a \otimes x^b$ in $\Delta_q(\exp_q)$ is $a_{a+b}\binom{a+b}{a}_q$, and in $\exp_q \otimes \exp_q$ it is $a_a\, a_b$. Multiply the claimed equality $a_{a+b}\binom{a+b}{a}_q = a_a a_b$ by $[a]_q!\,[b]_q!\,[a+b]_q!$: the left becomes $(a_{a+b}[a+b]_q!)\bigl(\binom{a+b}{a}_q [a]_q!\,[b]_q!\bigr) = [a+b]_q!$ by the factorial identity, and the right becomes $(a_a [a]_q!)(a_b[b]_q!)[a+b]_q! = [a+b]_q!$. Since $[a]_q!$, $[b]_q!$ and $[a+b]_q!$ are units, the two coefficients agree.
+
+*Uniqueness (item 3).* Let $f = \sum f_n x^n$ satisfy $D_q f = f$ and $f_0 = 1$. Comparing coefficients of $x^n$ in $D_q f = f$ gives $[n+1]_q f_{n+1} = f_n$, so $f_{n+1} = w_n f_n$ because $[n+1]_q$ is a unit. With $f_0 = 1 = a_0$ this is the recursion defining $a_n$, so $f_n = a_n$ for every $n$ and $f = \exp_q$. $\square$

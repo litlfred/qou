@@ -1173,6 +1173,23 @@
         "severity": "major",
         "evidence": "The Lean proves only `2 = 2 ∧ π − 0 = π`, which does not encode the orbit space or the bundle structure. The `-- Ref` path also points to braids-and-knots.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "6e42eef5aa86",
+          "ts": "6eae991e76b3",
+          "lean": "f83a7f95c345",
+          "lean_statement": "77c88b0f136a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:20.535Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "QOU.U1Reduction.u1EquivariantReduction on the model S² ⊂ ℂ×ℝ with rot u (w,z) = (u w, z): height is a complete orbit invariant (sameOrbit_iff), image is [-1,1] (height_image, ≅ [0,π] via z = cos φ), fixed points are the poles (fixed_iff), action is free over the interior (free_interior) — matching the md's orbit space and free U(1)-bundle over the interior, and the sketch's argument. Sorry/axiom-free by grep; the orbit-space iso is set-level (no quotient topology) and the observable-algebra descent is narrative only — minor, not a disagreement."
       }
     ],
     "proof-statement-integrity": [
@@ -2155,6 +2172,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:12.804Z",
+  "updated_at": "2026-12-07T23:46:20.535Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

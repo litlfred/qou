@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:43:51.841871+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "computedAt": "2026-12-11T18:25:24.784734+00:00",
+  "commitSha": "9b7e8d1a2993fb8b6e6dd327bc89d9854e01106c",
   "assertions": [
     {
       "name": "geometric_li2q_towers_wrong_direction",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 4,
   "computation": "qbeta-scaling-bridge-investigation",
   "scriptFile": "qbeta_scaling_bridge_investigation.py",
-  "scriptHash": "057cfa782e76",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptHash": "a9fd63bd99d7",
+  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

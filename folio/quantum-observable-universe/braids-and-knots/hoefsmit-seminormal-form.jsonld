@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hoefsmit-seminormal-form",
+  "kind": "proposition",
+  "title": "Hoefsmit's seminormal representations of $H_n(q)$, checked on $H_3(q)$",
+  "cites": [
+    "references/hoefsmit1974",
+    "references/ram1997",
+    "references/wenzl1988",
+    "references/jimbo1986",
+    "references/rutherford1948",
+    "references/young1901"
+  ],
+  "tags": [
+    "hoefsmit",
+    "seminormal",
+    "r-matrix",
+    "wedderburn-artin",
+    "young-tableaux",
+    "representation-theory"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.HoefsmitH3.braid",
+  "text": "hoefsmit-seminormal-form.md",
+  "leanSource": "hoefsmit-seminormal-form.lean",
+  "provenance": "authored"
+}

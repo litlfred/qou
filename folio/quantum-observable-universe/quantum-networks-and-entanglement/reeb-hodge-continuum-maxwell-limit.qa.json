@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "60b255a7bd81",
+          "ts": "f4cede263260",
+          "lean": "229d9a74c457",
+          "lean_statement": "edd27e881ea4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:02.245Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Class B (narrow but real): items 1, 3, 4 and the continuity + Poynting parts of item 2 match reeb_hodge_continuum_maxwell_limit (reeb-hodge-continuum-maxwell-limit.lean) in the stated generality (CommRing R, DiscreteCellComplex with d1*d0=0, d2*d1=0, star2ᵀ=star2; Field K with ε0,μ0,γ,a,q ≠ 0 and μ0*ε0 = γ^2/a^2; defs reebStar*/poly4/reebDiscreteLap3D checked in CartanMaxwellContinuumLimit.lean:466-521; no sorry). But the .md item 2 asserts the discrete curl identity 'for every H ∈ C^2(F)', while the lean.ref conjunct is only the instance H = star2 B: 'dotProduct E_field (X.d1.transpose.mulVec (star2.mulVec B)) - dotProduct (X.d1.mulVec E_field) (star2.mulVec B) = 0'. The general lemma discrete_ibp_curl (CartanMaxwellContinuumLimit.lean:434, '(H : F → R)') exists but is not what the referenced theorem states. Narrative proof is explanatory and correct. Fix: in clause 2 of the package, state '∀ H : F → R, dotProduct E_field (X.d1.transpose.mulVec H) - dotProduct (X.d1.mulVec E_field) H = 0' (proof: fun H => X.discrete_ibp_curl E_field H)."
+      },
+      {
+        "field_hash": {
+          "md": "60b255a7bd81",
+          "ts": "f4cede263260",
+          "lean": "ad347d094c8e",
+          "lean_statement": "a5ad81b3d892"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R1-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:28:01.240Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Sibling reeb-hodge-continuum-maxwell-limit.lean reeb_hodge_continuum_maxwell_limit: 4 conjuncts = items 1-4. DiscreteCellComplex carries only d1*d0=0, d2*d1=0 (the .md hypotheses). Item 2 needs 'star2.transpose = star2' and the Faraday/Ampere hypotheses as in .md; item 3 'a ^ 2 * poly4SecondDeriv c2 c3 c4 x + 2 * c4 * a ^ 4'; item 4 over Field with nonzero ε0 μ0 γ a q and 'μ0 * ε0 = γ ^ 2 / a ^ 2', reebStar*/reebDiscreteLap3D defined as the .md cell ratios and difference quotient. lean-verify exit 0, sorry-free. Narrative prf derives each item (d∘d=0, transpose adjointness, odd-power cancellation). Minor: prf has no opening mechanism paragraph."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

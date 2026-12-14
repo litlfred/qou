@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a72464602c6b",
+          "ts": "cfae36514fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:finish-pr13321",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T16:59:04.593Z",
+        "reviewed_sha": "f6d804539f8e917d6bc0577a74f75f746b7ff8c3",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:triton-axial-mec-and-zerofit-h2o-lvap (and prf:triton-axial-mec-and-zerofit-h2o-lvap) and all four conjuncts of QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.triton_axial_mec_and_row2_bond_energy_package over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 classical, 0 R/C/Q)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T16:59:04.593Z"
+}

@@ -409,9 +409,28 @@
         "reviewed_at": "2026-10-10T12:00:00.000Z",
         "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "09553472dee1",
+          "ts": "7d5c3a621eaa",
+          "lean": "d182f447a4ed",
+          "lean_statement": "116d04fddf1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:54.203Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "QOU.QExp.qExpTerm_summable (Transcendental/Core/QExpEntire.lean) states for 1<q and every x:ℂ that ∑ xⁿ/[n]_q! is summable, exactly the statement; proof is the narrative's ratio test (qNat_succ_ge: qⁿ ≤ [n+1]_q, qFact_pos, ratio eventually ≤ 1/2). Balanced [n]_q is defined as (qⁿ−q⁻ⁿ)/(q−q⁻¹), equal to the stated sum for q>1. Sorry-free by grep; ring-first note: Core part uses ℝ division/inverses (archimedean by nature); 'q₀ ≈ 1.11' appears only in a docstring, not the proof."
+      }
     ]
   },
-  "updated_at": "2026-10-10T12:00:00.000Z",
+  "updated_at": "2026-12-07T23:46:54.203Z",
   "paths": {
     "ts": "folio/quantum-observable-universe/quantum-observable-universes/q-exp-entire.ts",
     "md": "folio/quantum-observable-universe/quantum-observable-universes/q-exp-entire.md",

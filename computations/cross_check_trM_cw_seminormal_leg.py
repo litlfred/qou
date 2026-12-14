@@ -217,17 +217,22 @@ def main() -> int:
     }
     wit["allPassed"] = all(a["passed"] for a in wit["assertions"])
     out = HERE / "cross-check-trM-cw-seminormal.witness.json"
-    with open(out, "w", encoding="utf-8") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        wit.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            wit, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(wit, f, indent=1)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    wit.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        wit, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        wit,
+        indent=1,
+        ensure_ascii=True,
+    )
     print(f"\nworst |Δ|/ref = {float(worst):.2e}  ({'ALL 1ppQ' if all_ok else 'FAIL'})")
     print(f"witness -> {out.name}  allPassed: {wit['allPassed']}  "
           f"({time.time()-t0:.0f}s)")

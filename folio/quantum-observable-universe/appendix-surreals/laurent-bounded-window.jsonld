@@ -23,7 +23,7 @@
     "mod-2-reduction",
     "periodic-cycle"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.CollatzBoundedWindow.reaches_cycle_of_bounded_window",
+  "leanRef": "qou:QOU.AppendixSurreals.CollatzBoundedWindow.laurent_bounded_window",
   "text": "laurent-bounded-window.md",
   "provenance": "authored"
 }

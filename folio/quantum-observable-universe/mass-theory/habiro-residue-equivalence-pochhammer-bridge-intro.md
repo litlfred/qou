@@ -1,0 +1,3 @@
+Two seemingly distinct completions govern the algebraic mass trace: Habiro's projective limit over cyclotomic ideals $(q^m - 1)$ and the Gröbner-Shirshov spectral sum of cyclotomic pole residues. Termwise partial-fraction decomposition proves that these two expansions coincide on every finite-support atomic braid element.
+
+Specializing to four-strand Borromean closures derives the quartic coefficient $h^4 = -3/4$ as the product $(-3) \cdot (-1/4)$ of color antisymmetry and two-row Markov normalization, while identifying precision-ladder rungs with integral Habiro coefficients bridged by $q$-Pochhammer factorization.

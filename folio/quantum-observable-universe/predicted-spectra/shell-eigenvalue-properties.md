@@ -43,6 +43,6 @@ Given a Skein polynomial $P(q) = \prod_i \hat{V}_i(q)$ ([Skein polynomial](#prop
 1. **Identify the electron-nucleus generators.** These are the generators $\sigma_i$ where electron strands cross nuclear strands.
 2. **Extract the transfer matrix** $M_i(q)$ at each such generator from the chain reduction.
 3. **Diagonalize** $M_i = S \Lambda S^{-1}$ to find the eigenvalues $\lambda_{\pm}^{(i)}$.
-4. **Shell $n$** at generator $i$ is the $n$-th power: $\hat{V}_i(n) = z(S\Lambda^n S^{-1})_{11} + (S\Lambda^n S^{-1})_{21}$.
+4. **Shell $n$** at generator $i$ is the $n$-th power, read out by the second row as in the [Skein polynomial](#prop:skein-polynomial-transfer-matrix): $\hat{V}_i(n) = z(S\Lambda^n S^{-1})_{21} + (S\Lambda^n S^{-1})_{22}$. (For $M_i = T_{pp}$ this is the first-row readout of $T_{pp}^{n-1}$ used in [the shell-structure proposition](#prop:shell-structure-eigenvalues), whose $\hat{V}(n-1)$ it equals.)
 5. **Sub-shells** emerge from the tensor product eigenvalue degeneracies for multi-electron atoms.
 6. **Transition energies** follow from $\hat{V}(n+1) - \hat{V}(n)$ via the Chebyshev recurrence.

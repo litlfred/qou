@@ -29,7 +29,9 @@ non-vanishing hypothesis; `vandPairProd_update_div` is the field-valued corollar
 
 ## Base ring (§7c)
 
-Generic `[CommRing F]` (the ratio form needs `[Field F]`).  No ordering, no `ℝ`.
+Generic `[CommRing F]`; the ring ratio form and branching take unit node differences, and the
+field forms (`vandPairProd_update_div`, `sum_vandPairProd_scale`) are their corollaries.  No
+ordering, no `ℝ`.
 
 LaTeX label: `lem:vandermonde-update-ratio`
 -/
@@ -143,16 +145,29 @@ theorem vandPairProd_update (n a : ℕ) (ha : a < n) (x : ℕ → F) (y : F) :
     prod_erase_range_split n a ha (fun j => y - x j)]
   ring
 
+/-- The ratio form over a commutative ring, for unit node differences:
+`V(x[a ↦ y]) = ∏_{j ≠ a} (y − x_j) · (∏_{j ≠ a} (x_a − x_j))⁻¹ · V(x)`. -/
+theorem vandPairProd_update_ring (n a : ℕ) (ha : a < n) (x : ℕ → F) (y : F)
+    (hne : ∀ j ∈ (Finset.range n).erase a, IsUnit (x a - x j)) :
+    vandPairProd n (Function.update x a y)
+      = (∏ j ∈ (Finset.range n).erase a, (y - x j))
+          * Ring.inverse (∏ j ∈ (Finset.range n).erase a, (x a - x j)) * vandPairProd n x := by
+  have hu : (∏ j ∈ (Finset.range n).erase a, (x a - x j))
+      * Ring.inverse (∏ j ∈ (Finset.range n).erase a, (x a - x j)) = 1 :=
+    Ring.mul_inverse_cancel _ (IsUnit.prod_iff.mpr hne)
+  have h := vandPairProd_update n a ha x y
+  linear_combination (norm := ring1)
+    Ring.inverse (∏ j ∈ (Finset.range n).erase a, (x a - x j)) * h
+      - vandPairProd n (Function.update x a y) * hu
+
 /-- The ratio form, over a field: `V(x[a ↦ y]) / V(x) = ∏_{j ≠ a} (y − x_j)/(x_a − x_j)`. -/
 theorem vandPairProd_update_div {F : Type*} [Field F] (n a : ℕ) (ha : a < n) (x : ℕ → F) (y : F)
     (hne : ∀ j ∈ (Finset.range n).erase a, x a - x j ≠ 0) :
     vandPairProd n (Function.update x a y)
       = (∏ j ∈ (Finset.range n).erase a, (y - x j) / (x a - x j)) * vandPairProd n x := by
-  have hden : (∏ j ∈ (Finset.range n).erase a, (x a - x j)) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr hne
-  rw [Finset.prod_div_distrib]
-  field_simp
-  exact vandPairProd_update n a ha x y
+  have h := vandPairProd_update_ring n a ha x y fun j hj => (hne j hj).isUnit
+  rw [Finset.prod_div_distrib, div_eq_mul_inv, ← Ring.inverse_eq_inv']
+  exact h
 
 /-- **A collided node kills the product.**
 
@@ -168,6 +183,23 @@ theorem vandPairProd_update_eq_zero (n a : ℕ) (ha : a < n) (hpos : 0 < a) (x :
   rw [Function.update_of_ne hne, Function.update_self, h, sub_self]
 
 /-! ## Branching for the Vandermonde pair product -/
+
+/-- **Branching for the Vandermonde pair product, over a commutative ring**, with unit node
+differences, unit nodes, unit `Q` and unit `Q − 1`:
+`∑_{a<n} V(x[a ↦ Q·x_a]) = (1 + Q + ⋯ + Q^{n−1}) · V(x)`. -/
+theorem sum_vandPairProd_scale_ring (n : ℕ) (x : ℕ → F) (Q : F)
+    (hinj : ∀ i ∈ Finset.range n, ∀ j ∈ Finset.range n, i ≠ j → IsUnit (x i - x j))
+    (hx0 : ∀ i ∈ Finset.range n, IsUnit (x i)) (hQ : IsUnit Q) (hQ1 : IsUnit (Q - 1)) :
+    ∑ a ∈ Finset.range n, vandPairProd n (Function.update x a (Q * x a))
+      = (∑ k ∈ Finset.range n, Q ^ k) * vandPairProd n x := by
+  have hstep : ∀ a ∈ Finset.range n,
+      vandPairProd n (Function.update x a (Q * x a))
+        = (∏ j ∈ (Finset.range n).erase a, (Q * x a - x j))
+            * Ring.inverse (∏ j ∈ (Finset.range n).erase a, (x a - x j)) * vandPairProd n x :=
+    fun a ha => vandPairProd_update_ring n a (Finset.mem_range.mp ha) x (Q * x a) fun j hj =>
+      hinj a ha j (Finset.mem_of_mem_erase hj) (Finset.ne_of_mem_erase hj).symm
+  rw [Finset.sum_congr rfl hstep, ← Finset.sum_mul,
+    LagrangeCoeffSum.sum_prod_qratio_ring hinj hx0 hQ hQ1, Finset.card_range]
 
 /-- **Branching, unconditionally, for the Vandermonde pair product.**
 

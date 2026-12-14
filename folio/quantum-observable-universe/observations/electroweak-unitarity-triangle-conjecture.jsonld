@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-electroweak-unitarity-triangle-and-weinberg-rg",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:electroweak-unitarity-triangle-and-weinberg-rg",
+  "kind": "conjecture",
+  "title": "Nearest-neighbor $3 \\times 3$ skew-Cayley CKM generator hierarchy, correlated $(\\mathcal{F}t^\\star, \\tau_n^\\star)$ weak rates, and projective two-coupling Weinberg running",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
+    "papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point"
+  ],
+  "cites": [
+    "references/kobayashi-maskawa1973",
+    "references/georgi-quinn-weinberg1974",
+    "references/sirlin1980",
+    "references/hardy-towner2020",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "ckm-unitarity",
+    "cayley-transform",
+    "weinberg-angle",
+    "renormalization-group",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakTriangleAndWeinbergRG.ElectroweakTriangleAndWeinbergRGClass",
+  "text": "electroweak-unitarity-triangle-conjecture.md",
+  "provenance": "authored"
+}

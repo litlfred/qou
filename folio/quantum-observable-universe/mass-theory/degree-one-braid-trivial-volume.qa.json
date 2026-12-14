@@ -102,6 +102,40 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "Full review 2026-11-21. md adds a photon paragraph using the ruled form gamma = 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 (no ruling conflict); its topology is correct (closure of s0 s1^-1 in B3 uses each generator once, so it is the unknot). Lean adds photon_mem_span_support and linearVol_photon_eq_zero (lean:74-93, sorry-free): a linear functional vanishing on the four support words vanishes on every photon. Remains as before: the ref linearVol_eq_zero_of_mem_span and the new lemmas are generic linear algebra; the block's actual content, that the closures of 1, s_i^{+-1} and s0 s1^-1 are unlinks/unknot and so have Vol = 0 word by word, is neither encoded nor cited, and Vol does not appear in the Lean as a function on braid words. The Lean covers only the md's side remark that no linear map can carry the volume."
+      },
+      {
+        "field_hash": {
+          "md": "13b63c676abd",
+          "ts": "f1211628e9c2",
+          "lean": "27263f2fe754",
+          "lean_statement": "4912aa61ffff"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:30:25.400Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "Martelli locators checked against library/arxiv-1610.02592v3 LaTeX (theorem counter per section): Cor 9.2.17 (Three_topology.tex:286, elliptic/flat/hyperbolic 3-manifolds irreducible), §11.2.3 Construction.tex:136 (link complement reducible iff split), Ex 11.2.4 (Construction.tex:216, |p|<=1 torus knot is the unknot), Thm 14.1.10 + 'the three cases are mutually exclusive' (Three.tex:302-309): all correct. FAIL on the statement md:9: 'No linear map on H_n(q) agrees with the hyperbolic volume on all braid words' is false for n=2 (every 2-braid closes to a T(2,k) torus link, volume 0, so the zero map agrees) and the proof (non-linearity paragraph) only treats H_3; for n>=4 the 4_1 word in B_n closes to a split link (volume 0 by the stated convention), so a stabilisation argument (multiply by sigma_3...sigma_{n-1}) is needed. Lean linearVol_eq_zero_of_mem_span is the abstract span lemma only. Author: restrict the clause to n>=3 and add the stabilisation step, or to n=3."
+      },
+      {
+        "field_hash": {
+          "md": "5132a4921a3f",
+          "ts": "b5c0c124c044",
+          "lean": "27263f2fe754",
+          "lean_statement": "4912aa61ffff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:03:45.546Z",
+        "reviewed_sha": "2427dddc14dca24948c9add79a7ae402ebbf7094",
+        "evidence": "Case (c) hyperbolicity facts unchanged (martelli2016 locators checked by rr-left, bean qou-xes2). New: clause restricted to n>=3 (.md:9). -proof.md n>=4 step checked: sigma_i->sigma_i (i=1,2) is an algebra map H_3->H_n, right mult by s=sigma_3...sigma_{n-1} is n-3 Markov stabilisations b->b sigma_k (k=3..n-1), closures of T_w s are the S_3 closures (3-,2-unlink, unknot, Hopf), of beta s is 4_1, so 0 = Vol(4_1) contradiction. n=2: every word sigma_1^k closes to a (2,k) torus link/unlink, non-hyperbolic, zero map agrees: correct. Lean linearVol_eq_zero_of_mem_span is the span-vanishing step; compiled, axioms propext Classical.choice Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2170,6 +2204,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:16:47.082Z",
+  "updated_at": "2026-12-11T17:03:45.546Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

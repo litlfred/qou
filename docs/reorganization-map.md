@@ -511,3 +511,58 @@ its `paperRef` are removed. Its extracted content is held by the library entry
 | `library/bach2013-import-meta.json` | removed; its bibliographic fields are in `folio/references/bach2013.json` |
 
 `sec:double-slit-intro` no longer `uses` `bach2013-double-slit:rem:bach-slit-parameters`; it cites `bach2013`.
+
+
+---
+
+## 2026-12-09 — `mass-theory` Four-Tier Archimedean-Wall Reorganization, Lab-Log Retirement & Story-Lead Closure (`qou-aajn`: `qou-ylm8`, `qou-r8nu` Phase 1, `qou-6dtd`)
+
+Reorganized `folio/quantum-observable-universe/mass-theory/` under strict `DO-NOT-TOUCH-DERIVATIONS` discipline (`0` alterations to mathematical definition, lemma, proposition, theorem, corollary, conjecture, or proof statements):
+
+### 1. Construction-History, Lab-Log & Superseded Sketch Retirement (`qou-ylm8` → `fsh-guts/retired-blocks/mass-theory/`)
+
+Retired `9` zero-dependent blocks (`36` tracked files, pushed to `cat/cat-harness/fsh-guts` @ `94de05064d7` via `scripts/retire-to-fsh-guts.sh`, verified `0` incoming references and `0` newly orphaned outgoing targets):
+
+| Retired block stem | Label | Former section | Reason (`RETIRED.md`) |
+|---|---|---|---|
+| `mass-application-orphan-reconnect-intro` | `sec:mass-application-orphan-reconnect-intro` | `sec:mass-open-problems` | Leftover 1-sentence orphan-reconnect prose shim with malformed `sec:` label and `0` edges. |
+| `mass-bridge-orphan-reconnect-intro` | `sec:mass-bridge-orphan-reconnect-intro` | `sec:mass-open-problems` | Leftover 1-sentence orphan-reconnect prose shim with malformed `sec:` label and `0` edges. |
+| `mass-theory-orphan-reconnect-intro` | `sec:mass-theory-orphan-reconnect-intro` | `sec:mass-open-problems` | Leftover 1-sentence orphan-reconnect prose shim with malformed `sec:` label and `0` edges. |
+| `mass-tower-colour-fidelity-vs-endomorphism` | `rem:mass-tower-colour-fidelity-vs-endomorphism` | `sec:mass-complements-vassiliev` | Pure lab-log status note (*"provisionally adopted for production"*, *"Work on the binding is paused at these negative results"*, *"to be superseded"*). |
+| `q-beta-c3-continuum-geometry` | `rem:q-beta-c3-continuum-geometry` | `sec:mass-complements-vassiliev` | Withdrawn AME-2020 / retired `z = 1` extraction log duplicating `rem:dilog-saddle-regime`. |
+| `universal-binding-architecture` | `prose:universal-binding-architecture` | `sec:hoefsmit-binding-genfun-closure` | Raw-`#` draft ansatz & anti-fit status log (*"This section proposes a candidate common structure"*, *"open empirical input"*). |
+| `explicit-alpha-k-h3-proof` | `rem:explicit-alpha-k-h3-proof-sketch` | `sec:mass-complements-crystal` | Superseded pre-promotion proof sketch replaced by `explicit-alpha-k-h3-markov-proof` (`prf:explicit-alpha-k-h3`). |
+| `explicit-alpha-k-h4-proof` | `rem:explicit-alpha-k-h4-proof-sketch` | `sec:mass-complements-crystal` | Superseded Convention-C (`+0.003463`) sketch replaced by `explicit-alpha-k-h4-full-proof` (`prf:explicit-alpha-k-h4`). |
+| `wedderburn-bratteli-recursion-proof` | `rem:wedderburn-bratteli-recursion-proof-sketch` | `sec:mass-complements-crystal` | Superseded duplicate sketch replaced by `wedderburn-bratteli-recursion-full-proof` (`prf:wedderburn-bratteli-recursion`). |
+
+### 2. Four-Tier Archimedean-Wall Ordering, Stub Merges & Dense-Section Splits (`qou-r8nu` Phase 1 + `qou-6dtd`)
+
+- **Detangler metrics (`mass-theory.ts`):**
+  - Spine over-dense sections (`> 18` blocks): **`16 -> 0`** (every spine section/subsection now sits inside `4..18` blocks).
+  - Sparse stub sections (`< 3` blocks): **`4 -> 0`** (`sec:mass-algebraic-consolidated`, `sec:hoefsmit-convergence-magic-shells`, `sec:phi-q-markov-schur-weyl-foundations`, and `sec:six-term-crystal-isospin-chirality-option-e-isospin` merged into their natural hosts with `renamedFrom` redirect aliases preserved).
+  - Spine headless sections (index-0 block not `prose` / `introduction`): **`12 -> 0`** (`36` varied Milnor lecturer-cadence opening `prose` leads authored across all formerly headless and newly split sections, `0` voice/commentary/audience leaks).
+  - Intra-chapter logical forward `uses[]` edges: **`29 -> 27`** (`0` added, `2` drained).
+  - Intra-chapter `L4` markdown reading-order forward links: **`32 -> 31`** (`0` added, `1` drained).
+- **Cross-tier section relocations (aligning the 4-tier Archimedean-Wall spine):**
+  - Moved `sec:exceptional-divisor-reeb` (`12`), `sec:vertex-factorisation-markov` (`14`), and `sec:vertex-factorisation-feynman` (`11`) into **Tier 1** (*Pre-Archimedean Wedderburn, Transfer & Skein Spine, Stage `T0..T3`*) immediately after the Markov–Gram & Temperley–Lieb radical sections.
+  - Moved `sec:gs-axiomatic-backing` (`7`) into **Tier 2** (*Habiro Completion, Plancherel–Wenzl & Crystal Tower, Stage `T2..T4`*) immediately following `sec:hoefsmit-convergence-construction-per-partition-k`.
+  - Moved `sec:spectral-sequence-chirality-confinement` (`18`), `sec:spectral-sequence-chirality-confinement-per-nucleon-shift` (`13`), and `sec:plancherel-alpha-spectral` (`10` + `14`) ahead of `sec:archimedean-realization-kashaev` so the Hochschild spectral-sequence collapse and Plancherel measure boundedness close **Tier 2** prior to crossing the Archimedean wall (`\tau_{\mathrm{arch}}`) into **Tier 3**.
+- **Dense-section splits (`16` spine sections `> 18` blocks split into `6–16`-block story units):**
+  - `sec:mass-formula-derivation` (`37`) $\to$ `sec:mass-formula-derivation` (`13`), `sec:wedderburn-trace-staircase-catalan` (`13`, lead `wedderburn-trace-staircase-catalan-intro`), `sec:wedderburn-three-invariant-frobenius-parity` (`13`, lead `wedderburn-three-invariant-frobenius-parity-intro`).
+  - `sec:mass-algebraic-transfer-skein` (`33` + `1` merged stub) $\to$ `sec:mass-algebraic-transfer-skein` (`15`), `sec:transfer-identities-ground-state-skein` (`12`, lead `transfer-identities-ground-state-skein-intro`), `sec:borromean-nucleon-pair-skein-flavor` (`9`, lead `borromean-nucleon-pair-skein-flavor-intro`).
+  - `sec:mass-algebraic-markov-gram` (`37`) $\to$ `sec:mass-algebraic-markov-gram` (`15`, lead `mass-algebraic-markov-gram-intro`), `sec:wenzl-weights-temperley-lieb-radical` (`14`, lead `wenzl-weights-temperley-lieb-radical-intro`), `sec:markov-gram-positivity-connes-obstruction` (`11`, lead `markov-gram-positivity-connes-obstruction-intro`).
+  - `sec:mass-algebraic-bifiltration-adelic` (`20`) $\to$ `sec:mass-algebraic-bifiltration-adelic` (`11`, lead `mass-algebraic-bifiltration-adelic-intro`), `sec:bi-filtration-adelic-realization-bridge` (`11`, lead `bi-filtration-adelic-realization-bridge-intro`).
+  - `sec:hoefsmit-he4-magic-a-binding` (`24` + `1` merged stub) $\to$ `sec:hoefsmit-he4-magic-a-binding` (`13`), `sec:frobenius-norm-collapse-magic-shell-resolvent` (`13`, lead `frobenius-norm-collapse-magic-shell-resolvent-intro`).
+  - `sec:hoefsmit-binding-genfun-closure` (`30`) $\to$ `sec:hoefsmit-binding-genfun-closure` (`11`, lead `hoefsmit-binding-genfun-closure-intro`), `sec:habiro-tail-keystone-extensive-tower` (`11`, lead `habiro-tail-keystone-extensive-tower-intro`), `sec:linear-chain-bond-count-palindromic-closure` (`11`, lead `linear-chain-bond-count-palindromic-closure-intro`).
+  - `sec:mass-algebraic-qbeta-formalize-first-gates` (`34`) $\to$ `sec:mass-algebraic-qbeta-formalize-first-gates` (`10`, lead `qbeta-toroidal-classical-vanishing-silver-intro`), `sec:q-bessel-contiguity-faddeev-uniqueness` (`14`, lead `q-bessel-contiguity-faddeev-uniqueness-intro`), `sec:qbeta-bar-even-kernel-magnitude-gates` (`13`, lead `qbeta-bar-even-kernel-magnitude-gates-intro`).
+  - `sec:plancherel-alpha-spectral` (`23`) $\to$ `sec:plancherel-alpha-spectral` (`10`), `sec:hochschild-e-infinity-chirality-lp-selection` (`14`, lead `hochschild-e-infinity-chirality-lp-selection-intro`).
+  - `sec:archimedean-realization-kashaev` (`28`) $\to$ `sec:archimedean-realization-kashaev` (`16`), `sec:archimedean-period-factorisation-borromean-trace` (`13`, lead `archimedean-period-factorisation-borromean-trace-intro`).
+  - `sec:mtower-derivation-status` (`22`) $\to$ `sec:mtower-derivation-status` (`11`, lead `mtower-slot-ratio-rothe-intro`), `sec:mtower-framed-colour-k0-states` (`13`, lead `mtower-framed-colour-k0-states-intro`).
+  - `sec:mass-geometric-face` (`63`) $\to$ `sec:mass-geometric-face` (`15`), `sec:ideal-sines-five-two-saddle-collision` (`14`, lead `ideal-sines-five-two-saddle-collision-intro`), `sec:rogers-abel-state-integral-polyjets` (`12`, lead `rogers-abel-state-integral-polyjets-intro`), `sec:reeb-complement-cocentre-descent` (`15`, lead `reeb-complement-cocentre-descent-intro`), `sec:jet-tower-tail-bound-pair-commutation` (`11`, lead `jet-tower-tail-bound-pair-commutation-intro`).
+  - `sec:mutant-jones-bloch-group` (`23`) $\to$ `sec:mutant-jones-bloch-group` (`11`), `sec:pieri-photon-shift-borromean-bloch` (`13`, lead `pieri-photon-shift-borromean-bloch-intro`).
+  - `sec:phi-q-markov-residue-habiro` (`22`) $\to$ `sec:phi-q-markov-residue-habiro` (`11`), `sec:habiro-residue-equivalence-pochhammer-bridge` (`12`, lead `habiro-residue-equivalence-pochhammer-bridge-intro`).
+  - `sec:cyclotomic-depth-3-trilog` (`30`) $\to$ `sec:cyclotomic-depth-3-trilog` (`13`), `sec:jonquiere-tate-rationality-all-depth-orbits` (`11`, lead `jonquiere-tate-rationality-all-depth-orbits-intro`), `sec:cyclotomic-strand-doubling-verlinde-zeta8` (`8`, lead `cyclotomic-strand-doubling-verlinde-zeta8-intro`).
+  - `sec:aether-binding-setup` (`33`) $\to$ `sec:aether-binding-setup` (`11`), `sec:light-isotope-mass-formula-wigner-pairing` (`10`, lead `light-isotope-mass-formula-wigner-pairing-intro`), `sec:exchange-criticality-frobenius-lp-duality` (`14`, lead `exchange-criticality-frobenius-lp-duality-intro`).
+  - `sec:mass-physical-face` (`25`) $\to$ `sec:mass-physical-face` (`8`) with child comparison subsections `sec:meson-seifert-ratios-muon-connector` (`14`, lead `meson-seifert-ratios-muon-connector-intro`) and `sec:three-channel-binding-atomic-mass-atlas` (`5`, lead `three-channel-binding-atomic-mass-atlas-intro`).
+- **Additional headless spine sections closed with opening `prose` leads (`qou-6dtd`):**
+  `sec:hoefsmit-qdifference-prolongation` (`hoefsmit-qdifference-prolongation-intro`), `sec:phi-q-lepton-mass-tower` (`phi-q-lepton-mass-tower-intro`), `sec:phi-q-schur-weyl-positivity` (`phi-q-schur-weyl-positivity-intro`), and `sec:canonical-closure-as-link` (`canonical-closure-as-link-intro`).

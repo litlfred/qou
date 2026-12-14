@@ -1,0 +1,3 @@
+Doubling the strand argument transforms the eighth cyclotomic polynomial according to $\Phi_8(X) = \Phi_4(X^2) = X^4 + 1$, accounting for the square factor $\Phi_8^2$ that enters eight-strand Habiro coefficients. Expanding the associated coefficient polynomial $a_8(X)$ matches a finite partition-function sum over symmetric hook configurations.
+
+Evaluating that algebraic polynomial at the eighth root of unity $q = \zeta_8$ specializes to the level-two $\widehat{\mathfrak{su}}(2)_2$ Verlinde fusion ring, providing an exact root-of-unity witness where modular $S$-matrix dimensions and Habiro trace weights agree.

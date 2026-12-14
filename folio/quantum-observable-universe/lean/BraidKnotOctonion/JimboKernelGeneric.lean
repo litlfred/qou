@@ -336,4 +336,185 @@ theorem finrank_tl_eq_catalan_complex {q : ℂ} (hq : q ≠ 0)
     Module.finrank ℂ (TLFin ℂ (q + q⁻¹) m) = catalan (m + 1) :=
   finrank_tl_eq_catalan_generic hq hq2 m
 
+/-! ## Over a commutative ring
+
+`H_{m+1}(q)/rad(wtraceOf) ≃ₐ TL_{m+1}(q + qi)` over any nontrivial commutative ring with
+`q * qi = 1`, `GenericUnits q` and block separation by unit differences.  The two field inputs
+are replaced: `jimboTraceOf_eq_wtraceOf` (Markov uniqueness over a ring) gives
+`ker(jimbo) ⊆ rad`, and the dimension count becomes the **Orzech property** —
+`R^{catalan} ↠ TL ↠ H/rad ≅ ⊕_{ℓ(λ)≤2} M_{f^λ}(R) ≅ R^{catalan}` is a surjective endomorphism,
+hence injective. -/
+
+section RingForm
+
+open QOU.MathlibExt.TemperleyLiebNormalForm
+open QOU.MathlibExt.TemperleyLiebNormalIdxCatalan (card_normalIdx)
+open QOU.MathlibExt.TemperleyLiebNormalFormSpanning (span_range_elt_eq_top)
+open QOU.SchurWeyl.TraceQuotGeneric (hq21_of_genericUnits hgen_of_genericUnits BlockSeparation
+  traceQuotEquivOf finrank_twoRowBlocks)
+
+variable {R : Type*} [CommRing R]
+
+/-- **An element acting by zero in the Jimbo representation lies in the trace radical**, over
+a commutative ring. -/
+theorem mem_traceRadical_of_jimboOf_eq_zero {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) {x : Hecke R q qi m}
+    (h : jimboOf q qi hqi m x = 0) :
+    x ∈ traceRadical (⇑(SeminormalRep.wtraceOf q qi hqi hq2 m)) := by
+  intro y
+  rw [← jimboTraceOf_eq_wtraceOf q qi hqi hq2 (hq21_of_genericUnits hq2)
+    (hgen_of_genericUnits hq2), jimboTraceOf_apply, map_mul, h, zero_mul, qtr_zero, mul_zero]
+
+/-- The quotient by the trace radical of the ring Ocneanu trace. -/
+abbrev QuotOf (q qi : R) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q) (m : ℕ) :=
+  TraceQuot (SeminormalRep.wtraceOf q qi hqi hq2 m) (SeminormalRep.wtraceOf_cyclic q qi hqi hq2 m)
+
+/-- The quotient map `H → H/rad`, over a ring. -/
+noncomputable abbrev projOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) : Hecke R q qi m →ₐ[R] QuotOf q qi hqi hq2 m :=
+  quotMk (SeminormalRep.wtraceOf q qi hqi hq2 m) (SeminormalRep.wtraceOf_cyclic q qi hqi hq2 m)
+
+theorem projOf_eq_zero_iff {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (x : Hecke R q qi m) :
+    projOf q qi hqi hq2 m x = 0 ↔ x ∈ traceRadical (⇑(SeminormalRep.wtraceOf q qi hqi hq2 m)) :=
+  quot_eq_zero_iff _ _ x
+
+theorem projOf_eq_of_jimboOf_eq {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) {a b : Hecke R q qi m}
+    (h : jimboOf q qi hqi m a = jimboOf q qi hqi m b) :
+    projOf q qi hqi hq2 m a = projOf q qi hqi hq2 m b := by
+  rw [← sub_eq_zero, ← map_sub, projOf_eq_zero_iff]
+  exact mem_traceRadical_of_jimboOf_eq_zero hqi hq2 m (by rw [map_sub, h, sub_self])
+
+/-- The Temperley–Lieb element `q − σ_i`, over a ring. -/
+noncomputable def tlEOf (q qi : R) (m : ℕ) (i : Fin m) : Hecke R q qi m :=
+  algebraMap R _ q - Hecke.σ R q qi m i
+
+theorem jimboOf_tlE {q qi : R} (hqi : q * qi = 1) (m : ℕ) (i : Fin m) :
+    jimboOf q qi hqi m (tlEOf q qi m i)
+      = tlRep (R := R) q qi m hqi (e R (q + qi) adjFin i) := by
+  rw [tlEOf, map_sub, AlgHom.commutes, jimboOf_σ, strandBraid_eq hqi, map_add,
+    map_smul, AlgHom.commutes, neg_one_smul]
+  abel
+
+/-- **The Temperley–Lieb algebra maps onto `H/rad`**, `e_i ↦ π(q − σ_i)`, over a ring. -/
+noncomputable def tlToQuotOf {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) :
+    TLFin R (q + qi) m →ₐ[R] QuotOf q qi hqi hq2 m :=
+  lift R (q + qi) adjFin (fun i => projOf q qi hqi hq2 m (tlEOf q qi m i))
+    (fun i => by
+      rw [← map_mul, ← AlgHom.commutes (projOf q qi hqi hq2 m), ← map_mul]
+      apply projOf_eq_of_jimboOf_eq hqi hq2 m
+      rw [map_mul, map_mul, AlgHom.commutes, jimboOf_tlE, ← map_mul, e_sq, map_mul,
+        AlgHom.commutes])
+    (fun i j h => by
+      rw [← map_mul, ← map_mul]
+      apply projOf_eq_of_jimboOf_eq hqi hq2 m
+      rw [map_mul, map_mul, jimboOf_tlE, jimboOf_tlE, ← map_mul, ← map_mul, e_adjacent h])
+    (fun i j h => by
+      rw [← map_mul, ← map_mul]
+      apply projOf_eq_of_jimboOf_eq hqi hq2 m
+      rw [map_mul, map_mul, jimboOf_tlE, jimboOf_tlE, ← map_mul, ← map_mul, e_farCommute h])
+
+@[simp] theorem tlToQuotOf_e {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (i : Fin m) :
+    tlToQuotOf hqi hq2 m (e R (q + qi) adjFin i) = projOf q qi hqi hq2 m (tlEOf q qi m i) :=
+  lift_e _ _ _ _ _ _ _ _
+
+theorem projOf_mem_range {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (x : Hecke R q qi m) :
+    projOf q qi hqi hq2 m x ∈ AlgHom.range (tlToQuotOf hqi hq2 m) := by
+  obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective R (HeckeRel R q qi m) x
+  let φ := (projOf q qi hqi hq2 m).comp (RingQuot.mkAlgHom R (HeckeRel R q qi m))
+  have hle : Algebra.adjoin R (Set.range (FreeAlgebra.ι R))
+      ≤ (AlgHom.range (tlToQuotOf hqi hq2 m)).comap φ := by
+    refine Algebra.adjoin_le ?_
+    rintro _ ⟨i, rfl⟩
+    show projOf q qi hqi hq2 m (Hecke.σ R q qi m i) ∈ AlgHom.range (tlToQuotOf hqi hq2 m)
+    refine ⟨algebraMap R _ q - e R (q + qi) adjFin i, ?_⟩
+    show tlToQuotOf hqi hq2 m (algebraMap R _ q - e R (q + qi) adjFin i) = _
+    rw [map_sub, AlgHom.commutes, tlToQuotOf_e, tlEOf, map_sub, AlgHom.commutes, sub_sub_cancel]
+  rw [FreeAlgebra.adjoin_range_ι] at hle
+  exact hle (Algebra.mem_top : y ∈ ⊤)
+
+theorem projOf_surjective {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) :
+    Function.Surjective (projOf q qi hqi hq2 m) := by
+  rintro ⟨x⟩
+  exact ⟨x, rfl⟩
+
+theorem tlToQuotOf_surjective {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) :
+    Function.Surjective (tlToQuotOf hqi hq2 m) := by
+  intro z
+  obtain ⟨x, rfl⟩ := projOf_surjective hqi hq2 m z
+  exact projOf_mem_range hqi hq2 m x
+
+/-- **`TL → H/rad` is injective over a commutative ring** (Orzech property). -/
+theorem tlToQuotOf_injective {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (hsep : BlockSeparation q m) :
+    Function.Injective (tlToQuotOf hqi hq2 m) := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · haveI := Module.subsingleton R (TLFin R (q + qi) m)
+    intro x y _
+    exact Subsingleton.elim x y
+  set T := (tlToQuotOf hqi hq2 m).toLinearMap with hT
+  set φ := Fintype.linearCombination R (NormalIdx.elt (m := m) (R := R) (q + qi)) with hφ
+  have hφs : Function.Surjective φ := by
+    rw [← LinearMap.range_eq_top, hφ, Fintype.range_linearCombination, span_range_elt_eq_top]
+  set Ψ := (traceQuotEquivOf q qi hqi hq2 m hsep).toLinearEquiv with hΨ
+  have hrank : Module.finrank R (QOU.SchurWeyl.TraceQuotGeneric.TwoRowBlocks R m)
+      = Module.finrank R (NormalIdx m → R) := by
+    rw [finrank_twoRowBlocks, Module.finrank_fintype_fun_eq_card, card_normalIdx]
+  set E := LinearEquiv.ofFinrankEq _ _ hrank
+  set g := E.toLinearMap ∘ₗ Ψ.toLinearMap ∘ₗ T ∘ₗ φ with hg
+  have hgs : Function.Surjective g := by
+    rw [hg, LinearMap.coe_comp, LinearMap.coe_comp, LinearMap.coe_comp]
+    exact E.surjective.comp (Ψ.surjective.comp
+      ((show Function.Surjective T from tlToQuotOf_surjective hqi hq2 m).comp hφs))
+  have hgi := OrzechProperty.injective_of_surjective_endomorphism g hgs
+  intro x y hxy
+  obtain ⟨a, rfl⟩ := hφs x
+  obtain ⟨b, rfl⟩ := hφs y
+  have : g a = g b := by
+    simp only [hg, LinearMap.coe_comp, Function.comp_apply, hT, AlgHom.toLinearMap_apply, hxy]
+  rw [hgi this]
+
+/-- **`TL_{m+1}(q + qi) ≃ₐ[R] H_{m+1}(q)/rad(wtraceOf)`**, `e_i ↦ π(q − σ_i)`, over a
+commutative ring. -/
+noncomputable def tlTraceQuotEquivOf {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (hsep : BlockSeparation q m) :
+    TLFin R (q + qi) m ≃ₐ[R] QuotOf q qi hqi hq2 m :=
+  AlgEquiv.ofBijective (tlToQuotOf hqi hq2 m)
+    ⟨tlToQuotOf_injective hqi hq2 m hsep, tlToQuotOf_surjective hqi hq2 m⟩
+
+/-- **`H_{m+1}(q)/rad(wtraceOf) ≃ₐ[R] TL_{m+1}(q + qi)`**, over a commutative ring. -/
+noncomputable def traceQuotTLEquivOf {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (hsep : BlockSeparation q m) :
+    QuotOf q qi hqi hq2 m ≃ₐ[R] TLFin R (q + qi) m :=
+  (tlTraceQuotEquivOf hqi hq2 m hsep).symm
+
+theorem traceQuotTLEquivOf_σ {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (hsep : BlockSeparation q m) (i : Fin m) :
+    traceQuotTLEquivOf hqi hq2 m hsep (projOf q qi hqi hq2 m (Hecke.σ R q qi m i))
+      = algebraMap R _ q - e R (q + qi) adjFin i := by
+  rw [traceQuotTLEquivOf, AlgEquiv.symm_apply_eq]
+  show projOf q qi hqi hq2 m (Hecke.σ R q qi m i)
+    = tlToQuotOf hqi hq2 m (algebraMap R _ q - e R (q + qi) adjFin i)
+  rw [map_sub, AlgHom.commutes, tlToQuotOf_e, tlEOf, map_sub, AlgHom.commutes, sub_sub_cancel]
+
+/-- The composite `H → H/rad ≃ TL`, `σ_i ↦ q − e_i`, over a commutative ring. -/
+noncomputable def heckeToTLGenericOf {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (hsep : BlockSeparation q m) :
+    Hecke R q qi m →ₐ[R] TLFin R (q + qi) m :=
+  (traceQuotTLEquivOf hqi hq2 m hsep).toAlgHom.comp (projOf q qi hqi hq2 m)
+
+@[simp] theorem heckeToTLGenericOf_σ {q qi : R} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (hsep : BlockSeparation q m) (i : Fin m) :
+    heckeToTLGenericOf hqi hq2 m hsep (Hecke.σ R q qi m i)
+      = algebraMap R _ q - e R (q + qi) adjFin i :=
+  traceQuotTLEquivOf_σ hqi hq2 m hsep i
+
+end RingForm
+
 end QOU.SchurWeyl.JimboKernelGeneric

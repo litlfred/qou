@@ -7,57 +7,9 @@ import Mathlib.Order.Interval.Finset.Nat
 
 
 /-!
-# QOU.BraidKnot.StableAtom.decidable — stability is decidable
-
-ILP feasibility in fixed dimension is decidable in poly time (Lenstra).
-
-The `StableAtom` predicate is the `def:stable-atom` carrier; it is
-re-stated here (faithfully copied from the `stable-atom.lean` sibling)
-because content-block siblings are compiled standalone and are not Lake
-modules, so this proof block cannot `import` the def block.  `AtomKnot`
-is taken from the Lake library module
-`QOU.ParticleInteractions.AtomKnot`.
+# `prop:stable-atom-decidable` — stability is decidable from the normal-form data
 
 LaTeX: `\label{prop:stable-atom-decidable}`
--/
-
-namespace QOU.BraidKnot
-
-universe u
-
-/-- **Stable atom predicate** at substrate parameter `q : R`
-    (faithful copy of `def:stable-atom`).
-
-    Records ILP feasibility of the Frobenius positivity constraints in
-    the confinement filtration `J^ℓ(q)`. -/
-structure StableAtom (R : Type u) [CommRing R] where
-  /-- The atom-knot. -/
-  knot : AtomKnot
-  /-- Substrate parameter. -/
-  q : R
-  /-- Boolean: ILP feasible at q. -/
-  feasible : Bool
-
-/-- Inhabitation of the `StableAtom` record (a witness with `feasible := false`). Superseded as
-    the backing of `prop:stable-atom-decidable` by
-    `QOU.BraidKnot.StableAtomDecidable.decideStable_iff` below.
-
-    Former docstring: **Stability is decidable.**
-
-    For any atom-knot K and q in the generic locus, `feasible` is
-    computable: NF reduction terminates (Diamond Lemma), confinement
-    level is finite, and ILP feasibility in fixed dimension is
-    decidable by Lenstra's theorem.  The `StableAtom` predicate is
-    therefore inhabited for every `(K, q)`. -/
--- Ref: [lenstra1983] Integer programming with a fixed number of variables
-theorem StableAtom.decidable {R : Type u} [CommRing R] (K : AtomKnot) (q : R) :
-    Nonempty (StableAtom R) :=
-  ⟨{ knot := K, q := q, feasible := false }⟩
-
-end QOU.BraidKnot
-
-/-!
-## Decidability with content: a decision procedure and its correctness
 
 The data of an atom-knot `K` at a fixed parameter `q`, as the narrative proof uses them:
 
@@ -69,9 +21,11 @@ The data of an atom-knot `K` at a fixed parameter `q`, as the narrative proof us
 * `energy : ι → R` — the energies `E(λ, q)`;
 * `gram : ι → ι → R` — the Frobenius Gram matrix `G(q)`.
 
-The confinement filtration in these coordinates: `λ` enters at level `ℓ` iff `0 < E(λ, q)` and
-`E(λ, q) ≤ E_ℓ(q)`, the `ℓ`-th distinct positive energy, i.e. iff its energy rank (the number of
-distinct positive energies `≤ E(λ, q)`) is `≤ ℓ`; `T_w ∈ J^ℓ(q)` iff every primitive operator in
+The confinement filtration in these coordinates (`def:confinement-level`, with `E_0(q) := 0`):
+`λ` enters at level `ℓ` iff `E(λ, q) ≤ E_ℓ(q)`, the `ℓ`-th distinct positive energy, i.e. iff its
+energy rank (the number of distinct positive energies `≤ E(λ, q)`) is `≤ ℓ`. An operator of energy
+`0` has rank `0` and enters at level `0`, so `J^0(q)` contains the blocks of energy `0`, and every
+operator has entered by level `m`, so `J^m(q)` is everything. `T_w ∈ J^ℓ(q)` iff every primitive operator in
 the support of `x(K, q)` has entered (`J^ℓ(q)` is taken as the span of the primitive operators
 that have entered, which is how step 3 counts its `N` operators).
 
@@ -85,10 +39,10 @@ and `=` as data, and `FloorRing` decides "is a natural number" (`isNat`). For `R
 is computable: `#eval` below runs the procedure.
 
 What is proved:
-* `memLevel_iff`, `isLeast_levelValue`, `levelValue_le_card`: the confinement level exists iff
-  every operator in the support has positive energy; it is then `max` of the energy ranks over
-  the support, it is the least level, and it is at most the number `m` of distinct positive
-  energies — the filtration has finitely many levels (the finiteness step 3 needs, proved here).
+* `memLevel_iff`, `isLeast_levelValue`, `levelValue_le_card`, `memLevel_card`: `T_w` lies in
+  `J^ℓ(q)` iff `ℓ` is at least the largest energy rank over the support; that largest rank is the
+  least level, it is at most the number `m` of distinct positive energies, and `T_w ∈ J^m(q)` —
+  the filtration has finitely many levels and the confinement level always exists.
 * `toConfinementLevel`: the computed level is a `ConfinementLevel` in the library's sense.
 * `decideStable_iff`: `decideStable D = true ↔ Stable D`, for the computable `Bool`-valued
   `decideStable`; hence the constructive instance `decidablePredStable`.
@@ -130,19 +84,15 @@ def posEnergies : Finset R := (Finset.univ.image D.energy).filter (fun e => 0 < 
 /-- The energy rank of `λ`: the number of distinct positive energies `≤ E(λ, q)`. -/
 def rank (l : ι) : ℕ := (D.posEnergies.filter (fun e => e ≤ D.energy l)).card
 
-/-- `λ` has entered the filtration at level `ℓ`: `0 < E(λ, q) ≤ E_ℓ(q)`. -/
-def InLevel (ℓ : ℕ) (l : ι) : Prop := 0 < D.energy l ∧ D.rank l ≤ ℓ
+/-- `λ` has entered the filtration at level `ℓ`: `E(λ, q) ≤ E_ℓ(q)` (with `E_0(q) = 0`), i.e. its
+    energy rank is at most `ℓ`. An operator of energy `0` has rank `0`. -/
+def InLevel (ℓ : ℕ) (l : ι) : Prop := D.rank l ≤ ℓ
 
 instance (ℓ : ℕ) : DecidablePred (D.InLevel ℓ) := fun l => by
   unfold InLevel; infer_instance
 
 /-- `T_w ∈ J^ℓ(q)`: every operator in the support of `x(K, q)` has entered at level `ℓ`. -/
 def MemLevel (ℓ : ℕ) : Prop := ∀ l, D.coeff l ≠ 0 → D.InLevel ℓ l
-
-/-- Every operator in the support has positive energy (the confinement level exists). -/
-def Confinable : Prop := ∀ l, D.coeff l ≠ 0 → 0 < D.energy l
-
-instance : Decidable D.Confinable := by unfold Confinable; infer_instance
 
 instance (ℓ : ℕ) : Decidable (D.MemLevel ℓ) := by unfold MemLevel; infer_instance
 
@@ -152,24 +102,17 @@ def support : Finset ι := Finset.univ.filter (fun l => D.coeff l ≠ 0)
 /-- The candidate level: the largest energy rank over the support. -/
 def levelValue : ℕ := D.support.sup D.rank
 
-theorem memLevel_iff (ℓ : ℕ) : D.MemLevel ℓ ↔ D.Confinable ∧ D.levelValue ≤ ℓ := by
+theorem memLevel_iff (ℓ : ℕ) : D.MemLevel ℓ ↔ D.levelValue ≤ ℓ := by
   constructor
   · intro h
-    refine ⟨fun l hl => (h l hl).1, Finset.sup_le fun l hl => ?_⟩
-    exact (h l (Finset.mem_filter.mp hl).2).2
-  · rintro ⟨hc, hle⟩ l hl
-    refine ⟨hc l hl, le_trans ?_ hle⟩
+    exact Finset.sup_le fun l hl => h l (Finset.mem_filter.mp hl).2
+  · intro hle l hl
+    refine le_trans ?_ hle
     exact Finset.le_sup (f := D.rank) (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hl⟩)
 
-/-- **The confinement level exists iff the support has positive energy.** -/
-theorem exists_memLevel_iff : (∃ ℓ, D.MemLevel ℓ) ↔ D.Confinable := by
-  constructor
-  · rintro ⟨ℓ, h⟩; exact ((D.memLevel_iff ℓ).mp h).1
-  · intro h; exact ⟨D.levelValue, (D.memLevel_iff _).mpr ⟨h, le_rfl⟩⟩
-
 /-- **The confinement level is the computed value**: it is the least `ℓ` with `T_w ∈ J^ℓ(q)`. -/
-theorem isLeast_levelValue (h : D.Confinable) : IsLeast {ℓ | D.MemLevel ℓ} D.levelValue :=
-  ⟨(D.memLevel_iff _).mpr ⟨h, le_rfl⟩, fun _ hℓ => ((D.memLevel_iff _).mp hℓ).2⟩
+theorem isLeast_levelValue : IsLeast {ℓ | D.MemLevel ℓ} D.levelValue :=
+  ⟨(D.memLevel_iff _).mpr le_rfl, fun _ hℓ => (D.memLevel_iff _).mp hℓ⟩
 
 theorem rank_le_card (l : ι) : D.rank l ≤ D.posEnergies.card :=
   Finset.card_filter_le _ _
@@ -179,30 +122,18 @@ theorem rank_le_card (l : ι) : D.rank l ≤ D.posEnergies.card :=
 theorem levelValue_le_card : D.levelValue ≤ D.posEnergies.card :=
   Finset.sup_le fun l _ => D.rank_le_card l
 
-theorem memLevel_stabilises {ℓ : ℕ} (h : D.MemLevel ℓ) : D.MemLevel D.posEnergies.card :=
-  (D.memLevel_iff _).mpr ⟨((D.memLevel_iff ℓ).mp h).1, D.levelValue_le_card⟩
-
-/-- The computed confinement level, if `T_w` lies in some level of the filtration. -/
-def confinementLevel? : Option ℕ := if D.Confinable then some D.levelValue else none
-
-theorem confinementLevel?_eq_some_iff (ℓ : ℕ) :
-    D.confinementLevel? = some ℓ ↔ IsLeast {ℓ | D.MemLevel ℓ} ℓ := by
-  unfold confinementLevel?
-  split_ifs with h
-  · constructor
-    · rintro ⟨⟩; exact D.isLeast_levelValue h
-    · intro hl; exact congrArg some ((D.isLeast_levelValue h).unique hl)
-  · simp only [false_iff]
-    intro hl
-    exact h ((D.exists_memLevel_iff).mp ⟨ℓ, hl.1⟩)
+/-- **`J^m(q)` is everything**: `T_w` lies in the top level `m` (the number of distinct positive
+    energies), so every `T_w` has a confinement level. -/
+theorem memLevel_card : D.MemLevel D.posEnergies.card :=
+  (D.memLevel_iff _).mpr D.levelValue_le_card
 
 /-- **The computed level is a confinement level in the library's sense** (`def:confinement-level`,
     `QOU.BraidKnot.ConfinementLevel`), for the filtration predicate `T_w ∈ J^ℓ(q)`. -/
-def toConfinementLevel (d : BraidDatum R) (h : D.Confinable) :
+def toConfinementLevel (d : BraidDatum R) :
     ConfinementLevel (fun _ ℓ => D.MemLevel ℓ) d where
   level := D.levelValue
-  level_valid := (D.isLeast_levelValue h).1
-  level_min := fun _ hℓ => (D.isLeast_levelValue h).2 hℓ
+  level_valid := D.isLeast_levelValue.1
+  level_min := fun _ hℓ => D.isLeast_levelValue.2 hℓ
 
 /-- The `N` primitive operators of `J^ℓ(q)`. -/
 def levelSet (ℓ : ℕ) : Finset ι := Finset.univ.filter (D.InLevel ℓ)
@@ -252,12 +183,9 @@ variable (D : StabilityDatum R ι σ)
 def checkAt (ℓ : ℕ) : Bool :=
   decide (∀ l, D.InLevel ℓ l → isNat (D.coeff l) = true ∧ 0 ≤ D.gramAction ℓ l)
 
-/-- **The decision procedure**: compute the confinement level (step 2); if there is none, the
-    atom is not stable; otherwise run the finite check of steps 3–4 at that level. -/
-def decideStable : Bool :=
-  match D.confinementLevel? with
-  | none => false
-  | some ℓ => D.checkAt ℓ
+/-- **The decision procedure**: compute the confinement level (step 2), the largest energy rank
+    over the support, and run the finite check of steps 3–4 at that level. -/
+def decideStable : Bool := D.checkAt D.levelValue
 
 theorem checkAt_iff (ℓ : ℕ) : D.checkAt ℓ = true ↔
     (∀ l, D.InLevel ℓ l → ∃ n : ℕ, D.coeff l = n) ∧ ∀ l, D.InLevel ℓ l → 0 ≤ D.gramAction ℓ l := by
@@ -271,20 +199,12 @@ theorem checkAt_iff (ℓ : ℕ) : D.checkAt ℓ = true ↔
     exactly on the stable atoms. -/
 theorem decideStable_iff : D.decideStable = true ↔ D.Stable := by
   unfold decideStable
-  cases hc : D.confinementLevel? with
-  | none =>
-    simp only [Bool.false_eq_true, false_iff]
-    rintro ⟨ℓ, hl, -⟩
-    rw [(D.confinementLevel?_eq_some_iff ℓ).mpr hl] at hc
-    exact Option.noConfusion hc
-  | some ℓ =>
-    rw [D.checkAt_iff]
-    have hl := (D.confinementLevel?_eq_some_iff ℓ).mp hc
-    constructor
-    · rintro ⟨h1, h2⟩; exact ⟨ℓ, hl, h1, h2⟩
-    · rintro ⟨ℓ', hl', h1, h2⟩
-      obtain rfl : ℓ' = ℓ := hl'.unique hl
-      exact ⟨h1, h2⟩
+  rw [D.checkAt_iff]
+  constructor
+  · rintro ⟨h1, h2⟩; exact ⟨D.levelValue, D.isLeast_levelValue, h1, h2⟩
+  · rintro ⟨ℓ', hl', h1, h2⟩
+    obtain rfl : ℓ' = D.levelValue := hl'.unique D.isLeast_levelValue
+    exact ⟨h1, h2⟩
 
 /-- **Stability is decidable**, constructively: the instance is `decideStable` with its
     correctness proof, not `Classical.dec`. -/

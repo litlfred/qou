@@ -17,6 +17,8 @@ export default remark({
     "issue-649",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): QCltMarkovSecondMoment; classical CLT open" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`QCltMarkovSecondMoment.tau_S_sq`) | (`QCltCut.q_eq_one_of_fourth_limit`)" },
     {
       kind: "status",
       date: "2026-11-29",

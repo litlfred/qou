@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "87cda3c9ca05",
+          "ts": "ba3617bc3875"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:02:17.849Z",
+        "reviewed_sha": "de8004ff6a884243cf50aed503277044532991cc",
+        "notes": "Independent review (reviewer did not author). Checked: T_q = q^-1 id + (1 - q^-1) pi_V = q^-1 pi_H + pi_V (expand id = pi_H + pi_V); d_q = T_q o d is QOU.QExtDeriv.dq_eq_comp_twist (twist = qinv . horiz + pi_V); inverse q pi_H + pi_V needs pi_V idempotent (twistIso, which assumes it); weights sum to 1, convex for q >= 1, 1 - q^-1 = 0 iff q = 1; q d_q = d + (q - 1) pi_V o d is right. Jackson: f(qz) - f(z) = (q - 1) z D_q f with D_q f = (f(qz) - f(z))/((q - 1)z): the z factor is present and correct, so the step is (q - 1) times the q-Euler operator z D_q; its 'matching' with (q - 1) pi_V o d is a structural parallel, not a claimed identity. pi_V = Theta wedge iota is idempotent when iota(Theta) = 1 and iota is an antiderivation with iota^2 = 0. Coinvariance: applying id (x) eps gives q_hat = eta o eps o q_hat, and the converse holds, so 'exactly when' is right. The back-reaction reading is labelled heuristic and 'not used in this paper'; no heuristic is stated as a result. Minor, not blocking: 'lands in A^+ (x) X' uses ker(eps (x) id) = A^+ (x) X (true over a field or for flat X), unstated."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T19:02:17.849Z"
+}

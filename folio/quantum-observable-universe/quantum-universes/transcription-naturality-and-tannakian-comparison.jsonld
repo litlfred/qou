@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Transcription naturality and Tannakian comparison",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-tannaka-dual"
   ],

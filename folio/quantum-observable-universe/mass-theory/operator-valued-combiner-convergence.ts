@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Operator-valued Wenzl branching combiner — convergence.
@@ -23,8 +23,9 @@ import { proposition } from "../../schema/builders";
  * `canonical_mass_table_extended.py`) realises the A=2 recursion end-
  * to-end; A≥3 delegates to the native Hoefsmit Σ_λ y_λ χ^λ kernel.
  */
-export default proposition({
-  label: "prop:operator-valued-combiner-convergence",
+export default conjecture({
+  label: "conj:operator-valued-combiner-convergence",
+  tracking: ["qou-qkev"],
   title:
     "Operator-valued combiner convergence: " +
     "$\\chi^\\lambda(\\beta_{\\mathrm{atom}})$ assembles from the deuteron base case",
@@ -56,5 +57,12 @@ export default proposition({
     "littlewood-richardson",
     "conditional-class",
     "section-3b-cond",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-qkev. The Lean takes the boxed recursion as the class field WenzlAOperator.branching_recursion and only unwinds it by induction (hypothesis equals conclusion); cv(A) and w(A) are not defined from the atomic braid.",
+    },
   ],
 });

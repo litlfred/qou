@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-moves-trace-identities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-moves-trace-identities",
+  "kind": "proof",
+  "title": "Proof that Markov moves are trace identities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
+    "papers/quantum-observable-universe/blocks/thm-categorical-trace-properties",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid"
+  ],
+  "text": "markov-moves-trace-identities-proof.md",
+  "provenance": "authored"
+}

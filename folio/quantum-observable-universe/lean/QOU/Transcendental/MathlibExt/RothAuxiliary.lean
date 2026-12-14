@@ -47,11 +47,6 @@ noncomputable def auxHeightBound (K : Type*) [Field K] [NumberField K]
 
 variable {K : Type*} [Field K] [NumberField K] [DecidableEq (K →+* ℂ)]
 
-theorem translateMatrix_zero_zero {R : Type*} [CommRing R] {σ : Type*} [DecidableEq σ]
-    (α : σ → R) :
-    translateMatrix α 0 0 = 1 := by
-  rw [translateMatrix, monomial_zero', map_one, translate, map_one, coeff_one, if_pos rfl]
-
 theorem exists_auxiliary_polynomial {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     (α : Fin m → 𝓞 K) {ε : ℚ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2)
     (hm : 1 < 4 * ε ^ 2 * (m : ℚ)) {A : ℝ}

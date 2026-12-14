@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4983bc90c25a",
+          "ts": "391195afa057",
+          "lean": "4f063fb3f14d",
+          "lean_statement": "00098bfc3754"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:46.159Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "FacetStellarCotan.lean facet_stellar_area_split_full matches items 1,2,4,5,6 in stated generality, sorry-free. Item 3 md adds 'Hence when the total weight at p is nonzero, the harmonic extension ... is phi(p), and eliminating p returns the parent network'; Lean item 3 proves only the cleared Kirchhoff sum = 0 (authorNote 2026-12-07 admits: 'argued in prose and not separately formalised') - Class B. Also md item 3 defers its weights to 'the Lean statement'. Narrative proof items 1-3: 'checked by ring normalisation' - a closer, not an explanation (exposition rule). Fix: move the 'Hence ... returns the parent network' sentence to a remark (or formalise kron of the fan = parent), write the cleared weights in the md, and explain the identities (e.g. area additivity as the signed shoelace split)."
+      },
+      {
+        "field_hash": {
+          "md": "9542d7af0a51",
+          "ts": "391195afa057",
+          "lean": "4f063fb3f14d",
+          "lean_statement": "00098bfc3754"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:36.083Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "MathlibExt/Electrical/FacetStellarCotan.lean:412 facet_stellar_area_split_full conjoins all six items: item1 area2 a b c = area2 p a b + area2 p b c + area2 p c a; item2 cotEnergy2 = area2^2*dot g g and child_share; item3 cleared Kirchhoff sum with W_a=D2((p-b).(a-b)D3+(p-c).(a-c)D1) etc. matches .md term for term over CommRing; item4 split_sum + Tri.leafEnergies_sum; item5 W=2s^2/(xyz), -x+La*Lb/W=x (2!=0, x,y,z,s!=0); item6 kenSigma_eq ring identity and qBarycentre(cotW..) gives cotW a b p = -x and leg sum = 2A/D_a. Cyclic cases are instances of the forall over (b,c,a). Remark on eliminating the centre says 'not proved here'. Narrative explains mechanism (shoelace, cleared gradient via Cramer, closing fan J((b-a)+(c-b)+(a-c))=0). lean-verify sorry-free, no axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

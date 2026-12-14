@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3f9d8a93c4cd",
+          "ts": "a7c73c5dda65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:48.354Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Lean closed_readout_of_monoidal_iso is stated for any strong monoidal F,G: C→D and monoidal iso η; the narrative's τ_1, τ_2: C→R-Mod is the instance D = R-Mod. Conjuncts: monoidal g: F⟶F (so every g in Aut⊗(τ_1)) is id on the unit; readouts agree on closed diagrams; G(f) = η⁻¹ F(f) η on open f. Agreement (Lean slightly more general)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "3f9d8a93c4cd",
+          "ts": "a7c73c5dda65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:51:50.752Z",
+        "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
+        "notes": "Genuine categorical identities proved from Mathlib monoidal/rigid API; no True/sorry/axiom; compiled v4.24.0 single-threaded, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T23:51:50.752Z"
+}

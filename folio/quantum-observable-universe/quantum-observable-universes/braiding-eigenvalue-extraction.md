@@ -1,9 +1,7 @@
-Let $V$ be the :refterm[fundamental object]{#fundamental-object} with braiding $c_{V,V} \colon V \otimes V \to V \otimes V$. The tensor square decomposes intrinsically into symmetric and antisymmetric eigenspaces: $V \otimes V = S^2 V \oplus \Lambda^2 V$. Because $\Lambda^2 V \cong \mathbf{1}$, $c_{V,V}$ acts on it by a scalar $\lambda_-$. It acts on $S^2 V$ by a scalar $\lambda_+$. The :refterm[aether parameter]{#aether-parameter} is defined as:
+Let $R$ be a field and let $A = \mathrm{End}(V \otimes V)$, for the :refterm[fundamental object]{#fundamental-object} $V$, be two-dimensional over $R$, as it is when $V \otimes V = S^2 V \oplus \Lambda^2 V$ with two non-isomorphic simple summands. Let the braiding $\beta = c_{V,V} \in A$ be non-symmetric, that is, not a scalar. Then $\beta$ satisfies a quadratic relation $\beta^2 = a\beta + b$ with $a, b \in R$, and these coefficients are unique; assume the Hecke normalisation $b = 1$. Let $q$ be an eigenvalue of $\beta$, a point of its spectrum, and call it the :refterm[aether parameter]{#aether-parameter}. Then:
 
-$$
-  q  :=  \lambda_+,
-  \qquad
-  \lambda_- =  -q^{-1}.
-$$
+1. $q$ is a unit, with inverse $q^{-1} = q - a$, so the relation reads $\beta^2 = (q - q^{-1})\beta + 1$.
+2. The spectrum of $\beta$ is exactly $\{q, -q^{-1}\}$: these are the two eigenvalues of the braiding.
+3. The braiding satisfies the Hecke relation $(\beta - q)(\beta + q^{-1}) = 0$ in $A$.
 
-The product $\lambda_+ \lambda_- = -1$ reflects the determinant constraint. These eigenvalues encode the Hecke relation $(T - q)(T + q^{-1}) = 0$ for $T = \tau(c_{V,V})$. When $c_{V,V}^2 = \mathrm{id}$, this gives $q = 1$. The macroscopic interpolation $d_q = q^{-1} d + (1 - q^{-1}) \pi_V \circ d$ is thus governed exactly by the microscopic braiding.
+Items 1 and 3, and the inclusion of $\{q, -q^{-1}\}$ in the spectrum of a non-scalar $\beta$, hold over any commutative ring $R$ once $\beta^2 = a\beta + 1$ and $q^2 = aq + 1$. That the qou braiding meets the hypotheses, a two-dimensional $\mathrm{End}(V \otimes V)$ in the Hecke normalisation, is the [braiding Hecke conjecture](#conj:braiding-eigenvalue-extraction-conjecture).

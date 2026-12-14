@@ -19,7 +19,7 @@
     "mobius-transformation",
     "branch-point"
   ],
-  "leanRef": "qou:QOU.BringsSurface.mobiusMatrix_eq_cayley_mul_diag",
+  "leanRef": "qou:QOU.BringsSurface.colour_ratio_mobius_matrix",
   "text": "colour-ratio-mobius-matrix.md",
   "leanSource": "colour-ratio-mobius-matrix.lean",
   "provenance": "authored"

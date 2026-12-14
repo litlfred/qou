@@ -18,7 +18,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "thm:wedderburn-mass-formula",
+    "rem:wedderburn-functional-atomic-reading",
     "prop:operator-selection-lp",
     "conj:palindromicity-orbital-type",
   ],

@@ -11,4 +11,13 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided" },
   tags: ["beta-decay", "neutron-mass"],
   uses: ["conj:decay-energy-scale"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): OneSidedVertexNormalised k, TwoVertexOneSided, doppler, ComposedRapidityVertex; NeutronStaticReading.lean: static_factor_bar_invariant, factor_split, factor_bar" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`one_add_oddPart_mul`, `one_add_eq_sq_mul`, sorry-free) | Lean: class `TwoVertexOneSided` in [`OneSidedVertexNormalisation.lean`](../lean/QOU/Nuclear/OneSidedVertexNormalisation.lean). Audit: [`docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md`](../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md). | (`wAvg_div_wR`) | (`two_vertex_of_perVertex`) | (`gibbs_up_prob`) | (`avg_over_right_mul`) | (`avg_over_right_sq`) | (`velocity_addition`) | (`sq_one_add_eq_compose`, `composed_scale`) | Audit: [`docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md`](../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md). | Audit: [`docs/audits/2026-12-07-neutron-static-reading.md`](../../../docs/audits/2026-12-07-neutron-static-reading.md). | (`inv_part_ge_one`)" },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-k41e: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

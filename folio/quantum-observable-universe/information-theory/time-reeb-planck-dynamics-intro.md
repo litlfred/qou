@@ -1,0 +1,3 @@
+With [the elementary per-step information grain](#sec:planck-info-unit) $\hbar_q = 1 - q^{-1}$ fixed locally by the deformation parameter, temporal evolution requires no external coordinate clock. Counting successive applications of the Reeb endomorphism defines an intrinsic operational time variable whose unit Planck interval comprises $q / (q - 1)$ discrete steps.
+
+At zero elapsed step count, the initial fibre configuration carries zero horizontal transport, framing cosmological initialisation purely in terms of state propagation. Comparing the per-step Reeb share $1 - q^{-1}$ against spectral-triple metric distances separates discrete operational step counts from continuum differential-geometric arc lengths.

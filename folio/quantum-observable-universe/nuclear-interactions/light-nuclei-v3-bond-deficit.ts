@@ -30,6 +30,7 @@ export default proposition({
     "impossibility",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the q0-window theorems queued on 2026-12-07 are retired to fsh-guts (retired-lean/q0-windows-2026-12-11); the evaluation at the input q_0 stays in prose with no Lean." },
     { kind: "note", date: "2026-12-07", body: "Owner card 2026-12-07 (q0 window): former item 3, the enclosure of r_2 on 110997/100000 <= q <= 110998/100000 and the 0.0021 E ceiling, is now the paragraph 'Evaluation at the input q_0', an evaluation with no Lean; the title no longer names the ceiling. lightNuclei_v3_bond_deficit_package proves items 1-2; v3_bond_deficit_proton_enclosure is no longer cited by the block and is queued for the Recycle Bin with the other q0-only theorems." },
     {
       kind: "status",

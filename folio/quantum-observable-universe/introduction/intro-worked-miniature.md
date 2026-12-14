@@ -17,7 +17,7 @@ Here is the whole pipeline on the smallest example that is not trivial. Every st
 \end{tikzpicture}
 ```
 
-*Figure.* The braid $\sigma_1^2$ (left part) and its closure (the arcs on the right). In each crossing the strand moving from left to right passes over. The drawing is generated from the word by `scripts/braid-word-tikz.py`.
+*Figure.* The braid $\sigma_1^2$ (left part) and its closure (the arcs on the right). In each crossing the strand moving from left to right passes over.
 
 **2. An element of the Hecke algebra.** In the Hecke algebra a crossing satisfies the quadratic relation $\sigma_1^2 = h\,\sigma_1 + 1$, with $h = q - q^{-1}$. So the braid becomes the algebra element $h\,\sigma_1 + 1$: one crossing, weighted by $h$, plus no crossing at all.
 
@@ -27,7 +27,7 @@ $$
   \mathrm{tr}_M(\sigma_1^2) \;=\; h\,z + 1 \;=\; \frac{(q^2 - 1)\,q^2}{q^2 + 1} + 1 \;=\; \frac{q^4 + 1}{q^2 + 1}.
 $$
 
-This is a rational function of $q$ with rational coefficients, and it is proved in Lean as `trace_sigma_sq_conventionD` ([closed form](#prop:trm-hopf-sigma1-sq-closed-form)). Normalising for the number of strands and the writhe turns it into a link invariant, $q^{-1} + q^{-5}$, the standard Jones value of the positive Hopf link (Lean `hopf_link`). Setting $q = 1$ makes $\sigma_1^2 = 1$, and the trace returns $1$, the value of the trivial braid: the deformation $q \neq 1$ is what lets the trace see the linking.
+This is a rational function of $q$ with rational coefficients ([closed form](#prop:trm-hopf-sigma1-sq-closed-form)). Normalising for the number of strands and the writhe turns it into a link invariant, $q^{-1} + q^{-5}$, the standard Jones value of the positive Hopf link. Setting $q = 1$ makes $\sigma_1^2 = 1$, and the trace returns $1$, the value of the trivial braid: the deformation $q \neq 1$ is what lets the trace see the linking.
 
 **4. A number.** Only now is a value of $q$ substituted. At the aether parameter $q_0 \approx 1.10997858$, fixed by the proton pin ([the aether parameter](#prose:intro-aether-parameter)), the trace is $\mathrm{tr}_M(\sigma_1^2) = 1.128088744114\ldots$ and the Hopf invariant is $q_0^{-1} + q_0^{-5} = 1.494426868007\ldots$.
 

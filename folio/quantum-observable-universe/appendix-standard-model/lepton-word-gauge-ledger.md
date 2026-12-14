@@ -13,4 +13,4 @@ $$
   M(\tau) = \frac{(q^2+1)(q^4+1)(q^8-q^2+1)}{q^{18}}.
 $$
 
-The antilepton is the mirror word with dual strand weights ([antiparticle](#def:antiparticle)), and its charge sign is the weight dualisation, which negates $T_3$ and $Y$ together; the writhe is not read as the charge. At fixed $q$ the mass of the antitau is $\overline{M(\tau)}$, the image of $M(\tau)$ under $q \mapsto q^{-1}$ (`QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`), and that it equals $M(\tau)$ is the [antiparticle mass readout](#def:antiparticle-mass-readout), :refterm[N32]{#named-choice-n32}.
+The antilepton is the mirror word with dual strand weights ([antiparticle](#def:antiparticle)), and its charge sign is the weight dualisation, which negates $T_3$ and $Y$ together; the writhe is not read as the charge. At fixed $q$ the mass of the antitau is $\overline{M(\tau)}$, the image of $M(\tau)$ under $q \mapsto q^{-1}$, and that it equals $M(\tau)$ is the [antiparticle mass readout](#def:antiparticle-mass-readout), :refterm[N32]{#named-choice-n32}.

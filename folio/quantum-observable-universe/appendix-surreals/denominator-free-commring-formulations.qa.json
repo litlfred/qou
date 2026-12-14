@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f4eac93bc7a6",
+          "ts": "789863eed8c4",
+          "lean": "619484b298e2",
+          "lean_statement": "aea6995ec6af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:48.210Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "Lean denominator_free_commring_formulations (QOU/Core/DenominatorFreeCommRingFormulations.lean, sorry-free, std axioms) proves all four parts over arbitrary CommRing R: HurwitzSeries CommRing with gamma_i*gamma_j = C(i+j,i) gamma_{i+j}, Leibniz, exp_DP addition law and unit, toHurwitz as a →+* with the integer lift [1,147,155919,627382323] matched to omega41Quad; the Picard–Fuchs identities, uniqueness without ℕ-torsion, ℤ-obstruction and ℚ-inhabitant; Chebyshev chord evaluation, u^m-divisibility, stabilisation, Kashaev-sum evaluation and the seven Habiro coefficients; the localisation identities and base change. Same routes as the narrative proof. Minor: the (4,4) projector ranks are literal constants in Lean, and the pi/3, Vol(4_1)/2 evaluation of the Q-inhabitant is not formalised (the proof says so)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:54:48.210Z"
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-colour-product-crossing-not-hecke",
+  "kind": "proposition",
+  "title": "A product of two Hecke crossings is cubic, not Hecke",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-homfly-level-three"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "color",
+    "hecke"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic",
+  "text": "sm-colour-product-crossing-not-hecke.md",
+  "provenance": "authored"
+}

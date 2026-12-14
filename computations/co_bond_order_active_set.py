@@ -38,12 +38,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import linprog
+from fractions import Fraction
 
 sys.path.insert(0, str(Path(__file__).parent))
 from q_parameter import Q as q0, Q_INV as qi, HA
 from hecke_core import E_HARTREE_EV
 from witness_base import WitnessBuilder
+from exact_lp import box_lp_max, capacity_box_lp_max
 from experimental_constants import D0_CO_EV  # canonical experimental ref (not inline)
 
 z = q0**3 / (q0**2 + 1)
@@ -137,35 +138,33 @@ def main():
               f"{'+' if m > TOL else ('0' if abs(m) <= TOL else '-'):>6}")
     print()
 
-    # Bond-order LP: max sum_k k*y_k s.t. 0 <= y_k <= max(m_k, 0)
-    ub = [max(m, 0.0) for m in marginals]
-    c = [-(k) for k in range(1, k_max + 1)]              # maximize -> minimize -sum
-    res = linprog(c, bounds=[(0.0, u) for u in ub], method='highs')
-    if not res.success:
-        raise SystemExit(f"bond-order LP failed (HiGHS did not converge): {res.message}")
-
-    y_star = list(res.x)
-    primal_obj = -float(res.fun)
-    # box-LP shadow prices: HiGHS reports upper-bound marginals
-    upper_marg = getattr(getattr(res, 'upper', None), 'marginals', None)
+    # Bond-order LP: max sum_k k*y_k s.t. 0 <= y_k <= max(m_k, 0).
+    # EXACT (bean qou-ysqm): the marginals enter as the exact binary rationals
+    # of their float64 values (Fraction(m)); the LP is solved in closed form
+    # with a verified rational dual certificate (exact_lp.box_lp_max).
+    ub = [max(Fraction(m), Fraction(0)) for m in marginals]
+    c = [Fraction(k) for k in range(1, k_max + 1)]
+    lp = box_lp_max(c, ub)
+    if not lp["certified"]:
+        raise SystemExit(f"bond-order LP certificate failed: {lp['certificate']}")
+    x_star = lp["x_star"]
+    y_star = lp["y_star"]                    # dual: shadow price of each upper bound
+    primal_obj = lp["primal_obj"]
+    dual_obj = lp["dual_obj"]
+    duality_gap = lp["duality_gap"]
     active_set = [k - 1 for k in range(1, k_max + 1)
-                  if ub[k - 1] > TOL and y_star[k - 1] > TOL]
-    # strong duality: at optimum y_k = ub_k for every binding channel
-    dual_obj = sum((k) * ub[k - 1] for k in range(1, k_max + 1))
-    duality_gap = abs(primal_obj - dual_obj)
-
+                  if ub[k - 1] > 0 and x_star[k - 1] > 0]
     predicted_order = len(active_set)
     observed_order = 3                                   # CO triple bond
 
-    print(f"LP solved: {res.success}")
-    print(f"  y_star      = {[round(y, 6) for y in y_star]}")
+    print(f"LP solved exactly: certificate {lp['certificate']}")
+    print(f"  x_star      = {[float(x) for x in x_star]}")
+    print(f"  y_star      = {[str(y) for y in y_star]}  (dual)")
     print(f"  active_set  = {active_set}  (channels with m_k > 0)")
     print(f"  |active_set| = {predicted_order}   (predicted bond order)")
     print(f"  observed CO bond order = {observed_order}")
-    print(f"  primal_obj = {primal_obj:.6f}  dual_obj = {dual_obj:.6f}  "
-          f"gap = {duality_gap:.2e}")
-    if upper_marg is not None:
-        print(f"  HiGHS upper-bound marginals = {[round(float(m), 6) for m in upper_marg]}")
+    print(f"  primal_obj = {float(primal_obj):.6f}  dual_obj = {float(dual_obj):.6f}  "
+          f"gap = {duality_gap} (exact)")
     print()
 
     match = (predicted_order == observed_order)
@@ -199,6 +198,8 @@ def main():
     sigma_b = marginals[0] * E_MOL                 # +4.62 eV single orthogonal channel (computed)
     N_DIM = 3                                       # max mutually-orthogonal dirs in R^3 (structural)
 
+    orth_lps = []
+
     def orthogonal_active_set(valence_pairs, n_candidate=4):
         # n_candidate = 4 > N_DIM ON PURPOSE: the cap must come from geometry,
         # not from how many candidates we happen to list.
@@ -209,17 +210,19 @@ def main():
         # solver-dependent). A tiny strictly-decreasing perturbation does it;
         # its DIRECTION (sigma >= pi_x >= pi_y) is physical, its MAGNITUDE is
         # purely tie-breaking — far too small to change which channels bind.
-        eps = 1e-6
-        b = [sigma_b * (1.0 - eps * i) for i in range(n_candidate)]
-        r = linprog([-x for x in b], A_ub=[[1.0] * n_candidate], b_ub=[float(cap)],
-                    bounds=[(0.0, 1.0)] * n_candidate, method='highs')
-        if not r.success:
-            raise SystemExit(f"orthogonal-channel LP failed: {r.message}")
-        # Robustness guard: the active-set is only well-defined if the optimum
-        # is a vertex (each x_i ~ 0 or 1). Fail loudly if any x_i is fractional.
-        if any(TOL < v < 1.0 - TOL for v in r.x):
-            raise SystemExit(f"non-vertex LP solution {list(r.x)} — degeneracy unbroken")
-        return cap, sum(1 for v in r.x if v > 0.5)
+        # EXACT (bean qou-ysqm): rational tie-break, closed-form vertex and a
+        # verified rational dual certificate (exact_lp.capacity_box_lp_max).
+        # sigma_b > 0 only scales the objective, so the vertex is that of b.
+        b = [Fraction(1) - Fraction(i, 10 ** 6) for i in range(n_candidate)]
+        r = capacity_box_lp_max(b, cap)
+        if not (r["certified"] and r["unique_vertex"]):
+            raise SystemExit(f"orthogonal-channel LP certificate failed: {r['certificate']}")
+        orth_lps.append({"cap": cap, "x_star": [str(x) for x in r["x_star"]],
+                         "y0_star": str(r["y0_star"]), "y_star": [str(x) for x in r["y_star"]],
+                         "active_set": r["active_set"], "primal_obj": str(r["primal_obj"]),
+                         "dual_obj": str(r["dual_obj"]), "duality_gap": str(r["duality_gap"]),
+                         "certificate": r["certificate"], "backend": "exact-rational"})
+        return cap, len(r["active_set"])
 
     print("--- Orthogonal-channel model (correct topology; genuine test) ---")
     print(f"  single orthogonal channel binds {sigma_b:.4f} eV (computed)")
@@ -277,12 +280,17 @@ def main():
     w.add_data("sigma_channel_eV", marginals[0] * E_MOL)   # the one bound pair
     w.add_data("observed_D0_CO_eV", D0_CO_EV)              # from experimental_constants (not inline)
     # LP primal + dual (AGENTS.md LP-dual schema)
-    w.add_data("y_star", y_star)
-    w.add_data("y0_star", 0.0)                # no net-conservation constraint in box LP
+    # Exact rationals serialized as strings p/q (exact_lp, bean qou-ysqm).
+    w.add_data("x_star", [str(x) for x in x_star])
+    w.add_data("y_star", [str(y) for y in y_star])
+    w.add_data("y0_star", "0")                # no net-conservation constraint in box LP
     w.add_data("active_set", active_set)
-    w.add_data("primal_obj", primal_obj)
-    w.add_data("dual_obj", dual_obj)
-    w.add_data("duality_gap", duality_gap)
+    w.add_data("primal_obj", str(primal_obj))
+    w.add_data("dual_obj", str(dual_obj))
+    w.add_data("duality_gap", str(duality_gap))
+    w.add_data("lp_certificate", lp["certificate"])
+    w.add_data("lp_backend", "exact-rational")
+    w.add_data("lp_method", lp["method"] + "; marginals enter as Fraction(float64)")
     # NOT the prediction: this is the FALSIFIED single-chain probe (only σ
     # binds → active-set 1). The real prediction is the orthogonal-channel
     # model below (orthogonal_channel_model.co_active_set). Renamed from
@@ -296,6 +304,7 @@ def main():
         "valence_rule": "bonding_capacity = 10 - Z (octet, 2nd row); no input",
         "diatomics": orth,
         "co_active_set": co_orth,
+        "orthogonal_channel_lps": orth_lps,
         "caveat": ("ab-initio octet valence: O2/N2 active-set = observed (2/3); "
                    "CO covalent = 2, observed 3 includes 1 DATIVE bond (O->C, "
                    "isoelectronic with N2) not yet derived. cap=3=dim(R^3) "
@@ -310,9 +319,10 @@ def main():
     )
     w.add_assertion(
         "bond-selection LP strong duality (gap ~ 0)",
-        computed=bool(duality_gap < 1e-6),
+        computed=bool(duality_gap == 0 and lp["certified"]),
         expected=True,
-        source="HiGHS box LP, y_k = max(m_k,0) at optimum",
+        source="exact rational box LP (exact_lp.box_lp_max): primal/dual feasible, "
+               "complementary slackness, gap exactly 0",
     )
     # Falsification finding (this probe's purpose): the interleaved single-
     # chain topology binds only the sigma pair (active-set = 1 < 3). A triple

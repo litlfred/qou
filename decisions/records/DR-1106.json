@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1106",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N32: Antiparticles are read at $q^{-1}$: the antiparticle is the CP image of its particle (dual weights and the mirror word), and its mass is read with $q \\mapsto q^{-1}$ (equivalently…",
+  "decides": "Can named choice N32 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N32: Antiparticles are read at $q^{-1}$: the antiparticle is the CP image of its particle (dual weights and the mirror word), and its mass is read with $q \\mapsto q^{-1}$ (equivalently in the reversed-braiding category, since $\\sigma^2 = (q - q^{-1})\\sigma + 1$ holds if and only if $(\\sigma^{-1})^2 = (q^{-1} - q)\\sigma^{-1} + 1$). It is not derived at fixed real $q_0$: the CP image's mass at $q$ equals the particle's mass at $q^{-1}$, and the dual weights do not compensate the mirror; for the electron the ratio is $q^6$, so at $q$ itself the two masses differ at every real $q_0 \\neq \\pm 1$.",
+  "topics": [
+    "named-choices",
+    "electroweak-and-antiparticles"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L11",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L11"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 7"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 6,
+    "groupCell": "",
+    "group": "Electroweak and antiparticles",
+    "idCell": ":defterm[N32]{#named-choice-n32}",
+    "statementCell": "Antiparticles are read at $q^{-1}$: the [antiparticle](#def:antiparticle) is the CP image of its particle (dual weights and the mirror word), and its mass is read with $q \\mapsto q^{-1}$ (equivalently in the reversed-braiding category, since $\\sigma^2 = (q - q^{-1})\\sigma + 1$ holds if and only if $(\\sigma^{-1})^2 = (q^{-1} - q)\\sigma^{-1} + 1$). It is not derived at fixed real $q_0$: the CP image's mass at $q$ equals the particle's mass at $q^{-1}$, and the dual weights do not compensate the mirror; for the electron the ratio is $q^6$, so at $q$ itself the two masses differ at every real $q_0 \\neq \\pm 1$.",
+    "restsOnCell": ":refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37}",
+    "ids": [
+      "N32"
+    ],
+    "counted": true,
+    "epic": "qou-nt05",
+    "blockedBy": [
+      "qou-nq26"
+    ]
+  },
+  "context": "Rests on or refers to N26, N37.",
+  "workItem": "qou-nq32",
+  "summary": "N32: Antiparticles are read at $q^{-1}$: the antiparticle is the CP image of its particle (dual weights and the mirror word), and its mass is read with $q \\mapsto q^{-1}$ (equivalently…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L11",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq32"
+      }
+    ]
+  }
+}

@@ -78,6 +78,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f1ad42bd2078",
+          "ts": "85b71b3ef08e",
+          "lean": "337b8ff4f3f2",
+          "lean_statement": "957303f4d3c4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:36.811Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean/QOU/MassTheory/PhotonIRZeroMode.lean:84 photonZeroModeShiftP_eq proves photonZeroModeShiftP p g = 2g/(4p(g-1)), where betti1 g is DEFINED as 2*g and areaP p g is DEFINED as 4p(g-1); the proof is unfold + ring, i.e. the claim restated. The statement (md:3-13) asserts that the photon IR zero-mode contribution to 1/alpha_EM equals dim H^1(M_g)/Area(M_g), that b1=2g (Hodge) and Area=4pi(g-1) (Gauss-Bonnet); none of Hodge, Gauss-Bonnet or the physical identification is in Lean, and the narrative itself says the identification is conditional on conj:archimedean-functor-uniqueness, so the proposition is stated unconditionally but is conditional. .ts status note claims the geometric core is proven, which overstates.",
+        "notes": "Owner decision needed: restate as conditional on conj:archimedean-functor-uniqueness (or demote to remark), and state the formal part honestly as the arithmetic 2g/(4pi(g-1)) = 2/(3pi) at g=4 given b1=2g and Area=4pi(g-1) as hypotheses; fix the .ts status note."
       }
     ],
     "proof-statement-integrity": [
@@ -1138,6 +1157,25 @@
         },
         "reviewed_at": "2026-08-09T13:01:38.623Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+      },
+      {
+        "field_hash": {
+          "md": "f1ad42bd2078",
+          "ts": "85b71b3ef08e",
+          "lean": "337b8ff4f3f2",
+          "lean_statement": "957303f4d3c4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:42.694Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "PhotonIRZeroMode.lean:84 photonZeroModeShiftP_eq is unfold photonZeroModeShiftP betti1 areaP; push_cast; ring over definitions betti1 g := 2*g and areaP p g := 4*p*(g-1): it restates its own definitions and proves no Hodge, Gauss-Bonnet or zero-mode content.",
+        "notes": "Either take b1 and Area as hypotheses of a theorem that does genuine work (e.g. the g=4 evaluation and the surface-vs-naive comparison), or point lean.ref at no declaration and mark the block conditional."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -2297,6 +2335,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T05:01:20.107Z",
+  "updated_at": "2026-12-07T23:45:42.694Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -16,8 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
     "papers/quantum-observable-universe/blocks/lem-fai-projector-coadjoint-orbit",
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence",
-    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-2"
   ],
   "text": "fiber-adjoint-involution-proof.md",
   "provenance": "authored"

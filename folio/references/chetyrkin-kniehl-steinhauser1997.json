@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chetyrkin-kniehl-steinhauser1997",
+  "type": "article-journal",
+  "title": "Strong Coupling Constant with Flavor Thresholds at Four Loops in the Modified Minimal-Subtraction Scheme",
+  "author": [
+    {
+      "family": "Chetyrkin",
+      "given": "K. G."
+    },
+    {
+      "family": "Kniehl",
+      "given": "B. A."
+    },
+    {
+      "family": "Steinhauser",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "volume": "79",
+  "issue": "12",
+  "page": "2184-2187",
+  "DOI": "10.1103/PhysRevLett.79.2184",
+  "URL": "https://doi.org/10.1103/PhysRevLett.79.2184"
+}
