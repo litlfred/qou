@@ -449,6 +449,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Schrijver 1986 ────────────────────────────────────────────
   { id: "schrijver1986theory" },
 
+  // ── Goldman–Tucker 1956 ───────────────────────────────────────
+  { id: "goldman-tucker1956" },
+
   // ── Murota 2003 ───────────────────────────────────────────────
   { id: "murota2003" },
 
@@ -1098,6 +1101,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+
+  // ── Cromwell 1989 ─────────────────────────────────────────────
+  { id: "cromwell1989" },
 
   // ── Murphy 1992 ───────────────────────────────────────────────
   { id: "murphy1992" },
@@ -3446,6 +3452,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "huygens1690" },
   { id: "landau1976mechanics" },
   { id: "firestone1933" },
+  { id: "landauer1970" },
+  { id: "buttiker1986" },
+  { id: "datta1995" },
+  { id: "beenakker1997" },
+  { id: "giannozzi2009" },
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
@@ -3708,6 +3719,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "augustine-confessions" },
   // Electrical networks (chapter quantum-networks-and-entanglement, F7, 2026-11-30)
   { id: "weyl1923" },
+  { id: "henning-lu-melia-murayama2017a" },
+  { id: "henning-lu-melia-murayama2017b" },
+  { id: "hochster1972" },
+  { id: "hochster-roberts1974" },
+  { id: "anderson1992-bicomplex" },
+  { id: "giachetta-mangiarotti-sardanashvily2000" },
+  { id: "barnich-brandt-henneaux2000" },
   { id: "kennelly1899" },
   { id: "curtis-ingerman-morrow1998" },
   { id: "dorfler-bullo2013" },

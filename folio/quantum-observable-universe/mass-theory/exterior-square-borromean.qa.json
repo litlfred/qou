@@ -84,6 +84,60 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref QOU.MassTheory.exterior_square_borromean does not resolve; the actual decl QOU.WedderburnMass.exterior_square_borromean projects dimension equalities 45/9/36 out of a Context class (vacuous). The S_10-module isomorphism Lambda^2 C^10 = V(9,1) + V(8,1,1) needs Specht modules and irreducibility of Lambda^2 of the standard rep, not in Mathlib."
+      },
+      {
+        "field_hash": {
+          "md": "faaeb5332bbd",
+          "ts": "227a314e6b32",
+          "lean": "3f15b27c4178",
+          "lean_statement": "9593fa1e4eee"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14a",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:28:37.730Z",
+        "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
+        "evidence": "exterior-square-borromean.lean:29-34 docstring 'Decomposition theorem (S_10 representation). Λ²(C^10) = V_(9,1) ⊕ V_(8,1,1) under S_10' but the theorem proves only 9 + 36 = choose 10 2 (lean.ref target), so the Lean is not honestly described; .ts:12 title says dim_q (quantum dimension), but 45 is the classical dimension; proof.md omits Λ²V_(10)=0 when expanding Λ²(A⊕B).",
+        "notes": "Fix: retitle the Lean docstring 'Dimension count only; the S_10 decomposition is cited (Fulton-Harris), not formalised'; change dim_q to dim in title; add 'Λ² of a line is 0'. Citation and locators (FH Prop 3.12, Ex 4.6) plausible."
+      },
+      {
+        "field_hash": {
+          "md": "faaeb5332bbd",
+          "ts": "c59ecba3feaa",
+          "lean": "9a5a5f9826db",
+          "lean_statement": "9593fa1e4eee"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:33:04.565Z",
+        "reviewed_sha": "dfc83932883eadee6bfe8ec1ca2a298e3a6ff6ad",
+        "evidence": "exterior-square-borromean-proof.ts:5 title still says dim_q (statement .ts fixed, proof .ts not); exterior-square-borromean.lean:11 module header asserts the decomposition with no 'cited'; .lean:39-42 borromean_strand_pair_count docstring claims 'irreducible-DIRECT-SUM ... NOT a coincidence ... categorical origin of 45 in α_EM' for a rfl proof of choose 10 2 = 45",
+        "notes": "Citation case (c) and lean.ref docstring OK; residual dim_q and Lean overclaims remain."
+      },
+      {
+        "field_hash": {
+          "md": "faaeb5332bbd",
+          "ts": "c59ecba3feaa",
+          "lean": "c5c74e9702a0",
+          "lean_statement": "9593fa1e4eee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14d",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:02.415Z",
+        "reviewed_sha": "87100febc2362665c59eb9c84e98d1e60f012c92",
+        "evidence": "proof.ts:5 title now 'dim' (no dim_q); .lean:98 'Decomposition (cited, Fulton-Harris Prop. 3.12 and Ex. 4.6; not formalised here)'; .lean:116-119 lean.ref docstring 'Dimension count only', decomposition cited; .lean:126 'Arithmetic check' (no 'categorical origin'); .ts:17-21 provedIn FH locator matches proof.md:59-62 citations",
+        "notes": "All three prior wording defects fixed; case (c) citation with honestly described arithmetic Lean; proof narrative correct."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2157,6 +2211,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:44:51.896Z",
+  "updated_at": "2026-12-14T14:35:02.415Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

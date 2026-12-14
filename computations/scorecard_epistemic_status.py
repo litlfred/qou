@@ -516,26 +516,29 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 # clear"). Each label must be a conj: block in the folio whose lean.ref names its class. A
 # Conditional row with no entry, or with fewer conjectures than hypotheses (NOT_YET), is shown on
 # the scorecard and dashboard as "no paper conjecture yet" for the missing part.
+# Owner card 2026-12-14 "Add both, list them on the rows": conj:bridge-a-factorizable-action on
+# every row computed through the Hecke/Markov tower (audit 2026-12-07-bridge-a-one-postulate.md §6,
+# Tier 1); conj:weak-amplitude-weight-trace on the neutron rows.
 CONJECTURES: dict[str, list[str]] = {
-    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_one_cell_edge_share": ["conj:one-cell-edge-share-rule", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_one_cell_edge_share": ["conj:one-cell-edge-share-rule", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "binding_turnback_bulk_share": ["conj:closed-edge-carries-turnback", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_light_full_bond_share": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
-    "binding_edge_share_unknown_mechanism": ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_edge_share_unknown_mechanism": ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
     "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
-    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
-    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_free_neutron": ["conj:decay-energy-scale"],
-    "m_n": ["conj:decay-energy-scale"],
-    "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
-    "delta_m_np": ["conj:decay-energy-scale"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
+    "m_n": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
+    "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
+    "delta_m_np": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
     "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
@@ -557,8 +560,8 @@ CONJECTURES: dict[str, list[str]] = {
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
-    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
-    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding"],
+    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond", "conj:bridge-a-factorizable-action"],
+    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "conj:bridge-a-factorizable-action"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
@@ -567,10 +570,10 @@ CONJECTURES: dict[str, list[str]] = {
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
-    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
-    "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge"],
-    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge"],
-    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing"],
+    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing", "conj:bridge-a-factorizable-action"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
@@ -598,11 +601,7 @@ NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
     "binding_one_density_octahedral_tf_ladder": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
     "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
-    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
-    # open step is the reading below, not yet stated as its own conjecture.
-    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
-    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
-    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    # The weak-amplitude reading is conj:weak-amplitude-weight-trace (owner card 2026-12-14).
     "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
 }
 
@@ -648,8 +647,9 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
     "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-            "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration "
-            "with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."),
+            "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in "
+            "production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the "
+            "production strong part rests on it."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),
@@ -703,7 +703,9 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
            "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
     "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-           "Open (labelled comparison column)."),
+           "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 "
+           "(`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); "
+           "kept as a candidate rate factor (tau_n) only."),
     "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
            "Open (labelled comparison column)."),
     "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
@@ -720,8 +722,8 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`", "Open."),
 }
 # Production strong binding: every scored binding and rest-mass row passes through these. A10 (mirror
-# placement) is ruled to join them but is not wired on main, so it sits on no row here.
-_PROD = ["A1", "A2", "A3", "A4"]
+# placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717).
+_PROD = ["A1", "A2", "A3", "A4", "A10"]
 # Mass and binding rows (calibration pins included, so their status shows), in scorecard order, with
 # the inventory items each rests on beyond the conjectures in CONJECTURES.
 RESTS_ON: dict[str, list[str]] = {

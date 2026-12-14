@@ -737,6 +737,7 @@ export default chapter({
         "crossing-graded-mass-expansion-table-data",
         "lifted-crossing-locality",
         "hecke-monodromy-step-two",
+        "bridge-a-factorizable-action",
         "vertex-operator-dictionary",
         "vertex-operator-dictionary-table-data",
         "centre-cocentre-descent",

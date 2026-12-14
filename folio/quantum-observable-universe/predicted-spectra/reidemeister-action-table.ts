@@ -20,7 +20,7 @@ export default remark({
     "invariant",
   ],
   lean: { ref: "qou:QOU.MassTheory.reidemeister_action_table",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["thm:markov-trace-factorization"],
 });
