@@ -16,20 +16,34 @@ $$
   a^{\mathrm{fr}}_K(\beta) - 1 \;=\; \frac{1}{U}\sum_\lambda y_\lambda\,\chi^\lambda(\beta)\,\bigl(q^{2w\kappa_\lambda} - 1\bigr).
 $$
 
-**Step 2: expansion in $h$.** Write $q = e^t$. Then $h = 2\sinh t$, so $t = \operatorname{arsinh}(h/2) = h/2 + O(h^3)$ is a real-analytic odd function of $h$. Hence for each integer $m$
+**Step 2: each twist factor to second order, exactly.** Fix an integer $m$ and look at $f_m(q) = q^{2m} - 1 - m\,h$. It vanishes at $q = 1$, and so does its derivative there, $2m - m(1 + 1) = 0$; so $f_m$ is divisible by $(q - 1)^2$. Since $h^2 = (q - 1)^2 (q + 1)^2 / q^2$, the quotient $f_m / h^2$ has no pole at $q = 1$. Concretely, for $m = n \ge 0$,
 
 $$
-  q^{2m} = e^{2mt} = 1 + m\,h + h^2\,\rho_m(h),
+  q^{2n} - 1 - n\,h = (q^2 - 1)\,q^{-1}\sum_{k < n}\bigl(q^{2k+1} - 1\bigr)
+  = (q - 1)^2 (q + 1)\,q^{-1} \sum_{k < n} \sum_{j \le 2k} q^j ,
 $$
 
-with $\rho_m$ real-analytic, and in particular bounded, near $h = 0$. At $q = 1$ both sides equal $1$.
-
-**Step 3: assembling.** Apply Step 2 with $m = w\kappa_\lambda$ in each of the finitely many channels and substitute into the formula of Step 1:
+because each $q^{2k+1} - 1$ is $(q - 1)$ times the geometric sum $\sum_{j \le 2k} q^j$. Writing $G_n(q) = \sum_{k<n}\sum_{j \le 2k} q^j$ and clearing the remaining denominators gives
 
 $$
-  a^{\mathrm{fr}}_K(\beta) = 1 + w\,h\,\frac{\sum_\lambda y_\lambda\chi^\lambda(\beta)\kappa_\lambda}{U} + h^2\,\frac{\sum_\lambda y_\lambda\chi^\lambda(\beta)\,\rho_{w\kappa_\lambda}(h)}{U}.
+  (q + 1)^2 (q^{-1} + 1)^2 \bigl(q^{2m} - 1 - m\,h\bigr) = h^2\, r_m(q),
+  \qquad r_n(q) = (q^{-1} + 1)^2\, q (q + 1)\, G_n(q),
 $$
 
-The middle term is $w\,h\,\langle c\rangle_\beta$. The last term is $h^2$ times a quantity that stays bounded near $q = 1$, because $U$ stays away from $0$ there. This is the claimed expansion: the first-order coefficient is linear in the writhe and weighted by the average content.
+and the case $m = -n < 0$ is the same identity with $q$ and $q^{-1}$ exchanged (which sends $h$ to $-h$ and fixes $h^2$). Each $r_m$ is a Laurent polynomial, and $G_n(1) = \sum_{k<n}(2k + 1) = n^2$ gives $r_m(1) = 8m^2$. Since $(q + 1)^2(q^{-1} + 1)^2 = (q + q^{-1} + 2)^2$ equals $16$ at $q = 1$, this says $q^{2m} = 1 + m\,h + h^2 \rho_m(q)$ with $\rho_m = r_m/(q + q^{-1} + 2)^2$ regular at $q = 1$ and $\rho_m(1) = m^2/2$.
+
+**Step 3: assembling.** Apply Step 2 with $m = w\kappa_\lambda$ in each of the finitely many channels, multiply by $y_\lambda\chi^\lambda(\beta)$ and sum. With $K = \sum_\lambda y_\lambda\chi^\lambda(\beta)\kappa_\lambda$ and $T = \mathrm{tr}_M(\beta\,\Delta_n^{2w})$ this gives the single identity
+
+$$
+  (q + q^{-1} + 2)^2\,\bigl(T - U - w\,h\,K\bigr) = h^2 \sum_\lambda y_\lambda\,\chi^\lambda(\beta)\, r_{w\kappa_\lambda}(q).
+$$
+
+Dividing by $(q + q^{-1} + 2)^2\,U$, which is $16\,U(1) \neq 0$ at $q = 1$ and so nonzero near it,
+
+$$
+  a^{\mathrm{fr}}_K(\beta) = 1 + w\,h\,\frac{K}{U} + h^2\,\frac{\sum_\lambda y_\lambda\chi^\lambda(\beta)\, r_{w\kappa_\lambda}(q)}{(q + q^{-1} + 2)^2\, U}.
+$$
+
+The middle term is $w\,h\,\langle c\rangle_\beta$. The last term is $h^2$ times a ratio of functions regular at $q = 1$ whose denominator does not vanish there, so it is $O(h^2)$. This is the claimed expansion: the first-order coefficient is linear in the writhe and weighted by the average content.
 
 Two consequences can be read off directly. For $w = 0$, for instance an amphichiral closure, the linear term vanishes and $a^{\mathrm{fr}}_K = 1 + O(h^2)$. For a braid whose trace lies entirely in the symmetric channel of $H_2$ ($\kappa = 1$), $\langle c\rangle_\beta = 1$, and the statement's $1 + w h$ holds exactly to first order. ∎
