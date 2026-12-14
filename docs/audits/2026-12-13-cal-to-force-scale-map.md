@@ -419,3 +419,21 @@ Lean-first plan:
 **Hazard named now.** If the continued fraction must be truncated at a finite level `n`, that `n`
 is the same free integer as in §12a. The route is worth running only if the fixed point exists for
 the untruncated tower. Tracked as GAP bean `qou-377n`; this is multi-session.
+
+### 12e. Option B, steps 1 and 2 in Lean (2026-12-14)
+
+[`QOU/QuantumObservableUniverses/TowerGapEquation.lean`](../../folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/TowerGapEquation.lean)
+states the self-consistent star map and proves the fixed-point theorems on the **untruncated**
+tower. The tower is taken as any locally finite graph: each vertex `μ` has a finite set of
+children, conductances `p_{μλ} ≥ 0` and pivots `Δ_{μλ}`. The map is
+
+`s_μ = ∑_{λ ∈ ch μ} p_{μλ} (Δ_{μλ} − s_λ)⁻¹`.
+
+- `selfEnergy`: the map, defined over any field (step 1).
+- `exists_least_fixedPoint`: suppose the conductances out of each vertex sum to at most 1 and every pivot is at least 2. Then the map has a fixed point in `[0,1]^V`, and it is the least fixed point there. The proof is Knaster–Tarski on the complete lattice `V → [0,1]`. For the Markov weights `p = y_λ/y_μ`, the sum is exactly 1, because `y_μ = ∑_λ y_λ`.
+- `fixedPoint_unique` and `iterate_tendsto`: suppose every pivot is at least some `D > 2`. Then the box contains exactly one fixed point. The map contracts sup-distances by `(D − 1)⁻²`, so the `k`-th iterate from any start in the box is within `((D − 1)⁻²)^k` of the fixed point. Cutting the tower at depth `k` with zero boundary is one such start. **So the cut depth disappears in the limit, and the free-integer hazard of §12d does not arise for this construction.**
+- Lean-direct exits 0. The axioms are `propext, Classical.choice, Quot.sound`. There is no `sorry`. Existence uses the completeness of ℝ, while the map itself is algebraic.
+
+Step 2 is done. The condition "pivot ≥ 2 against a conductance sum of 1" is the tower version of the discriminant condition `Δ² ≥ 4w` for the one-term equation `s(Δ − s) = w`. The least fixed point is the Stieltjes branch `(Δ − √(Δ² − 4w))/2`.
+
+**Step 3 is blocked on one choice, recorded here before any number is computed.** The proposition's pivots are `Δ_{μλ} = a + b κ_{μλ}`. Here `κ` is the eigenvalue of the new-strand Jucys–Murphy element, `q^{2c}` for the content `c` of the added box. With `a ≥ 2`, `b ≥ 0`, the data are admissible with `D = a`. The fixed point at the root is then a function of `(a, b, q₀)`. It becomes a dimensionless number only once the corpus fixes the pivot `α = a + bJ` from structure. Choosing `(a, b)` to land on Λ/f_π would be a fit. No such choice has been found yet, and no number is computed. Bean `qou-377n` stays open on this point.

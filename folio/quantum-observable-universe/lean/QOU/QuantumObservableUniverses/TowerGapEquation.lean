@@ -1,0 +1,202 @@
+/-
+Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Mathlib.Order.CompleteLatticeIntervals
+import Mathlib.Order.FixedPoints
+import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# The self-consistent tower star formula: a gap equation on the untruncated tower
+
+Bean `qou-377n` (Λ/f_π option B, audit `2026-12-13-cal-to-force-scale-map.md` §12d).
+`prop:vertex-operator-tower-graph` computes the traced inverse of a pivot on a block `μ` as the
+Kron reduction `∑_{λ = μ + □} (y_λ/y_μ) Δ_{μλ}⁻¹` of the Bratteli star at `μ`. Making it
+self-consistent, the leaf pivot `Δ_{μλ}` is shifted by the traced inverse `s_λ` one level up:
+
+  `s_μ = ∑_{λ ∈ ch μ} p_{μλ} (Δ_{μλ} − s_λ)⁻¹`,
+
+a Stieltjes continued fraction along the whole tower. Here the tower is an arbitrary locally
+finite graph (`ch μ` a finite set of children), so nothing depends on where it is cut.
+
+* `selfEnergy`: the map, over any field.
+* `exists_least_fixedPoint`: if the conductances out of each vertex sum to at most `1` (for the
+  Markov weights they sum to exactly `1`, since `y_μ = ∑_λ y_λ`) and every pivot is `≥ 2`, the
+  untruncated tower has a least fixed point in `[0, 1]` (Knaster–Tarski).
+* `fixedPoint_unique`, `iterate_tendsto`: if every pivot is `≥ D > 2`, that fixed point is the
+  only one in `[0, 1]`, and the truncations `T^[k] s₀` (any start in the box, in particular the
+  tower cut at depth `k` with zero boundary) approach it within `((D − 1)⁻²)^k`. So the cut depth
+  is not a free parameter in the limit: this answers the hazard named in §12d.
+
+Existence uses completeness of `ℝ`; the map itself is algebraic. No measured value enters; the
+pivots and conductances are hypotheses. Whether the fixed point is a dimensionless number to set
+against `Λ/f_π` is not addressed here (step 3 of the bean).
+
+-- Ref: [wall1948] H. S. Wall, *Analytic Theory of Continued Fractions*, Ch. IV (positive
+--   definite continued fractions; Stieltjes type)
+-- Ref: [tarski1955] A. Tarski, Pacific J. Math. 5 (1955) 285–309 (lattice fixed points)
+-/
+
+set_option autoImplicit false
+
+namespace QOU.QuantumObservableUniverses.TowerGapEquation
+
+open Finset
+
+variable {V : Type*}
+
+/-- The self-consistent star map `s ↦ (μ ↦ ∑_{λ ∈ ch μ} p_{μλ} / (Δ_{μλ} − s_λ))`, over any field. -/
+def selfEnergy {K : Type*} [Field K] (ch : V → Finset V) (p Δ : V → V → K) (s : V → K) :
+    V → K :=
+  fun μ => ∑ l ∈ ch μ, p μ l / (Δ μ l - s l)
+
+/-- Admissible data: nonnegative conductances summing to at most `1`, pivots at least `D`. -/
+structure Admissible (ch : V → Finset V) (p Δ : V → V → ℝ) (D : ℝ) : Prop where
+  p_nonneg : ∀ μ l, 0 ≤ p μ l
+  p_sum_le : ∀ μ, ∑ l ∈ ch μ, p μ l ≤ 1
+  pivot_ge : ∀ μ, ∀ l ∈ ch μ, D ≤ Δ μ l
+
+/-- The box `[0, 1]^V`. -/
+def InBox (s : V → ℝ) : Prop := ∀ μ, 0 ≤ s μ ∧ s μ ≤ 1
+
+section
+
+variable {ch : V → Finset V} {p Δ : V → V → ℝ} {D : ℝ}
+
+theorem selfEnergy_inBox (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s : V → ℝ} (hs : InBox s) :
+    InBox (selfEnergy ch p Δ s) := by
+  intro μ
+  have hterm : ∀ l ∈ ch μ, 0 ≤ p μ l / (Δ μ l - s l) ∧ p μ l / (Δ μ l - s l) ≤ p μ l := by
+    intro l hl
+    have h1 : 1 ≤ Δ μ l - s l := by linarith [h.pivot_ge μ l hl, (hs l).2]
+    refine ⟨div_nonneg (h.p_nonneg μ l) (by linarith), ?_⟩
+    rw [div_le_iff₀ (by linarith)]
+    nlinarith [h.p_nonneg μ l]
+  refine ⟨sum_nonneg fun l hl => (hterm l hl).1, ?_⟩
+  exact (sum_le_sum fun l hl => (hterm l hl).2).trans (h.p_sum_le μ)
+
+theorem selfEnergy_mono (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s s' : V → ℝ}
+    (hs' : InBox s') (hle : ∀ l, s l ≤ s' l) (μ : V) :
+    selfEnergy ch p Δ s μ ≤ selfEnergy ch p Δ s' μ := by
+  refine sum_le_sum fun l hl => ?_
+  have h1 : 1 ≤ Δ μ l - s' l := by linarith [h.pivot_ge μ l hl, (hs' l).2]
+  exact div_le_div_of_nonneg_left (h.p_nonneg μ l) (by linarith) (by linarith [hle l])
+
+/-- **Contraction.** On the box, the map shrinks sup-distances by `(D − 1)⁻²`. -/
+theorem selfEnergy_contract (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s s' : V → ℝ}
+    (hs : InBox s) (hs' : InBox s') {M : ℝ} (hM : ∀ l, |s l - s' l| ≤ M) (μ : V) :
+    |selfEnergy ch p Δ s μ - selfEnergy ch p Δ s' μ| ≤ M / (D - 1) ^ 2 := by
+  have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM μ)
+  have hD1 : 0 < (D - 1) ^ 2 := pow_pos (by linarith) 2
+  unfold selfEnergy
+  rw [← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  have hterm : ∀ l ∈ ch μ,
+      |p μ l / (Δ μ l - s l) - p μ l / (Δ μ l - s' l)| ≤ p μ l * (M / (D - 1) ^ 2) := by
+    intro l hl
+    have ha : D - 1 ≤ Δ μ l - s l := by linarith [h.pivot_ge μ l hl, (hs l).2]
+    have hb : D - 1 ≤ Δ μ l - s' l := by linarith [h.pivot_ge μ l hl, (hs' l).2]
+    have ha0 : 0 < Δ μ l - s l := by linarith
+    have hb0 : 0 < Δ μ l - s' l := by linarith
+    have e : p μ l / (Δ μ l - s l) - p μ l / (Δ μ l - s' l) =
+        p μ l * (s l - s' l) / ((Δ μ l - s l) * (Δ μ l - s' l)) := by
+      field_simp; ring
+    rw [e, abs_div, abs_mul, abs_of_nonneg (h.p_nonneg μ l),
+      abs_of_pos (mul_pos ha0 hb0), mul_div_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ (h.p_nonneg μ l)
+    rw [div_le_div_iff₀ (mul_pos ha0 hb0) hD1]
+    have hprod : (D - 1) ^ 2 ≤ (Δ μ l - s l) * (Δ μ l - s' l) := by
+      rw [pow_two]; exact mul_le_mul ha hb (by linarith) (by linarith)
+    calc |s l - s' l| * (D - 1) ^ 2 ≤ M * (D - 1) ^ 2 :=
+          mul_le_mul_of_nonneg_right (hM l) hD1.le
+      _ ≤ M * ((Δ μ l - s l) * (Δ μ l - s' l)) := mul_le_mul_of_nonneg_left hprod hM0
+  refine (sum_le_sum hterm).trans ?_
+  rw [← sum_mul]
+  have hc : 0 ≤ M / (D - 1) ^ 2 := div_nonneg hM0 hD1.le
+  calc (∑ l ∈ ch μ, p μ l) * (M / (D - 1) ^ 2) ≤ 1 * (M / (D - 1) ^ 2) :=
+        mul_le_mul_of_nonneg_right (h.p_sum_le μ) hc
+    _ = M / (D - 1) ^ 2 := one_mul _
+
+theorem iterate_inBox (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s : V → ℝ} (hs : InBox s) :
+    ∀ k : ℕ, InBox ((selfEnergy ch p Δ)^[k] s)
+  | 0 => hs
+  | k + 1 => by
+    rw [Function.iterate_succ_apply']
+    exact selfEnergy_inBox h hD (iterate_inBox h hD hs k)
+
+/-- Iterates from any point of the box approach a fixed point in the box geometrically. -/
+theorem iterate_dist_le (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s s₀ : V → ℝ}
+    (hs : InBox s) (hfix : selfEnergy ch p Δ s = s) (hs₀ : InBox s₀) :
+    ∀ (k : ℕ) (μ : V), |(selfEnergy ch p Δ)^[k] s₀ μ - s μ| ≤ ((D - 1) ^ 2)⁻¹ ^ k
+  | 0, μ => by
+    simp only [Function.iterate_zero, id, pow_zero]
+    rw [abs_le]; constructor <;> linarith [(hs μ).1, (hs μ).2, (hs₀ μ).1, (hs₀ μ).2]
+  | k + 1, μ => by
+    rw [Function.iterate_succ_apply']
+    conv_lhs => rw [← hfix]
+    have := selfEnergy_contract h hD (iterate_inBox h hD hs₀ k) hs
+      (iterate_dist_le h hD hs hfix hs₀ k) μ
+    rw [pow_succ, ← div_eq_mul_inv]; exact this
+
+/-- **Uniqueness.** With every pivot `≥ D > 2`, the box holds at most one fixed point. -/
+theorem fixedPoint_unique (h : Admissible ch p Δ D) (hD : 2 < D) {s s' : V → ℝ}
+    (hs : InBox s) (hfix : selfEnergy ch p Δ s = s)
+    (hs' : InBox s') (hfix' : selfEnergy ch p Δ s' = s') : s' = s := by
+  funext μ
+  have hc0 : 0 ≤ ((D - 1) ^ 2)⁻¹ := by positivity
+  have hc1 : ((D - 1) ^ 2)⁻¹ < 1 := by
+    apply inv_lt_one_of_one_lt₀; nlinarith
+  have hb : ∀ k : ℕ, |s' μ - s μ| ≤ ((D - 1) ^ 2)⁻¹ ^ k := by
+    intro k
+    have := iterate_dist_le h hD.le hs hfix hs' k μ
+    rwa [Function.iterate_fixed hfix'] at this
+  have hlim := tendsto_pow_atTop_nhds_zero_of_lt_one hc0 hc1
+  have h0 : |s' μ - s μ| ≤ 0 := ge_of_tendsto' hlim hb
+  have := abs_nonpos_iff.mp h0
+  linarith
+
+/-- **Truncations converge.** Starting anywhere in the box (for instance the tower cut at depth
+`k` with zero boundary), the `k`-th iterate is within `((D − 1)⁻²)^k` of the fixed point, so the
+cut depth does not survive the limit. -/
+theorem iterate_tendsto (h : Admissible ch p Δ D) (hD : 2 < D) {s s₀ : V → ℝ}
+    (hs : InBox s) (hfix : selfEnergy ch p Δ s = s) (hs₀ : InBox s₀) (μ : V) :
+    Filter.Tendsto (fun k => (selfEnergy ch p Δ)^[k] s₀ μ) Filter.atTop (nhds (s μ)) := by
+  have hc0 : 0 ≤ ((D - 1) ^ 2)⁻¹ := by positivity
+  have hc1 : ((D - 1) ^ 2)⁻¹ < 1 := by
+    apply inv_lt_one_of_one_lt₀; nlinarith
+  have hlim := tendsto_pow_atTop_nhds_zero_of_lt_one hc0 hc1
+  rw [tendsto_iff_dist_tendsto_zero]
+  refine squeeze_zero (fun k => dist_nonneg) (fun k => ?_) hlim
+  rw [Real.dist_eq]
+  exact iterate_dist_le h hD.le hs hfix hs₀ k μ
+
+instance : Fact ((0 : ℝ) ≤ 1) := ⟨zero_le_one⟩
+
+/-- The self-energy map as a monotone self-map of the complete lattice `V → [0, 1]`. -/
+noncomputable def boxMap (h : Admissible ch p Δ D) (hD : 2 ≤ D) :
+    (V → Set.Icc (0 : ℝ) 1) →o (V → Set.Icc (0 : ℝ) 1) where
+  toFun b μ := ⟨selfEnergy ch p Δ (fun l => (b l : ℝ)) μ,
+    selfEnergy_inBox h hD (fun l => ⟨(b l).2.1, (b l).2.2⟩) μ⟩
+  monotone' b b' hbb' μ := by
+    show selfEnergy ch p Δ (fun l => (b l : ℝ)) μ ≤ selfEnergy ch p Δ (fun l => (b' l : ℝ)) μ
+    exact selfEnergy_mono h hD (fun l => ⟨(b' l).2.1, (b' l).2.2⟩) (fun l => hbb' l) μ
+
+/-- **Existence on the untruncated tower.** With conductances summing to at most `1` and every
+pivot `≥ 2`, there is a fixed point in `[0, 1]^V`, and it is the least one there. -/
+theorem exists_least_fixedPoint (h : Admissible ch p Δ D) (hD : 2 ≤ D) :
+    ∃ s : V → ℝ, InBox s ∧ selfEnergy ch p Δ s = s ∧
+      ∀ s' : V → ℝ, InBox s' → selfEnergy ch p Δ s' = s' → ∀ μ, s μ ≤ s' μ := by
+  set f := boxMap h hD
+  refine ⟨fun μ => (f.lfp μ : ℝ), fun μ => ⟨(f.lfp μ).2.1, (f.lfp μ).2.2⟩, ?_, ?_⟩
+  · funext μ
+    have := congrFun (OrderHom.map_lfp f) μ
+    exact congrArg Subtype.val this
+  · intro s' hs' hfix' μ
+    let b' : V → Set.Icc (0 : ℝ) 1 := fun l => ⟨s' l, hs' l⟩
+    have hb' : f b' = b' := by
+      funext l; apply Subtype.ext; show selfEnergy ch p Δ s' l = s' l; rw [hfix']
+    exact OrderHom.lfp_le_fixed f hb' μ
+
+end
+
+end QOU.QuantumObservableUniverses.TowerGapEquation
