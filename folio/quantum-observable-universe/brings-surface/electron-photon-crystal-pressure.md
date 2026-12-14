@@ -8,7 +8,7 @@ $$
 $$
 The pressure of the pair is the pressure of the second factor, carried by the first, plus the pressure of the first, weighted by the eigenvalue of the second: $Q(\gamma e^-) = \gamma\,Q(e^-) + q^3\,Q(\gamma)$ and $Q(e^-\gamma) = e^- Q(\gamma) + c(\gamma)\,Q(e^-)$.
 
-*Step 3: the electron swaps the polarisations.* The electron is the half twist, so $e^-\sigma_0 = \sigma_1 e^-$ and $e^-\sigma_1 = \sigma_0 e^-$ by the braid relation. Hence
+*Step 3: the electron swaps the polarisations.* The electron is the half twist, so $e^-\sigma_0 = \sigma_1 e^-$ and $e^-\sigma_1 = \sigma_0 e^-$ by the braid relation, as in [the gauge-blind readout](#prop:photon-gauge-blind-readout). Hence
 $$
   e^-\,\gamma(\varphi_0, \varphi_1, \varphi_{01}) = \bigl(\mathbf{1} + \varphi_1\sigma_0 + \varphi_0\sigma_1 + \varphi_{01}\,\sigma_1\sigma_0^{-1}\bigr)\,e^- .
 $$

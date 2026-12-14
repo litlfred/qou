@@ -352,6 +352,8 @@ export default chapter({
         "photon-wavefront-example",
         "electron-crystal-pressure",
         "electron-photon-crystal-pressure",
+        "two-photon-crystal-pressure",
+        "electron-pair-pressure",
       ],
     }),
     section({

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-electron-pair-pressure",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:electron-pair-pressure",
+  "kind": "example",
+  "title": "Задача: the interacting pressure of an electron–positron pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ex-two-photon-crystal-pressure",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure",
+  "tags": [
+    "zadachi",
+    "electron",
+    "positron",
+    "quantum-pressure",
+    "interacting",
+    "divided-powers",
+    "worked-problem"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ElectronPairPressure.volume_defect",
+  "text": "electron-pair-pressure.md",
+  "provenance": "authored"
+}

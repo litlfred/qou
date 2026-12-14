@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
@@ -10,18 +9,15 @@ import Mathlib.Tactic.Abel
 /-!
 # Relational quantum pressure of an electron, and of an electron with one photon
 
-Ref: `ex:electron-crystal-pressure`, `ex:electron-photon-crystal-pressure`
+Ref: `ex:electron-crystal-pressure`, `ex:electron-photon-crystal-pressure`, `ex:two-photon-crystal-pressure`
 (`brings-surface/electron-crystal-pressure.md`, `brings-surface/electron-photon-crystal-pressure.md`);
 `prop:relational-quantum-pressure-gradient`, `prop:crystal-photon-collision-invariant`, `def:photon`.
 
 Ring-first over a commutative ring `R` with `q * qi = 1` and `h = q - qi`; no division, no
-measured value, no matrix. Two layers:
+measured value, no matrix. The ring-level half-twist conjugation of a photon is
+`QOU.StandardModel.PhotonGaugeBlindReadout.delta_conj_photon`; here it is checked on
 
-* **Any ring** `A` (`half_twist_swap`, `half_twist_conj_photon`): if `s₀s₁s₀ = s₁s₀s₁` and the
-  `sᵢ` have two-sided inverses, the half twist `e = s₀s₁s₀` satisfies `e s₀ = s₁ e`,
-  `e s₁ = s₀ e`, and `e γ(φ₀, φ₁, φ₀₁) = γ'(φ₁, φ₀, φ₀₁) e`, where `γ` has vertex `s₀s₁⁻¹` and
-  `γ'` has vertex `s₁s₀⁻¹`.
-* **The three-site crystal** of `H₃(R, q)`, with operators written as maps on `Fin 3 → R`:
+* **the three-site crystal** of `H₃(R, q)`, with operators written as maps on `Fin 3 → R`:
   `σᵢ eᵢ = e_{i+1}`, `σᵢ e_{i+1} = eᵢ + h e_{i+1}`, `σᵢ eⱼ = q eⱼ` otherwise; amplitude
   `v = (1, q, q²)`. For an operator with `M v = c v`, the relational (Bohm) pressure with
   conductances `κ` given by `M`'s own off-diagonal kernel is `Q(M) = M 𝟙 − c 𝟙`
@@ -32,7 +28,8 @@ Results: `pressure_cocycle` (`Q(AB) = A·Q(B) + b·Q(A)`); `electron_eq` (`e⁻ 
 `electron_pressure_sum_bulk` (site sum `2q(q + 1)(2 − (q + qi))`); `photon_eigen`;
 `electron_conj_photon`; `electron_photon_order` (`Q(γe⁻) − Q(e⁻γ) = (1 − qi)·X·(−1, (q+1)qi, −qi)`,
 `X = qφ₁ − qφ₀ + (q² − q − 1)φ₀₁`) with `electron_photon_order_sum` (site sum `0`);
-`electron_photon_commute` (`φ₀₁ = 0`, `φ₀ = φ₁`).
+`electron_photon_commute` (`φ₀₁ = 0`, `φ₀ = φ₁`); `photon_pressure`, `photon_pressure_sum`
+(`−ħ_q²(qφ₀ + qφ₁ + [3]φ₀₁)`), `two_photon_pressure` (the cocycle in the six colour weights).
 -/
 
 set_option autoImplicit false
@@ -40,41 +37,6 @@ set_option linter.unusedSimpArgs false
 
 namespace QOU.FluidDynamics.ElectronPhotonCrystalPressure
 
-section AnyRing
-
-variable {A : Type*} [Ring A]
-
-/-- The half twist exchanges the two generators. -/
-theorem half_twist_swap (s0 s1 : A) (hb : s0 * s1 * s0 = s1 * s0 * s1) :
-    (s0 * s1 * s0) * s0 = s1 * (s0 * s1 * s0) ∧ (s0 * s1 * s0) * s1 = s0 * (s0 * s1 * s0) := by
-  constructor
-  · calc s0 * s1 * s0 * s0 = (s1 * s0 * s1) * s0 := by rw [hb]
-      _ = s1 * (s0 * s1 * s0) := by simp only [mul_assoc]
-  · calc s0 * s1 * s0 * s1 = s0 * (s1 * s0 * s1) := by simp only [mul_assoc]
-      _ = s0 * (s0 * s1 * s0) := by rw [hb]
-
-/-- The half twist carries the photon `1 + φ₀s₀ + φ₁s₁ + φ₀₁s₀s₁⁻¹` to the swapped photon
-`1 + φ₁s₀ + φ₀s₁ + φ₀₁s₁s₀⁻¹`. -/
-theorem half_twist_conj_photon {R : Type*} [CommRing R] [Algebra R A] (s0 s1 s0i s1i : A)
-    (hb : s0 * s1 * s0 = s1 * s0 * s1) (h0 : s0i * s0 = 1) (h0' : s0 * s0i = 1)
-    (h1 : s1i * s1 = 1) (h1' : s1 * s1i = 1) (p0 p1 p01 : R) :
-    (s0 * s1 * s0) * (1 + p0 • s0 + p1 • s1 + p01 • (s0 * s1i))
-      = (1 + p1 • s0 + p0 • s1 + p01 • (s1 * s0i)) * (s0 * s1 * s0) := by
-  obtain ⟨e0, e1⟩ := half_twist_swap s0 s1 hb
-  set e := s0 * s1 * s0
-  -- `e s₁⁻¹ = s₀⁻¹ e`, from `e s₁ = s₀ e`.
-  have ei : e * s1i = s0i * e := by
-    calc e * s1i = s0i * s0 * e * s1i := by rw [h0, one_mul]
-      _ = s0i * (s0 * e) * s1i := by simp only [mul_assoc]
-      _ = s0i * (e * s1) * s1i := by rw [e1]
-      _ = s0i * e := by rw [mul_assoc, mul_assoc, h1', mul_one]
-  have hv : e * (s0 * s1i) = (s1 * s0i) * e := by
-    rw [← mul_assoc, e0, mul_assoc, ei, ← mul_assoc]
-  simp only [mul_add, add_mul, mul_one, one_mul, smul_mul_assoc]
-  rw [Algebra.mul_smul_comm, Algebra.mul_smul_comm, Algebra.mul_smul_comm, e0, e1, hv]
-  abel
-
-end AnyRing
 
 variable {R : Type*} [CommRing R]
 
@@ -278,5 +240,46 @@ theorem electron_photon_commute (q qi p0 : R) (hq : q * qi = 1) (x : Vec R) :
     ring
   · simp [s0, s1, s0i, s1i, electron, photon, photonSwap, amp, ones, pressure] <;>
     linear_combination (-p0*x 0) * hq
+
+/-- The photon is additive and `R`-homogeneous. -/
+theorem photon_sub_smul (q qi p0 p1 p01 : R) (u w : Vec R) (r : R) :
+    photon q qi p0 p1 p01 (u - r • w) = photon q qi p0 p1 p01 u - r • photon q qi p0 p1 p01 w := by
+  funext i; fin_cases i <;> simp [photon, s0, s1, s1i] <;> ring
+
+/-- `Q(γ) = ħ_q·(−(qφ₀ + (q + 1)φ₀₁), −(qφ₁ − φ₀ + (q² − 1 − qi)φ₀₁), qφ₀₁ + φ₁)`, `ħ_q = 1 − qi`. -/
+theorem photon_pressure (q qi p0 p1 p01 : R) (hq : q * qi = 1) :
+    pressure (photon q qi p0 p1 p01) (1 + q * p0 + q * p1 + p01)
+      = (1 - qi) • ![-(q * p0 + (q + 1) * p01), -(q * p1 - p0 + (q ^ 2 - 1 - qi) * p01),
+          q * p01 + p1] := by
+  funext i
+  fin_cases i
+  · simp [pressure, photon, s0, s1, s1i, ones] <;>
+    linear_combination (-p0 - p01) * hq
+  · simp [pressure, photon, s0, s1, s1i, ones] <;>
+    linear_combination (-p01 * q + 2 * p01 - p1) * hq
+  · simp [pressure, photon, s0, s1, s1i, ones] <;>
+    linear_combination (p01) * hq
+
+/-- The total pressure of a photon is `−ħ_q² (qφ₀ + qφ₁ + (q² + q + 1)φ₀₁)`. -/
+theorem photon_pressure_sum (q qi p0 p1 p01 : R) (hq : q * qi = 1) :
+    ∑ X, pressure (photon q qi p0 p1 p01) (1 + q * p0 + q * p1 + p01) X
+      = -(1 - qi) ^ 2 * (q * p0 + q * p1 + (q ^ 2 + q + 1) * p01) := by
+  rw [photon_pressure q qi p0 p1 p01 hq]
+  simp [Fin.sum_univ_three]
+  linear_combination (p0 * qi - p0 + p01 * q * qi - p01 * q + p01 * qi - p01 + p1 * qi - p1) * hq
+
+/-- Two photons `A`, `B` at one point: the pressure of `γ_A γ_B` in the six colour weights is
+`γ_A·Q(γ_B) + c(γ_B)·Q(γ_A)`. -/
+theorem two_photon_pressure (q qi a0 a1 a01 b0 b1 b01 : R) :
+    pressure (photon q qi a0 a1 a01 ∘ photon q qi b0 b1 b01)
+        ((1 + q * a0 + q * a1 + a01) * (1 + q * b0 + q * b1 + b01))
+      = photon q qi a0 a1 a01 (pressure (photon q qi b0 b1 b01) (1 + q * b0 + q * b1 + b01))
+        + (1 + q * b0 + q * b1 + b01) • pressure (photon q qi a0 a1 a01) (1 + q * a0 + q * a1 + a01) :=
+  pressure_cocycle _ _ _ _ (photon_sub_smul q qi a0 a1 a01)
+
+/-- Two bare photons exert no pressure. -/
+theorem bare_photon_pressure (q qi : R) :
+    pressure (photon q qi 0 0 0) 1 = 0 := by
+  funext i; fin_cases i <;> simp [pressure, photon, ones]
 
 end QOU.FluidDynamics.ElectronPhotonCrystalPressure

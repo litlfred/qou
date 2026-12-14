@@ -9,6 +9,7 @@ export default example({
     "ex:electron-crystal-pressure",
     "def:electron-knot",
     "def:photon",
+    "prop:photon-gauge-blind-readout",
     "prop:crystal-photon-collision-invariant",
     "prop:relational-quantum-pressure-gradient",
   ],
