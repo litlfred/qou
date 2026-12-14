@@ -400,6 +400,7 @@ export default chapter({
         "pion-mass-hyperbolic-threshold",
         "gamma-gamma-endpoint-selection",
         "gamma-gamma-endpoint-selection-proof",
+        "live-blocks-audible",
       ],
     }),
 
