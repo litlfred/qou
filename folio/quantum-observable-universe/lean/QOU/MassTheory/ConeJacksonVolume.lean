@@ -7,6 +7,8 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # QOU.MassTheory.ConeJacksonVolume — the `1/ħ_q²` of the muon relation as a double Jackson sum
@@ -139,5 +141,60 @@ theorem cone_double_telescope_eq_stokes (p : R) (F : R → M) (N : ℕ) :
   simp only [cone_summand_eq_mixed_difference]
   have := lattice_stokes_square (fun a b => F (p ^ (a + b))) N
   simpa only [add_zero, zero_add] using this
+
+/-! ### Light speed, the cat map and the Jackson ceiling (algebraic half)
+
+Statements of `rem:hbar-square-cone-jackson` that need no limit, over a commutative ring
+(an ordered one for signs). The limit is `QOU.Transcendental.ConeJacksonLimit`. -/
+
+/-- `ħ_q (1 + c_q) = 1`: with `p q = 1` and `(q − 1) c = 1`, `1/ħ_q = 1 + c_q`. -/
+theorem hbar_mul_one_add_lightSpeed (q p c : R) (hp : q * p = 1) (hc : (q - 1) * c = 1) :
+    (1 - p) * (1 + c) = 1 := by
+  linear_combination (-c) * hp + p * hc
+
+/-- The right and left Dehn twists on `H₁(fibre) = R²`. -/
+def twistR (v : R × R) : R × R := (v.1 + v.2, v.2)
+/-- See `twistR`. -/
+def twistL (v : R × R) : R × R := (v.1, v.1 + v.2)
+
+/-- The cat map `RL = [[2,1],[1,1]]`. -/
+def catMap (v : R × R) : R × R := (2 * v.1 + v.2, v.1 + v.2)
+
+theorem catMap_eq_twistR_twistL (v : R × R) : catMap v = twistR (twistL v) := by
+  simp only [catMap, twistR, twistL, Prod.mk.injEq]; exact ⟨by ring, trivial⟩
+
+/-- Trace `3`, determinant `1`: the cat map satisfies `T² = 3T − 1`. -/
+theorem catMap_char (v : R × R) : catMap (catMap v) = 3 • catMap v - v := by
+  simp only [catMap, Prod.ext_iff, Prod.smul_fst, Prod.smul_snd, Prod.fst_sub, Prod.snd_sub,
+    nsmul_eq_mul]
+  constructor <;> push_cast <;> ring
+
+/-- The cat map sends the cone `ℕ²` into itself: on natural-number points it is the cast of a
+natural-number point. -/
+theorem catMap_natCast (a b : ℕ) :
+    catMap ((a : R), (b : R)) = (((2 * a + b : ℕ) : R), ((a + b : ℕ) : R)) := by
+  simp only [catMap]; push_cast; rfl
+
+/-- The Jackson integer `[m]_p = Σ_{i<m} pⁱ`. -/
+def jacksonInt (p : R) (m : ℕ) : R := ∑ i ∈ range m, p ^ i
+
+theorem jacksonInt_succ (p : R) (m : ℕ) : jacksonInt p (m + 1) = jacksonInt p m + p ^ m := by
+  simp only [jacksonInt, sum_range_succ]
+
+section Ordered
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- For `0 < p`, the Jackson integers strictly increase. -/
+theorem jacksonInt_strictMono {p : K} (hp : 0 < p) : StrictMono (jacksonInt p) :=
+  strictMono_nat_of_lt_succ (fun m => by
+    rw [jacksonInt_succ]; exact lt_add_of_pos_right _ (pow_pos hp m))
+
+/-- For `0 < p`, the Jackson integers stay below the ceiling: `ħ_q · [m]_p < 1`. -/
+theorem hbar_mul_jacksonInt_lt_one {p : K} (hp : 0 < p) (m : ℕ) :
+    (1 - p) * jacksonInt p m < 1 := by
+  rw [jacksonInt, ← one_sub_pow_eq]; exact sub_lt_self 1 (pow_pos hp m)
+
+end Ordered
 
 end QOU.MassTheory.ConeJacksonVolume
