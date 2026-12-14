@@ -14,7 +14,7 @@ units. No field, no division, no domain hypothesis.
 
 1. **Points of the quantum group give equations.** A comodule map for the generating matrix
    `((α, β), (γ, δ))` of `O(SU_p(2))` stays one after any `K`-algebra map `O(SU_p(2)) → B`
-   (`isComod_map`). Two such maps into `2 × 2` matrices exist (`upPt`, `loPt`): `β ↦ E₀₁`,
+   (`isComod_map`). Two such maps into `End(K²)` exist (`upPt`, `loPt`): `β ↦ E₀₁`,
    `γ ↦ 0`, `α, δ` diagonal (the "upper point"), and its mirror. Only the order of the products
    matters there, and it is kept (`tpow_sn` peels off the last factor on the right). The
    `(0,1)` entry of the coaction at the upper point is a *raising* equation on an invariant
@@ -32,8 +32,8 @@ units. No field, no division, no domain hypothesis.
    cap followed by a cup through `N − 2` strands (`U_factor`), so `ρ(a Uᵢ b) y` is
    `ρ(a) ρ(cup)` applied to an invariant on `N − 2` strands: induction.
 4. **Bending** (`rhoM_full`). A comodule map `n + 1 → m` is bent into one `n → m + 1` with a cup,
-   and recovered with a cap: the zigzag identity is the matrix identity `cupX · capE = 1`
-   (`zigzag`).
+   and recovered with a cap: the zigzag identity comes from `∑_b X[a,b] E[b,c] = δ_{ac}` (cup
+   tensor against cap form, `zigzag`).
 
 The quantum-integer hypothesis is stated as `IsUnit (qint δ (k + 1))` for the Chebyshev numbers
 of the corpus (the hypothesis of the Jones–Wenzl projectors); at `δ = −(q + q⁻¹)` they are the
@@ -41,7 +41,7 @@ signed quantum integers, `[j+1]_δ q^j = (−1)^j (1 + q² + ⋯ + q^{2j})` (`qi
 
 ## Main statements
 
-* `rhoM_full` — every `O(SU_p(2))`-comodule matrix `F : (K²)^{⊗n} → (K²)^{⊗m}` is `ρ(f)` for a
+* `rhoM_full` — every `O(SU_p(2))`-comodule map `F : (K²)^{⊗n} → (K²)^{⊗m}` is `ρ(f)` for a
   morphism `f : n → m` of `TLCat K δ`; `mem_span_rho` — `F` is in the `K`-span of the `ρ(d)`;
   `isComod_iff_exists` — the two directions together.
 * `inv_full` — the invariant case `n = 0`.
@@ -81,11 +81,11 @@ variable {K : Type u} [CommRing K]
 /-! ## Pulling the comodule property back along a point of the quantum group -/
 
 /-- **A point carries comodule maps to comodule maps.** If `φ : A → B` is a `K`-algebra map, a
-comodule map for `M` is one for the matrix `φ(M)`: apply `φ` to the intertwining equations, using
+comodule map for `M` is one for `φ(M)` (entrywise): apply `φ` to the intertwining equations, using
 that `φ` is multiplicative on the ordered products `tpow` (no entries are reordered). -/
 theorem isComod_map {A B : Type*} [Ring A] [Algebra K A] [Ring B] [Algebra K B] (φ : A →ₐ[K] B)
-    {M : Matrix (Fin 2) (Fin 2) A} {n m : ℕ} {F : Matrix (Fin m → Fin 2) (Fin n → Fin 2) K}
-    (hF : IsComod A M F) : IsComod B (M.map φ) F := by
+    {M : Fin 2 → Fin 2 → A} {n m : ℕ} {F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K)}
+    (hF : IsComod A M F) : IsComod B (fun a b => φ (M a b)) F := by
   rw [isComod_iff] at *
   intro w w'
   have := congrArg φ (hF w w')
@@ -98,57 +98,57 @@ open QOU.AlgebraicSubstrate
 
 variable (p : Kˣ)
 
-/-- The upper point: `α ↦ diag(1, p⁻¹)`, `β ↦ E₀₁`, `γ ↦ 0`, `δ ↦ diag(1, p)`. -/
-noncomputable def upA : Matrix (Fin 2) (Fin 2) K := !![1, 0; 0, ((p⁻¹ : Kˣ) : K)]
-noncomputable def upB : Matrix (Fin 2) (Fin 2) K := !![0, 1; 0, 0]
-noncomputable def upD : Matrix (Fin 2) (Fin 2) K := !![1, 0; 0, (p : K)]
+/-- The upper point: `α ↦ diag(1, p⁻¹)`, `β ↦ E₀₁`, `γ ↦ 0`, `δ ↦ diag(1, p)`, as endomorphisms
+of `K²` given on the basis `e₀, e₁`. -/
+noncomputable def upA : Module.End K (Fin 2 → K) := ofCoeff ![![1, 0], ![0, ((p⁻¹ : Kˣ) : K)]]
+noncomputable def upB : Module.End K (Fin 2 → K) := ofCoeff ![![0, 1], ![0, 0]]
+noncomputable def upD : Module.End K (Fin 2 → K) := ofCoeff ![![1, 0], ![0, (p : K)]]
 
-theorem upQuad : OqSU2.IsOqSU2Quadruple (R := K) p (upA p) upB 0 (upD p) where
-  ab := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [upA, upB, Matrix.mul_apply, Fin.sum_univ_two]
-  ag := by simp
-  bd := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [upD, upB, Matrix.mul_apply, Fin.sum_univ_two]
-  gd := by simp
-  bg := by simp
-  det_left := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [upA, upD]
-  det_right := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [upA, upD]
+set_option hygiene false in
+/-- Close an identity between endomorphisms of `K²` given on the basis. -/
+macro "end2_ext" : tactic => `(tactic|
+  (refine ext_coeff fun i j => ?_
+   fin_cases i <;> fin_cases j <;>
+     simp [upA, upB, upD, loA, loG, loD, coeff_mul, Fin.sum_univ_two]))
 
 /-- The lower point: `α ↦ diag(p⁻¹, 1)`, `β ↦ 0`, `γ ↦ E₁₀`, `δ ↦ diag(p, 1)`. -/
-noncomputable def loA : Matrix (Fin 2) (Fin 2) K := !![((p⁻¹ : Kˣ) : K), 0; 0, 1]
-noncomputable def loG : Matrix (Fin 2) (Fin 2) K := !![0, 0; 1, 0]
-noncomputable def loD : Matrix (Fin 2) (Fin 2) K := !![(p : K), 0; 0, 1]
+noncomputable def loA : Module.End K (Fin 2 → K) := ofCoeff ![![((p⁻¹ : Kˣ) : K), 0], ![0, 1]]
+noncomputable def loG : Module.End K (Fin 2 → K) := ofCoeff ![![0, 0], ![1, 0]]
+noncomputable def loD : Module.End K (Fin 2 → K) := ofCoeff ![![(p : K), 0], ![0, 1]]
+
+theorem upQuad : OqSU2.IsOqSU2Quadruple (R := K) p (upA p) upB 0 (upD p) where
+  ab := by end2_ext
+  ag := by simp
+  bd := by end2_ext
+  gd := by simp
+  bg := by simp
+  det_left := by end2_ext
+  det_right := by end2_ext
 
 theorem loQuad : OqSU2.IsOqSU2Quadruple (R := K) p (loA p) 0 loG (loD p) where
   ab := by simp
-  ag := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [loA, loG, Matrix.mul_apply, Fin.sum_univ_two]
+  ag := by end2_ext
   bd := by simp
-  gd := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [loD, loG, Matrix.mul_apply, Fin.sum_univ_two]
+  gd := by end2_ext
   bg := by simp
-  det_left := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [loA, loD]
-  det_right := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [loA, loD]
+  det_left := by end2_ext
+  det_right := by end2_ext
 
-/-- The upper point as a `K`-algebra map `O(SU_p(2)) → M₂(K)`. -/
-noncomputable def upPt : OqSU2 K p →ₐ[K] Matrix (Fin 2) (Fin 2) K :=
+/-- The upper point as a `K`-algebra map `O(SU_p(2)) → End(K²)`. -/
+noncomputable def upPt : OqSU2 K p →ₐ[K] Module.End K (Fin 2 → K) :=
   OqSU2.liftQuadruple p _ _ _ _ (upQuad p)
 
-/-- The lower point as a `K`-algebra map `O(SU_p(2)) → M₂(K)`. -/
-noncomputable def loPt : OqSU2 K p →ₐ[K] Matrix (Fin 2) (Fin 2) K :=
+/-- The lower point as a `K`-algebra map `O(SU_p(2)) → End(K²)`. -/
+noncomputable def loPt : OqSU2 K p →ₐ[K] Module.End K (Fin 2 → K) :=
   OqSU2.liftQuadruple p _ _ _ _ (loQuad p)
 
-/-- The generating matrix at the upper point. -/
-noncomputable abbrev Mup : Matrix (Fin 2) (Fin 2) (Matrix (Fin 2) (Fin 2) K) :=
-  (oqMatrix p).map (upPt p)
+/-- The generating matrix at the upper point: its entries are endomorphisms of `K²`. -/
+noncomputable abbrev Mup : Fin 2 → Fin 2 → Module.End K (Fin 2 → K) :=
+  fun a b => upPt p (oqMatrix p a b)
 
 /-- The generating matrix at the lower point. -/
-noncomputable abbrev Mlo : Matrix (Fin 2) (Fin 2) (Matrix (Fin 2) (Fin 2) K) :=
-  (oqMatrix p).map (loPt p)
+noncomputable abbrev Mlo : Fin 2 → Fin 2 → Module.End K (Fin 2 → K) :=
+  fun a b => loPt p (oqMatrix p a b)
 
 theorem Mup_apply (a b : Fin 2) :
     Mup p a b = ![![upA p, upB], ![0, upD p]] a b := by
@@ -173,41 +173,42 @@ variable (p : Kˣ)
 /-- The diagonal weight of a letter: `p⁻¹` for `0`, `p` for `1`. -/
 noncomputable def kap (a : Fin 2) : K := if a = 0 then ((p⁻¹ : Kˣ) : K) else (p : K)
 
-theorem Mup00 (a b : Fin 2) : Mup p a b 0 0 = if a = b then 1 else 0 := by
+theorem Mup00 (a b : Fin 2) : coeff (Mup p a b) 0 0 = if a = b then 1 else 0 := by
   rw [Mup_apply]; fin_cases a <;> fin_cases b <;> simp [upA, upB, upD]
 
-theorem Mup10 (a b : Fin 2) : Mup p a b 1 0 = 0 := by
+theorem Mup10 (a b : Fin 2) : coeff (Mup p a b) 1 0 = 0 := by
   rw [Mup_apply]; fin_cases a <;> fin_cases b <;> simp [upA, upB, upD]
 
-theorem Mup01 (a b : Fin 2) : Mup p a b 0 1 = if a = 0 ∧ b = 1 then 1 else 0 := by
+theorem Mup01 (a b : Fin 2) : coeff (Mup p a b) 0 1 = if a = 0 ∧ b = 1 then 1 else 0 := by
   rw [Mup_apply]; fin_cases a <;> fin_cases b <;> simp [upA, upB, upD]
 
-theorem Mup11 (a b : Fin 2) : Mup p a b 1 1 = if a = b then kap p a else 0 := by
+theorem Mup11 (a b : Fin 2) : coeff (Mup p a b) 1 1 = if a = b then kap p a else 0 := by
   rw [Mup_apply]; fin_cases a <;> fin_cases b <;> simp [upA, upB, upD, kap]
 
-theorem Mlo11 (a b : Fin 2) : Mlo p a b 1 1 = if a = b then 1 else 0 := by
+theorem Mlo11 (a b : Fin 2) : coeff (Mlo p a b) 1 1 = if a = b then 1 else 0 := by
   rw [Mlo_apply]; fin_cases a <;> fin_cases b <;> simp [loA, loG, loD]
 
-theorem Mlo01 (a b : Fin 2) : Mlo p a b 0 1 = 0 := by
+theorem Mlo01 (a b : Fin 2) : coeff (Mlo p a b) 0 1 = 0 := by
   rw [Mlo_apply]; fin_cases a <;> fin_cases b <;> simp [loA, loG, loD]
 
-theorem Mlo10 (a b : Fin 2) : Mlo p a b 1 0 = if a = 1 ∧ b = 0 then 1 else 0 := by
+theorem Mlo10 (a b : Fin 2) : coeff (Mlo p a b) 1 0 = if a = 1 ∧ b = 0 then 1 else 0 := by
   rw [Mlo_apply]; fin_cases a <;> fin_cases b <;> simp [loA, loG, loD]
 
-theorem Mlo00 (a b : Fin 2) : Mlo p a b 0 0 = if a = b then kap p a else 0 := by
+theorem Mlo00 (a b : Fin 2) : coeff (Mlo p a b) 0 0 = if a = b then kap p a else 0 := by
   rw [Mlo_apply]; fin_cases a <;> fin_cases b <;> simp [loA, loG, loD, kap]
 
 /-- At the upper point every tensor-power coefficient is upper triangular with `(0,0)` entry the
 Kronecker delta: the diagonal `(0,0)` entries of `α, δ` are `1`, and `β, γ` have none. -/
 theorem tpowUp (n : ℕ) (u v : Fin n → Fin 2) :
-    tpow (Mup p) n u v 0 0 = (if u = v then 1 else 0) ∧ tpow (Mup p) n u v 1 0 = 0 := by
+    coeff (tpow (Mup p) n u v) 0 0 = (if u = v then 1 else 0) ∧
+      coeff (tpow (Mup p) n u v) 1 0 = 0 := by
   induction n with
   | zero => simp [Subsingleton.elim u v]
   | succ n ih =>
     obtain ⟨u0, a, rfl⟩ := exists_sn u
     obtain ⟨v0, b, rfl⟩ := exists_sn v
     rw [tpow_sn]
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, (ih u0 v0).1, (ih u0 v0).2, Mup00, Mup10,
+    simp only [coeff_mul, Fin.sum_univ_two, (ih u0 v0).1, (ih u0 v0).2, Mup00, Mup10,
       sn_inj]
     constructor
     · by_cases h1 : u0 = v0 <;> by_cases h2 : a = b <;> simp [h1, h2]
@@ -215,14 +216,15 @@ theorem tpowUp (n : ℕ) (u v : Fin n → Fin 2) :
 
 /-- At the lower point every coefficient is lower triangular with `(1,1)` entry the delta. -/
 theorem tpowLo (n : ℕ) (u v : Fin n → Fin 2) :
-    tpow (Mlo p) n u v 1 1 = (if u = v then 1 else 0) ∧ tpow (Mlo p) n u v 0 1 = 0 := by
+    coeff (tpow (Mlo p) n u v) 1 1 = (if u = v then 1 else 0) ∧
+      coeff (tpow (Mlo p) n u v) 0 1 = 0 := by
   induction n with
   | zero => simp [Subsingleton.elim u v]
   | succ n ih =>
     obtain ⟨u0, a, rfl⟩ := exists_sn u
     obtain ⟨v0, b, rfl⟩ := exists_sn v
     rw [tpow_sn]
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, (ih u0 v0).1, (ih u0 v0).2, Mlo11, Mlo01,
+    simp only [coeff_mul, Fin.sum_univ_two, (ih u0 v0).1, (ih u0 v0).2, Mlo11, Mlo01,
       sn_inj]
     constructor
     · by_cases h1 : u0 = v0 <;> by_cases h2 : a = b <;> simp [h1, h2]
@@ -239,11 +241,11 @@ variable (p : Kˣ)
 /-- The raising contraction `(E y)(w) = ∑_v y(v) · (M_up^{⊗n})_{w v}[0, 1]`: the `(0,1)` entry of the
 coaction at the upper point. Only the words `v` that turn one letter `0` of `w` into `1` contribute. -/
 noncomputable def eSum (n : ℕ) (y : (Fin n → Fin 2) → K) (w : Fin n → Fin 2) : K :=
-  ∑ v, y v * tpow (Mup p) n w v 0 1
+  ∑ v, y v * coeff (tpow (Mup p) n w v) 0 1
 
 /-- The lowering contraction, the `(1,0)` entry at the lower point. -/
 noncomputable def fSum (n : ℕ) (y : (Fin n → Fin 2) → K) (w : Fin n → Fin 2) : K :=
-  ∑ v, y v * tpow (Mlo p) n w v 1 0
+  ∑ v, y v * coeff (tpow (Mlo p) n w v) 1 0
 
 theorem eSum_zero (y : (Fin 0 → Fin 2) → K) (w : Fin 0 → Fin 2) : eSum p 0 y w = 0 := by
   simp [eSum]
@@ -257,7 +259,7 @@ theorem eSum_sn {n : ℕ} (y : (Fin (n + 1) → Fin 2) → K) (u : Fin n → Fin
       (if c = 0 then y (sn u 1) else 0) + kap p c * eSum p n (fun v => y (sn v c)) u := by
   unfold eSum
   rw [sum_sn]
-  simp only [tpow_sn, Matrix.mul_apply, Fin.sum_univ_two, (tpowUp p n _ _).1, Mup01, Mup11]
+  simp only [tpow_sn, coeff_mul, Fin.sum_univ_two, (tpowUp p n _ _).1, Mup01, Mup11]
   rw [Finset.mul_sum]
   fin_cases c
   · simp [Finset.sum_add_distrib, mul_comm, mul_left_comm, add_comm]
@@ -269,7 +271,7 @@ theorem fSum_sn {n : ℕ} (y : (Fin (n + 1) → Fin 2) → K) (u : Fin n → Fin
       (if c = 1 then y (sn u 0) else 0) + kap p c * fSum p n (fun v => y (sn v c)) u := by
   unfold fSum
   rw [sum_sn]
-  simp only [tpow_sn, Matrix.mul_apply, Fin.sum_univ_two, (tpowLo p n _ _).1, Mlo10, Mlo00]
+  simp only [tpow_sn, coeff_mul, Fin.sum_univ_two, (tpowLo p n _ _).1, Mlo10, Mlo00]
   rw [Finset.mul_sum]
   fin_cases c
   · simp [mul_comm, mul_left_comm]
@@ -290,22 +292,24 @@ abbrev w0 : Fin 0 → Fin 2 := ![]
 `O(SU_p(2))`-comodule map `F : (K²)^{⊗0} = K → (K²)^{⊗N}` (an invariant vector `y = F(1)`), the
 coaction equation `∑_v y_v · M^{⊗N}_{w v} = y_w · 1`, pushed to the upper and lower points, has
 `(0,1)` and `(1,0)` entries `eSum y w = 0` and `fSum y w = 0`. -/
-theorem inv_eqs {N : ℕ} {F : Matrix (Fin N → Fin 2) (Fin 0 → Fin 2) K}
+theorem inv_eqs {N : ℕ} {F : ((Fin 0 → Fin 2) → K) →ₗ[K] ((Fin N → Fin 2) → K)}
     (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F) :
-    (∀ w, eSum p N (fun v => F v w0) w = 0) ∧ (∀ w, fSum p N (fun v => F v w0) w = 0) := by
+    (∀ w, eSum p N (fun v => coeff F v w0) w = 0) ∧ (∀ w, fSum p N (fun v => coeff F v w0) w = 0) := by
   have hu := isComod_map (upPt p) hF
   have hl := isComod_map (loPt p) hF
   rw [isComod_iff] at hu hl
   constructor
   · intro w
-    have h := congrFun (congrFun (hu w w0) 0) 1
-    simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, tpow_zero] at h
-    rw [eSum, ← h]
+    have h := congrArg (fun G => coeff G 0 1) (hu w w0)
+    simp only [coeff_sum, coeff_smul, tpow_zero, coeff_one] at h
+    rw [eSum]
+    refine h.symm.trans ?_
     simp
   · intro w
-    have h := congrFun (congrFun (hl w w0) 1) 0
-    simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, tpow_zero] at h
-    rw [fSum, ← h]
+    have h := congrArg (fun G => coeff G 1 0) (hl w w0)
+    simp only [coeff_sum, coeff_smul, tpow_zero, coeff_one] at h
+    rw [fSum]
+    refine h.symm.trans ?_
     simp
 
 end Invariants
@@ -486,6 +490,12 @@ end KeyLemma
 
 section CapRelU
 
+theorem capE00 (q : K) : capE q 0 0 = 0 := by simp [capE]
+theorem capE01 (q : K) : capE q 0 1 = 1 := by simp [capE]
+theorem capE10 (q : K) : capE q 1 0 = -Ring.inverse q := by simp [capE]
+theorem capE11 (q : K) : capE q 1 1 = 0 := by simp [capE]
+theorem cupX01 (q : K) : cupX q 0 1 = -q := by simp [cupX]
+
 theorem xupd_xupd {N : ℕ} (x : Fin N → Fin 2) (i : ℕ) (a b a' b' : Fin 2) :
     xupd (xupd x i a b) i a' b' = xupd x i a' b' := by
   funext j; simp only [xupd]; split_ifs <;> rfl
@@ -498,11 +508,13 @@ variable {q : K}
 
 /-- **`ρ(Uᵢ) y = 0` gives the cap relation at `i`.** Read the entry of `ρ(Uᵢ) y` at a word with
 `0 1` at `i, i+1`: it is `X[0,1] · (y(⋯01⋯) − q⁻¹ y(⋯10⋯))`, and `X[0,1] = −q` is a unit. -/
-theorem capRel_of_rhoU (hq : IsUnit q) {N : ℕ} (Y : Matrix (Fin N → Fin 2) (Fin 0 → Fin 2) K)
-    (h : ∀ i (hi : i + 1 < N), rho q (TLRect.U N i hi) * Y = 0) : CapRel q N (fun v => Y v w0) := by
+theorem capRel_of_rhoU (hq : IsUnit q) {N : ℕ}
+    (Y : ((Fin 0 → Fin 2) → K) →ₗ[K] ((Fin N → Fin 2) → K))
+    (h : ∀ i (hi : i + 1 < N), rhoL q (TLRect.U N i hi) ∘ₗ Y = 0) :
+    CapRel q N (fun v => coeff Y v w0) := by
   intro x i hi
-  have e := congrFun (congrFun (h i hi) (xupd x i 0 1)) w0
-  rw [Matrix.mul_apply] at e
+  have e := congrArg (fun G => coeff G (xupd x i 0 1) w0) (h i hi)
+  simp only [coeff_comp, coeff_rhoL, coeff_zero] at e
   simp_rw [rho_Ugen q hi, mul_ite, mul_one, mul_zero, ite_mul, zero_mul] at e
   have hc : ∀ y : Fin N → Fin 2, (∀ p ∈ offI N i, wordAt y p = wordAt (xupd x i 0 1) p) ↔
       (∀ p ∈ offI N i, wordAt (xupd x i 0 1) p = wordAt y p) :=
@@ -510,14 +522,12 @@ theorem capRel_of_rhoU (hq : IsUnit q) {N : ℕ} (Y : Matrix (Fin N → Fin 2) (
   simp only [hc] at e
   rw [sum_agree hi (xupd x i 0 1)
     (fun y => capE q (wordAt y i) (wordAt y (i + 1)) *
-      cupX q (wordAt (xupd x i 0 1) i) (wordAt (xupd x i 0 1) (i + 1)) * Y y w0)] at e
+      cupX q (wordAt (xupd x i 0 1) i) (wordAt (xupd x i 0 1) (i + 1)) * coeff Y y w0)] at e
   simp only [xupd_xupd, (wordAt_xupd_i _ hi _ _).1, (wordAt_xupd_i _ hi _ _).2,
-    Fin.sum_univ_two, capE, cupX] at e
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.zero_apply] at e
+    Fin.sum_univ_two, capE00, capE01, capE10, capE11, cupX01] at e
   simp only
   have hinv : Ring.inverse q * q = 1 := Ring.inverse_mul_cancel q hq
-  linear_combination e - (Y (xupd x i 1 0) w0) * hinv
+  linear_combination e - (coeff Y (xupd x i 1 0) w0) * hinv
 
 end CapRelU
 
@@ -619,7 +629,7 @@ theorem isComod_rhoM' {X Y : TLCat K δ} (f : X ⟶ Y) :
 
 include hq hδ in
 theorem rhoM_toEnd_mul (n : ℕ) (x y : TLFin K δ n) :
-    rhoM q (toEnd δ n (x * y)) = rhoM q (toEnd δ n x) * rhoM q (toEnd δ n y) := by
+    rhoM q (toEnd δ n (x * y)) = rhoM q (toEnd δ n x) ∘ₗ rhoM q (toEnd δ n y) := by
   rw [toEnd_mul, rhoM_comp hq hδ]
 
 include hq hδ hp in
@@ -635,7 +645,7 @@ Proof, by strong induction on `N`. Put `Y = ρ(p_n) y`, with `p_n` the Jones–W
 `Uᵢ = c ≫ u` through `N − 2` strands (`U_factor`), and `ρ(c) ρ(b) y` is an invariant on `N − 2`
 strands, a combination of cup diagrams by induction. -/
 theorem inv_full : ∀ N : ℕ, (∀ k < N, IsUnit (qint δ (k + 1))) →
-    ∀ F : Matrix (Fin N → Fin 2) (Fin 0 → Fin 2) K,
+    ∀ F : ((Fin 0 → Fin 2) → K) →ₗ[K] ((Fin N → Fin 2) → K),
       IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F →
         ∃ f : obj δ 0 ⟶ obj δ N, rhoM q f = F := by
   intro N
@@ -644,58 +654,59 @@ theorem inv_full : ∀ N : ℕ, (∀ k < N, IsUnit (qint δ (k + 1))) →
   intro hg F hF
   cases N with
   | zero =>
-    refine ⟨F w0 w0 • 𝟙 (obj δ 0), ?_⟩
+    refine ⟨coeff F w0 w0 • 𝟙 (obj δ 0), ?_⟩
     rw [rhoM_smul, rhoM_id]
-    ext x y
+    refine ext_coeff fun x y => ?_
     rw [Subsingleton.elim x w0, Subsingleton.elim y w0]
     simp
   | succ n =>
     have spec := jw_spec_of_isUnit δ n (fun k hk => hg k (by omega))
-    have hY : IsComod _ (oqMatrix p) (rhoM q (toEnd δ n (jw δ n)) * F) :=
+    have hY : IsComod _ (oqMatrix p) (rhoM q (toEnd δ n (jw δ n)) ∘ₗ F) :=
       isComod_mul hF (isComod_rhoM' hq hδ hp _)
     have hU : ∀ i (hi : i + 1 < n + 1),
-        rho q (TLRect.U (n + 1) i hi) * (rhoM q (toEnd δ n (jw δ n)) * F) = 0 := by
+        rhoL q (TLRect.U (n + 1) i hi) ∘ₗ (rhoM q (toEnd δ n (jw δ n)) ∘ₗ F) = 0 := by
       intro i hi
-      have e1 : rho q (TLRect.U (n + 1) i hi) =
+      have e1 : rhoL q (TLRect.U (n + 1) i hi) =
           rhoM q (toEnd δ n (e K δ adjFin ⟨i, by omega⟩)) := by
         rw [toEnd_e, rhoM_dg]
-      rw [e1, ← Matrix.mul_assoc, ← rhoM_toEnd_mul hq hδ, spec.2.1, map_zero, rhoM_zero,
-        Matrix.zero_mul]
+      rw [e1, ← LinearMap.comp_assoc, ← rhoM_toEnd_mul hq hδ, spec.2.1, map_zero, rhoM_zero,
+        LinearMap.zero_comp]
     have hcap := capRel_of_rhoU hq _ hU
     obtain ⟨hE, hF'⟩ := inv_eqs hY
     have hs : ∀ k ≤ n, IsUnit (qs q (k + 1)) := fun k hk => isUnit_qs hq hδ (hg k (by omega))
     have hY0 := eq_zero_of_inv (pinv_eq hq hp) _ hs hcap hE hF'
-    have hY0' : rhoM q (toEnd δ n (jw δ n)) * F = 0 := by
-      ext v w; rw [Subsingleton.elim w w0]; exact hY0 v
+    have hY0' : rhoM q (toEnd δ n (jw δ n)) ∘ₗ F = 0 := by
+      refine ext_coeff fun v w => ?_
+      rw [Subsingleton.elim w w0, coeff_zero]; exact hY0 v
     have hideal : ∀ x ∈ genIdeal K δ adjFin, ∃ f : obj δ 0 ⟶ obj δ (n + 1),
-        rhoM q f = rhoM q (toEnd δ n x) * F := by
+        rhoM q f = rhoM q (toEnd δ n x) ∘ₗ F := by
       intro x hx
       induction hx using Submodule.span_induction with
       | mem z hz =>
         obtain ⟨a, b, i, rfl⟩ := hz
         obtain ⟨c, u, hcu⟩ := U_factor (δ := δ) (n + 1) i.val (by omega)
-        have hG : IsComod _ (oqMatrix p) (rhoM q c * (rhoM q (toEnd δ n b) * F)) :=
+        have hG : IsComod _ (oqMatrix p) (rhoM q c ∘ₗ (rhoM q (toEnd δ n b) ∘ₗ F)) :=
           isComod_mul (isComod_mul hF (isComod_rhoM' hq hδ hp _)) (isComod_rhoM' hq hδ hp c)
         obtain ⟨g, hg'⟩ := ih (n + 1 - 2) (by omega) (fun k hk => hg k (by omega)) _ hG
         refine ⟨g ≫ u ≫ toEnd δ n a, ?_⟩
-        have hgen : rhoM q (gen δ n i) = rhoM q u * rhoM q c := by
+        have hgen : rhoM q (gen δ n i) = rhoM q u ∘ₗ rhoM q c := by
           rw [← rhoM_comp hq hδ, hcu]
         rw [rhoM_comp hq hδ, rhoM_comp hq hδ, hg', rhoM_toEnd_mul hq hδ, rhoM_toEnd_mul hq hδ,
           toEnd_e, hgen]
-        simp only [Matrix.mul_assoc]
-      | zero => exact ⟨0, by rw [rhoM_zero, map_zero, rhoM_zero, Matrix.zero_mul]⟩
+        simp only [LinearMap.comp_assoc]
+      | zero => exact ⟨0, by rw [rhoM_zero, map_zero, rhoM_zero, LinearMap.zero_comp]⟩
       | add x y _ _ hx hy =>
         obtain ⟨f1, h1⟩ := hx
         obtain ⟨f2, h2⟩ := hy
-        exact ⟨f1 + f2, by rw [rhoM_add, h1, h2, map_add, rhoM_add, Matrix.add_mul]⟩
+        exact ⟨f1 + f2, by rw [rhoM_add, h1, h2, map_add, rhoM_add, LinearMap.add_comp]⟩
       | smul r x _ hx =>
         obtain ⟨f1, h1⟩ := hx
-        exact ⟨r • f1, by rw [rhoM_smul, h1, map_smul, rhoM_smul, Matrix.smul_mul]⟩
+        exact ⟨r • f1, by rw [rhoM_smul, h1, map_smul, rhoM_smul, LinearMap.smul_comp]⟩
     obtain ⟨f, hf⟩ := hideal _ spec.2.2.2.1
     refine ⟨f, ?_⟩
-    have hsum : rhoM q (toEnd δ n (1 - jw δ n)) + rhoM q (toEnd δ n (jw δ n)) = 1 := by
+    have hsum : rhoM q (toEnd δ n (1 - jw δ n)) + rhoM q (toEnd δ n (jw δ n)) = LinearMap.id := by
       rw [← rhoM_add, ← map_add (toEnd δ n), sub_add_cancel, toEnd_one, rhoM_id]
-    rw [hf, eq_sub_of_add_eq hsum, Matrix.sub_mul, hY0', sub_zero, Matrix.one_mul]
+    rw [hf, eq_sub_of_add_eq hsum, LinearMap.sub_comp, hY0', sub_zero, LinearMap.id_comp]
 
 end Invariant
 
@@ -703,39 +714,38 @@ end Invariant
 
 section Bend
 
-/-- `F ⊗ 1`: a through strand added on the right. -/
-def addR {n m : ℕ} (F : Matrix (Fin m → Fin 2) (Fin n → Fin 2) K) :
-    Matrix (Fin (m + 1) → Fin 2) (Fin (n + 1) → Fin 2) K :=
-  Matrix.of fun x y => F (Fin.init x) (Fin.init y) * if y (Fin.last n) = x (Fin.last m) then 1 else 0
-
-theorem addR_sn {n m : ℕ} (F : Matrix (Fin m → Fin 2) (Fin n → Fin 2) K) (u : Fin m → Fin 2)
-    (v : Fin n → Fin 2) (a b : Fin 2) :
-    addR F (sn u a) (sn v b) = F u v * if b = a then 1 else 0 := by
-  simp [addR]
+/-- The coefficients of `F ⊗ 1 = addR F` on words split as `u a`. -/
+theorem addR_sn {n m : ℕ} (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K))
+    (u : Fin m → Fin 2) (v : Fin n → Fin 2) (a b : Fin 2) :
+    coeff (addR F) (sn u a) (sn v b) = coeff F u v * if b = a then 1 else 0 := by
+  simp [coeff_addR]
 
 variable {q : K}
 
 /-- The bent map `(F ⊗ 1) ∘ (1ₙ ⊗ ∪)` on words: the last input of `F` is fed through the cup. -/
-theorem bend_apply (hq : IsUnit q) {n m : ℕ} (F : Matrix (Fin m → Fin 2) (Fin (n + 1) → Fin 2) K)
+theorem bend_apply (hq : IsUnit q) {n m : ℕ}
+    (F : ((Fin (n + 1) → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K))
     (u : Fin m → Fin 2) (c : Fin 2) (x : Fin n → Fin 2) :
-    (addR F * rho q (TLRect.Cup n)) (sn u c) x = ∑ a, F u (sn x a) * cupX q a c := by
-  rw [Matrix.mul_apply, sum_sn, sum_sn]
-  simp only [addR_sn, rho_Cup_sn q hq]
+    coeff (addR F ∘ₗ rhoL q (TLRect.Cup n)) (sn u c) x = ∑ a, coeff F u (sn x a) * cupX q a c := by
+  rw [coeff_comp, sum_sn, sum_sn]
+  simp only [addR_sn, coeff_rhoL, rho_Cup_sn q hq]
   simp [Fin.sum_univ_two]
 
 /-- **The zigzag identity.** Bending the last input strand to the output and back gives `F`:
-`(1ₘ ⊗ ∩) ∘ ((F ⊗ 1) ∘ (1ₙ ⊗ ∪) ⊗ 1) = F`. On words this is the matrix identity
-`cupX · capE = 1` (`((0, −q), (1, 0)) · ((0, 1), (−q⁻¹, 0)) = 1`). -/
-theorem zigzag (hq : IsUnit q) {n m : ℕ} (F : Matrix (Fin m → Fin 2) (Fin (n + 1) → Fin 2) K) :
-    rho q (TLRect.Cap m) * addR (addR F * rho q (TLRect.Cup n)) = F := by
-  ext u y
+`(1ₘ ⊗ ∩) ∘ ((F ⊗ 1) ∘ (1ₙ ⊗ ∪) ⊗ 1) = F`. On words this is the identity
+`∑_b X[a, b] E[b, c] = δ_{a c}` between the cup tensor and the cap form
+(`X = ((0, −q), (1, 0))`, `E = ((0, 1), (−q⁻¹, 0))`). -/
+theorem zigzag (hq : IsUnit q) {n m : ℕ}
+    (F : ((Fin (n + 1) → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K)) :
+    rhoL q (TLRect.Cap m) ∘ₗ addR (addR F ∘ₗ rhoL q (TLRect.Cup n)) = F := by
+  refine ext_coeff fun u y => ?_
   obtain ⟨x, c, rfl⟩ := exists_sn y
-  rw [Matrix.mul_apply, sum_sn, sum_sn]
-  simp only [rho_Cap_sn, addR_sn, bend_apply hq]
+  rw [coeff_comp, sum_sn, sum_sn]
+  simp only [coeff_rhoL, rho_Cap_sn, addR_sn, bend_apply hq]
   have hr : Ring.inverse q * q = 1 := Ring.inverse_mul_cancel q hq
   fin_cases c
   · simp [Fin.sum_univ_two, capE, cupX]
-    linear_combination F u (sn x 0) * hr
+    linear_combination coeff F u (sn x 0) * hr
   · simp [Fin.sum_univ_two, capE, cupX]
 
 end Bend
@@ -759,7 +769,7 @@ Proof: induction on `n`. For `n = 0` this is `inv_full`. For `n + 1`, bend the l
 the output, `F' = (F ⊗ 1) ∘ (1 ⊗ ∪) : n → m + 1`, still a comodule map; by induction `F' = ρ(f')`;
 and `F = (1 ⊗ ∩) ∘ (F' ⊗ 1) = ρ((f' ⊔ |) ≫ ∩)` by the zigzag identity. -/
 theorem rhoM_full : ∀ n m : ℕ, (∀ k < n + m, IsUnit (qint δ (k + 1))) →
-    ∀ F : Matrix (Fin m → Fin 2) (Fin n → Fin 2) K,
+    ∀ F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K),
       IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F →
         ∃ f : obj δ n ⟶ obj δ m, rhoM q f = F := by
   intro n
@@ -770,32 +780,31 @@ theorem rhoM_full : ∀ n m : ℕ, (∀ k < n + m, IsUnit (qint δ (k + 1))) →
   | succ n ih =>
     intro m hg F hF
     have hB : IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p)
-        (addR F * rho q (TLRect.Cup n)) :=
+        (addR F ∘ₗ rhoL q (TLRect.Cup n)) :=
       isComod_mul (isComod_rho_oqSU2 hq hp _) (isComod_addStrand hF)
     obtain ⟨f', hf'⟩ := ih (m + 1) (fun k hk => hg k (by omega)) _ hB
     refine ⟨addMap δ f' ≫ dg (TLRect.Cap m), ?_⟩
-    have h1 : rhoM q (addMap δ f') = addR (addR F * rho q (TLRect.Cup n)) := by
-      ext x y
-      rw [rhoM_addMap, hf']
-      rfl
+    have h1 : rhoM q (addMap δ f') = addR (addR F ∘ₗ rhoL q (TLRect.Cup n)) := by
+      rw [← hf']
+      exact rhoM_addStrand q f'
     rw [rhoM_comp hq hδ, rhoM_dg, h1, zigzag hq]
 
 include hq hδ hp in
 /-- **Fullness, span form.** Under the hypotheses of `rhoM_full`, every `O(SU_p(2))`-comodule map
-`(K²)^{⊗n} → (K²)^{⊗m}` is a `K`-linear combination of the matrices `ρ(d)` of the Temperley–Lieb
+`(K²)^{⊗n} → (K²)^{⊗m}` is a `K`-linear combination of the linear maps `ρ(d)` of the Temperley–Lieb
 diagrams `d : n → m`. -/
 theorem mem_span_rho (n m : ℕ) (hg : ∀ k < n + m, IsUnit (qint δ (k + 1)))
-    (F : Matrix (Fin m → Fin 2) (Fin n → Fin 2) K)
+    (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K))
     (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F) :
-    F ∈ Submodule.span K (Set.range (rho q : TLDiagram n m → _)) := by
+    F ∈ Submodule.span K (Set.range (rhoL q : TLDiagram n m → _)) := by
   obtain ⟨f, rfl⟩ := rhoM_full hq hδ hp n m hg F hF
   exact Submodule.sum_mem _ fun d _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨d, rfl⟩)
 
 include hq hδ hp in
-/-- **Fullness, iff form.** A matrix is an `O(SU_p(2))`-comodule map exactly when it is `ρ` of a
+/-- **Fullness, iff form.** A linear map is an `O(SU_p(2))`-comodule map exactly when it is `ρ` of a
 morphism of `TLCat K δ` (one direction is M8, the other `rhoM_full`). -/
 theorem isComod_iff_exists (n m : ℕ) (hg : ∀ k < n + m, IsUnit (qint δ (k + 1)))
-    (F : Matrix (Fin m → Fin 2) (Fin n → Fin 2) K) :
+    (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K)) :
     IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F ↔
       ∃ f : obj δ n ⟶ obj δ m, rhoM q f = F :=
   ⟨rhoM_full hq hδ hp n m hg F, fun ⟨f, hf⟩ => hf ▸ isComod_rhoM' hq hδ hp f⟩
@@ -814,16 +823,16 @@ theorem isUnit_qint_two (k : ℕ) : IsUnit (qint (-((2 : ℚ) + Ring.inverse 2))
 
 /-- Fullness at `q = 2` over `ℚ`: every `O(SU_{1/2}(2))`-comodule map
 `(ℚ²)^{⊗n} → (ℚ²)^{⊗m}` is a combination of Temperley–Lieb diagrams. -/
-example (n m : ℕ) (F : Matrix (Fin m → Fin 2) (Fin n → Fin 2) ℚ)
+example (n m : ℕ) (F : ((Fin n → Fin 2) → ℚ) →ₗ[ℚ] ((Fin m → Fin 2) → ℚ))
     (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 ℚ (Units.mk0 (Ring.inverse 2) (by norm_num)))
       (oqMatrix _) F) :
-    F ∈ Submodule.span ℚ (Set.range (rho (2 : ℚ) : TLDiagram n m → _)) :=
+    F ∈ Submodule.span ℚ (Set.range (rhoL (2 : ℚ) : TLDiagram n m → _)) :=
   mem_span_rho (q := (2 : ℚ)) (by norm_num) rfl rfl n m (fun k _ => isUnit_qint_two k) F hF
 
 /-- The hypothesis is met: at `q = 2` the cup `0 → 2` is an invariant, and fullness returns a
 morphism of `TLCat` whose `ρ` is it. -/
 example : ∃ f : obj (-((2 : ℚ) + Ring.inverse 2)) 0 ⟶ obj _ 2,
-    rhoM (2 : ℚ) f = rho (2 : ℚ) (TLRect.Cup 0) :=
+    rhoM (2 : ℚ) f = rhoL (2 : ℚ) (TLRect.Cup 0) :=
   rhoM_full (q := (2 : ℚ)) (by norm_num) rfl (p := Units.mk0 (Ring.inverse 2) (by norm_num)) rfl
     0 2 (fun k _ => isUnit_qint_two k) _ (isComod_rho_oqSU2 (by norm_num) rfl _)
 

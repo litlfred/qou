@@ -9,12 +9,15 @@ import Mathlib.CategoryTheory.Linear.LinearFunctor
 /-!
 # The fibre functor `ρ : TLCat K δ ⥤ ModuleCat K` (milestone M7)
 
-The corpus matrix `RTL.rho q d` of a rectangular Temperley–Lieb diagram (a
-product of cap weights `capE q` and cup weights `cupX q`, one per arc) assembles
-into a `K`-linear functor from the diagram category `TLCat K δ` to `K`-modules,
-sending `n` to `(K²)^{⊗n}` (realised as `(Fin n → Fin 2) → K`).
+The corpus weights `RTL.rho q d x y` of a rectangular Temperley–Lieb diagram (a
+product of cap weights `capE q` and cup weights `cupX q`, one per arc) are the
+coefficients, on the word basis, of a `K`-linear map `rhoL q d : (K²)^{⊗n} → (K²)^{⊗m}`
+(`(K²)^{⊗n}` realised as the free module `(Fin n → Fin 2) → K`, `ofCoeff`/`coeff`).
+These maps assemble into a `K`-linear functor from the diagram category `TLCat K δ`
+to `K`-modules. Every statement is about linear maps and their composition; word
+coefficients occur only inside proofs.
 
-The single hypothesis tying the category to the matrices is the loop value:
+The single hypothesis tying the category to the linear maps is the loop value:
 `hq : IsUnit q` and `hδ : δ = -(q + Ring.inverse q)`. It holds because a closed
 loop evaluates to `Σ_{a,b} capE(a,b)·cupX(b,a) = -(q + q⁻¹)`, so every loop
 removed by diagram composition is paid for by exactly the scalar `δ` that
@@ -23,7 +26,7 @@ removed by diagram composition is paid for by exactly the scalar `δ` that
 ## Main statements
 
 * `rho_comp` — for `d1.comp d2 = some (e, L)`,
-  `rho q d2 * rho q d1 = (-(q + Ring.inverse q)) ^ L • rho q e`, over any
+  `rhoL q d2 ∘ₗ rhoL q d1 = (-(q + Ring.inverse q)) ^ L • rhoL q e`, over any
   commutative ring with `q` a unit. Proof: generators first (a `U` on the
   left contracts two arcs or closes a loop; a `Cap` on the left inserts one
   arc), then square diagrams through the `toEnd` range, then rectangular ones
@@ -35,8 +38,8 @@ removed by diagram composition is paid for by exactly the scalar `δ` that
   is a domain: the square case is the corpus `RTL.Inj.rho_linearIndependent`;
   a rectangular hom is bent to a square one by a `Cap`/`Cup`, which is
   injective on the diagram basis (`capD_injective`, `cupD_injective`).
-* `rho_addD`, `rhoM_addStrand` — `ρ(f ⊔ |) = ρ(f) ⊗ 1` up to the reindexing
-  `splitW` of the last tensor factor.
+* `rho_addD`, `rhoM_addStrand` — `ρ(f ⊔ |) = ρ(f) ⊗ 1`, where `addR F` is `F ⊗ 1` on
+  words: `F` on the first letters, the identity on the last one (`addR_apply`).
 
 No R-matrix or vertex operator is assumed to commute with anything; only
 Temperley–Lieb diagrams occur.
@@ -348,7 +351,113 @@ theorem Wt_loop (q : K) {T n i : ℕ} (π : ℕ → ℕ) (hI : IsInvol T π) (hi
   simp only [Finset.mul_sum, Finset.sum_mul]
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
 
-/-! ## ρ of the identity and of `Uᵢ`; stacking `Uᵢ` under a diagram, on matrices -/
+/-! ## Linear maps on the word basis
+
+The tensor power `(K²)^{⊗n}` is modelled as `(Fin n → Fin 2) → K`, a free module whose basis
+vectors are the words, `e_y = Pi.single y 1`. A `K`-linear map between two such modules is given
+by its coefficients on the words: `ofCoeff c` sends `e_y` to `∑_x c x y e_x`, and `coeff F x y`
+reads `F e_y` at `x`; the two are inverse (`coeff_ofCoeff`, `ofCoeff_coeff`), composition of
+maps is the contraction of coefficients (`coeff_comp`), and two maps are equal once their
+coefficients are (`ext_coeff`). Every statement below is about linear maps; coefficients appear
+only inside proofs and in the corpus weights `rho q d x y`. -/
+
+section Coeff
+
+variable {α β γ : Type*} [Fintype β] [DecidableEq β]
+
+/-- The `K`-linear map `(β → K) → (α → K)` with coefficient `c x y` on the basis words:
+`e_y ↦ ∑_x c x y e_x`. -/
+noncomputable def ofCoeff (c : α → β → K) : (β → K) →ₗ[K] (α → K) where
+  toFun v x := ∑ y, c x y * v y
+  map_add' v w := by funext x; simp [mul_add, Finset.sum_add_distrib]
+  map_smul' r v := by funext x; simp [Finset.mul_sum, mul_left_comm]
+
+/-- The coefficient of a linear map at the basis words: `F e_y` read at `x`. -/
+def coeff (F : (β → K) →ₗ[K] (α → K)) (x : α) (y : β) : K := F (Pi.single y 1) x
+
+omit [DecidableEq β] in
+theorem ofCoeff_apply (c : α → β → K) (v : β → K) (x : α) :
+    ofCoeff c v x = ∑ y, c x y * v y := rfl
+
+@[simp] theorem coeff_ofCoeff (c : α → β → K) (x : α) (y : β) : coeff (ofCoeff c) x y = c x y := by
+  simp [coeff, ofCoeff_apply, Pi.single_apply]
+
+/-- A vector is the combination of the basis words with its own values as coefficients. -/
+theorem vec_eq_sum (v : β → K) : v = ∑ y, v y • Pi.single y 1 := by
+  funext x; simp [Finset.sum_apply, Pi.single_apply]
+
+/-- Two linear maps with the same coefficients are equal. -/
+theorem ext_coeff {F G : (β → K) →ₗ[K] (α → K)} (h : ∀ x y, coeff F x y = coeff G x y) : F = G :=
+  LinearMap.pi_ext' fun y => LinearMap.ext_ring (funext fun x => h x y)
+
+theorem apply_eq_sum (F : (β → K) →ₗ[K] (α → K)) (v : β → K) (x : α) :
+    F v x = ∑ y, coeff F x y * v y := by
+  conv_lhs => rw [vec_eq_sum v]
+  simp [map_sum, map_smul, Finset.sum_apply, coeff, mul_comm]
+
+@[simp] theorem ofCoeff_coeff (F : (β → K) →ₗ[K] (α → K)) : ofCoeff (coeff F) = F :=
+  ext_coeff fun x y => coeff_ofCoeff _ x y
+
+/-- **Composition is contraction of coefficients.** -/
+theorem coeff_comp [Fintype γ] [DecidableEq γ] (F : (β → K) →ₗ[K] (α → K))
+    (G : (γ → K) →ₗ[K] (β → K)) (x : α) (z : γ) :
+    coeff (F ∘ₗ G) x z = ∑ y, coeff F x y * coeff G y z := by
+  rw [coeff, LinearMap.comp_apply, apply_eq_sum]; rfl
+
+omit [Fintype β] in
+@[simp] theorem coeff_add (F G : (β → K) →ₗ[K] (α → K)) (x : α) (y : β) :
+    coeff (F + G) x y = coeff F x y + coeff G x y := rfl
+
+omit [Fintype β] in
+@[simp] theorem coeff_sub (F G : (β → K) →ₗ[K] (α → K)) (x : α) (y : β) :
+    coeff (F - G) x y = coeff F x y - coeff G x y := rfl
+
+omit [Fintype β] in
+@[simp] theorem coeff_smul (r : K) (F : (β → K) →ₗ[K] (α → K)) (x : α) (y : β) :
+    coeff (r • F) x y = r * coeff F x y := rfl
+
+omit [Fintype β] in
+@[simp] theorem coeff_zero (x : α) (y : β) : coeff (0 : (β → K) →ₗ[K] (α → K)) x y = 0 := rfl
+
+omit [Fintype β] in
+@[simp] theorem coeff_sum {ι : Type*} (s : Finset ι) (F : ι → (β → K) →ₗ[K] (α → K)) (x : α)
+    (y : β) : coeff (∑ i ∈ s, F i) x y = ∑ i ∈ s, coeff (F i) x y := by
+  simp [coeff, LinearMap.sum_apply, Finset.sum_apply]
+
+omit [Fintype β] in
+@[simp] theorem coeff_id (x y : β) :
+    coeff (LinearMap.id : (β → K) →ₗ[K] (β → K)) x y = if x = y then 1 else 0 := by
+  simp [coeff, Pi.single_apply]
+
+/-- In `Module.End`, multiplication is composition. -/
+theorem coeff_mul (F G : Module.End K (β → K)) (x z : β) :
+    coeff (F * G) x z = ∑ y, coeff F x y * coeff G y z := coeff_comp F G x z
+
+omit [Fintype β] in
+@[simp] theorem coeff_one (x y : β) :
+    coeff (1 : Module.End K (β → K)) x y = if x = y then 1 else 0 := by
+  simp [coeff, Pi.single_apply]
+
+/-- A sum of linear maps, composed on the right. -/
+theorem sum_comp {ι M N P : Type*} [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P]
+    [Module K M] [Module K N] [Module K P] (s : Finset ι) (F : ι → N →ₗ[K] P) (G : M →ₗ[K] N) :
+    (∑ i ∈ s, F i) ∘ₗ G = ∑ i ∈ s, F i ∘ₗ G := by
+  ext v; simp [LinearMap.sum_apply]
+
+end Coeff
+
+/-- **ρ of a diagram as a linear map** `(K²)^{⊗n} → (K²)^{⊗m}`: the map whose coefficient at the
+words `(x, y)` is the corpus weight `rho q d x y` (a product of cap weights, cup weights and
+Kronecker deltas, one per arc). -/
+noncomputable def rhoL (q : K) {n m : ℕ} (d : TLDiagram n m) :
+    ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K) :=
+  ofCoeff (rho q d)
+
+@[simp] theorem coeff_rhoL (q : K) {n m : ℕ} (d : TLDiagram n m) (x : Fin m → Fin 2)
+    (y : Fin n → Fin 2) : coeff (rhoL q d) x y = rho q d x y :=
+  coeff_ofCoeff _ x y
+
+/-! ## ρ of the identity and of `Uᵢ`; stacking `Uᵢ` under a diagram -/
 
 theorem wordAt_of_lt {m : ℕ} (x : Fin m → Fin 2) {p : ℕ} (hp : p < m) : wordAt x p = x ⟨p, hp⟩ := by
   simp [wordAt, hp]
@@ -368,10 +477,10 @@ theorem forall_wordAt_iff {n : ℕ} (x y : Fin n → Fin 2) :
     rwa [wordAt_of_lt y j.isLt, wordAt_of_lt x j.isLt, eq_comm] at this
   · rintro rfl p _; rfl
 
-/-- **ρ of the identity diagram is the identity matrix**: every arc is a through strand from
-bottom `p` to top `p`, whose weight is the Kronecker delta. -/
-theorem rho_id (q : K) (n : ℕ) : rho q (TLDiagram.id n) = 1 := by
-  ext x y
+/-- The weights of the identity diagram: every arc is a through strand from bottom `p` to top `p`,
+whose weight is the Kronecker delta. -/
+theorem rho_id_apply (q : K) (n : ℕ) (x y : Fin n → Fin 2) :
+    rho q (TLDiagram.id n) x y = if x = y then 1 else 0 := by
   rw [rho_eq_Wt, Wt_congr q (π' := fun p => n + n - 1 - p) (fun p hp => partner_id hp)]
   unfold Wt
   rw [Finset.prod_range_add]
@@ -386,8 +495,12 @@ theorem rho_id (q : K) (n : ℕ) : rho q (TLDiagram.id n) = 1 := by
     unfold arcW
     rw [if_neg (by omega), if_neg (by omega), lab_of_lt x y hp', lab_of_ge x y (by omega),
       show n + n - 1 - (n + n - 1 - p) = p by omega]
-  rw [Finset.prod_congr rfl hbot, Finset.prod_boole, Matrix.one_apply]
+  rw [Finset.prod_congr rfl hbot, Finset.prod_boole]
   simp only [forall_wordAt_iff]
+
+/-- **ρ of the identity diagram is the identity map.** -/
+theorem rho_id (q : K) (n : ℕ) : rhoL q (TLDiagram.id n) = LinearMap.id :=
+  ext_coeff fun x y => by rw [coeff_rhoL, rho_id_apply, coeff_id]
 
 
 /-- The bottom positions other than `i`, `i + 1`. -/
@@ -499,15 +612,16 @@ theorem lab_xupd {N m : ℕ} (z : Fin m → Fin 2) (y : Fin N → Fin 2) (i : �
   · simp only [hp, if_true]
   · simp only [hp, if_false, if_neg (show p ≠ i by omega), if_neg (show p ≠ i + 1 by omega)]
 
-/-- **Stacking `Uᵢ` under a diagram, on matrices.** `ρ(d) ρ(Uᵢ) = δ^L ρ(e)` when `Uᵢ` followed by
+/-- **Stacking `Uᵢ` under a diagram.** `ρ(d) ∘ ρ(Uᵢ) = δ^L ρ(e)` when `Uᵢ` followed by
 `d` is `e` with `L` loops, `δ = −(q + q⁻¹)`. Summing out the middle word leaves the two letters
 under the cup of `Uᵢ` free (`sum_agree`); the weight identities `Wt_loop` (the cup meets a cap of
 `d`: one loop) and `Wt_swap` (it does not: two arcs of `d` are joined by a zigzag) finish. -/
 theorem rho_U_left (q : K) (hq : IsUnit q) {N m i : ℕ} (h : i + 1 < N) (d : TLDiagram N m)
     {e : TLDiagram N m} {L : ℕ} (he : (TLRect.U N i h).comp d = some (e, L)) :
-    rho q d * rho q (TLRect.U N i h) = (-(q + Ring.inverse q)) ^ L • rho q e := by
-  ext z y
-  rw [Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul]
+    rhoL q d ∘ₗ rhoL q (TLRect.U N i h) = (-(q + Ring.inverse q)) ^ L • rhoL q e := by
+  refine ext_coeff fun z y => ?_
+  rw [coeff_comp, coeff_smul]
+  simp only [coeff_rhoL]
   have hsum : ∑ x, rho q d z x * rho q (TLRect.U N i h) x y =
       capE q (lab z y i) (lab z y (i + 1)) *
         ∑ a, ∑ b, cupX q a b * Wt q (N + m) N (partner d.w) (upd (lab z y) i a b) := by
@@ -618,13 +732,15 @@ others. -/
 theorem rho_Cap (q : K) (N : ℕ) (x : Fin N → Fin 2) (y : Fin (N + 2) → Fin 2) :
     rho q (TLRect.Cap N) x y =
       (if x = restr y then 1 else 0) * capE q (wordAt y N) (wordAt y (N + 1)) := by
-  rw [Cap_eq_capD, rho_capD, rho_id, Matrix.one_apply]
+  rw [Cap_eq_capD, rho_capD, rho_id_apply]
 
-/-- **Stacking a diagram on the cap, on matrices**: `ρ(D) ρ(∩) = ρ(D ⊔ ∩)`. -/
+/-- **Stacking a diagram on the cap**: `ρ(D) ∘ ρ(∩) = ρ(D ⊔ ∩)`. -/
 theorem rho_mul_Cap (q : K) {N k : ℕ} (D : TLDiagram N k) :
-    rho q D * rho q (TLRect.Cap N) = rho q (capD D) := by
-  ext z y
-  rw [Matrix.mul_apply, rho_capD]
+    rhoL q D ∘ₗ rhoL q (TLRect.Cap N) = rhoL q (capD D) := by
+  refine ext_coeff fun z y => ?_
+  rw [coeff_comp]
+  simp only [coeff_rhoL]
+  rw [rho_capD]
   simp_rw [rho_Cap, ← mul_assoc, mul_ite, mul_one, mul_zero, ite_mul, zero_mul]
   rw [Finset.sum_ite_eq' Finset.univ (restr y), if_pos (Finset.mem_univ _)]
 
@@ -705,12 +821,17 @@ theorem Cap_comp (N : ℕ) {k : ℕ} (D : TLDiagram N k) :
 section Morphisms
 variable (q : K) {δ : K}
 
-/-- ρ extended linearly to the morphisms of `TLCat K δ`. -/
+/-- ρ extended linearly to the morphisms of `TLCat K δ`: the linear map
+`∑_d f(d) ρ(d) : (K²)^{⊗X.n} → (K²)^{⊗Y.n}`. -/
 noncomputable def rhoM {X Y : TLCat K δ} (f : X ⟶ Y) :
-    Matrix (Fin Y.n → Fin 2) (Fin X.n → Fin 2) K :=
-  ∑ d : TLDiagram X.n Y.n, f d • rho q d
+    ((Fin X.n → Fin 2) → K) →ₗ[K] ((Fin Y.n → Fin 2) → K) :=
+  ∑ d : TLDiagram X.n Y.n, f d • rhoL q d
 
-theorem rhoM_dg {n m : ℕ} (d : TLDiagram n m) : rhoM q (dg (δ := δ) d) = rho q d := by
+theorem coeff_rhoM {X Y : TLCat K δ} (f : X ⟶ Y) (x : Fin Y.n → Fin 2) (y : Fin X.n → Fin 2) :
+    coeff (rhoM q f) x y = ∑ d, f d * rho q d x y := by
+  simp [rhoM]
+
+theorem rhoM_dg {n m : ℕ} (d : TLDiagram n m) : rhoM q (dg (δ := δ) d) = rhoL q d := by
   unfold rhoM
   simp_rw [dg_apply, ite_smul, one_smul, zero_smul]
   rw [Finset.sum_ite_eq' Finset.univ d, if_pos (Finset.mem_univ _)]
@@ -735,24 +856,24 @@ theorem rhoM_sum {X Y : TLCat K δ} {ι : Type*} [DecidableEq ι] (s : Finset ι
   | empty => simp [rhoM_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, rhoM_add, ih]
 
-theorem rhoM_id (n : ℕ) : rhoM q (𝟙 (obj δ n)) = 1 := by
+theorem rhoM_id (n : ℕ) : rhoM q (𝟙 (obj δ n)) = LinearMap.id := by
   rw [id_eq_dg, rhoM_dg, rho_id]
 
 /-- `f` is **good** if ρ is multiplicative on every composite starting with `f`. -/
 def Good {X Y : TLCat K δ} (f : X ⟶ Y) : Prop :=
-  ∀ (Z : TLCat K δ) (g : Y ⟶ Z), rhoM q (f ≫ g) = rhoM q g * rhoM q f
+  ∀ (Z : TLCat K δ) (g : Y ⟶ Z), rhoM q (f ≫ g) = rhoM q g ∘ₗ rhoM q f
 
 variable {q}
 
 theorem good_add {X Y : TLCat K δ} {f f' : X ⟶ Y} (hf : Good q f) (hf' : Good q f') :
     Good q (f + f') := fun Z g => by
-  rw [Preadditive.add_comp, rhoM_add, rhoM_add, hf, hf', Matrix.mul_add]
+  rw [Preadditive.add_comp, rhoM_add, rhoM_add, hf, hf', LinearMap.comp_add]
 
 theorem good_smul {X Y : TLCat K δ} (r : K) {f : X ⟶ Y} (hf : Good q f) : Good q (r • f) :=
-  fun Z g => by rw [Linear.smul_comp, rhoM_smul, rhoM_smul, hf, Matrix.mul_smul]
+  fun Z g => by rw [Linear.smul_comp, rhoM_smul, rhoM_smul, hf, LinearMap.comp_smul]
 
 theorem good_zero {X Y : TLCat K δ} : Good q (0 : X ⟶ Y) := fun Z g => by
-  rw [Limits.zero_comp, rhoM_zero, rhoM_zero, Matrix.mul_zero]
+  rw [Limits.zero_comp, rhoM_zero, rhoM_zero, LinearMap.comp_zero]
 
 theorem good_sum {X Y : TLCat K δ} {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → (X ⟶ Y))
     (hf : ∀ j ∈ s, Good q (f j)) : Good q (∑ j ∈ s, f j) := by
@@ -765,10 +886,10 @@ theorem good_sum {X Y : TLCat K δ} {ι : Type*} [DecidableEq ι] (s : Finset ι
 
 theorem good_comp {X Y Z : TLCat K δ} {f : X ⟶ Y} {f' : Y ⟶ Z} (hf : Good q f) (hf' : Good q f') :
     Good q (f ≫ f') := fun W g => by
-  rw [Category.assoc, hf, hf', hf, Matrix.mul_assoc]
+  rw [Category.assoc, hf, hf', hf, LinearMap.comp_assoc]
 
 theorem good_id (n : ℕ) : Good q (𝟙 (obj δ n)) := fun Z g => by
-  rw [Category.id_comp, rhoM_id, Matrix.mul_one]
+  rw [Category.id_comp, rhoM_id, LinearMap.comp_id]
 
 /-- Goodness is linear: it suffices to check the diagrams. -/
 theorem good_of_dg {n m : ℕ} (h : ∀ d : TLDiagram n m, Good q (dg (δ := δ) d))
@@ -779,12 +900,12 @@ theorem good_of_dg {n m : ℕ} (h : ∀ d : TLDiagram n m, Good q (dg (δ := δ)
 /-- A diagram is good as soon as ρ is multiplicative on its stackings with diagrams. -/
 theorem good_dg_of {n m : ℕ} (d1 : TLDiagram n m)
     (h : ∀ (k : ℕ) (d2 : TLDiagram m k) (e : TLDiagram n k) (L : ℕ), d1.comp d2 = some (e, L) →
-      rho q d2 * rho q d1 = δ ^ L • rho q e) : Good q (dg (δ := δ) d1) := by
+      rhoL q d2 ∘ₗ rhoL q d1 = δ ^ L • rhoL q e) : Good q (dg (δ := δ) d1) := by
   intro Z g
   change obj δ m ⟶ obj δ Z.n at g
-  rw [eq_sum_dg δ g, Preadditive.comp_sum, rhoM_sum, rhoM_sum, Matrix.sum_mul]
+  rw [eq_sum_dg δ g, Preadditive.comp_sum, rhoM_sum, rhoM_sum, sum_comp]
   refine Finset.sum_congr rfl fun d2 _ => ?_
-  rw [Linear.comp_smul, rhoM_smul, rhoM_smul, Matrix.smul_mul]
+  rw [Linear.comp_smul, rhoM_smul, rhoM_smul, LinearMap.smul_comp]
   congr 1
   obtain ⟨e, L, he, -⟩ := comp_planar d1 d2
   rw [dg_comp he, rhoM_smul, rhoM_dg, rhoM_dg, rhoM_dg, h _ d2 e L he]
@@ -794,12 +915,10 @@ end Morphisms
 
 /-! ## The generators are good; the induction -/
 
-/-- The cap form is surjective: `ρ(∩)` can be cancelled on the right. Evaluate at a word ending in
-`0, 1`, where `E[0, 1] = 1`. -/
-theorem mul_rhoCap_apply (q : K) {c N : ℕ} (A : Matrix (Fin c → Fin 2) (Fin N → Fin 2) K)
-    (z : Fin c → Fin 2) (y : Fin (N + 2) → Fin 2) :
-    (A * rho q (TLRect.Cap N)) z y = A z (restr y) * capE q (wordAt y N) (wordAt y (N + 1)) := by
-  rw [Matrix.mul_apply]
+/-- Contracting coefficients `A` with the weights of the cap: only `restr y` survives. -/
+theorem sum_mul_rhoCap (q : K) {α : Type*} {N : ℕ} (A : α → (Fin N → Fin 2) → K)
+    (z : α) (y : Fin (N + 2) → Fin 2) :
+    ∑ x, A z x * rho q (TLRect.Cap N) x y = A z (restr y) * capE q (wordAt y N) (wordAt y (N + 1)) := by
   simp_rw [rho_Cap, ← mul_assoc, mul_ite, mul_one, mul_zero, ite_mul, zero_mul]
   rw [Finset.sum_ite_eq' Finset.univ (restr y), if_pos (Finset.mem_univ _)]
 
@@ -807,11 +926,15 @@ theorem mul_rhoCap_apply (q : K) {c N : ℕ} (A : Matrix (Fin c → Fin 2) (Fin 
 def extW {N : ℕ} (x : Fin N → Fin 2) : Fin (N + 2) → Fin 2 := fun j =>
   if h : j.val < N then x ⟨j.val, h⟩ else if j.val = N then 0 else 1
 
-theorem mul_Cap_cancel (q : K) {c N : ℕ} {A B : Matrix (Fin c → Fin 2) (Fin N → Fin 2) K}
-    (h : A * rho q (TLRect.Cap N) = B * rho q (TLRect.Cap N)) : A = B := by
-  ext z x
-  have := congrFun (congrFun h z) (extW x)
-  rw [mul_rhoCap_apply, mul_rhoCap_apply] at this
+/-- **ρ(∩) cancels on the right**: it is surjective (it sends the word `x 0 1` to `x`, as
+`E[0, 1] = 1`). -/
+theorem mul_Cap_cancel (q : K) {c N : ℕ}
+    {A B : ((Fin N → Fin 2) → K) →ₗ[K] ((Fin c → Fin 2) → K)}
+    (h : A ∘ₗ rhoL q (TLRect.Cap N) = B ∘ₗ rhoL q (TLRect.Cap N)) : A = B := by
+  refine ext_coeff fun z x => ?_
+  have := congrArg (fun F => coeff F z (extW x)) h
+  simp only [coeff_comp, coeff_rhoL] at this
+  rw [sum_mul_rhoCap q (coeff A), sum_mul_rhoCap q (coeff B)] at this
   have hr : restr (extW x) = x := by funext j; simp [restr, extW, j.isLt]
   have h0 : wordAt (extW x) N = 0 := by rw [wordAt_of_lt _ (by omega)]; simp [extW]
   have h1 : wordAt (extW x) (N + 1) = 1 := by rw [wordAt_of_lt _ (by omega)]; simp [extW]
@@ -872,7 +995,7 @@ theorem good_Cup (N : ℕ) : Good q (dg (δ := δ) (TLRect.Cup N)) := by
     dg_comp0 δ Cap_comp_Cup
   rw [← rhoM_dg q (δ := δ) (TLRect.Cap N), ← good_Cap N _ (dg (TLRect.Cup N) ≫ g),
     ← Category.assoc, h2, good_U hq hδ _ _ _ _ g, ← h2, good_Cap N _ (dg (TLRect.Cup N)),
-    Matrix.mul_assoc]
+    LinearMap.comp_assoc]
 
 /-- **Diagrams `n → m` with `n ≤ m` are good.** Induction on `m − n`: precompose with the cap
 `n + 2 → n`, which is good and whose ρ cancels on the right. -/
@@ -889,7 +1012,7 @@ theorem good_le : ∀ (k n m : ℕ), m - n = k → n ≤ m → ∀ f : obj δ n 
     intro Z g
     apply mul_Cap_cancel q (N := n)
     rw [← rhoM_dg q (δ := δ) (TLRect.Cap n), ← good_Cap n _ (f ≫ g), ← Category.assoc, hC,
-      good_Cap n _ f, Matrix.mul_assoc]
+      good_Cap n _ f, LinearMap.comp_assoc]
 
 /-- **Diagrams `n → m` with `m ≤ n` are good**, when `δ` is not a zero divisor. Induction on
 `n − m`: `δ • f = (f ≫ ∪) ≫ ∩` is good, and `δ` cancels. -/
@@ -910,10 +1033,10 @@ theorem good_ge (hnzd : ∀ a : K, δ * a = 0 → a = 0) :
       rw [e]; exact good_comp hU (good_Cap m)
     intro Z g
     have h := hδf Z g
-    rw [Linear.smul_comp, rhoM_smul, rhoM_smul, Matrix.mul_smul] at h
-    ext a b
-    have := congrFun (congrFun h a) b
-    simp only [Matrix.smul_apply, smul_eq_mul] at this
+    rw [Linear.smul_comp, rhoM_smul, rhoM_smul, LinearMap.comp_smul] at h
+    refine ext_coeff fun a b => ?_
+    have := congrArg (fun F => coeff F a b) h
+    simp only [coeff_smul] at this
     exact sub_eq_zero.mp (hnzd _ (by rw [mul_sub, this, sub_self]))
 
 /-- **Every morphism is good** (with `δ` not a zero divisor). -/
@@ -929,7 +1052,7 @@ end Generators
 theorem rho_comp_of_nzd (q : K) (hq : IsUnit q)
     (hnzd : ∀ a : K, -(q + Ring.inverse q) * a = 0 → a = 0) {n m k : ℕ} {d1 : TLDiagram n m}
     {d2 : TLDiagram m k} {e : TLDiagram n k} {L : ℕ} (he : d1.comp d2 = some (e, L)) :
-    rho q d2 * rho q d1 = (-(q + Ring.inverse q)) ^ L • rho q e := by
+    rhoL q d2 ∘ₗ rhoL q d1 = (-(q + Ring.inverse q)) ^ L • rhoL q e := by
   have h := good_all (δ := -(q + Ring.inverse q)) hq rfl hnzd (dg d1) (obj _ k) (dg d2)
   rw [dg_comp he, rhoM_smul, rhoM_dg, rhoM_dg, rhoM_dg] at h
   exact h.symm
@@ -982,17 +1105,17 @@ loops, then `ρ(d₂) ρ(d₁) = δ^L ρ(e)`. The identity has integer-Laurent-p
 zero divisor, which is what the induction `good_all` needs. -/
 theorem rho_comp (q : K) (hq : IsUnit q) {n m k : ℕ} {d1 : TLDiagram n m}
     {d2 : TLDiagram m k} {e : TLDiagram n k} {L : ℕ} (he : d1.comp d2 = some (e, L)) :
-    rho q d2 * rho q d1 = (-(q + Ring.inverse q)) ^ L • rho q e := by
+    rhoL q d2 ∘ₗ rhoL q d1 = (-(q + Ring.inverse q)) ^ L • rhoL q e := by
   have hu : IsUnit (LaurentPolynomial.T 1 : Kgen) := LaurentPolynomial.isUnit_T 1
   have h0 := rho_comp_of_nzd (LaurentPolynomial.T 1 : Kgen) hu nzd_gen he
   let φ : Kgen →+* K := LaurentPolynomial.eval₂ (Int.castRingHom K) hq.unit
   have hφ : φ (LaurentPolynomial.T 1) = q := by
     simp [φ, LaurentPolynomial.eval₂_T]
-  ext z y
-  have := congrArg (fun M => φ (M z y)) h0
-  simp only [Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, map_sum, map_mul, map_pow,
+  refine ext_coeff fun z y => ?_
+  have := congrArg (fun F => φ (coeff F z y)) h0
+  simp only [coeff_comp, coeff_smul, coeff_rhoL, map_sum, map_mul, map_pow,
     map_neg, map_add, map_rho φ hu, map_ringInverse φ hu, hφ] at this
-  simpa [Matrix.mul_apply] using this
+  simpa [coeff_comp] using this
 
 /-! ## The functor -/
 
@@ -1007,41 +1130,41 @@ theorem good (X Y : TLCat K δ) (f : X ⟶ Y) : Good q f :=
 
 /-- `ρ` of a composite of morphisms is the product of the `ρ`s. -/
 theorem rhoM_comp {X Y Z : TLCat K δ} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    rhoM q (f ≫ g) = rhoM q g * rhoM q f := good hq hδ X Y f Z g
+    rhoM q (f ≫ g) = rhoM q g ∘ₗ rhoM q f := good hq hδ X Y f Z g
 
 omit hq hδ in
-theorem rhoM_id' (X : TLCat K δ) : rhoM q (𝟙 X) = 1 := rhoM_id q X.n
+theorem rhoM_id' (X : TLCat K δ) : rhoM q (𝟙 X) = LinearMap.id := rhoM_id q X.n
 
 /-- **M7: the fibre functor** `ρ : TLCat K δ ⥤ ModuleCat K`, for `q` a unit of `K` and
 `δ = −(q + q⁻¹)`. The object with `n` strands goes to `(K²)^{⊗n}`, modelled as the functions on
-words `Fin n → Fin 2` (the corpus model of `RTL.rho`), and a morphism to the linear map whose
-matrix is its `ρ`. Functoriality is `rho_comp`. -/
+words `Fin n → Fin 2` (the corpus model of `RTL.rho`), and a morphism `f` to the linear map
+`rhoM q f`. Functoriality is `rho_comp`. -/
 noncomputable def rhoF : TLCat K δ ⥤ ModuleCat.{u} K where
   obj X := ModuleCat.of K ((Fin X.n → Fin 2) → K)
-  map f := ModuleCat.ofHom (Matrix.toLin' (rhoM q f))
+  map f := ModuleCat.ofHom (rhoM q f)
   map_id X := by
-    rw [rhoM_id', Matrix.toLin'_one]; rfl
+    rw [rhoM_id']; rfl
   map_comp f g := by
-    rw [rhoM_comp hq hδ, Matrix.toLin'_mul]; rfl
+    rw [rhoM_comp hq hδ]; rfl
 
 theorem rhoF_obj (X : TLCat K δ) : (rhoF hq hδ).obj X = ModuleCat.of K ((Fin X.n → Fin 2) → K) :=
   rfl
 
 theorem rhoF_map {X Y : TLCat K δ} (f : X ⟶ Y) :
-    (rhoF hq hδ).map f = ModuleCat.ofHom (Matrix.toLin' (rhoM q f)) := rfl
+    (rhoF hq hδ).map f = ModuleCat.ofHom (rhoM q f) := rfl
 
-/-- On a basis diagram the functor is the corpus matrix `ρ q d`. -/
+/-- On a basis diagram the functor is `ρ q d`, the linear map with the corpus weights. -/
 theorem rhoF_map_dg {n m : ℕ} (d : TLDiagram n m) :
-    (rhoF hq hδ).map (dg (δ := δ) d) = ModuleCat.ofHom (Matrix.toLin' (rho q d)) := by
+    (rhoF hq hδ).map (dg (δ := δ) d) = ModuleCat.ofHom (rhoL q d) := by
   rw [rhoF_map, rhoM_dg]
 
 instance : (rhoF hq hδ).Additive where
   map_add {X Y f g} := by
-    rw [rhoF_map, rhoF_map, rhoF_map, rhoM_add, map_add]; rfl
+    rw [rhoF_map, rhoF_map, rhoF_map, rhoM_add]; rfl
 
 instance : (rhoF hq hδ).Linear K where
   map_smul {X Y} f r := by
-    rw [rhoF_map, rhoF_map, rhoM_smul, map_smul]; rfl
+    rw [rhoF_map, rhoF_map, rhoM_smul]; rfl
 
 end Functor
 
@@ -1174,13 +1297,20 @@ include hq hδ
 
 omit hδ in
 /-- **Faithful on `Hom(n, n)`**: the corpus theorem `RTL.Inj.rho_linearIndependent` (the
-matrices `ρ q d`, `d : n → n`, are linearly independent over a domain). -/
+weight families `ρ q d`, `d : n → n`, are linearly independent over a domain), read on the
+coefficients of `rhoM`. -/
 theorem rhoM_injective_square (n : ℕ) {f g : obj δ n ⟶ obj δ n} (h : rhoM q f = rhoM q g) :
     f = g := by
   have hli := RTL.Inj.rho_linearIndependent q hq n
   rw [Fintype.linearIndependent_iff] at hli
   have h0 : ∑ d, (f d - g d) • rho q d = 0 := by
-    simp_rw [sub_smul]; rw [Finset.sum_sub_distrib]; exact sub_eq_zero.mpr h
+    funext x y
+    have := congrArg (fun F => coeff F x y) h
+    dsimp only at this
+    rw [coeff_rhoM, coeff_rhoM] at this
+    erw [Finset.sum_apply, Finset.sum_apply]
+    show ∑ d, (f d - g d) * rho q d x y = 0
+    simp only [sub_mul, Finset.sum_sub_distrib, this, sub_self]
   exact funext fun d => sub_eq_zero.mp (hli _ h0 d)
 
 /-- **M7: ρ is faithful on every `Hom(n, m)`.** Bend to the square case: for `n < m` precompose
@@ -1215,8 +1345,8 @@ theorem rhoM_injective (n m : ℕ) :
 /-- **M7: the fibre functor is faithful.** -/
 instance rhoF_faithful : (rhoF hq hδ).Faithful where
   map_injective {X Y} f g h := by
-    have h' : Matrix.toLin' (rhoM q f) = Matrix.toLin' (rhoM q g) := congrArg ModuleCat.Hom.hom h
-    exact rhoM_injective hq hδ X.n Y.n (Matrix.toLin'.injective h')
+    have h' : rhoM q f = rhoM q g := congrArg ModuleCat.Hom.hom h
+    exact rhoM_injective hq hδ X.n Y.n h'
 
 end Faithful
 
@@ -1272,29 +1402,43 @@ def splitW (n : ℕ) : (Fin (n + 1) → Fin 2) ≃ (Fin n → Fin 2) × Fin 2 wh
   left_inv x := Fin.snoc_init_self x
   right_inv p := by simp [Fin.init_snoc, Fin.snoc_last]
 
-/-- **Compatibility with adding a strand** (entrywise): `ρ(f ⊔ |)` is `ρ(f)` on the first
-letters and the identity on the last one. -/
-theorem rhoM_addMap (q : K) {δ : K} {n m : ℕ} (f : obj δ n ⟶ obj δ m) (x : Fin (m + 1) → Fin 2)
-    (y : Fin (n + 1) → Fin 2) :
-    rhoM q (addMap δ f) x y = rhoM q f (Fin.init x) (Fin.init y) *
-      (if y (Fin.last n) = x (Fin.last m) then 1 else 0) := by
-  rw [addMap_apply, rhoM_sum]
-  simp_rw [rhoM_smul, rhoM_dg]
-  unfold rhoM
-  simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, rho_addD, Finset.sum_mul, mul_assoc]
+/-- **`F ⊗ 1`: a through strand added on the right**, as a map on words: `F` acts on the first
+letters and the last letter is kept, `e_y ↦ ∑_x F(x, init y) δ(x_last, y_last) e_x`. -/
+noncomputable def addR {n m : ℕ} (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K)) :
+    ((Fin (n + 1) → Fin 2) → K) →ₗ[K] ((Fin (m + 1) → Fin 2) → K) :=
+  ofCoeff fun x y => coeff F (Fin.init x) (Fin.init y) *
+    if y (Fin.last n) = x (Fin.last m) then 1 else 0
 
-/-- **Compatibility with adding a strand**: `ρ(f ⊔ |) = ρ(f) ⊗ 1₂`, as a Kronecker product of
-matrices, after splitting each word into its first letters and its last letter (`splitW`). -/
+theorem coeff_addR {n m : ℕ} (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K))
+    (x : Fin (m + 1) → Fin 2) (y : Fin (n + 1) → Fin 2) :
+    coeff (addR F) x y = coeff F (Fin.init x) (Fin.init y) *
+      if y (Fin.last n) = x (Fin.last m) then 1 else 0 :=
+  coeff_ofCoeff _ x y
+
+/-- `addR F` is `F ⊗ 1` on the slices: at a word `x` it applies `F` to the slice of `v` with the
+last letter `x_last`, and reads the result at the first letters of `x`. -/
+theorem addR_apply {n m : ℕ} (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K))
+    (v : (Fin (n + 1) → Fin 2) → K) (x : Fin (m + 1) → Fin 2) :
+    addR F v x = F (fun u => v (Fin.snoc u (x (Fin.last m)))) (Fin.init x) := by
+  rw [addR, ofCoeff_apply, apply_eq_sum, ← (splitW n).symm.sum_comp, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun u _ => ?_
+  simp [splitW, Fin.init_snoc, Fin.snoc_last, mul_ite, ite_mul, Finset.sum_ite_eq']
+
+/-- **Compatibility with adding a strand**: `ρ(f ⊔ |) = ρ(f) ⊗ 1`, the map `addR` on words. -/
 theorem rhoM_addStrand (q : K) {δ : K} {n m : ℕ} (f : obj δ n ⟶ obj δ m) :
-    rhoM q ((addStrand K δ).map f) =
-      Matrix.reindex (splitW m).symm (splitW n).symm
-        (Matrix.kroneckerMap (· * ·) (rhoM q f) (1 : Matrix (Fin 2) (Fin 2) K)) := by
-  ext x y
-  rw [addStrand_map]
-  change rhoM q (addMap δ f) x y = _
-  rw [rhoM_addMap]
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_symm, Matrix.kroneckerMap_apply,
-    Matrix.one_apply, splitW, Equiv.coe_fn_mk, eq_comm]
+    rhoM q ((addStrand K δ).map f) = addR (rhoM q f) := by
+  refine ext_coeff fun x y => ?_
+  rw [addStrand_map, coeff_addR, addMap_apply, rhoM_sum]
+  simp only [rhoM_smul, rhoM_dg, coeff_sum, coeff_smul, coeff_rhoL, rho_addD]
+  rw [coeff_rhoM, Finset.sum_mul]
+  simp only [mul_assoc]
+
+/-- **Compatibility with adding a strand**, on coefficients. -/
+theorem coeff_rhoM_addMap (q : K) {δ : K} {n m : ℕ} (f : obj δ n ⟶ obj δ m)
+    (x : Fin (m + 1) → Fin 2) (y : Fin (n + 1) → Fin 2) :
+    coeff (rhoM q (addMap δ f)) x y = coeff (rhoM q f) (Fin.init x) (Fin.init y) *
+      (if y (Fin.last n) = x (Fin.last m) then 1 else 0) := by
+  rw [← coeff_addR, ← rhoM_addStrand q f, addStrand_map]
 
 /-! ## Non-vacuity -/
 
@@ -1305,8 +1449,8 @@ example : (rhoF (K := ℚ) (q := 2) (δ := -(2 + Ring.inverse 2)) (by norm_num) 
 
 /-- A concrete instance of functoriality with a loop: the cup `0 → 2` then the cap `2 → 0` is
 `δ` times the identity of `(K²)^{⊗0} = K`, here at `q = 2` over `ℚ`. -/
-example : rho (2 : ℚ) (TLRect.Cap 0) * rho (2 : ℚ) (TLRect.Cup 0) =
-    (-((2 : ℚ) + Ring.inverse 2)) • (1 : Matrix (Fin 0 → Fin 2) (Fin 0 → Fin 2) ℚ) := by
+example : rhoL (2 : ℚ) (TLRect.Cap 0) ∘ₗ rhoL (2 : ℚ) (TLRect.Cup 0) =
+    (-((2 : ℚ) + Ring.inverse 2)) • LinearMap.id := by
   rw [rho_comp (2 : ℚ) (by norm_num) Cup_comp_Cap, pow_one, rho_id]
 
 end QOU.HeckeTemperleyLieb.TLRectFibre
