@@ -3707,3 +3707,4 @@ import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
+import QOU.MassTheory.BridgeASl3Tower
