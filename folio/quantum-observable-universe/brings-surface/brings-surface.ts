@@ -190,6 +190,8 @@ export default chapter({
         "photons-cannot-hear-tl-kernel",
         "photon-gauge-blind-readout",
         "photon-structure-ladder",
+        "photon-filtration-depth-bounds",
+        "rem-photon-filtration-depth-upper-bound",
       ],
     }),
     section({
@@ -220,13 +222,11 @@ export default chapter({
       label: "sec:cohomological-embedding-chebyshev-genus",
       blocks: [
         "cohomological-embedding-chebyshev-genus-intro",
-        "photon-filtration-depth-bounds",
-        "rem-photon-filtration-depth-upper-bound",
         "photon-stopping-depth",
         "borromean-photon-factorisations",
         "cohomological-embedding",
-        "cohomological-embedding-proof",
         "cohomological-embedding-table1-data",
+        "cohomological-embedding-proof",
         "cohomological-embedding-table2-data",
         "cohomological-embedding-hodge",
         "embeddability-closure",
