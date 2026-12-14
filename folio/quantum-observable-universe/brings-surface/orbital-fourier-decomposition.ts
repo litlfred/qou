@@ -24,7 +24,7 @@ export default conjecture({
     "trefoil",
   ],
   lean: { ref: "qou:QOU.Core.orbital_fourier_decomposition",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["conj:orbital-space-normal-bundle"],
 });

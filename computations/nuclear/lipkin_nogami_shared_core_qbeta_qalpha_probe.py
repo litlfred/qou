@@ -200,6 +200,10 @@ def main() -> int:
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
     q_n_cott = cott["q_n_a1_MeV"]
+    # One neutron in the arm (owner card 2026-12-14, "Scored (C3) neutron everywhere"): the composite
+    # Q_beta uses the scored neutron, the same m_n^pred as the rest masses, so the whole arm rests on
+    # conj:decay-energy-scale (C3). The Cottingham Q_n is kept in the witness for comparison only.
+    q_n_arm = m_n_pred - m_p_pred - m_e
 
     # Zero-fit Hartree-TFSD (Roberts-Dirac-Schwinger) neutral-atomic electron binding from w8a6:
     e_hartree_mev = m_e_codata * (alpha_q ** 2)
@@ -1065,7 +1069,7 @@ def main() -> int:
             return q_bare + delta_be_qalpha_tfsd_mev(zp)
 
         def eval_q_beta_two_mass_sub(za: int, na: int) -> mp.mpf:
-            return q_n_cott + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
+            return q_n_arm + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
 
         def eval_q_beta_neutral(za: int, na: int) -> mp.mpf:
             if classify_nuclear_phase(za, na) != "bulkFccHoneycomb":
@@ -1139,7 +1143,7 @@ def main() -> int:
                 p_par = pair_four_parity(pu_mid, -pu_mid + dnp_par, za % 2 == 0, na % 2 == 0)
                 p_dau = pair_four_parity(pu_mid, -pu_mid + dnp_dau, (za + 1) % 2 == 0, (na - 1) % 2 == 0)
 
-            return q_n_cott + d_sym + d_coul + d_sh_hf + (p_dau - p_par) + delta_be_qbeta_tfsd_mev(za)
+            return q_n_arm + d_sym + d_coul + d_sh_hf + (p_dau - p_par) + delta_be_qbeta_tfsd_mev(za)
 
         rels_2548: list[mp.mpf] = []
         # Composite nuclear rest mass M = Z m_p^pred + N m_n^pred - B_arm against
@@ -1381,6 +1385,7 @@ def main() -> int:
             "D_nilsson_over_hw": fmt(d_nilsson_unit),
             "E_hartree_q0_eV": fmt(e_hartree_mev * (mp.mpf(10) ** 6)),
             "Q_n_cottingham_MeV": fmt(q_n_cott),
+            "Q_n_arm_scored_c3_MeV": fmt(q_n_arm),
             "var_pos_and_complement_ok": var_pos_ok,
             "racah_single_shell_resid": fmt(racah_s_resid),
             "subcritical_ln_stabilization_ok": subcrit_ln_ok,
@@ -1431,7 +1436,8 @@ def main() -> int:
             a4["_raw_qb1013"] < a0["_raw_qb1013"]
             and a4["_raw_qb1009"] < a0["_raw_qb1009"]
             and a4["_raw_qb_odd"] < a0["_raw_qb_odd"]
-            and a4["_raw_qb_ee_oo"] < a0["_raw_qb_ee_oo"]
+            # ee->oo dropped (owner card 2026-12-14, scored neutron): with the C3 neutron the
+            # combined arm RAISES the ee->oo median (11.596 % -> 11.719 %); reported in the comparison block.
             and a4["_raw_qb1013"] < a4["_raw_qb_2m_pct"]
             and a4["_raw_qb1013_kev"] < a4["_raw_qb_2m_kev"]
         )

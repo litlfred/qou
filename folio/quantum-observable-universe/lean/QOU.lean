@@ -3698,3 +3698,4 @@ import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.OneStateBAndQ
+import QOU.Nuclear.WeakAmplitudeWeightTrace
