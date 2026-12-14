@@ -3698,6 +3698,12 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.FluidDynamics.AetherFusionCited
+import QOU.FluidDynamics.AetherFusionSl3
+import QOU.FluidDynamics.AetherJonesTrace
+import QOU.FluidDynamics.AetherTLCellTower
+import QOU.FluidDynamics.AetherTLCellMarkovJW
+import QOU.FluidDynamics.AetherTLCellMarkovTower
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.MassTheory.MuonQuantumVolume
