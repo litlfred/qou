@@ -1,24 +1,16 @@
-import HeckeTemperleyLieb.Sl3AltFirstColumn
-import BraidKnotOctonion.HeckeWedderburnAnyChar
+import BraidKnotOctonion.Sl3AltBlockUnits
 import BraidKnotOctonion.JimboGL
 import HeckeTemperleyLieb.Sl3MarkovUniqueness
 
 /-!
-# The `𝔰𝔩₃` tower is faithful: what every block with at most three rows kills lies in `⟨Alt₄⟩`
+# The `𝔰𝔩₃` tower is faithful: `ker ρ₃ = ⟨Alt₄⟩`
 
-Over a field `K` with `q ≠ 0` not a root of unity, the Wedderburn isomorphism
-`Φ : H_{m+4}(q) ≃ ∏_{λ ⊢ m+4} M_{SYT λ}(K)` (`AnyChar.heckeWedderburnF`) has seminormal blocks.
-On a block with at least four rows, `Alt₄` fixes the column-superstandard matrix unit up to the
-nonzero scalar `χ(Alt₄)` (`Sl3AltFirstColumn.seminormalRep_altAt_mul_single`), so every matrix
-unit of that block is `χ(Alt₄)⁻¹ · a · Alt₄ · b`. Hence:
-
-* **`toA2_eq_zero_of_blocks`**: if every block with at most three rows kills `x`, then `x` maps
-  to `0` in `H_{m+4}/⟨Alt₄⟩`.
-
-Over a linearly ordered field, the normalised `𝔰𝔩₃` Jimbo trace is a Markov trace family with
-loop value `(q²)³/(q·[3]_{q²})`, so it is the level-3 Wenzl trace (`sl3MarkovFamily_eq_wenzl`).
-The kernel of the `gl₃` Jimbo action is its trace radical, which is the sum of the blocks with more
-than three rows (`JimboGL.jimbo_eq_zero_iff_rowCap_blocks_vanish`). Together:
+Over a linearly ordered field with `q` not a root of unity, the normalised `𝔰𝔩₃` Jimbo trace is
+a Markov trace family with loop value `(q²)³/(q·[3]_{q²})`, so it is the level-3 Wenzl trace
+(`sl3MarkovFamily_eq_wenzl`). The kernel of the `gl₃` Jimbo action is its trace radical, which is
+the sum of the Wedderburn blocks with more than three rows
+(`JimboGL.jimbo_eq_zero_iff_rowCap_blocks_vanish`); every such block lies in `⟨Alt₄⟩`
+(`Sl3AltBlockUnits.toA2_eq_zero_of_blocks`). Together:
 
 * **`jHom_eq_zero_iff_toA2`**: `ker ρ₃ = ⟨Alt₄⟩`;
 * **`a2Jimbo_injective`**: `H_{m+4}/⟨Alt₄⟩` acts faithfully on `V^{⊗(m+4)}`;
@@ -26,108 +18,11 @@ than three rows (`JimboGL.jimbo_eq_zero_iff_rowCap_blocks_vanish`). Together:
 -/
 
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 
 namespace HeckeTemperleyLieb.Sl3JimboFaithful
 
 open QOU.SchurWeyl QOU.SchurWeyl.AnyChar QOU.MassTheory.BridgeASl3Tower
-  HeckeTemperleyLieb.Sl3AltFirstColumn
-open QOU.Mathlib (StandardYoungTableau partitionShape)
-
-section Blocks
-
-variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-
-include hq2 in
-/-- The sign value of `Alt₄` is nonzero when `q` is not a root of unity. -/
-theorem signAlt_ne_zero :
-    (1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 + q⁻¹ ^ 6) ≠ 0 := by
-  have hp : ∀ k : ℕ, 0 < k → q⁻¹ ^ k - 1 ≠ 0 := fun k hk h => by
-    have h1 : q⁻¹ ^ k = 1 := sub_eq_zero.mp h
-    rw [inv_pow] at h1
-    exact hq2 k hk (inv_eq_one.mp h1)
-  refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
-  · intro h; apply hp 4 (by norm_num); linear_combination (q⁻¹ ^ 2 - 1) * h
-  · intro h; apply hp 6 (by norm_num); linear_combination (q⁻¹ ^ 2 - 1) * h
-  · intro h; apply hp 8 (by norm_num); linear_combination (q⁻¹ ^ 2 - 1) * h
-
-variable (m : ℕ)
-
-include hq0 hq2 in
-/-- Every matrix unit of a block with at least four rows comes from the ideal `⟨Alt₄⟩`. -/
-theorem toA2_symm_single (lam : Nat.Partition (m + 3 + 1)) (h3 : (3, 0) ∈ partitionShape lam)
-    (S U : StandardYoungTableau (partitionShape lam)) :
-    toA2 K q q⁻¹ m ((heckeWedderburnF q hq0 hq2 (m + 3)).symm
-      (Pi.single lam (Matrix.single S U 1))) = 0 := by
-  set e := heckeWedderburnF q hq0 hq2 (m + 3)
-  set T := colSYT (partitionShape lam)
-  set c := (1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 + q⁻¹ ^ 6) with hc
-  have hc0 : c ≠ 0 := signAlt_ne_zero q hq2
-  set a := e.symm (Pi.single lam (Matrix.single S T 1))
-  set b := e.symm (Pi.single lam (Matrix.single T U 1))
-  have hblock := seminormalRep_altAt_mul_single q hq0 hq2 m (partitionShape_card_succ lam) h3
-  have key : e.symm (Pi.single lam (Matrix.single S U 1)) = c⁻¹ • (a * altAt K q q⁻¹ m * b) := by
-    apply e.injective
-    rw [AlgEquiv.apply_symm_apply, map_smul, map_mul, map_mul, AlgEquiv.apply_symm_apply,
-      AlgEquiv.apply_symm_apply]
-    funext mu
-    by_cases hmu : mu = lam
-    · subst hmu
-      simp only [Pi.smul_apply, Pi.mul_apply, Pi.single_eq_same]
-      have hΦ : e (altAt K q q⁻¹ m) mu
-          = SeminormalRep.seminormalRep q hq0 hq2 (m + 3) (partitionShape_card_succ mu)
-              (altAt K q q⁻¹ m) := rfl
-      rw [hΦ]
-      have hTU : Matrix.single T U (1 : K) = Matrix.single T T 1 * Matrix.single T U 1 := by
-        rw [Matrix.single_mul_single_same, mul_one]
-      have hST : Matrix.single S T (1 : K) * Matrix.single T U 1 = Matrix.single S U 1 := by
-        rw [Matrix.single_mul_single_same, mul_one]
-      have hST' : Matrix.single S T (1 : K) * Matrix.single T T 1 = Matrix.single S T 1 := by
-        rw [Matrix.single_mul_single_same, mul_one]
-      rw [hTU, ← mul_assoc, mul_assoc (Matrix.single S T 1), hblock, mul_smul_comm, smul_mul_assoc,
-        hST', hST, smul_smul, inv_mul_cancel₀ hc0, one_smul]
-    · simp only [Pi.smul_apply, Pi.mul_apply, Pi.single_eq_of_ne hmu, zero_mul, mul_zero,
-        smul_zero]
-  rw [key, map_smul, map_mul, map_mul, toA2_alt, mul_zero, zero_mul, smul_zero]
-
-include hq0 hq2 in
-/-- **Blocks with at most three rows detect `⟨Alt₄⟩`.** If every Wedderburn block whose shape has
-at most three rows kills `x`, then `x` lies in the ideal generated by `Alt₄`. -/
-theorem toA2_eq_zero_of_blocks (x : Hecke K q q⁻¹ (m + 3))
-    (hx : ∀ lam : Nat.Partition (m + 3 + 1), (3, 0) ∉ partitionShape lam →
-      heckeWedderburnF q hq0 hq2 (m + 3) x lam = 0) :
-    toA2 K q q⁻¹ m x = 0 := by
-  set e := heckeWedderburnF q hq0 hq2 (m + 3)
-  have hblk : ∀ lam, Pi.single (M := fun mu : Nat.Partition (m + 3 + 1) =>
-        Matrix (StandardYoungTableau (partitionShape mu)) (StandardYoungTableau (partitionShape mu)) K)
-        lam (e x lam)
-      = ∑ S, ∑ U, e x lam S U • Pi.single (M := fun mu : Nat.Partition (m + 3 + 1) =>
-        Matrix (StandardYoungTableau (partitionShape mu)) (StandardYoungTableau (partitionShape mu)) K)
-        lam (Matrix.single S U (1 : K)) := by
-    intro lam
-    conv_lhs => rw [Matrix.matrix_eq_sum_single (e x lam)]
-    rw [← AddMonoidHom.single_apply, map_sum]
-    refine Finset.sum_congr rfl fun S _ => ?_
-    rw [map_sum]
-    refine Finset.sum_congr rfl fun U _ => ?_
-    rw [AddMonoidHom.single_apply, ← Pi.single_smul, Matrix.smul_single, smul_eq_mul, mul_one]
-  have hx' : x = ∑ lam, ∑ S, ∑ U, e x lam S U • e.symm (Pi.single lam (Matrix.single S U 1)) := by
-    apply e.injective
-    simp only [map_sum, map_smul, AlgEquiv.apply_symm_apply]
-    conv_lhs => rw [← Finset.univ_sum_single (e x)]
-    exact Finset.sum_congr rfl fun lam _ => hblk lam
-  rw [hx', map_sum]
-  refine Finset.sum_eq_zero fun lam _ => ?_
-  by_cases h3 : (3, 0) ∈ partitionShape lam
-  · rw [map_sum]
-    refine Finset.sum_eq_zero fun S _ => ?_
-    rw [map_sum]
-    refine Finset.sum_eq_zero fun U _ => ?_
-    rw [map_smul, toA2_symm_single q hq0 hq2 m lam h3, smul_zero]
-  · have h0 := hx lam h3
-    simp only [h0, Matrix.zero_apply, zero_smul, Finset.sum_const_zero, map_zero]
-
-end Blocks
+  HeckeTemperleyLieb.Sl3AltBlockUnits
 
 section Faithful
 

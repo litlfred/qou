@@ -3742,6 +3742,7 @@ import HeckeTemperleyLieb.Sl3JimboTower
 import HeckeTemperleyLieb.Sl3ThreeBoxWeights
 import HeckeTemperleyLieb.Sl3MarkovUniqueness
 import HeckeTemperleyLieb.Sl3AltFirstColumn
+import BraidKnotOctonion.Sl3AltBlockUnits
 import BraidKnotOctonion.Sl3JimboFaithful
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL
