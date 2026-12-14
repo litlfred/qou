@@ -65,7 +65,7 @@ mechanics, Samson Abramsky and Bob Coecke \cite{abramsky-coecke2004} and
 Peter Selinger \cite{selinger2007} formulated finite-dimensional quantum
 processes inside $\dagger$-compact closed categories, within which Bob
 Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special
-$\dagger$-Frobenius algebras (algebras with a compatible inner product) correspond to orthonormal bases
+$\dagger$-Frobenius algebras (algebras with a compatible inner product, the :refterm[Frobenius pairing]{#frobenius-pairing}) correspond to orthonormal bases
 \cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses
 as external parameters. This paper differs in working inside a braided
 category with $\sigma_i^2 \neq 1$ and testing whether dimensionless
