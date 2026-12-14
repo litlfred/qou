@@ -1,6 +1,5 @@
 ---
 # qou-oarv
-$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:exterior-square-borromean (provedIn fulton-harris1991)
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-14T16:21:29Z
+updated_at: 2026-12-14T16:55:04Z
 parent: qou-pcit
 ---
 
@@ -23,3 +22,6 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 
 
 2026-12-14: claimed by thread 'Add more sibling to proof drain' on branch claude/formalize-cited-1214 (owner: "Do the formalizations").
+
+
+2026-12-14: decomposition and irreducibility proved (QOU/MassTheory/ExteriorSquarePermIrreducible.lean). Remaining: identify the irreducibles with the Specht modules (9,1), (8,1,1), which needs Specht modules.
