@@ -1,0 +1,73 @@
+# Preregistration: averaged strong readout (trace over all proton arrangements)
+
+Written 2026-12-14 before any number below was computed. Thread "Derive weak-mixing
+running period (Opus)". Owner, 10:16Z: "Do compute here. Prepare to wire up."
+
+## What production does now
+
+`computations/mass_table_comprehensive.py` scores
+
+    B_pred(Z, N) = S(Z, N) - E_C(Z, A) + shell(Z, N, S - E_C)
+
+where `S = TetrahedralSimplicialEvaluator.strong_contact_budget_mev(Z, N)`. `E_C` is the corpus
+Coulomb `coulomb_energy_mev(Z, A)`, which does not depend on where the protons sit. So the
+strong part `S` is the only placement-dependent term.
+
+`S` puts `min(Z, N)` protons on one fixed list of sites, `p_pref` (FCC sites with parity
+(0,0,0) or (1,1,0)), and then counts:
+
+- bonds: every edge, weight `b_pair` if unlike and `b_like` if like, times the bulk share 1/2;
+- faces with 1 or 2 protons, weighted by `w_face` and the face cap;
+- tetrahedra with exactly 2 protons, weighted by `w_tet` and the cap;
+- hinges (two tetrahedra on one edge) where both tetrahedra have exactly 2 protons.
+
+That is one diagonal matrix element (one arrangement), not a trace.
+
+## The averaged readout (the object tested)
+
+    S_avg(Z, N) = (1 / C(A, Z)) * sum over all Z-subsets P of the A sites of S_P
+
+where `S_P` is the same count with protons exactly on `P`. Sites, weights and caps are those of
+production; only the proton labels are averaged. This is the full trace over the charge-Z
+weight space of `V^{⊗A}` (basis = arrangements), divided by its dimension, which is the
+normalised form of `towerReadout` in `QOU/Nuclear/LoweringBijectiveEveryN.lean`.
+
+It is computed exactly by linearity: each cell term depends only on the protons in that cell,
+so its average is a hypergeometric probability (a rational number) times the cell weight. Cells
+are grouped by vertex count and overlap, and the probabilities are enumerated over the
+assignments of the cell's own vertices. mpmath only, at `set_compute_dps`.
+
+No `min(Z, N)` mirror rule is applied to `S_avg`.
+
+## What is fixed in advance
+
+1. **Structural check (H0).** `S_avg(Z, N) = S_avg(N, Z)` for every nuclide in the table, to
+   working precision. Reason: each cell predicate (unlike bond, 1 or 2 of 3, exactly 2 of 4,
+   both exactly 2) is invariant under swapping protons and neutrons, and complementation is a
+   bijection between Z-subsets and N-subsets. A failure here is a bug in the probe.
+2. **Test set.** Every nuclide of `ISOTOPES` with `A >= 2` and an AME binding in
+   `AME_BINDING` (the set production scores).
+3. **Reported, all of them, whichever way they move:**
+   - per nuclide: `S`, `S_avg`, `Delta = S_avg - S`;
+   - mean signed and mean absolute binding error (percent of B_AME) for production and for the
+     averaged readout, before the shell term (`S - E_C`) and after it (shell term recomputed on
+     the averaged pre-shell binding with the production `ShellTerm`);
+   - the same split into bands A 2-16, 17-56, 57-150, 151-300, 301+.
+4. **Qualitative expectation, stated now.** `p_pref` is a sublattice pattern that alternates
+   protons and neutrons, so it should carry more unlike bonds and more mixed cells than a random
+   arrangement. If `b_pair > b_like`, I expect `S_avg < S` for most nuclides (less binding).
+   This is a guess, written down so it can be wrong.
+5. **Decision rule, fixed now.** The recommendation to make the averaged readout the production
+   one rests on derivation (it is the trace the charge-symmetry theorem is about, and it removes
+   the hand-placed `p_pref` list and the separate mirror rule). It is made **whichever way the
+   accuracy moves**. A large accuracy change is reported as a finding about the fixed placement,
+   not as a reason for or against the switch.
+
+## Known scope limits, stated now
+
+- The cell counting functions are diagonal operators in the arrangement basis. They are not Hecke
+  words, so `strongChargeSymmetric_tower` (which needs operators commuting with E, F, K) does not
+  cover them directly. The mirror symmetry of `S_avg` follows instead from the complementation
+  bijection in H0, which is elementary and is what a Lean statement for wiring would prove.
+- Site positions and the radial ordering of the first A FCC sites are unchanged; only labels move.
+- The shell term keeps its current float-intentional levels; its input changes, its code does not.
