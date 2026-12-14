@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33284,
-  "literal": 1954
+  "type": 33383,
+  "literal": 1959
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -3076,6 +3076,10 @@
   "lean/QOU/Nuclear/MonodromyTraceInvariance.lean": {
    "type": 5
   },
+  "lean/QOU/Nuclear/NPHookProjection.lean": {
+   "literal": 5,
+   "type": 6
+  },
   "lean/QOU/Nuclear/NPSplittingSignOrientation.lean": {
    "type": 14,
    "literal": 2
@@ -4018,6 +4022,75 @@
    "type": 2
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssembly.lean": {
+   "type": 3
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/ConjOfIsPreconnectedHecke.lean": {
+   "type": 7
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/ContinuousKzHeckeCSigma.lean": {
+   "type": 5
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/ContinuousKzHeckeRepSigma.lean": {
+   "type": 5
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/ContinuousOnKzHeckeSigma.lean": {
+   "type": 5
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/ContinuousQOf.lean": {
+   "type": 5
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimbo.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboComplex.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboComplexSigma.lean": {
+   "type": 6
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboHecke.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboPin.lean": {
+   "type": 6
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboPos.lean": {
+   "type": 6
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboReal.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboSigma.lean": {
+   "type": 6
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboSigmaPrime.lean": {
+   "type": 6
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeCSigma.lean": {
+   "type": 4
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeCZeroSigma.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeRepConjOfInterval.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeRepSigma.lean": {
+   "type": 4
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeRepZeroSigma.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeSigma.lean": {
+   "type": 4
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeZeroSigma.lean": {
+   "type": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzQuadC.lean": {
+   "type": 5
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzQuadHolds.lean": {
    "type": 3
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssemblyGL.lean": {

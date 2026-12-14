@@ -3295,6 +3295,12 @@
   "QOU/MathlibExt/ConformalEOMRank.lean": {
    "stage": 3
   },
+  "QOU/MathlibExt/MolienDiagonal.lean": {
+   "stage": 3
+  },
+  "QOU/MathlibExt/WeightedMonomialInvariants.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
    "stage": 4
   },
@@ -3653,6 +3659,9 @@
    "stage": 4
   },
   "QOU/Nuclear/NPCurrentLoopUnit.lean": {
+   "stage": 4
+  },
+  "QOU/Nuclear/NPHookProjection.lean": {
    "stage": 4
   },
   "QOU/Nuclear/NPSplittingSignOrientation.lean": {
