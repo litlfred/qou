@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-ribbon-twist-jets-from-braiding",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ribbon-twist-jets-from-braiding",
+  "kind": "remark",
+  "title": "Where the twist jets come from: the braiding",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-full-twist-twists"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
+  "tags": [
+    "braid",
+    "twist",
+    "ribbon",
+    "pre-transcription",
+    "jets"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0TwistJetOrders.mono_pair_commute",
+  "text": "ribbon-twist-jets-from-braiding.md",
+  "provenance": "authored"
+}

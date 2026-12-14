@@ -60,6 +60,8 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 
 _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:

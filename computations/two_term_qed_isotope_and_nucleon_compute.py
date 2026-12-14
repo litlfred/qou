@@ -603,7 +603,7 @@ def compute_all() -> dict:
 
         # Two-term charge-symmetric strong core (`twoTerm_mirror_split_A3`) evaluated across
         # parameter-free EM bond scales:
-        ec_cal3_A3 = mirror_displacement_mev(2, 1, 3)  # +0.847422 MeV (+10.95% vs AME)
+        ec_cal3_A3 = mirror_displacement_mev(2, 1, 3, cell="q0sq")  # production cell c = q0^2 (+0.76% vs AME)
         ec_cal3_err_pct = (ec_cal3_A3 - mirror_split_ame_A3) / mirror_split_ame_A3 * 100
         em_hecke_qfact3_err_pct = (c_em_hecke_qfact3 - mirror_split_ame_A3) / mirror_split_ame_A3 * 100
         em_markov_zD_err_pct = (c_em_markov_zD - mirror_split_ame_A3) / mirror_split_ame_A3 * 100
