@@ -38,7 +38,7 @@ Schwarzian of t(u) at 0. The readout is R_u = −dΘ/du.
 2. **Schwarzian formula.** R_u = V/u² − e₁ + O(u), with
    e₁ = (√3/2)·Σ wᵢ B₂(sᵢ) − (V/6)·S_u. Lean: `chart_expansion` (the expansion of u·Θ, exact
    remainder) and `six_mul_firstCorrection` (6e₁ = 6f₁ − V·S). Checked symbolically for 32
-   object–chart pairs and numerically to the next order (differences 10⁻⁹ to 10⁻¹³ at t = 0.003).
+   object–chart pairs by the probe (exact sympy algebra).
 3. **Möbius charts in q all have S = ½** (`schwarzian_mobius_q`: 12·S = 6 for every
    u = (q − 1)/(1 + c(q − 1)); c = 1 is ħ_q, c = 0 is q − 1). Charts that are Möbius in t have S = 0.
 
@@ -62,6 +62,15 @@ equal weights at ½ ± √3/6 (`gaussLegendre_bernoulliTwo`).
   unconditional. With rational shifts and weights outside that range it would force L ∈ ℚ,
   and the irrationality of L(χ₋₃, 2) is open. So the family-wide exclusion is conditional, as in
   route 2 of the 11-29 audit. A real shift chosen to hit it would be a fit, and was not chosen.
+
+## Numeric check (disclosed, not in the repo)
+
+The preregistered numeric check N1/N2 (mpmath, 40 digits, direct sums) was run once and agreed
+with the exact e₁, e₂, e₃ to the next order (differences 10⁻⁹ to 10⁻¹³ at t = 0.003). It set a
+working precision, which the exact-compute ratchet counts as non-exact, so it was removed from
+`probe.py` (owner card 2026-12-14 21:30Z, verbatim option: *"Make the probe exact"*). Its script and
+output stay in the project folder `muon-relation-2026-12-14/attack3-chart-search/`. The comparison
+row below comes from that run.
 
 ## Comparison row only (q₀ = proton pin, as given; not a criterion)
 

@@ -74,3 +74,8 @@ Null result: no hit in the ħ_q chart. Reported either way.
 ## Comparison row only (not a criterion)
 
 At q₀ = 1.10997858275138080759 (proton pin, as given), each hit's readout against V/ħ_q².
+
+
+## Amendment after the run (2026-12-14 21:30Z)
+
+The numeric checks N1/N2 and the comparison row were run once, as preregistered, and then removed from `probe.py` by owner card (verbatim option: *"Make the probe exact"*), because the exact-compute ratchet counts a working precision as non-exact. Their output is quoted in the audit. The exact symbolic part is unchanged.

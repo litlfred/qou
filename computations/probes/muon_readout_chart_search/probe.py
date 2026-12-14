@@ -1,6 +1,8 @@
 """Attack 3 probe: first correction to the readout -dTheta/du across charts and shift mixtures.
-Preregistration: PREREGISTRATION.md beside this file. mpmath direct sums, no nsum."""
-import sympy as sp, mpmath as mp
+Preregistration: PREREGISTRATION.md beside this file. Exact algebra only (sympy):
+the numeric check N1/N2 was removed by owner card 2026-12-14 21:30Z ("Make the probe exact");
+its disclosed output is in the audit."""
+import sympy as sp
 t,u,s = sp.symbols('t u s')
 z = sp.exp(sp.I*sp.pi/3)
 x = sp.Symbol('x')
@@ -58,36 +60,3 @@ for cname,cexpr in charts.items():
         assert sp.simplify(e1-pred)==0, (cname,mname,e1,pred)
         results[(cname,mname)] = (S,e1,e2,e3,cexpr)
         print(f'{cname:18s} S={str(S):5s} | {mname:34s} e1 = {sp.simplify(e1)}   (zero: {sp.simplify(e1)==0})')
-# ---- numerics ----
-mp.mp.dps = 40
-Lnum = mp.mpf(3)/2*0  # placeholder
-Vn = 2*mp.clsin(2, mp.pi/3); Ln = Vn/(mp.mpf(3)/2*mp.sqrt(3))
-zn = mp.expjpi(mp.mpf(1)/3)
-def dtheta(sh, tv):
-    # d/dt of -2 sum arg(1 - z e^{-(k+s)t}) = 2 Im sum_k  -(k+s) z e^{-y}/(1 - z e^{-y})
-    tot = mp.mpf(0); k = 0
-    while True:
-        y = (k+sh)*tv
-        if y > 110: break
-        w = zn*mp.e**(-y); tot += -(k+sh)*mp.im(w/(1-w)); k += 1
-    return 2*tot
-tsym = t
-print('\nN1/N2 numerics (R_u - V/u^2 against -e1 - 2 e2 u - 3 e3 u^2):')
-for (cname,mname),(S,e1,e2,e3,cexpr) in results.items():
-    mix = mixtures[mname]
-    uf = sp.lambdify(tsym, cexpr, 'mpmath'); upf = sp.lambdify(tsym, sp.diff(cexpr,tsym), 'mpmath')
-    for tv in (mp.mpf('0.01'), mp.mpf('0.003')):
-        dth = sum(mp.mpf(sp.N(w,50))*dtheta(mp.mpf(sp.N(sh,50)), tv) for w,sh in mix)
-        uv = uf(tv); R = -dth/upf(tv)
-        lhs = R - Vn/uv**2
-        sub = {Lval: Ln}
-        pred = -(mp.mpf(sp.N(e1.subs(sub),50)) + 2*mp.mpf(sp.N(e2.subs(sub),50))*uv + 3*mp.mpf(sp.N(e3.subs(sub),50))*uv**2)
-        print(f'  {cname:18s} {mname:34s} t={mp.nstr(tv,3):6s} R-V/u^2={mp.nstr(lhs,12):>18s} pred={mp.nstr(pred,12):>18s} diff={mp.nstr(lhs-pred,3)}')
-print('\nL(chi_-3,2) =', mp.nstr(Ln,20), ' L/4 =', mp.nstr(Ln/4,12), ' V =', mp.nstr(Vn,20))
-# comparison row only
-q0 = mp.mpf('1.10997858275138080759'); t0 = mp.log(q0); h0 = 1-1/q0
-print('\nComparison row only (q0 proton pin, as given): V/hbar_q^2 =', mp.nstr(Vn/h0**2,15), ' V/t^2 =', mp.nstr(Vn/t0**2,15), ' ratio-1 =', mp.nstr((h0/t0)**2-1,8))
-for mname in ('Simpson (1/6,2/3,1/6 on 0,1/2,1)','Gauss-Legendre-2 (1/2 +- sqrt3/6)'):
-    mix = mixtures[mname]
-    dth = sum(mp.mpf(sp.N(w,50))*dtheta(mp.mpf(sp.N(sh,50)), t0) for w,sh in mix)
-    print(f'  {mname}: R_t(q0) = {mp.nstr(-dth,15)}  vs V/hbar_q^2: {mp.nstr(-dth/(Vn/h0**2)-1,8)}  vs V/t^2: {mp.nstr(-dth/(Vn/t0**2)-1,8)}')
