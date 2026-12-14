@@ -56,7 +56,7 @@ def _inputs_key() -> str:
     h = hashlib.sha256()
     for f in PART_WITNESSES:
         d = json.loads(f.read_text())
-        h.update(json.dumps(d.get("data", d), sort_keys=True).encode())
+        h.update(json.dumps(d.get("data", d), sort_keys=True, default=_mpfj).encode())
     for f in PART_CODE:
         h.update(f.read_bytes())
     return h.hexdigest()[:16]

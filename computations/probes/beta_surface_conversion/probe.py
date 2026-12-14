@@ -6,6 +6,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("gsp", HERE.parent / "strong_ground_state_placement" / "probe.py")
 G = importlib.util.module_from_spec(spec); spec.loader.exec_module(G)
 from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 QN = float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION) - float(M_E_MEV)
 tr = json.loads((HERE / "per_transition_routeC.json").read_text())
 out = []
@@ -49,5 +50,5 @@ bands = {f"{lo}-{hi}": summ([x for x in out if lo <= x["A"] <= hi]) for lo, hi i
 allb = bands["2-300"]
 res = {"checks": {"H1": bool(allb["K1"]["median_relerr_pct"] < min(allb["K2"]["median_relerr_pct"], allb["K3"]["median_relerr_pct"])),
                   "H2": bool(allb["K1"]["median_relerr_pct"] <= 30)}, "bands": bands}
-(HERE / "result.json").write_text(json.dumps(res, indent=1) + "\n")
-print(json.dumps(res, indent=1))
+(HERE / "result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

@@ -15,7 +15,7 @@
 | `arm_3_shared_a_hf_nilsson_ln_parabola_no_wigner` | `15.63%` | `889.49` | `15.26 / 20.76 / 13.8` | `972/1009` | `1.647%` | `-0.211 MeV` | `4.972 MeV` | `4.417 MeV` | `1.952 dex` |
 | `arm_4_shared_a_hf_nilsson_ln_full_wigner_su4` | `21.58%` | `1300.7` | `21.68 / 28.41 / 18.19` | `1008/1009` | `0.9821%` | `-0.508 MeV` | `4.694 MeV` | `4.136 MeV` | `1.576 dex` |
 | `arm_5_shared_a_hf_nilsson_ln_virial_su4_sym_shell` | `10.25%` | `667.21` | `10.36 / 11.87 / 8.989` | `1006/1009` | `1.094%` | `-3.13 MeV` | `2.256 MeV` | `4.663 MeV` | `4.734 dex` |
-| `arm_6_shared_a_hf_nilsson_ln_virial_su4_y20_bw` | `11.26%` | `698.96` | `10.79 / 13.67 / 10.68` | `1004/1009` | `0.8596%` | `-0.44 MeV` | `4.833 MeV` | `4.337 MeV` | `2.282 dex` |
+| `arm_6_shared_a_hf_nilsson_ln_virial_su4_y20_bw` | `11.26%` | `698.96` | `10.79 / 13.67 / 10.68` | `1004/1009` | `0.8596%` | `-0.44 MeV` | `4.833 MeV` | `4.337 MeV` | `2.281 dex` |
 | `arm_7_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs` | `10.56%` | `666.17` | `10.53 / 13.33 / 9.339` | `999/1009` | `1.237%` | `-0.556 MeV` | `4.87 MeV` | `4.537 MeV` | `1.522 dex` |
 | `arm_8_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs_y20_bw` | `10.56%` | `666.13` | `10.53 / 13.33 / 9.34` | `999/1009` | `1.067%` | `-0.636 MeV` | `4.87 MeV` | `4.597 MeV` | `1.71 dex` |
 | `arm_9_single_yukawa_shared_a_hf_2harm_virial_su4_ln_tfs` | `10.55%` | `661.66` | `10.7 / 12.54 / 9.171` | `999/1009` | `1.018%` | `-0.357 MeV` | `4.832 MeV` | `4.27 MeV` | `1.836 dex` |

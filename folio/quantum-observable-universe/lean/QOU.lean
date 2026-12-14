@@ -407,6 +407,8 @@ import MathlibExt.MagnusChenAndAssociatorConjugation
 import MathlibExt.MapGenusNonneg
 import MathlibExt.MonoidalCalcVar
 import MathlibExt.MotivicPeriodFiltration
+import MathlibExt.MugerCentre
+import MathlibExt.MugerCentreExample
 import MathlibExt.MultipleZeta
 import MathlibExt.MvGenWronskian
 import MathlibExt.MvPolynomialHeight
@@ -2509,6 +2511,8 @@ import QOU.StandardModel.Sl5BrokenRoots
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
+import QOU.StandardModel.Sm36SecondDoublet
+import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
