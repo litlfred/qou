@@ -21,7 +21,10 @@
   "cites": [
     "references/murakami-murakami2001",
     "references/andersen-hansen2006",
-    "references/murakami2008-acta-vietnam"
+    "references/murakami2008-acta-vietnam",
+    "references/borel1974",
+    "references/thurston1978",
+    "references/milnor1982"
   ],
   "text": "b1-figure-8-row-theorem-proof.md",
   "provenance": "authored"
