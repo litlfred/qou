@@ -142,7 +142,8 @@ theorem thermal_time_causal_step_statement (q qi P t : R) (hq : q * qi = 1)
     thermalTime_first_step ε q₁ t₁ hq₁ ht₁⟩
 
 /-- **Statement of `prop:no-free-scale`**, with item (iv) read on the causal cone:
-the conclusion of `no_free_scale_statement`, together with `τ² P = q ↔ C_q(q, τ) = 0` and
+the conclusion of `no_free_scale_statement`, together with `C_q(ω, u) = ω² − q P u²`,
+`τ² P = q ↔ C_q(q, τ) = 0` and
 the forward null branch `q − (q − 1) τ = 0`. -/
 theorem no_free_scale_causal_statement {A B : Type*} [Ring A] [Algebra R A] [Ring B]
     [Algebra R B]
@@ -161,9 +162,11 @@ theorem no_free_scale_causal_statement {A B : Type*} [Ring A] [Algebra R A] [Rin
         ((∀ a c : R, a * c = 0 → a = 0 ∨ c = 0) →
           (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h ∧ h' * (-q) = (-q) ^ 2 - 1))) ∧
       t ^ 2 * P = q) ∧
+      (∀ ω u : R, causalConeForm q ω u = ω ^ 2 - q * P * u ^ 2) ∧
       (t ^ 2 * P = q ↔ causalConeForm q q t = 0) ∧
       q - (q - 1) * t = 0 :=
   ⟨no_free_scale_statement s₀ s₁ l₀ l₁ hb hl₀₁ hfree hu s h h' l hs hl q qi b P t hq hhq hbq hP ht,
+    fun ω u => causalConeForm_eq_pressure q qi P ω u hq hP,
     thermalTime_sq_mul_pressure_iff_null q qi P t hq hP,
     thermalTime_forward_null_branch q b t hbq ht⟩
 
