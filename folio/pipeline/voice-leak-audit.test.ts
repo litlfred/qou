@@ -16,10 +16,22 @@ describe("L1 lean-prose", () => {
     expect(failing("The arithmetic of items 1--4 is machine-checked.")).toContain("L1:proof-assistant");
     expect(failing("absent from the Mathlib API")).toContain("L1:mathlib");
   });
-  it("'formalises' in the mathematical sense is advisory only", () => {
-    const h = scanText('This formalises "faster-than-viscous growth".');
-    expect(h.map((x) => x.sub)).toEqual(["formalise"]);
-    expect(h[0]!.advisory).toBe(true);
+  it("'formalised' / 'formalization' stay advisory only", () => {
+    for (const src of ["The bound is formalised.", "prior to full chiral loop formalization", "the shadow formalize-first gate"]) {
+      const h = scanText(src);
+      expect(h.map((x) => x.sub)).toEqual(["formalise"]);
+      expect(h[0]!.advisory).toBe(true);
+    }
+  });
+  it("active 'formalises <object>' is ordinary English (2026-12-14 jargon audit, owner default 3)", () => {
+    for (const src of [
+      'This formalises "faster-than-viscous growth".',
+      "The LP dual formalises the repulsion-minimisation principle as a linear program.",
+      "Formalising adjacency between successive aeons, the functor",
+      "A single ambient ring is necessary to formalize this relation algebraically.",
+      "This section formalizes that pattern.",
+    ]) expect(scanText(src)).toEqual([]);
+    expect(failing("The bound is formalised in Lean.")).toContain("L1:lean-word");
   });
   it("lowercase 'lean' and math are ignored", () => {
     expect(failing("a lean argument; $\\mathrm{Lean}$")).toEqual([]);
@@ -55,6 +67,11 @@ describe("L3 person", () => {
   it("Roman numerals and 'US' are not pronouns", () => {
     expect(failing("Regime I and Type I; Part I; the US convention")).toEqual([]);
   });
+  it("the CKM index us is not a pronoun, even in display math that spans lines (owner default 3, 2026-12-14)", () => {
+    expect(failing("N_{ud}^2 + N_{us}^2 + N_{ub}^2 = D^2, \\qquad V_{us,\\mathrm{num}}^2(q)")).toEqual([]);
+    expect(failing("the ratio V_us and |V_{ us }|")).toEqual([]);
+    expect(failing("which gives us the bound")).toContain("L3:us");
+  });
   it("person inside a quotation is the quoted author's, not the paper's", () => {
     expect(failing('Heisenberg wrote that "what we observe is not nature in itself".')).toEqual([]);
     expect(failing('> “We may assume the existence of an ether.”')).toEqual([]);
@@ -82,6 +99,17 @@ describe("owner rulings 2a/3a/1b (exemption sets)", () => {
     expect(CODE_BY_DESIGN.has("appendix-mass-binding-algorithms")).toBe(true);
     expect(CODE_BY_DESIGN.has("appendix-formalisation-notes")).toBe(true);
     for (const c of ["glossary", "notation", "index-of-definitions"]) expect(REFERENCE_TABLES.has(c)).toBe(true);
+  });
+});
+
+describe("owner default 3, 2026-12-14 (an index table's Lean column)", () => {
+  const { isLeanColumnHeader } = require("./voice-leak-audit");
+  it("exempts the header row only, not a row or a sentence that says Lean", () => {
+    expect(isLeanColumnHeader("| Label | Title | Chapter | Lean |", "|-------|-------|---------|------|")).toBe(true);
+    expect(isLeanColumnHeader("| Definition | Title | Chapter | Lean |", "|---|:--|---|---|")).toBe(true);
+    expect(isLeanColumnHeader("| Label | Title | Chapter | Lean |", "| [def:x](#def:x) | X | ch | yes |")).toBe(false);
+    expect(isLeanColumnHeader("| def:x | proved in Lean |", "|---|---|")).toBe(false);
+    expect(isLeanColumnHeader("The Lean column lists the declarations.", "")).toBe(false);
   });
 });
 
@@ -190,6 +218,49 @@ describe("owner ruling 2026-12-01 (an opening introduction may point ahead)", ()
       expect(flagged.has("i0.md")).toBe(false);
       expect(flagged.has("b1.md")).toBe(true);
       expect(flagged.has("i2.md")).toBe(true);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("owner default 2/3, 2026-12-14 (companion remark, data tables, intros by name)", () => {
+  const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = require("node:fs");
+  const { join, relative } = require("node:path");
+  const { audit } = require("./voice-leak-audit");
+  it("exempts only the link to the block right after a statement and its proof", async () => {
+    const tmp = mkdtempSync(join(process.cwd(), "folio/.tmp-companion-test-"));
+    try {
+      mkdirSync(join(tmp, "ch"), { recursive: true });
+      const base = tmp.split("/").pop()!;
+      const w = (n: string, ts: string, md: string) => {
+        writeFileSync(join(tmp, `ch/${n}.ts`), `export default ${ts};\n`);
+        writeFileSync(join(tmp, `ch/${n}.md`), md + "\n");
+      };
+      writeFileSync(join(tmp, `${base}.ts`), `export default { chapters: [{ dir: "ch" }] };\n`);
+      writeFileSync(join(tmp, "ch/ch.ts"), `export default { sections: [
+        { label: "sec:z", blocks: ["pre"] },
+        { label: "sec:a", blocks: ["a-intro", "p", "p-proof", "r", "q", "s"] },
+        { label: "sec:b", blocks: ["cat", "cat-t1", "cat-t2", "c", "e", "late-intro", "t"] }] };\n`);
+      w("pre", `{ label: "prose:pre" }`, "Plain.");
+      w("a-intro", `{ label: "prose:a-intro" }`, "This section reaches [the theorem](#thm:t) and [s](#prop:s).");
+      w("p", `{ label: "prop:p" }`, "See [the remark](#rem:r); not [q](#prop:q).");
+      w("p-proof", `{ label: "prf:p" }`, "As [the remark](#rem:r) explains.");
+      w("r", `{ label: "rem:r" }`, "Remark.");
+      w("q", `{ label: "prop:q" }`, "Next is [s](#prop:s), a statement, not a companion.");
+      w("s", `{ label: "prop:s" }`, "Its remark is in [the next section](#rem:c).");
+      w("cat", `{ label: "rem:cat" }`, "Rows in [t1](#tbl:cat-t1-data), [t2](#tbl:cat-t2-data); then [c](#rem:c).");
+      w("cat-t1", `{ label: "tbl:cat-t1-data", uses: ["rem:cat"] }`, "| a |");
+      w("cat-t2", `{ label: "tbl:cat-t2-data", uses: ["rem:cat"] }`, "| b |");
+      w("c", `{ label: "rem:c" }`, "Clean.");
+      w("e", `{ label: "rem:e" }`, "Clean.");
+      w("late-intro", `{ label: "prose:late-intro" }`, "Not first in its section: [t](#thm:t).");
+      w("t", `{ label: "thm:t" }`, "Clean.");
+      const syn = await audit(relative(process.cwd(), tmp), new Set(["L4"]));
+      const hits = syn.reports.flatMap((r: any) => r.hits.map((h: any) => `${r.file.split("/").pop()}->${h.text}`)).sort();
+      expect(hits).toEqual([
+        "cat.md->rem:c", "late-intro.md->thm:t", "p.md->prop:q", "q.md->prop:s", "s.md->rem:c",
+      ]);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
