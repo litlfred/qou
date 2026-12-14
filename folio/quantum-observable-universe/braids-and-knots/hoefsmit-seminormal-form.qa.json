@@ -1232,6 +1232,24 @@
         "reviewed_sha": "156644415cb344c47af7f75aabcb03a74a090aaa",
         "evidence": "hoefsmit-seminormal-form.lean:349-357 sigma1/sigma2 as Module.End R (R x R) with (x,y)->(qx,-q^-1 y) and (a_-2 x + b y, b x + a_2 y), exactly the md (iii) matrices on basis (v_s,v_t); hecke_sigma1 l.385, hecke_sigma2 l.396, braid l.405, hecke_one_dim, real_instance (b exists over R); (ii) via offdiag_product l.335, hoefsmit_block_trace l.213, hoefsmit_block_det l.121 and QOU.Mass.HoefsmitAlgebraic.hoefsmitBlock_quadratic_and_intertwine; (i) cited via provedIn ram1997/hoefsmit1974. Compiles; braid axioms propext, Quot.sound only. Hypotheses q*qi=1, u(1+q^2)=1, b^2=a_-2 a_2+1 do not carry the conclusion. Narrative explains trace/det/Cayley-Hamilton and the braid scalar identities.",
         "notes": "End rewrite faithful; ring-first, general over CommRing; pass."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "9b0d4d9574f9",
+          "lean": "3c8f6603814e",
+          "lean_statement": "c3882ec87a16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:formalize-cited-indep-review-2026-12-14b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:29:28.201Z",
+        "reviewed_sha": "d9c0f4dd2c819c175b6b8fd26d0d9ca18aa15940",
+        "evidence": "SeminormalGeneral.lean:282-297 SeminormalData = scalar identities only (no relation fields); gen:435 matches statement action (gen_vec:532); gen_sq:478, gen_braid:487, gen_comm:501 proved via all-fillings lift (gen_pull:461) as in narrative; hoefsmitData:690 discharges hypotheses from a_rho=h/(1-q^-2rho), ratData non-vacuous; axioms propext/choice/Quot.sound; block sibling compiles. Irreducibility/completeness cited (provedIn ram1997 Thm 3.23) and marked in proof.",
+        "notes": "Relations for every lambda proved ring-first; narrative explains the enlarged-basis argument and three-term identity; cited half clearly marked."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2215,6 +2233,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:53:22.212Z",
+  "updated_at": "2026-12-14T17:29:28.201Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

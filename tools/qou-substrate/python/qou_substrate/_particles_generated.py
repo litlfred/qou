@@ -8,17 +8,17 @@ from __future__ import annotations
 
 PARTICLES = (
     # defined-in: def:electron-knot
-    # lean-ref: qou:QOU.Archimedean.Electron defines
+    # lean-ref: qou:QOU.StandardModel.Particles.electronWord defines
     # lean-ref: qou:QOU.StandardModel.Particles.electronWord
     # lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_electron
     # data-ref: qou.library.codata-2022.electron-mass-energy-equivalent-in-mev
-    {'id': 'electron', 'label': 'def:electron-knot', 'symbol': 'e⁻', 'kind': 'lepton', 'lean_ref': 'qou:QOU.Archimedean.Electron', 'lean_data': ('qou:QOU.StandardModel.Particles.electronWord', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_electron'), 'word': (3, (1, 2, 1)), 'element': None, 'charge': (-1, 1), 'isospin_weight': None, 'generation': 0, 'antiparticle': 'positron', 'content': (), 'nuclide': None, 'comparison': ('qou.library.codata-2022.electron-mass-energy-equivalent-in-mev',)},
+    {'id': 'electron', 'label': 'def:electron-knot', 'symbol': 'e⁻', 'kind': 'lepton', 'lean_ref': 'qou:QOU.StandardModel.Particles.electronWord', 'lean_data': ('qou:QOU.StandardModel.Particles.electronWord', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_electron'), 'word': (3, (1, 2, 1)), 'element': None, 'charge': (-1, 1), 'isospin_weight': None, 'generation': 0, 'antiparticle': 'positron', 'content': (), 'nuclide': None, 'comparison': ('qou.library.codata-2022.electron-mass-energy-equivalent-in-mev',)},
     # defined-in: def:positron-knot
-    # lean-ref: qou:QOU.Archimedean.Positron defines
+    # lean-ref: qou:QOU.StandardModel.Particles.positronWord defines
     # lean-ref: qou:QOU.StandardModel.Particles.electronTimeReversedWord
     # lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron
     # data-ref: qou.library.codata-2022.electron-mass-energy-equivalent-in-mev
-    {'id': 'positron', 'label': 'def:positron-knot', 'symbol': 'e⁺', 'kind': 'lepton', 'lean_ref': 'qou:QOU.Archimedean.Positron', 'lean_data': ('qou:QOU.StandardModel.Particles.electronTimeReversedWord', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron'), 'word': (3, (-1, -2, -1)), 'element': None, 'charge': (1, 1), 'isospin_weight': None, 'generation': 0, 'antiparticle': 'electron', 'content': (), 'nuclide': None, 'comparison': ('qou.library.codata-2022.electron-mass-energy-equivalent-in-mev',)},
+    {'id': 'positron', 'label': 'def:positron-knot', 'symbol': 'e⁺', 'kind': 'lepton', 'lean_ref': 'qou:QOU.StandardModel.Particles.positronWord', 'lean_data': ('qou:QOU.StandardModel.Particles.electronTimeReversedWord', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron'), 'word': (3, (-1, -2, -1)), 'element': None, 'charge': (1, 1), 'isospin_weight': None, 'generation': 0, 'antiparticle': 'electron', 'content': (), 'nuclide': None, 'comparison': ('qou.library.codata-2022.electron-mass-energy-equivalent-in-mev',)},
     # defined-in: def:muon
     # lean-ref: qou:QOU.StandardModel.Particles.muonWord defines
     # lean-ref: qou:QOU.StandardModel.Particles.muonWord
@@ -30,23 +30,23 @@ PARTICLES = (
     # data-ref: qou.library.pdg-2024.tau-mass
     {'id': 'tau', 'label': 'def:tau-lepton', 'symbol': 'τ⁻', 'kind': 'lepton', 'lean_ref': 'qou:QOU.StandardModel.Particles.tauWord', 'lean_data': ('qou:QOU.StandardModel.Particles.tauWord',), 'word': (3, (1, 1, 1, 1, 1, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': None, 'generation': 2, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ('qou.library.pdg-2024.tau-mass',)},
     # defined-in: def:neutrino-knot
-    # lean-ref: qou:QOU.Archimedean.Neutrino defines
+    # lean-ref: qou:QOU.StandardModel.Particles.neutrinoWord defines
     # lean-ref: qou:QOU.StandardModel.Particles.Lepton.word
-    {'id': 'neutrino', 'label': 'def:neutrino-knot', 'symbol': 'ν', 'kind': 'lepton', 'lean_ref': 'qou:QOU.Archimedean.Neutrino', 'lean_data': ('qou:QOU.StandardModel.Particles.Lepton.word',), 'word': (2, (1,)), 'element': None, 'charge': (0, 1), 'isospin_weight': None, 'generation': None, 'antiparticle': 'antineutrino', 'content': (), 'nuclide': None, 'comparison': ()},
+    {'id': 'neutrino', 'label': 'def:neutrino-knot', 'symbol': 'ν', 'kind': 'lepton', 'lean_ref': 'qou:QOU.StandardModel.Particles.neutrinoWord', 'lean_data': ('qou:QOU.StandardModel.Particles.Lepton.word',), 'word': (2, (1,)), 'element': None, 'charge': (0, 1), 'isospin_weight': None, 'generation': None, 'antiparticle': 'antineutrino', 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:antineutrino-knot
-    # lean-ref: qou:QOU.Archimedean.Antineutrino defines
+    # lean-ref: qou:QOU.StandardModel.Particles.antineutrinoWord defines
     # lean-ref: qou:QOU.Archimedean.Antineutrino
-    {'id': 'antineutrino', 'label': 'def:antineutrino-knot', 'symbol': 'ν̄', 'kind': 'lepton', 'lean_ref': 'qou:QOU.Archimedean.Antineutrino', 'lean_data': ('qou:QOU.Archimedean.Antineutrino',), 'word': None, 'element': None, 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': 'neutrino', 'content': (), 'nuclide': None, 'comparison': ()},
+    {'id': 'antineutrino', 'label': 'def:antineutrino-knot', 'symbol': 'ν̄', 'kind': 'lepton', 'lean_ref': 'qou:QOU.StandardModel.Particles.antineutrinoWord', 'lean_data': ('qou:QOU.Archimedean.Antineutrino',), 'word': None, 'element': None, 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': 'neutrino', 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:up-quark
-    # lean-ref: qou:QOU.Archimedean.UpQuark defines
+    # lean-ref: qou:QOU.StandardModel.Particles.upQuark defines
     # lean-ref: qou:QOU.StandardModel.Particles.upQuark
     # lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_upQuark
-    {'id': 'up-quark', 'label': 'def:up-quark', 'symbol': 'u', 'kind': 'quark', 'lean_ref': 'qou:QOU.Archimedean.UpQuark', 'lean_data': ('qou:QOU.StandardModel.Particles.upQuark', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_upQuark'), 'word': None, 'element': None, 'charge': (2, 3), 'isospin_weight': 1, 'generation': 0, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
+    {'id': 'up-quark', 'label': 'def:up-quark', 'symbol': 'u', 'kind': 'quark', 'lean_ref': 'qou:QOU.StandardModel.Particles.upQuark', 'lean_data': ('qou:QOU.StandardModel.Particles.upQuark', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_upQuark'), 'word': None, 'element': None, 'charge': (2, 3), 'isospin_weight': 1, 'generation': 0, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:down-quark
-    # lean-ref: qou:QOU.Archimedean.DownQuark defines
+    # lean-ref: qou:QOU.StandardModel.Particles.downQuark defines
     # lean-ref: qou:QOU.StandardModel.Particles.downQuark
     # lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark
-    {'id': 'down-quark', 'label': 'def:down-quark', 'symbol': 'd', 'kind': 'quark', 'lean_ref': 'qou:QOU.Archimedean.DownQuark', 'lean_data': ('qou:QOU.StandardModel.Particles.downQuark', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark'), 'word': None, 'element': None, 'charge': (-1, 3), 'isospin_weight': -1, 'generation': 0, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
+    {'id': 'down-quark', 'label': 'def:down-quark', 'symbol': 'd', 'kind': 'quark', 'lean_ref': 'qou:QOU.StandardModel.Particles.downQuark', 'lean_data': ('qou:QOU.StandardModel.Particles.downQuark', 'qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark'), 'word': None, 'element': None, 'charge': (-1, 3), 'isospin_weight': -1, 'generation': 0, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:strange-quark
     # lean-ref: qou:QOU.StandardModel.Particles.strangeQuark defines
     # lean-ref: qou:QOU.StandardModel.Particles.strangeQuark

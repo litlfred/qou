@@ -450,6 +450,8 @@ export default chapter({
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-proof",
         "categorical-lichnerowicz-dolbeault",
+        "podles-spinor-curvature-trace",
+        "podles-spinor-curvature-trace-proof",
       ],
     }),
 

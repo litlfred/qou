@@ -12,7 +12,7 @@
   ],
   "label": "prop:hoefsmit-seminormal-form",
   "kind": "proposition",
-  "title": "Hoefsmit's seminormal representations of $H_n(q)$, checked on $H_3(q)$",
+  "title": "Hoefsmit's seminormal representations of $H_n(q)$",
   "cites": [
     "references/hoefsmit1974",
     "references/ram1997",
@@ -29,7 +29,7 @@
     "young-tableaux",
     "representation-theory"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HoefsmitH3.braid",
+  "leanRef": "qou:QOU.BraidKnot.SeminormalGeneral.gen_braid",
   "text": "hoefsmit-seminormal-form.md",
   "leanSource": "hoefsmit-seminormal-form.lean",
   "provenance": "authored"

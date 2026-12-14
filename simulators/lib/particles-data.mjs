@@ -7,7 +7,7 @@ export const PARTICLES = Object.freeze([
   "label": "def:electron-knot",
   "symbol": "e⁻",
   "kind": "lepton",
-  "leanRef": "qou:QOU.Archimedean.Electron",
+  "leanRef": "qou:QOU.StandardModel.Particles.electronWord",
   "leanData": [
    "qou:QOU.StandardModel.Particles.electronWord",
    "qou:QOU.StandardModel.Particles.StrandWeight.charge_electron"
@@ -39,7 +39,7 @@ export const PARTICLES = Object.freeze([
   "label": "def:positron-knot",
   "symbol": "e⁺",
   "kind": "lepton",
-  "leanRef": "qou:QOU.Archimedean.Positron",
+  "leanRef": "qou:QOU.StandardModel.Particles.positronWord",
   "leanData": [
    "qou:QOU.StandardModel.Particles.electronTimeReversedWord",
    "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
@@ -133,7 +133,7 @@ export const PARTICLES = Object.freeze([
   "label": "def:neutrino-knot",
   "symbol": "ν",
   "kind": "lepton",
-  "leanRef": "qou:QOU.Archimedean.Neutrino",
+  "leanRef": "qou:QOU.StandardModel.Particles.neutrinoWord",
   "leanData": [
    "qou:QOU.StandardModel.Particles.Lepton.word"
   ],
@@ -160,7 +160,7 @@ export const PARTICLES = Object.freeze([
   "label": "def:antineutrino-knot",
   "symbol": "ν̄",
   "kind": "lepton",
-  "leanRef": "qou:QOU.Archimedean.Antineutrino",
+  "leanRef": "qou:QOU.StandardModel.Particles.antineutrinoWord",
   "leanData": [
    "qou:QOU.Archimedean.Antineutrino"
   ],
@@ -179,7 +179,7 @@ export const PARTICLES = Object.freeze([
   "label": "def:up-quark",
   "symbol": "u",
   "kind": "quark",
-  "leanRef": "qou:QOU.Archimedean.UpQuark",
+  "leanRef": "qou:QOU.StandardModel.Particles.upQuark",
   "leanData": [
    "qou:QOU.StandardModel.Particles.upQuark",
    "qou:QOU.StandardModel.Particles.StrandWeight.charge_upQuark"
@@ -202,7 +202,7 @@ export const PARTICLES = Object.freeze([
   "label": "def:down-quark",
   "symbol": "d",
   "kind": "quark",
-  "leanRef": "qou:QOU.Archimedean.DownQuark",
+  "leanRef": "qou:QOU.StandardModel.Particles.downQuark",
   "leanData": [
    "qou:QOU.StandardModel.Particles.downQuark",
    "qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark"

@@ -3,7 +3,7 @@
 Two properties of the [operator-selection program](#prop:operator-selection-lp)
 show that it is not a *selection principle*, although downstream blocks have read it
 as one. Neither is part of the proposition: the first needs a feasible point with
-objective $0$, whose existence is not proved here, and the second is a computation.
+objective $0$, whose existence is pending, and the second is a computation.
 
 **The optimal value is zero when the objective can vanish.** The NF basis begins with the empty
 word, so $b_1 = \mathbf{1}$ and hence
@@ -15,7 +15,7 @@ positivity constraint at $i = 1$ reads $\sum_j t_j x_j \geq 0$ — the objective
 itself, bounded below by zero. The program therefore minimises $t\cdot x$
 subject to $t\cdot x \geq 0$, and its optimal value is $0$ as soon as some
 feasible point has $t \cdot x = 0$ (item 4 of the proposition). That such a
-point exists for every $n$ and $q$ is not proved here. Given such a point, the
+point exists for every $n$ and $q$ is pending. Given such a point, the
 optimal value is $0$, and strong duality (below) gives a dual optimum
 $(y_0^*, y^*, w^*)$ with $n_{\mathrm{target}}\, y_0^* - M \sum_j w_j^* = 0$. At a dual
 optimum with no active box constraint, $w^* = 0$, this reads
