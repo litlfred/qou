@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "render-math-mode-envelope",
+ "family": "other",
+ "commit": "c80cea81bcfe265e1fbf94571aa4159eaeda8ace",
+ "counts": {
+  "pass": 1010
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 1010
+ }
+}

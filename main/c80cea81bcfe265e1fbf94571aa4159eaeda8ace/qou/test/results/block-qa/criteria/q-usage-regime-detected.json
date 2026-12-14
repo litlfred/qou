@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-regime-detected",
+ "family": "q-usage",
+ "commit": "c80cea81bcfe265e1fbf94571aa4159eaeda8ace",
+ "counts": {
+  "pass": 3317
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3317
+ }
+}

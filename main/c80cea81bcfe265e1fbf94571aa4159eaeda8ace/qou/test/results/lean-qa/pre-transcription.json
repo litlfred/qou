@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "pre-transcription",
+  "title": "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+  "mode": "strict",
+  "because": "owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)",
+  "command": "python3 scripts/pre-transcription-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 11.6,
+  "output_sha256": "0be66ea117e9f0b5f4cdd08438617cd7dfc9c46bbfc42759a816a4a9b06b135b",
+  "output_head": "NEW  QOU/MathlibExt/MolienDiagonal.lean  post-transcription: T4\nNEW  QOU/MathlibExt/WeightedMonomialInvariants.lean  post-transcription: T3\nNEW  QOU/Nuclear/NPHookProjection.lean  post-transcription: T4\nDRAINED  QOU/BraidsAndKnots/ColourFlavourMirror.lean  stage: 4 -> 3  (run --shrink)\npre-transcription: T0=720 T1=12 T2=1657 T3=266 T4=1230 T5=3466; zone violations 0, new 3, grew 0, drained 1",
+  "counts": {
+    "fail": 1
+  }
+}

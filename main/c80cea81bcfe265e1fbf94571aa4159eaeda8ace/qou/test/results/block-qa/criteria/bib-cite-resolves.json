@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "bib-cite-resolves",
+ "family": "other",
+ "commit": "c80cea81bcfe265e1fbf94571aa4159eaeda8ace",
+ "counts": {
+  "pass": 1169,
+  "fail": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 2238,
+  "script:pass": 1169,
+  "script:fail": 1
+ }
+}

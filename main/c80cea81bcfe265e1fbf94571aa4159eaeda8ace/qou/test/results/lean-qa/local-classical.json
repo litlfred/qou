@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "local-classical",
+  "title": "Local classical use only shrinks (classical tactic, open Classical, Classical.* constants)",
+  "mode": "strict",
+  "because": "owner 2026-11-29 constructive strangler (milestone qou-ifwe, epic qou-4ljd); card 2026-12-05 \"Add Decidable hypotheses\"",
+  "command": "python3 scripts/local-classical-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 10.3,
+  "output_sha256": "b60e82baceb34273e31944256adac3df29e4bb2520ea013fb5cb5ae2505148a8",
+  "output_head": "NEW  lean/QOU/MathlibExt/MolienDiagonal.lean  tactic: 0 -> 3  (add a Decidable hypothesis or a constructive proof; see scripts/local-classical-ratchet.py)\nNEW  lean/QOU/MathlibExt/WeightedMonomialInvariants.lean  tactic: 0 -> 2  (add a Decidable hypothesis or a constructive proof; see scripts/local-classical-ratchet.py)\nNEW  lean/QOU/MathlibExt/WeylSU2.lean  tactic: 0 -> 1  (add a Decidable hypothesis or a constructive proof; see scripts/local-classical-ratchet.py)\nlocal classical uses: 1240 in 501 files (baseline 1234 in 498); new/grew 3, shrank 0",
+  "counts": {
+    "fail": 1
+  }
+}

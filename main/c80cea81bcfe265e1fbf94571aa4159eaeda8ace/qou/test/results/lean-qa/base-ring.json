@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 8.1,
+  "output_sha256": "c78a3d9a9d28641e0cc8325726005ce67fcc6188d3f693e7951c27af679ca9ee",
+  "output_head": "NEW  BraidKnotOctonion/OcneanuWeightRowColumn.lean  field-class: 0 -> 1\nSTALE BraidKnotOctonion/HeckeWedderburnGeneral.lean  field-class: 6 -> 4  (run --shrink)\nSTALE BraidKnotOctonion/JimboActionKernel.lean  field-tactic: 3 -> 2  (run --shrink)\nSTALE BraidKnotOctonion/JimboGl3Singlet.lean  field-tactic: 14 -> 12  (run --shrink)\nSTALE BraidKnotOctonion/TLKernelConvention.lean  field-class: 4 -> 3  (run --shrink)\nSTALE BraidKnotOctonion/TraceQuotGeneric.lean  field-class: 7 -> 6  (run --shrink)\nSTALE HeckeTemperleyLieb/OcneanuWeightMarkovCorner.lean  field-tactic: 4 -> 1  (run --shrink)\nSTALE HeckeTemperleyLieb/QHeatKernelModeSet.lean  field-class: 1 -> 0  (run --shrink)\nSTALE HeckeTemperleyLieb/QHeatKernelRecursion.lean  field-class: 1 -> 0  (run --shrink)\nSTALE HeckeTemperleyLieb/QHeatKernelRecursion.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE HeckeTemperleyLieb/QJucysMurphyEigen.lean  field-tactic: 2 -> 0  (run --shrink)\nSTALE QOU/BraidsAndKnots/ColourFlavourMirror.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean  field-class: 6 -> 5  (run --shrink)\nalgebraic side: 1480 files (baseline 1200, field-bound exceptions 289); totals {'field-class': 3061, 'field-tactic': 2689}; grew 1, stale 12",
+  "counts": {
+    "fail": 1
+  }
+}

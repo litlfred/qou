@@ -1,0 +1,17 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-title-scholarly",
+ "family": "one-voice",
+ "commit": "c80cea81bcfe265e1fbf94571aa4159eaeda8ace",
+ "counts": {
+  "pass": 3097,
+  "fail": 32
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3094,
+  "script:n/a": 279,
+  "script:fail": 32,
+  "agent:pass": 3
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "mathlibext-namespace",
+  "title": "MathlibExt files carry no QOU namespace",
+  "mode": "strict",
+  "because": "owner ruling 2026-11-29, issue #10383",
+  "command": "python3 scripts/mathlibext-namespace-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 0.7,
+  "output_sha256": "2189ffa14ff606c901571c6658d91e88c476a5ae7463f38a137038800a1da57a",
+  "output_head": "NEW  QOU/MathlibExt/HilbertSeries.lean  ['QOU.MathlibExt.HilbertSeries']  (use the namespace Mathlib would use, not QOU.*)\nNEW  QOU/MathlibExt/MolienDiagonal.lean  ['QOU.MathlibExt.MolienDiagonal']  (use the namespace Mathlib would use, not QOU.*)\nNEW  QOU/MathlibExt/WeightedMonomialInvariants.lean  ['QOU.MathlibExt.WeightedMonomialInvariants']  (use the namespace Mathlib would use, not QOU.*)\nNEW  QOU/MathlibExt/WeylSU2.lean  ['QOU.MathlibExt.WeylSU2']  (use the namespace Mathlib would use, not QOU.*)\nNEW  QOU/MathlibExt/WeylSU3.lean  ['QOU.MathlibExt.WeylSU3']  (use the namespace Mathlib would use, not QOU.*)\nMathlibExt files with a QOU namespace: 5 (baseline 0), new 5, gone 0",
+  "counts": {
+    "fail": 1
+  }
+}

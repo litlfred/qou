@@ -1,0 +1,17 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-substantive",
+ "family": "proof-integrity",
+ "commit": "c80cea81bcfe265e1fbf94571aa4159eaeda8ace",
+ "counts": {
+  "pass": 682,
+  "fail": 14
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 638,
+  "agent:pass": 44,
+  "script:n/a": 73,
+  "agent:fail": 14
+ }
+}

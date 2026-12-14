@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "free-prop-field",
+  "title": "Carriers whose fields are free propositional variables",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/free-prop-field-audit.py --strict",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 0.0,
+  "output_sha256": "f4ec9933acf06c60067aa76c8ce00b903a8dc5b8385e6a22cd5c43f86955091d",
+  "output_head": "free `: Prop` fields: 0 in 0 carrier(s), 0 file(s)\nUNPINNED-EMPTY\nUNPINNED-FAKE-IF\nPINNED\nUNPINNED-* is a CANDIDATE: the field is free, so `True` satisfies it.\nConfirm per carrier before recording a verdict.",
+  "counts": {
+    "pass": 1
+  }
+}
