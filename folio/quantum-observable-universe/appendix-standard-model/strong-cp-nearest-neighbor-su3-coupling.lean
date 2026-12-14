@@ -24,7 +24,7 @@ open QOU.StandardModel.StrongCPNearestNeighborSU3
 /-- Re-exports the constructive `ℤ` consistency witness for `StrongCPNearestNeighborSU3Class`
 without declaring any global instance. -/
 theorem strong_cp_nearest_neighbor_su3_coupling_consistent_int :
-    StrongCPNearestNeighborSU3Class ℤ 0 1 1000000
+    StrongCPNearestNeighborSU3Class ℤ 0 1 20
       ⟨0, 1⟩ ⟨1, 0⟩ ⟨0, 1⟩ ⟨1, 0⟩ ⟨2, 0⟩ ⟨3, 0⟩ ⟨2, 0⟩ ⟨3, 0⟩
       1 2 3 1 2 4 :=
   strongCPNearestNeighborSU3Class_consistent_int

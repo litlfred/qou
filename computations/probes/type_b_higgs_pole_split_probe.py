@@ -38,6 +38,11 @@ for _p in (
 
 import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
+import json as _json  # noqa: E402
+
+# The muon residual the gap-6 check compares against is read from its producer's
+# witness, not typed here (witness-value copy ratchet).
+_MUON_N5_BARE_PPB = mp.mpf(_json.loads((_ROOT / "computations" / "probes" / "muon-n5-connector-and-frechet-probe.witness.json").read_text())["data"]["counterterm_11p99955_and_type_b_consistency"]["bare_rel_ppb_vs_ratio"])
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
@@ -772,7 +777,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             {
                 "name": "gap6_muon_mass_residual_minus_1p025_ppb_within_0p05_sigma",
                 "passed": bool(
-                    abs(bare_rel_ppb_vs_ratio_mev - mp.mpf("211.205864458677")) < mp.mpf("1e-9")
+                    abs(bare_rel_ppb_vs_ratio_mev - _MUON_N5_BARE_PPB) < mp.mpf("1e-9")
                     and abs(type_b_rel_ppb_vs_direct_mev - mp.mpf("-1.025007733")) < mp.mpf("1e-6")
                     and abs(type_b_pull_vs_direct_mev) < mp.mpf("0.05")
                     and abs(type_b_pull_vs_ratio_mev) < mp.mpf("0.05")

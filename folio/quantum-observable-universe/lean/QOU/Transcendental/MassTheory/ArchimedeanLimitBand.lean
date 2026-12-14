@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints
+import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints.ArchimedeanLimitShiftedOnePiSqDivSix
 
 /-!
 # Faddeev limit on the band `q² ≤ x ≤ q` (bean `qou-adgd`, brick B1)

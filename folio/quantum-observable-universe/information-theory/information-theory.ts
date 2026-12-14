@@ -206,6 +206,7 @@ export default chapter({
         "quantum-ideal-gas-law",
         "quantum-ideal-gas-law-proof",
         "quantum-ideal-gas-law-interpretation",
+        "bound-knot-gas-law-stiffness",
         "quantum-ideal-gas-law-interpretation-table-data",
         "boltzmann-constant",
         "boltzmann-constant-motivation",

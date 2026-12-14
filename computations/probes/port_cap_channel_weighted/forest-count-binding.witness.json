@@ -1,0 +1,58 @@
+{
+ "model": "B_F(A) = eps*(3A-1)",
+ "prereg": "PREREGISTRATION.md Addendum C",
+ "rows": [
+  {
+   "nuclide": "H2",
+   "model_ratio_vs_Fe56": "5/167",
+   "ame_ratio_vs_Fe56": "0.0045190883137",
+   "model_over_ame_minus_1": "5.6252566"
+  },
+  {
+   "nuclide": "He4",
+   "model_ratio_vs_Fe56": "11/167",
+   "ame_ratio_vs_Fe56": "0.0574811382463",
+   "model_over_ame_minus_1": "0.14591091"
+  },
+  {
+   "nuclide": "C12",
+   "model_ratio_vs_Fe56": "35/167",
+   "ame_ratio_vs_Fe56": "0.187221679675",
+   "model_over_ame_minus_1": "0.11942612"
+  },
+  {
+   "nuclide": "O16",
+   "model_ratio_vs_Fe56": "47/167",
+   "ame_ratio_vs_Fe56": "0.259251873881",
+   "model_over_ame_minus_1": "0.085574123"
+  },
+  {
+   "nuclide": "Ca40",
+   "model_ratio_vs_Fe56": "119/167",
+   "ame_ratio_vs_Fe56": "0.694860880018",
+   "model_over_ame_minus_1": "0.02549283"
+  },
+  {
+   "nuclide": "Fe56",
+   "model_ratio_vs_Fe56": "1/1",
+   "ame_ratio_vs_Fe56": "1.0",
+   "model_over_ame_minus_1": "0.0"
+  },
+  {
+   "nuclide": "Pb208",
+   "model_ratio_vs_Fe56": "623/167",
+   "ame_ratio_vs_Fe56": "3.32432125484",
+   "model_over_ame_minus_1": "0.12219567"
+  },
+  {
+   "nuclide": "U238",
+   "model_ratio_vs_Fe56": "713/167",
+   "ame_ratio_vs_Fe56": "3.66003780188",
+   "model_over_ame_minus_1": "0.16650737"
+  }
+ ],
+ "He4_over_H2": {
+  "model": "11/5",
+  "ame": "12.7196315398"
+ }
+}
