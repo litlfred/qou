@@ -99,6 +99,7 @@ describe("owner rulings 2a/3a/1b (exemption sets)", () => {
     expect(CODE_BY_DESIGN.has("appendix-mass-binding-algorithms")).toBe(true);
     expect(CODE_BY_DESIGN.has("appendix-formalisation-notes")).toBe(true);
     for (const c of ["glossary", "notation", "index-of-definitions"]) expect(REFERENCE_TABLES.has(c)).toBe(true);
+    expect(require("./voice-leak-audit").REFERENCE_TABLE_BLOCKS.has("introduction/accuracy-dashboard")).toBe(true);
   });
 });
 

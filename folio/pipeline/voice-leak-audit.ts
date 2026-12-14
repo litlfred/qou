@@ -85,6 +85,13 @@ export const PREVIEW_CHAPTERS = new Set(["introduction"]);
  */
 export const CODE_BY_DESIGN = new Set(["appendix-mass-binding-algorithms", "appendix-formalisation-notes"]);
 export const REFERENCE_TABLES = new Set(["glossary", "notation", "index-of-definitions"]);
+/**
+ * Single blocks outside those chapters whose TABLE ROWS are generated reference content: the
+ * accuracy dashboard's row-dependency table keys each row by its scorecard key (`m_mu`, …).
+ * Same rule as REFERENCE_TABLES (L2 in a table row only; the block's prose is still checked).
+ * Default 3 of the 2026-12-14 jargon audit (owner: "Yes, all 5 groups with defaults"), #14449.
+ */
+export const REFERENCE_TABLE_BLOCKS = new Set(["introduction/accuracy-dashboard"]);
 /** Public-release / author-meta front-matter chapters (Lean/compute provenance by design), exempt from L1–L5. */
 export const FENCED_CHAPTERS = new Set(["authors-note"]);
 
@@ -374,7 +381,7 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
     let hits = scanText(src, { premature, prematureAdvisory: false })
       .filter((h) => classes.has(h.cls))
       .filter((h) => !(CODE_BY_DESIGN.has(b.chapter) && (h.cls === "L1" || h.cls === "L2" || h.cls === "L5")))
-      .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && h.cls === "L2" && /^\s*\|/.test(srcLines[h.line - 1] ?? "")))
+      .filter((h) => !((REFERENCE_TABLES.has(b.chapter) || REFERENCE_TABLE_BLOCKS.has(`${b.chapter}/${b.name}`)) && h.cls === "L2" && /^\s*\|/.test(srcLines[h.line - 1] ?? "")))
       .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && (h.cls === "L1" || h.cls === "L2") && rowFromCodeChapter(srcLines[h.line - 1] ?? "")))
       .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && h.cls === "L1" && h.sub === "lean-word" && isLeanColumnHeader(srcLines[h.line - 1] ?? "", srcLines[h.line] ?? "")));
     const banners = bannerLines(src);
