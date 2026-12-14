@@ -120,7 +120,7 @@ theorem transSq_ne_zero : (transSq : MvPolynomial (Fin 4) K) ≠ 0 := by
 /-- Every fibre of the derivative grading is finite. -/
 theorem wt_fibre_finite (m : ℕ × (ℤ × ℤ)) :
     {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = m}.Finite :=
-  QOU.MathlibExt.WeightedMonomialInvariants.finite_fiber_of_pos_degree
+  WeightedMonomialInvariants.finite_fiber_of_pos_degree
     (fun _ => 1) (fun _ => Nat.one_pos) lorentz m.1 m.2
 
 
