@@ -243,3 +243,38 @@ Predictions: AF-M gives about 0.002 MeV per nucleon (Dirac) and at most about 0.
 short of 0.30. AF-S gives a few tenths of an MeV per nucleon or less, sign set by 0.4357 vs 0.394 (positive),
 order 0.1–0.4 MeV; if it lands in [0.2, 0.4] it is scored in the producer as an arm on O1 (multiplying the like
 part of every in-layer edge), otherwise not.
+
+## Addendum 7: the isospin dependence of the cell count itself (arm S), pushed before it runs
+
+Owner, 2026-12-14 22:31Z: "keep trying" (after arm AF). Open piece taken next: the symmetry term, about 1.6 MeV in
+(N−Z)²/A too soft on O1/B2.
+
+What production does (read from the code, no run): the TFCG cell count is a degree-4 spline in the proton number Z,
+built by filling the p_pref sublattice (even-z isospin layers) star by star from the centre
+(`precompute_incident_star_polynomials`). Pair edges weigh b_like + [p(1−p′)+(1−p)p′](b_pair − b_like); faces,
+tetrahedra and hinges weigh the mixed-isospin occupancies. Production evaluates it **only at Z = A/2** (for a_vol and
+a_surf) and then adds the symmetry term from outside the cell count:
+2a_kin/(1+κA^(−1/3))·D(D+2)/A = a_kin/(1+κu)·[D² + D(D+4)]/A, D = |N−Z|. The D² half is the derived kinetic term; the
+D(D+4) half is labelled a virial *reading*, not derived (owner card 2026-12-11).
+
+So the cell count already carries an isospin dependence that production throws away, and the potential half of the
+symmetry term is the one piece with no derivation. Arm S takes the potential half from the cell count.
+
+**Derivation (no AME).** On each of the eight heavy shells A ∈ {68, …, 312}, with the production cell weights and
+shares (and the O1 octahedral weight, which is Z-independent and drops out),
+ΔE_cell(A, D) = E(A, A/2) − E(A, (A − D)/2), for even D = 0, 2, …, up to ⌊A/4⌋. Regress the pooled points on the two
+shapes (D, D²/A) by least squares (the same kind of regression of the model's own numbers that gives a_vol, a_surf):
+ΔE_cell ≈ c_W·D + c_S·D²/A. Diagnostic only: the same with a third shape D²/A^(4/3) (surface softening).
+
+**Arms (on O1, the best binding base: site-sum Coulomb Y½, exchange, octahedral weight j = 1).**
+* **S1 (primary):** symmetry = a_kin/(1+κu)·D²/A (derived kinetic half, unchanged) + c_W·D + c_S·D²/A (cell count),
+  replacing the virial half.
+* **S2 (diagnostic):** production's full symmetry term plus the cell term (tests whether the cell term is what the
+  residual is missing on top of the virial reading; it double counts if the virial reading is the potential half).
+
+**Predictions (before any run).** c_S > 0 and c_W ≥ 0 (pn bonds weigh more, so removing protons costs binding).
+The bond-letter difference is small (b_like/b_pair = 0.788), so c_S is a few MeV, below a_kin ≈ 13 MeV: S1 makes the
+symmetry *softer* than production and fails; S2 stiffens it by c_S and may close part of the 1.6 MeV.
+
+**What counts.** S1 succeeds if the three-term asymmetry residual on O1 drops below 0.5 MeV in size, with binding rms
+no worse than O1's 2.33 % and Q_β no worse than O1's. S2 is reported, never adopted (it keeps the unread virial half).
