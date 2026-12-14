@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T15:12:17.956575+00:00",
-  "commitSha": "82523a7fc5a981c0bf59b8a3d53d7fac5ed874f1",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-13T04:38:35.504399+00:00",
+  "commitSha": "e1d7eeabf6ae3c24174c842f010d56507d565518",
   "assertions": [
     {
       "name": "mirror_split_proportional_to_canonical_coulomb_all_A",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "mirror-nuclei-coulomb-systematics",
   "scriptFile": "mirror_nuclei_coulomb_systematics.py",
-  "scriptHash": "2b725d62937b",
-  "scriptCommitSha": "3d48ea3c73f5030a0288e97efc3e01081019af62",
+  "scriptHash": "a5213777b906",
+  "scriptCommitSha": "4c794e61c5a41edee6f37dc694c2daf99f89b985",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -38,8 +38,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

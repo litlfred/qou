@@ -125,5 +125,7 @@
     ],
     "P10_confirmed": false,
     "P11_confirmed": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only"
 }

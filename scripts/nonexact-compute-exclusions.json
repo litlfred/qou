@@ -10,6 +10,9 @@
   "computations/float64_entry_tracer.py": {
    "*": "QA tool that traces float64 entry points; names the pattern"
   },
+  "computations/probes/sodium_qe_chain/resistivity_from_a2f.py": {
+   "precision": "Material-side probe: evaluates rho(T) from numerical DFT alpha^2F tables (Quantum ESPRESSO/EPW output), so it cannot be exact; no paper or Lean use. Owner card tap 2026-12-14 10:15Z \"Admit it (Strangler-admit line)\", PR #14135."
+  },
   "computations/witness_raw_float64_audit.py": {
    "*": "QA tool auditing raw float64 witnesses; names the pattern"
   },
@@ -173,6 +176,9 @@
   },
   "computations/audits/truncating_open_import_audit.py": {
    "*": "QA tool that audits truncating open() calls; names the pattern, computes nothing"
+  },
+  "computations/probes/continuum_and_scales/kl_mue_probe.py": {
+   "*": "comparison-only estimate of BR(K_L -> mu e) against the measured E871 limit; the measured-inverse root find computes no value used in the paper (owner card 2026-12-13, 'Exclude it, comparison only')"
   }
  },
  "rust": {
