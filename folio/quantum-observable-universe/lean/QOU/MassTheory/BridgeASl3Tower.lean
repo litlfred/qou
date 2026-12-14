@@ -5,8 +5,8 @@ import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 
 Audit: `docs/audits/2026-12-08-bridge-a-p1-from-aether.md` §2f (bean `qou-xp08`). The `𝔰𝔩₂`
 analogue is `QOU.MassTheory.BridgeAP1FromAether`. Pure algebra over a commutative ring `R` with
-`q qi = 1` (stage T2): no field, no division, no module, no coordinate matrix. The coordinate
-realisation (the Jimbo representation on `(R³)^{⊗n}`) and the Markov trace read through it are in
+`q qi = 1` (stage T2): no field, no division, no module, no matrix. The Jimbo representation on
+`(R³)^{⊗n}`, basis-free over `Module.End`, and the Markov trace read through it are in
 `HeckeTemperleyLieb.Sl3JimboTower`.
 
 **Results.**
@@ -25,8 +25,7 @@ realisation (the Jimbo representation on `(R³)^{⊗n}`) and the Markov trace re
 * `A2Quot R q qi m = H_{m+4}(q)/⟨Alt₄⟩`, the **`A₂` quotient tower**; the inclusion descends
   (`a2Embed`), and every algebra map killing `Alt₄` factors through it (`a2Lift`).
 * Weights: `1 + q² + q⁴ = q²[3]` (`qDimPoly_three_eq_qint`), `[3] z₊ = q³`, `[3] z₋ = qi³`
-  (`markov_params_sl3`), and the two-strand block weights `[2]e₂`, `[2]h₂` at `(1, q², q⁴)`
-  (`twoStrand_block_weights`).
+  (`markov_params_sl3`).
 
 **Cited, not proved.** `ker ρ₃ = ⟨Alt₄⟩` and the identification of `A2Quot` with Kuperberg's `A₂`
 web algebra (Kuperberg, CMP 180 (1996); Härterich, Arch. Math. 72 (1999); Du–Parshall–Scott,
@@ -424,27 +423,6 @@ theorem markov_params_sl3 (hqi : q * qi = 1) {dinv : R} (hd : qDimPoly q 3 * din
   constructor
   · linear_combination q ^ 3 * hd
   · linear_combination qi ^ 3 * hd - qi * dinv * (q ^ 2 + 1 + qi ^ 2) * (q * qi + 1) * hqi
-
-/-- **The two-strand block weights are the principal Schur specialisations** `s_λ(1, q², q⁴)`:
-the trace of `q − σ₀` (the `Λ²` block, `λ = (1,1)`) is `[2]_{q}·e₂` and the trace of `σ₀ + qi`
-(the `S²` block, `λ = (2)`) is `[2]_{q}·h₂`, with `[2]_q = q + qi`,
-`e₂(1,q²,q⁴) = q² + q⁴ + q⁶` and `h₂(1,q²,q⁴) = 1 + q² + 2q⁴ + q⁶ + q⁸`. -/
-theorem twoStrand_block_weights :
-    ocneanuRankTrace R hqi 3 1 (q • 1 - Hecke.σ R q qi 1 0) =
-        (q + qi) * (q ^ 2 + q ^ 4 + q ^ 6) ∧
-      ocneanuRankTrace R hqi 3 1 (Hecke.σ R q qi 1 0 + qi • 1) =
-        (q + qi) * (1 + q ^ 2 + 2 * q ^ 4 + q ^ 6 + q ^ 8) := by
-  have hσ : ocneanuRankTrace R hqi 3 1 (Hecke.σ R q qi 1 0) = q ^ 5 * (1 + q ^ 2 + q ^ 4) := by
-    have h := ocneanuRankTrace_markov_pos R hqi (d := 3) (by norm_num) 0 1
-    rw [map_one, one_mul, ocneanuRankTrace_one, pow_one, qDimPoly_three] at h
-    exact h
-  have h1 : ocneanuRankTrace R hqi 3 1 1 = (1 + q ^ 2 + q ^ 4) ^ 2 := by
-    rw [ocneanuRankTrace_one, qDimPoly_three]
-  constructor
-  · rw [map_sub, map_smul, h1, hσ, smul_eq_mul]
-    linear_combination (-(q * (1 + q ^ 2 + q ^ 4))) * hqi
-  · rw [map_add, map_smul, h1, hσ, smul_eq_mul]
-    linear_combination (q * (1 + q ^ 2 + q ^ 4)) * hqi
 
 end Weights
 
