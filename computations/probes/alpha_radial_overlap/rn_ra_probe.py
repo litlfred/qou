@@ -7,6 +7,7 @@ Half-lives (comparison only), NNDC ENSDF/NuDat:
   216Ra 172 ns,  %α 100 (K. Auranen, E. A. McCutchan, NDS 168, 117 (2020))"""
 from __future__ import annotations
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -16,6 +17,8 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations",
            _ROOT / "computations" / "probes" / "coulomb_alpha_one_radius", _HERE):
     sys.path.insert(0, str(_p))
 import coulomb_alpha_one_radius_probe as P  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(P.WORK_DPS)  # explicit: do not rely on the imported module having raised dps
 from alpha_radial_overlap_probe import R_ho  # noqa: E402
 mp = P.mp
 
@@ -63,9 +66,9 @@ def main() -> int:
     checks = {"N1_within_0p25dex": all(abs(mp.mpf(r["dex_pred"])) <= mp.mpf("0.25") for r in rows.values()),
               "N2_closer_than_qs": all(abs(mp.mpf(r["dex_pred"])) < abs(mp.mpf(r["dex_qs5"])) for r in rows.values())}
     print(json.dumps(checks, indent=1))
-    (_HERE / "rn-ra.witness.json").write_text(json.dumps({"id": "alpha-radial-rn-ra", "prereg": "PREREGISTRATION-rn-ra.md",
+    (_HERE / "rn-ra.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-radial-rn-ra", "prereg": "PREREGISTRATION-rn-ra.md",
         "data": {"S_req": {k: mp.nstr(v, 10) for k, v in sreq.items()}, "rho": {k: mp.nstr(v, 10) for k, v in rho.items()},
-                 "rows": rows, "checks": checks}}, indent=1) + "\n")
+                 "rows": rows, "checks": checks}}, "proton"), indent=1) + "\n")
     return 0
 
 
