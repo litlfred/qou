@@ -32,4 +32,4 @@ $$
 
 Substituting these into the linear form returns $(m_p, m_n)$, and substituting the linear form into these returns $(\mu_{\mathfrak{u}}, \mu_{\mathfrak{d}})$, so the map is a bijection. Both parts are identities in $q$; no value of $q$ and no measured mass is used. $\square$
 
-In Lean, `QOU.MassTheory.PairSkeinNucleon` proves (i) as `neutron_sub_proton`, the linear forms as `proton_linear` and `neutron_linear`, the determinant as `det_eq`, the inverse formulas as `up_eq` and `down_eq`, and the bijection as `injective` and `surjective`, collected in `terminal_resolution`, over any field.
+Item (i), the linear forms, the determinant, the inverse formulas and the bijection all hold over any field.

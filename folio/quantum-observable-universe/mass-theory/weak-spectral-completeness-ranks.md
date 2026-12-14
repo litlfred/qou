@@ -1,8 +1,7 @@
 This remark records the ranks of the eight joint projectors $E_{abc}$ of
 [weak spectral completeness](#prop:weak-spectral-completeness) in the generic
 Hecke algebra $H_6(q)$, together with the pure-vector trace of the three carriers.
-The argument below is a finite count in Young's seminormal basis; it is not yet
-formalised in Lean, so it is kept here rather than in the statement.
+The argument below is a finite count in Young's seminormal basis, recorded here rather than in the statement.
 
 In $H_6(q)$ over $R = \mathbb{Q}(q)$, the $E_{abc}$ have ranks
 $11$ (all sym), $9$ (each of the six mixed patterns) and $11$ (all

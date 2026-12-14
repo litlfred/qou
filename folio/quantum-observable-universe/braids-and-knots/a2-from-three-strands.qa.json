@@ -1756,9 +1756,26 @@
         "reviewed_at": "2026-12-10T19:03:17.824Z",
         "reviewed_sha": "5accae36f3fbbb57cf4ed8d7277892cf81bb0264",
         "notes": "Independent re-review after the rewording (reviewer did not author). Lean unchanged (a2-from-three-strands.lean hash e2fdc78b940d, as at the 2026-12-08 independent pass). The md changes are scope wording only ('used throughout this chapter' -> 'of the A_2 weight lattice' / 'what later chapters use'; quark-count coordinates -> counts n_i of the fibre basis vectors e_i). a2_from_three_strands still proves exactly what the 'What is machine-checked' paragraph lists (6x6 model of the Hecke and braid relations with involutions at q = q^-1, Cartan entries, the six roots as the integer vectors of Cartan norm 2, the quantum Killing entries); the cosine reading, root angles and the weight-lattice paragraph are declared standard inputs (humphreys1990). Narrative proof explains the chain m_12 -> Cartan -> roots -> weights. Not compiled (Lean unchanged since the compiled review)."
+      },
+      {
+        "field_hash": {
+          "md": "c0b53443743d",
+          "ts": "0f2529d6b183",
+          "lean": "e2fdc78b940d",
+          "lean_statement": "0d5d18738b02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:21.558Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only changes (lines 15-26): heading 'What is machine-checked' became 'What is proved by computation'; 'enters the Lean as a definition' became 'enters this computation as a definition'; Lie-theory inputs still 'stated here as inputs' (the 'not formalised' wording moved to .ts authorNotes). The proved list (6x6 model, six roots, quantum Killing entries) and the input list are unchanged, matching QOU.Eightfold.A2.a2_from_three_strands in a2-from-three-strands.lean. Earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-10T19:03:17.824Z",
+  "updated_at": "2026-12-14T21:14:21.558Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

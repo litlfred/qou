@@ -8,4 +8,4 @@ The values $m = 2, 3, 4$ are the ladder rungs read on the words $\sigma^{4}$, $\
 2. **A polynomial in the loop value.** $2P_m(h) = \sum_{j=0}^{m}\binom{m+j}{2j}\,(d^{2} - 4)^{j}$.
 3. **Strict order at both roots.** If $d^{2} \neq 4$, then $2P_2 < 2P_3 < 2P_4$, evaluated at $h = q - q^{-1}$ and at $h = q^{-1} - q$ alike.
 
-The statement concerns the bare ladder only. The physical $W$, $Z$ and Higgs masses multiply these values by further factors, among them a quantum-dimension dressing and the Higgs factors $6/5$ and $C_{\mathrm{loop}}$, which are not derived here.
+The statement concerns the bare ladder only. The physical $W$, $Z$ and Higgs masses multiply these values by further factors, among them a quantum-dimension dressing and the Higgs factors $6/5$ and $C_{\mathrm{loop}}$, which lie outside this statement.

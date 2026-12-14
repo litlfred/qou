@@ -67,9 +67,25 @@
         "reviewed_at": "2026-12-12T01:09:29.305Z",
         "reviewed_sha": "982e9595a9ba3fbbf61e623c3ddce66e228e1650",
         "evidence": "Re-record after the merge with main. Between the reviewed head (md 41678907c00e, d21152884a) and now the only change to the statement md is the closing pointer, from the retired rem:nine-strand-scale-window to rem:nine-strand-conditional-discharge-comparison (git diff d21152884a f3b983cde8: one line); the Lean is unchanged (hash ff0952e485b8). The pointer target exists and its remark is backed by c9_lambda_scale_hierarchy_rat, which also closes the earlier reviewer's note that the retired remark said no Lean proof. The 2026-12-11 pass's conjunct mapping (items 1-7 to nine_strand_conditional_discharge_full_package, C9-H as the hypothesis class NineStrandEnergyBalance) therefore stands for the current text. Not re-compiled by this reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "6a4b9a19b18e",
+          "ts": "023c504c0e7c",
+          "lean": "ff0952e485b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:10.879Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) changed one clause of item 2 (nine-strand-conditional-discharge.md:15) from 'we have' to the impersonal 'the identity ... holds'; the equivalence V_BW^T V_BW = 1 iff S_0^T(1 (x) W_L^T W_L)S_0 = 1 and every hypothesis and conclusion are unchanged. The statement still matches nine_strand_conditional_discharge_full_package (lean/QOU/Nuclear/NineStrandConditionalDischarge.lean:1681) and the narrative proof is untouched, as in the 2026-12-12 pass. Lean file unchanged vs main."
       }
     ]
   },
-  "updated_at": "2026-12-12T01:09:29.305Z",
+  "updated_at": "2026-12-14T21:12:10.879Z",
   "source_hashes": null
 }

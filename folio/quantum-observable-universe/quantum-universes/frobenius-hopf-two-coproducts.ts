@@ -9,4 +9,7 @@ export default remark({
     validation: "not_checked",
   },
   tags: ["frobenius", "hopf-algebra", "antipode", "integral", "aether"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «Lean: `QOU.Core.RadfordAntipode.antipode_eq_integral_formula`, `antipode_tmul_one_mul_comul_integral`.»" },
+  ],
 });

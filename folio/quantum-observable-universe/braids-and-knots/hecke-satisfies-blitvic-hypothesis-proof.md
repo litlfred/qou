@@ -20,7 +20,7 @@ $$
 
 **A Markov trace restricts to such a map.** For a Markov trace family on the Hecke tower, $\mathrm{tr}_1$ is $K$-linear with $\mathrm{tr}_1(1) = 1$, and the Markov property at $x = 1$ gives $\mathrm{tr}_1(\sigma_0) = z$. The quadratic relation holds in $H_1(q)$ with $h = q - q^{-1}$ because $q\,q^{-1} = 1$. The Markov property $\mathrm{tr}(x\sigma_n) = z\,\mathrm{tr}(x)$ holds only for $x \in H_n(q)$, and it is used here only at $x = 1$.
 
-**The values at the Jones–Markov parameter.** No division is needed: we multiply through by the denominators and use only $q\,q^{-1} = 1$ and $z(q^{2}+1) = q^{3}$. For the variance, $(q^{2}+1)hz = q^{2}(q^{2}-1)$ after using $q\,q^{-1} = 1$, and
+**The values at the Jones–Markov parameter.** No division is needed: multiplying through by the denominators uses only $q\,q^{-1} = 1$ and $z(q^{2}+1) = q^{3}$. For the variance, $(q^{2}+1)hz = q^{2}(q^{2}-1)$ after using $q\,q^{-1} = 1$, and
 $$
   (q^{2}+1)^{2}(hz + 1 - z^{2}) = q^{2}(q^{2}-1)(q^{2}+1) + (q^{2}+1)^{2} - q^{6} = q^{4}+q^{2}+1 .
 $$

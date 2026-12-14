@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:bar-involution-geometric-kac-sunada",
   interprets: "def:bar-involution",
-  title: "What the bar-involution lets the photon hear",
+  title: "Photon readouts under the bar-involution",
   lean: { ref: "qou:QOU.BarInvolutionVacuumRing.bar_fixed_coeff" },
   uses: [
     "def:bar-involution",

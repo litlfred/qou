@@ -22,7 +22,7 @@ Four distinct uses motivate the lift:
 2. **A grading source aligned with braid combinatorics.** Gonshor's
    sign-sequence presentation of $\mathbf{No}$ \cite{gonshor1986} assigns
    every surreal a function $\alpha \to \{+,-\}$ for some ordinal
-   $\alpha$. The Hecke generator $\sigma$ has two eigenvalues
+   $\alpha$. The :refterm[Hecke]{#hecke-algebra} generator $\sigma$ has two eigenvalues
    ($q$ and $-q^{-1}$), so a braid word decorated with eigenspace
    choices produces a sign sequence and therefore a surreal number.
    The Hoefsmit seminormal form ([Hoefsmit seminormal
@@ -38,7 +38,7 @@ Four distinct uses motivate the lift:
    surreals.
 
 4. **Infinitesimal axioms.** Strict equalities in the QOU axioms
-   (Frobenius pairing $= \mathrm{id}$; observability cohomology
+   (:refterm[Frobenius pairing]{#frobenius-pairing} $= \mathrm{id}$; [observability cohomology](#def:quantum-observable-universe) (the invariant states of the adjoint object, axiom 3)
    $= 0$; vacuum $= 0$) can be relaxed to hold *up to an
    infinitesimal*. The archimedean theory is recovered by taking
    standard-parts; the surreal theory is strictly stronger
@@ -68,8 +68,8 @@ are *never actually used* in a load-bearing way (see
   $\mathbb{Q}(q^{1/2})$.
 
 The only obstructions that genuinely bite are the Möbius
-energy integral and the hyperbolic-volume side of the Kashaev
-comparison. This paper's mass-formula pipeline — Hoefsmit $\to$ Markov trace $\to$ Jones polynomial $\to$ categorical mass — transfers to $\mathbf{No}$ unchanged.
+energy integral and the hyperbolic-volume side of the :refterm[Kashaev]{#kashaev-invariant}
+comparison. This paper's mass-formula pipeline — Hoefsmit $\to$ :refterm[Markov trace]{#markov-trace} $\to$ Jones polynomial $\to$ categorical mass — transfers to $\mathbf{No}$ unchanged.
 
 ## Non-goals
 
@@ -97,6 +97,6 @@ shows what survives of calculus up to infinitesimals. The
 the birthday and sign-sequence gradings and the standard-part
 functor. [Relaxing strict equalities](#sec:relaxing-strict-equalities)
 relaxes the strict QOU axioms. The
-[speculative reformulations](#sec:surreal-speculative) give two:
+[conjectural reformulations](#sec:surreal-speculative) give two:
 the aether as a Hahn series, and Kashaev's conjecture as a
 standard-part identity.

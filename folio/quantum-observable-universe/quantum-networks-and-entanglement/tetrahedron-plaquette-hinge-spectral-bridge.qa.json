@@ -36,8 +36,25 @@
         "reviewed_at": "2026-12-08T00:33:36.718Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "tetrahedron-plaquette-hinge-spectral-bridge.lean theorem tetrahedron_plaquette_hinge_spectral_bridge: item1 simplex counts by Finset card for A=2,3,4, V+F=E+2, F/beta1 = 1 and 4/3 over CharZero field, c^2/(3c)=c/3, parallelFrustrationWeight c (c/3)=c/4, 3*kappa(1,1/3)=3/4, kappa(c,c)=c/2, k4EdgeConductance=c+c/2+c/2=2c, hingeFold122WingConductance=8c/3, ratio = F(4)/beta1(K4); .md explicitly frames these as series-parallel algebra and the Remark says 'Item 1 proves the algebra of these formulas, not that they are the effective conductances', citing the folding-rebound proposition for the network values. item2 Stokes factorisation H1 = K_L^-1 K_R^(v1) H2 and H1 H2^-1 form over CommRing matrices with two-sided inverses; Frobenius bound (1/4)frobSq(1-KL^T KR) <= (1/2)(...) for KL KL^T=1. item3 twisted-operator differences, resolvent identity (left/right inverses, more general than two-sided), cubic identity, M1 closed forms (Lean adds 1+q^2!=0, automatic over the ordered field F of the .md), Rayleigh scaling and ratio invariance. q0 values labelled evaluation. Narrative explains cancellations and the entrywise (a+b)^2<=2(a^2+b^2) step. lean-verify sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "c90015b3349f",
+          "ts": "c136c1298fe7",
+          "lean": "360e140035cc",
+          "lean_statement": "1fc6e7141481"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:13:00.585Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:38 'an input with no Lean' became 'an input'; the q_0 values are still marked as an evaluation, not part of the theorem. tetrahedron-plaquette-hinge-spectral-bridge.lean:27 unchanged; the agreement holds."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:58.000Z"
+  "updated_at": "2026-12-14T21:13:00.585Z"
 }

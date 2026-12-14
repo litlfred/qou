@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.AppendixQValues.ProtonBorromeanAssembly" },
   tags: ["proton-mass", "muon-mass"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(owner, 2026-12-04)\" on the $q_0$ calibration." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`proton_mass_substrate_identity`) | Lean: class `ProtonBorromeanAssembly` in [`ProtonBorromeanAssembly.lean`](../lean/QOU/Nuclear/ProtonBorromeanAssembly.lean)." },
     {
       kind: "status",

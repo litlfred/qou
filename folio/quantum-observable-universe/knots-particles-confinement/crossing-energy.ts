@@ -24,4 +24,8 @@ export default definition({
     "prop:pairwise-interaction-decomposition",
     "rem:r-matrix-braiding",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): QOU.StandardModel.MFWBraidedTraceDegree; QOU.StandardModel.MFWHomogeneousColumns, homogeneous_top, homogeneous_sharp" },
+    { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): QOU.StandardModel.CrossingEnergyTraceDegree (listed words); QOU.StandardModel.TwoStrandLadderTraceDegree (sigma_0^m)" },
+  ],
 });
