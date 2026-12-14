@@ -43,17 +43,11 @@ This yields a $-43.16\%$ residual ($-337.6$ keV) against the CODATA value of $0.
 
 The $\Delta$ expression comes from the symbolic normal-form difference between the single-wrap proton ($L_+ - \tfrac{h}{2}\sigma_0$) and neutron ($L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}\gamma$), namely $\Delta = \tfrac{h^2}{2}\gamma - \tfrac{h}{2}\sigma_0 - \tfrac{h}{2}\sigma_1$ with $h = q_0 - q_0^{-1}$. The Markov trace sends $\gamma \mapsto 1$ and each $\sigma_i \mapsto z$, giving $h^2/2 - h z$, multiplied by $E_0 = m_e/(q_0(q_0-1))$; at single wrap, the $L_+$, $L_-$, and $e^-$ contributions cancel.
 
-*Coordinate-sum Form A ($z = 1$ comparison).* Weighting every basis element by $1$ instead gives $\Delta(\mathrm{net}) = h(h-2)/2$ and $m_e |q_0^2 - 2q_0 - 1| (q_0 + 1)/(2 q_0^3) \approx 0.7836$ MeV ($+0.168\%$). That weighting corresponds to $z = 1$, which does not satisfy the two-row Markov faithfulness condition $y_{(1^3)}(z) = 0$; it is retained for algebraic comparison only.
-
 See [Table 3](#tbl:recomputed-low-isotope-mass-table-table3-data).
 
-#### Single-wrap symbolic versus typed-crossings 6-term form
+#### Channel decomposition
 
-The typed-crossings 6-term decomposition ([Energy scale of the Hecke normal form](../nuclear-interactions/beta-decay-energy-scale.md)) has $|\Delta(\mathrm{net})| = 0.18829$ and yields $\mathfrak{Q}_\beta^{(\text{6-term})} = 0.7882$ MeV ($+0.747\%$). The single-wrap form is tighter by a factor of 4.46. The $L_\pm$ and $e^-$ contributions vanish exactly in the symbolic single-wrap difference, but pick up small asymmetric finite-size contributions in the typed-crossings basis. Both of these are Form A (weight-$1$) evaluations and are retired with it; the typed-crossings form remains in the witness solely for cross-checking.
-
-#### Basis dependence
-
-The decomposition into observable ($\ell \ge 2$) versus virtual ($\ell < 2$) sectors by Coxeter length is only meaningful in the typed-crossings 6-term basis, where it yields a $58.46\% / 41.54\%$ split. At single wrap, all $\ell \ge 2$ channels cancel because the proton and neutron share identical Hopf content. The entire single-wrap $Q$-value lives in the virtual sector. This poses no contradiction: the typed-crossings basis is finer, and its observable share reflects finite-size and multi-wrap structures absent from the single-wrap closed form.
+The trace of $\Delta$ is a class function, so it splits over characters rather than over basis words: $\mathrm{tr}_M(\Delta) = y_{(3)}\chi_{(3)}(\Delta) + y_{(2,1)}\chi_{(2,1)}(\Delta)$, and $\chi_{(2,1)}(\Delta) = 0$ ([the neutron–proton difference in characters](#prop:deuteron-binding-dressing-proton-net)). The whole single-wrap $Q$-value sits in the symmetric channel.
 
 ### Atomic-mass chain
 
