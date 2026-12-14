@@ -1,0 +1,35 @@
+---
+# qou-sfms
+title: 'Swarm: drain the milestone backlogs (2026-12-14)'
+status: in-progress
+type: task
+priority: high
+tags:
+    - swarm
+    - swarm-management
+created_at: 2026-12-14T23:34:08Z
+updated_at: 2026-12-14T23:34:08Z
+parent: qou-swrm
+---
+
+Swarm work item (handover document) for the milestone-backlog drain. Rule: parent milestone qou-swrm.
+
+**Goal.** Owner, 2026-12-14 23:29Z, verbatim: "drain mileston backlogs on idle siblgins". Drain the open beans of the work-plan milestones (qou has no GitHub milestones; the milestones are beans) in independent batches, a few sibling threads at a time.
+
+**Manager.** Project thread "Drain the milestone backlogs" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgVkh4ZA2HvbC864iCrTACty). Merge steward: thread "Take over the swarm from the handover". Peer: qou-ho13 (project swarm).
+
+**Left out (already covered).** Beans cited by any of the 250 open PRs (84); beans on today's active topics (ACCURACY rebuild, α-step slope #14466, c_fcc, shell well depth, lattice stiffness, narrative block reorder); UI milestone qou-ufju (thread "Polish the site and paper presentation"); in-progress beans (claimed).
+
+**Baseline 2026-12-14 23:45Z** (open = todo/open/in-progress/draft, non-milestone, by milestone ancestor): Compute & accuracy 576; no milestone 576; Open conjectures 356; Stability 218; Lean/Mathlib 211; Exposition 211; Physics scope 175; SM closure 59; Constructive/divided-power 27; N-table 22; Fix mass formula 20; exact forms 12; tiny Transcendental 12; UI 8; Spec(Z) 8; Gist triage 8; Forces table 7; Swarm 1.
+
+**Batches** (lists in /mnt/project-files/milestone-drain-2026-12-14/):
+- A compute-accuracy (530 free todo)
+- B conjectures-lean (526)
+- C exposition-physics-unfiled (734, 346 of them with no milestone)
+- D stability-small (186)
+- E strangler-massformula (54, all math)
+
+**Sibling rules.** Run qou setup first. Bean reconciliation first: a bean whose work is on main or in a merged PR is completed with the evidence; a superseded one is scrapped with a note naming what superseded it (never deleted). Non-math chores (tooling, docs, figures, checks) open PRs without asking; any math PR is offered to the owner on a card first. Issue per PR. No fitting; no measured values in formal proofs; axioms never mention O_q(SU2) or q; exact arithmetic only. Ready heads go to the merge steward.
+
+## Log
+- 2026-12-14 23:45Z created; batches computed.
