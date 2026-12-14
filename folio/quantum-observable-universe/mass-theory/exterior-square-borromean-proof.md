@@ -14,12 +14,15 @@ $$
 $$
 
 For the second summand: $\Lambda^2$ of the standard rep of $S_n$
-(of dimension $n - 1$) is the irreducible representation indexed
-by the partition $(n - 2, 1, 1)$, of dimension $\binom{n - 1}{2}$.
+(of dimension $n - 1$) is irreducible \cite[Prop. 3.12]{fulton-harris1991},
+and it is the hook representation indexed by $(n - 2, 1, 1)$
+\cite[Ex. 4.6]{fulton-harris1991}, of dimension $\binom{n - 1}{2}$.
 For $n = 10$: $\Lambda^2 V_{(9,1)} = V_{(8,1,1)}$ of dimension
 $\binom{9}{2} = 36$.
 
-Total dimension: $9 + 36 = 45 = \binom{10}{2}$.
+Total dimension: $9 + 36 = 45 = \binom{10}{2}$. $\square$
+
+**Remarks (not part of the proof).**
 
 **Corollary (Borromean interpretation).**
 *The integer $45$ in the $\alpha_{EM}$ formula
@@ -38,4 +41,4 @@ strands; for a 3-nucleon system on $9$.  The "10" comes from the
 (3 nucleons $\times$ 3 quarks) + 1 lepton strand $\to$ 10 total.
 The pair-count $\binom{10}{2} = 45$ then enumerates all
 strand-strand couplings, including **lepton-quark crossings** which
-mediate the EM coupling. $\square$
+mediate the EM coupling.
