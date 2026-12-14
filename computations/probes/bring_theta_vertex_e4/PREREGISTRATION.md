@@ -156,3 +156,40 @@ Then f(K) lies in the preimage of a cyclic group, which is abelian.
 
 The periodic-braid theorem and the formula e(Δ²) = n(n−1) are cited, not formalised.
 No empirical input.
+
+## Addendum 4 (2026-12-14, written before the computation)
+
+Owner: "Work it" (the reducible case: equivariant f whose image G = f(K) has
+centraliser larger than Z(B_n)). Literature read first:
+
+- González-Meneses and Wiest, *On the structure of the centralizer of a braid*
+  (arXiv math/0305156), Prop. 4.1 / Thm 1.1(1): the centraliser of a pseudo-Anosov
+  braid is free abelian of rank 2. Thm 3.2, 3.4 / Cor. 3.6 (after Bessis–Digne–Michel):
+  the centraliser of a non-central periodic braid is the braid group B_d(D*) of an
+  annulus on d < n strands.
+- Arnold 1970 (also Fox–Neuwirth 1962): the configuration space of n points in ℂ is a
+  K(B_n, 1) homotopy equivalent to an (n−1)-complex, so cd(B_n) = n − 1 and a free
+  abelian subgroup of B_n has rank ≤ n − 1.
+
+Tests and predictions:
+
+- **T12 (compute).** ⟨χ_{H1}|A5, χ_{V4}⟩ = 2, where V4 is the 4-dimensional
+  irreducible representation of A5. So every A5-stable quotient of H1 ⊗ ℚ has dimension
+  0, 4 or 8. *Prediction:* holds.
+- **T13 (from T8, no new compute).** e ∘ f: K → ℤ is A5-invariant, so it vanishes:
+  every equivariant f lands in the commutator subgroup [B_n, B_n].
+- **Claim (c): abelian images vanish for n ≤ 5.** If G is abelian, it is free abelian
+  (B_n is torsion-free) and A5 acts on it by conjugation through the b_δ. f is
+  surjective onto G and equivariant, so G ⊗ ℚ is an A5-quotient of H1 ⊗ ℚ: rank 0, 4
+  or 8 by T12, with no trivial part. So G ∩ Z(B_n) = 1 (a central element would be
+  fixed), and G × Z(B_n) is free abelian of rank rk G + 1 ≤ n − 1. A non-zero G needs
+  rank ≥ 4, so n ≥ 6.
+- **Claim (d).** If G is non-abelian, C(G) contains no pseudo-Anosov braid (its
+  centraliser is abelian and would contain G).
+- **Correction to record.** §6 said an abelian image in B_4 could have rank up to 5.
+  That is wrong: the bound is n − 1 = 3. It will be corrected in place with a note,
+  not deleted.
+- **Predicted to stay open.** Non-abelian G with C(G) ⊋ Z(B_n) where C(G) consists of
+  periodic and reducible braids, for n ≥ 4; abelian G for n ≥ 6.
+
+No empirical input; the cited theorems are not formalised.
