@@ -2489,7 +2489,6 @@ import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PhotonBraidedConjecture
 import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
-import QOU.StandardModel.PhotonLieClosure
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading

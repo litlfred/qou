@@ -7,8 +7,8 @@
   that the image `σ₁σ₀⁻¹` of the vertex under `Ad(Δ)` is not in `W = span{σ₀, σ₁, V}`. So the
   plane `1 + W` is not stable under conjugation: only its conjugacy class is intrinsic.
 
-  This file shows what every trace readout sees of that gauge. Let `τ : A → R` be any `R`-linear
-  map with `τ(xy) = τ(yx)` (the Markov trace, a pivotal trace, any character). Then:
+  This file shows what every trace readout sees of that gauge. Let `τ : A → R` be any additive,
+  `R`-homogeneous map (`τ(x + y) = τ x + τ y`, `τ(r • x) = r * τ x`) with `τ(xy) = τ(yx)` (the Markov trace, a pivotal trace, any character). Then:
 
   * `trace_conj_unit`: `τ(u x u⁻¹) = τ(x)` for every unit `u`;
   * `delta_conj_photon`: `Δ γ(φ₀, φ₁, φ₀₁) Δ⁻¹ = 1 + φ₀σ₁ + φ₁σ₀ + φ₀₁·σ₁σ₀⁻¹`, so conjugation
@@ -40,13 +40,15 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 section Trace
 
+omit [CommRing R] [Algebra R A] in
 /-- **A cyclic trace is a class function on units.** -/
-theorem trace_conj_unit (τ : A →ₗ[R] R) (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) (u : Aˣ)
+theorem trace_conj_unit (τ : A → R) (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) (u : Aˣ)
     (x : A) : τ ((u : A) * x * ((u⁻¹ : Aˣ) : A)) = τ x := by
   rw [hτ, ← mul_assoc, Units.inv_mul, one_mul]
 
+omit [CommRing R] [Algebra R A] in
 /-- A cyclic trace takes one value on a conjugacy class of units. -/
-theorem trace_eq_of_isConj (τ : A →ₗ[R] R) (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
+theorem trace_eq_of_isConj (τ : A → R) (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
     {u v : Aˣ} (huv : IsConj u v) : τ (u : A) = τ (v : A) := by
   obtain ⟨c, rfl⟩ := isConj_iff.mp huv
   simp only [Units.val_mul]
@@ -99,7 +101,7 @@ theorem delta_conj_photon (H : HeckeH3Rel h a b) (c : Colour R) :
   rw [e0, e1, hv, ev]
 
 /-- **A cyclic trace does not see the strand reflection:** `τ(σ₀) = τ(σ₁)`. -/
-theorem trace_s0_eq_s1 (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R)
+theorem trace_s0_eq_s1 (H : HeckeH3Rel h a b) (τ : A → R)
     (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) : τ a = τ b := by
   have hb := units_braid H
   have e0 := congrArg Units.val (PhotonVertexConjugacyGauge.delta_conj_s0 hb)
@@ -107,7 +109,7 @@ theorem trace_s0_eq_s1 (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R)
   rw [← e0, trace_conj_unit τ hτ]
 
 /-- **The four neutral vertices have one trace.** -/
-theorem trace_vertex_gauge (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R)
+theorem trace_vertex_gauge (H : HeckeH3Rel h a b) (τ : A → R)
     (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) :
     τ (QOU.Photon.vertex a H.unitB) = τ (b * ((unitA H)⁻¹ : Aˣ)) ∧
     τ (QOU.Photon.vertex a H.unitB) = τ (((unitA H)⁻¹ : Aˣ) * b) ∧
@@ -127,21 +129,23 @@ theorem trace_vertex_gauge (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R)
 
 /-- **Trace readouts are symmetric in the two crossing weights:**
 `τ(γ(φ₀, φ₁, φ₀₁)) = τ(γ(φ₁, φ₀, φ₀₁))`. -/
-theorem trace_photon_swap (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R)
-    (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) (c : Colour R) :
+theorem trace_photon_swap (H : HeckeH3Rel h a b) (τ : A → R)
+    (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
+    (hadd : ∀ x y : A, τ (x + y) = τ x + τ y) (hsmul : ∀ (r : R) (x : A), τ (r • x) = r * τ x) (c : Colour R) :
     τ (photon a H.unitB c) = τ (photon a H.unitB ⟨c.phi1, c.phi0, c.phi01⟩) := by
   have hs := trace_s0_eq_s1 H τ hτ
-  simp only [photon, map_add, map_smul, HeckeH3Rel.unitB_val, hs, smul_eq_mul]
+  simp only [photon, hadd, hsmul, HeckeH3Rel.unitB_val, hs]
   ring
 
 /-- **Trace readouts are blind to the choice of neutral vertex.** Replacing `σ₀σ₁⁻¹` in the
 photon by its mirror `σ₁σ₀⁻¹` (the image under `Ad(Δ)`) leaves every cyclic trace unchanged;
 the same holds for `σ₀⁻¹σ₁` and `σ₁⁻¹σ₀` (`trace_vertex_gauge`). -/
-theorem trace_photon_vertex_gauge (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R)
-    (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) (c : Colour R) :
+theorem trace_photon_vertex_gauge (H : HeckeH3Rel h a b) (τ : A → R)
+    (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
+    (hadd : ∀ x y : A, τ (x + y) = τ x + τ y) (hsmul : ∀ (r : R) (x : A), τ (r • x) = r * τ x) (c : Colour R) :
     τ (1 + c.phi0 • a + c.phi1 • b + c.phi01 • (b * ((unitA H)⁻¹ : Aˣ)))
       = τ (photon a H.unitB c) := by
   have hv := (trace_vertex_gauge H τ hτ).1
-  simp only [photon, map_add, map_smul, HeckeH3Rel.unitB_val, hv]
+  simp only [photon, hadd, hsmul, HeckeH3Rel.unitB_val, hv]
 
 end QOU.StandardModel.PhotonGaugeBlindReadout
