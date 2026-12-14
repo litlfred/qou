@@ -11,7 +11,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-14",
-      body: "Proved ring-first in Lean, sorry-free: `QOU.BraidKnot.MurphyBasis.murphyBasis` (any commutative ring, $q$ invertible; `IwahoriHecke K q n` has $n$ generators, so it is $H_{n+1}$). Spanning is `QOU.BraidKnot.MurphySpanning.spanMurphy_eq_top` (Mathas 1999, Thm. 3.20 via Lemma 3.14); the Garnir composition sort is `QOU.BraidKnot.GarnirCompositionSort.exists_garnirMatch`; the anti-involution is `QOU.BraidKnot.HeckeStarRing.hstar`. Over a field, `murphyBasisOfField` discharges `HeckeMurphyYoung.basisOfSpanning`. Issue #13014.",
+      body: "Proved ring-first in Lean, sorry-free: `QOU.BraidKnot.MurphyBasis.murphyBasis` (any commutative ring, $q$ invertible; `IwahoriHecke K q n` has $n$ generators, so it is $H_{n+1}$). Spanning is `QOU.BraidKnot.MurphySpanning.spanMurphy_eq_top` (Mathas 1999, Thm. 3.20 via Lemma 3.14); the Garnir composition sort is `QOU.BraidKnot.GarnirCompositionSort.exists_garnirMatch`; the anti-involution is `QOU.BraidKnot.HeckeStarRing.hstar`. Issue #13014.",
     },
   ],
 });

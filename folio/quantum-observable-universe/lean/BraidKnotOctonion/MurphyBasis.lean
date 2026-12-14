@@ -21,15 +21,12 @@ Spanning is `MurphySpanning.spanMurphy_eq_top`. What this file adds:
    (`murphyIndexEquivPerm`, the Robinson–Schensted correspondence), as many as the `T_w` basis.
    So the coefficient map `K^{MurphyIndex} → H` is a surjection between free modules of the same
    finite rank, and a surjective endomorphism of a finitely generated module over a commutative
-   ring is injective (`OrzechProperty`, Vasconcelos). Over a field the same family also gives
-   `HeckeMurphyYoung.basisOfSpanning` (`murphyBasisOfField`).
+   ring is injective (`OrzechProperty`, Vasconcelos).
 
 -- Ref: [mathas1999] Mathas (1999), Theorem 3.20, p. 35; [murphy1995] Murphy (1995)
 -/
 
 namespace QOU.BraidKnot.MurphyBasis
-
-open scoped Classical
 
 open Equiv
 open QOU.Hecke.TwBasis
@@ -140,13 +137,5 @@ noncomputable def murphyBasis [Invertible q] :
 @[simp] theorem murphyBasis_apply [Invertible q] (x : MurphyIndex (n + 1)) :
     murphyBasis (n := n) K q x = murphyStarFamily K q x :=
   Module.Basis.mk_apply _ _ _
-
-/-- **`basisOfSpanning` discharged.** Over a field with `q ≠ 0`, the spanning hypothesis of
-`HeckeMurphyYoung.basisOfSpanning` holds for the Murphy family. -/
-noncomputable def murphyBasisOfField (F : Type*) [Field F] (q : F) (hq : q ≠ 0) :
-    Module.Basis (MurphyIndex (n + 1)) F (QOU.Hecke.IwahoriHecke F q n) :=
-  haveI := invertibleOfNonzero hq
-  QOU.BraidKnot.HeckeMurphyYoung.basisOfSpanning F q n (murphyStarFamily F q)
-    (top_le_span_murphyStarFamily F q)
 
 end QOU.BraidKnot.MurphyBasis

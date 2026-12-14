@@ -61,6 +61,12 @@ open QOU.BraidKnot.DominanceWellFounded (domGtOn domGtOn_wellFounded)
 
 variable {μ : YoungDiagram} {n : ℕ}
 
+/-- Membership in a Young subgroup is decidable without choice: `σ` fixes every block label,
+a finite check over `Fin n`. -/
+instance decMemYoungOfComp {m : ℕ} (c : Composition m) :
+    DecidablePred (· ∈ youngOfComp c) := fun _ =>
+  decidable_of_iff _ mem_youngOfComp.symm
+
 /-! ### 1. A row-standard tableau is fixed by its tabloid -/
 
 /-- **Two row-standard tableaux with the same tabloid are equal.** Same rows means `d(s)` and
@@ -123,7 +129,6 @@ theorem xComp_mul_Tw_mem_spanStd_sup (h : Specht.nOf μ = n + 1)
         X * xComp K q (garnirComposition h i j) * Y ∈ N)
     {t : Specht.Tableau μ} (ht : IsRowStandard t) :
     xComp K q (rowComp μ h) * Tw K q n (D h t) ∈ spanStd K q h ⊔ N := by
-  classical
   refine (domGt_wellFounded h).induction
     (C := fun t => IsRowStandard t →
       xComp K q (rowComp μ h) * Tw K q n (D h t) ∈ spanStd K q h ⊔ N) t ?_ ht

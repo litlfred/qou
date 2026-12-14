@@ -54,7 +54,6 @@ Over any commutative ring with `q` invertible, which covers every root of unity.
 
 namespace QOU.BraidKnot.MurphySpanning
 
-open scoped Classical
 
 open Equiv
 open QOU.Hecke.SymmetricCoxeter QOU.Hecke.TwBasis
