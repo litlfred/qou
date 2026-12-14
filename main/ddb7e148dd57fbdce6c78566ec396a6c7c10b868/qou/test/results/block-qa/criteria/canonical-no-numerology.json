@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "canonical-no-numerology",
+ "family": "other",
+ "commit": "ddb7e148dd57fbdce6c78566ec396a6c7c10b868",
+ "counts": {
+  "pass": 1867
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 1867
+ }
+}

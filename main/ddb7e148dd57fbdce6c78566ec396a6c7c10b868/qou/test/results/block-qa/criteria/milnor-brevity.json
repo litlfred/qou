@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "milnor-brevity",
+ "family": "exposition",
+ "commit": "ddb7e148dd57fbdce6c78566ec396a6c7c10b868",
+ "counts": {
+  "pass": 40,
+  "unknown": 2436
+ },
+ "stale": 2436,
+ "by_reviewer": {
+  "agent:unknown": 2436,
+  "agent:pass": 40
+ }
+}

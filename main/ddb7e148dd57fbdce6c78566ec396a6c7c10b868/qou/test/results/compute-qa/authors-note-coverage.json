@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "authors-note-coverage",
+  "node": "Task_Staleness",
+  "title": "Author-note Lean-coverage drift gate",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 82.1,
+  "output_sha256": "ebf61b39bc31c4d2b0d38d9bcee591358e6a52abcf043229dbdd3118fe1e5ae8",
+  "output_head": "author-note Lean-coverage stats are STALE:\n  \u2717 provable-sorry-free: note says \"**777 of 782 (99.4%) provable claims**\" but live is \"**888 of 904 (98.2%) provable claims**\"\n  \u2717 primary-conjectures: note says \"**104 primary open conjectures**\" but live is \"**204 primary open conjectures**\"\n  \u2717 primary-class-axiomatised: note says \"**74 (71.2%) are class-axiomatised in Lean**\" but live is \"**119 (58.3%) are class-axiomatised in Lean**\"\n\nRun: bun run scripts/refresh-authors-note.ts",
+  "counts": {
+    "fail": 1
+  }
+}

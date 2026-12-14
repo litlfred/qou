@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-trivial-skeleton",
+ "family": "proof-integrity",
+ "commit": "ddb7e148dd57fbdce6c78566ec396a6c7c10b868",
+ "counts": {
+  "pass": 1171
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 2237,
+  "script:pass": 1170,
+  "agent:pass": 1
+ }
+}

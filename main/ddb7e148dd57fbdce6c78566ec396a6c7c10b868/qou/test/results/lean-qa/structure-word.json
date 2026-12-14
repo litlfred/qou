@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "structure-word",
+  "title": "Names asserting a structure the declaration lacks",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-structure-word-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 17.4,
+  "output_sha256": "a41b4ca0cad4dcb424b7a123c35a7e97259e7c3e5bca3db483f51a677506e9fb",
+  "output_head": "rev=WORKING TREE   provable=83856   unearned-structure-word=62\n   iff          20\n   unique       16\n   continuous   6\n   iso          6\n   bijection    5\n   injective    4\n   surjective   3\n   isomorphism  1\n   integrable   1\n[bijection] folio/quantum-observable-universe/lean/QOU/Molecular/OrganicConfinementAndToolbox.lean:263  linkState4_catalan14_bijection_and_closure\n        theorem linkState4_catalan14_bijection_and_closure : allLinkState4.length = 14 ∧ allLinkState4.Nodup ∧ (∀ s ∈ allLinkState4, ∀ x : Fin 8, stateMatch8 s (stateMatch8 s x) = x ∧ stateMatch8 s x ≠ x) ∧ (\n[bijection] folio/quantum-observable-universe/lean/QOU/MassTheory/ContiguousLayoutAndTwoRowIsospinChannel.lean:67  twoRow_isospin_bijection_and_selfConjugate_cutoff\n        theorem twoRow_isospin_bijection_and_selfConjugate_cutoff (a b : ℕ) (hba : b ≤ a) : twoRowMassNumber a b + twoRowTwiceIsospin a b = 2 * a ∧ twoRowMassNumber a b - twoRowTwiceIsospin a b = 2 * b ∧ twoR",
+  "counts": {
+    "warn": 1
+  }
+}

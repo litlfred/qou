@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 17.1,
+  "output_sha256": "a7d3b2ddb4c9ac02c354a4a768363bdf61a57d022711802a5023ca32b89453b5",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/BringsSurface/ColorEllipticStatement.lean:37  h3_mem_ideal  (proof is `simp`/`unfold` over local def(s): h3)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/ColorEllipticStatement.lean:48  F_eq_h3  (proof is `simp`/`unfold` over local def(s): F)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/ColorEllipticStatement.lean:60  h3_to_50a1  (proof is `simp`/`unfold` over local def(s): G50a1)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/ColorEllipticStatement.lean:65  G50a1_to_h3  (proof is `simp`/`unfold` over local def(s): G50a1)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/ColorEllipticStatement.lean:106  disc_F  (proof is `simp`/`unfold` over local def(s): disc3)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringConeTwoIAction.lean:63  trace_leftRight  (proof is `simp`/`unfold` over local def(s): rightMulMat)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/HermitianSquarePositivity.lean:74  gen_symm  (proof is `simp`/`unfold` over local def(s): gen)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringConeA5Obstruction.lean:131  decomp  (proof is `simp`/`unfold` over local def(s): qi, qj, qk)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringConeA5Obstruction.lean:227  neg_perm_comm  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringConeA5Obstruction.lean:247  orbit_cubic_sign  (proof is `simp`/`unfold` over local def(s): vtx5)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/RieraRodriguezHomologyAction.lean:126  LC_det  (proof is `simp`/`unfold` over local def(s): LC)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/DominationTowers.lean:80  towerTrunc_zero  (proof is `simp`/`unfold` over local def(s): towerTrunc)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/DominationTowers.lean:143  grade_pos_iff_leading_vanishes  (proof is `simp`/`unfold` over local def(s): ohtsukiVal)\n  ... and 6692 more",
+  "counts": {
+    "warn": 1
+  }
+}

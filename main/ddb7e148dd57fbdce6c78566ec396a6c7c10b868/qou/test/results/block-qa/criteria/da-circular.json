@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-circular",
+ "family": "other",
+ "commit": "ddb7e148dd57fbdce6c78566ec396a6c7c10b868",
+ "counts": {
+  "pass": 152,
+  "unknown": 2154
+ },
+ "stale": 2154,
+ "by_reviewer": {
+  "agent:unknown": 2154,
+  "script:n/a": 411,
+  "agent:pass": 152
+ }
+}
