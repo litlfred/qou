@@ -3,6 +3,6 @@ $$
   \mathrm{cv}(A + 1) = w(A)\cdot\mathrm{cv}(A), \qquad A \ge 2.
 $$
 
-Without the clause on what $w(A)$ depends on, the identity is empty: whenever $\mathrm{cv}(A) \ne 0$ the quotient $w(A) := \mathrm{cv}(A+1)/\mathrm{cv}(A)$ satisfies it. The content of the conjecture is that the quotient is computed from the LR data alone, which is not proved; the Lean class that states it has no instance.
+Without the clause on what $w(A)$ depends on, the identity is empty: whenever $\mathrm{cv}(A) \ne 0$ the quotient $w(A) := \mathrm{cv}(A+1)/\mathrm{cv}(A)$ satisfies it. The content of the conjecture is that the quotient is computed from the LR data alone, which is not proved and enters only as a hypothesis.
 
 If it holds, the atomic Markov trace need not be recomputed at full strand count $3A$ for each isotope. It peels one nucleon at a time, bottoms out at the deuteron, computed directly in $\mathbf{H}_6$, and the per-isotope binding tower is the telescoping product $\mathrm{cv}(A) = \mathrm{cv}(2)\prod_{k=2}^{A-1} w(k)$.

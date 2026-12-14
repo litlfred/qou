@@ -38,6 +38,8 @@ export default conjecture({
     status: "not_run",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): revision history: \"A former $E_2$-collapse hypothesis, which reduced to $2 = 2$, was removed on 2026-12-04.\"" },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"and stabilises at $E_5$, so whether higher slices contribute is open (corrected 2026-12-04).\". Corrected 2026-12-04 (the earlier text asserted $E_2$ collapse)." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-twjt holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "refined-framing",

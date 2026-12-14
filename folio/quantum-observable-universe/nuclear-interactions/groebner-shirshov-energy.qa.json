@@ -1405,6 +1405,23 @@
         "reviewed_at": "2026-12-11T20:48:37.347Z",
         "reviewed_sha": "f3b983cde8d165403b4642ff6603cfffb2f86ea1",
         "evidence": "Merge f3b983cde8 review. lean.ref groebner_shirshov_energy_statement (groebner-shirshov-energy.lean:339, identical to main 70279aa421) compiles, axioms [propext, Classical.choice, Quot.sound]. New proof Part 1 (-proof.md:3) = lengthPreserving_step_energy_eq (:282: r + c w vs r + c w', w,w' not in r.support, equal length, via wordEnergy_add_of_disjoint :275) and the merge counterexample = lengthPreserving_step_can_change_energy_on_merge (:300, E=6 vs 0); matches statement item 1 isolation hypothesis. Part 2 = energyPathChange_eq_of_common_endpoint (:324), confluence cited (thm:ugb-main, bergman1978). Part 3 = heckeStep_energy_change (:208); Part 4 = hecke_markov_braid_word_invariance (:256, cyclicity as hypothesis hcyc, named in proof); Part 5 = beta_decay_energy_sub_shortModel (E(p)=2+|h|/2, E(n)=2+3|h|/2). Link thm:ugb-main resolves (unital-groebner-bases ugb-main-theorem-statement.ts). No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "58f630a0c9cd",
+          "ts": "5770cb1bb048",
+          "lean": "da8f9e8452ec",
+          "lean_statement": "c1f8bffb2da4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:11.748Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) changed item 2 (groebner-shirshov-energy.md:12) from 'cited \\cite{bergman1978}; Lean statement pending' to 'cited from \\cite{bergman1978}' (the pending-Lean remark moved to a .ts author note). The prose still says confluence is the cited composition-diamond theorem, i.e. imported, not proved here, which matches the Lean: part 2 of groebner_shirshov_energy_statement (nuclear-interactions/groebner-shirshov-energy.lean:339) takes the common endpoint of the two paths as a hypothesis (docstring :320, :335 'confluence, cited'). Items 1, 3-5 unchanged and still match conjuncts 1, 3-5. Lean file unchanged vs main."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2648,6 +2665,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T20:48:37.347Z",
+  "updated_at": "2026-12-14T21:12:11.748Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

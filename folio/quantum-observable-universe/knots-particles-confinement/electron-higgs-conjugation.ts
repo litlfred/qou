@@ -13,5 +13,7 @@ export default proposition({
       date: "2026-12-04",
       body: "Lean, sorry-free: the whole statement is `QOU.ParticleSPolyRelations.electron_higgs_conjugation`, in conjugation form $e X e^{-1} = Y$, from `electron_vtx`, `electron_figEight`, `electron_borromean`, `electron_higgs`, `electron_figEight_commutator` (any commutative ring, any $h$) and `QOU.ElectronTwoOneInvolution.s0_hecke`, `s1_hecke`, `braid`, `electron_sq`, `electron_trace` (the two-dimensional representation, any commutative ring with $q$, $q^2 + 1$ units). Following the 2026-11-29 ruling, $4_1$ is read as the Higgs field and $\\sigma_0^8$ as the Higgs boson; these readings are ansätze.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): QOU.ParticleSPolyRelations.electron_higgs_conjugation" },
+    { kind: "note", date: "2026-12-14", body: "The vanishing (2,1) character of the electron word is not formalised (moved from prose)." },
   ],
 });

@@ -1,6 +1,6 @@
 The three claims follow over $R$ by denominator-free polynomial telescoping across half-integer Kramers projections, mod-$2$ parity preservation along two-proton two-neutron steps, and chord-versus-cusp comparison on $w > 2$.
 
-*Item 1.* We show by induction on $m \in \mathbb{N}$ that the partial sum of $q_2(n, k) = 3(2k + 1)^2 - (2n + 1)(2n + 3)$ satisfies the closed polynomial identity
+*Item 1.* Induction on $m \in \mathbb{N}$ shows that the partial sum of $q_2(n, k) = 3(2k + 1)^2 - (2n + 1)(2n + 3)$ satisfies the closed polynomial identity
 $$
 \sum_{k = 0}^{m - 1} q_2(n, k) = 4m\bigl(m^2 - (n + 1)^2\bigr)
 $$

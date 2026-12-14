@@ -12,6 +12,7 @@ export default conjecture({
   cites: ["hoefsmit1974"],
   tags: ["bi-filtration", "knot-indexed-convolution", "placement-table", "hoefsmit", "seminormal-form"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status: \"A Lean proof needs the rational form of the seminormal matrices, which is not yet formalised.\"" },
     {
       kind: "status",
       date: "2026-12-11",

@@ -71,8 +71,25 @@
         "reviewed_at": "2026-12-11T17:03:45.621Z",
         "reviewed_sha": "2427dddc14dca24948c9add79a7ae402ebbf7094",
         "evidence": "Lean photon_depth_lower_bound proves the lower bound from the stated Iwahori-Matsumoto hypotheses, matching the italic statement and proof. New paragraph (.md:9): T_w = sigma_{i1}...sigma_{il} with each sigma_i in F_1 (0<=i<=n-2), 1 in F_1, l(w)<=N, so T_w in F_N and the T_w span H_n(q) (iwahori1964): L(n) exists and L(n)<=N, correct, prose-only (not in Lean, not claimed to be). Dropping 'whenever it exists' is justified by it. Dependents photon-stopping-depth and bring-isospectrality-question reworded consistently. Compiled, axioms propext Classical.choice Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "ac20dc70f8fc",
+          "ts": "e25c8470bc64",
+          "lean": "c192da759fce",
+          "lean_statement": "a00353a9174a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:52.009Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only change (proof line 11): the closing Lean sentence naming photon_depth_lower_bound and depth_lower_bound moved to .ts. The proof steps (monotone filtration, F_1 in C_2, F_k in C_2k, hence k >= ceil(N/2)) are unchanged and are the steps of depth_lower_bound in lean/QOU/StandardModel/PhotonStoppingDepth.lean. Earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-11T17:03:45.621Z"
+  "updated_at": "2026-12-14T21:14:52.009Z"
 }
