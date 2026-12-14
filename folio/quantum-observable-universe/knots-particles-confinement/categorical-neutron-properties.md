@@ -18,7 +18,7 @@ For the bare nine-crossing typed elements the class invariants at $q_0$ are ([co
 | proton | $1.122$ | $-0.092$ | $-0.911$ | $0.544$ |
 | neutron | $0.911$ | $-0.182$ | $-1.122$ | $0.415$ |
 
-The eleven-crossing neutron and proton words have no linked computation on record, so their invariants are not given here. The difference of coefficient sums $\Delta\mathrm{net}$ between them is a basis functional, not a class function at $q_0$, and is not used as a decay scale; the energy scale $E_0$ is the one built from CAL-1 and CAL-2 in [the energy-scale remark](#rem:energy-scale-planck).
+The eleven-crossing neutron and proton words have no linked computation on record, so their invariants are not given here. The decay scale is read through the characters of the single-wrap nucleon elements, $Q_\beta = |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})|\,E_0$ with $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$, and $E_0$ is the one built from CAL-1 and CAL-2 in [the energy-scale remark](#rem:energy-scale-planck).
 
 **Mass.**
 

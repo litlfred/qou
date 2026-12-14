@@ -174,8 +174,8 @@ $A_\omega$ is unsupported (no literature; integrality) and not carried.
 ## Computational corroboration
 
 The two channels construct distinct real components of one object: the
-$E_0\cdot|\Delta(\mathrm{net})|$ **net-route** (the bar-even, binding-like
-$E_0\cdot\Delta(\mathrm{tr})$) provides a precision-ladder $c_2 \approx -8.0$,
+bar-even, binding-like route $E_0\cdot\Delta(\mathrm{tr})$ provides a
+precision-ladder $c_2^{\mathrm{even}} \approx -7.459$,
 whereas the canonical $c_2 = -1$ lives in the bar-odd $\mathrm{tr}_M$
 **brane-tower** ladder. Two different real $c_2$'s for
 the two parities align with Re/Im components of one complex
