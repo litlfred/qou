@@ -4256,6 +4256,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gurevich-saponov2012-braided-algebras" },
   { id: "banica-vergnioux2008-growth-estimates" },
   { id: "kyed2008-l2-betti-coamenable" },
+  { id: "ivanov1992" },
+  { id: "birman-lubotzky-mccarthy1983" },
+  { id: "paris-rolfsen2000" },
+  { id: "gonzalez-meneses-wiest2004" },
+  { id: "birman-gebhardt-gonzalez-meneses2007" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
