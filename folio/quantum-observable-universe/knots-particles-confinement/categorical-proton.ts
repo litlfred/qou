@@ -7,7 +7,7 @@ export default definition({
     { kind: "note", body: "Lean: `QOU.StandardModel.Particles.protonContent`, the three quarks of the Borromean braid with their strand weights; no ground ring and no measured value. The former sibling (a mass over ℝ evaluated at a numerical q₀) is in fsh-guts, retired-lean/knots-particles-confinement/2026-12-07 (owner card 2026-12-07, \"All three Lean fixes\")." },
   ],
   label: "def:categorical-proton",
-  defines: ["categorical-proton"],
+  defines: ["proton", "categorical-proton"],
   title: "Proton (categorical)",
   tags: ["proton", "hadron", "baryon", "color-tube", "knot", "categorical"],
   lean: { ref: "qou:QOU.StandardModel.Particles.protonContent",
