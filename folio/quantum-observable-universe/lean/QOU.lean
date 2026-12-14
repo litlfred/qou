@@ -3735,5 +3735,6 @@ import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.MassTheory.BridgeASl3Tower
 import HeckeTemperleyLieb.Sl3JimboTower
+import HeckeTemperleyLieb.Sl3ThreeBoxWeights
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.BridgeACupCapTL

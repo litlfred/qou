@@ -192,6 +192,7 @@ ring `R` with `q qi = 1`, on the Iwahori–Hecke algebras `H_n(q)`. `q̄ = −qi
 | **Markov trace on it:** `τ̄(1) = (1+q²+q⁴)^{m+4}`, `τ̄(xy) = τ̄(yx)`, `τ̄(ι x) = (1+q²+q⁴)τ̄(x)`, `τ̄(ι x·σ) = q⁵τ̄(x)`, `τ̄(ι x·σ⁻¹) = qi τ̄(x)` | `a2Trace`, `a2Trace_axioms` |
 | colour weights `1, q², q⁴`; loop value `1+q²+q⁴ = q²[3]`; normalised parameters `[3]z₊ = q³`, `[3]z₋ = qi³` (the `𝔰𝔩_N` parameter of `tr_alt_slN` at `N = 3`) | `qDimPoly_three_eq_qint`, `markov_params_sl3` |
 | block weights: `Λ²` gets `[2]e₂(1,q²,q⁴)`, `S²` gets `[2]h₂(1,q²,q⁴)`, the four-box column gets `0` | `twoStrand_block_weights`, `jTrace_alt4` |
+| three boxes ([`Sl3ThreeBoxWeights`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Sl3ThreeBoxWeights.lean)): `Sym₃ = Σ q^{ℓ(w)}T_w` and `Alt₃ = Σ (−qi)^{ℓ(w)}T_w` are the `S³` and `Λ³` blocks (every `σᵢ` acts by `q`, resp. `−qi`); `τ(Sym₃) = P·h₃`, `τ(Alt₃) = Q·e₃`, and `PQ·1 − Q·Sym₃ − P·Alt₃` has trace `2PQ·s₍₂,₁₎`, at `(1,q²,q⁴)`, with `P = Σ q^{2ℓ(w)}`, `Q = Σ qi^{2ℓ(w)}` | `sym3_mul_σ`, `alt3_mul_σ`, `jTrace_sym3`, `jTrace_alt3`, `jTrace_hook3` |
 
 Axioms: `propext, Classical.choice, Quot.sound`; no `sorry`, no `native_decide`, no field.
 
@@ -199,7 +200,7 @@ Axioms: `propext, Classical.choice, Quot.sound`; no `sorry`, no `native_decide`,
 `End(V)`, and that image is Kuperberg's `A₂` web algebra on upward strands (Kuperberg,
 CMP 180, 1996; Härterich, Arch. Math. 72, 1999; Du–Parshall–Scott, CMP 195, 1998). The block
 weight `s_λ(1,q²,q⁴)` for every diagram with at most three rows (Wenzl, Invent. Math. 92, 1988)
-is proved only for at most two boxes and the four-box column. A uniqueness statement like
+is proved only for at most three boxes and the four-box column (the `(2,1)` weight through the trace of the complement of the two one-dimensional blocks, not through a primitive idempotent). A uniqueness statement like
 `markov_weights_unique` for the three-row Bratteli diagram is not attempted.
 
 ## 3. Cited, not formalised
