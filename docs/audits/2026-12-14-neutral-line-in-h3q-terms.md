@@ -35,4 +35,17 @@ No measured value enters.
 
 ## Results
 
-(Filled in after the arguments are checked.)
+All four claims hold as preregistered. Lean: `QOU/StandardModel/NeutralLineNotHecke.lean`, sorry-free, axioms `propext`, `Classical.choice`, `Quot.sound` only, compiled with `scripts/lean-direct-cone.sh`; `scripts/strangler-ratchet-diff.py` clean (13 ratchets).
+
+| # | Outcome | Where |
+|---|---|---|
+| T1 | Holds by reading: the photon `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` has two exponent-sum-0 terms (`1`, `σ₀σ₁⁻¹`) and two exponent-sum-1 terms; `hecke_exchange_forces_neutral_unconditional` kills exactly `φ₀`, `φ₁`. | `TwoPhotonExchange.lean` |
+| T2 | Holds. In any graded ring, a homogeneous `σ` with `σ² = u + 1`, `u ≠ 0` of the same degree as `σ` (Hecke: `u = hσ`), has degree `0`. The exponent sum is not a grading of `H₃(q)`. | `degree_eq_zero_of_quadratic` |
+| T3 | Holds. A label charge summed over the strands is invariant under any permutation action, so it never equals a function with values `0` at `1` and `1` at `σ₀`. | `label_charge_constant`, `no_label_charge_gives_exponent_sum` |
+| T4 | Holds. With `(a − b)² = 1`, a line of `V` is neutral iff the charge on `V` is a signed idempotent (`a² = s a`, `b² = s b`, `s² = 1`). | `neutral_line_iff_signed_idempotent` |
+
+## What this changes
+
+- The neutral line of `V` has no statement inside `H₃(q)`. N1's charge is a crossing count on braid words, and it does not even survive to `H₃(q)` as a grading (T2). The line charges of `V` live in the centre of `gl(V)`, which commutes with `H_n(q)` (Jimbo), so the Hecke side cannot fix them.
+- The corpus's own non-SM form of the premise is `HyperchargeScaleNotAnomalyFixed.neutral_iff_least`: the hypercharge circle is glued with the least faithful winding (`n = ±1`). T4 adds an equivalent algebraic form: the charge on `V` is a signed rank-one idempotent.
+- Proposed, for an owner card: reword the N12 row so that the neutral line is stated as one of these two forms (least faithful ℤ/6 glue, or signed rank-one idempotent on `V`), not through an "unbroken photon".
