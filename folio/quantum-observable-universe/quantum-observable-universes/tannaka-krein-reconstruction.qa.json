@@ -1296,6 +1296,23 @@
         "reviewed_at": "2026-12-14T17:04:27.009Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "378aa4451b47",
+          "ts": "273b82d7435a",
+          "lean": "3fe7dcc08932",
+          "lean_statement": "b6b5faf8993f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14399",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:13:48.809Z",
+        "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
+        "notes": "PR #14399 changed only the 'Remark (not part of the proved statement)' at .md:10: 'this is formalised separately' became 'this identification is a separate result, not part of the proposition', and 'cited, its Lean statement pending' became 'cited and used as an input, not reproved'; old wording kept verbatim as a .ts authorNote. Both scope limits (the O_q(SU(2)) identification and the general Deligne reconstruction theorem are outside the proposition) are still stated in words. Statement, prf:tannaka-krein-reconstruction, lean.ref and tannaka-krein-reconstruction.lean are unchanged; agreement carries over."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2571,6 +2588,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T17:04:27.009Z",
+  "updated_at": "2026-12-14T21:13:48.809Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
