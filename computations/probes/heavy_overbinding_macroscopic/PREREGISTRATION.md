@@ -90,3 +90,25 @@ where E_C and E_sym are the production magnitudes and ⁴He cancels (its terms d
 - **P6b.** If the Z = 82 shell step is too strong, the median S ≥ +1.5 MeV. A median |S| < 1 MeV means the step is not too strong.
 
 Both are diagnostic. κ_C and κ_S are not production candidates. AME2020 is the comparison side only. Inputs: `binding-mass-residuals.csv` and `qalpha-residuals.csv` from the error map (production arm_4 at main 8e94c409b, which T5's C0 reproduces).
+
+## Addendum 4 (written 2026-12-14, after T6 and before T7 is run): shell damping exp(−θ²)
+
+Owner card tap 15:55Z: "Both, damping first".
+
+**Known before writing.** From T6, the isotonic spike S(N) on the slope-corrected residual peaks at 2.6 MeV at N = 116–118 and is near 0 at N = 104 and 0.5 MeV at N = 124. In the error-map table, the shell terms are ²⁰⁰Pb 11.18 MeV and ¹⁹⁶Hg 6.04 MeV, and the deformation terms are 0.002 MeV and 0.49 MeV. The values of θ² and of the undamped shell table have not been looked at.
+
+**Model.** In production `arm_4`, sh_d = (sh(Z) + sh(N))·exp(−θ²). θ² = (β₂^eff/β₂⁰)² comes from the cluster polarisation profile. The deformation energy db_def adds back binding for deformed shapes.
+
+**T7.** Record sh(Z), sh(N), θ², sh_d and db_def per nuclide from the production source, using read-only hooks. For each even N from 104 to 124, with Z = 80, 82, 84, form the model spike of three quantities:
+- S_sh(N) from sh_d;
+- S_sh⁰(N) from the undamped (sh(Z) + sh(N));
+- S_def(N) from db_def.
+
+The part due to damping is D(N) = S_sh(N) − S_sh⁰(N). The net is D_net(N) = D(N) + S_def(N).
+
+**Predictions:**
+- **P7a (profile).** D_net(N) correlates with the T6 spike S(N) over the 11 values of N, with Pearson r ≥ 0.8.
+- **P7b (size).** The median D_net over N = 112–120 is ≥ 1.5 MeV.
+- If both hold, the N-dependent excess of the Z = 82 step comes from Hg and Po being damped while Pb is not. If P7a fails, the damping is not the cause, and the step amplitude or the N-shell cross term is next.
+
+Diagnostic only. No θ or shell parameter is changed or selected.
