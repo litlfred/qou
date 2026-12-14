@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:51:45Z
+updated_at: 2026-12-14T23:53:08Z
 parent: qou-swrm
 ---
 
@@ -55,3 +55,6 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 - 2026-12-15 01:30Z batch A: 26 reconciled (18 completed, 8 scrapped as superseded; evidence in each bean), 504 todo. 22 beans now blocked-by qou-tjsm (bond letter). Nonmath rows handed to thread 'Drain the stability backlog chores' (the nonmath rows already closed here were listed to them). PRs 0, cards 0.
 - 2026-12-14 batch D owner cards (DRAFTS, not posted; for the manager to put to the owner with the other batches). Files in /mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/ (card-*.json pass scripts/check-decision-card.py; card-*-prose.md is the prose mirror; theme-*.tsv lists the beans). (W) 60 witness and compute integrity beans: recommend A, fix the checks and guards now as tooling PRs, re-run computations only after the ACCURACY rebuild, on a later card. (L) 51 Lean and new-math beans (Gist, Spec(Z), Forces table, 13 issue mirrors, Lean hygiene): recommend A, hand to batch B, which asks per math PR. (C) 33 migration stories + 9 tracker beans: recommend A, re-check each against today's main, close what is overtaken with evidence, bring back a short list.
+
+
+- 2026-12-14 23:53Z batch-B thread, physics/SM rows + chore + cards: Physics scope (qou-0uga) and SM closure (qou-htfv) rows of batch C: 192 rows, 188 todo (C had closed 4). All 188 checked against main and merged PRs; 35 with merged-PR evidence newer than their last note read by hand; none finished on main, 0 completed, 0 scrapped (the 15 beans C filed into qou-0uga/qou-4iop stay with C). Chore qou-8s7o completed: 0 live `axiom` declarations in any folio Lean file on main bef0c2941 (comment-aware scan with a positive control). Theme cards for batch B math (drafts, NOT posted to the owner; manager decides): /mnt/project-files/milestone-drain-2026-12-14/batch-B-theme-cards.md. Recommended order: (1) Hecke foundation over a general ring: Murphy spanning 3.14, basis theorem, close #12956 (qou-phir, 4lft, img9, csgy, oyty, ltwg, t5wl, mhx0, tqab, k5jt, 0fmb); (2) unconditional Vol(4₁)/Vol(5₂) via the Poincaré polyhedron input for the two explicit domains (qou-5gai, 8mtd, b84o, w3eg, ct0m, p494, sd8y, 1vu3, w61k); (3) conjecture carriers as typed statements, one PR per wave (qou-hprp, k7ra, k7rb, 27ys, cj01-cj07, ewc4, n2un, fpjy). Batch B totals unchanged: 514 open.
