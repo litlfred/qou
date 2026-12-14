@@ -3589,9 +3589,6 @@
   "QOU/Nuclear/JimboEveryN.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/JimboEveryNMinPoly.lean": {
-   "stage": 4
-  },
   "QOU/Nuclear/JucysMurphyFourRowWigner.lean": {
    "stage": 3
   },
