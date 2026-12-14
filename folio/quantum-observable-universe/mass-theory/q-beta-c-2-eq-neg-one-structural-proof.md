@@ -1,4 +1,4 @@
-*Proof.* The point is that the $N{=}2$ factor is already a function of the ladder variable: $b^2\hbar_q^4$ is the square of $u_{\text{ladder}} = b\,\hbar_q^2$. Once the $N{=}2$ correction is taken to be the factor $1 - b^2\hbar_q^4$, matching it with the ladder product leaves no freedom in $c_2$. This proof is conditional on that identification of the $N{=}2$ correction, which the statement records is not derived here.
+*Proof.* The point is that the $N{=}2$ factor is already a function of the ladder variable: $b^2\hbar_q^4$ is the square of $u_{\text{ladder}} = b\,\hbar_q^2$. Once the $N{=}2$ correction is taken to be the factor $1 - b^2\hbar_q^4$, matching it with the ladder product leaves no freedom in $c_2$. This proof is conditional on that identification of the $N{=}2$ correction, which the statement records as pending.
 
 Expanding the square,
 

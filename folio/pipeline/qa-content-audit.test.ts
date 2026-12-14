@@ -27,6 +27,12 @@ describe("owner 2026-12-01: content-QA criteria", () => {
     expect(cls(scanBlock("Per the owner ruling of 2026-11-21, see PR #10641.", {}))).toEqual(["Q4", "Q4", "Q4"]);
     expect(cls(scanBlock("The ruled Molien measure is used.", {}))).toEqual([]);
   });
+  it("Q4 tells a bean id from a block label that starts like one", () => {
+    expect(cls(scanBlock("Tracked as bean qou-xjkq.", {}))).toEqual(["Q4"]);
+    expect(cls(scanBlock("Open in qou-xjkq.", {}))).toEqual(["Q4"]);
+    expect(cls(scanBlock("By [flat exhaustion](#prop:qou-flat-d4-operator-exhaustion).", {}))).toEqual([]);
+    expect(cls(scanBlock("See prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27.", {}))).toEqual([]);
+  });
   it("Q5 flags an undefined specialist term in an introduction, once", () => {
     expect(cls(scanBlock("The Hecke algebra and the Hecke trace.", { intro: true }))).toEqual(["Q5"]);
     expect(cls(scanBlock("The :refterm[Hecke algebra]{#hecke} and the Hecke trace.", { intro: true }))).toEqual([]);

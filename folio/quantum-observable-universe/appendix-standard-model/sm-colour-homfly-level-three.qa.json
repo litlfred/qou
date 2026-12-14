@@ -37,8 +37,25 @@
         "reviewed_sha": "8ee690dbe4a295717d8653e2d72c20d6f2cc0b68",
         "evidence": "Blind subagent review of sm-colour-homfly-level-three.md against lean/BraidKnotOctonion/OcneanuWeightColourPoint.lean: items 1-2 match hypotheses and conclusions; z_3 = wenzlZR q 3 via wenzlZR_succ; cell identity checked by hand; all named declarations exist.",
         "notes": "Two WARNs fixed before recording: unit hypotheses added to the recalled bridge; consequence restricted to N >= 1 with q != 0."
+      },
+      {
+        "field_hash": {
+          "md": "357e8e8f7d39",
+          "ts": "d992d4862188",
+          "lean": "851d5c6a09d7",
+          "lean_statement": "ef08a3f6d760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:03:59.420Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-13T22:47:06.939Z"
+  "updated_at": "2026-12-14T17:03:59.420Z"
 }

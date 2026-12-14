@@ -342,7 +342,7 @@ def main() -> int:
             qbar["odd_frac_free"] = (abs(qbar["G_free_odd"] / qbar["G_free_even"])
                                      if qbar["G_free_even"] != 0.0 else None)
         # cross-check the linear trace against the 50-dps transfer engine
-        ta50, tf50, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        ta50, tf50, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         xa = abs(Ta - float(ta50)) / abs(float(ta50))
         xf = abs(Tf - float(tf50)) / abs(float(tf50))
         max_xcheck = max(max_xcheck, xa, xf)
