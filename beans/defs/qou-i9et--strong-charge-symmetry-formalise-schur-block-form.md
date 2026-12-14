@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T21:33:02Z
-updated_at: 2026-12-14T01:18:49Z
+updated_at: 2026-12-14T09:59:00Z
 ---
 
 conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every readout built from weight-space traces (EquivariantReadoutChargeSymmetric.lean). Open: (1) Schur's lemma block form 1 (x) M for H_n(q) on (C^2)^{(x)n} is numerical only (Dec 3 probe); (2) production strong part uses a classical preferred-sublattice placement, not covered. Owner call needed on how to record the conjecture status.
@@ -21,3 +21,5 @@ conj:strong-charge-symmetric. PR 14202 proves StrongChargeSymmetric for every re
 - STILL OPEN (keep bean open): identification that the production strong readout is a weight-trace readout of Hecke elements. Owner call; nothing wired.
 
 2026-12-14 01:20Z: the three n-strand tower files (HeckeCommutesCoproductEveryN, LoweringBijectiveEveryN, LoweringIntertwinerChargeSymmetry; proved, lean-direct exit 0) were taken off PR 14202 at 7d3fa81e6 because they are new T4/matrix-use crossings. They are kept in history at ccca703cf. TODO after 14202 merges: open a follow-up PR that restates them over Module.End (basis-free); if that is not tractable, raise an owner card asking for an admit.
+
+2026-12-14: owner chose 'Rewrite tower without matrices'. PR #14232 (issue #14231) restores H1/H2/intertwiner over a ring-level Doubling abstraction (QOU/Core/TwoBlockUnits.lean); no Matrix token in the three files; ratchets clean. Identification with the production readout still owner-pending.
