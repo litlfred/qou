@@ -4,13 +4,8 @@ export default lemma({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "The $U_q(\\mathfrak{sl}_2)$–$H_n(q)$ Schur–Weyl decomposition of $V^{\\otimes n}$ over two-row partitions $\\lambda \\vdash n$ ($\\ell(\\lambda) \\le 2$, giving $\\lfloor n/2 \\rfloor + 1$ summands) is cited (`provedIn`) to Jimbo (1986) at $N = 2$.",
-    },
-    {
-      kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration eigenbasis_decomposition returns the bound $\\#\\{\\lambda\\} \\leq \\lfloor n/2 \\rfloor + 1$ as a field of its input; the Schur--Weyl decomposition of $V^{\\otimes n}$ and the braid action on each $S_\\lambda$ are not formalised.",
+      date: "2026-12-14",
+      body: "The decomposition of $V^{\\otimes n}$ (quantum Schur–Weyl duality for $U_q(\\mathfrak{sl}_2)$ and $H_n(q)$) is cited (`provedIn`) to Jimbo (1986); the locator names the result, not a theorem number, because no number could be verified (Jimbo's paper is cited as a whole for this duality in arXiv:1008.3739 §4.2 and arXiv:hep-th/9310078 §1). The count of summands, $\\#\\{\\lambda \\vdash n : \\ell(\\lambda) \\le 2\\} = \\lfloor n/2 \\rfloor + 1$ with spins $2j = n - 2\\lambda_2$, is proved for every $n$ in the Lean sibling (`card_twoRowPartitions`, `twice_spin`, `spin_surjective`). The $U_q(\\mathfrak{sl}_2)$-module, the Hecke action and the isomorphism are not formalised.",
     },
     {
       kind: "note",
@@ -29,7 +24,7 @@ export default lemma({
     },
   ],
   label: "lem:feynman-eigenbasis-decomposition",
-  lean: { ref: "qou:QOU.FeynmanPathIntegrals.eigenbasis_decomposition",
+  lean: { ref: "qou:QOU.FeynmanEigenbasis.card_twoRowPartitions",
     validation: "not_checked",
   },
   title: "Eigenbasis decomposition for the Feynman amplitude",
@@ -39,7 +34,8 @@ export default lemma({
   provedIn: {
     cite: "jimbo1986",
     locator:
-      "main theorem specialised to N = 2: U_q(sl_2) and H_n(q) double-centralise on V^{⊗n} (dim V = 2), decomposing V^{⊗n} over two-row partitions λ ⊢ n (ℓ(λ) ≤ 2)",
+      "the paper's q-analogue of Schur–Weyl reciprocity (no theorem number verified): the R-operator gives an action of H_n(q) on V^{⊗n} commuting with U_q(gl(N+1)), each image the full centraliser of the other for q not a root of unity; specialised to N + 1 = 2 (dim V = 2), so the summands are indexed by λ ⊢ n with ℓ(λ) ≤ 2. Cited for the decomposition only; the count ⌊n/2⌋ + 1 is proved in the Lean sibling.",
   },
+  tracking: ["qou-4r7w"],
   proofs: ["prf:feynman-eigenbasis-decomposition"],
 });

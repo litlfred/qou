@@ -1,0 +1,75 @@
+{
+ "description": "N43 gamma0 grading: exact sympy, symbolic q; preregistered claims G1-G5",
+ "G1": {
+  "per_l": {
+   "l=1/2": {
+    "Gamma_commutes_with_spin_action": true,
+    "spin_image_is_End_V_l": true,
+    "Gamma_in_span_of_spin_image": false,
+    "commutant_dim": 4
+   },
+   "l=1": {
+    "Gamma_commutes_with_spin_action": true,
+    "spin_image_is_End_V_l": true,
+    "Gamma_in_span_of_spin_image": false,
+    "commutant_dim": 4
+   },
+   "l=3/2": {
+    "Gamma_commutes_with_spin_action": true,
+    "spin_image_is_End_V_l": true,
+    "Gamma_in_span_of_spin_image": false,
+    "commutant_dim": 4
+   }
+  },
+  "holds": true
+ },
+ "G2": {
+  "solutions": [
+   "[[-1, 0], [0, 1]]",
+   "[[1, 0], [0, -1]]"
+  ],
+  "holds": true
+ },
+ "G3": {
+  "V": "w_minus/2 + w_plus/2",
+  "S": "-w_minus/2 + w_plus/2",
+  "reconstructs": true,
+  "lower_value_eq_V_minus_S": true,
+  "holds": true
+ },
+ "G4": {
+  "per_l": {
+   "l=1/2": {
+    "reeb_vector_part_zero": true,
+    "profile_vector_part_zero": true,
+    "D_odd": true
+   },
+   "l=1": {
+    "reeb_vector_part_zero": true,
+    "profile_vector_part_zero": true,
+    "D_odd": true
+   },
+   "l=3/2": {
+    "reeb_vector_part_zero": true,
+    "profile_vector_part_zero": true,
+    "D_odd": true
+   }
+  },
+  "holds": true
+ },
+ "G5": {
+  "balanced_iff_vanishes_on_plus": true,
+  "fixed_trace": true,
+  "lower_ratio_balanced_over_vector": "2",
+  "summand_qdim_ratio_plus_over_minus": [
+   "1",
+   "1",
+   "1"
+  ],
+  "ratio_is_rank_ratio_not_q2": true,
+  "holds": true
+ },
+ "all_hold": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
