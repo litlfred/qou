@@ -1558,12 +1558,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     )
     w6 = loaded["computations/probes/extensive_term_contact/w6-reading.witness.json"]["data"]
     w6_n = int(w6["count"])
-    binding_3d_band_rows.append(
-        f"| W6 reading (**backup**, retired 2026-12-04; not scored): bonds on one fundamental port, $\\mathrm{{cap}}=\\min(1, 6/\\deg)$ (all $A \\ge 2$) | `{w6_n}` | — | — | "
-        f"`{_fmt_fixed(_m(w6['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(w6['median_abs_pct']), 2)}%` (`{int(w6['within_10pct'])}/{w6_n}` $\\le 10\\%$; "
-        f"signed `{_fmt_fixed(_m(w6['signed_pct_2-16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(w6['signed_pct_151-400']), 1, signed=True)}%` $A > 150$) | "
-        f"`{_fmt_ppq(_m(w6['median_abs_pct']) / HUNDRED)}` | {_st('binding_w6_fundamental_port')} |"
-    )
+    # W6 reading (backup, retired 2026-12-04) left the table: owner 2026-12-14,
+    # "get rid of dead and retired from accuracy table as it is confusing".
     mr = loaded["computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json"]["data"]
     mr_n = int(mr["count"])
     binding_3d_band_rows.append(
@@ -2314,13 +2310,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ruled_r3, 3)}` (`{_fmt_fixed((ruled_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
             f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
         ),
-        (
-            f"| Derived colour-fidelity tower (**backup**, retired 2026-12-04; not scored; γγ $V^3$ bonds, $p=n$ cell) | "
-            f"{_fb_cell(b2_cf, b2_ame)} | {_fb_cell(b3_cf, b3h_ame)} | "
-            f"{_fb_cell(b3_cf, b3he_ame)} | {_fb_cell(b4_cf, b4_ame)} | "
-            f"`{_fmt_fixed(cf_r3, 3)}` (`{_fmt_fixed((cf_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
-            f"`{_fmt_fixed(cf_r4, 3)}` (`{_fmt_fixed((cf_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
-        ),
+        # Colour-fidelity tower (backup, retired 2026-12-04) removed: owner 2026-12-14.
         (
             f"| 3D $K_A$ Plaquette Exact (`M3a`, $E_{{\\mathrm{{osc}}}}$) | {_fb_cell(b2_m3a, b2_ame)} | "
             f"{_fb_cell(b3_m3a, b3h_ame)} | {_fb_cell(b3_m3a, b3he_ame)} | {_fb_cell(b4_m3a, b4_ame)} | "
@@ -4552,8 +4542,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         b_sig = _m(e["binding_energy_per_A_unc_keV"]) * mpf(z + n) / TEN_3
         pull_v = (b_pred - b_ref) / b_sig if b_sig > 0 else None
         return (
-            f"| {label} | ${_fmt_fixed(b_pred, places)}$ | ${_fmt_fixed(b_ref, places)}${_src('ame2020')} | "
-            f"{_pct((b_pred - b_ref) / b_ref)} | {_made(rid)} | {_agree(rid, pull_v)} |"
+            f"| {label} | ${_fmt_fixed(b_pred, places)}$ | ${_fmt_fixed(b_ref, 5)}${_src('ame2020')} | "
+            f"{_pct((b_pred - b_ref) / b_ref, 3)} | {_made(rid)} | {_agree(rid, pull_v)} |"
         )
 
     def _agg(pulls: list[Any]) -> str:
@@ -4697,8 +4687,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
         _bind_row("Deuteron binding, counit skein through $\\sigma^3$ (MeV)", b2_skein, b2_ame, 5,
                   "deuteron_counit_skein", 1, 1),
-        _bind_row("Deuteron binding, derived colour-fidelity tower, backup (retired 2026-12-04; MeV)", b2_cf, b2_ame, 4,
-                  "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
         (
             f"| Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV) | ${_fmt_fixed(wf_3he_cont, 4)}$ | "
