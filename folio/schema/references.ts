@@ -1099,6 +1099,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
 
+  // ── Cromwell 1989 ─────────────────────────────────────────────
+  { id: "cromwell1989" },
+
   // ── Murphy 1992 ───────────────────────────────────────────────
   { id: "murphy1992" },
 
@@ -3445,6 +3448,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "huygens1690" },
   { id: "landau1976mechanics" },
   { id: "firestone1933" },
+  { id: "landauer1970" },
+  { id: "buttiker1986" },
+  { id: "datta1995" },
+  { id: "beenakker1997" },
+  { id: "giannozzi2009" },
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
