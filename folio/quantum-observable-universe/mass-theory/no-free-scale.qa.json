@@ -75,6 +75,42 @@
         "reviewed_at": "2026-12-14T14:35:28.486Z",
         "reviewed_sha": "c54b30ddcf53c0d148e943930ccf5b8d59de9677",
         "notes": "Reviewed at c54b30ddcf5; compiles clean; #print axioms no_free_scale_statement = [propext, Classical.choice, Quot.sound]. Items: (1) torus iff (-n,n,n) and energy weight -n+2n-2n=-n; (2) braid rigidity in a separate algebra B with sigma0 sigma1 sigma0 torsion-free and l0 l1 unit; (3) (l^2-1).1=(l h'-l^2 h).s, under independence l^2=1 and l h'=l^2 h, under no-zero-divisors l=+-1 and l=-1 -> h'=-h and h'(-q)=(-q)^2-1 (i.e. -q is a root of x^2-h'x-1, other root q^-1); (4) t^2 P = q from tb=1, bq=q-1, P=q+qi-2. Hypotheses jointly satisfiable (R=A=B=R, q=2, s=q); nested independence/no-zero-div branches satisfiable in R[s]/(s^2-hs-1) over a field. Advisory: weight l on lengths is not a separate conjunct (it is the definition of the residual element's L-weight)."
+      },
+      {
+        "field_hash": {
+          "md": "0dc42770d5c5",
+          "ts": "9b590cf2f1e4",
+          "lean": "64ecaaf039e3",
+          "lean_statement": "7aab561cfa5a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-5-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T20:48:01.283Z",
+        "reviewed_sha": "daaef630a9cc8a0bd6974dd13176662692b7b362",
+        "severity": "minor",
+        "evidence": "Item 4 asserts, as part of the italic statement, the identity C_q(omega,u) = omega^2 - (q-1)^2 u^2 = omega^2 - qP u^2 for all (omega,u). The first equality is the definition causalConeForm; the second (the cone written through the Reeb pressure) is causalConeForm_eq_pressure, which is a conjunct of thermal_time_causal_step_statement but NOT of the referenced no_free_scale_causal_statement. It does not follow directly from the bundle's conjuncts (recovering (q-1)^2 = qP needs combining the null iff, the forward branch and invertibility of t). Everything else agrees.",
+        "notes": "Built ThermalTimeCausalStep.lean: compiles. Items 1-3 unchanged since pass review-4 (torus iff, energy weight -n, braid l0=l1 in separate algebra B, Hecke identity, nested independence/no-zero-divisor branches, h'=-h and h'(-q)=(-q)^2-1). Item 4: tau^2 P = q is conjunct 1.7 (t*b=1, b*q=q-1 encodes tau_q=1/hbar_q); 'equivalently null' is conjunct 2 (iff with causalConeForm q q t = 0); forward branch omega=(q-1)u at (q,tau) is conjunct 3 (q-(q-1)t=0). Hypotheses jointly satisfiable (R=A=B=Q, q=2, b=1/2, t=2, P=1/2, s=q). Proof is explanatory (P = q hbar_q^2, C_q(q,tau)=q(q-tau^2P), q unit, (q-1)tau = q hbar_q tau = q). Fix: add conjunct (forall omega u : R, causalConeForm q omega u = omega^2 - q*P*u^2) via causalConeForm_eq_pressure q qi P omega u hq hP to no_free_scale_causal_statement; no narrative change needed."
+      },
+      {
+        "field_hash": {
+          "md": "0dc42770d5c5",
+          "ts": "9b590cf2f1e4",
+          "lean": "c607718dfb5c",
+          "lean_statement": "59a6886d5733"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-6-2026-12-14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T20:48:45.904Z",
+        "reviewed_sha": "daaef630a9cc8a0bd6974dd13176662692b7b362",
+        "notes": "Item 1: conjunct (forall m n k : Z, m+2n-k=0 and n-k=0 iff m=-n and k=n) gives exactly (-l,l,l); energy weight -l+2l-2l=-l is the second conjunct. Item 2: hb, hl01, hfree (torsion-free on s0 s1 s0), hu (IsUnit l0*l1) match the narrative hypotheses; conclusion l0=l1. Item 3: hs, hl match; conjunct (l^2-1).1=(l h'-l^2 h).s; under independence l^2=1 and l h'=l^2 h; under no zero divisors in R, l=1 or l=-1, and l=-1 gives h'=-h and h'(-q)=(-q)^2-1 (the q to -q eigenvalue reading; hhq h q=q^2-1 follows from h=q-q^-1). Item 4: b q=q-1 with t b=1 encodes tau=1/hbar_q; conjuncts t^2 P=q, causalConeForm q w u = w^2-qPu^2 (causalConeForm = w^2-(q-1)^2u^2), t^2P=q iff C_q(q,t)=0, and forward branch q-(q-1)t=0. Reading paragraph correctly excluded. Hypotheses jointly satisfiable: R=A=B=Q, q=2, qi=b=P=1/2, t=2, h=h'=3/2, s=2, l=1, s0=s1=1, l0=l1=1. Narrative proof explains each step (homogeneity mechanism, cancellations, Z/8 counterexample, cone opening) and matches the Lean lemmas. Build of ThermalTimeCausalStep.lean succeeds via lean-overlay; no sorry/axiom in it or CalibrationLengths.lean."
       }
     ],
     "proof-substantive": [
@@ -358,5 +394,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T14:35:34.470Z"
+  "updated_at": "2026-12-14T20:48:45.904Z"
 }
