@@ -35,4 +35,22 @@ Draft a register row stating the premise as a signed weight-line idempotent of t
 
 ## Results
 
-(Filled in after the probes run.)
+Preregistration commit: `002830beb8`. Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/NeutralLineWindingCentreBlind.lean` (sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`; `centre_blind` uses none). Strangler ratchets clean.
+
+| Claim | Prediction | Outcome |
+|---|---|---|
+| E1 | recorded | Holds. The bridge cannot be stated on the word; the corpus puts charge on the module. |
+| E2 | already proved | Confirmed: `NeutralVLineSearch.dirac_e_iff_neutral_vLine` (also `QuarkHyperchargeFromDeterminant.neutral_lepton_iff_neutral_vLine`, `NamedChoiceReductions`). No new Lean. |
+| E3 | negative | Confirmed. Every route to the charged-lepton pairing goes through the Higgs doublet vacuum of N12; `bring-a4-seesaw-pmns-conjecture.md` records the charged-lepton Clebsch arms as open (`selected = none`). |
+| W1 | true | Proved: `glue_at_winding_iff` (isotropic iff `w ≡ ±1 mod 6`). |
+| W2 | true | Proved: `label_periodic`, `faithful_periodic`, `centre_blind`, `five_glues_without_neutral_line`. |
+| W3 | already proved | Confirmed: `Su3Su2U1Z6GroupAndCommutant` (`3/8 ↔ α² = 1/36`). |
+| W4 | negative | Confirmed. No corpus fact bounds `|w|` or `tr Q²`; the only "least" is `neutral_iff_least`, which restates the premise. |
+
+**What this shows.** The neutral line cannot come from anything that lives on the centre `ℤ/6` (faithfulness, the level-one glue, the Witt class), because all of these see the winding only mod 6, and `5 ≡ −1`. It cannot come from the perturbative anomalies (scale-blind, already proved). It is equivalent to the electron's charge being vector-like and to the trace ratio `3/8`, and both of those are restatements. What would separate `w = ±1` from `w = ±5` has to measure the size of `w`, and the corpus has no such fact. So the premise is a genuine choice at the present state of the corpus.
+
+## Attack 3: draft register row (not applied)
+
+> | | **N-new** | The electric charge on the weak doublet `V` is a signed weight-line idempotent: `Q|_V` has eigenvalues `{0, ±1}` (one weight line neutral). Equivalent forms, all proved: `6 y_Q = ±1`; least faithful `ℤ/6` winding (`neutral_iff_least`); the charged singlet Λ²V is the charge conjugate of a member of `L` (`dirac_e_iff_neutral_vLine`); trace ratio `3/8`. Not derivable from the centre: every `ℤ/6` condition holds at winding 5 (`five_glues_without_neutral_line`); not from anomaly freedom (`neutral_lepton_not_scale_invariant`). | N46 |
+
+Applying it moves the premise out of N12 into its own row and raises the counted total by one. It needs the owner's tap.
