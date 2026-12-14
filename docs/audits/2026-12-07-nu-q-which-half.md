@@ -223,3 +223,23 @@ are in fsh-guts at 809a877a5e.
 | `root-of-unity-truncation` | the damping threshold is `[k]_q > Re(N)^{1/2}` |
 | `vortex-intensity-modes-table-data`, `notation-collisions` | `Re(N) = 2N` |
 | `rem:planck-reynolds` (`.ts`) | title "at the grain scale". The two author notes (transitional at q ≈ 1.110, four modes) are binned, and the foreshadows of the old turbulence dial are dropped |
+
+## 11. Madelung, Hamilton–Jacobi and q-heat against the chart: pre-registration (owner card 2026-12-14, *"Both"*)
+
+Written and committed before `computations/probes/nu_q_which_half/heat_chart.py` runs. The expected values were
+worked out by hand from the blocks; the probe checks them and does not choose them.
+
+**Setting.** As in §7: `rem:schrodinger-jet-coaction` on a lattice, `Jℏ_q ∂_s ψ = Ĥ_q ψ`, kinetic part
+`½ℏ_q Δ_q` with `Δ_q ≥ 0` (sign as in `obs:brane-tower-q-laplacian-decay`), one Reeb step `s ↦ s + 1`. A chart
+gives an edge length `a` and a step duration `c`; `Δ_q ↦ Δ_q/a²`, `∂_s ↦ c ∂_t`.
+
+| # | check | expected |
+|---|---|---|
+| H1 | In K4 (`a = c = ℏ_q`) the equation reads `Jℏ_q ∂_t ψ = (ℏ_q²/2) Δ_q ψ`, so `κ = ℏ_q²/2`, `m = ℏ_q²/(2κ) = 1`, Bohm coefficient `ℏ_q²/(2m) = ℏ_q²/2`, velocity `∇S/m = ∇S` | matches `rem:madelung-fluid` and `rem:hamilton-jacobi-phase` exactly (both write `Q_q = −(ℏ_q²/2)Δ_q√ρ/√ρ`, `v = ∇_A S`, `½‖∇_A S‖²`) |
+| H2 | In K4, Nelson's `D = κ/ℏ_q = ℏ_q/2 = ν_q` | holds |
+| H3 | In K1 (lattice units) the same blocks would need `m = ℏ_q`, `v = ∇S/ℏ_q`, Bohm coefficient `ℏ_q/2` | so the Madelung blocks are written in K4, not K1 |
+| H4 | The Euclidean (Nelson) flow of the equation, `∂_t ρ = −D Δ_q ρ`, has coefficient `D` per chart: K1 `½`, K2 `1/(2ℏ_q)`, K4 `ℏ_q/2`, K5 `ℏ_q/2` | as tabulated |
+| H5 | `def:q-heat-equation` writes `∂_t u = −Δ_q u` (coefficient 1) with `t` in units of `t_P = 1/ℏ_q`. Coefficient 1 needs a time unit of `1/D` chart units. Reading "units of t_P" as K2 (one unit = `t_P` steps) gives coefficient `1/(2ℏ_q)`; as K5 (one step lasts `t_P`) gives `ℏ_q/2` | neither equals 1 for generic `q`; K2 gives 1 only at `ℏ_q = ½` (`q = 2`), K5 never for `q > 1` |
+
+Out of scope: whether `def:q-heat-equation` is meant to be the Nelson flow at all. It may be an independent
+definition, in which case only its time-unit clause is a chart statement. Any wording change is owner-gated.
