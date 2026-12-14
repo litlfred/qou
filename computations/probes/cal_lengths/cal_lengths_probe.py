@@ -3,7 +3,7 @@
 Preregistration: docs/audits/length-dimensional/2026-12-14-cal-lengths-preregistration.md
 (committed e36e031ce before this script first ran).
 
-Exact in Q(q) with sympy where the corpus gives a closed form; numbers at 50 digits with mpmath
+Exact in Q(q) with sympy where the corpus gives a closed form; numbers with mpmath at the precision module's dps
 only at the comparison boundary. Measured values appear only in COMPARE and never feed a
 q-function.
 """
@@ -13,7 +13,9 @@ import sys
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+
+set_compute_dps()
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 hbar_q = 1 - 1 / q
@@ -37,8 +39,8 @@ Q0 = mp.mpf("1.1099785827513808")
 CL2 = mp.clsin(2, mp.pi / 3)
 
 def at_q0(expr):
-    e = expr.subs(sp.Symbol("Cl2_pi_3"), sp.Float(str(CL2), 50))
-    return mp.mpf(str(sp.N(e.subs(q, sp.Float(str(Q0), 50)), 50)))
+    e = expr.subs(sp.Symbol("Cl2_pi_3"), sp.Float(str(CL2), mp.mp.dps))
+    return mp.mpf(str(sp.N(e.subs(q, sp.Float(str(Q0), mp.mp.dps)), mp.mp.dps)))
 
 # COMPARISON BOUNDARY: measured values (CODATA 2022, AME 2020, PDG) only below this line.
 COMPARE = {
