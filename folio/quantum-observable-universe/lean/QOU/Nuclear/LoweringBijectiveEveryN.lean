@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.JimboEveryNMinPoly
 import QOU.Nuclear.HeckeCommutesCoproductEveryN
+import QOU.Nuclear.MirrorPlacementSymmetry
 
 /-!
 # Lowering is bijective between opposite weights on `V^{⊗n}`, and weight traces are even
@@ -300,5 +301,34 @@ theorem weightTrace_rev_adjoin (hg : Generic q) (n : ℕ) (S : Set (tower q n).A
     fullTrace q n (X * lagIdem (tower q n).ρ.K (wPts q n) i) =
       fullTrace q n (X * lagIdem (tower q n).ρ.K (wPts q n) i.rev) :=
   weightTrace_rev hg n X (commutes_of_mem_adjoin _ S hS hX) i
+
+/-! ### Strong charge symmetry of weight-trace readouts on `V^{⊗(z+n)}` -/
+
+/-- A readout from the weight traces of two families `XN, XD` at `N` strands and weight index
+`z` (weight `N − 2z`, so `n − z` when `N = z + n`). -/
+noncomputable def towerReadout {α : Type*} (g : ℕ → R → R → α) (XN XD : ∀ N, (tower q N).A)
+    (N z : ℕ) : α :=
+  if h : z ≤ N then
+    g N (fullTrace q N (XN N * lagIdem (tower q N).ρ.K (wPts q N) ⟨z, by omega⟩))
+      (fullTrace q N (XD N * lagIdem (tower q N).ρ.K (wPts q N) ⟨z, by omega⟩))
+  else g N 0 0
+
+/-- **Strong charge symmetry on `n` strands.** For generic `q`, any readout built from weight
+traces of commutant elements (for instance Hecke words, by (H1)) at weight `n − z` is
+`StrongChargeSymmetric`. This discharges both inputs that
+`LoweringIntertwiner` named (locality, and lowering between `±m`) in trace form. -/
+theorem strongChargeSymmetric_tower (hg : Generic q) {α : Type*} (g : ℕ → R → R → α)
+    (XN XD : ∀ N, (tower q N).A)
+    (hN : ∀ N, HeckeCommutesCoproduct.Commutes (tower q N).ρ (XN N))
+    (hD : ∀ N, HeckeCommutesCoproduct.Commutes (tower q N).ρ (XD N)) :
+    MirrorPlacement.StrongChargeSymmetric (fun z n : ℕ => towerReadout g XN XD (z + n) z) where
+  symm z n := by
+    show towerReadout g XN XD (z + n) z = towerReadout g XN XD (n + z) n
+    rw [Nat.add_comm n z]
+    unfold towerReadout
+    rw [dif_pos (by omega), dif_pos (by omega)]
+    have hrev : (⟨z, by omega⟩ : Fin (z + n + 1)).rev = ⟨n, by omega⟩ := by
+      ext; simp only [Fin.val_rev]; omega
+    rw [weightTrace_rev hg _ _ (hN _), weightTrace_rev hg _ _ (hD _), hrev]
 
 end QOU.Nuclear.LoweringBijective
