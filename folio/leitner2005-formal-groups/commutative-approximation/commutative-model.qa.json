@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "471c1a6cc2c6",
+          "ts": "735b2b9083e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:55.722Z",
+        "reviewed_sha": "3fbf7b77c207e84659dbf895bf25952ddd9e42de",
+        "evidence": "Proposition 6.2.2: C_x = SX/(F_η) is isomorphic to Dist(G) as a k-module. commutative_model gives an R-algebra isomorphism C_x ≃ DistConvAlg G' and an R-linear isomorphism C_x ≃ DistConvAlg G, the latter being the stated module isomorphism.",
+        "notes": "Narrative–Lean review for PR #11218, 2026-12-11."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:05:55.722Z"
+}

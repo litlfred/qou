@@ -33,12 +33,14 @@ of a fixed word is required to be finite at every `q > 1` (totality in `q`), the
 The two-dimensional Hecke representation of `B₃` used is `σ₁ ↦ [[q,1],[0,-q⁻¹]]`,
 `σ₂⁻¹ ↦ [[-q,0],[1,q⁻¹]]` (eigenvalues `q`, `-q⁻¹`; Hecke relation, base ring `ℝ` here only because
 the file imports the archimedean slot).
+
+Archimedean step: T3 slotF_one_pos
+
+The other archimedean statements of this file are one per module in the `NamedChoiceAttackN18N25Real/` chain; import `QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real.SlotFUnbounded` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.MTower.NamedChoiceAttack
-
 open QOU.MTower.ColourFidelity
 
 /-! ## N18 -/
@@ -60,24 +62,6 @@ theorem slotF_one_pos {q : ℝ} (hq : 1 < q) : 0 < slotF q 1 := by
     linarith
   unfold slotF
   exact mul_pos hh (lt_of_lt_of_le hlog h0)
-
-/-- No law making `g = f − f(1)` additive on products in `(0, 1]` exists for the slot functional. -/
-theorem no_additive_slot_law {q : ℝ} (hq : 1 < q) :
-    ¬ ∀ x y : ℝ, 0 < x → x ≤ 1 → 0 < y → y ≤ 1 →
-      slotF q (x * y) - slotF q 1 = (slotF q x - slotF q 1) + (slotF q y - slotF q 1) := by
-  intro H
-  have hc : 0 < slotF q 1 := slotF_one_pos hq
-  have hc1 : slotF q 1 ≤ 1 := slotF_le_self hq (zero_le_one' ℝ)
-  have ht0 : 0 < slotF q 1 / 2 := by positivity
-  have ht1 : slotF q 1 / 2 ≤ 1 := by linarith
-  have hft : slotF q (slotF q 1 / 2) ≤ slotF q 1 / 2 := slotF_le_self hq ht0.le
-  have h2 := H _ _ ht0 ht1 ht0 ht1
-  have ht2 : 0 < slotF q 1 / 2 * (slotF q 1 / 2) := by positivity
-  have ht21 : slotF q 1 / 2 * (slotF q 1 / 2) ≤ 1 := by nlinarith
-  have h3 := H _ _ ht2 ht21 ht0 ht1
-  have hnn : 0 ≤ slotF q (slotF q 1 / 2 * (slotF q 1 / 2) * (slotF q 1 / 2)) :=
-    slotF_nonneg hq (by positivity)
-  linarith
 
 /-! ## N25 -/
 
@@ -103,6 +87,7 @@ theorem borTrace_eq {q : ℝ} (hq : q ≠ 0) :
 
 /-- `[2]_q` and `[4]_q`. -/
 noncomputable def qi2 (q : ℝ) : ℝ := q + q⁻¹
+
 noncomputable def qi4 (q : ℝ) : ℝ := q ^ 3 + q + q⁻¹ + (q ^ 3)⁻¹
 
 /-- Numerator of the colour-1 Markov state on the Borromean core: `[4]·t₃ + [2]·t₁`, with
@@ -153,38 +138,6 @@ theorem fidelity_ratio_undefined_x_defined :
   have := energyNum_pos (by linarith : 0 < q)
   rw [hz] at hR
   simp at hR
-  linarith
-
-/-- The slot functional is unbounded in its argument: the orientation `f(R̂)` diverges as `R̂ → ∞`. -/
-theorem slotF_unbounded {q : ℝ} (hq : 1 < q) (B : ℝ) :
-    ∃ X : ℝ, 0 ≤ X ∧ ∀ x : ℝ, X ≤ x → B ≤ slotF q x := by
-  have hq0 : 0 < q := by linarith
-  have hh : 0 < q - q⁻¹ := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    linarith
-  set b := max (B / (q - q⁻¹)) 0 with hb
-  refine ⟨q * Real.exp b, by positivity, fun x hx => ?_⟩
-  have hx0 : 0 ≤ x := le_trans (by positivity) hx
-  have hs := slotF_summable hq hx0
-  have h0 : Real.log (1 + x * (q ^ (2 * 0 + 1))⁻¹) ≤
-      ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) :=
-    hs.le_tsum 0 (fun j _ => Real.log_nonneg (by
-      have : 0 ≤ x * (q ^ (2 * j + 1))⁻¹ := by positivity
-      linarith))
-  have hexp : Real.exp b ≤ 1 + x * (q ^ (2 * 0 + 1))⁻¹ := by
-    have : Real.exp b ≤ x * (q ^ (2 * 0 + 1))⁻¹ := by
-      have h' : q * Real.exp b ≤ x := hx
-      simp only [Nat.mul_zero, Nat.zero_add, pow_one]
-      rw [le_mul_inv_iff₀ hq0]
-      linarith
-    linarith
-  have hlog : b ≤ Real.log (1 + x * (q ^ (2 * 0 + 1))⁻¹) := by
-    rw [Real.le_log_iff_exp_le (by positivity)]
-    exact hexp
-  have hB : B / (q - q⁻¹) ≤ ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) :=
-    le_trans (le_trans (le_max_left _ _) hlog) h0
-  unfold slotF
-  rw [div_le_iff₀ hh] at hB
   linarith
 
 end QOU.MTower.NamedChoiceAttack

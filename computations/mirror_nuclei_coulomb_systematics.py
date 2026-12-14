@@ -101,7 +101,7 @@ def main() -> int:
     rows = []
     for nm, Z1, Z2, A in PAIRS:
         s = split_ame(Z1, Z2, A)
-        c = mirror_displacement_mev(Z2, Z1, A)
+        c = mirror_displacement_mev(Z2, Z1, A, cell="q0sq")
         ratio = s / c
         ratios.append(ratio)
         rows.append((nm, A, s, c, ratio))

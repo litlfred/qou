@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "karapetiants-samko2001",
+  "type": "book",
+  "title": "Equations with Involutive Operators",
+  "author": [
+    {
+      "family": "Karapetiants",
+      "given": "Nikolai"
+    },
+    {
+      "family": "Samko",
+      "given": "Stefan"
+    }
+  ],
+  "publisher": "Birkhäuser Boston",
+  "publisher-place": "Boston, MA",
+  "ISBN": "978-1-4612-0183-0",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4612-0183-0",
+  "URL": "https://doi.org/10.1007/978-1-4612-0183-0"
+}

@@ -41,7 +41,7 @@ open QOU.HeckeTemperleyLieb.TLSemisimpleQuotient QOU.HeckeTemperleyLieb.TLNeglig
 open QOU.HeckeTemperleyLieb.TLQuotientTensor QOU.HeckeTemperleyLieb.TLCableBraiding
 open QOU.HeckeTemperleyLieb.TLCupCap
 
-variable {K : Type*} [Field K] {δ A : K}
+variable {K : Type*} [CommRing K] {δ A : K}
 
 /-! ## The tensor product as two placements -/
 
@@ -160,15 +160,15 @@ variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 variable (δ A) in
 /-- The inverse of the framed twist. -/
-noncomputable def twistInv (n : ℕ) : TLFin K δ n := ((A ^ 3) ^ (n + 1))⁻¹ • Θi δ A n 0 n
+noncomputable def twistInv (n : ℕ) : TLFin K δ n := Ring.inverse ((A ^ 3) ^ (n + 1)) • Θi δ A n 0 n
 
 include hA in
 theorem twist_mul_inv (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : twist δ A n * twistInv δ A n = 1 := by
-  rw [twist, twistInv, smul_mul_smul_comm, Θ_mul_Θi hA hδ, mul_inv_cancel₀ (pow_ne_zero _ (pow_ne_zero _ hA.ne_zero)), one_smul]
+  rw [twist, twistInv, smul_mul_smul_comm, Θ_mul_Θi hA hδ, Ring.mul_inverse_cancel _ ((hA.pow 3).pow _), one_smul]
 
 include hA in
 theorem inv_mul_twist (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : twistInv δ A n * twist δ A n = 1 := by
-  rw [twist, twistInv, smul_mul_smul_comm, Θi_mul_Θ hA hδ, inv_mul_cancel₀ (pow_ne_zero _ (pow_ne_zero _ hA.ne_zero)), one_smul]
+  rw [twist, twistInv, smul_mul_smul_comm, Θi_mul_Θ hA hδ, Ring.inverse_mul_cancel _ ((hA.pow 3).pow _), one_smul]
 
 include hA hδ in
 /-- The twist is central in `TL_{n+1}`. -/
@@ -301,10 +301,9 @@ theorem twist_capEmb (n : ℕ) (x : TLFin K δ n) :
     pl_Θ 0 n _ n 0 (by omega), mul_smul_comm, key]
   simp only [Nat.add_zero, smul_mul_assoc, smul_smul, mul_assoc]
   congr 1
-  have hA0 := hA.ne_zero
-  rw [Ring.inverse_eq_inv']
-  field_simp
-  ring
+  have h : A ^ 3 * Ring.inverse A ^ 3 = 1 := by rw [← mul_pow, Ring.mul_inverse_cancel A hA, one_pow]
+  linear_combination
+    (Ring.inverse δ * (A ^ 3) ^ (n + 1) * (A ^ 3 * Ring.inverse A ^ 3 + 1)) * h
 
 variable {ε : K} (T : MarkovTower δ ε) (hε : δ * ε = 1)
 

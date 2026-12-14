@@ -27,7 +27,7 @@
     "coulomb",
     "lagrangian"
   ],
-  "leanRef": "qou:QOU.Braiding.betaStabilityLine",
+  "leanRef": "qou:QOU.Braiding.beta_stability_unique_minimiser_and_fixed_point",
   "text": "beta-stability.md",
   "leanSource": "beta-stability.lean",
   "provenance": "authored"

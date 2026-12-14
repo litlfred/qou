@@ -1,0 +1,1 @@
+Modules and vector spaces over rings or fields support linear maps, tensor products, dual pairings, determinants, and spectral decompositions of endomorphisms. Bilinear forms, inner products, and representation-theoretic irreducibility govern trace invariants, Gram radicals, and semidefinite positivity cones.

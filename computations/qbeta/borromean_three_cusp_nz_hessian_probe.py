@@ -58,7 +58,6 @@ from __future__ import annotations
 
 import datetime as _dt
 from fractions import Fraction
-import json
 import os
 import sys
 
@@ -608,14 +607,18 @@ def main() -> None:
     out_path = os.path.join(
         os.path.dirname(__file__), "borromean-three-cusp-nz-hessian.witness.json"
     )
-    with open(out_path, "w", encoding="utf-8") as fh:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False
-        )
-        json.dump(witness, fh, indent=2)
-        fh.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False
+    )
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print(f"det(M_sys) = {det_M_sys}")
     print(f"J^(1) = dv_i/du_j |_{{u=0}} = {J1}")

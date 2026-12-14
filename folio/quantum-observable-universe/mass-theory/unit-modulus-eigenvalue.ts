@@ -8,7 +8,10 @@ export default proposition({
     "prop:borromean-markov-trace-closed-form",
     "prop:hoefsmit-binding-amplitude",
   ],
-  lean: { ref: "qou:QOU.BraidsAndKnots.borromean_trace_standard" },
+  lean: {
+    ref: "qou:QOU.BraidsAndKnots.unit_modulus_eigenvalue_package",
+    validation: "leanok",
+  },
   tags: [
     "eigenvalue",
     "unit-modulus",

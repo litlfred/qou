@@ -5,26 +5,22 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/thm-categorical-reeb-exists",
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
   "@type": [
-    "folio-assistant-sci:Theorem",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "thm:categorical-reeb-exists",
-  "kind": "theorem",
+  "label": "conj:categorical-reeb-exists",
+  "kind": "conjecture",
   "title": "Existence of the categorical Reeb derivation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-reeb"
-  ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-categorical-reeb-exists"
   ],
   "tags": [
     "existence",
     "reeb",
     "derivation"
   ],
-  "leanRef": "qou:QOU.categorical_reeb_exists",
   "text": "categorical-reeb-exists.md",
   "leanSource": "categorical-reeb-exists.lean",
   "provenance": "authored"

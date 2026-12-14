@@ -7,6 +7,12 @@ export default remark({
   lean: { ref: "qou:MathlibExt.Electrical.Ladder.ladder_step_starMesh" },
   uses: ["rem:markov-trace-inductive-limit"],
   cites: ["wenzl1988", "garoufalidis-le-2005", "koekoek-lesky-swarttouw2010"],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/mtower/f6b_colour_tower_probe.py",
+    witness: "computations/probes/mtower/f6b-colour-tower-probe.witness.json",
+    status: "experimental",
+  },
   tags: ["jones-wenzl", "coloured-jones", "electrical-network", "continued-fraction"],
   authorNotes: [
     {

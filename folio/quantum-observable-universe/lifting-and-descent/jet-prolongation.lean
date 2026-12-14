@@ -9,7 +9,7 @@ import Mathlib.Algebra.Module.Basic
 /-!
 # QOU.JetProlongation — First jet bundle in a QOU
 
-Given a quantum observable universe (C, A, ω), the prolongation object is the
+Given a quantum observable universe (C, A, τ), the prolongation object is the
 tangent algebra T(A) = Sym_A(Ω¹(A)) (owner ruling 2026-11-22), with A as a direct
 summand. Its Hopf data are fields of the structure below: for A = 𝒪(G) they
 are cited (T(A) = 𝒪(TG)). No Frobenius form on T(A) is required (owner ruling

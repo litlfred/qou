@@ -5,56 +5,18 @@ import QOU.Observations.BirthdayGrading
 import QOU.Observations.DiophantineBirthdayScope
 import QOU.Observations.GonshorConvergence
 import QOU.Observations.HoefsmitBridge
-import QOU.InformationTheory.MagnitudeAxisBoundary
-import QOU.InformationTheory.SkeinSurrealGrade
+import QOU.Observations.BirthdayAxiomAuditAlgebraic
 
 /-!
 # `QOU.Transcendental.BirthdayAxiomAudit` — Mechanical `flatBirthday` Audit across the 11 Modules
 
 Beans `bday` (`qou-6qbv`) and `cj1b7` (`qou-3kkl` / `qou-s028`).
 
-Lives inside `QOU/Transcendental/` because instantiating theorems at `ℝ*` imports
-`QOU.Transcendental.HyperrealLimitTransfer` (`surrealFieldHyperreal`), keeping the algebraic
-`QOU/Observations/GenuineDyadicBirthday` spine completely `ℝ`-free and import-clean.
+The purely algebraic `[CommRing R]` / `ℚ` / `ℤ` Gonshor bisection and census-birthday theorems live
+in `QOU.Observations.BirthdayAxiomAuditAlgebraic`. This module retains the `ℝ*` (`Hyperreal`)
+`flatBirthday` and `surrealFieldHyperrealDyadic` separation theorems.
 
-## Complete 11-module `bday` audit ledger (shipped as Lean theorems)
-
-1. **`QOU/Observations/Basic.lean`**:
-   - Bridge `BirthdayField.toRingBirthday` connects `BirthdayField K` to the `ℝ`-free
-     `[CommRing R]` `RingBirthday` spine; `SurrealField.toNaturalBirthdayFaithful` connects
-     `SurrealField K` to `NaturalBirthdayFaithful K`.
-2. **`QOU/Observations/SignSequence.lean`**:
-   - Specialised via `attribute [local instance] HyperrealTransfer.surrealFieldHyperreal`
-     (never a global instance): `flatBirthday_gonshorIn_le_omega_vacuous`,
-     `flatBirthday_gonshorIn_singleton_vacuous`, and `flatBirthday_gonshorIn_le_length_all`
-     prove that *all* Gonshor upper bounds — including the reserved `birthday ≤ s.length`
-     for arbitrary `s : List Sign` — follow from `flatBirthday ≤ 1` alone.
-   - Cured via `[DyadicBirthdayLowerBound K]`: `gonshor_plus_minus_replicate_plus` evaluates
-     the bisecting sign family `s_k = [+, -] ++ replicate k +` to the odd-numerator dyadic
-     `(2^(k+1) - 1) / 2^(k+1)`, and `genuineBirthday_gonshor_bisect_lower` proves
-     `k + 1 ≤ birthday (gonshorIn K s_k)`, refuting `flatBirthday` (`flatBirthday_refuted_on_gonshor_dyadics`).
-3. **`QOU/Observations/BirthdayGrading.lean`**:
-   - `flatScalarGrading_collapses_at_one`: under `surrealFieldHyperreal`, the scalar
-     `≤ α`-birthday filtration reaches `⊤` already at day `1`, collapsing `archimedeanPart =
-     firstOrderPart = ⊤`.
-4. **`QOU/Observations/{DiophantineBirthday, DiophantineBirthdayScope, DiophantineBirthdayTrajectory}.lean` (`cj1b7`)**:
-   - `flatBirthday_nonzero_reals_collide`: in `surrealFieldHyperreal`, *every* pair of
-     nonzero reals `a, b ≠ 0` (even `1` and `2`, or `1/2` and `π`) has identical birthday `1`.
-   - `dyadicHyperreal_genuineBirthday`: `DyadicBirthday.surrealFieldHyperrealDyadic` on `ℝ*`
-     satisfies the full `GenuineBirthday ℝ*` mixin (`NaturalBirthdayFaithful` +
-     `DyadicBirthdayLowerBound`) while still failing `ConwaySimplicity`, completing the
-     4-tier strict separation chain:
-     `BirthdayField` `⊊` `+ NaturalBirthdayFaithful` `⊊` `+ DyadicBirthdayLowerBound` `⊊`
-     `+ ConwaySimplicity` (`SurrealField`).
-5. **`QOU/Observations/{HoefsmitBridge, Conjectures}.lean` &
-   `QOU/InformationTheory/{PNeqNpWallUnification, MagnitudeAxisBoundary, MagnitudeTraceCommutator, SkeinSurrealGrade}.lean`**:
-   - None of the four `InformationTheory` modules or `HoefsmitBridge`'s combinatorial YJM
-     theorems invoke `BirthdayField.birthday`.
-   - `flatBirthday_census_collapses_positive` vs `genuineBirthday_census_injective_and_factors`:
-     `flatBirthday` collapses positive witness counts (`1` vs `2`) on the magnitude axis,
-     whereas `[NaturalBirthdayFaithful R]` makes `birthday ∘ natCast ∘ census` injective on
-     counts while still factoring through `census` (`census_blind_to_decision`) and matching
-     `SkeinObservationSystem.birthdayShadow` (`genuineBirthday_matches_birthdayShadow`).
+Archimedean step: T3 flatScalarGrading_collapses_at_one
 -/
 
 namespace QOU.AppendixSurreals
@@ -137,53 +99,6 @@ theorem flatBirthday_gonshorIn_le_length_all (s : List Sign) :
       exact h1.trans hlen
 
 end FlatSignSequenceAudit
-
-/-- Helper: folding `k` copies of `Sign.plus` from a state `(v, lo, 1, true, true)` satisfies
-`(foldl ...).value * 2^k = v + (2^k - 1)`. -/
-theorem foldl_replicate_plus_hi_one :
-    ∀ (k : ℕ) (v lo : ℚ),
-      (((List.replicate k Sign.plus).foldl GonshorState.step
-        { value := v, lo := lo, hi := 1, hasLo := true, hasHi := true }).value) * (2 : ℚ) ^ k =
-        v + ((2 : ℚ) ^ k - 1)
-  | 0, v, _ => by simp
-  | k + 1, v, lo => by
-      rw [List.replicate_succ, List.foldl_cons]
-      simp only [GonshorState.step, ↓reduceIte]
-      have ih := foldl_replicate_plus_hi_one k ((v + 1) / 2) v
-      calc (((List.replicate k Sign.plus).foldl GonshorState.step
-              { value := (v + 1) / 2, lo := v, hi := 1, hasLo := true, hasHi := true }).value) *
-              (2 : ℚ) ^ (k + 1)
-          = ((((List.replicate k Sign.plus).foldl GonshorState.step
-              { value := (v + 1) / 2, lo := v, hi := 1, hasLo := true, hasHi := true }).value) *
-              (2 : ℚ) ^ k) * 2 := by rw [pow_succ]; ring
-        _ = ((v + 1) / 2 + ((2 : ℚ) ^ k - 1)) * 2 := by rw [ih]
-        _ = v + ((2 : ℚ) ^ (k + 1) - 1) := by rw [pow_succ]; ring
-
-/-- Closed dyadic identity for the bisecting Gonshor family
-`s_k = [Sign.plus, Sign.minus] ++ List.replicate k Sign.plus`:
-`gonshor s_k * 2^(k + 1) = 2^(k + 1) - 1` (odd integer numerator `2^(k + 1) - 1`). -/
-theorem gonshor_plus_minus_replicate_plus (k : ℕ) :
-    gonshor ([Sign.plus, Sign.minus] ++ List.replicate k Sign.plus) * (2 : ℚ) ^ (k + 1) =
-      (((2 : ℤ) ^ (k + 1) - 1 : ℤ) : ℚ) := by
-  unfold gonshor
-  rw [List.foldl_append]
-  have hinit : [Sign.plus, Sign.minus].foldl GonshorState.step GonshorState.init =
-      { value := 1 / 2, lo := 0, hi := 1, hasLo := true, hasHi := true } := by
-    norm_num [GonshorState.init, GonshorState.step]
-  rw [hinit]
-  have hfold := foldl_replicate_plus_hi_one k (1 / 2) 0
-  push_cast
-  calc (((List.replicate k Sign.plus).foldl GonshorState.step
-          { value := 1 / 2, lo := 0, hi := 1, hasLo := true, hasHi := true }).value) *
-          (2 : ℚ) ^ (k + 1)
-      = ((((List.replicate k Sign.plus).foldl GonshorState.step
-          { value := 1 / 2, lo := 0, hi := 1, hasLo := true, hasHi := true }).value) *
-          (2 : ℚ) ^ k) * 2 := by rw [pow_succ]; ring
-    _ = ((1 / 2 : ℚ) + ((2 : ℚ) ^ k - 1)) * 2 := by rw [hfold]
-    _ = (2 : ℚ) ^ (k + 1) - 1 := by rw [pow_succ]; ring
-
-theorem odd_two_pow_sub_one (k : ℕ) : Odd ((2 : ℤ) ^ (k + 1) - 1) :=
-  ⟨(2 : ℤ) ^ k - 1, by ring⟩
 
 /-- **Genuine Gonshor dyadic lower bound:** in any `[BirthdayField K]` satisfying
 `[DyadicBirthdayLowerBound K]`, the bisecting sign sequence
@@ -337,45 +252,5 @@ theorem genuineBirthday_not_imp_conwaySimplicity :
       @GenuineBirthday ℝ* S.toCommRing S.toRingBirthday ∧ ¬ @ConwaySimplicity ℝ* S :=
   ⟨DyadicBirthday.surrealFieldHyperrealDyadic, dyadicHyperreal_genuineBirthday,
    fun h => DyadicBirthday.dyBirthday_not_simple h.simplicity⟩
-
-/-! ## §4 — `QOU/InformationTheory` audit (`MagnitudeAxisBoundary` & `SkeinSurrealGrade`) -/
-
-section InformationAudit
-
-open QOU.Information
-
-/-- Under `ringFlatBirthday`, the birthday-of-census functional collapses even the
-*magnitude* axis for positive counts (`census ![true, false] = 1` vs `census ![true, true] = 2`
-both map to day `1`). -/
-theorem flatBirthday_census_collapses_positive {R : Type u} [CommRing R] [Nontrivial R]
-    [CharZero R] :
-    ringFlatBirthday ((census (![true, false] : Fin 2 → Bool) : ℕ) : R) =
-      ringFlatBirthday ((census (![true, true] : Fin 2 → Bool) : ℕ) : R) := by
-  have hc1 : census (![true, false] : Fin 2 → Bool) = 1 := by decide
-  have hc2 : census (![true, true] : Fin 2 → Bool) = 2 := by decide
-  rw [hc1, hc2]
-  simp [ringFlatBirthday]
-
-/-- Under `[NaturalBirthdayFaithful R]` (hence `[GenuineBirthday R]`),
-`fun p => birthday (census p : R)` still factors through `census` (`census_blind_to_decision`
-remains intact!) AND separates distinct witness counts on the magnitude axis. -/
-theorem genuineBirthday_census_injective_and_factors
-    {R : Type u} [CommRing R] [RingBirthday R] [NaturalBirthdayFaithful R] {k : ℕ} :
-    FactorsThroughCensus (fun p : Fin k → Bool => RingBirthday.birthday ((census p : ℕ) : R)) ∧
-      ∀ p q : Fin k → Bool,
-        RingBirthday.birthday ((census p : ℕ) : R) = RingBirthday.birthday ((census q : ℕ) : R) ↔
-          census p = census q :=
-  ⟨factorsThroughCensus_comp_census (fun c : ℕ => RingBirthday.birthday ((c : ℕ) : R)),
-   fun _ _ => birthday_natCast_injective⟩
-
-/-- Under `[NaturalBirthdayFaithful R]`, `SkeinObservationSystem.birthdayShadow P` is literally
-the ring birthday of the filtration length `(sys.len P : R)`. -/
-theorem genuineBirthday_matches_birthdayShadow
-    {R : Type} [CommRing R] [RingBirthday R] [NaturalBirthdayFaithful R]
-    {S : Type*} {V : Type*} (sys : SkeinObservationSystem S V) (P : S) :
-    RingBirthday.birthday ((sys.len P : ℕ) : R) = sys.birthdayShadow P :=
-  NaturalBirthdayFaithful.birthday_natCast (sys.len P)
-
-end InformationAudit
 
 end QOU.AppendixSurreals

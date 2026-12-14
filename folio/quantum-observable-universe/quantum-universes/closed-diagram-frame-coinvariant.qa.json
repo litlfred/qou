@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2eb615831077",
+          "ts": "2f842ec70ee2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:59:26.891Z",
+        "reviewed_sha": "dbc424a457772cf37c78f9219bc20a05a71977eb",
+        "notes": "closed_frame_coinvariant: monoidal C, η: 𝟙→A, δ: 𝟭 C ⟶ tensorLeft A (natural for all morphisms), hδ: δ_𝟙 = λ⁻¹ ≫ (η▷𝟙); conclusion δ_X ≫ (A◁f) = λ_X⁻¹ ≫ (η⊗f) for f: X→𝟙 = the narrative's (id_A⊗f)∘δ_X = (η_A⊗f)∘λ_X⁻¹. Hypotheses 1-2 match. Hand-checked: naturality at f, then left-unitor naturality and interchange. compiled v4.24.0 single-threaded, no sorry/axiom beyond the standard ones."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2eb615831077",
+          "ts": "2f842ec70ee2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:59:29.135Z",
+        "reviewed_sha": "dbc424a457772cf37c78f9219bc20a05a71977eb",
+        "notes": "Short but genuine (naturality square + coherence); not a tautology: δ is arbitrary natural data."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:59:29.135Z"
+}

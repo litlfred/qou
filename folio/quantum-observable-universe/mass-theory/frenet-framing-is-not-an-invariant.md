@@ -1,6 +1,6 @@
-*The [chain result](#prop:canonical-closure-torus-chain) fixed the curvature
-half of Călugăreanu for the canonical closure: Milnor's infimum of total
-curvature over the isotopy class is $2\pi(2A+1)$. The refrain of the same
+*The [chain conjecture](#conj:canonical-closure-torus-chain) fixes the curvature
+half of Călugăreanu for the canonical closure, if it holds: Milnor's infimum of total
+curvature over the isotopy class is then $2\pi(2A+1)$. The refrain of the same
 thread was that the binding gap needs the* other *half -- a fractional framing
 scalar, i.e. twist, which the osculating circle is blind to. This remark says
 what that half can and cannot be, on a realisation of the component knots.*

@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "q-deformed Aubin--Lions lemma: compactness of the solution family as $q \\to 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-quantum-peter-weyl",
+    "papers/quantum-observable-universe/blocks/conj-quantum-peter-weyl",
     "papers/quantum-observable-universe/blocks/conj-ns-counterexample"
   ],
   "tags": [

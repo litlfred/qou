@@ -40,8 +40,9 @@ below is exactly that product, with the ordering supplied as a parameter.
   its two arrangements share one interface, so `A = 2` is exactly
   ordering-independent. The freedom switches on at `A ≥ 3`.
 * `canonical_saddle` / `canonical_not_extremal` — **the main result.** If
-  `f_pn < f_pp` and `f_nn < f_pn` (both hold at the substrate anchor: measured
-  `f_pp = 0.4993…`, `f_pn = 0.3948…`, `f_nn = 0.2903…`), then among the
+  `f_pn < f_pp` and `f_nn < f_pn` (both satisfied by the exact Convention-D
+  rational functions `f_pp(q), f_pn(q), f_nn(q) ∈ ℚ(q)` for `q > 1` at the
+  proton-calibrated parameter `q₀`), then among the
   arrangements of *two protons and two neutrons* one lies strictly **below** the
   canonical `ppnn` and another strictly **above** it. The canonical arrangement
   is therefore neither a maximum nor a minimum — it is a saddle, and no
@@ -59,8 +60,8 @@ below is exactly that product, with the ordering supplied as a parameter.
   broader claim; only `canonical_saddle` itself is a scope-(b) exclusion, and it
   excludes exactly one thing: *extremality*.
 * **The two inequalities are HYPOTHESES, not corpus facts imported into Lean.**
-  `canonical_saddle` proves an implication. Its antecedent is verified
-  numerically at the experimental proton anchor by
+  `canonical_saddle` proves an implication. Its antecedent is evaluated over
+  `ℚ(q)` at the proton-calibrated parameter `q₀` in
   `computations/probes/canonical_ordering_dof_probe.py`; cite the two together,
   and cite this theorem as the conditional it is.
 

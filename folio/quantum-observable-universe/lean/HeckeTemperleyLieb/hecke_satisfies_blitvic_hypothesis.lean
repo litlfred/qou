@@ -43,6 +43,15 @@ axiom for all `x` would force `tr(σ²) = z²`, while the quadratic relation giv
 
 The centred variance `tr((σ − z)²) = h z + 1 − z²` is also proved.
 
+**Bundle.** `hecke_satisfies_blitvic_hypothesis` states the block over an ordered commutative
+ring with `q·qi = 1` and `z (q² + 1) = q³` (no division): the two moment formulas, the variance
+`(q² + 1)² tr(σ̃²) = q⁴ + q² + 1 > 0`, so `tr(σ̃ σ̃) ≠ 0` (Condition 2(1) of Blitvić's Theorem 2,
+`φ(bᵢbᵢ) = 0`, fails), the cleared third moment `q(q² + 1)³ tr(σ̃³) = −(q⁴ + 1)(q⁴ + q² + 1)`,
+`tr(σ̃³) < 0`, and `250 tr(σ̃³) = −357` at `q = 2`; for every generator trace and for the
+restriction `ofMarkovTraceUnit` of every Markov trace family. NOT proved here: that Blitvić's
+commutation relation (10) fails for adjacent generators (no scalar `μ` with
+`σᵢσᵢ₊₁ = μ σᵢ₊₁σᵢ`), and Blitvić's Theorem 2 itself, which is not formalised.
+
 Base ring (§7c): a generic field `K`; `ℚ` only for the evaluation at `q = 2`.
 Sorry-free, no axioms beyond Mathlib's.
 
@@ -51,6 +60,8 @@ Sorry-free, no axioms beyond Mathlib's.
 -- Ref: [blitvic2012-clt] Blitvić (2014), Two-parameter non-commutative Central Limit Theorem, Ann. Inst. H. Poincaré Probab. Statist. 50(4), 1456-1473 (arXiv:1205.4003v1), Condition 2(1) and commutation relation (10) (hypotheses of Theorem 2); eqs. (12)-(13) are its conclusions
 -- Ref: [wenzl1988] Wenzl (1988), Hecke algebras of type A_n and subfactors, Invent. Math. 92(2), 349-383
 -/
+
+universe u
 
 namespace QOU.Observations
 
@@ -210,5 +221,85 @@ theorem centred_sq_pos_conventionD {K A : Type*} [CommRing K] [LinearOrder K]
   have hd : (0 : K) < (q ^ 2 + 1) ^ 2 := by positivity
   rw [← key] at hrhs
   exact pos_of_mul_pos_right hrhs hd.le
+
+/-! ### Bundled statement, ring-first -/
+
+open QOU.SchurWeyl in
+/-- **Every Markov trace gives such a trace, over a commutative ring.** For a Markov trace
+family `T` with `q·qi = 1`, the generator `σ₀ ∈ H₁(q)` and `T.tr 1` satisfy the hypotheses of
+`HeckeGenTrace` with `h = q − qi`. -/
+noncomputable def ofMarkovTraceUnit {K : Type*} [CommRing K] {q qi z : K} (hqi : q * qi = 1)
+    (T : HeckeCoset.MarkovTraceFamily K q qi z) :
+    HeckeGenTrace K (Hecke K q qi 1) where
+  s := Hecke.σ K q qi 1 (Fin.last 0)
+  h := q - qi
+  z := z
+  tr := T.tr 1
+  quad := Hecke.σ_quadratic_qou K q qi 1 hqi (Fin.last 0)
+  tr_one := T.tr_one 1
+  tr_s := T.param_eq
+
+/-- The moment facts of `prop:hecke-satisfies-blitvic-hypothesis` for one generator trace `H`
+with `h = q − qi`, `q·qi = 1` and the convention-D parameter `z (q² + 1) = q³`, `q > 0`. -/
+def BlitvicMoments {K A : Type*} [CommRing K] [LinearOrder K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) (q : K) : Prop :=
+  H.tr (H.centred * H.centred) = H.h * H.z + 1 - H.z ^ 2 ∧
+  H.tr (H.centred * H.centred * H.centred)
+    = (H.h ^ 2 + 1) * H.z + H.h - 3 * H.h * H.z ^ 2 - 3 * H.z + 2 * H.z ^ 3 ∧
+  (q ^ 2 + 1) ^ 2 * H.tr (H.centred * H.centred) = q ^ 4 + q ^ 2 + 1 ∧
+  0 < H.tr (H.centred * H.centred) ∧
+  q * (q ^ 2 + 1) ^ 3 * H.tr (H.centred * H.centred * H.centred)
+    = -((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) ∧
+  H.tr (H.centred * H.centred * H.centred) < 0 ∧
+  (q = 2 → 250 * H.tr (H.centred * H.centred * H.centred) = -357)
+
+/-- The moment facts hold for every generator trace with the convention-D parameter. -/
+theorem blitvicMoments_of {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Ring A] [Algebra K A] (H : HeckeGenTrace K A) {q qi : K} (hq : 0 < q) (hqi : q * qi = 1)
+    (hh : H.h = q - qi) (hz : H.z * (q ^ 2 + 1) = q ^ 3) : BlitvicMoments H q := by
+  have hcube : q * (q ^ 2 + 1) ^ 3 * H.tr (H.centred * H.centred * H.centred)
+      = -((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+    rw [H.centred_cube, hh]
+    set z := H.z
+    linear_combination
+      (q ^ 6 * qi - q ^ 6 * z + q ^ 5 * qi ^ 2 + 3 * q ^ 5 * qi * z + 2 * q ^ 5 * z ^ 2
+        - 3 * q ^ 5 - q ^ 4 * qi - 4 * q ^ 4 * z + 2 * q ^ 3 * qi ^ 2 + 6 * q ^ 3 * qi * z
+        + 4 * q ^ 3 * z ^ 2 - 3 * q ^ 3 - 2 * q ^ 2 * qi - 3 * q ^ 2 * z + q * qi ^ 2
+        + 3 * q * qi * z + 2 * q * z ^ 2 - 2 * q) * hz
+      + (q ^ 8 + q ^ 7 * qi - q ^ 6 + 2 * q ^ 5 * qi - 3 * q ^ 4 + q ^ 3 * qi - 2 * q ^ 2 - 1)
+        * hqi
+  have hneg : H.tr (H.centred * H.centred * H.centred) < 0 := by
+    have hd : (0 : K) < q * (q ^ 2 + 1) ^ 3 := by positivity
+    have hn : (0 : K) < (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) := by positivity
+    by_contra hc
+    push_neg at hc
+    have := mul_nonneg hd.le hc
+    rw [hcube] at this
+    linarith
+  refine ⟨H.centred_sq, H.centred_cube, centred_sq_conventionD H hqi hh hz,
+    centred_sq_pos_conventionD H hqi hh hz, hcube, hneg, ?_⟩
+  intro h2
+  subst h2
+  linear_combination hcube
+
+open QOU.SchurWeyl in
+/-- **`prop:hecke-satisfies-blitvic-hypothesis`, bundled.** In an ordered commutative ring with
+`q > 0`, `q·qi = 1` and the convention-D parameter `z (q² + 1) = q³`: every generator trace on
+`H₁(q)` with `h = q − qi` and `tr σ = z`, and in particular the restriction of every Markov trace
+family, has the centred moments `tr(σ̃²) = hz + 1 − z²`,
+`tr(σ̃³) = (h² + 1)z + h − 3hz² − 3z + 2z³`, the variance `(q⁴ + q² + 1)/(q² + 1)² > 0` (so
+`tr(σ̃ σ̃) ≠ 0`: Condition 2(1) of Blitvić's Theorem 2 fails), the third moment
+`−(q⁴ + 1)(q⁴ + q² + 1)/(q(q² + 1)³) < 0`, and at `q = 2` the value `−357/250`. -/
+theorem hecke_satisfies_blitvic_hypothesis {K : Type u} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q qi z : K} (hq : 0 < q) (hqi : q * qi = 1)
+    (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    (∀ (A : Type u) [Ring A] [Algebra K A] (H : HeckeGenTrace K A),
+      H.h = q - qi → H.z = z → BlitvicMoments H q) ∧
+    (∀ T : HeckeCoset.MarkovTraceFamily K q qi z,
+      (ofMarkovTraceUnit hqi T).h = q - qi ∧ (ofMarkovTraceUnit hqi T).z = z ∧
+        (ofMarkovTraceUnit hqi T).tr 1 = 1 ∧
+        BlitvicMoments (ofMarkovTraceUnit hqi T) q) := by
+  refine ⟨fun A _ _ H hh hzH => blitvicMoments_of H hq hqi hh (hzH ▸ hz), fun T =>
+    ⟨rfl, rfl, T.tr_one 1, blitvicMoments_of _ hq hqi rfl hz⟩⟩
 
 end QOU.Observations

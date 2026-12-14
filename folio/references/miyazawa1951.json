@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "miyazawa1951",
+  "type": "article-journal",
+  "title": "Deviations of Nuclear Magnetic Moments from the Schmidt Lines",
+  "author": [
+    {
+      "family": "Miyazawa",
+      "given": "H."
+    }
+  ],
+  "container-title": "Progress of Theoretical Physics",
+  "volume": "6",
+  "issue": "5",
+  "page": "801-814",
+  "issued": {
+    "date-parts": [
+      [
+        1951
+      ]
+    ]
+  },
+  "DOI": "10.1143/ptp/6.5.801",
+  "URL": "https://doi.org/10.1143/ptp/6.5.801"
+}

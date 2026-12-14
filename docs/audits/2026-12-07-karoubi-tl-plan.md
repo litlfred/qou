@@ -129,3 +129,70 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   `isUnit_qint_succ`); an `example` builds `fusionIso` at `δ = 5/2` for every `n`.
 
 **Not proved.** `capObj ≅ p_{n−1}` across strand counts (needs M4); anything in M4–M10.
+
+## 4. Progress on the separate Karoubi PR (issue #13190)
+
+- **M4a: done.** `HeckeTemperleyLieb/TLRectDiagrams.lean`: `id_comp_diag`, `comp_id_diag` (the
+  identity law for every strand count, previously only below 5), generator stackings, cup/cap
+  relations. `HeckeTemperleyLieb/TLRectCategory.lean`: `TLCat K δ` with `Category`,
+  `Preadditive`, `Linear K`; `dg_comp`.
+- **M4c: half done.** `toEnd : TLFin K δ n →ₐ[K] End (n+1)` (eᵢ ↦ Uᵢ), with cup/cap
+  intertwining (`toEnd_comp_cupH`, `toEnd_comp_capH`, `cupH_capH`, `capH_cupH`). Bijectivity is
+  not proved: it needs a diagram normal form (every planar diagram a product of the Uᵢ).
+- **M5: done (non-monoidal form).** `HeckeTemperleyLieb/KaroubiTLFusion.lean`: `capIsoJW`
+  (s_{m+1} on m+3 strands ≅ p_m on m+1 strands) and `fusionIsoRect`
+  (ι(p_{m+1}) ≅ p_{m+2} ⊞ p_m in Karoubi(TLCat)), with ι(p_n) standing for p₁ ⊗ p_n until M4b.
+  Non-vacuity over ℚ at δ = 5/2.
+- All: standard axioms only, strangler clean. Open: M4b (monoidal), M4c bijectivity, M6 to M10.
+
+### Update (second push)
+
+- **M4c: done.** `HeckeTemperleyLieb/TLRectGenerators.lean`, `TLRectBridge.lean`: `dg_mem_range`
+  (every planar matching is a loop-free product of the Uᵢ), `toEnd_surjective`,
+  `toEnd_injective` (Catalan count plus Orzech), `toEndEquiv : TLFin K δ n ≃ₐ[K] End(n+1)`,
+  `normalBasis`, `finrank_eq_catalan`. No hypothesis on δ. This supersedes "half done" above.
+- **M6: partly done.** `HeckeTemperleyLieb/KaroubiTLSemisimple.lean`: `hom_jwR_eq_zero`
+  (Hom(p_n, p_m) = 0 for n ≠ m), `endJWRectEquiv` (End p_n ≃+* K), `jwR_not_iso`,
+  `karFullyFaithful`. Not yet: every Karoubi object is a sum of p_k with ballot multiplicities
+  (needs the strand-adding functor on morphisms, part of M4b).
+
+### Update (third push)
+
+- **M4b-lite: done.** `HeckeTemperleyLieb/TLRectAddStrand.lean`: `addD_comp` (adding a free
+  strand keeps loops), `addStrand : TLCat K δ ⥤ TLCat K δ` (additive, K-linear),
+  `addStrand_toEnd`, `addStrandK` on the Karoubi envelope. The full juxtaposition tensor and a
+  `MonoidalCategory` instance are still open.
+- **M6: done for (n, 𝟙).** `HeckeTemperleyLieb/KaroubiTLDecomp.lean`, with every [k] a unit:
+  `isoBiproduct : T δ N ≅ ⨁ S(s j)`, `decompT_mult` (multiplicity = paths), `tlMult_ballot`
+  (= ballot numbers), `hom_S_eq_zero`, `retractT` (every (n, e) is a retract of T δ n). The
+  simple objects include the empty object S 0. Over a general CommRing an arbitrary (n, e) need not
+  be a biproduct of simples (an idempotent scalar c ∉ {0,1} gives c·p_s); over a field or local
+  ring it is. Krull–Schmidt uniqueness is not stated.
+
+### Update (quantum-group side, issue #13252)
+
+- **M7: done (non-monoidal).** `HeckeTemperleyLieb/TLRectFibreFunctor.lean`:
+  `rho_comp` (ρ(d2)ρ(d1) = δ^L ρ(e) for every pair of composable diagrams, any CommRing, q a unit,
+  δ = −(q + q⁻¹); proved over ℤ[T, T⁻¹] and specialised by `eval₂`), `rhoF : TLCat K δ ⥤ ModuleCat K`
+  (additive, K-linear), `rhoF_faithful` (over a domain), `rhoM_addStrand` (ρ(f ⊔ |) = ρ(f) ⊗ 1).
+  Not proved: the full monoidal structure of ρ, fullness.
+- **M8 route (first part now done, see below):** the corpus `qForm p` in `OqSU2FRTCoend.lean` equals `capE q` at p = q⁻¹,
+  so the statement is O_{q⁻¹}(SU(2))-equivariance of ρ at q. Close the comodule-map property under
+  products and sums, prove it for Cap/Cup via `intertwines_fund_iff`, then extend to all diagrams
+  by the same induction as `rho_comp`.
+
+- **M8 first part: done.** `HeckeTemperleyLieb/TLRectFibreComodule.lean`: `isComod_rho_oqSU2`
+  (every TL diagram is an O_p(SU(2))-comodule map, p = q⁻¹), `isComod_rho_coend` (same for the
+  coend), `isComod_rhoM_of_intertwines`, `coact_natural`, `rhoF_map_comodule` (every morphism of
+  TLCat intertwines the coactions). No hypothesis on δ beyond δ = −(q + q⁻¹); matrix entries are
+  never commuted. Not proved: fullness (needs rank Hom_comod ≤ #TLDiagram via the `OqSU2PBW`
+  basis), a functor into a comodule category (Mathlib has none), the link to the corpus
+  `coaction` (needs M4b monoidal), M9, M10.
+- **M8 fullness: done.** `HeckeTemperleyLieb/TLRectFibreFull.lean`: `rhoM_full`, `mem_span_rho`,
+  `isComod_iff_exists` (a K-matrix (K²)^{⊗n} → (K²)^{⊗m} is an O_p(SU(2))-comodule map iff it
+  is ρ of a TL morphism), `inv_full` (invariants), over any CommRing with q a unit and
+  [1], …, [n+m] units. Route: two algebra points of O_p(SU(2)) give raising/lowering equations;
+  a cap-killed invariant vanishes (`eq_zero_of_inv`); induction through the Jones–Wenzl
+  projector; bending. Not proved: a free Catalan basis of Hom_comod over a general ring (over a
+  domain it follows with `rhoF_faithful`), the coend/`coaction` form, a Mathlib comodule
+  category, roots of unity, M9, M10.

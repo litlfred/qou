@@ -9,5 +9,6 @@ export default theorem({
   ],
   tags: ["groebner-shirshov", "buchberger", "s-polynomial"],
   uses: ["def:admissible-system", "thm:division"],
+  provedIn: { cite: "leitnerpawloski2004", locator: "§2, Thm. 8" },
   cites: ["leitner2005", "leitnerpawloski2004"],
 });

@@ -1,0 +1,1 @@
+The decuplet $\mathbf{10}$ in the decomposition $\mathbf{3} \otimes \mathbf{3} \otimes \mathbf{3} = \mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$ of [the baryon-octet proposition](#prop:baryon-octet-decomposition) is treated in [the Borromean decuplet proposition](#prop:borromean-decuplet).

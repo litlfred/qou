@@ -6,7 +6,6 @@ The Reeb coefficient of $D_\nabla$ is $1 - q^{-1}$, and the quantum Planck
 constant is defined as $\hbar_q = (q - 1)/q$. For $q \neq 0$,
 $1 - q^{-1} = q/q - 1/q = (q - 1)/q$. Hence the coefficient equals $\hbar_q$, and
 the two coefficients of the splitting, $q^{-1}$ and $1 - q^{-1}$, add to $1$.
-The identity holds in any commutative ring in which $q$ is a unit; it is
-checked in Lean as `QOU.QBeta.GramSignature.reeb_coefficient_eq_hbar_q`. The
+The identity holds in any commutative ring in which $q$ is a unit. The
 readings of $\hbar_q$ as a weight and of $t_P = 1/\hbar_q$ as a count of Reeb
 operations, given after the statement, are interpretation. $\square$

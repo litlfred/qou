@@ -1,12 +1,13 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:mass-energy",
+  interprets: "cor:braid-rest-energy",
   label: "rem:mass-energy-equivalence-interpretation",
   title:
     "Legendre origin, boost-inertia hypothesis, and regime behaviour",
   uses: [
     "prop:mass-energy",
+    "cor:braid-rest-energy",
     "def:mass-identity-C",
     "rem:mass-energy-electron-check",
     "rem:mass-energy-pair-creation",

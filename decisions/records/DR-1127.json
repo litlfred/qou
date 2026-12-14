@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1127",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N15: Derived: the Peter–Weyl Haar functional on $\\mathcal O_q(\\mathrm{SU}(2))$ has squared fundamental matrix-element norm $h(|u_{ij}|^2) = [2]_q/(2[2]_{q^2})$ and root-mean-square…",
+  "decides": "Can named choice N15 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N15: Derived: the Peter–Weyl Haar functional on $\\mathcal O_q(\\mathrm{SU}(2))$ has squared fundamental matrix-element norm $h(|u_{ij}|^2) = [2]_q/(2[2]_{q^2})$ and root-mean-square $S^3_q$ average $2/([2]_q\\sqrt{2})$, uniquely fixing the electroweak dressing factor $[2]_q/2$ on the electroweak triplet.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L32",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L32"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 28"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 27,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N15]{#named-choice-n15}",
+    "statementCell": "Derived: the Peter–Weyl Haar functional on $\\mathcal O_q(\\mathrm{SU}(2))$ has squared fundamental matrix-element norm $h(|u_{ij}|^2) = [2]_q/(2[2]_{q^2})$ and root-mean-square $S^3_q$ average $2/([2]_q\\sqrt{2})$, uniquely fixing the electroweak dressing factor $[2]_q/2$ on the [electroweak triplet](#conj:electroweak-higgs-torus-link-triplet).",
+    "restsOnCell": ":refterm[N12]{#named-choice-n12}, :refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N15"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N12, N46.",
+  "summary": "N15: Derived: the Peter–Weyl Haar functional on $\\mathcal O_q(\\mathrm{SU}(2))$ has squared fundamental matrix-element norm $h(|u_{ij}|^2) = [2]_q/(2[2]_{q^2})$ and root-mean-square…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L32",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,4 +1,4 @@
-*Suppose $\beta_1$ and $\beta_2$ are two braids in $B_{n(K)}$ that both realize the normal form block decomposition $T_w = T_{w_{q^Z}} \cdot T_{w_{\bar q^N}} \cdot T_{w_{\mathrm{inter}}}$, that is, they have the same image in the Hecke algebra $H_{n(K)}(q)$. Then their Markov closures have the same Markov trace:*
+*Let $q$ be generic, a unit of the coefficient ring that is not a root of unity. Suppose $\beta_1$ and $\beta_2$ are two braids in $B_{n(K)}$ with the same image $T_{\beta_1} = T_{\beta_2}$ in the Hecke algebra $H_{n(K)}(q)$. Then they have the same exponent sum, $e(\beta_1) = e(\beta_2)$, and their Markov closures have the same writhe-normalised Markov trace:*
 
 $$
   \mathrm{tr}_M(\hat\beta_1) \;=\; \mathrm{tr}_M(\hat\beta_2).

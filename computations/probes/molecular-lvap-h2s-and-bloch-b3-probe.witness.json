@@ -1,0 +1,225 @@
+{
+  "engine": "python+mpmath-85dps",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-09T01:12:08.855288+00:00",
+  "commitSha": "17512756514167e9821596b6258d2fde843b5e85",
+  "assertions": [
+    {
+      "name": "closed_form_viete_cubic_residuals_below_1e_80",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "Viète trigonometric solution of A^3 - T_0 A^2 - H A - c_3 = 0 at 85 dps"
+    },
+    {
+      "name": "c2v_ax2e2_chord_geometric_mean_invariant_and_stationarity_below_1e_80",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "Exact C_2v invariant d_bb * d_ll = d_bl^2 (2 sin beta sin gamma = 1 + cos beta cos gamma)"
+    },
+    {
+      "name": "emol_wedderburn_twoQ_cancellation_and_cleared_lvap_scaling_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "Stage-T2 theorems emol_wedderburn_std_identity & lvap_h2o_cleared_rydberg_scaling"
+    },
+    {
+      "name": "zero_fit_lvap_h2o_purges_458_9_and_matches_within_2_pct",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "L_vap(H2O) = 39.9873 kJ/mol vs 40.6570 kJ/mol (-1.65%, zero empirical bond literal)"
+    },
+    {
+      "name": "kutzelnigg_sp3_to_pure_p_discrete_crossover_between_n2_and_n3",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "Stage-T2 theorem kutzelnigg_sp3_crossover_dichotomy: kappa_p(2)=0 < 1 < 3 <= kappa_p(n>=3)"
+    },
+    {
+      "name": "zero_fit_theta_h2s_improves_over_selected_90_deg_and_tracks_group16",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "H2S 92.4122 deg (+0.33% vs old -2.29%), H2Se 90.8309 deg (-0.10%), H2Te 90.4127 deg (+0.18%)"
+    },
+    {
+      "name": "rn_polynomial_bloch_b3_jet_exact_r1_slope_and_rapid_convergence",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "Stage-T2 theorems clearedC2BlochNum_eq_jetPoly_in_RN & clearedC2BlochNum_linear_jet_in_R1"
+    },
+    {
+      "name": "woronowicz_3d_mellin_k2_bloch_b3_beats_clause_a_k1_laplacian_control",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "Woronowicz 3D Dirac/Reeb k=2 (-0.024 ppb, -0.16 sigma) vs Clause-A 2D Laplacian k=1 (+0.311 ppb, +2.03 sigma, 12.9x larger pull)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 8,
+  "computation": "molecular-lvap-h2s-and-bloch-b3-probe",
+  "scriptFile": "molecular_lvap_h2s_and_bloch_b3_probe.py",
+  "scriptHash": "31aa2d8b56bc",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/molecular_lvap_h2s_and_bloch_b3_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/molecular_lvap_h2s_and_bloch_b3_probe.py"
+  },
+  "description": "85-dps zero-fit derivation probe for qou-ac4d (under qou-10v9), companion to Stage-T2 QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet: (1) purges the empirical 458.9 kJ/mol literal from L_vap(H2O) = 2 h_A^2 E_OH by deriving E_OH(m_e, q_0) = 457.4547 kJ/mol (4.7412 eV) zero-fit from QOU's derived Rydberg unit R_inf(m_e, q_0), the H_3(q_0) standard Wedderburn baseline E_cov0 = 2 R_inf / ([3]_q + 3), Pauling's AX_2E_2 two-center geometric mean sqrt((1 + q_0^2)/2), and Coulson-Pauling C_2v hybrid overlap eta_hyb(theta_H2O(q_0)), yielding L_vap(H2O) = 39.9873 kJ/mol (-1.65% vs experimental 40.6570 kJ/mol); (2) derives the discrete row-2 (H2O, n=2: kappa_p = 0 < 1 -> full sp^3, 104.7195 deg) vs row-3+ (H2S, n=3: kappa_p = [3]_q = 3.0437 > 1 -> Kutzelnigg pure-p + perturbative s-mixing, 92.4122 deg vs 92.1100 deg, +0.33%, 7.0x closer than fixed-90 deg -2.29%, plus out-of-sample H2Se 90.8309 deg / -0.10% and H2Te 90.4127 deg / +0.18%) eliminating [Selected]; and (3) verifies the exact Stage-T2 R_N polynomial Bloch-B_3 jet and Woronowicz-3D first-order Dirac / S^1_Reeb x R^2 Mellin-k=2 (-0.024 ppb, -0.16 sigma) selection against the Clause-A 2D quadratic-Laplacian k=1 (+0.311 ppb, +2.03 sigma, 12.9x larger pull) obstruction.",
+  "contentBlock": "prop:kutzelnigg-hybridization-and-zero-fit-lvap",
+  "parameters": {
+    "q0_proton": "1.10997858275138080759166909561076887987449912187357873607281",
+    "q0_muon": "1.10997859564273904668179512938000175270006556102901155697405",
+    "compute_dps": 85,
+    "ev_to_kjmol_exact_si": "96.4853321233100184000000000000000000000000000000000000000000"
+  },
+  "data": {
+    "water_zero_fit_lvap": {
+      "E_Ry_form_b_eV": "13.6056931328523888495985300374466176181046568403384763963056",
+      "E_Ry_form_c_eV": "13.6056931235702138772159877777135420145582404470665601708462",
+      "E_cov0_h3_wedderburn_eV": "4.50243366020798024358772584679828812521482310393649696028513",
+      "E_cov0_h3_wedderburn_kJmol": "434.418807068337340337027991116952922975862268313324757029256",
+      "E_cov0_vs_D0_H2_rel_pct": "0.545637789369813389632109129037251567995156407693098711146252",
+      "theta_H2O_c2v_deg": "104.719458728323946804276442798462552913059400964856778044823",
+      "coulson_fs_H2O": "0.202606794700737387985877773216110490793286016338400764931877",
+      "coulson_fp_H2O": "0.797393205299262612014122226783889509206713983661599235068123",
+      "pauling_coulson_eta_hyb_H2O": "0.996788488624258672352596491401019381907094694044278717318898",
+      "ax2e2_two_center_geom_factor": "1.05642142494526395592171288188635416123603722223541501059272",
+      "E_OH_derived_form_b_eV": "4.74119193392946436157011361701618164946970569090934007814184",
+      "E_OH_derived_form_b_kJmol": "457.455478405542898119034288342882098825748089823528818329037",
+      "E_OH_derived_form_c_kJmol": "457.455478093454292917263524175640531027810795445445438783508",
+      "L_vap_H2O_derived_form_b_kJmol": "39.9872890670745353629710432543933756908662227404825516976247",
+      "L_vap_H2O_derived_form_c_kJmol": "39.9872890397941160438260034568718274098447149509128116211626",
+      "L_vap_H2O_exp_kJmol": "40.6570000000000000000000000000000000000000000000000000000000",
+      "L_vap_H2O_rel_err_form_b_pct": "-1.64722171563436711274554626658785525034748569623299383224354",
+      "L_vap_H2O_rel_err_form_c_pct": "-1.64722178273331518846446256026802909746239282063897577007014",
+      "cleared_scaling_identity_abs_diff": "0.0",
+      "row2_hydride_covalent_survey_transparent": {
+        "CH4": {
+          "lone_pairs_m": 0,
+          "pred_kJmol": "434.418807068337340337027991116952922975862268313324757029256",
+          "exp_kJmol": "439.000000000000000000000000000000000000000000000000000000000",
+          "rel_err_pct": "-1.04355192065208648359271272962347995994025778739754965165010"
+        },
+        "NH3": {
+          "lone_pairs_m": 1,
+          "pred_kJmol": "446.842161522994142955438716972664066164652326064456340299333",
+          "exp_kJmol": "391.000000000000000000000000000000000000000000000000000000000",
+          "rel_err_pct": "14.2818827424537450013909762078424721648727176635438210484229"
+        },
+        "H2O": {
+          "lone_pairs_m": 2,
+          "pred_kJmol": "457.455478405542898119034288342882098825748089823528818329037",
+          "exp_kJmol": "458.900000000000000000000000000000000000000000000000000000000",
+          "rel_err_pct": "-0.314779166366768769005384976491153012475901106226014746341954"
+        },
+        "HF": {
+          "lone_pairs_m": 3,
+          "pred_kJmol": "470.706226933817140183166444767610615931657446286068544501624",
+          "exp_kJmol": "565.000000000000000000000000000000000000000000000000000000000",
+          "rel_err_pct": "-16.6891633745456389056342575632547582421845227812268062828984"
+        }
+      }
+    },
+    "kutzelnigg_hybridization_switch": {
+      "threshold_sp3_max": "1",
+      "n2_O_kappa_inner_p": "0.0",
+      "n2_O_regime": "sp3_active_4_domain",
+      "n2_H2O_pred_deg": "104.719458728323946804276442798462552913059400964856778044823",
+      "n2_H2O_exp_deg": "104.477600000000000000000000000000000000000000000000000000000",
+      "n3_S_kappa_inner_p": "3.04370620853252198940201933567738830976821396071350610903595",
+      "n3_S_regime": "pure_p_perturbative_kutzelnigg",
+      "n3_H2S_fs_star": "0.0403877346725797533422504951893685412303660691272874113232032",
+      "n3_H2S_pred_deg": "92.4121518021567726388888219998346890729700315680354479382661",
+      "n3_H2S_exp_deg": "92.1100000000000000000000000000000000000000000000000000000000",
+      "n3_H2S_rel_err_pct": "0.328033657753525826608209749033426417294573410091681617919941",
+      "n3_H2S_old_selected_90_rel_err_pct": "-2.29073933340571056345673651069373575073281945499945717077407",
+      "n3_H2S_error_reduction_factor": "6.98324479595596879919104184137335932691748326492143981650007",
+      "n4_Se_kappa_inner_p": "6.08741241706504397880403867135477661953642792142701221807190",
+      "n4_H2Se_pred_deg": "90.8308757335444403708458556409046600689305572107607312912893",
+      "n4_H2Se_exp_deg": "90.9200000000000000000000000000000000000000000000000000000000",
+      "n4_H2Se_rel_err_pct": "-0.0980249301095024517753457535144521899135974364708190812920568",
+      "n5_Te_kappa_inner_p": "9.13111862559756596820605800703216492930464188214051832710785",
+      "n5_H2Te_pred_deg": "90.4126619444263541560035902197036202403651007455047457274076",
+      "n5_H2Te_exp_deg": "90.2500000000000000000000000000000000000000000000000000000000",
+      "n5_H2Te_rel_err_pct": "0.180234841469644494186803567538637385446095008869524351698216"
+    },
+    "bloch_b3_jet_and_woronowicz_3d_mellin": {
+      "delta_B3_weight3": "0.275736886236308582822653582537284329719256560345375864786633",
+      "delta_B2_clause_a_weight2": "0.546434868283587221188603258866694978614955880166108869996469",
+      "c2_bloch_b3": "0.000877818935976949070099788761123439075678688845964788263403589",
+      "alpha_inv_form_b": "137.035999126950912420172700496420006739955675505718045793752",
+      "alpha_inv_form_c_bloch_b3": "137.035999173695760684870828881654900936967455230097130529064",
+      "alpha_inv_clause_a_b2": "137.035999219586378556025059821824069745716288113515979310604",
+      "alpha_inv_codata2022": "137.035999177000000000000000000000000000000000000000000000000",
+      "alpha_form_b_rel_ppb": "-0.365225837593100819074564109857341041090469883999131563857889",
+      "alpha_form_c_rel_ppb": "-0.0241121992394225684666063874532940369243400410086993573620508",
+      "alpha_clause_a_b2_rel_ppb": "0.310767818761398279740030750837455822212718708891617511191982",
+      "alpha_form_c_pull_sigma": "-0.157344729291865291349766622049168798566803308139822446919354",
+      "alpha_clause_a_b2_pull_sigma": "2.02792278838214570580114617836744229111980853860019999266206",
+      "rydberg_form_b_rel_ppb": "0.724872210511180640830019507453281330003507033355392061765334",
+      "rydberg_form_c_rel_ppb": "0.0426449334092050598022027771378731599250064095720566149678822",
+      "rn_jet_K8_exact_partial": "0.541710925215077408513633007619072053124466867516375884853985",
+      "rn_jet_N1_linear_zeta2": "0.671934850236496111117425034724549600430054161565349258637979",
+      "rn_jet_N8": "0.541687790529041535584661024561069202996773543595741453361482",
+      "rn_jet_N20": "0.541710925214830025932499927037843391365290458991412664519629",
+      "rn_jet_N40": "0.541710925215077408513633007560512742016240111512456191109170",
+      "rn_jet_R1_slope_identity_diff": "0.0",
+      "rn_jet_N40_abs_err": "5.85593111082267560039196937448151634748402651244775907433454e-29",
+      "epistemic_posture": "FormCPinned narrowed to FormCBlochB3Woronowicz3DPremise (0 fake global instances): Woronowicz3DKostantSpinor (#13266) supplies both 1st-order 3D Dirac dispersion (r_Dirac = 1 on d_horiz = 2 => k = 2) and 3D S^1_Reeb x R^2 thermal winding (D = 3 => k = D - 1 = 2), ruling out Clause-A 2D quadratic-Laplacian k = 1 (+2.03 sigma, 12.9x larger pull); mutual exclusion formB_formC_exclusive / cleared_formB_formC_exclusive respected."
+    },
+    "q0_layer_comparison": {
+      "L_vap_H2O_form_b_kJmol": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "39.987291814456018992949268791966074262453245611904088100802654413914078981249724",
+          "proton": "39.987289067074535362971043254393375690866222740482551697624744645997873841881457"
+        },
+        "q0AnchorReason": "Zero-fit L_vap(H2O) = 2 h_A^2 E_OH(R_inf) proton-pinned physical observable vs muon self-certified layer"
+      },
+      "theta_H2S_deg": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "92.412151791441362734333618255899601444126553178213264560792544046226391435119418",
+          "proton": "92.412151802156772638888821999834689072970031568035447938266057196347679018884859"
+        },
+        "q0AnchorReason": "Zero-fit Kutzelnigg-Pauling-Coulson row-3 theta(H2S) at kappa_p = [3]_q across proton vs muon pins"
+      },
+      "alpha_inv_form_c_bloch_b3": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "137.03601004934038268496060442206460976444462203916388663993916637424829625043106",
+          "proton": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624"
+        },
+        "q0AnchorReason": "Two-loop Bloch-B_3 Woronowicz-3D Mellin-k=2 alpha_EM^-1 across proton vs muon pins"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

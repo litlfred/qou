@@ -99,4 +99,23 @@ theorem no_preimage_is_transient
     τ.toFun x = 0 := by
   simp only [hτ, LinearMap.comp_apply, hx, map_zero]
 
+/-- **Transient means killed by descent.** For `τ = ℓ ∘ 𝔡` with `𝔡 ∘ ℓ = id`, an
+    element is transient exactly when its descent vanishes: `ℓ` has a left
+    inverse, so it is injective and `ℓ (𝔡 x) = 0` forces `𝔡 x = 0`. -/
+-- Ref: [leitner2026] lifting-and-descent/descent-eigenspaces-proof.md
+theorem transient_iff_descent_zero
+    {N : Type*} [AddCommGroup N] [Module R N]
+    (ℓ : N →ₗ[R] M) (𝔡 : M →ₗ[R] N)
+    (retraction : 𝔡 ∘ₗ ℓ = LinearMap.id)
+    (τ : IdempotentEndomorphism (R := R) M)
+    (hτ : τ.toFun = ℓ ∘ₗ 𝔡) (x : M) :
+    x ∈ τ.transient ↔ 𝔡 x = 0 := by
+  simp only [IdempotentEndomorphism.transient, LinearMap.mem_ker, hτ, LinearMap.comp_apply]
+  constructor
+  · intro h
+    have := congrArg 𝔡 h
+    rwa [map_zero, show 𝔡 (ℓ (𝔡 x)) = 𝔡 x from
+      congr_fun (congr_arg DFunLike.coe retraction) (𝔡 x)] at this
+  · intro h; rw [h, map_zero]
+
 end QOU.Torsion

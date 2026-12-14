@@ -1524,7 +1524,26 @@
         "reviewed_sha": "fbc2be0054ae0bbc25ef80999af93c64a9dfb13f",
         "notes": "criterion applies to dak; block kind \"proposition\" is paper"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "344cc89c3c5a",
+          "ts": "97013d4ae7ed",
+          "lean": "eea3208728b6",
+          "lean_statement": "47abe97582fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:43:00.421Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean fiveTwo_saddle_sum_rule states exactly the existential of the statement with cLiTwoExt (genuine integral definition, agrees with the series on the disc). Rechecked Steps 4-6 algebra by hand (sum = pi^2/2 - 2 pi theta/3; sum l m = lambda^2 - 4theta^2/3 + 4 pi theta/3) and the final identity numerically (mpmath, 30 digits: 0.97173068146864825912777...). A^3 a = -t and (1-a)(1-t)=(1-ta)^2 rechecked. Cone (58 modules) compiled lean-direct; axioms standard."
+      }
     ]
   },
-  "updated_at": "2026-08-29T19:41:39.425Z"
+  "updated_at": "2026-12-07T23:43:00.421Z"
 }

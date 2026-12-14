@@ -1,0 +1,61 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2494b3e45c90",
+          "ts": "6bde6d06c0c8",
+          "lean": "fe0da3a5defb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:52.693Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "minor",
+        "evidence": "Class B (scope): lean.ref KashiwaraCrystalAndA3D3RootLattice.lean:434 watson_cserti_harmonic_nn_identity proves only .md item 3 (exact match, CommRing R, same three hypotheses). Items 1 (Q(A3)≅D3 isometry, root bijection, (1,1,1)∉D3) and 2 (sl3/sl4 crystal singlets) are proved in the same module (a3ToD3LinearEquiv :155, a3ToD3_preserves_inner :196, a3Roots_image_eq_fccNearestNeighbors :233, bcc_odd_vector_not_mem_d3FccLattice :251, sl3_smallest_colour_singlet_at_three_quarks :353, sl4_antisymmetric_quartet_closes_at_four :382) but are outside the referenced declaration."
+      },
+      {
+        "field_hash": {
+          "md": "2494b3e45c90",
+          "ts": "2073262701a3",
+          "lean": "2c3dd239c419"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.070Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "severity": "minor",
+        "evidence": "md:11 asserts 'the dual weight lattice P(A3) ≅ D3* is body-centered cubic (BCC)'; KashiwaraCrystalAndA3D3RootLattice.lean:498-499 proves only (1,1,1) not in D3 and Phi(3,-1,-1,-1)=(2,2,2); P(A3)≅D3* is neither in the Lean nor the narrative proof. Items 2-3 and rest of item 1 agree (lean:486-528)."
+      },
+      {
+        "field_hash": {
+          "md": "2494b3e45c90",
+          "ts": "367aa157fd59",
+          "lean": "266d4d8d24d8",
+          "lean_statement": "fe8a53640f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.863Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.lean kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete extends the 3-item package with explicit Q-dual characterization D3DualLatticeQ = BccHalfLatticeQ and isometric weight-lattice bijection A3WeightLatticeQ <-> D3DualLatticeQ (0 R, 0 sorry), matching updated proof narrative.",
+        "notes": "Formalized P(A_3) ~= D_3* = BCC over Q, added dual pairing sentences to -proof.md, and repointed lean.ref."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T06:01:02.863Z",
+  "source_hashes": null
+}

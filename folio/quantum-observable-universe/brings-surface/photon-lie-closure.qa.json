@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "69797941bcb7",
+          "ts": "678900d6a4fc",
+          "lean": "2f7e654d093d",
+          "lean_statement": "73f42bf50ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:27.697Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.PhotonDiscussionChecks.bracket_lands_in_W (PhotonDiscussionChecks.lean:55) proves the bracket identity in any algebra with the H3 relations, V = sigma0(sigma1-h); nonzero clause in model_s1_sub_s0_ne_zero; sorry-free.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:27.697Z"
+}

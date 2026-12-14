@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1027",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "C1′ nuclear arm (qou-9t44): N_max convergence rule for C1 — preregistered, refuted (cap N=24 reached, ~0.45 MeV per shell)",
+  "decides": "Should PR #13426 land: C1′ nuclear arm (qou-9t44): N_max convergence rule for C1 — preregistered, refuted (cap N=24 reached, ~0.45 MeV per shell)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13426",
+      "url": "https://github.com/litlfred/qou/pull/13426"
+    }
+  ],
+  "raisedAt": "2026-12-11T12:20:42Z",
+  "history": [
+    {
+      "at": "2026-12-11T12:20:42Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "C1′ nuclear arm (qou-9t44): N_max convergence rule for C1 — preregistered, refuted (cap N=24 reached, ~0.45 MeV per shell)",
+  "createdAt": "2026-12-11T12:20:42Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13426",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13426",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

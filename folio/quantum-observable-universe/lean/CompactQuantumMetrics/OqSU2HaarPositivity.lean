@@ -617,12 +617,12 @@ def blkA : ℤ → ℕ
   | Int.negSucc d => d + 2
 
 /-- The positive constant of the weight-`a` block. -/
-noncomputable def blkC : ℤ → K
+def blkC : ℤ → K
   | Int.ofNat n => (1 - (q : K) ^ 2) * (q : K) ^ (2 * n) * pochQ (q : K) n
   | Int.negSucc d => (1 - (q : K) ^ 2) * pochQ (q : K) (d + 1)
 
 /-- The scale `r ≥ 0` of the weight-`a` block (`ρ = -q r`). -/
-noncomputable def blkR : ℤ → K
+def blkR : ℤ → K
   | Int.ofNat n => (q : K) ^ (2 * n)
   | Int.negSucc _ => 1
 
@@ -661,7 +661,7 @@ theorem haarState_normSq (a : ℤ) (k : ℕ) :
 end
 
 /-- The sign-and-power prefactor of a weight-`n` block. -/
-noncomputable def blkP (n : ℤ) : K :=
+def blkP (n : ℤ) : K :=
   if 0 ≤ n then (-(q : K)) ^ n.natAbs else (-((q⁻¹ : Kˣ) : K)) ^ n.natAbs
 
 theorem prefactor (C ρ : K) (D : ℕ → K) (b c b' c' : ℕ) (n : ℤ) (hn : (b : ℤ) - c = n)

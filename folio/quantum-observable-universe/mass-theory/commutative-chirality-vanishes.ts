@@ -14,4 +14,11 @@ export default corollary({
     witness: "computations/probes/commutative-chirality-vanishes-probe.witness.json",
     status: "verified",
   },
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\"). Rule 2: the hidden hypothesis is stated as (H), Phi_3 has a finite punctured limit as q -> 1, q != 1; it is the hypothesis h_lim (along nhdsWithin 1 {1}ᶜ, fix round 2026-12-11) of the Lean commutative_chirality_vanishes. Rule 3: the two-term formula, alpha, the [3]_q limit and the unit-circle reading moved to rem:commutative-chirality-two-term-formula.",
+    },
+  ],
 });

@@ -14,10 +14,20 @@ $$
   27 = 10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 .
 $$
 
+> **Scope.** The decomposition is quantum Schur--Weyl duality at $N = 3$
+> ([Proposition](#prop:schur-weyl-eightfold)), cited \cite{jimbo1986}, and the
+> weight table below follows from it by the subtraction count in the proof.
+> What is machine-checked about the weights starts from that table: the eight
+> octet weights have exactly one collision, at the origin, while the ten
+> decuplet weights are distinct; any function of the weight therefore takes
+> equal values on $\Lambda$ and $\Sigma^0$; and isospin is not a function of
+> the weight. The diquark-projector identities of the last section are
+> machine-checked separately, on an explicit two-dimensional model of
+> $S^{(2,1)}$.
+
 The two octets are one flavour irrep counted with the multiplicity
 $\dim S^{(2,1)} = 2$ of its Hecke partner, not two different multiplets.  The
-decuplet is treated in [the preceding
-proposition](#prop:borromean-decuplet); the octet is the subject here.
+octet is the subject here.
 
 ## The eight states
 
@@ -59,7 +69,7 @@ for no mechanism.  This one is different, and the difference is proved:
 
 Experiment gives $\mathfrak{m}_\Lambda \approx 1115.7$ MeV against
 $\mathfrak{m}_{\Sigma^0} \approx 1192.6$ MeV --- a $77$ MeV gap, about $7\%$,
-two orders of magnitude larger than the $0.8\%$ Coleman--Glashow residual.
+about nine times the $0.8\%$ Coleman--Glashow residual.
 The class is excluded outright.
 
 This is a scope-(b) structural exclusion, and the invariant justifying it is
@@ -89,8 +99,8 @@ $$
   \qquad
   P_\Lambda + P_{\Sigma^0} = 1_{S^{(2,1)}},
 $$
-whose traces match the $3 \times 3$ baryon weight-space sub-projectors across
-$\sigma_1$, $\sigma_2$, $V = \sigma_1\sigma_2^{-1}$, and $V^3$.  On the
+whose traces match the $3 \times 3$ baryon weight-space sub-projectors on
+$\sigma_1$ and $\sigma_2$.  On the
 commuting Jucys--Murphy twists $J_2 = \sigma_1^2$ and $J_3 = \sigma_2\sigma_1^2
 \sigma_2$ ($[J_2, J_3] = 0$), $\mathrm{tr}(P_{\Sigma^0} J_2) = q^2$ and
 $\mathrm{tr}(P_\Lambda J_2) = q^{-2}$; on a single Borromean step,
@@ -103,7 +113,7 @@ $$
   \frac{(q - q^{-1})^3 (q^2 + q^{-2}) [3]_q}{[2]_q}.
 $$
 At $q_0$, this cubic-in-$h_0$ Borromean trace difference equals $+0.028265$
-($|\mathrm{tr}(P_\Lambda V^3)| / |\mathrm{tr}(P_{\Sigma^0} V^3)| = 1.02875$),
+($|\mathrm{tr}(P_\Lambda V^3)| / |\mathrm{tr}(P_{\Sigma^0} V^3)| = 1.02876$),
 lifting the weight-only degeneracy without fitted parameters while
 under-predicting the observed $76.959\;\mathrm{MeV}$ ($6.90\%$) gap at
 $31.53\;\mathrm{MeV}$ ($-59.0\%$), whereas the single-crossing ratio $q_0 =

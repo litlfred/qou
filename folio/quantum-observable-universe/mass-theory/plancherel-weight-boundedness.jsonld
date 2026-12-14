@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/wedderburn1908"
+  ],
   "tags": [
     "plancherel",
     "boundedness",

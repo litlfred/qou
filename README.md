@@ -179,9 +179,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics and Elements of Quantum Observable Universes | Provable claims | 895 | 878 | **878 sorry-free (98.1%)** |
-| | Conjectures (open) | 279 | 264 | **210 class-axiomatised (75.3%)** |
-| | Definitions | 305 | 305 | — |
+| The Mechanics and Elements of Quantum Observable Universes | Provable claims | 893 | 876 | **876 sorry-free (98.1%)** |
+| | Conjectures (open) | 291 | 268 | **214 class-axiomatised (73.5%)** |
+| | Definitions | 310 | 310 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 1 | **1 sorry-free (20%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 11 | 11 | — |
@@ -317,6 +317,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HomotopyGroupFunctor` | `HomotopyGroupFunctor.lean` |
 | `MathlibExt.HomotopyLifting` | `HomotopyLifting.lean` |
 | `MathlibExt.HopfAntipodeAntimul` | `HopfAntipodeAntimul.lean` |
+| `MathlibExt.HurwitzBessel` | `HurwitzBessel.lean` |
 | `MathlibExt.HurwitzExpLog` | `HurwitzExpLog.lean` |
 | `MathlibExt.HypermapEuler` | `HypermapEuler.lean` |
 | `MathlibExt.IdempotentBaseChange` | `IdempotentBaseChange.lean` |
@@ -354,6 +355,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MatrixCoefficientBialgebra` | `MatrixCoefficientBialgebra.lean` |
 | `MathlibExt.MatrixSemisimple` | `MatrixSemisimple.lean` |
 | `MathlibExt.MatrixSemisimpleGeneral` | `MatrixSemisimpleGeneral.lean` |
+| `MathlibExt.MatrixSpecialization` | `MatrixSpecialization.lean` |
 | `MathlibExt.MeromorphicPuncturedBounded` | `MeromorphicPuncturedBounded.lean` |
 | `MathlibExt.MertensConvolutionBound` | `MertensConvolutionBound.lean` |
 | `MathlibExt.MertensEpsZero` | `MertensEpsZero.lean` |
@@ -371,6 +373,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.OrbitQuotientCount` | `OrbitQuotientCount.lean` |
 | `MathlibExt.PadicZetaKummer` | `PadicZetaKummer.lean` |
 | `MathlibExt.PagedSpectralSequence` | `PagedSpectralSequence.lean` |
+| `MathlibExt.PairedTraceStepBound` | `PairedTraceStepBound.lean` |
 | `MathlibExt.PairwiseCumulantVanishing` | `PairwiseCumulantVanishing.lean` |
 | `MathlibExt.PeriodicDense` | `PeriodicDense.lean` |
 | `MathlibExt.PeriodLatticeBasis` | `PeriodLatticeBasis.lean` |
@@ -465,6 +468,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SpectralCollapseCriteria` | `SpectralCollapseCriteria.lean` |
 | `MathlibExt.SpectralSequence` | `SpectralSequence.lean` |
 | `MathlibExt.SplayPoisson` | `SplayPoisson.lean` |
+| `MathlibExt.SplitIsotypic` | `SplitIsotypic.lean` |
 | `MathlibExt.StackGerbe` | `StackGerbe.lean` |
 | `MathlibExt.StackGerbeCentralExtensionTheorem417` | `StackGerbeCentralExtensionTheorem417.lean` |
 | `MathlibExt.SurfaceGroupCocycles` | `SurfaceGroupCocycles.lean` |
@@ -486,6 +490,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TraceNilpotent` | `TraceNilpotent.lean` |
 | `MathlibExt.TracePi` | `TracePi.lean` |
 | `MathlibExt.TraceWeightsOfAlgEquiv` | `TraceWeightsOfAlgEquiv.lean` |
+| `MathlibExt.TriangularBasis` | `TriangularBasis.lean` |
 | `MathlibExt.VandermondeUpdateRatio` | `VandermondeUpdateRatio.lean` |
 | `MathlibExt.VoltageCells` | `VoltageCells.lean` |
 | `MathlibExt.VoltageCount` | `VoltageCount.lean` |

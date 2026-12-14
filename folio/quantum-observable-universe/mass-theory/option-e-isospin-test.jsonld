@@ -12,7 +12,7 @@
   ],
   "label": "rem:option-e-isospin-test",
   "kind": "remark",
-  "title": "Option E ($c_\\lambda$ Kashiwara crystal weight) and the $T = {}^3\\mathrm{He}$ isospin invariance",
+  "title": "The Kashiwara crystal weight $c_\\lambda$ and the $T = {}^3\\mathrm{He}$ isospin invariance",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-isospin-mass-split-em-localisation"
   ],

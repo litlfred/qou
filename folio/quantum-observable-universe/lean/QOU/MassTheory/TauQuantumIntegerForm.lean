@@ -64,8 +64,9 @@ theorem tau_quantum_integer_form {K : Type*} [Field K] (q : K)
     mul_ne_zero (mul_ne_zero h4 hq) (pow_ne_zero 2 hq1)
   have hden2 : 4 * ((q + q⁻¹) + 2) ≠ 0 := mul_ne_zero h4 hb
   rw [div_eq_div_iff hden1 hden2]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-12*(3*q^3 + 3*q^2*q⁻¹ + 12*q^2 + 6*q*q⁻¹ + q + 3*q⁻¹
+      + 6)) * (mul_inv_cancel₀ (right_ne_zero_of_mul (left_ne_zero_of_mul hden1)))
 
 /-- **τ is bar-even: `τ(q⁻¹) = τ(q)`** (invariant under the Hecke bar-involution `q ↦ q⁻¹`), over any
 field `K` with `q, q+1, 2` invertible. Immediate consequence of the `[2]_q` form. -/
@@ -89,8 +90,10 @@ theorem tau_bar_even {K : Type*} [Field K] (q : K)
   have hden2 : 4 * q * (q + 1) ^ 2 ≠ 0 :=
     mul_ne_zero (mul_ne_zero h4 hq) (pow_ne_zero 2 hq1)
   rw [div_eq_div_iff hden1 hden2]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-12*(q - q⁻¹)*(3*q^2*q⁻¹^2 + 6*q^2*q⁻¹ + 3*q^2 + 6*q*q⁻¹^2 - 2*q*q⁻¹
+      + 6*q + 3*q⁻¹^2 + 6*q⁻¹
+      + 3)) * (mul_inv_cancel₀ (right_ne_zero_of_mul (left_ne_zero_of_mul hden2)))
 
 /-- **Sign-invariance of the transfer determinant.**
 The determinant of `!![-t, -1; 1, 0]` equals the determinant of `!![t, -1; 1, 0]`. -/

@@ -5,7 +5,7 @@ export default proposition({
   title:
     "The figure-eight Nahm equation gives a class in the Bloch group of $\\mathbb{Q}(\\sqrt{-3})$",
   lean: {
-    ref: "qou:QOU.Archimedean.PreArchimedeanBloch.fig8Class_cyclotomic",
+    ref: "qou:QOU.Archimedean.PreArchimedeanBloch.figure_eight_bloch_class_statement",
     validation: "not_checked",
   },
   uses: [
@@ -15,6 +15,7 @@ export default proposition({
   cites: ["suslin1991", "zagier-dilogarithm", "garoufalidis-scholze-wheeler-zagier2024"],
   tags: ["bloch-group", "habiro-ring", "figure-eight-knot", "pre-archimedean", "dilogarithm"],
   authorNotes: [
+    { kind: "note", date: "2026-12-08", body: "The Lean reference figure_eight_bloch_class_statement conjoins habiro41_succ (item 1), nahm41_iff_phi6 (item 2), nahm41_mem_blochGroup with δ[X] = 0 from delta_gen_of_phi6 (item 3) and fig8Class_cyclotomic (item 4). It is stated over a nontrivial commutative ring with X a unit; over a field that is the statement with X ≠ 0." },
     {
       kind: "status",
       date: "2026-11-27",

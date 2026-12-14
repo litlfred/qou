@@ -1,12 +1,12 @@
 import { proposition } from "../../schema/builders";
 
 /**
- * LP dual binding for CO: covalent active set 2, plus a dative pair for the triple bond.
+ * LP dual binding for CO: the covalent active set has size 2.
  */
 export default proposition({
   label: "prop:co-lp-dual-binding",
   lean: { ref: "qou:QOU.Molecular.co_lp_dual_binding", validation: "not_checked" },
-  title: "LP dual for $CO$: covalent active-set $2$ ($+$ dative $=$ triple)",
+  title: "LP dual for $CO$: the covalent active set has size $2$",
   computation: {
     engine: "python",
     status: "verified",

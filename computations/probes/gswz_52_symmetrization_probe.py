@@ -171,16 +171,21 @@ witness = {
     },
     "scope": "scope-(a): 5_2 symmetrization + gluing digit vs printed data; (287) Psi-division capstone and eps_m (m>1) queued",
 }
-with open(pathlib.Path(__file__).resolve().parent / "gswz_52_symmetrization.witness.json", "w") as f:
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
-    json.dump(witness, f, indent=1)
+# Provenance stamp (bean qou-4un2): this producer writes its
+# witness directly, so nothing else records which script made
+# it -- and a re-run of an unstamped producer DELETES the
+# scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+import os as _os  # noqa: E402 -- provenance stamp
+from qou_substrate.witness import WitnessBuilder as _WB
+witness.setdefault("scriptFile", _os.path.basename(__file__))
+_WB.stamp_staleness_metadata(
+    witness, script_path=__file__, engine=None, q0_anchor=False)
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
+_atomic_write_json(
+    pathlib.Path(__file__).resolve().parent / "gswz_52_symmetrization.witness.json",
+    witness,
+    indent=1,
+    ensure_ascii=True,
+)
 
 sys.exit(0 if npass == len(checks) else 1)

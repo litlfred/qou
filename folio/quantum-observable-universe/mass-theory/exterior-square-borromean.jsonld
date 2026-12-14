@@ -12,12 +12,15 @@
   ],
   "label": "prop:exterior-square-borromean",
   "kind": "proposition",
-  "title": "$45 = \\dim_q \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
+  "title": "$45 = \\dim \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-borromean-baryon-interpretation",
     "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
   ],
-  "leanRef": "qou:QOU.MassTheory.exterior_square_borromean",
+  "cites": [
+    "references/fulton-harris1991"
+  ],
+  "leanRef": "qou:QOU.WedderburnMass.exterior_square_decomposition",
   "text": "exterior-square-borromean.md",
   "leanSource": "exterior-square-borromean.lean",
   "provenance": "authored"

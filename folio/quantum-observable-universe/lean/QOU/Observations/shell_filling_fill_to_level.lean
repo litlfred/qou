@@ -96,3 +96,33 @@ theorem shell_filling_rule_fill_to_level [ctx : ShellFillingRuleContext]
     · exact absurd h (ne_of_gt (sub_pos.mpr hs))
 
 end QOU.Molecular
+
+namespace QOU.Molecular
+
+open QOU.Optimization
+
+/-- **Proposition `prop:shell-filling-rule`.** At the recorded optimum `x` of the
+electron-assignment LP there is a dual optimum `l` (the dual of the statement, with
+`y₀ = l_{count}`) such that (i) there is no duality gap, `Σ_s Φ₁^{(s)} x_s = Z · y₀`;
+(ii) complementary slackness holds at every site; (iii) an occupied site has penalised
+cost equal to its dual level; (iv) a site whose cost lies strictly above its dual level
+is empty. No hypothesis on the ground state is used: the aufbau and Hund readings are
+`rem:shell-filling-rule-aufbau-hund`. -/
+theorem shell_filling_lp_fill_to_level {Z : ℕ} (P : ElectronAssignmentLP Z) :
+    ∃ l, DualOptimal P.A P.a P.c l ∧
+      primalObj P.c P.x = (Z : ℝ) * l P.countRow ∧
+      (∀ s, P.x s * (P.c s - ∑ i, l i * P.A i s) = 0) ∧
+      (∀ s, 0 < P.x s → P.c s = ∑ i, l i * P.A i s) ∧
+      (∀ s, ∑ i, l i * P.A i s < P.c s → P.x s = 0) := by
+  obtain ⟨l, hl, hobj, hcs⟩ := shell_filling_complementary_slackness P
+  refine ⟨l, hl, hobj, hcs, ?_, ?_⟩
+  · intro s hs
+    rcases mul_eq_zero.mp (hcs s) with h | h
+    · exact absurd h (ne_of_gt hs)
+    · linarith
+  · intro s hs
+    rcases mul_eq_zero.mp (hcs s) with h | h
+    · exact h
+    · exact absurd h (ne_of_gt (sub_pos.mpr hs))
+
+end QOU.Molecular

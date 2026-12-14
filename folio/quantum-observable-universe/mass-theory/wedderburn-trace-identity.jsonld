@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn"
   ],
+  "cites": [
+    "references/wenzl1988",
+    "references/jones1987"
+  ],
   "tags": [
     "wedderburn",
     "markov-trace",

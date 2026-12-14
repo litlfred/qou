@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d3660d3925aa",
+          "ts": "b5598aa402a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:02:23.246Z",
+        "reviewed_sha": "a1d151509226b3fcc7b4c19523186a72597b047b",
+        "evidence": "Statement: colouring closes (colouring_closes), the three minors M00(e)=1−t1, M00(mu)=t2^{-1}(1−t1)(1+t1t2), M00(tau)=−(t1t2)^{-1}(1−t1)(t1−1)(t2−1) (minor_e/mu/tau, with s_i the unit inverse of t_i), and under H5 (class BurauAlexanderHypothesis, same three Morton equations) the tabulated Δ (tabulated_delta_of_burau). The narrative works in Z[t1^±,t2^±] with t1 ≠ 1; the Lean holds over any commutative ring with t_i units and 1−t1 cancellable, of which that is an instance. Proof structure (compute the minors, cancel u(1−t1)) matches.",
+        "notes": "Narrative–Lean review for PR #10137 (2026-12-11)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:02:23.246Z"
+}

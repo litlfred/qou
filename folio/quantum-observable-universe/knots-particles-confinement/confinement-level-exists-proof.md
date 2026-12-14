@@ -1,7 +1,11 @@
-**Proof.** The filtration is a finite, increasing chain of sums of Wedderburn blocks that ends at the whole algebra, so every element lies in some level, and a least level then exists.
+**Proof.** The levels of the filtration are spanned by Wedderburn blocks, and the idempotents of all the blocks add up to $1$. So every element splits into pieces, one in each block, and all the blocks have entered by the top level $m$. Once $T_w$ is known to lie in some level, a least such level exists, is at most $m$, and is unique, because these are properties of the natural numbers.
 
-For $q$ in the generic locus, $H_{n}(q)$ is semisimple, and the central primitive idempotents $e_\lambda$, $\lambda \vdash n$, sum to $1$. Hence
+*The top level is the whole algebra.* By the [definition of the confinement level](#def:confinement-level), $J^\ell(q)$ is the span of the blocks $H_n(q)e_\lambda$ with $E(\lambda, q) \leq E_\ell(q)$, and every block energy is at most the largest listed value $E_m(q)$, so every $e_\lambda$ lies in $J^m(q)$. For $q$ in the generic locus the $e_\lambda$ sum to $1$, hence
 $$
-  T_w = \sum_{\lambda \vdash n} T_w\, e_\lambda ,
+  T_w = T_w \cdot 1 = \sum_{\lambda \vdash n} T_w\, e_\lambda ,
 $$
-a finite sum in which the term $T_w e_\lambda$ lies in the block $H_n(q)e_\lambda$. By the [definition of the confinement level](#def:confinement-level), every energy $E(\lambda, q)$ with $\lambda \vdash n$ is either $0 = E_0(q)$ or one of the listed values $E_1(q), \ldots, E_m(q)$, so each block lies in $J^{\ell_\lambda}(q)$ for the index $\ell_\lambda$ of its energy. Since the $J^\ell(q)$ increase with $\ell$, $T_w$ lies in $J^{L}(q)$ with $L = \max_\lambda \ell_\lambda \leq m$. The set $\{\ell : T_w \in J^\ell(q)\}$ is therefore a nonempty set of natural numbers, and its least element $\ell(K, q)$ exists and is at most $m$, so it is finite. It is unique, because a set of natural numbers has only one least element. $\square$
+a finite sum whose term $T_w e_\lambda$ is a multiple of $e_\lambda$ and so lies in $J^m(q)$. Therefore $T_w \in J^m(q)$; the same argument applies to any element, so $J^m(q) = H_n(q)$. When the energy values increase, so do the levels.
+
+*A least level, at most $m$.* The set $\{\ell : T_w \in J^\ell(q)\}$ contains $m$, so it is a nonempty set of natural numbers and has a least element $\ell(K, q)$. Since $m$ belongs to the set, $\ell(K, q) \leq m$.
+
+*Uniqueness.* Two least elements of the same set are each at most the other, so they are equal. $\square$

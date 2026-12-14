@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.Adjoin.Basic
+import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import BraidKnotOctonion.FibreDimensionForcesTL
@@ -30,6 +31,15 @@ commutes with the coproducts of the `U_q(gl₃)` generators (`comm_E`, `comm_F`,
 spans the `q`-determinant line (`E_eps`, `F_eps`, `L_eps`); and when `q² + 1 ≠ 0` that line is the
 whole joint `−q⁻¹`-eigenspace (`singlet_unique`). So the hypothesis "`a` acts as `−qi`" in
 `singlet_hecke` holds on the colour singlet with `qi = q⁻¹`; it is no longer a citation.
+
+**Sector and trace scaling (items 3 and 4 of `prop:colour-singlet-flavour-generator`).**
+`singlet_sector`: in any `K`-algebra `A`, if `b` is Hecke and the colour factor is the scalar `−qi`,
+then `X = (−qi)·b` satisfies `(X + 1)(X − qi²) = 0` and `(−q)·X = b`. `wordEval_scale`: scaling
+the generators of a braid word by a central `u` multiplies its value by `u ^ e(w)` (`e` the exponent
+sum, `expSum`); `trace_word_scale`: so every `K`-linear map takes the value `c ^ e(w)` times its
+value on the unscaled word. The bundled statement is `JimboGl3Singlet.colour_singlet_flavour_generator`.
+NOT proved here: that `X` restricted to `K·ε_q ⊗ W` is this algebra element (it is the reading of
+`R12_eps`, `R23_eps`), and anything on `(K³)^{⊗n}` for `n ≥ 4`.
 -/
 
 namespace QOU.Braiding.HopfColourTensorBraid
@@ -95,6 +105,81 @@ theorem tensor_braid_cubic_of_commute (q qi : K) (a b : A) (hab : Commute a b)
   exact key
 
 end Algebra
+
+section Sector
+
+open Polynomial
+
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+
+/-- **Item 3 in an algebra.** If `b ∈ A` is a flavour Hecke generator, `(b − q)(b + qi) = 0`, and the
+colour factor acts by the scalar `−qi`, the tensor braiding is `X = (−qi)·b`; it satisfies the
+Hecke relation `(X + 1)(X − qi²) = 0`, and `(−q)·X = b`. -/
+theorem singlet_sector (q qi : K) (hqi : q * qi = 1) (b : A)
+    (hb : (b - algebraMap K A q) * (b + algebraMap K A qi) = 0) :
+    (algebraMap K A (-qi) * b + 1) * (algebraMap K A (-qi) * b - algebraMap K A (qi ^ 2)) = 0 ∧
+      algebraMap K A (-q) * (algebraMap K A (-qi) * b) = b := by
+  have hC : (C q * C qi : K[X]) = 1 := by rw [← C_mul, hqi, C_1]
+  constructor
+  · have key : (C (-qi) * X + 1) * (C (-qi) * X - C (qi ^ 2)) =
+        C (qi ^ 2) * ((X - C q) * (X + C qi)) + (C qi * X + C (qi ^ 2)) * (C q * C qi - 1) := by
+      simp only [C_neg, C_pow]; ring
+    rw [hC, sub_self, mul_zero, add_zero] at key
+    have := congrArg (aeval b) key
+    simp only [map_mul, map_add, map_sub, map_one, aeval_X, aeval_C] at this
+    rw [this, hb, mul_zero]
+  · rw [← mul_assoc, ← map_mul, show -q * -qi = 1 by linear_combination hqi, map_one, one_mul]
+
+/-- Evaluation of a braid word (a list of generators with signs) on invertible generators. -/
+def wordEval {ι : Type*} {G : Type*} [Group G] (g : ι → G) (w : List (ι × Bool)) : G :=
+  (w.map fun p => if p.2 then g p.1 else (g p.1)⁻¹).prod
+
+/-- The exponent sum of a braid word. -/
+def expSum {ι : Type*} (w : List (ι × Bool)) : ℤ :=
+  (w.map fun p => if p.2 then (1 : ℤ) else -1).sum
+
+/-- Scaling every generator by a central element `u` multiplies a word by `u ^ e(w)`. -/
+theorem wordEval_scale {ι G : Type*} [Group G] (u : G) (hu : ∀ x : G, Commute u x)
+    (g : ι → G) (w : List (ι × Bool)) :
+    wordEval (fun i => u * g i) w = u ^ expSum w * wordEval g w := by
+  induction w with
+  | nil => simp [wordEval, expSum]
+  | cons p w ih =>
+    obtain ⟨i, s⟩ := p
+    unfold wordEval expSum at ih ⊢
+    simp only [List.map_cons, List.prod_cons, List.sum_cons] at ih ⊢
+    rw [ih]
+    set E := u ^ (List.map (fun p : ι × Bool => if p.2 then (1 : ℤ) else -1) w).sum
+    have hE : ∀ x : G, Commute E x := fun x => (hu x).zpow_left _
+    generalize (List.map (fun p : ι × Bool => if p.2 then g p.1 else (g p.1)⁻¹) w).prod = P
+    cases s
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      rw [add_comm, zpow_add, zpow_neg_one, mul_inv_rev]
+      calc (g i)⁻¹ * u⁻¹ * (E * P) = ((g i)⁻¹ * u⁻¹ * E) * P := by simp only [mul_assoc]
+        _ = (E * ((g i)⁻¹ * u⁻¹)) * P := by rw [(hE _).symm.eq]
+        _ = (E * (u⁻¹ * (g i)⁻¹)) * P := by rw [← ((hu (g i)⁻¹).inv_left).eq]
+        _ = E * u⁻¹ * ((g i)⁻¹ * P) := by simp only [mul_assoc]
+    · simp only [↓reduceIte]
+      rw [add_comm, zpow_add, zpow_one]
+      calc u * g i * (E * P) = u * (g i * E) * P := by simp only [mul_assoc]
+        _ = u * (E * g i) * P := by rw [(hE _).symm.eq]
+        _ = (u * E) * (g i * P) := by simp only [mul_assoc]
+        _ = E * u * (g i * P) := by rw [(hE u).symm.eq]
+
+/-- **Item 4.** Scaling the generators by a unit scalar `c` multiplies the value of every
+`K`-linear map `τ` on a braid word by `c ^ e(w)`. -/
+theorem trace_word_scale {ι M : Type*} [AddCommMonoid M] [Module K M] (τ : A →ₗ[K] M)
+    (c : Kˣ) (g : ι → Aˣ) (w : List (ι × Bool)) :
+    τ ((wordEval (fun i => Units.map (algebraMap K A).toMonoidHom c * g i) w : Aˣ) : A)
+      = ((c ^ expSum w : Kˣ) : K) • τ ((wordEval g w : Aˣ) : A) := by
+  have hu : ∀ x : Aˣ, Commute (Units.map (algebraMap K A).toMonoidHom c) x := by
+    intro x; ext; exact Algebra.commutes _ _
+  have key : ((Units.map (algebraMap K A).toMonoidHom c ^ expSum w : Aˣ) : A)
+      = algebraMap K A ((c ^ expSum w : Kˣ) : K) := by
+    rw [← map_zpow]; rfl
+  rw [wordEval_scale _ hu, Units.val_mul, key, ← Algebra.smul_def, map_smul]
+
+end Sector
 
 /-- **The tensor braiding is not Hecke.** Over `ℚ` at `q = 2`, `a = b = q` (both Hecke),
 `X = 4` is neither `q` nor `−qi`. -/

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grandis2026",
+  "type": "article",
+  "title": "Enriched categories, real metrics and Lorentz manifolds",
+  "author": [
+    {
+      "family": "Grandis",
+      "given": "Marco"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "DOI": "10.48550/arXiv.2605.18088",
+  "URL": "https://arxiv.org/abs/2605.18088"
+}

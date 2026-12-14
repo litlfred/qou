@@ -12,10 +12,10 @@
   ],
   "label": "prf:b1-figure-8-row-theorem",
   "kind": "proof",
-  "title": "Proof of the depth correspondence is theorem-level at the figure-8 row (Bloch--Suslin + Murakami--Murakami)",
+  "title": "Argument for the depth correspondence at the figure-8 row (Bloch--Suslin + Murakami--Murakami)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-b1-figure-8-row-theorem",
-    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/conj-b1-figure-8-row-theorem",
+    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
   ],
   "cites": [

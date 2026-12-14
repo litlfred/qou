@@ -18,7 +18,7 @@ export default proof({
     {
       kind: "status",
       date: "2026-12-02",
-      body: "Proved item-by-item in QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean (0 sorry, standard axioms [propext, Classical.choice, Quot.sound]): Item 1 via ME_eq_P, me_eq_trWord_sum, trV3Core_closed_form, trV3TwoBond_closed_form, trV3Core_sub_trV3TwoBond, and trV3_vanishes_on_hecke_quadratic; Item 2 via convD_hecke_quadratic_defect, v3BondDeficit_convD_commRing, v3_bond_deficit_closed_form_field, and v3_bond_deficit_h4_h6_jet; Item 3 via v3_bond_deficit_proton_enclosure and lightNuclei_v3_bond_deficit_package.",
+      body: "Proved item-by-item in QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean (0 sorry, standard axioms [propext, Classical.choice, Quot.sound]): Item 1 via ME_eq_P, me_eq_trWord_sum, trV3Core_closed_form, trV3TwoBond_closed_form, trV3Core_sub_trV3TwoBond, and trV3_vanishes_on_hecke_quadratic; Item 2 via convD_hecke_quadratic_defect, v3BondDeficit_convD_commRing, v3_bond_deficit_closed_form_field, and v3_bond_deficit_h4_h6_jet; items 1-2 together via lightNuclei_v3_bond_deficit_package. The evaluation at the input q_0 has no Lean (owner card 2026-12-11).",
     },
   ],
 });

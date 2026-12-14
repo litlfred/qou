@@ -26,7 +26,8 @@
     "spectral-rigidity",
     "isospectral"
   ],
-  "leanRef": "qou:QOU.PhotonJet.audible_q",
+  "leanRef": "qou:QOU.PhotonResponseDeterminesQ.photon_response_determines_q",
   "text": "photon-response-determines-q.md",
+  "leanSource": "photon-response-determines-q.lean",
   "provenance": "authored"
 }

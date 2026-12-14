@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rasmussen-segall1956",
+  "type": "article-journal",
+  "title": "Alpha Decay of Spheroidal Nuclei",
+  "author": [
+    {
+      "family": "Rasmussen",
+      "given": "John O."
+    },
+    {
+      "family": "Segall",
+      "given": "Benjamin"
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "103",
+  "issue": "5",
+  "page": "1298-1308",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.103.1298",
+  "URL": "https://doi.org/10.1103/PhysRev.103.1298"
+}

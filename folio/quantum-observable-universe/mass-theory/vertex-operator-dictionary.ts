@@ -6,7 +6,7 @@ export default remark({
   title: "VOA--QOU dictionary",
   uses: [
     "def:reeb-bundle",
-    "def:recursive-brane-tower",
+    "def:vertex-operator",
     "rem:observation-fermion-action",
   ],
   tags: [

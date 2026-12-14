@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Electron: crossing energy does not determine energy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-energy",
+    "papers/quantum-observable-universe/blocks/cor-braid-rest-energy",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/rem-mass-energy-not-crossing-energy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-mass-energy",
+  "interprets": "papers/quantum-observable-universe/blocks/cor-braid-rest-energy",
   "tags": [
     "mass-energy",
     "electron",

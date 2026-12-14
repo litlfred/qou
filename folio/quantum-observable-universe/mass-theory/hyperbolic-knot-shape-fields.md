@@ -4,22 +4,20 @@ For a cusped hyperbolic $3$-manifold with an ideal triangulation, the **shape fi
 
 Because the shapes are algebraic and Thurston's gluing equations — one consistency equation per edge class and two completeness equations per cusp, a solution of which with every $\operatorname{Im} z_i > 0$ is a complete finite-volume hyperbolic structure \cite{martelli2016} (§14.1, Prop.~14.1.7) — have **integer** exponents, the whole verification can be carried out exactly, with no floating point: express each shape in $\mathbb{Q}(\theta)$ for a single generator $\theta$, form $\prod_j z_j^{a_j}(z_j')^{b_j}(z_j'')^{c_j} - 1$, clear denominators, and reduce modulo the minimal polynomial of $\theta$. The residual is zero or it is not.
 
-*For each knot below, the shape parameters lie in the stated field and satisfy every edge (consistency) equation of the triangulation exactly over it. For $4_1$ they also satisfy both cusp (completeness) equations exactly.*
+*For each knot below, let $P$ be the tabulated polynomial and write each shape parameter of the triangulation as the stated polynomial in a variable $t$. Then at every complex root $t$ of $P$ the shapes avoid $0$ and $1$ and satisfy every edge (consistency) equation of the triangulation exactly. For $4_1$ they also satisfy both cusp (completeness) equations exactly.*
 
-| knot | tetrahedra | minimal polynomial | discriminant |
-|---|---|---|---|
-| $4_1$ | $2$ | $x^2 - x + 1$ | $-3$ |
-| $5_2$ | $3$ | $x^3 - 2x^2 + 3x - 1$ | $-23$ |
-| $6_1$ | $4$ | $x^4 - 3x^3 + 6x^2 - 5x + 2$ | $257$ |
-| $7_2$ | $4$ | $x^5 - 2x^4 + x^3 + 3x^2 - 5x + 3$ | $4409$ |
+| knot | tetrahedra | polynomial $P$ |
+|---|---|---|
+| $4_1$ | $2$ | $x^2 - x + 1$ |
+| $5_2$ | $3$ | $x^3 - 2x^2 + 3x - 1$ |
+| $6_1$ | $4$ | $x^4 - 3x^3 + 6x^2 - 5x + 2$ |
+| $7_2$ | $4$ | $x^5 - 2x^4 + x^3 + 3x^2 - 5x + 3$ |
+
+Each $P$ is in fact the minimal polynomial of the shape field, with the discriminants and degrees given in [the shape fields and their degrees](#rem:hyperbolic-knot-shape-field-degrees); that is not part of the proposition.
 
 For $5_2$, $6_1$ and $7_2$ the cusp equations have been checked by the same exact reduction, by machine computation; the proposition does not include them.
 
 The figure-eight case is the familiar one: $x^2 - x + 1$ is the minimal polynomial of a primitive sixth root of unity, so the shape field is the Eisenstein field $\mathbb{Q}(\sqrt{-3})$ and both tetrahedra are regular.
-
-## The degree is not bounded by the tetrahedron count
-
-$7_2$ is triangulated by four tetrahedra and has a **quintic** shape field. Nothing forces the degree below the number of simplices, and a formalisation sized to the tetrahedron count will be wrong for it. The examples above run from degree $2$ to degree $5$ on triangulations of two to four tetrahedra.
 
 ## Stating the identities for an arbitrary root
 

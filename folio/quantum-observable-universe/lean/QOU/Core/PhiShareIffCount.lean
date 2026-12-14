@@ -14,12 +14,13 @@ namespace PhiVanishingCyclePeriod
 /-- Algebraic core: for a nonzero period `P`, `2/(g P) = t/(P R)` iff `g = 2R/t`. -/
 theorem share_iff_count (P g t R : ℝ) (hP : P ≠ 0) (hg : g ≠ 0) (ht : t ≠ 0) (hR : R ≠ 0) :
     2 * (1 / (P * g)) = t / (P * R) ↔ g = 2 * (R / t) := by
+  rw [mul_one_div, div_eq_div_iff (mul_ne_zero hP hg) (mul_ne_zero hP hR), mul_div_assoc',
+    eq_div_iff ht]
   constructor
   · intro h
-    field_simp at h ⊢
-    linarith
+    exact mul_left_cancel₀ hP (by linear_combination -h)
   · intro h
-    rw [h]; field_simp
+    linear_combination -P * h
 
 end PhiVanishingCyclePeriod
 end QOU.Archimedean

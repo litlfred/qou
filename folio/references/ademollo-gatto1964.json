@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ademollo-gatto1964",
+  "type": "article-journal",
+  "title": "Nonrenormalization Theorem for the Strangeness-Violating Vector Currents",
+  "author": [
+    {
+      "family": "Ademollo",
+      "given": "M."
+    },
+    {
+      "family": "Gatto",
+      "given": "R."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "13",
+  "issue": "7",
+  "page": "264-266",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.13.264",
+  "URL": "https://doi.org/10.1103/PhysRevLett.13.264"
+}

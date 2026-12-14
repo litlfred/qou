@@ -1,0 +1,3 @@
+Among all operators in $H_n(R, q)$ sharing a prescribed Markov trace $S$, orthogonal projection with respect to the Frobenius inner product singles out the scalar multiple $S \cdot \mathbf{1}$ as the unique norm minimizer. That variational collapse eliminates traceless off-diagonal fluctuations whenever a transition amplitude factors through the canonical trace pairing.
+
+At proton-neutron interfaces, requiring bar-invariance under $q \leftrightarrow q^{-1}$ restricts admissible averaging laws and selects discrete resonance rungs along the mass ladder. Resumming geometric powers of $q^{-2}$ across closed shells converts the Bring cyclotomic residue into the canonical resolvent $1/(1 - q^{-2})$ governing doubly-magic light composites.

@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:shaped-tetrahedra-qsc-and-nonabelian-stokes",
+  "kind": "theorem",
+  "title": "Simplicial non-abelian $2$-Stokes on $\\Delta^3$, unipotent $U_3/U_4$ Steinberg--Stokes wall-crossing, division-free Thurston shape smoothness, and Jackson $q$-Schwarz--Christoffel cusp transport",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/jackson1905",
+    "references/faddeev_kashaev1994",
+    "references/lichtenbaum-schlessinger1967",
+    "references/schlessinger1968",
+    "references/baez-schreiber2007",
+    "references/gaiotto-moore-neitzke2013",
+    "references/yekutieli2015",
+    "references/kashaev-luo-vartanov2016"
+  ],
+  "tags": [
+    "shaped-tetrahedra",
+    "nonabelian-stokes",
+    "wall-crossing",
+    "thurston-shapes",
+    "q-schwarz-christoffel",
+    "newton-hensel"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_qsc_and_nonabelian_stokes",
+  "text": "shaped-tetrahedra-qsc-and-nonabelian-stokes.md",
+  "provenance": "authored"
+}

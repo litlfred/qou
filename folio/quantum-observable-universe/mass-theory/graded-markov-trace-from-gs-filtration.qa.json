@@ -79,6 +79,42 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "55a1ff70abfd",
+          "ts": "6779117c80d8",
+          "lean": "8ab8a29f5e38",
+          "lean_statement": "7dbf0a3a05f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b2-indep-review-2026-12-08c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:49.795Z",
+        "reviewed_sha": "82fa5d1de17b53814ea4abd0174f1d9bfad6ba07",
+        "evidence": "QOU.BraidKnot.graded_trace_descent (GradedMarkovTraceFromGSFiltration.lean): for J' <= J submodules of an R-algebra A and linear tr, (i) a g : J/J' -> R with g o pi = tr|_J exists iff tr vanishes on J'; (ii) such g is unique; (iii) if tr(xy)=tr(yx) and J two-sided, g(pi(xy)) = g(pi(yx)); (iv) if J' is a right ideal and the trace form is non-degenerate, tr vanishes on J' iff J' = 0. Compiles; axioms propext, Classical.choice, Quot.sound only.",
+        "notes": "Statement, narrative proof and Lean agree; ring-generic Lean specialises with J=J^l, J'=J^{l+1}, R=Q(q); narrative explains quotient universal property, trace property via two-sided ideal, and non-degeneracy argument."
+      },
+      {
+        "field_hash": {
+          "md": "abb8f42e3942",
+          "ts": "6779117c80d8",
+          "lean": "8ab8a29f5e38",
+          "lean_statement": "7dbf0a3a05f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-takeover-indep-review-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T14:29:18.903Z",
+        "reviewed_sha": "b9b285292a19fec47df4b6549736359715f5ff14",
+        "evidence": "QOU.BraidKnot.graded_trace_descent (GradedMarkovTraceFromGSFiltration.lean): over any CommRing R and R-algebra A with J' <= J, proves iff descent criterion, uniqueness, trace preservation when J is two-sided, and non-degenerate iff J' = 0.",
+        "notes": "Independent takeover review after \\operatorname{rad} -> \\mathrm{rad} KaTeX render fix; statement, proof, and sorry-free Lean agree."
       }
     ],
     "proof-statement-integrity": [
@@ -2485,6 +2521,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-21T16:21:12.568Z",
+  "updated_at": "2026-12-08T14:29:18.903Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

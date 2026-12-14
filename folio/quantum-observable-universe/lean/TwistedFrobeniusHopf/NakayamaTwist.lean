@@ -208,12 +208,12 @@ def twistedCoindLift {ι : Type*} (s : Finset ι) (e f : ι → A)
         ← mul_smul, ← mul_smul, Algebra.commutes]
     rw [hcomm, map_smul, TensorProduct.tmul_smul]
 
-private theorem finset_sum_smul {ι M' : Type*} [AddCommGroup M'] [Module A M'] [DecidableEq ι]
+private theorem finset_sum_smul {ι M' : Type*} [AddCommGroup M'] [Module A M']
     (s : Finset ι) (c : ι → A) (m : M') :
     (∑ i ∈ s, c i) • m = ∑ i ∈ s, c i • m := by
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert i t hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, add_smul, ih]
+  | cons i t hi ih => rw [Finset.sum_cons, Finset.sum_cons, add_smul, ih]
 
 include hν in
 theorem twistedCoindLift_mem {ι : Type*} (s : Finset ι) (e f : ι → A)
@@ -222,7 +222,6 @@ theorem twistedCoindLift_mem {ι : Type*} (s : Finset ι) (e f : ι → A)
     {M N : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
     [AddCommGroup N] [Module R N] (g : M →ₗ[R] N) :
     twistedCoindLift s e f g ∈ TwistedIndHomSubmodule ν M N := by
-  classical
   intro a m
   change ∑ i ∈ s, f i ⊗ₜ[R] g (e i • (a • m)) =
     tmulLeft (R := R) (ν.symm a) (∑ j ∈ s, f j ⊗ₜ[R] g (e j • m))
@@ -285,7 +284,6 @@ def twistedAmbidextrousEquiv {ι : Type*} (s : Finset ι) (e f : ι → A)
     rw [Finset.sum_congr rfl hstep]
     exact sum_tmul_tauEval_tmulLeft τ ν hν s e f hdual_left (Φ.1 m)
   right_inv g := by
-    classical
     ext m
     change tauEval τ (∑ i ∈ s, f i ⊗ₜ[R] g (e i • m)) = g m
     rw [map_sum]

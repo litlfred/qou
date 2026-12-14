@@ -8,4 +8,4 @@ Two axioms of a divided-power structure do the work: $\gamma_i(a)\,\gamma_j(a) =
 
 (4) By [the divided-power exponential](#thm:divided-power-exp-log), $1 - \exp_\gamma(-aX) = F_c$ with $c_0 = 0$ and $c_j = (-1)^{j+1}$ for $j \ge 1$. By (1), $F_b F_c = F_{b \star c}$, and the hypothesis says $(b \star c)_n = [n = 1]$, so $F_{b \star c} = \gamma_1(a) X = aX$.
 
-Over a $\mathbb{Q}$-algebra, $n!\,\gamma_n(a) = a^n$ gives $\gamma_n(a) = a^n/n!$, which is the exponential form of each statement. In (2) and (3), the differential equation with its constant term determines the series uniquely over $\mathbb{Q}$, so it equals the stated exponential. Formalised in `MathlibExt/RingTheory/DividedPowers/ExpLog.lean` (theorems `dpSeries_mul`, `derivative_dpSeries`, `dpSeries_eq_egf`, `moment_cumulant_ode`, `involution_ode`, `todd_mul_oneSubExpNeg`).
+Over a $\mathbb{Q}$-algebra, $n!\,\gamma_n(a) = a^n$ gives $\gamma_n(a) = a^n/n!$, which is the exponential form of each statement. In (2) and (3), the differential equation with its constant term determines the series uniquely over $\mathbb{Q}$, so it equals the stated exponential.

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fritzsch-xing2000",
+  "type": "article-journal",
+  "title": "Mass and flavor mixing schemes of quarks and leptons",
+  "author": [
+    {
+      "family": "Fritzsch",
+      "given": "H."
+    },
+    {
+      "family": "Xing",
+      "given": "Z.-Z."
+    }
+  ],
+  "container-title": "Progress in Particle and Nuclear Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2000,
+        1
+      ]
+    ]
+  },
+  "volume": "45",
+  "issue": "1",
+  "page": "1-81",
+  "DOI": "10.1016/S0146-6410(00)00102-2",
+  "URL": "https://doi.org/10.1016/S0146-6410(00)00102-2"
+}

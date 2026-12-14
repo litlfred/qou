@@ -11,6 +11,15 @@ export default remark({
     status: "verified",
   },
   tags: ["path-integral", "feynman", "categorical-trace", "mass"],
+  cites: [
+    "feynman1948",
+    "alexander1923",
+    "jones1987",
+    "wenzl1988",
+    "hoefsmit1974",
+    "okounkov-vershik1996",
+    "ram2006",
+  ],
   uses: [
     "prop:knot-eigenbasis-complete",
     "rem:skein-mass-relation",

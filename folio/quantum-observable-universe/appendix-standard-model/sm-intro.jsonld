@@ -20,5 +20,8 @@
     "epistemic-status"
   ],
   "text": "sm-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

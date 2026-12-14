@@ -22,7 +22,7 @@ over the two):
 
 So $a(Z,N)$ as written is not a function of $(Z,N)$. This is the same
 ill-posedness that retired the all-pairs bond model
-([the ordering ambiguity](#prop:canonical-closure-torus-chain)), measured here
+([the ordering ambiguity](#conj:canonical-closure-torus-chain)), measured here
 on the quotient braid itself rather than inherited from the $3A$-strand word.
 
 At $A = 2$ the specification *is* well posed — $A(A-1)/2 = A-1 = 1$, so there is

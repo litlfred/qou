@@ -36,8 +36,9 @@ $m_e \approx 0.511$ MeV is the electron mass.
 
 All individual knot types satisfy the embeddability closure
 ([embeddability closure](#thm:embeddability-closure)): every
-constituent has Seifert genus $\leq 4$ and descends to the
-base manifold.  The generation completeness theorem
+constituent has Seifert genus $\leq 4$, and it descends to the
+base manifold if the genus-$4$ spectral filter holds
+([spectral filter](#rem:embeddability-closure-spectral-filter)).  The generation completeness theorem
 ([generation completeness](#thm:generation-completeness)) guarantees
 that every knot with genus $\leq 4$ is reachable from the seven
 torus generators via Skein crossing changes, so the particle
@@ -62,13 +63,13 @@ $$
 $$
 
 computed by exactly $\binom{A}{2}$ transfer matrix multiplications
-(one per nucleon pair), with polynomial degree $\leq A^2 - 1$.
+(one per nucleon pair), with Laurent numerator of span $\leq (A-1)(A+3)$ over the denominator $(q^2+1)^{A-1}$.
 The factored form is never expanded — each factor $\hat{V}_i(q)$ is
-a rational function in $q^{1/2}$ obtained from a chain of
+a rational function of $q$ obtained from a chain of
 $2 \times 2$ matrix products.  The step count ranges from trivial
 (${}^{1}\mathrm{H}$: $0$ steps) to cheap at the heavy end:
-${}^{56}\mathrm{Fe}$ takes $1540$ steps (degree $\leq 3135$) and
-${}^{238}\mathrm{U}$ takes $28203$ steps (degree $\leq 56643$) —
+${}^{56}\mathrm{Fe}$ takes $1540$ steps (numerator span $\leq 3245$) and
+${}^{238}\mathrm{U}$ takes $28203$ steps (numerator span $\leq 57117$) —
 all evaluated in milliseconds.
 
 **Electron shell structure.**

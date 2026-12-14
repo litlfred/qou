@@ -18,7 +18,7 @@
     "einstein-equation",
     "named-choice"
   ],
-  "leanRef": "qou:QOU.Gravity.PalatiniTraceReversal.palatini_contraction",
+  "leanRef": "qou:QOU.Gravity.PalatiniFrameVariation.palatini_trace_reversal_statement",
   "text": "palatini-trace-reversal.md",
   "provenance": "authored"
 }

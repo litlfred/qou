@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bombelli-lee-meyer-sorkin1987",
+  "type": "article-journal",
+  "title": "Space-time as a causal set",
+  "author": [
+    {
+      "family": "Bombelli",
+      "given": "Luca"
+    },
+    {
+      "family": "Lee",
+      "given": "Joohan"
+    },
+    {
+      "family": "Meyer",
+      "given": "David"
+    },
+    {
+      "family": "Sorkin",
+      "given": "Rafael D."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "59",
+  "issue": "5",
+  "page": "521-524",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.59.521",
+  "URL": "https://doi.org/10.1103/PhysRevLett.59.521"
+}

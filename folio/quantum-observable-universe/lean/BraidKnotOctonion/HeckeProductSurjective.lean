@@ -74,12 +74,78 @@ theorem partitionShape_card_succ {n : ℕ} (lam : Partition (n + 1)) :
     (QOU.Mathlib.partitionShape lam).cells.card = n + 1 :=
   QOU.Mathlib.partitionShape_card lam
 
-/-- **The block product map** `Φ = ⊕_λ ρ_λ`. -/
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- **The block product map** `Φ = ⊕_λ ρ_λ`, over any commutative ring. -/
+noncomputable def heckeProductOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) :
+    Hecke R q qi n →ₐ[R] (∀ lam : Partition (n + 1),
+      Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
+        (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) R) :=
+  Pi.algHom _ _ (fun lam => seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam))
+
+@[simp] theorem heckeProductOf_apply (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (x : Hecke R q qi n)
+    (lam : Partition (n + 1)) :
+    heckeProductOf q qi hqi hq2 n x lam
+      = seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam) x := rfl
+
+/-- The content power sum of block `λ`, `Σ_{c ∈ λ} (q^{2c})^m`, with `q^{2c}` read as `rzpow`. -/
+noncomputable def contentPowSumR (q : R) {n : ℕ} (lam : Partition (n + 1)) (m : ℕ) : R :=
+  ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, (GenericParameter.rzpow q (2 * cellContent c)) ^ m
+
+/-- **The central Murphy power sums land on scalar tuples**, over any commutative ring. -/
+theorem heckeProductOf_jmPowSum (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (m : ℕ) :
+    heckeProductOf q qi hqi hq2 n (∑ k ∈ Finset.range (n + 1), (qJM R q qi n k) ^ m)
+      = piScalarHom (fun lam : Partition (n + 1) => contentPowSumR q lam m) := by
+  funext lam
+  rw [heckeProductOf_apply, piScalarHom_apply,
+    seminormalRepOf_jmPowSum q qi hqi hq2 n (partitionShape_card_succ lam) m,
+    Algebra.algebraMap_eq_smul_one]
+  rfl
+
+/-- **`Φ` is surjective over a commutative ring**, given that the block scalars separate the
+partitions by *unit* differences: for `λ ≠ λ'` some content power sum differs by a unit.
+Over a field this hypothesis is `contentPowSum_separates`; over a ring it is the honest
+replacement of `≠`, because `PiBlockSeparation` divides by the difference. -/
+theorem heckeProductOf_range_eq_top (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    (heckeProductOf q qi hqi hq2 n).range = ⊤ := by
+  refine eq_top_of_separating_of_blockSurj_of_isUnit (V := ℕ) _
+    (fun lam m => contentPowSumR q lam m) (fun m => ?_) hsep (fun lam x => ?_)
+  · exact ⟨∑ k ∈ Finset.range (n + 1), (qJM R q qi n k) ^ m,
+      heckeProductOf_jmPowSum q qi hqi hq2 n m⟩
+  · have hb : x ∈ (seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam)).range := by
+      rw [seminormalRepOf_range_eq_top]
+      exact Algebra.mem_top
+    obtain ⟨h, hh⟩ := hb
+    exact ⟨heckeProductOf q qi hqi hq2 n h, ⟨h, rfl⟩, hh⟩
+
+theorem heckeProductOf_surjective (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    Function.Surjective (heckeProductOf q qi hqi hq2 n) := by
+  intro x
+  have hx : x ∈ (heckeProductOf q qi hqi hq2 n).range := by
+    rw [heckeProductOf_range_eq_top q qi hqi hq2 n hsep]; exact Algebra.mem_top
+  obtain ⟨h, hh⟩ := hx
+  exact ⟨h, hh⟩
+
+end RingForm
+
+/-- **The block product map** `Φ = ⊕_λ ρ_λ`.  Field form of `heckeProductOf`. -/
 noncomputable def heckeProduct {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Hecke K q q⁻¹ n →ₐ[K] (∀ lam : Partition (n + 1),
       Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
         (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K) :=
-  Pi.algHom _ _ (fun lam => seminormalRep q hq0 hq2 n (partitionShape_card_succ lam))
+  heckeProductOf q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n
 
 @[simp] theorem heckeProduct_apply {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (x : Hecke K q q⁻¹ n) (lam : Partition (n + 1)) :
@@ -92,10 +158,9 @@ theorem heckeProduct_jmPowSum {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : 
     heckeProduct q hq0 hq2 n (∑ k ∈ Finset.range (n + 1), (qJM K q q⁻¹ n k) ^ m)
       = piScalarHom (fun lam : Partition (n + 1) =>
           ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, (q ^ (2 * cellContent c)) ^ m) := by
-  funext lam
-  rw [heckeProduct_apply, piScalarHom_apply,
-    seminormalRep_jmPowSum q hq0 hq2 n (partitionShape_card_succ lam) m,
-    Algebra.algebraMap_eq_smul_one]
+  have h := heckeProductOf_jmPowSum q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n m
+  simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using h
 
 /-- **The block scalars separate the partitions.**  Contrapositive of
 `youngDiagram_eq_of_contentPowSum_eq`, plus injectivity of `partitionShape`. -/
@@ -110,24 +175,15 @@ theorem contentPowSum_separates {K : Type*} [Field K] [CharZero K] (q : K) (hq0 
       (partitionShape_card_succ lam) (partitionShape_card_succ lam')
       (fun m => (hcon m).symm)))
 
-/-- **`Φ` is surjective.**  Separation gives the block idempotents, `seminormalRep_range_eq_top`
-gives the entries, and `eq_top_of_separating_of_blockSurj` puts them together — with no density
-theorem anywhere. -/
+/-- **`Φ` is surjective.**  Field form of `heckeProductOf_range_eq_top`: over a field a nonzero
+difference is a unit, so `contentPowSum_separates` supplies the separation hypothesis. -/
 theorem heckeProduct_range_eq_top {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     (heckeProduct q hq0 hq2 n).range = ⊤ := by
-  classical
-  refine eq_top_of_separating_of_blockSurj (V := ℕ) _
-    (fun lam m => ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, (q ^ (2 * cellContent c)) ^ m)
-    (fun m => ?_) (fun lam lam' hne => contentPowSum_separates q hq0 hq2 n lam lam' hne)
-    (fun lam x => ?_)
-  · exact ⟨∑ k ∈ Finset.range (n + 1), (qJM K q q⁻¹ n k) ^ m,
-      heckeProduct_jmPowSum q hq0 hq2 n m⟩
-  · -- per-block surjectivity is `seminormalRep_range_eq_top`
-    have hb : x ∈ (seminormalRep q hq0 hq2 n (partitionShape_card_succ lam)).range := by
-      rw [seminormalRep_range_eq_top]
-      exact Algebra.mem_top
-    obtain ⟨h, hh⟩ := hb
-    exact ⟨heckeProduct q hq0 hq2 n h, ⟨h, rfl⟩, hh⟩
+  refine heckeProductOf_range_eq_top q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n (fun lam lam' hne => ?_)
+  obtain ⟨m, hm⟩ := contentPowSum_separates q hq0 hq2 n lam lam' hne
+  refine ⟨m, (sub_ne_zero.mpr ?_).isUnit⟩
+  simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using hm
 
 theorem heckeProduct_surjective {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Function.Surjective (heckeProduct q hq0 hq2 n) := by

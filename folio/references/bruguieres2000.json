@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bruguieres2000",
+  "type": "article-journal",
+  "title": "Catégories prémodulaires, modularisations et invariants des variétés de dimension 3",
+  "author": [
+    {
+      "family": "Bruguières",
+      "given": "Alain"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "316",
+  "issue": "2",
+  "page": "215-236",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1007/s002080050011",
+  "URL": "https://doi.org/10.1007/s002080050011"
+}

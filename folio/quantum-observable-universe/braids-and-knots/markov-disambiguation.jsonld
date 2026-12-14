@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Three uses of Markov in this paper",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+  "interprets": "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
   "tags": [
     "notation",
     "markov",

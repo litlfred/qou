@@ -255,4 +255,26 @@ theorem palatini_first_variation
   have h2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
   linear_combination (⅟2 * ⅟2 * h a f) * h2
 
+/-- **Bundled statement of `prop:palatini-trace-reversal`.** For curvature components `ρ`
+antisymmetric in both index pairs: (item 1) the contraction identity and its trace-reversed form,
+for every pair of free indices; (item 2) the expansion of the Palatini four-form under a frame
+perturbation into the unperturbed form, a part with one perturbed slot, and a part that scales
+quadratically, together with the value of the one-slot (first-order) part. -/
+theorem palatini_trace_reversal_statement
+    (hA : ∀ c d m n, ρ d c m n = -ρ c d m n)
+    (hB : ∀ c d m n, ρ c d n m = -ρ c d m n) :
+    (∀ a f : Fin 4,
+      epsEpsR ρ a f = (2 * kron f a) • scal ρ - (4 : ℤ) • ric ρ f a ∧
+      ((⅟2 : R) * ⅟2) • epsEpsR ρ a f
+        = -(ric ρ f a - ((⅟2 : R) * (kron f a : R)) • scal ρ)) ∧
+    (∀ δθ : Fin 4 → Fin 4 → R,
+      palatini ρ (fun a => frameVec a + δθ a) =
+        palatini ρ (frameVec (R := R)) + firstVar ρ δθ + secondVar ρ δθ) ∧
+    (∀ (t : R) (δθ : Fin 4 → Fin 4 → R),
+      secondVar ρ (fun a => t • δθ a) = (t ^ 2) • secondVar ρ δθ) ∧
+    (∀ h : Fin 4 → Fin 4 → R,
+      firstVar ρ h = -∑ a, ∑ f, h a f • (ric ρ f a - ((⅟2 : R) * (kron f a : R)) • scal ρ)) :=
+  ⟨fun a f => ⟨palatini_contraction ρ R hA hB a f, palatini_trace_reversal ρ R hA hB a f⟩,
+    palatini_expand ρ, quadratic_homogeneous ρ, palatini_first_variation ρ hA hB⟩
+
 end QOU.Gravity.PalatiniFrameVariation

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-descended-level-zero",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:descended-level-zero",
+  "kind": "proof",
+  "title": "Proof that the transients are traceless in the Habiro evaluation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-descended-level-zero",
+    "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
+    "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model"
+  ],
+  "cites": [
+    "references/habiro2008"
+  ],
+  "leanRef": "qou:QOU.Descent.HabiroTransient.even_regular_sum_eq_zero",
+  "text": "descended-level-zero-proof.md",
+  "provenance": "authored"
+}

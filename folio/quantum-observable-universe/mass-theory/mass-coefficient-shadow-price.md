@@ -11,13 +11,22 @@ it, which indexes its constraints by **NF basis element** ($d = n!$ of them, so
 six against three partitions at $n = 3$). Two consequences follow, and neither
 is a claim that the coefficients are wrong:
 
-1. **The net-constraint dual of the NF-indexed LP is identically zero.** Since
+1. **The net-constraint dual of the NF-indexed LP carries no shadow price.** Since
    the NF basis contains the identity, its first Frobenius row *is* the
    objective vector, so that program minimises $t \cdot x$ subject to
-   $t \cdot x \ge 0$; its optimal value is $0$ for every $n_{\mathrm{target}}$,
-   and by strong duality $y_0^\ast = 0$. Any quantity recovered by dividing by
-   $y_0^\ast$ is undefined — see
-   [the degeneracy section](#prop:operator-selection-lp).
+   $t \cdot x \ge 0$ (item 1 of [the operator-selection LP](#prop:operator-selection-lp)), and $(y_0, y, w) = (0, e_1, 0)$
+   is a dual-feasible certificate of value $0$ (item 3). Two facts constrain $y_0$ at
+   dual-feasible points with no active box constraint ($w = 0$). If some feasible
+   point has objective $0$, the optimal value is $0$ and every such point has
+   $n_{\mathrm{target}}\, y_0 \le 0$ (item 4). If the Gram matrix has a radical
+   vector $v$ with $\sum_j v_j \neq 0$, pairing the dual equality with $v$ gives
+   $y_0 = 0$ at every such point, for every $n_{\mathrm{target}}$ (Lean
+   `QOU.ParticleInteractions.y_0_eq_zero_of_radical`); at $H_3$ the $q$-antisymmetriser is such a vector,
+   with $\sum_j v_j = -(q-1)(q^2-q+1) \neq 0$ for $q \neq 1$, by exact computation
+   in $\mathbb{Q}(q)$. Whether a zero-objective feasible point exists for every
+   $n$ and $q$ is open. Any quantity recovered by dividing by $y_0^\ast$ is
+   undefined wherever $y_0^\ast = 0$ — see
+   [the degeneracy of the program](#rem:operator-selection-lp-degeneracy).
 2. **The per-partition Frobenius duals are a separate question and are not
    contradicted.** At $H_3$ the committed partition-indexed solve gives
    $y^\ast_{(3)} = y^\ast_{(2,1)} = 1$ and $y^\ast_{(1^3)} = 0$, so

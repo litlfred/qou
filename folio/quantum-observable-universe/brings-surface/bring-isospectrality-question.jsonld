@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-photon-response-determines-q",
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
-    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds"
+    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",
+    "papers/quantum-observable-universe/blocks/rem-photon-filtration-depth-upper-bound"
   ],
   "cites": [
     "references/kac1966",

@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3759c3fd77a2",
+          "ts": "f5d8aedaa39f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:38:14.113Z",
+        "reviewed_sha": "024bbd4c46cfc6df73403ffa24cd47f7771e0d78",
+        "notes": "Narrative items 1-3 vs QOU.PreTranscription.T2SelfDualLoopSign: Snake = C U = ν I entrywise (one snake identity, as stated); cap_and_loop_forced gives c00 = c11 = 0, c01 = ν b⁻¹, c10 = ν a⁻¹, loop ν(ab⁻¹+ba⁻¹); self_dual_loop_sign (lean.ref) gives the rescaling (c' = u⁻¹c, loop unchanged) and a = A, b = -A⁻¹ ⇒ loop = -ν(A²+A⁻²). Hand-checked: snake on e0,e1 forces exactly these entries."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "3759c3fd77a2",
+          "ts": "f5d8aedaa39f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:38:16.838Z",
+        "reviewed_sha": "024bbd4c46cfc6df73403ffa24cd47f7771e0d78",
+        "notes": "Entrywise ring identities with explicit unit witnesses; no True/sorry/axiom; compiled v4.24.0 single-threaded, standard axioms only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:38:16.838Z"
+}

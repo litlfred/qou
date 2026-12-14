@@ -6,4 +6,4 @@
 
 By the pigeonhole principle, $\bar{f}_a = \bar{f}_c$ for some $a < c$, so $\bar{f}_{a+k} = \bar{f}_{c+k}$ and the step types repeat with period $c - a$ for all $k \ge 0$. Item 2 of [Syracuse projection](#prop:q-syracuse-lift) gives $P_c = P_a$, and [periodic-orbit classification](#prop:balanced-holonomy-exclusion) restricts $P_a$ to the three listed cycles.
 
-*Item 2* is the contrapositive of Item 1 combined with Item 3 of [Syracuse projection](#prop:q-syracuse-lift). $\square$
+*Item 2* is the contrapositive of Item 1 combined with Item 3 of [Syracuse projection](#prop:q-syracuse-lift), which together give an unbounded exponent support and a Syracuse trajectory that never repeats a value. That trajectory is also unbounded: an integer sequence confined to $[-B, B]$ takes at most $2B + 1$ values, so by the pigeonhole principle two of its terms coincide, and since each Syracuse value determines the next, the trajectory would be eventually periodic from the first of them. $\square$

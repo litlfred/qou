@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-ns-kummer-specialisation",
+  "@id": "papers/quantum-observable-universe/blocks/conj-ns-kummer-specialisation",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:ns-kummer-specialisation",
-  "kind": "proposition",
+  "label": "conj:ns-kummer-specialisation",
+  "kind": "conjecture",
   "title": "Kummer specialisation: the NS obstruction survives $q = 1$ for $\\gcd(\\chi(A), n) \\neq n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",

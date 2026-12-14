@@ -5,6 +5,7 @@ export default table({
   uses: ["conj:q-beta-spectral-bridge"],
   tags: ["extracted-table"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Regenerated from q-beta-spectral-bridge.witness.json after the second-row readout correction (owner ruling 2026-12-11). Rows for the retired first-column readout are kept and labelled. The 2026-09-05 caveats below describe the earlier table." },
     {
       kind: "caveat",
       date: "2026-09-05",

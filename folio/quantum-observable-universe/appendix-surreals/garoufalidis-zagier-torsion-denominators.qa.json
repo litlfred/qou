@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f508d0775209",
+          "ts": "a679590659e1",
+          "lean": "952a10cff657",
+          "lean_statement": "f67b68e115aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:38.912Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "garoufalidis_zagier_torsion_denominators (QOU/Core/GaroufalidisZagierTorsionDenominators.lean) proves all three parts as exact finite arithmetic in QuadThree Q / Q: omega_k = z_k u^k with z_k > 0 for k=1..9, the 2/24+9/24 split, reduced den(24^k z_k) = table and coprime to 6, (2m)! z_{2m} integers, the exponential recurrence giving A301732/A301733 in lowest terms, and the A2=697 iff z2=1/2 equivalence; this matches the narrative's declared scope (finite verification on the stored published loop values, k<=9). Sorry-free, standard axioms. Minor: omega_9 is stored in this module, not in the cited all-orders-saddle block as the statement's prose implies."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:54:38.912Z"
+}

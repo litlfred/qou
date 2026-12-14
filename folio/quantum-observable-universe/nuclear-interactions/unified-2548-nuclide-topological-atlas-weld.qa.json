@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f6e1ba2efdfc",
+          "ts": "6bbaca928761",
+          "lean": "79fd2f6288c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:w8a5-atlas-weld",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T22:12:30.321Z",
+        "reviewed_sha": "f3abb1413d4a7585e12b237e53a594bafb2b8e8c",
+        "notes": "Verified 1-to-1 structural correspondence between Items 1-4 of thm:unified-2548-nuclide-topological-atlas-weld / prf:unified-2548-nuclide-topological-atlas-weld and QOU.Nuclear.UnifiedTopologicalAtlasWeld.unified_topological_atlas_weld_package (Stage T2, 0 sorry, 0 custom axioms)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T22:12:30.321Z"
+}

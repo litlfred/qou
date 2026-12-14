@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3634ac1c9137",
+          "ts": "1f7f78604220",
+          "lean": "b644556562e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T04:27:57.313Z",
+        "reviewed_sha": "085152b4dd6a8cff52d087d024d53ae0728f5207",
+        "evidence": "Item 1 = force4_eq_su4_plus_split (any R-algebra); item 2 = trace_force4_pn / trace_phys_pn / trace_force4_like / trace_phys_like on explicit Kronecker matrices (tLike = 1); item 3 = channel_split under the cleared mean-weight hypotheses 2 tr(1-st) w = tr F4, the reading the statement names as an assumption. Arithmetic re-derived by hand. Module + sibling compile rc=0, 0 sorry.",
+        "notes": "Commentary on SU(4) Casimir / T(T+4) shape is explicitly outside the proposition. Strangler: new module is post-transcription T4 (Matrix) under QOU/Nuclear, a NEW pre-transcription crossing -> PR held."
+      },
+      {
+        "field_hash": {
+          "md": "3634ac1c9137",
+          "ts": "7238cd6fb43b",
+          "lean": "b644556562e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:21:16.353Z",
+        "reviewed_sha": "4026759da55283ca14b7e224a9e4b9387d261bd6",
+        "evidence": "Re-review of the restated head 4026759 (no Matrix). Item 1 = force4_eq_su4_plus_split in any R-algebra (axioms propext, Quot.sound). Item 2: traces are fixed-point counts (fixCount), multiplicative on product bases (fixCount_prodMap); trace_force4_pn = 12V10+4V01, trace_phys_pn = 8, trace_force4_like = 4V01, trace_phys_like = 2, matching the narrative's counts (spin swap fixes 2 of 4, iso swap fixes 0 of 2). Item 3 = channel_split from the cleared mean-weight hypotheses, linear combinations only. Arithmetic re-derived by hand. Module and sibling compiled lean-direct rc=0, 0 sorry. The trace-as-count step is a definition (trForce4/trPhys expand tr by linearity), and the narrative proof states exactly that step.",
+        "notes": "SU(4)/T(T+4) commentary after the items is cited (wigner1937) and marked as outside the proposition. KG check PASS at 4026759."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:21:16.353Z"
+}

@@ -4,6 +4,8 @@ import Mathlib.Combinatorics.Enumerative.Partition
 import Mathlib.Data.Multiset.Sort
 import HeckeTemperleyLieb.QIntegerCanonical
 
+set_option autoImplicit false
+
 /-!
 # Level-2 SU(2) Verlinde witness at a primitive 8th root of unity
 
@@ -264,11 +266,22 @@ def wenzlAnnihilatorHolds {n : ℕ} (chi_lambda_at_zeta : Nat.Partition n → R)
   ∀ p : Nat.Partition n, ¬ IsTwoEllDiagram 4 p → chi_lambda_at_zeta p = 0
 
 /-- **The three level-2 witness identities together** (`prop:zeta8-witness-level2-su2`):
-    `(ζ; ζ)_7 = 8`, `ζ^k ≠ 1` for `1 ≤ k ≤ 7`, and `[4]_ζ = 0`. -/
+    1. `(ζ; ζ)_7 = 8`,
+    2. `ζ^k ≠ 1` for `1 ≤ k ≤ 7` and every `R`-algebra element `σ` satisfying the
+       Hecke relation `σ² = (ζ − ζ⁻¹)σ + 1` with a character `φ(σ) = ζ` (in particular
+       `σ_i ∈ H_n(ζ)` for `n ≥ 2`) has multiplicative order `8`,
+    3. `[4]_ζ = 0`. -/
 -- Ref: [wenzl1988] §2; [washington1997] Ch. 2
 theorem zeta8_witness (hζ : IsPrimitiveRoot ζ 8) :
-    qPoch ζ 7 = (8 : R) ∧ (∀ k : ℕ, 1 ≤ k → k ≤ 7 → ζ ^ k ≠ 1) ∧ qInt ζ 4 = 0 :=
-  ⟨qPoch_seven_eq_eight hζ, fun k h1 h7 => zeta_pow_ne_one hζ k h1 (by omega),
+    qPoch ζ 7 = (8 : R) ∧
+    ((∀ k : ℕ, 1 ≤ k → k ≤ 7 → ζ ^ k ≠ 1) ∧
+      ∀ {A : Type} [Ring A] [Algebra R A] (σ : A),
+        σ * σ = algebraMap R A (ζ - ζ⁻¹) * σ + 1 →
+        ∀ (φ : A →ₐ[R] R), φ σ = ζ → orderOf σ = 8) ∧
+    qInt ζ 4 = 0 :=
+  ⟨qPoch_seven_eq_eight hζ,
+    ⟨fun k h1 h7 => zeta_pow_ne_one hζ k h1 (by omega),
+      fun σ hσ φ hφ => hecke_generator_orderOf hζ σ hσ φ hφ⟩,
     qInt_four_eq_zero hζ⟩
 
 end QOU.BraidKnot.Zeta8Witness

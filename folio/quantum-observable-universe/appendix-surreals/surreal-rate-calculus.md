@@ -1,12 +1,4 @@
-**Conditional on
-[q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$](#conj:q-aubin-lions),
-[Counter-example to Navier--Stokes regularity via $q \to 1$ degeneration](#conj:ns-counterexample),
-[Critical exponent of the enstrophy divergence at $q = 1$](#conj:critical-exponent),
-[Smoothness through the brane tower and obstruction level](#def:blowup-yekutieli),
-and
-[Regularity breakdown at $q = 1$: the classical limit as a phase transition](#conj:regularity-breakdown).**
-
-*Let $\varepsilon = 1/\omega > 0$ be the :refterm[Reeb infinitesimal]{#reeb-epsilon}, $q = 1 + \varepsilon$, and let $\Delta_q \asymp \tfrac{1}{2}\varepsilon^3$ (mass gap) and $\Omega_q \asymp \varepsilon^{-1}$ (Reeb period) be the classical-limit scalings of [collapse of the quantum gap](#thm:quantum-gap-collapse). In $\mathbb{R}(\varepsilon)$ the following strict inequalities hold:*
+*Let $\varepsilon = 1/\omega > 0$ be the :refterm[Reeb infinitesimal]{#reeb-epsilon}, $q = 1 + \varepsilon$, and let $\Delta_q \asymp \tfrac{1}{2}\varepsilon^3$ (mass gap) and $\Omega_q \asymp \varepsilon^{-1}$ (Reeb period) be the classical-limit scalings of [collapse of the quantum gap](#thm:quantum-gap-collapse), read as two-sided bounds with standard real constants: $c_1\varepsilon^3 \le \Delta_q \le C_1\varepsilon^3$ and $c_2\varepsilon^{-1} \le \Omega_q \le C_2\varepsilon^{-1}$ with $0 < c_1 \le C_1$ and $0 < c_2 \le C_2$. In $\mathbb{R}(\varepsilon)$, and in any ordered field extending $\mathbb{R}$ in which $\varepsilon$ is a positive infinitesimal, the following strict inequalities hold:*
 
 $$
   \Delta_q > 0, \qquad \Omega_q > 0, \qquad \Delta_q < \lambda < \Omega_q, \qquad \delta^2\,\Omega_q > \Delta_q
@@ -21,4 +13,5 @@ $$
 4. *Squeeze (see
    [surreal squeeze](#lem:surreal-squeeze)):*
    *for every standard real $\delta > 0$, $\delta^2 \cdot \Omega_q > \Delta_q$
-   strictly in $\mathbb{R}(\varepsilon)$.*
+   strictly in $\mathbb{R}(\varepsilon)$; hence $\Delta_q < E(\delta)$ for any
+   rogue-zero cost with $E(\delta) \ge \delta^2\,\Omega_q$.*

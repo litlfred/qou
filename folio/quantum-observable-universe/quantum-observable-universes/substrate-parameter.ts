@@ -7,12 +7,18 @@ export default definition({
   cites: ["lusztig1993"],
   title: "Aether parameter",
   tags: ["substrate", "deformation", "fibre-coordinate"],
-  lean: { ref: "qou:QOU.AetherParameter",
+  lean: { ref: "qou:QOU.AetherParameterRing.aether_parameter_ring",
     validation: "leanok",
   },
-  uses: ["def:categorical-reeb"],
+  uses: ["def:rigid-monoidal-category"],
   examples: ["ex:aether-parameter-su2"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-10",
+      body:
+        "Re-based at ring level (owner card 2026-12-10, \"Follow-up PR now (Recommended)\" on re-basing def:aether-parameter as a unit q with any vertical splitting). The contact projection of the Reeb generator and the archimedean value q0 are realisations, in rem:aether-parameter-limits-and-lusztig. Ring-level Lean: QOU/Core/AetherParameterRing.lean (aether_parameter_ring, reusing QOU.QExtDeriv.dq_universal). Cone before 14 (through thm:su2-emergence), after 3.",
+    },
     {
       kind: "note",
       date: "2026-11-24",

@@ -1,4 +1,4 @@
-The whole shell structure comes from one $2 \times 2$ matrix. Its powers describe successive shells, and the powers of a $2 \times 2$ matrix are controlled by its characteristic polynomial. Here that polynomial is the Hecke relation itself, so its roots are the Hecke eigenvalues $q$ and $-q^{-1}$, and the three-term recurrence is the Hecke relation applied to $T^n$. Throughout we take $q > 1$, which is what separates the two eigenvalues in size. The physical reading of $\hat{V}(n,q)$ as a shell energy is conditional on the [Borromean quark model](#def:borromean-quark); the algebra below is not.
+The whole shell structure comes from one $2 \times 2$ matrix. Its powers describe successive shells, and the powers of a $2 \times 2$ matrix are controlled by its characteristic polynomial. Here that polynomial is the Hecke relation itself, so its roots are the Hecke eigenvalues $q$ and $-q^{-1}$, and the three-term recurrence is the Hecke relation applied to $T^n$. Throughout, $q > 1$, which is what separates the two eigenvalues in size. The physical reading of $\hat{V}(n,q)$ as a shell energy is conditional on the [Borromean quark model](#def:borromean-quark); the algebra below is not.
 
 **Eigenvalues.** The [transfer matrix](#def:transfer-matrix-operator) $T = T_{\gamma e}$ has trace $h = q - q^{-1}$ and determinant $-1$, so its characteristic polynomial is $\lambda^2 - h\lambda - 1$. The discriminant is $h^2 + 4 = (q + q^{-1})^2$, a perfect square, which is why the roots are exact: $\lambda_+ = q$ and $\lambda_- = -q^{-1}$. For $q > 1$ these satisfy $|\lambda_+| > 1 > |\lambda_-|$, and they are distinct, so $T$ is diagonalisable.
 
@@ -14,7 +14,7 @@ $$
   \hat{V}(n+1, q) = (q - q^{-1})\,\hat{V}(n, q) + \hat{V}(n-1, q).
 $$
 
-The initial values follow from $T^0 = \mathbb{I}$ and $T^1 = T$: $\hat{V}(0, q) = z$ and $\hat{V}(1, q) = z h + 1$. A second-order recurrence with these two values determines every $\hat{V}(n,q)$.
+The initial values follow from $T^0 = \mathbb{I}$ and $T^1 = T$: $\hat{V}(0, q) = z$ and $\hat{V}(1, q) = z h + 1$. (Since $T$ is symmetric with second row $(1, 0)$, $(0,1)\,T^{n+1} = (1,0)\,T^n$, so $\hat{V}(n,q)$ is also the second-row Markov readout $z\,(T^{n+1})_{21} + (T^{n+1})_{22}$ of $n+1$ crossings; the recurrence is the same under this shift.) A second-order recurrence with these two values determines every $\hat{V}(n,q)$.
 
 **Closed form and growth.** Diagonalising $T$ with eigenvectors $(\lambda_\pm, 1)$ gives $(T^n)_{11} = (\lambda_+^{n+1} - \lambda_-^{n+1})/(\lambda_+ - \lambda_-)$ and $(T^n)_{21} = (\lambda_+^n - \lambda_-^n)/(\lambda_+ - \lambda_-)$, and therefore
 

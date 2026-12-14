@@ -5,20 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-dilog-pentagon-is-associator",
+  "@id": "papers/quantum-observable-universe/blocks/conj-dilog-pentagon-is-associator",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:dilog-pentagon-is-associator",
-  "kind": "proposition",
-  "title": "The pentagon coherence is equivalent to being a $q$-dilogarithm",
+  "label": "conj:dilog-pentagon-is-associator",
+  "kind": "conjecture",
+  "title": "The pentagon coherence descends to the $q$-dilogarithm five-term relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists"
-  ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-dilog-pentagon-is-associator"
   ],
   "cites": [
     "references/faddeev_kashaev1994",
@@ -28,9 +25,9 @@
     "dilogarithm",
     "pentagon-identity",
     "associator",
-    "monoidal"
+    "monoidal",
+    "conditional"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.DilogPentagonAssociator.pentagon_iff_isDilog",
   "text": "dilog-pentagon-is-associator.md",
   "provenance": "authored"
 }

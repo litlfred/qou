@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tetrahedral-drift-sweedler-mean-and-euler-operator",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tetrahedral-drift-sweedler-mean-and-euler-operator",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "quantum-pressure",
+    "laurent-polynomial"
+  ],
+  "text": "tetrahedral-drift-sweedler-mean-and-euler-operator-proof.md",
+  "provenance": "authored"
+}
