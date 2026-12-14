@@ -24,6 +24,6 @@ theorem block_statement {R : Type*} [CommRing R] [IsDomain R]
     (q qInv : R) (h : q * qInv = 1) (hq : qInv ^ 2 ≠ 1) :
     M2.mul (M2.mul (vertex (qInv ^ 2) (q ^ 2)) (vertex (qInv ^ 2) (q ^ 2)))
         (vertex (qInv ^ 2) (q ^ 2)) ≠ M2.one :=
-  (balanced_writhe_neutral_state_package q qInv h hq).2.2.2
+  (balanced_writhe_neutral_state_package q qInv h hq).2.2.2.2.2
 
 end QOU.StandardModel.BalancedWritheNeutralStateBlock

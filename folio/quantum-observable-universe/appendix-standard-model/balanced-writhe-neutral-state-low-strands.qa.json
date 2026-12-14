@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e56a0980d5f4",
+          "ts": "b18af511e617",
+          "lean": "e04d0a5795d0",
+          "lean_statement": "5fbd388db628"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sm-row36-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:09:34.171Z",
+        "reviewed_sha": "bc51a30c4a53691bbba89af8c7ce0d65be5209c1",
+        "evidence": "Read the statement, the narrative proof and QOU/StandardModel/BalancedWritheNeutralState.lean. Item 1 = writhe_eq_zero_of_char_eq_one with trivial_char_hecke_quadratic (Lean over any group/ring with a non-torsion unit; the narrative's Z[q,q^-1] is an instance). Item 2 = two_strand_kernel_trivial (writhe 0 means sigma_0^0; split closure is the narrative's one-line step). Item 3 = burau_braid, burau_quadratic, hecke_rescale (relations of H_3(q) for q s_i with t = qInv^2) and vertex_cube_ne_one (bottom-right entry of V^3 - 1 is -(t-1)^2 tInv^3). Purity is a remark in the proof, explicitly not part of the proposition; the all-three-strand case is cited elsewhere, not claimed. Statement and Lean say the same thing."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T14:09:34.171Z"
+}

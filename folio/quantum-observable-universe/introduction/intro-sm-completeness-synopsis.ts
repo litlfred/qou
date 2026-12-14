@@ -57,6 +57,7 @@ export default prose({
     "thm:post-landing-sm-class-discharges",
   ],
   cites: [
+    "magnus-peluso1969",
     "codata2022",
     "pdg2024",
     "madelung1927",

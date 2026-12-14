@@ -23,6 +23,7 @@ export default conjecture({
     "lohitsiri-tong2020-hypercharge-flt",
     "pdg2024",
     "bharathram-birman-brendle2026",
+    "magnus-peluso1969",
   ],
   computation: {
     engine: "mpmath",

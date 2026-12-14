@@ -98,12 +98,12 @@ end Writhe
 
 /-! ## 2. Two strands -/
 
-/-- On two strands a word is `σ₀^k`. If `q` has infinite order and `σ₀^k` lies in the Hecke
-kernel, seen through the one-dimensional representation `σ₀ ↦ q`, then `k = 0`: the class is the
-identity, whose closure is the split two-component unlink. -/
+/-- On two strands a word in `σ₀^{±1}` represents `σ₀^(writhe)`. If its image under `σ₀ ↦ u` is
+`1` and `u` has infinite order, its writhe is `0`: it is the identity of `B₂`, whose closure is
+the split two-component unlink. -/
 theorem two_strand_kernel_trivial {M : Type*} [Group M] (u : M)
-    (hu : ∀ k : ℤ, u ^ k = 1 → k = 0) (k : ℤ) (h : u ^ k = 1) : k = 0 :=
-  hu k h
+    (hu : ∀ k : ℤ, u ^ k = 1 → k = 0) (w : List Bool) (h : wordChar u w = 1) : writhe w = 0 :=
+  writhe_eq_zero_of_char_eq_one u hu w h
 
 /-! ## 3. Three strands: the reduced Burau representation of `H_3(q)`
 
@@ -230,12 +230,17 @@ end Burau
 
 open M2
 
-/-- Row 36 on two and three strands, bundled: the Burau matrices are a representation of
-`H_3(q)` after rescaling, the vertex cube is not in its kernel when `t ≠ 1`, and a two-strand
-kernel word has exponent `0`. -/
+/-- Row 36 on two and three strands, bundled: (1) a word in the kernel of the one-dimensional
+representation `T_i ↦ q` (a representation of `H_n(q)`) has writhe `0` when `q` has infinite
+order, which on two strands says the word is `σ₀^0`; (2) the rescaled Burau matrices satisfy the
+braid and Hecke relations, so they give a representation of `H_3(q)`; (3) the vertex cube is not
+the identity in it when `qInv² ≠ 1`. -/
 theorem balanced_writhe_neutral_state_package {R : Type*} [CommRing R] [IsDomain R]
     (q qInv : R) (h : q * qInv = 1) (hq : qInv ^ 2 ≠ 1) :
-    mul (mul (s₀ (qInv ^ 2)) (s₁ (qInv ^ 2))) (s₀ (qInv ^ 2))
+    q * q = (q - qInv) * q + 1 ∧
+      (∀ u : Rˣ, (u : R) = q → (∀ k : ℤ, u ^ k = 1 → k = 0) →
+        ∀ w : List Bool, wordChar u w = 1 → writhe w = 0) ∧
+      mul (mul (s₀ (qInv ^ 2)) (s₁ (qInv ^ 2))) (s₀ (qInv ^ 2))
         = mul (mul (s₁ (qInv ^ 2)) (s₀ (qInv ^ 2))) (s₁ (qInv ^ 2)) ∧
       mul (smul q (s₀ (qInv ^ 2))) (smul q (s₀ (qInv ^ 2)))
         = lin (q - qInv) (smul q (s₀ (qInv ^ 2))) 1 ∧
@@ -244,7 +249,9 @@ theorem balanced_writhe_neutral_state_package {R : Type*} [CommRing R] [IsDomain
       mul (mul (vertex (qInv ^ 2) (q ^ 2)) (vertex (qInv ^ 2) (q ^ 2))) (vertex (qInv ^ 2) (q ^ 2))
         ≠ one := by
   have hinv : qInv ^ 2 * q ^ 2 = 1 := by linear_combination (q * qInv + 1) * h
-  exact ⟨burau_braid _, hecke_rescale q qInv h _ (burau_quadratic₀ _),
+  exact ⟨trivial_char_hecke_quadratic q qInv h,
+    fun u _ hu w hw => writhe_eq_zero_of_char_eq_one u hu w hw,
+    burau_braid _, hecke_rescale q qInv h _ (burau_quadratic₀ _),
     hecke_rescale q qInv h _ (burau_quadratic₁ _), vertex_cube_ne_one _ _ hinv hq⟩
 
 end QOU.StandardModel.BalancedWritheNeutralState
