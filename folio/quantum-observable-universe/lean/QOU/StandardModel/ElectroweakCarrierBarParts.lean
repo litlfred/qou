@@ -160,4 +160,15 @@ theorem carrier_quad_bar_odd (h : HeckeScalars R) {s₀ s₁ s₃ s₅ : R}
   linear_combination c0 * (t * D1) * (t * D3) * (t * D5) + c1 * (a * x) * (t * D3) * (t * D5) +
     c3 * (a * x) * (b * y) * (t * D5) + c5 * (a * x) * (b * y) * (c * z)
 
+/-- **No twist gives the `1/2`.** Every braid and twist quantity of the tree (`σ`, `σ⁻¹`, the full
+twist `q^{2κ}`, `[2k]_q`) lives in a ring with the specialisation `q ↦ 1` to `ℤ` (for example
+`ℤ[q, q⁻¹]` or the Hecke algebra over it, via the augmentation). In any such ring `2` is not a
+unit, so the factor `1/2` of the tree prefactor `q/2` cannot be a braid or twist quantity. -/
+theorem two_not_isUnit_of_hom_int {A : Type*} [CommRing A] (f : A →+* ℤ) :
+    ¬ IsUnit (2 : A) := by
+  intro h
+  have h2 := h.map f
+  rw [map_ofNat] at h2
+  exact absurd (Int.isUnit_iff.mp h2) (by norm_num)
+
 end QOU.StandardModel.ElectroweakCarrierBarParts
