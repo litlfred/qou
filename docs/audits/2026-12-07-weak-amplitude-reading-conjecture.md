@@ -41,13 +41,14 @@ open part of structural gap 2 and is not attacked here. What was left for this b
 ## 2. The reading, stated as a conjecture
 
 Lean: `QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace`
-(`lean/QOU/Nuclear/WeakAmplitudeWeightTrace.lean`), stated on `End_R(W)` for any `R`-module `W`,
-with no coordinates (matrix-to-End strangler, 2026-12-14). Its five fields are the reading:
+(`lean/QOU/Nuclear/WeakAmplitudeWeightTrace.lean`), stated on any `R`-algebra `A` (the sector algebra `End(W)` is the intended one),
+with no coordinates and no module structure (matrix-to-End strangler, case 1, 2026-12-14). The
+state `φ : A → R` carries its homogeneity law as a field. Its six fields are the reading:
 
 | Field | Content | Source of the field |
 |---|---|---|
 | `cartan_proton`, `cartan_neutron` | `K^{⊗3}` acts as `q` on `W_p = (2,1)` and as `q⁻¹` on `W_n = (1,2)` | Cartan weights of the two sectors |
-| `state_tracial`, `state_unital` | the sector reading `φ` is a state on `End(W)`: linear, `φ(AB) = φ(BA)`, `φ(1) = 1` | per-state ruling, owner 2026-12-05 01:43Z |
+| `state_smul`, `state_tracial`, `state_unital` | the sector reading `φ` is a state on `End(W)`: linear, `φ(AB) = φ(BA)`, `φ(1) = 1` | per-state ruling, owner 2026-12-05 01:43Z |
 | `amplitude_eq` | `ε = φ(K^{⊗3} M_n) − φ(K^{⊗3} M_p)` | N33 (owner 2026-12-04), convention D |
 
 The selected elements `M_p = V³|_{W_p}`, `M_n = V³|_{W_n}` (C2, reading 3, ruled; transported to
@@ -55,10 +56,11 @@ all `k` in `2026-12-04-flavour-c1-labelled-trace.md` §6) are parameters of the 
 about the coordinate realisation `W = R³` are proved on main and enter the theorems below as
 hypotheses, not as fields: the state is `tr/3` (`BetaReadingNormalisation.sector_state_eq`), and
 `tr V³ = −P(q)q⁻⁶` on both weight spaces (`NucleonWeightSpaceTwoTerm.trace_borromeanV3A/B`).
-Keeping that step out of the module keeps `Matrix` out of it (matrix-use ratchet).
+Keeping that step out of the module keeps `Matrix` and `Module` out of it (matrix-use and
+pre-transcription ratchets).
 
 No normaliser, no unit and no vertex factor is a field. The class is inhabited
-(`toyInstance`, on `End(ℚ³)` at `q = 2`, with `ε = −1 ≠ 0`, `toy_amplitude`), and C3 (R2) is
+(`toyInstance`, on the one-dimensional sector `ℚ` at `q = 2`, with `ε = −1 ≠ 0`, `toy_amplitude`), and C3 (R2) is
 inhabited beside it (`toySplitScale`), so neither is vacuous.
 
 ### Proposed conjecture block (proposal only, not applied)
@@ -100,7 +102,7 @@ All in namespace `QOU.Nuclear.WeakAmplitude`. Commutative ring unless stated; `q
 | θ (`q ↦ −q`) leaves `o`, hence `(1+o)^k`, unchanged for every `k` | `theta_blind` |
 | Ordered ring, `q > 1`: `(1+o)^k = (1−o)^k` forces `k = 0` (no division used) | `handed_invariant_forces_zero` |
 | Premise R (a static factor on a nonzero bar-odd functional keeps it bar-odd) and `G = (1+o)^{−k}` force `k = 0` | `premiseR_forces_exponent_zero` |
-| Non-vacuity: instance on `End(ℚ³)`, `q = 2`; `ε = −1 ≠ 0`; C3 (R2) inhabited | `toyInstance`, `toy_amplitude`, `toy_amplitude_ne_zero`, `toySplitScale` |
+| Non-vacuity: instance on the one-dimensional sector `ℚ`, `q = 2`; `ε = −1 ≠ 0`; C3 (R2) inhabited | `toyInstance`, `toy_amplitude`, `toy_amplitude_ne_zero`, `toySplitScale` |
 
 Imports reused: `BetaReadingNormalisation.sector_state_eq` (tracial unital states on `End(W)`
 divide by `dim W`), `NeutronStaticReading.static_factor_bar_invariant`,
