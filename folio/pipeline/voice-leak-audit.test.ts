@@ -267,3 +267,67 @@ describe("owner default 2/3, 2026-12-14 (companion remark, data tables, intros b
     }
   });
 });
+
+describe("owner card 2026-12-14 23:42Z (checker fixes for subsection intros)", () => {
+  const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = require("node:fs");
+  const { join, relative } = require("node:path");
+  const { audit } = require("./voice-leak-audit");
+  const run = async (manifest: string, blocks: [string, string, string][]) => {
+    const tmp = mkdtempSync(join(process.cwd(), "folio/.tmp-ssec-test-"));
+    try {
+      mkdirSync(join(tmp, "ch"), { recursive: true });
+      const base = tmp.split("/").pop()!;
+      writeFileSync(join(tmp, `${base}.ts`), `export default { chapters: [{ dir: "ch" }] };\n`);
+      writeFileSync(join(tmp, "ch/ch.ts"), `export default ${manifest};\n`);
+      for (const [n, ts, md] of blocks) {
+        writeFileSync(join(tmp, `ch/${n}.ts`), `export default ${ts};\n`);
+        writeFileSync(join(tmp, `ch/${n}.md`), md + "\n");
+      }
+      const syn = await audit(relative(process.cwd(), tmp), new Set(["L4"]));
+      return syn.reports.flatMap((r: any) => r.hits.map((h: any) => `${r.file.split("/").pop()}->${h.text}`)).sort();
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  };
+  it("1. an ssec opening intro may point ahead within its subsection only", async () => {
+    expect(await run(`{ sections: [
+        { label: "ssec:a", blocks: ["a0", "a1"] },
+        { label: "ssec:b", blocks: ["b-intro", "b1", "b2-intro", "b3"] },
+        { label: "ssec:c", blocks: ["c1"] }] }`, [
+      ["a0", `{ label: "rem:a0" }`, "Clean."],
+      ["a1", `{ label: "rem:a1" }`, "Clean."],
+      ["b-intro", `{ label: "ssec:b", meta: { position: "opening" } }`, "Builds [b3](#conj:b3); then [c1](#thm:c1)."],
+      ["b1", `{ label: "rem:b1" }`, "Not an intro: [b3](#conj:b3)."],
+      ["b2-intro", `{ label: "prose:b2" }`, "Second intro mid-subsection: [b3](#conj:b3)."],
+      ["b3", `{ label: "conj:b3" }`, "Clean."],
+      ["c1", `{ label: "thm:c1" }`, "Clean."],
+    ])).toEqual(["b-intro.md->thm:c1", "b1.md->conj:b3", "b2-intro.md->conj:b3"]);
+  });
+  it("2. a section intro after the chapter's opening intro opens its section; others do not", async () => {
+    expect(await run(`{ sections: [
+        { label: "sec:net", blocks: ["ch-intro", "regimes-intro", "net-intro", "other-intro", "t"] }] }`, [
+      ["ch-intro", `{ label: "sec:ch-intro", meta: { position: "opening" } }`, "Clean."],
+      ["regimes-intro", `{ label: "sec:regimes" }`, "Not named after the section: [t](#thm:t)."],
+      ["net-intro", `{ label: "sec:net-preamble" }`, "This section reaches [t](#thm:t)."],
+      ["other-intro", `{ label: "sec:other" }`, "Not named after it either: [t](#thm:t)."],
+      ["t", `{ label: "thm:t" }`, "Clean."],
+    ])).toEqual(["other-intro.md->thm:t", "regimes-intro.md->thm:t"]);
+    // named after its section, but a non-intro block comes first: mid-section, still flagged
+    expect(await run(`{ sections: [
+        { label: "sec:net", blocks: ["ch-intro", "x", "net-intro", "t"] }] }`, [
+      ["ch-intro", `{ label: "sec:ch-intro", meta: { position: "opening" } }`, "Clean."],
+      ["x", `{ label: "rem:x" }`, "Clean."],
+      ["net-intro", `{ label: "sec:net-preamble" }`, "Mid-section: [t](#thm:t)."],
+      ["t", `{ label: "thm:t" }`, "Clean."],
+    ])).toEqual(["net-intro.md->thm:t"]);
+  });
+  it("3. a figure and its own simulator may link each other; other displays may not", async () => {
+    expect(await run(`{ sections: [
+        { label: "sec:a", blocks: ["net-depth2-figure", "net-sim", "other-figure", "netx-sim"] }] }`, [
+      ["net-depth2-figure", `{ label: "fig:net-depth2" }`, "Try [the simulator](#sim:net); not [other](#fig:other)."],
+      ["net-sim", `{ label: "sim:net" }`, "Clean."],
+      ["other-figure", `{ label: "fig:other" }`, "Not a sibling: [netx](#sim:netx)."],
+      ["netx-sim", `{ label: "sim:netx" }`, "Clean."],
+    ])).toEqual(["net-depth2-figure.md->fig:other", "other-figure.md->sim:netx"]);
+  });
+});
