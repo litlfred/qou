@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:50:11Z
+updated_at: 2026-12-14T23:51:21Z
 parent: qou-swrm
 ---
 
@@ -49,3 +49,5 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 - 2026-12-14 23:50Z batch B final: before 526 open (513 todo + 13 open); after 514 open, 12 completed (the 10 in the earlier batch-B line + qou-w1tz wiring verified on main, qou-xuic literature check: the e₂ residue is not in Gorbounov–Talalaev 2019 or Bychkov–Kazakov–Talalaev 2021), 0 scrapped. qou-vyij handed to thread 'Validate the Lean build and slim its site HTML'. PRs 0, cards 0. Not attempted: qou-8s7o (57-axiom External bucket re-check, large), qou-si72; the rest of the batch is Lean/math work that needs an owner card per item. (The earlier batch-B line stamped 23:58Z was written at 23:46Z.)
 - 2026-12-14 batch D (thread 'Drain the stability backlog chores'), first pass: 186 todo at start. Closed on evidence 5 (ommr, j50l, qphb, bes8, bs8k); scrapped as superseded 1 (q1tk); claimed 1 (ldcp, in PR #14483); re-measured and left open 2 (a3l1, trt3). PR #14483 (issue #14478): Lean direct-build search path + producer Tool list regen, tooling only. 120 of the 186 are math (witness, Lean, compute) and stay todo unless the owner asks. The 33 migration stories (CONTENT/REST/TOOLS/LEANNODES/SKILLS2/TARGET) were found owner-gated on 2026-11-21 and are unchanged.
+
+• 2026-12-15 00:20Z batch C reconcile pass done (scope now unfiled 346 + Exposition 196 = 542 rows; Physics and SM closure rows handed to thread 'Reconcile conjecture and Lean foundation beans' at its request). Before: 542 todo. After: 57 completed with evidence, 9 scrapped as duplicates, 476 todo (410 math, 66 non-math). Main evidence: 40 result-completeness agreement beans whose blocks now carry a fresh independent pass (result-completeness-ratchet.py reports 14 findings corpus-wide, none of them these blocks); 5 conjectures promoted to propositions with Lean; 5 citation/remark beans now cited; W14 voice waves 2 and 5 at zero L1-L3; gaps fixed on main (A3 measured literals retired, EDM bound removed, rank-5 rfl replaced). Also from the handed-off rows before the split: 3 completed, 1 scrapped. No PRs opened yet; no cards pending.
