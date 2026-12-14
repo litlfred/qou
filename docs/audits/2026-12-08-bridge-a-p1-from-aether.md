@@ -3,7 +3,8 @@
 **Date:** 2026-12-08 · **Base:** main `0c251307f` · bean `qou-xp08` (structural gap 9)
 **Lean:** [`QOU/MassTheory/BridgeAP1FromAether.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAP1FromAether.lean),
 [`QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean),
-[`QOU/MassTheory/BridgeAHeckeNStrand.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeNStrand.lean)
+[`QOU/MassTheory/BridgeAHeckeNStrand.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeNStrand.lean),
+[`QOU/MassTheory/BridgeAAetherInstance.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAAetherInstance.lean)
 (all sorry-free, no new axiom; axioms among `propext, Classical.choice, Quot.sound`)
 **Earlier:** [`2026-12-07-bridge-a-one-postulate.md`](2026-12-07-bridge-a-one-postulate.md) (PR #13161),
 [`2026-11-15-bridge-a2-lagrangian-kz.md`](2026-11-15-bridge-a2-lagrangian-kz.md) §P1,
@@ -127,6 +128,25 @@ theorem for every `n`: a braid group representation on `V^{⊗n}`, factorizing t
 two-body braiding, of two-parameter Hecke type once the fusion rule holds. The postulate class
 of #13161 needs nothing else on this route except a Markov trace (the tower side, §2).
 
+## 2d. Proved: the postulate class has an instance on the aether colimit
+
+All in `QOU.MassTheory.BridgeAAetherInstance`, on `TL_∞ = colim TL_{n+1}(q + q⁻¹)`, `q : Kˣ`.
+#13161 (merged) gave `BridgeAFactorizableAction` a two-eigenvalue toy model. This is the aether.
+
+| Statement | Lean |
+|---|---|
+| the Markov state of any `MarkovTower (q + q⁻¹) ε` is an Ocneanu `MarkovTrace` on `TL_∞`: tower = level images, `gₙ = q − eₙ`, inverse `q⁻¹ − eₙ`, Markov parameters `q − ε`, `q⁻¹ − ε` | `aetherTrace` |
+| the stable braid group `B_∞` (Artin presentation on `ℕ`) satisfies `ArtinBraidRelations` | `BraidInf`, `braidInf_artin` |
+| `B_∞ →* TL_∞ˣ`, `σᵢ ↦ gᵢ` | `monodromyInf`, `monodromyInf_s` |
+| **instance of `BridgeAFactorizableAction`**: monodromy as above, pair embedding `TL_2 → TL_∞` at strands `i, i+1`, one two-body element `g₀`, transport `1`, scalar `1` | `aetherFactorizable` |
+| with `u[2] = 1`, the Levelt–Deligne normal form of the two-body element (derived) | `aether_levelt` |
+| `heckeMonodromy_of_factorizable` applied: `HeckeMonodromy (aetherTrace MT) q ε'` for any shadow with `ε'(q) = 1` | `aether_heckeMonodromy` |
+| non-vacuity: over any field with `[2] ≠ 0`, the `U_q(𝔰𝔩₂)` spin-chain Markov tower gives an instance | closing `example` |
+
+Axioms: `propext, Classical.choice, Quot.sound`. On the aether colimit both cited inputs of #13161
+(Artin, Levelt–Deligne) are proved, and every field of the postulate is constructed. The only
+remaining content of Bridge A is the identification of §4, now split into the sibling items.
+
 ## 3. Cited, not formalised
 
 | Input | Use | Source |
@@ -218,8 +238,6 @@ P1 as given) and no statement identifying the action's `n`-body sector with the 
 ## 7. Not done
 
 * No content block, ACCURACY.md, computation or bean status changed.
-* No `MarkovTrace` instance on `TL_∞`, so no instance of `BridgeAFactorizableAction` yet; that
-  needs #13161 and the `MarkovTower` link of #13152.
 * `𝔰𝔩₃` colour tower and Markov weights (§2b reaches only its Hecke type).
 * No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
   hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
