@@ -15,7 +15,7 @@ This volume covers [Braids and Knots](#chap:path-integrals-braiding), [Quantum N
 | [def:annular-particle-label](#def:annular-particle-label) | Annular particle label (closure in the solid torus) | The Mass Endomorphism | [`QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.InvariantsBeyondMassTrace/QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel) |
 | [def:antiparticle-mass-readout](#def:antiparticle-mass-readout) | Antiparticle mass readout (read at $q^{-1}$) | The Mass Endomorphism | [`QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.InvariantsBeyondMassTrace/QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout) |
 | [def:mass-identity-C](#def:mass-identity-C) | Archimedean realisation: nonabelian multiplicative integration | The Mass Endomorphism | [`QOU.Torsion.MassIdentityC`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.ArchimedeanMassIdentity/QOU.Torsion.MassIdentityC) |
-| [def:bar-involution](#def:bar-involution) | Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | Braids and Knots | `QOU.BraidsAndKnots.BraidKnot.BarInvolution` |
+| [def:bar-involution](#def:bar-involution) | Bar-involution | Braids and Knots | `QOU.BraidsAndKnots.BraidKnot.BarInvolution` |
 | [def:f-bor-borromean-observable](#def:f-bor-borromean-observable) | Borromean categorical observable | Braids and Knots | [`QOU.BraidsAndKnots.F_Bor`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.FBorBorromeanObservable/QOU.BraidsAndKnots.F_Bor) |
 | [def:atomic-mass-gb-nf](#def:atomic-mass-gb-nf) | Categorical density $\rho_K$ | The Mass Endomorphism | [`QOU.BraidKnot.GBNFAlgebra.atomicMassGBNF`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.AtomicMassGbNf/QOU.BraidKnot.GBNFAlgebra.atomicMassGBNF) |
 | [def:curvature-rank](#def:curvature-rank) | Curvature-rank $r(T_w)$ | Braids and Knots | [`QOU.WedderburnMass.curvatureRank`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.CurvatureRank/QOU.WedderburnMass.curvatureRank) |
@@ -41,7 +41,7 @@ This volume covers [Braids and Knots](#chap:path-integrals-braiding), [Quantum N
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | [def:bar-involution](#def:bar-involution) | Braids and Knots |
+| Bar-involution | [def:bar-involution](#def:bar-involution) | Braids and Knots |
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | Braids and Knots |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | Braids and Knots |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | Braids and Knots |

@@ -28,7 +28,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | [def:bar-involution](#def:bar-involution) | [Braids and Knots](#chap:path-integrals-braiding) |
+| Bar-involution | [def:bar-involution](#def:bar-involution) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | [Braids and Knots](#chap:path-integrals-braiding) |
