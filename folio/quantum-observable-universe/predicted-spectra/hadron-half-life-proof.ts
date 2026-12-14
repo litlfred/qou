@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   authorNotes: [
+    { kind: "caveat", date: "2026-12-14", body: "Item 3 (the q-deformed matrix element) now rests on conj:trace-ratio-observable, restated from a proposition on 2026-12-14 (qou-tr27): the factor cancellation is exact, the identification with |M_q|^2 is conjectural." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [half-life comparison](#rem:hadron-half-life-comparison)" },
     { kind: "note", date: "2026-11-21", body: "Two-term ruling (owner card, 2026-11-21 13:30Z; ledger docs/coordination/owner-rulings.md): the two-term Lagrangian trace covers the beta-decay half-life rate. Item 1 now carries W_2 = t_1 + c_em t_2. Lean QOU.QBeta.WeakVertexTwoTerm derives, for N = 3: t_1 = the convention-D closed form (tOne_eq_weakVertexTrace); t_2 = (q kappa_+ + q^-1 kappa_-)(2q^10 + 1)/(2[2]_q^3) for any diagonal charge insertion (tTwo_eq); t_2 = 0 when the three vertex strands carry one charge type (twoTerm_eq_of_uniform); the lepton-on-strand-0 closed form (tTwo_lepton_first). The other colourings in the table come from the probe engine computations/probes/beta_routes_two_term/two_term_engine.py in exact Q(q). Not derived and not chosen: c_em, the strand charges, and the projection (H_3 versus colour-block; audit docs/audits/2026-11-21-beta-routes-two-term-rerun.md section 4). Issue #8822, PR #8838." },
     { kind: "note", date: "2026-11-21", body: "Electron ruling (owner, 2026-11-21; owner chose 'rebuild on sigma_0 sigma_1 sigma_0'): the electron in the beta-decay products is the word e^- = sigma_0 sigma_1 sigma_0 (closure: Hopf link), the positron sigma_0^-1 sigma_1^-1 sigma_0^-1. The 3 + 0 + 7 crossing split is now a braid identity, (sigma_0 sigma_1)^5 = e^- (e^- (sigma_0 sigma_1)^2) in B_3, proved in QOU.BraidKnot.WeakVertexElectronFactor. Issue #8822." },
@@ -12,5 +13,5 @@ export default remark({
   renamedFrom: ["prf:hadron-half-life"],
   interprets: "def:hadron-half-life",
   title: "Decay rate from $q$ and $\\mu_0$",
-  uses: ["def:hadron-half-life", "def:beta-decay-skein", "def:Q-value-transition", "prop:trace-ratio-observable", "thm:markov-trace-factorization", "prop:skein-generation", "lem:pair-skein-mass-formula"],
+  uses: ["def:hadron-half-life", "def:beta-decay-skein", "def:Q-value-transition", "conj:trace-ratio-observable", "thm:markov-trace-factorization", "prop:skein-generation", "lem:pair-skein-mass-formula"],
 });

@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-hadron-half-life",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
     "papers/quantum-observable-universe/blocks/def-Q-value-transition",
-    "papers/quantum-observable-universe/blocks/prop-trace-ratio-observable",
+    "papers/quantum-observable-universe/blocks/conj-trace-ratio-observable",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
     "papers/quantum-observable-universe/blocks/prop-skein-generation",
     "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula"

@@ -16,11 +16,11 @@ $$
 
 This step is exact. It is the telescoping identity: once the factors beyond $p$ agree, the full product equals the truncated one.
 
-**The matrix element.** The proportionality in the proposition identifies the transition matrix element with the Skein amplitude at the beta-decay vertex times the square of this ratio,
+**The matrix element.** The proportionality in the conjecture identifies the transition matrix element with the Skein amplitude at the beta-decay vertex times the square of this ratio,
 
 $$
   |\mathcal{M}_q|^2 = |s_q|^2 \cdot \prod_{i=0}^{p}\left|\frac{\hat{V}_i^{\mathrm{par}}}{\hat{V}_i^{\mathrm{dau}}}\right|^2,
   \qquad s_q = q^{1/2} - q^{-1/2}.
 $$
 
-The vertex factor $|s_q|^2$ does not depend on the nucleus, which is why only proportionality is claimed. The identification itself is the modelling postulate of the proposition: it is motivated by the cancellation above, though $|\mathcal{M}_q|^2$ is not derived from the beta-decay vertex. Given it, the proportionality follows from the reduced product. $\square$
+The vertex factor $|s_q|^2$ does not depend on the nucleus, which is why only proportionality is claimed. The identification itself is the content of the conjecture: it is motivated by the cancellation above, though $|\mathcal{M}_q|^2$ is not derived from the beta-decay vertex. Given it, the proportionality follows from the reduced product. $\square$

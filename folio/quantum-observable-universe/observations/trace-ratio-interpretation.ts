@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:trace-ratio-observable",
+  interprets: "conj:trace-ratio-observable",
   label: "rem:trace-ratio-interpretation",
   title: "Trace ratio computational results and the half-life formula",
   tags: [
@@ -10,5 +10,5 @@ export default remark({
     "matrix-element",
     "interpretation",
   ],
-  uses: ["prop:trace-ratio-observable"],
+  uses: ["conj:trace-ratio-observable"],
 });

@@ -25,7 +25,7 @@ different normalisation. Bean `qou-ix74`.
 > (`sSq q = (√q − 1/√q)²`, and `sSq_eq` says `q + q⁻¹ − 2`), so squaring it
 > gave `s⁴`. A name reading *"s, squared"* was consumed as *"s"*.
 >
-> The rate carries `s²` exactly once. `prf:trace-ratio-observable` states it:
+> The rate carries `s²` exactly once. `rem:trace-ratio-observable-argument` states it:
 > `|ℳ_q|² = |skein_amp|²·|tr(par)/tr(dau)|²` with
 > `skein_amp = q^{1/2} − q^{−1/2}`, *"the Skein amplitude at the beta-decay
 > vertex"*. Nothing else in the rate carries an `s` — `[2]_q` is full-scale,
