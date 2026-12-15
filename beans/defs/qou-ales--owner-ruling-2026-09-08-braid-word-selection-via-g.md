@@ -1,6 +1,5 @@
 ---
 # qou-ales
-$schema: bean/1.0.0
 title: 'OWNER RULING 2026-09-08: braid-word selection via gamma-gamma production + confinement SDP at q0 — no census'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T07:40:02Z
-updated_at: 2026-11-29T10:24:57Z
+updated_at: 2026-12-15T16:02:04Z
 parent: qou-v2om
 ---
 
@@ -307,3 +306,7 @@ The ruled reading 3 has no state argument, so it cannot select different words f
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15: qou-vbyi folded in here
+Owner tap 16:01Z: the deuteron interface-offset item is closed into this bond-rule revisit, since all interface-side routes are proved closed.

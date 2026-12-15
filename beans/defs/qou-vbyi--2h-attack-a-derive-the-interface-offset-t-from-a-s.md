@@ -1,14 +1,13 @@
 ---
 # qou-vbyi
-$schema: bean/1.0.0
 title: '2H ATTACK A: derive the interface offset t from a SPACE index (3S1-3D1 tensor channel) - the only route past the proved flavour-only degeneracy'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T18:37:51Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T16:02:03Z
 parent: qou-10v9
 ---
 
@@ -149,3 +148,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+
+## 2026-12-15: folded into the γγ bond-rule revisit (owner card tap 16:01Z, "Fold it into the bond-rule revisit")
+Every interface-side route is closed with Lean: scalar and separable factor (QOU.QBeta.InterfaceScalar.separable_interface_degenerate), non-separable tensor coupling (QOU.QBeta.TensorCouplingSinglet: singlet untouched, triplet binds harder), species-keyed interfaces (content_keyed_interface_refuted). The one live direction is which γγ bond is selected (qou-ales; epic qou-mfx2 front F2d, owner rulings 2026-11-30). Continue there; do not re-attack interface routes here.
