@@ -427,6 +427,37 @@
       "mirrors": []
     },
     {
+      "ref": "sim:lrd-throat",
+      "title": "Little red dot throat (conditional schematic)",
+      "page": "simulators/lrd_throat.html",
+      "block": "folio/quantum-observable-universe/predicted-spectra/lrd-throat-sim.ts",
+      "uses": [
+        "conj:three-phase-balmer-cutoff",
+        "thm:gabriels-horn-differential-redshift"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Horn to depth $8$ with the three bands",
+          "params": {
+            "X": 8,
+            "mouth": "2",
+            "throat": "7/2"
+          }
+        }
+      ],
+      "url": "simulators/lrd_throat.html?X=8&mouth=2&throat=7%2F2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/lrd_throat/lrd_throat.py"
+      ]
+    },
+    {
       "ref": "sim:multi-level-jet-sum",
       "title": "Multi-level jet-sum visualiser",
       "page": "simulators/multi_level_jet_sum.html",
