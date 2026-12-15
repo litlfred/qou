@@ -11,45 +11,54 @@ dimension.
 
 Strategy: rather than rebuild the column-length duality in that file's `foldl` / `get?` model, we
 **bridge** to the merged `colLen`-based model and reuse the generic `cell_fubini_prod`.  The
-reusable core below is `qHookProd_conj` — the `qBracket`-weighted hook product is
+reusable core below is `hookProd_conj_map` (any hook weight; `qHookProd_conj` is its
 transpose-invariant — proved exactly as the merged `prodHooks_conj` with `qBracket q (·)` wrapping
 the hook.  The remaining bridges (`Partition.conjugate = conj`, `Partition.hookLength = ` the
 `colLen`-hook, `qDim`'s `foldl` ↔ `Finset.prod`) compose this into `qDim_conj`.
 
-Base ring (§7c): a generic `{R : Type*} [Field R]`, the base ring of `qBracket`/`qDim` in
-`QPartitionCombinatorics` (the field is needed only for the division in `[n]_q` and `d_q`; no
-ordering, root or transcendental function is used).  The transpose combinatorics stays in `ℕ`.
-No fit.
+Base ring (§7c): the transpose-invariance is proved ring-free, for any hook weight `f : ℕ → M`
+into a commutative monoid (`hookProd_conj_map`); the transpose combinatorics stays in `ℕ`.  The
+q-statements specialise it at `f = qBracket q`.  They stay at `q : ℝ` only because `qBracket` and
+`qDim` are defined by division in `QPartitionCombinatorics`, a field-bound stack; nothing here is
+archimedean.  No fit.
 -/
 
 namespace QOU.BraidKnot.IdentityI
 
 open Finset QOU.MathlibExt.QPartitionCombinatorics
 
-variable {R : Type*} [Field R]
-
-/-- **The `qBracket`-weighted hook product is transpose-invariant** (reusable core, generic field).
-`∏_c [h_c]_q (λ') = ∏_c [h_c]_q (λ)`, with the hook in the merged `colLen` model.  Proof: identical
-to `prodHooks_conj` with `qBracket q (·)` wrapping the hook — the conjugate's hook at `(r,c)` equals
-`λ`'s hook at `(c,r)` (`colLen_conj` + arm/leg commute), and `cell_fubini_prod` (at the
-multiplicative monoid of `R`) matches the cell sets. -/
-theorem qHookProd_conj (q : R) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+/-- **Any hook-weighted product is transpose-invariant** (ring-free core).
+For any function `f : ℕ → M` into a commutative monoid, `∏_c f(h_c)(λ') = ∏_c f(h_c)(λ)`, with
+the hook in the merged `colLen` model.  Proof: the conjugate's hook at `(r,c)` equals `λ`'s hook
+at `(c,r)` (`colLen_conj` + arm/leg commute), and `cell_fubini_prod` matches the cell sets.
+Nothing about `f` is used, so no ring, field or ordering enters. -/
+theorem hookProd_conj_map {M : Type*} [CommMonoid M] (f : ℕ → M) (l : List ℕ)
+    (hl : l.Sorted (· ≥ ·)) :
     (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
-        qBracket q ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
+        f ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
       = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0),
-          qBracket q (l.getD i 0 - j + (colLen l j - i) - 1) := by
+          f (l.getD i 0 - j + (colLen l j - i) - 1) := by
   rw [conj_length]
   have hL : ∀ r ∈ Finset.range (l.headD 0),
       (∏ c ∈ Finset.range ((conj l).getD r 0),
-        qBracket q ((conj l).getD r 0 - c + (colLen (conj l) c - r) - 1))
+        f ((conj l).getD r 0 - c + (colLen (conj l) c - r) - 1))
         = ∏ c ∈ Finset.range (colLen l r),
-            qBracket q (l.getD c 0 - r + (colLen l r - c) - 1) := by
+            f (l.getD c 0 - r + (colLen l r - c) - 1) := by
     intro r hr
     rw [conj_getD l r (Finset.mem_range.mp hr)]
     apply Finset.prod_congr rfl; intro c _
     rw [colLen_conj l hl c, Nat.add_comm (colLen l r - c) (l.getD c 0 - r)]
   rw [Finset.prod_congr rfl hL,
-    cell_fubini_prod l hl (fun i j => qBracket q (l.getD i 0 - j + (colLen l j - i) - 1))]
+    cell_fubini_prod l hl (fun i j => f (l.getD i 0 - j + (colLen l j - i) - 1))]
+
+/-- **The `qBracket`-weighted hook product is transpose-invariant**: `hookProd_conj_map` at
+`f = qBracket q`. -/
+theorem qHookProd_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+    (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
+        qBracket q ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
+      = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0),
+          qBracket q (l.getD i 0 - j + (colLen l j - i) - 1) :=
+  hookProd_conj_map (qBracket q) l hl
 
 /-! ## Bridge 1 — `Partition.conjugate = conj` (the two models' transpose agree on sorted partitions) -/
 
@@ -161,7 +170,7 @@ theorem foldl_mul_range {M : Type*} [CommMonoid M] (n : ℕ) (f : ℕ → M) :
 
 /-- **`qDim` as a double `Finset.prod`.** Unfold the nested `foldl` denominator into a `Finset`
 double product, with the inner row-length bound normalised to `l.getD i 0` (`getQ_getD`). -/
-theorem qDim_eq_prod (q : R) (l : List ℕ) :
+theorem qDim_eq_prod (q : ℝ) (l : List ℕ) :
     qDim q l = qFactorial q (Partition.size l) /
       ∏ i ∈ Finset.range l.length,
         ∏ j ∈ Finset.range (l.getD i 0), qBracket q (Partition.hookLength l i j) := by
@@ -176,7 +185,7 @@ theorem qDim_eq_prod (q : R) (l : List ℕ) :
 `sz_conj`, and the `qBracket`-weighted hook product by `qHookProd_conj` (rewriting each genuine
 cell's `Partition.hookLength` to the merged `colLen`-hook via `hookLength_eq`, on both `conj l`
 — sorted by `conj_sorted` — and `l`).  So the q-dimension is too. -/
-theorem qDim_conj (q : R) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem qDim_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
     qDim q (Partition.conjugate l) = qDim q l := by
   have e1 : (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
               qBracket q (Partition.hookLength (conj l) i j))
@@ -201,14 +210,15 @@ theorem qDim_conj (q : R) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
 /-- The **q-Plancherel weight** of a partition `λ ⊢ n`: `W_λ = d_q(λ)² / [n]_q!`.  This is the
 quantity whose conjugation symmetry `W_λ = W_{λ′}` is the s5-so3 keystone's necessary condition
 C2 (the weight is *chirality-blind*). -/
-noncomputable def qPlancherelWeight (q : R) (lam : Partition) : R :=
+noncomputable def qPlancherelWeight (q : ℝ) (lam : Partition) : ℝ :=
   qDim q lam ^ 2 / qFactorial q (Partition.size lam)
 
 /-- **Keystone necessary condition C2 (weight level): `W_λ = W_{λ′}`.**  The q-Plancherel weight is
 transpose-invariant — the direct corollary of `qDim_conj` (the q-dimension `d_q` is transpose-
 invariant) and `sz_conj` (`|λ′| = |λ|`, so the `[n]_q!` normaliser is unchanged).  This is the
-keystone's chirality-blindness of the weight, now Lean-proved for the genuine q-weight at any `q` in a field (no fit, no `q₀`). -/
-theorem qPlancherelWeight_conj (q : R) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+keystone's chirality-blindness of the weight, now Lean-proved for the genuine q-weight at any real
+`q` (no fit, no `q₀`). -/
+theorem qPlancherelWeight_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
     qPlancherelWeight q (Partition.conjugate l) = qPlancherelWeight q l := by
   unfold qPlancherelWeight
   rw [qDim_conj q l hl, conjugate_eq_conj l hl,
