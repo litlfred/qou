@@ -2,7 +2,7 @@
 # qou-dfkl
 $schema: bean/1.0.0
 title: 'Strengthen Lean: categorical-q-ext-deriv-exists — construct pi_V and the graded pieces'
-status: in-progress
+status: completed
 type: task
 tags:
     - lean

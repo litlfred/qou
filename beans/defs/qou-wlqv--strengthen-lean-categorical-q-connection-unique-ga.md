@@ -2,7 +2,7 @@
 # qou-wlqv
 $schema: bean/1.0.0
 title: 'Strengthen Lean: categorical-q-connection-unique — gauge equivariance of nabla_q'
-status: in-progress
+status: completed
 type: task
 tags:
     - lean

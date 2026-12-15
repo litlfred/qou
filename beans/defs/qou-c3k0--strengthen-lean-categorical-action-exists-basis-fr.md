@@ -2,7 +2,7 @@
 # qou-c3k0
 $schema: bean/1.0.0
 title: 'Strengthen Lean: categorical-action-exists — basis-free categorical trace on finite-rank fibres'
-status: in-progress
+status: completed
 type: task
 tags:
     - lean

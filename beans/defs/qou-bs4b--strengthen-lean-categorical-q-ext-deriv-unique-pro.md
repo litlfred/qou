@@ -2,7 +2,7 @@
 # qou-bs4b
 $schema: bean/1.0.0
 title: 'Strengthen Lean: categorical-q-ext-deriv-unique — prove idempotency of the contact projection'
-status: in-progress
+status: completed
 type: task
 tags:
     - lean
