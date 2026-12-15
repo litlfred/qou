@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bring's tessellation at a branch point</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<script src="lib/qou-exact.js"></script>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<style>
+/* Owner card 2026-12-15, "Compute a true branch point". The branch points of z = x0/x1 on
+   Bring's surface are where two colour coordinates meet (x2 = x3): the fixed points of a colour
+   transposition, which are edge midpoints of the {5,4} map. The discriminant Delta(z) and the
+   characteristic-triangle values are exact (BigInt rationals and Q(sqrt5), lib/qou-exact.js);
+   square roots, Moebius maps and SVG coordinates are floating point, for drawing only. */
+:root{--bg:#ffffff;--ink:var(--qf-ink);--dim:var(--qf-context);--ghost:var(--qf-ghost);--acc:var(--qf-accent);--fa:var(--qf-fill-a);--fb:var(--qf-fill-b);--two:var(--qf-c2)}
+:root[data-theme="dark"]{--bg:#12151a;--ink:#e6e8eb;--dim:#9aa0a8;--ghost:#3a3f46;--acc:#7da2e0;--fa:#1d2a3d;--fb:#3a2f1c}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--qf-serif);padding:16px}
+h1{font-size:1.25rem;font-weight:normal;margin:0 0 4px}
+.sub{color:var(--dim);max-width:860px;line-height:1.45;margin:0 0 10px;font-size:.92rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.9rem;margin:0 0 10px}
+.ctl label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.ctl input[type=checkbox]{width:22px;height:22px}
+#fig{width:100%;max-width:1080px;height:auto;display:block}
+#fig text{font-family:var(--qf-serif);fill:var(--ink)}
+#fig .dim{fill:var(--dim)}
+</style>
+</head>
+<body>
+<h1 data-qou-chrome>Bring's tessellation at a branch point</h1>
+<p class="sub" data-qou-chrome>The projection <i>z</i> = <i>x</i>₀/<i>x</i>₁ of Bring's surface has degree 6. It ramifies where two colour coordinates meet, <i>x</i>₂ = <i>x</i>₃: there the discriminant of the colour cubic, Δ(<i>z</i>) = −(16<i>z</i>⁶ + 24<i>z</i>⁵ + 35<i>z</i>⁴ + 50<i>z</i>³ + 35<i>z</i>² + 24<i>z</i> + 16), vanishes.
+Such a point is fixed by the colour transposition (2 3), and on the regular map {5,4} the fixed points of a transposition are edge midpoints. The tiling is drawn with one of them, <i>p</i>, at the centre.</p>
+<div class="ctl" data-qou-chrome>
+  <label><input id="tri" type="checkbox" checked> characteristic triangles at <i>p</i></label>
+</div>
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-alt"><title id="fig-alt"></title></svg>
+<script>
+(function () {
+"use strict";
+const { Q } = QouExact;
+const SVGNS = "http://www.w3.org/2000/svg";
+const P = (window.QouSim && QouSim.params) || {};
+const st = { tri: P.tri !== "0" };
+
+/* ---------- exact: Q(sqrt5) ---------- */
+class Q5 { // a + b sqrt5
+  constructor(a, b = 0) { this.a = Q.of(a); this.b = Q.of(b); }
+  add(o) { return new Q5(this.a.add(o.a), this.b.add(o.b)); }
+  mul(o) { return new Q5(this.a.mul(o.a).add(this.b.mul(o.b).mul(5)), this.a.mul(o.b).add(this.b.mul(o.a))); }
+  inv() { const n = this.a.mul(this.a).sub(this.b.mul(this.b).mul(5)); return new Q5(this.a.div(n), this.b.neg().div(n)); }
+  div(o) { return this.mul(o.inv()); }
+  num() { return this.a.toNumber() + this.b.toNumber() * Math.sqrt(5); }
+  pair() { return [this.a.toString(), this.b.toString()]; }
+  label() { return `(${this.a.toString()}) + (${this.b.toString()})√5`; }
+}
+/* ---------- exact: polynomials in z over Q (coefficient i = z^i) ---------- */
+const pc = (cs) => cs.map(Q.of);
+function padd(A, B) { const n = Math.max(A.length, B.length), R = []; for (let i = 0; i < n; i++) R.push((A[i] || new Q(0)).add(B[i] || new Q(0))); return R; }
+function pmul(A, B) { const R = Array.from({ length: A.length + B.length - 1 }, () => new Q(0)); A.forEach((a, i) => B.forEach((b, j) => { R[i + j] = R[i + j].add(a.mul(b)); })); return R; }
+const pscale = (A, c) => A.map((a) => a.mul(c));
+function ptrim(A) { const R = A.slice(); while (R.length > 1 && R[R.length - 1].isZero()) R.pop(); return R; }
+
+function exactFacts() {
+  // Chart x1 = 1, x0 = z. Power sums of the colour coordinates (x2, x3, x4).
+  const s1 = pc([-1, -1]), s2 = pc([-1, 0, -1]), s3 = pc([-1, 0, 0, -1]);
+  const e1 = s1;
+  const e2 = pscale(padd(pmul(s1, s1), pscale(s2, -1)), new Q(1, 2));
+  const e3 = pscale(padd(padd(pmul(pmul(s1, s1), s1), pscale(pmul(s1, s2), -3)), pscale(s3, 2)), new Q(1, 6));
+  // Colour cubic X^3 + aX^2 + bX + c with a = -e1, b = e2, c = -e3; discriminant
+  const a = pscale(e1, -1), b = e2, c = pscale(e3, -1);
+  const D = ptrim([
+    pscale(pmul(pmul(a, b), c), 18), pscale(pmul(pmul(pmul(a, a), a), c), -4), pmul(pmul(a, a), pmul(b, b)),
+    pscale(pmul(pmul(b, b), b), -4), pscale(pmul(c, c), -27),
+  ].reduce(padd));
+  const sextic = D.map((q) => q.neg()).reverse(); // z^6 .. z^0
+  const deg = D.length - 1;
+  if (deg !== 6 || D[6].isZero()) throw new Error("Delta(z) is not a sextic");
+  // Riemann-Hurwitz for the degree-6 map from genus 4: 2g - 2 = 6(-2) + R
+  const g = 4, R = (2 * g - 2) + 6 * 2;
+  if (R !== 3 * deg) throw new Error("ramification count does not match three points per branch value");
+  // Characteristic (2,4,5) triangle, right angle at p: cos^2(pi/5) = (3 + sqrt5)/8, sin^2(pi/5) = (5 - sqrt5)/8
+  const cos2pi5 = new Q5(new Q(3, 8), new Q(1, 8)), sin2pi5 = new Q5(new Q(5, 8), new Q(-1, 8)), half = new Q5(new Q(1, 2));
+  const coshPV2 = cos2pi5.div(half), coshPF2 = half.div(sin2pi5);
+  return {
+    sextic: sextic.map(String), deg,
+    ramificationTotal: R, branchValues: deg, pointsPerBranchValue: 3, fixedPointsOfTransposition: deg,
+    map: { faces: 24, edges: 60, vertices: 30, genus: g },
+    coshPV2, coshPF2,
+  };
+}
+
+/* ---------- drawing: Poincare disk (floating point) ---------- */
+const C = (re, im = 0) => ({ re, im });
+const cadd = (u, v) => C(u.re + v.re, u.im + v.im), csub = (u, v) => C(u.re - v.re, u.im - v.im);
+const cmul = (u, v) => C(u.re * v.re - u.im * v.im, u.re * v.im + u.im * v.re);
+const cconj = (u) => C(u.re, -u.im), cabs = (u) => Math.hypot(u.re, u.im);
+const cdiv = (u, v) => { const d = v.re * v.re + v.im * v.im; return C((u.re * v.re + u.im * v.im) / d, (u.im * v.re - u.re * v.im) / d); };
+const cexp = (t) => C(Math.cos(t), Math.sin(t));
+const T = (a, z) => cdiv(cadd(z, a), cadd(C(1), cmul(cconj(a), z)));     // disk translation taking 0 to a
+const Tinv = (a, z) => T(C(-a.re, -a.im), z);
+const rotAbout = (a, th, z) => T(a, cmul(cexp(th), Tinv(a, z)));
+function reflect(u, v, z) { const w = Tinv(u, v), n = cabs(w), r = C(w.re / n, w.im / n); return T(u, cmul(cmul(r, r), cconj(Tinv(u, z)))); }
+function geodesic(u, v, n = 14) { const w = Tinv(u, v), pts = []; for (let k = 0; k <= n; k++) pts.push(T(u, C(w.re * k / n, w.im * k / n))); return pts; }
+const tanhHalf = (cosh) => Math.sqrt((cosh - 1) / (cosh + 1));
+
+function tiling(ex) {
+  const t = tanhHalf(Math.sqrt(ex.coshPV2.num())), s = tanhHalf(Math.sqrt(ex.coshPF2.num()));
+  const F0 = C(0, s);
+  const v0 = [0, 1, 2, 3, 4].map((k) => rotAbout(F0, (2 * Math.PI * k) / 5, C(t)));
+  if (cabs(csub(v0[1], C(-t))) > 1e-9 && cabs(csub(v0[4], C(-t))) > 1e-9) throw new Error("the pentagon at F does not close on the edge through p ");
+  const key = (z) => `${Math.round(z.re * 1e6)},${Math.round(z.im * 1e6)}`;
+  const tiles = [{ c: F0, v: v0, par: 0 }], seen = new Set([key(F0)]);
+  for (let i = 0; i < tiles.length && tiles.length < 900; i++) {
+    const { c, v, par } = tiles[i];
+    for (let k = 0; k < 5; k++) {
+      const u = v[k], w = v[(k + 1) % 5];
+      const c2 = reflect(u, w, c);
+      if (cabs(c2) > 0.993 || seen.has(key(c2))) continue;
+      seen.add(key(c2));
+      tiles.push({ c: c2, v: v.map((z) => reflect(u, w, z)).reverse(), par: 1 - par });
+    }
+  }
+  // Self-check: every vertex well inside the drawn region meets exactly four pentagons.
+  const vcount = new Map();
+  tiles.forEach(({ v }) => v.forEach((z) => { const k = key(z); vcount.set(k, (vcount.get(k) || 0) + 1); }));
+  let checked = 0;
+  tiles.forEach(({ v }) => v.forEach((z) => { if (cabs(z) < 0.8) { checked++; if (vcount.get(key(z)) !== 4) throw new Error("a vertex does not meet four pentagons"); } }));
+  return { t, s, tiles, verticesChecked: checked };
+}
+
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const fmt = (x) => (Math.round(x * 100) / 100).toString();
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let data = null;
+
+function draw() {
+  const ex = exactFacts(), tl = tiling(ex);
+  const INK = css("--ink"), DIM = css("--dim"), GHOST = css("--ghost"), ACC = css("--acc"), FA = css("--fa"), FB = css("--fb"), TWO = css("--two");
+  const TRI_A = "#a9bfe3", TRI_B = "#f2c27e";
+  const width = 1080, height = 640, R0 = 270, cx = 300, cy = 290;
+  const svg = document.getElementById("fig");
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  while (svg.lastChild && svg.lastChild.tagName !== "title") svg.removeChild(svg.lastChild);
+  const X = (z) => cx + R0 * z.re, Y = (z) => cy - R0 * z.im;
+  const pts = (zs) => zs.map((z) => `${fmt(X(z))},${fmt(Y(z))}`).join(" ");
+
+  /* --- tiling --- */
+  el("circle", { cx, cy, r: R0, fill: "none", stroke: DIM, "stroke-width": 1 }, svg);
+  const gt = el("g", {}, svg);
+  tl.tiles.forEach(({ v, par }) => {
+    const poly = v.flatMap((u, k) => geodesic(u, v[(k + 1) % 5]).slice(0, -1));
+    el("polygon", { points: pts(poly), fill: par ? FB : FA, stroke: INK, "stroke-width": cabs(v[0]) > 0.9 ? 0.3 : 0.7, "stroke-linejoin": "round" }, gt);
+  });
+  const Vp = C(tl.t), Vm = C(-tl.t), Fp = C(0, tl.s), Fm = C(0, -tl.s), p = C(0);
+  if (st.tri) {
+    const gtri = el("g", {}, svg);
+    [[Vp, Fp, 0], [Fp, Vm, 1], [Vm, Fm, 0], [Fm, Vp, 1]].forEach(([a, b, k]) => {
+      const poly = [...geodesic(p, a), ...geodesic(a, b).slice(1), ...geodesic(b, p).slice(1)];
+      el("polygon", { points: pts(poly), fill: k ? TRI_B : TRI_A, stroke: INK, "stroke-width": 0.5 }, gtri);
+    });
+  }
+  // the edge through p, the order-4 vertices at its ends, the order-5 face centres beside it
+  el("polyline", { points: pts(geodesic(Vm, Vp)), fill: "none", stroke: ACC, "stroke-width": 3.2 }, svg);
+  [Vp, Vm].forEach((z) => el("rect", { x: fmt(X(z) - 5), y: fmt(Y(z) - 5), width: 10, height: 10, fill: INK }, svg));
+  [Fp, Fm].forEach((z) => el("polygon", { points: [0, 1, 2, 3, 4].map((k) => { const a = Math.PI / 2 + (2 * Math.PI * k) / 5; return `${fmt(X(z) + 6.5 * Math.cos(a))},${fmt(Y(z) - 6.5 * Math.sin(a))}`; }).join(" "), fill: INK }, svg));
+  el("circle", { cx, cy, r: 6, fill: TWO, stroke: INK, "stroke-width": 1.4 }, svg);
+  // half-turn about p: delta -> -delta
+  const ra = 30, arc = (a0, a1) => { const q = []; for (let k = 0; k <= 20; k++) { const a = a0 + ((a1 - a0) * k) / 20; q.push(`${fmt(cx + ra * Math.cos(a))},${fmt(cy - ra * Math.sin(a))}`); } return q.join(" "); };
+  el("defs", {}, svg).innerHTML = `<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${INK}"/></marker>`;
+  el("polyline", { points: arc(0.35, Math.PI - 0.35), fill: "none", stroke: INK, "stroke-width": 1.4, "marker-end": "url(#ah)" }, svg);
+  el("polyline", { points: arc(Math.PI + 0.35, 2 * Math.PI - 0.35), fill: "none", stroke: INK, "stroke-width": 1.4, "marker-end": "url(#ah)" }, svg);
+  const lab = (x, y, html, size = 14, anchor = "start", cls) => { const e = el("text", { x, y, "font-size": size, "text-anchor": anchor }, svg); if (cls) e.setAttribute("class", cls); e.innerHTML = html; return e; };
+  lab(cx + 9, cy + 20, `<tspan font-style="italic">p</tspan>`, 16);
+  lab(X(Vp) + 8, Y(Vp) + 20, `<tspan font-style="italic">V</tspan>`, 14);
+  lab(X(Vm) - 8, Y(Vm) + 20, `<tspan font-style="italic">V</tspan>′`, 14, "end");
+  lab(X(Fp) + 10, Y(Fp) - 8, `<tspan font-style="italic">F</tspan>`, 14);
+  lab(X(Fm) + 10, Y(Fm) + 16, `<tspan font-style="italic">F</tspan>′`, 14);
+  lab(cx, cy - ra - 6, "δ ↦ −δ", 12, "middle");
+  lab(cx, cy + R0 + 20, "{5,4} in the Poincaré disk, centred at the edge midpoint p (the universal cover; Bring's surface has 24 pentagons).", 11, "middle", "dim");
+  lab(cx, cy + R0 + 35, "Faces two-coloured: A₅ keeps each colour class of 12; the half-turn at p, an odd permutation, swaps them.", 11, "middle", "dim");
+
+  /* --- inset: the double cover z - z_c = delta^2 --- */
+  const ix = 640, iy = 40;
+  lab(ix, iy, "Near <tspan font-style=\"italic\">p</tspan>: <tspan font-style=\"italic\">z</tspan> − <tspan font-style=\"italic\">z</tspan><tspan baseline-shift=\"sub\" font-size=\"10\">c</tspan> ∼ δ², δ = <tspan font-style=\"italic\">x</tspan>₂ − <tspan font-style=\"italic\">x</tspan>₃", 15);
+  const r1 = 62, d1 = { x: ix + 80, y: iy + 110 }, d2 = { x: ix + 330, y: iy + 110 };
+  const half = (c, up, fill) => el("path", { d: `M${c.x - r1},${c.y} A${r1},${r1} 0 0 ${up ? 1 : 0} ${c.x + r1},${c.y} Z`, fill, stroke: "none" }, svg);
+  half(d1, true, FA); half(d1, false, FB);
+  el("circle", { cx: d1.x, cy: d1.y, r: r1, fill: "none", stroke: INK, "stroke-width": 1 }, svg);
+  el("defs", {}, svg).innerHTML = `<pattern id="two" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="${FA}"/><rect x="4" width="4" height="8" fill="${FB}"/></pattern>`;
+  el("circle", { cx: d2.x, cy: d2.y, r: r1, fill: "url(#two)", stroke: INK, "stroke-width": 1 }, svg);
+  el("line", { x1: d2.x, y1: d2.y, x2: d2.x + r1, y2: d2.y, stroke: INK, "stroke-width": 1.2, "stroke-dasharray": "3 2" }, svg);
+  el("circle", { cx: d1.x, cy: d1.y, r: 3.5, fill: TWO, stroke: INK }, svg);
+  el("circle", { cx: d2.x, cy: d2.y, r: 3.5, fill: TWO, stroke: INK }, svg);
+  const a0 = (50 * Math.PI) / 180, rr = 40;
+  const dp = { x: d1.x + rr * Math.cos(a0), y: d1.y - rr * Math.sin(a0) }, dm = { x: d1.x - rr * Math.cos(a0), y: d1.y + rr * Math.sin(a0) };
+  const zp = { x: d2.x + (rr * rr / r1) * Math.cos(2 * a0), y: d2.y - (rr * rr / r1) * Math.sin(2 * a0) };
+  [dp, dm].forEach((q) => el("circle", { cx: q.x, cy: q.y, r: 3, fill: INK }, svg));
+  el("circle", { cx: zp.x, cy: zp.y, r: 3, fill: INK }, svg);
+  el("path", { d: `M${fmt(dp.x + 6)},${fmt(dp.y - 4)} C${fmt(d1.x + 130)},${fmt(d1.y - 95)} ${fmt(zp.x - 90)},${fmt(zp.y - 60)} ${fmt(zp.x - 6)},${fmt(zp.y - 3)}`, fill: "none", stroke: DIM, "stroke-width": 1, "marker-end": "url(#ah)" }, svg);
+  el("path", { d: `M${fmt(dm.x + 6)},${fmt(dm.y + 4)} C${fmt(d1.x + 130)},${fmt(d1.y + 120)} ${fmt(zp.x - 60)},${fmt(zp.y + 90)} ${fmt(zp.x - 4)},${fmt(zp.y + 5)}`, fill: "none", stroke: DIM, "stroke-width": 1, "marker-end": "url(#ah)" }, svg);
+  lab(dp.x + 5, dp.y - 7, "δ₀", 12); lab(dm.x - 5, dm.y + 16, "−δ₀", 12, "end");
+  lab(zp.x + 6, zp.y - 6, "δ₀²", 12);
+  lab(d1.x, d1.y + r1 + 20, "δ-disk on the surface at p", 11, "middle", "dim");
+  lab(d2.x, d2.y + r1 + 20, "<tspan font-style=\"italic\">z</tspan>-disk at the branch value <tspan font-style=\"italic\">z</tspan><tspan baseline-shift=\"sub\" font-size=\"8\">c</tspan>", 11, "middle", "dim");
+  lab(d2.x, d2.y + r1 + 34, "each half of the δ-disk covers it once (cut dashed)", 11, "middle", "dim");
+
+  /* --- exact facts --- */
+  const fx = 640; let fy = 330;
+  const line = (html, size = 13, cls) => { lab(fx, fy, html, size, "start", cls); fy += size + 9; };
+  line("Computed exactly", 14);
+  line("Δ(<tspan font-style=\"italic\">z</tspan>) = −(" + ex.sextic.map((c, i) => `${c}${6 - i > 1 ? "z" + "⁰¹²³⁴⁵⁶"[6 - i] : 6 - i === 1 ? "z" : ""}`).join(" + ") + ")", 12);
+  line("six simple branch values; none at z = ∞", 12, "dim");
+  line(`Riemann–Hurwitz: 2·4 − 2 = 6·(−2) + ${ex.ramificationTotal},  ${ex.ramificationTotal} = 6 × 3`, 12);
+  line("over z_c two colours meet: x₂ = x₃, x₂ = x₄ or x₃ = x₄", 12, "dim");
+  line(`(2 3) fixes ${ex.fixedPointsOfTransposition} points, one over each z_c; 10 × 6 = 60 edges`, 12);
+  line("a vertex (C₄) is fixed only by a double transposition, so p is an edge midpoint (C₂)", 12, "dim");
+  line("the half-turn about p is (2 3): it swaps the two pentagons on the edge", 12, "dim");
+  line(`cosh² pV = ${ex.coshPV2.a.label()} + ${ex.coshPV2.b.label()}√5,   cosh² pF = ${ex.coshPF2.a.label()} + ${ex.coshPF2.b.label()}√5`, 12);
+
+  /* --- legend --- */
+  const ly = height - 14, lg = el("g", {}, svg);
+  el("circle", { cx: 18, cy: ly - 4, r: 5, fill: TWO, stroke: INK }, lg); lab(30, ly, "p: branch point, stabiliser of order 2", 11, "start", "dim");
+  el("rect", { x: 262, y: ly - 9, width: 9, height: 9, fill: INK }, lg); lab(278, ly, "vertex, order 4", 11, "start", "dim");
+  el("polygon", { points: `390,${ly - 10} 396,${ly - 5} 394,${ly + 1} 386,${ly + 1} 384,${ly - 5}`, fill: INK }, lg); lab(402, ly, "face centre, order 5", 11, "start", "dim");
+  if (st.tri) { el("rect", { x: 540, y: ly - 9, width: 18, height: 9, fill: TRI_A }, lg); el("rect", { x: 558, y: ly - 9, width: 18, height: 9, fill: TRI_B }, lg); lab(584, ly, "the four (2,4,5) triangles at p; the half-turn swaps the two of each colour", 11, "start", "dim"); }
+
+  document.getElementById("fig-alt").textContent = "Bring's {5,4} tessellation in the Poincare disk, centred at a branch point p of the projection z = x0/x1: p is the midpoint of an edge, where two pentagons meet, and the half-turn about it sends delta to minus delta. An inset shows the double cover z minus z_c equals delta squared.";
+  data = {
+    sextic: ex.sextic, ramificationTotal: ex.ramificationTotal, branchValues: ex.branchValues,
+    pointsPerBranchValue: ex.pointsPerBranchValue, fixedPointsOfTransposition: ex.fixedPointsOfTransposition,
+    map: ex.map, cosh2_pV: ex.coshPV2.pair(), cosh2_pF: ex.coshPF2.pair(),
+    tilesDrawn: tl.tiles.length, verticesCheckedFourPentagons: tl.verticesChecked,
+    disk: { tanhHalf_pV: tl.t, tanhHalf_pF: tl.s },
+  };
+}
+document.getElementById("tri").checked = st.tri;
+document.getElementById("tri").addEventListener("change", (e) => { st.tri = e.target.checked; draw(); });
+draw();
+if (window.QouSim) {
+  QouSim.register({
+    ref: "sim:bring-branch-point", title: "Bring's tessellation at a branch point", figure: "#fig",
+    engine: "JavaScript in the page (exact BigInt rationals and Q(√5) for algebraic values, lib/qou-exact.js)",
+    empiricalInputs: false,
+    uses: ["rem:brings-smoothness", "def:brings-surface"],
+    mirrors: ["computations/figures/bring_branch_point/bring_branch_point.py"],
+    getParams: () => ({ tri: st.tri ? "1" : "0" }),
+    getData: () => data,
+  });
+  QouSim.ready();
+}
+})();
+</script>
+</body>
+</html>
