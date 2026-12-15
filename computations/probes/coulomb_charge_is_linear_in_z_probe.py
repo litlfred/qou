@@ -2,6 +2,16 @@
 """
 Probe — QOU DOES derive Coulomb. It is Q = 2Z, linear in charge, and that is the gap.
 
+⚠ **Superseded premise (note added 2026-12-15, bean qou-ontj).**  The split
+this probe quotes below, E_cross = ½(n₊+n₋)(q+q⁻¹) + Q·(q−q⁻¹), does not
+reconstruct E_cross = n₊q − n₋q⁻¹ when n₋ > 0
+(docs/audits/2026-08-08-convention-slip-class-sweep-force-channels.md §3).
+`coulomb-charge.md` now states the corrected split: the writhe ½(n₊−n₋)
+multiplies (q+q⁻¹) (symmetric, strong) and the crossing count ½(n₊+n₋)
+multiplies (q−q⁻¹) (antisymmetric, Coulomb), so Q = ½(n₊−n₋) is the
+coefficient of the strong channel.  The ratio tanh(ln q) below holds only for
+n₋ = 0.  Exploratory; no production compute uses this split.
+
 ## RETRACTION FIRST
 
 `collective_term_shape_degeneracy_probe.py` (mine, same branch) states that the

@@ -3,6 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-15",
+      body: "The representation half of (i) is now one theorem (bean qou-kaz0): `QOU.BraidKnot.SeminormalGeneral.hoefsmit_seminormal_form_rep` gives, for every shape and every $n$, an algebra map $H_n(q) \\to \\mathrm{End}_R(R^{\\mathrm{SYT}})$ on the presentation `QOU.SchurWeyl.Hecke`, acting on basis vectors by Hoefsmit's formula, over any commutative ring with $q$ and every $q^{2k} - 1$, $k \\neq 0$, invertible (`HeckeTemperleyLieb/SeminormalHeckeRep.lean`; axioms propext, Classical.choice, Quot.sound only). Irreducibility and completeness stay cited (qou-jyax).",
+    },
+    {
       kind: "status",
       date: "2026-12-14",
       body: "Part (i), the representation: the Hecke, braid and far-commutation relations for every shape $\\lambda$ are proved ring-first in `QOU.BraidKnot.SeminormalGeneral` (`gen_sq`, `gen_braid`, `gen_comm`; the operator on basis vectors is `gen_vec`), over any commutative ring whose scalars satisfy `SeminormalData`, with `hoefsmitData` showing Hoefsmit's $a_\\rho$, $c_\\rho = q^{-1} + a_\\rho$ meet them whenever $q$ and every $q^{2k} - 1$, $k \\neq 0$, are invertible (`ratData`: $q = 2$ over $\\mathbb{Q}$). The irreducibility and completeness half of (i) stays cited (`provedIn`, Ram 1997 Thm. 3.23; Hoefsmit §2.3), tracked by `qou-jyax`. Parts (ii) and (iii) are proved in the block's Lean sibling (`QOU.BraidKnot.HoefsmitH3`). An earlier matrix-valued proof of the relations over a field is `QOU.SchurWeyl.SeminormalRep.genMat_braid_of_isUnit`.",
@@ -12,8 +17,8 @@ export default proposition({
   label: "prop:hoefsmit-seminormal-form",
   title:
     "Hoefsmit's seminormal representations of $H_n(q)$",
-  lean: { ref: "qou:QOU.BraidKnot.SeminormalGeneral.gen_braid",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.BraidKnot.SeminormalGeneral.hoefsmit_seminormal_form_rep",
+    validation: "leanok",
   },
   uses: [
   ],
