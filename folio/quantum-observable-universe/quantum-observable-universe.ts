@@ -50,6 +50,9 @@ export default paper({
     "$\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ " +
     "and a state $\\psi \\colon \\mathbf{1} \\to A$; the action is its trace " +
     "$\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$.  " +
+    "The connection $\\nabla$ in it comes from the aether itself: every object $X$ " +
+    "carries a frame coaction $X \\to A \\otimes X$ through the aether, and the first-order jet " +
+    "of that coaction is a connection, canonical on modules that are free over $A$.  " +
     "Particles are braids, which interact on Bring's surface of genus four, and a mass is the " +
     "Jones--Markov trace of a braid in the Iwahori--Hecke algebra $H_n(q)$, computed " +
     "exactly over $\\mathbb{Q}(q)$ and set beside experiment only at the end.  " +
