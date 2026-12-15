@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-05T09:00:00Z
+updated_at: 2026-12-15T04:20:00Z
 parent: qou-5vkl
 ---
 
@@ -36,3 +36,6 @@ Work branch: `claude/cited-results-lean-2026-11-28`.
 Session: https://claude.ai/code/session_01Qmmkt4iE3CahLg8FmbeuUL
 
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. #10238 proved Bring, Masbaum, Mathas, Garoufalidis-Wheeler, Kirillov. Open: Halverson-Ram Thm 2.4 (r=1), Garoufalidis-Gu-Marino Thm 9, Nguyen-Tran Lemma 2.1, repoint 10 wrong-node citations, foundations for 20 blocked results; the audit misses theorem:I ids.
+
+## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
+The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.

@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-05T09:00:00Z
+updated_at: 2026-12-15T04:20:00Z
 parent: qou-5vkl
 ---
 
@@ -46,3 +46,6 @@ Private artifact page: https://claude.ai/artifact/R7JT6P2hgFEcrRUEtW7mHT (existi
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Done: lean-ref check and tags (#11070, #11120), Rust hub table and layout (#11235, #11250), BPMN step (#11241), source-link tags and inherited coverage (#11323). Open: Python API chips (needs #11252 rows), sending satisfies: to cat-harness I/O contracts (needs Carl's card), official markovZ declaration (14 copies), coverage backlog (1,742 items, 38 tagged).
 
 2026-12-05: Python API chips in PR #11739; cat-harness satisfies-links next (Carl's standing pick on the Do both card).
+
+## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
+The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.

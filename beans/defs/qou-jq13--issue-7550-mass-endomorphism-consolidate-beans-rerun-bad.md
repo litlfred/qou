@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-05T09:00:00Z
+updated_at: 2026-12-15T04:20:00Z
 parent: qou-5vkl
 ---
 
@@ -43,3 +43,6 @@ Tracking issue for the 2026-10-10 mass-endomorphism tranche (owner-requested).
 Session: https://claude.ai/code/session_01ST9RpvTF7JHNdUNafrjf9J
 
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Open items in the issue: T1 step B blocked (MassTraceIsFibreCategorical is trace-agnostic); regenerate the two stale zf9n witnesses on interleaved words; T5 Molien vs Plancherel full-tower weights side by side. The epic beans qou-thkm, 9bxg, moj0, 6lx4, slz5, 5knn are no longer in beans/defs, so this issue is the only tracker.
+
+## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
+The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.

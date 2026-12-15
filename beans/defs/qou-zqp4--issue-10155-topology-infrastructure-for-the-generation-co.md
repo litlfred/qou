@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-05T09:00:00Z
+updated_at: 2026-12-15T04:20:00Z
 parent: qou-5vkl
 ---
 
@@ -44,3 +44,6 @@ Stages:
 Session: https://claude.ai/code/session_01Qmmkt4r7oBhhK3M8e97KeS
 
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Stage A done (#10156). Open: stages B (PL surfaces, annuli, Seifert), C (Conway/Alexander genus bound), D (annulus classification), E; PR #10137 still open and cites these steps.
+
+## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
+The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.
