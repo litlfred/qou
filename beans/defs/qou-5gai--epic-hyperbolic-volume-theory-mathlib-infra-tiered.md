@@ -2,13 +2,13 @@
 # qou-5gai
 $schema: bean/1.0.0
 title: Hyperbolic-volume theory Mathlib infra (tiered H1-H5) — the T2 blocker
-status: todo
+status: completed
 type: feature
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T17:05:00Z
-updated_at: 2026-12-07T18:10:00Z
+updated_at: 2026-12-15T17:40:00Z
 parent: qou-c8p8
 ---
 
@@ -181,3 +181,6 @@ Folded into P1-P5: the library is this infrastructure (Poincare polyhedron theor
 
 ## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P5 delivered: `IdealPoincarePolyhedron` has an instance (PR #14934, stacked on P4h #14921). Close at merge of #14921 and #14934.
+
+## 2026-12-15 — completed (P4h #14921, P5 #14934 merged; main f4fe6a9e6e)
+`IdealPoincarePolyhedron` has an instance; `quotientVolume_figureEight_proved` and `quotientVolume_fiveTwo_proved` are unconditional. Closed by the library thread because close-merged-pr-beans cannot run here (gh pr view needs GraphQL).

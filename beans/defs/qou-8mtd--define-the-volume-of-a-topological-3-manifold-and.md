@@ -2,7 +2,7 @@
 # qou-8mtd
 $schema: bean/1.0.0
 title: Define the volume of a topological 3-manifold and connect it to the triangulation volume
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - open-problem
     - reorg-2026-10-04
 created_at: 2026-08-10T18:00:39Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T17:40:00Z
 parent: b9cj
 ---
 
@@ -250,3 +250,6 @@ Folded into P5: P4h gives the tetrahedra as a fundamental domain (IsFundamentalD
 
 ## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P4h (#14921) proves the placed tetrahedra are a fundamental domain (`placed_fundamental_domain`); P5 (#14934) installs the instance, so quotientVolume of the knot groups equals the triangulation volume with no hypothesis. Close at merge.
+
+## 2026-12-15 — completed (P4h #14921, P5 #14934 merged; main f4fe6a9e6e)
+`IdealPoincarePolyhedron` has an instance; `quotientVolume_figureEight_proved` and `quotientVolume_fiveTwo_proved` are unconditional. Closed by the library thread because close-merged-pr-beans cannot run here (gh pr view needs GraphQL).
