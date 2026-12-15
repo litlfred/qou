@@ -1,4 +1,5 @@
 import FothLeitner2003.RankErratum
+import FothLeitner2003.RankClassification
 
 /-!
 # §3 Lemma 3.6 of [fothleitner2003], corrected: which ranks occur
@@ -6,7 +7,9 @@ import FothLeitner2003.RankErratum
 Erratum E3.1 withdraws Lemma 3.6 (the contraction rank of a quatrisson 4-vector is divisible
 by 4). The corrected statement in the folio is pointwise: the rank of a nonzero 4-vector is
 `4` (exactly when it is decomposable) or at least `6`; it is never `1`, `2`, `3` or `5`.
-This file formalises the witnesses that the ranks `4`, `6` and `7` all occur on `K⁸`, so no
+The classification itself is `RankClassification.lemma_3_6_corrected`, over any field and any
+finite-dimensional space; `rankOf_eq_rank` says the rank used here is the same one. This file
+formalises the witnesses that the ranks `4`, `6` and `7` all occur on `K⁸`, so no
 divisibility or parity condition on the rank survives:
 
 * `rankOf_dec`: `e₀∧e₁∧e₂∧e₃` has rank `4`;
@@ -134,6 +137,10 @@ theorem rankOf_xi7 : rankOf K (xi7 K) = 7 := by
   · exact ⟨ec K 3, ec K 5, ec K 6, Or.inl (by contr_simp)⟩
   · exact ⟨ec K 3, ec K 4, ec K 6, Or.inr (by contr_simp)⟩
   · exact ⟨ec K 3, ec K 4, ec K 5, Or.inl (by contr_simp)⟩
+
+/-- The rank of `RankErratum` is the rank of `RankClassification`, on `K⁸`. -/
+theorem rankOf_eq_rank (ξ : ExteriorAlgebra K (V K)) :
+    rankOf K ξ = RankClassification.rank ξ := rfl
 
 /-- **No divisibility survives.** Ranks `4`, `6` and `7` all occur among 4-vectors on `K⁸`:
 the rank is neither always divisible by `4` nor always even. -/
