@@ -2,7 +2,7 @@
 # qou-943d
 $schema: bean/1.0.0
 title: Restate U_q(sl3) fundamental-rep Lean files over Module.End (matrix-use ratchet admit follow-up)
-status: todo
+status: completed
 type: task
 parent: qou-rtxm
 created_at: 2026-12-12T20:07:10Z
@@ -18,3 +18,6 @@ Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — already done on main; completed
+Commit 00d370ec67 (on origin/main) restated all four files matrix-free at T2 over RingUnits in QOU/EightfoldWay (outside Transcendental), moved the Matrix versions to fsh-guts and dropped the admit entries. Re-measured today: 0 `Matrix`/`!![` tokens in Sl3QuadraticCasimir, UqSl3CasimirFundamental, UqSl3DrinfeldU, UqSl3FundamentalGenerators; none in docs/audits/matrix-use-baseline.json. No PR needed.
