@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T11:53:43Z
+updated_at: 2026-12-15T11:57:46Z
 parent: qou-swrm
 ---
 
@@ -106,3 +106,5 @@ Reconciled: 3 completed (e9hg, ldcp earlier; iqjk today). Tooling PR #14562 (qou
 - 2026-12-15T05:20Z figures sibling: 8 of 9 figure beans completed and merged (v3bp 14531, hmv1 14539, ds3f 14541, tuig 14548, 9gxz 14550, 2foe 14558 site only, 96jx 14564, sptw 14566). o0lc remains in-progress: its generator is in open PR #14290; insertion needs that PR merged and the owner's go.
 
 - 2026-12-15 11:58Z round 2 reopened (owner 11:51Z "drain milestone back log with idle siblings", 11:52Z "tell siblings to keep workign"). 1,859 free todo beans in 12 batches: /mnt/project-files/milestone-drain-2026-12-15/. Manager takes conjectures-transcendental (410).
+
+- 2026-12-15 12:00Z round 2: 11 siblings tasked; owner tapped 'Yes, finish all four' (carriers thread: hprp/ffwk/7yj0/vkv7) and 'Staff it now' (new thread 'Work the resurgence and alien-calculus lane'); dilog/volume beans routed to the hyperbolic library thread.
