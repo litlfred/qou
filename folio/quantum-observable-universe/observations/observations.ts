@@ -173,6 +173,8 @@ export default chapter({
         "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
         "strong-charge-symmetric",
+        "hecke-weight-trace-charge-symmetric",
+        "hecke-weight-trace-charge-symmetric-proof",
         "hbar-derivative-reading",
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
