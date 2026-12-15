@@ -108,3 +108,6 @@ Reconciled: 3 completed (e9hg, ldcp earlier; iqjk today). Tooling PR #14562 (qou
 - 2026-12-15 11:58Z round 2 reopened (owner 11:51Z "drain milestone back log with idle siblings", 11:52Z "tell siblings to keep workign"). 1,859 free todo beans in 12 batches: /mnt/project-files/milestone-drain-2026-12-15/. Manager takes conjectures-transcendental (410).
 
 - 2026-12-15 12:00Z round 2: 11 siblings tasked; owner tapped 'Yes, finish all four' (carriers thread: hprp/ffwk/7yj0/vkv7) and 'Staff it now' (new thread 'Work the resurgence and alien-calculus lane'); dilog/volume beans routed to the hyperbolic library thread.
+
+## 2026-12-15 12:30Z — batch massformula-ntable-exact (https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Reconciled 29 un-noted rows. Completed as done on main: qou-qyks (cf513baa73), qou-7k0l (0e8cc5b302), qou-ugh9 (cc71868e17). nk50 progress noted (negative probe 58892d6257). No non-math chores remain (sdx7/8/10 are strangler umbrellas, left open). Three theme cards, checker-clean and unposted: /mnt/project-files/milestone-drain-2026-12-15/batch-massformula-ntable-exact-cards/ (T1 nuclear named choices, T2 mass-functional structure, T3 QED and colour). Rest owner-gated.
