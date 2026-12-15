@@ -88,6 +88,35 @@ def prange(c, ta, tb):
     return I(d[0].lo - rad, d[0].hi + rad)
 
 
+def _toI(x):
+    return x if isinstance(x, I) else I(x)
+
+
+def lmulI(p, q):
+    out = [I(0)] * (len(p) + len(q) - 1)
+    for i, x in enumerate(p):
+        for j, y in enumerate(q):
+            out[i + j] = out[i + j] + _toI(x) * _toI(y)
+    return out
+
+
+def laddI(*ps):
+    n = max(len(p) for p in ps)
+    return [sum((_toI(p[k]) for p in ps if k < len(p)), I(0)) for k in range(n)]
+
+
+def ratio(P, Q, ta, tb):
+    """Enclosure of P(t)/Q(t) on [ta, tb], Q > 0, centred: x_m + range(P - x_m Q)/range(Q), x_m exact
+    at the midpoint (keeps the correlation between numerator and denominator)."""
+    m = (ta + tb) / 2
+    pm = prange(P, m, m)
+    qm = prange(Q, m, m)
+    xm = (pm.lo + pm.hi) / (qm.lo + qm.hi)
+    xm = F(round(xm * 2 ** 120), 2 ** 120)
+    D = laddI(P, [_toI(c) * (-xm) for c in Q])
+    return idiv(prange(D, ta, tb), prange(Q, ta, tb)) + xm
+
+
 def idiv(x, y):
     assert y.lo > 0, "division by an interval containing 0"
     p = [x.lo / y.lo, x.lo / y.hi, x.hi / y.lo, x.hi / y.hi]
@@ -134,8 +163,15 @@ def build(R0, R1, beta, I_=13, J_=6, I1=13, J1=6, log=print):
     a, Rc, hh = C["a"], C["Rc"], C["hh"]
     psi = C["psi"]
     log("trial", round(time.time() - t0))
-    gap = CC.gap_cell(R0, R1, beta)
+    if beta is None:                       # highest beta (largest gap) that certifies on the whole cell
+        for beta in BETAS:
+            gap = CC.gap_cell(R0, R1, beta)
+            if gap is not None:
+                break
+    else:
+        gap = CC.gap_cell(R0, R1, beta)
     assert gap is not None, "gap"
+    log("beta", beta)
     # node responses
     gs, gams, zs, gamz, ys = [], [], [], [], []
     for m, tm in enumerate(CC.NODES):
@@ -194,6 +230,34 @@ def build(R0, R1, beta, I_=13, J_=6, I1=13, J1=6, log=print):
     return {"C": C, "beta": F(beta), "gap": gap, "res": res, "vals": vals}
 
 
+def run_cell(R0, R1, out_dir):
+    """Build the cell, then enclose the corrections on every C2/C3 grid cell inside it; one JSON line each."""
+    import certify_c2_envelope as ENV
+    R0, R1 = F(R0), F(R1)
+    out = Path(out_dir) / f"cell-{R0.numerator}_{R0.denominator}-{R1.numerator}_{R1.denominator}.jsonl"
+    if out.exists():
+        return str(out)
+    B = build(R0, R1, None, log=lambda *a: print(R0, *a, flush=True))
+    C = B["C"]
+    rnd = lambda x, f: F(f(x * 2 ** 64), 2 ** 64)
+    lo_ = lambda x: str(rnd(x, lambda y: y.numerator // y.denominator))
+    hi_ = lambda x: str(rnd(x, lambda y: -((-y.numerator) // y.denominator)))
+    lines = []
+    for a0, a1, _, _ in ENV.cells(ENV.load()):
+        if a0 < R0 or a1 > R1:
+            continue
+        S = subcell(B, (a0 - C["Rc"]) / C["hh"], (a1 - C["Rc"]) / C["hh"])
+        lines.append(json.dumps({"R0": str(a0), "R1": str(a1), "dU": [lo_(S["dU"].lo), hi_(S["dU"].hi)],
+                                 "W_par": [lo_(S["W_par"].lo), hi_(S["W_par"].hi)],
+                                 "W_perp_R2": [lo_(S["W_perp_R2"].lo), hi_(S["W_perp_R2"].hi)],
+                                 "beta": str(B["beta"])}))
+    out.write_text("\n".join(lines) + "\n")
+    return str(out)
+
+
+BETAS = [F(-k, 20) for k in range(5, 30)]
+
+
 def _addI(p, q):
     n = max(len(p), len(q))
     return [(p[k] if k < len(p) else I(0)) + (q[k] if k < len(q) else I(0)) for k in range(n)]
@@ -220,7 +284,11 @@ def subcell(B, ta, tb):
     un = lambda x: x / (R2lo * sn)                                     # residual sum -> normalised norm
     v = un(res["M"]) ** 2
     e = rg("e")
-    eta = idiv(rg("HH"), Rr * Rr * nrm)
+    Rp = [Rc, hh]
+    R2p = lmul(Rp, Rp)
+    N1, N2, N3 = lmul(Rp, V["nrm"]), lmul(R2p, V["nrm"]), lmul(lmul(R2p, Rp), V["nrm"])
+    rat = lambda key, Nq: ratio(V[key], Nq, ta, tb)
+    eta = rat("HH", N2)
     t = beta - max(eta.hi, e.hi) - sqrt_up(v)
     assert t > 0
     Wb = v / t ** 2
@@ -233,9 +301,9 @@ def subcell(B, ta, tb):
     # ---- C5.2: <T>, <V>, <V^2>
     t0_, v0 = F(8), sqrt_up(256)
     tau = 2 * (eps + 4 * Wb)
-    Vt = idiv(rg("VV"), Rr * nrm)
+    Vt = rat("VV", N1)
     Tt = eta - Vt
-    V2t = idiv(rg("V2"), Rr * Rr * nrm)
+    V2t = rat("V2", N2)
     errT = 2 * v0 * sd + tau + Wb * t0_
     errV = 2 * v0 * sd + tau / 2 + 4 * Wb + Wb * v0
     errV2 = 2 * v0 * sqrt_up(32 * tau) + 32 * tau + Wb * v0 * v0
@@ -247,7 +315,7 @@ def subcell(B, ta, tb):
     mv = EmV2 * (-ALPHA ** 2 / 2)
     # ---- C5.3c Darwin
     A1 = -Vt
-    A3 = idiv(rg("A3"), Rr * Rr * Rr * nrm)
+    A3 = rat("A3", N3)
     Qt = lam * A1 * 4 + V2t * 4 - A3 * 2
     Upsi = sqrt_up(V2t.hi)
     L0 = max(abs(lam.lo), abs(lam.hi))
@@ -259,7 +327,7 @@ def subcell(B, ta, tb):
     Qd = I(Qt.lo - errD, (Qt.hi + errD) / c_lo)
     dar = Qd * (ALPHA ** 2 / 8)
     # ---- C5.3a adiabatic derivative terms
-    Wpsi_up = sqrt_up(idiv(rg("Wp") * (Rr * Rr), nrm * 4).hi)
+    Wpsi_up = sqrt_up(ratio(lmulI(V["Wp"], R2p), [x * 4 for x in V["nrm"]], ta, tb).hi)
     Wrho = un(res["Mr"]) * (Rr.hi / 2) + de_ * Wpsi_up
     s = Wrho + 3 * ge
     Qz = s / t
@@ -267,40 +335,42 @@ def subcell(B, ta, tb):
     comp = (Wpsi_up + Qz) / (c_lo - sd) * sd
     rgrad_d = gradQz + 4 * comp + sd
     Dd = rgrad_d + F(3, 2) * sd
-    gg = idiv(rg("gg"), nrm)
+    gg = rat("gg", V["nrm"])
     g_up = sqrt_up(gg.hi)
     gam = _abs(rg("gam"))
     rho_g = un(res["Mg"])
     resp_err = (rho_g + de_ * g_up + gam * sd) / t
     E_tot = Dd + 4 * ge / t + resp_err + sd * g_up / c_lo
-    u2 = idiv(rg("DD") + rg("Dg") * 2 + rg("gg"), nrm)
+    u2 = ratio(laddI(V["DD"], [_toI(x) * 2 for x in V["Dg"]], V["gg"]), V["nrm"], ta, tb)
     un_ = isqrt(u2)
     dR = I(max(F(0), un_.lo - E_tot) ** 2, ((un_.hi + E_tot) / c_lo) ** 2)
     dR = idiv(dR, Rr * Rr)
-    th = isqrt(idiv(rg("TT"), nrm))
+    th = isqrt(rat("TT", V["nrm"]))
     L2 = I(max(F(0), th.lo - rgrad_d) ** 2, ((th.hi + rgrad_d) / c_lo) ** 2)
     ad = (dR + idiv(L2, Rr * Rr)) * (1 / (2 * MU))
     # ---- C5.3b nonadiabatic
-    zz = idiv(rg("zz"), nrm)
-    zu = idiv(rg("zu"), nrm)
-    zHz = idiv(rg("zHz"), Rr * Rr * nrm)
+    zz = rat("zz", V["nrm"])
+    zu = rat("zu", V["nrm"])
+    zHz = rat("zHz", N2)
     su = sqrt_up(u2.hi)
     rho_z = un(res["Mz"]) + _abs(rg("gamz")) * sd
     crs = (sd * sqrt_up(zz.hi) / c_lo) * (sd * su / c_lo)
-    lo = (zu * 2 - zHz).lo - (e.hi - eta.lo + eps) * zz.hi - 2 * crs
-    hi = (zu * 2 - zHz).hi - min(F(0), e.lo - eta.hi) * zz.hi + 2 * crs + (rho_z + de_ * sqrt_up(zz.hi)) ** 2 / t
+    zq = ratio(laddI([x * 2 for x in lmulI(V["zu"], R2p)], [-_toI(x) for x in V["zHz"]]), N2, ta, tb)
+    lo = zq.lo - (e.hi - eta.lo + eps) * zz.hi - 2 * crs
+    hi = zq.hi - min(F(0), e.lo - eta.hi) * zz.hi + 2 * crs + (rho_z + de_ * sqrt_up(zz.hi)) ** 2 / t
     lo = lo - (2 * su * E_tot + E_tot ** 2) / t
     hi = (hi + (2 * su * E_tot + E_tot ** 2) / t) / c_lo ** 2
     Wpar = idiv(I(lo, hi), Rr * Rr)
     t1 = -F(1, 2) - eta.hi
     assert t1 > 0
-    yy = idiv(rg("yy"), nrm)
-    yf = idiv(rg("yf"), nrm)
-    yHy = idiv(rg("yHy"), Rr * Rr * nrm)
+    yy = rat("yy", V["nrm"])
+    yf = rat("yf", V["nrm"])
+    yHy = rat("yHy", N2)
     rho_y = un(res["My"])
-    lo1 = (yf * 2 - yHy).lo - (e.hi - eta.lo + eps) * yy.hi
-    hi1 = (yf * 2 - yHy).hi - min(F(0), e.lo - eta.hi) * yy.hi + (rho_y + de_ * sqrt_up(yy.hi)) ** 2 / t1
-    sf = sqrt_up(idiv(rg("TT"), nrm).hi)
+    yq = ratio(laddI([_toI(x) * 2 for x in lmulI(V["yf"], R2p)], [-_toI(x) for x in V["yHy"]]), N2, ta, tb)
+    lo1 = yq.lo - (e.hi - eta.lo + eps) * yy.hi
+    hi1 = yq.hi - min(F(0), e.lo - eta.hi) * yy.hi + (rho_y + de_ * sqrt_up(yy.hi)) ** 2 / t1
+    sf = sqrt_up(rat("TT", V["nrm"]).hi)
     lo1 = lo1 - (2 * sf * rgrad_d + rgrad_d ** 2) / t1
     hi1 = (hi1 + (2 * sf * rgrad_d + rgrad_d ** 2) / t1) / c_lo ** 2
     Wperp_R2 = idiv(I(lo1 / 2, hi1 / 2), Rr * Rr)
@@ -313,7 +383,13 @@ if __name__ == "__main__":
     import mpmath as mp
     q = lambda x: mp.nstr(mp.mpf(x.numerator) / x.denominator, 10)
     R0, R1, beta = F(sys.argv[1]), F(sys.argv[2]), F(sys.argv[3])
-    B = build(R0, R1, beta, log=lambda *a: print(*a, flush=True))
+    import pickle
+    cache = Path(f"/tmp/c54cell-{R0.numerator}_{R0.denominator}-{R1.numerator}_{R1.denominator}.pkl")
+    if cache.exists():
+        B = pickle.loads(cache.read_bytes())
+    else:
+        B = build(R0, R1, beta, log=lambda *a: print(*a, flush=True))
+        cache.write_bytes(pickle.dumps(B))
     for ta, tb in ((F(-1, 100), F(1, 100)), (F(-1), F(-9, 10)), (F(9, 10), F(1))):
         S = subcell(B, ta, tb)
         print({k: [q(x.lo), q(x.hi)] if isinstance(x, I) else q(x) for k, x in S.items()}, flush=True)
