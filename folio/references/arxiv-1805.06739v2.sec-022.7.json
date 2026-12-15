@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.7",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[BH09] J.C. Baez, J. Huerta, Division algebras and supersymmetry I, in: Superstrings, Geometry, Topology, and C*-algebras, eds. R. Doran, G. Friedman and J. Rosenberg, Proc. Symp. Pure Math. 81, AMS, Prov-idence, 2010, pp. 65-80; arXiv:0909.0551v3 [hep-th].",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  }
+}

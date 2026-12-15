@@ -56,6 +56,7 @@ from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
 
 def main() -> int:
@@ -66,9 +67,12 @@ def main() -> int:
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
     cal_tau_e   = mp.mpf("3477.23")
-    hbar_q_sq = Vol_4_1 / cal2_target
-    hbar_q = mp.sqrt(hbar_q_sq)
-    q0 = mp.mpf(1) / (mp.mpf(1) - hbar_q)
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It was solved inline from
+    # m_mu/m_e = Vol(4_1)/hbar_q^2, the CAL-2 muon layer (bean qou-1c4y).
+    q0 = q_at(mp.mp.dps)
+    hbar_q = 1 - 1 / q0
+    hbar_q_sq = hbar_q ** 2
 
     h = q0 - 1 / q0
     # convention D (owner ruling 2026-08-15, reaffirmed 2026-08-23):

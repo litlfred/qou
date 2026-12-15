@@ -41,14 +41,19 @@ information in the tail, and there is no judgement in the verdict.
 can keep.  That is the SOURCE side.  This is the RECORD side: the producer
 writes its string correctly from an `mpf`, and the `mpf` was built short.
 
-**Reported, not swept.**  Under the 2026-09-07 ASK-THE-OWNER directive the
-disposition of the ~94 witnesses this finds is the owner's; bean `qou-rj7d`
-carries the three options.  This file measures.  It is deliberately NOT wired
-into `scripts/precision-gates.sh` and has no baseline — adding a gate is a
-change, and this is a measurement.
+**A no-growth ratchet (owner card 2026-12-15, "Fix at the record, plus a
+ratchet", bean `qou-rj7d`).**  The fix is at the record: a producer writes an
+input-constant field with `fmt_datum(value, sig_digits)` (qou_substrate
+precision) instead of `fmt`, as each producer is touched.  `--strict` fails
+when a witness carries MORE confirmed fields than
+`short-decimal-padding-baseline.json` records, or a witness not in it carries
+any; drained witnesses are reported so the baseline can be banked with
+`--rebaseline`.  Wired into `scripts/precision-gates.sh`.
 
 Usage:
     python3 computations/audits/short_decimal_padding_audit.py [root]
+    python3 computations/audits/short_decimal_padding_audit.py --strict
+    python3 computations/audits/short_decimal_padding_audit.py --rebaseline
     python3 computations/audits/short_decimal_padding_audit.py --selftest
 """
 from __future__ import annotations
@@ -185,10 +190,52 @@ def _selftest() -> int:
     return 1 if fails else 0
 
 
+BASELINE = Path(__file__).resolve().parent / "short-decimal-padding-baseline.json"
+
+
+def _ratchet(confirmed: dict[str, list], strict: bool, rebaseline: bool) -> int:
+    counts = {k: len(v) for k, v in sorted(confirmed.items())}
+    if rebaseline:
+        BASELINE.write_text(json.dumps({
+            "_about": "Confirmed short-decimal padded fields per witness; "
+                      "drains, never grows (bean qou-rj7d, owner card "
+                      "2026-12-15). Regenerate with --rebaseline.",
+            "total": sum(counts.values()),
+            "witnesses": counts,
+        }, indent=1, ensure_ascii=False) + "\n")
+        print(f"  baseline written: {BASELINE.name} "
+              f"({sum(counts.values())} fields, {len(counts)} witnesses)")
+        return 0
+    if not BASELINE.exists():
+        print(f"  no baseline at {BASELINE.name}; run --rebaseline")
+        return 1 if strict else 0
+    base = json.loads(BASELINE.read_text())["witnesses"]
+    grown = {k: (base.get(k, 0), n) for k, n in counts.items()
+             if n > base.get(k, 0)}
+    drained = {k: (n, counts.get(k, 0)) for k, n in base.items()
+               if counts.get(k, 0) < n}
+    print(f"  ratchet: baseline {sum(base.values())} fields / {len(base)} "
+          f"witnesses; now {sum(counts.values())} / {len(counts)}")
+    for k, (b, n) in sorted(drained.items()):
+        print(f"    drained  {b:>4} -> {n:<4} {k}")
+    for k, (b, n) in sorted(grown.items()):
+        print(f"    GREW     {b:>4} -> {n:<4} {k}")
+    if grown:
+        print("  NEW padded input-constant fields. Write them with "
+              "fmt_datum(value, sig_digits), not fmt().")
+        return 1 if strict else 0
+    if drained:
+        print("  drained: bank it with --rebaseline")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if argv and argv[0] in ("--selftest", "--self-test"):
         return _selftest()
-    root = Path(argv[0]) if argv else Path("computations")
+    strict = "--strict" in argv
+    rebaseline = "--rebaseline" in argv
+    rest = [a for a in argv if not a.startswith("--")]
+    root = Path(rest[0]) if rest else Path("computations")
     confirmed: dict[str, list] = {}
     near: dict[str, list] = {}
     n_files = n_conf = n_near = 0
@@ -240,9 +287,7 @@ def main(argv: list[str]) -> int:
             print(f"             == mpf('{short}') at {bd} dps, "
                   f"printed at {od}")
     print()
-    print("  Reported, not swept — disposition is bean `qou-rj7d` under the")
-    print("  2026-09-07 ASK-THE-OWNER directive.  No baseline, no --strict.")
-    return 0
+    return _ratchet(confirmed, strict, rebaseline)
 
 
 if __name__ == "__main__":

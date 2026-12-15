@@ -1,6 +1,7 @@
 """Habiro (6.2) level weights on the n–p tower. Preregistration: PREREGISTRATION-habiro-level-weights.md (dd18b2c45).
 mpmath at set_compute_dps(); proton pin. F_need is a comparison value only."""
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import pathlib
 import sys
 
@@ -48,5 +49,5 @@ for n, role in ((1, "H1 reading"), (3, "H2 reading"), (2, "control"), (4, "contr
                                 for c in ("0.5", "0.7", "1.3", "1.5", "2")}})
 hits = [r["n"] for r in rows if r["role"] != "control" and abs(mp.mpf(r["cell_vs_target_pct"])) < mp.mpf("0.1")]
 out = {"source": "Habiro 2008 arXiv math/0605314 eq. (6.2)", "x": mp.nstr(x0, 12), "rows": rows, "hits": hits}
-print(json.dumps(out, indent=1))
-(HERE / "result_habiro_level_weights.json").write_text(json.dumps(out, indent=1) + "\n")
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+(HERE / "result_habiro_level_weights.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
