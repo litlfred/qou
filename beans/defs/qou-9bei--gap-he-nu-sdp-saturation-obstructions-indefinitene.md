@@ -2,13 +2,13 @@
 # qou-9bei
 $schema: bean/1.0.0
 title: 'GAP: he_nu_sdp_saturation_obstruction''s indefiniteness premise is contradicted by its own witness'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T11:42:47Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T13:15:04Z
 parent: qou-10v9
 ---
 
@@ -69,3 +69,6 @@ detector that could not see it).
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8253, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15
+Owner card M tap 13:02Z. Premise restated to match the record (0 negative-norm blocks in both regimes; supports 0/0/1 and 0/1/1). PR #14712 (issue #14711); re-run moves no value. Completed once it merges.
