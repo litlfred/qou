@@ -164,3 +164,6 @@ https://github.com/litlfred/qou/pull/14735 merged: fmt_datum(value, sig_digits) 
 ## Round-3 note 2026-12-15
 
 Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

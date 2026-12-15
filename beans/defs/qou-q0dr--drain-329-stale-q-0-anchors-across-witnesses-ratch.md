@@ -45,3 +45,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Round-3 note 2026-12-15
 
 Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Re-ran computations/q0_value_drift_audit.py on main: 'stale total: 5   baseline: 329   NEW: 0' (3,835 q0-bearing fields: 68 canonical, 3,733 proton-pin, 5 stale, 26 unknown). Left: 5 option-e/probe fields and a --rebaseline to lock 329 → 5. Not closed.

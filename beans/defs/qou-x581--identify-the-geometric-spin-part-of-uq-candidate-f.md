@@ -27,3 +27,6 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

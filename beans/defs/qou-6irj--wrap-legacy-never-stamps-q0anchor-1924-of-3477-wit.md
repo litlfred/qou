@@ -99,3 +99,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 ## Round-3 note 2026-12-15
 
 Re-measured on main 2026-12-15: 290 producers in computations/ use wrap_legacy (was 282), and 1,448 of 4,516 witnesses carry no q0Anchor key (was 1,924 of 3,477). Still open; it overlaps the proton-anchor migration thread. Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Re-measured on main: 1,434 of 4,519 witnesses carry no q0Anchor (was 1,924 of 3,477). wrap_legacy producers: 290. Not closed.

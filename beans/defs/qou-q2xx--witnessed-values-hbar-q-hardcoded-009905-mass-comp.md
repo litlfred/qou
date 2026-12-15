@@ -24,3 +24,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 ## Round-3 note 2026-12-15
 
 Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Re-measured on main: hbar_q 0.09905 still hardcoded in computations/knot-volumes.py and observations/knot-volumes-verification-table2-data.md. Not closed.

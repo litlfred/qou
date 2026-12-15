@@ -70,3 +70,6 @@ The disproved sign gate is code, not a Lean statement. Changing it touches a pro
 ## Round-3 note 2026-12-15
 
 Re-measured on main 2026-12-15: unified_iterative_correction_jet still has no caller. Outside its own definition, its name appears only as a string in computations/probes/uic_float64_excision_probe.py:100. The disproved gate is dead code. Still open: retire it to fsh-guts or leave it. Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Zero callers re-confirmed on main (only the AST-scan list CONE in uic_float64_excision_probe.py:100 named it). Retired to fsh-guts (retired-code/px38, bin commit 896103500671) in PR #14869 (issue #14868), handed to the merge steward. Complete when it merges. Side finding: uic_float64_excision_probe already fails 2/12 when re-run on unchanged main (input-ceiling and residual diagnoses are stale).

@@ -561,3 +561,6 @@ PR #14494 merged (9ef680d40b623cae0eb9078b60074c65d54e482a): the ratchet now run
 ## Round-3 note 2026-12-15
 
 Re-measured on main 2026-12-15 with scripts/tautological-assertion-census.py: 7,393 files parsed, 6,444 add_assertion calls, TAUTOLOGICAL 38 (0.6%), down from 266 (7.6%) when the bean was opened. Still open. Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Re-measured on main: 38 tautological assertions of 6,444 (was 266). Not closed.

@@ -20,3 +20,6 @@ Checked against origin/main: not completed and not superseded. Where this bean's
 ## Round-3 note 2026-12-15
 
 Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Re-measured on main (*.py under computations, tools, scripts): CODATA-2018 137.035999084 in 26 files (was 51), muon 137.035944 in 5 files (was 7). Not closed.
