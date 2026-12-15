@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-full-twist-block-support",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:full-twist-block-support",
+  "kind": "proof",
+  "title": "Proof that full-twist-fixed elements live on the blocks of content sum zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-full-twist-block-support"
+  ],
+  "cites": [
+    "references/mathas1999",
+    "references/murphy1992"
+  ],
+  "text": "full-twist-block-support-proof.md",
+  "provenance": "authored"
+}

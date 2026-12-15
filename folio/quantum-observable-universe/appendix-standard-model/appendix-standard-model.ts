@@ -27,6 +27,8 @@ export default chapter({
       blocks: [
         "intro-sm-hecke-realization",
         "gauge-hecke-realization",
+        "gauge-hecke-braid-three-faithful",
+        "gauge-hecke-braid-three-faithful-proof",
         "sm-hypercharge-invariant",
         "sm-gauge-truncation",
         "hypercharge-fermat-cubic",

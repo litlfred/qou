@@ -667,6 +667,8 @@ import QOU.BraidsAndKnots.RepresentationTheory
 import QOU.BraidsAndKnots.RibbonTwistRemainder
 import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.BraidsAndKnots.SeminormalFullTwist
+import QOU.BraidsAndKnots.FullTwistBlockSupport
+import QOU.BraidsAndKnots.MirrorSelfPairing
 import QOU.BraidsAndKnots.SeminormalGeneral
 import HeckeTemperleyLieb.SeminormalHeckeRep
 import QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes
@@ -2533,6 +2535,9 @@ import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
 import QOU.StandardModel.FramingIsAChoice
 import QOU.StandardModel.FreezeOutMuegerCentre
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
+import QOU.StandardModel.BurauTwoBlockEnd
+import QOU.StandardModel.BurauTwoBlockMatrixBridge
+import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch

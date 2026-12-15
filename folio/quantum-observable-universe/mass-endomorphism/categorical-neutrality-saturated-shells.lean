@@ -9,8 +9,13 @@ import MathlibExt.MagicNumbers
 
 The conjecture asserts that the categorical mass endomorphism `Φ_n`
 at level `n ∈ {2, 8, 20, 28, 50, 82, 126}` is a fixed point of the
-full-twist action on `H_n(q)`. Equivalently, `Φ_n` is supported on
-self-conjugate partitions `λ ⊢ n` (those with content-sum zero).
+full-twist action on `H_n(q)`. At generic `q` this says `Φ_n` is supported
+on the blocks `λ ⊢ n` with total content `κ_λ = 0`
+(`QOU.BraidKnot.FullTwistBlockSupport.fullTwist_fixed_iff`). Every
+self-conjugate `λ` has `κ_λ = 0`, but not conversely from `n = 15` on
+(at `n = 20`, `(6,4,4,3,3)` has `κ = 0`). At `n = 2` no block has
+`κ = 0`, so the statement forces `Φ_2 = 0`
+(`QOU.BraidKnot.FullTwistBlockSupport.twoStrand_fixed_eq_zero`).
 
 We axiomatise the conjecture as a `class` per AGENTS.md §3b: the
 typeclass instance is the conjectural input; downstream results

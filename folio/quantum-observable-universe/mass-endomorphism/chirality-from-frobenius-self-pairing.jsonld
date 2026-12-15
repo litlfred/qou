@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "Chirality factor from Frobenius self-pairing: $a_K = \\langle \\beta, \\beta^{\\ast} \\rangle_\\tau$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-frobenius-self-pairing-chirality"
+    "papers/quantum-observable-universe/blocks/def-frobenius-self-pairing-chirality",
+    "papers/quantum-observable-universe/blocks/prop-mirror-self-pairing"
   ],
   "tags": [
     "chirality",
