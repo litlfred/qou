@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 
 import mpmath as mp
@@ -56,9 +57,9 @@ def main():
             summ[f"{lift} {arm}"] = {"c3": {k: s(v) for k, v in c3.items()},
                                      "L4_minus_6": {k: s(L4[k][arm] - 6) for k in L4},
                                      "c4": {k: s(v) for k, v in c4.items()}, "c3bar": s(cb3), "c4bar": s(cb4)}
-            print(lift, arm, json.dumps(summ[f"{lift} {arm}"]), flush=True)
+            print(lift, arm, json.dumps(summ[f"{lift} {arm}"], default=_mpf_strict_json_default), flush=True)
     res["summary"] = summ
-    (HERE / "route_average_coefficients.out.json").write_text(json.dumps(res, indent=1) + "\n")
+    (HERE / "route_average_coefficients.out.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

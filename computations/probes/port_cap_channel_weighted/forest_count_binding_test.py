@@ -6,6 +6,7 @@ AME2020 binding energies as Decimal from the canonical table loader. Ratios only
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -42,7 +43,7 @@ def main() -> int:
     print(f"He4/H2 model {he_d_model} AME {mp.nstr(he_d_ame, 6)}")
     out = {"model": "B_F(A) = eps*(3A-1)", "prereg": "PREREGISTRATION.md Addendum C", "rows": rows,
            "He4_over_H2": {"model": str(he_d_model), "ame": mp.nstr(he_d_ame, 12)}}
-    (HERE / "forest-count-binding.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "forest-count-binding.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
     return 0
 
 
