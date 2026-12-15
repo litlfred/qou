@@ -1053,6 +1053,8 @@ import QOU.Core.HyperrealStandardPartAndLimitBridge
 import QOU.Core.IdealGluingCombinatorics
 import QOU.Core.IdealGluingCycles
 import QOU.Core.GeodesicHermitianForm
+import QOU.Core.GeodesicHermitianMobius
+import QOU.Core.IdealTetHermitianFaces
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.ImQAnchorCarrier
 import QOU.Core.Infra
@@ -3145,6 +3147,7 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
 import QOU.Transcendental.MassTheory.IdealBoundaryGeodesicPlane
 import QOU.Transcendental.MassTheory.IdealPoincarePolyhedron
+import QOU.Transcendental.MassTheory.PlacedIdealTetHalfSpaces
 import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
 import QOU.Transcendental.MassTheory.IdealTetrahedronShapeBridge
