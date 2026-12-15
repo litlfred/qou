@@ -781,3 +781,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8385, closed o
 
 ## 2026-12-15 — claimed (lane 3, thread "Build knot-theory Lean layer")
 Plan: define HOMFLY of a braid word as the normalised Ocneanu colimit trace (`ocneanuMarkovTraceAt`, every z), prove invariance under conjugation and both stabilisations (Markov moves) with ring-first normalisation hypotheses, and connect `MFWWitness` to it.
+
+## 2026-12-15 — HOMFLY on braid classes (PR #14656, issue #14655)
+`BraidKnotOctonion/HomflyMarkovClass.lean`, sorry-free, axioms propext/Classical.choice/Quot.sound. Step 3 of this bean (HOMFLY itself, with invariance under both Markov moves) is now proved for any braided Markov trace and instantiated at the Ocneanu trace at every z; non-vacuity: unknot, unlink, Hopf link in three distinct Markov classes over Q. Still open for this bean: connecting `MFWSkeinInduction`/`MFWWitness` to `homflyTot` (the v-degree window of an actual braid), i.e. step 4. Status stays in-progress until the PR merges.
