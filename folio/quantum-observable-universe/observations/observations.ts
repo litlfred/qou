@@ -38,6 +38,8 @@ export default chapter({
       label: "sec:particle-conjectures",
       blocks: [
         "particle-conjectures-intro",
+        "torus-link-t2n-genus",
+        "torus-link-t2n-genus-proof",
         "higgs-t28",
         "symmetry-preserving-leptons",
         "three-generations-even-ladder",

@@ -29,6 +29,8 @@ where:
 
 **Uniform-flavor projection.** Setting $W_{c_1 c_2} = 1/9$ uniformly and collapsing $\epsilon$ to its flavor-only majority sign recovers the current production assignment.
 
+Whatever the weights, the refined generator lies on a single line in the Hecke algebra: [the collapse proposition](#prop:colour-weighted-channel-collapse) shows that it equals $\sigma - w h$ with $w = W_- + \tfrac12 W_0$, where $W_\pm$ and $W_0$ are the total weights of the colour pairs with $\epsilon = \pm 1$ and $\epsilon = 0$. The nine weights therefore enter the Hecke algebra only through $w(F_1, F_2)$, and the conjectural content is the value of that one scalar for each flavor pair.
+
 ## Color-tube weighting as the load-bearing missing structure
 
 The low-isotope sign-flip diagnostic fits the per-isotope relative error against inter-nucleon arc **count** and against the signed-h weight. Its recorded coefficients of determination are $R^2 = 0.2653$ and $R^2 = 0.0018$ respectively, over a sample of five nuclei of which the two $A = 1$ anchors carry $|\text{err}| < 10^{-3}\%$. The diagnostic's own verdict is that the correlation is **weak** and that the sign-flips are *not* explained by a linear channel model. It therefore does **not** establish that the uniform-flavor projection is missing a per-arc structural detail; the color-pair weight $W_{c_1 c_2}$ remains motivated by the categorical argument below rather than by this fit.

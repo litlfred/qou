@@ -9,6 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
+    "prop:torus-link-t2n-genus",
     "def:confined-particle",
     "prop:fermion-boson-knot-link",
     "conj:fermion-boson-weight",
@@ -25,6 +26,7 @@ export default conjecture({
     "genus-3",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "The plain knot facts are proved in prop:torus-link-t2n-genus: T(2,8) is a two-component link with Conway polynomial z⁷ + 6z⁵ + 10z³ + 4z and Seifert genus 3 (χ = 2 − 8, μ = 2), and T(2,2k) has genus k − 1, the Genus column of the table. The Divisors-spanned column, the spin-0 reading and the mass formula stay conjectural; the block is not relabelled. Braid-pullback series, brief I (owner \"work newly tractable\", 2026-12-15)." },
     {
       kind: "caveat",
       date: "2026-11-28",

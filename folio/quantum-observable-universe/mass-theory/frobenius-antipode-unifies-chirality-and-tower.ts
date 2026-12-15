@@ -9,6 +9,7 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
+    "prop:kl-bar-hecke-anti-involution",
     "prop:chirality-dual-space-derivation",
     "def:six-term-mass-expression",
   ],
@@ -23,6 +24,11 @@ export default conjecture({
     "unification",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body: "The parenthesis (no linear anti-endomorphism σ ↦ σ⁻¹; the bar map respects the h ↦ −h relation; tr(σ⁻¹) = z(q⁻¹) = q⁻⁴z(q)) is now prop:kl-bar-hecke-anti-involution, with a ring-first Lean proof. What stays conjectural here is the reading that this one map unifies the chirality factor and the neutron-tower closure. Braid-pullback series, brief I (owner \"work newly tractable\", 2026-12-15).",
+    },
     {
       kind: "status",
       date: "2026-11-20",
