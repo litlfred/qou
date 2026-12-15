@@ -1,0 +1,47 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:q-double-slit-pattern",
+ "need": {
+  "audience": "a reader of the observations chapter",
+  "purpose": "see how the q-deformed massive-particle intensity I_q(θ) differs from the classical pattern",
+  "point": "With the spin-core terms set to zero, raising q stretches the whole double-slit pattern by the factor q: fringe spacing qλL/d, and q = 1 is the Fraunhofer pattern.",
+  "placement": "observations/double-slit-massive-pattern (rem:double-slit-massive-pattern)",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "sources": [
+   "rem:double-slit-massive-pattern"
+  ],
+  "parameters": {
+   "d/a": "3 (illustrative; makes the missing order m = ±3 visible)",
+   "q": "1 (grey reference), 6/5, 3/2",
+   "x": "d·sinθ/λ in [−5, 5]",
+   "spin core": "Δφ_ξ = β_ξ = 0 (not determined in the corpus)"
+  },
+  "mustShow": [
+   "M1 Three stacked panels q = 1, 6/5, 3/2 sharing the x axis, q = 1 repeated in grey behind each.",
+   "M2 Fringe maxima at x = m·q marked for m = 0, ±1, ±2, exact.",
+   "M3 Envelope zeros at x = ±q·d/a = ±3q marked, exact.",
+   "M4 Caption-level label: illustrative q, spin-core terms omitted."
+  ],
+  "invariants": [
+   "I1 I_q(x) = cos²(πx/q)·sinc²(πx·a/(q d)) normalised to I_q(0) = 1",
+   "I2 maxima of the cos² factor at x = mq",
+   "I3 I_q(x) = I_1(x/q) (sympy); I_q(mq) = sinc²(πm/3) independent of q"
+  ],
+  "claims": [
+   {
+    "text": "At q = 1 this is the Fraunhofer pattern",
+    "status": "proved",
+    "ref": "rem:double-slit-massive-pattern"
+   }
+  ],
+  "finding": "The block gives w_q = q²λL/a for the envelope half-width, but its own β_q = q⁻¹πa sinθ/λ gives a width proportional to q, not q². The figure follows β_q; the w_q line needs an owner ruling (math), not fixed here.",
+  "simulator": "A new exact page simulators/q_double_slit_pattern.html (the existing q_double_slit.html declares empiricalInputs: true and adds a torsion term, so it cannot back a paper figure)."
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror)."
+}
