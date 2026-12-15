@@ -262,3 +262,31 @@ corpus).
 
 **Expectation.** R(T*) is small (0–4) and zero exactly where the filling order adds a K₄; the
 deficit correlates positively with R.
+
+## Addendum 7: stage L, relaxed clusters at A and A − 4 (2026-12-15, owner card "Ground-state clusters"; before L runs)
+
+Stage G showed that the producer's radial cluster C_A is not a ground state of the simplex
+functional Y (p = ½). An exact ground-state search over FCC clusters is infeasible at A ≈ 200, so
+stage L uses a **certified local optimum**, not a ground state: start from C_A (the producer's
+radial cluster), and repeatedly apply the best single-site move (an occupied site with a vacant
+nearest neighbour of the cluster relocated to any vacant site adjacent to the cluster) that
+raises Y, until no single-site move raises Y. Y is evaluated exactly through the class counts of
+stage K (local region difference). The result C*_A is a lower bound on the ground state, and the
+moves are recorded.
+
+**Rows**, for A ∈ {148, 152, …, 268} (and A − 4 from the same list):
+- the relaxed step S*(A) = Y(C*_A) − Y(C*_{A−4}); the fixed step K-fix(A) = Y(C_A) − Y(C_{A−4});
+  arm_4's S_reg(A). Mean and sd of each step and of S* − S_reg and S* − K-fix.
+- γγ count between relaxed clusters: R*(A) = minimal summed hop count from C*_{A−4} ∪ (4 sites) onto
+  C*_A, i.e. the minimum over 4-subsets U of C*_A \ C*_{A−4} … taken as the min-cost bijection from
+  C*_{A−4} \ C*_A to (C*_A \ C*_{A−4}) minus its 4 farthest-from-C*_{A−4} sites (the inserted α),
+  exhaustive up to 7 displaced sites and greedy above (stated per A). Also the number of relaxation
+  moves per A.
+- Scoring, two labelled variants for emitters with both nuclei bulk (A of the parent rounded down to
+  the list): (a) Q' = Q_pred + S_reg − S* (relaxed p = ½ step replaces arm_4's bulk step; carries the
+  p = ½ offset of stage K); (b) Q' = Q_pred + K-fix − S* (only the relaxation effect, on top of
+  production).
+
+**Expectation.** Relaxation raises Y by a few MeV per cluster and smooths S* relative to K-fix (sd
+below 5.6 MeV); R* is small (≤ 8). Neither variant is expected to beat 18.44 %; variant (b) tells how
+much of the α step's jitter is the filling order.
