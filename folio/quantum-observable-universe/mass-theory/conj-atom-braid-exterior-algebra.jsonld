@@ -16,13 +16,12 @@
   "tags": [
     "tier:S",
     "atom-braid",
-    "exterior-algebra",
-    "fermion-fock-space",
+    "truncated-polynomial-algebra",
+    "negative-result",
     "schur-weyl",
     "crystal-basis",
     "hecke-algebra",
-    "R5-full",
-    "open-conjecture"
+    "R5-full"
   ],
   "leanRef": "qou:QOU.BraidKnot.AtomBraidWord.adjoin_singleton_mul_comm",
   "text": "conj-atom-braid-exterior-algebra.md",
