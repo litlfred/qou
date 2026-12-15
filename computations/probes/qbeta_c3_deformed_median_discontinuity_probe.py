@@ -36,6 +36,7 @@ Run: python3 -u computations/probes/qbeta_c3_deformed_median_discontinuity_probe
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -50,14 +51,29 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
 
+
+def _parse_mpc_str(raw: str) -> mp.mpc:
+    inner = raw.strip().lstrip("(").rstrip(")").rstrip("j").strip()
+    for sep, sign in ((" + ", ""), (" - ", "-")):
+        idx = inner.find(sep, 1)
+        if idx != -1:
+            return mp.mpc(inner[:idx].strip(), sign + inner[idx + len(sep) :].strip())
+    raise ValueError(f"cannot parse mpc string: {raw!r}")
+
+
 # Committed deformed κ̃_n(u_substrate) at the proton meridian (conf digits re/im),
-# cited from computations/qbeta/qbeta-c3-borel-pade-deformed-meridian.witness.json
+# loaded directly from computations/qbeta/qbeta-c3-borel-pade-deformed-meridian.witness.json
 # (produced by docs/audits/scripts/qbeta_ohtsuki_deformed_kappa3_tall_ladder.py).
+_MERIDIAN_WITNESS = json.loads(
+    (
+        Path(__file__).resolve().parent.parent
+        / "qbeta"
+        / "qbeta-c3-borel-pade-deformed-meridian.witness.json"
+    ).read_text(encoding="utf-8")
+)
 KAPPA_TILDE = [
-    mp.mpc("0.58734338731121242885", "-0.019507249622872478038"),   # n=1
-    mp.mpc("0.91213672160598223175", "-0.060655923702509204149"),   # n=2
-    mp.mpc("3.9562908021323882106", "-0.39536049609981547201"),     # n=3
-    mp.mpc("24.780232535481186432", "-3.3103459615937492858"),      # n=4
+    _parse_mpc_str(str(_r["value"]))
+    for _r in _MERIDIAN_WITNESS["data"]["inputs"]["rungs"]
 ]
 IM_V_ONRAY_REF = mp.mpf("0.0585499951473")   # committed on-ray resummation
 

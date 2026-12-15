@@ -230,7 +230,7 @@ def main() -> int:
         "the h²·G correction, Skein S(B) for proton/neutron, strange "
         "baryon extensions, and Vol(B_3) = 8G identity."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 100)
 
     print("=" * 70)

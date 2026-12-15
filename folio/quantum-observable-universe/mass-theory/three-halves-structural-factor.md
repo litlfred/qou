@@ -4,7 +4,7 @@ $h = q - q^{-1}$, and
 $[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{-(n-1)}$ the symmetric
 q-integer. The following five algebraic identities hold:*
 
-**Muon set** *(canonical for $T(2,5)$, used by the [canonical lepton-mass-tower factor conjecture](#conj:lepton-tower-h-n-plus-1-branching) at $m = 2$):*
+**Muon set** *(canonical for $T(2,5)$, used by the [canonical lepton-mass-tower factor identification](#ident:lepton-tower-h-n-plus-1-branching) at $m = 2$):*
 
 $$
 3 + h^2 = [3]_q
@@ -16,7 +16,7 @@ $$
 (3 + h^2) \cdot [4]_q = [3]_q \cdot [2]_q \cdot (2 + h^2)
 $$
 
-**Tau set** *(canonical for amphichiral $10_{43}$ candidate, used by the [canonical lepton-mass-tower factor conjecture](#conj:lepton-tower-h-n-plus-1-branching) at $m = 3$):*
+**Tau set** *(canonical for amphichiral $10_{43}$ candidate, used by the [canonical lepton-mass-tower factor identification](#ident:lepton-tower-h-n-plus-1-branching) at $m = 3$):*
 
 $$
 [6]_q = [2]_q \cdot [3]_q \cdot (1 + h^2)
@@ -56,5 +56,5 @@ $q$-bracket products. Concretely:
   identity behind this closure.
 
 The generic family is the subject of the
-[canonical lepton-mass-tower factor conjecture](#conj:lepton-tower-h-n-plus-1-branching); this proposition supplies
+[canonical lepton-mass-tower factor identification](#ident:lepton-tower-h-n-plus-1-branching); this proposition supplies
 the proved algebraic core for the muon (m=2) and tau (m=3) cases.

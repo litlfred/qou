@@ -341,3 +341,48 @@ Change in the median parts of Q (daughter minus parent), MeV, by band:
 **Note from route B (parallel thread, PR #14995).** The exact whole-nucleus Fermi-sea state with the contact force
 gives the potential symmetry half as exactly D²/A at c = V₀/3 = 12.999 MeV, identical to L1. With that shape, the
 WX step residual grows to −1.52 / −1.73 / −2.56 MeV, so the stiffness still needed rises to about 1.5–2.6 MeV per step.
+
+## 15. Chiral OPE vertex strength and delocalized tensor stiffening: arms WXLT, WXFLT (addendum 9)
+
+Lean module `folio/quantum-observable-universe/lean/QOU/Nuclear/ChiralOpeFccTensorSymmetryStiffness.lean` (Stage T2,
+`[CommRing R]`, `0 sorry`); script `tensor.py` (340-bit certified `arb`, `tensor.json`) and `score.py` (85-dps `mpmath`,
+witnesses `score-WXLT.json`, `score-WXFLT.json`).
+
+Section 12 noted that the uniform delocalized reading $a_T^U = \tfrac{1}{2} c (S_{\mathrm{same}} + S_{\mathrm{cross}})$
+eliminates both the $N = Z$ isoscalar bulk shift (preserving $a_{\mathrm{vol}}^\infty$ and Wulff $a_{\mathrm{surf}}^W$)
+and the linear $|N - Z|$ cusp (`delocalized_reading_preserves_symmetric_bulk`,
+`delocalized_reading_charge_symmetric_no_cusp`, and `cross_layer_xy_pair_cancels` proving $S_{\mathrm{cross}} = 0$
+identically), leaving only the pion-tensor vertex strength $c$ open. Evaluating QOU's parameter-free chiral
+one-pion-exchange (`OPE`) tensor vertex directly from the reflection-depleted axial charge
+$g_A^{(0)}(q_0) = \tfrac{5}{3} [3]_{q_0} / [2]_{q_0}^2$ and the Reeb chiral pion-decay scale
+$f_\pi(q_0) = (1 - q_0^{-1}) m_p(q_0)$ (`chiral_ope_delocalized_stiffness_cleared_identity`) in 340-bit certified `arb`
+ball arithmetic gives:
+
+| Certified `arb` quantity (`tensor.json`) | Value (`[mid +/- rad]`) |
+|---|---|
+| $g_A^{(0)}(q_0) = \frac{5}{3}[3]_{q_0}/[2]_{q_0}^2$ | `[1.25450352208661 +/- 9.98e-16]` |
+| $f_\pi(q_0) = (1 - q_0^{-1})\,m_p(q_0)$ | `[92.9656087368913 +/- 3.37e-14]` MeV |
+| $V_0^{\mathrm{OPE}}(q_0) = \bigl(g_A^{(0)}(q_0)/(2 f_\pi(q_0))\bigr)^2 m_\pi^3 / (12\pi)$ | **`[3.28312865167771 +/- 3.54e-15]` MeV** |
+| $S_{\mathrm{same}}$ (`|v| < 40` + proved tail bound `3.25e-14`) | `[1.7871500359228 +/- 4.56e-14]` |
+| $S_{\mathrm{cross}}$ (`(x, y) ↔ (y, x)` cancellation + tail bound) | `[+/- 3.26e-14]` (`R0 = 40` finite sum `[+/- 1.5e-99]`) |
+| **$a_T^U(q_0) = \frac{1}{2} V_0^{\mathrm{OPE}}(q_0)\,(S_{\mathrm{same}} + S_{\mathrm{cross}})$** | **`[2.933721743892 +/- 5.86e-13]` MeV** (vs §13 `+2.9 MeV` target) |
+
+Adding the pure quadratic delocalized tensor term $-a_T^U(q_0) D^2 / [A (1 + \kappa_{ss} A^{-1/3})]$ to `WXL` (`WXLT`)
+and `WXFL` (`WXFLT`, where every bulk coefficient including $\kappa_k$ is derived without fitting):
+
+| Arm | Kinetic, potential symmetry | Binding | Q_α | **Q_β 1009** | **median ΔZ₀: 57–150 / 151–208 / > 208** | **step residual r, MeV** | Asym. residual |
+|---|---|---|---|---|---|---|---|
+| WXL | $\kappa_{ss}$ $D^2$; $c_{\mathrm{pot}} D(D+4)$ | 0.49 % | 59.2 % | 26.25 % | 0 / −1 / −2 | −0.80 / −1.22 / −2.11 | +1.66 |
+| **WXLT** | $\kappa_{ss}$ $D^2$; $c_{\mathrm{pot}} D(D+4) + a_T^U D^2$ | 1.25 % | **54.36 %** | **14.91 %** | **0 / 0 / 0** (mean +0.31 / +0.22 / −0.47) | **+0.38 / +0.20 / −0.37** | **−0.47** |
+| WXFL | $\kappa_k$ $D^2$; $c_{\mathrm{pot}} D(D+4)$ | 0.66 % | 57.6 % | 19.20 % | 0 / −1 / −2 | −0.42 / −0.81 / −1.67 | +1.08 |
+| **WXFLT** | $\kappa_k$ $D^2$; $c_{\mathrm{pot}} D(D+4) + a_T^U D^2$ | 1.42 % | **52.56 %** | 20.07 % | **0 / 0 / 0** (mean +0.41 / +0.57 / +0.04) | +0.74 / +0.58 / **+0.07** | −1.05 |
+
+* **Isobar valley & step closure:** `WXLT` collapses the median valley shift to **`0 / 0 / 0`** across all three mass
+  bands, brings the isobaric step residual inside **`|r| ≤ 0.38 MeV` in every band** (`+0.382 / +0.203 / −0.365 MeV`),
+  cuts canonical $Q_{\beta^-}$ error from `26.25 % → 14.91 %` (`−11.35` points; see `symmetry_isospin_state/RESULTS.md`
+  §6 where pairing kinetic + derived $c_B D^2 + a_T^U D^2$ `WXB3T` reaches **`10.85 %` $Q_{\beta^-}$** at **`0.99 %`
+  binding** and **`−0.08` asymmetry residual**), and lowers $Q_\alpha$ by `4.8–5.0` points.
+* **What this isolates for total binding:** With the isovector symmetry shortfall closed (`asymmetry residual +1.66 →
+  −0.47` in `WXLT`, `−0.08` in `WXB3T`), the uniform negative $\Delta B$ offset (`−8` to `−30 MeV` in `WXLT`, `−5` to
+  `−26 MeV` in `WXB3T`) is purely the symmetric $N = Z$ volume/Coulomb offset identified in §7 and §14 (about `0.8–1.2`
+  MeV per nucleon of $N = Z$ cell-count/Coulomb normalization that was previously masked by under-stiff symmetry).

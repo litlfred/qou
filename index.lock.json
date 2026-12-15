@@ -1,11 +1,11 @@
 {
   "$schema": "cat-harness-mount-lock/v1",
-  "pinnedAt": "2026-12-15T23:32:21Z",
+  "pinnedAt": "2026-12-15T23:51:38Z",
   "mounts": [
     {
       "harness": "folio-assistant-sci",
       "repository": "litlfred/folio-assistant-sci",
-      "ref": "660024f2381712b990edafba720ceaa5cf18b046"
+      "ref": "cb772a2ab8c897d15bd991df60149dce2e6cb635"
     },
     {
       "harness": "folio-assistant-core",
@@ -201,7 +201,7 @@
     {
       "instance": "folio-assistant-sci",
       "repository": "litlfred/folio-assistant-sci",
-      "sha": "660024f2381712b990edafba720ceaa5cf18b046",
+      "sha": "cb772a2ab8c897d15bd991df60149dce2e6cb635",
       "upstreamRoot": "",
       "path": "folio-assistant-sci",
       "via": "folio-assistant-sci",
@@ -215,8 +215,8 @@
           "id": "*",
           "path": "folio-assistant-sci",
           "upstreamPath": ".",
-          "treeDigest": "e971701e0caea3ff6ead062254d38b12fb324bde6921b3d8097f53f9f03ddaad",
-          "files": 1648,
+          "treeDigest": "5d4aa528b182cbf9acfa715b56ba72c931e0a28e3686df5770b80c285cc70d7a",
+          "files": 1649,
           "except": [
             "collab"
           ]
@@ -226,7 +226,7 @@
         "basis": "consent",
         "by": "litlfred",
         "on": "2026-12-15",
-        "ref": "660024f2381712b990edafba720ceaa5cf18b046",
+        "ref": "cb772a2ab8c897d15bd991df60149dce2e6cb635",
         "approver": "declared"
       }
     }

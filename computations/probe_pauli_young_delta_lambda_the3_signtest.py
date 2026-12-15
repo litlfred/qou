@@ -54,11 +54,11 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401,E402 — puts substrate/ (witness_base) on path
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
 HERE = Path(__file__).parent
 
 M_E_MEV = mp.mpf("0.51099895069")
@@ -202,6 +202,7 @@ def main() -> int:
     w.add_data("diff_wigner_su4_dimGL4", mp.nstr(sum_su4, 16))
     w.add_data("nonneg_family_can_reach_target_sign", bool(family_can_reach_sign))
     w.add_data("sup_over_nonnegative_cone", str(sup_over_nonneg))
+    w.add_data("weight_family", "markov_y_lambda_convention_D")
     w.add_data("by_partition", rows)
     # Expected-negative assertion: the concrete Wigner-SU(4) weight misses the
     # target (sign and/or magnitude). CI-safe.

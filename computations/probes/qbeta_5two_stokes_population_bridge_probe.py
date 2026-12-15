@@ -116,10 +116,21 @@ def main() -> int:
 
     x0 = -mp.log(Q0_MUON)
 
-    # ---- saddles + Gaussian data (V₀'' = 3x/(1−x) + 2 at the root) ----
-    roots = mp.polyroots([1, -2, 3, -1], maxsteps=100, extraprec=80)
-    x_real = [r for r in roots if abs(mp.im(r)) < mp.mpf("1e-40")][0]
-    x_geo = [r for r in roots if mp.im(r) > 0][0]
+    # ---- saddles + Gaussian data (exact Cardano roots of x³−2x²+3x−1 = 0) ----
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s69 = mp.sqrt(mp.mpf(69)) / 18
+        _up = (-mp.mpf(11) / 54 + _s69) ** _third
+        _um = -((mp.mpf(11) / 54 + _s69) ** _third)
+        _om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        _xr = mp.mpf(2) * _third + _up + _um
+        _xg = mp.mpf(2) * _third + _om * _up + mp.conj(_om) * _um
+        for _r in (_xr, _xg, mp.conj(_xg)):
+            assert abs(_r ** 3 - 2 * _r ** 2 + 3 * _r - 1) < mp.mpf("1e-70")
+    x_real = +mp.mpf(_xr)
+    x_geo = +mp.mpc(mp.re(_xg), mp.im(_xg))
+    roots = [x_real, x_geo, mp.conj(x_geo)]
     g2 = {s: 3 * z / (1 - z) + 2
           for s, z in (("s1", x_geo), ("s3", mp.mpf(mp.re(x_real))))}
     C = {s: 1 / mp.sqrt(-g2[s]) for s in g2}      # Gaussian ∝ 1/√(−V₀'')

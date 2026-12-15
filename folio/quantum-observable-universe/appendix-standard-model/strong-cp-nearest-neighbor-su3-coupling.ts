@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:strong-cp-nearest-neighbor-su3-coupling",
+export default identification({
+  label: "ident:strong-cp-nearest-neighbor-su3-coupling",
   title:
     "Bar-involution Yang--Mills parity, nearest-neighbor Bring-handle chiral quark mass factorization, and radiative Strong-CP stability without an axion",
   lean: {

@@ -4,7 +4,7 @@
 """Skein evaluator for the proton's canonical 11-crossing braid.
 
 Closes the S(p) ≈ 0 question in the Borromean baryon mass formula
-([`conj:borromean-baryon-mass-formula`](../../content/quantum-
+([`ident:borromean-baryon-mass-formula`](../../content/quantum-
 observable-universe/braids-and-knots/borromean-baryon-mass-
 formula.md)):
 
@@ -52,7 +52,7 @@ emitting both terms and the implied λ_p_scale under each S(p)
 hypothesis.
 
 Refs:
-- conj:borromean-baryon-mass-formula §Status #2
+- ident:borromean-baryon-mass-formula §Status #2
 - Kauffman 1987 (bracket polynomial)
 - recursive-atom-atlas.md §Layer-1 |tr_M| table
 - prop:y-lambda-closed-form-wenzl-bridge (Markov-trace consumer)
@@ -118,7 +118,7 @@ def main() -> int:
         "(3) cross-check vs the canonical Layer-1 |tr_M| atlas "
         "value 1.1457596925 (convention D at the proton pin). "
         "Closes the S(p) ≈ 0 assumed-zero gap "
-        "in conj:borromean-baryon-mass-formula. "
+        "in ident:borromean-baryon-mass-formula. "
         "CONVENTION FIX 2026-08-31 (bean qou-46ab): this string said "
         "1.0653062286, the convention-C value, while calling it the "
         "canonical atlas value — 7.55 % from the canonical D one. The "
@@ -328,7 +328,7 @@ def main() -> int:
 
     w.add_data("lean_uniqueness_ref", lean_uniqueness_ref("proton"))
 
-    out = w.set_content_block("conj:borromean-baryon-mass-formula").save()
+    out = w.set_content_block("ident:borromean-baryon-mass-formula").save()
     print(f"\n→ wrote {out}")
     return 0
 

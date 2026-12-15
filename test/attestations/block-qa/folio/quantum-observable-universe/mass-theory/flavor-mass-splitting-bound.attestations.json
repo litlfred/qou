@@ -103,6 +103,42 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement, conditional on conj:flavor-split-aether-mass and the pair-skein nucleon form: for q > 1, 0 < μ_d − μ_u ≤ ⅓M_N ħ_q² h_q [2]_q < M_N ħ_q² h_q [2]_q with M_N = (m_p+m_n)/2, ħ_q = (q−1)/q. Lean flavor_mass_splitting_bound [FlavorSplitSubstrateMass m_p m_n q] (h_skein : PairSkeinNucleonSplit F m_p m_n q) proves the same three inequalities with ((q−1)/q)²(q − q⁻¹)(q + q⁻¹); the class and hypothesis are the two named conditions. No measured value enters.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "87aeb76537e7",
+          "ts": "466ede51ff88",
+          "lean": "cb33554328db",
+          "lean_statement": "0195f542b188"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15037",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:49:27.565Z",
+        "reviewed_sha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
+        "evidence": "Only change in #15037: one prose link anchor #conj:flavor-split-aether-mass -> #ident:flavor-split-aether-mass in the banner, plus the same id in uses[], one .ts note and the KG node. Statement, proof and Lean unchanged; prior pass stands.",
+        "notes": "Re-review after PR #15037 (Identification relabel). Reviewer did not author #15037. Diff read from the PR's file list."
+      },
+      {
+        "field_hash": {
+          "md": "d0f33adef0cf",
+          "ts": "466ede51ff88",
+          "lean": "cb33554328db",
+          "lean_statement": "0195f542b188"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15037",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T21:01:23.979Z",
+        "reviewed_sha": "c2d2299f269eae19063a19d2184e2782c41c0862",
+        "evidence": "Only change in #15037 commit c2d2299f2 for this block: the link text word 'conjecture' became 'identification' in 1 link(s) whose anchor is #ident:flavor-split-aether-mass. No other word, statement, proof or Lean change; prior pass stands.",
+        "notes": "Second re-review after PR #15037 link-text fix. Reviewer did not author #15037. Checked with git word-diff c9b8857cd..c2d2299f2."
       }
     ],
     "milnor-amalgamated-flow": [

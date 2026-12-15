@@ -4,7 +4,7 @@
   "audit_only": true,
   "precision_dps": 50,
   "context": {
-    "purpose": "Test PR #1127's conj:lepton-tower-h-n-plus-1-branching at m=3 (tau)",
+    "purpose": "Test PR #1127's ident:lepton-tower-h-n-plus-1-branching at m=3 (tau)",
     "method": "per_generator_V_hat_general at n_strands \u2208 {2,3,4,5,6} for \u03c3_1^7 word",
     "comparison_against": "CODATA m_\u03c4/m_e = 3477.23"
   },
