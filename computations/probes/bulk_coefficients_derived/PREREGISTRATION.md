@@ -68,3 +68,16 @@ witnesses. It does not re-run them.
 
 A pass for V1 or V2 needs all of the following against production arm_4: heavy-band median reduced by at least half,
 binding median no worse, and Q_α and Q_β no worse. A pass would go to a card. It is not wired.
+
+## Addendum 1: what grows in the heavy excess (diagnostic D1), owner 12:20Z "all", pushed before it runs
+
+On bases P (production) and V1 (a_vol∞ with its V1 surface), record every arm_4 term per bulk nucleus: volume a_vol·A,
+surface −a_surf·A^(2/3), symmetry, shell, deformation, octupole, pairing, −Pauli blocking and −E_C. For the A ≥ 57
+bulk nuclei, report each term's median in the bands 57–150, 151–208 and > 208, and regress dB = B_model − B_AME on the
+terms. Each term T_k gets a scale s_k: dB = Σ (s_k − 1)·T_k, least squares, one term at a time and all together. The
+diagnostic is which single term's scale removes most of the A-growth (rms of the band medians). Diagnostic only:
+no scale is used anywhere. That would be a fit.
+
+Prediction: on V1 no single term removes the growth. The best single term is −E_C (Coulomb, which grows as
+Z²/A^(1/3)) or the volume term, with a scale within 5 % of 1. That means the excess is a smooth volume-plus-Coulomb
+mismatch, not one broken term.
