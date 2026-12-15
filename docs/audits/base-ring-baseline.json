@@ -1933,9 +1933,6 @@
   "QOU/BraidsAndKnots/HeckeReebHolonomyLaplacian.lean": {
    "field-class": 1
   },
-  "QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean": {
-   "field-class": 4
-  },
   "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
    "field-class": 2,
    "field-tactic": 3
@@ -2794,10 +2791,6 @@
   "QOU/MassTheory/CyclotomicBoundaryKeystone.lean": {
    "field-tactic": 4
   },
-  "QOU/MassTheory/DeficitRecursionReduction.lean": {
-   "field-class": 3,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/DeltaLambdaMirrorTransport.lean": {
    "field-class": 1
   },
@@ -3449,10 +3442,6 @@
    "field-class": 3,
    "field-tactic": 1
   },
-  "QOU/Nuclear/CAL3AnchorStructure.lean": {
-   "field-class": 4,
-   "field-tactic": 2
-  },
   "QOU/Nuclear/ChargePhaseYangBaxterObstruction.lean": {
    "field-class": 1,
    "field-tactic": 2
@@ -3550,9 +3539,6 @@
   "QOU/Nuclear/EntangledLeptonPairTrace.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/Nuclear/EvenFaceMassShadow.lean": {
-   "field-class": 4
   },
   "QOU/Nuclear/Fig8CyclotomicBarInvariance.lean": {
    "field-class": 7,
@@ -3774,10 +3760,6 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "QOU/Nuclear/RationalCoeffRecurrence.lean": {
-   "field-class": 3,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/SLeakMagnitudeTaylorRatio.lean": {
    "field-tactic": 3
   },
@@ -3935,9 +3917,6 @@
   "QOU/StandardModel/ChargeConjugationTrace.lean": {
    "field-class": 2,
    "field-tactic": 1
-  },
-  "QOU/StandardModel/ColourBridge.lean": {
-   "field-class": 4
   },
   "QOU/StandardModel/ColourBridgeObstructions.lean": {
    "field-class": 1
