@@ -1069,6 +1069,8 @@ export default chapter({
         "flavor-dressed-mass-from-substrate-split-proof",
         "flavor-mass-splitting-bound",
         "flavor-mass-splitting-bound-proof",
+        "jones-markov-weights-unique",
+        "jones-markov-weights-unique-proof",
         "alpha-k-derivation-procedure",
         "alpha-k-categorical-closure",
         "chi-lambda-w0-sign-weighting",

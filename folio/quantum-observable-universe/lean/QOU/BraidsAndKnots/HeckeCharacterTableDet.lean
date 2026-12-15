@@ -126,7 +126,7 @@ theorem det_lowerH4 (Q : R) :
   · simp [lowerH4, Fin.prod_univ_succ]; ring
   · intro i j hij
     rw [OrderDual.toDual_lt_toDual] at hij
-    fin_cases i <;> fin_cases j <;> simp_all [lowerH4] <;> exact absurd hij (by decide)
+    fin_cases i <;> fin_cases j <;> simp_all [lowerH4]
 
 theorem det_lowerH5 (Q : R) :
     (lowerH5 Q).det = -((1 + Q) ^ 4 * (1 + Q + Q ^ 2) ^ 2 * (1 + Q + Q ^ 2 + Q ^ 3) *
@@ -135,7 +135,7 @@ theorem det_lowerH5 (Q : R) :
   · simp [lowerH5, Fin.prod_univ_succ]; ring
   · intro i j hij
     rw [OrderDual.toDual_lt_toDual] at hij
-    fin_cases i <;> fin_cases j <;> simp_all [lowerH5] <;> exact absurd hij (by decide)
+    fin_cases i <;> fin_cases j <;> simp_all [lowerH5]
 
 set_option maxRecDepth 20000 in
 theorem det_charTableH4 (Q : R) :
