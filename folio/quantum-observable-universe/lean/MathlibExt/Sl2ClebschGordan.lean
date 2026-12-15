@@ -1,5 +1,6 @@
 import MathlibExt.Sl2HighestWeight
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Algebra.Bilinear
 
 /-!
 # The Clebsch–Gordan decomposition `V(m) ⊗ V(n) ≅ ⊕_{k ≤ min(m,n)} V(m + n − 2k)`
@@ -212,5 +213,126 @@ theorem cgIncl_intertwines (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n)
   refine (TV R m n).hwMap_intertwines (TV_e_hwVec m n k hkm hkn) ?_
     (TV_f_pow_hwVec m n k hkm hkn hu) (fun j hj hjN => hu j hj (by omega))
   rw [TV_h_hwVec, Nat.cast_sub (by omega)]; push_cast; ring_nf
+
+/-! ### The Casimir -/
+
+section Casimir
+
+variable {M : Type*} [AddCommGroup M] [Module R M] {N' : Type*} [AddCommGroup N'] [Module R N']
+
+/-- The Casimir `4fe + h² + 2h` (that is, `2(ef + fe) + h²`). -/
+def Rep.cas (ρ : Rep R M) : Module.End R M := (4 : R) • (ρ.f * ρ.e) + ρ.h * ρ.h + (2 : R) • ρ.h
+
+lemma Intertwines.cas_apply {ρ : Rep R M} {σ : Rep R N'} {φ : M →ₗ[R] N'}
+    (hφ : Intertwines ρ σ φ) (x : M) : φ (ρ.cas x) = σ.cas (φ x) := by
+  have he : ∀ y, φ (ρ.e y) = σ.e (φ y) := fun y => LinearMap.congr_fun hφ.e y
+  have hf : ∀ y, φ (ρ.f y) = σ.f (φ y) := fun y => LinearMap.congr_fun hφ.f y
+  have hh : ∀ y, φ (ρ.h y) = σ.h (φ y) := fun y => LinearMap.congr_fun hφ.h y
+  simp only [Rep.cas, LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply, map_add,
+    map_smul, he, hf, hh]
+
+lemma cas_V (N : ℕ) (v : Fin (N + 1) → R) : (V (R := R) N).cas v = ((N : R) * (N + 2)) • v := by
+  funext i
+  obtain ⟨i, hi⟩ := i
+  simp only [Rep.cas, LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply, v_e, v_f,
+    v_h, Pi.add_apply, Pi.smul_apply, smul_eq_mul, fV_apply, eV_apply, hV_apply]
+  split_ifs with h1 h2
+  · have : (⟨i - 1 + 1, by omega⟩ : Fin (N + 1)) = ⟨i, hi⟩ := Fin.ext (by simp; omega)
+    rw [this, Nat.cast_sub (by omega)]; push_cast; ring
+  · omega
+  · have : i = 0 := by omega
+    subst this; simp; ring
+
+/-- If `φ : V(N) → M` intertwines, `eˡ φ(v_l) = N(N−1)⋯(N−l+1) φ(v_0)`. -/
+lemma Intertwines.e_pow_single {ρ : Rep R M} {N : ℕ} {φ : (Fin (N + 1) → R) →ₗ[R] M}
+    (hφ : Intertwines (V N) ρ φ) (l : ℕ) (hl : l ≤ N) :
+    (ρ.e ^ l) (φ (Pi.single ⟨l, by omega⟩ 1)) = (N.descFactorial l : R) • φ (Pi.single 0 1) := by
+  induction l with
+  | zero => simp
+  | succ l ih =>
+    have he : ∀ y, φ (eV N y) = ρ.e (φ y) := fun y => LinearMap.congr_fun hφ.e y
+    rw [pow_succ, Module.End.mul_apply, ← he, eV_single, dif_pos (by simp)]
+    simp only [map_smul]
+    rw [show (⟨l + 1 - 1, by omega⟩ : Fin (N + 1)) = ⟨l, by omega⟩ from Fin.ext (by simp),
+      ih (by omega), smul_smul, Nat.descFactorial_succ, Nat.cast_mul, Nat.cast_sub (by omega)]
+    congr 1; push_cast; ring
+
+
+end Casimir
+
+/-! ### Injectivity -/
+
+variable (R) in
+/-- The coordinate of `t_{ij}` in `V(m) ⊗ V(n)`. -/
+noncomputable def coordT (m n : ℕ) (i : Fin (m + 1)) (j : Fin (n + 1)) :
+    (Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R) →ₗ[R] R :=
+  TensorProduct.lift ((LinearMap.mul R R).compl₁₂ (LinearMap.proj i) (LinearMap.proj j))
+
+lemma coordT_tn (m n a b : ℕ) (i : Fin (m + 1)) (j : Fin (n + 1)) :
+    coordT R m n i j (tn R m n a b) =
+      (if a = i.val then 1 else 0) * (if b = j.val then 1 else 0) := by
+  simp [coordT, tn, vn_apply]
+
+lemma coordT_hwVec (m n k : ℕ) (hkn : k ≤ n) :
+    coordT R m n 0 ⟨k, by omega⟩ (hwVec R m n k) = (m.descFactorial k : R) := by
+  unfold hwVec
+  rw [map_sum, Finset.sum_eq_single 0]
+  · simp [coordT_tn, hwCoef]
+  · intro i _ hi; simp [coordT_tn, hi]
+  · simp
+
+lemma isUnit_descFactorial {B : ℕ} (hu : UnitsUpTo R B) {N l : ℕ} (hl : l ≤ N) (hN : N ≤ B) :
+    IsUnit (N.descFactorial l : R) := by
+  induction l with
+  | zero => simp
+  | succ l ih =>
+    rw [Nat.descFactorial_succ, Nat.cast_mul]
+    exact (hu _ (by omega) (by omega)).mul (ih (by omega))
+
+lemma isUnit_natCast_sub {B : ℕ} (hu : UnitsUpTo R B) {a b : ℕ} (hab : a ≠ b) (ha : a ≤ B)
+    (hb : b ≤ B) : IsUnit ((a : R) - b) := by
+  rcases lt_or_gt_of_ne hab with h | h
+  · have : (a : R) - b = -((b - a : ℕ) : R) := by rw [Nat.cast_sub h.le]; ring
+    rw [this]; exact (hu _ (by omega) (by omega)).neg
+  · rw [← Nat.cast_sub h.le]; exact hu _ (by omega) (by omega)
+
+theorem cgIncl_injective (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n)
+    (hu : UnitsUpTo R (2 * (m + n) + 2)) : Function.Injective (cgIncl R m n k) := by
+  set N := m + n - 2 * k with hN
+  have hint := cgIncl_intertwines m n k hkm hkn hu
+  have hh : ∀ y, cgIncl R m n k (hV N y) = (TV R m n).h (cgIncl R m n k y) :=
+    fun y => LinearMap.congr_fun hint.h y
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro y hy
+  have hx : ∀ l ∈ (Finset.univ : Finset (Fin (N + 1))),
+      cgIncl R m n k (Pi.single l (y l)) = 0 := by
+    refine eq_zero_of_sum_eigen (TV R m n).h (fun l : Fin (N + 1) => (N : R) - 2 * l.val)
+      Finset.univ ?_ _ ?_ ?_
+    · intro i _ j _ hij
+      have : (N : R) - 2 * i.val - (N - 2 * j.val) = ((2 * j.val : ℕ) : R) - ((2 * i.val : ℕ) : R) := by
+        push_cast; ring
+      rw [this]
+      exact isUnit_natCast_sub hu (fun h => hij (Fin.ext (by omega))) (by omega) (by omega)
+    · intro l _
+      rw [← hh, show Pi.single l (y l) = y l • (Pi.single l 1 : Fin (N + 1) → R) by
+        rw [← Pi.single_smul, smul_eq_mul, mul_one], map_smul, hV_single, smul_comm, map_smul,
+        map_smul]
+    · rw [← map_sum, Finset.univ_sum_single]; exact hy
+  funext l
+  have h0 := hx l (Finset.mem_univ _)
+  rw [show Pi.single l (y l) = y l • (Pi.single l 1 : Fin (N + 1) → R) by
+    rw [← Pi.single_smul, smul_eq_mul, mul_one], map_smul] at h0
+  have h1 := congrArg (fun z => coordT R m n 0 ⟨k, by omega⟩ (((TV R m n).e ^ l.val) z)) h0
+  have hl : (Pi.single l 1 : Fin (N + 1) → R) = Pi.single ⟨l.val, by omega⟩ 1 := rfl
+  simp only [map_smul, map_zero] at h1
+  rw [hl, hint.e_pow_single l.val (by omega), map_smul] at h1
+  have h00 : cgIncl R m n k (Pi.single 0 1) = hwVec R m n k := by
+    simp [cgIncl, Rep.hwMap_single]
+  rw [h00, coordT_hwVec m n k hkn, smul_eq_mul, smul_eq_mul] at h1
+  have hu1 := isUnit_descFactorial hu (N := N) (l := l.val) (by omega) (by omega)
+  have hu2 := isUnit_descFactorial hu (N := m) (l := k) hkm (by omega)
+  have h2 : y l * ((N.descFactorial l.val : R) * (m.descFactorial k : R)) = 0 := by
+    simpa using h1
+  exact (hu1.mul hu2).mul_left_eq_zero.mp h2
 
 end Sl2Mod
