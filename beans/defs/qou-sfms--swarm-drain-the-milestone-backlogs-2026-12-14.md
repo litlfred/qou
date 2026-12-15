@@ -259,3 +259,4 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 - 2026-12-15: closed stale beans qou-zeta (done in 8f52faea2) and qou-0eri (done under qou-wsyv).
 
 - 2026-12-15 15:31Z manager heartbeat: open beans 2507 → 2194 (round 2: 2338 → 2194, −144). 4,914 completed / 427 scrapped overall. Table: /mnt/project-files/milestone-drain-2026-12-15/RESULT-round2-1530Z.md. Most lanes now owner-gated (cards in their own threads) or done.
+- 2026-12-15T16:30Z round 3 (thread "Drain figure and chore backlogs"): filed 38 unfiled beans under milestones (7 more via their epics); round-3 notes on all 91 beans of slice 02 (re-measured 26f2, px38, 6irj); cards R3-A binding (33), R3-B keystone (14), R3-C witness/exactness drains (33) posted to the owner; 11 platform/content/Lean rows noted.
