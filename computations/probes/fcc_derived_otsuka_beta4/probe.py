@@ -457,7 +457,9 @@ def main() -> int:
     tol_den_ln = ten ** (-65)
     delta_floor_ref = delta_bar_ref * (ten ** (-6))
 
-    ln_unit_even_tbl: dict[int, dict[str, mp.mpf]] = {}
+    ln_unit_even_tbl: dict[int, dict[str, mp.mpf]] = {
+        2: {"q_ln": one, "nu_hat": zero, "g_ratio": zero}
+    }
     for m_even in range(4, 192, 2):
         jf = m_even // 2
         mw = 10
