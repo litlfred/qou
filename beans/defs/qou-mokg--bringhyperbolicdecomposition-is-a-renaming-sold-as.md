@@ -61,3 +61,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-15 — docstring fix pushed (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Branch claude/lean-honesty-slice00-2026-12-15 at 5bf05aae58 takes the second option above: the class docstring now says it is a named alias for the one Bloch–Wigner field it shares with `BringZeroModeBlochClass`, the knots, multiplicities, S₅-equivariance and normalisation are not encoded, and `bring_hyperbolic_decomposition` is a projection. Point 2 (the closed `∃ z, z = 2/(3π)` form) was already fixed on main by the 2026-11-15 restatement. PR waits on the owner's card. Docs only; KG PASS, strangler clean.

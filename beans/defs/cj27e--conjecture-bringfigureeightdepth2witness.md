@@ -33,3 +33,6 @@ Re-checked 2026-12-15 and handed to the Lean foundations work, rank 6 of 6 (owne
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-15 — Lean honesty re-check (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+On main `BraidKnotOctonion/BringFigureEightDepth2Witness.lean` keeps the instance only as a comment (line 111); no global instance fires. Nothing to change for honesty; the open conjecture stays open, so the bean stays todo.
