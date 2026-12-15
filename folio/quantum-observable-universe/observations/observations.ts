@@ -136,6 +136,8 @@ export default chapter({
         "t1-interface-pairing",
         "coulomb-cell-fibre-steps",
         "site-packed-charge",
+        "fcc-site-sum-ball-limit",
+        "fcc-site-sum-ball-limit-proof",
         "one-nuclear-density",
         "watson-fcc-thomson-blob-coulomb",
         "fcc-discrete-poisson-coulomb",
