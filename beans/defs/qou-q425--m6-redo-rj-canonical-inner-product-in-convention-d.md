@@ -1,12 +1,11 @@
 ---
 # qou-q425
-$schema: bean/1.0.0
 title: 'M6: redo rj-canonical-inner-product in convention D'
 status: todo
 type: task
 priority: normal
 created_at: 2026-10-10T08:58:07Z
-updated_at: 2026-12-15T01:51:05Z
+updated_at: 2026-12-15T12:33:24Z
 parent: qou-d8c7
 ---
 
@@ -191,3 +190,8 @@ Claim released. The D restatement and r = 2, 3 Lean landed (#7562; Rosso–Jones
 Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
 The residue is tracked on qou-wgta. This bean's own open items were not verified closed, so its status is unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.

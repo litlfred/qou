@@ -1,6 +1,5 @@
 ---
 # qou-u5z0
-$schema: bean/1.0.0
 title: 'AUDIT: a convention-C dependency can survive as a derived IDENTITY — invisible to every detector class'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T17:24:15Z
-updated_at: 2026-12-15T01:50:58Z
+updated_at: 2026-12-15T12:33:20Z
 parent: qou-cdx1
 ---
 
@@ -277,3 +276,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
 The residue is tracked on qou-wgta. This bean's own open items were not verified closed, so its status is unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
