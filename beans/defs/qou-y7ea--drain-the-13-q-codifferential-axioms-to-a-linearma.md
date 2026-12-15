@@ -1,14 +1,13 @@
 ---
 # qou-y7ea
-$schema: bean/1.0.0
 title: Drain the 13 q-codifferential axioms to a LinearMap-bundled structure
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T12:09:52Z
-updated_at: 2026-11-29T10:26:37Z
+updated_at: 2026-12-15T12:14:58Z
 parent: qou-6qbv
 ---
 
@@ -94,3 +93,5 @@ Was in-progress with no bean update since 2026-09-04 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-15 re-measure on main 088284e8f4 (milestone drain round 2, card 3 option A; session https://claude.ai/code/session_01Qmmkt88rCRVW6cTqNPcmjv). Comment-stripped scan of every .lean under folio/quantum-observable-universe (excluding .lake): 0 axiom declarations and 0 sorry tokens, against 78,269 theorem declarations. q-codifferential-formula-prop.lean carries no axiom; the operators live in structure ContactFormAlgebra as the bean asked.
