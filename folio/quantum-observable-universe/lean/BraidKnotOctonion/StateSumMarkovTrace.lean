@@ -155,7 +155,8 @@ def wq : Fin 2 → 𝕜 := ![1, q ^ 2]
 theorem K_sl2Model (x : Bool) :
     (((sl2Model q hq).K x : 𝕜ˣ) : 𝕜) = q⁻¹ * wq q (lab x) := by
   cases x
-  · simp [sl2Model, wq, lab]; field_simp
+  · have h : q⁻¹ * q ^ 2 = q := by rw [pow_two, ← mul_assoc, inv_mul_cancel₀ hq, one_mul]
+    simp [sl2Model, wq, lab, h]
   · simp [sl2Model, wq, lab]
 
 /-- **The vertex-model value of a braid closure is the Markov quantum trace**:
@@ -210,8 +211,8 @@ theorem value_braidClosure_nil :
     value (sl2Model q hq) (braidClosure ([] : List (Fin 0 × Bool))) = q + q⁻¹ := by
   rw [value_sl2Model_braidClosure, hol_nil, mul_one, Matrix.trace,
     ← (Equiv.funUnique (Fin 1) (Fin 2)).symm.sum_comp]
+  have h : q⁻¹ * q ^ 2 = q := by rw [pow_two, ← mul_assoc, inv_mul_cancel₀ hq, one_mul]
   simp [siteWeight, wq, Fin.sum_univ_two]
-  field_simp
-  ring
+  rw [mul_add, h, mul_one, add_comm]
 
 end QOU.Knot.StateSumMarkovTrace
