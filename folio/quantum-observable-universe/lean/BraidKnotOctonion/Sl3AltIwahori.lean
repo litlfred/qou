@@ -348,4 +348,74 @@ theorem toIwahoriSq_altAt_eq (hqi : q * qi = 1) (m : ℕ) :
     _ = _ := by rw [key, QOU.BraidKnot.MurphySpanning.hstar_xComp]
 end AltX
 
+/-! ### The kernel of `H → H/⟨Alt₄⟩` is the preimage of `H · x₄ · H` -/
+
+section Kernel
+
+open QOU.MassTheory.BridgeASl3Tower
+open QOU.BraidKnot.MurphyFirstRowIdeal (idealFirst cFirst)
+
+variable {R} {q qi : R}
+
+theorem idealFirst_mul_mem {m : ℕ}
+    (a b : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)) {z : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)}
+    (hz : z ∈ idealFirst R (qi ^ 2) m) : a * z * b ∈ idealFirst R (qi ^ 2) m := by
+  induction hz using Submodule.span_induction with
+  | mem y hy =>
+      obtain ⟨X, Y, rfl⟩ := hy
+      exact Submodule.subset_span ⟨a * X, Y * b, by simp only [mul_assoc]⟩
+  | zero => simp
+  | add y w _ _ hy hw => simpa [mul_add, add_mul] using Submodule.add_mem _ hy hw
+  | smul c y _ hy => simpa [mul_smul_comm, smul_mul_assoc] using Submodule.smul_mem _ c hy
+
+/-- **`ker (H_{m+4} → H_{m+4}/⟨Alt₄⟩)` is the preimage of `H · x₄ · H`** under the isomorphism
+`σ ↦ −q · T`, over any commutative ring with `q · qi = 1`. -/
+theorem toA2_eq_zero_iff (hqi : q * qi = 1) (m : ℕ) (x : Hecke R q qi (m + 3)) :
+    toA2 R q qi m x = 0 ↔
+      toIwahoriSq R (m + 3) hqi x ∈ idealFirst R (qi ^ 2) m := by
+  set Φ := toIwahoriSq R (m + 3) hqi
+  have hx4 : Φ (altAt R q qi m) ∈ idealFirst R (qi ^ 2) m := by
+    rw [toIwahoriSq_altAt_eq]
+    exact Submodule.subset_span ⟨1, 1, by simp⟩
+  constructor
+  · intro hx
+    let I : TwoSidedIdeal (Hecke R q qi (m + 3)) :=
+      TwoSidedIdeal.mk' {y | Φ y ∈ idealFirst R (qi ^ 2) m}
+        (by simp)
+        (fun {a b} ha hb => by simpa using (idealFirst R (qi ^ 2) m).add_mem ha hb)
+        (fun {a} ha => by simpa using (idealFirst R (qi ^ 2) m).neg_mem ha)
+        (fun {a b} hb => by simpa using idealFirst_mul_mem (Φ a) 1 hb)
+        (fun {a b} ha => by simpa using idealFirst_mul_mem 1 (Φ b) ha)
+    have hmem : ∀ y, y ∈ I ↔ Φ y ∈ idealFirst R (qi ^ 2) m := fun y =>
+      TwoSidedIdeal.mem_mk' _ _ _ _ _ _ y
+    let f := I.ringCon.mk'
+    have hw : ∀ ⦃a b⦄, A2Rel R q qi m a b → f a = f b := by
+      rintro a b ⟨⟩
+      exact (RingCon.eq _).2 ((TwoSidedIdeal.rel_iff I _ _).2 (by simpa [hmem] using hx4))
+    have hg := RingQuot.lift_mkRingHom_apply f hw x
+    have hx' : RingQuot.mkRingHom (A2Rel R q qi m) x = 0 := by
+      rw [← RingQuot.mkAlgHom_coe R]
+      exact hx
+    rw [hx', map_zero] at hg
+    have hf : f x = f 0 := by rw [← hg, map_zero]
+    have : I.ringCon x 0 := (RingCon.eq _).1 hf
+    rw [← hmem]
+    exact (TwoSidedIdeal.mem_iff I x).2 this
+  · intro hx
+    have key : ∀ z, z ∈ idealFirst R (qi ^ 2) m → toA2 R q qi m (Φ.symm z) = 0 := by
+      intro z hz
+      induction hz using Submodule.span_induction with
+      | mem y hy =>
+          obtain ⟨X, Y, rfl⟩ := hy
+          have : Φ.symm (QOU.BraidKnot.CompositionMurphy.xComp R (qi ^ 2) (cFirst m))
+              = altAt R q qi m := by
+            rw [AlgEquiv.symm_apply_eq, toIwahoriSq_altAt_eq]
+          simp only [map_mul, this, toA2_alt, mul_zero, zero_mul]
+      | zero => simp
+      | add y w _ _ hy hw => rw [map_add, map_add, hy, hw, add_zero]
+      | smul c y _ hy => rw [map_smul, map_smul, hy, smul_zero]
+    simpa using key _ hx
+
+end Kernel
+
 end QOU.BraidKnot.Sl3AltIwahori
