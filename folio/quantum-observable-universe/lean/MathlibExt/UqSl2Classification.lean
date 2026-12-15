@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 Over a field `𝕜` and for `q ∈ 𝕜ˣ` not a root of unity, every simple finite-dimensional
 `U_q(sl₂)`-module (`UqSl2Mod.QRep`) is isomorphic to one of the modules `V_{ε,n}` of
 `MathlibExt.UqSl2Modules`, with `ε = ±1` and `n + 1` its dimension, and each `V_{ε,n}` is
-simple [kassel1995, Th. VI.3.5]. The modules of type 1 are the `V_{1,n}`.
+simple [kassel1995, Ch. VI]. The modules of type 1 are the `V_{1,n}`.
 
 The identities that hold over any commutative ring are proved first (namespace `QRep`): the
 commutation of `k` with powers of `e` and `f`, and, for `e x = 0`,
@@ -296,7 +296,7 @@ lemma exists_ker_e_mem (S : Submodule 𝕜 W) (hS : ∀ x ∈ S, ρ.e x ∈ S) {
   exact Nat.find_spec hex
 
 /-- Every nonzero finite-dimensional module has a highest-weight vector, of weight `ε qⁿ` with
-`ε = ±1` and `n ∈ ℕ` [kassel1995, Prop. VI.3.3]. -/
+`ε = ±1` and `n ∈ ℕ` [kassel1995, Ch. VI]. -/
 theorem exists_highest_weight [Nontrivial W] :
     ∃ w : W, ∃ n : ℕ, ∃ ε : 𝕜, (ε = 1 ∨ ε = -1) ∧ w ≠ 0 ∧ ρ.e w = 0 ∧
       ρ.k w = (ε * (q : 𝕜) ^ n) • w := by
@@ -496,7 +496,7 @@ lemma hwMap_mem {S : Submodule 𝕜 W} (hS : ρ.Stable S) {w : W} (hw : w ∈ S)
 
 variable (ρ)
 
-/-- **Classification for `q` not a root of unity** [kassel1995, Th. VI.3.5]: a simple
+/-- **Classification for `q` not a root of unity** [kassel1995, Ch. VI]: a simple
 finite-dimensional `U_q(sl₂)`-module is isomorphic to `V_{ε,n}` with `ε = ±1` and `n + 1` its
 dimension. -/
 theorem exists_iso_of_isSimple (hs : ρ.IsSimple) :
@@ -524,7 +524,7 @@ theorem exists_iso_of_isSimple (hs : ρ.IsSimple) :
 end QRep
 
 omit [FiniteDimensional 𝕜 W] in
-/-- Each `V_{ε,n}` is simple [kassel1995, Th. VI.3.5]. -/
+/-- Each `V_{ε,n}` is simple [kassel1995, Ch. VI]. -/
 theorem isSimple_V (n : ℕ) {ε : 𝕜} (hε : ε * ε = 1) : (V q n hε).IsSimple := by
   classical
   have hε0 : ε ≠ 0 := by rintro rfl; simp at hε

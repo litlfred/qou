@@ -12,12 +12,12 @@ structure on an `R`-module `M` (`UqSl2Mod.QRep q M`) is four endomorphisms `e, f
     k k⁻¹ = k⁻¹ k = 1,   k e = q² e k,   q² k f = f k,   (q − q⁻¹)(e f − f e) = k − k⁻¹ .
 
 Over a field in which `q² ≠ 1` the last relation is Kassel's `[e, f] = (k − k⁻¹)/(q − q⁻¹)`
-[kassel1995, Def. VI.1.1]; the form with no division is the ring-first one.
+[kassel1995, Ch. VI]; the form with no division is the ring-first one.
 
 The quantum integers are `[n] = qⁿ⁻¹ + qⁿ⁻³ + ⋯ + q¹⁻ⁿ` (`UqSl2Mod.qInt`), so that
 `(q − q⁻¹)[n] = qⁿ − q⁻ⁿ`.
 
-`UqSl2Mod.V q ε hε n`, for `ε² = 1`, is the module `V_{ε,n}` of [kassel1995, Th. VI.3.5] on
+`UqSl2Mod.V q n hε`, for `hε : ε * ε = 1`, is the module `V_{ε,n}` of [kassel1995, Ch. VI] on
 `Fin (n+1) → R`: with `v_i` the `i`-th coordinate vector,
 
     k v_i = ε q^{n−2i} v_i,   f v_i = [i+1] v_{i+1},   e v_i = ε [n−i+1] v_{i−1}.
@@ -169,7 +169,7 @@ lemma eV_single (i : Fin (n + 1)) :
 
 variable {ε}
 
-/-- The module `V_{ε,n}` of [kassel1995, Th. VI.3.5], for `ε² = 1`. -/
+/-- The module `V_{ε,n}` of [kassel1995, Ch. VI], for `ε² = 1`. -/
 def V (hε : ε * ε = 1) : QRep q (Fin (n + 1) → R) where
   e := eV q ε n
   f := fV q n

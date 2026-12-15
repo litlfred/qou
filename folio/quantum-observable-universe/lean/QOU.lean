@@ -472,13 +472,17 @@ import MathlibExt.SeparatedHeight
 import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
+import MathlibExt.Sl2Classification
 import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
 import MathlibExt.Sl2Modules
 import MathlibExt.Sl2SymSquareSpinOne
+import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
 import MathlibExt.TauRhoHodgeLiftInterface
+import MathlibExt.UqSl2Classification
+import MathlibExt.UqSl2Modules
 import MathlibExt.WronskianHeight
 import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
