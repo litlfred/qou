@@ -103,6 +103,14 @@
       "scriptExists": true
     },
     {
+      "script": "computations/asep_hecke_probe.py",
+      "witnesses": [],
+      "blocks": [
+        "folio/quantum-observable-universe/braids-and-knots/exclusion-forces-convention-d.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/atomic_chirality_residue.py",
       "witnesses": [
         "computations/atomic-chirality-residue.witness.json"
@@ -118,7 +126,7 @@
         "computations/atomic-tr-m-mpfr-50dps-proton.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.ts"
+        "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.ts"
       ],
       "scriptExists": true
     },
@@ -325,6 +333,27 @@
       "scriptExists": true
     },
     {
+      "script": "computations/chemistry/organic_toolbox_95dps.py",
+      "witnesses": [
+        "computations/chemistry/organic-toolbox-95dps.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.ts",
+        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/chemistry/row2_coulson_bent_probe.py",
+      "witnesses": [
+        "computations/chemistry/row2-coulson-bent.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/chi_convention_audit.py",
       "witnesses": [
         "computations/codata-masses.witness.json"
@@ -360,7 +389,7 @@
         "computations/cl-n-l-value-decomposition.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/q-geometric-langlands/cyclotomic-l-value-decomposition.ts"
+        "folio/speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.ts"
       ],
       "scriptExists": true
     },
@@ -431,6 +460,17 @@
       "scriptExists": true
     },
     {
+      "script": "computations/cosmology/jwst_lrd_q_throat_95dps.py",
+      "witnesses": [
+        "computations/cosmology/jwst-lrd-q-throat.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts",
+        "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/crystal_pole_order.py",
       "witnesses": [
         "computations/crystal-pole-order.witness.json"
@@ -468,16 +508,6 @@
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/cyclotomic-cl3-orbit-sum-general.ts",
         "folio/quantum-observable-universe/mass-theory/cyclotomic-trilog-imaginary-closed-form.ts"
-      ],
-      "scriptExists": true
-    },
-    {
-      "script": "computations/d_density_derivation.py",
-      "witnesses": [
-        "computations/d-density-derivation.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-theory/mass-volume-factorization.ts"
       ],
       "scriptExists": true
     },
@@ -560,9 +590,44 @@
         "computations/m-baryon-volume-form.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/figure-8-muon-mass-cross-check.ts",
         "folio/quantum-observable-universe/mass-theory/borromean-baryon-mass-formula.ts",
         "folio/quantum-observable-universe/mass-theory/delta-skein-substrate-identity.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/eightfold_way/cottingham_and_type_b_np_split_probe.py",
+      "witnesses": [
+        "computations/eightfold_way/cottingham-type-b-np-split.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split.ts",
+        "folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/eightfold_way/cottingham_inelastic_polarizability_probe.py",
+      "witnesses": [
+        "computations/eightfold_way/cottingham-inelastic-polarizability.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin-comparison.ts",
+        "folio/quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/eightfold_way/kaon_pion_selection_and_completeness_probe.py",
+      "witnesses": [
+        "computations/eightfold_way/kaon-pion-selection-and-completeness.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift-comparison.ts",
+        "folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.ts",
+        "folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness-context.ts",
+        "folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness.ts"
       ],
       "scriptExists": true
     },
@@ -616,8 +681,7 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/delta-max-uniform-bound.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge.ts"
+        "folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts"
       ],
       "scriptExists": true
     },
@@ -948,6 +1012,17 @@
       "scriptExists": true
     },
     {
+      "script": "computations/mass_table_comprehensive.py",
+      "witnesses": [
+        "computations/mass-table-comprehensive.witness.json",
+        "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/mass_table_ppb.py",
       "witnesses": [
         "computations/mass-table-ppb.witness.json"
@@ -1006,6 +1081,16 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/flavor-split-habiro-derivation.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/molecular_angle_master_table.py",
+      "witnesses": [
+        "computations/molecular-angle-master-table.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/molecular-construction/weighted-repulsion-global-minimum.ts"
       ],
       "scriptExists": true
     },
@@ -1072,6 +1157,158 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/jet-filtered-knot-factor.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/bcs_alpha_preformation_probe.py",
+      "witnesses": [
+        "computations/nuclear/bcs-alpha-preformation.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation-comparison.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py",
+      "witnesses": [
+        "computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/droplet-isobaric-and-davies-nix-slope-comparison.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/deuteron_triton_coupled_tensor_probe.py",
+      "witnesses": [
+        "computations/nuclear/deuteron-triton-coupled-tensor.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/deuteron-and-hall-post-three-body.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py",
+      "witnesses": [
+        "computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/isobaric_qbeta_wigner_tfs_probe.py",
+      "witnesses": [
+        "computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py",
+      "witnesses": [
+        "computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/nilsson_oddodd_qbeta_and_translead_qalpha_probe.py",
+      "witnesses": [
+        "computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/otsuka_monopole_tensor_pf_probe.py",
+      "witnesses": [
+        "computations/nuclear/otsuka-monopole-tensor-pf.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/otsuka-monopole-tensor-iron-peak.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/shared_alpha_octupole_and_gm_spin_qbeta_probe.py",
+      "witnesses": [
+        "computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/simplicial_regime_topological_splice_probe.py",
+      "witnesses": [
+        "computations/nuclear/simplicial-regime-topological-splice.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/simplicial-jm4-topological-regime-boundary.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/surface_symmetry_skin_and_alpha_quartet_probe.py",
+      "witnesses": [
+        "computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts",
+        "folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py",
+      "witnesses": [
+        "computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/unified_2548_nuclide_topological_atlas_weld_probe.py",
+      "witnesses": [
+        "computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/nuclear/unified_bstarstar_joint_probe.py",
+      "witnesses": [
+        "computations/nuclear/unified-bstarstar-joint.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/unified-bstarstar-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1278,12 +1515,44 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/alpha_cluster_dumbbell_be8_and_halo_probe.py",
+      "witnesses": [
+        "computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.py",
       "witnesses": [
         "computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"
       ],
       "blocks": [
         "folio/quantum-observable-universe/observations/alpha-decay-gamow-tunneling.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/alpha_em_specht_and_form_b_c_monotone_probe.py",
+      "witnesses": [
+        "computations/probes/alpha-em-specht-and-form-b-c-monotone-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.ts",
+        "folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/annular_blob_coulomb_and_sylvester_qvalue_probe.py",
+      "witnesses": [
+        "computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.ts",
+        "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.ts"
       ],
       "scriptExists": true
     },
@@ -1320,6 +1589,30 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/borromean_diquark_quadrupole_split_probe.py",
+      "witnesses": [
+        "computations/probes/borromean-diquark-quadrupole-split-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split.ts",
+        "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/cabibbo_flavor_breaking_and_exchange_moment_probe.py",
+      "witnesses": [
+        "computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.ts",
+        "folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/casimir_hoefsmit_additivity_probe.py",
       "witnesses": [
         "computations/probes/casimir-epsilon-vacuum-probe.witness.json",
@@ -1352,6 +1645,39 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/collision_height/collision_height_cut_probe.py",
+      "witnesses": [
+        "computations/probes/collision_height/collision-chain-cut-probe.witness.json",
+        "computations/probes/collision_height/collision-height-cut-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/collision_lagrangian_height_probe.py",
+      "witnesses": [
+        "computations/probes/collision-lagrangian-height-probe.witness.json",
+        "computations/probes/collision-tunnelling-landscape-probe.witness.json",
+        "computations/probes/collision-two-particle-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/color_tube_extensive_channel_binding_mass_probe.py",
+      "witnesses": [
+        "computations/probes/color-tube-extensive-channel-binding-mass.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight-comparison.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/colour_cubic_branch_monodromy_probe.py",
       "witnesses": [
         "computations/probes/colour-cubic-branch-monodromy.witness.json"
@@ -1378,6 +1704,26 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/commutative-chirality-vanishes.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/complexified_cartan_modular_double_hitchin_probe.py",
+      "witnesses": [
+        "computations/probes/complexified-cartan-modular-double-hitchin.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py",
+      "witnesses": [
+        "computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1419,6 +1765,28 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/eightfold_nonet_annular_and_cottingham_np_probe.py",
+      "witnesses": [
+        "computations/probes/eightfold-nonet-annular-and-cottingham-np-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/electrical_collision_network_probe.py",
+      "witnesses": [
+        "computations/probes/electrical-collision-network-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-numerics.ts",
+        "folio/quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.ts",
+        "folio/quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/em_coupling_projection_probe.py",
       "witnesses": [
         "computations/probes/em-coupling-projection-probe.witness.json"
@@ -1449,6 +1817,17 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/fcc_gamow_teller_halflife_selection_probe.py",
+      "witnesses": [
+        "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-halflife-benchmarks.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/flavor_split_substrate_probe.py",
       "witnesses": [
         "computations/probes/flavor-split-substrate-probe.witness.json"
@@ -1456,6 +1835,17 @@
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/flavor-split-substrate-codata-comparison.ts",
         "folio/quantum-observable-universe/mass-theory/flavor-split-substrate.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/framing_spin_orbit_belt_scale_probe.py",
+      "witnesses": [
+        "computations/probes/framing-spin-orbit-belt-scale.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.ts"
       ],
       "scriptExists": true
     },
@@ -1602,6 +1992,39 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/inner_gamma_w_radiative_box_beta_probe.py",
+      "witnesses": [
+        "computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.ts",
+        "folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/interleaved_c2_c3_and_a5_a6_insertion_probe.py",
+      "witnesses": [
+        "computations/probes/interleaved-c2-c3-and-a5-a6-insertion-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/diagonal-insertion-cycle-factorization-convergence.ts",
+        "folio/quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/jucys_murphy_4row_wigner_mass_table_probe.py",
+      "witnesses": [
+        "computations/probes/jucys-murphy-4row-wigner-mass-table.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/jucys-murphy-four-row-wigner-cusp-benchmark.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/jucys_murphy_central_elements_qou_probe.py",
       "witnesses": [
         "computations/probes/jucys-murphy-central-elements-qou-probe.witness.json"
@@ -1618,6 +2041,16 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/kirchhoff_tellegen_ckm_light_binding_probe.py",
+      "witnesses": [
+        "computations/probes/kirchhoff-tellegen-ckm-light-binding-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.ts"
       ],
       "scriptExists": true
     },
@@ -1652,11 +2085,22 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/light_nuclei_a2_a3/sequential_capture_variance_probe.py",
+      "witnesses": [
+        "computations/probes/light_nuclei_a2_a3/sequential-capture-variance.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-endomorphism/sequential-capture-variance-factor.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/lp_bootstrap_dual_gaps/chamber_gs_model_a_b_probe.py",
       "witnesses": [
         "computations/probes/lp_bootstrap_dual_gaps/chamber-gs-model-a-b.witness.json"
       ],
       "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration.ts",
         "folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-groebner-basis.ts"
       ],
       "scriptExists": true
@@ -1669,6 +2113,89 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py",
+      "witnesses": [],
+      "blocks": [
+        "folio/quantum-observable-universe/eightfold-way/magnetic-axial-g-tension.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/molecular_lvap_h2s_and_bloch_b3_probe.py",
+      "witnesses": [
+        "computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/mtower/f3c_h3_massive_chain_probe.py",
+      "witnesses": [
+        "computations/probes/mtower/f3c-h3-massive-chain-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/mtower/f6b_colour_tower_probe.py",
+      "witnesses": [
+        "computations/probes/mtower/f6b-colour-tower-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/braids-and-knots/colour-tower-ladder.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/muon_n5_connector_and_frechet_probe.py",
+      "witnesses": [
+        "computations/probes/li2q-habiro-miller-speedup-benchmark-probe.witness.json",
+        "computations/probes/muon-n5-connector-and-frechet-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet-comparison.ts",
+        "folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/muon_type_b_discharge_verify.py",
+      "witnesses": [
+        "computations/probes/muon-type-b-discharge-verify.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge-comparison.ts",
+        "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/neutron_proton_two_row_and_em_bridge_probe.py",
+      "witnesses": [
+        "computations/probes/neutron-proton-two-row-and-em-bridge-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/neutron-proton-cottingham-kms-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/nucleon_colour_tower_symbolic_recurrence_probe.py",
+      "witnesses": [
+        "computations/probes/nucleon-colour-tower-symbolic-recurrence.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp.ts",
+        "folio/quantum-observable-universe/mass-theory/rem-mtower-nucleon-colour-symbolic-data.ts"
       ],
       "scriptExists": true
     },
@@ -1733,6 +2260,26 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/proton_muon_stokes_carrier_and_counterterm_probe.py",
+      "witnesses": [
+        "computations/probes/proton-muon-stokes-carrier-and-counterterm-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/q_tetrahedron_algebra_k4_onsager_hinge_probe.py",
+      "witnesses": [
+        "computations/probes/q-tetrahedron-algebra-k4-onsager-hinge.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/qbeta_chirality_and_compton_polarizability/qbeta_chirality_and_compton_probe.py",
       "witnesses": [
         "computations/probes/qbeta_chirality_and_compton_polarizability/qbeta-chirality-and-compton.witness.json",
@@ -1740,6 +2287,16 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/qbeta_convention_d_bar_covariant_ladder_probe.py",
+      "witnesses": [
+        "computations/probes/qbeta-convention-d-bar-covariant-ladder-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.ts"
       ],
       "scriptExists": true
     },
@@ -1762,6 +2319,16 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/radial_star_qalpha_and_prolate_wkb_probe.py",
+      "witnesses": [
+        "computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts"
       ],
       "scriptExists": true
     },
@@ -1831,6 +2398,17 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py",
+      "witnesses": [
+        "computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/state_integral_qresidue_holomorphic_blocks_probe.py",
       "witnesses": [
         "computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json"
@@ -1871,6 +2449,18 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/type_b_higgs_pole_split_probe.py",
+      "witnesses": [
+        "computations/probes/type-b-higgs-pole-split-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split-comparison.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.ts",
+        "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/uq_sl2_hochschild_obstruction_probe.py",
       "witnesses": [
         "computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json"
@@ -1889,6 +2479,26 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py",
+      "witnesses": [
+        "computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/weinberg_rg_running_and_kaon_pion_channel_probe.py",
+      "witnesses": [
+        "computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/weinberg-rg-and-strange-meson-channel-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1922,6 +2532,16 @@
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/alpha-k-categorical-closure.ts",
         "folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/q_beta_spectral_bridge_witness.py",
+      "witnesses": [
+        "computations/q-beta-spectral-bridge.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge.ts"
       ],
       "scriptExists": true
     },
@@ -2063,9 +2683,7 @@
         "folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts",
         "folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.ts",
         "folio/quantum-observable-universe/observations/local-substrate-q.ts",
-        "folio/quantum-observable-universe/observations/skein-mass-relation-proof.ts",
         "folio/quantum-observable-universe/observations/skein-mass-relation.ts",
-        "folio/quantum-observable-universe/observations/tritium-qvalue-audit.ts",
         "folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts"
       ],
       "scriptExists": true
@@ -2226,6 +2844,16 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/qbeta/qbeta_nine_strand_stinespring_volume_probe.py",
+      "witnesses": [
+        "computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.ts"
       ],
       "scriptExists": true
     },
@@ -2480,6 +3108,131 @@
       "scriptExists": true
     },
     {
+      "script": "computations/standard_model/coupled_qou_beyond_sm_predictive_probe.py",
+      "witnesses": [
+        "computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts",
+        "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/electroweak_unitarity_triangle_probe.py",
+      "witnesses": [
+        "computations/standard_model/electroweak-unitarity-triangle.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-and-weinberg-rg.ts",
+        "folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-comparison.ts",
+        "folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/heavy_quark_unification_rg_probe.py",
+      "witnesses": [
+        "computations/standard_model/heavy-quark-unification-rg.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog-comparison.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/higgs_quartic_plancherel_rg_probe.py",
+      "witnesses": [
+        "computations/standard_model/higgs-quartic-plancherel-rg.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs-mass.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/miyazawa_mu_twostage_mb_and_cat6_scales_probe.py",
+      "witnesses": [
+        "computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.ts",
+        "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/seesaw_pmns_weinberg_lock_probe.py",
+      "witnesses": [
+        "computations/standard_model/seesaw-pmns-weinberg-lock.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/sm_completeness_and_obstructions_probe.py",
+      "witnesses": [
+        "computations/standard_model/sm-completeness-and-obstructions.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/physics-sm-completeness-against-qou-question.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/physics-sm-infrared-completeness-branch.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/physics-sm-infrared-incompleteness-branch.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/strong_coupling_upward_rg_probe.py",
+      "witnesses": [
+        "computations/standard_model/strong-coupling-upward-rg-audit.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/sm-params-strong-coupling.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/strong_cp_su3_audit.py",
+      "witnesses": [
+        "computations/standard_model/strong-cp-su3-audit.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/nearest-neighbor-complex-cayley-su3-comparison.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/weinberg_dim5_rg_and_chiral_ckm_alpha_probe.py",
+      "witnesses": [
+        "computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha-comparison.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/standard_model/weinberg_two_stage_chiral_threshold_probe.py",
+      "witnesses": [
+        "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.ts",
+        "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/substrate/deuteron_tower_fusion_frame_probe.py",
       "witnesses": [
         "computations/substrate/deuteron-tower-fusion-frame-probe.witness.json"
@@ -2651,6 +3404,27 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "crates/gs-basis/examples/dense_permutahedron_bench.rs",
+      "witnesses": [
+        "computations/probes/permutahedron_sweep/dense-permutahedron-sweep.witness.json",
+        "computations/probes/permutahedron_sweep/flag-graph-gs.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "scripts/generate-accuracy-scorecard.py",
+      "witnesses": [
+        "computations/accuracy/accuracy-headlines.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/introduction/intro-key-results.ts"
       ],
       "scriptExists": true
     }
