@@ -1073,6 +1073,7 @@ import QOU.Core.CuspLinkCycle
 import QOU.Core.CuspLinkRing
 import QOU.Core.CuspLinkOrient
 import QOU.Core.CuspLinkCuspGroup
+import QOU.Core.CuspVerticalFace
 import QOU.Core.GeodesicHermitianForm
 import QOU.Core.GeodesicHermitianMobius
 import QOU.Core.IdealTetHermitianFaces
@@ -3213,6 +3214,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkVertexSta
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkStar
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TriangleCompact
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTiling
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedVerticalFace
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
