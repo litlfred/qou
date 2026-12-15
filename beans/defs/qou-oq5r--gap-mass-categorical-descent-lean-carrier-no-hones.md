@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-14T16:14:50Z
-updated_at: 2026-12-15T11:50:00Z
+updated_at: 2026-12-15T12:25:00Z
 parent: qou-v2om
 ---
 
@@ -27,3 +27,6 @@ Owner card tap 04:50:55Z "Build the real formalisation". Claimed by thread "Form
 
 ## 2026-12-15 — step 3 pushed (owner card: "Restate as a proved proposition")
 #14577 head 052e97653: block restated as prop:mass-categorical-descent with explanatory proof prf:mass-categorical-descent; old wording in fsh-guts. Remaining before merge: independent narrative–Lean agreement review (result-completeness agreement:stale). Follow-up: qou-sfbd.
+
+## 2026-12-15 — #14577 merged
+Steps 1–3 on main. Step 4 (H_{n+1}(q) splitting, file in /mnt/project-files/mass-descent-2026-12-15/step4/) awaits the owner card on strangler admission.
