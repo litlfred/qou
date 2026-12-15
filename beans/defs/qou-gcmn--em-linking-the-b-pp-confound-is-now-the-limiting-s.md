@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T21:25:42Z
-updated_at: 2026-12-15T16:53:07Z
+updated_at: 2026-12-15T16:56:02Z
 parent: qou-10v9
 ---
 
@@ -144,3 +144,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 
 2026-12-15: The preregistered A=5 continuation is void (PR #14923, issue #14922). On main, B_pp(2) = 0.642 MeV, against the committed 2.128, in both the resumable driver and the merged sparse probe, so the '13.0% decline' witness is stale. A=5 raw: 0.0887 MeV/bond. A=6 is about 18 h, out of reach. Next: find the change that moved B_pp(2) (owner decision).
+
+
+2026-12-15 drift traced: owner ruling qou-hu1f (intra_order grouped->borromean, 2026-09-05). Forcing grouped reproduces the witness exactly. Ruled series: 0.642/0.326/0.169/0.089 MeV/bond at A=2..5. Re-baseline is with the owner.
