@@ -21,7 +21,7 @@ namespace QOU
     Nothing read it and nothing constructed it. Stating it needs the morphism as
     a field, which this glossary wrapper does not carry.** -/
 -- Ref: [leitner2026] Ch. 8 Glossary
--- Ref: [lurie2009] Lurie, "On the Classification of Topological Field Theories," arXiv:0905.0465
+-- Ref: [yekutieli2014-descent] Yekutieli, "Combinatorial Descent Data for Gerbes," J. Noncommut. Geom. 8 (2014), arXiv:1109.1919
 structure DescentData where
   /-- Source brane level. -/
   level : ℕ

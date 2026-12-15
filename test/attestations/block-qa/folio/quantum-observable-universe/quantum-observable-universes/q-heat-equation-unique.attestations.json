@@ -318,6 +318,24 @@
         "severity": "major",
         "evidence": "q-heat-equation-unique.lean:41-44: theorem QHeatEquation.unique_solution (H₁ H₂ : QHeatEquation S) (h_dq : H₁.dq_u = H₂.dq_u) : H₁.dt_u = H₂.dt_u; md: 'for every u0 ∈ V there is exactly one solution with u(0) = u0, namely π_j u(t) = exp(-tΔ_q|V_j)π_j u0'.",
         "notes": "md claims existence and uniqueness of the solution of du/dt = -Δ_q u on V = ⊕V_j with u(0)=u0, given by π_j u(t) = exp(-tΔ_q|V_j)π_j u0. Lean QOU.QHeatEquation.unique_solution only shows two QHeatEquation records with equal dq_u have equal dt_u (rewrite through the evolves field); dt_u and dq_u are free fields not tied to u, no initial data, no exponential (Class A stub weakening; acknowledged in the .ts caveats). Proposed fix: formalise per-component on a finite-dim V_j: for a linear Δ on a finite-dim space, any differentiable u with u' = -Δu, u 0 = u0 equals exp(-tΔ)u0 (Mathlib NormedSpace.exp / ODE uniqueness via d/dt(exp(tΔ)u)=0), then sum over j; repoint lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "384114e9cb27",
+          "ts": "b78778f34557",
+          "lean": "c1b0ab176735"
+        },
+        "result": "pass",
+        "notes": "exists_unique, exists_unique_ordinary, comm_of_invariant and proj_solution match items 1 and 2 of the .md; the direct-sum projection is encoded as an idempotent p with Delta-invariant range and kernel (faithful for pi_j onto V_j with kernel the other summands). Narrative follows the Lean: coefficient induction, cancelling the unit n+1, the v = pi v + (v - pi v) split, and uniqueness applied to p o u.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1676,6 +1694,26 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read at b7fc183094e: statement now explicit (algebraic direct sum of finite-dimensional Delta_q-stable V_j, solution = componentwise differentiable map) with the componentwise exponential formula. No instance."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "384114e9cb27",
+          "ts": "b78778f34557",
+          "lean": "c1b0ab176735"
+        },
+        "result": "pass",
+        "notes": "Compiles with no sorry (standard axioms); uniqueness is a real induction and proj_solution derives the component formula from comm + uniqueness rather than assuming it.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ]
   }
