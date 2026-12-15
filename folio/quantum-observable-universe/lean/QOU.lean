@@ -3231,6 +3231,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetConnected
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TilingThickThin
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedCuspSection
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedThickPart
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetTiling
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
