@@ -1,6 +1,5 @@
 ---
 # qou-wgta
-$schema: bean/1.0.0
 title: 'P0: convention-C excision is INCOMPLETE -- 174 py + 61 lean + tools/ Rust core + a shipped package still on C, incl. 3 hybrids and the registry itself'
 status: todo
 type: bug
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T12:42:32Z
-updated_at: 2026-11-29T10:25:09Z
+updated_at: 2026-12-15T01:50:57Z
 parent: qou-cdx1
 ---
 
@@ -685,3 +684,10 @@ scoped rather than silent. What remains is the `z_D` re-derivation of
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — current residue (milestone drain qou-sfms, batch A, theme card 'convC' option A)
+This bean is now the single drain bean for convention-C residue; the other open convention-C beans point here.
+Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

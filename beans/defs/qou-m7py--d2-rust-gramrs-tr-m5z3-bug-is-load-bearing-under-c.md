@@ -1,14 +1,13 @@
 ---
 # qou-m7py
-$schema: bean/1.0.0
 title: 'D2: Rust gram.rs TR_M[5]=z^3 bug is load-bearing under convention D'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-14T16:21:57Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T01:50:56Z
 parent: qou-cdx1
 ---
 
@@ -549,3 +548,9 @@ would be integrable is untested.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8378, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-15: "docs(pyhecke-native): native gram path ENABLED — qou-m7py resolved"). The work may be partly or fully done. Read the bean before you close it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+The gram.rs TR_M[5] bug is fixed on main: crates/hecke-engine/src/gram.rs:140 (main a9aa42ae43) defines TR_M[5] = h·z² + z, matching pyhecke.gram.TR_M, with the measured +200.5 % move recorded in the module doc (lines 12, 35). Re-checked 2026-12-15 under theme card 'convC' option A.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

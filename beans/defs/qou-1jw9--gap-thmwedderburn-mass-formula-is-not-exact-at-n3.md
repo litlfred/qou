@@ -1,6 +1,5 @@
 ---
 # qou-1jw9
-$schema: bean/1.0.0
 title: 'GAP (closed): thm:wedderburn-mass-formula''s three invariants were carried — Phi_2/Phi_3 now derived, Phi_1 recomputed under convention D, D table adopted'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-25T07:10:47Z
-updated_at: 2026-11-20T09:30:00Z
+updated_at: 2026-12-15T01:51:03Z
 parent: qou-wp3h
 ---
 
@@ -1287,3 +1286,10 @@ Was in-progress with no bean update since 2026-09-12 and no main commit naming i
 ## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)
 
 Claim released. Blocked on the owner decision about adopting the D Φ₁ table (entries above). Open batch PR #8145 (W4's queue) adds counting lemmas and a probe; not reviewed here. Stays open (rule 13a).
+
+
+
+## 2026-12-15 — re-measured (milestone drain qou-sfms, batch A, theme card 'convC' option A)
+Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
+The residue is tracked on qou-wgta. This bean's own open items were not verified closed, so its status is unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

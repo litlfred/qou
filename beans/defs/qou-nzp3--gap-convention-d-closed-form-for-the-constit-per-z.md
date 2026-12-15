@@ -1,11 +1,11 @@
 ---
 # qou-nzp3
-$schema: bean/1.0.0
 title: 'GAP: convention-D closed form for the constit per-Z step tr_M(proton)'
 status: todo
 type: task
+priority: normal
 created_at: 2026-10-10T14:13:02Z
-updated_at: 2026-11-20T09:30:00Z
+updated_at: 2026-12-15T01:51:04Z
 parent: qou-d8c7
 ---
 
@@ -14,3 +14,10 @@ Split from qou-7xpx (2026-10-10). Under convention D the interface-knot factoris
 ## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)
 
 Claim released. No progress; open research gap (no derived D-frame closed form for tr_M(proton)). Do not fit one.
+
+
+
+## 2026-12-15 — re-measured (milestone drain qou-sfms, batch A, theme card 'convC' option A)
+Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
+The residue is tracked on qou-wgta. This bean's own open items were not verified closed, so its status is unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
