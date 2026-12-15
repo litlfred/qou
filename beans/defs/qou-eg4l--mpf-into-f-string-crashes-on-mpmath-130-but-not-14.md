@@ -1,15 +1,14 @@
 ---
 # qou-eg4l
-$schema: bean/1.0.0
 title: mpf-into-f-string crashes on mpmath 1.3.0 but NOT 1.4.1 — one latent site, and my first detector returned 0 against a true 5646
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T19:29:11Z
-updated_at: 2026-12-14T23:54:42Z
+updated_at: 2026-12-15T12:05:30Z
 parent: qou-9nnz
 ---
 
@@ -100,3 +99,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-14 — re-measured, stays open (milestone drain, qou-sfms batch A non-math, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Re-measured at main bef0c2941d. The one latent site this bean named (`computations/markov/markov_pipeline_cross_validator.py:254-255`) was converted to `mp.nstr` by adb97b5d36 (port #8226, 2026-11-21). One more site of the same shape exists: `computations/markov/markov_substrate_realizer.py:306`, `f"{mp.mpf(infty_val):.6e}"`, print-only (it feeds a console line, not the witness). `tools/qou-substrate/pyproject.toml` still allows `mpmath>=1.3,<1.5`, so it is live on 1.3. Not changed here: editing the producer moves its script hash, so its witness would read stale and need a re-run, which is witness work (batch D card W). The fix is `mp.nstr(mp.mpf(infty_val), 7, min_fixed=1, max_fixed=0)`.
+
+
+
+## 2026-12-15 — fix in PR #14590 (milestone drain round 2)
+The validator site named above is already gone on main. The last latent site, computations/markov/markov_substrate_realizer.py:306, now uses mp.nstr (PR https://github.com/litlfred/qou/pull/14590, issue #14589). Reproduced the TypeError on mpmath 1.3.0 here. Complete when the PR merges.
