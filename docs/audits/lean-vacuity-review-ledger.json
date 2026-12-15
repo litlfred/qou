@@ -430,7 +430,8 @@
       "evidence": "Self-assuming projection: `.invariance` has the conclusion's type and is returned verbatim, and though `SkeinMultisetInvariant` is inhabited, nothing that inhabits it supplies content. Instances read by hand: only `skeinMultisetInvariant_refl config config … := ⟨rfl⟩` — the diagonal; the theorem takes two arbitrary configs, and is itself named `…_axiom`. (Automated shape test saw: skeinMultisetInvariant_refl(degenerate-slice).)",
       "reviewer": "agent",
       "reviewed_at": "2026-08-09T21:10:00Z",
-      "disposition": "restate-to-derive-or-demote"
+      "disposition": "restate-to-derive-or-demote",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/Archimedean/PerLoopMeasureShadowAssembly.lean::kl_eigenvalue_at_one_eq_pairCount::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -707,7 +708,8 @@
       "reviewer": "agent",
       "reviewed_at": "2026-08-09T21:10:00Z",
       "disposition": "restate-to-derive-or-demote",
-      "stale_prev_verdict": "genuine"
+      "stale_prev_verdict": "genuine",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean::gb_residue_spectral_sum::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -828,7 +830,8 @@
       "reviewer": "agent",
       "reviewed_at": "2026-08-09T20:45:00Z",
       "disposition": "construct-witness-or-drop-pseudo-theorem",
-      "evidence": "Self-assuming projection. The structure `OperatorSelectionLP` carries field `duality_gap` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim. A projection like this is the legitimate Mathlib accessor idiom ONLY when something builds the bundle; `OperatorSelectionLP` is never inhabited anywhere in the corpus (no def/abbrev/instance/example produces one), so the declaration is a restatement presented as a result, quantified over a hypothesis nobody has exhibited. Fix: construct a witness instance and prove the property there, or drop the pseudo-theorem and project the field at use sites. Detected by the type-match pass; the name gate missed it because `duality_gap` is outside CONCLUSION_FIELD."
+      "evidence": "Self-assuming projection. The structure `OperatorSelectionLP` carries field `duality_gap` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim. A projection like this is the legitimate Mathlib accessor idiom ONLY when something builds the bundle; `OperatorSelectionLP` is never inhabited anywhere in the corpus (no def/abbrev/instance/example produces one), so the declaration is a restatement presented as a result, quantified over a hypothesis nobody has exhibited. Fix: construct a witness instance and prove the property there, or drop the pseudo-theorem and project the field at use sites. Detected by the type-match pass; the name gate missed it because `duality_gap` is outside CONCLUSION_FIELD.",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovConventionSeparation.lean::markovZC_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -2146,7 +2149,8 @@
         "agent_model": "claude-opus-5",
         "agent_date": "2026-09-14"
       },
-      "stale_prev_verdict": "genuine"
+      "stale_prev_verdict": "genuine",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/Molecular/shell_filling_rule.lean::shell_filling_rule::proof-docstring-sorry-mismatch": {
       "category": "proof-docstring-sorry-mismatch",
@@ -2991,7 +2995,8 @@
         "id": "local/lean-proof-vacuity-audit",
         "kind": "agent"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/Torsion/antiparticle_crossing_reversal.lean::AntiparticleCrossingReversalContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
@@ -3367,7 +3372,8 @@
         "agent_model": "claude-opus-5.5",
         "agent_date": "2026-12-07"
       },
-      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)"
+      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.lean::conjugate_4_4_4_involutive::proof-borrowed-name": {
       "category": "proof-borrowed-name",
