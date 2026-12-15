@@ -238,6 +238,7 @@ export default chapter({
         "r-matrix-braiding",
         "markov-trace-ring-level",
         "markov-trace-ring-level-proof",
+        "markov-axioms-primitive",
         "jones-markov-trace",
         "jones-markov-trace-proof",
         "vertex-operator",
