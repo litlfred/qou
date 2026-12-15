@@ -1,11 +1,13 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import Mathlib.Analysis.Complex.Basic
+import QOU.Core.PlaneTriangle
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
 # Two triangles across an edge cover a disc round an inner point of the edge
 
-Triangles in the link plane `ℂ` are written by three half-planes. With
+Triangles in the link plane `ℂ` are written by three half-planes
+(`QOU.Core.PlaneTriangle`). With
 `cross u w = Im(ū w)` (positive when `w` turns left from `u`), the closed triangle on the
 left of `a → b → c` is
 
@@ -30,14 +32,7 @@ Archimedean step: T3 tri_edge_star
 
 namespace QOU.Archimedean.IdealPoincareGlobalStep
 
-open Metric
-
-/-- `Im(ū w)`: positive when `w` points to the left of `u`. -/
-def cross (u w : ℂ) : ℝ := u.re * w.im - u.im * w.re
-
-/-- The closed triangle on the left of `a → b → c`. -/
-def tri (a b c : ℂ) : Set ℂ :=
-  {z | 0 ≤ cross (b - a) (z - a) ∧ 0 ≤ cross (c - b) (z - b) ∧ 0 ≤ cross (a - c) (z - c)}
+open Metric QOU.Core.PlaneTriangle
 
 /-- **Edge star.** Two positively oriented triangles across the edge `ab` meet only on the
 line `ab`, and cover a disc round any inner point of `ab`, on which their other sides are

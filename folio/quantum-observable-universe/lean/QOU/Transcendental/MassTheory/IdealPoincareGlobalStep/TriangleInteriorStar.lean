@@ -5,7 +5,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TriangleEdgeStar
 # A disc round an inner point of a triangle lies inside it
 
 With `tri a b c` the closed triangle on the left of `a → b → c`
-(`QOU.Archimedean.IdealPoincareGlobalStep.tri`), let `z` lie strictly inside: all three side
+(`QOU.Core.PlaneTriangle.tri`), let `z` lie strictly inside: all three side
 functions are positive at `z`. Then a disc round `z` lies in the triangle, with all three
 side functions still positive on it. This is the local star at an inner point of a tile of
 the developed cusp link: one tile, and no edge of it near the point.
@@ -16,6 +16,8 @@ Archimedean step: T3 tri_interior_star
 -/
 
 namespace QOU.Archimedean.IdealPoincareGlobalStep
+
+open QOU.Core.PlaneTriangle
 
 /-- **Interior star.** Round a point where all three side functions are positive there is a
 disc on which they stay positive. -/

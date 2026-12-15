@@ -29,6 +29,8 @@ Archimedean step: T3 tri_vertex_star
 
 namespace QOU.Archimedean.IdealPoincareGlobalStep
 
+open QOU.Core.PlaneTriangle
+
 open Real
 
 /-- **Vertex star.** Triangles round `v` with angles less than `π` that sum to `2π` cover a
