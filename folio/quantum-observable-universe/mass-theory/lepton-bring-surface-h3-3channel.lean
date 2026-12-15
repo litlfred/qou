@@ -105,4 +105,64 @@ theorem lepton_V_hat_electron_formula
   simp only [hecke_ab]
   ring
 
+/-! ## The three H₃ characters on σ₁ⁿ
+
+In Young's seminormal basis σ₁ acts diagonally on every irreducible H₃-block: on
+a standard tableau with `1, 2` in one row it is `q`, with `1, 2` in one column it
+is `-q⁻¹`. So σ₁ⁿ has character `qⁿ` on the trivial block (3), `(-q⁻¹)ⁿ` on the sign
+block (1,1,1), and `qⁿ + (-q⁻¹)ⁿ` on the two-dimensional block (2,1), whose two
+tableaux give one eigenvalue each. Both eigenvalues are roots of the Hecke quadratic
+`x² = h x + 1`, so the recursion `σ₁ⁿ = a_n σ₁ + b_n` evaluates on each of them, and
+the three characters are `a_n q + b_n`, `a_n (-q⁻¹) + b_n` and their sum
+`a_n h + 2 b_n`. The standard term of the formula above, `z a_n + b_n`, is not this
+character: it is the functional `1 ↦ 1, σ₁ ↦ z` on `H₂ = span{1, σ₁}` applied to
+σ₁ⁿ (the Ocneanu–Markov trace with parameter `z`). -/
+
+/-- `q` is a root of the Hecke quadratic `x² = h x + 1` when `h = q - q⁻¹`. -/
+theorem q_root {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) :
+    (q : R)^2 = h * (q : R) + 1 := by
+  rw [hh_def, sub_mul, Units.inv_mul]; ring
+
+/-- `-q⁻¹` is a root of the Hecke quadratic `x² = h x + 1` when `h = q - q⁻¹`. -/
+theorem neg_qinv_root {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) :
+    (-(↑q⁻¹ : R))^2 = h * (-(↑q⁻¹ : R)) + 1 := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  calc (-(↑q⁻¹ : R))^2 = (↑q⁻¹ : R)^2 - (q : R) * (↑q⁻¹ : R) + 1 := by rw [hq]; ring
+    _ = h * (-(↑q⁻¹ : R)) + 1 := by rw [hh_def]; ring
+
+/-- **Trivial block (3).** `χ_(3)(σ₁ⁿ) = qⁿ = a_n q + b_n`. -/
+theorem chi_sym_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
+    (q : R)^n = (hecke_ab h n).1 * (q : R) + (hecke_ab h n).2 :=
+  hecke_ab_correct (q : R) h (q_root q h hh_def) n
+
+/-- **Sign block (1,1,1).** `χ_(1,1,1)(σ₁ⁿ) = (-q⁻¹)ⁿ = a_n (-q⁻¹) + b_n`. -/
+theorem chi_alt_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
+    (-(↑q⁻¹ : R))^n = (hecke_ab h n).1 * (-(↑q⁻¹ : R)) + (hecke_ab h n).2 :=
+  hecke_ab_correct (-(↑q⁻¹ : R)) h (neg_qinv_root q h hh_def) n
+
+/-- **Standard block (2,1).** The character of σ₁ⁿ on the two-dimensional block,
+`qⁿ + (-q⁻¹)ⁿ`, equals `a_n · h + 2 · b_n`. -/
+theorem chi_std_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
+    (q : R)^n + (-(↑q⁻¹ : R))^n = (hecke_ab h n).1 * h + 2 * (hecke_ab h n).2 := by
+  rw [chi_sym_pow q h hh_def n, chi_alt_pow q h hh_def n, hh_def]; ring
+
+/-- The standard character at `n = 3` (electron σ₁³): `(h² + 1) h + 2 h`, that is
+`h³ + 3h`, against `(h² + 1) z + h` in the formula above. -/
+theorem chi_std_electron {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) :
+    (q : R)^3 + (-(↑q⁻¹ : R))^3 = h^3 + 3 * h := by
+  rw [chi_std_pow q h hh_def 3]; simp only [hecke_ab]; ring
+
+/-- At `n = 1` the standard term of the formula reads `z`, while the standard
+character reads `h`: the two functionals are different. -/
+theorem std_term_vs_character_n1 {R : Type*} [CommRing R] (h z : R) :
+    (z * (hecke_ab h 1).1 + (hecke_ab h 1).2 = z) ∧
+      ((hecke_ab h 1).1 * h + 2 * (hecke_ab h 1).2 = h) := by
+  constructor <;> simp [hecke_ab]
+
 end QOU.BraidKnot.LeptonBringSurfaceH3
