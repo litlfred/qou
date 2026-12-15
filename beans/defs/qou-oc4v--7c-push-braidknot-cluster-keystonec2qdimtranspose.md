@@ -1,15 +1,14 @@
 ---
 # qou-oc4v
-$schema: bean/1.0.0
 title: '§7c push: BraidKnot cluster (KeystoneC2QDimTranspose, DepthStratifiedFrobeniusReciprocity, knot_mass_unified, hoefsmit_*, KnotFactor*, QBetaWenzlDecomposition, six_term_mass_formula) to generic R'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-15T13:48:18Z
 parent: qou-rtxm
 ---
 
@@ -58,3 +57,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed. Non-comment ℝ/Real occurrences on main: KeystoneC2QDimTranspose 9, DepthStratifiedFrobeniusReciprocity 3. Others in the cluster not re-measured.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
+PR #14728: KeystoneC2QDimTranspose core proved ring-free (hookProd_conj_map over any CommMonoid); q-statements stay ℝ because qBracket/qDim divide (field-bound stack). QBetaWenzlDecomposition inherits q^{1/2} from JonesMarkovWenzl.

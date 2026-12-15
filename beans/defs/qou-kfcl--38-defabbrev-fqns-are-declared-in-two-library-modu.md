@@ -1,14 +1,13 @@
 ---
 # qou-kfcl
-$schema: bean/1.0.0
 title: 38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:49:53Z
-updated_at: 2026-12-15T12:45:09Z
+updated_at: 2026-12-15T13:48:19Z
 parent: qou-rtxm
 ---
 
@@ -401,3 +400,7 @@ Same scan (every def/abbrev under folio/quantum-observable-universe/lean, namesp
 Held until counts are current (manager). lean-duplicate-fqn-audit on main proposes 11 duplicate-FQN module pairs (candidates, unverified).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
+Issue #14751, PR #14752: all 11 FQNs compiler-confirmed on main and renamed on one side (IsSupCover, chernTwoCocycle, canonicalMarkovZD, asciiE0, ...Units namespace). Propose stage now 0.

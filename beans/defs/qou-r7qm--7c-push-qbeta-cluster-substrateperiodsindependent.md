@@ -1,6 +1,5 @@
 ---
 # qou-r7qm
-$schema: bean/1.0.0
 title: '§7c push: QBeta cluster (SubstratePeriodsIndependent, OhtsukiTowerBarParity, PeriodLatticeBasis) to generic R'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:07:47Z
-updated_at: 2026-12-15T12:44:59Z
+updated_at: 2026-12-15T13:48:17Z
 parent: qou-rtxm
 ---
 
@@ -41,3 +40,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed. Non-comment ℝ/Real occurrences on main: SubstratePeriodsIndependent 13, OhtsukiTowerBarParity 9, PeriodLatticeBasis 8.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
+Adjudicated, no port: OhtsukiTowerBarParity is Re/Im of ℂ; SubstratePeriodsIndependent and PeriodLatticeBasis are ℝ-linear independence of periods in ℂ. Intrinsically ℝ/ℂ.

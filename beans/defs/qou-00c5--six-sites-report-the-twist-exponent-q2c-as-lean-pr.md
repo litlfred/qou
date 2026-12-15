@@ -1,14 +1,13 @@
 ---
 # qou-00c5
-$schema: bean/1.0.0
 title: Six sites report the twist exponent q^{2c} as Lean-PROVED; ChiralityWritheRibbon axiomatizes it as an uninhabited class
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:30:27Z
-updated_at: 2026-12-15T12:45:07Z
+updated_at: 2026-12-15T13:48:15Z
 parent: qou-6qbv
 ---
 
@@ -152,3 +151,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed. RibbonTwistEigenvalue is still a class (BraidsAndKnots/ChiralityWritheRibbon.lean:156). 17 lines in computations/ JSON still name ChiralityWritheRibbon, including chi-content-eigenbasis.witness.json:7, 'Lean-proved in QOU/BraidKnot/ChiralityWritheRibbon.lean' (a path that no longer exists).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
+Witness labels now say θ_λ = q^{2c(λ)} is proved for generic q (seminormalRep_gamma_pow, PR #13400): PR #14684. chi-content-eigenbasis witness left unregenerated (pre-existing drift in the [2,1] χ, reproduced with main's producer); disclosed in the PR.
