@@ -2,13 +2,13 @@
 # qou-xgt8
 $schema: bean/1.0.0
 title: 'JointGaloisBraidFigure8: kappa_commutes_bar'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T10:15:21Z
-updated_at: 2026-12-15T14:00:00Z
+updated_at: 2026-12-15T14:40:00Z
 parent: qou-rtxm
 ---
 
@@ -34,3 +34,6 @@ Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread 
 ## Re-check 2026-12-15
 
 Re-checked 2026-12-15 and handed to the Lean foundations work, rank 3 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.
+
+## 2026-12-15: PR litlfred/qou#14779
+The Hoefsmit H_4 generators are bar self-dual: sigma(S) = S - h = S^-1. This gives sigma(rho(w)x) = rho(bar w)(sigma x) on the (2,2), (3,1) and (2,1,1) cells, proved ring-first in QOU/BringsSurface/HoefsmitBarSelfDual.lean. Owner card: "Yes, and widen to all of H_4". Rewiring the block lean.ref and fixing its "commute" wording waits on an owner card (thread "Strengthen seven QOU-chapter Lean proofs").
