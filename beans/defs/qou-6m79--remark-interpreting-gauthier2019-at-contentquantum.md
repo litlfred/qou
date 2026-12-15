@@ -1,6 +1,5 @@
 ---
 # qou-6m79
-$schema: bean/1.0.0
 title: Remark interpreting [gauthier2019] at folio/quantum-observable-universe/observations/bec-vortex…
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:40Z
-updated_at: 2026-11-29T10:26:12Z
+updated_at: 2026-12-15T01:37:30Z
 parent: qou-vva9
 ---
 
@@ -23,3 +22,6 @@ Raised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-v
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+2026-12-15: fixed in PR #14528 (head c1b68ec1, issue #14522), handed to merge steward; complete after merge.
