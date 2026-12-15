@@ -45,6 +45,65 @@ def symm : Rep R M where
   he := by rw [neg_mul, mul_neg, sub_neg_eq_add, neg_add_eq_sub, ← neg_sub, ρ.hf, neg_neg]
   hf := by rw [neg_mul, mul_neg, sub_neg_eq_add, neg_add_eq_sub, ← neg_sub, ρ.he]
 
+/-- `P_r(h) = h (h − 1) ⋯ (h − r + 1)`. -/
+def hPoly : ℕ → Module.End R M
+  | 0 => 1
+  | r + 1 => hPoly r * (ρ.h - (r : R) • 1)
+
+lemma e_h_of_e (x : M) (hx : ρ.e x = 0) : ρ.e (ρ.h x) = 0 := by
+  have := ρ.he_apply x
+  rw [hx, map_zero, smul_zero, zero_add] at this
+  exact this.symm
+
+lemma e_hsub_of_e (x : M) (hx : ρ.e x = 0) (c : R) : ρ.e ((ρ.h - c • 1) x) = 0 := by
+  simp [ρ.e_h_of_e x hx, hx]
+
+/-- For `e x = 0`: `e fˡ⁺¹ x = (l+1) fˡ (h − l) x`. -/
+lemma e_f_pow_succ_op (x : M) (hx : ρ.e x = 0) (l : ℕ) :
+    ρ.e ((ρ.f ^ (l + 1)) x) = ((l : R) + 1) • (ρ.f ^ l) ((ρ.h - (l : R) • 1) x) := by
+  induction l with
+  | zero => simp [ρ.ef_apply, hx]
+  | succ l ih =>
+    have hfh : ∀ (k : ℕ) (y : M), ρ.h ((ρ.f ^ k) y) = (ρ.f ^ k) ((ρ.h - (2 * k : R) • 1) y) := by
+      intro k y
+      induction k generalizing y with
+      | zero => simp
+      | succ k ihk =>
+        rw [pow_succ', Module.End.mul_apply, ρ.hf_apply, ihk]
+        simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply,
+          Module.End.one_apply, Module.End.mul_apply]
+        push_cast
+        module
+    rw [pow_succ', Module.End.mul_apply, ρ.ef_apply, ih, map_smul, hfh,
+      ← Module.End.mul_apply ρ.f, ← pow_succ']
+    simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply]
+    push_cast
+    module
+
+/-- For `e x = 0`: `eʳ fʳ x = r! · P_r(h) x`. -/
+lemma e_pow_f_pow (r : ℕ) : ∀ x : M, ρ.e x = 0 →
+    (ρ.e ^ r) ((ρ.f ^ r) x) = (r.factorial : R) • ρ.hPoly r x := by
+  induction r with
+  | zero => intro x _; simp [hPoly]
+  | succ r ih =>
+    intro x hx
+    rw [pow_succ, Module.End.mul_apply, ρ.e_f_pow_succ_op x hx, map_smul,
+      ih _ (ρ.e_hsub_of_e x hx _), smul_smul, hPoly, Module.End.mul_apply, Nat.factorial_succ]
+    push_cast; ring_nf
+
+lemma exists_eigen_of_hPoly (r : ℕ) : ∀ x : M, x ≠ 0 → ρ.e x = 0 → ρ.hPoly r x = 0 →
+    ∃ j : ℕ, j < r ∧ ∃ y : M, y ≠ 0 ∧ ρ.e y = 0 ∧ ρ.h y = (j : R) • y := by
+  induction r with
+  | zero => intro x hx _ h; simp [hPoly] at h; exact absurd h hx
+  | succ r ih =>
+    intro x hx hex h
+    rw [hPoly, Module.End.mul_apply] at h
+    by_cases h0 : (ρ.h - (r : R) • 1) x = 0
+    · refine ⟨r, by omega, x, hx, hex, ?_⟩
+      simpa [sub_eq_zero] using h0
+    · obtain ⟨j, hj, y, hy⟩ := ih _ h0 (ρ.e_hsub_of_e x hex _) h
+      exact ⟨j, by omega, y, hy⟩
+
 end Rep
 
 section Field
