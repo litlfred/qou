@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T00:07:03Z
+updated_at: 2026-12-15T00:39:34Z
 parent: qou-swrm
 ---
 
@@ -71,3 +71,5 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 - 2026-12-15 still-wanted migration stories (manager ask): of the 9, two are tooling that moves nothing. T4 qou-tzeg is PR #14501 (issue #14497, report-only no-orphan-lean, 13 orphans). S14 qou-9iab is held: it depends on S12 (owner-gated). The other six would move generated files off main (C4 6ccl, T8 l5j4, S-REST-7 kt03, S-REST-6 pasb, T13 6u3n, S15 36aa), and the bin rule needs owner consent for that; 8tlx's remaining steps need the owner. Draft grouped card (29 items; recommend A: move files to branch stores checked byte for byte, keep :val, re-check the 22 ruling stories): /mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-M-migration-rest.json (+ -prose.md, -tap.txt), passes check-decision-card.py. Not posted.
 - 2026-12-15 batch D: #14483 merged, so qou-ldcp is completed. qou-7zff is closed on evidence (fix and guard on main via ca6b5d6dd9). I found no more witness-theme check fixes that move no number and are small. A witness-path collision detector for qou-s5ik needs analysis of where each producer writes, because a static template match mixes reads with writes and gives 82 false groups, so it is left for later. Open heads with the steward: #14494, #14501. Thread idle, waiting for the card M answer.
 - 2026-12-15 batch D: card M moves: #14504 (S-REST-7), #14509 (C4 part 1). Scrapped overtaken 1yul, 72py. T8 blocked on platform script-sweep; T13/S15/S-REST-6 need owner. List: /mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-M-followup.md
+
+- 2026-12-15 00:40Z (relayed for the carriers thread): on main 592a0a9, lean-overclaim-audit.py finds 1 live contentless carrier (HigherStrandCharacterBifurcation) and 9 empty carriers, down from 39 for qou-hprp. Wave C1: PR #14498 (issue #14496) ready, head d8885b267 with the steward; 7 carriers stated on corpus objects, 8 recorded with the object that must exist first. Cards pending 0. Next wave C2.
