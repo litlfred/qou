@@ -5,7 +5,7 @@ export default conjecture({
   title: "The projective line is a coadjoint orbit in the adjoint object, and observability for irreducible gauge groups",
   uses: [
     "prop:fiber-adjoint-involution",
-    "conj:fai-projector-coadjoint-orbit-conjecture",
+    "prop:fai-projector-coadjoint-orbit-full",
     "def:frobenius-pairing",
     "def:projective-line-object",
     "thm:su2-emergence",

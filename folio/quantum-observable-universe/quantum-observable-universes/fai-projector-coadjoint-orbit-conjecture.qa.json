@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "41396c7589b8",
+          "ts": "145a90606b71",
+          "lean": "15e230f310e7",
+          "lean_statement": "bff4d6606ffb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:21:56.906Z",
+        "reviewed_sha": "40f70b23ed87a5e4c06e8bb38e7a15f23ab21eea",
+        "notes": "prf Steps 1-4 match QOU.ProjectorOrbit: sigma_mem_orbitSet/lift_isProj/sigma_lift/lift_sigma/sigma_conj (1), exists_su2_conj + mem_orbit_iff (2), stabilizer_eq_torus + projEquivQuotient (3), sq_traceless_herm/orbitSet_sphere/orbitSet_isClosed/traceForm_invariant/traceForm_self (4). Archimedean (C). Sorry-free; axioms propext/choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "41396c7589b8",
+          "ts": "5051129eb56d",
+          "lean": "a2635ebe3af3",
+          "lean_statement": "70afa55a1cdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:44:18.626Z",
+        "reviewed_sha": "40f70b23ed87a5e4c06e8bb38e7a15f23ab21eea",
+        "notes": "Basis-free re-review. prf Steps 1-4 match QOU.ProjectorOrbitEnd (Module.End C V, dim 2, no Matrix): sigma_mem_orbitSet/lift_isProj/sigma_lift/lift_sigma/sigma_conj (1); exists_adapted_basis + exists_su_conj + mem_orbit_iff (2); mem_stabilizer_iff + projEquivQuotient (3); traceless_eq/sq_traceless_selfAdjoint/mem_orbitSet_iff_traceForm/traceForm_invariant/traceForm_self_eq_zero (4). Closedness is the closedness of a norm sphere in a finite-dimensional real space, stated in the narrative, not separately formalised. Sorry-free; axioms propext/choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "41396c7589b8",
+          "ts": "1c98dd2c0c29",
+          "lean": "a6e70d2f7279",
+          "lean_statement": "e0bfb7362217"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:05:15.679Z",
+        "reviewed_sha": "40f70b23ed87a5e4c06e8bb38e7a15f23ab21eea",
+        "notes": "Split re-review (owner card 17:55Z). Steps 1-4 match QOU.ProjectorOrbitAlgebra.Fibre applied to QOU.ProjectorOrbitFibre.fibreRealisation: J_mem_sym/J_injective/isProj_of_two_smul/J_conj (1, doubled form 2rho-1); exists_su_conj (spectral_proj, det_unitary, phase_unitary, phase_fix, det_phase) + mem_orbit_iff (2); mem_stabilizer_iff (commutant) + projEquivQuotient (3; the line/diagonal reading of the commutant is narrative); traceless_sq/mem_sym_iff_traceForm/traceForm_invariant/traceForm_definite (4). Closedness of the sphere is the narrative's norm-sphere remark. No Matrix, no fractions; sorry-free; axioms propext/choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:05:15.679Z"
+}

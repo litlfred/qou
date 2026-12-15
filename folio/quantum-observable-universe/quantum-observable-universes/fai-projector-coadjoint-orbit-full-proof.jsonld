@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fai-projector-coadjoint-orbit-full",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fai-projector-coadjoint-orbit-full",
+  "kind": "proof",
+  "title": "Proof that rank-1 projectors identify $\\mathbb{P}(V) \\cong G/T$ with a closed coadjoint orbit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fai-projector-coadjoint-orbit-full",
+    "papers/quantum-observable-universe/blocks/lem-fai-projector-coadjoint-orbit"
+  ],
+  "text": "fai-projector-coadjoint-orbit-full-proof.md",
+  "provenance": "authored"
+}

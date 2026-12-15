@@ -15,7 +15,7 @@
   "title": "The projective line is a coadjoint orbit in the adjoint object, and observability for irreducible gauge groups",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
-    "papers/quantum-observable-universe/blocks/conj-fai-projector-coadjoint-orbit-conjecture",
+    "papers/quantum-observable-universe/blocks/prop-fai-projector-coadjoint-orbit-full",
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
     "papers/quantum-observable-universe/blocks/def-projective-line-object",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence"

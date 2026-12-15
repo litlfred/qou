@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "743f17d74d69",
+          "ts": "c3ece0fc3800",
+          "lean": "9c18ddbff6bd",
+          "lean_statement": "53fa243b73af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:22:01.352Z",
+        "reviewed_sha": "40f70b23ed87a5e4c06e8bb38e7a15f23ab21eea",
+        "notes": "Re-review after a one-sentence cross-reference change (now points to prop:fai-projector-coadjoint-orbit-full). Items 1-2 still match QOU.Core.fai_projector_involution_and_orbit; Lean unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:22:01.352Z"
+}

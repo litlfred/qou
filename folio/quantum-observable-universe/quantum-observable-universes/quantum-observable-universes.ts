@@ -135,6 +135,7 @@ export default chapter({
         "fai-projector-coadjoint-orbit",
         "fai-projector-coadjoint-orbit-proof",
         "fai-projector-coadjoint-orbit-conjecture",
+        "fai-projector-coadjoint-orbit-full-proof",
         "fiber-adjoint-involution-proof",
         "fiber-adjoint-involution-conjecture",
       ],
