@@ -34,7 +34,7 @@
       "title": "Quantum Observable Universes",
       "pages": [
         106,
-        208
+        209
       ],
       "path": "quantum-observable-universes.pdf"
     },
@@ -42,8 +42,8 @@
       "slug": "models-of-qous",
       "title": "Models of QOUs",
       "pages": [
-        209,
-        219
+        210,
+        220
       ],
       "path": "models-of-qous.pdf"
     },
@@ -51,8 +51,8 @@
       "slug": "lifting-and-descent",
       "title": "Lifting and Descent",
       "pages": [
-        220,
-        259
+        221,
+        260
       ],
       "path": "lifting-and-descent.pdf"
     },
@@ -60,8 +60,8 @@
       "slug": "braids-and-knots",
       "title": "Braids and Knots",
       "pages": [
-        260,
-        320
+        261,
+        321
       ],
       "path": "braids-and-knots.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "quantum-networks-and-entanglement",
       "title": "Quantum Networks and Entanglement",
       "pages": [
-        321,
-        355
+        322,
+        356
       ],
       "path": "quantum-networks-and-entanglement.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "brings-surface",
       "title": "Bring's Surface",
       "pages": [
-        356,
-        422
+        357,
+        423
       ],
       "path": "brings-surface.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "knots-particles-confinement",
       "title": "Knots, Particles, and Confinement",
       "pages": [
-        423,
-        486
+        424,
+        487
       ],
       "path": "knots-particles-confinement.pdf"
     },
@@ -96,8 +96,8 @@
       "slug": "eightfold-way",
       "title": "The Eightfold Way and Flavor Structure",
       "pages": [
-        487,
-        508
+        488,
+        509
       ],
       "path": "eightfold-way.pdf"
     },
@@ -105,8 +105,8 @@
       "slug": "mass-endomorphism",
       "title": "The Mass Endomorphism",
       "pages": [
-        509,
-        601
+        510,
+        602
       ],
       "path": "mass-endomorphism.pdf"
     },
@@ -114,8 +114,8 @@
       "slug": "climax-volume-mass",
       "title": "q-Hyperbolic Geometry",
       "pages": [
-        602,
-        622
+        603,
+        623
       ],
       "path": "climax-volume-mass.pdf"
     },
@@ -123,8 +123,8 @@
       "slug": "mass-theory",
       "title": "Mass Analysis",
       "pages": [
-        623,
-        970
+        624,
+        969
       ],
       "path": "mass-theory.pdf"
     },
@@ -132,8 +132,8 @@
       "slug": "nuclear-interactions",
       "title": "Nuclear Interactions and Binding",
       "pages": [
-        971,
-        1104
+        970,
+        1103
       ],
       "path": "nuclear-interactions.pdf"
     },
@@ -141,8 +141,8 @@
       "slug": "gravity-spacetime",
       "title": "Gravity and Spacetime Emergence",
       "pages": [
-        1105,
-        1109
+        1104,
+        1108
       ],
       "path": "gravity-spacetime.pdf"
     },
@@ -150,8 +150,8 @@
       "slug": "predicted-spectra",
       "title": "Predicted Particle Spectra",
       "pages": [
-        1110,
-        1192
+        1109,
+        1191
       ],
       "path": "predicted-spectra.pdf"
     },
@@ -159,7 +159,7 @@
       "slug": "observations",
       "title": "Physical Observations",
       "pages": [
-        1193,
+        1192,
         1279
       ],
       "path": "observations.pdf"
