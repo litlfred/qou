@@ -1,6 +1,9 @@
 {
   "$comment": "Comparison-boundary inputs for h2plus_bo_probe.py (issue 14736). None enters the model except the CAL-2 mass ratio, which is imported from computations/codata_2022_source.py, not typed here.",
-  "two_rydberg_cm": {"value": "219474.6313632", "source": "2 R_inf, CODATA 2022 (R_inf = 10973731.568157 m^-1); unit conversion E_h -> cm^-1 at the comparison boundary only"},
+  "two_rydberg_cm": {
+    "value": "219474.6313632",
+    "source": "2 R_inf, CODATA 2022 (R_inf = 10973731.568157 m^-1); unit conversion E_h -> cm^-1 at the comparison boundary only"
+  },
   "targets_cm": {
     "source": "Korobov, arXiv:1706.10077, Table II (nonrelativistic, fully nonadiabatic three-body dissociation energies)",
     "D0_v0N0": "21379.2923402",
@@ -9,6 +12,19 @@
     "D_v1N0": "19188.1928214",
     "D_v2N0": "17124.3028404"
   },
-  "measured_fundamental_cm": {"value": "2191.126614", "unc": "0.000017", "source": "Doran, Hoelsch, Beyer, Merkt, arXiv:2401.09194"},
-  "literature_check": {"R": "2", "U": "-0.6026342144949", "source": "Bates, Ledsham, Stewart 1953; reproduced to 13 digits in many later works"}
+  "measured_fundamental_cm": {
+    "value": "2191.126614",
+    "unc": "0.000017",
+    "source": "Doran, Hoelsch, Beyer, Merkt, arXiv:2401.09194"
+  },
+  "literature_check": {
+    "R": "2",
+    "U": "-0.6026342144949",
+    "source": "Bates, Ledsham, Stewart 1953; reproduced to 13 digits in many later works"
+  },
+  "alpha_codata_2022": {
+    "value": "7.2973525643e-3",
+    "uncertainty": "0.0000000011e-3",
+    "source": "CODATA 2022 (NIST), labelled measured input; corpus alpha is Conditional (bean qou-aemx)"
+  }
 }
