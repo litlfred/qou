@@ -42,8 +42,7 @@ structure CategoricalNeutron where
 -- Ref: [jones1987]
 theorem CategoricalNeutron.exists : Nonempty CategoricalNeutron :=
   -- Trivial witness: skein_ud = skein_dd = 0.
-  -- The intended Borromean B₃(u,d,d) × (L_- ∘ L_-) witness is sharper
-  -- but requires the Hecke NF reduction infrastructure.
+  -- The Hecke element itself is `CategoricalNeutron.exists_in_hecke` below.
   -- Ref: [jones1987]
   ⟨{ skein_ud := 0, skein_dd := 0 }⟩
 

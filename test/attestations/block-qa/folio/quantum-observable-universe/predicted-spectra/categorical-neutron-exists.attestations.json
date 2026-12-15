@@ -156,6 +156,23 @@
         "reviewed_sha": "65b345f472935968a6a393d9cdfcde168862ed3d",
         "severity": "minor",
         "evidence": "r2 review of 65b345f47. Covered: well-definedness and two-sided inverse by CategoricalNeutron.exists_in_hecke; stable at 11/10 and for 1<q<=31/20, unstable for q>=311/200 (so not for every q>1), iff sigmaPoly<=0, root q* in (31/20,311/200) with stability exactly q<=q*, and uniqueness of the root (conjuncts 3+6) by CategoricalNeutron.lpStable_at_zD. All files compile (LEAN_NUM_THREADS=1); lpStable_at_zD and borromean_lpStable_zD_real use propext, Classical.choice, Quot.sound only; exists_in_hecke propext, Quot.sound. Decimal 1.5548 checked (root 1.554751), labelled numerically next to the proved bracket: acceptable. Proof narrative correct and explanatory; rank-5 singular Gram at z_D verified with sympy (simple det factor vanishes identically, 5-fold factor -(q^4+q^2+1)/(q^2+1)^2 nonzero); right-multiplication wording matches rs1/rs2inv. Defects (minor): (1) neutron-exists.md:9 'at q = 2 the sigma_0 channel of Gx is negative' is not in exists_in_hecke or lpStable_at_zD; only the imported borromean_not_lpStable_at_two (BorromeanLPStability.lean:50) proves it and the sibling does not restate it. Add it as a conjunct or say only 'at q = 2 it is not LP-stable'. (2) neutron-exists.ts 2026-08-08 caveat is not marked superseded and says stability is unstatable and blocked on the NF infrastructure, contradicting the statement. (3) Sibling .lean module header line 10 and CategoricalNeutron.exists docstring still claim unconditional LP/Frobenius stability."
+      },
+      {
+        "field_hash": {
+          "md": "dbf2e922ece7",
+          "ts": "af78b882af69",
+          "lean": "dc66fe1eb777",
+          "lean_statement": "6ce9594a0f69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-14704-r3-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T15:20:39.176Z",
+        "reviewed_sha": "8b350aedbeb0c62d3f58ca2a25557af06540b8d3",
+        "evidence": "r3 review of 8b350aedb. Every claim of categorical-neutron-exists.md maps to Lean: well-definedness and two-sided inverse (md:7) to CategoricalNeutron.exists_in_hecke; stable at 11/10 and for 1<q<=31/20, not stable at q=2 and for q>=311/200 (conjuncts 4,5), stable iff sigmaPoly<=0 (1), real root q* in (31/20,311/200) with stability exactly q<=q* (6), only root >1 (3) to CategoricalNeutron.lpStable_at_zD; LP-stable matches def:lp-stable (Gx>=0, G=tr_M(b_i b_j)) via BorromeanLPStableAt on borromeanPow h 3, the witness of borromean_word_well_defined. 1.5548 labelled numerically (sympy root 1.554751). Compiled with LEAN_NUM_THREADS=1: BorromeanLPStability.lean, BorromeanLPStabilityReal.lean and the sibling, rc=0; axioms of lpStable_at_zD propext, Classical.choice, Quot.sound; exists_in_hecke propext, Quot.sound. Proof narrative correct and explanatory: q=2 channels -1301/400, -6091/800, channel-0 root 1.6588, rank 5 at z_D (det 0), cleared channels, B-P identity and s=q^2-1 monotonicity all check against channel*_zD, borromean_lpStable_zD_iff, sigmaPoly_neg_of_lt and the IVT step. All five r2 fixes confirmed. Nits, not blocking: sibling .lean body comment of CategoricalNeutron.exists still says the Borromean witness needs the Hecke NF infrastructure, which exists_in_hecke now supplies; md:9 'it is not LP-stable for every q > 1:' reads ambiguously (intended: not for all q>1)."
       }
     ],
     "milnor-amalgamated-flow": [

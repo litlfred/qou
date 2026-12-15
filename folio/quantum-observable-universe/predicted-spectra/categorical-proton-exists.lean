@@ -43,8 +43,7 @@ structure CategoricalProton where
 theorem CategoricalProton.exists : Nonempty CategoricalProton :=
   -- Trivial witness: skein_uu = skein_ud = 0 (degenerate proton with
   -- zero mass and chirality from the default fields).
-  -- The intended Borromean B₃(u,u,d) × L_- witness is sharper but
-  -- requires the Hecke NF reduction infrastructure.
+  -- The Hecke element itself is `CategoricalProton.exists_in_hecke` below.
   -- Ref: [jones1987]
   ⟨{ skein_uu := 0, skein_ud := 0 }⟩
 
