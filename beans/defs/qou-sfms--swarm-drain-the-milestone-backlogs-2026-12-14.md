@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T12:09:33Z
+updated_at: 2026-12-15T12:20:11Z
 parent: qou-swrm
 ---
 
@@ -143,3 +143,8 @@ Scope: qou-frzo's 30 todo children + qou-tr5s, qou-gfsr, qou-28qh, qou-134z. qou
 
 ## 2026-12-15 12:30Z — hyperbolic-volume infra lane (9 beans) mapped by the library thread
 Folded: qou-5gai (P1-P5), qou-7y3g (P5). Partly: qou-ct0m. Adjacent: qou-sd8y. Out of scope with notes: qou-brt1, qou-eao2, qou-c6tz, hhl9, qou-9vx1. Closed: 0 (no milestone merged yet).
+
+
+
+## 2026-12-15 — batch compute-binding (round 2) done
+4 completed with evidence (8pt8, jm0v, fcep, rnv9); 6 new rows noted. Chore PRs #14590 (eg4l), #14595 (tqfm), #14611 (cuur b), all with the steward. 3f7a re-measured and noted. Cards (unposted, checker clean): /mnt/project-files/milestone-drain-2026-12-15/batch-compute-binding-cards/ (bond, convC) + SUMMARY.md.
