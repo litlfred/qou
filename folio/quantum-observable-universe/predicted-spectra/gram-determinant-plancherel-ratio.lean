@@ -45,53 +45,29 @@ noncomputable def gramKappa (n : ℕ)
     let exponent := cs.chi lam * cw.chi lam
     ((dim_cl / dim_q) * (q_factorial / n_factorial)) ^ exponent
 
-/-- **Proposition (closed-form κ via Plancherel weights)**.
+/-- **Conjecture (closed-form κ via Plancherel weights), stated, not proved.**
 
-    The Gram-determinant ratio appearing in the Chern-Simons descent
-    is given by the Plancherel-weighted character product over
-    Wedderburn blocks `λ ⊢ n`, with no 2-jet hand calculation.
+    The conjecture says that the Chern–Simons Gram-determinant ratio
+    (`def:cs-gram-determinant-ratio`) EQUALS the Plancherel-weighted character
+    product `gramKappa`. This file has no term for that ratio, so it is taken as
+    the parameter `κ_CS`, and the conjecture is the proposition
+    `κ_CS = gramKappa …`. It is a statement, not a theorem: nothing here proves
+    it, no instance or projection supplies it, and the block is an open
+    conjecture (owner, 2026-11-15). As the block's status note says, the product
+    is not yet well defined for the torus-knot data (2 vs 3 strands, non-integer
+    exponents), so a caller must first supply well-typed character data. Bean
+    `qou-wkgp`.
 
-    **🛑 THE STATEMENT BELOW DOES NOT CARRY THAT CLAIM — flagged 2026-09-05,
-    not rewritten.** It concludes `∃ κ : ℝ, κ = gramKappa …`, which is true for
-    *any* right-hand side whatsoever (`⟨a, rfl⟩`, verified) and says nothing
-    about the Chern–Simons Gram ratio. The docstring's content — that the CS
-    ratio EQUALS this product — needs a term denoting that ratio, and this file
-    has none; `gramKappa` is a definition, so "something equals it" is not a
-    theorem about it.
-
-    Left in place rather than restated because supplying that term is a design
-    decision in this arc's owner's hands, not a mechanical repair.
-
-    **Correction (2026-09-05).** This said "no detector flags this", and that
-    was wrong — I asserted an absence without running the corpus-grep
-    checklist. `∃ x, x = e := ⟨e, rfl⟩` is a NAMED class with a DEDICATED
-    detector since 2026-08-07: `scripts/lean-vacuous-existential-audit.py`,
-    written up in `docs/audits/2026-08-07-lean-vacuous-existential-audit.md`
-    (17 found, and the ten then-live have since been drained).
-
-    What is true is narrower and sharper. That detector could not see THIS
-    declaration because its bound-variable pattern was `[A-Za-z_][A-Za-z0-9_']*`
-    — ASCII-only — and this one binds `κ`. So it reported `0 candidates in 0
-    files`, which reads as a clean corpus. Widening the pattern to Unicode on
-    the same tree the same day reports **8 in 3 files**, every one bound to a
-    Greek name. Nothing had been drained; they had never been seen. The
-    detector is fixed and now carries a `--self-test` so a future narrowing
-    cannot report zero silently.
-
-    The live audit (`content/pipeline/lean-vacuity-axiom-audit.ts`) still does
-    not flag this, and that part is correct as stated: its nearest criterion,
-    `proof-no-unused-hypothesis-rfl`, needs an UNUSED binder, and every binder
-    here is consumed by `gramKappa n q_factorial n_factorial cs cw`. -/
+    Restated 2026-12-15 (owner card "Fix all 30 in batches now"). The former
+    `theorem gram_determinant_plancherel_ratio : ∃ κ, κ = gramKappa … :=
+    ⟨_, rfl⟩` was true of any right-hand side and said nothing; it is kept in
+    fsh-guts (bean `qou-ekga`). -/
 -- Ref: [leitner2026] §5/gram-determinant-plancherel-ratio
 -- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-theorem gram_determinant_plancherel_ratio
+def GramPlancherelRatioConjecture
     (n : ℕ) (q_factorial n_factorial : ℝ)
-    (cs cw : CharacterDecomposition n) :
-    ∃ κ : ℝ, κ = gramKappa n q_factorial n_factorial cs cw := by
-  exact ⟨gramKappa n q_factorial n_factorial cs cw, rfl⟩
+    (cs cw : CharacterDecomposition n) (κ_CS : ℝ) : Prop :=
+  κ_CS = gramKappa n q_factorial n_factorial cs cw
 
 -- The docstring that stood here belonged to the removed axiom. It is dropped rather than
 -- left dangling, because a doc comment attached to nothing followed by another doc comment

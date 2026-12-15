@@ -1,0 +1,38 @@
+{
+ "$schema": "qou-figure-witness/v1",
+ "figure": "fig:bring-tessellation-at-branch-point",
+ "generator": "computations/figures/bring_branch_point/bring_branch_point.py",
+ "construction": "p = a ramification point of z = x0/x1 on Bring's surface (x2 = x3), an edge midpoint of {5,4}",
+ "illustrative": "no parameter; which of the six fixed points of (2 3) is drawn is a choice of edge",
+ "sextic": [
+  "16",
+  "24",
+  "35",
+  "50",
+  "35",
+  "24",
+  "16"
+ ],
+ "deltaIsMinusSextic": true,
+ "ramificationTotal": 18,
+ "branchValues": 6,
+ "pointsPerBranchValue": 3,
+ "fixedPointsOfTransposition": 6,
+ "map": {
+  "faces": 24,
+  "edges": 60,
+  "vertices": 30,
+  "genus": 4
+ },
+ "cosh2_pV": [
+  "3/4",
+  "1/4"
+ ],
+ "cosh2_pF": [
+  "1",
+  "1/5"
+ ],
+ "cot2_pi5": [
+  "2*sqrt(5)/5 + 1"
+ ]
+}
