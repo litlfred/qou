@@ -48,3 +48,23 @@ ratio = (q − q⁻¹) + 1/z, which equals z only at z ∈ {q, −q⁻¹}.
 The scored row's share is a classical budget weight, not a trace factor; this probe
 says nothing about s = 1/2 versus s = 1/4. That is the port-budget question, handled
 in Lean as a consistency lemma, not here.
+
+## Amendment 1 (2026-12-15, before the run): cycles of length k = 3, 4, 5
+
+Written and committed before `probe_cycles.py` first runs.
+
+Path on strands 1..k: x_k = g_1 g_2 … g_{k−1} (bonds i–(i+1)). Two closing letters:
+
+- D_k = g_1 (second bond on strands 1–2, a 2-cycle in the multigraph);
+- C_k = c g_1 c⁻¹ with c = g_{k−1} … g_2, the crossing of strand 1 with strand k (the k-cycle).
+
+Predictions.
+
+- P-D (derived by hand from the trace property and the quadratic relation):
+  tr(x_k D_k)/tr(x_k) − z = (1 + (q − q⁻¹) z − z²)/z = −(z − q)(z + q⁻¹)/z for every k.
+- P-C: for k = 3, 4, 5, tr(x_k C_k)/tr(x_k) − z is not identically zero, and its numerator
+  is divisible by (z − q)(qz + 1).
+- Exploratory, no predicted direction: the size of the C_k defect at the corpus value
+  z = q³/(q² + 1), evaluated at the exact test point q = 2 (a test point, not a measured
+  value), as k grows. If it shrinks toward 0, a restatement "degree independence holds up to
+  a defect that vanishes with cycle length" becomes a candidate to put on a card; if not, not.
