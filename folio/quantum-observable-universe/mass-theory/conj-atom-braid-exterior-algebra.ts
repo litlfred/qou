@@ -5,7 +5,7 @@ export default proposition({
   renamedFrom: ["conj:atom-braid-exterior-algebra"],
   lean: { ref: "qou:QOU.BraidKnot.AtomBraidWord.adjoin_singleton_mul_comm" },
   title:
-    "The atom word generates a commutative subalgebra; commuting generators give binomial ranks in the length-graded Hecke algebra",
+    "A one-element subalgebra is commutative; commuting generators give binomial ranks in the length-graded Hecke algebra",
   uses: [],
   cites: [],
   tracking: ["qou-cj05"],
