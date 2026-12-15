@@ -38,8 +38,26 @@
         "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
         "evidence": "Re-read prop + proof md against lean/QOU/BraidsAndKnots/HeckeCharacterTableDet.lean and mass-theory/alpha-k-derivation-procedure.lean (both compile EXIT 0, no sorry). Fixes in place: (a) proof Step 2 says tables are computed data and Lean checks determinants, not that they are characters; (b) product formula restricted to 3<=n<=5 in prop line 2 and proof Step 3; (c) semisimplicity criterion cited dipper-james1987. Independent recomputation (python3 -I, own Hoefsmit-type seminormal form in Q=q^2, quadratic/braid/commutation relations asserted) reproduces charTableH4 and charTableH5 entry by entry, with det (1+Q)^3[3][4] and -(1+Q)^4[3]^2[4][5], matching det_charTableH4/H5. Step 2 diagonals match lowerH4/lowerH5 (n=5 extra -(Q+1)(Q^2+Q+1) and [5]). n=3: q^-3 (1+Q)(1+Q+Q^2) = [2]_q[3]_q matches det_heckeCharMatrixH3 = -[2]_q[3]_q. Q=1 values 6, 96, 2880 match det_at_one. General n invertibility explicitly cited (geckpfeiffer2000), not claimed formalised. No measured values.",
         "notes": "No remaining defect found. The identification of the Lean matrices with Hecke characters remains unformalised, as both the proof (Step 2) and the Lean header say; this referee recomputed it independently and it agrees."
+      },
+      {
+        "field_hash": {
+          "md": "3c525e7e6e05",
+          "ts": "eb4761e52718",
+          "lean": "55b76968f084",
+          "lean_statement": "ca69cb6636fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:33:57.307Z",
+        "reviewed_sha": "b53af9641b83558098bf7eb70eea74abc618bc0f",
+        "evidence": "git diff 2cea199cf2d..HEAD: only change to the statement .md is removal of the leading '**Proposition.** ' label (line 1); proof .md/.ts, block .ts, lean/QOU/BraidsAndKnots/HeckeCharacterTableDet.lean and mass-theory/alpha-k-derivation-procedure.lean unchanged. Re-read afresh: exponent sum(n-len mu) = 3, 8, 13 and prod_mu prod_i [mu_i]_Q = [2][3], [2]^3[3][4], [2]^4[3]^2[4][5] for n=3,4,5 match det_heckeCharMatrixH3 (-[2]_q[3]_q = -q^-3(1+Q)(1+Q+Q^2)), det_charTableH4, det_charTableH5 up to sign; Step 1 scaling (q sigma - Q)(q sigma + 1)=0 correct; Step 2 diagonals 1,-[2],[2]^2,[3],-[2](1+Q^2) match lowerH4 and extra -[2][3], [5] match lowerH5, with det colOps = 1; uniqueness = jones_markov_unique_h4/h5 and alpha_k_derivation_procedure_h3; Q=1 values 6/96/2880 = det_at_one. Proof Step 2 states the tables are data (Lean checks determinants, not that they are characters); Step 3 general-n invertibility explicitly cited (geckpfeiffer2000), not claimed formalised; product formula restricted to 3<=n<=5. Spot-checked charTableH4 rows at Q=1 against S4 character table. Lean not rebuilt here (no Mathlib cache); files byte-identical to those the prior reviewer compiled sorry-free.",
+        "notes": "Label removal is presentation only; no defect found."
       }
     ]
   },
-  "updated_at": "2026-12-15T18:26:25.046Z"
+  "updated_at": "2026-12-15T18:33:57.307Z"
 }

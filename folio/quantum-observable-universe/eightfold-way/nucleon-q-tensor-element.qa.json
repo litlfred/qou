@@ -38,8 +38,26 @@
         "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
         "evidence": "Re-read prop + proof md against lean/QOU/StandardModel/NucleonQTensorElement.lean (compiles, EXIT 0, no sorry). Each Lean theorem matches a narrative claim: qtr_adE/adF/adK = Step 1 invariance; two_mul_diag/diag_of_qtr_zero = Step 2; nucleon_block_rank_one = beta*(q^-2,-1,-1,q^2) with beta=q^2 a00; nucleon_elements_proportional = item 1; neutron_up_eq(_neg_iff) = item 2 (now 'for beta != 0'); undeformed_rank_one_iff = item 3. Field hypothesis with q^2!=1, [2]_q!=0, [3]_q!=0 stated (prop line 1); [3]_q used for V^{(x)3} semisimplicity in Step 4 with jimbo1986. Unformalised facts (Z=ad_E F, weight zero diagonal, End V = R1 + ker qtr, q-Wigner-Eckart reduction) declared in proof line 19 and Lean header (i)-(iii). sympy (python3 -I): Z=diag(q^-1,-q); tr(K ad_x A) invariance; both coproducts are algebra maps on V(x)V; for the opposite coproduct (antipode S E=-K^-1 E, S F=-F K) tr(K^-1 .) is ad-invariant while tr(K .) is not, and the weight-zero kernel gives ratio -q^-2. Remark is correct. No measured values.",
         "notes": "Nits only, no fix required: (1) nucleon-q-tensor-element.md:1 vs :8-9 - items 2 and 3 say 'exactly when q^2 = 1' while the standing hypothesis assumes q^2 != 1, so under the hypotheses they read 'never'; true (Lean proves the general iff) but could say 'at q^2 != 1 it is never minus the proton element'. Item 3 does not need q^2 != 1 at all. (2) nucleon-q-tensor-element-proof.md:3 'The proof uses no other division' slightly overstates: Step 1 uses [2]_q invertible, Step 4 uses [3]_q != 0."
+      },
+      {
+        "field_hash": {
+          "md": "88935013d3c2",
+          "ts": "1257fedb4e49",
+          "lean": "b431bfaf938f",
+          "lean_statement": "5c2a171b1d84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:33:56.305Z",
+        "reviewed_sha": "b53af9641b83558098bf7eb70eea74abc618bc0f",
+        "evidence": "git diff 2cea199cf2d..HEAD: only change to the statement .md is removal of the leading '**Proposition.** ' label (line 1); proof .md/.ts, block .ts and lean/QOU/StandardModel/NucleonQTensorElement.lean unchanged. Re-read afresh: Step 1 invariance = qtr_adE/qtr_adF/qtr_adK; Step 2 [2]_q diag(a,b) = qtr*1 + (a-b)Z and qtr=0 => A = qa Z = two_mul_diag/diag_of_qtr_zero (hand-checked); Step 3 a01=a10=-q^2 a00, a11=q^4 a00, beta=q^2 a00 giving beta(q^-2,-1,-1,q^2) = nucleon_block_rank_one (hand-checked); item 1 = nucleon_elements_proportional; item 2 (beta!=0, over a field) follows from neutron_up_eq_neg_iff ((q^2-1)a00=0); item 3 first partial trace q - q^-1 = undeformed_rank_one_iff. Field + q^2!=1, [2]_q!=0, [3]_q!=0 hypotheses stated; unformalised facts (Z=ad_E F, weight-zero diagonal, End V splitting, Step 4 reduction) declared in proof's last paragraph and Lean header (i)-(iii); opposite-coproduct remark labelled as a remark and matches the header. Lean not rebuilt here (no Mathlib cache); file is byte-identical to the version the prior reviewer compiled sorry-free.",
+        "notes": "Label removal is presentation only; it does not affect narrative-Lean correspondence. Prior nits (items 2/3 read 'never' under q^2!=1; 'no other division' slightly overstates) remain cosmetic."
       }
     ]
   },
-  "updated_at": "2026-12-15T18:26:24.024Z"
+  "updated_at": "2026-12-15T18:33:56.305Z"
 }
