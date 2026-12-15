@@ -11,9 +11,9 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-14",
+      date: "2026-12-15",
       body:
-        "Lean, sorry-free (axioms propext, Classical.choice, Quot.sound): `QOU/Transcendental/Nuclear/FccBallCoulombLimit.lean` (`fccSiteSumBall_limit`, the one archimedean step: the limit and the $A^{-2/3}$ rate from the $O(A)$ bound) and `QOU/Core/FccBallCoulombLimit.lean` (the algebra over an ordered field with $\pi$, $\sqrt2$ as parameters; the bound itself is the class `FccBallSiteSumBound`, no instance, proved in the narrative proof, and `FccBallSiteSumBound.bound_seq` feeds it to the limit theorem). A Lean proof of the bound needs Newton's shell theorem, which Mathlib lacks. Numerical check: `computations/probes/fcc_site_sum_ball_limit/` (point charges; agrees with the point arm Y0 of `sitesum.py`). Structural-gaps dossier item A, issue #14462. The Lean instance of the bound is tracked by bean qou-ver3.",
+        "Lean, sorry-free (axioms propext, Classical.choice, Quot.sound), with no premise left: `QOU/Transcendental/Nuclear/FccBallCoulombLimit.lean` (`fccSiteSumBall_limit`: the limit and the $A^{-2/3}$ rate from the $O(A)$ bound) and `QOU/Core/FccBallCoulombLimit.lean` (the algebra; the bound is the class `FccBallSiteSumBound`). The class has its instance `FccBallSiteSumBound ℝ π (1/√m)` in `QOU/Transcendental/Nuclear/FccBallSiteSumBound.lean` (`fccBall_siteSum_bound`, constant $K = 5(52\\cdot17\\cdot32^4 + 740\\pi)$), built on Newton's ball potential (`NewtonBallPotential.lean`, `newton_ball`), the cube cross as a probability measure (`FccCubeCrossMeasure.lean`), its pair multipole bound (`FccPairMultipole.lean`, with the exact $19/480$ hexadecapole of `Core/FccCrossMultipole.lean`) and the shell count (`Core/FccLatticeSum.lean`). Each Transcendental module has one archimedean step (T3). Numerical check: `computations/probes/fcc_site_sum_ball_limit/` (point charges; agrees with the point arm Y0 of `sitesum.py`). Structural-gaps dossier item A, issue #14462; bean qou-ver3.",
     },
   ],
 });
