@@ -1,221 +1,183 @@
-import Mathlib.LinearAlgebra.SymplecticGroup
-import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.Algebra.Module.Equiv.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.LinearCombination
 
 /-!
-# The Siegel upper half-space and the action of `Sp(2g)`
+# The Siegel upper half-space and the action of `Sp(2g)`, basis-free
 
 Bean `qou-2eum`, step 1 (the Siegel upper half-space `𝔥_g` and the `Sp(2g)` action). Mathlib has
-the symplectic group (`Matrix.symplecticGroup`) and the upper half-plane, but not `𝔥_g` for
-`g > 1`. This file builds it ring-first, over any field `K` with an involution and a partial
-order, relative to a square root `ι` of `−1` (over `ℂ` with its star order, `ι = I`):
-
-* `siegelSet ι = {Ω | Ωᵀ = Ω, ι(Ωᴴ − Ω) positive definite}`; over `ℂ`, `ι(Ω̄ − Ω) = 2 Im Ω`.
-* `act M Ω = (AΩ + B)(CΩ + D)⁻¹` for `M = [[A, B], [C, D]]`.
+the symplectic group and the upper half-plane, but not `𝔥_g` for `g > 1`. This file builds it
+ring-first and without coordinates (owner card 2026-12-15: restate over `Module.End`, not
+`Matrix`). An element of `Sp(2g)` is a `2 × 2` block `[[A, B], [C, D]]` of endomorphisms of a
+module `V`, and transpose and conjugate transpose are replaced by a bilinear form `s` and a
+sesquilinear form `h` on `V`.
 
 **Results.**
-* `blocks_of_mem`: the block relations `AᵀC = CᵀA`, `BᵀD = DᵀB`, `AᵀD − CᵀB = 1`,
-  `DᵀA − BᵀC = 1` of a symplectic matrix, over any commutative ring.
-* `transpose_identity`, `conjTranspose_identity` (the Siegel identity, over any commutative
-  ring): with `P = AΩ + B`, `N = CΩ + D`, `PᵀN − NᵀP = Ωᵀ − Ω`, and for real blocks
-  `PᴴN − NᴴP = Ωᴴ − Ω`, for every `Ω`.
-* `denom_injective`: `CΩ + D` is injective when `ι(Ωᴴ − Ω)` is positive definite.
-* `act_mem`: a real symplectic matrix maps `siegelSet ι` to itself, with invertible denominator.
-* `act_one`, `act_mul`: the identity acts trivially and `(M₁M₂)·Ω = M₁·(M₂·Ω)`.
+* `act`, `act_one`, `act_mul`: in any ring, `ω ↦ (Aω + B)(Cω + D)⁻¹` (with `Ring.inverse`) is
+  trivial for the identity and satisfies `(M₁M₂)·ω = M₁·(M₂·ω)` where `C₂ω + D₂` is a unit.
+* `IsSymplecticFor f M`: the block relations `AᵀC = CᵀA`, `BᵀD = DᵀB`, `AᵀD − CᵀB = 1`,
+  `DᵀA − BᵀC = 1`, written with a form `f` in place of the transpose.
+* `siegel_identity`: with `P = AΩ + B`, `N = CΩ + D`,
+  `f(Px, Ny) − f(Nx, Py) = f(Ωx, y) − f(x, Ωy)`, for every `Ω`.
+* `siegelSet s h ι`: `Ω` symmetric for `s` with `ι(h(Ωv, v) − h(v, Ωv)) > 0` for `v ≠ 0`; on
+  `ℂᵍ` with the standard forms and `ι = i` this is `Ωᵀ = Ω`, `Im Ω > 0`.
+* `denom_injective`, `act_mem`: blocks symplectic for both `s` and `h` (a real symplectic matrix)
+  have `CΩ + D` invertible on `siegelSet s h ι` and map it to itself, for `V` Artinian (for
+  instance finite-dimensional over a field).
 
-Everything is algebraic: no limit, norm or real power; positivity enters only through
-`Matrix.PosDef` and its congruence invariance. No `sorry`, no axiom, no `native_decide`.
+Everything is algebraic: no limit, norm, real power or matrix. No `sorry`, no axiom.
 
 -- Ref: C. L. Siegel, *Symplectic geometry*, Amer. J. Math. 65 (1943), §2.
 -/
 
 set_option autoImplicit false
 
-open Matrix
-
 namespace SiegelUpperHalfSpace
 
-variable {l R : Type*} [Fintype l] [DecidableEq l] [CommRing R]
+/-! ## Blocks and the fractional-linear action, in any ring -/
 
-/-- The block relations of a symplectic matrix `M = [[A, B], [C, D]]`: `Mᵀ J M = J` reads
-`AᵀC = CᵀA`, `BᵀD = DᵀB`, `AᵀD − CᵀB = 1`, `DᵀA − BᵀC = 1`. -/
-theorem blocks_of_mem {M : Matrix (l ⊕ l) (l ⊕ l) R} (hM : M ∈ symplecticGroup l R) :
-    M.toBlocks₁₁ᵀ * M.toBlocks₂₁ = M.toBlocks₂₁ᵀ * M.toBlocks₁₁ ∧
-      M.toBlocks₁₂ᵀ * M.toBlocks₂₂ = M.toBlocks₂₂ᵀ * M.toBlocks₁₂ ∧
-      M.toBlocks₁₁ᵀ * M.toBlocks₂₂ - M.toBlocks₂₁ᵀ * M.toBlocks₁₂ = 1 ∧
-      M.toBlocks₂₂ᵀ * M.toBlocks₁₁ - M.toBlocks₁₂ᵀ * M.toBlocks₂₁ = 1 := by
-  have h := SymplecticGroup.transpose_mem hM
-  simp only [symplecticGroup, Submonoid.mem_mk, Subsemigroup.mem_mk, Set.mem_setOf_eq,
-    transpose_transpose] at h
-  rw [← fromBlocks_toBlocks M, fromBlocks_transpose, J, fromBlocks_multiply,
-    fromBlocks_multiply] at h
-  simp only [Matrix.mul_zero, Matrix.mul_neg, Matrix.mul_one, zero_add, add_zero,
-    Matrix.neg_mul, fromBlocks_inj] at h
-  obtain ⟨h1, h2, h3, h4⟩ := h
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [← sub_eq_add_neg] at h1; exact (eq_of_sub_eq_zero h1).symm
-  · rw [← sub_eq_add_neg] at h4; exact (eq_of_sub_eq_zero h4).symm
-  · rw [← neg_neg (1 : Matrix l l R), ← h2]; abel
-  · rw [← h3]; abel
+section Ring
 
-/-- **The Siegel identity in any ring.** Write `x'` for a transpose-like partner of `x`. If
-`a'c = c'a`, `b'd = d'b`, `a'd − c'b = 1` and `d'a − b'c = 1`, then for every `ω`
-`(ω'a' + b')(cω + d) − (ω'c' + d')(aω + b) = ω' − ω`. Only ring axioms are used; for a symplectic
-matrix the partners are the transposes (or, for real blocks, the conjugate transposes). -/
-theorem siegel_identity {A : Type*} [Ring A] {a b c d a' b' c' d' : A} (h₁ : a' * c = c' * a)
-    (h₂ : b' * d = d' * b) (h₃ : a' * d - c' * b = 1) (h₄ : d' * a - b' * c = 1) (ω ω' : A) :
-    (ω' * a' + b') * (c * ω + d) - (ω' * c' + d') * (a * ω + b) = ω' - ω := by
-  have key : (ω' * a' + b') * (c * ω + d) - (ω' * c' + d') * (a * ω + b) =
-      ω' * (a' * c - c' * a) * ω + ω' * (a' * d - c' * b) - (d' * a - b' * c) * ω +
-        (b' * d - d' * b) := by noncomm_ring
-  rw [key, sub_eq_zero.2 h₁, h₃, h₄, sub_eq_zero.2 h₂]
-  simp
+variable {R : Type*} [Ring R]
 
-/-- The Siegel identity for transposes: `PᵀN − NᵀP = Ωᵀ − Ω`. -/
-theorem transpose_identity {A B C D : Matrix l l R} (h₁ : Aᵀ * C = Cᵀ * A)
-    (h₂ : Bᵀ * D = Dᵀ * B) (h₃ : Aᵀ * D - Cᵀ * B = 1) (h₄ : Dᵀ * A - Bᵀ * C = 1)
-    (Ω : Matrix l l R) :
-    (A * Ω + B)ᵀ * (C * Ω + D) - (C * Ω + D)ᵀ * (A * Ω + B) = Ωᵀ - Ω := by
-  simp only [transpose_add, transpose_mul]
-  exact siegel_identity h₁ h₂ h₃ h₄ Ω Ωᵀ
+/-- A `2 × 2` block operator `[[A, B], [C, D]]` with entries in a ring `R`. -/
+@[ext]
+structure Blocks (R : Type*) where
+  A : R
+  B : R
+  C : R
+  D : R
 
-section Star
+instance : One (Blocks R) := ⟨⟨1, 0, 0, 1⟩⟩
 
-variable [StarRing R]
+instance : Mul (Blocks R) :=
+  ⟨fun M N => ⟨M.A * N.A + M.B * N.C, M.A * N.B + M.B * N.D,
+    M.C * N.A + M.D * N.C, M.C * N.B + M.D * N.D⟩⟩
 
-/-- The Siegel identity for conjugate transposes of real blocks (`Xᴴ = Xᵀ`):
-`PᴴN − NᴴP = Ωᴴ − Ω`. -/
-theorem conjTranspose_identity {A B C D : Matrix l l R} (h₁ : Aᵀ * C = Cᵀ * A)
-    (h₂ : Bᵀ * D = Dᵀ * B) (h₃ : Aᵀ * D - Cᵀ * B = 1) (h₄ : Dᵀ * A - Bᵀ * C = 1)
-    (hA : Aᴴ = Aᵀ) (hB : Bᴴ = Bᵀ) (hC : Cᴴ = Cᵀ) (hD : Dᴴ = Dᵀ) (Ω : Matrix l l R) :
-    (A * Ω + B)ᴴ * (C * Ω + D) - (C * Ω + D)ᴴ * (A * Ω + B) = Ωᴴ - Ω := by
-  simp only [conjTranspose_add, conjTranspose_mul, hA, hB, hC, hD]
-  exact siegel_identity h₁ h₂ h₃ h₄ Ω Ωᴴ
+@[simp] theorem one_A : (1 : Blocks R).A = 1 := rfl
+@[simp] theorem one_B : (1 : Blocks R).B = 0 := rfl
+@[simp] theorem one_C : (1 : Blocks R).C = 0 := rfl
+@[simp] theorem one_D : (1 : Blocks R).D = 1 := rfl
+@[simp] theorem mul_A (M N : Blocks R) : (M * N).A = M.A * N.A + M.B * N.C := rfl
+@[simp] theorem mul_B (M N : Blocks R) : (M * N).B = M.A * N.B + M.B * N.D := rfl
+@[simp] theorem mul_C (M N : Blocks R) : (M * N).C = M.C * N.A + M.D * N.C := rfl
+@[simp] theorem mul_D (M N : Blocks R) : (M * N).D = M.C * N.B + M.D * N.D := rfl
 
-end Star
+/-- The fractional-linear action `ω ↦ (Aω + B)(Cω + D)⁻¹`, with `Ring.inverse`. -/
+noncomputable def act (M : Blocks R) (ω : R) : R :=
+  (M.A * ω + M.B) * Ring.inverse (M.C * ω + M.D)
 
-section Field
+theorem act_one (ω : R) : act 1 ω = ω := by
+  simp [act]
 
-variable {K : Type*} [Field K] [StarRing K] [PartialOrder K]
+/-- `(X u⁻¹)⁻¹ = u X⁻¹` for a unit `u`, with `Ring.inverse` (both sides `0` off the units). -/
+theorem inverse_mul_inv_unit (X : R) (u : Rˣ) :
+    Ring.inverse (X * ↑u⁻¹) = ↑u * Ring.inverse X := by
+  by_cases hX : IsUnit X
+  · obtain ⟨v, rfl⟩ := hX
+    rw [← Units.val_mul, Ring.inverse_unit, Ring.inverse_unit, mul_inv_rev, inv_inv,
+      Units.val_mul]
+  · have h : ¬ IsUnit (X * ↑u⁻¹) := fun h => hX (by simpa using h.mul u.isUnit)
+    rw [Ring.inverse_non_unit _ h, Ring.inverse_non_unit _ hX, mul_zero]
 
-/-- The Siegel upper half-space over `K`, relative to a square root `ι` of `−1` with
-`star ι = −ι`: symmetric `Ω` with `ι(Ωᴴ − Ω)` positive definite. Over `ℂ` with `ι = I` this is
-`ι(Ωᴴ − Ω) = 2 Im Ω`, the usual `𝔥_g`. -/
-def siegelSet (ι : K) : Set (Matrix l l K) := {Ω | Ωᵀ = Ω ∧ (ι • (Ωᴴ - Ω)).PosDef}
+/-- **The action is compatible with products**: `(M₁M₂)·ω = M₁·(M₂·ω)` wherever the denominator
+`C₂ω + D₂` is a unit. -/
+theorem act_mul (M₁ M₂ : Blocks R) (ω : R) (hN : IsUnit (M₂.C * ω + M₂.D)) :
+    act (M₁ * M₂) ω = act M₁ (act M₂ ω) := by
+  obtain ⟨u, hu⟩ := hN
+  have h1 : (M₁ * M₂).A * ω + (M₁ * M₂).B = M₁.A * (M₂.A * ω + M₂.B) + M₁.B * ↑u := by
+    rw [hu, mul_A, mul_B]; noncomm_ring
+  have h2 : (M₁ * M₂).C * ω + (M₁ * M₂).D = M₁.C * (M₂.A * ω + M₂.B) + M₁.D * ↑u := by
+    rw [hu, mul_C, mul_D]; noncomm_ring
+  have e : ∀ X Z : R, X * ((M₂.A * ω + M₂.B) * Ring.inverse (M₂.C * ω + M₂.D)) + Z =
+      (X * (M₂.A * ω + M₂.B) + Z * ↑u) * ↑u⁻¹ := fun X Z => by
+    rw [← hu, Ring.inverse_unit, add_mul (X * (M₂.A * ω + M₂.B)), mul_assoc Z, Units.mul_inv,
+      mul_one, mul_assoc]
+  unfold act
+  rw [e, e, inverse_mul_inv_unit, mul_assoc, ← mul_assoc (↑u⁻¹ : R), Units.inv_mul, one_mul,
+    h1, h2]
 
-/-- **The denominator `CΩ + D` is injective** when the Hermitian form `ι(Ωᴴ − Ω)` is positive
-definite: if `(CΩ + D)v = 0`, the Siegel identity gives `vᴴ(Ωᴴ − Ω)v = 0`. -/
-theorem denom_injective {A B C D : Matrix l l K} (h₁ : Aᵀ * C = Cᵀ * A)
-    (h₂ : Bᵀ * D = Dᵀ * B) (h₃ : Aᵀ * D - Cᵀ * B = 1) (h₄ : Dᵀ * A - Bᵀ * C = 1)
-    (hA : Aᴴ = Aᵀ) (hB : Bᴴ = Bᵀ) (hC : Cᴴ = Cᵀ) (hD : Dᴴ = Dᵀ) {ι : K} {Ω : Matrix l l K}
-    (hΩ : (ι • (Ωᴴ - Ω)).PosDef) : Function.Injective (C * Ω + D).mulVec := by
-  intro x y hxy
+end Ring
+
+/-! ## The Siegel identity and the Siegel upper half-space, basis-free -/
+
+section Module
+
+variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V]
+
+/-- The symplectic block relations of `M = [[A, B], [C, D]]` relative to a form `f`
+(`MᵀJM = J` written with `f` in place of the standard pairing): `f(Ax, Cy) = f(Cx, Ay)`,
+`f(Bx, Dy) = f(Dx, By)`, `f(Ax, Dy) − f(Cx, By) = f(x, y)`, `f(Dx, Ay) − f(Bx, Cy) = f(x, y)`.
+For `f` bilinear this is `AᵀC = CᵀA`, `BᵀD = DᵀB`, `AᵀD − CᵀB = 1`, `DᵀA − BᵀC = 1`. -/
+structure IsSymplecticFor {σ : K →+* K} (f : V →ₛₗ[σ] V →ₗ[K] K)
+    (M : Blocks (Module.End K V)) : Prop where
+  ac : ∀ x y, f (M.A x) (M.C y) = f (M.C x) (M.A y)
+  bd : ∀ x y, f (M.B x) (M.D y) = f (M.D x) (M.B y)
+  ad : ∀ x y, f (M.A x) (M.D y) - f (M.C x) (M.B y) = f x y
+  da : ∀ x y, f (M.D x) (M.A y) - f (M.B x) (M.C y) = f x y
+
+/-- **The Siegel identity.** With `P = AΩ + B` and `N = CΩ + D`,
+`f(Px, Ny) − f(Nx, Py) = f(Ωx, y) − f(x, Ωy)` for every `Ω` and all `x, y`. -/
+theorem siegel_identity {σ : K →+* K} {f : V →ₛₗ[σ] V →ₗ[K] K} {M : Blocks (Module.End K V)}
+    (hM : IsSymplecticFor f M) (Ω : Module.End K V) (x y : V) :
+    f ((M.A * Ω + M.B) x) ((M.C * Ω + M.D) y) - f ((M.C * Ω + M.D) x) ((M.A * Ω + M.B) y) =
+      f (Ω x) y - f x (Ω y) := by
+  simp only [LinearMap.add_apply, Module.End.mul_apply, map_add, LinearMap.add_apply]
+  linear_combination hM.ac (Ω x) (Ω y) + hM.bd x y + hM.ad (Ω x) y - hM.da x (Ω y)
+
+variable [StarRing K] [PartialOrder K]
+
+/-- **The Siegel upper half-space** on `V`, relative to a bilinear form `s` (giving symmetry),
+a sesquilinear form `h` and a square root `ι` of `−1`: the `Ω` symmetric for `s` with
+`ι(h(Ωv, v) − h(v, Ωv)) > 0` for `v ≠ 0`. On `V = ℂᵍ` with `s(x, y) = xᵀy`, `h(x, y) = x̄ᵀy`
+and `ι = i`, `ι(h(Ωv, v) − h(v, Ωv)) = 2 v̄ᵀ(Im Ω)v`: this is the usual `𝔥_g`. -/
+def siegelSet (s : V →ₗ[K] V →ₗ[K] K) (h : V →ₗ⋆[K] V →ₗ[K] K) (ι : K) :
+    Set (Module.End K V) :=
+  {Ω | (∀ x y, s (Ω x) y = s x (Ω y)) ∧ ∀ v, v ≠ 0 → 0 < ι * (h (Ω v) v - h v (Ω v))}
+
+variable {s : V →ₗ[K] V →ₗ[K] K} {h : V →ₗ⋆[K] V →ₗ[K] K} {ι : K}
+
+/-- **The denominator `CΩ + D` is injective** on the Siegel upper half-space: if
+`(CΩ + D)v = 0`, the Siegel identity at `(v, v)` makes `h(Ωv, v) − h(v, Ωv)` vanish. -/
+theorem denom_injective {M : Blocks (Module.End K V)} (hh : IsSymplecticFor h M)
+    {Ω : Module.End K V} (hΩ : Ω ∈ siegelSet s h ι) : Function.Injective (M.C * Ω + M.D) := by
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro v hv
   by_contra hne
-  have hv : x - y ≠ 0 := sub_ne_zero.2 hne
-  have hN : (C * Ω + D) *ᵥ (x - y) = 0 := by rw [mulVec_sub, hxy, sub_self]
-  have hpos := hΩ.2 (x - y) hv
-  rw [← conjTranspose_identity h₁ h₂ h₃ h₄ hA hB hC hD Ω, smul_mulVec, sub_mulVec,
-    ← mulVec_mulVec, ← mulVec_mulVec, hN, mulVec_zero, zero_sub, dotProduct_smul,
-    dotProduct_neg, dotProduct_mulVec, ← star_mulVec, hN, star_zero, zero_dotProduct, neg_zero,
-    smul_zero] at hpos
-  exact lt_irrefl _ hpos
+  have hpos := hΩ.2 v hne
+  rw [← siegel_identity hh Ω v v, hv] at hpos
+  simp at hpos
 
-omit [StarRing K] [PartialOrder K] in
-/-- `(PN⁻¹)ᵀ − PN⁻¹ = N⁻ᵀ (PᵀN − NᵀP) N⁻¹`. -/
-theorem transpose_sub_eq {P N : Matrix l l K} (hN : IsUnit N.det) :
-    (P * N⁻¹)ᵀ - P * N⁻¹ = N⁻¹ᵀ * (Pᵀ * N - Nᵀ * P) * N⁻¹ := by
-  have h1 : N * N⁻¹ = 1 := mul_nonsing_inv N hN
-  have h2 : N⁻¹ᵀ * Nᵀ = 1 := by rw [← transpose_mul, h1, transpose_one]
-  have key : N⁻¹ᵀ * (Pᵀ * N - Nᵀ * P) * N⁻¹ =
-      N⁻¹ᵀ * Pᵀ * (N * N⁻¹) - (N⁻¹ᵀ * Nᵀ) * P * N⁻¹ := by noncomm_ring
-  rw [key, h1, h2, transpose_mul]; simp
+/-- **`Sp(2g)` acts on the Siegel upper half-space.** Blocks symplectic for both `s` and `h` (a
+real symplectic matrix) map `siegelSet s h ι` to itself, with the denominator `CΩ + D` a unit,
+whenever `V` is Artinian (for instance finite-dimensional over a field). -/
+theorem act_mem [IsArtinian K V] {M : Blocks (Module.End K V)} (hs : IsSymplecticFor s M)
+    (hh : IsSymplecticFor h M) {Ω : Module.End K V} (hΩ : Ω ∈ siegelSet s h ι) :
+    IsUnit (M.C * Ω + M.D) ∧ act M Ω ∈ siegelSet s h ι := by
+  set N := M.C * Ω + M.D with hN
+  set P := M.A * Ω + M.B with hP
+  have hinj : Function.Injective N := denom_injective hh hΩ
+  have hbij := IsArtinian.bijective_of_injective_endomorphism N hinj
+  have hU : IsUnit N := (Module.End.isUnit_iff N).2 hbij
+  have key : ∀ u, act M Ω (N u) = P u := fun u => by
+    rw [act, ← hN, ← hP, Module.End.mul_apply, ← Module.End.mul_apply (Ring.inverse N),
+      Ring.inverse_mul_cancel N hU, Module.End.one_apply]
+  refine ⟨hU, ?_, ?_⟩
+  · intro x y
+    obtain ⟨u, rfl⟩ := hbij.2 x
+    obtain ⟨w, rfl⟩ := hbij.2 y
+    rw [key, key]
+    have := siegel_identity hs Ω u w
+    rw [hΩ.1 u w, sub_self, sub_eq_zero] at this
+    exact this
+  · intro v hv
+    obtain ⟨u, rfl⟩ := hbij.2 v
+    have hu : u ≠ 0 := fun h0 => hv (by rw [h0, map_zero])
+    rw [key, siegel_identity hh Ω u u]
+    exact hΩ.2 u hu
 
-omit [PartialOrder K] in
-/-- `(PN⁻¹)ᴴ − PN⁻¹ = N⁻ᴴ (PᴴN − NᴴP) N⁻¹`. -/
-theorem conjTranspose_sub_eq {P N : Matrix l l K} (hN : IsUnit N.det) :
-    (P * N⁻¹)ᴴ - P * N⁻¹ = N⁻¹ᴴ * (Pᴴ * N - Nᴴ * P) * N⁻¹ := by
-  have h1 : N * N⁻¹ = 1 := mul_nonsing_inv N hN
-  have h2 : N⁻¹ᴴ * Nᴴ = 1 := by rw [← conjTranspose_mul, h1, conjTranspose_one]
-  have key : N⁻¹ᴴ * (Pᴴ * N - Nᴴ * P) * N⁻¹ =
-      N⁻¹ᴴ * Pᴴ * (N * N⁻¹) - (N⁻¹ᴴ * Nᴴ) * P * N⁻¹ := by noncomm_ring
-  rw [key, h1, h2, conjTranspose_mul]; simp
-
-/-- **`Sp(2g)` with real blocks maps the Siegel upper half-space to itself**, in block form:
-`Ω ↦ (AΩ + B)(CΩ + D)⁻¹`, with `CΩ + D` invertible. -/
-theorem blocks_act_mem {A B C D : Matrix l l K} (h₁ : Aᵀ * C = Cᵀ * A)
-    (h₂ : Bᵀ * D = Dᵀ * B) (h₃ : Aᵀ * D - Cᵀ * B = 1) (h₄ : Dᵀ * A - Bᵀ * C = 1)
-    (hA : Aᴴ = Aᵀ) (hB : Bᴴ = Bᵀ) (hC : Cᴴ = Cᵀ) (hD : Dᴴ = Dᵀ) {ι : K} {Ω : Matrix l l K}
-    (hΩ : Ω ∈ siegelSet ι) :
-    IsUnit (C * Ω + D).det ∧ (A * Ω + B) * (C * Ω + D)⁻¹ ∈ siegelSet ι := by
-  have hN : IsUnit (C * Ω + D).det :=
-    (isUnit_iff_isUnit_det _).1
-      (mulVec_injective_iff_isUnit.1 (denom_injective h₁ h₂ h₃ h₄ hA hB hC hD hΩ.2))
-  refine ⟨hN, ?_, ?_⟩
-  · rw [← sub_eq_zero, transpose_sub_eq hN, transpose_identity h₁ h₂ h₃ h₄, hΩ.1, sub_self,
-      Matrix.mul_zero, Matrix.zero_mul]
-  · have hinj : Function.Injective (C * Ω + D)⁻¹.mulVec :=
-      mulVec_injective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 (isUnit_nonsing_inv_det _ hN))
-    rw [conjTranspose_sub_eq hN, conjTranspose_identity h₁ h₂ h₃ h₄ hA hB hC hD,
-      ← Matrix.smul_mul, ← Matrix.mul_smul]
-    exact hΩ.2.conjTranspose_mul_mul_same hinj
-
-/-- The action of a symplectic matrix on `l × l` matrices: `Ω ↦ (AΩ + B)(CΩ + D)⁻¹`. -/
-noncomputable def act (M : Matrix (l ⊕ l) (l ⊕ l) K) (Ω : Matrix l l K) : Matrix l l K :=
-  (M.toBlocks₁₁ * Ω + M.toBlocks₁₂) * (M.toBlocks₂₁ * Ω + M.toBlocks₂₂)⁻¹
-
-omit [StarRing K] [PartialOrder K] in
-theorem act_one (Ω : Matrix l l K) : act (1 : Matrix (l ⊕ l) (l ⊕ l) K) Ω = Ω := by
-  rw [act, ← fromBlocks_one, toBlocks_fromBlocks₁₁, toBlocks_fromBlocks₁₂, toBlocks_fromBlocks₂₁,
-    toBlocks_fromBlocks₂₂]
-  simp
-
-omit [StarRing K] [PartialOrder K] in
-/-- **The action is compatible with products**: `(M₁M₂)·Ω = M₁·(M₂·Ω)` wherever the denominator
-of `M₂` at `Ω` is invertible. -/
-theorem act_mul (M₁ M₂ : Matrix (l ⊕ l) (l ⊕ l) K) (Ω : Matrix l l K)
-    (hN : IsUnit (M₂.toBlocks₂₁ * Ω + M₂.toBlocks₂₂).det) :
-    act (M₁ * M₂) Ω = act M₁ (act M₂ Ω) := by
-  set N := M₂.toBlocks₂₁ * Ω + M₂.toBlocks₂₂ with hNdef
-  set P := M₂.toBlocks₁₁ * Ω + M₂.toBlocks₁₂ with hPdef
-  clear_value N P
-  have hprod : M₁ * M₂ = fromBlocks
-      (M₁.toBlocks₁₁ * M₂.toBlocks₁₁ + M₁.toBlocks₁₂ * M₂.toBlocks₂₁)
-      (M₁.toBlocks₁₁ * M₂.toBlocks₁₂ + M₁.toBlocks₁₂ * M₂.toBlocks₂₂)
-      (M₁.toBlocks₂₁ * M₂.toBlocks₁₁ + M₁.toBlocks₂₂ * M₂.toBlocks₂₁)
-      (M₁.toBlocks₂₁ * M₂.toBlocks₁₂ + M₁.toBlocks₂₂ * M₂.toBlocks₂₂) := by
-    conv_lhs => rw [← fromBlocks_toBlocks M₁, ← fromBlocks_toBlocks M₂]
-    rw [fromBlocks_multiply]
-  have hNN : N⁻¹ * N = 1 := nonsing_inv_mul N hN
-  have e : ∀ X Z : Matrix l l K, X * (P * N⁻¹) + Z = (X * P + Z * N) * N⁻¹ := fun X Z => by
-    rw [Matrix.add_mul, Matrix.mul_assoc Z, mul_nonsing_inv N hN, Matrix.mul_one,
-      Matrix.mul_assoc]
-  have e₁ := e M₁.toBlocks₁₁ M₁.toBlocks₁₂
-  have e₂ := e M₁.toBlocks₂₁ M₁.toBlocks₂₂
-  simp only [act]
-  rw [← hPdef, ← hNdef, e₁, e₂, Matrix.mul_inv_rev, nonsing_inv_nonsing_inv N hN, Matrix.mul_assoc,
-    ← Matrix.mul_assoc N⁻¹, hNN, Matrix.one_mul, hprod, toBlocks_fromBlocks₁₁,
-    toBlocks_fromBlocks₁₂, toBlocks_fromBlocks₂₁, toBlocks_fromBlocks₂₂]
-  congr 1
-  · rw [hPdef, hNdef]; noncomm_ring
-  · congr 1; rw [hPdef, hNdef]; noncomm_ring
-
-omit [Fintype l] [DecidableEq l] [PartialOrder K] in
-/-- A block of a real matrix (`M.map star = M`) is real: `Xᴴ = Xᵀ`. -/
-theorem real_blocks {M : Matrix (l ⊕ l) (l ⊕ l) K} (hM : M.map star = M) :
-    M.toBlocks₁₁ᴴ = M.toBlocks₁₁ᵀ ∧ M.toBlocks₁₂ᴴ = M.toBlocks₁₂ᵀ ∧
-      M.toBlocks₂₁ᴴ = M.toBlocks₂₁ᵀ ∧ M.toBlocks₂₂ᴴ = M.toBlocks₂₂ᵀ := by
-  have h : ∀ a b, star (M a b) = M a b := fun a b => congrFun (congrFun hM a) b
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> simp [toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, toBlocks₂₂, h]
-
-/-- **`Sp(2g, K)` acts on the Siegel upper half-space.** A real symplectic matrix `M` maps
-`siegelSet ι` to itself, and its denominator `CΩ + D` is invertible there. -/
-theorem act_mem {M : Matrix (l ⊕ l) (l ⊕ l) K} (hM : M ∈ symplecticGroup l K)
-    (hreal : M.map star = M) {ι : K} {Ω : Matrix l l K} (hΩ : Ω ∈ siegelSet ι) :
-    IsUnit (M.toBlocks₂₁ * Ω + M.toBlocks₂₂).det ∧ act M Ω ∈ siegelSet ι := by
-  obtain ⟨h₁, h₂, h₃, h₄⟩ := blocks_of_mem hM
-  obtain ⟨hA, hB, hC, hD⟩ := real_blocks hreal
-  exact blocks_act_mem h₁ h₂ h₃ h₄ hA hB hC hD hΩ
-
-end Field
+end Module
 
 end SiegelUpperHalfSpace
