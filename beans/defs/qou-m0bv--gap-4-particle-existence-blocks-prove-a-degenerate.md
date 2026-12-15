@@ -1,13 +1,13 @@
 ---
 # qou-m0bv
 title: 'GAP: 4 particle-existence blocks prove a degenerate witness (zero-mass proton, two-unknot hadron)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T19:26:21Z
-updated_at: 2026-12-15T05:30:00Z
+updated_at: 2026-12-15T12:07:09Z
 parent: qou-wp3h
 ---
 
@@ -104,3 +104,5 @@ This bean's own note says its numbers sit on the pre-2026-11-15 interface letter
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 Still blocked by qou-tjsm. BipartitionTransseriesAndCubicDimensionKernelBrick.lean was never merged (its batch PR closed), so it is not on main; the claim above does not hold for main.
+
+2026-12-15 12:08Z claimed by thread 'Make the conjecture carriers honest statements' (relayed by the drain manager): queued after the final-four carrier PR; own issue and PR.
