@@ -5,8 +5,10 @@ import BraidKnotOctonion.QuantumWeylColourSwap
 
 `QuantumWeylColourSwap` defines `Tw q` on `V^{⊗3}` (`V = K³`) by a table (over any commutative
 ring) and proves that it commutes with the Jimbo braidings and fixes the colour singlet. This
-file proves that the table is Lusztig's quantum Weyl element `T''_{α₀,1}` for the simple root
-`α₀` of `U_q(gl₃)` (colours `0 ↔ 1`), acting through the iterated coproduct `Δ²` of
+file proves that the table is Lusztig's quantum Weyl element for the simple root `α₀`
+of `U_q(gl₃)` (colours `0 ↔ 1`), in the explicit form below (which of Lusztig's `T'_{α₀,e}`, `T''_{α₀,e}` it is depends on the
+sign conventions for `e` and the coproduct; the formula, not the label, is what is proved),
+acting through the iterated coproduct `Δ²` of
 `JimboGl3Singlet` (\cite{lusztig1993}, 5.2.1):
 
   `T v = Σ_{a − b + c = −n} (−1)^b q^{b − ac} E^(a) F^(b) E^(c) v`   for `v` of `h₀`-weight `n`.
