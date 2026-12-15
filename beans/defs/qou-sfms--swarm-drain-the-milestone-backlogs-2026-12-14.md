@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T01:18:25Z
+updated_at: 2026-12-15T01:53:23Z
 parent: qou-swrm
 ---
 
@@ -78,3 +78,12 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 - 2026-12-15 01:18Z (relayed for the carriers thread): wave C2 PR #14517 (issue #14516, head 5096a1748) with the steward; 3 carriers typed with witnesses (surreal limit transfer at ℝ*, classical-limit-stpart on ℝ[q], trilog orbit-sum on clausenCos3/ζ(3) still open); dilog-archimedean-limit already typed; 8 blocked on missing objects (docs/audits/2026-12-15-typed-carriers-wave-c2.md). Next wave C3.
 - 2026-12-15T01:40Z figures sibling (thread "Draw the nine paper figures"): owner tapped "Draw all nine, insert after preview" (01:25:47Z). Claimed qou-v3bp, tuig, 96jx, sptw, 9gxz, 2foe, hmv1, ds3f, o0lc (in-progress). Plan: need + spec.mustShow per figure first, then a simulator snapshot each, previews to the owner; nothing inserted into the paper without per-figure approval. o0lc overlaps open PR #14290 (ideal tetrahedron generator).
+
+
+
+## 2026-12-15 02:10Z — batch A theme pass (thread 'Derive the nucleon bond size', session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua)
+Theme cards drafted in /mnt/project-files/milestone-drain-2026-12-14/batch-A-cards/ (bond 15, convC 23, lean 36); option A taken as a manager call.
+- bond (15): re-checked against the 2026-12-14 V(2)³ ruling and PR 14511. 0 closed (each still has open items, or concerns the single-crossing letter that production binding still uses); 15 noted.
+- convC (23): re-measured on main a9aa42ae43: 18 actionable producer sites, 2 convention-C witnesses, 51 C-sqrtvar value sites. qou-m7py completed (gram.rs TR_M[5] fixed on main). Residue tracked on qou-wgta; 21 others noted.
+- lean (36): in progress. qou-59x9 completed (BoxContent.lean now has 10 sorry-free theorems, standard axioms). qou-tknh not done on main (bare_mass_invariance still at predicted-spectra/antiparticle-crossing-reversal.lean:82).
+Batch A from this thread so far: 29 status changes (20 completed, 8 scrapped, plus qou-tjsm completed).
