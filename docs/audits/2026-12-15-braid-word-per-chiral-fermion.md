@@ -58,4 +58,30 @@ No measured value enters. Exact arithmetic (`fractions.Fraction`, permutations a
 
 ## Results
 
-(Written after the probe runs.)
+Probe `computations/probes/braid_word_per_chiral_fermion_probe.py` (exact arithmetic), witness `braid-word-per-chiral-fermion.witness.json`: **all seven claims hold as preregistered** (`allPassed: true`).
+
+| `k` | sectors `(a, b)` the half twist `Δ_k` can carry | states |
+|---|---|---|
+| 0 | (0,0) | vacuum singlet |
+| 1 | (1,0), (0,1) | `d_R`, `L̄_R` doublet |
+| 2 | (2,0), (0,2) | `ū_L`, `e⁺_L` |
+| 3 | (3,0), (2,1), (1,2) | `e⁻_R`, `Q̄_R` doublet, `u_R` |
+| 4 | (2,2) | `d̄_L` |
+| 5 | (3,2) | `ν_R` |
+
+Not carried: `(1,1)` (`Q_L`) and `(3,1)` (`L_L`), the two weak doublets of the even half, and nothing else.
+
+### What this gives
+
+1. **A word for 14 of the 16 states of each half, under the named choice C-Δ.** Every right-handed state and every left-handed weak singlet is the half twist on its lines, and `Y`, `T₃` and chirality are read off the labels by the determinant-route charges already on main. The generation winding `Δ_k^{2g}` never changes them (R4), so the weak-isospin grading is orthogonal to the generation winding, which is what `qou-20sx` asks for, for these states.
+2. **A scoped no-go: `Δ_k` cannot carry a left-handed weak doublet.** In the even half the reversal has no fixed strand, so `a` and `b` are both even; a doublet needs `b = 1`. Under C-Δ the weak-isospin doublets of the left-handed half are exactly the states with no half-twist word. This excludes `Δ_k` for `Q_L` and `L_L`; it excludes no other word.
+3. **The ruled electron is `e⁻_R`** (R5): `Δ₃` on three `W*` strands is `Λ³W* ≅ 𝟙`, `Y = −1`, Todorov–Drenska's `e_R⁻ = Σ ū_L ∧ d_R`.
+4. **Conflict with the ruled neutrino** (R6): `σ₁^{±1} ∈ B₂` closes to one component, so its two strands share a label and `Y ∈ {1, −2/3}`. Under this readout the 2026-12-07 neutrino word carries `e⁺_L` or `ū_L`, never `Y = 0`. The `Y = 0` states are `k = 0` and `k = 5` only. This is reported to the owner, not resolved.
+
+### Observation, not preregistered
+
+The left-handed doublet `L_L = Λ³W* ⊗ V` does have a word whose permutation fits: `Δ₃ ⊔ 1`, the electron's half twist on the three `W*` strands beside an unbraided `V` strand; likewise `Q_L` is `1 ⊔ 1`. So the left-handed electron would be the right-handed electron's word with a spectator weak strand. Whether that is the right word is a choice for the owner; it is recorded here and not tested.
+
+### Standing
+
+Framework tier, conditional on C-Δ (named choice) and on the Fock-space input that every reference above also assumes (open, `MatterHalfFromParity` §"What would stay open"). No Lean yet: R2 is a finite permutation fact that would go into Lean with `decide` if the owner wants the result kept.
