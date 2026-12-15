@@ -171,3 +171,5 @@ Folded into P5: qou-w3eg, qou-8mtd, qou-1vu3 (partly), qou-w61k. Adjacent: m015.
 
 ## 2026-12-15 12:50Z — LG stub-upgrade lane (thread "Upgrade stub Lean files chapter by chapter")
 LG-1..LG-8 (qou-lg01..08) and epic qou-lg99 closed on owner tap: re-measured on main 088284e8f, the 351 November stubs are drained (vacuity audit: 15 candidates corpus-wide; ~12 proved-block leftovers, mostly waiting on Hecke core or geometry). Next: Lean-only PR for Kelvin dispersion and the stale chapter-sibling mirrors; Toffoli transfer matrix needs an owner card.
+
+- 2026-12-15 12:55Z part 2 (owner tap "Both: vacuum neutrino + split word"), S1–S8 all hold: every sector of Λ(V ⊕ W*) has the split word Δ_a ⊔ Δ_b; ruled electron Δ₃ and neutrino σ₁^{±1} (on 𝟙𝟙, the Fock vacuum) kept; weak doublet = one free V strand, independent of the generation winding; the half twist alone never carries Q_L, L_L even with 𝟙 strands. Point for the owner: the ruled neutrino is the weak-singlet one; ν_L shares e_L's word σ₁σ₂σ₁ ⊔ 1. Branch claude/braid-word-per-chiral-fermion-2026-12-15; PR card pending.

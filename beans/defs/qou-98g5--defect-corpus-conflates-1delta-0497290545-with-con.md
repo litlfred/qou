@@ -1,5 +1,6 @@
 ---
 # qou-98g5
+$schema: bean/1.0.0
 title: 'DEFECT: corpus conflates 1/delta = 0.497290545 with convention-C z = 0.499320334 -- different elements, 0.408% apart'
 status: todo
 type: task

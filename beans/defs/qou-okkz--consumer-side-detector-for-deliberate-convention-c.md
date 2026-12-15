@@ -1,5 +1,6 @@
 ---
 # qou-okkz
+$schema: bean/1.0.0
 title: Consumer-side detector for deliberate convention-C control arms (qou-q0zk drain safety)
 status: todo
 type: task

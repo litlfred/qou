@@ -1,5 +1,6 @@
 ---
 # qou-4bmc
+$schema: bean/1.0.0
 title: 'OWNER RULING: historical convention-C material is deprecated and leaves the corpus; audit-only'
 status: todo
 type: task
