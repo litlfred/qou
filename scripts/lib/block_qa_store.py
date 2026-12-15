@@ -179,7 +179,9 @@ def read_block(block_root: str, root: Path = ROOT) -> dict | None:
     script: dict[str, list] = {}
     for cid, entries in ((derived or {}).get("criteria") or {}).items():
         script[cid] = [e for e in (entries or []) if not is_judgement(e)]
-    att: dict[str, list] = {cid: list(v or []) for cid, v in judgements.items()}
+    # Store judgements in review-time order (stable), so the last entry is the
+    # latest judgement even where the store's append order is not by time.
+    att: dict[str, list] = {cid: sorted(v or [], key=_when) for cid, v in judgements.items()}
     criteria = {}
     for cid, entries in script.items():
         criteria[cid] = [*att.get(cid, []), *entries]
