@@ -1,14 +1,13 @@
 ---
 # qou-d2yx
-$schema: bean/1.0.0
 title: Cover the 23 parse-guard-skipped files
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:20Z
-updated_at: 2026-12-15T13:06:33Z
+updated_at: 2026-12-15T14:03:35Z
 parent: qou-9nnz
 ---
 
@@ -22,3 +21,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8328, closed o
 
 ## 2026-12-15 — tool fixed in PR (milestone drain qou-sfms, round 2, batch compute-binding)
 Dry run of scripts/drain-reference-literals.py --scope all on main 088284e8f4 skipped 7 files (was 23). Cause: the import was anchored to the first line of a parenthesised import. PR https://github.com/litlfred/qou/pull/14696 (issue #14695) places it by AST and stops rewriting literals inside comments. After the fix: 0 skipped, 18 literals in 12 files, all compile. Complete when the PR merges; running the drain on the producers is a separate change.
+
+
+
+## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
+https://github.com/litlfred/qou/pull/14696 merged: the drain tool skips 0 files (was 7). Running the drain on producers is separate work.

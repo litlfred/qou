@@ -1,14 +1,13 @@
 ---
 # qou-cuur
-$schema: bean/1.0.0
 title: 'Task-0 audit: no inverted-CODATA value is wired to production; 3 labelling defects + AGENTS.md lambda_A wording'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:40:48Z
-updated_at: 2026-12-15T12:19:37Z
+updated_at: 2026-12-15T14:03:35Z
 parent: qou-2002
 ---
 
@@ -85,3 +84,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — item (b) done in PR (milestone drain round 2, qou-sfms, batch compute-binding)
 Item (b): inherited Class-A audit-only banner added to computations/delta_lambda_two_factor_phase2.py in https://github.com/litlfred/qou/pull/14611 (issue #14610), handed to the merge steward. Items (a) (λ_A 'CODATA-implied FIT' wording, needs owner ruling) and (c) (make auditOnly enforceable) stay open. Leave this bean open after the merge for (a) and (c).
+
+
+
+## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
+https://github.com/litlfred/qou/pull/14611 merged: item (b) done. Items (a) and (c) remain.

@@ -1,15 +1,14 @@
 ---
 # qou-eg4l
-$schema: bean/1.0.0
 title: mpf-into-f-string crashes on mpmath 1.3.0 but NOT 1.4.1 — one latent site, and my first detector returned 0 against a true 5646
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T19:29:11Z
-updated_at: 2026-12-15T12:05:30Z
+updated_at: 2026-12-15T14:03:34Z
 parent: qou-9nnz
 ---
 
@@ -105,3 +104,8 @@ Re-measured at main bef0c2941d. The one latent site this bean named (`computatio
 
 ## 2026-12-15 — fix in PR #14590 (milestone drain round 2)
 The validator site named above is already gone on main. The last latent site, computations/markov/markov_substrate_realizer.py:306, now uses mp.nstr (PR https://github.com/litlfred/qou/pull/14590, issue #14589). Reproduced the TypeError on mpmath 1.3.0 here. Complete when the PR merges.
+
+
+
+## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
+https://github.com/litlfred/qou/pull/14590 merged (mpf f-string crash fixed).

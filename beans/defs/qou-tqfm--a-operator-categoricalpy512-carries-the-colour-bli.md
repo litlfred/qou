@@ -1,14 +1,13 @@
 ---
 # qou-tqfm
-$schema: bean/1.0.0
 title: a_operator_categorical.py:512 carries the colour-blind -h/2 under an I_pn label
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T22:07:20Z
-updated_at: 2026-12-15T12:13:40Z
+updated_at: 2026-12-15T14:03:34Z
 parent: qou-10v9
 ---
 
@@ -27,3 +26,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8261, closed o
 
 ## 2026-12-15 — fix in PR #14595 (milestone drain round 2)
 On main the code is already right: verify_operator_decomposition_exact builds I_iface with pn_interface_offset_from_h (canonical colour-weighted, owner ruling R3), and cyclic_intertwiner_verify.py uses g._d_pn. Only the docstring (line 469) and comment (line 520) still said -h/2; PR https://github.com/litlfred/qou/pull/14595 (issue #14594) fixes them. Complete when it merges.
+
+
+
+## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
+https://github.com/litlfred/qou/pull/14595 merged (pn interface labels).

@@ -1,15 +1,14 @@
 ---
 # qou-gl58
-$schema: bean/1.0.0
 title: 30 files use the CLASSICAL q-integer (q^n-1)/(q-1) under names q_int/qint — check each consumer expects it, not the symmetric one; several are in deltalambda/ (Track A)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - needs-owner
     - reorg-2026-10-04
 created_at: 2026-09-07T14:02:18Z
-updated_at: 2026-12-15T12:45:51Z
+updated_at: 2026-12-15T14:03:35Z
 parent: qou-4cu3
 ---
 
@@ -272,3 +271,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — re-measured and declared (milestone drain qou-sfms, round 2, batch compute-binding)
 On main 088284e8f4: 22 two-argument classical q_int/qint definitions in computations/ (was 30). 18 declare the convention by docstring or name (incl. all five deltalambda/ ones: a4_h12, additive_signchanging, kappa_interface, helium_four_body, mu3_target). 3 were settled by subject but undeclared; PR https://github.com/litlfred/qou/pull/14644 (issue #14643) adds the docstring. 0 defects found. Still open: chirality_avg_content_atomic.py::q_int, whose hook weights [n]!/∏[h] differ from the symmetric-bracket weights by a λ-dependent q power; which one the chiral average wants is a math determination. Complete this bean when that one is settled.
+
+
+
+## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
+https://github.com/litlfred/qou/pull/14644 merged. Only chirality_avg_content_atomic.py::q_int remains (basis determination).

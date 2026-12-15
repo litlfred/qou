@@ -1,6 +1,5 @@
 ---
 # qou-rj7d
-$schema: bean/1.0.0
 title: 'The 60-dps record of a SHORT decimal: 734 confirmed fields the float64-padding ratchet cannot see, including CAL-1 m_e'
 status: todo
 type: bug
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T08:40:07Z
-updated_at: 2026-12-15T12:48:15Z
+updated_at: 2026-12-15T14:03:35Z
 parent: qou-9nnz
 ---
 
@@ -155,3 +154,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 
 ## 2026-12-15 — re-measured (milestone drain qou-sfms, round 2, batch compute-binding)
 The detector recommended above is on main: computations/audits/short_decimal_padding_audit.py (exact reconstruction, no baseline, not wired into precision-gates.sh). Run on main 088284e8f4: 4,517 witnesses scanned, 729 CONFIRMED fields in 116 witnesses (was 734 in 94). CAL-1 m_e still published as 0.51099895069000…0565…. Remaining work is the disposition (options 1–3 above), which is the owner's call; not a chore. Status unchanged.
+
+
+
+## 2026-12-15 — owner chose option 3 'Fix at the record, plus a ratchet' (card 13:09Z); tooling merged
+https://github.com/litlfred/qou/pull/14735 merged: fmt_datum(value, sig_digits) in qou_substrate.precision; short_decimal_padding_audit.py --strict/--rebaseline (baseline 729 fields / 116 witnesses) wired into precision-gates.sh; owner-rulings row. This bean now tracks the drain: switch input-constant fields to fmt_datum as producers are touched, then --rebaseline.
