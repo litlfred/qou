@@ -7,7 +7,7 @@ $$
 
 *obtained as the :refterm[descent]{#descent} of the Markov trace $\mathrm{tr}_M$ ([Jones–Markov trace](#thm:markov-trace-ring-level)) along the projection $J^\ell(q) \twoheadrightarrow J^\ell(q) / J^{\ell+1}(q)$, and the values $\mathrm{tr}_{M, \ell}(T_w)$ at these levels depend only on the GS-normal form of $T_w$.*
 
-The condition is not automatic. When the trace form $(x, y) \mapsto \mathrm{tr}_M(xy)$ is non-degenerate, as for generic $q$, it holds only where $J^{\ell+1}(q) = 0$, that is, at the top non-zero level $\ell = \ell(K, q)$. Descent at lower levels needs a degenerate trace form, as at a root of unity or at the Markov parameter, where the radical is non-zero.
+The condition is not automatic. When the trace form $(x, y) \mapsto \mathrm{tr}_M(xy)$ is non-degenerate, as for generic $q$, it holds only where $J^{\ell+1}(q) = 0$, that is, at the top non-zero level $\ell = \ell(K, q)$. Descent at lower levels needs a degenerate trace form, as at the Markov parameter $z = q^3/(q^2+1)$ for $n \ge 3$, where the radical is non-zero.
 
 **Categorical statement.** The Markov trace acts as a cyclic 0-cocycle on the Hochschild complex. It induces a functional on the associated graded piece $J^\ell/J^{\ell+1}$ exactly at the levels where it vanishes on $J^{\ell+1}$.
 
