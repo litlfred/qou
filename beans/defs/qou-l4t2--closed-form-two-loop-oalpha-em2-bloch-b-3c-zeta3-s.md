@@ -136,3 +136,6 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.
 
 Note: PR #14088 (no_second_order_germ_log) is still OPEN, not merged, as of 2026-12-15 16:00Z.
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

@@ -536,3 +536,6 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
 Convention-D re-check (qou-3qla, merged PR #14606): this bean's target, the magnitude of the C-frame c_3 bar-odd channel, has no D-frame counterpart. The D-frame row is a rational function, c_3 = 1/2 exactly (DFrameCkLadderExact), its ladder converges, and every alien operator annihilates a convergent series (Sauzin arXiv:1405.0356 Lemma 4.2, Remark 27.2). Proposed for scrapping as answered on card R4 in thread "Work the resurgence and alien-calculus lane".
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

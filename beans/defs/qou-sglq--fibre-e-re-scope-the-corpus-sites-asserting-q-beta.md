@@ -35,3 +35,6 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
 The D re-check strengthens this bean: the D-frame Q_beta row has no bar-odd S at all. The prose correction is already option B on the decay-mass-errors card T1; card R4 leaves it there to avoid a duplicate.
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

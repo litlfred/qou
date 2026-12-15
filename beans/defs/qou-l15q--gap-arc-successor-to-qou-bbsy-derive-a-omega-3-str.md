@@ -104,3 +104,6 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
 Knot-side (A_omega = 3 as Stokes symmetry constant) stands under D; Q_beta use void (V3). Grouped with the knot-side beans on card R4.
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

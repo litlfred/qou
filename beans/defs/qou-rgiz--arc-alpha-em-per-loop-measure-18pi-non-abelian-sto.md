@@ -51,3 +51,6 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
 Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

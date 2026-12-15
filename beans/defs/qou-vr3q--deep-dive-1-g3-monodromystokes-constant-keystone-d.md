@@ -128,3 +128,6 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
 Knot-side result (5_2/4_1 GGM Stokes data) stands under D; its odd-face Q_beta use is void (qou-3qla verdict V3). Remaining work is the resummation in Lean. Grouped with the knot-side beans (card R2) on card R4.
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
