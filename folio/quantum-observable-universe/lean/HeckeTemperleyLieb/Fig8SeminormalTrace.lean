@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.SeminormalRep
+import HeckeTemperleyLieb.SeminormalEnd
 import HeckeTemperleyLieb.SytAdmissible
 
 namespace QOU.SchurWeyl
@@ -228,24 +228,28 @@ end Params
 
 section Trace
 
-open QOU.SchurWeyl.Seminormal QOU.SchurWeyl.GenericParameter QOU.SchurWeyl.SeminormalRep
+open QOU.SchurWeyl.Seminormal QOU.SchurWeyl.GenericParameter QOU.SchurWeyl.SeminormalEnd
+open QOU.SchurWeyl.SeminormalRep (offDiag offDiag_of_not_neg swapTableau_ne)
 
 variable {K : Type*} [CommRing K] (q : K)
 
-/-- `ρ(σ₂)⁻¹ = ρ(σ₂) - h` on `SYT μ` (inverse by `genMat_quadratic_of_isUnit`). -/
-noncomputable def invGen2 (hn : 3 ≤ μ.cells.card) :
-    Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
-  genMat q 2 (by norm_num) hn - (q - Ring.inverse q) • 1
+/-- The `(S, T)` entry of `ρ(σ₂)⁻¹ = ρ(σ₂) - h` on `SYT μ`, `h = q - q⁻¹`. -/
+noncomputable def invGen2 (hn : 3 ≤ μ.cells.card) (S T : StandardYoungTableau μ) : K :=
+  genEntry q 2 (by norm_num) hn S T - (q - Ring.inverse q) * (if S = T then 1 else 0)
 
-/-- `ρ(σ₁ σ₂⁻¹)` on `SYT μ`. -/
+/-- `ρ(σ₂)⁻¹ = ρ(σ₂) - h` as an endomorphism of `SYT μ → K`. -/
+noncomputable def inv2End (hn : 3 ≤ μ.cells.card) : Module.End K (StandardYoungTableau μ → K) :=
+  genEnd q 2 (by norm_num) hn - (q - Ring.inverse q) • LinearMap.id
+
+/-- `ρ(σ₁ σ₂⁻¹)` as an endomorphism of `SYT μ → K`. -/
 noncomputable def fig8Half (hn : 3 ≤ μ.cells.card) :
-    Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
-  genMat q 1 le_rfl (by omega) * invGen2 q hn
+    Module.End K (StandardYoungTableau μ → K) :=
+  genEnd q 1 le_rfl (by omega) * inv2End q hn
 
 /-- **The figure-eight character** `χ(4₁, μ) = tr ρ((σ₁σ₂⁻¹)²)` in Hoefsmit's seminormal
 representation on `SYT μ`. -/
 noncomputable def fig8Trace (hn : 3 ≤ μ.cells.card) : K :=
-  (fig8Half q hn * fig8Half q hn).trace
+  LinearMap.trace K _ (fig8Half q hn * fig8Half q hn)
 
 theorem not_admissible_one (T : StandardYoungTableau μ) (hn : 2 ≤ μ.cells.card) :
     ¬ SwapAdmissible T 1 := by
@@ -254,50 +258,67 @@ theorem not_admissible_one (T : StandardYoungTableau μ) (hn : 2 ≤ μ.cells.ca
   rcases cellOf_two T hn with h | h <;> rw [h] at hr hc <;> simp at hr hc
 
 theorem gen1_apply (hn : 3 ≤ μ.cells.card) (T' T : StandardYoungTableau μ) :
-    genMat q 1 le_rfl (by omega) T' T
+    genEntry q 1 le_rfl (by omega) T' T
       = if T' = T then seminormalParam q (axialDist T 1) else 0 := by
   split_ifs with h
-  · subst h; exact genMat_diag q 1 le_rfl _ T'
-  · exact genMat_of_not_admissible q 1 le_rfl _ h (not_admissible_one T (by omega))
+  · subst h; exact genEntry_diag q 1 le_rfl _ T'
+  · exact genEntry_of_not_admissible q 1 le_rfl _ h (not_admissible_one T (by omega))
 
-theorem fig8Half_apply (hn : 3 ≤ μ.cells.card) (T S : StandardYoungTableau μ) :
-    fig8Half q hn T S = seminormalParam q (axialDist T 1) * invGen2 q hn T S := by
-  rw [fig8Half, Matrix.mul_apply, Finset.sum_eq_single T]
-  · rw [gen1_apply q hn, if_pos rfl]
-  · intro b _ hb; rw [gen1_apply q hn, if_neg (Ne.symm hb), zero_mul]
+theorem inv2End_apply (hn : 3 ≤ μ.cells.card) (v : StandardYoungTableau μ → K)
+    (T : StandardYoungTableau μ) :
+    inv2End q hn v T = ∑ S, invGen2 q hn T S * v S := by
+  simp only [inv2End, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply,
+    Pi.sub_apply, Pi.smul_apply, smul_eq_mul, genEnd_apply, invGen2, sub_mul,
+    Finset.sum_sub_distrib]
+  congr 1
+  rw [Finset.sum_eq_single T]
+  · simp
+  · intro b _ hb; simp [Ne.symm hb]
   · intro h; exact absurd (Finset.mem_univ T) h
 
-theorem invGen2_apply (hn : 3 ≤ μ.cells.card) (S T : StandardYoungTableau μ) :
-    invGen2 q hn S T = genMat q 2 (by norm_num) hn S T
-      - (q - Ring.inverse q) * (if S = T then 1 else 0) := by
-  simp [invGen2, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply]
+/-- `ρ(σ₁)` is diagonal, so `ρ(σ₁σ₂⁻¹)` scales row `T` of `ρ(σ₂)⁻¹` by `ρ(σ₁)_{TT}`. -/
+theorem fig8Half_apply (hn : 3 ≤ μ.cells.card) (v : StandardYoungTableau μ → K)
+    (T : StandardYoungTableau μ) :
+    fig8Half q hn v T
+      = seminormalParam q (axialDist T 1) * ∑ S, invGen2 q hn T S * v S := by
+  rw [fig8Half, Module.End.mul_apply, genEnd_apply, Finset.sum_eq_single T]
+  · rw [gen1_apply q hn, if_pos rfl, inv2End_apply]
+  · intro b _ hb; rw [gen1_apply q hn, if_neg (Ne.symm hb), zero_mul]
+  · intro h; exact absurd (Finset.mem_univ T) h
 
 /-- Summing a weight against column `T` of `ρ(σ₂)⁻¹`. -/
 theorem sum_mul_invGen2 (hn : 3 ≤ μ.cells.card) (T : StandardYoungTableau μ)
     (f : StandardYoungTableau μ → K) :
     ∑ S, f S * invGen2 q hn S T
-      = ∑ S, f S * genMat q 2 (by norm_num) hn S T - (q - Ring.inverse q) * f T := by
-  simp only [invGen2_apply, mul_sub, Finset.sum_sub_distrib]
+      = ∑ S, f S * genEntry q 2 (by norm_num) hn S T - (q - Ring.inverse q) * f T := by
+  simp only [invGen2, mul_sub, Finset.sum_sub_distrib]
   congr 1
   rw [Finset.sum_eq_single T]
   · simp; ring
   · intro b _ hb; simp [hb]
   · intro h; exact absurd (Finset.mem_univ T) h
 
-/-- The diagonal entry of the squared word at `T`, as a sum over the column of `T`. -/
+/-- The trace of the squared word as a double sum over tableaux. -/
 theorem trace_eq_sum (hn : 3 ≤ μ.cells.card) :
     fig8Trace q hn = ∑ T : StandardYoungTableau μ, ∑ S,
       (seminormalParam q (axialDist T 1) * invGen2 q hn T S
         * seminormalParam q (axialDist S 1)) * invGen2 q hn S T := by
-  rw [fig8Trace, Matrix.trace]
+  rw [fig8Trace, SeminormalEnd.trace_eq_sum]
   refine Finset.sum_congr rfl fun T _ => ?_
-  rw [Matrix.diag_apply, Matrix.mul_apply]
+  rw [Module.End.mul_apply, fig8Half_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun S _ => ?_
-  rw [fig8Half_apply, fig8Half_apply]; ring
+  rw [fig8Half_apply]
+  have hs : ∑ U, invGen2 q hn S U * (Pi.single T (1 : K) : StandardYoungTableau μ → K) U
+      = invGen2 q hn S T := by
+    rw [Finset.sum_eq_single T]
+    · simp
+    · intro b _ hb; simp [hb]
+    · intro h; exact absurd (Finset.mem_univ T) h
+  rw [hs]; ring
 
 theorem invGen2_diag (hn : 3 ≤ μ.cells.card) (T : StandardYoungTableau μ) :
     invGen2 q hn T T = seminormalParam q (axialDist T 2) - (q - Ring.inverse q) := by
-  rw [invGen2_apply, genMat_diag, if_pos rfl, mul_one]
+  rw [invGen2, genEntry_diag, if_pos rfl, mul_one]
 
 /-- The entry of `ρ(σ₂)⁻¹` from `s₂·T` back to `T` is the plain off-diagonal entry of the
 partner. -/
@@ -310,10 +331,10 @@ theorem invGen2_partner (hn : 3 ≤ μ.cells.card) (T : StandardYoungTableau μ)
   have hinv : swapTableau U 2 (by norm_num) hn hU = T :=
     swapTableau_involutive T (by norm_num) hn hadm
   have hne : swapTableau U 2 (by norm_num) hn hU ≠ U := swapTableau_ne U (by norm_num) hn hU
-  have e := genMat_swap q 2 (by norm_num) hn hU hne
+  have e := genEntry_swap q 2 (by norm_num) hn hU hne
   rw [hinv] at e
   have hTU : T ≠ U := by rw [← hinv]; exact hne
-  rw [invGen2_apply, e, if_neg hTU, mul_zero, sub_zero]
+  rw [invGen2, e, if_neg hTU, mul_zero, sub_zero]
 
 /-- The `T`-th diagonal term of the trace when `σ₂` fixes `T`. -/
 theorem inner_of_not_admissible (hn : 3 ≤ μ.cells.card) (T : StandardYoungTableau μ)
@@ -322,7 +343,7 @@ theorem inner_of_not_admissible (hn : 3 ≤ μ.cells.card) (T : StandardYoungTab
         * seminormalParam q (axialDist S 1)) * invGen2 q hn S T
       = (seminormalParam q (axialDist T 1)
           * (seminormalParam q (axialDist T 2) - (q - Ring.inverse q))) ^ 2 := by
-  rw [sum_mul_invGen2, sum_mul_genMat_column_of_not_admissible q 2 (by norm_num) hn hadm,
+  rw [sum_mul_invGen2, sum_mul_genEntry_column_of_not_admissible q 2 (by norm_num) hn hadm,
     invGen2_diag]
   ring
 
@@ -337,7 +358,7 @@ theorem inner_of_admissible (hn : 3 ≤ μ.cells.card) (T : StandardYoungTableau
           * offDiag q (axialDist (swapTableau T 2 (by norm_num) hn hadm) 2)
           * seminormalParam q (axialDist (swapTableau T 2 (by norm_num) hn hadm) 1)
           * offDiag q (axialDist T 2) := by
-  rw [sum_mul_invGen2, sum_mul_genMat_column q 2 (by norm_num) hn hadm, invGen2_diag,
+  rw [sum_mul_invGen2, sum_mul_genEntry_column q 2 (by norm_num) hn hadm, invGen2_diag,
     invGen2_partner]
   ring
 
