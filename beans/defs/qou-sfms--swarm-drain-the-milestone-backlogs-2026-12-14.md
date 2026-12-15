@@ -168,3 +168,6 @@ Re-measured all 162 against main 129211883 and the 124 PRs merged since 2026-12-
 Folded into P5: qou-w3eg, qou-8mtd, qou-1vu3 (partly), qou-w61k. Adjacent: m015. Out of scope with notes: 27. Closed: 0 (no milestone merged yet).
 
 2026-12-15 lane riemann-surfaces-bring (thread "Build Riemann-surface and Bring Lean layer"): qou-bqt0 (a) Aut(S5) inner proved, PR #14642 handed to the merge steward.
+
+## 2026-12-15 12:50Z — LG stub-upgrade lane (thread "Upgrade stub Lean files chapter by chapter")
+LG-1..LG-8 (qou-lg01..08) and epic qou-lg99 closed on owner tap: re-measured on main 088284e8f, the 351 November stubs are drained (vacuity audit: 15 candidates corpus-wide; ~12 proved-block leftovers, mostly waiting on Hecke core or geometry). Next: Lean-only PR for Kelvin dispersion and the stale chapter-sibling mirrors; Toffoli transfer matrix needs an owner card.
