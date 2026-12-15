@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "q0-value-drift",
+  "node": "Task_Staleness",
+  "title": "q0-value drift ratchet",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 2.5,
+  "output_sha256": "45b82407c8c774955c03a91a0a6e64ae9e9ae0717e4e5033084d8d8f5e6cd471",
+  "output_head": "==========================================================================\nq0-VALUE DRIFT AUDIT\n==========================================================================\n  canonical       68  (CAL-2 muon pin \u2014 the computations/ convention)\n  proton-pin    3733  (documented physical-observations layer \u2014 legitimate)\n  labelled-retired     3  (field path names a retired/frozen pin \u2014 deliberate record)\n  STALE            5\n  unknown         26\n  TOTAL         3835 q0-bearing fields in *.witness.json\n\n  stale total: 5   baseline: 329   NEW: 0\n\n  \u26a0 26 value(s) matching no anchor \u2014 needs a human look:\n    computations/ew-couplings-substrate-derivation-probe.witness.json  parameters.Q_0 = 1.1097",
+  "counts": {
+    "pass": 1
+  }
+}

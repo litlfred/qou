@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "assertions_are_falsifiable",
+ "family": "other",
+ "commit": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
+ "counts": {
+  "pass": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 25,
+  "agent:pass": 2
+ }
+}

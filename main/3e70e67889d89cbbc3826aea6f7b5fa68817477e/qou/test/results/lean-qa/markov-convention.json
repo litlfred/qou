@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "markov-convention",
+  "title": "Markov parameter: convention C vs D in .lean",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-markov-convention-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 16.8,
+  "output_sha256": "c338c2b4db8315f321b49e7fe7e2de8d7bb87b5e37d90567d1c9ddd0a38ddfda",
+  "output_head": "       noncomputable def markovZC (q : ℝ) : ℝ := 1 / (Real.sqrt q + (Real.sqrt q)⁻¹)\n   [D                         ] folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:81  (markovZD)\n       noncomputable def markovZD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)\n   [D                         ] folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge.lean:46  (markovZ)\n       noncomputable def markovZ (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)\n   [D                         ] folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge.lean:336  (bridgeRatio)\n       let z := q ^ 3 / (q ^ 2 + 1)\n   [D                         ] folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:27  (markovZ)\n       noncomputable def markovZ (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)\n   [D                         ] folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:284  (markovZD)\n       def markovZD (q : K) : K := q ^ 3 / (q ^ 2 + 1)\nSTRICT: 27 non-D site(s). Convention D is canonical (owner ruling R1, 2026-08-15).\n/tmp/acc/scripts/lean-markov-convention-audit.py:72: SyntaxWarning: invalid escape sequence '\\w'\n  `coneCoordRow5 q := coneRow5Numerator q / (q ^ 2 + 1) ^ 2` matched: `(\\w+)`",
+  "counts": {
+    "warn": 1
+  }
+}

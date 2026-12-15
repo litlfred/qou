@@ -1,0 +1,18 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-nonspeakable",
+ "family": "one-voice",
+ "commit": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
+ "counts": {
+  "pass": 3215,
+  "warn": 7,
+  "fail": 142
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 3215,
+  "agent:n/a": 62,
+  "agent:fail": 142,
+  "agent:warn": 7
+ }
+}

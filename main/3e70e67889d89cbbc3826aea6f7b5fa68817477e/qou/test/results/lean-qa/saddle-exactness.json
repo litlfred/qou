@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "saddle-exactness",
+  "title": "Saddle locations in exact form (closed form or Z-polynomial + root selector, no numeric location)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"anything new comes in gets a QA for non-exact forms\"; milestone qou-sdx0",
+  "command": "python3 scripts/saddle-exactness-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 1.7,
+  "output_sha256": "2c55144dd19cbca995f87e5c2922cb1ba9ebcb19b16cad350cef2df3539f1084",
+  "output_head": "[lean] saddle-exactness gate green: 6 files in baseline, 0 new, 0 grown",
+  "counts": {
+    "pass": 1
+  }
+}
