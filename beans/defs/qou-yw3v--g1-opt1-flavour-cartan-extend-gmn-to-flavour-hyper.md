@@ -29,3 +29,7 @@ parent: qou-8lxd
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8155, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 — half-twist word per chiral fermion (preregistered probe)
+
+Branch `claude/braid-word-per-chiral-fermion-2026-12-15`, audit `docs/audits/2026-12-15-braid-word-per-chiral-fermion.md`. Under the named choice "the word of a k-line state of Λ(V ⊕ W*) is Δ_k (times the generation winding Δ_k^{2g})", with labels constant on closure components: Y, T₃ and chirality are read from the labels by the determinant-route charges on main and are independent of the generation winding; Δ_k carries every right-handed state and every left-handed weak singlet, and no left-handed weak doublet. Ruled neutrino σ₁ ∈ B₂ conflicts (Y ∈ {1, −2/3}). Owner card pending; no PR yet.

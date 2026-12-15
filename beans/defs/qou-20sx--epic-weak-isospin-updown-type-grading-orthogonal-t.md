@@ -73,3 +73,7 @@ Claimed by claude/w2-h7-h8-hypercharge-zremoval-20261123 (Worker 15)
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — half-twist word per chiral fermion (preregistered probe)
+
+Branch `claude/braid-word-per-chiral-fermion-2026-12-15`, audit `docs/audits/2026-12-15-braid-word-per-chiral-fermion.md`. Under the named choice "the word of a k-line state of Λ(V ⊕ W*) is Δ_k (times the generation winding Δ_k^{2g})", with labels constant on closure components: Y, T₃ and chirality are read from the labels by the determinant-route charges on main and are independent of the generation winding; Δ_k carries every right-handed state and every left-handed weak singlet, and no left-handed weak doublet. Ruled neutrino σ₁ ∈ B₂ conflicts (Y ∈ {1, −2/3}). Owner card pending; no PR yet.
