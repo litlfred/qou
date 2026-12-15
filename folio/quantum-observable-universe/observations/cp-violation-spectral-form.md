@@ -1,4 +1,4 @@
-*Let $A = H_n(R_\mathbb{C}, q)$ with complexified ground ring $R_\mathbb{C} = R \otimes \mathbb{Z}[i]$, accommodating $q = |q| \exp(i\theta)$ ([complex chirality rotation](#conj:complex-chirality-rotation)). For a hadronic braid $\beta_\mathcal{K} \in B_n$, the CP-violating discriminant equals the imaginary part of the alternating/symmetric Wedderburn-block trace ratio:*
+*Let $A = H_n(R_\mathbb{C}, q)$ with complexified ground ring $R_\mathbb{C} = R \otimes \mathbb{Z}[i]$, accommodating $q = |q| \exp(i\theta)$ ([complex chirality rotation](#prop:mirror-conjugation-unit-circle)). For a hadronic braid $\beta_\mathcal{K} \in B_n$, the CP-violating discriminant equals the imaginary part of the alternating/symmetric Wedderburn-block trace ratio:*
 
 $$
   \delta_{\mathrm{CP}}(\beta_\mathcal{K})
@@ -32,6 +32,6 @@ Spectral completeness over $R_\mathbb{C}$ decomposes $F_{\mathrm{Pauli}}$. The a
 **Falsifiability.**
 Amphicheiral knots must yield exactly $\delta_{\mathrm{CP}} = 0$. Any amphicheiral :refterm[hadron]{#hadron} exhibiting CP violation falsifies this characterization.
 
-*Remark.* This relies on ([complex chirality rotation](#conj:complex-chirality-rotation)). Proof requires demonstrating $R_\mathbb{C}$-enrichment uniqueness and matching $\theta_{\mathrm{res}}$ to the Wolfenstein parameterization.
+*Remark.* This relies on ([complex chirality rotation](#prop:mirror-conjugation-unit-circle)). Proof requires demonstrating $R_\mathbb{C}$-enrichment uniqueness and matching $\theta_{\mathrm{res}}$ to the Wolfenstein parameterization.
 
 **Archimedean specialisation.** What follows depends on archimedean components: real-valued observables and numerical evaluation at $q_0$. Categorical identities hold over abstract rings.

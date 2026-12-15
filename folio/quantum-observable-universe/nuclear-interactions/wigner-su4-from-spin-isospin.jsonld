@@ -15,7 +15,7 @@
   "title": "Wigner $\\mathrm{SU}(4) = \\mathrm{SU}(2)_S \\times \\mathrm{SU}(2)_I$ as the categorical source for nuclear-shell binding",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-isospin-from-canonical-bowtie",
-    "papers/quantum-observable-universe/blocks/conj-spin-from-so3-fiber"
+    "papers/quantum-observable-universe/blocks/prop-spin-not-from-so3-frame"
   ],
   "cites": [
     "references/wigner1937",

@@ -23,7 +23,7 @@ export default conjecture({
   uses: [
     "prop:pauli-factor-wedderburn",
     "sec:cp-violation-evidence",
-    "conj:complex-chirality-rotation",
+    "prop:mirror-conjugation-unit-circle",
   ],
   tags: [
     "cp-violation",

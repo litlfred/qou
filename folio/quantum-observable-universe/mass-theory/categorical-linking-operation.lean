@@ -359,4 +359,67 @@ theorem no_global_instance :
   intro h
   exact postTraceMultiplicative_fails (h ℚ (ℚ × ℚ) counterexampleData).postTraceMultiplicative
 
+
+/-! ## Bar-compatible traces (definition of 2026-12-15) and Properties 4, 5
+
+Owner card tap 17:28:37Z 2026-12-15, option "Bar-compatible spherical
+trace": the trace condition that Properties 4 and 5 assume is named.
+`BarCompatible D barR` says the bar involution `ι = D.bar` is
+multiplicative, semilinear over the ring involution `barR`, inverts the
+braiding at every power, and commutes with the trace and the dual.
+Under it Property 5 is proved (`lk_barCompatible`).  Property 4 fails
+for bar-compatible data (`traceCutSymmetric_fails`): `Lk^{(k)}(a,b)` is a
+multiple of `a^*` and `ι(Lk^{(-k)}(b,a))` a multiple of `(ι b)^*`.  In the
+algebra model there is no left/right trace distinction, so sphericity
+adds nothing and cannot repair it. -/
+
+/-- **Bar compatibility of linking data** (definition, 2026-12-15). -/
+structure BarCompatible {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+    (D : LinkingData R A) (barR : R →+* R) : Prop where
+  /-- `ι(r • x) = r̄ • ι(x)`. -/
+  bar_smul : ∀ (r : R) (x : A), D.bar (r • x) = barR r • D.bar x
+  /-- `ι(x y) = ι(x) ι(y)`. -/
+  bar_mul : ∀ x y : A, D.bar (x * y) = D.bar x * D.bar y
+  /-- `ι(c^k) = c^{-k}` for every integer `k`. -/
+  bar_czpow : ∀ k : ℤ, D.bar ↑(D.c ^ k) = ↑(D.c ^ (-k))
+  /-- `τ ∘ ι = ι ∘ τ`, with `ι` acting on `R` as `barR`. -/
+  tau_bar : ∀ x : A, D.tau (D.bar x) = barR (D.tau x)
+  /-- `ι(x^*) = (ι x)^*`. -/
+  dual_bar : ∀ x : A, D.bar (D.dual x) = D.dual (D.bar x)
+
+/-- **Property 5 (PROVED under bar compatibility):**
+    `ι(Lk^{(k)}(a,b)) = Lk^{(-k)}(ι a, ι b)`. -/
+theorem lk_barCompatible {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+    {D : LinkingData R A} {barR : R →+* R} (h : BarCompatible D barR)
+    (k : ℤ) (a b : A) :
+    D.bar (D.lk k a b) = D.lk (-k) (D.bar a) (D.bar b) := by
+  unfold LinkingData.lk
+  rw [h.bar_smul, ← h.tau_bar, h.bar_mul, h.bar_czpow, h.dual_bar]
+
+/-- Bar-compatible data over `ℤ`: `A = ℤ × ℤ`, trace `(x, y) ↦ x + y`,
+    braiding `1`, dual and bar the identity. -/
+def traceCutData : LinkingData ℤ (ℤ × ℤ) where
+  tau := LinearMap.fst ℤ ℤ ℤ + LinearMap.snd ℤ ℤ ℤ
+  c := 1
+  dual := LinearMap.id
+  bar := id
+
+/-- `traceCutData` is bar-compatible, with the identity ring involution. -/
+theorem traceCutData_barCompatible : BarCompatible traceCutData (RingHom.id ℤ) where
+  bar_smul := fun _ _ => rfl
+  bar_mul := fun _ _ => rfl
+  bar_czpow := fun k => by simp [traceCutData]
+  tau_bar := fun _ => rfl
+  dual_bar := fun _ => rfl
+
+/-- **Property 4 is false for bar-compatible data:** at `k = 0`,
+    `a = (1, 0)`, `b = (0, 1)`, the left side `Lk^{(0)}(a,b) = τ(b) • a`
+    is `(1, 0)` and the right side `ι(Lk^{(0)}(b,a)) = τ(a) • b` is `(0, 1)`. -/
+theorem traceCutSymmetric_fails :
+    ¬ (∀ (k : ℤ) (a b : ℤ × ℤ),
+        traceCutData.lk k a b = traceCutData.bar (traceCutData.lk (-k) b a)) := by
+  intro h
+  have := h 0 (1, 0) (0, 1)
+  simp [LinkingData.lk, traceCutData, Prod.ext_iff] at this
+
 end QOU.BraidsAndKnots

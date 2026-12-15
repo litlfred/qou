@@ -537,6 +537,7 @@ export default chapter({
         "complexity-interpretation-intro",
         "fermion-boson-chart-localization",
         "complex-chirality-rotation",
+        "mirror-conjugation-unit-circle-proof",
         "trefoil-vortex-chirality-flip",
         "crossing-energy-pair-cancellation",
         "crossing-energy-interpretation",

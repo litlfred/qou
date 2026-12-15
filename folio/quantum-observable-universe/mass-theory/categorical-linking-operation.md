@@ -25,10 +25,12 @@ $$
 1. **Linearity (proved):** $\mathrm{Lk}_R^{(k)}$ is $R$-bilinear.
 2. **Reduction at $k = 0$ (proved):** $\mathrm{Lk}_R^{(0)}(a, b) = \tau_R(b) \cdot a^*$, recovering the rank-1 dual endomorphism.
 3. **Multiplicativity (pre-trace half proved; post-trace half conditional):** Before the trace, additional linkings map to pre-composition with $c_{A, A}$. After the trace the same rule fails in general: a rigid monoidal example over $\mathbb{Q} \times \mathbb{Q}$ violates it, so it is a condition on the trace, not a consequence.
-4. **Trace-cut symmetry (conditional):** Cutting the left component produces the $\iota$-conjugate operation $\mathrm{Lk}_R^{(-k)}(b, a)$.
-5. **Bar-involution compatibility (conditional):** $\iota(\mathrm{Lk}_R^{(k)}(a, b)) = \mathrm{Lk}_R^{(-k)}(\iota(a), \iota(b))$.
+4. **Trace-cut symmetry (false for bar-compatible traces):** The claim was that cutting the left component produces the $\iota$-conjugate operation, $\mathrm{Lk}_R^{(k)}(a, b) = \iota\bigl(\mathrm{Lk}_R^{(-k)}(b, a)\bigr)$. The left side is a multiple of $a^*$ and the right side a multiple of $\iota(b)^*$, so the two differ in general. Over $\mathbb{Z}$, take $A = \mathbb{Z} \times \mathbb{Z}$ with trace $(x, y) \mapsto x + y$, trivial braiding, and identity dual and bar. These data are bar-compatible, and at $k = 0$, $a = (1, 0)$, $b = (0, 1)$ the two sides are $(1, 0)$ and $(0, 1)$.
+5. **Bar-involution compatibility (proved for bar-compatible traces):** $\iota(\mathrm{Lk}_R^{(k)}(a, b)) = \mathrm{Lk}_R^{(-k)}(\iota(a), \iota(b))$.
 
-Properties 1, 2 and the pre-trace half of 3 hold in every rigid monoidal category. The post-trace half of 3 and properties 4-5 require specific ribbon trace structures.
+Properties 1, 2 and the pre-trace half of 3 hold in every rigid monoidal category.
+
+**Bar-compatible traces.** Call the trace **bar-compatible** if the bar involution $\iota$ is multiplicative, is semilinear over a ring involution $r \mapsto \bar r$ of $R$ (so $\iota(r x) = \bar r\,\iota(x)$), inverts the braiding ($\iota(c_{A,A}^{\,k}) = c_{A,A}^{\,-k}$ for every integer $k$), and commutes with the trace and the dual ($\tau_R \circ \iota = \overline{\tau_R(\cdot)}$, $\iota(a^*) = \iota(a)^*$). For such a trace, property 5 follows in one line. Apply $\iota$ to $\mathrm{Lk}_R^{(k)}(a, b) = \tau_R(c^k b)\, a^*$: the scalar becomes $\overline{\tau_R(c^k b)} = \tau_R(\iota(c^k b)) = \tau_R(c^{-k}\iota(b))$, and $a^*$ becomes $\iota(a)^*$. The result is $\mathrm{Lk}_R^{(-k)}(\iota(a), \iota(b))$. The same condition does not give property 4, by the example above. In this algebra model a left trace and a right trace are the same map, so asking the trace to be spherical as well changes nothing. The post-trace half of property 3 stays open; it fails for some rigid data, so it is a condition on the trace, not a consequence.
 
 ### Significance for electroweak symmetry breaking
 

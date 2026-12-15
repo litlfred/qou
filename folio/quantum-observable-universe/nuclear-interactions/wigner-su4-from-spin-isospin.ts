@@ -49,7 +49,7 @@ export default conjecture({
   ],
   uses: [
     "conj:isospin-from-canonical-bowtie",
-    "conj:spin-from-so3-fiber",
+    "prop:spin-not-from-so3-frame",
   ],
   cites: [
     "wigner1937",
