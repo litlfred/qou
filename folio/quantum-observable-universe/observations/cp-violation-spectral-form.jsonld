@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pauli-factor-wedderburn",
     "papers/quantum-observable-universe/blocks/sec-cp-violation-evidence",
-    "papers/quantum-observable-universe/blocks/conj-complex-chirality-rotation"
+    "papers/quantum-observable-universe/blocks/prop-mirror-conjugation-unit-circle"
   ],
   "tags": [
     "cp-violation",
