@@ -20,8 +20,25 @@
         "severity": "minor",
         "evidence": "Lean proves only cardinalities: card (Fin 2 x Fin 2)=4, one 4-element subset, no k-subsets for k>4; no vector space, no exterior power (this Mathlib has no exterior-power basis). The narrative is honest about this, but the statement asserts dim V=4, dim Lambda^4 V=1, Lambda^k V=0 as if formalised; the basis-of-wedges step is unformalised.",
         "notes": "Fix (statement): 'The standard basis of Lambda^k V is indexed by the k-element subsets of the four states |s,t>. Hence dim V = 4, Lambda^4 V is one-dimensional and Lambda^k V = 0 for k > 4.' and in the proof mark 'the wedge-basis fact is standard and not formalised; the Lean proves the subset counts.' Alternatively formalise via a Mathlib exterior-power basis when available."
+      },
+      {
+        "field_hash": {
+          "md": "6fe00e86d2c7",
+          "ts": "35ca5e1fe9b1",
+          "lean": "03ce3c32bbd9",
+          "lean_statement": "bb324dd55396"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:01:34.681Z",
+        "reviewed_sha": "9f13a710cdbfb9df378ed82f089a337fb874b0f9",
+        "evidence": "Statement now says the wedge basis is indexed by k-subsets, hence the counts; proof states the wedge-basis fact is standard and not formalised and that Lean counts subsets, which is exactly what wigner_spin_isospin_singlet (card 4, card of 4-subsets = 1, no k-subsets for k > 4) proves."
       }
     ]
   },
-  "updated_at": "2026-12-15T17:58:46.985Z"
+  "updated_at": "2026-12-15T18:01:34.681Z"
 }

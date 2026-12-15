@@ -20,8 +20,25 @@
         "severity": "minor",
         "evidence": "Narrative faithfully mirrors Tw_eq_lusztig (I checked all 7 weight sums term-by-term against (-1)^b q^{b-ac}; coproducts match DE3/DF3). But the proof concludes 'for every invertible q' while its own divided-power paragraph (and the Lean's two_dE2/six_dE3) only identifies the tables as E^(a) where [a]_q! is not a zero divisor; the root-of-unity specialisation step is unargued in prose and unformalised.",
         "notes": "Fix: in the divided-powers paragraph add 'Because these entries are Laurent polynomials that equal E^a/[a]_q! over K(q), they are the specialisations of Lusztig's integral-form divided powers at every q != 0; this specialisation step is not formalised.' The 'on V itself' corollary is the sub-module V(x)e2(x)e2, not literally in the Lean; say so or add a Lean lemma."
+      },
+      {
+        "field_hash": {
+          "md": "b1a6e42eda3e",
+          "ts": "b5142e748e8b",
+          "lean": "47485ecefc71",
+          "lean_statement": "f9ef90e81a79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:01:30.798Z",
+        "reviewed_sha": "9f13a710cdbfb9df378ed82f089a337fb874b0f9",
+        "evidence": "Proof now states the Laurent-polynomial tables are the specialisations of Lusztig's integral-form divided powers at every q != 0 and that this step is not formalised; weight split, [a]!-identities (two_dE2 etc.) and Tw_eq_lusztig (q != 0) match the narrative, and the worked T e_0, T e_1 check is correct."
       }
     ]
   },
-  "updated_at": "2026-12-15T17:58:43.157Z"
+  "updated_at": "2026-12-15T18:01:30.798Z"
 }
