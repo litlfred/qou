@@ -62,15 +62,19 @@ noncomputable def kummerSurfaceData_of_forall_dominant {Cov : Cover.{0} (⊤ : O
       fun _ => rfl⟩
   degN_map _ := by simp
 
+namespace SupForm
+
 /-- The open-cover predicate on covers of `⊤ : Opens X`, in supremum form: `⊤ ≤ ⨆ i, 𝒰ᵢ`.
-Named `IsSupCover` so that it does not collide with the pointwise `IsOpenCover` of
-`QOU.Core.Cech.OpenCover` (same fully-qualified name, so the two modules could not be imported
-together). The two predicates are equivalent by `Opens.mem_iSup`. -/
-def IsSupCover (𝒰 : Cover.{0} (⊤ : Opens X)) : Prop := ⊤ ≤ ⨆ i, 𝒰.obj i
+It sits in the sub-namespace `SupForm` because `QOU.Core.Cech.OpenCover` declares the pointwise
+`CentralExtension.Cech.IsOpenCover`, and one fully-qualified name in two modules keeps them from
+being imported together. The two predicates are equivalent by `Opens.mem_iSup`. -/
+def IsOpenCover (𝒰 : Cover.{0} (⊤ : Opens X)) : Prop := ⊤ ≤ ⨆ i, 𝒰.obj i
+
+end SupForm
 
 /-- On a one-point space, every open cover contains the whole space. -/
 theorem exists_top_of_isOpenCover [Unique X] (𝒰 : Cover.{0} (⊤ : Opens X))
-    (h𝒰 : IsSupCover 𝒰) : ∃ o, Nonempty ((⊤ : Opens X) ⟶ 𝒰.obj o) := by
+    (h𝒰 : SupForm.IsOpenCover 𝒰) : ∃ o, Nonempty ((⊤ : Opens X) ⟶ 𝒰.obj o) := by
   have hx : (default : X) ∈ ⨆ i, 𝒰.obj i := h𝒰 (Set.mem_univ _)
   obtain ⟨o, ho⟩ := Opens.mem_iSup.1 hx
   refine ⟨o, ⟨homOfLE fun y _ => ?_⟩⟩
@@ -78,7 +82,7 @@ theorem exists_top_of_isOpenCover [Unique X] (𝒰 : Cover.{0} (⊤ : Opens X))
 
 /-- **`KummerSurfaceData` for a point**, with every field proved. -/
 noncomputable def kummerSurfaceData_point [Unique X] :
-    KummerSurfaceData X n IsSupCover :=
+    KummerSurfaceData X n SupForm.IsOpenCover :=
   kummerSurfaceData_of_forall_dominant n fun 𝒰 h𝒰 => exists_top_of_isOpenCover 𝒰 h𝒰
 
 end CentralExtension.Cech

@@ -151,7 +151,7 @@ theorem ne3_hemi (i j k : Fin 4) :
 theorem tetCover_hemi : TetCover hemi := ⟨ne3_hemi, pre3_hemi, pre2_hemi⟩
 
 /-- The four hemispheres cover the sphere. -/
-theorem hemi_isOpenCover : IsSupCover (tetCover hemi) := by
+theorem hemi_isOpenCover : SupForm.IsOpenCover (tetCover hemi) := by
   intro p _
   refine Opens.mem_iSup.2 ?_
   by_contra h

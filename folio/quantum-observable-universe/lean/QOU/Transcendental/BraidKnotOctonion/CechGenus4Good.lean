@@ -119,7 +119,7 @@ noncomputable def pt : Surf :=
 /-- The star cover as a cover of `⊤`. -/
 def cover4 : Cover.{0} (⊤ : Opens Surf) := ⟨Fin 19, U4, fun _ => homOfLE le_top⟩
 
-theorem cover4_isOpenCover : IsSupCover cover4 := by
+theorem cover4_isOpenCover : SupForm.IsOpenCover cover4 := by
   intro x _
   obtain ⟨v, hv⟩ := U4_covers x
   exact Opens.mem_iSup.2 ⟨v, hv⟩
@@ -131,8 +131,8 @@ theorem reach_base : PL.Reach G U4 base.T.fam := by
   exact reindex_pull_bijective (Equiv.refl _) (fun _ => rfl) connFamily_star
 
 /-- **Every open cover of `Surf` has a good refinement** relative to the star cover. -/
-theorem hasGoodRefinement_genus4 (𝒱 : Cover.{0} (⊤ : Opens Surf)) (h𝒱 : IsSupCover 𝒱) :
-    HasGoodRefinement (IsSupCover (X := Surf)) cover4 (contPresheaf Surf G) 𝒱 := by
+theorem hasGoodRefinement_genus4 (𝒱 : Cover.{0} (⊤ : Opens Surf)) (h𝒱 : SupForm.IsOpenCover 𝒱) :
+    HasGoodRefinement (SupForm.IsOpenCover (X := Surf)) cover4 (contPresheaf Surf G) 𝒱 := by
   have hcov : (Set.univ : Set Surf) ⊆ ⋃ i, ((𝒱.obj i : Opens Surf) : Set Surf) := by
     intro x _
     obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (h𝒱 (Set.mem_univ x))
@@ -157,7 +157,7 @@ theorem hasGoodRefinement_genus4 (𝒱 : Cover.{0} (⊤ : Opens Surf)) (h𝒱 : 
       exact ⟨hne.some, fun q hq => absurd hq (hj q)⟩
   choose ρ hρ using hsub
   let W : Cover.{0} (⊤ : Opens Surf) := ⟨S.T.V, S.T.fam, fun _ => homOfLE le_top⟩
-  have hW : IsSupCover W := by
+  have hW : SupForm.IsOpenCover W := by
     intro x _
     obtain ⟨j, hj⟩ := S.T.fam_covers x
     exact Opens.mem_iSup.2 ⟨j, hj⟩
@@ -166,32 +166,32 @@ theorem hasGoodRefinement_genus4 (𝒱 : Cover.{0} (⊤ : Opens Surf)) (h𝒱 : 
 
 /-- **S3: the star cover computes `Ȟ²(Surf, G)`.** -/
 theorem toCech_bijective_genus4 :
-    Function.Bijective (H2.toCech (Cov := IsSupCover (X := Surf)) cover4 cover4_isOpenCover :
-      H2 cover4.obj (contPresheaf Surf G) → CechH2 (contPresheaf Surf G) (IsSupCover (X := Surf))) :=
+    Function.Bijective (H2.toCech (Cov := SupForm.IsOpenCover (X := Surf)) cover4 cover4_isOpenCover :
+      H2 cover4.obj (contPresheaf Surf G) → CechH2 (contPresheaf Surf G) (SupForm.IsOpenCover (X := Surf))) :=
   toCech_bijective_of_good (contPresheaf_comm (X := Surf)) isCoverDirected_isOpenCover
     cover4 cover4_isOpenCover (hasGoodRefinement_genus4 G)
 
 variable {G}
 
 /-- `Ȟ²(Surf, G) ≃ G`. -/
-noncomputable def genus4Equiv : CechH2 (contPresheaf Surf G) (IsSupCover (X := Surf)) ≃ G :=
+noncomputable def genus4Equiv : CechH2 (contPresheaf Surf G) (SupForm.IsOpenCover (X := Surf)) ≃ G :=
   (Equiv.ofBijective _ (toCech_bijective_genus4 G)).symm.trans h2Equiv
 
 theorem genus4Equiv_cechClass (c : TwoCocycle U4 (contPresheaf Surf G)) :
-    genus4Equiv (cechClass (Cov := IsSupCover (X := Surf)) cover4 cover4_isOpenCover c) =
+    genus4Equiv (cechClass (Cov := SupForm.IsOpenCover (X := Surf)) cover4 cover4_isOpenCover c) =
       degS c.toTwoCochain := by
-  have : cechClass (Cov := IsSupCover (X := Surf)) cover4 cover4_isOpenCover c =
+  have : cechClass (Cov := SupForm.IsOpenCover (X := Surf)) cover4 cover4_isOpenCover c =
       H2.toCech cover4 cover4_isOpenCover c.class := rfl
   rw [this]
   simp only [genus4Equiv, Equiv.trans_apply]
   rw [Equiv.ofBijective_symm_apply_apply]
   rfl
 
-theorem genus4Equiv_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens Surf)) (h𝒰 : IsSupCover 𝒰)
-    (x : CechH2 (contPresheaf Surf G) (IsSupCover (X := Surf))) :
+theorem genus4Equiv_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens Surf)) (h𝒰 : SupForm.IsOpenCover 𝒰)
+    (x : CechH2 (contPresheaf Surf G) (SupForm.IsOpenCover (X := Surf))) :
     genus4Equiv x = 1 ↔ x = cechClass 𝒰 h𝒰 TwoCocycle.one := by
   rw [cechClass_one_eq 𝒰 cover4 h𝒰 cover4_isOpenCover]
-  have h1 : genus4Equiv (cechClass (Cov := IsSupCover (X := Surf)) cover4
+  have h1 : genus4Equiv (cechClass (Cov := SupForm.IsOpenCover (X := Surf)) cover4
       cover4_isOpenCover (TwoCocycle.one : TwoCocycle U4 (contPresheaf Surf G))) = 1 := by
     rw [genus4Equiv_cechClass]; exact degS_one
   rw [← h1]
@@ -211,20 +211,20 @@ theorem degS_map (φ : G →* H) (hφ : Continuous φ) (c : TwoCocycle U4 (contP
   rfl
 
 theorem genus4Equiv_map (φ : G →* H) (hφ : Continuous φ)
-    (x : CechH2 (contPresheaf Surf G) (IsSupCover (X := Surf))) :
+    (x : CechH2 (contPresheaf Surf G) (SupForm.IsOpenCover (X := Surf))) :
     genus4Equiv (CechH2.map (postcomp Surf φ hφ) x) = φ (genus4Equiv x) := by
   obtain ⟨z, rfl⟩ := (toCech_bijective_genus4 G).2 x
   induction z using Quot.ind with
   | mk c =>
     change genus4Equiv (CechH2.map (postcomp Surf φ hφ)
-      (cechClass (Cov := IsSupCover (X := Surf)) cover4 cover4_isOpenCover c)) =
-      φ (genus4Equiv (cechClass (Cov := IsSupCover (X := Surf)) cover4 cover4_isOpenCover c))
+      (cechClass (Cov := SupForm.IsOpenCover (X := Surf)) cover4 cover4_isOpenCover c)) =
+      φ (genus4Equiv (cechClass (Cov := SupForm.IsOpenCover (X := Surf)) cover4 cover4_isOpenCover c))
     rw [CechH2.map_cechClass, genus4Equiv_cechClass, genus4Equiv_cechClass, degS_map]
 
 /-- **S4.** The genus-4 surface carries `KummerSurfaceData` over all open covers,
 with no hypothesis. -/
 noncomputable def kummerSurfaceData_genus4 (n : ℕ) [NeZero n] :
-    KummerSurfaceData Surf n (IsSupCover (X := Surf)) where
+    KummerSurfaceData Surf n (SupForm.IsOpenCover (X := Surf)) where
   deg x := Multiplicative.toAdd (genus4Equiv x)
   degN x := ((Multiplicative.toAdd (kappaSection n (genus4Equiv x)) : ℤ) : ZMod n)
   degN_eq_zero_iff 𝒰 h𝒰 x := by
@@ -244,7 +244,7 @@ Kummer data of `kummerSurfaceData_genus4`, if `c₁(γ)` has degree `−6` (for 
 the tangent cocycle this is Poincaré–Hopf, not proved here), the Kummer class
 of `γ` is trivial iff `n ∣ 6`. -/
 theorem genus4_kummer_trivial_iff (n : ℕ) [NeZero n] (𝒰 : Cover.{0} (⊤ : Opens Surf))
-    (h𝒰 : IsSupCover 𝒰)
+    (h𝒰 : SupForm.IsOpenCover 𝒰)
     (γ : PresheafOfGroups.OneCocycle (contPresheaf Surf Circle) 𝒰.obj)
     (ξ : PresheafOfGroups.OneCochain (contPresheaf Surf (Multiplicative ℝ)) 𝒰.obj)
     (hξ : IsRealLift γ ξ)
