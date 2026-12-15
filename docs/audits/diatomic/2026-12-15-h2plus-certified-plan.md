@@ -255,3 +255,10 @@ The owner chose derivative bounds and a sparse grid over a dense brute-force gri
 - Only m₋₁ = ∫ e^{−b(x−1)}L/x is left as a special integral. It is enclosed once per b by the C5.1 Taylor models.
 
 All cancellation now happens in exact rationals. Enclosure widths fall from about 10⁻²⁷ to about 10⁻⁴⁹, and each integral after the per-b constants is a dot product. At b = 14/5 the new routine agrees with the old one on every test polynomial.
+
+**C5.4b step 1 (done): residual and gap uniform over a cell.** [`certified_cell.py`](../../../computations/probes/h2plus/certified_cell.py) works on the cell [19/10, 21/10]:
+- **Trial.** The trial family is interpolated exactly in t from 8 node trials.
+- **Variance.** R²(H − e)ψ is a polynomial in t. In the Chebyshev basis its coefficients' norms are 5.4e-6, 6.7e-7, 1.7e-8, 3.2e-10, …, then below 1e-11. Hence v ≤ 1.44 × 10⁻¹² for **every** R in the cell, against 7.95 × 10⁻¹³ at the single point R = 2.
+- **Gap.** The one-shot gap certificate at (p(R₀), R₁) proves, in 0.2 s, that no excited Σ_g level lies below β = −1/2 anywhere in the cell. β = −2/5 is too close to the 2sσ_g level for a cell this wide.
+
+Next, step 2: the correction terms over a cell.
