@@ -28,8 +28,8 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 /-- **Kashiwara operators commute with the bar involution.** `ft` is any
     function that sends `Σ F^{(n)} u_n` to `Σ G_n u_n` whenever every `u_n` is
     killed by `E`, where each `G_n` commutes with `ψ`; every vector has such a
-    decomposition. `G n = F (n + 1)` gives `f̃`; `G n = F (n - 1)` with
-    `G 0 = 0` gives `ẽ`. -/
+    decomposition. `G n = F (n + 1)` gives `f̃`. (`ẽ` needs the decomposition
+    restricted to non-zero terms and is not covered.) -/
 theorem kashiwara_commute (F G : ℕ → V →+ V) (E : V →+ V) (ψ : V →+ V)
     (hF : ∀ n v, ψ (F n v) = F n (ψ v)) (hG : ∀ n v, ψ (G n v) = G n (ψ v))
     (hE : ∀ v, ψ (E v) = E (ψ v))
