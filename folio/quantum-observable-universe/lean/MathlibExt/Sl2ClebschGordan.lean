@@ -335,4 +335,72 @@ theorem cgIncl_injective (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n)
     simpa using h1
   exact (hu1.mul hu2).mul_left_eq_zero.mp h2
 
+/-! ### The direct sum `⊕_{k ≤ min(m,n)} V(m + n − 2k)` and the Clebsch–Gordan map -/
+
+/-- The product of a family of `sl₂`-modules. -/
+def Rep.pi {ι : Type*} {Mi : ι → Type*} [∀ i, AddCommGroup (Mi i)] [∀ i, Module R (Mi i)]
+    (ρ : ∀ i, Rep R (Mi i)) : Rep R (∀ i, Mi i) :=
+  Rep.ofApply (LinearMap.pi fun i => (ρ i).e ∘ₗ LinearMap.proj i)
+    (LinearMap.pi fun i => (ρ i).f ∘ₗ LinearMap.proj i)
+    (LinearMap.pi fun i => (ρ i).h ∘ₗ LinearMap.proj i)
+    (fun x => funext fun i => by simp [(ρ i).ef_apply])
+    (fun x => funext fun i => by simp [(ρ i).he_apply])
+    (fun x => funext fun i => by simp [(ρ i).hf_apply])
+
+variable (R) in
+/-- `⊕_{k ≤ min(m,n)} V(m + n − 2k)`. -/
+abbrev CGDom (m n : ℕ) := (k : Fin (min m n + 1)) → (Fin (m + n - 2 * k.val + 1) → R)
+
+variable (R) in
+/-- The `sl₂`-module `⊕_{k ≤ min(m,n)} V(m + n − 2k)`. -/
+def cgDomRep (m n : ℕ) : Rep R (CGDom R m n) := Rep.pi fun k => V (m + n - 2 * k.val)
+
+variable (R) in
+/-- The Clebsch–Gordan map `⊕_{k ≤ min(m,n)} V(m + n − 2k) → V(m) ⊗ V(n)`. -/
+noncomputable def cgMap (m n : ℕ) : CGDom R m n →ₗ[R] (Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R) :=
+  ∑ k : Fin (min m n + 1), (cgIncl R m n k.val).comp (LinearMap.proj k)
+
+lemma cgMap_apply (m n : ℕ) (y : CGDom R m n) :
+    cgMap R m n y = ∑ k : Fin (min m n + 1), cgIncl R m n k.val (y k) := by
+  simp [cgMap]
+
+theorem cgMap_intertwines (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
+    Intertwines (cgDomRep R m n) (TV R m n) (cgMap R m n) := by
+  have hk : ∀ k : Fin (min m n + 1), k.val ≤ m ∧ k.val ≤ n := fun k => by
+    have := k.isLt; constructor <;> omega
+  have hI := fun k : Fin (min m n + 1) => cgIncl_intertwines (R := R) m n k.val (hk k).1 (hk k).2 hu
+  refine ⟨?_, ?_, ?_⟩ <;> refine LinearMap.ext fun y => ?_ <;>
+    simp only [LinearMap.comp_apply, cgMap_apply, map_sum]
+  · exact Finset.sum_congr rfl fun k _ => LinearMap.congr_fun (hI k).e (y k)
+  · exact Finset.sum_congr rfl fun k _ => LinearMap.congr_fun (hI k).f (y k)
+  · exact Finset.sum_congr rfl fun k _ => LinearMap.congr_fun (hI k).h (y k)
+
+theorem cgMap_injective (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
+    Function.Injective (cgMap R m n) := by
+  have hk : ∀ k : Fin (min m n + 1), k.val ≤ m ∧ k.val ≤ n := fun k => by
+    have := k.isLt; constructor <;> omega
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro y hy
+  have hx : ∀ k ∈ (Finset.univ : Finset (Fin (min m n + 1))), cgIncl R m n k.val (y k) = 0 := by
+    refine eq_zero_of_sum_eigen (TV R m n).cas
+      (fun k : Fin (min m n + 1) => ((m + n - 2 * k.val : ℕ) : R) * ((m + n - 2 * k.val : ℕ) + 2))
+      Finset.univ ?_ _ ?_ ?_
+    · intro i _ j _ hij
+      have hi := hk i; have hj := hk j
+      have : ((m + n - 2 * i.val : ℕ) : R) * ((m + n - 2 * i.val : ℕ) + 2) -
+          ((m + n - 2 * j.val : ℕ) : R) * ((m + n - 2 * j.val : ℕ) + 2) =
+          (((m + n - 2 * i.val : ℕ) : R) - ((m + n - 2 * j.val : ℕ) : R)) *
+            ((m + n - 2 * i.val + (m + n - 2 * j.val) + 2 : ℕ) : R) := by
+        push_cast; ring
+      rw [this]
+      refine (isUnit_natCast_sub hu ?_ (by omega) (by omega)).mul (hu _ (by omega) (by omega))
+      intro h; exact hij (Fin.ext (by omega))
+    · intro k _
+      rw [← (cgIncl_intertwines (R := R) m n k.val (hk k).1 (hk k).2 hu).cas_apply, cas_V,
+        map_smul]
+    · rw [← cgMap_apply]; exact hy
+  funext k
+  exact cgIncl_injective m n k.val (hk k).1 (hk k).2 hu
+    ((hx k (Finset.mem_univ _)).trans (map_zero _).symm)
+
 end Sl2Mod
