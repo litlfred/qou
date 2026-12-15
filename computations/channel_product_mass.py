@@ -15,7 +15,7 @@ The channel sum factors exactly as:
 
     Σ_configs Π G_{n_m}(c_m) = a^Z · b^N
 
-where a = Σ_c G_P(c) = -h/2 and b = Σ_c G_N(c) are the per-nucleon
+where a = Σ_c G_P(c) = -h³/4 and b = Σ_c G_N(c) are the per-nucleon
 channel sums (algebraic functions of q alone).
 
 This gives the EXACT closed-form mass:
@@ -23,7 +23,7 @@ This gives the EXACT closed-form mass:
     M(Z,N) = Z·m_p + N·m_n + Z·m_e - α·(Z·ln|a| + N·ln|b|)
 
 with α = m_e × 8G (Catalan binding scale) and:
-    a = -(q - q⁻¹)/2 = -HA/2   (proton channel sum)
+    a = -(q - q⁻¹)³/4 = -HA³/4   (proton channel sum, regular trace)
     b = -3(q²-1)(q²+1)²/(4q³)  (neutron channel sum)
 
 Zero fitted parameters. All quantities from q₀ alone.
@@ -98,9 +98,10 @@ ALPHA = me * VOL_BORROMEAN  # binding scale ≈ 3.744 MeV
 # Per-nucleon channel sums from the T_{2,3} eigendecomposition
 # (proved in per-nucleon-channel-decomposition.md)
 #
-# Proton (uud): a = Σ_c G_P(c) = -HA/2
-# This is exact — verified algebraically and numerically.
-a_proton = -HA / 2
+# Proton (uud): a = Σ_c G_P(c) = -HA³/4, the regular (dimension-weighted)
+# trace, standard module counted twice (owner ruling 2026-12-15, #14936).
+# The earlier -HA/2 was reproduced only by a mistyped proton.
+a_proton = -HA**3 / 4
 
 # Neutron (udd): b = Σ_c G_N(c) = -3(q²-1)(q²+1)²/(4q³)
 # Also exact — verified algebraically.
@@ -113,7 +114,7 @@ print()
 print(f"  q₀ = {q:.15f}")
 print(f"  α  = m_e × 8G = {ALPHA:.6f} MeV")
 print()
-print(f"  Proton channel sum:   a = -HA/2 = {a_proton:.10f}")
+print(f"  Proton channel sum:   a = -HA³/4 = {a_proton:.10f}")
 print(f"  Neutron channel sum:  b = -3(q²-1)(q²+1)²/(4q³) = {b_neutron:.10f}")
 print(f"  ln|a| = {float(mp.log(abs(a_proton))):.10f}")
 print(f"  ln|b| = {float(mp.log(abs(b_neutron))):.10f}")
@@ -301,7 +302,7 @@ w = WitnessBuilder("channel-product-mass", engine="python")
 w.set_description(
     "Exact per-nucleon channel product mass formula. Uses the T_{2,3} "
     "eigendecomposition of H₃(q) to factor the nuclear Garside element "
-    "as a product of per-nucleon channel sums: a = -HA/2 (proton), "
+    "as a product of per-nucleon channel sums: a = -HA³/4 (proton, regular trace), "
     "b = -3(q²-1)(q²+1)²/(4q³) (neutron). Mass = constituents "
     "- α·(Z·ln|a| + N·ln|b|) with α = m_e × 8G. Zero fitted parameters."
 )
@@ -337,7 +338,7 @@ w.add_data("statistics", {
 w.add_data("channel_sums", {
     "a_proton": fmt(a_proton),
     "b_neutron": fmt(b_neutron),
-    "a_proton_formula": "-HA/2 = -(q-q⁻¹)/2",
+    "a_proton_formula": "-HA³/4 = -(q-q⁻¹)³/4",
     "b_neutron_formula": "-3(q²-1)(q²+1)²/(4q³)",
 })
 
