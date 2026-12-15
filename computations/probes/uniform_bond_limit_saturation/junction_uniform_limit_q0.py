@@ -6,8 +6,9 @@ P = Path(__file__).resolve().parents[1] / "bond_rules_length_bound"
 sys.path[:0] = [str(P), str(P.parent / "binding_ceiling_q0"), str(P.parents[1] / "substrate"), str(P.parents[1])]
 sys.argv = ["x", str(A)]
 import bond_rules_length_bound_probe as br
+from _precision import set_compute_dps
 mp, bc = br.mp, br.bc
-mp.mp.dps = max(80, mp.mp.dps)
+set_compute_dps(80)
 N, STATES = br.N, br.STATES
 print("junctions", br.JUNCTIONS, "NV", br.NV)
 x_word = [(s + 3 * a, i) for a in range(A) for (s, i) in bc.V(0) * 3]

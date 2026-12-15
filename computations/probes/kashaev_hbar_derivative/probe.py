@@ -1,9 +1,9 @@
 """Probe for PREREGISTRATION.md: hbar-derivative reading of log<4_1>_N vs the mass pins. mpmath only."""
 from mpmath import mp, mpf, cos, pi, log, clsin, nstr, sqrt
 
-from qou_substrate.precision import COMPUTE_DPS
+from qou_substrate.precision import set_compute_dps
 
-mp.dps = max(mp.dps, COMPUTE_DPS)  # project precision; holds for the whole run
+set_compute_dps()  # project precision; holds for the whole run
 
 
 def kashaev(n):
