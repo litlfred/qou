@@ -2,14 +2,14 @@
 # qou-aemx
 $schema: bean/1.0.0
 title: The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T16:32:49Z
-updated_at: 2026-12-15T13:45:00Z
+updated_at: 2026-12-15T14:10:00Z
 parent: qou-3l2l
 ---
 
@@ -446,3 +446,5 @@ Form C's has partial Lean reductions, Form B's zero has none. Independent review
 statement, "each piece is proved" corrected; rulings rows 2026-12-15 and the missing 2026-12-04. Complete this bean
 when that PR merges. Open follow-ups: H-mellin (polylog order 3 not given by corpus definitions);
 probes still on Form B keep their preregistered form.
+
+2026-12-15 14:09Z: PR #14758 merged. Canonical form is Form C; bean completed.
