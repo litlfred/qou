@@ -15,3 +15,5 @@ First pass (pre-registered). The angle/equipartition/circulant forms are already
 Source: /mnt/project-files/koide-2026-11-29/report.md (filed 2026-11-29 by the thread "File today's explorations under milestones").
 
 2026-12-15: CV and power-mean forms proved in Lean (koide_iff_variance_eq_mean_sq, koide_iff_power_mean) in PR #14658 / issue #14657. The Z3-orbit vs reflection record is not done here. Complete on merge only if that part is judged covered.
+
+2026-12-15: PR #14658 merged (CV and power-mean forms). The Z3-orbit vs reflection record remains, so the bean stays open.
