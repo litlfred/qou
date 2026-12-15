@@ -58,3 +58,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## 2026-12-15 — re-check for the binding hand-off (thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+The hand-off said preregistration c505af1f2 ("one radius law for Coulomb and α") "has not been run". It has: commit 763c6c9d80 (2026-12-04), `computations/probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json`, `checks` all true (R1, R2, R3, P1, P2). P1 settles "Next 3" above as ratios: quasi-spin W = N(Ω−N+1) gives S(²¹²Po)/S(²¹⁰Po) = 5 and S(²¹⁴Po)/S(²¹⁰Po) = 8 against empirical 8.09 and 13.14 (−0.21 and −0.22 dex); the Mayer–Jensen rule misses by −1.61 dex. "Next 1" and "Next 2" were done 2026-11-27 (#9672). The inherited binding-slope part is the α-step slope work (PR #14510, merged 2026-12-15).
+Still open, so the bean stays todo: the radial-overlap constant κ (only ratios are derived), and the barrier-side miss for ²²²Rn, ²²⁶Ra, ²³⁸U (S_req > 1, which no preformation S ≤ 1 can close).
