@@ -82,4 +82,4 @@ pin it is. That is what the pass fixed.
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
-Not done: 1.1097 still appears in Lean statements, and the claimed CodataTruncationAndQ0AnchorRecentering.lean was never merged (its batch PR closed), so it is not on main; the claim above does not hold for main. Re-centring changes Lean statements, so it is on the batch D grouped card.
+Mostly drained: on main 1.1097 now appears on 14 lines of .lean (was 110), so the rest is small, and the claimed CodataTruncationAndQ0AnchorRecentering.lean was never merged (its batch PR closed), so it is not on main; the claim above does not hold for main. Re-centring changes Lean statements, so it is on the batch D grouped card.
