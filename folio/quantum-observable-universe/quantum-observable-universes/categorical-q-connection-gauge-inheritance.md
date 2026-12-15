@@ -6,4 +6,4 @@ $$
   \nabla_{q,2} - \nabla_{q,1} \;=\; q^{-1}\,\delta + (1 - q^{-1})\,(\iota_\xi\delta)\,\varTheta_A,
 $$
 
-whose first term is a derivation. What remains open is that the second term, the contraction of $\delta$ along $\xi$ followed by the contact form, satisfies the Leibniz rule.
+whose first term is a derivation. The second term is $\delta$ followed by the map $\omega \mapsto \iota_\xi(\omega)\,\varTheta_A$. Suppose $A$ is commutative, the target $A \otimes \Omega^1(A)$ of the connections is a symmetric $A$-module (for instance with $\otimes = \otimes_A$, so that it is $\Omega^1(A)$), $\iota_\xi$ is an $A$-module map from it to $A$, $\varTheta_A$ is a fixed element of that target, independent of $\nabla$, and morphisms are read as $R$-linear maps of modules. Then $\omega \mapsto \iota_\xi(\omega)\,\varTheta_A$ is $A$-linear, so the second term is a derivation and the conjecture holds. What remains open is the Leibniz rule for the second term without these commutativity and symmetry hypotheses, where $\varTheta_A$ need not commute with the elements of $A$ and $\omega \mapsto \iota_\xi(\omega)\,\varTheta_A$ need not be a bimodule map.
