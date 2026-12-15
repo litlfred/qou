@@ -27,6 +27,7 @@ export default chapter({
         "reeb-pressure-braided-monodromy",
         "fusion-graph-reeb-laplacian",
         "tower-quantum-pressure",
+        "aether-shunt-forced",
         "field-sum-quantum-pressure",
         "interacting-quantum-pressure",
         "group-like-quantum-stress",
@@ -50,7 +51,6 @@ export default chapter({
       label: "sec:madelung-acoustic-geodesic-vortices",
       blocks: [
         "madelung-acoustic-geodesic-intro",
-        "aether-shunt-forced",
         "madelung-acoustic-metric",
         "madelung-divisor-topology",
         "geodesic-vortices",
