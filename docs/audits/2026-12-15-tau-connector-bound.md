@@ -166,3 +166,14 @@ as additive over the two channels, with p extra Jackson directions on the h-chan
 All fail (measured 16.82). The split is exact, but an additive channel rule overshoots or
 undershoots by integer powers of ħ, since h ≈ 0.21 and 1/ħ ≈ 10. The dropped vertex is real
 algebra; additivity is not the right way to put it back.
+
+## What a derivation must produce (owner: "try to derive", 2026-12-15)
+- Rigidity (proved: rem:hbar-square-cone-jackson, GenerationConeSeries): a cone sum in n directions
+  of any F with F(0) = 0 gives F(1)/ħⁿ. So a cone rule for the τ reads m_τ/m_e = F_τ(1)/ħⁿ.
+- At q0 the τ needs F_τ(1) = 34.14 (n = 2), 3.3823 (n = 3), 0.3351 (n = 4). 0.335 is below the minimum
+  cusped hyperbolic volume (2.0299, Cao–Meyerhoff), and 34.1 is above every volume in the R^kL family
+  (bounded by 2·v_oct). So n = 3 is forced by size (inference using the measured m_τ; audit only).
+- Target: F_τ(1) = 3.3823 = 1.1315·Vol(R³L). Census R^kL volumes: k = 4, 3.1773; k = 5, 3.2969;
+  k = 6, 3.3776; k = 7, 3.4345. Post-hoc near-misses (not claimed): (5/3)·Vol(4₁) = 3.3831 (+254 ppm);
+  Vol(R⁶L) = 3.3776 (−0.14 %), the τ word's own monodromy, which conflicts with the μ using its
+  connector.
