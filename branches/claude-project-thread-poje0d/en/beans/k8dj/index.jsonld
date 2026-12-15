@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-12-10T18:49:54Z",
-  "dcterms:modified": "2026-12-10T18:49:54Z",
+  "dcterms:modified": "2026-12-14T23:39:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/k8dj--bring-s5-action-on-quantum-character-variety-conj.md"
   },

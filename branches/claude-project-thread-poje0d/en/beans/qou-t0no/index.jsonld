@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T18:40:00Z",
-  "dcterms:modified": "2026-12-11T23:00:00Z",
+  "dcterms:modified": "2026-12-14T23:39:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t0no--formalise-seifert-genus-torus-twist-knots.md"
   },

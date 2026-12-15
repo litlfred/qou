@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise the minimal-genus Z_5-hyperelliptic classification (y² = x⁵ − 1) in Lean (thm:hyperelliptic-z5-classification, provedIn bolza1887)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:48Z",
-  "dcterms:modified": "2026-12-11T20:16:48Z",
+  "dcterms:modified": "2026-12-14T23:39:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fou3--formalise-the-minimal-genus-z-5-hyperelliptic-clas.md"
   },

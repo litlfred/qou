@@ -88,12 +88,13 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><span class="fa-block-kind">Definition</span> <strong>Typed Garside element of the nuclear braid.</strong> <em>Let <code class="language-math math-inline">\mathcal{A}(Z, N)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> with <code class="language-math math-inline">A = Z + N</code> nucleons in ordering <code class="language-math math-inline">(t_0, \ldots, t_{A-1})</code> where <code class="language-math math-inline">t_i \in \{p, n\}</code>. The <strong><dfn class="defterm" id="term-typed-garside-element">typed Garside element</dfn></strong> is the element <code class="language-math math-inline">\mathcal{G}(t_0, \ldots, t_{A-1}) \in H_A(q)</code> built by the Garside staircase with typed crossings.</em></p>
 <p><strong>Construction.</strong>
 The Garside staircase has <code class="language-math math-inline">A - 1</code> levels. At level <code class="language-math math-inline">\ell</code>, strand <code class="language-math math-inline">\ell + 1</code> crosses all earlier strands from right to left. Each crossing is typed by the nucleon pair <code class="language-math math-inline">(t_j, t_{\ell+1})</code>:</p>
-<p><a id="eq:typed-garside"></a></p>
-<pre><code class="language-math math-display">\mathcal{G}(t_0, \ldots, t_{A-1})
+<div class="fa-tex"><a id="eq:typed-garside"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/nuclear-interactions/rendered/typed-garside-element-0.svg" alt="\begin{equation}\label{eq:typed-garside}
+  \mathcal{G}(t_0, \ldots, t_{A-1})
   \;=\;
   \prod_{\ell=0}^{A-2}
   \;\prod_{j=\ell}^{0}
-  C(t_j,\, t_{\ell+1};\, \sigma_j),</code></pre>
+  C(t_j,\, t_{\ell+1};\, \sigma_j),
+\end{equation}" loading="lazy"></div>
 <p>where <code class="language-math math-inline">C(f_i, f_j; \sigma_k) = \sigma_k + d(f_i, f_j)</code> is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-typed-crossing-operator">typed crossing operator</a> with coefficients:</p>
 <pre><code class="language-math math-display">  d(p, p) = 0, \qquad
   d(n, n) = -(q - q^{-1}), \qquad

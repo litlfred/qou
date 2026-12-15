@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T14:19:42Z",
-  "dcterms:modified": "2026-12-11T20:49:36Z",
+  "dcterms:modified": "2026-12-14T23:39:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e7uk--prove-bring-residue-resolvent-form.md"
   },

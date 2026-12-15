@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise Λ²(C^n) ≅ V_(n-1,1) ⊕ V_(n-2,1,1) as S_n-representations in Lean (prop:exterior-square-borromean, provedIn fulton-harris1991)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:41Z",
-  "dcterms:modified": "2026-12-11T20:16:41Z",
+  "dcterms:modified": "2026-12-14T23:39:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zeta--formalise-%CE%BBcn-v-n-11-v-n-211-as-s-n-representatio.md"
   },

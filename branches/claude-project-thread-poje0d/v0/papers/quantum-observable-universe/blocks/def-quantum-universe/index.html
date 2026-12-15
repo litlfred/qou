@@ -105,7 +105,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <li><strong>(Temporal braiding)</strong> The ordering <code class="language-math math-inline">\prec_\beta</code> induced by the braiding <code class="language-math math-inline">\beta_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V</code> on braid words is well-founded.</li>
 <li><strong>(Frame coaction)</strong> Every object <code class="language-math math-inline">X \in \mathrm{Ob}(\mathbf{C})</code> carries a <strong>frame coaction</strong> <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code> assembling into a natural transformation <code class="language-math math-inline">\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}</code>, so that <code class="language-math math-inline">(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_Y \circ f</code> for every morphism <code class="language-math math-inline">f \colon X \to Y</code> (<span class="cite" data-keys="bartlett-rudolph-spekkens2007">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bartlett-rudolph-spekkens2007/">Bartlett et al. 2007</a>]</span>, <span class="cite" data-keys="giacomini-castro-ruiz-brukner2019">[<a href="../../../../../en/folio-assistant-core/bibliography/references/giacomini-castro-ruiz-brukner2019/">Giacomini et al. 2019</a>]</span>, <span class="cite" data-keys="vanrietvelde-hohn-giroud-castro-ruiz2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/vanrietvelde-hohn-giroud-castro-ruiz2020/">Vanrietvelde et al. 2020</a>]</span>):</li>
 </ol>
-<div class="fa-tex"><a id="eq:qu-frame-coaction-naturality"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:qu-frame-coaction-naturality}
+<div class="fa-tex"><a id="eq:qu-frame-coaction-naturality"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-universes/rendered/quantum-universe-0.svg" alt="\begin{equation}\label{eq:qu-frame-coaction-naturality}
 \begin{tikzcd}[row sep=2.5em, column sep=4em]
   X \ar[r, &quot;\delta_X&quot;] \ar[d, &quot;f&quot;']
   &amp; A \otimes X \ar[d, &quot;\mathrm{id}_A \otimes f&quot;]
@@ -113,7 +113,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   Y \ar[r, &quot;\delta_Y&quot;']
   &amp; A \otimes Y
 \end{tikzcd}
-\end{equation}</pre></details></div></div>
+\end{equation}" loading="lazy"></div>
 <p>Contracting <code class="language-math math-inline">\delta_X</code> against the Haar evaluation pairing <code class="language-math math-inline">\mathrm{ev}_A = \int_A \circ\, \mu \colon A \otimes A \to \mathbf{1}</code> defines the dual <strong>convolution action</strong></p>
 <pre><code class="language-math math-display">  \triangleright_X \;:=\; \lambda_X \circ (\mathrm{ev}_A \otimes \mathrm{id}_X) \circ \alpha_{A,A,X}^{-1} \circ (\mathrm{id}_A \otimes \delta_X) \colon A \otimes X \longrightarrow X,</code></pre>
 <p>which inherits naturality in <code class="language-math math-inline">X</code>: <code class="language-math math-inline">f \circ \triangleright_X = \triangleright_Y \circ (\mathrm{id}_A \otimes f)</code> for every <code class="language-math math-inline">f \colon X \to Y</code>.

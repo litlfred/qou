@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise H_3(q) ⊗ k ≅ k ⊕ M_2(k) ⊕ k at generic q in Lean (prop:three-parameters-wedderburn, provedIn geckpfeiffer2000)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:45Z",
-  "dcterms:modified": "2026-12-11T20:16:45Z",
+  "dcterms:modified": "2026-12-14T23:39:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t2t6--formalise-h-3q-k-k-m-2k-k-at-generic-q-in-lean-pro.md"
   },

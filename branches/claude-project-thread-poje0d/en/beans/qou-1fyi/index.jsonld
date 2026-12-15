@@ -9,8 +9,14 @@
   "dcterms:title": "Prove Leitner Prop 2.2.5 in Lean (prop_2_2_5, transport along f = id - lambda*phi)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T02:50:02Z",
-  "dcterms:modified": "2026-12-12T02:50:02Z",
+  "dcterms:modified": "2026-12-14T23:39:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1fyi--prove-leitner-prop-225-in-lean-prop-2-2-5-transpor.md"
   },

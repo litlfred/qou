@@ -9,8 +9,14 @@
   "dcterms:title": "Prove or refute conj:categorical-higgs-mechanism",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:45:00Z",
-  "dcterms:modified": "2026-12-07T23:45:00Z",
+  "dcterms:modified": "2026-12-14T23:39:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics scope (SM / eightfold way)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w5sh--prove-or-refute-conjcategorical-higgs-mechanism.md"
   },

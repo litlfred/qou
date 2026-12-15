@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise Poincaré–Lefschetz duality H²(M̄, ∂M̄) ≅ H₁(M̄) for compact orientable 3-manifolds (prop:poincare-lefschetz-borromean)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:15:20Z",
-  "dcterms:modified": "2026-12-11T20:15:20Z",
+  "dcterms:modified": "2026-12-14T23:39:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l52o--formalise-poincar%C3%A9lefschetz-duality-hm-m-hm-for-c.md"
   },

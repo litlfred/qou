@@ -87,31 +87,33 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><strong>Scope.</strong> Three auxiliary properties below are stated as open hypotheses: that <code class="language-math math-inline">\Delta_k > 0</code>, that the Gram weights favour boundary neutrons, and that <code class="language-math math-inline">G</code> is indefinite. Treat them as open.</p>
 </blockquote>
 <p><em>Let <code class="language-math math-inline">\mathcal{G}_{\mathrm{par}} = \mathcal{G}(t_0, \ldots, t_{A-1})</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-typed-garside-element">typed Garside element</a> of the parent <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> in <code class="language-math math-inline">H_A(q)</code>. Let <code class="language-math math-inline">G</code> be the Gram matrix <code class="language-math math-inline">G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)</code> restricted to the NF subspace spanned by <code class="language-math math-inline">\mathcal{G}_{\mathrm{par}}</code> and all conversion daughters. The <code class="language-math math-inline">Q</code>-value for <code class="language-math math-inline">\beta^-</code> decay is:</em></p>
-<p><a id="eq:gram-weighted-qvalue"></a></p>
-<pre><code class="language-math math-display">Q(Z, N)
+<div class="fa-tex"><a id="eq:gram-weighted-qvalue"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/nuclear-interactions/rendered/gram-weighted-qvalue-0.svg" alt="\begin{equation}\label{eq:gram-weighted-qvalue}
+  Q(Z, N)
   \;=\;
   \biggl(
     \sum_{k=0}^{N-1}
     w_k^G \;\cdot\; \Delta_k
   \biggr)
-  \,\times\, N \,\times\, m_e</code></pre>
+  \,\times\, N \,\times\, m_e
+\end{equation}" loading="lazy"></div>
 <p><em>where:</em></p>
 <ol>
 <li><em>The sum runs over all <code class="language-math math-inline">N</code> neutrons in the parent.</em></li>
 <li><em><code class="language-math math-inline">\mathcal{G}_{\mathrm{dau}}^{(k)}</code> is the typed Garside element of the daughter obtained by converting <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">k</code>, and</em></li>
 </ol>
-<p><a id="eq:nf-reduction-cost"></a></p>
-<pre><code class="language-math math-display">\Delta_k
+<div class="fa-tex"><a id="eq:nf-reduction-cost"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/nuclear-interactions/rendered/gram-weighted-qvalue-1.svg" alt="\begin{equation}\label{eq:nf-reduction-cost}
+  \Delta_k
   \;=\;
   \lVert \mathcal{G}_{\mathrm{par}} \rVert_1
   \;-\;
-  \lVert \mathcal{G}_{\mathrm{dau}}^{(k)} \rVert_1</code></pre>
+  \lVert \mathcal{G}_{\mathrm{dau}}^{(k)} \rVert_1
+\end{equation}" loading="lazy"></div>
 <p><em>is the NF reduction cost.</em></p>
 <ol start="3">
 <li><em>The Gram weight for neutron <code class="language-math math-inline">k</code> is:</em></li>
 </ol>
-<p><a id="eq:gram-weight"></a></p>
-<pre><code class="language-math math-display">w_k^G
+<div class="fa-tex"><a id="eq:gram-weight"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/nuclear-interactions/rendered/gram-weighted-qvalue-2.svg" alt="\begin{equation}\label{eq:gram-weight}
+  w_k^G
   \;=\;
   \frac{
     \lVert \delta_k \rVert_F
@@ -125,7 +127,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   \qquad
   \lVert \delta_k \rVert_F
   \;=\;
-  \sqrt{|\delta_k \cdot G \cdot \delta_k|}</code></pre>
+  \sqrt{|\delta_k \cdot G \cdot \delta_k|}
+\end{equation}" loading="lazy"></div>
 <p><em>where <code class="language-math math-inline">\lVert \cdot \rVert_F</code> is the Frobenius norm induced by the Gram matrix.</em></p>
 <p><strong>Inputs.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> mass <code class="language-math math-inline">m_e</code>. There are no other parameters.</p>
 <h2>Structure of the formula</h2>

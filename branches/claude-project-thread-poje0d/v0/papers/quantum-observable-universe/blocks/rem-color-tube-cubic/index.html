@@ -72,24 +72,25 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:color-tube-cubic">en/quantum-observable-universe/#rem:color-tube-cubic</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark II.3.19</span> <strong>Color tube cubic.</strong> At a fixed <code class="language-math math-inline">z \in \mathbb{P}^1(\mathbb{C})</code>, the three color roots of the elliptic cubic (<a href="../../../../../en/quantum-observable-universe/#prop:color-elliptic">color elliptic curve</a>) each satisfy the cubic in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-color-tube-fibers">color tube</a> coordinate <code class="language-math math-inline">\mathbf{c} \in \{\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z\}</code>, obtained by substituting <code class="language-math math-inline">X = \mathbf{c} + z</code> into the color elliptic equation. Expanding this yields the <em>color tube cubic</em>:</p>
-<p><a id="eq:color-tube-cubic"></a></p>
-<pre><code class="language-math math-display">\mathbf{c}^3 + (4z+1)\mathbf{c}^2 + (6z^2+3z+1)\mathbf{c}
-  + (4z^3+3z^2+2z+1) =  0.</code></pre>
+<div class="fa-tex"><a id="eq:color-tube-cubic"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-cubic-0.svg" alt="\begin{equation}\label{eq:color-tube-cubic}
+  \mathbf{c}^3 + (4z+1)\mathbf{c}^2 + (6z^2+3z+1)\mathbf{c}
+  + (4z^3+3z^2+2z+1) =  0.
+\end{equation}" loading="lazy"></div>
 <p>This polynomial lies in <code class="language-math math-inline">\mathbb{Z}[z][\mathbf{c}]</code> and defines a variety over <code class="language-math math-inline">\mathbb{Z}</code>. The leading <code class="language-math math-inline">z</code>-coefficients <code class="language-math math-inline">4, 6, 4</code> equal <code class="language-math math-inline">\binom{4}{1}</code>, <code class="language-math math-inline">\binom{4}{2}</code>, <code class="language-math math-inline">\binom{4}{3}</code>. The constant term satisfies</p>
 <pre><code class="language-math math-display">  4z^3 + 3z^2 + 2z + 1 =  \frac{d}{dz}(z^4 + z^3 + z^2 + z).</code></pre>
 <p>Vieta's formulas for the three roots give:</p>
-<p><a id="eq:vieta-sum"></a><a id="eq:vieta-pairs"></a><a id="eq:vieta-product"></a></p>
-<pre><code class="language-math math-display">\begin{align}
+<div class="fa-tex"><a id="eq:vieta-sum"></a><a id="eq:vieta-pairs"></a><a id="eq:vieta-product"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-cubic-1.svg" alt="\begin{align}
   \mathbf{r}_z + \mathbf{g}_z + \mathbf{b}_z
-    &#x26;=  -(4z+1),
-    \\[4pt]
+    &amp;=  -(4z+1),
+    \label{eq:vieta-sum}\\[4pt]
   \mathbf{r}_z\mathbf{g}_z + \mathbf{r}_z\mathbf{b}_z
     + \mathbf{g}_z\mathbf{b}_z
-    &#x26;=  6z^2+3z+1,
-    \\[4pt]
+    &amp;=  6z^2+3z+1,
+    \label{eq:vieta-pairs}\\[4pt]
   \mathbf{r}_z\mathbf{g}_z\mathbf{b}_z
-    &#x26;=  -(4z^3+3z^2+2z+1).
-\end{align}</code></pre>
+    &amp;=  -(4z^3+3z^2+2z+1).
+    \label{eq:vieta-product}
+\end{align}" loading="lazy"></div>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 

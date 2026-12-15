@@ -131,7 +131,7 @@ and there are <code class="language-math math-inline">\lfloor n/2 \rfloor + 1</c
 <code class="language-math math-inline">2j = \lambda_1 - \lambda_2 = n - 2k</code>, so as <code class="language-math math-inline">k</code> runs from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">\lfloor n/2 \rfloor</code> the
 spin runs from <code class="language-math math-inline">n/2</code> down by steps of one to <code class="language-math math-inline">(n \bmod 2)/2</code>, each value once. <code class="language-math math-inline">\square</code></p>
 <h3>Remarks (not part of the proof)</h3>
-<p>The Lean formalisation (<code>decomposition_proved_part</code>) works with a second scalar <code class="language-math math-inline">q'</code> in
+<p>The formal counterpart works with a second scalar <code class="language-math math-inline">q'</code> in
 place of <code class="language-math math-inline">q^{-1}</code> and no relation between <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q'</code>: it takes
 <code class="language-math math-inline">\check R(e_1 \otimes e_0) = q q'\, e_0 \otimes e_1 + (q - q')\, e_1 \otimes e_0</code> and proves
 <code class="language-math math-inline">\check R^2 = (q - q')\check R + q q'</code>, which for <code class="language-math math-inline">q' = q^{-1}</code> is the relation above. The

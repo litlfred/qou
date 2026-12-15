@@ -121,21 +121,35 @@ is longer than the row of <code class="language-math math-inline">\mu</code> in 
 than <code class="language-math math-inline">\mu</code>. Hence <code class="language-math math-inline">H_n x_\gamma H_n = H_n x_\nu H_n
 \subseteq I_{>\mu}</code>, and Step 1 becomes</p>
 <pre><code class="language-math math-display">  x_\mu H_n \;\subseteq\; \operatorname{span}_R\{ x_\mu T_{d(\mathfrak t)} : \mathfrak t \in \operatorname{Std}(\mu) \} + I_{>\mu}.</code></pre>
-<p><strong>Step 3: both sides.</strong> The anti-involution fixes <code class="language-math math-inline">x_\mu</code> (its sum is closed under
-inversion) and preserves <code class="language-math math-inline">I_{>\mu}</code>, so applying it gives the mirror statement
-<code class="language-math math-inline">H_n x_\mu \subseteq \operatorname{span}\{T_{d(\mathfrak s)}^* x_\mu\} + I_{>\mu}</code>. Now take
-<code class="language-math math-inline">a\, x_\mu\, b</code>. Expanding <code class="language-math math-inline">x_\mu b</code> by Step 2 gives terms
-<code class="language-math math-inline">a\, x_\mu T_{d(\mathfrak t)}</code> plus a term of <code class="language-math math-inline">I_{>\mu}</code>; expanding each
-<code class="language-math math-inline">a\, x_\mu</code> by the mirror statement and multiplying on the right by
-<code class="language-math math-inline">T_{d(\mathfrak t)}</code> gives terms
-<code class="language-math math-inline">T_{d(\mathfrak s)}^* x_\mu T_{d(\mathfrak t)} = m_{\mathfrak s \mathfrak t}</code> of shape
-<code class="language-math math-inline">\mu</code>, plus more of the ideal <code class="language-math math-inline">I_{>\mu}</code>. By the induction hypothesis
+<p><strong>Step 3: both sides.</strong> Three moves finish <code class="language-math math-inline">(\ast)</code>. The anti-involution fixes <code class="language-math math-inline">x_\mu</code> (its
+sum is closed under inversion), sends <code class="language-math math-inline">m_{\mathfrak s \mathfrak t}</code> to
+<code class="language-math math-inline">m_{\mathfrak t \mathfrak s}</code>, and preserves <code class="language-math math-inline">I_{>\mu}</code>.</p>
+<p><em>Row standard on the left, standard on the right.</em> Let <code class="language-math math-inline">\mathfrak s</code> be row standard and
+<code class="language-math math-inline">\mathfrak u</code> standard. By Step 2, <code class="language-math math-inline">x_\mu T_{d(\mathfrak s)}</code> is a combination of
+<code class="language-math math-inline">x_\mu T_{d(\mathfrak v)}</code> with <code class="language-math math-inline">\mathfrak v</code> standard plus an element of <code class="language-math math-inline">I_{>\mu}</code>, so
+<code class="language-math math-inline">T_{d(\mathfrak u)}^{*} x_\mu T_{d(\mathfrak s)}</code> is a combination of the
+<code class="language-math math-inline">m_{\mathfrak u \mathfrak v}</code> plus an element of <code class="language-math math-inline">I_{>\mu}</code>. Applying <code class="language-math math-inline">*</code> gives the same
+for <code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak u)}</code>.</p>
+<p><em>Row standard on both sides.</em> For <code class="language-math math-inline">\mathfrak s</code>, <code class="language-math math-inline">\mathfrak t</code> row standard, expand
+<code class="language-math math-inline">x_\mu T_{d(\mathfrak t)}</code> by Step 2 and multiply on the left by <code class="language-math math-inline">T_{d(\mathfrak s)}^{*}</code>:
+each resulting term <code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak u)}</code>, <code class="language-math math-inline">\mathfrak u</code>
+standard, is handled by the previous move, and <code class="language-math math-inline">I_{>\mu}</code> is an ideal. So
+<code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak t)} \in \mathcal M_{\ge\mu} + I_{>\mu}</code>.</p>
+<p><em>Arbitrary <code class="language-math math-inline">a\, x_\mu\, b</code>.</em> It is enough to take <code class="language-math math-inline">a = T_v</code> and <code class="language-math math-inline">b = T_w</code>. By Mathas's
+Lemma 3.9 on double cosets <span class="cite" data-keys="mathas1999">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mathas1999/">Mathas 1999</a>]</span>, <code class="language-math math-inline">T_v x_\mu T_w</code> is a combination of elements
+<code class="language-math math-inline">T_d\, x_\mu\, T_e</code> in which <code class="language-math math-inline">d</code> and <code class="language-math math-inline">e</code> are the shortest elements of their cosets of
+<code class="language-math math-inline">\mathfrak S_\mu</code>, on the left and on the right respectively (one factors <code class="language-math math-inline">v</code> and <code class="language-math math-inline">w</code> through <code class="language-math math-inline">\mathfrak S_\mu</code> and absorbs the
+<code class="language-math math-inline">\mathfrak S_\mu</code> parts into <code class="language-math math-inline">x_\mu</code>). Distinguished coset representatives are exactly
+the <code class="language-math math-inline">d(\mathfrak t)</code> of row-standard tableaux, so these elements are
+<code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak t)}</code> with <code class="language-math math-inline">\mathfrak s</code>, <code class="language-math math-inline">\mathfrak t</code> row
+standard, and the previous move applies. By the induction hypothesis
 <code class="language-math math-inline">I_{>\mu} \subseteq \mathcal M_{>\mu}</code>, which proves <code class="language-math math-inline">(\ast)</code> and with it the theorem.</p>
-<p>The Lean proof follows this route exactly: Step 1 is
-<code>MurphySpanningRight.xComp_mul_Tw_mem_spanStd_sup</code>, Step 2 is
-<code>GarnirCompositionSort.exists_garnirMatch</code> with <code>CompositionIdeal.exists_xComp_swap</code>, the
-induction <code class="language-math math-inline">(\ast)</code> is <code>MurphySpanning.mul_xComp_mul_mem_spanMurphy</code>, and the counting
-argument is <code>MurphyBasis.linearIndependent_murphyStarFamily</code>.</p>
+<p>In the Lean: Step 1 is <code>MurphySpanningRight.xComp_mul_Tw_mem_spanStd_sup</code>; Step 2 is
+<code>GarnirCompositionSort.exists_garnirMatch</code> with <code>CompositionIdeal.exists_xComp_swap</code>; the
+three moves of Step 3 are <code>MurphySpanning.left_mem</code>, <code>MurphySpanning.rowStd_mem</code>, and
+Lemma 3.9 (<code>CompositionDoubleCoset.mul_xComp_mul_mem</code>) inside
+<code>MurphySpanning.mul_xComp_mul_mem_spanMurphy</code>; the counting argument is
+<code>MurphyBasis.linearIndependent_murphyStarFamily</code>.</p>
 </div>
 <div class="fa-block fa-block-theorem" markdown="1">
 

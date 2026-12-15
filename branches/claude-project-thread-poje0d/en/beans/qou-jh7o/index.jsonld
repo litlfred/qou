@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise triviality of principal SU(2)-bundles over S^2 (lem:mi-sw-abelianisation-cartan item 1)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:22:55Z",
-  "dcterms:modified": "2026-12-11T20:22:55Z",
+  "dcterms:modified": "2026-12-14T23:39:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jh7o--formalise-triviality-of-principal-su2-bundles-over.md"
   },

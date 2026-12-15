@@ -9,8 +9,14 @@
   "dcterms:title": "q-Rogers pentagon: formalise the classical Rogers-Abel five-term identity for the real dilogarithm",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T21:12:32Z",
-  "dcterms:modified": "2026-12-11T21:12:32Z",
+  "dcterms:modified": "2026-12-14T23:39:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7xvp--q-rogers-pentagon-formalise-the-classical-rogers-a.md"
   },

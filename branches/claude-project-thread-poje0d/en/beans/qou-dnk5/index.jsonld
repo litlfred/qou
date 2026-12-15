@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-dnk5",
   "dcterms:title": "RC drain: colour-singlet-flavour-generator (agreement unreviewed)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:47:41Z",
-  "dcterms:modified": "2026-12-08T00:01:34Z",
+  "dcterms:modified": "2026-12-14T23:45:21Z",
   "dcterms:isPartOf": {
     "@id": "../qou-kmab/",
     "dcterms:identifier": "qou-kmab",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dnk5--rc-drain-colour-singlet-flavour-generator-agreemen.md"
   },
-  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in colour-singlet-flavour-generator.qa.json. lean.ref singlet_rescale is a scalar identity; items 1-2 only for n=3 elsewhere; items 3-4 unformalised. Fix: formalise items 1-4 for (K^3)^n, or narrow. Math fix: ask the owner on a card first."
+  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in colour-singlet-flavour-generator.qa.json. lean.ref singlet_rescale is a scalar identity; items 1-2 only for n=3 elsewhere; items 3-4 unformalised. Fix: formalise items 1-4 for (K^3)^n, or narrow. Math fix: ask the owner on a card first.\n\nReconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main. The block's latest FRESH proof-narrative-lean-equiv verdict in folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator.qa.json is: pass agent:independent-review-2026-12-11-b8 2026-12-11; scripts/result-completeness-ratchet.py on main @ba19585 reports no agreement or vacuity finding for it."
 }

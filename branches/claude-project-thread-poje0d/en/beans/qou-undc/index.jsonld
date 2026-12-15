@@ -9,8 +9,14 @@
   "dcterms:title": "KZPullbackGenerators n=3: parked alternatives B (construct substrate connection as KZ pull-back) and C (common conjugator for all lassos)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-03T22:42:44Z",
-  "dcterms:modified": "2026-12-03T22:42:44Z",
+  "dcterms:modified": "2026-12-14T23:38:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-undc--kzpullbackgenerators-n3-parked-alternatives-b-cons.md"
   },

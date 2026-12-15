@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-12-10T19:20:00Z",
-  "dcterms:modified": "2026-12-10T19:20:00Z",
+  "dcterms:modified": "2026-12-14T23:39:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ou7a--ingest-full-text-of-dilog-salvage-sources.md"
   },

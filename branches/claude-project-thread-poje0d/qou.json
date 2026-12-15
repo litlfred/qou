@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/c7c265182733a985c0f433de107387b73adb3834",
-  "sourceCommitSha": "c7c265182733a985c0f433de107387b73adb3834",
-  "sourceTree": "5693b2111ccce480694330b8353eaff78dde6dfd",
-  "sourceCommitAt": "2026-12-14T21:11:42Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/614a347cb9c9e3ca357fa828f814b35694faef42",
+  "sourceCommitSha": "614a347cb9c9e3ca357fa828f814b35694faef42",
+  "sourceTree": "eb2b969849f33b7355fb26f8238a6a26fac1d408",
+  "sourceCommitAt": "2026-12-14T22:49:34Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -1811,7 +1811,7 @@
       "title": "Strangler guard",
       "description": "Keep a finished strangler finished. Use when a commit or PR touches Lean or a ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on main, or when starting or closing a strangler migration (transcendental boundary, per-theorem transcendental, generic base ring, MathlibExt namespace, divided powers, Coev routing, local classical use, pre-transcription functor boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the change itself adds are reported, and refuses baseline growth.",
       "instructionsPath": "skills/local/strangler-guard.md",
-      "instructionLines": 193,
+      "instructionLines": 198,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -2170,7 +2170,7 @@
       "title": "One-Voice Style Guide — Author Voice Profile",
       "description": "Author voice profile and narrative style guide. Reference when authoring or editing prose. Pairs with `one-voice-audit` (mechanical sweep for status leaks, emoji, and Unicode crashes).",
       "instructionsPath": "skills/local/one-voice-style-guide.md",
-      "instructionLines": 726,
+      "instructionLines": 733,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -15877,7 +15877,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 33682,
+      "fileCount": 34003,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15943,7 +15943,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 15646,
+      "fileCount": 15715,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -16230,7 +16230,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 9445,
+      "fileCount": 9489,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -26374,8 +26374,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-poje0d",
-    "sha": "c7c265182733a985c0f433de107387b73adb3834",
+    "sha": "614a347cb9c9e3ca357fa828f814b35694faef42",
     "pr": "claude/project-thread-poje0d",
-    "run": "49393977567"
+    "run": "49412947631"
   }
 }

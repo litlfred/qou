@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-07T21:10:00Z",
-  "dcterms:modified": "2026-12-07T21:10:00Z",
+  "dcterms:modified": "2026-12-14T23:46:36Z",
   "dcterms:isPartOf": {
     "@id": "../qou-mfx1/",
     "dcterms:identifier": "qou-mfx1",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-djv9--one-nucleus-one-density-derive-a-single-nuclear.md"
   },
-  "dcterms:description": "Gaps 3, 6 (structural). One B_pred row uses three densities (Coulomb c=q₀², shell c=1, ladder c_fcc: 0.045/0.085/0.148 fm⁻³); c_fcc² carries π from packing, so no trace identity yields it. m_π/m_e is an independent datum. /mnt/project-files/units-analysis-2026-12-07/report.md F1–F3. Related qou-mbfv, conj:one-nuclear-density.\n\nDone when one density is derived and shared by Coulomb, shell and ladder, and either m_π is derived from (m_e, q₀) or declared a named length.\n\nSource: structural gap audit 2026-12-07 (thread \"Audit QOU for remaining structural gaps\"; doc https://claude.ai/artifact/P1Ajfn69jUYY4i5jsLomqk), read on main afc93dfbd. Owner 2026-12-07 21:02Z: \"Make sure there's an agent dispatch to try to address these gaps and that they are in a milestone, one of the existing ones\"."
+  "dcterms:description": "Gaps 3, 6 (structural). One B_pred row uses three densities (Coulomb c=q₀², shell c=1, ladder c_fcc: 0.045/0.085/0.148 fm⁻³); c_fcc² carries π from packing, so no trace identity yields it. m_π/m_e is an independent datum. /mnt/project-files/units-analysis-2026-12-07/report.md F1–F3. Related qou-mbfv, conj:one-nuclear-density.\n\nDone when one density is derived and shared by Coulomb, shell and ladder, and either m_π is derived from (m_e, q₀) or declared a named length.\n\nSource: structural gap audit 2026-12-07 (thread \"Audit QOU for remaining structural gaps\"; doc https://claude.ai/artifact/P1Ajfn69jUYY4i5jsLomqk), read on main afc93dfbd. Owner 2026-12-07 21:02Z: \"Make sure there's an agent dispatch to try to address these gaps and that they are in a milestone, one of the existing ones\".\n\n## 2026-12-14 — reconciled (milestone drain batch E, session https://claude.ai/code/session_01Qmmkt5DCoqzswwWafzPcYV)\nProgress not recorded here before: PR #13222 merged 2026-12-11 (Lean QOU/Nuclear/OneDensityOneLength.lean; probe; audit docs/audits/2026-12-07-one-density-one-length.md). m_π is a named length (N47). Owner card 2026-12-07 02:12Z kept production on three coefficients with a one-density Conditional column. Open: one density derived and shared in production. Stays todo."
 }

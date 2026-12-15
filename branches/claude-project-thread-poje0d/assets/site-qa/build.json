@@ -1,4 +1,9 @@
 {
  "$schema": "site-build-qa/v1",
- "findings": []
+ "findings": [
+  {
+   "check": "coverage",
+   "detail": "en/folio-assistant-core/glossary/ (folio-assistant-core declares `glossary`)"
+  }
+ ]
 }

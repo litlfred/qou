@@ -97,13 +97,7 @@ on the three strands <code class="language-math math-inline">3k+1, 3k+2, 3k+3</c
 constant along each cycle, and any two strands with the same index are at most
 two steps apart along the cycle. So the cycles are exactly its level sets, and
 it takes the <code class="language-math math-inline">A + 1</code> values <code class="language-math math-inline">0, 1, \dots, A</code>.</p>
-<p>The Lean proves this for every <code class="language-math math-inline">A</code>. It builds the signed word from the block
-and interface data and shows its generators are those above (<code>signedWord_gens</code>).
-It computes the permutation in closed form by the induction just described
-(<code>run_wordGens</code>), proves that two strands share a cycle exactly when they share
-the index (<code>sameOrbit_iff</code>, and for the signed word of any flavour sequence
-<code>signedWord_sameOrbit_iff</code>), and counts the cycles: the quotient of the <code class="language-math math-inline">3A</code>
-strands by "same cycle" has <code class="language-math math-inline">A + 1</code> elements (<code>orbit_count</code>).</p>
+<p>This holds for every <code class="language-math math-inline">A</code>. The signed word built from the block and interface data has the generators above; the induction just described gives its permutation in closed form; two strands share a cycle exactly when they share the index, also for the signed word of any flavour sequence; and so the quotient of the <code class="language-math math-inline">3A</code> strands by "same cycle" has <code class="language-math math-inline">A + 1</code> elements.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 

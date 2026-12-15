@@ -9,8 +9,14 @@
   "dcterms:title": "Doob transform of the W_lambda bond transfer matrix: spectral gap as correlation length for the binding connected part",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T09:19:02Z",
-  "dcterms:modified": "2026-12-04T09:19:02Z",
+  "dcterms:modified": "2026-12-14T23:38:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m1js--doob-transform-of-the-w-lambda-bond-transfer-matri.md"
   },

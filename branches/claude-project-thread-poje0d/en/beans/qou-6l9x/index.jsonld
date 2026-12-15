@@ -9,8 +9,14 @@
   "dcterms:title": "Macdonald hook telescope: prove the integer-level identity Z_n(Q^r) = ((1-Q^r)/(1-Q))^n",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:59:29Z",
-  "dcterms:modified": "2026-12-11T20:59:29Z",
+  "dcterms:modified": "2026-12-14T23:38:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6l9x--macdonald-hook-telescope-prove-the-integer-level-i.md"
   },

@@ -9,8 +9,14 @@
   "dcterms:title": "Prove or refute conj:color-elliptic-monodromy",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:30:03Z",
-  "dcterms:modified": "2026-12-07T23:30:03Z",
+  "dcterms:modified": "2026-12-14T23:38:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-we5y--prove-or-refute-conjcolor-elliptic-monodromy.md"
   },

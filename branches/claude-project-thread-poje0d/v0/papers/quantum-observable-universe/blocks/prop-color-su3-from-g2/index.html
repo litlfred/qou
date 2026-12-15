@@ -90,7 +90,7 @@ and the attempt to connect the two --- the bridge group
 <code class="language-math math-inline">S_4 \subset S_5 \cap \mathrm{PSL}(2,7)</code> carrying local Fano data from the
 Bring surface to the Klein quartic --- is refuted below.</em></p>
 <blockquote>
-<p><strong>Scope.</strong> Two steps are machine-checked. First, in the Frobenius--Schur
+<p><strong>Scope.</strong> Two steps are proved in full. First, in the Frobenius--Schur
 singlet count for <code class="language-math math-inline">\mathrm{Sym}^2</code> <span class="cite" data-keys="frobenius-schur1906">[<a href="../../../../../en/folio-assistant-core/bibliography/references/frobenius-schur1906/">Frobenius and Schur 1906</a>]</span>, taken as the
 model, a three-dimensional object that passes the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate
 contains a complex-type irreducible. Second, the Günaydin--Gürsey colour
@@ -100,7 +100,7 @@ bilinear pairing, so <code class="language-math math-inline">\mathbf{3} \not\con
 collineations to <code class="language-math math-inline">G_2</code> (a standard input), the <code class="language-math math-inline">S_4</code> bridge facts, the
 competitor pencil, the marked-pair exclusion and the
 <code class="language-math math-inline">\mathrm{PSL}(2,7)</code> character data --- is established by the arguments of the
-proof and by exact-arithmetic computation, not in Lean.</p>
+proof and by exact-arithmetic computation.</p>
 </blockquote>
 <p><strong>The <code class="language-math math-inline">S_4</code> bridge mechanism.</strong>
 The Bring surface <code class="language-math math-inline">\Sigma_4</code> (genus 4) has automorphism group <code class="language-math math-inline">S_5</code>.
@@ -233,10 +233,11 @@ saying which.</p>
 Computationally verified:
 the group <code class="language-math math-inline">\mathrm{PSL}(2,7) \cong \mathrm{GL}(3, \mathbb{F}_2)</code> has
 6 conjugacy classes and 6 irreducible representations of dimensions</p>
-<p><a id="eq:psl27-irreps"></a></p>
-<pre><code class="language-math math-display">\{1, 3, \bar{3}, 6, 7, 8\},
+<div class="fa-tex"><a id="eq:psl27-irreps"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/eightfold-way/rendered/color-su3-from-g2-0.svg" alt="\begin{equation}\label{eq:psl27-irreps}
+  \{1, 3, \bar{3}, 6, 7, 8\},
   \qquad
-  \sum d_i^2 = 1 + 9 + 9 + 36 + 49 + 64 = 168 = |\mathrm{PSL}(2,7)|.</code></pre>
+  \sum d_i^2 = 1 + 9 + 9 + 36 + 49 + 64 = 168 = |\mathrm{PSL}(2,7)|.
+\end{equation}" loading="lazy"></div>
 <p>The physical interpretation:</p>
 <table>
 <thead>

@@ -9,8 +9,14 @@
   "dcterms:title": "Conjecture conj:ch4-lp-dual-binding: prove the S4-symmetric ordering minimises Phi_1 for CH4",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:44:05Z",
-  "dcterms:modified": "2026-12-07T23:44:05Z",
+  "dcterms:modified": "2026-12-14T23:38:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5mbg--conjecture-conjch4-lp-dual-binding-prove-the-s4-sy.md"
   },

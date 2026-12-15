@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:29:41Z",
-  "dcterms:modified": "2026-12-07T23:29:41Z",
+  "dcterms:modified": "2026-12-14T23:38:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ga2i--drain-predicted-spectra-result-completeness-backlo.md"
   },

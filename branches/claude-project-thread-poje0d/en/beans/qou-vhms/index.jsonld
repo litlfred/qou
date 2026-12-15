@@ -9,8 +9,14 @@
   "dcterms:title": "Toffoli LP stability: derive the Gram matrix from the Markov trace, Hecke *-Gram positivity, exact q_c",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T21:21:02Z",
-  "dcterms:modified": "2026-12-11T21:21:02Z",
+  "dcterms:modified": "2026-12-14T23:39:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vhms--toffoli-lp-stability-derive-the-gram-matrix-from-t.md"
   },

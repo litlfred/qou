@@ -80,35 +80,36 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:quaternionic-spectral-resolvents">en/quantum-observable-universe/#def:quaternionic-spectral-resolvents</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition</span> <strong>Quaternionic spectral resolvents.</strong> Let <code class="language-math math-inline">\mathcal{S}</code> denote Bring's surface (<a href="../../../../../en/quantum-observable-universe/#def:brings-surface">Bring's surface</a>). Let <code class="language-math math-inline">q\in\mathbb{C}</code> with <code class="language-math math-inline">0&#x3C;\lvert q\rvert\le 1</code>, and set <code class="language-math math-inline">r=-\ln\lvert q\rvert</code> so that <code class="language-math math-inline">\lvert q\rvert=e^{-r}</code>. Write <code class="language-math math-inline">\mathbf{i},\mathbf{j},\mathbf{k}</code> for the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-su2-basis">standard basis</a> of <code class="language-math math-inline">\mathrm{Im}\mathbb{H}</code>. Using the Lusztig <code class="language-math math-inline">q</code>-exponential and <code class="language-math math-inline">q</code>-logarithm,</p>
-<p><a id="eq:q-exp"></a></p>
-<pre><code class="language-math math-display">\exp_q(x)= \sum_{n=0}^{\infty}\frac{x^n}{[n]_q!},
+<div class="fa-tex"><a id="eq:q-exp"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/quaternionic-spectral-resolvents-0.svg" alt="\begin{equation}\label{eq:q-exp}
+  \exp_q(x)= \sum_{n=0}^{\infty}\frac{x^n}{[n]_q!},
   \qquad
-  \ln_q(1+x)= \sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^n}{[n]_q},</code></pre>
+  \ln_q(1+x)= \sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^n}{[n]_q},
+\end{equation}" loading="lazy"></div>
 <p>define the <strong><dfn class="defterm" id="term-quaternionic-spectral-resolvents">quaternionic spectral resolvents</dfn></strong> <code class="language-math math-inline">\omega_k\colon\mathcal{S}\to J^\infty E</code> by</p>
-<p><a id="eq:omega-0"></a><a id="eq:omega-1"></a><a id="eq:omega-2"></a><a id="eq:omega-3"></a></p>
-<pre><code class="language-math math-display">\begin{align}
-  \omega_0 &#x26;= 
+<div class="fa-tex"><a id="eq:omega-0"></a><a id="eq:omega-1"></a><a id="eq:omega-2"></a><a id="eq:omega-3"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/quaternionic-spectral-resolvents-1.svg" alt="\begin{align}
+  \omega_0 &amp;= 
     \Bigl(\tfrac{1}{\sqrt{5}}\!\sum_{j=0}^{4}x_j\Bigr)
     \ln_q(1+r)
-    &#x26;&#x26;\text{(uncertainty),}
-    \\[4pt]
-  \omega_1 &#x26;= 
+    &amp;&amp;\text{(uncertainty),}
+    \label{eq:omega-0}\\[4pt]
+  \omega_1 &amp;= 
     \frac{\mathbf{i}}{\ln_q(1+r)}
     \Bigl(\tfrac{1}{\sqrt{5}}\!\sum_{j=0}^{4}\zeta^{j}x_j+i\Bigr)
-    &#x26;&#x26;\text{(space-like),}
-    \\[4pt]
-  \omega_2 &#x26;= 
+    &amp;&amp;\text{(space-like),}
+    \label{eq:omega-1}\\[4pt]
+  \omega_2 &amp;= 
     \mathbf{j}
     \Bigl(\tfrac{1}{\sqrt{5}}\!\sum_{j=0}^{4}\zeta^{2j}x_j+i\Bigr)
     \bigl(\exp_q(r)-1\bigr)
-    &#x26;&#x26;\text{(time-like),}
-    \\[4pt]
-  \omega_3 &#x26;= 
+    &amp;&amp;\text{(time-like),}
+    \label{eq:omega-2}\\[4pt]
+  \omega_3 &amp;= 
     \mathbf{k}
     \Bigl(\tfrac{1}{\sqrt{5}}\!\sum_{j=0}^{4}\zeta^{3j}x_j+i\Bigr)
     \bigl(\exp_q(r)-1\bigr)
-    &#x26;&#x26;\text{(time-like).}
-\end{align}</code></pre>
+    &amp;&amp;\text{(time-like).}
+    \label{eq:omega-3}
+\end{align}" loading="lazy"></div>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 

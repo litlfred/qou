@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise Schur–Weyl commutant on (K^3)^{⊗3} (instance of SchurWeylCommutant)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T22:09:34Z",
-  "dcterms:modified": "2026-12-13T22:09:34Z",
+  "dcterms:modified": "2026-12-14T23:39:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-apwi--formalise-schurweyl-commutant-on-k33-instance-of-s.md"
   },

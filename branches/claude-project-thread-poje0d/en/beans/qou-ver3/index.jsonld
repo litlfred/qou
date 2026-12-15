@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ver3",
+  "dcterms:title": "Lean the FCC ball site-sum O(A) bound (FccBallSiteSumBound)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-14T23:09:38Z",
+  "dcterms:modified": "2026-12-14T23:09:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ver3--lean-the-fcc-ball-site-sum-o-a-bound.md"
+  },
+  "dcterms:description": "The proposition `prop:fcc-site-sum-ball-limit` (issue #14462) is proved in prose. Its Lean,\n`QOU/Transcendental/Nuclear/FccBallCoulombLimit.lean`, proves the limit `c_E(A) → c_fcc` and the\n`A^(−2/3)` rate from the bound `|S_A − (3/5)A²/ρ_A| ≤ K·A`, which is the premise class\n`FccBallSiteSumBound` (no instance). Owner card 2026-12-14 chose this split.\n\nNeeded for an instance: (1) Newton's shell theorem / the uniform-ball energy (3/5)Q²/R in Mathlib terms;\n(2) the cell (rhombic dodecahedron) facts: volume 2, circumradius 1, cubic symmetry, and the vanishing\nof the quadratic term of a harmonic average; (3) the shell estimate. Also open: the A^(−2/3) coefficient\n5M/3 (FCC Wigner-lattice Madelung constant), which needs the surface term to be o(A).\n\n## Done when\n`FccBallSiteSumBound` has a sorry-free instance with no measured input, and the block's status note says so."
+}
