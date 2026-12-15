@@ -3,14 +3,13 @@ The proposal is that the Frobenius–Hopf :refterm[aether]{#aether} $A$ in $\mat
 ### The four constraints
 
 **Constraint (G-1) — $G$-isotypic decomposition.**
-The aether $A$ decomposes as a direct sum of $G$-isotypic components:
+The aether $A$ decomposes as a direct sum of $G$-isotypic components, one for each irreducible representation $(j, y)$ of $G = \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ that occurs:
 
 $$
-  A \;=\; A^{(\gamma)} \;\oplus\; A^{(W^+)} \;\oplus\; A^{(W^-)}
-  \;\oplus\; A^{(Z)} \;\oplus\; A^{(H)} \;\oplus\; A^{(\rm matter)}
+  A \;=\; A^{(W)} \;\oplus\; A^{(B)} \;\oplus\; A^{(H)} \;\oplus\; A^{(\rm matter)},
 $$
 
-where each $A^{(X)}$ carries a unique irreducible representation of $G$. See [Table 1](#tbl:g-action-on-aether-table1-data).
+with $A^{(W)}$ the adjoint $(1, 0)$, $A^{(B)}$ the trivial $(0, 0)$ and $A^{(H)}$ the doublet $(\tfrac12, \tfrac12)$. The $W^+$ and $W^-$ are the $T^{+}$ and $T^{-}$ weight lines of $A^{(W)}$, and $W^3$ is its $T^3 = 0$ line. The photon and the $Z$ are **not** $G$-isotypic: they are the two orthogonal mixtures of the $W^3$ line and $A^{(B)}$, $\gamma = \sin\theta_W\,W^3 + \cos\theta_W\,B$ and $Z = \cos\theta_W\,W^3 - \sin\theta_W\,B$, and become separate only after the Higgs vacuum of (G-3) breaks $G$ to $\mathrm{U}(1)_{\rm em}$. See [Table 1](#tbl:g-action-on-aether-table1-data).
 
 **Constraint (G-2) — Per-host $q$-dimension assignment.**
 The categorical $q$-dimension of each component is determined by its torus-link host:
@@ -55,7 +54,7 @@ The idempotent factors through the monoidal unit: $e_H = \varrho_\Phi \circ \big
 Writing
 $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ as $\dim_q$ of the image of $e_{\rm sym}^{\rm EW}$ on $A^{(W^+)} \oplus A^{(W^-)} \oplus A^{(Z)}$ times $\dim_q(e_H \cdot A^{(H)})$, and then multiplying the per-host dimensions, is not justified, for two reasons.
 
-1. *$q$-dimension is additive over direct sums and multiplicative over tensor products.* (G-1) makes $A^{(W^+)}$, $A^{(W^-)}$, $A^{(Z)}$ and $A^{(H)}$ direct summands of $A$, so the $q$-dimension of their direct sum is the sum of the per-host values, not their product.
+1. *$q$-dimension is additive over direct sums and multiplicative over tensor products.* $A^{(W^+)}$, $A^{(W^-)}$, $A^{(Z)}$ and $A^{(H)}$ are direct summands of $A$ as modules over the coefficient ring, so the $q$-dimension of their direct sum is the sum of the per-host values, not their product.
 2. *The trace of a composite of idempotents is not in general a product of traces.* If $e_{\rm sym}^{\rm EW}$ and $e_H$ are idempotents of $A$ supported on the orthogonal summands of (G-1), then $e_{\rm sym}^{\rm EW} \cdot e_H = 0$. A non-zero value of $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ therefore needs the two idempotents to act on different tensor factors, which (G-1) does not supply.
 
 The corpus does not settle which object is meant. Two readings are recorded, and neither is selected.
