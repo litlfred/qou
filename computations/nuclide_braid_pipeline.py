@@ -62,9 +62,21 @@ from _precision import set_compute_dps  # noqa: E402
 sys.path.insert(0, str(HERE))
 
 # h = ℏ_q at q_0, and the q_0 value (for recording the coupling weights).
-_QPIN = json.loads((_pb.witness_path("q-pinning-50-digit.witness.json", HERE)).read_text())
-Q0_STR = _QPIN["derived_50_digit"]["q"]
-H_STR = _QPIN["derived_50_digit"].get("hbar_q") or _QPIN["derived_50_digit"].get("h")
+# The proton pin (owner ruling 2026-11-28) through q_parameter; it read the
+# muon pin witness directly. QOU_Q0_ANCHOR=muon switches it. h is
+# ℏ_q = 1 − 1/q0, the `hbar_q` the pin witness recorded.
+from q_parameter import q_str  # noqa: E402
+Q0_STR = q_str(50)
+
+
+def _hbar_q_str() -> str:
+    import mpmath as _mp
+    with _mp.workdps(60):
+        q = _mp.mpf(Q0_STR)
+        return _mp.nstr(1 - 1 / q, 50)
+
+
+H_STR = _hbar_q_str()
 
 
 def sanitize_nan(val):
@@ -199,8 +211,8 @@ def main() -> int:
         })
         if (idx + 1) % 10 == 0 or idx == len(shapes) - 1:
             el = time.time() - t0
-            print(f"    [{idx + 1}/{len(shapes)}] {el:.1f}s  tr_M(partial)={float(total):.8f}")
-    total = float(total)
+            print(f"    [{idx + 1}/{len(shapes)}] {el:.1f}s  tr_M(partial)={mp.nstr(total, 10)}")
+    total = mp.nstr(total, 50 if use_mp else 17)
 
     witness = {
         "engine": "nuclide_braid_pipeline",
@@ -243,7 +255,7 @@ def main() -> int:
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
     out.write_text(json.dumps(sanitize_nan(witness), indent=2) + "\n")
-    print(f"  tr_M = {total:.10f}   ({time.time() - t0:.1f}s, "
+    print(f"  tr_M = {total[:14]}   ({time.time() - t0:.1f}s, "
           f"{len(per_partition)}/{len(shapes)} partitions"
           f"{f', {skipped} skipped' if skipped else ''})")
     print(f"  wrote {out.name}  (⋈_K witnessed: {len(kappa)} interfaces)")

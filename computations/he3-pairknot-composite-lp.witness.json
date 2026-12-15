@@ -1,10 +1,10 @@
 {
   "engine": "scipy+mpmath",
-  "engineVersion": "mpmath 1.4.1; numpy 2.5.3",
-  "computedAt": "2026-11-20T20:01:36.361342+00:00",
+  "engineVersion": "mpmath 1.3.0; numpy 2.5.3",
+  "computedAt": "2026-12-15T14:32:13.726545+00:00",
   "computation": "he3-pairknot-composite-lp",
   "scriptFile": "he3_pairknot_composite_lp_probe.py",
-  "scriptHash": "74c126e5c31c",
+  "scriptHash": "9ee944d4d6fd",
   "contentBlock": "def:coulomb-charge",
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-06-18-he3-tower-charge-asymmetry-and-pairknot.md",
@@ -12,7 +12,7 @@
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
     "lp_backend": "clarabel-mpfr @ 167 bits",
-    "n_target_proton": "0.62932840220292191816534574677848592760021940063436",
+    "n_target_proton": "0.62932840220292191816534574677848592760021940063437",
     "nf_basis": [
       "γ",
       "σ₀",
@@ -23,54 +23,75 @@
     ]
   },
   "x_star": [
-    -266534.5870652097,
-    227610.17670502706,
-    227610.17670502706,
-    -186901.3568653912,
-    -186901.3568653912,
+    -266534.5870652098,
+    227610.17670502712,
+    227610.17670502712,
+    -186901.35686539122,
+    -186901.35686539122,
     185117.5767143402
   ],
   "x_star_str": [
-    "-266534.5870652097166154231755194006288505035216128006",
-    "227610.1767050270537264784062898651158015257576378816",
-    "227610.1767050270537264784062898651158015257576381619",
-    "-186901.3568653911900891942728457427911655645230227983",
-    "-186901.3568653911900891942728457427911655645230229637",
-    "185117.5767143401922628549086311559795785810523825168"
+    "-266534.5870652097892566596793194612501705163037374163",
+    "227610.1767050271228410851707130653367405690955062442",
+    "227610.1767050271228410851707130653367405690955067991",
+    "-186901.3568653912177745010289476880467055864054660921",
+    "-186901.3568653912177745010289476880467055864054662098",
+    "185117.5767143401820454095611344534485864785238760763"
   ],
-  "gap_recomputed_str": "-9.3548549078196278994198359962549333229020037039163e-44",
-  "residual_primal_str": "-1.9802456447537718447727235557304429981807035421416e-42",
-  "residual_dual_str": "1.8866970956755755657785251957678936649516835051024e-42",
-  "y0_star": 1.6567368681454416e-45,
+  "gap_recomputed_str": "-8.551016222948153803791254474937411401551577771898432768e-44",
+  "residual_primal_str": "-1.978479747316349269129012510270702723061078411250222101e-42",
+  "residual_dual_str": "1.892969585086867731091099965521328609045562633531237774e-42",
+  "y0_star": -1.1492662158357584e-45,
   "y_star": [
     1.0,
-    3.3106478086706926e-47,
-    3.3106478086706926e-47,
-    1.1106897003978768e-47,
-    1.1106897003978768e-47,
-    1.2715044775578725e-47
+    3.3106478086707023e-47,
+    3.3106478086707023e-47,
+    1.1106897003978773e-47,
+    1.1106897003978773e-47,
+    1.271504477557877e-47
   ],
   "active_set": [
     0
   ],
-  "primal_obj": -8.730581543273159e-44,
-  "dual_obj": 1.042631566100644e-45,
-  "duality_gap": 8.834844699883224e-44,
+  "primal_obj": -8.642393850916864e-44,
+  "dual_obj": -7.232658713177163e-46,
+  "duality_gap": 8.570067263785093e-44,
+  "y0_star_str": "-1.1492662158357583673856737656929033820631848121665e-45",
+  "y_star_str": [
+    "1.0000000000000000000000000000000000000000000015463",
+    "3.3106478086707023236812176859291437412441232385295e-47",
+    "3.3106478086707023236812176859291437412441232377098e-47",
+    "1.1106897003978773156967034921015015137543950154749e-47",
+    "1.1106897003978773156967034921015015137543950154167e-47",
+    "1.271504477557876812838628036699492211432253970948e-47"
+  ],
+  "primal_obj_str": "-8.6423938509168640231990266663416073091490219859437e-44",
+  "dual_obj_str": "-7.2326587131771621280497533025593493125652672426999e-46",
+  "duality_gap_str": "8.5700672637850924019185291333160138160233693135167e-44",
   "data": {
     "lp_proton": {
-      "y0_star": 1.6567368681454416e-45,
+      "y0_star": -1.1492662158357584e-45,
       "y_star": [
         1.0,
-        3.3106478086706926e-47,
-        3.3106478086706926e-47,
-        1.1106897003978768e-47,
-        1.1106897003978768e-47,
-        1.2715044775578725e-47
+        3.3106478086707023e-47,
+        3.3106478086707023e-47,
+        1.1106897003978773e-47,
+        1.1106897003978773e-47,
+        1.271504477557877e-47
+      ],
+      "y0_star_str": "-1.1492662158357583673856737656929033820631848121665e-45",
+      "y_star_str": [
+        "1.0000000000000000000000000000000000000000000015463",
+        "3.3106478086707023236812176859291437412441232385295e-47",
+        "3.3106478086707023236812176859291437412441232377098e-47",
+        "1.1106897003978773156967034921015015137543950154749e-47",
+        "1.1106897003978773156967034921015015137543950154167e-47",
+        "1.271504477557876812838628036699492211432253970948e-47"
       ],
       "active_set": [
         0
       ],
-      "self_conjugate_y_sum": 2.2213794007957536e-47,
+      "self_conjugate_y_sum": 2.2213794007957545e-47,
       "chirality_y_sum": 1.0,
       "feasible": true,
       "degenerate": true
@@ -85,15 +106,15 @@
     "coulomb_ratio_residual": "2.26392e-72",
     "pp_pairknot": {
       "Q_pp": 1,
-      "B_pp_strong_MeV": "2.12836094576",
-      "coulomb_reduction_MeV": "0.221272300252",
-      "fraction_of_split_covered": "0.289699267153",
+      "B_pp_strong_MeV": "0.434439378944",
+      "coulomb_reduction_MeV": "0.0451659296279",
+      "fraction_of_split_covered": "0.0591331888294",
       "cited_from": "charge-coulomb-tn3he-derived.witness.json"
     },
     "spurious_tower_asymmetry_MeV": "1.16501862315",
-    "charge_coulomb_witness_qrepin_drift": "1.46776e-17",
+    "charge_coulomb_witness_qrepin_drift": "3.22706e-31",
     "charge_coulomb_witness_stale": false,
-    "stale_note": "charge-coulomb-tn3he-derived.witness.json is current (drift 1.47e-17); refreshed in PR #2478."
+    "stale_note": "charge-coulomb-tn3he-derived.witness.json is current (drift 3.23e-31); refreshed in PR #2478."
   },
   "assertions": [
     {
@@ -115,7 +136,7 @@
       "computed": 1,
       "expected": 1,
       "tolerance": 0,
-      "note": "ratio·B_pp reproduces charge_coulomb_tn3he_derived dHe (Q_pp=+1) to 1.47e-17 at current q0 (witness refreshed in PR #2478)"
+      "note": "ratio·B_pp reproduces charge_coulomb_tn3he_derived dHe (Q_pp=+1) to 3.23e-31 at current q0 (witness refreshed in PR #2478)"
     },
     {
       "name": "pairknot_correct_sign_vs_spurious",
@@ -126,13 +147,13 @@
     },
     {
       "name": "magnitude_open_partial_not_closed",
-      "computed": 1,
+      "computed": 0,
       "expected": 1,
       "tolerance": 0,
-      "note": "31% covered — right order, partial, residual is the open (forbidden-to-fit) brane-pairing invariant"
+      "note": "5.91% covered (needs 10-100%); was 31% on the pre-2026-09-05 grouped word. Residual is the open (forbidden-to-fit) brane-pairing invariant"
     }
   ],
-  "allPassed": true,
+  "allPassed": false,
   "provenance": [
     "pyhecke.gram (NF basis, Frobenius Gram)",
     "lp_dual_solver.solve_operator_selection_lp",
@@ -142,8 +163,8 @@
     "charge-coulomb-tn3he-derived.witness.json (31%, B_pp — cited)",
     "he3-tower-charge-asymmetry.witness.json (spurious Δtower)"
   ],
-  "scriptCommitSha": "e81e6204c34f35c49818a444ba147161b6444687",
-  "commitSha": "928351a9f34d7ebe2dde64b891c5a7e8857259ad",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
+  "commitSha": "38f722b61273154b642ef4de8790819136448cea",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
