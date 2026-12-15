@@ -218,7 +218,7 @@ def main() -> int:
         "single_wrap_beats_typed_crossings",
         computed=abs(q_pred - q_codata),
         expected=0.0,
-        tolerance=float(abs(q_pred_tc - q_codata)),
+        tolerance=fmt(abs(q_pred_tc - q_codata)),  # computed bound: carry the mpf (bean qou-hytc)
     )
 
     # Route every remaining `out` key onto the builder via the

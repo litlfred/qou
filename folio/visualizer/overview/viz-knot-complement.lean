@@ -4,7 +4,7 @@
 **Sibling-resolution stub** for content block
 [`def:viz-knot-complement`](viz-knot-complement.md).  The buildable
 formalisation lives in
-[`QOU/KnotComplement.lean`](../../quantum-observable-universe/lean/QOU/KnotComplement.lean)
+[`QOU/KnotComplement.lean`](../../quantum-observable-universe/lean/QOU/BraidsAndKnots/KnotComplement.lean)
 and is compiled by `lake build QOU` via direct
 `import QOU.KnotComplement` (intentionally not pulled into the
 `QOU.lean` umbrella, since it carries pure data — same opt-out

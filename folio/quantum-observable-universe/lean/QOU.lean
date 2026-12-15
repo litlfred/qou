@@ -2517,6 +2517,7 @@ import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PhotonBraidedConjecture
 import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
+import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
@@ -3082,6 +3083,7 @@ import QOU.MassTheory.SkeinPndQuartic
 import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
+import QOU.Transcendental.MassTheory.LatticeLocalCLT
 import QOU.Transcendental.MassTheory.HeckePairTracesReal
 import QOU.Transcendental.MassTheory.HornRepackReal
 import QOU.Transcendental.MassTheory.HyperbolicConformalAngle
