@@ -1,6 +1,7 @@
 {
   "$schema": "qou-figure-index/v1",
   "records": [
+    "affine-causal-cone.provenance.json",
     "braid-closure-electron.provenance.json",
     "facet-split-net-depth2.provenance.json",
     "lrd-throat.provenance.json",
