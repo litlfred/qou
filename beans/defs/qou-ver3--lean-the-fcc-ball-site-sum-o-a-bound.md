@@ -2,14 +2,14 @@
 # qou-ver3
 $schema: bean/1.0.0
 title: 'Lean the FCC ball site-sum O(A) bound (FccBallSiteSumBound)'
-status: todo
+status: in-progress
 type: task
 tags:
     - lean
     - observations
     - coulomb
 created_at: 2026-12-14T23:09:38Z
-updated_at: 2026-12-14T23:09:38Z
+updated_at: 2026-12-15T13:30:00Z
 ---
 
 The proposition `prop:fcc-site-sum-ball-limit` (issue #14462) is proved in prose. Its Lean,
@@ -24,3 +24,13 @@ of the quadratic term of a harmonic average; (3) the shell estimate. Also open: 
 
 ## Done when
 `FccBallSiteSumBound` has a sorry-free instance with no measured input, and the block's status note says so.
+
+## Progress 2026-12-15 (branch claude/project-thread-cdm2aq)
+Instance done on the branch, sorry-free, axioms propext/Classical.choice/Quot.sound, per-theorem audit
+debt 0: `FccBallSiteSumBound ℝ π (1/√m)` in `QOU/Transcendental/Nuclear/FccBallSiteSumBound.lean`
+(`fccBall_siteSum_bound`, K = 5(52·17·32⁴ + 740π)). Route (owner card 2026-12-15, cube cross): Newton's
+ball potential (`NewtonBallPotential.lean`), cube cross as a measure (`FccCubeCrossMeasure.lean`), pair
+multipole (`FccPairMultipole.lean`, Core `FccCrossMultipole.lean` with the exact 19/480 term), shell
+count (Core `FccLatticeSum.lean`). Block status note updated. Waiting on the owner's go for the math PR;
+complete this bean when it merges. Still open, separately: the A^(−2/3) coefficient 5M/3.
+
