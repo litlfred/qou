@@ -231,7 +231,7 @@ For any trial response y, 2⟨y, f⟩ − ⟨y, (H − λ₀)y⟩ is a lower bou
 - **m = 1 basis.** The trial basis is s ξ^i η^{2j+1} e^{−aξ} with s = √((ξ²−1)(1−η²)), on which the centrifugal terms cancel exactly.
 - **From trial to exact.** C5.3a's E_tot and ‖|r|∇δ‖ carry the bounds over to the exact state.
 
-| R (a₀) | W_∥ | W_⊥/R² | Δ(1/2μ_∥) (E_h⁻¹ units) | Δ(1/2μ_⊥) |
+| R (a₀) | W_∥ | W_⊥/R² | Δ(1/2μ_∥) (a.u.) | Δ(1/2μ_⊥) (a.u.) |
 |---|---|---|---|---|
 | 3/2 | [0.080324, 0.081346] | [0.011982, 0.012221] | [−9.651e-8, −9.530e-8] | [−1.450e-8, −1.422e-8] |
 | 2 | [0.0866019, 0.0867527] | [0.0188694, 0.0189241] | [−1.02926e-7, −1.02747e-7] | [−2.2452e-8, −2.2387e-8] |
