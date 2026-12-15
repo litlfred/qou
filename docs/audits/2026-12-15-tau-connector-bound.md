@@ -88,3 +88,17 @@ power at q0) or of the twist at much larger degree. Neither is derived; no candi
 | generation 4 | L⁵R | s000 | 3.296902 |
 So under the volume rule m_τ/m_μ = 2.98912/2.02988 = 1.473 exactly-up-to-census (bound was 2).
 Volumes grow sublinearly in the word length, which strengthens the negative.
+
+## Per-generation partition functions (PREREG computations/probes/generation_partition_functions, run once)
+Owner: "each generation has derivable paritition function for scales?"; "all".
+| rule | m_τ/m_μ at q0 | over 1 < q ≤ 2 | verdict |
+|---|---|---|---|
+| A1 full cone ℕ² (C = ħ⁻² for every generation) | 1.473 | 1.473 (q-free) | fail |
+| A2 fundamental domain ℕ² \ M_k ℕ² | 1.698 | 1.68–1.73 | fail |
+| B state sum, leading order (= census volumes) | 1.473 | q-free | fail |
+| C Hecke level 2g, all partitions | 1.009 | 1.00–1.31 | fail |
+| C Hecke level 2g, ≤ 2 rows | 0.314 | 0.31–0.32 | fail |
+Measured 16.82. Structural reading: the cone of every connector is the same ℕ² (two Jackson
+directions, so ħ⁻² for every generation); its fundamental domain and the level-2g Plancherel sums move
+the scale by O(1), never by a factor ~10. None of the three derivable partition functions supplies a
+per-generation scale.
