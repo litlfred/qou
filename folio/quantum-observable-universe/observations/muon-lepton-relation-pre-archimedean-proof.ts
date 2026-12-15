@@ -5,5 +5,5 @@ export default proof({
   title: "Proof of the pre-archimedean lepton relation",
   of: "prop:muon-lepton-relation-pre-archimedean",
   uses: ["prop:muon-lepton-relation-pre-archimedean", "prop:pre-archimedean-figure-eight-bloch-class"],
-  lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonBlochRelation.of_leptonRelation" },,
+  lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonBlochRelation.of_leptonRelation" },
 });
