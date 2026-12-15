@@ -146,6 +146,50 @@ theorem evalOmega_sub (a b : ℕ → ℝ) :
 
 end SurrealLimitTransfer
 
+/-! ### The conjecture as a typed statement
+
+The class above is a structure, so "the conjecture holds at `K`" is the
+existence of one. `IsLimitTransfer ev` is that property of a single
+evaluation map, and `SurrealLimitTransferStatement K` asks for some map
+with it. The predicate is not vacuous in either direction: the zero map
+fails it in every `K` (`not_isLimitTransfer_zero`), and Robinson's
+`Hyperreal.ofSeq` satisfies it at `ℝ*`
+(`HyperrealTransfer.surrealLimitTransferStatement_hyperreal`). The
+intended model is Conway's `𝐍𝐨`, which has no field structure in Mathlib
+yet, so at `𝐍𝐨` the statement stays a conjecture. -/
+
+/-- The six transfer properties of one ω-evaluation map `ev`. -/
+def IsLimitTransfer (ev : (ℕ → ℝ) → K) : Prop :=
+  (∀ r : ℝ, ev (fun _ => r) = ofReal r) ∧
+  (∀ a b : ℕ → ℝ, ev (fun n => a n + b n) = ev a + ev b) ∧
+  (∀ a b : ℕ → ℝ, ev (fun n => a n * b n) = ev a * ev b) ∧
+  (∀ a b : ℕ → ℝ, EventuallyLE a b → ev a ≤ ev b) ∧
+  (∀ (a : ℕ → ℝ) (L : ℝ), TendstoReal a L → IsClose (ev a) (ofReal L))
+
+/-- **Conjecture (surreal limit transfer), typed.** Some ω-evaluation of
+    real sequences into `K` has the transfer properties. -/
+def SurrealLimitTransferStatement (K : Type u) [SurrealBase K] : Prop :=
+  ∃ ev : (ℕ → ℝ) → K, IsLimitTransfer ev
+
+/-- A class instance gives the typed statement. -/
+theorem surrealLimitTransferStatement_of_class [SurrealLimitTransfer K] :
+    SurrealLimitTransferStatement K :=
+  ⟨SurrealLimitTransfer.evalOmega,
+    SurrealLimitTransfer.evalOmega_const,
+    SurrealLimitTransfer.evalOmega_add,
+    SurrealLimitTransfer.evalOmega_mul,
+    SurrealLimitTransfer.evalOmega_le_of_eventuallyLE,
+    SurrealLimitTransfer.evalOmega_isClose_of_tendstoReal⟩
+
+/-- Non-vacuity, failing side: the zero map is not a transfer map,
+    because it sends the constant sequence `1` to `0 ≠ ofReal 1`. -/
+theorem not_isLimitTransfer_zero : ¬ IsLimitTransfer (fun _ : ℕ → ℝ => (0 : K)) := by
+  rintro ⟨hconst, -⟩
+  have h := hconst 1
+  rw [map_one] at h
+  exact zero_ne_one h
+
+
 /-! ### Consequences, without the transfer hypothesis
 
 Strangler step for bean `qou-134z` (epic `qou-dk7p`, owner ruling 2026-11-27).
