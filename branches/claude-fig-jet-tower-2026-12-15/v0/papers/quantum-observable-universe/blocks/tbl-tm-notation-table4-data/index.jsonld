@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-tm-notation-table4-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:tm-notation-table4-data",
+  "kind": "table",
+  "title": "Quark compositions of the proton and neutron and partner-crossing channels",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/tm-notation"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "tm-notation-table4-data.md",
+  "provenance": "authored"
+}

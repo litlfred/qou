@@ -1,0 +1,33 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/furey-hughes-2022-plb-831-137186",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Division algebraic symmetry breaking",
+  "dcterms:creator": [
+    "Fureya, N.",
+    "b",
+    "c",
+    "∗",
+    "Hughesa, M.J.",
+    "b",
+    "c"
+  ],
+  "dcterms:issued": "D:20220614",
+  "bibo:doi": "10.1016/j.physletb.2022.137186",
+  "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2022.137186",
+  "dcterms:source": "https://litlfred.github.io/qou/v0/library/furey-hughes-2022-plb-831-137186/manifest.jsonld",
+  "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/furey-hughes-2022-plb-831-137186"
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7t4v",
+  "dcterms:title": "Prove the lift orientation sign eps*eps on UT(Sigma_4) in Lean (replaces the liftSign modelling input)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-08T00:30:16Z",
+  "dcterms:modified": "2026-12-08T00:30:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7t4v--prove-the-lift-orientation-sign-epseps-on-utsigma.md"
+  },
+  "dcterms:description": "braid-chirality-blind-to-hypercharge-sign and complex-volume-sign-placement (appendix-standard-model) take liftSign := eps*eps (BraidChiralityBlindToHyperchargeSign.lean:39) as a stated modelling input since #13209. Open work: prove the Jacobian sign of the lift (e.g. z -> -conj z in the UT coordinates) so the input becomes a theorem."
+}

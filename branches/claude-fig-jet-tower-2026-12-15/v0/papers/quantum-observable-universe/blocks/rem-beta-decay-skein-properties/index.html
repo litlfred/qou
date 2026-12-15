@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:beta-decay-skein-properties</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-beta-decay-skein-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:beta-decay-skein-properties",
+  "kind": "remark",
+  "title": "Weak vertex, $10$-crossing budget, and $Q$-value of the $\\beta$-decay Skein operation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
+    "papers/quantum-observable-universe/blocks/def-stable-nucleus",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton",
+    "papers/quantum-observable-universe/blocks/def-categorical-neutron",
+    "papers/quantum-observable-universe/blocks/rem-force-knot-identification",
+    "papers/quantum-observable-universe/blocks/def-Q-value-transition"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
+  "tags": [
+    "beta-decay",
+    "skein-relation",
+    "groebner-basis",
+    "hecke-algebra",
+    "weak-force",
+    "crossing-change",
+    "lepton",
+    "normal-form"
+  ],
+  "text": "beta-decay-skein-properties.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-beta-decay-skein-properties/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:beta-decay-skein-properties</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-beta-decay-skein-properties</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:beta-decay-skein-properties">en/quantum-observable-universe/#rem:beta-decay-skein-properties</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Weak vertex, <code class="language-math math-inline">10</code>-crossing budget, and <code class="language-math math-inline">Q</code>-value of the <code class="language-math math-inline">\beta</code>-decay Skein operation.</strong> The <code class="language-math math-inline">\beta</code>-decay Skein operation requires the <code class="language-math math-inline">T_{3,5}</code> weak vertex, the <code class="language-math math-inline">10</code>-crossing budget, the <code class="language-math math-inline">\mathbb{Z}/2</code> involution relating <code class="language-math math-inline">\beta^\pm</code>, the lepton-pair decomposition, and the <code class="language-math math-inline">10</code>-crossing <code class="language-math math-inline">Q</code>-value.</p>
+<p><strong>Setup.</strong>
+A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> <code class="language-math math-inline">\mathcal{N}(Z, N)</code> is a satellite link of <code class="language-math math-inline">A = Z + N</code> Borromean components. Its braid word in <code class="language-math math-inline">B_{3A}</code> reduces to a unique Gröbner–Shirshov normal form <code class="language-math math-inline">\mathcal{N}(Z, N)</code> in the Iwahori–Hecke algebra <code class="language-math math-inline">H_{3A}(q)</code>.</p>
+<p>Each nucleon is a Borromean link <code class="language-math math-inline">\mathcal{B}_3(q_1, q_2, q_3)</code> with quark strands:</p>
+<ul>
+<li><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">Proton</a>: <code class="language-math math-inline">\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})</code></li>
+<li><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">Neutron</a>: <code class="language-math math-inline">\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})</code></li>
+</ul>
+<p>The crossing type at each generator <code class="language-math math-inline">\sigma_i</code> depends on the quark flavours of the two strands. The <code class="language-math math-inline">\mathfrak{u}\text{-}\mathfrak{u}</code> crossing is positive. The <code class="language-math math-inline">\mathfrak{d}\text{-}\mathfrak{d}</code> crossing is negative. The <code class="language-math math-inline">\mathfrak{u}\text{-}\mathfrak{d}</code> crossing is mixed.</p>
+<h2>The <code class="language-math math-inline">T_{3,5}</code> weak vertex</h2>
+<p>The weak interaction is mediated by the torus knot <code class="language-math math-inline">T_{3,5}</code>. Its braid word in <code class="language-math math-inline">B_3</code> is:</p>
+<pre><code class="language-math math-display">  \beta_{T_{3,5}} =  (\sigma_1 \sigma_2)^5</code></pre>
+<p>This word has <code class="language-math math-inline">10</code> crossings. In the Iwahori–Hecke algebra <code class="language-math math-inline">H_3(q)</code>, the Hecke reduction of <code class="language-math math-inline">(\sigma_1 \sigma_2)^5</code> eliminates squares via <code class="language-math math-inline">T^2 = (q - q^{-1})T + 1</code>. This produces a polynomial in the reduced basis of <code class="language-math math-inline">H_3(q)</code>. The Markov trace of this polynomial is the weak vertex form factor:</p>
+<pre><code class="language-math math-display">  \mathcal{W}(q)
+   := 
+  \mathrm{tr}_{\mathrm{Markov}}\bigl((\sigma_1 \sigma_2)^5\bigr)
+   \in  \mathbb{Z}[q^{\pm 1/2}]</code></pre>
+<p>The single-crossing Skein amplitude <code class="language-math math-inline">s = q^{1/2} - q^{-1/2}</code> appears as the coupling at each crossing of the <code class="language-math math-inline">T_{3,5}</code> braid. The full vertex factor is the Markov trace <code class="language-math math-inline">\mathcal{W}(q)</code> of all <code class="language-math math-inline">10</code> crossings, not <code class="language-math math-inline">s^2</code>.</p>
+<h2>The <code class="language-math math-inline">10</code>-crossing budget</h2>
+<p>The <code class="language-math math-inline">T_{3,5}</code> braid insertion introduces <code class="language-math math-inline">10</code> crossings into the nuclear braid word. Gröbner–Shirshov reduction resolves these crossings into three components:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Crossings</th>
+<th>Destination</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">3</code></td>
+<td>Electron <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (closure: Hopf link)</td>
+<td><code class="language-math math-inline">3</code> positive crossings, a braid factor of the vertex</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td>Antineutrino <code class="language-math math-inline">K_{0_1}^{\sigma}</code> (mirror unknot)</td>
+<td>Trivial topology</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">7</code></td>
+<td>Nuclear re-reduction</td>
+<td>R2 moves absorbed into daughter normal form</td>
+</tr>
+</tbody>
+</table>
+<p>The <code class="language-math math-inline">7</code> re-reduction crossings change the R2 step count between parent and daughter normal forms. This dominates the <code class="language-math math-inline">Q</code>-value. The single-crossing approximation misses <code class="language-math math-inline">6</code> of these <code class="language-math math-inline">7</code> crossings.</p>
+<h2>Crossing partition and the Skein relation</h2>
+<p>Gröbner–Shirshov reduction partitions the <code class="language-math math-inline">10</code> crossings of <code class="language-math math-inline">T_{3,5}</code>. The electron word takes <code class="language-math math-inline">3</code>. The neutrino unknot takes <code class="language-math math-inline">0</code>. The daughter nuclear braid absorbs the remaining <code class="language-math math-inline">7</code> as R2 moves.</p>
+<p>The Skein relation acts at each of the <code class="language-math math-inline">10</code> crossings:</p>
+<pre><code class="language-math math-display">  q  [L_+] -  q^{-1} [L_-]
+  =  (q^{1/2} - q^{-1/2})  [L_0]</code></pre>
+<p>The transition amplitude depends on the accumulated effect of <code class="language-math math-inline">10</code> such relations, not <code class="language-math math-inline">1</code>.</p>
+<h2>The <code class="language-math math-inline">\mathbb{Z}/2</code> symmetry</h2>
+<p>The involution <code class="language-math math-inline">q \mapsto q^{-1}</code> on the Iwahori–Hecke algebra relates <code class="language-math math-inline">\beta^-</code> and <code class="language-math math-inline">\beta^+</code>. It acts as:</p>
+<table>
+<thead>
+<tr>
+<th align="center"><code class="language-math math-inline">\beta^-</code></th>
+<th align="center"><code class="language-math math-inline">\beta^+</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">\mathfrak{d} \to \mathfrak{u}</code> via <code class="language-math math-inline">T_{3,5}</code></td>
+<td align="center"><code class="language-math math-inline">\mathfrak{u} \to \mathfrak{d}</code> via <code class="language-math math-inline">T_{3,5}^{\sigma}</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">q  [L_+]</code></td>
+<td align="center"><code class="language-math math-inline">q^{-1} [L_+]</code></td>
+</tr>
+<tr>
+<td align="center">electron <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code></td>
+<td align="center">positron <code class="language-math math-inline">e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> with dual weights (<a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>); the involution sends the electron's word to the positron's, and the dual weights complete <code class="language-math math-inline">C</code></td>
+</tr>
+<tr>
+<td align="center">antineutrino <code class="language-math math-inline">K_{0_1}^{\sigma}</code></td>
+<td align="center">neutrino <code class="language-math math-inline">K_{0_1}</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">\mathcal{S}_{ab}(q)</code></td>
+<td align="center"><code class="language-math math-inline">\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})</code></td>
+</tr>
+</tbody>
+</table>
+<p>This <code class="language-math math-inline">\mathbb{Z}/2</code> acts on the pair Skein mass formula:</p>
+<pre><code class="language-math math-display">  \mathcal{S}_{ab}(q)
+  = \frac{q \mu_a + q^{-1} \mu_b}{q^{1/2} + q^{-1/2}}
+  \xrightarrow{q \leftrightarrow q^{-1}} 
+  \mathcal{S}_{ba}(q)
+  = \frac{q \mu_b + q^{-1} \mu_a}{q^{1/2} + q^{-1/2}}</code></pre>
+<p>These are distinct when <code class="language-math math-inline">\mu_a \neq \mu_b</code>. The asymmetry <code class="language-math math-inline">\mathcal{S}_{ab} - \mathcal{S}_{ba} = (q - q^{-1})(\mu_a - \mu_b)/(q^{1/2} + q^{-1/2})</code> is the weak asymmetry. This drives the <code class="language-math math-inline">Q</code>-value.</p>
+<p>Note that the pair-Skein expression above uses the bar-symmetric denominator <code class="language-math math-inline">q^{1/2}+q^{-1/2}</code> rather than the reciprocal of the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>: the symmetry <code class="language-math math-inline">\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})</code> relies on the <code class="language-math math-inline">q \leftrightarrow q^{-1}</code> invariance of <code class="language-math math-inline">q^{1/2}+q^{-1/2}</code>, which <code class="language-math math-inline">z = q^3/(q^2+1)</code> does not satisfy. Re-deriving the pair-Skein weighting at <code class="language-math math-inline">z = q^3/(q^2+1)</code> remains open.</p>
+<h2>The lepton pair from <code class="language-math math-inline">T_{3,5}</code> decomposition</h2>
+<p>Gröbner–Shirshov reduction decomposes the <code class="language-math math-inline">T_{3,5}</code> braid <code class="language-math math-inline">(\sigma_1 \sigma_2)^5</code> into the lepton pair and a reduction residue. In the generators <code class="language-math math-inline">\sigma_0, \sigma_1</code> the vertex is <code class="language-math math-inline">(\sigma_0\sigma_1)^5</code>, and the electron word <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (<a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a>) is a braid factor of it:</p>
+<pre><code class="language-math math-display">  (\sigma_0\sigma_1)^5 = e^- \cdot \bigl(e^- \cdot (\sigma_0\sigma_1)^2\bigr)</code></pre>
+<p>The proof is the braid relation once: <code class="language-math math-inline">e^- \cdot e^- = \sigma_0\sigma_1\sigma_0 \cdot \sigma_1\sigma_0\sigma_1 = (\sigma_0\sigma_1)^3</code>, the full twist. So the electron accounts for <code class="language-math math-inline">3</code> of the <code class="language-math math-inline">10</code> crossings as an identity of braids, not only as a count. The antineutrino unknot <code class="language-math math-inline">K_{0_1}</code> accounts for <code class="language-math math-inline">0</code>. The remaining <code class="language-math math-inline">7</code> crossings, <code class="language-math math-inline">e^- \cdot (\sigma_0\sigma_1)^2</code>, are the weak vertex residue. They are absorbed into R2 moves during re-reduction. The mirror vertex factors the same way through the positron: <code class="language-math math-inline">(\sigma_0^{-1}\sigma_1^{-1})^5 = e^+ \cdot \bigl(e^+ \cdot (\sigma_0^{-1}\sigma_1^{-1})^2\bigr)</code>.</p>
+<pre><code class="language-math math-display">  L_0^{-} =  e^- \sqcup T_{1,0}^{\sigma}
+  \qquad (\beta^- \text{ decay: } e^- + \nu_e^{\sigma})</code></pre>
+<pre><code class="language-math math-display">  L_0^{+} =  e^+ \sqcup T_{1,0}
+  \qquad (\beta^+ \text{ decay: } e^+ + \nu_e)</code></pre>
+<h2>The <code class="language-math math-inline">Q</code>-value (10-crossing)</h2>
+<p>The transition energy is the difference in categorical actions between parent and daughter. It accounts for all <code class="language-math math-inline">10</code> crossings of the <code class="language-math math-inline">T_{3,5}</code> insertion:</p>
+<pre><code class="language-math math-display">  Q
+  = 
+  \mathfrak{S}_q[\mathcal{N}(Z, N)]
+  - 
+  \mathfrak{S}_q[\mathcal{N}(Z \pm 1, N \mp 1)]
+  - 
+  m_e</code></pre>
+<p>The parent and daughter normal forms differ at all crossings affected by the <code class="language-math math-inline">T_{3,5}</code> insertion and its re-reduction. The <code class="language-math math-inline">7</code> re-reduction crossings from the weak vertex residue modify inter-nucleon crossing types at the converting quark's strand. They change <code class="language-math math-inline">\binom{A-1}{1} \cdot 3</code> inter-nucleon crossings.</p>
+<p><strong>Re-reduction cost (10-crossing).</strong>
+The <code class="language-math math-inline">T_{3,5}</code> insertion at the converting quark adds <code class="language-math math-inline">10</code> crossings to the braid word. The Gröbner–Shirshov reduction must:</p>
+<ol>
+<li>Extract the <code class="language-math math-inline">3</code>-crossing electron word <code class="language-math math-inline">e^-</code>, a braid factor of the vertex.</li>
+<li>Reduce the remaining <code class="language-math math-inline">7</code> crossings via R2 moves (<code class="language-math math-inline">T^2 = (q - q^{-1})T + 1</code>) and R3/far-commutativity moves.</li>
+<li>Propagate the flavour change through all inter-nucleon crossings involving the converting quark's strand.</li>
+</ol>
+<p>The net R2 step count from all <code class="language-math math-inline">10</code> crossings determines the <code class="language-math math-inline">Q</code>-value:</p>
+<pre><code class="language-math math-display">  Q =  \Delta(\text{R2 steps})
+   \times  (q - q^{-1})
+   \times  (\text{pair Skein scale})</code></pre>
+<h2>Insufficiency of the single-crossing approximation</h2>
+<p>The previous single-crossing approximation captured only <code class="language-math math-inline">1</code> of the <code class="language-math math-inline">10</code> crossings in the weak vertex. This explains:</p>
+<ol>
+<li><strong>Systematic overshoot.</strong> Predictions for heavy-nucleus half-lives overshoot by <code class="language-math math-inline">10</code>–<code class="language-math math-inline">17\%</code>. The missing <code class="language-math math-inline">9</code> crossings contribute phase space. Including them shortens the half-life.</li>
+<li><strong>Tritium accuracy.</strong> The error for <code class="language-math math-inline">A = 3</code> is <code class="language-math math-inline">&#x3C; 2\%</code>. The nuclear braid is short. The <code class="language-math math-inline">7</code> re-reduction crossings have limited room to propagate. The single-crossing approximation succeeds accidentally.</li>
+<li><strong>Mass-dependent correction.</strong> Heavier nuclei have more inter-nucleon crossings affected by the flavour change. The <code class="language-math math-inline">7</code> re-reduction crossings modify more transfer matrices.</li>
+</ol>
+<p><strong>Open computation.</strong> The braid-level split <code class="language-math math-inline">3 + 0 + 7</code> is the factorisation above. The weak vertex form factor is computed under the two-term trace in the half-life proof of this chapter: its one-term part is <code class="language-math math-inline">\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_1\sigma_2)^5) = q^2(q^{12}+q^8-1)/(q^2+1)^2</code>, and its connected part depends on the charges of the three vertex strands, which are not derived. How the <code class="language-math math-inline">7</code>-letter residue reduces against a given nucleus still requires explicit Iwahori–Hecke algebra computation.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/beta-decay-skein-properties.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/beta-decay-skein-properties.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:beta-decay-skein-properties</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Weak vertex, $10$-crossing budget, and $Q$-value of the $\beta$-decay Skein operation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-beta-decay-skein</li><li>papers/quantum-observable-universe/blocks/def-stable-nucleus</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li><li>papers/quantum-observable-universe/blocks/def-categorical-proton</li><li>papers/quantum-observable-universe/blocks/def-categorical-neutron</li><li>papers/quantum-observable-universe/blocks/rem-force-knot-identification</li><li>papers/quantum-observable-universe/blocks/def-Q-value-transition</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-beta-decay-skein</dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>skein-relation</li><li>groebner-basis</li><li>hecke-algebra</li><li>weak-force</li><li>crossing-change</li><li>lepton</li><li>normal-form</li></ul></dd>
+<dt>text</dt><dd>beta-decay-skein-properties.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

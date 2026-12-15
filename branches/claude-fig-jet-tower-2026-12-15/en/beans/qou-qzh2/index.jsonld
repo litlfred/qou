@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qzh2",
+  "dcterms:title": "SF7: dissipation-scale condition probe — theta_n = sup u_n/(nu k_n) along DN runs, both layers (epic qou-a3n3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T02:51:46Z",
+  "dcterms:modified": "2026-08-15T03:04:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qzh2--sf7-dissipation-scale-condition-probe-theta-n-sup.md"
+  },
+  "dcterms:description": ""
+}

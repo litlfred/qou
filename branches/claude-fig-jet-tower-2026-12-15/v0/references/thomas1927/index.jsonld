@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/thomas1927",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The kinematics of an electron with an axis",
+  "dcterms:creator": [
+    "Thomas, L. H."
+  ],
+  "dcterms:issued": "1927",
+  "dcterms:isPartOf": "Philosophical Magazine",
+  "bibo:volume": "3",
+  "bibo:pages": "1"
+}

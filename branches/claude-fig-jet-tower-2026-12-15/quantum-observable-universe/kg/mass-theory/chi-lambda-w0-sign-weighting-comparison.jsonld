@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-chi-lambda-w0-sign-weighting-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chi-lambda-w0-sign-weighting-comparison",
+  "kind": "remark",
+  "title": "Comparison of the long-element weighting with the computed $c_k$ chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chi-lambda-w0-sign-weighting"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-chi-lambda-w0-sign-weighting",
+  "text": "chi-lambda-w0-sign-weighting-comparison.md",
+  "provenance": "authored"
+}

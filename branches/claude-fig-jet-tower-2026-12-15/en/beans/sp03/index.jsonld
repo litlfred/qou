@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "sp03",
+  "dcterms:title": "B [TRACTABLE-restructure]: standardPolytabloid_triangular (SpechtStandardBasis.lean:258) relocation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T16:45:00Z",
+  "dcterms:modified": "2026-07-05T16:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../sp00/",
+    "dcterms:identifier": "sp00",
+    "dcterms:title": "EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sp03--b-tractable-restructure-standardpolytabloid-triang.md"
+  },
+  "dcterms:description": "ARCHITECTURE-blocked, NOT infra-blocked: its sorry-free replacement standardPolytabloid_triangular' exists in SpechtTriangularCore, but SpechtStandardBasis (base) can't import it (would be circular). Close by relocating the diag_unit/lead_inj/dominance machinery down the import DAG so the base file consumes it. Restructure, not new math — the most tractable Specht brick.\n\nParent: sp00.\n\nDONE 2026-07-05 (swarm): closed via new leaf module SpechtStandardBasisCore.lean; standardPolytabloid_triangular sorryAx-free. SpechtStandardBasis 2->0 sorries (straightening relocated to Core = sp02). Once sp02 (Garnir) closes, standardBasis is sorry-free -> unblocks sp04 (finrank) AND sp01 (form_nondeg via Gram-determinant). New critical path: sp02."
+}

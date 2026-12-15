@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6h6p",
+  "dcterms:title": "Deuteron at H6: chi_lambda difference between free and bound (from #2485)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-17T23:08:24Z",
+  "dcterms:modified": "2026-11-29T10:24:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6h6p--deuteron-at-h6-chi-lambda-difference-between-free.md"
+  },
+  "dcterms:description": "From PR #2485: compare chi_lambda on the free two-nucleon word vs the bound deuteron word at H6. Left: exact (mpmath/symbolic) compute, report per-partition difference. No fitting.\n\nRecorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.\n\n## Round 81 Progress (PR #8383)\n- Branch: `feat/round81-deutdress-whitehead0-chain2n-mu3rec-samebond-43c1`\n- Commit 1 (code + probe): `90c882870d6d996ed8c4193a9671e449e286ed2b`\n- Commit 2 (witness): `845570ab0733bbf4c303e9f7b4d313950f127a5a` (`scriptHash = b181b05444ae`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

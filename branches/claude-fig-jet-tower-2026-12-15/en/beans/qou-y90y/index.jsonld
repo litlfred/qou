@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y90y",
+  "dcterms:title": "B2e: cell/Specht modules + Gram matrices (feeds B3 Gram-Schur). [track2]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:34:39Z",
+  "dcterms:modified": "2026-10-04T15:16:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y90y--b2e-cellspecht-modules-gram-matrices-feeds-b3-gram.md"
+  },
+  "dcterms:description": "## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] general seminormal reps + HeckeWedderburnGeneral on main supersede B2e track; Gram nonsingularity route superseded by dimension squeeze"
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-qbeta-z-recursion-to-ck-recursion-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:qbeta-z-recursion-to-ck-recursion-bridge",
+  "kind": "proof",
+  "title": "Proof of Bridge: $z$-Taylor recursion vs $c_k$ ladder recursion — structural correspondence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qbeta-z-recursion-to-ck-recursion-bridge"
+  ],
+  "text": "qbeta-z-recursion-to-ck-recursion-bridge-proof.md",
+  "provenance": "authored"
+}

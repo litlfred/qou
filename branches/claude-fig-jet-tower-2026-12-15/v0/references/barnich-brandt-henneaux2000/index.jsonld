@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/barnich-brandt-henneaux2000",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Local BRST cohomology in gauge theories",
+  "dcterms:creator": [
+    "Barnich, Glenn",
+    "Brandt, Friedemann",
+    "Henneaux, Marc"
+  ],
+  "dcterms:issued": "2000",
+  "dcterms:isPartOf": "Physics Reports",
+  "bibo:volume": "338",
+  "bibo:pages": "439-569",
+  "bibo:doi": "10.1016/S0370-1573(00)00049-1",
+  "dcterms:identifier": "https://arxiv.org/abs/hep-th/0002245"
+}

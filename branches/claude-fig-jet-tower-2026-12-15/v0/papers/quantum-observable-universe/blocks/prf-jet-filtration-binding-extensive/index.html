@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:jet-filtration-binding-extensive</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jet-filtration-binding-extensive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jet-filtration-binding-extensive",
+  "kind": "proof",
+  "title": "Proof that the jet-filtration binding is extensive",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jet-filtration-binding-extensive"
+  ],
+  "text": "jet-filtration-binding-extensive-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-jet-filtration-binding-extensive/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:jet-filtration-binding-extensive</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-jet-filtration-binding-extensive</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:jet-filtration-binding-extensive">en/quantum-observable-universe/#prf:jet-filtration-binding-extensive</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the jet-filtration binding is extensive.</strong> The idea is that raising the body-order cutoff from <code class="language-math math-inline">A</code> to <code class="language-math math-inline">A'</code> never removes a term from the sum. It only appends the terms <code class="language-math math-inline">n = A+1, \dots, A'</code>, and the hypotheses make each appended term non-negative. Monotonicity is therefore the statement that a sum over a larger index set of non-negative numbers is at least as large. Strictness comes from appending a single term that is positive. Nothing here depends on the size of the periods <code class="language-math math-inline">a_D^{(n)}</code> or of the weights <code class="language-math math-inline">w_n</code>, only on their signs. This is why the conjectural inputs (the magnitude of the Seiberg–Witten period, the non-abelian-Stokes identity, the residue weight) enter only as the sign hypotheses.</p>
+<p><strong>Step 1: each term is non-negative.</strong> For every <code class="language-math math-inline">n</code>, the term <code class="language-math math-inline">t_n := \mathfrak{m}_e\, a_D^{(n)}\, w_n</code> is a product of three non-negative reals, so <code class="language-math math-inline">t_n \ge 0</code>, because the non-negative reals are closed under multiplication.</p>
+<p><strong>Step 2: monotonicity.</strong> Write <code class="language-math math-inline">B(A) = \sum_{n \in I_A} t_n</code> with index set <code class="language-math math-inline">I_A = \{2, 3, \dots, A\}</code>. This set is empty when <code class="language-math math-inline">A &#x3C; 2</code>, and then <code class="language-math math-inline">B(A) = 0</code>. If <code class="language-math math-inline">A \le A'</code>, then <code class="language-math math-inline">I_A \subseteq I_{A'}</code>, since both sets start at <code class="language-math math-inline">2</code> and the second stops later. Splitting the larger sum over the disjoint union <code class="language-math math-inline">I_{A'} = I_A \sqcup (I_{A'} \setminus I_A)</code> gives</p>
+<pre><code class="language-math math-display">B(A') = B(A) + \sum_{n \in I_{A'} \setminus I_A} t_n \;\ge\; B(A),</code></pre>
+<p>because the remainder is a sum of terms that are non-negative by Step 1. This is the standard fact that, for non-negative summands, a finite sum grows with its index set.</p>
+<p><strong>Step 3: strict increase.</strong> Suppose <code class="language-math math-inline">A + 1 \ge 2</code>, so that the index <code class="language-math math-inline">A+1</code> really does lie in <code class="language-math math-inline">I_{A+1}</code>. Then <code class="language-math math-inline">I_{A+1} = I_A \sqcup \{A+1\}</code>: peeling off the top index of the interval gives</p>
+<pre><code class="language-math math-display">B(A+1) = B(A) + t_{A+1}.</code></pre>
+<p>If <code class="language-math math-inline">t_{A+1} = \mathfrak{m}_e\, a_D^{(A+1)}\, w_{A+1} > 0</code>, then <code class="language-math math-inline">B(A+1) > B(A)</code>. The condition <code class="language-math math-inline">A + 1 \ge 2</code> is needed. For <code class="language-math math-inline">A = 0</code> the interval <code class="language-math math-inline">I_1</code> is empty, so <code class="language-math math-inline">B(1) = B(0) = 0</code> whatever the value of <code class="language-math math-inline">t_1</code>.</p>
+<p><strong>What this shows and what it does not.</strong> Steps 2 and 3 together say that <code class="language-math math-inline">A \mapsto B(A)</code> is a non-decreasing step function of the nucleon body-order cutoff, which rises at every body order whose contribution is positive. This is the qualitative sense in which the binding is extensive. If infinitely many contributions <code class="language-math math-inline">t_n</code> are at least some fixed <code class="language-math math-inline">c > 0</code>, then <code class="language-math math-inline">B(A) \to \infty</code>. A bounded intensive quantity, such as a per-block rotation phase, cannot do that. How fast <code class="language-math math-inline">B</code> grows is a separate matter. It is governed by the growth of <code class="language-math math-inline">a_D^{(n)}</code> and <code class="language-math math-inline">w_n</code>, which the proposition takes as inputs and does not derive. ∎</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/jet-filtration-binding-extensive-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/jet-filtration-binding-extensive-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:jet-filtration-binding-extensive</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the jet-filtration binding is extensive</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-jet-filtration-binding-extensive</dd>
+<dt>text</dt><dd>jet-filtration-binding-extensive-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

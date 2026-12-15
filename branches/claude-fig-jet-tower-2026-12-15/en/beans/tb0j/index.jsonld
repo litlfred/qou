@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "tb0j",
+  "dcterms:title": "Item 1 fuller: trustworthy channel-trace producer for atom-mass-full-hecke (recompute χ^λ per atom, not inherit)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-22T14:18:43Z",
+  "dcterms:modified": "2026-06-22T14:40:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/tb0j--item-1-fuller-trustworthy-channel-trace-producer-f.md"
+  },
+  "dcterms:description": ""
+}

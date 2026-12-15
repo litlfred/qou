@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z1z1",
+  "dcterms:title": "FLR 7: staged-conjecture log stages (conjectured/attempted/proved/refuted-scope-a/refuted-structural-b)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-11-25T16:33:21Z",
+  "dcterms:modified": "2026-11-25T16:33:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d61a/",
+    "dcterms:identifier": "qou-d61a",
+    "dcterms:title": "Epic: formalise-literature-result process (litlfred/folio-assistant-sci)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z1z1--flr-7-staged-conjecture-log-stages-conjecturedatte.md"
+  },
+  "dcterms:description": ""
+}

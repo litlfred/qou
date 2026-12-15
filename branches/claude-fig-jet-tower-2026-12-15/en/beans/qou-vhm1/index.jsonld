@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vhm1",
+  "dcterms:title": "Accuracy conditional->proved (alpha_EM, Rydberg & v_weak): discharge provable BringMapChain/LiTwo/loop-measure sub-hypotheses in AlphaEm & ElectroweakBringSchwingerBridge classes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T10:29:07Z",
+  "dcterms:modified": "2026-11-28T11:57:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vhm1--accuracy-conditional-proved-alpha-em-rydberg-v-wea.md"
+  },
+  "dcterms:description": "2026-11-28 (Antigravity 92bff8c9, Sibling 7 in ws3-l2-physics -> claude/accuracy-alpha-ew-conditional-to-proved-20261128): Audit `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` (Form B/C alpha_EM & Rydberg R_infty) and `ElectroweakBringSchwingerBridge` / `ElectroweakVevGaps` (v_weak -29.37 ppb, -0.11 sigma) against newly landed `BringMapChain` (#9769), `LiTwo_reflection` (qou-a3ps), and `EmFormBLoopMeasure` (#9909); prove every dischargeable hypothesis in Lean (`0 sorry`), update epistemic status witness where applicable.\n\nClosed post-merge: rebased `ElectroweakConditionalDischarge.lean` + `AlphaEmConditionalReduction.lean` (0 sorry, 0 base-ring/transcendental hits) + two-step SHA-stamped proton-pinned witness (12/12 passed) landed on `origin/main` in PR #10005 (`2b5246217d5cfb7f0f1721e621bf11186f6635b1`)."
+}

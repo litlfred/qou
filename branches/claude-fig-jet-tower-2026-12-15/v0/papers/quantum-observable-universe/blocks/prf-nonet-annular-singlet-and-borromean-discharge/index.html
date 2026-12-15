@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:nonet-annular-singlet-and-borromean-discharge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nonet-annular-singlet-and-borromean-discharge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nonet-annular-singlet-and-borromean-discharge",
+  "kind": "proof",
+  "title": "Polynomial ring identities on $3 \\times 3$ cup-cap operators, radical-free $(8, 1)$ characteristic-polynomial factorization, dual-jet ring arithmetic, and $S^{(2,1)}$ Jucys--Murphy expansion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge.nonet_annular_singlet_and_borromean_discharge_package",
+  "text": "nonet-annular-singlet-and-borromean-discharge-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-nonet-annular-singlet-and-borromean-discharge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:nonet-annular-singlet-and-borromean-discharge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-nonet-annular-singlet-and-borromean-discharge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:nonet-annular-singlet-and-borromean-discharge">en/quantum-observable-universe/#prf:nonet-annular-singlet-and-borromean-discharge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Polynomial ring identities on <code class="language-math math-inline">3 \times 3</code> cup-cap operators, radical-free <code class="language-math math-inline">(8, 1)</code> characteristic-polynomial factorization, dual-jet ring arithmetic, and <code class="language-math math-inline">S^{(2,1)}</code> Jucys--Murphy expansion.</strong> For Item 1, every entry of <code class="language-math math-inline">E_{\mathbf{1}}</code> equals <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">(E_{\mathbf{1}}^2)_{ij} = \sum_{k=1}^3 1 \cdot 1 = 3 = (3 E_{\mathbf{1}})_{ij}</code> and <code class="language-math math-inline">\operatorname{tr}(E_{\mathbf{1}}) = 1 + 1 + 1 = 3</code>. Setting <code class="language-math math-inline">E_{\mathbf{8}} = 3 I_3 - E_{\mathbf{1}}</code> gives immediately <code class="language-math math-inline">E_{\mathbf{1}} + E_{\mathbf{8}} = 3 I_3</code>, <code class="language-math math-inline">\operatorname{tr}(E_{\mathbf{8}}) = 9 - 3 = 6</code>, <code class="language-math math-inline">E_{\mathbf{1}} E_{\mathbf{8}} = 3 E_{\mathbf{1}} - E_{\mathbf{1}}^2 = 0 = E_{\mathbf{8}} E_{\mathbf{1}}</code>, and <code class="language-math math-inline">E_{\mathbf{8}}^2 = (3 I_3 - E_{\mathbf{1}})^2 = 9 I_3 - 6 E_{\mathbf{1}} + 3 E_{\mathbf{1}} = 3(3 I_3 - E_{\mathbf{1}}) = 3 E_{\mathbf{8}}</code>. Acting on <code class="language-math math-inline">(x_u, x_d, x_s) \in R^3</code> yields <code class="language-math math-inline">E_{\mathbf{1}}(x_u, x_d, x_s) = (s, s, s)</code> with <code class="language-math math-inline">s := x_u + x_d + x_s</code>, which equals <code class="language-math math-inline">(0, 0, 0)</code> if and only if <code class="language-math math-inline">x_u + x_d + x_s = 0</code>; substituting <code class="language-math math-inline">(1, -1, 0)</code>, <code class="language-math math-inline">(1, 1, -2)</code>, and <code class="language-math math-inline">(1, 1, 1)</code> gives <code class="language-math math-inline">s = 0</code>, <code class="language-math math-inline">s = 0</code>, and <code class="language-math math-inline">s = 3</code>.</p>
+<p>For Item 2, at <code class="language-math math-inline">\Delta_s = 0</code> one has <code class="language-math math-inline">d_8 = 3m_0</code>, <code class="language-math math-inline">d_1(g_C) = 3m_0 + 9 g_C \kappa_{\mathrm{blob}}</code>, and <code class="language-math math-inline">e_{81,\mathrm{cl}}^2 = 0</code>, so <code class="language-math math-inline">P_{g_C}(x) = (3x)^2 - \bigl(6m_0 + 9 g_C \kappa_{\mathrm{blob}}\bigr)(3x) + 3m_0(3m_0 + 9 g_C \kappa_{\mathrm{blob}}) = (3x - 3m_0)\bigl(3x - (3m_0 + 9 g_C \kappa_{\mathrm{blob}})\bigr)</code>. For general <code class="language-math math-inline">\Delta_s \in R</code> in the vector channel (<code class="language-math math-inline">g_C = 0</code>), <code class="language-math math-inline">d_8 + d_1(0) = (3m_0 + 4\Delta_s) + (3m_0 + 2\Delta_s) = 6m_0 + 6\Delta_s</code>, <code class="language-math math-inline">d_1(0) - d_8 = -2\Delta_s</code>, and</p>
+<pre><code class="language-math math-display">  d_8\,d_1(0) - e_{81,\mathrm{cl}}^2
+    = (3m_0 + 4\Delta_s)(3m_0 + 2\Delta_s) - 8\Delta_s^2
+    = 9m_0^2 + 18 m_0 \Delta_s
+    = 9 m_0(m_0 + 2\Delta_s),</code></pre>
+<p>because the <code class="language-math math-inline">+8\Delta_s^2</code> product term and <code class="language-math math-inline">-8\Delta_s^2</code> off-diagonal mixing square cancel identically in <code class="language-math math-inline">R</code>; hence <code class="language-math math-inline">P_0(x) = 9x^2 - 9(2m_0 + 2\Delta_s)x + 9m_0(m_0 + 2\Delta_s) = 9(x - m_0)\bigl(x - (m_0 + 2\Delta_s)\bigr)</code>. In the pseudoscalar channel (<code class="language-math math-inline">g_C = 1</code>), <code class="language-math math-inline">d_1(1) = d_1(0) + 9\kappa_{\mathrm{blob}}</code>, so <code class="language-math math-inline">\bigl(d_8 + d_1(1)\bigr) - (6m_0 + 6\Delta_s) = 9\kappa_{\mathrm{blob}}</code>, <code class="language-math math-inline">d_1(1) - d_8 = 9\kappa_{\mathrm{blob}} - 2\Delta_s</code>, and</p>
+<pre><code class="language-math math-display">  d_8\,d_1(1) - e_{81,\mathrm{cl}}^2
+    = \bigl(d_8\,d_1(0) - e_{81,\mathrm{cl}}^2\bigr) + 9\kappa_{\mathrm{blob}}\,d_8
+    = 9 m_0(m_0 + 2\Delta_s) + 9\kappa_{\mathrm{blob}}(3m_0 + 4\Delta_s).</code></pre>
+<p>For Item 3, multiplication in <code class="language-math math-inline">R[\varepsilon]/(\varepsilon^2)</code> satisfies <code class="language-math math-inline">(a + b\varepsilon)(c + d\varepsilon) = ac + (ad + bc)\varepsilon</code>, so <code class="language-math math-inline">(\kappa + 0\varepsilon)\bigl(T_0 + (T_0 \varepsilon_{\mathrm{rel}})\varepsilon\bigr) = \kappa T_0 + \bigl(\kappa(T_0 \varepsilon_{\mathrm{rel}}) + 0 \cdot T_0\bigr)\varepsilon = m_{\mathfrak{p}} + (m_{\mathfrak{p}}\,\varepsilon_{\mathrm{rel}})\varepsilon</code> by <code class="language-math math-inline">\kappa T_0 = m_{\mathfrak{p}}</code>. On the two-dimensional module <code class="language-math math-inline">S^{(2,1)}</code> in the upper-triangular basis where <code class="language-math math-inline">\rho_{(2,1)}(\sigma_1) = \left(\begin{smallmatrix} -q^{-1} &#x26; 1 \\ 0 &#x26; q \end{smallmatrix}\right)</code> and <code class="language-math math-inline">(q + q^{-1})\rho_{(2,1)}(\sigma_2) = \left(\begin{smallmatrix} q^2 &#x26; 0 \\ -(q^2 + 1) &#x26; -1 \end{smallmatrix}\right)</code> with <code class="language-math math-inline">q q^{-1} = 1</code>, squaring <code class="language-math math-inline">\rho_{(2,1)}(\sigma_1)</code> yields <code class="language-math math-inline">J_2 = \left(\begin{smallmatrix} q^{-2} &#x26; -(q - q^{-1}) \\ 0 &#x26; q^2 \end{smallmatrix}\right)</code>, and conjugating <code class="language-math math-inline">J_2</code> across the cleared <code class="language-math math-inline">\sigma_2</code> relation gives <code class="language-math math-inline">J_3 = \left(\begin{smallmatrix} q^2 &#x26; q - q^{-1} \\ 0 &#x26; q^{-2} \end{smallmatrix}\right)</code>. Multiplying upper-triangular <code class="language-math math-inline">2 \times 2</code> operators gives</p>
+<pre><code class="language-math math-display">  J_2 J_3
+    = \begin{pmatrix} q^{-2} q^2 &#x26; q^{-2}(q - q^{-1}) - (q - q^{-1})q^{-2} \\ 0 &#x26; q^2 q^{-2} \end{pmatrix}
+    = \begin{pmatrix} 1 &#x26; 0 \\ 0 &#x26; 1 \end{pmatrix}
+    = I_2.</code></pre>
+<p>Furthermore, <code class="language-math math-inline">q_{1/2} q_{1/2}^{-1} = 1</code> and <code class="language-math math-inline">q_{1/2}^2 = q</code> imply <code class="language-math math-inline">(q_{1/2}^{-1})^2 q = (q_{1/2}^{-1})^2 q_{1/2}^2 = (q_{1/2}^{-1} q_{1/2})^2 = 1</code>, and multiplying on the right by <code class="language-math math-inline">q^{-1}</code> yields <code class="language-math math-inline">(q_{1/2}^{-1})^2 = \bigl((q_{1/2}^{-1})^2 q\bigr) q^{-1} = q^{-1}</code>.</p>
+<p>For Item 4, substituting <code class="language-math math-inline">q = q_{1/2}^2</code> and <code class="language-math math-inline">q_{1/2} q_{1/2}^{-1} = 1</code> into <code class="language-math math-inline">\Delta m_{\mathrm{quad}}^{(+)}(q_{1/2}^{-1} - 1) = q(q_{1/2}^{-1} - 1)</code> gives <code class="language-math math-inline">q_{1/2}^2 q_{1/2}^{-1} - q = q_{1/2}(q_{1/2} q_{1/2}^{-1}) - q = q_{1/2} - q</code>. For arbitrary <code class="language-math math-inline">\Delta m_{\mathrm{quad}} \in R</code>, using <code class="language-math math-inline">q = q_{1/2}^2</code>, <code class="language-math math-inline">q^{-1} = (q_{1/2}^{-1})^2</code> from Item 3, and <code class="language-math math-inline">2 q_{1/2} q_{1/2}^{-1} = 2</code> gives</p>
+<pre><code class="language-math math-display">  \Delta m_{\mathrm{quad}}^{(+)} + \Delta m_{\mathrm{quad}}^{(-)} - 2\,\Delta m_{\mathrm{quad}}
+    = (q + q^{-1} - 2)\,\Delta m_{\mathrm{quad}}
+    = \bigl(q_{1/2}^2 - 2 q_{1/2} q_{1/2}^{-1} + (q_{1/2}^{-1})^2\bigr)\Delta m_{\mathrm{quad}}
+    = (q_{1/2} - q_{1/2}^{-1})^2\,\Delta m_{\mathrm{quad}},</code></pre>
+<p>while subtracting the two orientations gives <code class="language-math math-inline">\Delta m_{\mathrm{quad}}^{(+)} - \Delta m_{\mathrm{quad}}^{(-)} = (q - q^{-1})\,\Delta m_{\mathrm{quad}}</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:nonet-annular-singlet-and-borromean-discharge</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Polynomial ring identities on $3 \times 3$ cup-cap operators, radical-free $(8, 1)$ characteristic-polynomial factorization, dual-jet ring arithmetic, and $S^{(2,1)}$ Jucys--Murphy expansion</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge</li><li>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge.nonet_annular_singlet_and_borromean_discharge_package</dd>
+<dt>text</dt><dd>nonet-annular-singlet-and-borromean-discharge-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

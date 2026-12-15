@@ -1,0 +1,633 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1601.08181v3",
+  "blocks": [
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "LOCAL MIRROR SYMMETRY AND THE SUNSET\nFEYNMAN INTEGRAL\nby\nSpencer Bloch, Matt Kerr & Pierre Vanhove\nAbstract. —\nWe study the sunset Feynman integral deﬁned as the scalar two-point self-energy at\ntwo-loop order in a two dimensional space-time.\nWe ﬁrstly compute the Feynman integral, for arbitrary internal masses, in terms of\nthe regulator of a class in the motivic cohomology of a 1-parameter family of open elliptic\ncurves. Using an Hodge theoretic (B-model) approach, we show that the integral is given\nby a sum of elliptic dilogarithms evaluated at the divisors determined by the punctures.\nSecond",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Part I. Introduction",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-part-i-introduction.md",
+      "narrative": null,
+      "content": "1. Overview and discussion .......................................... 3\n2. Plan of the paper ................................................ 7\nPart II. The elliptic dilogarithm................................ 8\n3. The sunset Feynman integral .................................... 8\n3.1. The sunset open elliptic curve .............................. 8\n3.2. Derivation of the Picard-Fuchs equation .................... 11\n3.3. The elliptic dilogarithm .................................... 15\n4. Approach via Motives ............................................ 20\nPart III. The local mirror symmetry...",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Overview and discussion",
+      "pageStart": 3,
+      "pageEnd": 7,
+      "target": "../sections/sec-001-1-overview-and-discussion.md",
+      "narrative": null,
+      "content": "m1\nm2\nm3\nKK\nThis work concerns the Feynman integral in two dimensional space-time associated\nto the sunset graph in the above ﬁgure, given by\nI⊖(s) :=s\nˆ\nx≥0\ny≥0\ndxdy\ns(ξ2\n1x +ξ2\n2y +ξ2\n3)(xy +x +y)−xy. (1.1)\nHere ξi = mi/µ (i = 1, 2, 3) are positive non vanishing real numbers, given by the\nratios of the internal masses by the arbitrary infrared scaleµ, ands is the inverse of\nthe norm of the external momentumK2 =µ2/s. (See [BW, BV, Va] for a derivation\nof (1.1) from the usual Feynman representation.)\nThis integral is a multivalued function ofs on C\\[(ξ1 +ξ2 +ξ3)−2, +∞[. In general,\nthe multiva",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Plan of the paper",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-002-2-plan-of-the-paper.md",
+      "narrative": null,
+      "content": "The plan of the paper is the following. In part II, we analyse the sunset Feynman\nintegral (1.1). In section 3.1 we describe the geometry of the sunset family of elliptic\ncurve and in section 3.2 derive the Picard-Fuchs equation following Griﬃths’s ap-\nproach in [Gri] for deriving the Picard-Fuchs equation from the cohomology of smooth\nprojective hyperspace deﬁned by rational form inP2. In section 3.3 we derive the ex-\npression (1.2) of the sunset integral in terms of elliptic dilogarithm. In section 3.3.1\nwe show how to reproduce the all equal masses result of [BV] and section 3.3.2 con-\ntain",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Part II. The elliptic dilogarithm",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-003-part-ii-the-elliptic-dilogarithm.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The sunset Feynman integral",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-004-3-the-sunset-feynman-integral.md",
+      "narrative": null,
+      "content": "The sunset Feynman integral is\nI⊖(s) =−s\nˆ\n∆\nΩ⊖(s). (3.1)\nwhere the domain of integration is\n∆ ={(x,y,z )∈ P2|x,y,z ≥ 0}, (3.2)\nand\nΩ⊖(s) := xdy∧dz +ydz∧dx +zdx∧dy\nxyz (1−sφ⊖) . (3.3)\nwhere we have set\nφ⊖ = (ξ2\n1x +ξ2\n2y +ξ2\n3z)(x−1 +y−1 +z−1). (3.4)\nWhere ξi = mi/µ for i = 1, 2, 3 are non-vanishing positive real numbers given by the\nratio of the internal masses parametersmi and an infrared scaleµ. In this work we\nassume that none of the masses vanish. As function of1/s :=K2/µ2 the integral is a\nmultivalued function on the complex plane minus a lineC\\[(ξ1 +ξ2 +ξ3)2, +∞[.\nIn this ﬁrst part of t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The sunset open elliptic curve",
+      "pageStart": 8,
+      "pageEnd": 11,
+      "target": "../sections/sec-005-31-the-sunset-open-elliptic-curve.md",
+      "narrative": null,
+      "content": "polar part ofΩ⊖(s) deﬁnes an open with marked points elliptic curve\nE⊖ :=\n{\nxyz−s(ξ2\n1x +ξ2\n2y +ξ2\n3z)(xy +xz +yz) = 0|(x,y,z )∈ P2}\n. (3.5)\nThe discriminant is\n∆ = 16s−6M 2\n6\n4∏\ni=1\n(1−sµ2\ni ), (3.6)\nand theJ-invariant is\nJ =−(∏4\ni=1(1−sµ2\ni ) + 16s3∏3\ni=1ξ2\ni )3\ns6M 2\n6\n∏4\ni=1(1−sµ2\ni )\n, (3.7)\nwith\nµ1 :=−ξ1 +ξ2 +ξ3, µ 2 :=ξ1−ξ2 +ξ3,\nµ3 :=ξ1 +ξ2−ξ3, µ 4 :=ξ1 +ξ2 +ξ3, (3.8)\n9\nand\nM2 :=ξ2\n1 +ξ2\n2 +ξ2\n3, M4 :=ξ2\n1ξ2\n2 +ξ2\n1ξ2\n3 +ξ2\n2ξ2\n3, M6 :=ξ2\n1ξ2\n2ξ2\n3. (3.9)\nFor generic values of the massesξ1⁄=ξ2⁄=ξ3 there are six singular ﬁbers: ats = 0 of\ntype I6, ats =∞ of typeI2 and for 1≤i≤ 4 at s−1 =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Derivation of the Picard-Fuchs equation",
+      "pageStart": 11,
+      "pageEnd": 15,
+      "target": "../sections/sec-006-32-derivation-of-the-picard-fuchs-equation.md",
+      "narrative": null,
+      "content": "short and explicit derivation of the diﬀerential equation satisﬁed by the sunset integral\nL⊖\n(\n−1\nsI⊖(s)\n)\n=S⊖(s) (3.29)\nwhere L⊖ is the Picard-Fuchs operator (withδs :=sd/ds)\nL⊖ =δ2\ns +q1(s)δs +q0(s) (3.30)\nand S⊖(s) is the inhomogeneous term composed by the sum of the Yukawa coupling\nY⊖(s) and logarithmic contributions in the masses\nS⊖(s) =Y⊖(s) +\n3∑\ni=1\nci(s) log(ξ2\ni ). (3.31)\nThe logarithms terms arises from the Kummer quotient extension of the motive de-\nscribed in section 4 and in proposition 7.2.\nThis diﬀerential equation has already been derived in [RT, MSWZ]. We follow\nGriﬃths’approa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The elliptic dilogarithm",
+      "pageStart": 15,
+      "pageEnd": 20,
+      "target": "../sections/sec-007-33-the-elliptic-dilogarithm.md",
+      "narrative": null,
+      "content": "expression of the sunset integralI⊖(s) in (3.1) in term of the elliptic dilogarithms. A\nderivation via motives will given in section 4.\n16 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE\nWe start by considering the ratio of the coordinates on the sunset cubic curve as\nfunctions on C×/qZ\nX\nZ (x) = θ1(x/x(Q1))θ1(x/x(P3))\nθ1(x/x(P1))θ1(x/x(Q3))\nY\nZ (x) = θ1(x/x(Q2))θ1(x/x(P3))\nθ1(x/x(P2))θ1(x/x(Q3)). (3.58)\nwhere x(P ) is the representation of the pointP inE⊖ ≃ C×/qZ using the map of\nsection 3.1.1, andθ1(x) is the Jacobi theta function\nθ1(x) =q\n1\n8\nx1/2−x−1/2\ni\n∏\nn≥1\n(1−qn)(1−qnx)(1−qn/x). (3.59)\nWe e",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Approach via Motives",
+      "pageStart": 20,
+      "pageEnd": 25,
+      "target": "../sections/sec-008-4-approach-via-motives.md",
+      "narrative": null,
+      "content": "The purpose of this section is to prove formula (3.79) for the sunset Feynman integral\nin two dimensions with arbitrary masses. This is a beautiful illustration how the theory\nof motives can yield information about Feynman integrals. With an eye toward future\napplications, we will permit ourselves to say a bit more than what is strictly necessary\nfor the sunset case.\nWe ﬁx masses and external momenta and just writeE for the resulting elliptic\ncurve, which is an element in the family (3.5). We haveE ↪→ P2 with homogeneous\ncoordinates X,Y,Z , and E meets the coordinate triangle XYZ = 0 in a set",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Part III. The local mirror symmetry",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/sec-009-part-iii-the-local-mirror-symmetry.md",
+      "narrative": null,
+      "content": "In this part we revisit the approach of [CKYZ] to local mirror symmetry, by semi-\nstably degenerating a family of elliptically-ﬁbered Calabi-Yau 3-foldsXz0,z (deﬁned by\n(5.1)) to a singular compactiﬁcation of the local Hori-Vafa 3-fold\nYz :={1−s(ξ2\n1x +ξ2\n2y +ξ2\n3)(1 +x−1 +y−1) +uv = 0}⊂ (C∗)2× C2",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B-model",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/sec-010-5-b-model.md",
+      "narrative": null,
+      "content": "In this section we describe the degeneration from a compact Calabi-Yau 3-foldX to\nthe local Hori-Vafa modelY (which is a noncompact Calabi-Yau 3-fold) [HV]. The\nmain point is that the third homology ofY matches the invariant part of the limiting\nmixed Hodge structure ofH3(X) (Theorem 5.3). Comparing with the limiting mixed\nHodge structure of the A-model in the next section will allow us to deduce a strong\nform of local mirror symmetry — equality of variations ofQ-mixed Hodge structure\n— which implies the conjecture 5.1(6) from [DK], see Theorem 6.1.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Laurent polynomial",
+      "pageStart": 25,
+      "pageEnd": 26,
+      "target": "../sections/sec-011-51-laurent-polynomial.md",
+      "narrative": null,
+      "content": "polytope ∆◦, and writer =|∂∆∩ Z2|,r◦ =|∂∆◦∩ Z2|, andν (≤r,r◦) for the common\nnumber of edges and vertices of both∆ and ∆◦. The toric surface associated to∆ is\nconstructed from the fan on (the vertices of)∆◦, and has canonical desingularization\nP∆ ↠ ˇP∆ arising from the fan on all integer points of∂∆◦. Writing ∂∆∩ Z2 =\n{m(j)}r\nj=1, the general Laurent polynomial with Newton polytope∆ is\nfa(x,y ) :=a0 +\nr∑\nj=1\najxm(j)\n1 ym(j)\n2\n(withaj∈ C∗). The compactiﬁcation of{fa(x,y ) = 0}⊂ G2\nm in P∆ yields (for general\n{aj}) a smooth elliptic curveEa.\n(6)The numbers of section, conjecture, theorem and equ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Maximal projective crepant partial desingularization",
+      "pageStart": 26,
+      "pageEnd": 28,
+      "target": "../sections/sec-012-52-maximal-projective-crepant-partial-desingular.md",
+      "narrative": null,
+      "content": "and for an arbitrary choice of triangulation tr(∂ ˆ∆◦) may have isolated terminal sin-\ngularities. We shall now describe (and ﬁx) a triangulation which results in a smooth\nP ˆ∆.\nThe integral points onˆ∆◦ are\n(0, 0, 1, 0), (0, 0, 0, 1), (6∆◦)Z× (−2,−3), (4∆◦)Z× (−1,−2),\n(3∆◦)Z× (−1,−1), (2∆◦)Z× (0,−1), ∆◦\nZ× (0, 0).\nIt hasν facets of the form\nhull{6e◦\ni× (−2,−3), (0, 0, 1, 0), (0, 0, 0, 1)} =: f◦\na,i\nwhere{e◦\ni}ν\ni=1 are edges of∆◦, and two of the form\nhull{6∆◦× (−2,−3), (0, 0, 1, 0)} =: f◦\nb\nhull{6∆◦× (−2,−3), (0, 0, 0, 1)} =: f◦\nc.\nThe decomposition of these facets into elementary tetrahedra",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Elliptic fibration",
+      "pageStart": 28,
+      "pageEnd": 29,
+      "target": "../sections/sec-013-53-elliptic-fibration.md",
+      "narrative": null,
+      "content": "Z (resp. on the\ntriangulation tr(∂ ˆ∆◦)). By Step 1 in §5.2, we have a map of fansΣ ˆ∆→ Σ∆ hence a\ndiagram\nˇP ˆ∆ P ˆ∆\noooo\nP\n\u000f\u000f\u000f\u000f\n(x,y,u,v )_\n(generically)\n\u000f\u000f\nP∆ (x,y )\nwith P a morphism. The components ofD ˆ∆ := P ˆ∆\\G4\nm not lying over a component of\nD∆ = P∆\\G2\nm, are the ones dual toZ-points of ˆ∆◦ with ﬁrst two coordinates0 (except\nthe origin). These are(0, 0)×\n(1, 0), (0, 1), (−2,−3), (−1,−2), (−1,−1), (0,−1),\nthefanonwhichproducesthetoricsurface PW, whichisadesingularizationof WP(1, 2, 3).\nSo the “generic” ﬁber ofP is PW, the “correct” toric surface in which to compactify the\n(generalize",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Middle homology of XF",
+      "pageStart": 29,
+      "pageEnd": 33,
+      "target": "../sections/sec-014-54-middle-homology-of-xf.md",
+      "narrative": null,
+      "content": "thatai>0 andz0 are suﬃciently small. Write𝓁(θ) resp. 𝓁∗(θ) for the number of integral\npoints in a polytopeθ resp. its interior. We have\nh3,0(XF ) =𝓁∗( ˆ∆) = 1\nsince ˆ∆ is reﬂexive, with the (unique up to scale) holomorphic 3-form given by\nΩF = 1\n(2πi)3ResXF\n(dx/x∧dy/y∧du/u∧dv/v\nF\n)\n∈ Ω3(XF ).\n30 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE\nWe have also the Batyrev formula [Bat]\nh2,1(XF ) =𝓁( ˆ∆)−\n∑\nσ facet\nof ˆ∆\n𝓁∗(σ) +\n∑\nθ 2-face\nof ˆ∆\n𝓁∗(θ)𝓁∗(θ◦)− 5\n={𝓁(∆) + 6}− 1 + 2 + 0− 5\n=𝓁(∆)− 2\n=r− 1.\nNow we shall use the structure of the elliptic ﬁbration to exhibit abasis ofH3(XF, Q).\n(In what",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Middle cohomology of X0",
+      "pageStart": 33,
+      "pageEnd": 35,
+      "target": "../sections/sec-015-56-middle-cohomology-of-x0.md",
+      "narrative": null,
+      "content": "sequence of mixed Hodge structure\nH5(X′\n0)(−4)→H3(X′\n0)→H3\nlim(Xt)\nN\n→H3\nlim(Xt)(−1)\nsinceX′ → ∆ is a semistable degeneration. Using the combinatorics of tr( ˆ∆◦) one\nshows that⊕H4(W′\ni)↠⊕H4(W′\nij), and clearly⊕H5(W′\ni) = H5(Y\n′\n) = H1(Y\n′\n)(−3)\nwhich we shall show is zero (see below). SoH5(X′\n0), hence H5(X′\n0), is zero; writing\nH3\ninv(Xt) for the mixed Hodge structureker(T−I) = ker(N)⊂H3\nlim(Xt), we have\nH3(X′\n0)∼=H3\ninv(Xt).\nRemark 5.2. — The only possible discrepancy betweenH3(X′\n0) and H3(X0) is in\nGrW\n2 , for which we have the diagram\n⊕H2(Wi) _\nB∗\n\u000f\u000f\nδ //⊕H2(Wij) _\nB∗\n\u000f\u000f\nδ //⊕H2(Wijk)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Monodromy and asymptotics of periods",
+      "pageStart": 35,
+      "pageEnd": 39,
+      "target": "../sections/sec-016-57-monodromy-and-asymptotics-of-periods.md",
+      "narrative": null,
+      "content": "nature of the limiting periods (i.e., by Theorem 5.3, periods onYa). Set\nηa := 1\n(2πi)3ResYa\n(dx/x∧dy/y∧du∧dv\nfa(x,y ) +uv\n)\n= 1\n(2πi)3\ndx\nx ∧ dy\ny ∧ du\nu\n⏐⏐⏐⏐\nYa\n∈ Ω3 (Ya).\nWrite\nR{x,y} := log(x)dy\ny − 2πi log(y)δTx (5.13)\n(8)either by the computation of the basis in §5.4, or by the Remark below\n36 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE\nfor the 1-current on G2\nm, where log(x) is the (discontinuous) branch with argument\nin (−π,π ), andTx = x−1(R−) (with R− oriented from−∞ to 0). For any invariant\n3-cycle κ,\nlim\nt→0\nˆ\nκ\nΩa,t =\nˆ\nκ\nηa\nwhich forκ =T is 1 and forκ =M(ϕ) is (according to [DK, §",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A-model",
+      "pageStart": 39,
+      "pageEnd": 39,
+      "target": "../sections/sec-017-6-a-model.md",
+      "narrative": null,
+      "content": "It will be useful in the sequel to denote byVB the Z-variation of Hodge structure\nH3(XF ) considered over a product of punctured disks with parametersz0,...,z r−2.\n6. A-model\nWe now turn to the (integral) variation of Hodge structure arising from the quantum\nproduct onHeven(X◦), where X◦⊂ P ˆ∆◦ is the Batyrev mirror ofX. Its equivalence to\nthe B-model variation of Hodge structureH3(X) allows us to compute all monodromies\nof the latter (about the hyperplanes{zi = 0}) and relate itsz0→ 0 limiting mixed\nHodge structure to local Gromov-Witten data for P∆◦. In order to make use of the\ncomputations",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Elliptic fibration and even cohomology",
+      "pageStart": 39,
+      "pageEnd": 41,
+      "target": "../sections/sec-018-61-elliptic-fibration-and-even-cohomology.md",
+      "narrative": null,
+      "content": "lating ∂ ˆ∆ produces a resolution of singularitiesP ˆ∆◦↠ ˇP ˆ∆◦. The desired triangulation\nis achieved by:\n–inserting the 1\n2-planes Hw (w∈ (∂∆)Z) as in Step 1 of §5.2, which subdivides the\n2-face ∆× (−1,−1) and each of the facets\nf1 = hull{∆× (−1,−1), (0, 0,−1, 1)},\nf2 = hull{∆× (−1,−1), (0, 0, 2,−1)}\nintor pieces; and\n–further subdividing the facet-pieces by inserting 2-planes through the edges of\n∆× (−1,−1) and (0, 0, 1,−1), (0, 0, 0,−1), resp. (0, 0,−1, 0).\nThe ﬁrst step guarantees a morphismP ˆ∆◦\nP◦\n↠ P∆◦, with generic ﬁberPW. Its restriction\nto an anticanonical (Calabi-Yau) hypersurfaceX",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The quantum Z-variation of Hodge structure",
+      "pageStart": 41,
+      "pageEnd": 45,
+      "target": "../sections/sec-019-62-the-quantum-z-variation-of-hodge-structure.md",
+      "narrative": null,
+      "content": "and [Ir, §5], we now introduce a weight 3 variation of Hodge structure on VO =\nV ⊗O ((∆∗)r−1), where the ∆∗ are punctured disks with coordinates qj = e2πiτj,\nj = 0,...,r − 2. (Writeκ : Hr−1→ (∆∗)r−1 for the obvious map sendingτ↦→q.) The\nHodge ﬁltration is straightforward, given by\nFpVO :=⊕a≥pH3−a,3−a(X◦)O,\n42 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE\nso that 1X◦ = [X ◦](⊗1) generates F 3. The polarization is just (A, B) :=\n(−1)\n1\n2 deg A ´\nX◦ A· B.\nLet ˜Nˆk denotethegenus-zeroGromov-Witteninvariantfortheclass Cˆk :=∑r−2\n𝓁=0k𝓁C𝓁∈\nH2(X◦, Z), for anyˆk = (k0,k )∈ Zr−1\n≥0 . Using the Gromov-Wi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Monodromy types",
+      "pageStart": 45,
+      "pageEnd": 47,
+      "target": "../sections/sec-020-63-monodromy-types.md",
+      "narrative": null,
+      "content": "Knum\n0 (X◦)Q, by applyingO(−Jj)⊗ to the basis\nOX◦;OJ0,..., OJr−2;OC0,..., OCr−2;Op.\nWritingi resp. k for the rows resp. columns of the various blocks, this gives\nTj =\n\n\n1 0 0 0\n−δj\ni δk\ni 0 0\n0 −JiJjJk δk\ni 0\n0 0 −δk\nj 1\n\n,\nwhere we note thatJiJjJk is\n˜αk\ni =\n(\nr◦ αk\n0\nαi\n0 αk\ni\n)\nresp.\n(\nαj\n0 αj\nk\nαj\ni 0\n)\nif j = 0 resp. 1,...,r − 2. So\nNj = (Tj−I)− 1\n2(Tj−I)2 + 1\n3(Tj−I)3\n=\n\n\n0 0 0 0\n−δj\ni 0 0 0\n− 1\n2J2\njJi −JiJjJk 0 0\n− 1\n3J3\nj − 1\n2J2\njJk −δk\nj 0\n\n\nand the ensuing monodromy weight ﬁltrationsW (Nj)• are rather diﬀerent in these two\ncases,(13) which we denote type “I” resp. “",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Mirror map",
+      "pageStart": 47,
+      "pageEnd": 50,
+      "target": "../sections/sec-021-64-mirror-map.md",
+      "narrative": null,
+      "content": "i=0 bixv(i)\na general\n□-regular Laurent polynomial (with v(0) = 0), and assume none of the{v(i)}m+n\ni=0 =\n□∩ Zn lie on the relative interior of afacet of□. If V denotes the Q-vector space\nformally generated by the{v(i)}m+n\ni=1 , let R := ker{V→ Qn} be the relations subspace,\nwith Q-basis{r(j) =∑m+n\ni=1 r(j)\ni v(i)}m\nj=1, and set (forj = 1,...,m )\nwj :=b\n− ∑\nir(j)\ni\n0\n∏\ni\nb\nr(j)\ni\ni =\n∏\ni\n(\nbi\nb0\n)r(j)\ni\n.\nWriteX ⊂P□ for the zero locus of F andX◦⊂ P□◦ for a general anticanonical\nhypersurface. We have the exact sequence\n0→ (Qn)∨→ V∨→ R∨→ 0\nwhere R∨∼=H2(X◦, Q). A basis ofV∨ is given by the diviso",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The sunset case",
+      "pageStart": 50,
+      "pageEnd": 52,
+      "target": "../sections/sec-022-65-the-sunset-case.md",
+      "narrative": null,
+      "content": "curves on the Fano surface\nP\na\na\na\n23\n6\n4\na\na0 a1\nC\nC\nC\nC\nC\nC\n1\n2\n3\n4\n6\n5\n∆ o∆ = D0\na5\ncoefficients of Laurent polynomial\n(15)These are rational and possibly negative numbers, so only “count” anything in the sense of excess\nintersection number.\n51\nwe haver =r◦ =ν = 6, di = 1, and\n𝓁i\nj =\n\n\n\n−1, i =j\n1, i ≡\n(6)\nj± 1\n0, otherwise.\nFrom this we deduce that\nJ1 =−D1 +D3 +D4 (=D6), J 2 =D3 +D4,\nJ3 =D1 +D2, J 4 =D1 +D2−D4 (=D5),\nand (using (6.10)) that\n˜αi\nj =\n\n\n6 1 2 2 1\n1 −1 0 1 1\n2 0 0 1 1\n2 1 1 0 0\n1 1 1 0 −1\n\n.\nIn (6.14) and (6.22) we have for example\nˆΓ(X◦) = 1 + 1\n2\n∑\nCi + 3C0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The multiparameter sunset integral",
+      "pageStart": 52,
+      "pageEnd": 52,
+      "target": "../sections/sec-023-7-the-multiparameter-sunset-integral.md",
+      "narrative": null,
+      "content": "In this section we use regulators (see §5.7) to derive the inhomogeneous Picard-Fuchs\nequation (Prop. 7.2) for the sunset integral, and also to relate it to the elliptic dilog-\narithm (Remark 7.5). This analysis complements the derivation of the Picard-Fuchs\nequation given in section 3.2 and the evaluation of the sunset integral in section 3.3.\nUsing Corollary 6.3, we are able to derive an expression for the integral in terms of the\nlocal Gromov-Witten numbers, and to compute these numbers (Prop. 7.6ﬀ).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Degeneration of the Yukawa coupling",
+      "pageStart": 52,
+      "pageEnd": 54,
+      "target": "../sections/sec-024-71-degeneration-of-the-yukawa-coupling.md",
+      "narrative": null,
+      "content": "for the B-modelQ-local system given by applyingΘ◦γ to (6.21). According to§§6.2,6.4\n(esp. (6.13)) we ﬁnd\nt[Ω]B =\n(\n1,τ 0,...,τ r−2, Φ′\n0\n(2πi)3 +O(τ),..., Φ′\nr−2\n(2πi)3 +O(τ), (7.1)\n1\n(2πi)3\n{\n2Φ−\nr−2∑\n𝓁=0\nτ𝓁Φ′\n𝓁\n}\n+O(τ)\n)\n53\nThere are two ways to deﬁne Yukawa coupling: while (withδz :=z∂z)\n˜Yijk :=\nˆ\nX\n˜Ω∧∇ 3\nδziδzjδzk\n˜Ω, (7.2)\nmakes sense “globally” (inz0,,...,z k), we consider instead (referring to (6.28) forτ(z))\nYijk :=\nˆ\nX\nΩ∧∇ 3\n∂τi∂τj∂τk\nΩ, (7.3)\nwhich is deﬁned “locally” about the large complex structure limit (inq0,...,q k). Since\n[Q]B is given by (6.20), (7.3) is easily computed",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Inhomogeneous equation for the sunset integral",
+      "pageStart": 54,
+      "pageEnd": 58,
+      "target": "../sections/sec-025-72-inhomogeneous-equation-for-the-sunset-integra.md",
+      "narrative": null,
+      "content": "ysis of the 1-parameter familyE⊖\nε\n→ P1, we write as usual{{ϕ(i)\n0}6\ni=1,ϕ 1}⊂K E (cf.\n55\n§5.4), and recall that on the Feynman locus,{{ϕ(i)\n0}3\ni=1,ϕ 1} furnish a basis for¯KE (cf.\n§5.6). For the holomorphic period (abouts = 0), the usual residue computation yields\nπ0 =\nˆ\nϕ0\nω =\nˆ\nϕ(i)\n0\nω (i = 1, 2, 3) (7.8)\n=\n∑\nm≥0\nsm\n\n∑\n|b|=m\nξb\n(m\nb\n)2\n\n =:\n∑\nm≥0\nsmβm,\nwhere\n(m\nb\n)\n= m!\nb1!b2!b3! and the coeﬃcientsβm are generalized Apéry numbers. Writing\nR = 1\n2πiR{x,y} = 1\n2πi log(x)dy\ny− log(y)δTx for the regulator current onE∗\ns, (5.20) gives\nfor i = 1, 2, 3\nR(i)\n0 =\nˆ\nϕ(i)\n0\nR = log\n(\n−ξ2\nis\n1−s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "On the local Gromov-Witten numbers",
+      "pageStart": 58,
+      "pageEnd": 60,
+      "target": "../sections/sec-026-73-on-the-local-gromov-witten-numbers.md",
+      "narrative": null,
+      "content": "N𝓁1,𝓁2,𝓁3 (cf. (6.32)), note ﬁrst that symmetries ofP∆ immediately imply that for any\nσ∈S3,\nN𝓁 =Nσ(𝓁).\nWe also know that\nN100 +N010 +N001 = 6,\nas this is the number of “anticanonical-degree-one” rational curves onP∆ (the six toric\nboundary components).\nThe symmetries also force the prepotentialΦloc = (2πi)R1 to be symmetric in the\nτi = (2πi)R(i)\n0 (i = 1, 2, 3). Indeed, this is already recorded in (6.33), which combined\nwith (7.12) and (7.13) becomes\n(2πi) ˆR1 = 3 ˆR2\n0 + 2\n(∑\nLi\n)\nˆR0−\n∑\n𝓁>0\n𝓁N𝓁 ˆQ𝓁, (7.23)\n59\nwhere ˆQ =e ˆR0, and\nN𝓁 :=\n∑\n|𝓁|=𝓁\nN𝓁ξ2𝓁. (7.24)\nBut since∇δs[ ˆR] =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The local Gromov-Witten numbers in the all equal masses case",
+      "pageStart": 60,
+      "pageEnd": 62,
+      "target": "../sections/sec-027-74-the-local-gromov-witten-numbers-in-the-all-eq.md",
+      "narrative": null,
+      "content": "all equal masses case. —In this subsection we compute the local Gromov-Witten\ninvariants for the all equal masses case. The family of elliptic curvesE⊖ :={xyz−\ns(x +y +z)(xy +xz +yz) = 0|(x,y,z )∈ P2} deﬁnes a pencil of elliptic curves inP2\ncorresponding to a modular family of elliptic curvesf :E⊖→X1(6) ={τ∈ C|ℑm(τ)>\n0}/Γ1(6) (see [BV]).\n7.4.1. The local Gromov-Witten numbers. —In this case Proposition 7.6 applied to\nthe caseξ1 =ξ2 =ξ3 = 1 implies that\n6−\n∑\n𝓁≥1\n𝓁3N𝓁 ˆQ𝓁 = 6\n(9s− 1)(s− 1)π3\n0\n, (7.29)\nwhere the holomorphic period (abouts = 0) of (7.8) reads\nπ0 =\n∑\n𝓁≥0\ns𝓁\n∑\np1+p2+p3=𝓁\n( \ud835",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A. Theta functions",
+      "pageStart": 62,
+      "pageEnd": 63,
+      "target": "../sections/sec-028-a-theta-functions.md",
+      "narrative": null,
+      "content": "In this appendix we recall standard results on Jacobi theta functions that are used\nin the text. We use the notationq =e2πiτ with τ the period ratio chosen to lie in the\nupper-half-plane, andx∈ C×/qZ\nθ1(x) := q\n1\n8\ni\n(\nx\n1\n2−x− 1\n2\n) ∞∏\nn=1\n(1−qn)(1−qnx)(1−qn/x), (A.1)\nand\nθ2(x) :=q\n1\n8\n(\nx\n1\n2 +x− 1\n2\n) ∞∏\nn=1\n(1−qn)(1 +qnx)(1 +qn/x), (A.2)\n63\nand\nθ3(x) :=\n∞∏\nn=1\n(1−qn)(1 +qn−1/2x)(1 +qn−1/2/x), (A.3)\nand ﬁnally\nθ4(x) :=\n∞∏\nn=1\n(1−qn)(1−qn−1/2x)(1−qn−1/2/x). (A.4)\nWe will use the shorthand notationθa := θa(1) for a = 2, 3, 4, orθα(q) when needed.\nA particular case of the Jacobi identity is\nθ2",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B. The coefficients of the Picard-Fuchs equation",
+      "pageStart": 63,
+      "pageEnd": 63,
+      "target": "../sections/sec-029-b-the-coefficients-of-the-picard-fuchs-equation.md",
+      "narrative": null,
+      "content": "In this appendix we give the explicit expressions for the coeﬃcients of the homoge-\nneous polynomials used when deriving the sunset Picard-Fuchs equation.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B.1. The coefficients Cx, Cy and Cz",
+      "pageStart": 63,
+      "pageEnd": 68,
+      "target": "../sections/sec-030-b1-the-coefficients-cx-cy-and-cz.md",
+      "narrative": null,
+      "content": "mogeneous polynomials of degree 4 in(x,y,z ) of the form\nCx =xy2zC 1,2,1\nx +x2z2C2,0,2\nx +x2yzC 2,1,1\nx +x3zC 3,0,1\nx ,\nCy =xyz2C1,1,2\ny +xy2zC 1,2,1\ny +x2z2C2,0,2\ny +x2yzC 2,1,1\ny , (B.1)\nCz =xz3C1,0,3\nz +xyz2C1,1,2\nz +xy2zC 1,2,1\nz +x2z2C2,0,2\nz +x2yzC 2,1,1\nz .\n64 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE\nTheir detailed expressions are given by forCx\n6\n4∏\ni=1\n(sµ2\ni− 1)Cx\n=sxz\n(\nm2\n1x(9x + 20y) + 3m2\n2y(6x +y) + 2m2\n3x(10y− 3z)\n)\n+s4xz\n(\nm4\n1− 2m2\n1\n(\nm2\n2 +m2\n3\n)\n+\n(\nm2\n2−m2\n3\n)2)\n×\n(\nm4\n1x(x +y) +m2\n1\n(\nm2\n2\n(\n5x2 + 8xy + 3y2)\n−m2\n3x(5x + 2(y +z))\n)\n+\n(\nm2\n2−m2\n3\n)(\n3m2\n2y(x +y)−m2\n3x(y−",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1601.08181v3/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 68,
+      "pageEnd": 71,
+      "target": "../sections/sec-031-references.md",
+      "narrative": null,
+      "content": "[ABW1] L. Adams, C. Bogner and S. Weinzierl, The two-loop sunrise graph with arbitrary\nmasses, J. Math. Phys.54 (2013) 052303. [arXiv:1302.7004 [hep-ph]].\n[ABW2] L. Adams, C. Bogner, and S. Weinzierl, The two-loop sunrise graph in two space-\ntime dimensions with arbitrary masses in terms of elliptic dilogarithms,J. Math.\nPhys. 55 (2014) 10, 102301. [arXiv:1405.5640 [hep-ph]].\n[ABW3] L. Adams, C. Bogner, and S. Weinzierl,The two-loop sunrise integral around four\nspace-time dimensions and generalisations of the Clausen and Glaisher functions\ntowards the elliptic case,J. Math. Phys.56 (2015) 7, 0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

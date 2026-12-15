@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9595",
+  "dcterms:title": "PROVE(lean): instance:BorelZagierQouVolumes — noncomputable instance : BorelZagierQouVolumes  [cited manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:01Z",
+  "dcterms:modified": "2026-10-04T15:22:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9595--provelean-instanceborelzagierqouvolumes-noncomputa.md"
+  },
+  "dcterms:description": "**File:** `QOU/Archimedean/BorelZagierQouVolumes.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/Archimedean/BorelZagierQouVolumes.lean\n\n### `instance:BorelZagierQouVolumes`  —  line 52  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `noncomputable instance : BorelZagierQouVolumes `\n- **Cited:** `[manuscript]`\n  - [manuscript] quantum-observable-universe/archimedean-universe/borel-zagier-qou-volumes.ts\n- **Tractability:** §3b conjecture-instance: open — Borel–Zagier regulator identification of QOU volumes; needs Bloch-group/regulator theory Mathlib lacks.\n- **Next step:** This sorry IS the open QOU conjecture (§3b instance). No proof attempt — it is the honest open marker. Close only by a genuine derivation, never a fabricated instance.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `cj2d5` (work-plan reorganisation 2026-10-04). Evidence: [M] 'PROVE(lean): instance:BorelZagierQouVolumes' (under qou-k1mq) and 'Conjecture carrier: BorelZagierQouVolumes' (under b9cj, §3b) target the same Lean class; keep the §3b carrier as the P2 conjectu\nContent is untouched; only this work item is closed."
+}

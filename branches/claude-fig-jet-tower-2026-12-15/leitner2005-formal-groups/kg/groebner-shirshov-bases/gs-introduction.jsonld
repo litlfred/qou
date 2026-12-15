@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/gs-introduction",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "gs-introduction",
+  "kind": "prose",
+  "title": "Overview and conventions",
+  "cites": [
+    "references/leitner2005",
+    "references/leitnerpawloski2004",
+    "references/li2002"
+  ],
+  "text": "gs-introduction.md",
+  "provenance": "authored"
+}

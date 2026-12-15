@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0703",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The Route A dual flips the whole strand weight: T₃, baryon number B and hypercharge Y all change sign (not T₃ alone, which would make the positron neutral)",
+  "decides": "Should the antiparticle flip the whole strand weight, not just T3?",
+  "statement": "The Route A dual flips the whole strand weight: T₃, baryon number B and hypercharge Y all change sign (not T₃ alone, which would make the positron neutral).",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Whole weight (T3, B, Y)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L827",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L827",
+      "quote": "Whole weight (T3, B, Y)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJspWTPrWafwob1TMNm7S5D"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11774",
+      "url": "https://github.com/litlfred/qou/pull/11774"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-nt10"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 827"
+    }
+  ],
+  "summary": "The Route A dual flips the whole strand weight: T₃, baryon number B and hypercharge Y all change sign (not T₃ alone, which would make the positron neutral)",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L827",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11774",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:divided-power-corpus-bridges-and-recurrences</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-divided-power-corpus-bridges-and-recurrences",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:divided-power-corpus-bridges-and-recurrences",
+  "kind": "theorem",
+  "title": "Divided-power bridges for binding involutions, Mayer--Ursell cluster cumulants, torsion series, and Habiro heat-kernel jets over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions",
+    "papers/quantum-observable-universe/blocks/thm-divided-power-exp-log"
+  ],
+  "cites": [
+    "references/berthelot1974",
+    "references/habiro2008"
+  ],
+  "tags": [
+    "surreals",
+    "commutative-ring",
+    "divided-powers",
+    "constructivist",
+    "generating-functions"
+  ],
+  "leanRef": "qou:QOU.Core.DividedPowerCorpusBridgesAndRecurrences.divided_power_corpus_bridges_and_recurrences",
+  "text": "divided-power-corpus-bridges-and-recurrences.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-divided-power-corpus-bridges-and-recurrences/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:divided-power-corpus-bridges-and-recurrences</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-divided-power-corpus-bridges-and-recurrences</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:divided-power-corpus-bridges-and-recurrences">en/quantum-observable-universe/#thm:divided-power-corpus-bridges-and-recurrences</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Divided-power bridges for binding involutions, Mayer--Ursell cluster cumulants, torsion series, and Habiro heat-kernel jets over a commutative ring.</strong> Let <code class="language-math math-inline">A</code> be a commutative ring with a divided-power structure <code class="language-math math-inline">\gamma</code> on an ideal <code class="language-math math-inline">I</code>, let <code class="language-math math-inline">a \in I</code>, and write <code class="language-math math-inline">F_b = \sum_{n \ge 0} b_n\, \gamma_n(a)\, X^n \in A[[X]]</code>.</p>
+<ol>
+<li><em>(Involution carrier, factorial strip, and <code class="language-math math-inline">q</code>-Gaussian skeleton.) Let <code class="language-math math-inline">I(0) = I(1) = 1</code> and <code class="language-math math-inline">I(n+2) = I(n+1) + (n+1)\, I(n)</code> be the involution count of <code class="language-math math-inline">S_n</code>. For any sequence <code class="language-math math-inline">(f_n)_{n \ge 0}</code> in <code class="language-math math-inline">A</code> satisfying <code class="language-math math-inline">f_{n+2} = f_{n+1} + (n+1)\, f_n</code>, the divided-power carrier <code class="language-math math-inline">b_n(a) = f_n\, \gamma_n(a)</code> satisfies the depth-<code class="language-math math-inline">2</code> recurrence and period--carrier strip</em></li>
+</ol>
+<pre><code class="language-math math-display">  (n + 2)\, b_{n+2}(a) \;=\; a\, b_{n+1}(a) + a^2\, b_n(a),
+  \qquad
+  m!\, (m + 1)\, b_{m+1}(a) \;=\; f_{m+1}\, a^{m+1}.</code></pre>
+<p><em>At <code class="language-math math-inline">q = 1</code>, the binding <code class="language-math math-inline">q</code>-Gaussian log-coefficients satisfy <code class="language-math math-inline">2\, L_2^{\mathrm{num}}(1) = L_2^{\mathrm{den}}(1)</code> and <code class="language-math math-inline">L_3^{\mathrm{num}}(1) = L_4^{\mathrm{num}}(1) = L_5^{\mathrm{num}}(1) = 0</code>, so the classical divided-power exponent <code class="language-math math-inline">K_{\mathrm{Gauss}}(a) = \gamma_1(a)\, X + \gamma_2(a)\, X^2</code> requires no division by <code class="language-math math-inline">2</code> and satisfies <code class="language-math math-inline">K_{\mathrm{Gauss}}'(a) = a + a^2 X</code> and <code class="language-math math-inline">F_I' = K_{\mathrm{Gauss}}'(a)\, F_I</code>. Over a <code class="language-math math-inline">\mathbb{Q}</code>-algebra, where <code class="language-math math-inline">\gamma_n(a) = a^n/n!</code>, this is</em></p>
+<pre><code class="language-math math-display">  \sum_{n \ge 0} I(n)\, \frac{(aX)^n}{n!} \;=\; \exp\!\Bigl(aX + \frac{(aX)^2}{2}\Bigr).</code></pre>
+<ol start="2">
+<li><em>(Mayer--Ursell and GPMT cluster cumulants.) Let <code class="language-math math-inline">(Z_K)_{K \ge 0}</code> be defined from <code class="language-math math-inline">(\mu_m)_{m \ge 0}</code> in <code class="language-math math-inline">A</code> by <code class="language-math math-inline">Z_0 = 1</code> and <code class="language-math math-inline">Z_{K+1} = \sum_{m=0}^K \binom{K}{m}\, \mu_{m+1}\, Z_{K-m}</code>. Then <code class="language-math math-inline">F_Z' = F_\mu'\, F_Z</code>. When <code class="language-math math-inline">\mu_1 = \mu_2 = 0</code>, <code class="language-math math-inline">Z_1 = Z_2 = 0</code>, <code class="language-math math-inline">Z_K = \mu_K</code> for <code class="language-math math-inline">3 \le K \le 5</code>, and</em></li>
+</ol>
+<pre><code class="language-math math-display">  Z_6 \;=\; \mu_6 + 10\, \mu_3^2, \qquad
+  Z_7 \;=\; \mu_7 + 35\, \mu_3 \mu_4, \qquad
+  Z_8 \;=\; \mu_8 + 56\, \mu_3 \mu_5 + 35\, \mu_4^2 .</code></pre>
+<p><em>Over a <code class="language-math math-inline">\mathbb{Q}</code>-algebra with <code class="language-math math-inline">\mu_0 = 0</code>, this is <code class="language-math math-inline">1 + \sum_{K \ge 1} Z_K\, (aX)^K/K! = \exp\bigl(\sum_{m \ge 3} \mu_m\, (aX)^m/m!\bigr)</code>.</em></p>
+<ol start="3">
+<li>
+<p><em>(Torsion-unit saddle cumulants and localisation.) For the figure-eight rational loop cumulants <code class="language-math math-inline">z_k</code> (<code class="language-math math-inline">1 \le k \le 9</code>) in the torsion unit <code class="language-math math-inline">u = 2\pi/(3\sqrt{3})</code>, every reduced denominator of <code class="language-math math-inline">24^k z_k</code> and of the unlogged moment sequence <code class="language-math math-inline">M_n</code> (<code class="language-math math-inline">0 \le n \le 9</code>) divides <code class="language-math math-inline">1925 = 5^2 \cdot 7 \cdot 11</code>, which is coprime to <code class="language-math math-inline">6</code>. Over any commutative ring <code class="language-math math-inline">A</code> in which <code class="language-math math-inline">5, 7, 11</code> are units and <code class="language-math math-inline">v \in I</code>, the truncated cumulant sequence <code class="language-math math-inline">\kappa_k = k!\, 24^k z_k</code> (<code class="language-math math-inline">1 \le k \le 9</code>) defines <code class="language-math math-inline">F_M' = F_\kappa'\, F_M</code> in <code class="language-math math-inline">A[[X]]</code>; over <code class="language-math math-inline">\mathbb{Q}</code>, this is <code class="language-math math-inline">\exp\bigl(\sum_{k=1}^9 z_k (24 v X)^k\bigr) = \sum_{n \ge 0} M_n\, (vX)^n/n!</code>.</em></p>
+</li>
+<li>
+<p><em>(Cleared Habiro heat-kernel jets.) Write <code class="language-math math-inline">(q; q)_n = \prod_{k=1}^n (1 - q^k)</code> in <code class="language-math math-inline">A</code>. For any <code class="language-math math-inline">q \in A</code> and <code class="language-math math-inline">\alpha \in I</code>, <code class="language-math math-inline">\exp_\gamma(\alpha X)' = \alpha\, \exp_\gamma(\alpha X)</code> and the <code class="language-math math-inline">2</code>- and <code class="language-math math-inline">12</code>-cleared Habiro partial sums satisfy</em></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  \bigl(2 + 2\alpha\,(q; q)_1 + \gamma_2(\alpha)\,(q; q)_2\bigr) - 2\,\bigl(1 + \alpha(1 - q) + \gamma_2(\alpha)(1 - q)^2\bigr)
+  \;=\; -\gamma_2(\alpha)\,(1 - q)^3</code></pre>
+<p><em>and</em></p>
+<pre><code class="language-math math-display">  \bigl(12 + 12\alpha\,(q; q)_1 + 6\gamma_2(\alpha)\,(q; q)_2 + (2\gamma_3(\alpha) + \gamma_2(\alpha))\,(q; q)_3\bigr) \;-\;
+  12\sum_{m=0}^3 \gamma_m(\alpha)\,(1 - q)^m
+  \;=\; (1 - q)^4\,(2\gamma_3(\alpha) + \gamma_2(\alpha))\bigl(-9 + 5(1 - q) - (1 - q)^2\bigr),</code></pre>
+<p><em>recovering over <code class="language-math math-inline">\mathbb{Q}</code> the exponential heat-kernel jet <code class="language-math math-inline">\exp(\alpha(1 - q)) = \sum_{m \ge 0} \frac{\alpha^m}{m!}(1 - q)^m</code> modulo <code class="language-math math-inline">(1 - q)^3</code> and <code class="language-math math-inline">(1 - q)^4</code>.</em></p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/divided-power-corpus-bridges-and-recurrences.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/divided-power-corpus-bridges-and-recurrences.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:divided-power-corpus-bridges-and-recurrences</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Divided-power bridges for binding involutions, Mayer--Ursell cluster cumulants, torsion series, and Habiro heat-kernel jets over a commutative ring</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions</li><li>papers/quantum-observable-universe/blocks/thm-divided-power-exp-log</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/berthelot1974</li><li>references/habiro2008</li></ul></dd>
+<dt>tags</dt><dd><ul><li>surreals</li><li>commutative-ring</li><li>divided-powers</li><li>constructivist</li><li>generating-functions</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.DividedPowerCorpusBridgesAndRecurrences.divided_power_corpus_bridges_and_recurrences</dd>
+<dt>text</dt><dd>divided-power-corpus-bridges-and-recurrences.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

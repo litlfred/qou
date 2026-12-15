@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:electron-shells-hopf</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-electron-shells-hopf",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:electron-shells-hopf",
+  "kind": "remark",
+  "title": "Electron shells as closed sub-Hopf links of the electron chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability",
+  "tags": [
+    "electron",
+    "shell",
+    "hopf-link",
+    "sub-link",
+    "photon",
+    "orbital",
+    "braid-word",
+    "absorption"
+  ],
+  "leanRef": "qou:QOU.ElectronShellsHopf.ElectronShellsHopf",
+  "text": "electron-shells-hopf.md",
+  "leanSource": "electron-shells-hopf.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-electron-shells-hopf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:electron-shells-hopf</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-electron-shells-hopf</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:electron-shells-hopf">en/quantum-observable-universe/#rem:electron-shells-hopf</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Electron shells as closed sub-Hopf links of the electron chain.</strong> The electron configuration of atoms is derived from the <strong>closed sub-Hopf link structure</strong> of the multi-electron chain. This yields the shell capacities <code class="language-math math-inline">2, 8, 18, 32, \ldots = 2n^2</code>.</p>
+<p><strong>The electron link.</strong></p>
+<p>A neutral atom with <code class="language-math math-inline">Z</code> protons binds <code class="language-math math-inline">Z</code> electrons, each the word <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code>. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-atom">stable atom</a> takes the form:</p>
+<pre><code class="language-math math-display">  \mathcal{A}(p, n)
+  = 
+  \underbrace{Z\mathfrak{p} \oplus N\mathfrak{n}}_{\text{nucleus}}
+   \oplus 
+  \underbrace{p \cdot e^-}_{\text{electron cloud}}.</code></pre>
+<p>The electron cloud <code class="language-math math-inline">p \cdot e^-</code> forms a chain of <code class="language-math math-inline">p</code> electrons bound by Hopf links. An <strong>electron shell</strong> defines a maximal closed sub-Hopf link of this chain. It forms a subset <code class="language-math math-inline">S</code> of electrons such that <code class="language-math math-inline">\bigbowtie_{i \in S} e^-_i</code> splits from the remaining chain. Each electron is the word <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0 \in B_3</code> (<a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron knot</a>), and its closure is itself a Hopf link with two components. So a sub-Hopf link here counts electrons, not link components, and the linking number between two electrons needs a choice of one component of each. That choice is not fixed in the corpus.</p>
+<p><strong>First example: helium (<code class="language-math math-inline">p = 2</code>, <code class="language-math math-inline">n = 2</code>).</strong></p>
+<p>The helium electron cloud <code class="language-math math-inline">e^- \oplus e^-</code> forms a Hopf link of two electrons. This pair acts as a <strong>closed sub-link</strong>. It rejects a third electron unless the linking number increases. The two electrons fill the <code class="language-math math-inline">1s</code> shell.</p>
+<p>Topological closure makes helium a noble gas. A third electron (lithium) forces a new sub-link. This weakly couples to the first to form the <code class="language-math math-inline">2s</code> shell.</p>
+<p><strong>Shell capacities from sub-link closure.</strong></p>
+<p>The conjecture is that the maximum number of electrons in a closed sub-Hopf link at level <code class="language-math math-inline">n</code> fixes the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-shell-braid-capacity">shell capacity</a> at <code class="language-math math-inline">2n^2</code>. A rigorous derivation remains open:</p>
+<table>
+<thead>
+<tr>
+<th align="right">Shell <code class="language-math math-inline">n</code></th>
+<th align="right">Capacity <code class="language-math math-inline">2n^2</code></th>
+<th align="right">Cumulative</th>
+<th>Pure-<code class="language-math math-inline">2n^2</code> closure</th>
+<th>Closed sub-link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td>He (= noble)</td>
+<td><code class="language-math math-inline">e^- \oplus e^-</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">8</td>
+<td align="right">10</td>
+<td>Ne (= noble)</td>
+<td><code class="language-math math-inline">8 \cdot e^-</code> (Hopf <code class="language-math math-inline">8</code>-chain)</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">18</td>
+<td align="right">28</td>
+<td>Ni (<strong>not</strong> noble)</td>
+<td><code class="language-math math-inline">18 \cdot e^-</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">32</td>
+<td align="right">60</td>
+<td>Nd (<strong>not</strong> noble)</td>
+<td><code class="language-math math-inline">32 \cdot e^-</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Caveat — the pure-<code class="language-math math-inline">2n^2</code> closures are not the chemical noble gases.</strong>
+The cumulative pure-<code class="language-math math-inline">2n^2</code> count <code class="language-math math-inline">[2, 10, 28, 60, \ldots]</code> maps the closed-shell sequence of a pure-Coulomb atom. The chemical noble gases <code class="language-math math-inline">[2, 10, 18, 36, 54, 86]</code> follow the <strong>Madelung / <code class="language-math math-inline">n+\ell</code> (Aufbau)</strong> ordering driven by electron–electron screening. The two sequences match only at He and Ne. They diverge at <code class="language-math math-inline">n = 3</code>. Reproducing the physical noble gases requires both the <code class="language-math math-inline">2n^2</code> derivation and a categorical screening mechanism. The noble-gas identifications are stated as a target.</p>
+<p>The noble gases (He, Ne, Ar, Kr, Xe, Rn) define atoms whose electron cloud reduces to a <strong>union of closed sub-links</strong>. Every electron belongs to a complete shell.</p>
+<p><strong>Photon absorption as a knot operation.</strong></p>
+<p>A photon absorption event promotes a single electron between sub-Hopf links. The knot picture models this process:</p>
+<ol>
+<li><strong>Incoming photon</strong>: A wavefront (<a href="../../../../../en/quantum-observable-universe/#rem:wavefront-propagation">wavefront propagation</a>) carries energy <code class="language-math math-inline">E = h\nu</code> specified by the categorical Lagrangian (<a href="../../../../../en/quantum-observable-universe/#def:categorical-lagrangian">categorical Lagrangian</a>).</li>
+<li><strong>Absorption</strong>: The <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a> adds a strand-adding curl to the electron word, <code class="language-math math-inline">e_n \mapsto e_n\sigma_{n+1}</code>. This is a Markov stabilisation, so the closure stays the Hopf link while the strand level rises by one. How this curl moves the electron to an outer sub-link is not re-derived.</li>
+<li><strong>Emission</strong>: The electron decays. The curl is removed. The system re-emits a photon of identical energy.</li>
+</ol>
+<p>Curls that preserve the topological type of the remaining sub-links dictate the selection rules.</p>
+<p><strong>Maximal shell number from stability.</strong></p>
+<p>The stability of the electron–<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hadron">hadron</a> interaction bounds the number of electron shells. The outermost electron must remain Hopf-linked to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a>. Fluid dynamics models this via the vortex capture radius.</p>
+<p>The ionization energy of the outermost electron scales as:</p>
+<pre><code class="language-math math-display">  E_{\mathrm{ion}}  \propto 
+  \frac{\mathfrak{E}_{\mathrm{cross}}(\text{electron--nucleus link})}{n^2}</code></pre>
+<p>where <code class="language-math math-inline">n</code> denotes the shell number. The atom ionizes when <code class="language-math math-inline">E_{\mathrm{ion}}</code> drops below the thermal energy <code class="language-math math-inline">k_B T</code>. This threshold sets a maximum shell number <code class="language-math math-inline">n_{\max}</code> determined by the nuclear charge <code class="language-math math-inline">p</code> and the ambient temperature.</p>
+<p><strong>Open problems.</strong></p>
+<ol>
+<li><strong>Shell capacity derivation</strong>: Prove that the maximum number of electrons in a closed sub-Hopf link at level <code class="language-math math-inline">n</code> strictly equals <code class="language-math math-inline">2n^2</code>.</li>
+<li><strong>Photon energy</strong>: Derive the photon energy <code class="language-math math-inline">E = h\nu</code> from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a>. The wavefront equation supplies propagation. The frequency <code class="language-math math-inline">\nu</code> should match the winding number of the wavefront around the Reeb flow.</li>
+<li><strong>Selection rules</strong>: Identify the permitted Skein operations on the electron link. These recover the dipole selection rules <code class="language-math math-inline">\Delta \ell = \pm 1</code>.</li>
+<li><strong>Orbital shapes</strong>: Match electron orbitals to the topological types of the sub-Hopf link. The angular momentum quantum number <code class="language-math math-inline">\ell</code> acts as the Seifert surface genus.</li>
+<li><strong>Noble gas stability</strong>: Prove that atoms whose electron cloud decomposes into a union of closed sub-links achieve maximal ionization energy in each period. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-energy">crossing energy</a> of a complete sub-link must represent a local maximum.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/electron-shells-hopf.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/electron-shells-hopf.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:electron-shells-hopf</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Electron shells as closed sub-Hopf links of the electron chain</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-torus-hopf-stability</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-torus-hopf-stability</dd>
+<dt>tags</dt><dd><ul><li>electron</li><li>shell</li><li>hopf-link</li><li>sub-link</li><li>photon</li><li>orbital</li><li>braid-word</li><li>absorption</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.ElectronShellsHopf.ElectronShellsHopf</dd>
+<dt>text</dt><dd>electron-shells-hopf.md</dd>
+<dt>leanSource</dt><dd>electron-shells-hopf.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

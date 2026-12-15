@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/trachenko2020",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Speed of sound from fundamental physical constants",
+  "dcterms:creator": [
+    "Trachenko, Kostya",
+    "Monserrat, Bartomeu",
+    "Pickard, Chris J.",
+    "Brazhkin, Vadim V."
+  ],
+  "dcterms:issued": "2020",
+  "dcterms:isPartOf": "Science Advances",
+  "bibo:volume": "6",
+  "bibo:pages": "eabc8662",
+  "bibo:doi": "10.1126/sciadv.abc8662"
+}

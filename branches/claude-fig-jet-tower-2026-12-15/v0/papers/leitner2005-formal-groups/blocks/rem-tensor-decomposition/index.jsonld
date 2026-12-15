@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/rem-tensor-decomposition",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tensor-decomposition",
+  "kind": "remark",
+  "title": "Remark 6.2.3",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/prop-commutative-model"
+  ],
+  "cites": [
+    "references/leitner2005"
+  ],
+  "text": "tensor-decomposition.md",
+  "provenance": "authored"
+}

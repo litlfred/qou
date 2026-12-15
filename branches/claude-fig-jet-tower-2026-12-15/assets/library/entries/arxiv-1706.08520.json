@@ -1,0 +1,1051 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1706.08520",
+  "blocks": [
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Typeset in JHEP format\nIPMU17-0083\nOperator bases, S-matrices, and their partition\nfunctions\nBrian Henning,a Xiaochuan Lu,b Tom Meliac,d,e and Hitoshi Murayama c,d,e\naDepartment of Physics, Yale University, New Haven, Connecticut 06511, USA\nbDepartment of Physics, University of California, Davis, California 95616, USA\ncDepartment of Physics, University of California, Berkeley, California 94720, USA\ndTheoretical Physics Group, Lawrence Berkeley National Laboratory, Berkeley, California 94720,\nUSA\neKavli Institute for the Physics and Mathematics of the Universe (WPI), Todai Institutes for\nAdvanc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 3,
+      "pageEnd": 8,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "The basic tenets ofS-matrix theory and eﬀective ﬁeld theory are equivalent: the starting\npoint is to take assumed particle content and parameterize all possible scattering experi-\nments. This is dictated by kinematics and symmetry principles. In the context of eﬀective\nﬁeld theory (EFT), this parameterization is embodied in the operator basisK of the EFT,\nwhich is deﬁned to be the set of all operators that lead to physically distinct phenomena.\nThe purpose of this work is to formalize the rules governing the operator basis and\ninvestigate the structure they induce onK. By considering the setK",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The operator basis",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-001-2-the-operator-basis.md",
+      "narrative": null,
+      "content": "mary and secondary invariants (generators), information on relations between invariants\n(spacetime rank conditions—termed Gram conditions—are particularly interesting),etc..\nThe case studies are: sec. 6.1, studying Hilbert series for real scalar ﬁeld ind = 4 di-\nmensions, and the impact of indistinguishability on the structure of the operator basis;\nsec. 6.2, deriving a closed form expression for the Hilbert series ofdistinguishable scalars\nin d = 2, 3 dimensions, where Gram conditions are more readily understood; sec. 6.3, ex-\nploring Hilbert series with spinning particles, in particular the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Single particle modules",
+      "pageStart": 8,
+      "pageEnd": 11,
+      "target": "../sections/sec-002-21-single-particle-modules.md",
+      "narrative": null,
+      "content": "we appeal to formulation (1) and use Hodge theory to address the IBP redundancy. The\nHilbert series takes a form very similar to the case where the single particle modules coin-\ncide with conformal irreps; here, however, we appeal to Hodge theory to determine (what\nturn out to be) the relevant and marginal operators belonging to∆H.\nWe conclude with a short discussion in Section 8.\n2 The operator basis\nUnder some mild physical assumptions, at low enough energies a relativistic system is\ndescribed either by an interacting CFT or an infrared free theory. We are concerned with\nthe latter, and we l",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The operator basis via cohomology and conformal representation theory",
+      "pageStart": 11,
+      "pageEnd": 12,
+      "target": "../sections/sec-003-22-the-operator-basis-via-cohomology-and-conform.md",
+      "narrative": null,
+      "content": "Local operators are built by taking products of the interpolating ﬁelds. Viewing composite\noperators as simply a product of other operators is a perturbative statement, which is\njustiﬁedinourframeworkbecausetheasymptoticmulti-particlestatesinscatteringarebuilt\nas a Fock space from the single particle states.5 LetJ denote the set of all operators formed\nfrom products of the interpolating ﬁelds,i.e. J is the set of all local operators modulo\nequations of motion. Mathematically,J is a diﬀerential ring formed from implementing\nthe equations of motion as an ideal. Explicitly, for a single scalar ﬁe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The operator basis as Feynman rules",
+      "pageStart": 12,
+      "pageEnd": 14,
+      "target": "../sections/sec-004-23-the-operator-basis-as-feynman-rules.md",
+      "narrative": null,
+      "content": "The operator basis can also be described in the language of Feynman rules. The route to\nthis description also proceeds via the single particle modules, but this time formulated in\nmomentum space with the wavefunctionsUσ\nl (p). Focusing on the scalar particle, the wave-\nfunctions in eq. (2.3) are simply polynomials inpµ with p2 component removed, implying\nRφ = C[pµ]\n/\n⟨p2⟩, (2.10)\n8In the general case, although the single particle modules mimic the structure of conformal representa-\ntions, they are decisively not unitary representations. This is due to EOM shortening conditions not present\nin u",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Non-linear realizations",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-005-24-non-linear-realizations.md",
+      "narrative": null,
+      "content": "Our approach thus far has been to start with an IR free theory and use the symmetries\nof theS-matrix—namely, Poincaré symmetry—to build up the operator basis. Are there\nany other assumptions that we can make within this framework? The hallmark of IR free\ntheories is the absence of long range interactions. If there are massless particles, this means\ninteractions vanish asp→ 0. Suppose we have some massless scalar states|pσ = 0i⟩≡| πi\np⟩\nwith i = 1,...,n . To ensure the absence of scattering asp→ 0, a suﬃcient condition10 is\nif the interpolating ﬁelds vanish with momentum. In a suggestive notati",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Gauge symmetries, topological terms and discrete spacetime symmetries",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-006-25-gauge-symmetries-topological-terms-and-discre.md",
+      "narrative": null,
+      "content": "If the EFT has an internal symmetry groupG, then the operators inK should be G-\ninvariant. At an abstract level, we simply append an additional superscript to eq. (2.8),\nK =\n[J/\ndJ\n]SO(d)×G\n. (2.19)\nSome care should be taken to identify the appropriate degrees of freedom, such as when a\nsymmetry is non-linearly realized, as mentioned above.\nSome comments should be made about massless particles with spin, which lead to gauge\nsymmetries. Theconstructionoutlinedpresentlyultimatelyworkswithsimplytransforming\nobjects, since it is the ﬁeld strengths which interpolate single particle states. Of cours",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A partition function for the operator basis",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/sec-007-26-a-partition-function-for-the-operator-basis.md",
+      "narrative": null,
+      "content": "Now that we have outlined the deﬁnition of the operator basis in sections 2.1–2.3 above,\nwe can sketch the form that the partition function—Hilbert series—takes on the basis. As\nwe might expect from a partition function, we will ﬁnd the Hilbert series a very interesting\nand useful object for studying operator bases. Deferring a more precise description to the\nfollowing sections, here we outline a simple physical derivation of the Hilbert series.\nTake a single particle moduleRΦ and label the states via a characterχΦ. The character\nis essentially a single particle partition function with weights",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conformal representations and characters",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-008-3-conformal-representations-and-characters.md",
+      "narrative": null,
+      "content": "A central tool to identifying the operator spectrum is the use of characters. To each single\nparticle module we associate a character which labels its states by their scaling dimensions\nand transformation properties under the Lorentz group. When the single particle module\ncorrespondstoaconformalrepresentation, theassociatedcharacterisaconformalcharacter.\nThe representations of the conformal group and their characters can be used as a\npowerful tool to address IBP redundancy, as we will show in section 4. For this purpose,\nwe review and summarize the necessary results in conformal representation",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Unitary conformal representations",
+      "pageStart": 17,
+      "pageEnd": 18,
+      "target": "../sections/sec-009-31-unitary-conformal-representations.md",
+      "narrative": null,
+      "content": "We work with the conformal group ind-dimensionsSO(d, 2)≃SO(d + 2, C).14 TheSO(d)\nsubgroupistheusualrotationgroupinEuclideanspace Rd: ithasrank r =⌊d\n2⌋whichmeans\nthat its representations are labeled byr spin quantum numbersl = (l1,··· ,lr). The extra\ntwo directions in the conformal group increase the rank by one, thereby giving us another\nlabel ∆ for representations, called the scaling dimension as it is physically associated with\nthe dilatation operator. AsSO(d) is compact, the spin labels are quantized,l1,··· ,lr∈ 1\n2 Z;\nin contrast, the scaling dimension is continuous,∆∈ R, as it is associa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Character formulae",
+      "pageStart": 18,
+      "pageEnd": 23,
+      "target": "../sections/sec-010-32-character-formulae.md",
+      "narrative": null,
+      "content": "In this section we reproduce character formulae [41] for unitary irreps of the conformal\ngroup. The character for a representationR is the trace of a group element in that rep-\nresentation, χR(g) = TrR(g) for g∈ G. For a connected Lie group G, any g∈ G can\nbe conjugated into the maximal torusT = U(1)rank(G), i.e. there existsh∈ G such that\nthis convention, for integer values ofli, (l1,...,l r) corresponds to the usual Young diagrams used to label\nrepresentations withl1 boxes in ﬁrst row,l2 boxes in the second row,etc.\n– 16 –\nh−1gh∈ T. This is simply a diagonalization theorem, generalizing the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Character orthogonality",
+      "pageStart": 23,
+      "pageEnd": 24,
+      "target": "../sections/sec-011-33-character-orthogonality.md",
+      "narrative": null,
+      "content": "For a compact Lie group, the characters of the irreps are orthonormal with respect to\nintegration over the group:\n∫\ndµGχ∗\nR1(g)χR2(g) =δR1R2, (3.25)\nwhere dµG is the invariant measure (Haar measure) onG. When the integrand is a class\nfunction (conjugation invariant)—as clearly is the case for characters—the Haar measure\ncan be restricted to the torus and is given by the Weyl integration formula (see appendix B):\n∫\ndµG→ 1\n|W|\n∮ ∏\ni\ndxi\n2πixi\n∏\nα∈rt(G)\n(1−xα). (3.26)\nThe product over α ∈ rt(G) is taken over all the roots of G, |W| is the order of the\nWeyl group, and the contours are taken along|",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Summary",
+      "pageStart": 24,
+      "pageEnd": 25,
+      "target": "../sections/sec-012-34-summary.md",
+      "narrative": null,
+      "content": "Conformal representations are labeled by their scaling dimension∆and spinl = (l1,··· ,lr).\nIn d≥ 2 dimensions, unitary irreps are inﬁnite dimensional. Structurally, they consist of a\nprimary operatorO∆,l of scaling dimension∆ and spinl together with an inﬁnite number\nof descendants consisting of derivatives acting onO∆,l.\n19This measure is normalized so that eq. (3.27) holds. Up to a proportionality constant it is just the\nmeasure forSO(d + 2): dµ = (2r + 2)dµSO(d+2) for bothd = 2r and d = 2r + 1, withdµSO(d+2) given in\neqs. (B.14) and (B.16) (replacexr+1→q in these formulas to obtain eq. (3.2",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Counting operators: Hilbert series",
+      "pageStart": 25,
+      "pageEnd": 26,
+      "target": "../sections/sec-013-4-counting-operators-hilbert-series.md",
+      "narrative": null,
+      "content": "We now proceed to building the Hilbert series as a partition function on the operator basis\nK. As discussed in the Section 2, the essential idea is to consider the enlarged operator\n– 23 –\nspaceJ and select outK⊂J .J is built from tensor products of single particle modules\nRΦi. In the special case that theRΦi are representations of the conformal group, thenJ\nitself forms a (reducible) representation of the conformal group; decomposingJ back into\nconformal irreps, we identifyK as the scalar primaries.\nTo explicitly obtain the Hilbert series, we associate charactersχΦi(q,x ) to the RΦi,\nallowing",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Deriving a matrix integral formula for the Hilbert series",
+      "pageStart": 26,
+      "pageEnd": 31,
+      "target": "../sections/sec-014-41-deriving-a-matrix-integral-formula-for-the-hi.md",
+      "narrative": null,
+      "content": "For clarity of presentation, we will derive the Hilbert series for a real scalar ﬁeldφ in d-\ndimensions. The modiﬁcations to include multiple ﬁelds, symmetriesetc. are described in\nthe following subsection.\nThe character generating functionZ(φ,q,x ) forJ\nWe start with the single particle module for a real scalar ﬁeld, eq. (2.4),\nRφ =\n\n\nφ\n∂µ1φ\n∂{µ1∂µ2}φ\n∂{µ1∂µ2∂µ3}φ\n...\n\n\n.\nThe corresponding weighted character is (see eqs. (3.17) and (3.32))\nχRφ(q,x ) =\n∞∑\nk=0\nq∆0+kχ(k,0,...,0)(x).\nRecall that the operator spaceJ is constructed by taking symmetric tensor products ofRφ,\neq. (2.7)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Multiple fields and internal symmetries",
+      "pageStart": 31,
+      "pageEnd": 33,
+      "target": "../sections/sec-015-42-multiple-fields-and-internal-symmetries.md",
+      "narrative": null,
+      "content": "For a general EFT we can have multiple ﬁelds{Φi} transforming under some internal\nsymmetrygroup G. AfterremovingtheEOMredundancy, theoperatorspace J isgenerated\nby the single particle modulesRΦi. In the following we assume:\n– 29 –\n• The ﬁeldsΦi transform linearly underG, so that the single particle modules form\nlinear representations RG,Φi under G. The non-linear case is more subtle and we\naddress it in section 7.\n• TheRΦi form representationsRSO(d+2,C),Φi of the conformal group. This assumption\nis easily relaxed, as the splittingH =H0 + ∆H and the formula forH0, eq. (4.16a),\ncan be derived us",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Parity invariance: from SO(d) to O(d)",
+      "pageStart": 33,
+      "pageEnd": 35,
+      "target": "../sections/sec-016-43-parity-invariance-from-sod-to-od.md",
+      "narrative": null,
+      "content": "If the EFT under consideration is parity invariant, then the spacetime rotation group is\nO(d). Parity acts as a reﬂection inRd, so thatO(d) is a certain product of thisZ2 action\ntimesSO(d). Therefore, as a group,O(d) consists of two connected components, the parity\neven componentO+(d) =SO(d) and the parity odd componentO−(d).\nFor a single real scalar ﬁeld, when including parity invariance the main piece of the\nHilbert series,H0, is given by\nH0(φ,p ) =\n∫\ndµO(d)det□(1−pg)Z(φ,p,x ), (4.24)\nwhere the integral is over allg ∈ O(d) with measure dµO(d). The det □(1−pg) factor\nreduces to the1/P (p;x) f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Reweighting and summary of main formulas",
+      "pageStart": 35,
+      "pageEnd": 37,
+      "target": "../sections/sec-017-44-reweighting-and-summary-of-main-formulas.md",
+      "narrative": null,
+      "content": "Given an EFT with a set of ﬁelds{Φi} and internal symmetry groupG, the Hilbert series\ncounts the number of operators in the operator basisK. In this section we have shown how\n– 33 –\nthis counting function can be explicitly computed as a matrix integral. The ﬁnal takes the\nform\nH({Φi},p ) =H0({Φi},p ) + ∆H({Φi},p ), (4.36)\nwhere the bulk of the Hilbert series is contained in theH0 term. The ∆H piece, with\nexpression given in eq. (4.16b) (see also app. D), only contains operators of mass dimension\nless than or equal to the spacetime dimensionalityd. Because almost all ofH is contained\nin H0, we",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Constructing operators: kinematic polynomial rings",
+      "pageStart": 37,
+      "pageEnd": 38,
+      "target": "../sections/sec-018-5-constructing-operators-kinematic-polynomial-ri.md",
+      "narrative": null,
+      "content": "The question of counting and constructing operator bases can be translated into that of\ncounting and constructing the kinematic quantities which form the basis of scattering am-\nplitudes in QFTs. In this section, we map out this translation and explore the kinematic\nstructure that underlies operator bases. As well as providing a concrete connection to the\nphysical observables of a theory—scattering amplitudes—we emphasize that this momen-\ntum space picture is particularly powerful for the construction of the basis elements (i.e. the\nforms of the operators), especially when used in conjunction",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Polynomial ring in particle momenta",
+      "pageStart": 38,
+      "pageEnd": 41,
+      "target": "../sections/sec-019-51-polynomial-ring-in-particle-momenta.md",
+      "narrative": null,
+      "content": "To begin, we pass to momentum space and consider the Fourier transform of the scalar\nﬁelds,φi, (wherei is a ﬂavor index, such thatφi and φj are indistinguishable ifi =j),\nφi(x) =\n∫\nddp~φi(p)eipµxµ. (5.1)\nAn operator consisting ofn distinct φi ﬁelds andk derivatives then takes the general form\nφ1··· φn∂µ1··· ∂µk∼\n∫\nddp1··· ddpn~φ1(p1)··· ~φn(pn)F (n,k)(p1,··· ,pn) exp\n(\ni\nn∑\ni=1\npµ\nixµ\n)\n,\n(5.2)\nwhere F (n,k) is a degreek polynomial in then momenta{pµ\ni}, i = 1, 2,··· ,n, whose form\ndepends on how the derivatives act in the operator; this is a one-to-one correspondence\nbetween operators and suc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Tour of the four point ring",
+      "pageStart": 41,
+      "pageEnd": 44,
+      "target": "../sections/sec-020-52-tour-of-the-four-point-ring.md",
+      "narrative": null,
+      "content": "A lot of the subtleties in the above can already be seen in the ring whenn = 4, where it\nis easy to identify the generators and relations between them. Thus, we consider the four\npoint ringMG\nn=4,I with and without IBP, in all space-time dimensions, for distinguishable\nand indistinguishable scalar particles, and imposingO(d) and SO(d) invariance. We pay\nparticular attention to the generators of the polynomial ring, the relations between them,\nand how this leads to the Hilbert series.\n(i)I =J, G =O(d), d≥ 4\nWe begin withd≥ 4 such that Gram conditions do not play a role. Consider ﬁrst the case\nw",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Interpreting the ring in terms of operators and amplitudes",
+      "pageStart": 44,
+      "pageEnd": 45,
+      "target": "../sections/sec-021-53-interpreting-the-ring-in-terms-of-operators-a.md",
+      "narrative": null,
+      "content": "We were able to completely solve the operator basis atn = 4 in section 5.2, by which we\nmean that we found a set of generators, and understood the relations among them (or lack\nof relations). This enables us to easily construct the independent polynomials—i.e. the\nindependent operators—F (4,k)\nα in the basis (hereα labels the independent operators at the\ngivenn andk). Before proceeding to the more general case—where things get signiﬁcantly\nmore involved—let us use the relatively simple and concrete formulas of then = 4 case to\nreﬂect on what this means.\nThe association of a polynomial equation",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Constructing the basis at higher n: generators and algebraic properties",
+      "pageStart": 45,
+      "pageEnd": 46,
+      "target": "../sections/sec-022-54-constructing-the-basis-at-higher-n-generators.md",
+      "narrative": null,
+      "content": "With a healthy understanding of the four-point operator basis, we turn to the generaln\ncase. Although the basis becomes notably more involved, a rich structure underlies this\ncomplexity. A unifying theme in our discussion is how these properties are reﬂected in\nthe Hilbert series of the ring. Useful references for background and further information\nare [65–67].\n– 43 –\nIntuitively, we would like to ﬁnd generators for the operator basis,i.e. some ﬁnite set\nof operators (Feynman rules) from which all others can be obtained, just as we did for\nthe n = 4 ring in sec. 5.2. It turns out that we can a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Cohen-Macaulay property",
+      "pageStart": 46,
+      "pageEnd": 49,
+      "target": "../sections/sec-023-541-the-cohen-macaulay-property.md",
+      "narrative": null,
+      "content": "n,I. However, the Cohen-Macaulay property generally breaks down when spin is involved,\nas a result of polarization tensors.\n5.4.1 The Cohen-Macaulay property\nWe begin by reviewing some relevant results from invariant theory [65–67]. LetR be a\ngraded ring whose coordinates form a representation of some symmetry groupG and let\nRG denote the subring consisting ofG-invariant elements ofR. For the groupsG under\nconsideration, a fundamental result is thatRG is ﬁnitely generated, meaning allf∈ RG\ncan be expressed as polynomials in some ﬁnite set of generators. In general there may be\nrelations among",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A set of primary invariants in the absence of Gram conditions",
+      "pageStart": 49,
+      "pageEnd": 50,
+      "target": "../sections/sec-024-542-a-set-of-primary-invariants-in-the-absence-o.md",
+      "narrative": null,
+      "content": "WhenI = J, G = O(d)×Sn, and n ≤ d, determining the elements of MO(d)×Sn\nn≤d,J =\nC[sij]Sn = C[V(n)⊕V(n−1,1)⊕V(n−2,2)]Sn is equivalent to a graph isomorphism problem,\ne.g. [68]. As a graph, we taken vertices so thatsij corresponds to an edge between vertices\ni and j. Using intuition from the fundamental theorem of symmetric polynomials, [68]\nconjectured the following to be a HSOP forC[sij]Sn:\nX1 +··· +Xn, ..., X n\n1 +··· +Xn\nn, (5.39a)\ns2\n12 +··· +s2\nn−1n, ..., sn(n−3)/2+1\n12 +··· sn(n−3)/2+1\nn−1n , (5.39b)\nwhere we recall Xi ≡ ∑\nj⁄=isij. Some evidence for this conjecture is that the Hilbert\nser",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Relationship between J and K",
+      "pageStart": 50,
+      "pageEnd": 50,
+      "target": "../sections/sec-025-543-relationship-between-j-and-k.md",
+      "narrative": null,
+      "content": "The ringsMG\nn,J and MG\nn+1,K are closely related since momentum conservation eﬀectively\nallows us to eliminate one momentum inMG\nn+1,K. Eliminating, say,pµ\nn+1 we are left with\nthe n momenta pµ\n1,...,p µ\nn subject to the on-shell conditionsp2\ni = 0 plus the additional\nconstraintp2\nn+1 = (p1 +··· +pn)2 = 0,\n[\nC[pµ\n1,...,p µ\nn+1]\n/\n⟨{p2\ni},∑n+1\ni=1 pµ\ni⟩\n]G\n∼\n[\nC[pµ\n1,...,p µ\nn]\n/\n⟨{p2\ni}, (∑n\ni=1pµ\ni )2⟩\n]G\n∼\n[\nMn,J\n/\n⟨p1·p2 +...p n−1·pn⟩\n]G\n. (5.40)\nTo wit, in the absence of permutation symmetry, this relationship is clearly reﬂected in the\nHilbert series\nH(M (S)O(d)\nn+1,K ,t ) =\n∫\ndµ 1\nP (t;x",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generalizations with spin",
+      "pageStart": 50,
+      "pageEnd": 51,
+      "target": "../sections/sec-026-544-generalizations-with-spin.md",
+      "narrative": null,
+      "content": "Here we make a few comments when spin enters the problem. Moving beyond scalar ﬁelds,\nwhat algebraic properties do we expect if we have fermions, gauge ﬁelds, or other parti-\ncles with spin? Physically, each ﬁeld that composes an operatorO∈K has an associated\nmomentum (continuous degree of freedom) and a polarization tensor (or spinor) parameter-\nizing aﬁnitenumber of polarization states. Hence, the appropriate algebraic formulation\nwill still consist of polynomials in thesij, but will also include a ﬁnite number of terms\naccounting for how the polarization tensors can be contracted amongst th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conformal primaries and elements of Mn,KG",
+      "pageStart": 51,
+      "pageEnd": 52,
+      "target": "../sections/sec-027-55-conformal-primaries-and-elements-of-mnkg.md",
+      "narrative": null,
+      "content": "n,K\nRecall from sec. 2 that the single particle module for scalars,Rφ, is an irrep of the conformal\ngroup. This leads to the fact that the operator basisK is spanned by scalar conformal\nprimaries appearing in the tensor products ofRφ (equivalently, in the OPE ofφ(x)). How\ndoes this connect with the momentum space picture in terms of the ringsMG\nn,K?\nBy construction, elements ofMG\nn,K correspond to operators which are not total deriva-\ntives. However, this does not mean they directly correspond to conformal primaries; that\nis, an elementf∈ MG\nn,K may not transform as a conformal primary when ac",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Algorithms for operator construction and the n=5 basis",
+      "pageStart": 52,
+      "pageEnd": 54,
+      "target": "../sections/sec-028-56-algorithms-for-operator-construction-and-the.md",
+      "narrative": null,
+      "content": "In this section we explain a simple algorithm for explicitly constructing elements of the\noperator basis with the goal of determining a set of primary and secondary invariants. We\nthen apply this algorithm to the case ofn = 5 identical scalars ind≥ 4 dimensions, i.e. for\nM (S)O(d≥4)×S5\n5,K , determining the relevant symmetrized Mandelstam variables appropriate\nfor 5-point amplitudes.\nWe are unaware of an explicit construction of these variables in the physics literature,\nand note that such a set could be of technical use, for example, to investigate the general-\nization of [10] beyond 4-point",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The n=5 operator basis",
+      "pageStart": 54,
+      "pageEnd": 56,
+      "target": "../sections/sec-029-561-the-n5-operator-basis.md",
+      "narrative": null,
+      "content": "We now use the above algorithm to obtain the operator basis forn = 5 identical scalars in\nd≥ 4 dimensions, i.e. ﬁnd a set of primary and secondary invariants forM (S)O(d≥4)×S5\n5,K .\nThis ring is isomorphic to the invariant ringC[x1,...,x 5]S5 where thexi are a basis for the\nS5 representationV(3,2), eq. (5.42).30\nThe Hilbert series is readily calculated as\nH(S)O(d≥4)×S5\n5,K = 1 +t6 +t7 +t8 +t9 +t15\n(1−t2)(1−t3)(1−t4)(1−t5)(1−t6) (deg(sij) = 1) (5.50a)\n= 1 +t2 +t3 + 2t4 + 2t5 + 5t6 + 4t7 + 8t8 + 9t9 + 13t10 +..., (5.50b)\nwhere, for simplicity, we set deg(sij) = deg(xa) = 1 (send t → t2 to obtain",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Summary",
+      "pageStart": 56,
+      "pageEnd": 57,
+      "target": "../sections/sec-030-57-summary.md",
+      "narrative": null,
+      "content": "OperatorsO(n,k) composed of n scalar ﬁelds andk derivatives have a one-to-one corre-\nspondence with homogeneous degreek polynomials F (n,k) in the momentapµ\n1,...,p µ\nn. This\nleads to a formulation of the operator basis in terms of a polynomial ring quotiented by an\nideal to account for EOM (on-shell,p2\ni = 0) and IBP (momentum conservation,∑\nipµ\ni = 0)\nredundancies. Phrased in terms of Lorentz invariantssij =pi·pj, this quotient ring is\nMO(d)×Σ\nn,K =\n[\nC[{sij}]\n/\n⟨X1,...,X n,{∆}⟩\n]Σ\n, (5.55)\nwhere thesii =p2\ni = 0 are removed by EOM, theXi =∑\nj⁄=isij are the Lorentz invariant\nconsequences of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Applications and examples of Hilbert series",
+      "pageStart": 57,
+      "pageEnd": 58,
+      "target": "../sections/sec-031-6-applications-and-examples-of-hilbert-series.md",
+      "narrative": null,
+      "content": "In this section we compute the Hilbert series in several cases of interest using the matrix\nintegral formula derived in sec. 4. The case studies we examine are as follows.\nIn sec. 6.1 we detail the case of a single real scalar ﬁeld ind = 4, and tabulate the\nHilbert series for the ringsM (S)O(4)×Sn\nn,K of sec. 5 up ton = 8.\nIn sec. 6.2 we compute a closed form expression for the Hilbert series forn distinguish-\nable scalars in d = 2, 3 dimensions. Both the above examples highlight how the Hilbert\nseries reﬂects properties of the operator bases—such as dimensionality, primary and sec-\nondary inv",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hilbert series for a real scalar field in d=4",
+      "pageStart": 58,
+      "pageEnd": 61,
+      "target": "../sections/sec-032-61-hilbert-series-for-a-real-scalar-field-in-d4.md",
+      "narrative": null,
+      "content": "We work ind = 4 dimensions with the EFT of a single real scalar ﬁeld and compute the\nHilbert series for ﬁxed powers ofφ and arbitrary numbers of derivatives. This corresponds\nto computing the Hilbert series for the ringsM (S)O(4)×Sn\nn,K discussed in sec. 5. Although the\ncomputation is straightforward, the permutation symmetry makes it somewhat diﬃcult;\noperationally, the plethystic exponential accounts for this symmetry in the integrand, but\nleads to more complicated contour integrals (compare to the next subsection).\nWe ﬁrst discuss theSO(4) case, and subsequently include parity. As in sec. 5",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Closed form Hilbert series for n distinguishable scalars in d=2,3",
+      "pageStart": 61,
+      "pageEnd": 64,
+      "target": "../sections/sec-033-62-closed-form-hilbert-series-for-n-distinguisha.md",
+      "narrative": null,
+      "content": "In order to examine the interplay of EOM, IBP, and Gram conditions, it is illuminating\nto omit the permutation symmetry and consider the case of distinguishable particles,i.e.\nstudy the ringsM (S)O(d)\nn,K . In this case, it is straightforward to evaluate the matrix integral\nand obtain a closed form expression for the Hilbert series for arbitraryn. We will look at\nd = 2 and 3 dimensions—the techniques extend in an obvious way, although massaging the\nequations gets more diﬃcult.\nThe integrand of the matrix integral eq. (4.37) (in the momentum weighting scheme\neq. (4.38)) contains the plethystic",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hilbert series for spinning particles",
+      "pageStart": 64,
+      "pageEnd": 67,
+      "target": "../sections/sec-034-63-hilbert-series-for-spinning-particles.md",
+      "narrative": null,
+      "content": "Consider ann-point amplitude involving particles with spin. As discussed in section 2—\nsee eq. (2.15)—the amplitude can be decomposed into a ﬁnite number of tensor structures\n(which depend on the polarization tensors) multiplying scalar functions of the Mandelstam\ninvariants. In this helicity amplitude decomposition [54] there is a tensor structure for each\nindependent helicity conﬁguration.37\nIn this section we explore how the Hilbert series reﬂects this amplitude decomposition.\nRecently, [32] developed a general procedure for counting these tensor structures. We will\nshow how the Hilbert ser",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quantifying the effects of EOM, IBP, and Gram redundancy",
+      "pageStart": 67,
+      "pageEnd": 68,
+      "target": "../sections/sec-035-64-quantifying-the-effects-of-eom-ibp-and-gram-r.md",
+      "narrative": null,
+      "content": "It is interesting to explore some basic quantiﬁcation of the eﬀects of EOM, IBP, and Gram\nredundancy. For concreteness, we do this in the context of the EFT of a real scalar ﬁeld.\nAsymptotic behavior of the full partition function of scalar ﬁeld theory is known—\nfor a free scalar ind-dimensions the number ofall operators of mass dimension∆ grows\nexponentially at large∆ [61],\nρ(d)\nall ops (∆)≈ad(∆) exp\n(\nβd∆1−1/d)\n. (6.27)\nOne can show that the density of scalar operators, as well as scalar primaries, have the\nsame exponential growth but diﬀer in the prefactor (which is a power law in∆). This i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Non-linear realizations",
+      "pageStart": 68,
+      "pageEnd": 69,
+      "target": "../sections/sec-036-7-non-linear-realizations.md",
+      "narrative": null,
+      "content": "The formalism for computing the Hilbert series described in sec. 4 was based on the assump-\ntion that the ﬁeldsΦi transform linearly under the internal symmetry groupG. However,\nmany phenomenological theories are built from a non-linear realization ofG, most famously\nchiral perturbation theory [77–82], in which the building blocks of the Lagrangian transform\nin a more complicated way underG.\nAs mentioned in sec. 2.4, for theories of pions, scattering in the soft limit places an\nadditional requirement on the ﬁelds interpolating the single particle states such that they\nvanish with momentum. We",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Linearly transforming building blocks",
+      "pageStart": 69,
+      "pageEnd": 71,
+      "target": "../sections/sec-037-71-linearly-transforming-building-blocks.md",
+      "narrative": null,
+      "content": "Consider a spontaneous symmetry breakingG→ H ⊂ G, with Xi∈ g/h denoting the\nbroken generators. We are interested in the EFT of the Goldstone bosonsπi(x). In a non-\nlinear realization, the building block of the EFT Lagrangian is the unitary representation\nmatrix [37, 48]\nξ(x) =eiπi(x)Xi/fπ, (7.1)\nand its derivatives; namely, the Lagrangian is aG-invariant polynomial ofξ,ξ−1, and their\nderivatives.\nAs a non-linear realization, under a transformationg∈G,ξ is stipulated to transform\nas\ngξ =ξ′h(g,ξ ), i.e. ξ→ξ′ =gξh−1(g,ξ ), (7.2)\nwhere we requireh(g,ξ )∈ H. In this section, we only considerglobal",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Computing the Hilbert series",
+      "pageStart": 71,
+      "pageEnd": 75,
+      "target": "../sections/sec-038-72-computing-the-hilbert-series.md",
+      "narrative": null,
+      "content": "We identiﬁed above the building blocks of operators to be the linearly transforming objects\nuµ andDµ. Byvirtueofeq.(7.11a), antisymmetriccombinationsofthecovariantderivatives\ncan always be eliminated for polynomials in theuµ. Moreover, (7.11b) implies a similar\nresult for the curl ofuµ. So, up to equation of motion, all operators are built fromuµ and\nsymmetrized derivatives acting onuµ, i.e. out ofuµ, D(µ1uµ2), D(µ1Dµ2uµ3), etc.\nThe equation of motion foruµ is\nDµuµ = 0, (7.12)\nwhich can obtained from variation of the action with respect toξ (see appendix G). Given\nthat the divergence and curl",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Summary",
+      "pageStart": 75,
+      "pageEnd": 76,
+      "target": "../sections/sec-039-73-summary.md",
+      "narrative": null,
+      "content": "For a non-linearly realized theory of a global symmetryG broken to a subgroupH, the\nsingle particle module takes the form\nRu =\n\n\nuµ\nD{µ1uµ2}\nD{µ1Dµ2uµ3}\n...\n\n\n, (7.26)\nwhere uµ transforms linearly under the subgroupH and Dµ is the covariant derivative.\nRu is structurally identical to the single particle module of a scalar ﬁeld,Rφ, but without\nthe \"top\" componentφ∈ Rφ. This structure follows from the CCWZ formalism and is\nphysically related to soft limits of pion amplitudes.\nThe characterχu(q,x,y ) for Ru and the generating functionZ(u,q,x,y ) for the oper-\nator spaceJ are\nχu(q,x,y",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discussion",
+      "pageStart": 76,
+      "pageEnd": 78,
+      "target": "../sections/sec-040-8-discussion.md",
+      "narrative": null,
+      "content": "In this paper we have introduced a number of systematic techniques that allowed us to study\nand eliminate redundancies in the operator bases of relativistic EFTs. Most particularly,\nwe have shown how to treat the redundancies associated with EOM and IBP identities;\nin this way we detailed the construction of operator bases that properly account for the\nindependence of all (in-principle) physical measurements one can make in a relativistic\nquantum theory. This can be seen as a ﬁnal squeeze of the EFT approach—making full\nuse of alla priorikinematic selection rules arising from the full Poincaré",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Character formulae for classical Lie groups",
+      "pageStart": 78,
+      "pageEnd": 82,
+      "target": "../sections/sec-041-a-character-formulae-for-classical-lie-groups.md",
+      "narrative": null,
+      "content": "The Weyl character formula (WCF) provides an explicit formula to obtain the characters\nof irreducible representations. The WCF is covered in most group theory textbooks, for\nexample [89, 90]; here, we only review the bare bones of the formula and then specify\ndirectly toSO(d) characters.\nLet G be a compact, connected Lie group of rankr. We denote the coordinates of\nthe torus byx = (x1,...,x r). Let l = (l1,...,l r) be the highest weight vector—in the\northonormal basis—of an irreducible representation. Let ρ be the half-sum of positive\nroots,\nρ = 1\n2\n∑\nα∈rt+(G)\nα. (A.1)\nThe WCF then gives the c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Weyl integration formula",
+      "pageStart": 82,
+      "pageEnd": 85,
+      "target": "../sections/sec-042-b-weyl-integration-formula.md",
+      "narrative": null,
+      "content": "In this appendix we explain the Weyl integration formula, focusing especially on how the\nfactor|W|−1∏\nα∈rt(G)(1−xα)in eq. (3.26) appears. The Weyl integration formula is covered\nin many group theory texts; chapter IV of [90] gives a very thorough explanation. We hope\nto summarize and pseudo-derive some of the main features in a way that is more easily\nread by physicists. After doing this, we then explain how, for the cases that interest us,\nthe usual Weyl integration formula essentially calculates the same thing|W| times; we can\nremove this redundancy, which can signiﬁcantly ease computations.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B.1 A simplification when f(g) is Weyl invariant",
+      "pageStart": 85,
+      "pageEnd": 86,
+      "target": "../sections/sec-043-b1-a-simplification-when-fg-is-weyl-invariant.md",
+      "narrative": null,
+      "content": "Let us assume that the function we integrate over is Weyl invariant:f(h−1gh) = f(g) for\nh∈ W ⊂ G/T. In this case the Weyl integration formula is, in some sense, redundant:\nsince theG/T×T→G map is a|W|-fold covering ofG, with each covering related by a\nWeyl transformation, we are picking up the same contribution|W| times. To only pick up\nthe contribution once, we can replace\n1\n|W|\n∏\nα∈rt(G)\n(1−xα)→\n∏\nα∈rt+(G)\n(1−xα) (B.10)\nin the Weyl integration formula. Note that the product on the right hand side is over only\nthe positive roots.\nThe key to proving the above replacement is to take the Jacobia",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B.2 The measures for the classical Lie groups",
+      "pageStart": 86,
+      "pageEnd": 88,
+      "target": "../sections/sec-044-b2-the-measures-for-the-classical-lie-groups.md",
+      "narrative": null,
+      "content": "The root systems for classical Lie groups are contained in any group theory textbook, so it\nis very simple to write down the Haar measures when restricted to the torus. For reference,\nwe record these measures here. First we record them as the the product over all roots (with\nan overall|W|−1 factor), and then as a product only over the positive roots (without the\n|W|−1 factor). We use that the measure on the torus,dµT, is as in eq. (B.4); we omit the\nmeasure dµG/T below since it is never necessary for our analyses (since we only ever deal\nwith class functions).\nWhen restricted to the torus, the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Parity",
+      "pageStart": 88,
+      "pageEnd": 88,
+      "target": "../sections/sec-045-c-parity.md",
+      "narrative": null,
+      "content": "In this appendix, we show how to address parity in even dimensionsd = 2r.48 We start\nin section C.1 by discussing the general irreducible representations (irreps) and characters\nof O(2r) [47]. Parity acts as an outer automorphism of the Lie algebraso2r; we show in\nsection C.2 how the parity odd characters arise byfolding so2r by the outer automorphism.\nWe also discuss two notions of folding which are not typically made clear in the litera-\nture. In section C.3, we describe how to compute the Hilbert series when including parity\nas a symmetry. A central result is a plethystic exponential formul",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C.1 Representations and characters of O(2r)",
+      "pageStart": 88,
+      "pageEnd": 89,
+      "target": "../sections/sec-046-c1-representations-and-characters-of-o2r.md",
+      "narrative": null,
+      "content": "We adopt the convention that the parity elementP ﬂips the last component of the vector,\ni.e. its representation matrix isρ□(P) = diag(1,..., 1,−1). P does not commute with\ngeneric rotations, and hence the orthogonal groupO(2r) is a semidirect product of its two\nsubgroups SO(2r) and Z2 ={e,P}, i.e. O(2r) = SO(2r) ⋉Z2. One can segmentO(2r)\nby the cosets of its subgroupSO(2r), which yields two connected componentsO(2r) =\n{O+(2r)≡SO(2r),O−(2r)≡SO(2r)P}. In other words,g−∈O−(2r) can be taken in the\nform g− =g+P with g+∈SO(2r).49\nThe deﬁning representation and the torus of the parity odd component\nT",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C.2 Understanding the parity odd character: folding so2r",
+      "pageStart": 89,
+      "pageEnd": 93,
+      "target": "../sections/sec-047-c2-understanding-the-parity-odd-character-foldin.md",
+      "narrative": null,
+      "content": "At ﬁrst glance it is rather surprising that the symplectic group shows up in the character\nformulae for O−(2r), especially considering that Sp(2r− 2) is not a subgroup ofO(2r)\nexcept forr≤ 2. In this subsection, we provide an understanding of this.\n– 87 –\nComputing characters from the weights\nConsider the parity even characterχ+\nl (x), which is the trace ofg+ in theO(2r) represen-\ntationRl. In the basis with the Cartan generatorsHk (k = 1, 2,...,r ) diagonal, each state\n|µ⟩ is labeled by its eigenvaluesµk underHk, called theweight µ = (µ1,µ 2,...,µ r), namely\nHk|µ⟩ =µk|µ⟩. (C.6)\nThe character",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C.3 Hilbert series with parity",
+      "pageStart": 93,
+      "pageEnd": 95,
+      "target": "../sections/sec-048-c3-hilbert-series-with-parity.md",
+      "narrative": null,
+      "content": "We now show how to compute the Hilbert series when including parity as a symmetry. For\na general ﬁeldΦ, the main piece of the Hilbert series,H0, is given by\nH0(Φ,p ) =\n∫\ndµO(d)det□(1−pg)Z(Φ,p,x ), (C.20)\nwith the character generating function\nZ(Φ,p,x ) =\n∞∏\nn=0\n1\ndetl(n)(1− Φp∆Φ+ng), (C.21)\nwherel(n) denotes theO(d) representation formed by∂nΦ. As the groupO(d) is segmented\ninto the parity even and odd piecesO±(d), this integral can be split accordingly:\nH0(Φ,p ) = 1\n2\n[\nH0,+(Φ,p ) +H0,−(Φ,p )\n]\n, (C.22a)\nH0,±(Φ,p ) =\n∫\ndµ±det□(1−pg±)Z±, (C.22b)\nwhere g± ∈ O±(d), Z± = Z(g±), dµ± = dµO±(d) is t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C.4 Examples",
+      "pageStart": 95,
+      "pageEnd": 98,
+      "target": "../sections/sec-049-c4-examples.md",
+      "narrative": null,
+      "content": "To compute the Hilbert series, one follows eq. (C.22). From above, we know that\ndµ+ =dµSO(2r)(x) , det□(1−pg+) = 1\nP (2r)(p;x), (C.33a)\ndµ− =dµSp(2r−2)(˜x) , det□(1−pg−) = 1−p2\nP (2r−2)(p; ˜x). (C.33b)\nOur task is to compute the functionsZ± for some given ﬁeld content. In the following, we\nshow two explicit examples—the real scalar ﬁeld ind = 2r and the gauge ﬁeld ind = 4\ndimensions.\n– 93 –\nReal scalar ﬁeld ind = 2r\nOur ﬁrst example is the real scalar ﬁeldφ, whose derivative∂nφ forms the representation\nl(n) = (n, 0,..., 0) of SO(2r) and hence is also a representation ofO(2r). According to\neq.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D Computation of H",
+      "pageStart": 98,
+      "pageEnd": 100,
+      "target": "../sections/sec-050-d-computation-of-h.md",
+      "narrative": null,
+      "content": "In this appendix, we explicitly evaluate∆H({Φi},p ) for general ﬁeld content,i.e. based on\ngeneral generating representations of eq. (4.21). Generalizing∆H from eq. (4.16b) to the\ngeneral ﬁeld content, we have\n∆H = (−1)d+1pd + ∆H1 + ∆H2, (D.1a)\n∆H1 =p∆0+2\n∫\ndµG(y)\n∫\ndµSO(d)(x)\n[\nZ({Φi},q,x,y )\n]⏐⏐⏐\nq∆0\n, (D.1b)\n∆H2 =pd\n∫\ndµG(y)\n∫\ndµSO(d)(x)χ□(x)\n[ 1\nP (q;x)\n(\nZ({Φi},q,x,y )− 1\n)]⏐⏐⏐⏐\nqd−1\n, (D.1c)\nwhere our focus is obviously on∆H1 and ∆H2.\nFor ∆H1, we need the coeﬃcient ofq∆0 in Z({Φi},q,x,y ). As ∆0 is the minimum\nallowed scaling dimension, saturated by the scalarsφi, a non-zero coeﬃcient of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "E Hilbert series for C[s12,s13,s14,s23,s24,s34]S4",
+      "pageStart": 100,
+      "pageEnd": 101,
+      "target": "../sections/sec-051-e-hilbert-series-for-cs12s13s14s23s24s34s4.md",
+      "narrative": null,
+      "content": "The consequences ofS4 invariance (acting on the indices of the Mandelstam invariants) on\nthe ring in eq. (5.21a),\nRdisting.\nEOM = C[s12,s 13,s 14,s 23,s 24,s 34]S4, (E.1)\nhave been explored in Ref. [94], where a Hironaka decomposition (the form given below in\neq. (E.4)) of the ring is presented, from which the Hilbert series eq. (5.21b),\nH(t) = 1 +t6 +t8 +t10 +t12 +t18\n(1−t2) (1−t4)2 (1−t6)2 (1−t8)\n, (E.2)\nfollows trivially.\nBefore reproducing this result, however, we mention two ways in which just the Hilbert\nseriescanbeobtainedstraightforwardlywithoutﬁndingsuchadecomposition(toourknowl-\nedge",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-052",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "F Counting helicity amplitudes",
+      "pageStart": 101,
+      "pageEnd": 107,
+      "target": "../sections/sec-052-f-counting-helicity-amplitudes.md",
+      "narrative": null,
+      "content": "In this appendix we re-derive the results of reference [32] for determining the number of\nindependent tensor structures in the amplitude decomposition eq. (2.15) (= number of\nhelicity amplitudes [54]).\nThe basic setup is described in section 6.3, where we considern-point conﬁgurations\nfrom ﬁeldsΦ1,..., Φn. We recall that polarization tensors are transverse and are speciﬁed\nby the little groupSO(d− 2) for massless particles andSO(d− 1) for massive particles.\nFor a given set of ﬁeldsΦ1,..., Φn, we lethi be the number of allowed helicity states for\nthe ith particle and useN (n)\nh to denote the nu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1706.08520/blocks/prose-sec-053",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "G EOM for non-linear realizations",
+      "pageStart": 107,
+      "pageEnd": 112,
+      "target": "../sections/sec-053-g-eom-for-non-linear-realizations.md",
+      "narrative": null,
+      "content": "In this appendix, we show that the EOM (at the leading order of the EFT) in non-linear\nrepresentation is\nDµuµ = 0. (G.1)\nAt the leading order, the non-linear Lagrangian is\nLK =f 2\nπtr\n(\nDµξ−1Dµξ\n)\n=−f 2\nπtr (uµuµ). (G.2)\nLet us consider a variation in ξ (which is of course induced by variations inπ ﬁelds):\nξ→ξ +δξ. This variation will result in a variation inuµ =ξ−1Dµξ as\nδuµ =\n(\nδξ−1)\nDµξ +ξ−1Dµ (δξ) =−ξ−1 (δξ)ξ−1Dµξ +ξ−1Dµ (δξ). (G.3)\nIt is straightforward to compute the variation ofLK:\nδLK =−2f 2\nπtr (uµδuµ)\n=−2f 2\nπtr\n{\nuµ[\n−ξ−1 (δξ)ξ−1Dµξ +ξ−1Dµ (δξ)\n]}\n= 2f 2\nπtr\n[\nuµξ−1 (δξ)uµ +Dµ\n(\nuµξ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

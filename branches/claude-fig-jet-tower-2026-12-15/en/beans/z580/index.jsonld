@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "z580",
+  "dcterms:title": "Replace sorry in deuterium_derived_binding and mass_binding_prefactor_deuteron",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T04:23:12Z",
+  "dcterms:modified": "2026-06-24T04:23:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../pl1u/",
+    "dcterms:identifier": "pl1u",
+    "dcterms:title": "Session: deuterium derived binding proof"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/z580--replace-sorry-in-deuterium-derived-binding-and-mas.md"
+  },
+  "dcterms:description": ""
+}

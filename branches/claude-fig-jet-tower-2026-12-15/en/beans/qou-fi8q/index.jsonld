@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fi8q",
+  "dcterms:title": "H4 mid-word-entangled sigma2 candidates: O(u^4) criterion screening",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T20:32:33Z",
+  "dcterms:modified": "2026-07-13T20:46:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-f69k/",
+    "dcterms:identifier": "qou-f69k",
+    "dcterms:title": "Session: c_k leverage tranche 2 — kappa-tilde KC19 test + H4 screening + q* xlink + 5lcg/571x"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fi8q--h4-mid-word-entangled-sigma2-candidates-ou4-criter.md"
+  },
+  "dcterms:description": ""
+}

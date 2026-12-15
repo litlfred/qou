@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:cal2-carrier-stokes-relation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-cal2-carrier-stokes-relation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:cal2-carrier-stokes-relation",
+  "kind": "remark",
+  "title": "The CAL-2 carrier $\\mathrm{Vol}(4_1)/\\hbar_q^{2}$ and the Stokes form $\\mathrm{Vol}(4_1)\\,q/(\\ln q)^{2}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
+  "tags": [
+    "cal-2",
+    "muon",
+    "stokes",
+    "figure-eight",
+    "bernoulli",
+    "open-derivation"
+  ],
+  "text": "rem-cal2-carrier-stokes-relation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-cal2-carrier-stokes-relation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:cal2-carrier-stokes-relation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-cal2-carrier-stokes-relation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:cal2-carrier-stokes-relation">en/quantum-observable-universe/#rem:cal2-carrier-stokes-relation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The CAL-2 carrier <code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_q^{2}</code> and the Stokes form <code class="language-math math-inline">\mathrm{Vol}(4_1)\,q/(\ln q)^{2}</code>.</strong> The CAL-2 carrier of record is
+<code class="language-math math-inline">m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}</code>, with <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>
+(<a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">calibration inputs</a>). This remark states how it
+relates to the quantum-dilogarithm (Stokes) form
+<code class="language-math math-inline">\mathrm{Vol}(4_1)\,q/(\ln q)^{2}</code>, and what is still needed to derive
+either one.</p>
+<p><strong>Two variables for one step.</strong> Write <code class="language-math math-inline">t = \ln q</code>, so <code class="language-math math-inline">q = e^{t}</code>. The
+step of the <code class="language-math math-inline">q</code>-difference operator <code class="language-math math-inline">d_q</code> is
+<code class="language-math math-inline">\hbar_q = 1 - e^{-t}</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>). It is
+the discrete step, and <code class="language-math math-inline">t</code> is its continuum generator. The two are related
+by the Todd series</p>
+<pre><code class="language-math math-display">  \frac{1}{\hbar_q} = \frac{1}{1 - e^{-t}}
+  = \frac{1}{t} + \frac{1}{2} + \frac{t}{12} + O(t^{3}),</code></pre>
+<p>whose coefficients are Bernoulli numbers. This is the Euler–Maclaurin
+correction between summing over steps and integrating.</p>
+<p><strong>The two carriers.</strong> Suppose the leading term of the figure-eight
+partition function is <code class="language-math math-inline">\log Z \approx \mathrm{Vol}(4_1)/s</code> for a small
+variable <code class="language-math math-inline">s</code>, and define the carrier as <code class="language-math math-inline">M = -\partial \log Z/\partial
+\hbar_q</code>.</p>
+<ul>
+<li>With <code class="language-math math-inline">s = \hbar_q</code>, the carrier is <code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_q^{2}</code>,
+exactly.</li>
+<li>With <code class="language-math math-inline">s = t = \ln q</code>, and <code class="language-math math-inline">dt/d\hbar_q = q</code>, it is
+<code class="language-math math-inline">\mathrm{Vol}(4_1)\,F</code> with <code class="language-math math-inline">F = q/(\ln q)^{2}</code>.</li>
+</ul>
+<p>The Todd series gives</p>
+<pre><code class="language-math math-display">  F = \frac{1}{\hbar_q^{2}} + \frac{1}{12} + O(\hbar_q),
+  \qquad
+  F - \frac{1}{\hbar_q^{2}} \ge \frac{1}{12} \quad (q > 1).</code></pre>
+<p>So the two carriers agree at leading order. They differ by
+<code class="language-math math-inline">\mathrm{Vol}(4_1)/12</code> at order <code class="language-math math-inline">\hbar_q^{0}</code>, which is <code class="language-math math-inline">0.091\,\%</code> of
+<code class="language-math math-inline">m_\mu/m_e</code> at <code class="language-math math-inline">q_0</code>.</p>
+<p><strong>An exact form of the relation.</strong> With
+<code class="language-math math-inline">\widehat{A}(x) = (x/2)/\sinh(x/2)</code>, the Todd function factors as
+<code class="language-math math-inline">t/(1 - e^{-t}) = e^{t/2}\,\widehat{A}(t)</code>. Hence, exactly,</p>
+<pre><code class="language-math math-display">  \frac{\mathrm{Vol}(4_1)}{\hbar_q^{2}}
+  = \mathrm{Vol}(4_1)\,\frac{q}{(\ln q)^{2}}\;\widehat{A}(\ln q)^{2},
+  \qquad
+  \widehat{A}(t)^{2} = 1 - \frac{t^{2}}{12} + \frac{t^{4}}{240} - \cdots .</code></pre>
+<p>The carrier of record writes both the exponent and the derivative in the
+step <code class="language-math math-inline">\hbar_q</code> of <code class="language-math math-inline">d_q</code> (the Jackson chart). The Stokes form writes the
+exponent in <code class="language-math math-inline">\ln q</code> and the derivative in <code class="language-math math-inline">\hbar_q</code>, so it mixes the two
+charts; its difference from the carrier is the factor
+<code class="language-math math-inline">\widehat{A}(\ln q)^{2}</code>. Writing both in <code class="language-math math-inline">\ln q</code> gives
+<code class="language-math math-inline">\mathrm{Vol}(4_1)/(\ln q)^{2}</code>, which differs already at order
+<code class="language-math math-inline">\hbar_q^{-1}</code>.</p>
+<p><strong>Lattice sum versus integral.</strong> The two forms read the same data in two
+ways. In <code class="language-math math-inline">t = \ln q</code>, the leading exponent is a Laplace integral of the
+constant density <code class="language-math math-inline">\mathrm{Vol}(4_1)</code> over <code class="language-math math-inline">s \ge 0</code>; the carrier sums the
+same density over the integers <code class="language-math math-inline">s = n \ge 0</code>:</p>
+<pre><code class="language-math math-display">  \frac{\mathrm{Vol}(4_1)}{\ln q} = \mathrm{Vol}(4_1)\int_0^\infty q^{-s}\,ds,
+  \qquad
+  \frac{\mathrm{Vol}(4_1)}{\hbar_q} = \mathrm{Vol}(4_1)\sum_{n \ge 0} q^{-n}.</code></pre>
+<p>On the mass side the same holds one order up:
+<code class="language-math math-inline">q/(\ln q)^{2} = q\int_0^\infty s\,q^{-s}\,ds</code>, while
+<code class="language-math math-inline">1/\hbar_q^{2} = \sum_{n \ge 0} (n+1)\,q^{-n}</code>. The difference between a
+sum over a unit lattice and the integral it approximates is the
+Euler–Maclaurin series, whose coefficients are the Bernoulli numbers; this
+is the whole content of the <code class="language-math math-inline">\widehat{A}(\ln q)^{2}</code> factor, and its first
+term is the <code class="language-math math-inline">\tfrac{1}{12} = B_2/2</code>. The lattice sum is the kind of sum
+from which the Jackson <code class="language-math math-inline">q</code>-integral of <code class="language-math math-inline">d_q</code> is built, and
+<code class="language-math math-inline">\sum_{n \ge 0} q^{-n}</code> is the limit of the <code class="language-math math-inline">q</code>-integers
+<code class="language-math math-inline">\sum_{n&#x3C;N} q^{-n}</code>. So within the paper's own calculus the carrier is
+the natural reading and the Stokes form is its continuum limit. This is an
+argument for the chart, not a derivation of it: it does not show that the
+mass reads its Borel data on the integer lattice, nor that the density is
+constant.</p>
+<p><strong>Where the difference goes.</strong> Neither choice discards the
+<code class="language-math math-inline">\tfrac{1}{12}</code>; a change of variable only moves it. Exactly,</p>
+<pre><code class="language-math math-display">  \frac{\mathrm{Vol}(4_1)}{\ln q}
+  = \frac{\mathrm{Vol}(4_1)}{\hbar_q} - \frac{\mathrm{Vol}(4_1)}{2}
+    - \frac{\mathrm{Vol}(4_1)\,\hbar_q}{12} + O(\hbar_q^{2}).</code></pre>
+<p>The constant drops out of <code class="language-math math-inline">M</code>. The last term contributes
+<code class="language-math math-inline">+\mathrm{Vol}(4_1)/12</code> to <code class="language-math math-inline">M</code>, at the same order as the one-loop terms
+of a full asymptotic series. In the Garoufalidis–Zagier form of the
+figure-eight Kashaev asymptotics,
+<code class="language-math math-inline">\widehat\Phi(h) = e^{V/h}\,\Phi(h)</code> with <code class="language-math math-inline">h = \ln q</code>, those terms are:</p>
+<ul>
+<li>the power prefactor, which contributes <code class="language-math math-inline">-\tfrac{3}{2}\hbar_q^{-1}</code> and a
+constant to <code class="language-math math-inline">M</code>;</li>
+<li>the first coefficient of the series <code class="language-math math-inline">\Phi</code>.</li>
+</ul>
+<p>A full series gives the same <code class="language-math math-inline">M</code> in either variable. Only truncations
+differ.</p>
+<p><strong>What the carrier of record claims.</strong> Keeping only
+<code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_q^{2}</code> claims that the expansion in <code class="language-math math-inline">\hbar_q</code>
+truncates cleanly. In other words, the order-<code class="language-math math-inline">\hbar_q^{0}</code> terms of <code class="language-math math-inline">M</code>
+must sum to almost zero. The comparison points constrain this claim:</p>
+<ul>
+<li>The fine-structure Form B uses no figure-eight carrier, and it fixes
+<code class="language-math math-inline">q_0</code> within about <code class="language-math math-inline">12</code> ppb of the value fixed by the proton and muon
+identities with <code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_q^{2}</code>.</li>
+<li>With the Stokes form, the proton and muon pins move by <code class="language-math math-inline">43</code>–<code class="language-math math-inline">50</code> ppm,
+and no calibration reconciles them with the fine-structure value.</li>
+</ul>
+<p><strong>A one-loop test.</strong> Write
+<code class="language-math math-inline">\log Z = \mathrm{Vol}(4_1)/t - \kappa\log t + a_1 t + O(t^{2})</code>. Then</p>
+<pre><code class="language-math math-display">  M = \frac{\mathrm{Vol}(4_1)}{\hbar_q^{2}} + \frac{\kappa}{\hbar_q}
+    + \Bigl(\frac{\mathrm{Vol}(4_1)}{12} + \frac{\kappa}{2} - a_1\Bigr)
+    + O(\hbar_q),</code></pre>
+<p>so the carrier of record is exact through order <code class="language-math math-inline">\hbar_q^{0}</code> only if
+<code class="language-math math-inline">\kappa = 0</code> and <code class="language-math math-inline">a_1 = \mathrm{Vol}(4_1)/12 \approx 0.16916</code>. Neither
+natural figure-eight partition function meets both conditions:</p>
+<ul>
+<li>The Kashaev invariant has <code class="language-math math-inline">\kappa = \tfrac{3}{2}</code>, so it fails already at
+order <code class="language-math math-inline">\hbar_q^{-1}</code>.</li>
+<li>The Andersen–Kashaev state integral has <code class="language-math math-inline">\kappa = 0</code>. After the formal
+rotation <code class="language-math math-inline">i\,\mathrm{Vol} \to \mathrm{Vol}</code> its first coefficient is
+<code class="language-math math-inline">a_1 = 11/(72\sqrt{3}) \approx 0.08821</code>, about half the required value.
+At <code class="language-math math-inline">q_0</code> it moves <code class="language-math math-inline">M</code> by <code class="language-math math-inline">4.1\times 10^{-4}</code> relative to the carrier,
+against <code class="language-math math-inline">9.1\times 10^{-4}</code> for the Stokes form.</li>
+</ul>
+<p>The Bernoulli factors in the expansions of <code class="language-math math-inline">(x;q)_\infty</code> (Todd) and of
+the Faddeev dilogarithm (<code class="language-math math-inline">\widehat{A}</code>) act as operators on
+<code class="language-math math-inline">\mathrm{Li}_2</code> and feed into <code class="language-math math-inline">a_1</code>; they do not reparametrise <code class="language-math math-inline">t</code> as
+<code class="language-math math-inline">\hbar_q</code>. So this mass functional, with these two partition functions,
+does not supply the <code class="language-math math-inline">\widehat{A}^{2}</code> dressing. Other functionals and
+other choices of <code class="language-math math-inline">Z</code> are not excluded.</p>
+<p><strong>What remains to be derived.</strong> The relation above is mathematics. That
+<code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_q^{2}</code> is the right truncation is an open
+derivation, not a fact. It needs three things.</p>
+<ol>
+<li><strong>The mass functional.</strong> A proof that <code class="language-math math-inline">M = -\partial\log Z/\partial
+\hbar_q</code>, for an identified <code class="language-math math-inline">Z</code>, is the mass of the categorical
+construction. Otherwise <code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_q^{2}</code> needs its own
+derivation.</li>
+<li><strong>The discrete action.</strong> A proof that the categorical action, built by
+non-abelian Stokes at finite step <code class="language-math math-inline">\hbar_q</code>, has leading term exactly
+<code class="language-math math-inline">\mathrm{Vol}(4_1)/\hbar_q</code>, with no Todd corrections.</li>
+<li><strong>The cancellation.</strong> A proof that the order-<code class="language-math math-inline">\hbar_q^{0}</code> terms
+cancel, including the prefactor term. The Garoufalidis–Zagier series is
+stated at roots of unity, <code class="language-math math-inline">h = 2\pi i/N</code>. Carrying it to real <code class="language-math math-inline">q > 1</code>
+needs the rotation <code class="language-math math-inline">i\,\mathrm{Vol} \to \mathrm{Vol}</code>, which is also
+open.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/rem-cal2-carrier-stokes-relation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/rem-cal2-carrier-stokes-relation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:cal2-carrier-stokes-relation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The CAL-2 carrier $\mathrm{Vol}(4_1)/\hbar_q^{2}$ and the Stokes form $\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-calibration-inputs</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-calibration-inputs</dd>
+<dt>tags</dt><dd><ul><li>cal-2</li><li>muon</li><li>stokes</li><li>figure-eight</li><li>bernoulli</li><li>open-derivation</li></ul></dd>
+<dt>text</dt><dd>rem-cal2-carrier-stokes-relation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

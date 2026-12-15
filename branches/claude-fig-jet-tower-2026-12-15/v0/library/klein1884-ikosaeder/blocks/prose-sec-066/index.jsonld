@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/klein1884-ikosaeder/blocks/prose-sec-066",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "§ 6. Unendliche Gruppen linearer Substitutionen einer Veränderlichen.",
+  "pageStart": 135,
+  "pageEnd": 140,
+  "text": "../sections/sec-066-6-unendliche-gruppen-linearer-substitutionen-ein.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "provenance": "ingested"
+}

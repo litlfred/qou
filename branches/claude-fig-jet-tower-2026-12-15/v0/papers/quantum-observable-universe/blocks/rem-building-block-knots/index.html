@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:building-block-knots</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-building-block-knots",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:building-block-knots",
+  "kind": "remark",
+  "title": "Building block knots: classification, polynomials, and volumes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-antineutrino-knot"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+  "tags": [
+    "knot",
+    "torus-knot",
+    "jones-polynomial",
+    "hyperbolic-volume",
+    "particle",
+    "classification",
+    "building-block",
+    "amphichiral",
+    "mirror",
+    "appendix"
+  ],
+  "text": "building-block-knots.md",
+  "leanSource": "building-block-knots.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-building-block-knots/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:building-block-knots</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-building-block-knots</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:building-block-knots">en/quantum-observable-universe/#rem:building-block-knots</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Building block knots: classification, polynomials, and volumes.</strong> Every particle is built from knots and links embeddable on <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>. The building blocks are catalogued here.</p>
+<h2>Visual convention</h2>
+<ul>
+<li><strong>Solid</strong> (filled ●) = particle</li>
+<li><strong>Outlined</strong> (hollow ○) = antiparticle</li>
+<li><strong>Dashed</strong> (⊙) = neutral antiparticle</li>
+</ul>
+<p>The mirror operation <code class="language-math math-inline">\sigma</code> reverses all crossings. For chiral knots, it produces a distinct knot. For amphichiral knots, it returns the same knot.</p>
+<h2>Table 1: Fundamental knots</h2>
+<p>Throughout Tables 1, 3, and 5, <code class="language-math math-inline">J(q)</code> denotes the unknot-normalized Jones polynomial determined by <code class="language-math math-inline">J(0_1) = 1</code> and the skein relation <code class="language-math math-inline">q^{-1} J(L_+) - q J(L_-) = (q^{1/2} - q^{-1/2}) J(L_0)</code> (specializing the two-variable HOMFLY polynomial at <code class="language-math math-inline">v = q</code>, <code class="language-math math-inline">z = q^{1/2} - q^{-1/2}</code>).</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:building-block-knots-table1-data">Table 1</a>.</p>
+<p>Torus knots have <code class="language-math math-inline">\mathrm{Vol} = 0</code>. Their mass arises entirely from crossing energy at <code class="language-math math-inline">q \neq 1</code>.</p>
+<h2>Table 2: Derived knots</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:building-block-knots-table2-data">Table 2</a>.</p>
+<p>The figure-eight knot <code class="language-math math-inline">4_1</code> is amphichiral. Its volume <code class="language-math math-inline">\mathrm{Vol}(4_1) = 2.0299</code> drives the mass mechanism (<a href="../../../../../en/quantum-observable-universe/#prop:cohomological-embedding">cohomological embedding</a>).</p>
+<h2>Table 3: Links</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:building-block-knots-table3-data">Table 3</a>.</p>
+<h2>Table 4: Mirror completion</h2>
+<p>Table 4 lists each word's mirror, which is the knot of its <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>: the antiparticle is the mirror word with the dual strand weights.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:building-block-knots-table4-data">Table 4</a>.</p>
+<h2>Mass from knot energy</h2>
+<p>The mass of a knot <code class="language-math math-inline">K</code> is:</p>
+<pre><code class="language-math math-display">  \mathfrak{m}(K) =  \frac{\mathrm{Vol}(K)}{\hbar_q^2}
+  +  \sum_{\text{crossings}} \mathfrak{E}_{\times}(q)</code></pre>
+<ul>
+<li><strong>Torus knots</strong> (<code class="language-math math-inline">\mathrm{Vol} = 0</code>): Mass comes from crossing energy; in the two-strand torus-knot model the trefoil yields <code class="language-math math-inline">m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0</code>.</li>
+<li><strong>Hyperbolic knots</strong> (<code class="language-math math-inline">\mathrm{Vol} > 0</code>): Mass combines volume and crossing terms. At the active proton-pinned aether parameter <code class="language-math math-inline">q_0</code>, the figure-eight Higgs period coupling gives <code class="language-math math-inline">m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_{q_0}^2</code> as a <code class="language-math math-inline">+211.21\;\mathrm{ppb}</code> forward prediction (while the ideal-layer CAL-2 muon-ratio pin stays on hold pending rederivation from the muon carrier).</li>
+<li><strong>Links</strong>: Linking numbers and hyperbolic link complements govern multi-component closures, including the primary three-strand charged-lepton ladder (<code class="language-math math-inline">e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1</code>, <code class="language-math math-inline">\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1</code>, and <code class="language-math math-inline">\tau^-: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1</code> Whitehead link with <code class="language-math math-inline">\mathrm{Vol}(5^2_1) = 4G \approx 3.6639</code>).</li>
+</ul>
+<h2>Jones polynomial at <code class="language-math math-inline">q = q_0</code></h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:building-block-knots-table5-data">Table 5</a>.</p>
+<p>Evaluating the exact polynomials <code class="language-math math-inline">J(q)</code> of Tables 1--3 at the proton-anchored aether parameter <code class="language-math math-inline">q_0 \approx 1.10997858</code> yields the numerical values in Table 5, encoding the <code class="language-math math-inline">q</code>-deformation of each knot's categorical action.</p>
+<h2>Table 5: Categorical action at <code class="language-math math-inline">q = q_0</code></h2>
+<p>The categorical action <code class="language-math math-inline">\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\mathcal{B}_K))</code> decomposes into a hyperbolic volume term and a crossing energy term.</p>
+<p><strong>Fundamental constants from <code class="language-math math-inline">q</code>:</strong></p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:building-block-knots-table6-data">Table 6</a>.</p>
+<p><strong>Categorical action per building block:</strong></p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:building-block-knots-table7-data">Table 7</a>.</p>
+<p>The neutron--proton mass difference <code class="language-math math-inline">\delta_{\mathrm{Skein}} = \mathcal{S}_{\mathfrak{d}\mathfrak{d}}(q) - \mathcal{S}_{\mathfrak{u}\mathfrak{u}}(q) \approx 1.293</code> MeV arises from the pair Skein asymmetry between <code class="language-math math-inline">\mathfrak{d}\mathfrak{d}</code> and <code class="language-math math-inline">\mathfrak{u}\mathfrak{u}</code> crossings.</p>
+<p><strong>Key consequence for beta decay.</strong> The electron's categorical action <code class="language-math math-inline">\mathfrak{S}_q(e)</code>, the neutrino's <code class="language-math math-inline">\mathfrak{S}_q(\nu) = 0</code>, and the nuclear actions <code class="language-math math-inline">\mathfrak{S}_q(\mathcal{N})</code> depend solely on <code class="language-math math-inline">q</code>. The <code class="language-math math-inline">Q</code>-value <code class="language-math math-inline">Q = \mathfrak{S}_q(\mathrm{par}) - \mathfrak{S}_q(\mathrm{dau}) - \mathfrak{S}_q(e)</code> requires no external constants.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/building-block-knots.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/building-block-knots.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:building-block-knots</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Building block knots: classification, polynomials, and volumes</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-antineutrino-knot</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</dd>
+<dt>tags</dt><dd><ul><li>knot</li><li>torus-knot</li><li>jones-polynomial</li><li>hyperbolic-volume</li><li>particle</li><li>classification</li><li>building-block</li><li>amphichiral</li><li>mirror</li><li>appendix</li></ul></dd>
+<dt>text</dt><dd>building-block-knots.md</dd>
+<dt>leanSource</dt><dd>building-block-knots.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

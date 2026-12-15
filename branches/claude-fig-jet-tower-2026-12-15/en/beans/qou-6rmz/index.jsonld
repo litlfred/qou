@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6rmz",
+  "dcterms:title": "Infra: SDP feasibility topology (opaque confined/mu)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:39:43Z",
+  "dcterms:modified": "2026-10-04T15:20:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6rmz--infra-sdp-feasibility-topology-opaque-confinedmu.md"
+  },
+  "dcterms:description": "Blocks: ConfinementPhaseStratification_open (1), ConfinementPhaseStratification_mu_constant (1), confinement-sdp (1). Opaque predicates (confined, mu, sigmaF) need Slater-strict continuity.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-50a7` (work-plan reorganisation 2026-10-04). Evidence: [M] titles: SDP feasibility topology (both)\nContent is untouched; only this work item is closed."
+}

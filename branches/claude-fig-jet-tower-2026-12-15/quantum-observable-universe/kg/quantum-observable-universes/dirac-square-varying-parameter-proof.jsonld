@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-dirac-square-varying-parameter",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dirac-square-varying-parameter",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter",
+  "text": "dirac-square-varying-parameter-proof.md",
+  "provenance": "authored"
+}

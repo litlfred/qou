@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pt02",
+  "dcterms:title": "Tranche 2 — Reorganize QOU/ Lean namespaces and domain modules (Core, BraidsAndKnots, HeckeTemperleyLieb, QuantumGroup, MassTheory, Nuclear) cleanly along T0..T4 and T5 Transcendental functor boundaries",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-08T21:51:01Z",
+  "dcterms:modified": "2026-12-09T13:49:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-pt01/",
+      "dcterms:identifier": "qou-pt01",
+      "dcterms:title": "Tranche 0+1 — Move upfront T0..T5 functor-boundary architecture into paper (Ch. 0 / Ch. 2 / App. G citing Bruguières & Bressler–Gorokhovsky–Nest–Tsygan), wire pre-transcription 12th strict ratchet in lean-qa.py/strangler-ratchet-diff.py, split FunctorialQOUModelsAndNaturality.lean across T0..T4, lift pre-fibre Dirac modules, & generate 3,529-module triage"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pt02--tranche-2-reorganize-qou-lean-namespaces-and-domain-module.md"
+  },
+  "dcterms:description": "Tranche 2 under `qou-5vkl` / `qou-pt00` (sequenced after `qou-pt01`'s 12th strict `pre-transcription` ratchet & `3,529`-module triage): reorganize `folio/quantum-observable-universe/lean/QOU/` namespaces and domain modules (`Core`, `BraidsAndKnots`, `HeckeTemperleyLieb`, `QuantumGroup`, `MassTheory`, `Nuclear`) cleanly along the `T0..T4` pre-transcription/fibre/matrix boundaries and `T5 Transcendental` Archimedean boundary.\n\n- 2026-12-09T13:49Z (merge-steward): Uplifted 22 leaf modules `Stage T4 -> Stage T2`, shrinking `pre-transcription-baseline.json` `1,559 -> 1,532` (`-27`) and `base-ring-baseline.json` `1,264 -> 1,238` (`-26`); `22` Lean modules `GREEN`, `12/12` strangler ratchets clean and landed on `origin/main` via PR #13311 (`95b3d446bb59b1b5e82941ca73a23250f0376ca4` -> `d3815e3b75a2f3f5dec1d6329349155dfcee4aa8`)."
+}

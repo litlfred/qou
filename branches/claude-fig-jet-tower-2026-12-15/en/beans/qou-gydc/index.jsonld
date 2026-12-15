@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gydc",
+  "dcterms:title": "Issue #2472: Campaign: drain the 199 self-assuming-projection vacuity defects (/integration-backlog proof)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T15:51:31Z",
+  "dcterms:modified": "2026-12-05T09:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gydc--issue-2472-campaign-drain-the-199-self-assuming-projecti.md"
+  },
+  "dcterms:description": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/2472 (no bean was named in it).\nMerged PRs that reference it: #4846, #4882.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n## Campaign tracker — `/integration-backlog proof` (Phase 1: self-assuming projections)\n\nDurable resume target for the vacuity-drain campaign (the skill's `todos/integration-backlog-ledger.md` is gitignored / ephemeral in the cloud container, so this issue is the persistent ledger). Kicked off 2026-06-18.\n\n### Lineage\n- #2428 — vacuity scanner (initial 22 self-assuming).\n- #2462 — recall-fix (22→201) + precision-fix (exempt 2 iff-from-directions) + drain queue. **Merged.**\n- #2468 — read-only triage of all 201 → **199 degenerate / 2 legitimate**, per-candidate ledger. **Merged.**\n- #2306 — sibling: wires 3 follow-up vacuity criteria + drains a couple by hand + catalogues sign-off items. File-disjoint from this campaign.\n\n### Scope of Phase 1 (this issue)\nThe **199 degenerate** `proof-no-self-assuming-projection` defects, fully triaged in\n[`docs/audits/2026-06-18-self-assuming-projection-triage.json`](https://github.com/litlfred/qou/blob/main/docs/audits/2026-06-18-self-assuming-projection-triage.json) (per-candidate `file · line · decl · pattern · verdict`).\n\n- **114 field-projections** — `theorem : P := ctx.claim_foo`; the class carries the conclusion verbatim (degenerate by a typing argument).\n- **85 tuple-splits** — `⟨ctx.p, ctx.q⟩` for a `∧`/`∃` conclusion whose conjuncts are carried as fields.\n\n### Disposition per block (NOT mechanical — per-block judgement)\n1. **Preferred — restate to derive** (`§3b-cond` item 5): rewrite the class so its fields are the *sub-hypotheses \n\n[... truncated; see the issue]\n\n2026-12-05 triage (thread \"Triage the 41 untracked qou issues\"): Kept open (stale since 2026-06). Recounted on main 3e553d3ac: 27 remain in scope (22 field projections, 5 tuple splits; was 199). Issue retitled to the 27 with the list in a comment; 21 rw-by-own-hypothesis congruence hits are out of scope. #4846/#4882 closed the 201-queue and found 84 more; open: apply restate/demote per candidate, adjudicate the 23, and the section 3b owner calls."
+}

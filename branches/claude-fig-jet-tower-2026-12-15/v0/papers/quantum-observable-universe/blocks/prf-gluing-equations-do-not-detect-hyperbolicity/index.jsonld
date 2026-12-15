@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gluing-equations-do-not-detect-hyperbolicity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gluing-equations-do-not-detect-hyperbolicity",
+  "kind": "proof",
+  "title": "Proof that the trefoil's flat shapes satisfy the gluing equations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-gluing-equations-do-not-detect-hyperbolicity",
+    "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/neumann-zagier1985"
+  ],
+  "text": "gluing-equations-do-not-detect-hyperbolicity-proof.md",
+  "provenance": "authored"
+}

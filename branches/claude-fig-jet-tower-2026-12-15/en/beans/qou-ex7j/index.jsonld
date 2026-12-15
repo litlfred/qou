@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ex7j",
+  "dcterms:title": "QouPNeqNp de-laundered + PNeqNPInQOU concretized to not-FamilyPolyBounded",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T20:48:51Z",
+  "dcterms:modified": "2026-11-15T12:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-b1je/",
+    "dcterms:identifier": "qou-b1je",
+    "dcterms:title": "EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ex7j--qoupneqnp-de-laundered-pneqnpinqou-concretized-to.md"
+  },
+  "dcterms:description": "Resolves the qou-2yrn audit finding. (1) Removed axiom conj_qou_p_neq_np_faithful + the global instance -> qou_implies_p_neq_np_at_chi is now genuinely conditional (visible [QouPNeqNp ..] hypothesis, no axiom in #print axioms). (2) Replaced opaque PNeqNPInQOU with def PNeqNPInQOU (decisionCost) := not FamilyPolyBounded decisionCost -- concrete, falsifiable, wired to CountingModuliGrade; threaded decisionCost through JetHorizonTransfer + ComplexityDictionary. The counting->decision transfer stays the open conjecture (QouPNeqNp.faithful, no instance). PR #4687.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Closed 2026-11-15 (E7 triage)\n\nChecked against `main`: PR #4687 merged 2026-08-08. `QOU/Information/QouPNeqNp.lean` defines `PNeqNPInQOU := ¬ FamilyPolyBounded decisionCost` (line 57) and carries no `axiom` and no `QouPNeqNp` instance. That is the work this task names. The conjecture itself (the `faithful` transfer) is still open and is tracked by `cj2b6`, which stays open per §13a."
+}

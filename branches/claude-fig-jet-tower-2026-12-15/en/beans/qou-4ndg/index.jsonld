@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4ndg",
+  "dcterms:title": "V2: closure theorem — classical-bounded + lub + nonneg ⇒ surreal finite, NO spectral hypothesis (sub-classical side)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T21:08:59Z",
+  "dcterms:modified": "2026-07-24T21:11:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zdxf/",
+    "dcterms:identifier": "qou-zdxf",
+    "dcterms:title": "Session: sub-classical closure — [k]_{1−ε} ≤ k termwise kills the tail question on the q<1 side"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4ndg--v2-closure-theorem-classical-bounded-lub-nonneg-su.md"
+  },
+  "dcterms:description": ""
+}

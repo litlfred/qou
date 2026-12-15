@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/broughton-paulhus-wootton2022",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Automorphisms of Riemann Surfaces, Subgroups of Mapping Class Groups and Related Topics",
+  "bibo:editor": [
+    "Broughton, S. Allen",
+    "Paulhus, Jennifer",
+    "Wootton, Aaron"
+  ],
+  "dcterms:issued": "2022",
+  "dcterms:publisher": "American Mathematical Society",
+  "bibo:volume": "776",
+  "bibo:doi": "10.1090/conm/776",
+  "bibo:isbn": "978-1-4704-6025-9",
+  "dcterms:identifier": "https://doi.org/10.1090/conm/776"
+}

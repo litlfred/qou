@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vud6",
+  "dcterms:title": "No checker reads ACROSS blocks for epistemic-status agreement — intro said 'not assumed', proof said 'is the axiom'",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:23:28Z",
+  "dcterms:modified": "2026-08-15T00:45:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vud6--no-checker-reads-across-blocks-for-epistemic-statu.md"
+  },
+  "dcterms:description": "## The observed failure\n\nIn #5021 the Ch9 §1 arc shipped with two blocks disagreeing about the epistemic\nstatus of the SAME result:\n\n  interactions-are-pairwise-intro.md      \"forced by the braiding rather than assumed\"\n  pairwise-interaction-decomposition-proof.md  \"Part 1 is the hexagon axiom, solved for c_{X⊗Y,Z}\"\n\nThree blocks apart, in one section, contradicting each other. Nothing flagged it.\nA reader on the guided path (intro → proposition) never reaches the correction.\n\n## Why no existing checker catches it\n\nEvery status-bearing checker is PER-BLOCK: the `.qa.json` sidecar model scores a\nblock against its own source hashes. `conjectural-propagation-audit.ts` walks\n`uses[]` for KIND propagation (conjecture → provable), which is adjacent but\ndifferent — it checks block kinds, not prose claims about provenance.\n\n## Sketch\n\nA checker that, for each block B and each block C in B's section or `uses[]`\ncone, flags when B's prose asserts derivation of X while C's prose calls X an\naxiom / definitional / assumed. High-recall + agent-confirmed, like the other\nvacuity classes — the verdict is a judgement call, so it needs the review-ledger\npattern (`docs/audits/lean-vacuity-review-ledger.json`), not a hard gate.\n\nCheaper first cut: flag any block whose prose contains a derivation claim\n(\"derived\", \"not assumed\", \"forced by\") about a term that a block in its `uses[]`\ncone marks as an axiom."
+}

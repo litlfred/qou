@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-two-port-transfer-channel-calculus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-port-transfer-channel-calculus",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-port-transfer-channel-calculus",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "transfer-matrix",
+    "kron-reduction"
+  ],
+  "text": "two-port-transfer-channel-calculus-proof.md",
+  "provenance": "authored"
+}

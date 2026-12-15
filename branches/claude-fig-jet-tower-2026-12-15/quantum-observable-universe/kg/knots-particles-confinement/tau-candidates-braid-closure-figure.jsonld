@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-tau-candidates-braid-closure",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:tau-candidates-braid-closure",
+  "kind": "diagram",
+  "title": "The two candidate tau braids, K5 and K7, and their closures",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table1-data",
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table2-data"
+  ],
+  "tags": [
+    "figure",
+    "braid-closure",
+    "tau",
+    "lepton",
+    "open-question"
+  ],
+  "text": "tau-candidates-braid-closure-figure.md",
+  "meta": {
+    "file": "figures/braid-closures/fig-tau-candidates.pdf",
+    "altFile": "figures/braid-closures/fig-tau-candidates.svg",
+    "generator": "computations/figures/braid_closures/draw_braids.py",
+    "witness": "computations/figures/braid_closures/braid-closure-invariants.json",
+    "witnessKey": [
+      "C2a",
+      "K7"
+    ]
+  },
+  "provenance": "authored"
+}

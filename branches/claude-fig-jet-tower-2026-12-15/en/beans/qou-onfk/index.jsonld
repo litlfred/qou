@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-onfk",
+  "dcterms:title": "Promote bond saturation to a model parameter: f(type, coordination) as the natural relaxation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T06:48:03Z",
+  "dcterms:modified": "2026-11-29T10:24:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-onfk--promote-bond-saturation-to-a-model-parameter-ftype.md"
+  },
+  "dcterms:description": "Opened 2026-09-04. The natural relaxation of the scalar bond constant, and the\nowner's pick to push alongside the tower test (`qou-oooq`).\n\n## The idea\n\nThe current model is `L = sum over bonds of f(type)`, a per-type scalar. Every\nobstruction found in `qou-mu1h` and `qou-bygw` follows from that shape:\nadditivity makes `B` linear in `Z` for the chain and convex in `Z` for all-pairs,\nand in both cases the maximum sits at an endpoint. The relaxation is\n\n    f(type)  ->  f(type, coordination)\n\nso the bond constant depends on how many neighbours the pair already has.\n\n## Why this one and not the others\n\n**It is already half-measured.** `all_pairs_bonds_and_saturation_probe` found\nthat a long-range bond delivers only a fraction of its isolated value once the\nadjacent bonds are present:\n\n| configuration | marginal / isolated |\n|---|---|\n| far p-p | 0.659916 |\n| far p-n (ppn) | 0.650555 |\n| far p-n (pnn) | 0.640829 |\n| far n-n | 0.625186 |\n\nThe saturation is **flavour-dependent**, which is exactly the freedom the\nconvexity obstruction needs, and it is **non-linear in Z**, which is what breaks\nthe endpoint-maximum result. Promoting it to a model parameter invents no new\nmachinery; it names something already measured.\n\n## The obvious objection, recorded up front\n\nThis is a fit wearing a measurement's clothes. The saturation numbers are real,\nbut turning them into `f(type, coordination)` means introducing a function with\nno derivation — precisely the move this probe series has refused elsewhere. If\nit is taken, it must be taken with that stated, and the derivation owed.\n\n- [ ] Re-measure saturation at 200 bits. The existing numbers are float64\n      (`np.asarray(m, dtype=float)` in the saturation probe), which is forbidden\n      by `docs/precision-goals.md` and was the subject of the `qou-wx83`\n      remediation. Do this FIRST; the whole bean rests on these four numbers.\n- [ ] Check whether a coordination-dependent `f` can produce an interior maximum\n      in `Z` at all, or whether saturation is too weak to overcome the\n      `-1.747` MeV/proton drift.\n- [ ] If it can: does it survive the `A = 2` test, where coordination is 1 and\n      `f(type, 1) = f(type)`? At `A = 2` this relaxation reduces to the model\n      already falsified in `qou-mu1h`, so it CANNOT fix the two-body inversion.\n      That is a hard ceiling on what this bean can deliver and it should be\n      stated before any effort goes in.\n- [ ] Derive the saturation, or concede it is fitted.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

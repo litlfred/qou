@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bressler-gorokhovsky-nest-tsygan2007",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Deformation quantization of gerbes",
+  "dcterms:creator": [
+    "Bressler, Paul",
+    "Gorokhovsky, Alexander",
+    "Nest, Ryszard",
+    "Tsygan, Boris"
+  ],
+  "dcterms:issued": "2007",
+  "dcterms:isPartOf": "Advances in Mathematics",
+  "bibo:volume": "214",
+  "bibo:issue": "1",
+  "bibo:pages": "230-266",
+  "bibo:doi": "10.1016/j.aim.2007.02.002",
+  "dcterms:identifier": "https://doi.org/10.1016/j.aim.2007.02.002"
+}

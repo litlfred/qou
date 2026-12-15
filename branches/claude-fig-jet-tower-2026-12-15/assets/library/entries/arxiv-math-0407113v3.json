@@ -1,0 +1,158 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-math-0407113v3",
+  "blocks": [
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:math/0407113v3  [math.AG]  9 Jan 2013\nJETS VIA HASSE-SCHMIDT DERIVATIONS\nPaul Vojta\nUniversity of California, Berkeley\n8 January 2013\nAbstract. This paper is intended to provide a general reference for jet spaces and jet\ndiﬀerentials, valid in maximal generality (at the level of EGA). The approach is rather\nconcrete, using Hasse-Schmidt (divided) higher diﬀerentials. Discussion of projectivized\njet spaces (as in Green and Griﬃths [G-G]) is included.\nThis paper contains a few brief notes on how to deﬁne jets using Hasse-Schmidt\nhigher derivations.\nI wrote them in order to better understan",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§1. Basic deﬁnitions",
+      "pageStart": 2,
+      "pageEnd": 6,
+      "target": "../sections/sec-000-1-basic-deﬁnitions.md",
+      "narrative": null,
+      "content": "We begin with a deﬁnition.\nDeﬁnition 1.1. Let A be a ring, let f : A →B and A →R be A-algebras, and let\nm ∈N ∪{∞} . Then a higher derivation of order m from B to R over A is a\nsequence (D0, . . . , Dm) (or (D0, D1, . . . ) if m = ∞), where D0 : B →R is an\nA-algebra homomorphism and D1, . . . , Dm : B →R (or D1, D2, . . . if m = ∞)\nare homomorphisms of (additive) abelian groups, such that:\n(i). Di(f(a)) = 0 for all a ∈A and all i = 1, . . . , m ; and\n(ii). (Leibniz rule) for all x, y ∈B and all k = 0, . . . , m ,\n(1.1.1)\nDk(xy) =\nX\ni+j=k\nDi(x)Dj(y) .\nJETS VIA HASSE-SCHMIDT DERIVATIONS\n3\nRemarks",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§2. Fundamental Exact Sequences",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-001-2-fundamental-exact-sequences.md",
+      "narrative": null,
+      "content": "The fundamental exact sequences carry over almost directly from the case of diﬀerentials\nof order 1 ; the only diﬀerences stem from the fact that we are now working with algebras\ninstead of modules.\nTheorem 2.1 (First fundamental exact sequence). Let A →B →C be a sequence of\nring homomorphisms, and let m ∈N ∪{∞} . Then the sequence\n0 −→\n\u0000HSm\nB/A\n\u0001+ HSm\nC/A −→HSm\nC/A −→HSm\nC/B −→0\nis an exact sequence of graded C-algebras; here (HSm\nB/A)+ denotes the ideal of\nelements of degree > 0 in the graded algebra HSm\nB/A .\nProof. Since the term on the left is an ideal in HSm\nC/A , the sequence is exact o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§3. Formally ´Etale Algebras",
+      "pageStart": 7,
+      "pageEnd": 9,
+      "target": "../sections/sec-002-3-formally-etale-algebras.md",
+      "narrative": null,
+      "content": "We recall the following deﬁnition:\nDeﬁnition 3.1. Let C be an algebra over B . Then:\n(a). C is formally unramiﬁed over B if, for each B-algebra homomorphism\np: D →E with nilpotent kernel, and for each B-algebra homomorphism\nv: C →E , there exists at most one B-algebra homomorphism u: C →D\nsuch that p ◦u = v :\nC\nE\nB\nD\nv\np\nu\n(b). C is formally smooth over B if, for each surjective B-algebra homomorphism\np: D →E with nilpotent kernel, and for each B-algebra homomorphism\nv: C →E , there exists (at least one) B-algebra homomorphism u: C →D\nsuch that p ◦u = v .\n(c). C is formally ´etale over B if it",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§4. Jet Schemes",
+      "pageStart": 9,
+      "pageEnd": 14,
+      "target": "../sections/sec-003-4-jet-schemes.md",
+      "narrative": null,
+      "content": "Two localization properties of the algebras HSm\nB/A allow one to deﬁne HSm\nX/Y for an\narbitrary morphism of schemes X →Y .\nLemma 4.1. Let f : A →B be a ring homomorphism, and let m ∈N ∪{∞} . Let\nS is a multiplicative subset of A . If f factors through the canonical morphism\nA →S−1A , then the identity map on B[x(i)]x∈B, i=1,...,m induces an isomorphism\nHSm\nB/A\n∼\n→HSm\nB/S−1A .\nProof. Let f ′ : S−1A →B be the factored homomorphism. The only diﬀerence be-\ntween the ideals (1.3.1) for B/A and for B/S−1A comes from (1.3.1b), since the\nimage of f ′ may be larger than the image of f . But, for all a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§5. Functorial Properties of HSm",
+      "pageStart": 14,
+      "pageEnd": 19,
+      "target": "../sections/sec-004-5-functorial-properties-of-hsm.md",
+      "narrative": null,
+      "content": "X/Y and Jm(X/Y )\nPolynomial Algebras\nProposition 5.1. Let A be a ring, let B be the polynomial algebra B = A[xi]i∈I , and\nlet m ∈N ∪{∞} . Then HSm\nB/A is the polynomial algebra B[djxi]i∈I, j=1,...,m .\nProof. By Corollary 1.8,\nHomA(HSm\nB/A, R) = HomA(A[xi]i∈I, R[[t]]/(tm+1))\n=\nY\ni∈I\nR[[t]]/(tm+1)\n=\nY\ni∈I\nj=0,...,m\nR\n= HomA(A[x(j)\ni ]i∈I, j=0,...,m, R)\nJETS VIA HASSE-SCHMIDT DERIVATIONS\n15\nfor all A-algebras R .\nTherefore HSm\nB/A ∼= A[x(j)\ni ]i∈I, j=0,...,m (as an A-algebra).\nTracking down the above maps leads to the fact that x(j)\ni\ncorresponds to djxi for\nall i and j , so HSm\nB/A ∼= B[djxi]i∈I",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§6. Green-Griﬃths Projective Jet Spaces",
+      "pageStart": 19,
+      "pageEnd": 22,
+      "target": "../sections/sec-005-6-green-griﬃths-projective-jet-spaces.md",
+      "narrative": null,
+      "content": "Green and Griﬃths [G-G] deﬁned projectivized jet spaces by deﬁning an action of Gm\non Jm(X/Y ) \\ Im sm and constructing a quotient space Pm(X/Y ) . (They did the\nconstruction only for manifolds over C , but the construction readily generalizes.) We\nrepeat the construction here, in full generality.\nDeﬁnition 6.1. Let A →B be a ring homomorphism and let m ∈N∪{∞} . By (1.3.1)\nthere is a unique graded B-homomorphism\nφm : HSm\nB/A →HSm\nB/A[z]\nsuch that djx 7→zjdjx for all x ∈B and all j = 0, . . . , m .\n(This will also\nbe denoted φ when m is clear from the context.)\nIf X →Y\nis a morphism\nof schemes,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0407113v3/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§7. Logarithmic jets",
+      "pageStart": 22,
+      "pageEnd": 25,
+      "target": "../sections/sec-006-7-logarithmic-jets.md",
+      "narrative": null,
+      "content": "As a general rule, whenever something is true in Nevanlinna theory for holomorphic\nmaps to complex manifolds X , its (appropriately stated) counterpart for holomorphic\nmaps to complex manifolds X relative to a normal crossings divisor D also holds. For\nthis reason, it would be useful to deﬁne jets in the above context. For normal crossings\ndivisors on complex manifolds, the appropriate notion is jets with logarithmic poles\nalong the divisor (e.g., d log f , d2 log f , etc., where f is a local deﬁning equation for\nD ). This concept was introduced by Noguchi [N].\nI believe that this concept of l",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

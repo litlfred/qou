@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-surface-symmetry-skin-and-alpha-quartet-hypothesis",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:surface-symmetry-skin-and-alpha-quartet-hypothesis",
+  "kind": "conjecture",
+  "title": "Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "cites": [
+    "references/myers-swiatecki1969",
+    "references/danielewicz2003",
+    "references/nolen-schiffer1969",
+    "references/strutinsky1967"
+  ],
+  "tags": [
+    "conditional-hypothesis",
+    "nuclear-physics",
+    "symmetry-energy",
+    "nolen-schiffer",
+    "strutinsky",
+    "alpha-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.SurfaceSymmetrySkinAndAlphaQuartetPremises",
+  "text": "surface-symmetry-skin-and-alpha-quartet-hypothesis.md",
+  "leanSource": "surface-symmetry-skin-and-alpha-quartet-hypothesis.lean",
+  "provenance": "authored"
+}

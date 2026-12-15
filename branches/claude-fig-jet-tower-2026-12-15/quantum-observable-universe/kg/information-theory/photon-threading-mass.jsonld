@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-photon-threading-mass",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:photon-threading-mass",
+  "kind": "conjecture",
+  "title": "Mass as photon threading cost",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy"
+  ],
+  "tags": [
+    "mass",
+    "photon",
+    "groebner-shirshov",
+    "hecke",
+    "braid",
+    "yekutieli",
+    "speed-of-light"
+  ],
+  "leanRef": "qou:QOU.Information.PhotonThreadingMassContext",
+  "text": "photon-threading-mass.md",
+  "provenance": "authored"
+}

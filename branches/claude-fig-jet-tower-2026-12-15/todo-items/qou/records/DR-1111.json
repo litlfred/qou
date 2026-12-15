@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1111",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a =…",
+  "decides": "Can named choice N47 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by CAL-3. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring N49) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring N48), the Yukawa screening products $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (retiring N43), and the four-cell dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (retiring N44).",
+  "topics": [
+    "named-choices",
+    "nuclear-length-and-conventions"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L16",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L16"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 12"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 11,
+    "groupCell": "",
+    "group": "Nuclear length and conventions",
+    "idCell": ":defterm[N47]{#named-choice-n47}",
+    "statementCell": "The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by CAL-3. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring :refterm[N49]{#named-choice-n49}) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring :refterm[N48]{#named-choice-n48}), the Yukawa screening products $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (retiring :refterm[N43]{#named-choice-n43}), and the four-cell dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (retiring :refterm[N44]{#named-choice-n44}).",
+    "restsOnCell": ":refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N47"
+    ],
+    "counted": true,
+    "epic": "qou-nt13",
+    "blockedBy": [
+      "qou-nq46"
+    ]
+  },
+  "context": "Rests on or refers to N43, N44, N46, N48, N49.",
+  "workItem": "qou-nq47",
+  "summary": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a =…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L16",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq47"
+      }
+    ]
+  }
+}

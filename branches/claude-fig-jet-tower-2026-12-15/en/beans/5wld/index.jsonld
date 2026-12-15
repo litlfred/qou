@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "5wld",
+  "dcterms:title": "Red-drain SkewSYT.lean — comprehensive repair (922 lines): λ→lam rename unmasks 23 deeper errors across whole file",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-28T00:23:38Z",
+  "dcterms:modified": "2026-06-28T05:57:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/5wld--red-drain-skewsytlean-comprehensive-repair-922-lin.md"
+  },
+  "dcterms:description": "`content/quantum-observable-universe/lean/QOU/Archimedean/SkewSYT.lean` is red\non main. Two layers:\n\n**Layer 1 (mechanical, done-able in 1 step):** the file uses reserved `λ` as\nthe partition-variable identifier in 213 places (v4.24 made `λ` a reserved\ntoken). All lambda abstractions use `fun`, so a global rename is safe:\n`perl -i -pe 's/λ/lam/g' SkewSYT.lean` (verified: 0 `lam` collisions, 0\nletter-adjacent λ). This clears all the `unexpected token 'λ'` parse errors.\n\n**Layer 2 (the real work):** the rename *unmasks* 23 deeper errors the parse\nbarrier had hidden — spread across the whole file (lines 98→904), not one\nroot:\n- ~7 cascade parse errors `unexpected token '/--'/'/-!'; expected 'lemma'`\n  (505, 583, 615, 749, 794, 853, 904)\n- `failed to synthesize Decidable (∀ i ∈ Finset.range …)` (98)\n- ~5 `Application type mismatch` (130, 132, 491) — hi/hj index hyps\n- ~3 `unsolved goals` (206, 208, 216)\n- 2 `mod_cast` type errors (772, 826), 2 `unfold skewSYTCount failed` (284, 421),\n  `rewrite pattern not found`, etc.\n\nThis is genuine per-declaration authoring across a 922-line combinatorics file\n(skew SYT counting), not a mechanical drain — defer to a focused session.\n\n**Tooling note (this session):** lemma archaeology works WITHOUT loogle — fetch\nthe Mathlib **source** at the pinned manifest rev via codeload\n(`curl …codeload.github.com/leanprover-community/mathlib4/tar.gz/$REV`) and grep\nit. CAVEAT: the restored `lake-cache/qou-v4-24-0` oleans are an OLDER mathlib rev\nthan the manifest source — some lemmas in the source (`sinh_pos_iff`) are absent\nfrom the olean; verify lemma availability empirically with `lean`-direct, don't\ntrust source presence alone. (This is how the sibling BarSymmetric red-drain in\nthe same PR was fixed.)"
+}

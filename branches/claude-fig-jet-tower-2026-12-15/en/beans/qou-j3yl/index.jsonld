@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j3yl",
+  "dcterms:title": "Option C implementation (owner-selected): def:qns-unit-layers content block — substrate + c_q-rescaled unit layers, conversion lemmas, never-straddle STRICT rule [epic qou-a3n3]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T20:51:40Z",
+  "dcterms:modified": "2026-08-14T20:56:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j3yl--option-c-implementation-owner-selected-defqns-unit.md"
+  },
+  "dcterms:description": ""
+}

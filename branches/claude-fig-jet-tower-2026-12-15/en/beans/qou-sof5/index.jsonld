@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sof5",
+  "dcterms:title": "Gravity: vertex operator",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-12T12:10:00Z",
+  "dcterms:modified": "2026-12-12T12:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-bukc/",
+    "dcterms:identifier": "qou-bukc",
+    "dcterms:title": "Forces table complete"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sof5--gravity--vertex-operator.md"
+  },
+  "dcterms:description": "Part of milestone qou-bukc. Missing: everything; def:graviton is conjectural. Route: kinematic-inertia class, Gibbs vertex state; first decide whether a vertex operator is even expected.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md (section 0 table)."
+}

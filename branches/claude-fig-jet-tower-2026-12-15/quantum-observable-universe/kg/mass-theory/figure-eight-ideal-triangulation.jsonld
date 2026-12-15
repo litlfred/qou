@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-ideal-triangulation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-ideal-triangulation",
+  "kind": "proposition",
+  "title": "Two regular ideal tetrahedra: the $4_1$ gluing equations reduce to $w^2 - w + 1 = 0$ and the volume is $2\\,\\mathrm{Cl}_2(\\pi/3)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/milnor1982",
+    "references/riley1972",
+    "references/ratcliffe"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "ideal-tetrahedron",
+    "gluing-equations",
+    "figure-eight",
+    "eisenstein"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightTri.figureEightTriangulation_volume",
+  "text": "figure-eight-ideal-triangulation.md",
+  "provenance": "authored"
+}

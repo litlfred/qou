@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ptw8",
+  "dcterms:title": "Lean: NZ-parity conditional class + even-series no-cubic-rung lemma",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T23:13:57Z",
+  "dcterms:modified": "2026-07-11T23:19:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ptw8--lean-nz-parity-conditional-class-even-series-no-cu.md"
+  },
+  "dcterms:description": ""
+}

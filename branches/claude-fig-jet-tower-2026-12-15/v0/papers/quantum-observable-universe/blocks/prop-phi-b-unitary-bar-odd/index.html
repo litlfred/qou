@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:phi-b-unitary-bar-odd</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-phi-b-unitary-bar-odd",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:phi-b-unitary-bar-odd",
+  "kind": "proposition",
+  "title": "Unitary phases are bar-odd: the fibre-saddle rigidity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-phi-b-bar-parity-decomposition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-phi-b-unitary-bar-odd"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.PhiBUnitaryBarOdd.phi_b_unitary_bar_odd",
+  "text": "phi-b-unitary-bar-odd.md",
+  "meta": {
+    "is_mathematics": true
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-phi-b-unitary-bar-odd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:phi-b-unitary-bar-odd</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-phi-b-unitary-bar-odd</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:phi-b-unitary-bar-odd">en/quantum-observable-universe/#prop:phi-b-unitary-bar-odd</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Unitary phases are bar-odd: the fibre-saddle rigidity.</strong></p>
+<h1>Unitary phases are bar-odd: the fibre-saddle rigidity</h1>
+<p><em>Let <code class="language-math math-inline">R</code> be a commutative ring with a ring involution
+<code class="language-math math-inline">\sigma</code>, and call <code class="language-math math-inline">u \in R</code> <strong><code class="language-math math-inline">\sigma</code>-unitary</strong> when</em></p>
+<pre><code class="language-math math-display">  \sigma(u)\,u = 1</code></pre>
+<p><em>(the ring-involution form of <code class="language-math math-inline">|u| = 1</code>). Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">1</code> is <code class="language-math math-inline">\sigma</code>-unitary, and <code class="language-math math-inline">\sigma</code>-unitaries are closed under
+multiplication;</em></li>
+<li><em>(<strong>rigidity</strong>) a bar-even <code class="language-math math-inline">\sigma</code>-unitary is an involution:
+<code class="language-math math-inline">\sigma(u) = u</code> and <code class="language-math math-inline">\sigma(u)\,u = 1</code> imply <code class="language-math math-inline">u^2 = 1</code>;</em></li>
+<li><em>equivalently, a <code class="language-math math-inline">\sigma</code>-unitary with <code class="language-math math-inline">u^2 \neq 1</code> satisfies
+<code class="language-math math-inline">\sigma(u) \neq u</code> — every genuine phase carries a nontrivial bar-odd
+part.</em></li>
+</ol>
+<h2>Interpretation</h2>
+<p>On the fibre saddle — real <code class="language-math math-inline">b</code>, so <code class="language-math math-inline">q = e^{2\pi i b^2}</code> is a root of unity —
+the Faddeev quantum dilogarithm is <strong>unimodular</strong>: <code class="language-math math-inline">|\Phi_b(z)| = 1</code> for
+real <code class="language-math math-inline">z</code> (witnessed on the validated evaluator at the <code class="language-math math-inline">\zeta_4</code>, <code class="language-math math-inline">\zeta_5^2</code>,
+<code class="language-math math-inline">\zeta_6</code> and self-dual points; analytically this is the reflection
+<code class="language-math math-inline">w \mapsto -\bar w</code> of the Faddeev contour integral). So the fibre-saddle
+<code class="language-math math-inline">\Phi_b</code> is a <code class="language-math math-inline">\sigma</code>-unitary in the sense above, with <code class="language-math math-inline">\sigma</code> the bar
+involution (archimedean instance: complex conjugation).</p>
+<p>The rigidity clause then forces the structure of the ladder factorisation
+<code class="language-math math-inline">F(q) = F_{\text{even}}(q)\cdot F_{\text{odd}}(q)</code>: <strong>a phase beyond
+<code class="language-math math-inline">\pm 1</code> cannot sit on the bar-even face.</strong> The unimodular fibre-saddle
+<code class="language-math math-inline">\Phi_b</code> is therefore intrinsically a <em>bar-odd</em> carrier, and the phase
+reframe <code class="language-math math-inline">\mathfrak{Q}_\beta/Q_A = \cos\Phi(u)</code> is the natural bar-odd form
+for the decay channel. (The identification of the bar-odd face with the
+decay observable <code class="language-math math-inline">\mathfrak{Q}_\beta = \mathrm{Im}\,\mathfrak{V}</code> is
+conditional on the complex-volume conjecture
+<a href="../../../../../en/quantum-observable-universe/#conj:binding-qbeta-complex-volume">Complex-volume unification of binding and <code class="language-math math-inline">\beta</code>-decay</a>; the proposition itself is
+unconditional algebra.)</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/phi-b-unitary-bar-odd.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/phi-b-unitary-bar-odd.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:phi-b-unitary-bar-odd</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Unitary phases are bar-odd: the fibre-saddle rigidity</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-phi-b-bar-parity-decomposition</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-phi-b-unitary-bar-odd</dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.PhiBUnitaryBarOdd.phi_b_unitary_bar_odd</dd>
+<dt>text</dt><dd>phi-b-unitary-bar-odd.md</dd>
+<dt>meta</dt><dd><code>{&quot;is_mathematics&quot;:true}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jpwy",
+  "dcterms:title": "Session: volume-conj infra reuse — Borromean 8G, Catalan bounds, 7xvy note",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T19:23:47Z",
+  "dcterms:modified": "2026-07-26T19:45:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jpwy--session-volume-conj-infra-reuse-borromean-8g-catal.md"
+  },
+  "dcterms:description": ""
+}

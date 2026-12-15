@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tup9",
+  "dcterms:title": "GAP: Sagan 2.4.7 row/col clash lemma for specht_gram_orthogonal",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-05T02:22:18Z",
+  "dcterms:modified": "2026-08-05T03:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tup9--gap-sagan-247-rowcol-clash-lemma-for-specht-gram-o.md"
+  },
+  "dcterms:description": "## ⚠ CLOSED AGAINST A FALSE GOAL (2026-08-06)\n\n`specht_gram_orthogonal` is **FALSE**. The standard-polytabloid Gram matrix is\nnot diagonal: `μ = (2,1)` gives `[[2,1],[1,2]]`, off-diagonal `1 ≠ 0`. Verified\nby enumeration for every `μ ⊢ n`, `n ≤ 5`\n(`computations/specht_gram_orthogonality_refutation.py`).\n\n`sagan_row_col_clash` itself is TRUE — but Sagan §2.4 uses it for\n**triangularity** w.r.t. the dominance order, not orthogonality. This bean was\nmarked completed while serving a target that cannot be reached. The lemma has\nbeen removed from `SpechtIrreducible.lean` (no consumer, proof body did not\ntypecheck); recover from git history if a triangularity route needs it.\n\nSuperseded by `qou-sgd1`.\n\n## What was open (original text, retained)\n\n`QOU.BraidKnot.SpechtIrreducible.specht_gram_orthogonal` (line 795):\n> For distinct SYT `S ≠ T`: `bilinM μ (standardPolytabloid S) (standardPolytabloid T) = 0`.\n\nRequires Sagan Lemma 2.4.7 (row/column disagreement for distinct SYT):\n> If `S ≠ T` are standard Young tableaux of the same shape `μ`, then there exist\n> entries `a, b` such that `a` and `b` are in the same **row** of `S` and the same\n> **column** of `T`.\n\nThis gives a transposition `τ = (a b)` with `τ ∈ C_T ∩ R_S` (stabilizer clash),\nwhich conjugates the `C_T` sum by τ to negate every term without changing the\ntabloid set, yielding the cancellation `bilinM ... = -bilinM ...`, hence = 0.\n\n## What's needed\n\n1. Prove Sagan 2.4.7 as a standalone lemma in the codebase (or in a new `SpechtOrthogonality.lean`).\n2. Use it in `specht_gram_orthogonal` to complete the proof.\n\n## Why it matters\n\n`specht_gram_orthogonal` is the last sorry in `SpechtIrreducible.lean`.\nClosing it would make `specht_form_nondegenerate` sorry-free, which in turn\nmakes `specht_isSimple` sorry-free — completing the Specht irreducibility chain\n(excluding the RSK / hook-length upstream gaps in `StandardYoungTableau.lean` etc)."
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-algebraic-gns-embedding",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:algebraic-gns-embedding",
+  "kind": "proof",
+  "title": "Proof of the Markov-trace GNS embedding",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
+  "leanRef": "qou:QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction",
+  "text": "algebraic-gns-embedding-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jwbq",
+  "dcterms:title": "Door-i: analytic summation functor (RSZ ch.5 transcendental q-Borel/q-Laplace) — the ONLY surviving C1<->GGM bridge class (slope-changing); investigate + probe",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T03:44:42Z",
+  "dcterms:modified": "2026-12-07T07:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-frzo/",
+    "dcterms:identifier": "qou-frzo",
+    "dcterms:title": "EPIC: q-native alien calculus — the C1 successor route the RSZ closure names"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jwbq--door-i-analytic-summation-functor-rsz-ch5-transcen.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-20 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress (PR #8195)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/C1SingularLocusAndSlopeLevelBridge.lean` (`0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 advisory` across all 7 static vacuity/borrowed-name audits) and wired into `QOU.lean`.\n- [x] Verified exact rational witness in `computations/probes/c1-singular-locus-and-slope-level-bridge.witness.json` (`scriptHash: fc315c730706`, `scriptCommitSha: 17c1b41227b6c499979110fb6c31637514935ccf`, `allPassed: true`, `0` raw `float64` fields).\n- [ ] Awaiting Merge Manager merge of PR #8195 (`4d59250dbada4070a6545f88b8d6f14fb94d89f6`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-07 — applicability review after the q-Borel no-gos (thread \"Close the resurgence and answered beans\")\n\nVerdict: **APPLIES as mathematics; binding motivation NEEDS-OWNER.** The no-gos (#12706, #12768) say Ramis–Sauloy–Zhang summation does not apply to the deuteron-wall series or to the derived binding period, because neither solves a linear q-difference equation. This bean's object is the C1 module and its bridge to GGM, which are q-difference modules, so the no-gos do not touch it. Its link to binding goes through a named q-lift, as for `qou-dk8a`. The PR #8195 progress block above cites a PR that was closed unmerged; `C1SingularLocusAndSlopeLevelBridge.lean` is not evidence on main."
+}

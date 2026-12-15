@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uo5p",
+  "dcterms:title": "W6: descent-set/Young-lattice transfer operator for 2maj+content — the exact kernel in operational form",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T21:32:19Z",
+  "dcterms:modified": "2026-07-17T14:58:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uo5p--w6-descent-setyoung-lattice-transfer-operator-for.md"
+  },
+  "dcterms:description": ""
+}

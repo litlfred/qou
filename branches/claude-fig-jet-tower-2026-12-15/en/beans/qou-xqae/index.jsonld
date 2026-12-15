@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xqae",
+  "dcterms:title": "E5c-4: π/2-stitch — ∀ 1≤k≤N−1: |h·S(k) − F(kh)| ≤ E(N), explicit master error, case split at ⌊N/2⌋ with ≤2 straddle cells charged to E5c-2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T20:34:18Z",
+  "dcterms:modified": "2026-07-26T00:47:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xqae--e5c-4-%CF%802-stitch-1kn1-hsk-fkh-en-explicit-master-e.md"
+  },
+  "dcterms:description": ""
+}

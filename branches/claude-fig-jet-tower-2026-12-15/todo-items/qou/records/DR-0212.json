@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0212",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Foreground discussion responsiveness: dispatch a background subagent whenever thinking or investigation takes more than a brief moment so foreground chat stays open",
+  "decides": "Foreground discussion responsiveness: dispatch a background subagent whenever thinking or investigation takes more than a brief moment so foreground chat stays open",
+  "statement": "Foreground discussion responsiveness: dispatch a background subagent whenever thinking or investigation takes more than a brief moment so foreground chat stays open.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L181",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L181",
+      "quote": "modify foreground discussion rules: if you need to think more than a brief period of time, you still dispatch agent so foreground stays open. let user know you are waiting for a report back (how long expected to take, potential outcomes). if needed ask for clarifications. once done update user"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-crwk"
+    },
+    {
+      "kind": "file",
+      "ref": "`AGENTS.md` §User accessibility; `.claude/skills/local/dispatch-agent.md` §0c; bean `qou-crwk`"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 181"
+    }
+  ],
+  "summary": "Foreground discussion responsiveness: dispatch a background subagent whenever thinking or investigation takes more than a brief moment so foreground chat stays open",
+  "createdAt": "2026-11-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L181",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

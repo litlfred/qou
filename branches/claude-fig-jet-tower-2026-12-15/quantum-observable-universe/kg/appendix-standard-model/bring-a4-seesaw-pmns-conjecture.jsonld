@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-bring-a4-seesaw-pmns-weinberg-lock",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bring-a4-seesaw-pmns-weinberg-lock",
+  "kind": "conjecture",
+  "title": "Weinberg-locked $\\Lambda^0 K^5$ Type-I seesaw scale identification and Georgi--Jarlskog charged-lepton $U_e^\\dagger U_{\\mathrm{TBM}}$ PMNS mixing assignment",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point"
+  ],
+  "cites": [
+    "references/minkowski1977",
+    "references/harrison2002",
+    "references/esteban-nufit2024",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "neutrino",
+    "seesaw",
+    "pmns-mixing"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BringA4SeesawPMNS.BringA4SeesawPMNSClass",
+  "text": "bring-a4-seesaw-pmns-conjecture.md",
+  "provenance": "authored"
+}

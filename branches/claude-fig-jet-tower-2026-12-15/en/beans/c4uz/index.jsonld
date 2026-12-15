@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "c4uz",
+  "dcterms:title": "toroidal-Legendre gate 1: does the Weinberg cosh-vs-cos 1.1% gap reduce to a Q_(nu-1/2) torus-saddle identity? (derive-first, no index scans)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T22:38:38Z",
+  "dcterms:modified": "2026-07-06T22:50:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/c4uz--toroidal-legendre-gate-1-does-the-weinberg-cosh-vs.md"
+  },
+  "dcterms:description": ""
+}

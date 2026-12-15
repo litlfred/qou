@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kc16",
+  "dcterms:title": "Formalise the real form −cos(kπ/m) of the Coxeter geometric representation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T15:50:00Z",
+  "dcterms:modified": "2026-12-11T15:50:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kc16--coxeter-geometric-real-form.md"
+  },
+  "dcterms:description": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/coxeter-geometric-representation-real-form (rem). Lean QOU.Machinery.CoxeterParabolic.coxeter_geometric_representation works over AlgebraicClosure ℚ with a chosen primitive 2m-th root of unity. The real specialisation is cited (humphreys1990 §5.3–5.4), not formalised. Per the transcendental rule the cos step is the one archimedean step.\n\n## Done when\n\nLean (archimedean step in QOU/Transcendental) proves the real specialisation; the remark cites it."
+}

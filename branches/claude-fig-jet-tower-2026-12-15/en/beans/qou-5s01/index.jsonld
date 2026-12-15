@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5s01",
+  "dcterms:title": "Extend the D-ladder 2-adic grading verified anchor from K=5 to K=21 (data already committed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T17:21:15Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5s01--extend-the-d-ladder-2-adic-grading-verified-anchor.md"
+  },
+  "dcterms:description": "## Done — anchor extended K=5 -> K=21, lean-direct exit 0\n\nThe Lean's own docstring already said \"compute extends this to k=21\" while the\nFORMALIZED window stopped at 5. The data was committed; the formalization had\nnot caught up. Nothing new was computed.\n\n**Verified first, then formalized.** Recomputed den(b_k) from the exact\n`b_k_sqrt3_coeff` fractions in\n`qbeta-dladder-generating-function-structure.witness.json` (21 orders, ORD 43)\nrather than reading the witness's own `v2_den_b` field -- so the two are an\nindependent cross-check. They agree at every order, and the grading holds 21/21:\nden(b_k) odd <=> k odd.\n\n**Lean.** `bDen` extended to all 21 committed orders;\n`bDen_two_adic_graded : TwoAdicParityGraded bDen 21`, `interval_cases <;> decide`.\nKept `bDen_two_adic_graded_five` as a corollary because the audit and surrounding\nprose cite the five-term result by name.\n\n    lean-direct exit 0, 2m29s (decide handles the 58-digit numerals)\n    #print axioms -> [propext, Classical.choice, Quot.sound]  (no sorryAx)\n    three_not_parity_graded -> [propext]\n\n**What this is NOT.** Evidence, not proof. 21 orders of `decide` do not\nestablish a law for all k, and `DLadderGradingConjecture` remains the open\ntarget -- it still needs the ser_sqrt/ser_div construction in Lean. Said in the\ntheorem docstring so the strengthened anchor cannot be mistaken for a closure.\n\n## Env note for the next agent (cost me two failed runs)\n\nlean-direct LEAN_PATH must point at `.../\\.lake/**/build/lib/lean`, NOT\n`.../build/lib` -- there is an extra `lean/` level. Also: the ROOT\n`.lake/packages/mathlib` has 6990 oleans but the QOU-local\n`content/quantum-observable-universe/lean/.lake/packages/mathlib` (3319) is the\none carrying `Mathlib/Tactic.olean`. Use the QOU-local tree:\n\n    R=content/quantum-observable-universe/lean\n    export LEAN_PATH=$(find \"$R/.lake\" -type d -name lean -path \"*build/lib*\" | tr '\\n' ':')\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** Landed: the anchor is extended to K=21. Naming hazard: \"D-ladder\" is KC21's D(ũ) ladder function, not convention D. The ladder it grades is built on the C-frame α / Q_A, so its physical relevance is C-frame even though the Lean fact stands.\n\nEvidence: `L/QBeta/DLadderTwoAdicGrading.lean:109` `bDen_two_adic_graded : TwoAdicParityGraded bDen 21` plus the `_five` corollary. Textually sorry/axiom-free (\"sorry\" occurs only in docstrings). `DLadderGradingConjecture` class remains open, as the bean says.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

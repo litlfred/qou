@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rae2",
+  "dcterms:title": "B4: THE FIRST INSTANCE of QBridgeSystem at a concrete object",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T06:35:12Z",
+  "dcterms:modified": "2026-09-07T07:16:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rae2--b4-the-first-instance-of-qbridgesystem-at-a-concre.md"
+  },
+  "dcterms:description": "**SCRAPPED (2026-09-07) — superseded on both halves; neither is this bean.**\n\nB4 asked for \"the first instance of `QBridgeSystem` at a concrete object\". Two\nthings were conflated:\n\n1. **A concrete algebraic instance already exists** — `polyQEulerSystem` on\n   `R[X]` (dilation `X -> cX`, Euler operator `X d/dX`), plus\n   `polyUnipotentSystem` for the mixed/non-semisimple case. Both in\n   `QAlienBridgeEquation.lean`, both sorry-free. Done before this bean existed.\n2. **An instance arising from a RESURGENT q-SERIES** is what is actually open,\n   and it already has a bean: **`qou-vkg5`**. The file header says so verbatim —\n   \"exhibiting one from a resurgent q-series is untouched. Bean `qou-vkg5`.\"\n\nSo this bean is a duplicate of `qou-vkg5` on the half that is open, and\nalready-satisfied on the half that is not. Work `qou-vkg5`.\n\nHard constraint carried over, still valid: do NOT target C1. `qou-wgnx` line 16\nrecords that C1's multipliers are TRIVIAL — the target dissolved rather than\nbeing computed — so an instance built there would be trivially satisfied."
+}
