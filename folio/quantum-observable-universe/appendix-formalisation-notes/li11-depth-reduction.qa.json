@@ -36,6 +36,24 @@
         "reviewed_at": "2026-12-10T20:55:12.685Z",
         "reviewed_sha": "465a7c415f038326ad260a22958d625f3997965c",
         "notes": "Independent review 2026-12-10. Narrative: over a CommRing with x,y,1-x,1-y,1-xy units, delta[y(x-1)/(1-y)]-delta[y/(y-1)]-delta[xy] = S(x,y)+(-1)^(1-xy) in R^x wedge_Z R^x, with the leftover 2-torsion. Lean Li11Data.dehnSuslin₂_li11_reduction states exactly this (arg1..arg3 with the stated complements, li11Symbol = S), plus two_smul_neg_one_wedge_eq_zero for the torsion. Wedge identity re-derived independently in the free abelian group on {-1,x,y,1-x,1-y,1-xy}: equal. The cited analytic identity checked numerically at three points (and fails with arguments swapped, as stated). Compiled on Lean v4.24.0, axioms propext/Classical.choice/Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "5a2ad2f79319",
+          "ts": "60901db3fde4",
+          "lean": "4cd7a9bc0542",
+          "lean_statement": "bcd732cc3d4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14455",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:38.106Z",
+        "reviewed_sha": "33c4f95a28d3a5935ffa86a5907d2a8bc3158772",
+        "evidence": "Only change, in the commentary after the identity: 'cited, not formalised' becomes 'cited', and one interpretive sentence is added relating the symbol identity to the q = 1 counterpart of a step in the depth-2 identification conjecture; the sentence makes no claim used by the proof. Statement and the Lean-backed symbol identity unchanged.",
+        "notes": "Re-review after PR #14455 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
       }
     ],
     "proof-substantive": [
@@ -58,5 +76,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-10T20:55:12.785Z"
+  "updated_at": "2026-12-14T23:09:38.106Z"
 }

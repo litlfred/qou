@@ -35,6 +35,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): the symmetric parameter was written \"$z_C(s) := s/(1 + s^2)$\" (5 occurrences, lines 3 and 27), renamed $z_{\\mathrm{sym}}$ in prose because the subscript C is the excised \"Convention C\" label (owner ruling 2026-11-24, qou-xu3c). Same expression; no mathematical change." },
     {
       kind: "note",
       date: "2026-12-02",

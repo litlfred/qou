@@ -11,6 +11,7 @@ export default definition({
   uses: ["def:snake-identity"],
   tags: ["frobenius", "hopf-algebra", "substrate", "vacuum"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): example removed under the owner ruling of 2026-12-14 that the axioms mention neither O_q(SU(2)) nor q (it was also a use of q before sec:aether-parameter); original wording: \"the antipodes of the Taft algebra $H_4$ and of $\\mathcal{O}_q(\\mathrm{SU}(2))$ at $q \\neq \\pm 1$ do not.\"" },
     { kind: "note", date: "2026-10-11", body: "Relocated from the block prose by the paper-voice commentary audit: An earlier version of this definition opened *\"Let $\\mathbf{C}$ be a rigid monoidal category\"* and phrased axioms 4--5 as *\"the induced map $A \\to A^\\vee$ is an isomorphism\"*. That notation presupposes an ambient dual $A^\\vee$, which made this definition unusable at the level that actually invokes it: `def:quantum-universe` requires a Frobenius--Hopf object while explicitly stating that rigidity of $\\mathbf{C}$ is *not* required there. The formalization never assumed rigidity either --- `FrobeniusHopfData` is stated over a bare monoidal category and derives self-duality from $\\mathrm{coev}$ plus the snake identities, exactly as axiom 4 now does." },
     {
       kind: "note",
