@@ -3,6 +3,9 @@ import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FinCases
+import Mathlib.Data.Matrix.Mul
 
 /-!
 # Weight-space traces of the Jimbo Hecke action are mirror symmetric, for every `q`
@@ -13,8 +16,12 @@ A second route to the Schur-free step of `conj:strong-charge-symmetric`, beside
 `LoweringBijectiveEveryN.weightTrace_rev_adjoin` (bean `qou-i9et`), which needs `Generic q`.
 Here no genericity is used: the half twist `Δ` (Garside, `delta_mul`) and the flip-reverse
 permutation `F` give `Y = Δ⁻¹F`, which commutes with every generator and swaps the weights
-`m ↔ −m`. The local `Ř` is left with free parameters `d₀` (the diagonal `q`) and `h`
-(`q − q⁻¹`); its braid relation and invertibility are the cited input `JimboHecke`.
+`m ↔ −m`. The local `Ř` has parameters `d₀` (the diagonal `q`) and `h` (`q − q⁻¹`). Its
+braid relation and invertibility (`JimboHecke`, Jimbo 1986) are proved here too
+(`jimboHecke_of`, from a window-locality lemma `opW_mul`, far commutation `opW_comm_far` and the
+three-site kernel identity `kernel3_braid`, which needs exactly `d₀ h = d₀² − 1`). So
+`jimbo_weight_trace_mirror_q` holds for every unit `q` of every commutative ring, roots of
+unity included, with no hypothesis left.
 Ring-first, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
 -/
 
@@ -433,5 +440,359 @@ theorem jimbo_weight_trace_mirror {h d₀ : R} {A : ℕ} (hJ : JimboHecke h d₀
 
 end JimboMirror
 
+section Local
+
+variable {R : Type*} [CommRing R] {A : ℕ}
+
+/-- The window of length `L` starting at `i`. -/
+def win (L i : ℕ) (x : Fin A → Bool) : Fin L → Bool := fun j => at' x (i + j)
+
+/-- Two words agree off the window. -/
+def offW (L i : ℕ) (x y : Fin A → Bool) : Prop :=
+  ∀ k : Fin A, (k.val < i ∨ i + L ≤ k.val) → x k = y k
+
+/-- Overwrite the window. -/
+def setW (L i : ℕ) (x : Fin A → Bool) (t : Fin L → Bool) : Fin A → Bool :=
+  fun k => if hk : i ≤ k.val ∧ k.val < i + L then t ⟨k.val - i, by omega⟩ else x k
+
+open Classical in
+/-- The operator acting by the kernel `T` on the window and by the identity elsewhere. -/
+noncomputable def opW (L i : ℕ) (T : Matrix (Fin L → Bool) (Fin L → Bool) R) :
+    Matrix (Fin A → Bool) (Fin A → Bool) R :=
+  fun x y => if offW L i x y then T (win L i x) (win L i y) else 0
+
+variable {L i : ℕ}
+
+theorem offW_refl (x : Fin A → Bool) : offW L i x x := fun _ _ => rfl
+
+theorem offW_trans {x y z : Fin A → Bool} (h1 : offW L i x y) (h2 : offW L i y z) :
+    offW L i x z := fun k hk => (h1 k hk).trans (h2 k hk)
+
+theorem offW_symm {x y : Fin A → Bool} (h : offW L i x y) : offW L i y x :=
+  fun k hk => (h k hk).symm
+
+theorem win_setW (hw : i + L ≤ A) (x : Fin A → Bool) (t : Fin L → Bool) :
+    win L i (setW L i x t) = t := by
+  funext j
+  simp only [win, at', setW]
+  rw [dif_pos (by omega), dif_pos (by simp)]
+  congr 1; ext; simp
+
+theorem offW_setW (x : Fin A → Bool) (t : Fin L → Bool) : offW L i x (setW L i x t) := by
+  intro k hk
+  simp only [setW]
+  rw [dif_neg (by omega)]
+
+theorem setW_win (hw : i + L ≤ A) {x z : Fin A → Bool} (h : offW L i x z) :
+    setW L i x (win L i z) = z := by
+  funext k
+  simp only [setW, win, at']
+  split_ifs with h1 h2
+  · congr 1; ext; simp; omega
+  · exact absurd (by omega) h2
+  · exact h k (by omega)
+
+theorem win_eq_of (hw : i + L ≤ A) {x y : Fin A → Bool} (h : offW L i x y)
+    (hwin : win L i x = win L i y) : x = y := by
+  rw [← setW_win hw (offW_refl x), hwin, setW_win hw h]
+
+open Classical in
+/-- **Locality.** Window operators multiply by multiplying their kernels. -/
+theorem opW_mul (hw : i + L ≤ A) (T T' : Matrix (Fin L → Bool) (Fin L → Bool) R) :
+    opW (A := A) L i T * opW L i T' = opW L i (T * T') := by
+  ext x y
+  simp only [Matrix.mul_apply, opW]
+  by_cases hxy : offW L i x y
+  · rw [if_pos hxy]
+    have hf : ∀ z, (if offW L i x z then T (win L i x) (win L i z) else 0) *
+        (if offW L i z y then T' (win L i z) (win L i y) else 0) =
+        if offW L i x z then T (win L i x) (win L i z) * T' (win L i z) (win L i y) else 0 := by
+      intro z
+      by_cases hz : offW L i x z
+      · rw [if_pos hz, if_pos hz, if_pos (offW_trans (offW_symm hz) hxy)]
+      · rw [if_neg hz, if_neg hz, zero_mul]
+    simp only [hf]
+    rw [← Finset.sum_filter]
+    refine Finset.sum_nbij' (win L i) (setW L i x) ?_ ?_ ?_ ?_ ?_
+    · intro _ _; exact Finset.mem_univ _
+    · intro t _; simp [offW_setW]
+    · intro z hz
+      have hz' : offW L i x z := by simpa using hz
+      exact setW_win hw hz'
+    · intro t _; exact win_setW hw x t
+    · intro z _; rfl
+  · rw [if_neg hxy]
+    refine Finset.sum_eq_zero fun z _ => ?_
+    by_cases hz : offW L i x z
+    · rw [if_neg (fun h2 => hxy (offW_trans hz h2)), mul_zero]
+    · rw [if_neg hz, zero_mul]
+
+open Classical in
+theorem opW_one (hw : i + L ≤ A) : opW (A := A) (R := R) L i 1 = 1 := by
+  ext x y
+  simp only [opW, Matrix.one_apply]
+  by_cases hxy : x = y
+  · subst hxy; simp [offW_refl]
+  · rw [if_neg hxy]
+    split_ifs with h1 h2
+    · exact absurd (win_eq_of hw h1 h2) hxy
+    · rfl
+    · rfl
+
+end Local
+
+
+section JimboLocal
+
+variable {R : Type*} [CommRing R]
+
+def KL3 (h d₀ : R) : Matrix (Bool × Bool × Bool) (Bool × Bool × Bool) R :=
+  fun a b => rloc h d₀ a.1 a.2.1 b.1 b.2.1 * if a.2.2 = b.2.2 then 1 else 0
+
+def KR3 (h d₀ : R) : Matrix (Bool × Bool × Bool) (Bool × Bool × Bool) R :=
+  fun a b => (if a.1 = b.1 then 1 else 0) * rloc h d₀ a.2.1 a.2.2 b.2.1 b.2.2
+
+set_option maxHeartbeats 4000000 in
+theorem kernel3_braid (h d₀ : R) (hdh : d₀ * h = d₀ ^ 2 - 1) :
+    KL3 h d₀ * KR3 h d₀ * KL3 h d₀ = KR3 h d₀ * KL3 h d₀ * KR3 h d₀ := by
+  ext ⟨a0, a1, a2⟩ ⟨b0, b1, b2⟩
+  simp only [Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool, KL3, KR3]
+  cases a0 <;> cases a1 <;> cases a2 <;> cases b0 <;> cases b1 <;> cases b2 <;>
+    simp only [rloc, Bool.false_eq_true, Bool.true_eq_false, if_true, if_false, mul_one, mul_zero,
+      zero_mul, one_mul, add_zero, zero_add] <;>
+    first | ring1 | linear_combination h * hdh | linear_combination (-h) * hdh
+
+def e3 : (Fin 3 → Bool) ≃ Bool × Bool × Bool where
+  toFun a := (a 0, a 1, a 2)
+  invFun t := ![t.1, t.2.1, t.2.2]
+  left_inv a := by funext j; fin_cases j <;> rfl
+  right_inv t := rfl
+
+/-- The local `Ř` as a kernel on pairs. -/
+def KB2 (h d₀ : R) : Matrix (Bool × Bool) (Bool × Bool) R := fun a b => rloc h d₀ a.1 a.2 b.1 b.2
+
+/-- Its inverse, with `e = d₀⁻¹`. -/
+def rlocInv (h e : R) : Bool → Bool → Bool → Bool → R
+  | false, false, false, false => e
+  | true, true, true, true => e
+  | true, false, false, true => 1
+  | false, true, true, false => 1
+  | false, true, false, true => -h
+  | _, _, _, _ => 0
+
+def KB2inv (h e : R) : Matrix (Bool × Bool) (Bool × Bool) R := fun a b => rlocInv h e a.1 a.2 b.1 b.2
+
+theorem KB2_mul_inv (h d₀ e : R) (hu : d₀ * e = 1) : KB2 h d₀ * KB2inv h e = 1 := by
+  ext ⟨a0, a1⟩ ⟨b0, b1⟩
+  simp only [Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool, KB2, KB2inv, Matrix.one_apply]
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp [rloc, rlocInv, hu]
+
+theorem KB2_inv_mul (h d₀ e : R) (hu : d₀ * e = 1) : KB2inv h e * KB2 h d₀ = 1 := by
+  ext ⟨a0, a1⟩ ⟨b0, b1⟩
+  simp only [Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool, KB2, KB2inv, Matrix.one_apply]
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp [rloc, rlocInv, hu, mul_comm e d₀]
+
+def e2 : (Fin 2 → Bool) ≃ Bool × Bool where
+  toFun a := (a 0, a 1)
+  invFun t := ![t.1, t.2]
+  left_inv a := by funext j; fin_cases j <;> rfl
+  right_inv t := rfl
+
+variable {A : ℕ} {i : ℕ}
+
+theorem win2_e2 (x : Fin A → Bool) : e2 (win 2 i x) = (at' x i, at' x (i + 1)) := rfl
+theorem win3_e3 (x : Fin A → Bool) :
+    e3 (win 3 i x) = (at' x i, at' x (i + 1), at' x (i + 2)) := rfl
+
+theorem at'_eq_of_offW {L : ℕ} {x y : Fin A → Bool} (h : offW L i x y) {k : ℕ}
+    (hk : k < i ∨ i + L ≤ k) : at' x k = at' y k := by
+  unfold at'; split_ifs with hkA
+  · exact h ⟨k, hkA⟩ hk
+  · rfl
+
+open Classical in
+/-- `ρ(g_i)` is the window operator of `Ř`. -/
+theorem gen_eq_opW (h d₀ : R) (hi : i + 2 ≤ A) :
+    gen h d₀ A i = opW 2 i ((KB2 h d₀).submatrix e2 e2) := by
+  ext x y
+  simp only [gen, opW, Matrix.submatrix_apply, win2_e2, KB2]
+  congr 1
+  exact propext ⟨fun H k hk => H k (by omega) (by omega), fun H k h1 h2 => H k (by omega)⟩
+
+open Classical in
+theorem opW2_eq_left (h d₀ : R) (hi : i + 3 ≤ A) :
+    opW (A := A) 2 i ((KB2 h d₀).submatrix e2 e2) = opW 3 i ((KL3 h d₀).submatrix e3 e3) := by
+  ext x y
+  simp only [opW, Matrix.submatrix_apply, win2_e2, win3_e3, KB2, KL3]
+  by_cases h2 : offW 2 i x y
+  · have h3 : offW 3 i x y := fun k hk => h2 k (by omega)
+    have h22 : at' x (i + 2) = at' y (i + 2) := at'_eq_of_offW h2 (by omega)
+    rw [if_pos h2, if_pos h3, if_pos h22, mul_one]
+  · rw [if_neg h2]
+    by_cases h3 : offW 3 i x y
+    · rw [if_pos h3]
+      have h22 : at' x (i + 2) ≠ at' y (i + 2) := by
+        intro e
+        apply h2
+        intro k hk
+        by_cases hk2 : k.val = i + 2
+        · have := e; simp only [at', show i + 2 < A by omega, dif_pos] at this
+          have hk' : k = ⟨i + 2, by omega⟩ := Fin.ext hk2
+          rw [hk']; exact this
+        · exact h3 k (by omega)
+      rw [if_neg h22, mul_zero]
+    · rw [if_neg h3]
+
+open Classical in
+theorem opW2_eq_right (h d₀ : R) (hi : i + 3 ≤ A) :
+    opW (A := A) 2 (i + 1) ((KB2 h d₀).submatrix e2 e2) = opW 3 i ((KR3 h d₀).submatrix e3 e3) := by
+  ext x y
+  simp only [opW, Matrix.submatrix_apply, win2_e2, win3_e3, KB2, KR3]
+  have ea : i + 1 + 1 = i + 2 := rfl
+  rw [ea]
+  by_cases h2 : offW 2 (i + 1) x y
+  · have h3 : offW 3 i x y := fun k hk => h2 k (by omega)
+    have h00 : at' x i = at' y i := at'_eq_of_offW h2 (by omega)
+    rw [if_pos h2, if_pos h3, if_pos h00, one_mul]
+  · rw [if_neg h2]
+    by_cases h3 : offW 3 i x y
+    · rw [if_pos h3]
+      have h00 : at' x i ≠ at' y i := by
+        intro e
+        apply h2
+        intro k hk
+        by_cases hk2 : k.val = i
+        · have := e; simp only [at', show i < A by omega, dif_pos] at this
+          have hk' : k = ⟨i, by omega⟩ := Fin.ext hk2
+          rw [hk']; exact this
+        · exact h3 k (by omega)
+      rw [if_neg h00, zero_mul]
+    · rw [if_neg h3]
+
+/-- **The braid relation for the Jimbo matrices**, given `d₀ h = d₀² − 1`. -/
+theorem gen_braid (h d₀ : R) (hdh : d₀ * h = d₀ ^ 2 - 1) (hi : i + 3 ≤ A) :
+    gen h d₀ A i * gen h d₀ A (i + 1) * gen h d₀ A i =
+      gen h d₀ A (i + 1) * gen h d₀ A i * gen h d₀ A (i + 1) := by
+  rw [gen_eq_opW h d₀ (by omega), gen_eq_opW h d₀ (by omega), opW2_eq_left h d₀ hi,
+    opW2_eq_right h d₀ hi, opW_mul (by omega), opW_mul (by omega), opW_mul (by omega),
+    opW_mul (by omega), Matrix.submatrix_mul_equiv, Matrix.submatrix_mul_equiv,
+    Matrix.submatrix_mul_equiv, Matrix.submatrix_mul_equiv, kernel3_braid h d₀ hdh]
+
+/-- `ρ(g_i)` is invertible when `d₀` is. -/
+theorem gen_isUnit (h d₀ e : R) (hu : d₀ * e = 1) (hi : i + 2 ≤ A) : IsUnit (gen h d₀ A i) := by
+  rw [gen_eq_opW h d₀ hi]
+  refine ⟨⟨opW 2 i ((KB2 h d₀).submatrix e2 e2), opW 2 i ((KB2inv h e).submatrix e2 e2), ?_, ?_⟩, rfl⟩
+  · rw [opW_mul (by omega), Matrix.submatrix_mul_equiv, KB2_mul_inv h d₀ e hu,
+      Matrix.submatrix_one_equiv, opW_one (by omega)]
+  · rw [opW_mul (by omega), Matrix.submatrix_mul_equiv, KB2_inv_mul h d₀ e hu,
+      Matrix.submatrix_one_equiv, opW_one (by omega)]
+
+end JimboLocal
+
+section Far
+
+variable {R : Type*} [CommRing R] {A L i j : ℕ}
+
+/-- Agreement off two windows. -/
+def offBoth (L i j : ℕ) (x y : Fin A → Bool) : Prop :=
+  ∀ k : Fin A, (k.val < i ∨ i + L ≤ k.val) → (k.val < j ∨ j + L ≤ k.val) → x k = y k
+
+theorem setW_apply_in {x : Fin A → Bool} {t : Fin L → Bool} {k : Fin A} (hk : i ≤ k.val ∧ k.val < i + L) :
+    setW L i x t k = t ⟨k.val - i, by omega⟩ := by simp [setW, hk]
+
+theorem setW_apply_out {x : Fin A → Bool} {t : Fin L → Bool} {k : Fin A} (hk : ¬ (i ≤ k.val ∧ k.val < i + L)) :
+    setW L i x t k = x k := by simp [setW, hk]
+
+theorem win_apply_eq (hw : i + L ≤ A) (y : Fin A → Bool) {k : Fin A} (hk : i ≤ k.val ∧ k.val < i + L) :
+    win L i y ⟨k.val - i, by omega⟩ = y k := by
+  show at' y (i + (k.val - i)) = y k
+  unfold at'
+  rw [dif_pos (by omega)]
+  congr 1; ext; simp; omega
+
+open Classical in
+theorem opW_mul_far (hd : i + L ≤ j ∨ j + L ≤ i) (hi : i + L ≤ A) (hj : j + L ≤ A)
+    (T T' : Matrix (Fin L → Bool) (Fin L → Bool) R) (x y : Fin A → Bool) :
+    (opW (A := A) L i T * opW L j T' : Matrix (Fin A → Bool) (Fin A → Bool) R) x y =
+      if offBoth L i j x y then T (win L i x) (win L i y) * T' (win L j x) (win L j y) else 0 := by
+  set z0 := setW L i x (win L i y) with hz0
+  have ha : offW L i x z0 := offW_setW x _
+  have hb : win L i z0 = win L i y := win_setW hi x _
+  have hc : win L j z0 = win L j x := by
+    funext m
+    simp only [win, at']
+    split_ifs with hm
+    · rw [hz0, setW_apply_out (L := L) (i := i) (x := x) (t := win L i y) (k := ⟨j + m, hm⟩)
+        (by simp only; omega)]
+    · rfl
+  have hd' : offW L j z0 y ↔ offBoth L i j x y := by
+    constructor
+    · intro H k hk1 hk2
+      rw [← setW_apply_out (L := L) (i := i) (x := x) (t := win L i y) (k := k) (by omega)]
+      exact H k hk2
+    · intro H k hk
+      by_cases hin : i ≤ k.val ∧ k.val < i + L
+      · rw [hz0, setW_apply_in hin, win_apply_eq hi y hin]
+      · rw [hz0, setW_apply_out hin]; exact H k (by omega) hk
+  have he : ∀ z, offW L i x z → offW L j z y → z = z0 := by
+    intro z h1 h2
+    funext k
+    by_cases hin : i ≤ k.val ∧ k.val < i + L
+    · rw [hz0, setW_apply_in hin, win_apply_eq hi y hin]; exact h2 k (by omega)
+    · rw [hz0, setW_apply_out hin]; exact (h1 k (by omega)).symm
+  rw [Matrix.mul_apply, Finset.sum_eq_single z0]
+  · simp only [opW]
+    rw [if_pos ha, hb, hc]
+    by_cases hob : offBoth L i j x y
+    · rw [if_pos (hd'.mpr hob), if_pos hob]
+    · rw [if_neg (fun h' => hob (hd'.mp h')), if_neg hob, mul_zero]
+  · intro z _ hz
+    simp only [opW]
+    by_cases h1 : offW L i x z
+    · rw [if_neg (fun h2 => hz (he z h1 h2)), mul_zero]
+    · rw [if_neg h1, zero_mul]
+  · simp
+
+theorem offBoth_comm {x y : Fin A → Bool} : offBoth L i j x y ↔ offBoth L j i x y :=
+  ⟨fun H k h1 h2 => H k h2 h1, fun H k h1 h2 => H k h2 h1⟩
+
+/-- **Far commutation.** Window operators on disjoint windows commute. -/
+theorem opW_comm_far (hd : i + L ≤ j) (hj : j + L ≤ A)
+    (T T' : Matrix (Fin L → Bool) (Fin L → Bool) R) :
+    opW (A := A) L i T * opW L j T' = opW L j T' * opW L i T := by
+  ext x y
+  rw [opW_mul_far (Or.inl hd) (by omega) hj, opW_mul_far (Or.inr hd) hj (by omega)]
+  by_cases hob : offBoth L i j x y
+  · rw [if_pos hob, if_pos (offBoth_comm.mp hob), mul_comm]
+  · rw [if_neg hob, if_neg (fun h' => hob (offBoth_comm.mpr h'))]
+
+end Far
+
+section JimboFinal
+variable {R : Type*} [CommRing R]
+
+/-- **The cited input is a theorem.** For `d₀` a unit and `d₀ h = d₀² − 1` (so `d₀ = q`,
+`h = q − q⁻¹`), the Jimbo matrices are invertible and satisfy Artin's relations. -/
+theorem jimboHecke_of (h d₀ e : R) (hu : d₀ * e = 1) (hdh : d₀ * h = d₀ ^ 2 - 1) (A : ℕ) :
+    JimboHecke h d₀ A where
+  braid := ⟨fun i hi => gen_braid h d₀ hdh (by omega),
+    fun i j hij hj => by
+      rw [gen_eq_opW h d₀ (by omega), gen_eq_opW h d₀ (by omega)]
+      exact opW_comm_far (by omega) (by omega) _ _⟩
+  unit := fun i hi => gen_isUnit h d₀ e hu (by omega)
+
+/-- **Strong charge symmetry of Hecke weight-space traces, unconditional.** For every unit `q`
+of any commutative ring and every `X` in the algebra generated by the Jimbo matrices, the trace
+on weight `m` equals the trace on weight `−m`. -/
+theorem jimbo_weight_trace_mirror_q (q : Rˣ) (A : ℕ) (m : ℤ)
+    {X : Matrix (Fin A → Bool) (Fin A → Bool) R}
+    (hX : X ∈ Algebra.adjoin R (gen ((q : R) - ↑q⁻¹) q A '' {i | i < A - 1})) :
+    Matrix.trace (wproj A m * X) = Matrix.trace (wproj A (-m) * X) :=
+  jimbo_weight_trace_mirror (jimboHecke_of _ _ _ q.mul_inv
+    (by have := q.mul_inv; linear_combination -this) A) m hX
+
+end JimboFinal
+
 end QOU.Nuclear.HeckeWeightTraceMirror
+
 
