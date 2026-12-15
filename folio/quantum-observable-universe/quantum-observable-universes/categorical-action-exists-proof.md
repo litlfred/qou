@@ -30,7 +30,7 @@ $$
 *The basis formula.* For a finite basis $(b_i)$ with dual basis $(b_i^\vee)$,
 $\Psi\bigl(\sum_i b_i^\vee \otimes b_i\bigr)(x) = \sum_i b_i^\vee(x)\,b_i = x$,
 so by uniqueness in Step 1, $\mathrm{coev}_M(1) = \sum_i b_i \otimes b_i^\vee$.
-With it the composite is $\sum_i b_i^\vee(\Phi b_i)$, the sum of the diagonal
+Unfolding the definitions with it, the composite is $\sum_i b_i^\vee(\Phi b_i)$, the sum of the diagonal
 entries of the matrix of $\Phi$, which the theorem identifies with
 $\mathrm{tr}_R(\Phi)$ for every basis. $\square$
 
