@@ -35,9 +35,13 @@
   T4/(8(2x)²(2w)²) · (w/x)² = 4 f(x, c) with f the integrand of
   `QOU.Transcendental.StandardModel.ComptonHelicityAngular`.
 
+  `ward_A0` … `ward_B1`: contracting the photon index with k' gives zero between the on-shell
+  projectors, part by part in κ₀ (gauge invariance of the amplitude). That is the hypothesis under
+  which the transverse polarisation sum may be replaced by −g_{μν}.
+
   Named inputs, not proved here: the tree Feynman rules with the Pauli vertex, the identification
-  of the trace with the spin sum and of −g_{μν} with the photon polarisation sum (gauge
-  invariance), and the lab-frame cross section dσ/dΩ = (e⁴/64π²)(ω'/ω)²|M|², which with
+  of the trace with the spin sum, the completeness step from the Ward identity to the −g_{μν}
+  polarisation sum, and the lab-frame cross section dσ/dΩ = (e⁴/64π²)(ω'/ω)²|M|², which with
   e² = 4πα turns 2π∫f dc into PHV 2004 Eq. 12. No measured value appears.
 
   Ring-first: any commutative ring `K` with 2 a non-zero-divisor, no fractions, no order.
@@ -600,6 +604,173 @@ theorem tr0_3 (τ : A → K) (hadd : ∀ a b : A, τ (a + b) = τ a + τ b)
     (hsmul : ∀ (t : K) (a : A), τ (t • a) = t * τ a) (hτ : ∀ a b : A, τ (a * b) = τ (b * a)) (h2 : IsLeftRegular (2 : K)) (i x c sn w : K) :
     τ (P C i x c sn w * A0 C i x c sn w 3 * rho C i * B1 C i x c sn w 3) = (-16*c^3*i^2*w^3*x^3 + 16*c^2*i^2*w^4*x^2 + 32*c^2*i^2*w^3*x^3 + 16*c*i^2*sn^2*w^3*x^3 + 16*c*i^2*w^3*x^3 - 32*c*i^2*w^3*x^2 + 32*c*i^2*w^2*x^3 + 16*i^2*sn^2*w^4*x^2 + 32*i^2*sn^2*w^3*x^2 - 32*i^2*sn^2*w^2*x^3 - 16*i^2*w^4*x^2 - 32*i^2*w^3*x^3 - 32*i^2*w^3*x^2 + 32*i^2*w^2*x^3) * τ 1 := by
   rw [X0_eq_3, B1_eq_3, E_mul, trace_E C τ hadd hsmul hτ h2]; ring
+
+/-- The outgoing photon momentum k' = (w, w·sn, 0, w·c). -/
+def kOut (c sn w : K) : Fin 4 → K := ![w, w * sn, 0, w * c]
+
+theorem kOut_0 (c sn w : K) : kOut c sn w 0 = w := rfl
+theorem kOut_1 (c sn w : K) : kOut c sn w 1 = w * sn := rfl
+theorem kOut_2 (c sn w : K) : kOut c sn w 2 = 0 := rfl
+theorem kOut_3 (c sn w : K) : kOut c sn w 3 = w * c := rfl
+
+theorem zero_eq : (0 : A) = E (K := K) C 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 := by
+  simp only [E]; module
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem contr_A0 (i x c sn w : K) : ∑ μ, (η μ * kOut c sn w μ) • A0 C i x c sn w μ = E (K := K) C (-2*sn*w^2 + 2*sn*w*x) (2*sn*w^2*x + 2*sn*w^2 - 2*sn*w*x) (2*c^2*w^2*x + 2*c*w^2*x + 2*sn^2*w^2*x - 4*w^2*x - 2*w^2 + 2*w*x) (-2*w^2 - 2*w*x) (2*c^2*i*w^2*x + 2*c*i*w^2*x + 2*i*sn^2*w^2*x - 4*i*w^2*x - 2*i*w^2 + 2*i*w*x) (-2*i*w^2 - 2*i*w*x) (2*i*sn*w^2 + 2*i*sn*w*x) (-2*i*sn*w^2*x - 2*i*sn*w^2 - 2*i*sn*w*x) (-2*sn*w^2*x) (0) (-2*c*w^2 - 2*c*w*x) (2*c*w^2*x + 2*c*w^2 + 2*c*w*x - 2*w^2*x) (-2*c*i*w^2 - 2*c*i*w*x) (2*c*i*w^2*x + 2*c*i*w^2 + 2*c*i*w*x - 2*i*w^2*x) (2*i*sn*w^2*x) (0) := by
+  rw [Fin.sum_univ_four, A0_eq_0, A0_eq_1, A0_eq_2, A0_eq_3, η_eq_0, η_eq_1, η_eq_2, η_eq_3, kOut_0, kOut_1, kOut_2, kOut_3]
+  simp only [E_smul, E_add]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem half_A0 (i x c sn w : K) : P C i x c sn w * (∑ μ, (η μ * kOut c sn w μ) • A0 C i x c sn w μ) = E (K := K) C (-2*c^2*sn*w^3*x - 2*sn^3*w^3*x + 2*sn*w^3*x + 4*sn*w^2*x - 2*sn*w*x^2) (-4*sn*w^2*x + 2*sn*w*x^2) (-2*c^2*w^3 + 4*c*w^2*x + 2*c*w*x^2 - 2*sn^2*w^3 + 4*sn^2*w^2*x + 2*w^3 - 4*w^2*x - 4*w^2 - 2*w*x^2) (-4*c^2*w^3*x - 2*c^2*w^3 + 2*c^2*w^2*x^2 + 4*c*w^2*x^2 + 4*c*w^2*x + 2*c*w*x^2 - 4*sn^2*w^3*x - 2*sn^2*w^3 + 2*sn^2*w^2*x^2 + 4*sn^2*w^2*x + 4*w^3*x + 2*w^3 - 6*w^2*x^2 - 8*w^2*x - 4*w^2 + 2*w*x^2) (-2*c^2*i*w^3 + 4*c*i*w^2*x + 2*c*i*w*x^2 - 2*i*sn^2*w^3 + 2*i*w^3 - 4*i*w^2*x - 4*i*w^2 - 2*i*w*x^2) (-4*c^2*i*w^3*x - 2*c^2*i*w^3 + 2*c^2*i*w^2*x^2 + 4*c*i*w^2*x^2 + 4*c*i*w^2*x + 2*c*i*w*x^2 - 4*i*sn^2*w^3*x - 2*i*sn^2*w^3 + 2*i*sn^2*w^2*x^2 + 4*i*w^3*x + 2*i*w^3 - 6*i*w^2*x^2 - 8*i*w^2*x - 4*i*w^2 + 2*i*w*x^2) (2*c^2*i*sn*w^3*x + 2*i*sn^3*w^3*x - 2*i*sn*w^3*x - 2*i*sn*w*x^2) (2*i*sn*w*x^2) (4*c*sn*w^2*x - 2*sn*w*x^2) (4*c*sn*w^2*x - 2*sn*w*x^2) (-2*c^3*w^3*x - 2*c^2*w^3*x + 2*c^2*w^2*x^2 - 2*c*sn^2*w^3*x + 2*c*w^3*x + 4*c*w^2*x^2 + 2*c*w*x^2 - 2*sn^2*w^3*x + 2*sn^2*w^2*x^2 + 2*w^3*x - 6*w^2*x^2 - 4*w^2*x + 2*w*x^2) (-2*c*w*x^2 + 2*w*x^2) (-2*c^3*i*w^3*x - 2*c^2*i*w^3*x + 2*c^2*i*w^2*x^2 - 2*c*i*sn^2*w^3*x + 2*c*i*w^3*x + 4*c*i*w^2*x^2 + 2*c*i*w*x^2 - 2*i*sn^2*w^3*x + 2*i*sn^2*w^2*x^2 + 2*i*w^3*x - 6*i*w^2*x^2 - 4*i*w^2*x + 2*i*w*x^2) (-2*c*i*w*x^2 + 2*i*w*x^2) (-2*i*sn*w*x^2) (-2*i*sn*w*x^2) := by
+  rw [P_eq, contr_A0]
+  simp only [E_mul]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+/-- **Ward identity** for `A0`: contracting the photon index with k' gives zero between the
+on-shell projectors p̸' + 1 and p̸ + 1 (part by part in κ₀). This is what lets the outgoing
+photon's polarisation sum be replaced by −g_μν in `T4`. -/
+theorem ward_A0 (i x c sn w : K) (hi : i ^ 2 = -1) (hs : sn ^ 2 = 1 - c ^ 2) (hw : w * (1 + x * (1 - c)) = x) :
+    P C i x c sn w * (∑ μ, (η μ * kOut c sn w μ) • A0 C i x c sn w μ) * (sl (K := K) C 1 0 0 0 + 1) = 0 := by
+  rw [half_A0, sl_eq, one_eq (K := K) C, zero_eq (K := K) C]
+  simp only [E_add, E_mul]
+  apply E_congr
+  · linear_combination (0) * hi + (-2*sn*w^3*x) * hs + (0) * hw
+  · linear_combination (0) * hi + (-2*sn*w^3*x) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*w^3*x - 2*w^2*x^2) * hs + (4*w*x) * hw
+  · linear_combination (0) * hi + (-4*w^3*x + 2*w^2*x^2) * hs + (-4*w*x) * hw
+  · linear_combination (0) * hi + (4*i*w^3*x - 2*i*w^2*x^2) * hs + (4*i*w*x) * hw
+  · linear_combination (0) * hi + (-4*i*w^3*x + 2*i*w^2*x^2) * hs + (-4*i*w*x) * hw
+  · linear_combination (0) * hi + (2*i*sn*w^3*x) * hs + (0) * hw
+  · linear_combination (0) * hi + (2*i*sn*w^3*x) * hs + (0) * hw
+  · ring
+  · ring
+  · linear_combination (0) * hi + (-2*c*w^3*x - 2*w^3*x + 2*w^2*x^2) * hs + (-4*w*x) * hw
+  · linear_combination (0) * hi + (-2*c*w^3*x - 2*w^3*x + 2*w^2*x^2) * hs + (-4*w*x) * hw
+  · linear_combination (0) * hi + (-2*c*i*w^3*x - 2*i*w^3*x + 2*i*w^2*x^2) * hs + (-4*i*w*x) * hw
+  · linear_combination (0) * hi + (-2*c*i*w^3*x - 2*i*w^3*x + 2*i*w^2*x^2) * hs + (-4*i*w*x) * hw
+  · ring
+  · ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem contr_A1 (i x c sn w : K) : ∑ μ, (η μ * kOut c sn w μ) • A1 C i x c sn w μ = E (K := K) C (4*sn*w^2*x + 4*sn*w*x^2) (-4*sn*w^2*x - 4*sn*w*x^2) (-4*c*w^2*x - 4*c*w*x^2 + 4*w^2*x + 4*w*x^2) (-4*c^2*w^2*x^2 + 4*c*w^2*x - 4*c*w*x^2 - 4*sn^2*w^2*x^2 + 4*w^2*x^2 + 4*w^2*x - 4*w*x^2) (-4*c*i*w^2*x - 4*c*i*w*x^2 + 4*i*w^2*x + 4*i*w*x^2) (-4*c^2*i*w^2*x^2 + 4*c*i*w^2*x - 4*c*i*w*x^2 - 4*i*sn^2*w^2*x^2 + 4*i*w^2*x^2 + 4*i*w^2*x - 4*i*w*x^2) (-4*i*sn*w^2*x + 4*i*sn*w*x^2) (4*i*sn*w^2*x - 4*i*sn*w*x^2) (4*sn*w^2*x + 4*sn*w*x^2) (-4*sn*w^2*x + 4*sn*w*x^2) (-4*c^2*w^2*x^2 + 4*c*w^2*x - 4*c*w*x^2 - 4*sn^2*w^2*x^2 + 4*w^2*x^2 + 4*w^2*x - 4*w*x^2) (-4*c*w^2*x + 4*c*w*x^2 + 4*w^2*x - 4*w*x^2) (-4*c^2*i*w^2*x^2 + 4*c*i*w^2*x - 4*c*i*w*x^2 - 4*i*sn^2*w^2*x^2 + 4*i*w^2*x^2 + 4*i*w^2*x - 4*i*w*x^2) (-4*c*i*w^2*x + 4*c*i*w*x^2 + 4*i*w^2*x - 4*i*w*x^2) (-4*i*sn*w^2*x + 4*i*sn*w*x^2) (4*i*sn*w^2*x + 4*i*sn*w*x^2) := by
+  rw [Fin.sum_univ_four, A1_eq_0, A1_eq_1, A1_eq_2, A1_eq_3, η_eq_0, η_eq_1, η_eq_2, η_eq_3, kOut_0, kOut_1, kOut_2, kOut_3]
+  simp only [E_smul, E_add]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem half_A1 (i x c sn w : K) : P C i x c sn w * (∑ μ, (η μ * kOut c sn w μ) • A1 C i x c sn w μ) = E (K := K) C (0) (-4*c^2*sn*w^3*x^2 - 4*sn^3*w^3*x^2 + 4*sn*w^3*x^2) (-4*c^3*w^3*x^2 + 4*c^2*w^3*x^2 + 4*c^2*w^3*x - 8*c^2*w^2*x^2 - 4*c*sn^2*w^3*x^2 + 4*c*w^3*x^2 - 8*c*w*x^2 + 4*sn^2*w^3*x^2 + 4*sn^2*w^3*x - 4*w^3*x^2 - 4*w^3*x + 8*w^2*x^2 + 8*w^2*x) (4*c^2*w^3*x - 8*c^2*w^2*x^2 - 8*c*w*x^2 + 4*sn^2*w^3*x - 4*w^3*x + 8*w^2*x^2 + 8*w^2*x) (-4*c^3*i*w^3*x^2 + 4*c^2*i*w^3*x^2 + 4*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 4*c*i*sn^2*w^3*x^2 + 4*c*i*w^3*x^2 - 8*c*i*w*x^2 + 4*i*sn^2*w^3*x^2 + 4*i*sn^2*w^3*x - 8*i*sn^2*w^2*x^2 - 4*i*w^3*x^2 - 4*i*w^3*x + 8*i*w^2*x^2 + 8*i*w^2*x) (4*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 8*c*i*w*x^2 + 4*i*sn^2*w^3*x - 8*i*sn^2*w^2*x^2 - 4*i*w^3*x + 8*i*w^2*x^2 + 8*i*w^2*x) (-8*c*i*sn*w^2*x^2 + 8*i*sn*w^2*x^2) (4*c^2*i*sn*w^3*x^2 + 8*c*i*sn*w^2*x^2 + 4*i*sn^3*w^3*x^2 - 4*i*sn*w^3*x^2 - 8*i*sn*w^2*x^2) (4*c^2*sn*w^3*x^2 + 8*c*sn*w^2*x^2 + 4*sn^3*w^3*x^2 - 4*sn*w^3*x^2 - 8*sn*w^2*x^2 + 8*sn*w*x^2) (8*c*sn*w^2*x^2 - 8*sn*w^2*x^2 + 8*sn*w*x^2) (4*c^2*w^3*x - 16*c*w^2*x^2 + 4*sn^2*w^3*x - 4*w^3*x + 16*w^2*x^2 + 8*w^2*x - 8*w*x^2) (-4*c^3*w^3*x^2 + 4*c^2*w^3*x^2 + 4*c^2*w^3*x - 8*c^2*w^2*x^2 - 4*c*sn^2*w^3*x^2 + 4*c*w^3*x^2 + 4*sn^2*w^3*x^2 + 4*sn^2*w^3*x - 8*sn^2*w^2*x^2 - 4*w^3*x^2 - 4*w^3*x + 8*w^2*x^2 + 8*w^2*x - 8*w*x^2) (4*c^2*i*w^3*x - 16*c*i*w^2*x^2 + 4*i*sn^2*w^3*x - 8*i*sn^2*w^2*x^2 - 4*i*w^3*x + 16*i*w^2*x^2 + 8*i*w^2*x - 8*i*w*x^2) (-4*c^3*i*w^3*x^2 + 4*c^2*i*w^3*x^2 + 4*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 4*c*i*sn^2*w^3*x^2 + 4*c*i*w^3*x^2 + 4*i*sn^2*w^3*x^2 + 4*i*sn^2*w^3*x - 4*i*w^3*x^2 - 4*i*w^3*x + 8*i*w^2*x^2 + 8*i*w^2*x - 8*i*w*x^2) (-4*c^2*i*sn*w^3*x^2 - 4*i*sn^3*w^3*x^2 + 4*i*sn*w^3*x^2 + 8*i*sn*w*x^2) (8*i*sn*w*x^2) := by
+  rw [P_eq, contr_A1]
+  simp only [E_mul]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+/-- **Ward identity** for `A1`: contracting the photon index with k' gives zero between the
+on-shell projectors p̸' + 1 and p̸ + 1 (part by part in κ₀). This is what lets the outgoing
+photon's polarisation sum be replaced by −g_μν in `T4`. -/
+theorem ward_A1 (i x c sn w : K) (hi : i ^ 2 = -1) (hs : sn ^ 2 = 1 - c ^ 2) (hw : w * (1 + x * (1 - c)) = x) :
+    P C i x c sn w * (∑ μ, (η μ * kOut c sn w μ) • A1 C i x c sn w μ) * (sl (K := K) C 1 0 0 0 + 1) = 0 := by
+  rw [half_A1, sl_eq, one_eq (K := K) C, zero_eq (K := K) C]
+  simp only [E_add, E_mul]
+  apply E_congr
+  · linear_combination (0) * hi + (-4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*c*w^3*x^2 + 4*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*c*w^3*x^2 - 4*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*c*i*w^3*x^2 + 4*i*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*c*i*w^3*x^2 - 4*i*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*i*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*i*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*c*w^3*x^2 + 4*w^3*x^2 + 8*w^3*x - 8*w^2*x^2) * hs + (16*w*x) * hw
+  · linear_combination (0) * hi + (-4*c*w^3*x^2 + 4*w^3*x^2 + 8*w^3*x - 8*w^2*x^2) * hs + (16*w*x) * hw
+  · linear_combination (0) * hi + (-4*c*i*w^3*x^2 + 4*i*w^3*x^2 + 8*i*w^3*x - 8*i*w^2*x^2) * hs + (16*i*w*x) * hw
+  · linear_combination (0) * hi + (-4*c*i*w^3*x^2 + 4*i*w^3*x^2 + 8*i*w^3*x - 8*i*w^2*x^2) * hs + (16*i*w*x) * hw
+  · linear_combination (0) * hi + (-4*i*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*i*sn*w^3*x^2) * hs + (0) * hw
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem contr_B0 (i x c sn w : K) : ∑ μ, (η μ * kOut c sn w μ) • B0 C i x c sn w μ = E (K := K) C (-2*sn*w^2 + 2*sn*w*x) (2*sn*w^2*x + 2*sn*w^2 - 2*sn*w*x) (2*c^2*w^2*x + 2*c*w^2*x + 2*sn^2*w^2*x - 4*w^2*x - 2*w^2 + 2*w*x) (2*w^2 + 2*w*x) (-2*c^2*i*w^2*x - 2*c*i*w^2*x - 2*i*sn^2*w^2*x + 4*i*w^2*x + 2*i*w^2 - 2*i*w*x) (-2*i*w^2 - 2*i*w*x) (2*i*sn*w^2 + 2*i*sn*w*x) (-2*i*sn*w^2*x - 2*i*sn*w^2 - 2*i*sn*w*x) (-2*sn*w^2*x) (0) (2*c*w^2 + 2*c*w*x) (-2*c*w^2*x - 2*c*w^2 - 2*c*w*x + 2*w^2*x) (-2*c*i*w^2 - 2*c*i*w*x) (2*c*i*w^2*x + 2*c*i*w^2 + 2*c*i*w*x - 2*i*w^2*x) (2*i*sn*w^2*x) (0) := by
+  rw [Fin.sum_univ_four, B0_eq_0, B0_eq_1, B0_eq_2, B0_eq_3, η_eq_0, η_eq_1, η_eq_2, η_eq_3, kOut_0, kOut_1, kOut_2, kOut_3]
+  simp only [E_smul, E_add]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem half_B0 (i x c sn w : K) : (sl (K := K) C 1 0 0 0 + 1) * (∑ μ, (η μ * kOut c sn w μ) • B0 C i x c sn w μ) = E (K := K) C (2*sn*w^2*x) (2*sn*w^2*x) (2*c^2*w^2*x + 2*c*w^2*x + 2*sn^2*w^2*x - 4*w^2*x + 4*w*x) (2*c^2*w^2*x + 2*c*w^2*x + 2*sn^2*w^2*x - 4*w^2*x + 4*w*x) (-2*c^2*i*w^2*x - 2*c*i*w^2*x - 2*i*sn^2*w^2*x + 4*i*w^2*x - 4*i*w*x) (-2*c^2*i*w^2*x - 2*c*i*w^2*x - 2*i*sn^2*w^2*x + 4*i*w^2*x - 4*i*w*x) (-2*i*sn*w^2*x) (-2*i*sn*w^2*x) (-2*sn*w^2*x) (-2*sn*w^2*x) (-2*c*w^2*x + 2*w^2*x) (-2*c*w^2*x + 2*w^2*x) (2*c*i*w^2*x - 2*i*w^2*x) (2*c*i*w^2*x - 2*i*w^2*x) (2*i*sn*w^2*x) (2*i*sn*w^2*x) := by
+  rw [sl_eq, one_eq (K := K) C, contr_B0]
+  simp only [E_add, E_mul]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+/-- **Ward identity** for `B0`: contracting the photon index with k' gives zero between the
+on-shell projectors p̸' + 1 and p̸ + 1 (part by part in κ₀). This is what lets the outgoing
+photon's polarisation sum be replaced by −g_μν in `T4`. -/
+theorem ward_B0 (i x c sn w : K) (hi : i ^ 2 = -1) (hs : sn ^ 2 = 1 - c ^ 2) (hw : w * (1 + x * (1 - c)) = x) :
+    (sl (K := K) C 1 0 0 0 + 1) * (∑ μ, (η μ * kOut c sn w μ) • B0 C i x c sn w μ) * P C i x c sn w = 0 := by
+  rw [half_B0, P_eq, zero_eq (K := K) C]
+  simp only [E_add, E_mul]
+  apply E_congr
+  · linear_combination (0) * hi + (-2*sn*w^3*x) * hs + (0) * hw
+  · linear_combination (0) * hi + (-2*sn*w^3*x) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*w^3*x - 2*w^2*x^2) * hs + (4*w*x) * hw
+  · linear_combination (0) * hi + (4*w^3*x - 2*w^2*x^2) * hs + (4*w*x) * hw
+  · linear_combination (0) * hi + (-4*i*w^3*x + 2*i*w^2*x^2) * hs + (-4*i*w*x) * hw
+  · linear_combination (0) * hi + (-4*i*w^3*x + 2*i*w^2*x^2) * hs + (-4*i*w*x) * hw
+  · linear_combination (0) * hi + (2*i*sn*w^3*x) * hs + (0) * hw
+  · linear_combination (0) * hi + (2*i*sn*w^3*x) * hs + (0) * hw
+  · ring
+  · ring
+  · linear_combination (0) * hi + (2*c*w^3*x + 2*w^3*x - 2*w^2*x^2) * hs + (4*w*x) * hw
+  · linear_combination (0) * hi + (2*c*w^3*x + 2*w^3*x - 2*w^2*x^2) * hs + (4*w*x) * hw
+  · linear_combination (0) * hi + (-2*c*i*w^3*x - 2*i*w^3*x + 2*i*w^2*x^2) * hs + (-4*i*w*x) * hw
+  · linear_combination (0) * hi + (-2*c*i*w^3*x - 2*i*w^3*x + 2*i*w^2*x^2) * hs + (-4*i*w*x) * hw
+  · ring
+  · ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem contr_B1 (i x c sn w : K) : ∑ μ, (η μ * kOut c sn w μ) • B1 C i x c sn w μ = E (K := K) C (-4*sn*w^2*x - 4*sn*w*x^2) (4*sn*w^2*x + 4*sn*w*x^2) (4*c*w^2*x + 4*c*w*x^2 - 4*w^2*x - 4*w*x^2) (-4*c^2*w^2*x^2 + 4*c*w^2*x - 4*c*w*x^2 - 4*sn^2*w^2*x^2 + 4*w^2*x^2 + 4*w^2*x - 4*w*x^2) (-4*c*i*w^2*x - 4*c*i*w*x^2 + 4*i*w^2*x + 4*i*w*x^2) (4*c^2*i*w^2*x^2 - 4*c*i*w^2*x + 4*c*i*w*x^2 + 4*i*sn^2*w^2*x^2 - 4*i*w^2*x^2 - 4*i*w^2*x + 4*i*w*x^2) (4*i*sn*w^2*x - 4*i*sn*w*x^2) (-4*i*sn*w^2*x + 4*i*sn*w*x^2) (-4*sn*w^2*x - 4*sn*w*x^2) (-4*sn*w^2*x + 4*sn*w*x^2) (-4*c^2*w^2*x^2 + 4*c*w^2*x - 4*c*w*x^2 - 4*sn^2*w^2*x^2 + 4*w^2*x^2 + 4*w^2*x - 4*w*x^2) (-4*c*w^2*x + 4*c*w*x^2 + 4*w^2*x - 4*w*x^2) (4*c^2*i*w^2*x^2 - 4*c*i*w^2*x + 4*c*i*w*x^2 + 4*i*sn^2*w^2*x^2 - 4*i*w^2*x^2 - 4*i*w^2*x + 4*i*w*x^2) (4*c*i*w^2*x - 4*c*i*w*x^2 - 4*i*w^2*x + 4*i*w*x^2) (4*i*sn*w^2*x - 4*i*sn*w*x^2) (4*i*sn*w^2*x + 4*i*sn*w*x^2) := by
+  rw [Fin.sum_univ_four, B1_eq_0, B1_eq_1, B1_eq_2, B1_eq_3, η_eq_0, η_eq_1, η_eq_2, η_eq_3, kOut_0, kOut_1, kOut_2, kOut_3]
+  simp only [E_smul, E_add]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+theorem half_B1 (i x c sn w : K) : (sl (K := K) C 1 0 0 0 + 1) * (∑ μ, (η μ * kOut c sn w μ) • B1 C i x c sn w μ) = E (K := K) C (0) (0) (-4*c^2*w^2*x^2 + 8*c*w^2*x - 4*sn^2*w^2*x^2 + 4*w^2*x^2 - 8*w*x^2) (-4*c^2*w^2*x^2 + 8*c*w^2*x - 4*sn^2*w^2*x^2 + 4*w^2*x^2 - 8*w*x^2) (4*c^2*i*w^2*x^2 - 8*c*i*w^2*x + 4*i*sn^2*w^2*x^2 - 4*i*w^2*x^2 + 8*i*w*x^2) (4*c^2*i*w^2*x^2 - 8*c*i*w^2*x + 4*i*sn^2*w^2*x^2 - 4*i*w^2*x^2 + 8*i*w*x^2) (0) (0) (-8*sn*w^2*x) (-8*sn*w^2*x) (-4*c^2*w^2*x^2 - 4*sn^2*w^2*x^2 + 4*w^2*x^2 + 8*w^2*x - 8*w*x^2) (-4*c^2*w^2*x^2 - 4*sn^2*w^2*x^2 + 4*w^2*x^2 + 8*w^2*x - 8*w*x^2) (4*c^2*i*w^2*x^2 + 4*i*sn^2*w^2*x^2 - 4*i*w^2*x^2 - 8*i*w^2*x + 8*i*w*x^2) (4*c^2*i*w^2*x^2 + 4*i*sn^2*w^2*x^2 - 4*i*w^2*x^2 - 8*i*w^2*x + 8*i*w*x^2) (8*i*sn*w^2*x) (8*i*sn*w^2*x) := by
+  rw [sl_eq, one_eq (K := K) C, contr_B1]
+  simp only [E_add, E_mul]; apply E_congr <;> ring
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+/-- **Ward identity** for `B1`: contracting the photon index with k' gives zero between the
+on-shell projectors p̸' + 1 and p̸ + 1 (part by part in κ₀). This is what lets the outgoing
+photon's polarisation sum be replaced by −g_μν in `T4`. -/
+theorem ward_B1 (i x c sn w : K) (hi : i ^ 2 = -1) (hs : sn ^ 2 = 1 - c ^ 2) (hw : w * (1 + x * (1 - c)) = x) :
+    (sl (K := K) C 1 0 0 0 + 1) * (∑ μ, (η μ * kOut c sn w μ) • B1 C i x c sn w μ) * P C i x c sn w = 0 := by
+  rw [half_B1, P_eq, zero_eq (K := K) C]
+  simp only [E_add, E_mul]
+  apply E_congr
+  · linear_combination (0) * hi + (4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*c*w^3*x^2 - 4*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*c*w^3*x^2 - 4*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*c*i*w^3*x^2 + 4*i*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*c*i*w^3*x^2 + 4*i*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*i*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*i*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (-4*c*w^3*x^2 + 4*w^3*x^2 + 8*w^3*x - 8*w^2*x^2) * hs + (16*w*x) * hw
+  · linear_combination (0) * hi + (-4*c*w^3*x^2 + 4*w^3*x^2 + 8*w^3*x - 8*w^2*x^2) * hs + (16*w*x) * hw
+  · linear_combination (0) * hi + (4*c*i*w^3*x^2 - 4*i*w^3*x^2 - 8*i*w^3*x + 8*i*w^2*x^2) * hs + (-16*i*w*x) * hw
+  · linear_combination (0) * hi + (4*c*i*w^3*x^2 - 4*i*w^3*x^2 - 8*i*w^3*x + 8*i*w^2*x^2) * hs + (-16*i*w*x) * hw
+  · linear_combination (0) * hi + (4*i*sn*w^3*x^2) * hs + (0) * hw
+  · linear_combination (0) * hi + (4*i*sn*w^3*x^2) * hs + (0) * hw
 
 /-- **The polarised Compton trace.** Under i² = −1, sn² = 1 − c² and Compton's relation
 w(1 + x(1 − c)) = x, the κ₀-linear helicity-difference trace is −128 (x − w)(w² + 2wx² + wx − 2x²)

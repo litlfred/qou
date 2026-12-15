@@ -161,9 +161,13 @@ o(r"""/-
   T4/(8(2x)²(2w)²) · (w/x)² = 4 f(x, c) with f the integrand of
   `QOU.Transcendental.StandardModel.ComptonHelicityAngular`.
 
+  `ward_A0` … `ward_B1`: contracting the photon index with k' gives zero between the on-shell
+  projectors, part by part in κ₀ (gauge invariance of the amplitude). That is the hypothesis under
+  which the transverse polarisation sum may be replaced by −g_{μν}.
+
   Named inputs, not proved here: the tree Feynman rules with the Pauli vertex, the identification
-  of the trace with the spin sum and of −g_{μν} with the photon polarisation sum (gauge
-  invariance), and the lab-frame cross section dσ/dΩ = (e⁴/64π²)(ω'/ω)²|M|², which with
+  of the trace with the spin sum, the completeness step from the Ward identity to the −g_{μν}
+  polarisation sum, and the lab-frame cross section dσ/dΩ = (e⁴/64π²)(ω'/ω)²|M|², which with
   e² = 4πα turns 2π∫f dc into PHV 2004 Eq. 12. No measured value appears.
 
   Ring-first: any commutative ring `K` with 2 a non-zero-divisor, no fractions, no order.
@@ -355,6 +359,54 @@ for mu in range(4):
     d = data[mu]
     o(f"set_option maxHeartbeats 4000000 in\nset_option maxRecDepth 20000 in\ntheorem tr1_{mu} {TSIG} {ARGS} :\n    τ (P C {A_} * A1 C {A_} {mu} * rho C i * B0 C {A_} {mu}) = ({S(d['t1'])}) * τ 1 := by\n  rw [X1_eq_{mu}, B0_eq_{mu}, E_mul, trace_E C τ hadd hsmul hτ h2]; ring\n")
     o(f"set_option maxHeartbeats 4000000 in\nset_option maxRecDepth 20000 in\ntheorem tr0_{mu} {TSIG} {ARGS} :\n    τ (P C {A_} * A0 C {A_} {mu} * rho C i * B1 C {A_} {mu}) = ({S(d['t0'])}) * τ 1 := by\n  rw [X0_eq_{mu}, B1_eq_{mu}, E_mul, trace_E C τ hadd hsmul hτ h2]; ring\n")
+# Ward identity: k'_mu A^mu between on-shell projectors vanishes
+KP = [w, w * sn, 0, w * c]
+PP1 = add(sl(1, 0, 0, 0), ONE)
+o(f"""/-- The outgoing photon momentum k' = (w, w·sn, 0, w·c). -/
+def kOut (c sn w : K) : Fin 4 → K := ![w, w * sn, 0, w * c]
+
+theorem kOut_0 (c sn w : K) : kOut c sn w 0 = w := rfl
+theorem kOut_1 (c sn w : K) : kOut c sn w 1 = w * sn := rfl
+theorem kOut_2 (c sn w : K) : kOut c sn w 2 = 0 := rfl
+theorem kOut_3 (c sn w : K) : kOut c sn w 3 = w * c := rfl
+""")
+WARD_HYP = "(hi : i ^ 2 = -1) (hs : sn ^ 2 = 1 - c ^ 2) (hw : w * (1 + x * (1 - c)) = x)"
+o("theorem zero_eq : (0 : A) = E (K := K) C 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 := by\n  simp only [E]; module\n")
+for nm, side in (("A0", "L"), ("A1", "L"), ("B0", "R"), ("B1", "R")):
+    contr = add(*[sm(ETA[mu] * KP[mu], data[mu][nm]) for mu in range(4)])
+    summ = f"∑ μ, (η μ * kOut c sn w μ) • {nm} C {A_} μ"
+    lem(f"contr_{nm}", ARGS, summ, contr,
+        f"rw [Fin.sum_univ_four, {nm}_eq_0, {nm}_eq_1, {nm}_eq_2, {nm}_eq_3, η_eq_0, η_eq_1, η_eq_2, η_eq_3, kOut_0, kOut_1, kOut_2, kOut_3]",
+        "simp only [E_smul, E_add]; apply E_congr <;> ring")
+    if side == "L":
+        half = M(P, contr); W = M(half, PP1)
+        lem(f"half_{nm}", ARGS, f"P C {A_} * ({summ})", half, f"rw [P_eq, contr_{nm}]", "simp only [E_mul]; apply E_congr <;> ring")
+        lhs = f"P C {A_} * ({summ}) * (sl (K := K) C 1 0 0 0 + 1)"
+        rws = f"rw [half_{nm}, sl_eq, one_eq (K := K) C, zero_eq (K := K) C]"
+    else:
+        half = M(PP1, contr); W = M(half, P)
+        lem(f"half_{nm}", ARGS, f"(sl (K := K) C 1 0 0 0 + 1) * ({summ})", half, f"rw [sl_eq, one_eq (K := K) C, contr_{nm}]", "simp only [E_add, E_mul]; apply E_congr <;> ring")
+        lhs = f"(sl (K := K) C 1 0 0 0 + 1) * ({summ}) * P C {A_}"
+        rws = f"rw [half_{nm}, P_eq, zero_eq (K := K) C]"
+    qsw = [sp.reduced(e, rels, i, sn, w, x, c, order='lex') if e != 0 else ([], 0) for e in W]
+    assert all(rr == 0 for _, rr in qsw), nm
+    lc = []
+    for (qq, _), e in zip(qsw, W):
+        if len(qq) < 3:
+            lc.append("ring")
+            continue
+        lc.append(f"linear_combination ({S(qq[0])}) * hi + ({S(qq[1])}) * hs + ({S(qq[2])}) * hw")
+    o(f"""set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 20000 in
+/-- **Ward identity** for `{nm}`: contracting the photon index with k' gives zero between the
+on-shell projectors p̸' + 1 and p̸ + 1 (part by part in κ₀). This is what lets the outgoing
+photon's polarisation sum be replaced by −g_μν in `T4`. -/
+theorem ward_{nm} {ARGS} {WARD_HYP} :
+    {lhs} = 0 := by
+  {rws}
+  simp only [E_add, E_mul]
+  apply E_congr
+""" + "\n".join("  · " + l for l in lc) + "\n")
 qs = [S(qq) for qq in q]
 tr = ", ".join(f"tr1_{m} C τ hadd hsmul hτ h2, tr0_{m} C τ hadd hsmul hτ h2" for m in range(4))
 # cleared link to the angular integrand
