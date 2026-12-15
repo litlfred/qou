@@ -18,6 +18,22 @@
         "reviewed_at": "2026-12-14T10:50:35.043Z",
         "reviewed_sha": "f6f71f10ef4cca1362c4589c7f57bf7c6c76a568",
         "evidence": "q=1 statement = SchurWeylCommutantQ.lean:193 schurWeyl_commutant (h2,h3 nzd; T commutes with lie3End x for all x in slEnd = traceless; conclusion T in adjoin {rc1End 1 1, rc2End 1 1}); converse = ColourBridge.lean:1074 commutant_iff_mem_adjoin with instance from schurWeylCommutant_of_nzd (:281), rat/int instances :295/:298. Generic q = SchurWeylCommutantJimbo.lean:279 jimbo_schurWeyl_commutant and :426 jimbo_commutant_iff (hq: q*qi=1, hpow: q^n-1 nzd for n=1..3, JimboCommutes on E_i,F_i,K_i), Laurent corollary :453. Narrative steps match Lean: weight step (weight_mul_eq_zero/T_single_012 with diag(1,-1,0),(0,1,-1); jimbo_weight/jweight_cancel), matching operator S from 6 position words (P_k = R_k-(q-qi), jP1/jP2_single), value swaps via E10E01 (sw_kill_swap/jkill_swap), lowering (sw_kill_of with E_ik; jkill_of with simple E_i,F_i, unit coefficients). Proof is explanatory. Scope paragraph (decomposition, Markov weight) is cited, outside the proof. Minor: ColourBridge.lean:1056-1072 docstrings still say 'not proved here / no instance', stale vs the new instances; .ts 2026-12-13 authorNote likewise superseded."
+      },
+      {
+        "field_hash": {
+          "md": "b1bcd3c1b95b",
+          "ts": "40525f220b48"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14493",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T00:07:28.636Z",
+        "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
+        "evidence": "Only change, in the Scope paragraph: the link on 'the colour-stabilizer conjecture' is removed, words kept. Statement unchanged.",
+        "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
       }
     ],
     "proof-substantive": [
@@ -40,5 +56,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-14T10:50:38.919Z"
+  "updated_at": "2026-12-15T00:07:28.636Z"
 }
