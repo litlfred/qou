@@ -47,7 +47,8 @@ BASELINE = COMP / "q0-undeclared-producers-baseline.json"
 SKIP = {"_deprecated", "fsh-guts", "__pycache__", "node_modules"}
 
 _WRITES = re.compile(r"WitnessBuilder\(|wrap_legacy\(|atomic_write_json\(")
-_STAMP = re.compile(r"""["']q0Anchor["']""")
+# a literal `q0Anchor` key, or the comparison helper that writes one
+_STAMP = re.compile(r"""["']q0Anchor["']|\bq0_comparison\(""")
 
 
 def writes_witness(src: str) -> bool:
@@ -87,6 +88,7 @@ def selftest() -> int:
     assert not writes_witness('json.load(open("a.witness.json"))')
     assert _STAMP.search('w.save({"q0Anchor": "independent"})')
     assert not _STAMP.search("# q0Anchor in a comment without quotes")
+    assert _STAMP.search("stamp = q0_comparison(values, reason)")
     print("selftest ok")
     return 0
 
