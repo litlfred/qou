@@ -118,6 +118,7 @@ def cmd_solve(K):
     out = {"case": "4He tetrahedron, all 54 bonds, lexicographic, positive band",
            "T_laurent": {str(k): str(v) for k, v in sorted(coeffs.items())},
            "interpolation_K": K, "checks_passed": True, "mirror_negative_band_q_to_1_over_q": mirror}
+    out.update({"q0Anchor": "independent", "q0AnchorReason": "Laurent polynomial in generic q, evaluated mod primes; no q0"})
     (HERE / "he4-all-bonds-T.witness.json").write_text(json.dumps(out, indent=1) + "\n")
     print("terms", len(coeffs), "span", min(coeffs), max(coeffs), "mirror", mirror)
     return 0
