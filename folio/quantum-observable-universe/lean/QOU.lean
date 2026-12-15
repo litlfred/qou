@@ -617,6 +617,7 @@ import QOU.BraidsAndKnots.IsospinClassSingleton
 import QOU.BraidsAndKnots.IsospinMurphyOctet
 import QOU.BraidsAndKnots.IsotopeKnot
 import QOU.BraidsAndKnots.KLRAlgebraBasic
+import QOU.BraidsAndKnots.KnotClosureDetection
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
 import QOU.BraidsAndKnots.KashiwaraCrystalBasicInstances

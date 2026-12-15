@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lepton-mass-rule-loop-form",
-  title: "The lepton mass rule in the vacuum ring: $\hbar^2$ is the loop's departure from −2",
+  title: "The lepton mass rule in the vacuum ring: $\\hbar^2$ is the loop's departure from −2",
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.relation_iff_loop" },
   uses: [
     "cor:vacuum-ring",
