@@ -73,7 +73,8 @@ import mpmath as mp
 import snappy
 from _precision import set_compute_dps, fmt
 
-set_compute_dps()  # mp.mp.dps via QOU_COMPUTE_DPS (default 70)
+set_compute_dps(80)  # >=80 dps swarm compute precision
+from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -90,7 +91,7 @@ VOL_EPS = mp.mpf("1e-6")
 # --- observables (PDG 2024) — exact decimal strings, never f64 literals ---
 M_JPSI = mp.mpf("3096.900")   # J/ψ  1^--  (c̄c, ³S₁)
 M_ETAC = mp.mpf("2983.900")   # η_c  0^-+  (c̄c, ¹S₀)  — spin partner, hyperfine split
-M_PROTON = mp.mpf("938.272")  # calibration anchor (Borromean mass-knot)
+M_PROTON = +M_P_MEV_VALIDATION  # proton validation mass from codata_constants registry
 
 
 def _mpf(x) -> mp.mpf:
