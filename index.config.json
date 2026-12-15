@@ -114,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "c67e31053b526cf1ab6aab1c432a3bd767035205",
+          "ref": "d9b653aacc518c2d819a80db48dc13301ce38c4d",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -135,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-15",
-              "ref": "c67e31053b526cf1ab6aab1c432a3bd767035205",
-              "evidence": "Owner litlfred in the qou publish thread, 2026-12-15: \"repin and merge all. republish\""
+              "on": "2026-12-14",
+              "ref": "d9b653aacc518c2d819a80db48dc13301ce38c4d",
+              "evidence": "litlfred 2026-12-14T23:51:22Z tapped \"Merge both and re-pin\" on the card \"Merge the two phone-layout PRs and re-pin qou?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgVh6C6KTfYypPkZgstQZfSF) in the project thread \"Polish the site and paper presentation\". Brings cat-harness-tools #2669 (railed standalone pages link narrow-viewport.css, so the one-page paper no longer pans sideways on a phone) and folio-assistant-core #982 (Contents card rows and chapter buttons are 44px tap targets on touch screens)."
             }
           }
         }
@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "4978f5ac32e63415c79f9bf1ba1f11fc69add535",
+          "ref": "18bfb2e707aa5e572f1104c8071522490f477889",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-15",
-              "ref": "4978f5ac32e63415c79f9bf1ba1f11fc69add535",
-              "evidence": "litlfred 2026-12-15T22:29Z tapped \"Yes, repin qou now\" on the card \"Repin qou to cat-harness 9005181 and cat-harness-tools 4978f5a, recording your consent?\" in the project thread \"Shrink site search indexes off gh-pages\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgEZyHiWHeygc8LLsV7NafG5). Brings cat-harness-tools #2682 and cat-harness #1513: English-only search, indexes offloaded to cat/qou/search-index."
+              "on": "2026-12-14",
+              "ref": "18bfb2e707aa5e572f1104c8071522490f477889",
+              "evidence": "litlfred 2026-12-14T23:51:22Z tapped \"Merge both and re-pin\" on the card \"Merge the two phone-layout PRs and re-pin qou?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgVh6C6KTfYypPkZgstQZfSF) in the project thread \"Polish the site and paper presentation\". Brings cat-harness-tools #2669 (railed standalone pages link narrow-viewport.css, so the one-page paper no longer pans sideways on a phone) and folio-assistant-core #982 (Contents card rows and chapter buttons are 44px tap targets on touch screens)."
             }
           }
         }
