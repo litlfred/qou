@@ -1,6 +1,5 @@
 ---
 # qou-dld9
-$schema: bean/1.0.0
 title: 'GAP: 12 producers compare results against a q0 reference at the OTHER anchor (11 are the tr_m_q_hecke defect exactly)'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T21:42:27Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-15T19:55:13Z
 parent: qou-5vkl
 ---
 
@@ -183,3 +182,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-15 re-measure (issue #15016)
+reference_anchor_straddle_audit on main: 193 straddles, but 181 are a proton producer reading a witness that declares independent (not a straddle; the audit over-reports). Reads that have an anchor-matched twin: 3 (rho_k_h3a_residual_decomposition, assembly_chain_11_letter_recompute_probe, markov_peel_atomic_witness). Each documents why it reads muon (gated migration, two-frame comparison, deliberate base-name layout). rho_f_categorical_probe reads the -muon peel by design. No accidental straddle with a twin remains; suggest closing, with a follow-up to stop the audit counting independent references.
