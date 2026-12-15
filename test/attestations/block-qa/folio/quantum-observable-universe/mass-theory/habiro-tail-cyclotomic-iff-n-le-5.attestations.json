@@ -41,6 +41,24 @@
         "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
         "evidence": "Only change: the trailing sentence pointing to the cyclotomic boundary conjecture for n >= 10 is removed; it was outside the claim. Statement unchanged.",
         "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "97b51059c7ad",
+          "ts": "06601a83e5af",
+          "lean": "c7bbb552d902",
+          "lean_statement": "a1b3f7dbe67f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:06.472Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the run-in label \"Proposition (computer-assisted).\" is removed from the .md and \"(computer-assisted)\" moves into the .ts title. Statement (2 <= n <= 9, cyclotomic exactly for n <= 5) unchanged.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

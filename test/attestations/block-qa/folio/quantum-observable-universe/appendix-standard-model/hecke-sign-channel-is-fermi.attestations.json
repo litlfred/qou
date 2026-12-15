@@ -41,6 +41,24 @@
         "reviewed_at": "2026-12-07T23:35:52.958Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Exposition: ok. `braid` (l.47) matches the narrative's σ coefficientwise (checked: coefficient at k<l is f_lk; at k>l is f_lk + (q-q⁻¹) f_kl). Item 1: braid_hecke (l.61). Item 2: sign_iff (l.85), with hypotheses IsUnit q and IsUnit (q^2+1); the narrative's q(q+q⁻¹) = q^2+1 step is two_unit (l.78). Item 3: sym_iff (l.110), diag_isSym (l.130). Item 4: sign_one_iff_fermi (l.160) on Fin 5 over ℚ. Mirror paragraph: sign_mirror_iff_rev (l.190). Generic CommRing K. The narrative's 'q^2+1 ≠ 0' leaves q invertible implicit (it uses q⁻¹), which matches Lean over a field."
+      },
+      {
+        "field_hash": {
+          "md": "0368597ae81f",
+          "ts": "b5a785c79dd2",
+          "lean": "c5eef623f51b",
+          "lean_statement": "270d1a32f8d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:35:47.699Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

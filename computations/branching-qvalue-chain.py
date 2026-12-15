@@ -191,7 +191,7 @@ def qvalue_even(Z, N, name, Q_obs, Q_obs_err):
     # Per-nucleon channel values (numeric at q₀)
     # We need individual G_P(c) and G_N(c), not just sums
     # From the seminormal form computation (handover):
-    # The 4 eigenvalues of T_{2,3} in H₃(q) are: q³, q⁻¹, -q, -q⁻³
+    # The 4 eigenvalues of Δ₃ = σ₀σ₁σ₀ in H₃(q) are: q³, +1, -1, -q⁻³
     # Per-nucleon factors are computed from typed Garside in each channel
 
     # Load from existing witness if available
@@ -223,8 +223,8 @@ def qvalue_even(Z, N, name, Q_obs, Q_obs_err):
         # u-d pair: eigenvalue ½h → average
 
         # Per-nucleon NF in seminormal basis for proton (uud):
-        # The 4 channels correspond to T_{2,3} eigenspaces
-        # Channel eigenvalues: λ₀=q³, λ₁=q⁻¹, λ₂=-q, λ₃=-q⁻³
+        # The 4 channels correspond to Δ₃ eigenspaces
+        # Channel eigenvalues: λ₀=q³, λ₁=+1, λ₂=-1, λ₃=-q⁻³
 
         # G_P(c) and G_N(c) from the branching computation:
         # These were computed symbolically in the handover session
