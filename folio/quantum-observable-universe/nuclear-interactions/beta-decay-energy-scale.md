@@ -11,7 +11,7 @@ $$
 
 The framework records two candidate backup forms of $\mathfrak{E}_0$ built from CAL-1 ($m_e$) and CAL-2 ($q_0$) with no fourth empirical input: an order-zero ($N = 0$) form and a tower-summed form differing by the factor $1/(1 - \hbar_q^2) = q_0^2/(2q_0 - 1) \approx 1.0099$. Under Convention U-1 ([energy scale $E_0$ and the Planck time](#rem:energy-scale-planck)), the primary unit is the electron Hopf-link rewrite-share unit $m_e / f(q_0)$ with $f(q) = q^2(q^2 - 1)/(q^4 + 1) = q(q - 1)\,u(q)$, and $\mathfrak{E}_0^{(N=0)}$ is its $u \to 1$ backup; neither form is derived from CAL-1/2/3 alone without choosing the electron weight $e_E(q)$.
 
-## Candidate backup forms (typed crossings)
+**Candidate backup forms (typed crossings)**
 
 From the witness: $\Delta(\mathrm{net}) = -0.188291$.
 
@@ -49,18 +49,18 @@ $$
 
 **Open finding.** Both the geometric tower form and the bounded symmetric $\mathrm{Li}_2^q$ candidate move the framework prediction further from the calibrated values at the aether level. The correct closure is a non-obvious resummation identity that the conjecture seeks.
 
-## NF$_+$ / NF$_-$ decomposition
+**NF$_+$ / NF$_-$ decomposition**
 
 The neutron has three negative terms ($\gamma, L_+, e^-$) while the proton has only two ($\gamma, e^-$). The $L_+$ sign flip is the typed-crossing effect.
 
-## Observable vs virtual: $Q_{\geq 2}$
+**Observable vs virtual: $Q_{\geq 2}$**
 
 Terms of word length $\ell \geq 2$ are topologically non-trivial and observable. The observable-only $Q$-value is $58.5\%$ of $\mathfrak{Q}_\beta$.
 
-## Full energy budget
+**Full energy budget**
 
 Each of the six NF terms contributes to the total decay energy. The $\gamma$ deficit and $L_+$ shift together account for $0.877 \text{MeV}$, which exceeds $\mathfrak{Q}_\beta$. The small virtual terms absorb the excess.
 
-## Physical interpretation
+**Physical interpretation**
 
 Beta decay pays down the neutron's leptonic deficit. The process $\mathfrak{n} \to \mathfrak{p} + e^- + \bar\nu_e$ releases $\mathfrak{Q}_\beta = 0.782 \text{MeV}$ because the neutron's $L_+$ coefficient is negative while the proton's is positive. The $\Delta L_+$ is the dominant energy source. The neutron carries a larger $\gamma$ deficit than the proton. The virtual terms contribute small negative corrections. The $e^-$ channel contributes nearly zero.

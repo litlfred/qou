@@ -12,7 +12,7 @@ $$
 
 *exists, where $\varphi$ is Euler's function.*
 
-## What is known
+**What is known**
 
 The order of magnitude is not conjectural. The complement of $b(N, q)$ is hyperbolic unless $q \equiv \pm 1 \pmod N$, in which case $b(N, q)$ is a $(2, N)$ torus link. For a hyperbolic two-bridge link whose reduced alternating diagram has $t$ twist regions, Futer's appendix to \cite{gueritaud2006} gives
 

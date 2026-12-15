@@ -1,7 +1,7 @@
 **Conditional on Borromean quark conjecture.**
 *The $Q$-value of free :refterm[neutron]{#categorical-neutron} $\beta^-$-decay $n \to p + e^- + \bar\nu_e$ is derived symbolically from the categorical three-calibration inputs $m_e$ ($H^0$) and $q_0$ ($H^1$). The value $\mathfrak{Q}_\beta(n)$ ($H^2$) is the $\beta$-decay datum being predicted, not used as input.*
 
-## Single-wrap normal-form computation
+**Single-wrap normal-form computation**
 
 A single wrap of typed crossings in $H_3(q)$ represents the proton and neutron. Let $h = q - q^{-1}$. A $uu$ crossing is $\sigma$, a $dd$ crossing is $\sigma^{-1} = \sigma - h$, and a mixed $ud$ crossing is the average $\tfrac12(\sigma + \sigma^{-1}) = \sigma - \tfrac h2$.
 
@@ -17,7 +17,7 @@ $$
   L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}\gamma
 $$
 
-## Symbolic $\Delta$
+**Symbolic $\Delta$**
 
 $$
   \Delta
@@ -29,7 +29,7 @@ $$
 
 The $L_+$ and $L_-$ contributions cancel exactly because both nucleons share the same Hopf content at single wrap. The entire $Q$-value arises from the vacuum channel and the two crossing channels.
 
-## $Q$-value from two inputs
+**$Q$-value from two inputs**
 
 The energy scale $E_0 = m_e / \bigl(q_0(q_0 - 1)(1 - \hbar_q^2)\bigr)$, with $\hbar_q = 1 - q_0^{-1}$, converts dimensionless differences to MeV. This tower-summed form is the canonical energy scale, though the first-principles derivation of its geometric series remains open. The order-zero form $m_e/(q_0(q_0-1))$ is $0.98\%$ smaller. The functional applied to $\Delta = \mathrm{net}(n) - \mathrm{net}(p) = \tfrac{h^2}{2}\gamma - \tfrac{h}{2}\sigma_0 - \tfrac{h}{2}\sigma_1$ is the Markov trace at $z = q^3/(q^2+1)$, which sends $\gamma \mapsto 1$ and $\sigma_i \mapsto z$:
 
@@ -43,7 +43,7 @@ $$
 
 At $z = q^3/(q^2+1)$ the sign block $(1^3)$ has trace weight $0$, so $\mathrm{tr}_M$ evaluates $\Delta$ modulo the trace radical. Although $\Delta$ has a non-zero sign-block projection (every $\sigma_i$ acts there by $-q^{-1}$, giving $\tfrac{h^2}{2} + \tfrac{h}{q} = \tfrac12(q^2 - q^{-2})$), that component lies in the radical and every representative with the same two-row projection yields the same value.
 
-## Numerical evaluation
+**Numerical evaluation**
 
 At $q_0 \approx 1.110$ and $m_e \approx 0.511$ MeV:
 
@@ -81,7 +81,7 @@ $$
 
 where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trace on $W_{\mathfrak{n}}$. All flavour content of the scored functional is the factor $-h/[2]_q^3$.
 
-## The pivot does not commute with the weak vertex (comparison)
+**The pivot does not commute with the weak vertex (comparison)**
 
 The pivot of the convention-D trace is $K = \mathrm{diag}(q, q^{-1})$ on each strand, and the $\beta^-$ vertex is the lowering operator $F$. They do not commute:
 
@@ -99,7 +99,7 @@ $$
 
 Applied to the per-state cell $0.9483442$ MeV this gives $\mathfrak{Q}_\beta = 0.7823772$ MeV ($+0.0056\%$ against $0.7823336$ MeV) and $\mathfrak{m}_n - \mathfrak{m}_p = 1.2933762$ MeV ($+0.0034\%$). Applied to the weight-space log splitting $2E_0 \ln q = 0.9484638$ MeV it gives $0.7824759$ MeV ($+0.018\%$). The two static cells differ by $1.3 \times 10^{-4}$ and neither is yet derived as the decay functional, so these are comparisons, not predictions. The side is fixed by the label ruling: $d$ sits on the $K = q$ line, so $\beta^-$ ($d \to u$) is $F$, not $E$. In the pivotal functional $X \mapsto \mathrm{tr}(KX)$ the factor is a twisted-trace (KMS) property, $\mathrm{tr}(K F X) = q^{-2}\,\mathrm{tr}(K X F)$: the vertex read before and after the state differ by $q^{-2}$, and $\beta^+$ carries $q^{2}$. Because the factor reverses under $q \leftrightarrow q^{-1}$ it belongs to the transition, not to either static sector mass. With the static splitting $\Delta = 2E_0 \ln q$ the factor reads $q^{-2} = e^{-\Delta/E_0}$, a detailed-balance weight at scale $E_0$; this reading is a remark, not a step of the comparison. Which ordering is the forward decay is a premise of the comparison.
 
-## Retired Form A (historical cross-check only)
+**Retired Form A (historical cross-check only)**
 
 Weighting every basis element by $1$, the Markov trace at $z = 1$, gives the coordinate sum
 
@@ -114,7 +114,7 @@ $$
 
 The algebraic identity is exact, but $z = 1$ does not satisfy the two-row Markov condition $y_{(1^3)}(z) = 0$. The $+0.17\%$ figure is therefore kept for comparison only and is not the prediction.
 
-## Relation to the transfer-matrix eigenfunction form
+**Relation to the transfer-matrix eigenfunction form**
 
 The retired Form A (the normal-form coordinate sum, i.e. the trace at $z = 1$) is related to the transfer-matrix log-ratio form (Form B) by the Markov–Jones normalization $z$:
 

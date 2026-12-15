@@ -3,13 +3,13 @@
 
 The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all 23 of those places, grouped by volume, so the register and the chapters can be read together.
 
-### Volume 0: Prolegomena
+**Volume 0: Prolegomena**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Physics notation and partially applied slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Introduction](#chap:introduction) |
 
-### Volume I: Quantum Universes and their Models
+**Volume I: Quantum Universes and their Models**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
@@ -24,7 +24,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Tanaka–Webster inner product notation | [sec:webster-inner-product](#sec:webster-inner-product) | [Models of QOUs](#chap:models-qou) |
 | Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ | [rem:conway-normal-form](#rem:conway-normal-form) | [Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations](#app:surreals) |
 
-### Volume II: Braids, Hecke Algebras and the Mass Endomorphism
+**Volume II: Braids, Hecke Algebras and the Mass Endomorphism**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
@@ -35,27 +35,27 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Scope, Borromean corollary, chirality, and notation for the $H_3$ Wenzl weights | [rem:h3-markov-wenzl-weights-context](#rem:h3-markov-wenzl-weights-context) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 
-### Volume III: Bring's Surface
+**Volume III: Bring's Surface**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | The three Euler characteristics, and the trace that is not one | [rem:three-euler-characteristics](#rem:three-euler-characteristics) | [Bring's Surface](#chap:brings-surface) |
 
-### Volume IV: Particles and Couplings
+**Volume IV: Particles and Couplings**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Mass Analysis](#chap:mass-theory) |
 | Topological knot formulas for fundamental and composite particles | [rem:knot-formula-table](#rem:knot-formula-table) | [Predicted Particle Spectra](#chap:predicted-spectra) |
 
-### Volume V: Nuclei, Atoms and Molecules
+**Volume V: Nuclei, Atoms and Molecules**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
 
-### Volume VI: Dynamics, Information and Emergence
+**Volume VI: Dynamics, Information and Emergence**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

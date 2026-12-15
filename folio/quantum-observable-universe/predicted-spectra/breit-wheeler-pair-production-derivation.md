@@ -2,13 +2,13 @@
 
 This derives the Breit--Wheeler categorical pair production with the [photon](#def:photon) $\gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}$. It treats the bare photon, the three-term specialisation $\varphi_{01} = 0$, its polarization limits, and the full four-term product.
 
-#### Bare photon pair
+**Bare photon pair**
 
 The bare photon is $\gamma(0) = \mathbf{1}$, so two bare photons give $\gamma(0)\gamma(0) = \mathbf{1}$. A bare pair carries no crossing.
 
 By contrast, the single crossing $\sigma_0$ gives $\sigma_0^2 = (q - q^{-1})\sigma_0 + \mathbf{1}$, with net valuation $1 + (q - q^{-1}) \approx 1.209$ and energy $\approx 1.006$ MeV; under [the photon definition](#def:photon), $\sigma_0$ is a single colour-plane generator rather than the bare photon $\gamma(0) = \mathbf{1}$, so $\sigma_0^2$ evaluates the squared crossing term rather than a bare photon pair.
 
-#### Colored photon
+**Colored photon**
 
 A [photon](#def:photon) carries three colour weights:
 
@@ -23,7 +23,7 @@ where $\varphi_0, \varphi_1, \varphi_{01} \in R$. The generator $\sigma_0$ acts 
 
 This derivation first treats the three-term specialisation $\varphi_{01} = 0$, which is the same element whether the fourth term is written $\sigma_0\sigma_1^{-1}$ or $\sigma_0\sigma_1$. The colour weights were introduced here to match the $2m_e$ threshold; that is selection against the target, and the weights below are fits.
 
-#### Normal-form pair product
+**Normal-form pair product**
 
 Expand the product $\gamma_1 \cdot \gamma_2$ for two 3-term colored photons $\gamma_1 = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1$ and $\gamma_2 = \mathbf{1} + \psi_0\sigma_0 + \psi_1\sigma_1$. Reduce via $\sigma_i^2 = h\sigma_i + \mathbf{1}$, where $h = q - q^{-1}$.
 
@@ -60,7 +60,7 @@ $$
   (\varphi_0\psi_0 + \varphi_1\psi_1)h.
 $$
 
-#### Polarization limits
+**Polarization limits**
 
 **Linear (symmetric) polarization:** 
 Take equal color in both generators, $\varphi_0 = \varphi_1 = \psi_0 = \psi_1 = \phi$.
@@ -84,7 +84,7 @@ Only $L_+$ appears ($L_- = 0$). This produces maximally chiral $L_\pm$ content. 
 
 Both fits close the $1.6\%$ energy gap by construction, so closing it is not evidence for either model. The color weight generates $L_\pm$ content that supplies the missing pair production energy. The asymmetry $L_+ \neq L_-$ in the circular model acts as the categorical expression of photon helicity.
 
-#### Four-term extension
+**Four-term extension**
 
 Activating $\varphi_{01} \neq 0$ recovers the full photon. The product of two photons spans all six normal-form words. Its $e^-$ (electron-word) coefficient is
 

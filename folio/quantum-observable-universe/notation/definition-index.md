@@ -1,6 +1,6 @@
 **1366** indexed entries across 7 categories.
 
-## Definitions
+**Definitions**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -291,7 +291,7 @@
 | [def:witt-vector-lift](#def:witt-vector-lift) | Witt vector lift of a formal group | Ch 4 | [`QOU.WittVectorLift`](https://litlfred.github.io/qou/en/lean/qou/#/m/ModelsOfQous.WittVectorLift/QOU.WittVectorLift) |
 | [def:phi-q-piece](#def:phi-q-piece) | Φ$_q$-piece sub-link $K_S$ of a braid closure | Ch 12 | [`PhiQPiece.subLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/PhiQPiece.subLink) |
 
-## Theorems
+**Theorems**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -352,7 +352,7 @@
 | [thm:aether-parameter-unique](#thm:aether-parameter-unique) | Uniqueness of the aether parameter | Ch 3 | [`QOU.AetherParameterAlgebra.aether_parameter_unique'`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.SubstrateParameterUnique/QOU.AetherParameterAlgebra.aether_parameter_unique') |
 | [thm:frobenius-codim-universal](#thm:frobenius-codim-universal) | Universal Frobenius co-dimension trace: $\tau(C_{\dim_q}) = \sum_\lambda 1/\dim_q(\lambda)$ | Ch 12 | [`frobenius_codim_central_trace`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.FrobeniusCodimUniversal/frobenius_codim_central_trace) |
 
-## Propositions
+**Propositions**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -759,7 +759,7 @@
 | [conj:per-braid-mass-tower](#conj:per-braid-mass-tower) | Per-braid mass tower | Ch 12 | [`QOU.BraidKnot.perBraidMassTower`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.PerBraidMassTower/QOU.BraidKnot.perBraidMassTower) |
 | [prop:selection-rule-anchors-c1-c3](#prop:selection-rule-anchors-c1-c3) | Per-component selection rule $\frac{1}{c+1}\sum_{\lambda\vdash c+1} \dim_q V_\lambda$ at c=1, c=3 | Ch 11 | [`QOU.Mass.selection_rule_c3_anchor_derived`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.SelectionRuleAnchorsC1C3/QOU.Mass.selection_rule_c3_anchor_derived) |
 | [prop:selection-rule-c2-prediction](#prop:selection-rule-c2-prediction) | Per-component selection rule at c=2: $\mathrm{lw}(2) = (q+1)^2/(3q)$ | Ch 11 | [`QOU.Mass.selection_rule_c2_prediction_derived`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.SelectionRuleC2Prediction/QOU.Mass.selection_rule_c2_prediction_derived) |
-| [conj:per-nucleon-shift-additive-linearity](#conj:per-nucleon-shift-additive-linearity) | Per-new-nucleon additive linearity: $\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering | Ch 12 | [`QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity) |
+| [prop:per-nucleon-shift-additive-linearity](#prop:per-nucleon-shift-additive-linearity) | Per-nucleon additivity of the pole order of the atom trace: $12Z + 20N + 14$ in $u$ | Ch 12 | [`QOU.MassTheory.AtomTracePoleOrder`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.AtomTracePoleOrder) |
 | [prop:q-heat-kernel-peter-weyl](#prop:q-heat-kernel-peter-weyl) | Peter--Weyl decomposition of the $q$-heat kernel (archimedean) | Ch 21 | [`QOU.qHeatKernel_reebLaplacian_block_eigenvalue`](https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.QHeatKernelPeterWeyl/QOU.qHeatKernel_reebLaplacian_block_eigenvalue) |
 | [def:phase-transition-boundary](#def:phase-transition-boundary) | Phase transitions as $S^3$ boundary actions | Ch 21 | [`QOU.Information.gasLiquidCriticalTemp`](https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.PhaseTransitionBoundary/QOU.Information.gasLiquidCriticalTemp) |
 | [prop:phase-boundary-variety](#prop:phase-boundary-variety) | Phase-boundary variety $\mathcal{B}$ is Zariski-closed and measure-zero | Ch 11 | [`QOU.BraidKnot.PhaseBoundaryVariety`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.PhaseBoundaryVariety/QOU.BraidKnot.PhaseBoundaryVariety) |
@@ -988,7 +988,7 @@
 | [prop:r-matrix-braiding-structure](#prop:r-matrix-braiding-structure) | Yang--Baxter equation and braid operator from the $R$-matrix | Ch 6 | [`Quasitriangular.braid_relation`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.QuasitriangularYangBaxter/Quasitriangular.braid_relation) |
 | [prop:alpha-decay-gamow-tunneling](#prop:alpha-decay-gamow-tunneling) | Zero-parameter Gamow--Gurney--Condon $\alpha$-decay tunneling and the $N=126$ shell-closure hindrance | Ch 16 | [`QOU.Observations.alpha_decay_gamow_tunneling`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.AlphaDecayGamowTunneling/QOU.Observations.alpha_decay_gamow_tunneling) |
 
-## Lemmas
+**Lemmas**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -1044,7 +1044,7 @@
 | [lem:su2-emergence-volume-determinant](#lem:su2-emergence-volume-determinant) | Volume constraint forces $\det(g_V) = 1$ | Ch 3 | [`QOU.StandardModel.su2_emergence_volume_determinant_of_preserves`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.su2_emergence_volume_determinant/QOU.StandardModel.su2_emergence_volume_determinant_of_preserves) |
 | [lem:volume-from-rigidity](#lem:volume-from-rigidity) | Volume form from rigidity and symplectic self-duality | Ch 3 | [`QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.FibreRankGrowthDischarge/QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth) |
 
-## Corollaries
+**Corollaries**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -1066,7 +1066,7 @@
 | [cor:gauge-coupling-uniqueness](#cor:gauge-coupling-uniqueness) | Uniqueness of the scalar gauge coupling on $A \otimes A$ | Ch 15 | [`QOU.Archimedean.gauge_coupling_uniqueness`](https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.GaugeCouplingUniqueness/QOU.Archimedean.gauge_coupling_uniqueness) |
 | [cor:hecke-length-limit-page-vanishing](#cor:hecke-length-limit-page-vanishing) | Vanishing above the diagonal of the length-filtered limit page, at every $n$ | Ch 10 | — |
 
-## Conjectures
+**Conjectures**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -1286,7 +1286,7 @@
 | [conj:wigner-coefficient-derivation](#conj:wigner-coefficient-derivation) | Wigner coefficient $[5]_q! \cdot m_e$ from Frobenius reciprocity | Ch 12 | [`QOU.BraidKnot.wigner_coefficient`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WignerCoefficientDerivation/QOU.BraidKnot.wigner_coefficient) |
 | [conj:z-eq-n-rho-correction](#conj:z-eq-n-rho-correction) | Z=N aether-q correction to the Kashaev law | Ch 12 | [`BraidKnotOctonion.ZeqNRhoCorrection`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ZeqNRhoCorrection) |
 
-## Examples
+**Examples**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|

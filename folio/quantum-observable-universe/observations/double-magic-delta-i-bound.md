@@ -6,13 +6,13 @@ $$
 
 *No isotope with $\Delta i \geq 2$ is doubly-magic.*
 
-## Empirical data
+**Empirical data**
 
 See [Table 1](#tbl:double-magic-delta-i-bound-table1-data).
 
 All nine observed doubly-magic isotopes have $\Delta i \in \{0, 1\}$. No empirical isotope with $\Delta i \geq 2$ is doubly-magic.
 
-## Categorical interpretation
+**Categorical interpretation**
 
 Per [diagrammatic double-magic LR-fusion rigidity](#conj:diagrammatic-double-magic-lr-fusion), double-magic stability requires the LR-fusion
 
@@ -34,7 +34,7 @@ The mechanism is as follows. Let $\lambda_Z$ be a Bring shell-$i$ diagram and $\
 
 The $\Delta i \leq 1$ rule forms the LR-fusion compatibility constraint between Bring shells.
 
-## Discussion
+**Discussion**
 
 Conjecture:
 
@@ -43,13 +43,13 @@ Conjecture:
 
 The empirical fact ($\Delta i \in \{0, 1\}$ for all known double-magics) confirms the prediction.
 
-## Predictions
+**Predictions**
 
 1. **No $\Delta i \geq 2$ doubly-magic**: Isotopes like $(Z, N) = (20, 50)$ or $(28, 82)$ are not doubly-magic. Empirically, these are far from the valley of stability and decay rapidly.
 2. **Heaviest doubly-magic is $(i, j) = (6, 7)$**: Predicts ${}^{208}\mathrm{Pb}$ as the terminus. Empirically confirmed.
 3. **Symmetric $(6, 6)$ and $(7, 7)$ are categorically allowed** ($\Delta i = 0$): Excluded by the valley-of-stability dynamical input. These correspond to $A = 164$ and $A = 252$ superheavies, both unstable.
 
-## Compute optimisations
+**Compute optimisations**
 
 The $\Delta i \leq 1$ constraint reduces the search space for double-magic LR-fusion verification:
 

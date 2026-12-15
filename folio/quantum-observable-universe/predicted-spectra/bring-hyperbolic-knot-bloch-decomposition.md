@@ -21,11 +21,11 @@ $$
 
 *for $F = \mathbb{Q}(\zeta_{15})$ the compositum $\mathbb{Q}(\zeta_3, \zeta_5)$, has Bloch-Wigner image $D([Z]_{\mathrm{Bring}}) = 2/(3\pi)$.*
 
-## Framing
+**Framing**
 
 The mass sector delivers Bloch-Wigner content via $\tau_{\mathrm{arch}}$ ([`figure-8-archimedean-illustration`](#rem:figure-8-archimedean-illustration)). Each hyperbolic knot $K \subset S^3$ contributes a class $[Z_K] \in B(F_K)$. The Bloch-Wigner image of this class is the hyperbolic volume of $S^3 \setminus K$. The force-carrier sector features torus knots $T(2,9)$ and $T(3,5)$. These knots produce the multiplicative bare formula $q[9]_q[10]_q$. They contribute zero to the Bloch-Wigner image. They are Seifert-fibered and lack ideal-tetrahedron triangulations. The additive correction $2/(3\pi)$ in [additive Bring zero-mode form of $1/\alpha_{EM}$](#conj:em-coupling-bring-zero-mode) originates in the hyperbolic sector of knots embedded in Bring's surface.
 
-## Field structure
+**Field structure**
 
 Let $\zeta_n$ denote a primitive $n$-th root of unity.
 
@@ -61,7 +61,7 @@ The $^4$He formula contributes via $8G$ algebraically. Trace fields beyond degre
 
 **Reformulation.** The K-theoretic identification seeks a finite collection of normal-form basis triple-product closures whose Bloch-Wigner sum equals $2/(3\pi)$. The rank-4 atlas-spanned lattice is $\mathbb{Z}\cdot 2\,\mathrm{Cl}_2(\pi/3) \oplus \mathbb{Z}\cdot 8G \oplus \mathbb{Z}\cdot D[Z_{6_2}] \oplus \mathbb{Z}\cdot D[Z_{8_{11}}]$. The shared volume identity $8G$ establishes the relation $\mathcal{B}_3 \sim L_{6a4}$. If $2/(3\pi)$ lies in this lattice, the decomposition closes. Otherwise, the search extends to closures in higher $H_n(q)$.
 
-## Hyperbolic knots from normal-form closures
+**Hyperbolic knots from normal-form closures**
 
 The normal-form basis for $H_3(q)$ is $\{\gamma, \sigma_0, \sigma_1, L_+, L_-, e^-\}$. Each element closes to a 3-braid in $S^3$.
 
@@ -92,7 +92,7 @@ For each hyperbolic knot $K$ embeddable in Bring's surface, there exists an inte
 
 Borel's regulator and Bloch-Suslin uniqueness determine the image. The K-theoretic search asks whether $2/(3\pi)$ is a $\mathbb{Z}$-linear combination of normal-form values.
 
-## Field equivalence
+**Field equivalence**
 
 The aether route and the geometric route produce coinciding Bloch classes.
 
@@ -102,7 +102,7 @@ The aether route and the geometric route produce coinciding Bloch classes.
 
 These theorems reduce the structural alignment to the existence of an explicit normal-form decomposition for $2/(3\pi)$.
 
-## The figure-8 knot
+**The figure-8 knot**
 
 The figure-8 knot $4_1$ has trace field $\mathbb{Q}(\zeta_3)$. Its Bloch class is $[Z_{4_1}] = 2[\zeta_6]$. The shape parameter $\zeta_6 = e^{i\pi/3}$ defines the two ideal regular tetrahedra in the complement $S^3 \setminus 4_1$. The Bloch-Wigner value is
 
@@ -118,7 +118,7 @@ $$
 
 The ratio of $2/(3\pi)$ to $\mathrm{Cl}_2(\pi/3)$ is not a small rational. The figure-8 knot alone does not yield the required value. 
 
-## Reduction
+**Reduction**
 
 The conjecture partitions into two claims:
 
@@ -140,7 +140,7 @@ where $R_F^{(2)}$ is the higher regulator.
 
 The specific hyperbolic knots admitting $S_5$-equivariant embeddings in Bring's surface remain unclassified. 
 
-## Established results
+**Established results**
 
 The algebraic constraints are as follows:
 

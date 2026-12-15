@@ -6,7 +6,7 @@ $$
 
 *On a positive braid closure the antisymmetric-to-symmetric ratio of [the Coulomb charge](#def:coulomb-charge) equals the q-rational expression $(q_0^2 - 1)/(q_0^2 + 1)$ at the :refterm[aether]{#aether} anchor. The analytic and the algebraic forms are a single object.*
 
-## Significance
+**Significance**
 
 The antisymmetric-to-symmetric ratio equals $\tanh(\ln q)$ **on a positive braid closure** — that is, at $n_- = 0$. This proposition confirms that on that locus the analytic and the algebraic forms coincide identically over real $q > 0$. The identity below is independent of that scoping: it is a statement about $\tanh$, and holds for every real $q > 0$ whatever the crossing counts. This removes any ambiguity regarding whether the framework employs a "classical-$\tanh$" or a "$q$-deformed $\tanh_q$" realization at the aether anchor.
 

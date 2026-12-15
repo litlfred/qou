@@ -5,7 +5,7 @@ and $M = 8$ for the :refterm[proton]{#categorical-proton} and :refterm[neutron]{
 The exact evaluation uses that sum directly, with no rung-by-rung truncation;
 the ladder records how the per-rung structure arises.
 
-## Per-rung categorical sources
+**Per-rung categorical sources**
 
 See [Table 1](#tbl:q-beta-categorical-precision-ladder-table1-data).
 
@@ -28,7 +28,7 @@ classical-limit Jones values: the mass observable lives in the KL
 classical limit of the Hecke / quantum-group representation theory, so
 Jones invariants enter at $q = 1$ rather than at aether $q_0$.
 
-## Truncation order and error estimate
+**Truncation order and error estimate**
 
 The ladder is a **convergent series**: $N$ is a *truncation order*
 chosen by the target precision, not an all-or-nothing
@@ -74,7 +74,7 @@ derivation. The permanent
 upgrade is to identify the $\mathfrak{Q}_\beta$ **Habiro element** whose Taylor
 coefficients *are* the $c_k$.
 
-## Numerical precision ladder (auxiliary $z_{\mathrm{aux}}$ expansion)
+**Numerical precision ladder (auxiliary $z_{\mathrm{aux}}$ expansion)**
 
 Evaluated at 50 dps in the auxiliary phase-parameter expansion $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ (with the muon-ratio $q_0$ pin in Tables 2–3 and the proton-pinned $q_0$ in the $N=4 \to 5$ comparison below; at the canonical Markov parameter $z = q^3/(q^2+1)$, no corresponding $c_k$ ladder has yet been derived):
 
@@ -115,7 +115,7 @@ gives $b^2$ (= 0.7527) rather than the exact empirical $0.7656$ — the
 1.7% gap accumulates to the 0.28 ppm over-shoot. The $N=3$ Hopf
 correction absorbs this and brings the residual under the c(K) ceiling.
 
-## Implication for $\Delta S$ (n−p mass split, 1 ppb)
+**Implication for $\Delta S$ (n−p mass split, 1 ppb)**
 
 From the canonical formalism:
 
@@ -131,7 +131,7 @@ At $N=3$ the n−p mass-split residual is **7.96 ppb**, above the 4.74 ppb
 it**, at 4.35 ppb, with $N=5$ taking off a further 0.03 ppb. The chain does not reach
 sub-ppb precision on this observable at either documented anchor.
 
-## Open
+**Open**
 
 Extending the categorical treatment to all $c_k$ reduced
 $c_4, c_5$ to closed forms in the two categorical primitives
@@ -158,7 +158,7 @@ operator-valued generating function
 $F(z, q) = \sum_k c_k(q) \cdot b(q)^k \cdot z^k$ — for instance the KLR
 canonical basis or a Khovanov–Rozansky spectral sequence.
 
-## Provenance of the tables
+**Provenance of the tables**
 
 Tables 2 and 3 above are computed
 at the muon-anchored $q_0$, using the half-argument phase parameter $z = \sqrt{q}/(q+1)$, with $c_4 = c_3 b^4$ and

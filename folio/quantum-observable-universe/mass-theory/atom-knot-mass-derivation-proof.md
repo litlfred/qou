@@ -5,7 +5,7 @@ pre-Archimedean categorical pipeline, terminated by the Archimedean
 realization functor. The algebraic content is treated first and then
 the functor.
 
-### Categorical (pre-Archimedean) leg
+**Categorical (pre-Archimedean) leg**
 
 By [the confinement semidefinite program](#prop:confinement-sdp), at aether $q_0$
 the joint mass-tower SDP admits a solution whose certificate
@@ -52,7 +52,7 @@ disambiguate from the categorical density $\rho_K$ of
 [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../mass-endomorphism/atomic-mass-gb-nf.md) and the Hoefsmit
 irrep $\rho_\lambda$).
 
-### Archimedean realization
+**Archimedean realization**
 
 The Archimedean realization functor
 ([archimedean realization functor $\mathcal{R}_{\mathrm{top}}$](#def:archimedean-realization-functor))
@@ -66,7 +66,7 @@ $$
 
 This is the binding-energy prediction.
 
-### Post-Archimedean naming (borrowed, not part of derivation)
+**Post-Archimedean naming (borrowed, not part of derivation)**
 
 If $K = \widehat{T_w}$ is hyperbolic then by the volume conjecture
 \cite{kashaev1997,murakami-murakami2001} the asymptotic
@@ -82,7 +82,7 @@ mass identity above does not depend on the volume conjecture in any
 way: it is a finite-sum categorical statement, terminated by the
 Archimedean realisation.
 
-### Concluding identity
+**Concluding identity**
 
 Combining the categorical leg and the Archimedean realisation,
 
@@ -95,7 +95,7 @@ $\nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(K)$ via the volu
 conjecture, which is the conventional way of writing the same
 identity. $\square$
 
-### Methodological preconditions
+**Methodological preconditions**
 
 The proof above presumes the joint-tower SDP is constructively in
 place (step 1 of the algorithm). Within the present implementation:

@@ -19,7 +19,7 @@ fibre level; the archimedean findings are recorded in
 the section *Reality of $\mathfrak{Q}_\beta$ at the :refterm[aether]{#aether}*
 below.*
 
-## Exclusions for Im(q)
+**Exclusions for Im(q)**
 
 Per [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p-skew.md), Im(q) is **NOT**:
 - The EM / $P_{\mathrm{skew}}$ channel (this is a real-q mechanism)
@@ -27,7 +27,7 @@ Per [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p
 - An observable in the current framework (mass formula uses $|\cdot|$)
 - Equal to $\mathrm{Im}(\mathrm{tr}_M(\rho(\beta)))$ — Im(q) is a parameter; Im(tr_M) is the value induced
 
-## Reality of $\mathfrak{Q}_\beta$ at the aether
+**Reality of $\mathfrak{Q}_\beta$ at the aether**
 
 The framework does possess an $\mathrm{Im}(q)$-sensitive observable, which
 the opening paragraph's "not currently in the framework" did not anticipate:
@@ -111,9 +111,9 @@ $\mathfrak{E}_\times$ and $\mu_0$ cancel and
 $N_v = 3v/m_e = 1445519.51 \pm 0.37$ is $q$-independent — carrying no anchor and
 no Markov-parameter convention.
 
-## Three candidate physical roles
+**Three candidate physical roles**
 
-### Candidate (i) — chirality / orientation parameter
+**Candidate (i) — chirality / orientation parameter**
 
 In the Kashaev regime ($q$ a root of unity, $q = e^{2\pi i/N}$),
 the q-deformed Hecke algebra produces N-fold quantum symmetries
@@ -136,7 +136,7 @@ chirality-sensitive observable (e.g., parity-violating decay
 asymmetry; CP violation in $K^0$-$\bar K^0$ mixing) require
 $\arg q \neq 0$?
 
-### Candidate (ii) — phase coordinate dual to CAL-2
+**Candidate (ii) — phase coordinate dual to CAL-2**
 
 CAL-2 ($m_\mu/m_e = 206.7682830$) gives **one real equation** on
 two real unknowns ($\mathrm{Re}(q), \mathrm{Im}(q)$). The solution
@@ -163,7 +163,7 @@ surviving question is the fibre one: whether $\mathrm{Im}(q)$ parametrises
 anything at the level of the formal variable, where no reality condition
 is imposed.
 
-### Candidate (iii) — non-Hermitian deformation / open-system parameter
+**Candidate (iii) — non-Hermitian deformation / open-system parameter**
 
 The Hoefsmit seminormal Hecke representation has real-coefficient
 matrices for $q > 0$ real, giving **unitary** $H_n(q)$ representations.
@@ -181,7 +181,7 @@ representations describe their non-Hermitian dynamics? Most decay
 widths in the Standard Model have categorical interpretations open
 in the QOU framework.
 
-## Obstacles to a current proof
+**Obstacles to a current proof**
 
 Each candidate was stated as requiring an observable the framework does not
 yet provide. Two of those three requirements are met by observables already
@@ -206,7 +206,7 @@ The framework's mass formula explicitly **projects away** Im(q)
 content via $|\cdot|$, so no mass observable can detect Im(q)
 directly. The candidate roles are all in **non-mass observables**.
 
-## Connection to other conjectures
+**Connection to other conjectures**
 
 - [Canonical operator-level lepton-mass-tower formula](lepton-mass-tower-canonical.md) F_ℓ
   — the canonical lepton-mass formula is Im(q)-robust (modulus projection
@@ -218,7 +218,7 @@ directly. The candidate roles are all in **non-mass observables**.
   closing the $\mathfrak{Q}_\beta$ residual or deriving F_ℓ does **not** require resolving
   Im(q)'s role.
 
-## Default value: Im(q) = 0
+**Default value: Im(q) = 0**
 
 In the absence of an Im(q)-sensitive observable, the framework's
 canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
@@ -237,7 +237,7 @@ canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
   fibre-vs-observable separation makes that the layer where the three
   candidates remain live.
 
-## Cross-references
+**Cross-references**
 
 - [The pre-Archimedean aether is polymorphic in its base ring](q-zero-complex-extension.md) — aether polymorphism
 - [Lusztig bar vs Hermitian-$\ast$](lusztig-vs-hermitian-bar.md) — involution split for complex q
