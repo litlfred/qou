@@ -1053,6 +1053,7 @@ import QOU.Core.HyperrealLimitTransferAlgebra
 import QOU.Core.HyperrealStandardPartAndLimitBridge
 import QOU.Core.IdealGluingCombinatorics
 import QOU.Core.IdealGluingCycles
+import QOU.Core.CuspWalk
 import QOU.Core.GeodesicHermitianForm
 import QOU.Core.GeodesicHermitianMobius
 import QOU.Core.IdealTetHermitianFaces
