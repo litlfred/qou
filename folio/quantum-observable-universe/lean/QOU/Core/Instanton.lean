@@ -427,16 +427,9 @@ structure CategoricalJetProlongation {C : Type u}
   /-- **Prolongation compatibility**: `j¹ ≫ ∇ = ∇' ≫ j¹`. -/
   commutes : cj.jetEval ≫ connection = prolonged_connection ≫ cj.jetEval
 
-/-- Not derived here: this returns the structure field
-    `CategoricalJetProlongation.commutes` as it is, so the content is
-    carried by that structure argument. A derivation is pending (§3b
-    placeholder). -/
-theorem categorical_jet_prolongation {C : Type u}
-    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C]
-    (cj : CategoricalJet C) (jp : CategoricalJetProlongation cj) :
-    cj.jetEval ≫ jp.connection = jp.prolonged_connection ≫ cj.jetEval :=
-  jp.commutes
+-- `categorical_jet_prolongation` restated the hypothesis `CategoricalJetProlongation.commutes` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalJetProlongation.commutes`.
 
 /-- **Categorical transport equation**: `ℏ_q π_V(∇ψ) = Ĥ_q(ψ)`.
     (In LaTeX: `\hat{H}_q`; distinct from the q-shuffle Hopf algebra

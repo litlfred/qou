@@ -1046,16 +1046,9 @@ instance convergenceBound_refl (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 
   have : ((k : ℝ) - 3) ≥ 0 := by linarith
   positivity
 
-/-- Per-instance form.
-
-    Not derived here: this returns the class field
-    `ConvergenceBound.bound` as it is, so the content is carried by that
-    hypothesis. A derivation is pending (§3b placeholder). -/
-theorem convergence_bound (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 0)
-    (f_k f_inf : ℝ)
-    [hi : ConvergenceBound k hk C_q hC f_k f_inf] :
-    |f_k - f_inf| ≤ C_q / (k - 3 : ℝ) :=
-  hi.bound
+-- `convergence_bound` restated the hypothesis `ConvergenceBound.bound` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `ConvergenceBound.bound`.
 
 /-! **Per-level knot invariant** at jet level k.
 
@@ -1069,7 +1062,7 @@ theorem convergence_bound (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 0)
 
     So the knot invariant converges at the SAME rate as the
     branching fractions. -/
--- Bound follows from convergence_bound applied to each branching
+-- Bound follows from `ConvergenceBound.bound` applied to each branching
 -- fraction, then propagated through the linear combination defining
 -- a_k.  Mathlib gap: q-Plancherel CLT.
 -- Ref: [conj:jet-filtered-knot-factor]
@@ -1079,7 +1072,7 @@ theorem convergence_bound (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 0)
     Per-instance witness for the rate at which the level-k knot
     invariant approaches its limit. Like `ConvergenceBound`, the
     free-real form has no a-priori link; the bound is propagated
-    from `convergence_bound` via the linear-combination definition
+    from `ConvergenceBound.bound` via the linear-combination definition
     of `a_k`. -/
 class KnotInvariantConvergence (k : ℕ) (_hk : k ≥ 4)
     (a_k a_inf : ℝ) (C : ℝ) (_hC : C > 0) : Prop where
