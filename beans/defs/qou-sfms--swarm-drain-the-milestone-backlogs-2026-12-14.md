@@ -188,3 +188,10 @@ Closed: qou-7lyl (its last stage #14230 had merged). PR #14656 (issue #14655): H
 - 2026-12-15 13:40Z thread "Formalise the finite-algebra cited results": qou-kaz0 → PR #14674 (Hoefsmit seminormal form as algebra map H_n(q) → End, ring-first). Handed to the merge steward with #14654.
 
 12:55Z (lattice-shell batch): manager calls done. C1 A: site-sum Coulomb probe PR #14648 (issue #14646), wiring card drafted (batch-lattice-shell-cards/C1A-wiring-site-sum-coulomb.json, unposted). #14459 nonexact crossings fixed (head 85514cae2). C2 A: scrapped ooqh, 3wvl, w5tg, 2vut, i4pz (not in production import closure, not cited on main; evidence on each); rescoped fcn8, x0su, 3lsb, prjo, yczy (live on main). C3 A: mc6a completed (#11633), 9gj9 scrapped (convention-D audits). Starting B options: ygwv LP, Fock-Slater site-sum arm, surface theorem.
+
+## 2026-12-15 12:40Z — SM-closure batch (thread "Derive the α-step shell term from the trace")
+All 34 reconciled with dated notes. Completed: qou-1j51 (C1 theorem sectorDecay_isWeightTrace, N33 retired), qou-qaq2 (eightfold row now agrees with N5). Located: qou-8nat. No non-math chores. 31 open, owner-gated, on 3 cards in /mnt/project-files/milestone-drain-2026-12-15/sm-closure-cards/ (T1 labels, T2 free SM factors, T3 structural gaps); checker clean, unposted.
+
+## 2026-12-15 progress (SM-closure batch, T3)
+- T3: PR #14669 (head 908fcdf4b5cec497d32166ee5f0c8ee8aae0a50a) proves ColourBridge.q_eq_one_of_lie_ne_zero: one nonzero bracket forces q = 1 (ring-first core, sorry-free, strangler and KG clean). Issue #14638. Sent to merge steward.
+- Restatement of the old class is on an owner card (keep both / retire / restate at q = 1); no statement changed.
