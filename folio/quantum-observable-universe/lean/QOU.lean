@@ -323,6 +323,7 @@ import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import HeckeTemperleyLieb.SchurInvariantFormProportional
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import HeckeTemperleyLieb.SelfConjugateRowCap
+import HeckeTemperleyLieb.SeminormalEnd
 import HeckeTemperleyLieb.SeminormalInequivalence
 import HeckeTemperleyLieb.SeminormalParamAnchorReal
 import HeckeTemperleyLieb.SpechtAbsolutelyIrreducible
