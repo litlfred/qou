@@ -118,3 +118,17 @@ q-dependent (16.2 at q = 1.1, 8.8 at q = 1.2), so it is not robust and is not se
 (1 − p)ⁿ, so each extra direction is one more 1/ħ.
 Diagnostic only (a fit, never a result): the volume rule would need q_τ = 1.0302 for the τ,
 log q_τ / log q0 = 0.285.
+
+## Post-hoc observation (NOT preregistered; recorded at the owner's request, 2026-12-15)
+Found after the length-scale run, by looking at the measured ratio, so it is not a test of
+anything. Keep S1's extra 1/ħ but weight by the connector trace instead of the volume. The traces
+are proved: tr ρ(x e⁻¹) = tr(R^k L) = k + 2, so μ gives 3 and τ gives 5 (`layer_tau_trace`). Then
+m_τ/m_μ = (5/3)/ħ_q = 16.8211 at the production q0. PDG 2024 gives 16.81769 ± 0.00085, so the
+miss is +205 ppm (4.0 σ). Equivalently, the τ "volume" S1 would need is 3.3826, and
+(5/3)·Vol(4₁) = 3.3831. Against it:
+- it is post hoc;
+- it is 4 σ off, far outside σ_pred ≤ σ_exp/100;
+- it fails for the electron (g = 1, k = −1, trace 1, giving m_e/m_e ≈ 6.8);
+- neither the extra 1/ħ nor the constant Vol(4₁)/3 is derived.
+Status: an observation only. A derivation of the extra direction would have to come first, and
+be preregistered, before this could be tested.
