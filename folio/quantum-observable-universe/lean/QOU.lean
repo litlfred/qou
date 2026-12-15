@@ -2957,6 +2957,8 @@ import QOU.Transcendental.FccMadelung.FillingInvSum
 import QOU.Transcendental.FccMadelung.FillingPartialCount
 import QOU.Transcendental.FccMadelung.FillingRadius
 import QOU.Transcendental.FccMadelung.MadelungAssembly
+import QOU.Transcendental.FccMadelung.SurfaceFarField
+import QOU.Transcendental.FccMadelung.SurfaceNearField
 import QOU.Transcendental.FieldWithOneElement.ProjectiveLineZeta
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
