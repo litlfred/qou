@@ -3,6 +3,7 @@
   "records": [
     "affine-causal-cone.provenance.json",
     "braid-closure-electron.provenance.json",
+    "bring-tessellation-at-branch-point.provenance.json",
     "facet-split-net-depth2.provenance.json",
     "jet-tower.provenance.json",
     "knot-in-exceptional-divisor.provenance.json",

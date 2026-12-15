@@ -144,6 +144,35 @@
       "mirrors": []
     },
     {
+      "ref": "sim:bring-branch-point",
+      "title": "Bring's tessellation at a branch point",
+      "page": "simulators/bring_branch_point.html",
+      "block": "folio/quantum-observable-universe/brings-surface/bring-branch-point-sim.ts",
+      "uses": [
+        "rem:brings-smoothness",
+        "def:brings-surface"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The {5,4} tiling centred at an edge midpoint, with the characteristic triangles",
+          "params": {
+            "tri": "1"
+          }
+        }
+      ],
+      "url": "simulators/bring_branch_point.html?tri=1",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/bring_branch_point/bring_branch_point.py"
+      ]
+    },
+    {
       "ref": "sim:brings-surface",
       "title": "Bring's Surface Simulator",
       "page": "simulators/brings_surface.html",
