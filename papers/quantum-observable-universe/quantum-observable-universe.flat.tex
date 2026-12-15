@@ -338,7 +338,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/fef0cb990c7349ed3806e96e267618e8aa763701}{\texttt{fef0cb990}})}
+\date{2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/81deecf7aadf89d43e20b121b4d40780b89f482d}{\texttt{81deecf7a}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -357,7 +357,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/fef0cb990c7349ed3806e96e267618e8aa763701}{\texttt{fef0cb990}})}
+{\large 2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/81deecf7aadf89d43e20b121b4d40780b89f482d}{\texttt{81deecf7a}})}
 \end{center}
 
 \vspace{0.8em}
@@ -24175,7 +24175,7 @@ isotopes. $\square$
 \begin{conjecture}[{JSJ additivity of nucleon braids}]
   \label{conj:jsj-decomposition-linearity}
   \blockannot[spec]{conj:jsj-decomposition-linearity}{QOU.BraidsKnots.JSJ_volume_additivity}{quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.md}
-  \uses{def:atom-knot, prop:thurston-volume-additivity}
+  \uses{def:atom-knot, prop:thurston-volume-additivity, prop:per-nucleon-shift-additive-linearity}
 \emph{Let $\mathcal{K}(Z, N)$ denote the atomic knot complement of an isotope with $Z$ protons and $N$ neutrons (\hyperref[def:atom-knot]{atom knot}). The inter-nucleon braids form essential tori, the complement decomposes under the Jaco--Shalen--Johannson (JSJ) decomposition into $Z$ proton-block pieces and $N$ neutron-block pieces with isotope-independent volume quanta $\mathrm{Vol}_p$ and $\mathrm{Vol}_n$, and consequently}
 
 \[
@@ -24185,6 +24185,13 @@ isotopes. $\square$
 Additivity of hyperbolic volume over the pieces of the geometric decomposition along essential tori is a theorem of $3$-manifold topology (Thurston). The conjectural content therefore lies entirely in the decomposition hypothesis: that the atomic knot complement JSJ-decomposes along the inter-nucleon tori into exactly $Z$ \refterm{categorical-proton}{proton} and $N$ \refterm{categorical-neutron}{neutron} hyperbolic pieces, each carrying an isotope-independent volume quantum.
 
 If the decomposition hypothesis holds, the linearity persists in the macroscopic topological limit: as the crossing number of a heavy-isotope knot grows large (crossing numbers well beyond $10^3$), the total volume tracks the linear JSJ sum rather than exhibiting nonlinear growth. This scaling consequence would provide a structural backstop for extrapolating nucleon volumes to heavy \refterm{isotope-knot}{isotopes}; it is heuristic exactly to the extent that the decomposition hypothesis is open.
+
+\textbf{What is proved, on the trace.} The Markov trace of the atom word is a product over its pieces,
+
+\[
+  \mathrm{tr}_M W(Z, N) \;=\; \prod_{\text{bonds}} (z + d_k)\cdot P_p^{\,Z}\, P_n^{\,N},
+\]
+with one factor for each nucleon and one for each bond, so every order of vanishing of the trace is exactly affine in $(Z, N)$ (\hyperref[prop:per-nucleon-shift-additive-linearity]{per-nucleon additivity of the pole order}). This is the algebraic shadow of the connected-sum splitting: for genuine braids on separate strand windows joined by one crossing, the HOMFLY value is multiplicative in the same way. The volume statement above does not follow from it. In the production word every nucleon block contains two averaged letters $(\sigma + \sigma^{-1})/2$, which are Hecke elements and not braids, so the atom word has no single closure and $\mathcal{K}(Z, N)$ is not yet a well-defined link complement; the volume claim stays conjectural until it is restated on a braid.
 \end{conjecture}
 
 \begin{definition}[{Stable atom (Frobenius positivity of the normal form)}]
@@ -45402,62 +45409,53 @@ If it holds, the atomic Markov trace need not be recomputed at full strand count
 \phantomsection\label{sec:spectral-sequence-chirality-confinement-per-nucleon-shift-preamble}
 When a single nucleon strand is adjoined to an $A$-nucleon braid via the inclusion $H_A(q) \hookrightarrow H_{A+1}(q)$, the \refterm{groebner-shirshov-basis}{Gröbner–Shirshov} normal form increments by a bounded Coset representative. This section proves the additive linearity of the per-nucleon shift across the \refterm{spectral-sequence}{spectral sequence}, states strong duality for the finite-dimensional LP as a hypothesis, and proves that \refterm{frobenius-pairing}{Frobenius} self-duality on transpose partitions $\lambda \leftrightarrow \lambda'$ pairs conjugate bound-state channels while the exterior-square Borromean representation enforces three-strand colour confinement.
 
-\begin{conjecture}[{Per-new-nucleon additive linearity: $\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering}]
-  \label{conj:per-nucleon-shift-additive-linearity}
-  \blockannot[spec]{conj:per-nucleon-shift-additive-linearity}{QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity}{quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity.md}
+\begin{proposition}[{Per-nucleon additivity of the pole order of the atom trace: $12Z + 20N + 14$ in $u$}]
+  \label{prop:per-nucleon-shift-additive-linearity}
+  \blockannot[compiled]{prop:per-nucleon-shift-additive-linearity}{QOU.MassTheory.AtomTracePoleOrder}{quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity.md}
   \uses{prop:alpha-shift-torus-knot}
-The atomic Markov-trace denominator shift exponent of the canonical atomic braid (pppnnn ordering) obeys the additive recurrence*
+\emph{Let $W(Z, N)$ be the atom word with $Z \geq 1$ protons followed by $N \geq 1$ neutrons, in the production layout: nucleon blocks on strands $3k, 3k+1, 3k+2$, joined by the bond letters $\sigma_{3k+2} + d_k$ with $d = 0$ between protons, $d_{pn} =\allowbreak{} -h\,(\tfrac12 -\allowbreak{} \tfrac{\delta}{4})$ at the interface and $d = -h$ between neutrons. Then for every additive valuation $v$ of the ground ring,}
 
 \[
-  \mathrm{shift}(Z+1, N) \;-\; \mathrm{shift}(Z, N) \;=\; 18,
-  \qquad
-  \mathrm{shift}(Z, N+1) \;-\; \mathrm{shift}(Z, N) \;=\; 21,
+  v\bigl(\mathrm{tr}_M W(Z, N)\bigr)
+  \;=\; Z\,\bigl(v(P_p) + v(z)\bigr) \;+\; N\,\bigl(v(P_n) + v(z - h)\bigr) \;+\; \bigl(v(z + d_{pn}) - v(z) - v(z - h)\bigr),
 \]
 
-\emph{for all $(Z, N)$ with $A = Z + N \geq 2$, and hence, with base case $\mathrm{shift}(1, 1) = 40$,}
+\emph{where $P_p$ and $P_n$ are the traces of the proton and neutron words on three strands, whose averaged letters are $\sigma - h/2$. In particular, at the Markov parameter $z = q^3/(q^2+1)$ with $h = q - q^{-1}$, $\delta = (q-1)^2(1 - q^{-4})/3$ and $q = u^2$, the pole order of $\mathrm{tr}_M W(Z, N)$ at $u = 0$ is}
 
 \[
-  \mathrm{shift}(Z, N) \;=\; 18Z + 21N + 1.
+  \mathrm{ord}^{\mathrm{pole}}_{u=0}\, \mathrm{tr}_M W(Z, N) \;=\; 12Z + 20N + 14 .
 \]
 
-\textbf{Evidence.} The closed form follows from the two increments by induction on $Z$ and $N$ from the base case $40 = 18 + 21 + 1$, so the content of the conjecture is the increments. Both are exact for the computed transitions up to $A = 6$ (deuteron through ${}^6$Li). Two values are established by exact symbolic Hoefsmit pole-order computation: for the proton, $\mathrm{ord}_{u=0}\,\mathrm{tr}_M(\mathcal{B}_p) =\allowbreak{} 19 =\allowbreak{} 18 +\allowbreak{} 1$; for the deuteron, the per-term orders $\mathrm{ord}_{u=0}(y_\lambda \chi^\lambda)$ in $H_6(q)$ have a unique maximum $40$ at $\lambda = (4,1,1)$, so no cancellation can lower it and $\mathrm{ord}_{u=0}\,\mathrm{tr}_M(\beta_D) =\allowbreak{} 40$. A proof for all $(Z, N)$ needs a general argument for the $u = 0$ pole order of $\mathrm{tr}_M$ when one nucleon block is appended, including that the leading term does not cancel. Each new nucleon adds $12$ generators to the braid word, so the increments correspond to pole increments of $9$ and $10.5$, that is cancellations of $3$ and $1.5$ against the generator count; these cancellation counts are observed, not derived.
-\end{conjecture}
+Adding a proton raises the pole order by $12$ and adding a neutron raises it by $20$, whatever the host nucleus. The exact symbolic traces at $(Z, N) = (1,1), (2,1), (1,2), (2,2)$ have pole orders $46, 58, 66, 78$ in $u$, as the formula gives.
+\end{proposition}
 
-\begin{table}[htbp]
-  \centering
-  \caption{Per-proton and per-neutron generator-count increments and normal-form pole shifts}
-  \label{tbl:per-nucleon-shift-additive-linearity-table2-data}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l r r r r r}
-\toprule
- & $\Delta\sigma$ & $\Delta\sigma^{-1}$ & $\Delta\mathrm{avg}$ & $\Delta\mathrm{total}$ & $\Delta\mathrm{shift}$ \\
-\midrule
-+\refterm{categorical-proton}{proton} & $+7$ & $+3$ & $+2$ & $+12$ & $+18$ \\
-+\refterm{categorical-neutron}{neutron} & $+5$ & $+5$ & $+2$ & $+12$ & $+21$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
+\begin{proof}[{Proof of the per-nucleon additivity of the pole order}]
+  \label{prf:per-nucleon-shift-additive-linearity}
+  \blockannot[drafted]{prf:per-nucleon-shift-additive-linearity}{}{quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity-proof.md}
+  \uses{prop:per-nucleon-shift-additive-linearity}
+The point is that the trace of the atom word is a \emph{product}, not a sum, so its order at a point is a sum of orders and nothing can cancel.
 
-\begin{table}[htbp]
-  \centering
-  \caption{Closed-form pole-order shifts $18Z + 21N + 1$ versus recursive Markov-peel evaluations}
-  \label{tbl:per-nucleon-shift-additive-linearity-table1-data}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l r r}
-\toprule
-(Z, N) & atom & shift (closed form) & shift (markov\_peel) \\
-\midrule
-(1, 1) & D & 40 & 40 ✓ \\
-(1, 2) & T & 61 & 61 ✓ \\
-(2, 1) & ${}^{3}$He & 58 & 58 ✓ \\
-(2, 2) & ${}^{4}$He & 79 & 79 ✓ \\
-(3, 2) & ${}^{5}$Li & 97 & 97 ✓ \\
-(3, 3) & ${}^{6}$Li & 118 & 118 ✓ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
+\textbf{The trace is a product.} On any Markov trace on a braided tower, a word whose blocks sit in consecutive strand windows has trace equal to the product of the block traces, each block read on strands $0, 1, 2$; this is the disjoint-block law of the Ocneanu trace, proved from the three Hecke relations. A bond letter $\sigma_{3k+2} + d_k$ between two windows contributes the scalar $z + d_k$, by the Markov property. Together these give
+
+\[
+  \mathrm{tr}_M W \;=\; \prod_{\text{bonds}} (z + d_k)\cdot P_p^{\,Z}\, P_n^{\,N}
+\]
+
+(Lean \texttt{Atom\allowbreak{}Trace\allowbreak{}Factorisation.\allowbreak{}tr\_\allowbreak{}atom\allowbreak{}Word}).
+
+\textbf{Orders add.} An additive valuation satisfies $v(xy) = v(x) + v(y)$, so $v(\mathrm{tr}_M W) =\allowbreak{} \sum_k v(z +\allowbreak{} d_k) +\allowbreak{} Z\,v(P_p) +\allowbreak{} N\,v(P_n)$ (Lean \texttt{v\_\allowbreak{}tr\_\allowbreak{}atom\allowbreak{}Word}). In the ordering with all protons first there are $Z - 1$ proton–proton bonds, one proton–neutron bond and $N - 1$ neutron–neutron bonds; collecting terms gives the displayed affine formula (Lean \texttt{v\_\allowbreak{}tr\_\allowbreak{}atom\allowbreak{}Word\_\allowbreak{}canonical}), and adding one nucleon changes the order by $v(P_p) + v(z)$ or $v(P_n) + v(z - h)$ independently of the rest (Lean \texttt{v\_\allowbreak{}tr\_\allowbreak{}atom\allowbreak{}Word\_\allowbreak{}canonical\_\allowbreak{}succ\_\allowbreak{}left}, \texttt{\_\allowbreak{}succ\_\allowbreak{}right}). This is why no argument about a leading term is needed: there is no sum whose leading parts could cancel.
+
+\textbf{The five orders in convention D.} Take $v = \mathrm{ord}_{q=0}$ on $\mathbb{Q}(q)$. Each factor is a power of $q$ times a quotient of polynomials with non-zero constant terms, and the power is its order:
+
+\begin{itemize}
+  \item $P_p =\allowbreak{} (q^4+\allowbreak{}1)(q^{18} -\allowbreak{} \dots +\allowbreak{} 3q^2 -\allowbreak{} 1)\,/\,4q^9(q^2+\allowbreak{}1)^2$ and $P_n =\allowbreak{} (q^4+\allowbreak{}1)(q^{14} -\allowbreak{} \dots +\allowbreak{} 3q^2 -\allowbreak{} 1)\,/\,4q^9$ (Lean \texttt{proton\allowbreak{}Poly\_\allowbreak{}convention\allowbreak{}D}, \texttt{neutron\allowbreak{}Poly\_\allowbreak{}convention\allowbreak{}D}): order $-9$ each;
+  \item $z = q^3/(q^2+1)$: order $3$;
+  \item $z - h = 1/\bigl(q(q^2+1)\bigr)$ (Lean \texttt{bond\_\allowbreak{}nn\_\allowbreak{}convention\allowbreak{}D}): order $-1$;
+  \item $z +\allowbreak{} d_{pn} =\allowbreak{} (q^{10} -\allowbreak{} 2q^9 +\allowbreak{} \dots -\allowbreak{} 2q +\allowbreak{} 1)/\bigl(12 q^5 (q^2+\allowbreak{}1)\bigr)$ (Lean \texttt{bond\_\allowbreak{}pn\_\allowbreak{}convention\allowbreak{}D}): order $-5$.
+\end{itemize}
+
+So $\mathrm{ord}_{q=0}\,\mathrm{tr}_M W =\allowbreak{} Z(-9 +\allowbreak{} 3) +\allowbreak{} N(-9 -\allowbreak{} 1) +\allowbreak{} (-5 -\allowbreak{} 3 +\allowbreak{} 1) =\allowbreak{} -(6Z +\allowbreak{} 10N +\allowbreak{} 7)$. Since $q = u^2$, the order in $u$ is twice that, and the pole order at $u = 0$ is $12Z + 20N + 14$. $\blacksquare$
+\end{proof}
 
 \begin{conjecture}[{Confinement → NF-structure forcing: $\mathrm{shift}_{\mathrm{NF}}(\beta_1 \star I \star \beta_2) = \alpha_{\mathrm{shift}}(I) + \Delta$ with $|\Delta|$ bounded by the LP duality gap}]
   \label{conj:confinement-nf-structure-forcing}
@@ -51521,16 +51519,18 @@ The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by its
   \;=\;
   W_{\mathrm{sym}} \cdot q^{2m+1}
   \;+\;
-  W_{\mathrm{std}} \cdot (z \cdot a_{2m+1} + b_{2m+1})
+  W_{\mathrm{std}} \cdot (a_{2m+1}\, h + 2\, b_{2m+1})
   \;+\;
   W_{\mathrm{alt}} \cdot (-q^{-1})^{2m+1},
 \]
 
-\emph{where $W_\lambda$ are the $H_3$ Plancherel weights and $(a_{2m+1}, b_{2m+1})$ are the Hecke recursion coefficients.}
+\emph{where $W_\lambda$ are the $H_3$ Plancherel weights, $(a_{2m+1}, b_{2m+1})$ are the Hecke recursion coefficients of $\sigma_1^{2m+1} =\allowbreak{} a_{2m+1}\sigma_1 +\allowbreak{} b_{2m+1}$, and $h = q - q^{-1}$.}
+
+The three terms are the characters of $\sigma_1^{2m+1}$ on the three $H_3$ blocks. In Young's seminormal basis (hoefsmit1974) $\sigma_1$ acts diagonally, by $q$ on a tableau with $1, 2$ in one row and by $-q^{-1}$ with $1, 2$ in one column; the block $(2,1)$ has one tableau of each kind, so its character is $q^{2m+1} + (-q^{-1})^{2m+1}$, and since both eigenvalues are roots of $x^2 = hx + 1$ this equals $a_{2m+1} h + 2 b_{2m+1}$ (Lean \texttt{chi\_\allowbreak{}std\_\allowbreak{}pow}).
 
 The framework embeds nucleons on the Bring surface via 3 quark color tubes. The lepton embedding utilizes the 3 $H_3$ Wedderburn channels. Both configurations project 3-fold \refterm{aether} representations into single observables. The $H_3$ evaluation satisfies the cohomological discipline linking 3 calibration inputs to 3 Wedderburn channels.
 
-Evaluating the \refterm{electron-knot}{electron} $\sigma_1^3$ recovers the calibration $\hat V_e^{\mathrm{full}} \approx\allowbreak{} 0.586$. The tau candidate $T(2,7)$ forces $\hat V > q_0$, breaching the $\mathrm{Li}_2^q$ convergence radius and diverging. The lepton mass evaluation requires the Higgs coupling resolution.
+Evaluating the \refterm{electron-knot}{electron} $\sigma_1^3$ gives $\hat V_e^{\mathrm{full}} \approx\allowbreak{} 0.524$ at the proton pin $q_0$. The tau candidate $T(2,7)$ gives $\hat V \approx 1.314 > q_0$, breaching the $\mathrm{Li}_2^q$ convergence radius and diverging. The lepton mass evaluation requires the Higgs coupling resolution.
 \end{conjecture}
 
 \begin{conjecture}[{Canonical lepton-mass-tower factor $\xi_m = [2m-1]_q \cdot [m]_q / [2m]_q$}]
@@ -97679,7 +97679,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:per-braid-mass-tower]{conj} & Per-braid mass tower & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.PerBraidMassTower/QOU.BraidKnot.perBraidMassTower}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}per\allowbreak{}Braid\allowbreak{}Mass\allowbreak{}Tower}} \\
 \hyperref[prop:selection-rule-anchors-c1-c3]{prop} & Per-component selection rule $\frac{1}{c+1}\sum_{\lambda\vdash c+1} \dim_q V_\lambda$ at c=1, c=3 & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.SelectionRuleAnchorsC1C3/QOU.Mass.selection_rule_c3_anchor_derived}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}selection\_\allowbreak{}rule\_\allowbreak{}c3\_\allowbreak{}anchor\_\allowbreak{}derived}} \\
 \hyperref[prop:selection-rule-c2-prediction]{prop} & Per-component selection rule at c=2: $\mathrm{lw}(2) = (q+1)^2/(3q)$ & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.SelectionRuleC2Prediction/QOU.Mass.selection_rule_c2_prediction_derived}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}selection\_\allowbreak{}rule\_\allowbreak{}c2\_\allowbreak{}prediction\_\allowbreak{}derived}} \\
-\hyperref[conj:per-nucleon-shift-additive-linearity]{conj} & Per-new-nucleon additive linearity: $\mathrm{shift}(Z, N) =\allowbreak{} 18Z +\allowbreak{} 21N +\allowbreak{} 1$ on canonical pppnnn ordering & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}per\_\allowbreak{}nucleon\_\allowbreak{}shift\_\allowbreak{}additive\_\allowbreak{}linearity}} \\
+\hyperref[prop:per-nucleon-shift-additive-linearity]{prop} & Per-nucleon additivity of the pole order of the atom trace: $12Z + 20N + 14$ in $u$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.AtomTracePoleOrder}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Atom\allowbreak{}Trace\allowbreak{}Pole\allowbreak{}Order}} \\
 \hyperref[prop:q-heat-kernel-peter-weyl]{prop} & Peter--Weyl decomposition of the $q$-heat kernel (archimedean) & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.QHeatKernelPeterWeyl/QOU.qHeatKernel_reebLaplacian_block_eigenvalue}{\texttt{QOU.\allowbreak{}q\allowbreak{}Heat\allowbreak{}Kernel\_\allowbreak{}reeb\allowbreak{}Laplacian\_\allowbreak{}block\_\allowbreak{}eigenvalue}} \\
 \hyperref[def:phase-transition-boundary]{def} & Phase transitions as $S^3$ boundary actions & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.PhaseTransitionBoundary/QOU.Information.gasLiquidCriticalTemp}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}gas\allowbreak{}Liquid\allowbreak{}Critical\allowbreak{}Temp}} \\
 \hyperref[prop:phase-boundary-variety]{prop} & Phase-boundary variety $\mathcal{B}$ is Zariski-closed and measure-zero & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.PhaseBoundaryVariety/QOU.BraidKnot.PhaseBoundaryVariety}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Phase\allowbreak{}Boundary\allowbreak{}Variety}} \\
