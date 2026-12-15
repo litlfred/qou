@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "effcf11240bd",
+          "ts": "8913aedf34b8",
+          "lean": "e80a4e3175f9",
+          "lean_statement": "032a5eefa800"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-knot-detection-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:05:27.404Z",
+        "reviewed_sha": "5f0177a3e5f55aae22a948fdb5b9bb23a8cd1cf9",
+        "evidence": "Diff ae0382c05f8..5f0177a3e5f only adds n>=2 to the statement, an s_{i-1}/N=n-1 index note to proof and Lean docstring, and \\cite{jones1987} for y_lambda != 0; Lean compiles (exit 0, no sorry).",
+        "notes": "Checked git diff of the block, -proof.md and KnotClosureDetection.lean: 4 changed lines, all addressing the three prior notes, no mathematical change; Lean change is docstring only; jones1987 present in references.bib; lean -DautoImplicit=false -s 65536 exit 0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:05:27.404Z"
+}
