@@ -219,3 +219,7 @@ Bond: 7 scrapped with notes (19jc, c6gx, 5d6k, q7ga, 8r6b, 4g4a, kj4v), 8 re-sco
 - Orphan stale-q₀ witnesses: readers check finds live code readers for several; not retiring blindly.
 - 2026-12-15 14:20Z thread "Formalise the finite-algebra cited results": qou-1cyn → PR #14722 (Plancherel weights of H_n(q), n!-multiplied form). Three PRs with the merge steward: #14654, #14674, #14722.
 - 2026-12-15 13:30Z card-1 'Strengthen seven weak Lean proofs' (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgK8Tzxa9zeKL7VG7wxRxRB4): 3 of 7 already done on main (5bu4, 943y completed; 7a1y ring-first part done, Dolbeault proposition left todo for a card). PRs to merge steward: #14649 (dfkl, bs4b), #14667 (c3k0), #14677 (wlqv). KG + strangler clean; independent agreement reviews recorded.
+
+## 2026-12-15 — Lane 2 (Lean infra) update, PR #14681 head ce00cdb20
+- Done this lane: qou-x7wk completed; qou-vspi tranche (Reeb vector, contact forms on manifolds, pullback, ℝ³ example); qou-jvua tranche 3 (k-tensor bundle, C^n sections). Gates: strangler-ratchet-diff clean (14), KG-UPDATE PASS. Handed to merge steward.
+- Not started, needs a large Mathlib build-out or owner input: qou-pan0 (spectral sequences absent from Mathlib), qou-533j (retirement needs owner consent), qou-3fxj / qou-tx5g (citation vs formalisation choice), qou-tmeq, qou-oilr, qou-6ers (research-size gaps). Left as todo, unclaimed.
