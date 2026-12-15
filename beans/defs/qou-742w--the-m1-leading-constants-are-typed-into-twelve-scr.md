@@ -2,7 +2,7 @@
 # qou-742w
 $schema: bean/1.0.0
 title: The M1 leading constants are typed into twelve scripts, not imported
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -213,3 +213,6 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8253, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-07: "measure(qou-742w, qou-3f7a, qou-9ies): the closed form decided, a false positive that inverts a bean, and a check that c"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-15 — completed (round 3 slice 01, thread "Probe lattice stiffness and anisotropy")
+Re-measured on main 13a638a0c2. The shared module exists: computations/deltalambda/_m1_io_constants.py (ba640e162a) holds M_INF, SIG_RATIO_INF and RHO_INF once, and 13 deltalambda scripts import it. The literal survives only in rho_inf_closed_form_resolvability.py:58 (RHO_LITERAL, deliberately compared against 2 sqrt6/5) and in docstrings; neither is a retyped copy.

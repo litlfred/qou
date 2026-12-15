@@ -2,7 +2,7 @@
 # qou-epxx
 $schema: bean/1.0.0
 title: 'raw-float64 drain: two float() casts on full-precision inputs — q0_proton in bn_minus_bp_brane_tower_parity_probe (~44 digits lost) and CAL-1 m_e + AME_B in atom_vhyp_bar_trace_test (~2e-17, in the arithmetic not just the witness)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -506,3 +506,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8332, closed o
 
 ## 2026-12-15: state on main (milestone drain, round 2)
 Both source fixes are on main (PR #7457, be07fbd97f), so nothing is left to drain as a pure precision increase. The remaining work is a re-run that moves numbers, not precision. Re-running `computations/probes/bn_minus_bp_brane_tower_parity_probe.py` on main 1292118838 (243 s) does write q0_proton with full digits, but it also changes the exact rational coefficients (for example "1": "1/2" -> "10", "2": "3/8" -> "-3/8") and FAILS its own assertion `n3_reproduces_proved_closed_forms_and_canonical_bar_odd`. The witness was not committed. Its committed copy is dated 2026-07-18; atom-vhyp-bar-trace-test's is dated 2026-06-22 and is self-stale (scriptHash e0fae8252fd6 vs live 26d245ee9ab2). Both re-runs move to the re-run card (card R, convention-D group).
+
+## 2026-12-15 — completed (round 3 slice 01, thread "Probe lattice stiffness and anisotropy")
+Re-measured on main 13a638a0c2. Both casts are gone (ba640e162a, 2026-12-09): bn_minus_bp_brane_tower_parity_probe.py:252 and atom_vhyp_bar_trace_test.py:53 now carry "NO float() HERE / ON THESE THREE" comments and keep the inputs as mpf. The one float(q) left in atom_vhyp_bar_trace_test.py:77 feeds the native y_lambda API, which takes a float; it is not one of the two sites this bean names.
