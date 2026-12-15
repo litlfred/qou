@@ -2,7 +2,7 @@
 
 Preregistration: [`PREREGISTRATION.md`](PREREGISTRATION.md), pushed in a199edc2d before any code.
 Scripts: [`sitesum.py`](sitesum.py), [`radii_probe.py`](radii_probe.py) (output [`radii.out.txt`](radii.out.txt),
-witness `site-radii.witness.json`), [`compensation_arm.py`](compensation_arm.py) (`compensation-*.json`).
+witness `site-radii.witness.json`), `compensation_arm.py` (`compensation-*.json`). That script and its outputs stay on branch `claude/coulomb-site-sum-radii-2026-12-14` (commit eef3eb654) and are not on main: its isobar refit is a least-squares regression against AME, which the nonexact-compute ratchet does not admit without an owner card. Its numbers are quoted below as diagnostics.
 Comparison data: Angeli–Marinova 2013, 905 ground-state radii with Z ≥ 2 (SHA-256 in the witness; the file
 is not committed). Nothing is wired, nothing is fitted, and no measured value enters a model number or a proof.
 

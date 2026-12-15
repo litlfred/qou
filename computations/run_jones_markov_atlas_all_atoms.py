@@ -71,11 +71,22 @@ from codata_constants import M_E_MEV  # noqa: E402  (drain qou-7ot6-a)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-q0_mpf = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
-q0_f64 = float(q0_mpf)
+# Exact-arithmetic port (issue #14781): q0 is the proton pin (owner ruling
+# 2026-11-28) read through q_parameter (via the atlas module); the atlas
+# is the closed-form convention-D weights with MPFR characters, and every
+# value below is an mpf. QOU_Q0_ANCHOR=muon switches the pin.
+from pyhecke_jones_markov_atlas import Q0_STR, DPS  # noqa: E402
+q0_mpf = mp.mpf(Q0_STR)
 h_mpf = q0_mpf - 1 / q0_mpf
-h_f64 = float(h_mpf)
+
+
+def _s(x, n=10) -> str:
+    return mp.nstr(x, n)
+
+
+def _out(x) -> str:
+    """An mpf for the witness, at the output precision."""
+    return mp.nstr(x, DPS - 10)
 
 # Closed-form Borromean Markov trace
 def tr_M_borromean(h_val):
@@ -85,22 +96,22 @@ def tr_M_borromean(h_val):
     h6 = h4 * h2
     return (4 + h2 - 3 * h4 - h6) / (h2 + 4)
 
-TR_M_BOR = float(tr_M_borromean(mp.mpf(h_f64)))
+TR_M_BOR = tr_M_borromean(h_mpf)
 
 # Constants
-M_E = float(M_E_MEV)  # registry (was the truncated literal 0.510998950)
-VOL_BOR = float(8 * mp.catalan)
+M_E = mp.mpf(M_E_MEV)  # registry (was the truncated literal 0.510998950)
+VOL_BOR = 8 * mp.catalan
 
 # AME binding energies
 B_AME = {
-    "2H":   float(AME_B_DEUTERON_MEV_VALIDATION),
-    "3H":   float(AME_B_TRITIUM_MEV_VALIDATION),
-    "3He":  float(AME_B_HE3_MEV_VALIDATION),
-    "4He": float(AME_B_HE4_MEV_VALIDATION),
-    "5Li": _NI.AME2020_B_Li5_MEV,
-    "6Li": float(AME_B_LI6_MEV_VALIDATION),
-    "7Li": _NI.AME2020_B_Li7_MEV,
-    "8Be": _NI.AME2020_B_Be8_MEV,
+    "2H":   mp.mpf(AME_B_DEUTERON_MEV_VALIDATION),
+    "3H":   mp.mpf(AME_B_TRITIUM_MEV_VALIDATION),
+    "3He":  mp.mpf(AME_B_HE3_MEV_VALIDATION),
+    "4He": mp.mpf(AME_B_HE4_MEV_VALIDATION),
+    "5Li": mp.mpf(_NI.AME2020_B_Li5_MEV),
+    "6Li": mp.mpf(AME_B_LI6_MEV_VALIDATION),
+    "7Li": mp.mpf(_NI.AME2020_B_Li7_MEV),
+    "8Be": mp.mpf(_NI.AME2020_B_Be8_MEV),
 }
 
 # Atoms in (sym, A, Z, N) tuples — A ≤ 8 only
@@ -147,8 +158,8 @@ def main() -> int:
     atoms = ATOMS + (ATOMS_HEAVY if args.full else [])
     print("=" * 110)
     print(f"Jones-Markov atlas — {'ALL ATOMS' if args.full else 'LIGHT ATOMS A ≤ 4'}")
-    print(f"  q_0 = {q0_f64:.10f}  h = {h_f64:.10f}")
-    print(f"  tr_M(β_𝓑_3) closed form at q_0 = {TR_M_BOR:.10f}")
+    print(f"  q_0 = {_s(q0_mpf, 12)}  h = {_s(h_mpf, 12)}")
+    print(f"  tr_M(β_𝓑_3) closed form at q_0 = {_s(TR_M_BOR, 12)}")
     print("=" * 110)
     print()
 
@@ -158,11 +169,10 @@ def main() -> int:
         n = 3 * A
         print(f"━━ {sym} (A={A}, Z={Z}, N={N}, H_{n}) ━━")
         t0 = time.time()
-        atlas = solve_jones_markov_h_n(n, q=q0_f64, verbose=False)
+        atlas = solve_jones_markov_h_n(n, q=Q0_STR, verbose=False)
         atlas_elapsed = time.time() - t0
         print(f"  H_{n} atlas: {atlas['num_partitions']} partitions, "
-              f"cond={atlas['condition_number']:.2e}, "
-              f"Σy·dim={atlas['sum_y_dim']:.6f}, "
+              f"closed form, Σy·dim={_s(atlas['sum_y_dim'], 15)}, "
               f"solved in {atlas_elapsed:.2f}s")
 
         # Compute tr_M(β_atom) via atlas
@@ -173,9 +183,9 @@ def main() -> int:
         # Verify against multiplicative formula
         tr_M_mult = TR_M_BOR ** A
         agreement = abs(tr_M_atom - tr_M_mult)
-        print(f"  tr_M(β_{sym}) via atlas      = {tr_M_atom:.10f}  ({tr_M_elapsed:.2f}s)")
-        print(f"  tr_M(β_𝓑_3)^A multiplicative = {tr_M_mult:.10f}")
-        print(f"  agreement (|atlas - mult|)   = {agreement:.2e}")
+        print(f"  tr_M(β_{sym}) via atlas      = {_s(tr_M_atom, 12)}  ({tr_M_elapsed:.2f}s)")
+        print(f"  tr_M(β_𝓑_3)^A multiplicative = {_s(tr_M_mult, 12)}")
+        print(f"  agreement (|atlas - mult|)   = {_s(agreement, 3)}")
 
         # Compute candidate B values
         b_ame = B_AME[sym]
@@ -187,29 +197,29 @@ def main() -> int:
         diff_atlas = (B_atlas - b_ame) / b_ame * 100
         diff_atlas_no = (B_atlas_no_factor - b_ame) / b_ame * 100
 
-        print(f"  B_AME({sym})           = {b_ame:.4f} MeV")
-        print(f"  B_prod (2·m_e·A·8G)   = {B_prod:.4f} MeV  ({diff_prod:+.4f}%)")
-        print(f"  B_prod · tr_M(β_{sym})  = {B_atlas:.4f} MeV  ({diff_atlas:+.4f}%)")
-        print(f"  m_e·A·8G · tr_M(β_{sym}) = {B_atlas_no_factor:.4f} MeV  ({diff_atlas_no:+.4f}%)")
+        print(f"  B_AME({sym})           = {_s(b_ame, 8)} MeV")
+        print(f"  B_prod (2·m_e·A·8G)   = {_s(B_prod, 8)} MeV  ({_s(diff_prod, 5)}%)")
+        print(f"  B_prod · tr_M(β_{sym})  = {_s(B_atlas, 8)} MeV  ({_s(diff_atlas, 5)}%)")
+        print(f"  m_e·A·8G · tr_M(β_{sym}) = {_s(B_atlas_no_factor, 8)} MeV  ({_s(diff_atlas_no, 5)}%)")
         print()
 
         summary.append({
             "atom": sym, "A": A, "Z": Z, "N": N,
             "n_strands": n,
             "num_partitions": atlas["num_partitions"],
-            "condition_number": atlas["condition_number"],
-            "sum_y_dim": atlas["sum_y_dim"],
-            "atlas_elapsed": atlas_elapsed,
-            "tr_M_via_atlas": float(tr_M_atom),
-            "tr_M_multiplicative": float(tr_M_mult),
-            "agreement": float(agreement),
-            "B_AME_MeV": b_ame,
-            "B_prod_MeV": float(B_prod),
-            "B_prod_with_tr_M_correction_MeV": float(B_atlas),
-            "B_no_factor_MeV": float(B_atlas_no_factor),
-            "diff_prod_pct": float(diff_prod),
-            "diff_atlas_pct": float(diff_atlas),
-            "diff_no_factor_pct": float(diff_atlas_no),
+            "atlas_method": atlas["method"],
+            "sum_y_dim": _out(atlas["sum_y_dim"]),
+            "atlas_elapsed_ms": int(atlas_elapsed * 1000),
+            "tr_M_via_atlas": _out(tr_M_atom),
+            "tr_M_multiplicative": _out(tr_M_mult),
+            "agreement": mp.nstr(agreement, 5),
+            "B_AME_MeV": mp.nstr(b_ame, 15),
+            "B_prod_MeV": _out(B_prod),
+            "B_prod_with_tr_M_correction_MeV": _out(B_atlas),
+            "B_no_factor_MeV": _out(B_atlas_no_factor),
+            "diff_prod_pct": _out(diff_prod),
+            "diff_atlas_pct": _out(diff_atlas),
+            "diff_no_factor_pct": _out(diff_atlas_no),
         })
 
     # Aggregate verdict
@@ -219,23 +229,24 @@ def main() -> int:
     print(f"  {'atom':>5} {'A':>3} {'H_n':>5} {'#λ':>5}  {'B_AME':>10}  "
           f"{'B_prod':>10}  {'B·tr_M':>10}  {'%prod':>8}  {'%atlas':>8}  improve")
     print("  " + "-" * 100)
-    total_prod_err = 0
-    total_atlas_err = 0
+    total_prod_err = mp.mpf(0)
+    total_atlas_err = mp.mpf(0)
     for r in summary:
+        r = {k: (mp.mpf(v) if k.endswith(("_pct", "_MeV")) else v) for k, v in r.items()}
         improve = abs(r["diff_prod_pct"]) - abs(r["diff_atlas_pct"])
         marker = "+" if improve > 0.01 else ("." if abs(improve) <= 0.01 else "−")
         total_prod_err += abs(r["diff_prod_pct"])
         total_atlas_err += abs(r["diff_atlas_pct"])
         print(f"  {r['atom']:>5} {r['A']:>3} H_{r['n_strands']:<3} "
               f"{r['num_partitions']:>5}  "
-              f"{r['B_AME_MeV']:>10.4f}  {r['B_prod_MeV']:>10.4f}  "
-              f"{r['B_prod_with_tr_M_correction_MeV']:>10.4f}  "
-              f"{r['diff_prod_pct']:>+7.3f}%  {r['diff_atlas_pct']:>+7.3f}%  {marker}")
-    print(f"\n  total |%prod| = {total_prod_err:.3f}%, total |%atlas| = {total_atlas_err:.3f}%")
-    print(f"  net improvement from atlas correction: {total_prod_err - total_atlas_err:+.3f}%")
+              f"{_s(r['B_AME_MeV'], 7):>10}  {_s(r['B_prod_MeV'], 7):>10}  "
+              f"{_s(r['B_prod_with_tr_M_correction_MeV'], 7):>10}  "
+              f"{_s(r['diff_prod_pct'], 4):>7}%  {_s(r['diff_atlas_pct'], 4):>7}%  {marker}")
+    print(f"\n  total |%prod| = {_s(total_prod_err, 5)}%, total |%atlas| = {_s(total_atlas_err, 5)}%")
+    print(f"  net improvement from atlas correction: {_s(total_prod_err - total_atlas_err, 5)}%")
 
     # Witness
-    w = WitnessBuilder("jones-markov-atlas-all-atoms", engine="python+pyhecke-native+numpy")
+    w = WitnessBuilder("jones-markov-atlas-all-atoms", engine="python+pyhecke-native-mpfr")
     w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_description(
         "Jones-Markov y_λ atlas computed for all atoms A ≤ 8 (n = 3A ≤ 24 "
@@ -244,16 +255,19 @@ def main() -> int:
         "the q-Hecke character matrix. Applies each atlas to heuristic "
         "atomic braid β_atom = A disjoint Borromean copies to compute "
         "tr_M(β_atom) and candidate B(atom) values. Tests whether using "
-        "the correct H_{3A} weights closes the production B_prod gap."
+        "the correct H_{3A} weights closes the production B_prod gap. "
+        "Since issue #14781 the weights are the closed-form convention-D "
+        "y_λ and the characters are MPFR; no float64 linear solve."
     )
-    w.add_parameter("q_0", q0_f64)
-    w.add_parameter("tr_M_borromean_closed_form", TR_M_BOR)
+    w.add_parameter("q_0", Q0_STR)
+    w.add_parameter("dps", DPS)
+    w.add_parameter("tr_M_borromean_closed_form", _out(TR_M_BOR))
     w.add_parameter("atoms_count", len(atoms))
     w.add_parameter("included_heavy_atoms", bool(args.full))
     w.add_data("per_atom_results", summary)
-    w.add_data("aggregate_total_prod_err_pct", total_prod_err)
-    w.add_data("aggregate_total_atlas_err_pct", total_atlas_err)
-    w.add_data("net_improvement_pct", total_prod_err - total_atlas_err)
+    w.add_data("aggregate_total_prod_err_pct", _out(total_prod_err))
+    w.add_data("aggregate_total_atlas_err_pct", _out(total_atlas_err))
+    w.add_data("net_improvement_pct", _out(total_prod_err - total_atlas_err))
     w.add_assertion(
         "all_atoms_atlas_normalized",
         computed=len(summary),

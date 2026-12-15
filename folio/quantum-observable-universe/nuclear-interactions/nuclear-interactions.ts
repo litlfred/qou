@@ -248,6 +248,8 @@ export default chapter({
         "nilsson-deformed-shell-and-oddodd-pairing-comparison",
         "bohr-wheeler-quadrupole-shape-factors",
         "bohr-wheeler-quadrupole-shape-factors-proof",
+        "fcc-missing-bond-quadrupole-stiffness",
+        "fcc-missing-bond-quadrupole-stiffness-proof",
       ],
     }),
 

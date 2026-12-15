@@ -601,7 +601,8 @@ const ORDER: Array<FileSlot | Reference> = [
   //
   // Both are identified by the citing comment itself, not by inference:
   // FinitelyGeneratedConeClosed.lean names "Convex Analysis, Cor. 17.1.2",
-  // and HeckeTwBasis.lean carries the Björner–Brenti DOI inline. No DOI is
+  // and HeckeTwBasis.lean (Recycle Bin since 2026-12-15) carried the
+  // Björner–Brenti DOI inline. No DOI is
   // asserted for Rockafellar — the Princeton reissue has one, but it was not
   // verifiable from this sandbox (arxiv.org and general egress are blocked),
   // and a guessed DOI is worse than none.
@@ -1786,6 +1787,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bohr-wheeler1939" },
   { id: "hasse-myers1988" },
   { id: "jackson1999" },
+  { id: "matheron1975" },
+  { id: "schneider2014" },
+  { id: "mackenzie-moore-nicholas1962" },
   { id: "nilsson1955" },
   { id: "zauner-verstraete2016" },
   { id: "viro2001" },
@@ -3569,6 +3573,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "riley1972" },
   { id: "rodejohann2011" },
   { id: "schwinger1948" },
+  { id: "pascalutsa2004" },
+  { id: "drellhearn1966" },
+  { id: "gerasimov1966" },
+  { id: "eides2001" },
   { id: "turaev1994" },
   { id: "zagier2001strange" },
   { id: "zickert2009" },
@@ -4291,6 +4299,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kyed2008-l2-betti-coamenable" },
   { id: "lindemann1882" },
   { id: "lieb-narnhofer1975" },
+  { id: "lawler-limic2010" },
+  { id: "spitzer1976" },
+  { id: "dlmf-ch10" },
   { id: "petrache-serfaty2017" },
   { id: "coldwell-horsfall-maradudin1960" },
   { id: "brio-wu1988" },

@@ -124,6 +124,7 @@ export default chapter({
         "glossary-temperley-lieb-algebra",
         "glossary-wedderburn-decomposition",
         "glossary-groebner-shirshov-basis",
+        "gs-graph-moves-figure",
         "glossary-bratteli-diagram",
       ],
     }),

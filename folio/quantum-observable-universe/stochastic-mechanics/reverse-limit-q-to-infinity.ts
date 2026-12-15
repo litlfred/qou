@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Reverse limit $q \\to \\infty$ — symmetric counterpart of Kashiwara crystal $q \\to 0$ via bar involution (algebraic fragment)",
   lean: {
-    ref: "qou:HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv",
+    ref: "qou:HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA",
     validation: "leanok",
   },
   uses: [

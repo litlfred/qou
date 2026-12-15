@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:knot-factor-frobenius-pairing",
   title:
     "Knot factor as Frobenius self-pairing ratio",
-  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.markovKnotFactor",
+  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markovKnotFactorC",
     validation: "not_checked",
   },
   uses: [

@@ -60,6 +60,22 @@
         "reviewed_at": "2026-12-08T00:02:48.751Z",
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
         "notes": "Re-review after statement scoping. Item 1 now states both modelling inputs (.md:3): the lift sign eps*eps, and 'CS there depends only on the orientation of the lift'. These match ut_cs_blind (:41, cs : ℤˣ → A) and no_hypercharge_from_ut_cs (:45). Item 2 = mirror_flips_readout (:72) under MirrorOdd (:64), plus readout_ne_zero (:79) for '±Y'. Item 3 = amphichiral_cs_zero (:88; trichotomy, which is the 'no 2-torsion' step of .md:7) and amphichiral_readout_zero (:101). A is [AddCommGroup][LinearOrder][IsOrderedAddMonoid], a linearly ordered abelian group as stated. No sorry or axiom."
+      },
+      {
+        "field_hash": {
+          "md": "2100f7ed7312",
+          "ts": "6d1054258f73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14658",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:05:21.479Z",
+        "reviewed_sha": "ea9f551439799ea3647a2d9f714a4db7d84b61f3",
+        "evidence": "Lean ref mirror_flips_readout (QOU/StandardModel/ComplexVolumeSignPlacement.lean), no sorry. Item 1: the lift sign eps*eps = +1 is now proved upstream (fibre_factor, lift_orientation_sign_of_area); the one remaining input, that CS on UT(Sigma_4) depends only on the lift orientation, is stated as an input and is the Lean modelling cs : Z^x -> A in ut_cs_blind / no_hypercharge_from_ut_cs. Items 2-3 are unchanged: mirror_flips_readout, readout_ne_zero (sgn(-a) = -sgn a via sgn_neg), amphichiral_cs_zero / amphichiral_readout_zero (no 2-torsion in a linearly ordered group).",
+        "notes": "Independent review, PR #14658 head ea9f551439799ea3647a2d9f714a4db7d84b61f3."
       }
     ]
   }

@@ -64,6 +64,14 @@ from __future__ import annotations
 # working from the cluster subdirectory. The bridge module
 # also puts every other cluster subdir on sys.path so cross-
 # cluster bare-name imports resolve. Idempotent.
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -201,7 +209,7 @@ def main() -> int:
     # to this archimedean step, NOT to the fibre-level spectrum above.
     q0 = Q_MP          # real archimedean substrate value
     h0 = q0 - 1 / q0
-    al_cod = mpf("1") / mpf("137.035999084")   # real observable α
+    al_cod = mpf("1") / _ALPHA_EM_INV   # real observable α
     H_exact = (q0 + 1 / q0) * (1 - h0 ** 2 * al_cod)
     H_trunc = mpf(0)
     for n in [0, 2, 4, 6, 8]:
