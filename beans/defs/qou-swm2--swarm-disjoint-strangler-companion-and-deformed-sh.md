@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-15T18:12:00Z
+updated_at: 2026-12-15T18:37:00Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -58,3 +58,4 @@ Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launc
 - `2026-12-15T17:44:00Z`: Reclaimed 26 orphaned Dec 9–10 `$TMPDIR/tmp.*` Lean shadow dirs + `/private/tmp/w9p4-shadow` + duplicate `ws4/fsh-guts`; scaled to 7 balanced child siblings (`4` Lean + `3` lightweight KG/compute) across `ws12`, `ws1`, `ws17`, `ws16`, `ws3`, `ws6`, `ws2`; 25-min heartbeat cron armed.
 - `2026-12-15T18:02:00Z`: Heartbeat #1 — `/` disk free up to `11 GB`; peer check vs `qou-sfms` clean (`0` overlap); W7 (`no-orphan-lean` `6 -> 0`, issue `#14957`) running final gates; W1 (`17` modules compiling), W2 (`9` modules + `8` callers compiling), W3 (`5` files modified), W4 (`ws16`), W5 (`ws3`), W6 (`6` files modified) all actively progressing.
 - `2026-12-15T18:12:00Z`: Heartbeat #2 — `/` disk free up to `13 GB`; PR `#14970` (`result-completeness` `14 -> 6`, W3) and PR `#14972` (`matrix-to-end` `FuchsianFormal` + `UnitSphereInversion` + `HyperbolicVolumeInversion`, W1) opened and running final ready handoff; W6 (`base-ring`) and W7 (`no-orphan-lean` `6 -> 0`, `#14957`) opening PRs now; load avg spiked to `28.3` during simultaneous `strangler-ratchet-diff.py` runs, so throttling Wave-2 concurrency to `6` staggered siblings (`<= 3` Lean + `<= 3` lightweight).
+- `2026-12-15T18:37:00Z`: Heartbeat #3 — `/` disk free `12 GB`, 1-min load avg down to `9.82` under 6-sibling throttle (`W6` idle). Wave-1 PRs `#14970` (`result-completeness` `14 -> 6`), `#14972` (`matrix-to-end` `-4` files / `-34` tokens), `#14973` (`no-orphan-lean` `6 -> 0`), and `#14974` (`base-ring` `-6` files / `-26` markers) all marked Ready (`draft: false`, `ready: <sha>`) in Merge Steward queue; Wave-2 PR `#14987` (`qou-oyde` `truncating-open-import` `1 -> 0`, W7) open and running final ready gates; W2 (`local-classical` `#14975` committed), W3 (`pre-transcription` `T3 -> T2`), W4 (deformed-shell 85-dps measurement write-up), W5 (`transcendental-per-theorem`), and W1 (`coev-routing`) active with `0` peer overlap vs `qou-sfms`.
