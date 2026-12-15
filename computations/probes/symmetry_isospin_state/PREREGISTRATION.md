@@ -79,3 +79,39 @@ scored: production carries pairing separately.
 
 * B3, isovector pairing in the isospin-invariant state (Neergård): a T(T+1) term whose coefficient is the pairing
   strength, which production carries as a separate term. Needs its own preregistration.
+
+## Addendum 1 (written 2026-12-15 before any B3 number): B3, isovector pairing in the isospin-invariant state
+
+Owner card 18:43Z, verbatim: *"PR the probe, then try pairing"*.
+
+**Literature.** Neergård, [arXiv:0905.4095](https://arxiv.org/abs/0905.4095) (Phys. Rev. C 80, 044313), Hamiltonian
+with an isovector pairing force G and a symmetry force κ t·t, Hartree–Bogolyubov plus RPA, equidistant levels of
+spacing D_lev:
+* without pairing, Eq. (67): E − E_{T=0} = ½[(D_lev + κ)T² + κT]. The level-spacing (kinetic) part is pure T²;
+* with pairing (G > 0), the neutron–proton Nambu–Goldstone RPA mode (frequency D_lev·T) adds ½D_lev·T, so the
+  kinetic part becomes ½D_lev·T(T+1) (Eq. 65); small-T form Eq. (66) ½(D_lev(1 − a²/b + D_lev/4Δ) + κ)T(T+x),
+  x = 1.010 / 1.008 / 1.005 at A = 48 / 100 / 240. The a, b of Eq. (66) are numerical fits inside that paper's model
+  with mass-formula inputs, so the correction factor is **not** used here;
+* the κ part is T(T+1) because κ t·t is the isospin Casimir, not because of pairing.
+
+**Map to the model.** The Fermi-gas kinetic half a_kin·D²/A = 4a_kin·T²/A is ½D_lev·T² with D_lev = 8a_kin/A. The
+Nambu–Goldstone term ½D_lev·T = 2a_kin·D/A. So the kinetic half becomes a_kin·D(D+2)/A. The model's potential half
+is the contact force of B0, whose exact value on the state is D² (S2): it is not an isospin Casimir, so it gets no κT
+term.
+
+| arm | kinetic half | potential half | status |
+|---|---|---|---|
+| B3 | a_kin·D(D+2)/A | c_B·D²/A | kinetic T(T+1) derived under the isovector-pairing reading (G > 0 only, size-independent at leading order); potential derived (B0) |
+| B3κ | a_kin·D(D+2)/A | c_B·D(D+2)/A | comparison: treats the potential half as a κ t·t Casimir, which S2 shows the contact force is not |
+
+Both keep production's 1/(1 + κ_ss u) softening on both halves, base WX, same scorer (D2 block).
+
+**Predictions.**
+* **P-B3** B3 is B0 plus 2a_kin·D/A on the kinetic half, which stiffens each step by about 4a_kin/A·(softening)
+  (0.3–0.55 MeV). Median r: between B0 and WX in every band, within [−1.25, −0.9] / [−1.6, −1.3] / [−2.45, −2.15].
+  Q_β between WX's 25.3 % and B0's 40.8 %.
+* **P-B3κ** B3κ is (a_kin + c_B)·D(D+2)/A, production's 2a_kin·D(D+2)/A to 1.1 %. Median r within 0.1 MeV of WX in
+  every band; Q_β within 2 points of 25.3 %.
+* **Pass** (|r| ≤ 0.5 every band): both fail. Predicted reading: no isospin-invariant whole-nucleus state, with or
+  without isovector pairing, is stiffer than production; the +11 % lies outside the isospin-invariant sector (route A
+  tensor, or an effective mass).
