@@ -1,0 +1,29 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "id": "fig:q-double-slit-pattern",
+  "title": "q-deformed double-slit pattern at illustrative q = 1, 6/5, 3/2, d/a = 3 (spin-core terms omitted)",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:q-double-slit-pattern",
+    "title": "q-deformed double-slit pattern",
+    "path": "simulators/q_double_slit_pattern.html"
+  },
+  "view": "default",
+  "params": {
+    "qs": "1,6/5,3/2",
+    "ratio": "3",
+    "xmax": "5"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "rem:double-slit-massive-pattern"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/q-double-slit-pattern.svg"
+  }
+}
