@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "duplicate-fqn",
+  "title": "Fully-qualified names declared twice (verified against oleans)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/lean-duplicate-fqn-audit.py --verify --check-baseline",
+  "verdict": "unknown",
+  "reason": "needs LEAN_PATH (a built Lean library)",
+  "seconds": 0.0,
+  "exit_code": null,
+  "output_sha256": "",
+  "output_head": "",
+  "counts": {
+    "unknown": 1
+  }
+}

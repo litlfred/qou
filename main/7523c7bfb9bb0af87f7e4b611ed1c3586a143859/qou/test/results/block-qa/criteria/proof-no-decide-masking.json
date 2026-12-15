@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-decide-masking",
+ "family": "proof-integrity",
+ "commit": "7523c7bfb9bb0af87f7e4b611ed1c3586a143859",
+ "counts": {
+  "pass": 25,
+  "unknown": 1046
+ },
+ "stale": 1046,
+ "by_reviewer": {
+  "agent:unknown": 1046,
+  "agent:pass": 25
+ }
+}

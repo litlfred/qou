@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuous-existential",
+  "title": "Vacuous existentials (`∃ x, x = e := ⟨e, rfl⟩`)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-vacuous-existential-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 5.0,
+  "output_sha256": "7f1c7b19978b3ae234c9984fdfeced384f3e467f09eaacc6852caaa1bf7e41b8",
+  "output_head": "scanned 10803 .lean files\nvacuous-existential candidates: 0 in 0 files",
+  "counts": {
+    "warn": 1
+  }
+}

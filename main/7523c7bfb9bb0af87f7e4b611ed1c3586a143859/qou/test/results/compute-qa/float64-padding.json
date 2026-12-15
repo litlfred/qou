@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "float64-padding",
+  "node": "Task_Precision",
+  "title": "float64-padding ratchet",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    1
+  ],
+  "seconds": 6.2,
+  "output_sha256": "afec52793f71c625d00c7ffb83fe9907c3576aff821b844a792e0693d0fae2f5",
+  "output_head": "SELF-TEST PASSED \u2014 14 cases: float64-padded values detected, genuine 50-dps values and honest zero-padding not flagged.\n==========================================================================\nFLOAT64-PADDING AUDIT \u2014 fake precision in committed witnesses\n==========================================================================\n  padded occurrences : 2\n  distinct values    : 1\n  files              : 1  (1 live)\n  quoted-evidence  : 4 witness(es) NOT scanned \u2014 they cite numbers found elsewhere rather than computing them\n      computations/audits/hardcoded-literal-audit.witness.json\n      computations/no-free-parameter-certificate.witness.json\n      computations/q0-value-drift-audit.witness.json\n      computations/witness-float64-padding-audit.witness.json\n  baseline           : 13\n  NEW (not baselined): 2",
+  "counts": {
+    "fail": 1
+  }
+}

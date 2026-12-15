@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "dead-lean-pointer",
+  "title": "Content-block .lean pointing at a missing library file",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/dead-lean-pointer-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 25.7,
+  "output_sha256": "0e06285df5ad2c8b10a5ae53f797b94d3ec81debba5e45ad861fec915b2a9611",
+  "output_head": "ROT        folio/quantum-observable-universe/appendix-surreals/b1-hyperbolic-rows-theorem.lean:7\n           -> lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean\nROT        folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete-proof.lean:9\n           -> folio/quantum-observable-universe/lean/QOU/PathIntegrals.lean\nROT        folio/quantum-observable-universe/lean/BraidKnotOctonion/ContentSumNStatistic.lean:22\n           -> folio/quantum-observable-universe/lean/QOU/Common/HookSumComplete.lean\nROT        folio/quantum-observable-universe/lean/BraidKnotOctonion/MilnorMagnusCoefficient.lean:70\n           -> folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorVassilievGrading.lean\nROT        folio/quantum-observable-universe/lean/BraidKnotOctonion/T3WritheVsDeltaLambdaSign.lean:57\n           -> content/.../lean/QOU/ParticleInteractions/WeakIsospinT3Grading.lean\nROT        folio/quantum-observable-universe/lean/HeckeTemperleyLieb/RevisitClassCrossTerm.lean:63\n           -> folio/quantum-observable-universe/lean/QOU/MathlibExt/MarkovTraceInterleavedCrossTerm.lean\nROT        folio/quantum-observable-universe/lifting-and-descent/adelic-substrate.lean:5\n           -> lean/QOU/AlgebraicSubstrate.lean",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 8.8,
+  "output_sha256": "601a71fcf47d52b60105b6e15a8c4038954deec997548cbd4b2ea884c872c90f",
+  "output_head": "STALE QOU/StandardModel/ColourBridge.lean  field-class: 4 -> 0  (run --shrink)\nalgebraic side: 1481 files (baseline 1197, field-bound exceptions 292); totals {'field-class': 2739, 'field-tactic': 2689}; grew 0, stale 1",
+  "counts": {
+    "fail": 1
+  }
+}
