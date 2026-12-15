@@ -47,3 +47,6 @@ The pion length class λ̄_π in α·ħc/(c·λ̄) is not forced by the word. GA
 
 ## 2026-12-05 — status (PR #11758)
 EM ranks derived (#9691, #9839); open item unchanged: the cell c / r_rms (owner: two arms, none adopted). The strong partner of m_n − m_p cannot be enlarged by the weak-current loop (unit change, scope a). Audit docs/audits/2026-12-05-np-current-loop-is-a-unit-change.md.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). Open item unchanged since PR #11758: the cell c / r_rms; site-sum Coulomb branch is the live route. Grouped under Theme C (Coulomb radius and shape).

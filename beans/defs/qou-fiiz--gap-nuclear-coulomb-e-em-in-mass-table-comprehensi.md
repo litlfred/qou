@@ -28,3 +28,6 @@ Related, not duplicated: qou-usft (derive the Coulomb radius and density shape; 
 ## Done when
 
 Either (a) the nuclear Coulomb radius r_rms(A) used by `mass_table_comprehensive.py` is replaced by a derived expression (coefficient and A-dependence both derived, e.g. via qou-usft), with the `CONDITIONAL` label removed from `r_rms_cal3_conditional` and the producer's witness regenerated; or (b) the owner records a ruling that the conditional E_EM is acceptable as a canonical input to the mass table, and that ruling is linked here. Then qou-cd2y can proceed.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). r_rms_cal3_conditional still used by mass_table_comprehensive.py on main. The site-sum Coulomb (branch claude/coulomb-site-sum-radii-2026-12-14, no PR yet) makes c an output and is the live route to (a). Grouped under Theme C (Coulomb radius and shape).

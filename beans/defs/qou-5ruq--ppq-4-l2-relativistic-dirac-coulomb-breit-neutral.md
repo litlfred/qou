@@ -13,3 +13,6 @@ parent: qou-10v9
 ---
 
 Incorporate parameter-free relativistic Dirac-Coulomb-Breit atomic electron binding energies across `Z = 1..118` (`~0.7 MeV ≈ 3 ppm` at high `Z`) into the neutral atomic mass ledger alongside 3N Hecke cumulants (`qou-eptr`) and framing spin-orbit scale (`qou-frso`).
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). No implementation on main (no Dirac-Coulomb-Breit electron binding in computations/). Grouped under Theme G (geometry, spectra and owner calls).

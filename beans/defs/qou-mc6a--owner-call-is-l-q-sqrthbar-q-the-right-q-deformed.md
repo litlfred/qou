@@ -93,3 +93,6 @@ Audit doc §6c:
 Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.
 
 2026-12-05 (M4, PR #11633 §3): L_q does not occur in the algebraic q-Laplacian; L_q = sqrt(hbar_q) is only the dictionary between the algebraic and geometric (Kelvin) Laplacian charts, not a physical filament length. With the tower derived from the Frobenius self-pairing of q's jet expansion (y3bm note), the mode index never enters; the Laplacian picture agrees at k = 1 because [1]_q = 1. Owner call remains for the status of this bean.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). PR #11633 (merged) shows L_q does not occur in the algebraic q-Laplacian and is only a chart dictionary. That answers the question in the negative; needs the owner's close on a card. Grouped under Theme G (geometry, spectra and owner calls).

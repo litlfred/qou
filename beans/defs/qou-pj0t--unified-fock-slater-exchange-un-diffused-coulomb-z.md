@@ -22,3 +22,6 @@ Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accurac
 **Lead.** One functional: Fock-Slater exchange on point-Fermi / Watson-FCC Coulomb, with CSB from rho-omega mixing / pion-mass split at zero fit. Related open beans: Nolen-Schiffer topological channel (qou-4waf), CSB magnitude (qou-6k8b).
 
 **Done when.** One pre-registered arm scored on 2,548 B, 1,009 Q_beta-, 1,051 Q_alpha, the 37 mirror pairs and the 6-emitter WKB cohort together.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). Tracking only; no pre-registered unified arm on main. Grouped under Theme C (Coulomb radius and shape).
