@@ -45,8 +45,13 @@ import _path_bridge  # noqa: F401, E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()  # before the constants are multiplied together, not after
+set_compute_dps(80)  # before the constants are multiplied together, not after
 
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+)
 from magic_A_formula import M_E_MEV, VOL_BORROMEAN  # noqa: E402
 
 
@@ -96,9 +101,9 @@ FAMILY_1_REGISTRY: dict[tuple[int, int], dict] = {
 
 
 AME_BA_MEV: dict[tuple[int, int], mp.mpf] = {
-    (1, 1):  mp.mpf("2.22452"),
-    (1, 2):  mp.mpf("8.48181"),
-    (2, 1):  mp.mpf("7.71804"),
+    (1, 1):  +AME_B_DEUTERON_MEV_VALIDATION,
+    (1, 2):  +AME_B_TRITIUM_MEV_VALIDATION,
+    (2, 1):  +AME_B_HE3_MEV_VALIDATION,
 }
 
 

@@ -17,14 +17,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "coulomb_fcc_site_radii"), str(HERE.parents[1])]
+import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(80)
 C = S.constants()
 d = mp.mpf(3) / 2 * C["lam"]
-m_N = (mp.mpf("938.272088") + mp.mpf("939.565420")) / 2  # only sets N1's hopping; comparison-free unit as in arm K
+m_N = (+M_P_MEV_VALIDATION + +M_N_MEV_VALIDATION) / 2  # only sets N1's hopping; comparison-free unit as in arm K
 b_pair = mp.mpf("2.278280187")  # production b_pair (af-layer.json)
 
 mb_over_m_N2 = C["hbar_c"] ** 2 / (4 * b_pair * d ** 2 * m_N)
