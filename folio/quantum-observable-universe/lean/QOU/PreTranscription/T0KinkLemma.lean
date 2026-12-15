@@ -11,9 +11,9 @@ is `θ_X ≫ drinfeldIso X`, so the pivotal trace inserts `θ`, not `θ⁻¹`.
 **Result (`ptrRight_braiding_eq_twist`).** `ptr_V (β_{V,V}) = θ_V`, for the instance
 `pivotalOfRibbon`.  Nothing is assumed.  Scope (a); no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only.
 
-**Not proved here:** the negative curl `ptr_V (β_{V,V}⁻¹) = θ_V⁻¹`.  Under this pivotor the same
-argument gives `ptr_V (β⁻¹) = θ_V ≫ (Drinfeld-evaluation kink of β⁻¹)`, and that kink is expected to
-be `θ_V⁻²`; proving it needs the balancing axiom and `twist_dual`.  Open.
+**The negative curl** `ptr_V (β_{V,V}⁻¹) = θ_V⁻¹` is proved in `T0NegativeKinkLemma`
+(`ptrRight_braiding_inv_eq_inv_twist`) for ribbon categories: it needs the balancing axiom and
+`twist_dual`.
 -/
 
 set_option autoImplicit false
