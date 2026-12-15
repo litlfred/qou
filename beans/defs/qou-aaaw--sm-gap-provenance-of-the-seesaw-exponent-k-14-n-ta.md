@@ -2,7 +2,7 @@
 # qou-aaaw
 $schema: bean/1.0.0
 title: 'SM gap: provenance of the seesaw exponent k = 14 (N-table F2, labelled Fit)'
-status: todo
+status: completed
 type: task
 priority: critical
 tags:
@@ -30,3 +30,6 @@ PR 14055 §3b.3; PR 14071 F2. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.
+
+## 2026-12-15 completed
+PR #14071 merged (owner card T2 "Name them in the N-table"): the free SM factors F1-F13 are named premises in the N-table (not counted), k = 14 shown openly as a fit, N51 relabelled a selected constant. Deriving any of them is new work, not this item.

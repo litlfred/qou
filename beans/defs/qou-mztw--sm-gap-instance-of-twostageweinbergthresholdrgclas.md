@@ -2,7 +2,7 @@
 # qou-mztw
 $schema: bean/1.0.0
 title: 'SM gap: instance of TwoStageWeinbergThresholdRGClass, with its free log-lengths and multiplet counts (N-table F6)'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -30,3 +30,6 @@ PR 14055 §3b, §6 G8; PR 14071 F6. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still open on main: the class has no derived instance (only a consistency witness at chosen values, where one exists). Owner-gated math; grouped on theme card 'sm-closure-cards/' (free SM factors / class restatements).
+
+## 2026-12-15 completed
+PR #14071 merged (owner card T2 "Name them in the N-table"): the free SM factors F1-F13 are named premises in the N-table (not counted), k = 14 shown openly as a fit, N51 relabelled a selected constant. Deriving any of them is new work, not this item.

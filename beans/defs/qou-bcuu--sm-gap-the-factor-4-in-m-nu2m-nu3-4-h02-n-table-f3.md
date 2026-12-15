@@ -2,7 +2,7 @@
 # qou-bcuu
 $schema: bean/1.0.0
 title: 'SM gap: the factor 4 in m_nu2/m_nu3 = 4 h0^2 (N-table F3)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -30,3 +30,6 @@ PR 14071 F3. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.
+
+## 2026-12-15 completed
+PR #14071 merged (owner card T2 "Name them in the N-table"): the free SM factors F1-F13 are named premises in the N-table (not counted), k = 14 shown openly as a fit, N51 relabelled a selected constant. Deriving any of them is new work, not this item.

@@ -2,7 +2,7 @@
 # qou-oqbt
 $schema: bean/1.0.0
 title: 'SM gap (named choice N51): derive or justify "pairing gaps 27/26, 33/26 E_TD at a chamber point"'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
@@ -30,3 +30,6 @@ PR 14055 §5. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still active on main: the named choice is listed as adopted in intro-named-choices.md. Owner-gated; grouped on the named-choices theme card in sm-closure-cards/.
+
+## 2026-12-15 completed
+PR #14071 merged (owner card T2 "Name them in the N-table"): the free SM factors F1-F13 are named premises in the N-table (not counted), k = 14 shown openly as a fit, N51 relabelled a selected constant. Deriving any of them is new work, not this item.
