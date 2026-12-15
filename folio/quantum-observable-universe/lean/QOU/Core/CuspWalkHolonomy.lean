@@ -72,4 +72,32 @@ theorem cuspReach_closed (W : Fin n × Fin 4 → ℂ × ℂ) (ψ : Fin n × Fin 
   · linear_combination h2
   · exact absurd h2 (hψ c₀)
 
+/-- **In coordinates with the cusp at `∞`, a closed holonomy is `ε · [[1, b], [0, 1]]`.** If
+`g₀` sends the cusp vertex `W c₀` to a multiple of `(1, 0)` and `h` fixes `W c₀` with
+eigenvalue `ε`, `ε² = 1`, then `g₀ h g₀⁻¹` has entries `ε, ·, 0, ε`; it acts on the link plane
+by the translation `z ↦ z + ε b`. -/
+theorem conj_closed_entries {g₀ h : SL2C} {w : ℂ × ℂ} {μ ε : ℂ} (hμ : μ ≠ 0)
+    (hg₀ : linSL g₀ w = μ • ((1 : ℂ), (0 : ℂ))) (hε : ε ^ 2 = 1) (hh : linSL h w = ε • w) :
+    (g₀ * h * g₀⁻¹) 0 0 = ε ∧ (g₀ * h * g₀⁻¹) 1 0 = 0 ∧ (g₀ * h * g₀⁻¹) 1 1 = ε := by
+  set g := g₀ * h * g₀⁻¹ with hg
+  have hw : w = μ • linSL g₀⁻¹ ((1 : ℂ), (0 : ℂ)) := by
+    rw [← linSL_smul, ← hg₀, linSL_inv_linSL]
+  have hμμ : μ * μ⁻¹ = 1 := mul_inv_cancel₀ hμ
+  have hcol : linSL g ((1 : ℂ), (0 : ℂ)) = ε • ((1 : ℂ), (0 : ℂ)) := by
+    have h1 : linSL g₀⁻¹ ((1 : ℂ), (0 : ℂ)) = μ⁻¹ • w := by
+      rw [hw, smul_smul, inv_mul_cancel₀ hμ, one_smul]
+    rw [hg, linSL_mul, linSL_mul, h1, linSL_smul, hh, smul_smul, linSL_smul, hg₀, smul_smul]
+    congr 1
+    linear_combination ε * hμμ
+  have h00 : g 0 0 = ε := by
+    have := congrArg Prod.fst hcol
+    simpa [linSL, QOU.Core.IdealFaceForm.lin] using this
+  have h10 : g 1 0 = 0 := by
+    have := congrArg Prod.snd hcol
+    simpa [linSL, QOU.Core.IdealFaceForm.lin] using this
+  have hdet := linSL_det g
+  refine ⟨h00, h10, ?_⟩
+  rw [h00, h10] at hdet
+  linear_combination ε * hdet - g 1 1 * hε
+
 end QOU.Core.CuspWalkHolonomy
