@@ -1,4 +1,4 @@
-**Proof.** The catalogue is a statement about one explicit rational function, so its proof is a power-series division; what deserves explanation is why the leading coefficients vanish and why the first three orders do not depend on the ordering frame.
+The catalogue is a statement about one explicit rational function, so its proof is a power-series division; what deserves explanation is why the leading coefficients vanish and why the first three orders do not depend on the ordering frame.
 
 *The division.* Put $q = 1 + w$. The numerator $N(1+w)$ and the denominator $D(1+w) = 4(1+w)^8\bigl((1+w)^2 + (1+w) + 1\bigr)$ are polynomials in $w$ with integer coefficients, and $D(1) = 4 \cdot 3 = 12 \ne 0$. So $N/D$ is a power series in $w$, and its coefficients are found order by order from $c_k = \bigl(N_k - \sum_{j<k} c_j D_{k-j}\bigr)/D_0$, where $N_k$, $D_k$ are the coefficients of $w^k$. Carried out in exact rational arithmetic to $k = 7$, this gives the eight values in the table, and the same division applied to the grouped-frame closed form gives the second list.
 
