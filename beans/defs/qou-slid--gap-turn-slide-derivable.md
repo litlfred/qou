@@ -8,7 +8,7 @@ priority: normal
 tags:
     - pl-knots
 created_at: 2026-11-21T22:45:00Z
-updated_at: 2026-11-23T17:32:56Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-rtxm
 ---
 
@@ -110,3 +110,7 @@ Parent set to `qou-rtxm`: no parent (fell into roadmap Miscellaneous). No change
 
 ## 2026-11-23 — WS4 Consolidation Update (PR #9200)
 - Rebased `#9072` Part-A PL knot topology (9 `PL*.lean` modules, merging planar time-slice and hyperplane-slice declarations in `PLSlice.lean`) and added sorry-free Stage-2 single-corner perturbation / elementary `Δ`-equivalence `QOU/MathlibExt/PLDeltaEquiv.lean` (`#9114` / `#8902`, 139 theorems across 10 modules, 0 `sorryAx`) in Ready PR https://github.com/litlfred/qou/pull/9200 (`fed262388bc`). `Move.slide` derivability remains open.
+
+## Drain note 2026-12-15
+
+Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)

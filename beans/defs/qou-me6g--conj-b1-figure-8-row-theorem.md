@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-08T00:45:00Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-vwtg
 ---
 
@@ -18,3 +18,7 @@ The claim rests on three inputs that this paper does not prove: (1) conj:depth-2
 
 ## Done when
 Either a Lean proof states and proves the generation statement (with only cited external theorems -- Bloch, Suslin, Borel, Thurston, Murakami--Murakami -- as class hypotheses, and the trace evaluation either proved or named as the conjecture's hypothesis), after which the block is restored to prop: with an agreement review; or a counter-example to the trace evaluation is recorded and the conjecture is refuted.
+
+## Drain note 2026-12-15
+
+Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)

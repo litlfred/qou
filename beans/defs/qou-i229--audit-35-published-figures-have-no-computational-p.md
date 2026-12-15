@@ -2,13 +2,13 @@
 # qou-i229
 $schema: bean/1.0.0
 title: 'AUDIT: 35 published figures have no computational provenance anywhere in the repo'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T12:58:18Z
-updated_at: 2026-10-04T15:16:28Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-mub3
 ---
 
@@ -1206,3 +1206,7 @@ refresh above, not a labelling fix.
       vintage or merely quoting one.
 
 ## 2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.
+
+## Drain note 2026-12-15
+
+The audit script scanned content/** (gone since the move to folio/), so it reported on nothing. Repaired in PR #14621 (issue #14620). On main today: 0 published figures with deprecated-only provenance; 60 of 660 with no source anywhere (candidates only). Report: /mnt/project-files/milestone-drain-2026-12-15/reports/i229-unsourced-figures-2026-12-15.txt. Completes when #14621 merges; triaging the 60 is a separate content task. (thread "Draw the nine paper figures".)

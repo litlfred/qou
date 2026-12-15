@@ -10,7 +10,7 @@ tags:
     - blocked-domain
     - reorg-2026-10-04
 created_at: 2026-07-06T04:31:27Z
-updated_at: 2026-11-29T10:25:08Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-6qbv
 ---
 
@@ -22,3 +22,7 @@ Blocked: claim is operator commutation of bar (q->q^-1, zeta6->zeta6^-1) with br
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Drain note 2026-12-15
+
+Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)

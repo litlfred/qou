@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-26T14:20:26Z
-updated_at: 2026-10-04T15:15:13Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-n4r9
 ---
 
@@ -242,3 +242,7 @@ anything reads `.jsonld` as authoritative**, and keep the count draining rather
 than re-measuring it by subtraction.
 
 Status stays `todo` — this is the measurement the bean asked for, not the migration.
+
+## Drain note 2026-12-15
+
+Standing architecture ruling, not a drainable task. Left as is. (thread "Draw the nine paper figures".)
