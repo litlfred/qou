@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T12:20:11Z
+updated_at: 2026-12-15T12:21:05Z
 parent: qou-swrm
 ---
 
@@ -148,3 +148,5 @@ Folded: qou-5gai (P1-P5), qou-7y3g (P5). Partly: qou-ct0m. Adjacent: qou-sd8y. O
 
 ## 2026-12-15 — batch compute-binding (round 2) done
 4 completed with evidence (8pt8, jm0v, fcep, rnv9); 6 new rows noted. Chore PRs #14590 (eg4l), #14595 (tqfm), #14611 (cuur b), all with the steward. 3f7a re-measured and noted. Cards (unposted, checker clean): /mnt/project-files/milestone-drain-2026-12-15/batch-compute-binding-cards/ (bond, convC) + SUMMARY.md.
+
+12:35Z lean-foundations: 8 honesty beans closed after a re-measure on main (0 axioms, 0 sorry): 4zu7, i6bn, p68e, i6cn, y7ea, 5po6, ch3j, zatj. PR #14465 has main merged in, gates pass, handed to the steward. Card 2 A: the Hecke migration plan is on draft PR #14616 (issue #14614).

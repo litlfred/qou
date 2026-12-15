@@ -1,13 +1,13 @@
 ---
 # qou-img9
 title: Six Iwahori-Hecke presentations coexist in the Lean tree
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-12-15T01:36:03Z
+updated_at: 2026-12-15T12:21:03Z
 parent: qou-k4oq
 ---
 
@@ -290,3 +290,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 2026-12-15: PR #14505 adds Sl3AltIwahori.toIwahoriSq, an explicit AlgEquiv between the skein presentation Hecke R q qi n (σ² = (q−qi)σ + q·qi) and IwahoriHecke R (qi²) n (T² = (Q−1)T + Q), σ ↦ −q·T, over any CommRing with q·qi = 1. One more cheap isomorphism for the consolidation map.
+
+2026-12-15: migration plan on draft PR #14616 (issue #14614), measured on main 088284e8f4. C (SchurWeyl.Hecke) has 255 consumers and B (Hecke.IwahoriHecke) has 78. B carries the Murphy basis, so it is ported by transport. D and HeckeTwBasis.Hecke have 0 consumers. Session https://claude.ai/code/session_01Qmmkt88rCRVW6cTqNPcmjv
