@@ -34,8 +34,9 @@ The proof has three steps, each a theorem already in the corpus or proved below.
    generators at level `≥ m` (`towerRep_braidRight_mem_shifted`).
 3. **The trace multiplies across the shared strand.** This is the disjoint-block law
    `HeckeSandwichReduces.disjointBlock_of_braided`: for `a ∈ H m` and `b` in the shifted
-   subalgebra at level `m`, `tr (a b) = tr a · tr b`. Its proof uses only the three
-   Hecke relations, through the tower decomposition `H_{n+1} = H_n + H_n g_n H_n`.
+   subalgebra at level `m`, `tr (a b) = tr a · tr b`. Its proof uses only the Markov-trace
+   axioms and the three Hecke relations, through the tower decomposition
+   `H_{n+1} = H_n + H_n g_n H_n`; no basis of the Hecke algebra is used.
 
 ## Scope
 
