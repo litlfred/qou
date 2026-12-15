@@ -23,6 +23,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import HeckeTemperleyLieb.SkewSYT
+import HeckeTemperleyLieb.Fig8ClassCount
 import Mathlib.LinearAlgebra.Matrix.Trace
 
 namespace QOU.BraidKnot
@@ -228,5 +229,55 @@ theorem row_or_col_degenerate_of_skewSYTCount_eq_zero (lambda : List ℕ) (hsort
     cases lambda with
     | nil => simp
     | cons a t => simpa [List.getD] using h0
+
+/-! ## The branching hypothesis, proved for the seminormal representation -/
+
+section Seminormal
+
+open QOU.SchurWeyl.Fig8SeminormalTrace QOU.SchurWeyl.Fig8ClassCount
+
+/-- The chapter's `f^{λ/μ}` is the guarded corner-recursion count of `Fig8ClassCount`. -/
+theorem skewSYTCount_eq_skewCount (mu lam : List ℕ) (hmu : mu.Pairwise (· ≥ ·))
+    (hlam : lam.Pairwise (· ≥ ·)) : skewSYTCount mu lam = skewCount lam hlam ⟨mu, hmu⟩ := by
+  unfold skewSYTCount skewCount
+  rw [dif_pos ⟨hmu, hlam⟩]
+
+/-- **`hbranch` holds for the seminormal representation.** Over a field with `q ≠ 0` and
+`q⁴ ≠ 1`, for every partition `λ` of at least three, the trace of `(σ₁σ₂⁻¹)²` in Hoefsmit's
+seminormal representation `ρ_λ` is the branching sum over `μ ⊢ 3` of `f^{λ/μ}` times the
+character of the word in `ρ_μ`. The proof sorts the standard tableaux of shape `λ` by where
+`1, 2, 3` sit (`Fig8SeminormalTrace.fig8Trace_eq`) and counts each class by corner recursion
+(`Fig8ClassCount.fig8Trace_ofRowLens`). -/
+-- Ref: [hoefsmit1974]; [sagan2001] Proposition 3.7.1
+theorem figure_eight_hbranch_seminormal {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
+    (h4 : q ^ 4 ≠ 1) (lambda : List ℕ) (hlam : lambda.Pairwise (· ≥ ·))
+    (hn : 3 ≤ (YoungDiagram.ofRowLens lambda hlam).cells.card) :
+    fig8Trace q hn = (skewSYTCount [3] lambda : R) * fig8Char1 q q
+      + (skewSYTCount [1, 1, 1] lambda : R) * fig8Char1 q (-q⁻¹)
+      + (skewSYTCount [2, 1] lambda : R) * fig8CharStd q := by
+  have hs : q ^ 2 + 1 ≠ 0 := fun h => h4 (by linear_combination (q ^ 2 - 1) * h)
+  have hu : IsUnit (1 - q ^ 4) := (sub_ne_zero.mpr (Ne.symm h4)).isUnit
+  rw [fig8Trace_ofRowLens lambda hlam hq.isUnit hu hn, fig8Char1_trivial hq, fig8Char1_sign hq,
+    fig8CharStd_eq hq hs, Ring.inverse_eq_inv',
+    skewSYTCount_eq_skewCount [3] lambda (by decide) hlam,
+    skewSYTCount_eq_skewCount [1, 1, 1] lambda (by decide) hlam,
+    skewSYTCount_eq_skewCount [2, 1] lambda (by decide) hlam]
+  simp only [heckeH, pRow, pCol, pHook]
+  push_cast; ring
+
+/-- **`prop:figure-eight-branching-rule` with no hypothesis**, for the seminormal
+representation: `tr ρ_λ((σ₁σ₂⁻¹)²) = (f^{λ/[3]} + f^{λ/[1³]} - f^{λ/[2,1]})
++ f^{λ/[2,1]}(2h² + h⁴)` over a field with `q ≠ 0`, `q⁴ ≠ 1`. -/
+-- Ref: [hoefsmit1974]; [leitner2026] §5.11
+theorem figure_eight_branching_rule_seminormal {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
+    (h4 : q ^ 4 ≠ 1) (lambda : List ℕ) (hlam : lambda.Pairwise (· ≥ ·))
+    (hn : 3 ≤ (YoungDiagram.ofRowLens lambda hlam).cells.card) :
+    fig8Trace q hn = ((skewSYTCount [3] lambda : R) + (skewSYTCount [1, 1, 1] lambda : R)
+          - (skewSYTCount [2, 1] lambda : R))
+        + (skewSYTCount [2, 1] lambda : R) * (2 * heckeH q ^ 2 + heckeH q ^ 4) :=
+  figure_eight_branching_rule hq (fun h => h4 (by linear_combination (q ^ 2 - 1) * h)) lambda _
+    (figure_eight_hbranch_seminormal hq h4 lambda hlam hn)
+
+end Seminormal
 
 end QOU.BraidKnot
