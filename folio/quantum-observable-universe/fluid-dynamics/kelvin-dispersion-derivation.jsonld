@@ -24,7 +24,7 @@
     "eigenvalue",
     "derivation"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.kelvin_dispersion_derivation",
+  "leanRef": "qou:QOU.FluidDynamics.qLaplacianPoly_X_pow",
   "text": "kelvin-dispersion-derivation.md",
   "leanSource": "kelvin-dispersion-derivation.lean",
   "provenance": "authored"

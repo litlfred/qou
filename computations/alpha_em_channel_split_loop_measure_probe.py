@@ -43,6 +43,14 @@ alpha_em_theta_graph_two_loop_probe.py, docs/audits/2026-07-14-alpha-em-2loop-de
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -109,7 +117,7 @@ def main() -> int:
 
     # (4) sanity: the committed 1-loop residual is unchanged (numerics identical)
     Q_P = mp.mpf("1.109978582751380808")
-    CODATA = mp.mpf("137.035999084")
+    CODATA = _ALPHA_EM_INV
     qb = lambda n, qq: (qq**n - qq**(-n)) / (qq - qq**(-1))
     T = Q_P * qb(9, Q_P) * qb(10, Q_P) + mp.mpf(8) / (12 * mp.pi)
     h2 = (Q_P - 1 / Q_P) ** 2
