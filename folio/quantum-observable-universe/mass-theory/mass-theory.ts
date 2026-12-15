@@ -70,7 +70,6 @@ export default chapter({
         "symbolic-character-table-proof",
         "staircase-partition",
         "staircase-corner-hook",
-        "staircase-ew-residual",
         "staircase-corner-hook-proof",
         "binding-scale-catalan",
         "binding-error-amplification",

@@ -14,7 +14,6 @@ export default conjecture({
     "conj:p-from-braid-mirror",
     "prop:t-from-trace-cyclicity",
     "rem:breit-wheeler-vertex",
-    "conj:symmetric-crystal-pair-production",
   ],
   cites: [
     "kashiwara1991",

@@ -12,7 +12,7 @@ export default proposition({
   cites: ["hoefsmit1974"],
   tags: ["bi-filtration", "knot-indexed-convolution", "placement-table", "hoefsmit", "seminormal-form"],
   proofs: ["prf:knot-indexed-convolution-grid-hoefsmit"],
-  lean: { ref: "qou:QOU.BraidKnot.SeminormalRationalField" },
+  lean: { ref: "qou:QOU.BraidKnot.SeminormalRationalField.ratData" },
   authorNotes: [
     { kind: "status", date: "2026-12-15", body: "Proved and restated as a proposition (issue #14945, class-B braid pullback; bean qou-55ub). Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\" on \"Open a draft math PR proving the four new braid lemmas from the table?\" (thread \"Pull back the other mixed-language conjectures\"). Lean: `QOU.BraidKnot.SeminormalRationalField.ratData` (Hoefsmit's data over RatFunc ℚ at q = X), `qpow2_ne_one`, `hd`; the relations are `QOU.BraidKnot.SeminormalGeneral.gen_sq`, `gen_braid`, `gen_comm`. That this representation is the irreducible of shape λ is cited from Hoefsmit, not formalised here." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status: \"A Lean proof needs the rational form of the seminormal matrices, which is not yet formalised.\" (Superseded 2026-12-15: the rational form is now formalised.)" },
