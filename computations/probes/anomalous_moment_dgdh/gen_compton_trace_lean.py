@@ -1,198 +1,385 @@
-"""Generate QOU/StandardModel/ComptonHelicityTrace.lean.
+"""Generate QOU/StandardModel/ComptonHelicityTrace.lean (basis-free form).
 
-Builds the Dirac-representation gamma matrices, the cleared tree Compton amplitude with a
-Pauli vertex (kappa_0^0 and kappa_0^1 parts), the spin-dependent density matrix and the
-polarisation-summed trace T4 exactly in sympy, reduces T4 modulo i^2 + 1, sn^2 + c^2 - 1 and
-w(1 + x(1 - c)) - x, and writes a Lean file whose lemmas state every intermediate matrix
-explicitly and whose final theorem closes the reduction by linear_combination with the
-sympy quotients. Exact arithmetic only; no numerics.
+Computes, in exact sympy, the kappa_0-linear helicity-difference trace of tree Compton
+scattering with a Pauli vertex inside the Clifford algebra Cl(1,3) itself: every element is
+written in the 16 ordered monomials g_S of the generators, products use the Clifford
+relations only, and the trace of a monomial other than 1 is zero. It then writes a Lean file
+that states each intermediate element in those coordinates and closes the final identity by
+linear_combination with the sympy quotients modulo i^2 + 1, sn^2 + c^2 - 1 and
+w(1 + x(1 - c)) - x. Exact arithmetic only.
 
 Usage: python3 gen_compton_trace_lean.py OUT.lean
 """
 import sys
 import sympy as sp
-x,c,sn,w,i=sp.symbols('x c sn w i')
-Z=sp.zeros(2); s0=sp.eye(2); sx=sp.Matrix([[0,1],[1,0]]); sy=sp.Matrix([[0,-i],[i,0]]); sz=sp.Matrix([[1,0],[0,-1]])
-def blk(a,b,cc,d): return sp.Matrix(sp.BlockMatrix([[a,b],[cc,d]]))
-G=[blk(s0,Z,Z,-s0)]+[blk(Z,s,-s,Z) for s in (sx,sy,sz)]
-G5=blk(Z,s0,s0,Z)                       # Dirac-representation gamma5 (= i g0 g1 g2 g3 when i^2 = -1)
-eta=[1,-1,-1,-1]
-E=lambda M: M.applyfunc(sp.expand)
-def slash(p): return E(sum((G[m]*eta[m]*p[m] for m in range(4)), sp.zeros(4)))
-def comm(A,B): return E(A*B-B*A)
-p=[1,0,0,0]; k=[x,0,0,x]; kp=[w,w*sn,0,w*c]; pp=[p[j]+k[j]-kp[j] for j in range(4)]; mk=[-v for v in kp]
-eps=[0,-1,-i,0]; epsc=[0,-1,i,0]
-E0=slash(eps); E0c=slash(epsc)
-kS=slash(k); mkS=slash(mk)
-E1=comm(E0,kS); E1c=comm(E0c,kS)          # eps_mu [gamma^mu, k-slash] = [eps-slash, k-slash]
-Ss=E(slash([p[j]+k[j] for j in range(4)])+sp.eye(4)); Su=E(slash([p[j]-kp[j] for j in range(4)])+sp.eye(4))
-rho=E((slash(p)+sp.eye(4))*G5*slash([0,0,0,1]))
-P=E(slash(pp)+sp.eye(4))
-sm1=2*x; um1=-2*w
-T4=0; data={}
-for mu in range(4):
-    V0=G[mu]; C1=comm(G[mu],mkS)
-    A0=E(um1*V0*Ss*E0 + sm1*E0*Su*V0)
-    A1=E(um1*(C1*Ss*E0 + V0*Ss*E1) + sm1*(E1*Su*V0 + E0*Su*C1))
-    B0=E(um1*E0c*Ss*V0 + sm1*V0*Su*E0c)
-    B1=E(um1*(E1c*Ss*V0 + E0c*Ss*C1) + sm1*(V0*Su*E1c + C1*Su*E0c))
-    X0=E(P*A0*rho); X1=E(P*A1*rho)
-    t=sp.expand(-(X1*B0).trace() + (X0*B1).trace())
-    T4+= -eta[mu]*t
-    data[mu]=dict(C1=C1,A0=A0,A1=A1,B0=B0,B1=B1,X0=X0,X1=X1,t=t)
-T4=sp.expand(T4)
-rels=[i**2+1, sn**2+c**2-1, w*(1+x*(1-c))-x]
-q,r=sp.reduced(T4, rels, i, sn, w, x, c, order='lex')
-target=sp.expand(-512*(x-w)*(w**2+2*w*x**2+w*x-2*x**2))
-assert sp.expand(r-target)==0, sp.factor(r)
-def s(e): return sp.sstr(sp.expand(e)).replace('**','^')
-def mat(M): return "!![" + "; ".join(", ".join(s(M[a,b]) for b in range(4)) for a in range(4)) + "]"
-SIMP="simp [Matrix.one_apply]"
-EXT=f"ext a b; fin_cases a <;> fin_cases b <;> {SIMP} <;> ring"
-args="(i x c sn w : K)"
-A="i x c sn w"
-out=[]
-o=out.append
-o("""/-
-  Tree Compton scattering with a Pauli vertex: the polarised squared amplitude, as a ring
-  identity in the Dirac representation of Cl(1,3).
 
-  Setting. Electron of mass 1 at rest, p = (1,0,0,0); photon in k = (x,0,0,x) with circular
+x, c, sn, w, i = sp.symbols('x c sn w i')
+ETA = [1, -1, -1, -1]
+
+
+def mulmono(s, t):
+    seq = [k for k in range(4) if s >> k & 1] + [k for k in range(4) if t >> k & 1]
+    sign = 1
+    while True:
+        done = True
+        for j in range(len(seq) - 1):
+            if seq[j] > seq[j + 1]:
+                seq[j], seq[j + 1] = seq[j + 1], seq[j]; sign = -sign; done = False; break
+            if seq[j] == seq[j + 1]:
+                sign *= ETA[seq[j]]; del seq[j:j + 2]; done = False; break
+        if done:
+            break
+    return sign, sum(1 << k for k in seq)
+
+
+TABLE = {(s, t): mulmono(s, t) for s in range(16) for t in range(16)}
+
+
+def cl(d):
+    v = [sp.Integer(0)] * 16
+    for k, a in d.items():
+        v[k] = sp.sympify(a)
+    return v
+
+
+def mul(u, v):
+    r = [sp.Integer(0)] * 16
+    for s in range(16):
+        if u[s] == 0:
+            continue
+        for t in range(16):
+            if v[t] == 0:
+                continue
+            sg, k = TABLE[(s, t)]
+            r[k] += sg * u[s] * v[t]
+    return [sp.expand(e) for e in r]
+
+
+def add(*us): return [sp.expand(sum(z)) for z in zip(*us)]
+def sm(a, u): return [sp.expand(a * e) for e in u]
+def sub(u, v): return add(u, sm(-1, v))
+def M(*us):
+    r = us[0]
+    for u in us[1:]:
+        r = mul(r, u)
+    return r
+
+
+ONE = cl({0: 1})
+G = [cl({1 << k: 1}) for k in range(4)]
+def sl(p0, p1, p2, p3): return add(sm(p0, G[0]), sm(-p1, G[1]), sm(-p2, G[2]), sm(-p3, G[3]))
+def cm(a, b): return sub(mul(a, b), mul(b, a))
+
+G5 = sm(i, M(G[0], G[1], G[2], G[3]))
+Ss = add(sl(1 + x, 0, 0, x), ONE)
+Su = add(sl(1 - w, -w * sn, 0, -w * c), ONE)
+P = add(sl(1 + x - w, -w * sn, 0, x - w * c), ONE)
+rho = M(add(sl(1, 0, 0, 0), ONE), G5, sl(0, 0, 0, 1))
+E0 = sl(0, -1, -i, 0); E0c = sl(0, -1, i, 0)
+kS = sl(x, 0, 0, x); mkS = sl(-w, -w * sn, 0, -w * c)
+E1 = cm(E0, kS); E1c = cm(E0c, kS)
+um1, sm1 = -2 * w, 2 * x
+T4 = 0; data = {}
+for mu in range(4):
+    V0 = G[mu]; C1 = cm(V0, mkS)
+    A0 = add(sm(um1, M(V0, Ss, E0)), sm(sm1, M(E0, Su, V0)))
+    A1 = add(sm(um1, add(M(C1, Ss, E0), M(V0, Ss, E1))), sm(sm1, add(M(E1, Su, V0), M(E0, Su, C1))))
+    B0 = add(sm(um1, M(E0c, Ss, V0)), sm(sm1, M(V0, Su, E0c)))
+    B1 = add(sm(um1, add(M(E1c, Ss, V0), M(E0c, Ss, C1))), sm(sm1, add(M(V0, Su, E1c), M(C1, Su, E0c))))
+    X0 = M(P, A0, rho); X1 = M(P, A1, rho)
+    t1 = mul(X1, B0)[0]; t0 = mul(X0, B1)[0]
+    T4 += -ETA[mu] * (-t1 + t0)
+    data[mu] = dict(C1=C1, A0=A0, A1=A1, B0=B0, B1=B1, X0=X0, X1=X1, t1=t1, t0=t0)
+T4 = sp.expand(T4)
+rels = [i**2 + 1, sn**2 + c**2 - 1, w * (1 + x * (1 - c)) - x]
+q, r = sp.reduced(T4, rels, i, sn, w, x, c, order='lex')
+target = sp.expand(-128 * (x - w) * (w**2 + 2 * w * x**2 + w * x - 2 * x**2))
+assert sp.expand(r - target) == 0, sp.factor(r)
+print("T4 reduces to -128 (x-w)(w^2+2wx^2+wx-2x^2) * tau(1)", file=sys.stderr)
+
+# ---------------------------------------------------------------- Lean emission
+def S(e): return sp.sstr(sp.expand(e)).replace('**', '^')
+NAMES = ['g0', 'g1', 'g2', 'g3']
+def word(k):
+    idx = [j for j in range(4) if k >> j & 1]
+    if not idx:
+        return "(1 : A)"
+    out = f"C.{NAMES[idx[-1]]}"
+    for j in reversed(idx[:-1]):
+        out = f"C.{NAMES[j]} * {out}"
+    return "(" + out + ")"
+def EV(v): return "E (K := K) C " + " ".join(f"({S(e)})" for e in v)
+AV = " ".join(f"a{k}" for k in range(16)); BV = " ".join(f"b{k}" for k in range(16))
+coef = [[] for _ in range(16)]
+for s_ in range(16):
+    for t in range(16):
+        sg, k = TABLE[(s_, t)]
+        coef[k].append(("-" if sg < 0 else "") + f"a{s_} * b{t}")
+CS = ["(" + " + ".join(cc).replace("+ -", "- ") + ")" for cc in coef]
+RULES = ("MinkowskiClifford.sq0', MinkowskiClifford.sq1', MinkowskiClifford.sq2', "
+         "MinkowskiClifford.sq3', MinkowskiClifford.a10', MinkowskiClifford.a20', "
+         "MinkowskiClifford.a30', MinkowskiClifford.a21', MinkowskiClifford.a31', "
+         "MinkowskiClifford.a32', C.sq0, C.sq1, C.sq2, C.sq3, C.a10, C.a20, C.a30, C.a21, "
+         "C.a31, C.a32")
+ALG = "simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring"
+ARGS = "(i x c sn w : K)"; A_ = "i x c sn w"
+out = []; o = out.append
+o(r"""/-
+  Tree Compton scattering with a Pauli vertex: the polarised squared amplitude as an identity in
+  any algebra with the Cl(1,3) relations and a cyclic trace. No matrix representation is used.
+
+  Algebra. `C : MinkowskiClifford A` is four elements g⁰ … g³ of a `K`-algebra `A` with
+  (g⁰)² = 1, (gᵏ)² = −1 and gᵃgᵇ = −gᵇgᵃ for a ≠ b (the relation gᵃgᵇ + gᵇgᵃ = 2ηᵃᵇ with
+  η = diag(1, −1, −1, −1); `QOU.QFTMath.Clifford.CliffordFamily` is the same data with η general).
+  `τ : A → K` is additive, `K`-homogeneous and cyclic, τ(ab) = τ(ba), and 2 is a non-zero-divisor in `K`. Every element
+  met below is a `K`-combination `E C a₀ … a₁₅` of the sixteen ordered monomials g_S; `E_mul`
+  is the multiplication rule that the Clifford relations force on those coordinates, and
+  `trace_E` says τ(E a) = a₀ · τ(1), because every monomial other than 1 anticommutes with
+  some generator whose square is ±1. The statements hold in every such algebra; the monomials
+  are a spanning set used in the proofs, not a basis assumed of `A`.
+
+  Kinematics. Electron of mass 1 at rest, p = (1,0,0,0); photon in k = (x,0,0,x) with circular
   polarisation ε = (0,−1,−i,0) (√2 times the helicity +1 vector); photon out
   k' = (w, w·sn, 0, w·c); electron out p' = p + k − k'. The ring elements satisfy i² = −1,
   sn² = 1 − c² and w(1 + x(1 − c)) = x (Compton's relation ω' = ω/(1 + ω(1 − cos θ)) with
-  x = ω, w = ω'). The vertex is Γ^μ(q) = γ^μ − (κ₀/4)[γ^μ, q̸] (that is γ^μ + (iκ₀/2)σ^{μν}q_ν
-  with σ^{μν} = (i/2)[γ^μ, γ^ν]), q the photon momentum into the vertex. With the cleared
-  propagator numerators Ss = p̸ + k̸ + 1, Su = p̸ − k̸' + 1 and denominators s − 1 = 2x,
-  u − 1 = −2w, the amplitude is A^μ/((s − 1)(u − 1)) with
+  x = ω, w = ω'). The vertex is Γ^μ(q) = g^μ − (κ₀/4)[g^μ, q̸] (that is g^μ + (iκ₀/2)σ^{μν}q_ν
+  with σ^{μν} = (i/2)[g^μ, g^ν]), q the photon momentum into the vertex; the sign convention is
+  the one in which κ₀ > 0 is a positive Pauli moment. With the cleared propagator numerators
+  Ss = p̸ + k̸ + 1, Su = p̸ − k̸' + 1 and denominators s − 1 = 2x, u − 1 = −2w, the amplitude is
+  A^μ/((s − 1)(u − 1)) with
     A^μ = (u−1)·Γ^μ(−k') Ss ε̸Γ(k) + (s−1)·ε̸Γ(k) Su Γ^μ(−k'),
   and A0, A1 are its κ₀⁰ and κ₀¹ parts (A1 with the factor −1/4 taken out); B0, B1 are the
-  same for the Dirac adjoint Ā = γ⁰A†γ⁰ (products reversed, ε → ε*, and the Pauli part with
-  the opposite sign). ρ = (p̸ + 1)γ⁵S̸ with S = (0,0,0,1) is twice the spin-dependent part of the
-  initial electron's density matrix, P = p̸' + 1 sums the final electron spin, and −g_{μν}
-  sums the final photon polarisation.
+  same for the Dirac adjoint (products reversed, ε → ε*, and the Pauli part with the opposite
+  sign). ρ = (p̸ + 1)γ⁵S̸ with γ⁵ = i g⁰g¹g²g³ and S = (0,0,0,1) is u ū(S) − u ū(−S), the
+  initial spin along +z minus along −z, so with ε of helicity +1 the difference is
+  J_z = 3/2 minus J_z = 1/2 (a labelling convention, checked in the probe, not proved here).
+  P = p̸' + 1 sums the final electron spin, and −g_{μν} sums the final photon polarisation.
 
-  `T4` is then 4 × 2 × (s−1)²(u−1)² times the κ₀-linear part of |M|²(J_z = 3/2) −
-  |M|²(J_z = 1/2), and `T4_eq` proves T4 = −512 (x − w)(w² + 2wx² + wx − 2x²). Dividing by
-  8·(2x)²(2w)² and using w = x/(1 + x(1 − c)) gives the integrand
-  4x(1 − c)(2c²x − 2cx − 3c + 1)/(1 + x(1 − c)) of
-  `QOU.Transcendental.StandardModel.ComptonHelicityAngular` (the probe
-  `computations/probes/anomalous_moment_dgdh/dgdh_stage2_symbolic.py` checks the division).
+  Results. `T4_eq`: T4 = −128 (x − w)(w² + 2wx² + wx − 2x²) · τ(1). In the Dirac matrix
+  representation τ(1) = 4. `T4_cleared`: under Compton's relation, with y = 1 + x(1 − c),
+  that value times y³ is 128 x⁵(1 − c)(2c²x − 2cx − 3c + 1), so (τ(1) = 4)
+  T4/(8(2x)²(2w)²) · (w/x)² = 4 f(x, c) with f the integrand of
+  `QOU.Transcendental.StandardModel.ComptonHelicityAngular`.
 
-  The gamma matrices here are the Dirac representation, written out, so the whole file is
-  explicit matrix algebra; `QOU.StandardModel.CliffordTraces` has the representation-free trace
-  theorems and the Weyl representation, which this file does not need.
+  Named inputs, not proved here: the tree Feynman rules with the Pauli vertex, the identification
+  of the trace with the spin sum and of −g_{μν} with the photon polarisation sum (gauge
+  invariance), and the lab-frame cross section dσ/dΩ = (e⁴/64π²)(ω'/ω)²|M|², which with
+  e² = 4πα turns 2π∫f dc into PHV 2004 Eq. 12. No measured value appears.
 
-  Ring-first: any commutative ring, no fractions, no order. The Feynman rules themselves (the
-  tree amplitude) are the input; no measured value appears. Generated by
-  `computations/probes/anomalous_moment_dgdh/gen_compton_trace_lean.py`.
+  Ring-first: any commutative ring `K` with 2 a non-zero-divisor, no fractions, no order.
+  Generated by `computations/probes/anomalous_moment_dgdh/gen_compton_trace_lean.py`.
 -/
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Tactic.Module
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-
-open Matrix
 
 namespace QOU.StandardModel.ComptonHelicityTrace
 
-variable {K : Type*} [CommRing K]
+/-- Four generators with the Cl(1,3) relations, η = diag(1, −1, −1, −1). -/
+structure MinkowskiClifford (A : Type*) [Ring A] where
+  /-- The generators. -/
+  g0 : A
+  g1 : A
+  g2 : A
+  g3 : A
+  sq0 : g0 * g0 = 1
+  sq1 : g1 * g1 = -1
+  sq2 : g2 * g2 = -1
+  sq3 : g3 * g3 = -1
+  a10 : g1 * g0 = -(g0 * g1)
+  a20 : g2 * g0 = -(g0 * g2)
+  a30 : g3 * g0 = -(g0 * g3)
+  a21 : g2 * g1 = -(g1 * g2)
+  a31 : g3 * g1 = -(g1 * g3)
+  a32 : g3 * g2 = -(g2 * g3)
 
-/-- Dirac matrices in the Dirac representation (`i` stands for a square root of −1). -/
-def γ (i : K) : Fin 4 → Matrix (Fin 4) (Fin 4) K :=
-""" + "  ![" + ",\n    ".join(mat(g) for g in G) + "]\n")
-o(f"/-- γ⁵ in the Dirac representation (equal to iγ⁰γ¹γ²γ³ when i² = −1). -/\ndef γ5 : Matrix (Fin 4) (Fin 4) K := {mat(G5)}\n")
-o("/-- The Minkowski signature. -/\ndef η : Fin 4 → K := ![1, -1, -1, -1]\n")
-o("/-- Feynman slash. -/\ndef sl (i : K) (p : Fin 4 → K) : Matrix (Fin 4) (Fin 4) K := ∑ μ, (η μ * p μ) • γ i μ\n")
-o("/-- Commutator. -/\ndef cm (X Y : Matrix (Fin 4) (Fin 4) K) : Matrix (Fin 4) (Fin 4) K := X * Y - Y * X\n")
-o(f"""def pIn : Fin 4 → K := ![1, 0, 0, 0]
-def kIn (x : K) : Fin 4 → K := ![x, 0, 0, x]
-def kOut (c sn w : K) : Fin 4 → K := ![w, w * sn, 0, w * c]
-def mkOut (c sn w : K) : Fin 4 → K := ![-w, -(w * sn), 0, -(w * c)]
-def pOut (x c sn w : K) : Fin 4 → K := ![1 + x - w, -(w * sn), 0, x - w * c]
-def eps (i : K) : Fin 4 → K := ![0, -1, -i, 0]
-def epsc (i : K) : Fin 4 → K := ![0, -1, i, 0]
-def spinZ : Fin 4 → K := ![0, 0, 0, 1]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A] (C : MinkowskiClifford A)
 
-def Ss {args} : Matrix (Fin 4) (Fin 4) K := sl i (pIn + kIn x) + 1
-def Su {args} : Matrix (Fin 4) (Fin 4) K := sl i (pIn - kOut c sn w) + 1
-def P {args} : Matrix (Fin 4) (Fin 4) K := sl i (pOut x c sn w) + 1
-def rho (i : K) : Matrix (Fin 4) (Fin 4) K := (sl i pIn + 1) * γ5 * sl i spinZ
-def E0 (i : K) : Matrix (Fin 4) (Fin 4) K := sl i (eps i)
-def E0c (i : K) : Matrix (Fin 4) (Fin 4) K := sl i (epsc i)
-def E1 (i x : K) : Matrix (Fin 4) (Fin 4) K := cm (sl i (eps i)) (sl i (kIn x))
-def E1c (i x : K) : Matrix (Fin 4) (Fin 4) K := cm (sl i (epsc i)) (sl i (kIn x))
-def C {args} (μ : Fin 4) : Matrix (Fin 4) (Fin 4) K := cm (γ i μ) (sl i (mkOut c sn w))
+namespace MinkowskiClifford
+theorem sq0' (z : A) : C.g0 * (C.g0 * z) = z := by rw [← mul_assoc, C.sq0, one_mul]
+""")
+for k in (1, 2, 3):
+    o(f"theorem sq{k}' (z : A) : C.g{k} * (C.g{k} * z) = -z := by rw [← mul_assoc, C.sq{k}, neg_one_mul]")
+for (p_, q_) in [(1, 0), (2, 0), (3, 0), (2, 1), (3, 1), (3, 2)]:
+    o(f"theorem a{p_}{q_}' (z : A) : C.g{p_} * (C.g{q_} * z) = -(C.g{q_} * (C.g{p_} * z)) := by\n  rw [← mul_assoc, C.a{p_}{q_}, neg_mul, mul_assoc]")
+o("end MinkowskiClifford\n")
+o("/-- The element with coordinates `a` in the ordered monomials g_S (S read as a bit mask). -/\n"
+  f"def E ({AV} : K) : A :=\n  " + " +\n    ".join(f"a{k} • {word(k)}" for k in range(16)) + "\n")
+o(f"""/-- The product rule forced by the Clifford relations. -/
+theorem E_mul ({AV} {BV} : K) :
+    E (K := K) C {AV} * E C {BV} =
+      E C {" ".join(CS)} := by
+  simp only [E, add_mul, mul_add, smul_mul_smul_comm, mul_assoc, one_mul, mul_one, mul_neg, neg_neg,
+    {RULES}]
+  module
+
+theorem E_add ({AV} {BV} : K) :
+    E (K := K) C {AV} + E C {BV} = E C {" ".join(f"(a{k} + b{k})" for k in range(16))} := by
+  simp only [E]; module
+
+theorem E_sub ({AV} {BV} : K) :
+    E (K := K) C {AV} - E C {BV} = E C {" ".join(f"(a{k} - b{k})" for k in range(16))} := by
+  simp only [E]; module
+
+theorem E_smul (t {AV} : K) :
+    t • E (K := K) C {AV} = E C {" ".join(f"(t * a{k})" for k in range(16))} := by
+  simp only [E]; module
+
+theorem E_congr {{{AV} {BV} : K}} {" ".join(f"(h{k} : a{k} = b{k})" for k in range(16))} :
+    E (K := K) C {AV} = E C {BV} := by
+  subst_vars; rfl
+
+theorem one_eq : (1 : A) = E (K := K) C 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 := by
+  simp only [E]; module
+""")
+for k in range(4):
+    v = " ".join("1" if j == (1 << k) else "0" for j in range(16))
+    o(f"theorem g{k}_eq : C.g{k} = E (K := K) C {v} := by\n  simp only [E]; module\n")
+o("""/-- A trace kills anything that anticommutes with an element squaring to a unit ±1. -/
+theorem trace_eq_zero_of_anticomm (τ : A → K) (hadd : ∀ a b : A, τ (a + b) = τ a + τ b)
+    (hsmul : ∀ (t : K) (a : A), τ (t • a) = t * τ a) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
+    (h2 : IsLeftRegular (2 : K)) (Γ m : A) (e : K) (he : e * e = 1)
+    (hΓ : Γ * Γ = algebraMap K A e) (hm : Γ * m = -(m * Γ)) : τ m = 0 := by
+  have h1 := hτ Γ (Γ * m)
+  have hl : Γ * (Γ * m) = e • m := by
+    rw [← mul_assoc, hΓ, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
+  have hr : Γ * m * Γ = -(e • m) := by
+    rw [hm, neg_mul, mul_assoc, hΓ, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one]
+  rw [hl, hr, ← neg_smul, hsmul, hsmul] at h1
+  have h3 : 2 * τ m = 2 * 0 := by linear_combination e * h1 - 2 * τ m * he
+  exact h2 h3
+""")
+def gam_sq(k): return ("1", "rw [C.sq0, map_one]") if k == 0 else ("-1", f"rw [C.sq{k}, map_neg, map_one]")
+tau_lemmas = []
+for m in range(1, 16):
+    idx = [j for j in range(4) if m >> j & 1]
+    if len(idx) % 2 == 1:
+        G_ = [j for j in range(4) if j not in idx][0]
+    elif len(idx) == 2:
+        G_ = idx[0]
+    else:
+        G_ = 0
+    ev, tac = gam_sq(G_)
+    o(f"""theorem tau_mono_{m} (τ : A → K) (hadd : ∀ a b : A, τ (a + b) = τ a + τ b)
+    (hsmul : ∀ (t : K) (a : A), τ (t • a) = t * τ a) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
+    (h2 : IsLeftRegular (2 : K)) : τ {word(m)} = 0 := by
+  refine trace_eq_zero_of_anticomm τ hadd hsmul hτ h2 C.g{G_} _ ({ev} : K) (by norm_num) (by {tac}) ?_
+  simp only [mul_assoc, mul_neg, neg_mul, neg_neg, {RULES}]
+""")
+    tau_lemmas.append(f"tau_mono_{m} C τ hadd hsmul hτ h2")
+o(f"""/-- The trace of an element is its coefficient of 1 times τ(1). -/
+theorem trace_E (τ : A → K) (hadd : ∀ a b : A, τ (a + b) = τ a + τ b)
+    (hsmul : ∀ (t : K) (a : A), τ (t • a) = t * τ a) (hτ : ∀ a b : A, τ (a * b) = τ (b * a))
+    (h2 : IsLeftRegular (2 : K)) ({AV} : K) :
+    τ (E C {AV}) = a0 * τ 1 := by
+  simp only [E, hadd, hsmul, {", ".join(tau_lemmas)}]
+  ring
+""")
+o(f"""/-- Feynman slash with η = diag(1, −1, −1, −1). -/
+def sl (p0 p1 p2 p3 : K) : A := p0 • C.g0 - p1 • C.g1 - p2 • C.g2 - p3 • C.g3
+
+/-- The generators as a family. -/
+def gam : Fin 4 → A := ![C.g0, C.g1, C.g2, C.g3]
+
+/-- The Minkowski signature. -/
+def η : Fin 4 → K := ![1, -1, -1, -1]
+
+/-- Commutator. -/
+def cm (X Y : A) : A := X * Y - Y * X
+
+/-- γ⁵ = i g⁰g¹g²g³. -/
+def γ5 (i : K) : A := i • (C.g0 * C.g1 * C.g2 * C.g3)
+
+def Ss {ARGS} : A := sl (K := K) C (1 + x) 0 0 x + 1
+def Su {ARGS} : A := sl (K := K) C (1 - w) (-(w * sn)) 0 (-(w * c)) + 1
+def P {ARGS} : A := sl (K := K) C (1 + x - w) (-(w * sn)) 0 (x - w * c) + 1
+def rho (i : K) : A := (sl (K := K) C 1 0 0 0 + 1) * γ5 C i * sl (K := K) C 0 0 0 1
+def E0 (i : K) : A := sl (K := K) C 0 (-1) (-i) 0
+def E0c (i : K) : A := sl (K := K) C 0 (-1) i 0
+def E1 (i x : K) : A := cm (E0 C i) (sl (K := K) C x 0 0 x)
+def E1c (i x : K) : A := cm (E0c C i) (sl (K := K) C x 0 0 x)
+def Cv {ARGS} (μ : Fin 4) : A := cm (gam C μ) (sl (K := K) C (-w) (-(w * sn)) 0 (-(w * c)))
 
 /-- κ₀⁰ part of the cleared amplitude. -/
-def A0 {args} (μ : Fin 4) : Matrix (Fin 4) (Fin 4) K :=
-  (-2 * w) • (γ i μ * Ss {A} * E0 i) + (2 * x) • (E0 i * Su {A} * γ i μ)
+def A0 {ARGS} (μ : Fin 4) : A :=
+  (-2 * w) • (gam C μ * Ss C {A_} * E0 C i) + (2 * x) • (E0 C i * Su C {A_} * gam C μ)
 /-- κ₀¹ part of the cleared amplitude (times −4). -/
-def A1 {args} (μ : Fin 4) : Matrix (Fin 4) (Fin 4) K :=
-  (-2 * w) • (C {A} μ * Ss {A} * E0 i + γ i μ * Ss {A} * E1 i x)
-    + (2 * x) • (E1 i x * Su {A} * γ i μ + E0 i * Su {A} * C {A} μ)
+def A1 {ARGS} (μ : Fin 4) : A :=
+  (-2 * w) • (Cv C {A_} μ * Ss C {A_} * E0 C i + gam C μ * Ss C {A_} * E1 C i x)
+    + (2 * x) • (E1 C i x * Su C {A_} * gam C μ + E0 C i * Su C {A_} * Cv C {A_} μ)
 /-- κ₀⁰ part of the cleared adjoint. -/
-def B0 {args} (μ : Fin 4) : Matrix (Fin 4) (Fin 4) K :=
-  (-2 * w) • (E0c i * Ss {A} * γ i μ) + (2 * x) • (γ i μ * Su {A} * E0c i)
+def B0 {ARGS} (μ : Fin 4) : A :=
+  (-2 * w) • (E0c C i * Ss C {A_} * gam C μ) + (2 * x) • (gam C μ * Su C {A_} * E0c C i)
 /-- κ₀¹ part of the cleared adjoint (times 4). -/
-def B1 {args} (μ : Fin 4) : Matrix (Fin 4) (Fin 4) K :=
-  (-2 * w) • (E1c i x * Ss {A} * γ i μ + E0c i * Ss {A} * C {A} μ)
-    + (2 * x) • (γ i μ * Su {A} * E1c i x + C {A} μ * Su {A} * E0c i)
+def B1 {ARGS} (μ : Fin 4) : A :=
+  (-2 * w) • (E1c C i x * Ss C {A_} * gam C μ + E0c C i * Ss C {A_} * Cv C {A_} μ)
+    + (2 * x) • (gam C μ * Su C {A_} * E1c C i x + Cv C {A_} μ * Su C {A_} * E0c C i)
 
 /-- Four times the κ₀-coefficient of the spin-dependent, polarisation-summed trace. -/
-def T4 {args} : K :=
-  ∑ μ, -η μ * (-(P {A} * A1 {A} μ * rho i * B0 {A} μ).trace
-    + (P {A} * A0 {A} μ * rho i * B1 {A} μ).trace)
+def T4 (τ : A → K) {ARGS} : K :=
+  ∑ μ, -η μ * (-τ (P C {A_} * A1 C {A_} μ * rho C i * B0 C {A_} μ)
+    + τ (P C {A_} * A0 C {A_} μ * rho C i * B1 C {A_} μ))
 """)
-M44='theorem mul44 (a00 a01 a02 a03 a10 a11 a12 a13 a20 a21 a22 a23 a30 a31 a32 a33 b00 b01 b02 b03 b10 b11 b12 b13 b20 b21 b22 b23 b30 b31 b32 b33 : K) :\n    !![a00, a01, a02, a03; a10, a11, a12, a13; a20, a21, a22, a23; a30, a31, a32, a33] * !![b00, b01, b02, b03; b10, b11, b12, b13; b20, b21, b22, b23; b30, b31, b32, b33] = !![a00 * b00 + a01 * b10 + a02 * b20 + a03 * b30, a00 * b01 + a01 * b11 + a02 * b21 + a03 * b31, a00 * b02 + a01 * b12 + a02 * b22 + a03 * b32, a00 * b03 + a01 * b13 + a02 * b23 + a03 * b33; a10 * b00 + a11 * b10 + a12 * b20 + a13 * b30, a10 * b01 + a11 * b11 + a12 * b21 + a13 * b31, a10 * b02 + a11 * b12 + a12 * b22 + a13 * b32, a10 * b03 + a11 * b13 + a12 * b23 + a13 * b33; a20 * b00 + a21 * b10 + a22 * b20 + a23 * b30, a20 * b01 + a21 * b11 + a22 * b21 + a23 * b31, a20 * b02 + a21 * b12 + a22 * b22 + a23 * b32, a20 * b03 + a21 * b13 + a22 * b23 + a23 * b33; a30 * b00 + a31 * b10 + a32 * b20 + a33 * b30, a30 * b01 + a31 * b11 + a32 * b21 + a33 * b31, a30 * b02 + a31 * b12 + a32 * b22 + a33 * b32, a30 * b03 + a31 * b13 + a32 * b23 + a33 * b33] := by\n  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four]\ntheorem add44 (a00 a01 a02 a03 a10 a11 a12 a13 a20 a21 a22 a23 a30 a31 a32 a33 b00 b01 b02 b03 b10 b11 b12 b13 b20 b21 b22 b23 b30 b31 b32 b33 : K) :\n    !![a00, a01, a02, a03; a10, a11, a12, a13; a20, a21, a22, a23; a30, a31, a32, a33] + !![b00, b01, b02, b03; b10, b11, b12, b13; b20, b21, b22, b23; b30, b31, b32, b33] = !![a00 + b00, a01 + b01, a02 + b02, a03 + b03; a10 + b10, a11 + b11, a12 + b12, a13 + b13; a20 + b20, a21 + b21, a22 + b22, a23 + b23; a30 + b30, a31 + b31, a32 + b32, a33 + b33] := by\n  ext i j; fin_cases i <;> fin_cases j <;> simp\ntheorem smul44 (t a00 a01 a02 a03 a10 a11 a12 a13 a20 a21 a22 a23 a30 a31 a32 a33 : K) :\n    t • !![a00, a01, a02, a03; a10, a11, a12, a13; a20, a21, a22, a23; a30, a31, a32, a33] = !![t * a00, t * a01, t * a02, t * a03; t * a10, t * a11, t * a12, t * a13; t * a20, t * a21, t * a22, t * a23; t * a30, t * a31, t * a32, t * a33] := by\n  ext i j; fin_cases i <;> fin_cases j <;> simp\nomit [CommRing K] in\ntheorem eq44 {a00 a01 a02 a03 a10 a11 a12 a13 a20 a21 a22 a23 a30 a31 a32 a33 b00 b01 b02 b03 b10 b11 b12 b13 b20 b21 b22 b23 b30 b31 b32 b33 : K} (ha00 : a00 = b00) (ha01 : a01 = b01) (ha02 : a02 = b02) (ha03 : a03 = b03) (ha10 : a10 = b10) (ha11 : a11 = b11) (ha12 : a12 = b12) (ha13 : a13 = b13) (ha20 : a20 = b20) (ha21 : a21 = b21) (ha22 : a22 = b22) (ha23 : a23 = b23) (ha30 : a30 = b30) (ha31 : a31 = b31) (ha32 : a32 = b32) (ha33 : a33 = b33) :\n    !![a00, a01, a02, a03; a10, a11, a12, a13; a20, a21, a22, a23; a30, a31, a32, a33] = !![b00, b01, b02, b03; b10, b11, b12, b13; b20, b21, b22, b23; b30, b31, b32, b33] := by\n  subst_vars; rfl\ntheorem trace44 (a00 a01 a02 a03 a10 a11 a12 a13 a20 a21 a22 a23 a30 a31 a32 a33 : K) : Matrix.trace !![a00, a01, a02, a03; a10, a11, a12, a13; a20, a21, a22, a23; a30, a31, a32, a33] = a00 + a11 + a22 + a33 := by\n  simp [Matrix.trace, Fin.sum_univ_four]\n'
-# generic 4x4 algebra
-o("/-! Entrywise 4 × 4 matrix algebra, used to multiply explicit matrices without unfolding sums. -/\n")
-o(M44)
-p0,p1,p2,p3=sp.symbols('p0 p1 p2 p3')
-gen=sum((G[m]*[1,-1,-1,-1][m]*[p0,p1,p2,p3][m] for m in range(4)), sp.zeros(4))
-o(f"theorem sl_eq (i : K) (p : Fin 4 → K) : sl i p = {mat(gen).replace('p0','p 0').replace('p1','p 1').replace('p2','p 2').replace('p3','p 3')} := by\n  ext a b; fin_cases a <;> fin_cases b <;> simp [sl, γ, η, Fin.sum_univ_four] <;> ring\n")
+G_EQ = "g0_eq (K := K) C, g1_eq (K := K) C, g2_eq (K := K) C, g3_eq (K := K) C"
+P0,P1,P2,P3 = sp.symbols('p0 p1 p2 p3')
+o(f"theorem sl_eq (p0 p1 p2 p3 : K) : sl C p0 p1 p2 p3 = {EV(sl(P0,P1,P2,P3))} := by\n  simp only [sl, {G_EQ}, E_smul, E_sub]; apply E_congr <;> ring\n")
+for k in range(4):
+    o(f"theorem gam_eq_{k} : gam C {k} = {EV(G[k])} := by\n  simp only [gam]; exact g{k}_eq C\n" if False else
+      f"theorem gam_eq_{k} : gam C {k} = {EV(G[k])} := g{k}_eq (K := K) C\n")
+o(f"theorem η_eq_0 : (η 0 : K) = 1 := rfl\ntheorem η_eq_1 : (η 1 : K) = -1 := rfl\ntheorem η_eq_2 : (η 2 : K) = -1 := rfl\ntheorem η_eq_3 : (η 3 : K) = -1 := rfl\n")
+def lem(name, sig, lhs, v, pre, tac=ALG):
+    o(f"set_option maxHeartbeats 4000000 in\nset_option maxRecDepth 20000 in\ntheorem {name} {sig} : {lhs} = {EV(v)} := by\n  {pre}\n  {tac}\n")
+lem("γ5_eq", "(i : K)", "γ5 C i", G5, f"simp only [γ5, {G_EQ}]")
+lem("Ss_eq", ARGS, f"Ss C {A_}", Ss, "rw [Ss, sl_eq, one_eq (K := K) C]")
+lem("Su_eq", ARGS, f"Su C {A_}", Su, "rw [Su, sl_eq, one_eq (K := K) C]")
+lem("P_eq", ARGS, f"P C {A_}", P, "rw [P, sl_eq, one_eq (K := K) C]")
+lem("rho_eq", "(i : K)", "rho C i", rho, "rw [rho, sl_eq, sl_eq, γ5_eq, one_eq (K := K) C]")
+lem("E0_eq", "(i : K)", "E0 C i", E0, "rw [E0, sl_eq]", "apply E_congr <;> ring")
+lem("E0c_eq", "(i : K)", "E0c C i", E0c, "rw [E0c, sl_eq]", "apply E_congr <;> ring")
+lem("E1_eq", "(i x : K)", "E1 C i x", E1, "rw [E1, cm, E0_eq, sl_eq]")
+lem("E1c_eq", "(i x : K)", "E1c C i x", E1c, "rw [E1c, cm, E0c_eq, sl_eq]")
 for mu in range(4):
-    o(f"theorem η_eq_{mu} : (η {mu} : K) = {[1,-1,-1,-1][mu]} := rfl\n")
+    d = data[mu]
+    lem(f"Cv_eq_{mu}", ARGS, f"Cv C {A_} {mu}", d['C1'], f"rw [Cv, cm, gam_eq_{mu} (K := K) C, sl_eq]")
+    lem(f"A0_eq_{mu}", ARGS, f"A0 C {A_} {mu}", d['A0'], f"rw [A0, Ss_eq, Su_eq, E0_eq, gam_eq_{mu} (K := K) C]")
+    lem(f"A1_eq_{mu}", ARGS, f"A1 C {A_} {mu}", d['A1'], f"rw [A1, Cv_eq_{mu}, Ss_eq, Su_eq, E0_eq, E1_eq, gam_eq_{mu} (K := K) C]")
+    lem(f"B0_eq_{mu}", ARGS, f"B0 C {A_} {mu}", d['B0'], f"rw [B0, Ss_eq, Su_eq, E0c_eq, gam_eq_{mu} (K := K) C]")
+    lem(f"B1_eq_{mu}", ARGS, f"B1 C {A_} {mu}", d['B1'], f"rw [B1, Cv_eq_{mu}, Ss_eq, Su_eq, E0c_eq, E1c_eq, gam_eq_{mu} (K := K) C]")
+    lem(f"X0_eq_{mu}", ARGS, f"P C {A_} * A0 C {A_} {mu} * rho C i", d['X0'], f"rw [P_eq, A0_eq_{mu}, rho_eq]")
+    lem(f"X1_eq_{mu}", ARGS, f"P C {A_} * A1 C {A_} {mu} * rho C i", d['X1'], f"rw [P_eq, A1_eq_{mu}, rho_eq]")
+TSIG = "(τ : A → K) (hadd : ∀ a b : A, τ (a + b) = τ a + τ b)\n    (hsmul : ∀ (t : K) (a : A), τ (t • a) = t * τ a) (hτ : ∀ a b : A, τ (a * b) = τ (b * a)) (h2 : IsLeftRegular (2 : K))"
 for mu in range(4):
-    o(f"theorem γ_eq_{mu} (i : K) : γ i {mu} = {mat(G[mu])} := rfl\n")
-def lem(name, sig, lhs, M, pre, tac=EXT):
-    o(f"set_option maxHeartbeats 1000000 in\nset_option maxRecDepth 20000 in\ntheorem {name} {sig} : {lhs} = {mat(M)} := by\n  {pre}\n  {tac}\n")
-ALG="simp only [mul44, add44, smul44]; apply eq44 <;> ring"
-lem("Ss_eq", args, f"Ss {A}", Ss, f"unfold Ss; rw [sl_eq]; unfold pIn kIn")
-lem("Su_eq", args, f"Su {A}", Su, f"unfold Su; rw [sl_eq]; unfold pIn kOut")
-lem("P_eq", args, f"P {A}", P, f"unfold P; rw [sl_eq]; unfold pOut")
-lem("rho_eq", "(i : K)", "rho i", rho, "unfold rho; rw [sl_eq, sl_eq]; unfold pIn spinZ γ5", "ext a b; fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Matrix.one_apply, Fin.sum_univ_four] <;> ring")
-lem("E0_eq", "(i : K)", "E0 i", E0, "unfold E0; rw [sl_eq]; unfold eps")
-lem("E0c_eq", "(i : K)", "E0c i", E0c, "unfold E0c; rw [sl_eq]; unfold epsc")
-lem("E1_eq", "(i x : K)", "E1 i x", E1, "unfold E1 cm; rw [sl_eq, sl_eq]; unfold eps kIn")
-lem("E1c_eq", "(i x : K)", "E1c i x", E1c, "unfold E1c cm; rw [sl_eq, sl_eq]; unfold epsc kIn")
-for mu in range(4):
-    d=data[mu]
-    lem(f"C_eq_{mu}", args, f"C {A} {mu}", d['C1'], f"unfold C cm; rw [sl_eq]; unfold γ mkOut")
-    lem(f"A0_eq_{mu}", args, f"A0 {A} {mu}", d['A0'], f"unfold A0; rw [Ss_eq, Su_eq, E0_eq, γ_eq_{mu}]", ALG)
-    lem(f"A1_eq_{mu}", args, f"A1 {A} {mu}", d['A1'], f"unfold A1; rw [C_eq_{mu}, Ss_eq, Su_eq, E0_eq, E1_eq, γ_eq_{mu}]", ALG)
-    lem(f"B0_eq_{mu}", args, f"B0 {A} {mu}", d['B0'], f"unfold B0; rw [Ss_eq, Su_eq, E0c_eq, γ_eq_{mu}]", ALG)
-    lem(f"B1_eq_{mu}", args, f"B1 {A} {mu}", d['B1'], f"unfold B1; rw [C_eq_{mu}, Ss_eq, Su_eq, E0c_eq, E1c_eq, γ_eq_{mu}]", ALG)
-    lem(f"X0_eq_{mu}", args, f"P {A} * A0 {A} {mu} * rho i", d['X0'], f"rw [P_eq, A0_eq_{mu}, rho_eq]", "simp only [mul44]; apply eq44 <;> ring")
-    lem(f"X1_eq_{mu}", args, f"P {A} * A1 {A} {mu} * rho i", d['X1'], f"rw [P_eq, A1_eq_{mu}, rho_eq]", "simp only [mul44]; apply eq44 <;> ring")
-for mu in range(4):
-    d=data[mu]
-    X1B0=sp.expand((d['X1']*d['B0']).trace()); X0B1=sp.expand((d['X0']*d['B1']).trace())
-    o(f"set_option maxHeartbeats 1000000 in\nset_option maxRecDepth 20000 in\ntheorem tr1_{mu} {args} : (P {A} * A1 {A} {mu} * rho i * B0 {A} {mu}).trace = {s(X1B0)} := by\n  rw [X1_eq_{mu}, B0_eq_{mu}]; simp only [mul44, trace44]; ring\n")
-    o(f"set_option maxHeartbeats 1000000 in\nset_option maxRecDepth 20000 in\ntheorem tr0_{mu} {args} : (P {A} * A0 {A} {mu} * rho i * B1 {A} {mu}).trace = {s(X0B1)} := by\n  rw [X0_eq_{mu}, B1_eq_{mu}]; simp only [mul44, trace44]; ring\n")
-qs=[s(qq) for qq in q]
+    d = data[mu]
+    o(f"set_option maxHeartbeats 4000000 in\nset_option maxRecDepth 20000 in\ntheorem tr1_{mu} {TSIG} {ARGS} :\n    τ (P C {A_} * A1 C {A_} {mu} * rho C i * B0 C {A_} {mu}) = ({S(d['t1'])}) * τ 1 := by\n  rw [X1_eq_{mu}, B0_eq_{mu}, E_mul, trace_E C τ hadd hsmul hτ h2]; ring\n")
+    o(f"set_option maxHeartbeats 4000000 in\nset_option maxRecDepth 20000 in\ntheorem tr0_{mu} {TSIG} {ARGS} :\n    τ (P C {A_} * A0 C {A_} {mu} * rho C i * B1 C {A_} {mu}) = ({S(d['t0'])}) * τ 1 := by\n  rw [X0_eq_{mu}, B1_eq_{mu}, E_mul, trace_E C τ hadd hsmul hτ h2]; ring\n")
+qs = [S(qq) for qq in q]
+tr = ", ".join(f"tr1_{m} C τ hadd hsmul hτ h2, tr0_{m} C τ hadd hsmul hτ h2" for m in range(4))
+# cleared link to the angular integrand
+y = 1 + x * (1 - c)
+lhs = sp.expand(target * y**3); rhs = sp.expand(128 * x**5 * (1 - c) * (2*c**2*x - 2*c*x - 3*c + 1))
+ql, rl = sp.reduced(lhs - rhs, [w * y - x], w, x, c, order='lex')
+assert rl == 0
 o(f"""/-- **The polarised Compton trace.** Under i² = −1, sn² = 1 − c² and Compton's relation
-w(1 + x(1 − c)) = x, the κ₀-linear helicity-difference trace is a product of two factors. -/
-theorem T4_eq {args} (hi : i ^ 2 = -1) (hs : sn ^ 2 = 1 - c ^ 2)
-    (hw : w * (1 + x * (1 - c)) = x) :
-    T4 {A} = -512 * (x - w) * (w ^ 2 + 2 * w * x ^ 2 + w * x - 2 * x ^ 2) := by
-  unfold T4
-  simp only [Fin.sum_univ_four]
-  rw [tr1_0, tr0_0, tr1_1, tr0_1, tr1_2, tr0_2, tr1_3, tr0_3]
-  rw [η_eq_0, η_eq_1, η_eq_2, η_eq_3]
-  linear_combination ({qs[0]}) * hi + ({qs[1]}) * hs + ({qs[2]}) * hw
+w(1 + x(1 − c)) = x, the κ₀-linear helicity-difference trace is −128 (x − w)(w² + 2wx² + wx − 2x²)
+times τ(1), in every algebra with the Cl(1,3) relations and a cyclic trace. -/
+theorem T4_eq {TSIG} {ARGS}
+    (hi : i ^ 2 = -1) (hs : sn ^ 2 = 1 - c ^ 2) (hw : w * (1 + x * (1 - c)) = x) :
+    T4 C τ {A_} = -128 * (x - w) * (w ^ 2 + 2 * w * x ^ 2 + w * x - 2 * x ^ 2) * τ 1 := by
+  simp only [T4, Fin.sum_univ_four, {tr}, η_eq_0, η_eq_1, η_eq_2, η_eq_3]
+  linear_combination ({qs[0]}) * τ 1 * hi + ({qs[1]}) * τ 1 * hs + ({qs[2]}) * τ 1 * hw
+
+/-- **Link to the angular integrand.** Under Compton's relation, with y = 1 + x(1 − c), the
+reduced trace times y³ is 128 x⁵(1 − c)(2c²x − 2cx − 3c + 1): over a field with x, w ≠ 0 and
+τ(1) = 4 this is T4/(8(2x)²(2w)²) · (w/x)² = 4 f(x, c), f the integrand of
+`ComptonHelicityAngular`. -/
+theorem T4_cleared {{K : Type*}} [CommRing K] (x c w : K) (hw : w * (1 + x * (1 - c)) = x) :
+    -128 * (x - w) * (w ^ 2 + 2 * w * x ^ 2 + w * x - 2 * x ^ 2) * (1 + x * (1 - c)) ^ 3
+      = 128 * x ^ 5 * (1 - c) * (2 * c ^ 2 * x - 2 * c * x - 3 * c + 1) := by
+  linear_combination ({S(ql[0])}) * hw
 
 end QOU.StandardModel.ComptonHelicityTrace
 """)
-open(sys.argv[1],'w').write("\n".join(out))
+open(sys.argv[1], 'w').write("\n".join(out))

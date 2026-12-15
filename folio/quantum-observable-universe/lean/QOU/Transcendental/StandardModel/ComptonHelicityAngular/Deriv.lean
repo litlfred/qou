@@ -14,7 +14,7 @@ open Real
 namespace QOU.Transcendental.StandardModel.ComptonHelicityAngular
 
 /-- The κ₀-linear helicity-difference integrand at lab photon energy `x` and `c = cos θ`
-(units: `Δσ₁ = (1/(8π)) ∫_{-1}^{1} f dc`, see the root module). -/
+(units e = 1, α = 1/(4π): `Δσ₁ = (1/(8π)) ∫_{-1}^{1} f dc`, see the root module). -/
 noncomputable def f (x c : ℝ) : ℝ :=
   x * (1 - c) * (2 * c ^ 2 * x - 2 * c * x - 3 * c + 1) / (1 + x * (1 - c)) ^ 3
 
