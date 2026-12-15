@@ -15,29 +15,30 @@ the same `B₃ → SL(2, ℤ)` map `ρ` (`σ₀ ↦ R`, `σ₁ ↦ L⁻¹`).
 
 * `connector_conj`: for every integer `n`, `σ₀⁻² (σ₀ⁿσ₁⁻¹ e⁻¹) σ₀² = σ₀ⁿ⁻³σ₁⁻¹` in `B₃`. One
   conjugator works for every word of this form.
-* `rho_pow_mul_Li_inv`: `ρ(σ₀ᵏσ₁⁻¹) = Rᵏ L = [[k+1, k], [1, 1]]`, of trace `k + 2`.
-* So the muon connector is conjugate to `RL` (trace 3, the cat map) and the tau connector to
-  `R³L` (trace 5, a word of length 4): `tauR_connector_isConj`, `trace_ρ_tauR_einv`.
-* `tauR_mul_mu_inv`: `τ μ⁻¹ = σ₀²`, whose image `R²` is parabolic (trace 2).
+* `rho_pow_mul_inv`: `ρ(σ₀ᵏσ₁⁻¹) = Rᵏ L`.
+* So the muon connector's monodromy is `R²(RL)R⁻²` and the tau connector's is `R²(R³L)R⁻²`
+  (`rho_mu_einv`, `rho_tauR_einv`): the cat map and a word of length 4.
+* `tauR_mul_mu_inv`: `τ μ⁻¹ = σ₀²`, whose image is the parabolic `R²`.
 * `layer_tau_length`, `layer_tau_monodromy`, `layer_tau_allEdgesAssigned`, `layer_tau_facesMatch`:
   the layering of the word `LLLR` (`QOU.Observations.LayeredTriangulation`) has four tetrahedra,
-  closing map exactly `R³L`, every edge assigned and every face pairing matching.
+  closing map exactly `R³L` (trace 5), every edge assigned and every face pairing matching.
 
-These are statements about words and integer matrices. The volume bound for the mapping torus
+All `SL(2, ℤ)` statements are group equations; the only entries are those of the layering's
+integer closing map, so no coordinate matrix is introduced. The volume bound for the mapping torus
 of `R³L` (at most four regular ideal tetrahedra, from its layered triangulation) is a cited
 geometric fact and stays in the audit, as does any comparison with a measured mass.
 
 `tau_le_two_mu` turns the cited bound into a statement with no `q`: under one rule for both
 leptons, `m_τ ≤ 2 m_μ`.
 
-Ring-level (`ℤ`), no `sorry`, no axioms beyond the core three.
+Group- and ring-level, no `sorry`, no axioms beyond the core three.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Observations.TauConnectorMonodromy
 
-open Matrix QOU.Observations.ConnectorVol41Chain
+open QOU.Observations.ConnectorVol41Chain
 
 /-- The ruled tau word `σ₀⁶σ₁⁻¹` (owner ruling 2026-12-04). -/
 def tauR : B3 := σ0 ^ 6 * σ1⁻¹
@@ -81,63 +82,34 @@ theorem tauR_connector_isConj : IsConj (σ0 ^ 3 * σ1⁻¹) (tauR * e⁻¹) :=
 theorem tauR_mul_mu_inv : tauR * μ⁻¹ = σ0 ^ 2 := by
   simp only [tauR, μ]; group
 
-/-! ### Images in `SL(2, ℤ)` -/
+/-! ### Images in `SL(2, ℤ)`, as group equations -/
 
-theorem coe_R_pow (k : ℕ) : ((R ^ k : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
-    Matrix (Fin 2) (Fin 2) ℤ) = !![1, (k : ℤ); 0, 1] := by
-  induction k with
-  | zero => ext i j; fin_cases i <;> fin_cases j <;> simp
-  | succ k ih =>
-    rw [pow_succ, Matrix.SpecialLinearGroup.coe_mul, ih, coe_R]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [add_comm]
-
-/-- `ρ(σ₀ᵏσ₁⁻¹) = Rᵏ L = [[k+1, k], [1, 1]]`. -/
-theorem rho_pow_mul_Li_inv (k : ℕ) :
-    (ρ (σ0 ^ k * σ1⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![(k : ℤ) + 1, k; 1, 1] := by
-  rw [map_mul, map_inv, map_pow, ρ_σ0, ρ_σ1, Li_eq, inv_inv,
-    Matrix.SpecialLinearGroup.coe_mul, coe_R_pow, coe_L]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [add_comm]
-
-/-- `tr ρ(σ₀ᵏσ₁⁻¹) = k + 2`. -/
-theorem trace_rho_pow_mul_Li_inv (k : ℕ) :
-    trace (ρ (σ0 ^ k * σ1⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = k + 2 := by
-  rw [rho_pow_mul_Li_inv, trace_fin_two_of]; ring
-
-/-- `ρ τ = R⁶L = [[7,6],[1,1]]`. -/
-theorem coe_ρ_tauR : (ρ tauR : Matrix (Fin 2) (Fin 2) ℤ) = !![7, 6; 1, 1] := by
-  rw [tauR, rho_pow_mul_Li_inv]; norm_num
-
-/-- `ρ(τ e⁻¹) = [[6,-7],[1,-1]]`. -/
-theorem coe_ρ_tauR_einv : (ρ (tauR * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![6, -7; 1, -1] := by
-  rw [map_mul, map_inv, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
-    coe_ρ_tauR, coe_ρ_e, adjugate_fin_two_of]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-/-- `tr ρ(τ e⁻¹) = 5`: hyperbolic (Anosov), unlike the parabolic connector of the old word. -/
-theorem trace_ρ_tauR_einv : trace (ρ (tauR * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 5 := by
-  rw [coe_ρ_tauR_einv, trace_fin_two_of]; norm_num
-
-/-- `R³L = [[4,3],[1,1]]`. -/
-theorem coe_R3L : ((R ^ 3 * L : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
-    Matrix (Fin 2) (Fin 2) ℤ) = !![4, 3; 1, 1] := by
-  rw [Matrix.SpecialLinearGroup.coe_mul, coe_R_pow, coe_L]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-/-- `ρ(σ₀³σ₁⁻¹) = R³L`. -/
-theorem rho_tau_normal_form : ρ (σ0 ^ 3 * σ1⁻¹) = R ^ 3 * L := by
+/-- `ρ(σ₀ᵏσ₁⁻¹) = Rᵏ L`. -/
+theorem rho_pow_mul_inv (k : ℕ) : ρ (σ0 ^ k * σ1⁻¹) = R ^ k * L := by
   rw [map_mul, map_inv, map_pow, ρ_σ0, ρ_σ1, Li_eq, inv_inv]
 
-/-- **The tau connector's monodromy is conjugate to `R³L`** (by `R²`). -/
-theorem rho_tauR_einv_isConj_R3L : IsConj (R ^ 3 * L) (ρ (tauR * e⁻¹)) := by
-  rw [← rho_tau_normal_form]
-  exact ρ.map_isConj tauR_connector_isConj
+/-- `ρ τ = R⁶L`. -/
+theorem rho_tauR : ρ tauR = R ^ 6 * L := rho_pow_mul_inv 6
 
-/-- `ρ(τ μ⁻¹) = R² = [[1,2],[0,1]]`: parabolic, trace 2. -/
-theorem coe_ρ_tauR_muinv : (ρ (tauR * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 2; 0, 1] := by
-  rw [tauR_mul_mu_inv, map_pow, ρ_σ0, coe_R_pow]; norm_num
+/-- **The tau connector's monodromy is `R² (R³L) R⁻²`.** -/
+theorem rho_tauR_einv : ρ (tauR * e⁻¹) = R ^ 2 * (R ^ 3 * L) * (R ^ 2)⁻¹ := by
+  have h : tauR * e⁻¹ = σ0 ^ 2 * (σ0 ^ 3 * σ1⁻¹) * (σ0 ^ 2)⁻¹ := by
+    rw [← tauR_connector_conj]; group
+  rw [h, map_mul, map_mul, map_inv, map_pow, ρ_σ0, rho_pow_mul_inv]
 
-theorem trace_ρ_tauR_muinv : trace (ρ (tauR * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
-  rw [coe_ρ_tauR_muinv, trace_fin_two_of]; norm_num
+/-- The tau connector's monodromy is conjugate to `R³L`. -/
+theorem rho_tauR_einv_isConj_R3L : IsConj (R ^ 3 * L) (ρ (tauR * e⁻¹)) :=
+  isConj_iff.mpr ⟨R ^ 2, rho_tauR_einv.symm⟩
+
+/-- The muon connector's monodromy is `R² (RL) R⁻²`: the same conjugator. -/
+theorem rho_mu_einv : ρ (μ * e⁻¹) = R ^ 2 * (R ^ 1 * L) * (R ^ 2)⁻¹ := by
+  have h : μ * e⁻¹ = σ0 ^ 2 * (σ0 ^ 1 * σ1⁻¹) * (σ0 ^ 2)⁻¹ := by
+    rw [pow_one, ← mu_connector_conj]; group
+  rw [h, map_mul, map_mul, map_inv, map_pow, ρ_σ0, rho_pow_mul_inv]
+
+/-- `ρ(τ μ⁻¹) = R²`. -/
+theorem rho_tauR_muinv : ρ (tauR * μ⁻¹) = R ^ 2 := by
+  rw [tauR_mul_mu_inv, map_pow, ρ_σ0]
 
 /-! ### The layered triangulation of `R³L`
 
@@ -157,10 +129,11 @@ theorem layer_tau_length : (layer wTau State.init).1.length = 4 := by decide
 theorem layer_tau_monodromy : monodromy wTau = ![![4, 3], ![1, 1]] := by decide
 
 /-- The closing map has the entries of `R³L`. -/
-theorem R3L_entries (i j : Fin 2) :
-    ((R ^ 3 * L : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) i j
-      = monodromy wTau i j := by
-  rw [coe_R3L, layer_tau_monodromy]; fin_cases i <;> fin_cases j <;> rfl
+theorem R3L_entries (i j : Fin 2) : (R ^ 3 * L).1 i j = monodromy wTau i j := by
+  rw [layer_tau_monodromy]; fin_cases i <;> fin_cases j <;> decide
+
+/-- The closing map has trace `5`: it is hyperbolic (Anosov). -/
+theorem layer_tau_trace : monodromy wTau 0 0 + monodromy wTau 1 1 = 5 := by decide
 
 theorem layer_tau_allEdgesAssigned : allEdgesAssigned wTau = true := by decide
 

@@ -15,7 +15,7 @@ the layering code (QOU/Observations/LayeredTriangulation.lean) and the muon conn
 TauConnectorMonodromy.lean:
 - connector_conj: sigma0^-2 (sigma0^n sigma1^-1 e^-1) sigma0^2 = sigma0^(n-3) sigma1^-1 for all n.
   One conjugator for muon (n = 4) and tau (n = 6).
-- rho(sigma0^k sigma1^-1) = R^k L, trace k + 2. Tau connector ~ R^3 L (trace 5).
+- rho(sigma0^k sigma1^-1) = R^k L; rho(tau e^-1) = R^2 (R^3 L) R^-2, so tau connector ~ R^3 L (trace 5 via the layering closing map). Group equations only, no coordinate matrices (matrix-use ratchet).
 - tau mu^-1 = sigma0^2 (image R^2, parabolic).
 - layering of LLLR: four tetrahedra, closing map R^3 L, edges assigned, faces match.
 - tau_le_two_mu: under one rule hbar^2 m_x = m_e Vol for both, with Vol(mu) = 2v and
