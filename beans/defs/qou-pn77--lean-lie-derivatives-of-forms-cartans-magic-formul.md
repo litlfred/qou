@@ -1,12 +1,11 @@
 ---
 # qou-pn77
-$schema: bean/1.0.0
 title: 'Lean: Lie derivatives of forms + Cartan''s magic formula L_x = d i_x + i_x d (Chevalley-Eilenberg, proved)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-27T17:48:59Z
-updated_at: 2026-11-29T10:24:56Z
+updated_at: 2026-12-15T12:07:01Z
 parent: qou-rtxm
 ---
 
@@ -32,3 +31,8 @@ Owner 2026-11-27: 'Dispatch sibling to do lie derivatives on manifolds'. Route p
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — reconciled against main 129211883 (milestone drain round 2)
+Done on main: QOU/Core/LieDerivative.lean (cartan_formula, generic CommRing), QOU/Core/LieDerivativeComplex.lean (ceDAlt_ceDAlt: d∘d = 0, [L_x,L_y] = L_[x,y], [L_x,d] = 0), QOU/Transcendental/Calculus/LieDerivativeExtDeriv.lean and SmoothVectorFields.lean (ceDAlt_toCEv: Koszul d = Mathlib extDeriv for arbitrary smooth fields, cartan_smoothField). No sorry in any of the four files. The one follow-up the notes name, routing Classical.choice through Coev, is the coev-routing and local-classical ratchets' business (strangler-guard), not this bean's done-when.
