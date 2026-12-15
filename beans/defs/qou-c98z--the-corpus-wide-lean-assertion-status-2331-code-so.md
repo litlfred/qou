@@ -1,12 +1,11 @@
 ---
 # qou-c98z
-$schema: bean/1.0.0
 title: 'What is actually proved in Lean: 4 sorry files corpus-wide, but 182 open conjectures — sorryAx is the wrong detector'
 status: todo
 type: task
 priority: normal
 created_at: 2026-09-11T14:48:36Z
-updated_at: 2026-12-15T12:16:14Z
+updated_at: 2026-12-15T12:44:57Z
 parent: qou-rtxm
 ---
 
@@ -244,3 +243,9 @@ Parent `(none)` → `qou-rtxm`. The old parent was missing or absent, so the bea
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 2026-12-15 re-measure on main 088284e8f4: a comment-stripped scan finds 0 sorry tokens and 0 axiom declarations in folio/quantum-observable-universe (was 4 sorry files). The bean's main point stands: sorry and axiom counts do not measure what is proved; the open-conjecture and uninhabited-class counts still need their own re-measure. Left open.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Counts on 088284e8f4: 0 sorry tokens in the qou folio (7 real sorries, all in library folios), 0 axiom declarations. Open-conjecture and uninhabited-class counts still to measure (see the lattice-CLT thread's note above).
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

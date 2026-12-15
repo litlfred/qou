@@ -1,6 +1,5 @@
 ---
 # qou-fpjy
-$schema: bean/1.0.0
 title: 'Class-carried external inputs are invisible to #print axioms and the vacuity audit'
 status: todo
 type: task
@@ -11,7 +10,7 @@ tags:
     - honesty
     - reorg-2026-10-04
 created_at: 2026-08-16T12:55:03Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:44:51Z
 parent: qou-6qbv
 ---
 
@@ -96,3 +95,9 @@ Surfaced by PR #5230; see `docs/audits/2026-08-16-ocneanu-weight-axiomatisation.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8455, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Not closed. No scanner in scripts/ names this bean, and `#print axioms` still cannot see class-carried inputs by construction. Related live tool: scripts/lean-class-hypothesis-vacuity-probe.py. Remains a tooling gap.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

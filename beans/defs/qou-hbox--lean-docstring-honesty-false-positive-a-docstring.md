@@ -1,6 +1,5 @@
 ---
 # qou-hbox
-$schema: bean/1.0.0
 title: 'lean-docstring-honesty false positive: a docstring that DENIES carrying a sorry is flagged as claiming one (descent-lemma.lean:103, not_descentSurjective_diagonal)'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-16T02:43:56Z
-updated_at: 2026-12-15T12:04:40Z
+updated_at: 2026-12-15T12:45:09Z
 parent: qou-6qbv
 ---
 
@@ -26,3 +25,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — fix at the checker (milestone drain round 2)
 Still failing on main 129211883: the docstring reads 'named rather than carried as a `sorry`', and NEGATED_HONESTY_CLAIM matched 'rather than a sorry' only. Fixed in folio-assistant-sci PR #305 (issue #304): the negation now also covers 'rather than carried/kept/left/stated as a sorry', with a regression test; the real file goes from fail to pass. Close when #305 merges and qou re-pins sci.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Held: waits on folio-assistant-sci PR #305 (per the lattice-CLT thread); close when that merges.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

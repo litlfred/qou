@@ -1,6 +1,5 @@
 ---
 # qou-e4ri
-$schema: bean/1.0.0
 title: '§7c push: HeckeAlgebra/Torsion/AlgebraicSubstrate cluster (JonesMarkovWenzl, YekutieliTriple, quantum_dilogarithm, QVonMangoldtFunction, QChebyshevFunction, WedderburnBlockDecomposition) to generic R'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:47Z
-updated_at: 2026-11-29T10:24:43Z
+updated_at: 2026-12-15T12:44:59Z
 parent: qou-rtxm
 ---
 
@@ -110,3 +109,9 @@ The consumer instantiating at `ℝ` is the §7c-correct shape: the generic group
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Partly. Non-comment ℝ/Real occurrences on main: JonesMarkovWenzl 3, YekutieliTriple 0, QVonMangoldtFunction 5, QChebyshevFunction 10, WedderburnBlockDecomposition 4 (quantum_dilogarithm not re-measured). YekutieliTriple is done; the rest are not.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

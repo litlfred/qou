@@ -1,6 +1,5 @@
 ---
 # qou-kfcl
-$schema: bean/1.0.0
 title: 38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:49:53Z
-updated_at: 2026-12-15T12:03:13Z
+updated_at: 2026-12-15T12:45:09Z
 parent: qou-rtxm
 ---
 
@@ -395,3 +394,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — re-measured on main 129211883 (milestone drain round 2)
 Same scan (every def/abbrev under folio/quantum-observable-universe/lean, namespace-tracked, private skipped): **27** fully-qualified names are declared in more than one module, down from 38. The headline collision is gone: QOU.R_q and QOU.q_param are now declared once (HeckeTemperleyLieb/CasimirShared.lean), and QOU.BraidKnot.qInt and QOU.BraidsAndKnots.PartitionOf5 are no longer duplicated. Still open for the remaining 27.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Held until counts are current (manager). lean-duplicate-fqn-audit on main proposes 11 duplicate-FQN module pairs (candidates, unverified).
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

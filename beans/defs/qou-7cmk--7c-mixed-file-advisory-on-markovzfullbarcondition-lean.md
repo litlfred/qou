@@ -1,14 +1,13 @@
 ---
 # qou-7cmk
-$schema: bean/1.0.0
 title: '§7c mixed-file advisory on MarkovZFullBarCondition.lean (branch-introduced by #5111) — split or justify'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T15:55:00Z
-updated_at: 2026-11-29T10:24:44Z
+updated_at: 2026-12-15T12:44:47Z
 parent: qou-rtxm
 ---
 
@@ -64,3 +63,9 @@ hand-minting IDs risks the documented duplicate-bean failure
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+`lean/QOU/QBeta/MarkovZFullBarCondition.lean` now has 0 non-comment ℝ/Real occurrences and no Mathlib analysis import, so the §7c mixed-file advisory no longer applies. Done.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

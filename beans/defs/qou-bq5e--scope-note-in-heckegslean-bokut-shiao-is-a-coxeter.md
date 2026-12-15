@@ -1,14 +1,13 @@
 ---
 # qou-bq5e
-$schema: bean/1.0.0
 title: 'Scope note in HeckeGS.lean: Bokut-Shiao is a Coxeter-GROUP theorem and there is no general-Coxeter GS theorem'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T18:28:44Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:44:46Z
 parent: qou-1o8n
 ---
 
@@ -48,3 +47,9 @@ Target: the module docstring / References block of HeckeGS.lean, and the
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8422, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+`lean/QOU/GrobnerShirshov/HeckeGS.lean` lines 18-40 carry the scope note: the deleted axiom was false (refuted by `NotAGSBasis.hecke_not_gs_basis_four`), Bokut-Shiao is a Coxeter-presentation completion theorem that never applied to the bare defining relations, and the completion is proved in HeckeCompletion.lean (`heckeCompleted_isGrobnerShirshovBasis`). Done.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
