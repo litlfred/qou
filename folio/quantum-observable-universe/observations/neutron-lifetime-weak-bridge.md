@@ -1,4 +1,4 @@
-**Conjecture.** Given the electroweak fixed point ($G_F = \alpha_v^2/(\sqrt2\,m_p^2)$, [conj:electroweak-vev-fixed-point](#conj:electroweak-vev-fixed-point)), the free-neutron decay rate obeys the Fermi golden rule on the model couplings,
+Given the electroweak fixed point ($G_F = \alpha_v^2/(\sqrt2\,m_p^2)$, [conj:electroweak-vev-fixed-point](#conj:electroweak-vev-fixed-point)), the free-neutron decay rate obeys the Fermi golden rule on the model couplings,
 $$\Gamma_n \cdot 4p^3\hbar\,m_p^4 = \alpha_v^4\,m_e^5\,|V_{ud}(q)|^2\bigl(1 + 3\,g_A^{(0)}(q)^2\bigr)\,f\,(1+\delta_R')(1+\Delta_R^V),$$
 with phase-space factor $f$, radiative factor $(1+\delta_R')(1+\Delta_R^V)$, and $\tau_n\Gamma_n = 1$.
 

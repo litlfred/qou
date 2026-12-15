@@ -1,4 +1,4 @@
-**Proof.** This is a published theorem, and the proof here says how its parts
+This is a published theorem, and the proof here says how its parts
 fit together rather than reproducing it. There are two steps: a dictionary
 that turns steady Euler flows into Reeb flows, and a construction of a Reeb
 flow whose dynamics encodes a Turing machine. Undecidability then follows from

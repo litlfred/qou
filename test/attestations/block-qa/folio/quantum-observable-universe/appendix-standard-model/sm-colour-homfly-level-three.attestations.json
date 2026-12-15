@@ -75,6 +75,24 @@
         "reviewed_at": "2026-12-14T21:13:50.972Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 moved Lean names out of the prose into a verbatim .ts authorNote: dropped the backtick names at .md:24 and .md:52 and the markdown 'Formal statements' paragraph, replaced by .md:55 'Items (1) and (2), and the identification z_{N+1} = q^{2N+1}/[N+1]_Q ..., hold over a generic commutative ring'; '(not stated formally here)' became '(not part of the proposition)' at .md:50; .md:64 'its Lean statement is pending' became 'used here as an input'. Statement .md:1-19 is unchanged and matches the Lean: item 1 = ocneanuWeight_colourPoint_eq_zero_of_four_rows (lean/BraidKnotOctonion/OcneanuWeightColourPoint.lean:56-58, hq, hS = [3]_Q unit, rowLen 3 > 0), item 2 = ocneanuWeight_colourPoint_oneCubed_isUnit (:78-81, extra units q^2-1, q^4-1, q^6-1 as at .md:18), wenzlZR_succ (:42-43) for the z_{N+1} identification, all over a CommRing as .md:55 says. The proof .md:28-48 (cell identity, vanishing cell (3,0), unit factors of (1,1,1)) still explains the Lean steps. Scope caveats (consequence at every N and the Schur-Weyl identification are outside the proposition) remain in words at .md:50 and .md:64. Agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "bc0a17b4e0c9",
+          "ts": "21ed4f23c3bd",
+          "lean": "851d5c6a09d7",
+          "lean_statement": "ef08a3f6d760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:20.420Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }
