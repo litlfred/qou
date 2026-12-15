@@ -28,7 +28,7 @@ Numerically the integers are $(\varepsilon_1, \varepsilon_2, \varepsilon_3) = (+
 ordering of the conjugate pair, and $\varepsilon_3 = 0$ because $y_3 > 0$ makes
 $2\log y_3 - 3\log(1-y_3)$ real. Only the existence of such integers is proved, not their values, and the equivalence of the cubic with $y^2 = (1-y)^3$ is taken from a separate algebraic lemma. This identity is one equation in the two unknowns
 $\sum \mathrm{Li}(y_j)$ and $\sum \mathrm{Li}(1-y_j)$, so it does not by itself give the
-[sum rule for the $5_2$ saddle values](#prop:fivetwo-saddle-sum-rule); that rule is proved
+sum rule for the $5_2$ saddle values; that rule is proved
 elsewhere from the complex five-term identity. Here $\mathrm{Li}$ is abstract and the only property
 used is reflection for all complex $z$, so the result is exactly as strong as that hypothesis. The
 series dilogarithm has reflection only on $(0,1)$ (see the

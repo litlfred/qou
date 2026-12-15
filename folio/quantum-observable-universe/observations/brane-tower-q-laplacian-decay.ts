@@ -21,6 +21,7 @@ export default proposition({
   ],
   proofs: ["prf:brane-tower-q-laplacian-decay"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"the [discrete spectrum](#conj:discrete-vortex-spectrum)\" (link to a later chapter; the statement uses only $\\lambda_k^{(q)} \\geq 0$, so the words are kept without the link)." },
     { kind: "status", date: "2026-12-11", body: "The statement now names its inputs (an orthonormal eigenbasis with $\\lambda_k \\geq 0$; the conjectural spectrum is only an instance) and reads the power-series display as the formal expansion of the resolvent (rule 2). lean.ref is the sibling bundle `brane_tower_q_laplacian_decay`, which proves items 1 and 2 in eigenbasis coordinates and item 3 per mode. The all-plus backup form and its $q_0$ numbers are in `rem:brane-tower-q-laplacian-decay-comparison` (rule 3)." },
     {
       kind: "refined-framing",

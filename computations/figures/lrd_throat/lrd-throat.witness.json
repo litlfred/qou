@@ -1,0 +1,22 @@
+{
+ "$schema": "qou-figure-witness/v1",
+ "figure": "fig:lrd-throat",
+ "generator": "computations/figures/lrd_throat/lrd_throat.py",
+ "horn": "r = 1/x, x >= 1",
+ "volumeOverPi": [
+  "0",
+  "1/2",
+  "2/3",
+  "3/4",
+  "4/5",
+  "5/6",
+  "6/7",
+  "7/8"
+ ],
+ "status": "schematic of conj:three-phase-balmer-cutoff (conditional)",
+ "checks": {
+  "volume_pi(1-1/X)": true,
+  "volume_limit_pi": true,
+  "area_ge_2pi_lnX_diverges": true
+ }
+}

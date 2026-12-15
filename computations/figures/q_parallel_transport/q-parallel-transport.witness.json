@@ -1,0 +1,45 @@
+{
+ "$schema": "qou-figure-witness/v1",
+ "figure": "fig:q-parallel-transport",
+ "generator": "computations/figures/q_parallel_transport/q_parallel_transport.py",
+ "construction": "regular geodesic triangle in H^2 with interior angle pi - theta(q); holonomy = area (Gauss-Bonnet, cited)",
+ "illustrative": "every q is an illustrative rational in 1/phi < q < phi; q0 is not used",
+ "panels": [
+  {
+   "q": "1",
+   "h2": "0",
+   "cosTheta": "-1/2",
+   "cosAlpha": "1/2",
+   "coshEdge": null,
+   "kleinRadius2": "0",
+   "areaDeg": "0"
+  },
+  {
+   "q": "6/5",
+   "h2": "121/900",
+   "cosTheta": "-1021/1800",
+   "cosAlpha": "1021/1800",
+   "coshEdge": "1021/779",
+   "kleinRadius2": "484/2821",
+   "areaDeg": "13.6702473729187167271113267035"
+  },
+  {
+   "q": "4/3",
+   "h2": "49/144",
+   "cosTheta": "-193/288",
+   "cosAlpha": "193/288",
+   "coshEdge": "193/95",
+   "kleinRadius2": "196/481",
+   "areaDeg": "36.2333556529396444359754645097"
+  },
+  {
+   "q": "3/2",
+   "h2": "25/36",
+   "cosTheta": "-61/72",
+   "cosAlpha": "61/72",
+   "coshEdge": "61/11",
+   "kleinRadius2": "100/133",
+   "areaDeg": "83.7324484102020766300085710862"
+  }
+ ]
+}

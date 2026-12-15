@@ -15,6 +15,7 @@ export default proposition({
   cites: ["jimbo1986", "kassel1995"],
   tags: ["appendix", "standard-model", "color", "braided-monoidal"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward link to the next block, removed from the closing remark (prop:sm-colour-three-strand-action already links back here, in its proof of item 1): \", which is [the three-strand colour action](#prop:sm-colour-three-strand-action) at $n = 3$\"" },
     {
       kind: "status",
       date: "2026-12-13",
