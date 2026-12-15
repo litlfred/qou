@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-proton-second-mass-functional",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:proton-second-mass-functional",
+  "kind": "proposition",
+  "title": "The proton identity is a second mass functional",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly",
+    "papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable",
+    "papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-proton-second-mass-functional"
+  ],
+  "tags": [
+    "proton-mass",
+    "mass-tower",
+    "pole-order"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.identity_split",
+  "text": "proton-second-mass-functional.md",
+  "provenance": "authored"
+}

@@ -185,6 +185,7 @@ export default chapter({
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",
+        "proton-second-mass-functional",
         "muon-lepton-relation",
       ],
     }),
