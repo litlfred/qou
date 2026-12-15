@@ -1,6 +1,7 @@
 import MathlibExt.Sl2HighestWeight
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.Data.Nat.Choose.Sum
 
 /-!
 # The Clebsch–Gordan decomposition `V(m) ⊗ V(n) ≅ ⊕_{k ≤ min(m,n)} V(m + n − 2k)`
@@ -402,5 +403,167 @@ theorem cgMap_injective (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
   funext k
   exact cgIncl_injective m n k.val (hk k).1 (hk k).2 hu
     ((hx k (Finset.mem_univ _)).trans (map_zero _).symm)
+
+/-! ### Surjectivity -/
+
+/-- Vandermonde for rising factorials: `(x+y)^{(p)} = Σ_{i+j=p} C(p,i) x^{(i)} y^{(j)}`. -/
+theorem _root_.Nat.ascFactorial_add_eq_sum (x y : ℕ) : ∀ p : ℕ,
+    (x + y).ascFactorial p =
+      ∑ ij ∈ Finset.antidiagonal p, p.choose ij.1 * (x.ascFactorial ij.1 * y.ascFactorial ij.2)
+  | 0 => by simp
+  | p + 1 => by
+    have hs := Finset.sum_antidiagonal_choose_succ_mul (R := ℕ)
+      (fun i j => x.ascFactorial i * y.ascFactorial j) p
+    simp only [Nat.cast_id] at hs
+    rw [hs, Nat.ascFactorial_succ, ascFactorial_add_eq_sum x y p, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun ij hij => ?_
+    rw [Finset.mem_antidiagonal] at hij
+    rw [Nat.choose_symm_of_eq_add hij.symm, Nat.ascFactorial_succ, Nat.ascFactorial_succ]
+    have : x + y + p = (x + ij.1) + (y + ij.2) := by omega
+    rw [this]; ring
+
+lemma isUnit_ascFactorial {B : ℕ} (hu : UnitsUpTo R B) {x l : ℕ} (hx : 0 < x) (hB : x + l ≤ B + 1) :
+    IsUnit (x.ascFactorial l : R) := by
+  induction l with
+  | zero => simp
+  | succ l ih =>
+    rw [Nat.ascFactorial_succ, Nat.cast_mul]
+    exact (hu _ (by omega) (by omega)).mul (ih (by omega))
+
+lemma isUnit_factorial {B : ℕ} (hu : UnitsUpTo R B) {p : ℕ} (hp : p ≤ B) :
+    IsUnit (p.factorial : R) := by
+  rw [← Nat.descFactorial_self]; exact isUnit_descFactorial hu le_rfl hp
+
+lemma isUnit_choose {B : ℕ} (hu : UnitsUpTo R B) {p q : ℕ} (hq : q ≤ p) (hp : p ≤ B) :
+    IsUnit (p.choose q : R) := by
+  have h := isUnit_factorial hu hp
+  rw [← Nat.choose_mul_factorial_mul_factorial hq, Nat.cast_mul, Nat.cast_mul, mul_assoc] at h
+  exact isUnit_of_mul_isUnit_left h
+
+lemma vn_val (m : ℕ) (i : Fin (m + 1)) : vn R m i.val = Pi.single i 1 := by
+  simp [vn, i.is_le]
+
+/-- `V(m) ⊗ V(n)` is spanned by the `t_{ij}`. -/
+lemma mem_of_tn_mem (m n : ℕ) (S : Submodule R ((Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R)))
+    (h : ∀ i j, tn R m n i j ∈ S) (x) : x ∈ S := by
+  induction x using TensorProduct.induction_on with
+  | zero => exact S.zero_mem
+  | tmul x y =>
+    rw [pi_eq_sum_univ' x, pi_eq_sum_univ' y, TensorProduct.sum_tmul]
+    refine S.sum_mem fun i _ => ?_
+    rw [TensorProduct.tmul_sum]
+    refine S.sum_mem fun j _ => ?_
+    rw [TensorProduct.smul_tmul_smul]
+    refine S.smul_mem _ ?_
+    have := h i.val j.val
+    rwa [tn, vn_val, vn_val] at this
+  | add x y hx hy => exact S.add_mem hx hy
+
+theorem cgMap_surjective (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
+    Function.Surjective (cgMap R m n) := by
+  set S := LinearMap.range (cgMap R m n)
+  have hI := cgMap_intertwines (R := R) m n hu
+  have hf : ∀ x ∈ S, (TV R m n).f x ∈ S := by
+    rintro _ ⟨y, rfl⟩
+    exact ⟨(cgDomRep R m n).f y, LinearMap.congr_fun hI.f y⟩
+  have hw : ∀ k, k ≤ m → k ≤ n → hwVec R m n k ∈ S := by
+    intro k hkm hkn
+    refine ⟨Pi.single (⟨k, by omega⟩ : Fin (min m n + 1)) (Pi.single 0 1), ?_⟩
+    rw [cgMap_apply, Finset.sum_eq_single (⟨k, by omega⟩ : Fin (min m n + 1))]
+    · simp [cgIncl, Rep.hwMap_single]
+    · intro b _ hb; simp [Pi.single_eq_of_ne hb]
+    · simp
+  have hB : ∀ k, 0 < k → k ≤ m + n + 1 → IsUnit (k : R) := fun k hk hkB => hu k hk (by omega)
+  -- level by level
+  have main : ∀ p, ∀ i, i ≤ p → tn R m n i (p - i) ∈ S := by
+    intro p
+    induction p using Nat.strong_induction_on with
+    | _ p ih =>
+    by_cases hpmn : m + n < p
+    · intro i _
+      by_cases him : m < i
+      · simp [tn, vn_eq_zero him]
+      · simp [tn, vn_eq_zero (show n < p - i by omega)]
+    -- the chain `t_{i,p−i} ≡ (−1)ⁱ C(p,i) t_{0,p}`
+    have hprev : ∀ i, i + 1 ≤ p → tn R m n i (p - (i + 1)) ∈ S := fun i hi => by
+      have := ih (p - 1) (by omega) i (by omega)
+      rwa [show p - 1 - i = p - (i + 1) by omega] at this
+    have Q : ∀ i, i ≤ p →
+        tn R m n i (p - i) - ((-1 : R) ^ i * (p.choose i : R)) • tn R m n 0 p ∈ S := by
+      intro i
+      induction i with
+      | zero => intro _; simp
+      | succ i ihi =>
+        intro hip
+        have h1 := hf _ (hprev i hip)
+        rw [TV_f_tn, show p - (i + 1) + 1 = p - i by omega] at h1
+        have h2 := ihi (by omega)
+        have hc : ((i : R) + 1) * ((-1 : R) ^ (i + 1) * (p.choose (i + 1) : R)) =
+            -(((p - i : ℕ) : R) * ((-1 : R) ^ i * (p.choose i : R))) := by
+          have := congrArg (fun z : ℕ => (z : R)) (Nat.choose_succ_right_eq p i)
+          push_cast at this
+          rw [pow_succ]
+          linear_combination (-(-1 : R) ^ i) * this
+        have h3 : ((i : R) + 1) • (tn R m n (i + 1) (p - (i + 1)) -
+            ((-1 : R) ^ (i + 1) * (p.choose (i + 1) : R)) • tn R m n 0 p) ∈ S := by
+          have e : ((i : R) + 1) • (tn R m n (i + 1) (p - (i + 1)) -
+              ((-1 : R) ^ (i + 1) * (p.choose (i + 1) : R)) • tn R m n 0 p) =
+              (((i : R) + 1) • tn R m n (i + 1) (p - (i + 1)) +
+                ((p - (i + 1) : ℕ) + 1 : R) • tn R m n i (p - i)) -
+              ((p - (i + 1) : ℕ) + 1 : R) • (tn R m n i (p - i) -
+                ((-1 : R) ^ i * (p.choose i : R)) • tn R m n 0 p) := by
+            rw [smul_sub, smul_smul, smul_sub, smul_smul, hc,
+              show ((p - (i + 1) : ℕ) : R) + 1 = ((p - i : ℕ) : R) by
+                rw [show p - i = (p - (i + 1)) + 1 by omega]; push_cast; ring]
+            module
+          rw [e]
+          exact S.sub_mem h1 (S.smul_mem _ h2)
+        have hu1 : IsUnit ((i : R) + 1) := by exact_mod_cast hB (i + 1) (by omega) (by omega)
+        exact (Submodule.smul_mem_iff_of_isUnit S hu1).mp h3
+    have h0 : tn R m n 0 p ∈ S := by
+      by_cases hpn : n < p
+      · simp [tn, vn_eq_zero hpn]
+      by_cases hpm : m < p
+      · have h := Q (m + 1) (by omega)
+        rw [show tn R m n (m + 1) (p - (m + 1)) = 0 by
+          simp [tn, vn_eq_zero (show m < m + 1 by omega)], zero_sub, neg_mem_iff] at h
+        have hu' : IsUnit ((-1 : R) ^ (m + 1) * (p.choose (m + 1) : R)) :=
+          ((isUnit_neg_one (α := R)).pow _).mul (isUnit_choose hu (by omega) (by omega))
+        exact (Submodule.smul_mem_iff_of_isUnit S hu').mp h
+      · have hwp := hw p (by omega) (by omega)
+        set c := ∑ i ∈ Finset.range (p + 1), hwCoef R m n p i * ((-1 : R) ^ i * (p.choose i : R))
+        have hsum : hwVec R m n p - c • tn R m n 0 p =
+            ∑ i ∈ Finset.range (p + 1), hwCoef R m n p i •
+              (tn R m n i (p - i) - ((-1 : R) ^ i * (p.choose i : R)) • tn R m n 0 p) := by
+          simp only [hwVec, c, smul_sub, Finset.sum_sub_distrib, Finset.sum_smul, smul_smul]
+        have hmem : c • tn R m n 0 p ∈ S := by
+          have hs : (∑ i ∈ Finset.range (p + 1), hwCoef R m n p i •
+              (tn R m n i (p - i) - ((-1 : R) ^ i * (p.choose i : R)) • tn R m n 0 p)) ∈ S :=
+            S.sum_mem fun i hi => S.smul_mem _ (Q i (by have := Finset.mem_range.mp hi; omega))
+          have := S.sub_mem hwp hs
+          rw [← hsum, sub_sub_cancel] at this
+          exact this
+        have hval : c = (((n - p + 1) + (m - p + 1)).ascFactorial p : R) := by
+          rw [Nat.ascFactorial_add_eq_sum, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
+            Nat.cast_sum]
+          refine Finset.sum_congr rfl fun i hi => ?_
+          have hip : i ≤ p := by simp at hi; omega
+          have hd : (m - i).descFactorial (p - i) = (m - p + 1).ascFactorial (p - i) := by
+            rw [← Nat.add_descFactorial_eq_ascFactorial]; congr 1; omega
+          have h1 : ((-1 : R) ^ i) * (-1) ^ i = 1 := by rw [← mul_pow]; simp
+          simp only [hwCoef, hd, Nat.cast_mul]
+          linear_combination ((n - p + 1).ascFactorial i : R) *
+            ((m - p + 1).ascFactorial (p - i) : R) * (p.choose i : R) * h1
+        have hcu : IsUnit c := by
+          rw [hval]; exact isUnit_ascFactorial hu (by omega) (by omega)
+        exact (Submodule.smul_mem_iff_of_isUnit S hcu).mp hmem
+    intro i hi
+    have := S.add_mem (Q i hi) (S.smul_mem ((-1 : R) ^ i * (p.choose i : R)) h0)
+    rwa [sub_add_cancel] at this
+  have hall : ∀ i j, tn R m n i j ∈ S := fun i j => by
+    have := main (i + j) i (by omega)
+    rwa [Nat.add_sub_cancel_left] at this
+  intro x
+  exact LinearMap.mem_range.mp (mem_of_tn_mem m n S hall x)
 
 end Sl2Mod
