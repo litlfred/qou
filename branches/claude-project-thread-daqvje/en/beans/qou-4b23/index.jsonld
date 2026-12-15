@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T21:00:00Z",
-  "dcterms:modified": "2026-12-14T23:38:55Z",
+  "dcterms:modified": "2026-12-15T13:00:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-j79y/",
     "dcterms:identifier": "qou-j79y",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4b23--lean-backing-gap-second-paragraph-of-prop-collisio.md"
   },
-  "dcterms:description": "Block `knots-particles-confinement/collision-no-metastability`. Lean `QOU.Confinement.collision_no_metastability` (branch `claude/lean-backing-knots-1207`) states the first paragraph under the hypothesis that a bottom state z exists.\n\nMissing: the claim that the hypothesis holds when the height is the crossing count and moves change one power by one (lowering every power to its least value never raises the count). Needs a concrete state space of braid words with powers and a proof of `IsBottom` for the crossing-count height."
+  "dcterms:description": "Block `knots-particles-confinement/collision-no-metastability`. Lean `QOU.Confinement.collision_no_metastability` (branch `claude/lean-backing-knots-1207`) states the first paragraph under the hypothesis that a bottom state z exists.\n\nMissing: the claim that the hypothesis holds when the height is the crossing count and moves change one power by one (lowering every power to its least value never raises the count). Needs a concrete state space of braid words with powers and a proof of `IsBottom` for the crossing-count height.\n\n## 2026-12-15 round-2 reconcile (milestone drain, thread \"Drain the stability backlog chores\")\n\nCategory: math: Lean backing gap. Verdict: open; math, goes on theme card L. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv."
 }

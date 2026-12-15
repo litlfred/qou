@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-04T15:31:24Z",
-  "dcterms:modified": "2026-11-27T14:18:16Z",
+  "dcterms:modified": "2026-12-15T12:49:56Z",
   "dcterms:isPartOf": {
     "@id": "../qou-mub3/",
     "dcterms:identifier": "qou-mub3",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-39ft--place-3-isolated-propositions-that-no-section-list.md"
   },
-  "dcterms:description": "Two belong to the Q_beta / binding work. Placement is the owner's call; the statements are not to be changed.\n\nFound by the orphaned-content census 2026-10-04 (inventory: 3,383 rows). Report only: no math or physics content is to be changed; this item links, builds or places existing content."
+  "dcterms:description": "Two belong to the Q_beta / binding work. Placement is the owner's call; the statements are not to be changed.\n\nFound by the orphaned-content census 2026-10-04 (inventory: 3,383 rows). Report only: no math or physics content is to be changed; this item links, builds or places existing content.\n\n\n2026-12-15 (thread File and reconcile unfiled and exposition beans): PR #14619 (issue #14618, owner card \"Place each by topic\") is with the merge steward. Complete this bean on merge."
 }

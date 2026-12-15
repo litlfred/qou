@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-11-29T18:08:33Z",
-  "dcterms:modified": "2026-11-29T18:08:33Z",
+  "dcterms:modified": "2026-12-15T12:40:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tpzf/",
     "dcterms:identifier": "qou-tpzf",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vhxm--speculative-match-the-4-valent-dual-graph-of-an-s5.md"
   },
-  "dcterms:description": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Section 1, 'using the duals we have'. Needs a 30-tetrahedron triangulation with S5 symmetry; none known."
+  "dcterms:description": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Section 1, 'using the duals we have'. Needs a 30-tetrahedron triangulation with S5 symmetry; none known.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: Bring graph theory (card G1)."
 }

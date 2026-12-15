@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-07-05T13:20:00Z",
-  "dcterms:modified": "2026-11-29T10:26:12Z",
+  "dcterms:modified": "2026-12-15T12:40:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-cv7z/",
     "dcterms:identifier": "qou-cv7z",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cj27e--conjecture-bringfigureeightdepth2witness.md"
   },
-  "dcterms:description": "§3b conjecture-class Lean carrier `instance : BringFigureEightDepth2Witness := sorry` at folio/quantum-observable-universe/lean/QOU/BraidKnot/BringFigureEightDepth2Witness.lean:39. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** §3b open-conjecture carrier; no retired premise found; never closed (rule 13a).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "§3b conjecture-class Lean carrier `instance : BringFigureEightDepth2Witness := sorry` at folio/quantum-observable-universe/lean/QOU/BraidKnot/BringFigureEightDepth2Witness.lean:39. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** §3b open-conjecture carrier; no retired premise found; never closed (rule 13a).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## Drain note 2026-12-15\n\nGrouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread \"Draw the nine paper figures\".)"
 }

@@ -9,8 +9,9 @@
   "dcterms:title": "Rewrite def:q-logarithm and dependants as the inverse series of exp_q",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:33:50Z",
-  "dcterms:modified": "2026-11-29T16:33:50Z",
+  "dcterms:modified": "2026-12-15T12:49:57Z",
   "dcterms:isPartOf": {
     "@id": "../qou-uisz/",
     "dcterms:identifier": "qou-uisz",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dsvy--rewrite-defq-logarithm-and-dependants-as-the-inver.md"
   },
-  "dcterms:description": "prop:q-logarithm-exists now defines log_q as the compositional inverse of exp_q(x) = sum x^n/[n]_q! in R[[x]] (proved). def:q-logarithm still defines it as 'the unique primitive with log_q o exp_q = id', which is not meaningful for a primitive and a grouplike of H_q; prop:q-logarithm-unique and prop:q-dilogarithm-exists inherit that reading. Align the definition (power series, or log of a grouplike in a completed algebra) and the two dependants; replace the degenerate Lean witness QLogarithm.exists_in_shuffle_hopf.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+  "dcterms:description": "prop:q-logarithm-exists now defines log_q as the compositional inverse of exp_q(x) = sum x^n/[n]_q! in R[[x]] (proved). def:q-logarithm still defines it as 'the unique primitive with log_q o exp_q = id', which is not meaningful for a primitive and a grouplike of H_q; prop:q-logarithm-unique and prop:q-dilogarithm-exists inherit that reading. Align the definition (power series, or log of a grouplike in a completed algebra) and the two dependants; replace the degenerate Lean witness QLogarithm.exists_in_shuffle_hopf.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\n\n2026-12-15 (thread File and reconcile unfiled and exposition beans): PR #14660 (issue #14659, owner card \"Rewrite the definition\") is with the merge steward; independent review passed. Complete this bean on merge."
 }

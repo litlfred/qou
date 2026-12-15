@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:44:05Z",
-  "dcterms:modified": "2026-12-14T23:38:59Z",
+  "dcterms:modified": "2026-12-15T12:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../b9cj/",
     "dcterms:identifier": "b9cj",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vg0g--conjecture-conjbenzene-threading-emergence-prove-t.md"
   },
-  "dcterms:description": "Tracking bean for conj:benzene-threading-emergence (molecular-construction/benzene-threading-emergence). Proved part: the threading-link weight [3]_q > 0 for real q != 0. Open: that T(2,6) minimises Phi_1 over candidate pi-electron configurations in H_120(q) (Lean hypothesis class BenzeneThreadingSelection has no instance). Conditional on conj:q-integer-mass-formula. Filed by qou-jaqj."
+  "dcterms:description": "Tracking bean for conj:benzene-threading-emergence (molecular-construction/benzene-threading-emergence). Proved part: the threading-link weight [3]_q > 0 for real q != 0. Open: that T(2,6) minimises Phi_1 over candidate pi-electron configurations in H_120(q) (Lean hypothesis class BenzeneThreadingSelection has no instance). Conditional on conj:q-integer-mass-formula. Filed by qou-jaqj.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: mass, binding and molecule conjectures (card G2)."
 }
