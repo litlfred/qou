@@ -27,6 +27,14 @@ E_ref = −2.903724377034 (computed, Schwartz 2006), used only for scoring.
 
 No best ζ landed on a grid edge, so the edge rule was not used.
 
+## Exact certificate
+
+`certify.py` rebuilds each (H, S) exactly and applies Sylvester's law of inertia to H − E S by
+an exact LDLᵀ over the rationals. For every ω, H − lo·S has no negative pivot and H − hi·S has
+one, with hi − lo = 10⁻¹²; so each E_ω lies in an exact rational interval of width 10⁻¹²
+(recorded in the witness under `exact_certificates`). The 50-digit eigenvalue only proposes
+the interval and selects ζ.
+
 ## Reading
 
 Given the two-electron Hamiltonian (named input in the preregistration), the variational
