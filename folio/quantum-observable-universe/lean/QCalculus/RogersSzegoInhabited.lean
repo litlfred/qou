@@ -17,15 +17,14 @@ Sibling PR #2822 independently identified `a_D^(n)=lw(n−1)` as the q-deformed 
 number — a q-Hermite **moment** — pointing the z2bn binding kernel `R(q,x)` at exactly this
 family; the inhabited recurrence here is the Lean home of that kernel.
 
-Base ring (§7c): the sequence and its polynomial identities are stated over a generic
-`{R : Type*} [CommRing R]`; the instance and the odd-vanishing corollary need the `[Field K]`
-of `FollowsRogersSzego` itself. No archimedean construct is used, so nothing here is `ℝ`.
+Base ring (§7c): everything is stated over a generic `{R : Type*} [CommRing R]`, the base
+ring of `FollowsRogersSzego` itself. No division and no archimedean construct is used.
 Self-contained (imports only `BindingQHermiteOscillator`).
 -/
 
 namespace BindingQHermiteOscillator
 
-variable {R : Type*} [CommRing R] {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
 /-- The **Rogers–Szegő sequence defined by its three-term recurrence**
 `H_0 = 1`, `H_1 = 1+t`, `H_{n+2} = (1+t)H_{n+1} − (1−q^{n+1})·t·H_n`. -/
@@ -38,7 +37,7 @@ def rsSeq (q t : R) : ℕ → R
 so the §3b conjecture class has a concrete model — it is non-vacuous, and all of its abstract
 consequences (`rogers_szego_q_one_first_order`, `rogers_szego_odd_vanishes_at_neg_one`, …) now
 hold of a real witness. -/
-instance instFollowsRogersSzego (q t : K) : FollowsRogersSzego (rsSeq q t) t q where
+instance instFollowsRogersSzego (q t : R) : FollowsRogersSzego (rsSeq q t) t q where
   recurrence _ := rfl
 
 /-- **q→1: the Rogers–Szegő sequence is the binomial `(1+t)^n`.** At `q = 1` the coefficient
@@ -67,7 +66,7 @@ theorem rsSeq_two (q t : R) : rsSeq q t 2 = 1 + (1 + q) * t + t ^ 2 := by
 The abstract even/odd-vanishing theorem (`rogers_szego_odd_vanishes_at_neg_one`, #2800) applied
 to the concrete `FollowsRogersSzego` model `rsSeq`: its boundary value `rsSeq q (−1) 1 = 1+(−1) = 0`
 discharges the hypothesis, so the q-deformed even/odd parity holds of a real witness. -/
-theorem rsSeq_odd_vanishes_at_neg_one (q : K) (j : ℕ) : rsSeq q (-1) (2 * j + 1) = 0 := by
+theorem rsSeq_odd_vanishes_at_neg_one (q : R) (j : ℕ) : rsSeq q (-1) (2 * j + 1) = 0 := by
   have hH1 : rsSeq q (-1) 1 = 0 := by simp [rsSeq]
   exact rogers_szego_odd_vanishes_at_neg_one (rsSeq q (-1)) q hH1 j
 
