@@ -1,0 +1,21 @@
+{
+ "S1_failures_A_le_300": 0,
+ "S2_parity_residues": [
+  "0",
+  "1/2",
+  "1/4"
+ ],
+ "S2_linear_term_in_D": "none",
+ "S2_majorana_even_even_residue_vs_D(D+8)/16": [
+  "0"
+ ],
+ "S3_D0_identity_failures": 0,
+ "S3_a_kin_fcc_MeV": "13.142577355573319198",
+ "S3_c_B_MeV": "12.999111524300935633",
+ "S3_c_B_minus_L1": "-2.8978e-70",
+ "S3_sensitivity_c_B_with_a_vol_inf_MeV": "13.011801472910658185",
+ "S4_q0": "1.1099785827513808",
+ "S4_ratio_D40_over_D20_A208": "4.59028229147",
+ "S4_classical_ratio": "3.42857142857",
+ "S4_q_to_1_derivative_matches_content": true
+}
