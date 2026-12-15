@@ -1,6 +1,5 @@
 ---
 # qou-f7af
-$schema: bean/1.0.0
 title: No open bean tracks eliminating the 4,052 carved LP-dual float64s — qou-ftuv closed with route 2's solver half undone
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-23T07:36:54Z
-updated_at: 2026-11-29T10:25:45Z
+updated_at: 2026-12-15T12:48:40Z
 parent: qou-9nnz
 ---
 
@@ -110,3 +109,8 @@ bean's parenthesis.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — re-measured (milestone drain qou-sfms, round 2, batch compute-binding)
+computations/witness_raw_float64_audit.py on main 088284e8f4: LP-dual carve-out excused = 254 fields in 19 witnesses (was 4,052 in 45 on 2026-08-22). The remaining fix is still route 2's solver half (MPFR Clarabel backend, *_str companions), a build-and-migrate project rather than a chore. Status unchanged; this bean is the tracker the title says was missing.
