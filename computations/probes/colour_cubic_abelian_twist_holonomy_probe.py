@@ -47,7 +47,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from colour_cubic_branch_monodromy_probe import P, X, z, roots_at  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 T0 = time.monotonic()
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRANCH_WITNESS = os.path.join(HERE, "colour-cubic-branch-monodromy.witness.json")
