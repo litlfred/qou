@@ -9,7 +9,7 @@ export default proposition({
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "spectral-geometry", "combinatorial-map"],
   proofs: ["prf:bring-harmonic-types"],
   authorNotes: [
-    { kind: "status", date: "2026-12-01", body: "Status unchanged (proposition). Removed rem:bring-isospectrality-question from uses: the proposition answers item 1 of that open question (no Sunada pair in S5) and does not rely on it; the prose link stays (owner: propagation runs both ways)." },
+    { kind: "status", date: "2026-12-01", body: "Status unchanged (proposition). Removed conj:bring-isospectrality-question from uses: the proposition answers item 1 of that open question (no Sunada pair in S5) and does not rely on it; the prose link stays (owner: propagation runs both ways)." },
     {
       kind: "status",
       date: "2026-11-28",
