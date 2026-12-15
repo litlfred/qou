@@ -1055,6 +1055,7 @@ import QOU.Core.HyperrealLimitTransferAlgebra
 import QOU.Core.HyperrealStandardPartAndLimitBridge
 import QOU.Core.IdealGluingCombinatorics
 import QOU.Core.IdealGluingCycles
+import QOU.Core.CuspWalk
 import QOU.Core.GeodesicHermitianForm
 import QOU.Core.GeodesicHermitianMobius
 import QOU.Core.IdealTetHermitianFaces
@@ -1224,6 +1225,7 @@ import QOU.Core.QuantumDilogTrunc
 import QOU.Core.QuantumLanglandsDual
 import QOU.Core.QuantumObservableUniverse
 import QOU.Core.QuaternionPoincareExtension
+import QOU.Core.PoincareDistanceInvariant
 import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Core.ReebWorldlineSignature
 import QOU.Core.ReesFiltration
@@ -3171,6 +3173,12 @@ import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep.LocalEdgeTiling
 import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep.ChimneyCrossRatio
 import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep
 import QOU.Transcendental.MassTheory.IdealPoincareCuspStep.CuspParabolic
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.CoveringOfSections
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.DevelopedSpace
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.UniformSectionsCompact
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.UniformSectionsCocompact
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.HypNbhd
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TilingNormed
 import QOU.Transcendental.MassTheory.PlacedIdealTetHalfSpaces
 import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
