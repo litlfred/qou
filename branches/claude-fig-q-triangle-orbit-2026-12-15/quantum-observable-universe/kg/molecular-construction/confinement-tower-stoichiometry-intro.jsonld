@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-confinement-tower-stoichiometry-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:confinement-tower-stoichiometry-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-molecular-braid",
+    "papers/quantum-observable-universe/blocks/def-benzene-molecular-braid"
+  ],
+  "text": "confinement-tower-stoichiometry-intro.md",
+  "provenance": "authored"
+}

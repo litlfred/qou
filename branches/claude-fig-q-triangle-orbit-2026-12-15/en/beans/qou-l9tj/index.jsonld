@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l9tj",
+  "dcterms:title": "PR #5531: reconcile the body (claims 1 file) with the 11-file diff; 10 sibling bean files rode along",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:04:35Z",
+  "dcterms:modified": "2026-08-23T13:23:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l9tj--pr-5531-reconcile-the-body-claims-1-file-with-the.md"
+  },
+  "dcterms:description": "## DONE 2026-08-23 — 10 duplicates removed, diff now matches the body\n\nAll ten verified recoverable from main IN BETTER FORM before removal:\nfive strictly contained in main's counterpart; both `s5bb` files contained\nin main's consolidated 217-line version; `sp06` superseded by main's\ntitled copy (which carries a note naming this duplicate as the stale one);\n`qou-mpq5` malformed (front-matter appended at end); `qou-x4qm` re-issued\nby main as `qou-5isd` to break an id collision.\n\nKeeping them would have been actively wrong, not untidy — re-landing\n`qou-x4qm` undoes main's fix. Removed as a NEW commit (`63ec71df`), not an\namend, so the branch stays fast-forward.\n\nPR now reports `changed_files: 1`, `+58/-1`, `mergeable_state: clean`.\nRoot cause opened as `qou-uoad` (beans CLI slug drift)."
+}

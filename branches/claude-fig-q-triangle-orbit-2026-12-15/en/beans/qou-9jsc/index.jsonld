@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9jsc",
+  "dcterms:title": "T3h-lit: critical analysis of 6 uploaded papers (Bring, Klein quartic, E₈)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-08-04T10:30:20Z",
+  "dcterms:modified": "2026-08-04T17:38:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9jsc--t3h-lit-critical-analysis-of-6-uploaded-papers-bri.md"
+  },
+  "dcterms:description": "User uploaded 6 papers (commit 6762b74e95) directly relevant to T3h\n(Fano plane from genus-3 Bring restriction). Reading priority:\n\nCRITICAL (direct T3h input):\n1. s40879-023-00706-0.pdf — Braden & Disney-Hogg, \"Bring's curve: old\n   and new\" (2024). New results on S_5 action, theta chars, Szegő kernel,\n   X_0(50) modular quotient. THE canonical modern Bring reference.\n\n2. 2108.11825v1.pdf — Cook, \"Properties of Eigenvalues on Riemann Surfaces\n   with Large Symmetry Groups\" (PhD thesis). Klein quartic Laplacian\n   spectrum, PSL(2,7) representation decomposition. Direct genus-3 data\n   for the Fano/color route.\n\nHIGH (E_8 route evidence):\n3. 1704.01735v4.pdf — Yang, \"Modular curves, invariant theory and E_8\".\n   E_8 root lattice from X(13) via PSL(2,13). Alternative to McKay route.\n\n4. 2009.03688v6.pdf — Yang, \"E_8-singularity, invariant theory and modular\n   forms\". KEY FINDING: E_8 singularity x^5+y^3+z^2=0 is NOT necessarily\n   icosahedral (answers Arnold-Brieskorn negatively). Infinitely many\n   modular parametrizations via SL(2,13)/X(13). This may open new routes\n   from Bring to octonions that bypass the McKay correspondence.\n\nNORMAL (spectral/geometric context):\n5. 2311.02632v2.pdf — Lee, \"Spectrum of Fricke-Macbeath surface\". Hurwitz\n   surface g=7, PSL(2,8). Extends spectral analysis to higher genus.\n\n6. 2211.08164v2.pdf — Reyes-Carocca & Speziali, \"Riemann surfaces with\n   transitive Weierstrass points\". Infinite families of symmetric surfaces.\n\nANTI-FITTING: These are EXTERNAL mathematical results. They provide\nstructure and cross-checks, never axioms. When ingesting:\n- Flag any result that could be mistaken for a QOU derivation\n- Distinguish \"theorem of algebra\" from \"framework prediction\"\n- The E_8 singularity result is especially subtle: x^5+y^3+z^2=0 has\n  the Bring exponent 5 — is this coincidence or structural?"
+}

@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/pollack-stevens2011",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Overconvergent modular symbols and p-adic L-functions",
+  "dcterms:creator": [
+    "Pollack, Robert",
+    "Stevens, Glenn"
+  ],
+  "dcterms:issued": "2011",
+  "dcterms:isPartOf": "Annales Scientifiques de l'École Normale Supérieure (4)",
+  "bibo:volume": "44",
+  "bibo:issue": "1",
+  "bibo:pages": "1-42",
+  "bibo:doi": "10.24033/asens.2139"
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:per-nucleon-shift-additive-linearity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:per-nucleon-shift-additive-linearity",
+  "kind": "conjecture",
+  "title": "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot"
+  ],
+  "tags": [
+    "atomic-markov-trace",
+    "shift-exponent",
+    "per-nucleon-decomposition",
+    "additive-linearity",
+    "canonical-pppnnn-ordering",
+    "d-u-closed-form",
+    "isotope-prediction"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity",
+  "text": "per-nucleon-shift-additive-linearity.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:per-nucleon-shift-additive-linearity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:per-nucleon-shift-additive-linearity">en/quantum-observable-universe/#conj:per-nucleon-shift-additive-linearity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Per-new-nucleon additive linearity: <code class="language-math math-inline">\mathrm{shift}(Z, N) = 18Z + 21N + 1</code> on canonical pppnnn ordering.</strong> <em>Conjecture. The atomic Markov-trace denominator shift exponent of the canonical atomic braid (pppnnn ordering) obeys the additive recurrence</em></p>
+<pre><code class="language-math math-display">  \mathrm{shift}(Z+1, N) \;-\; \mathrm{shift}(Z, N) \;=\; 18,
+  \qquad
+  \mathrm{shift}(Z, N+1) \;-\; \mathrm{shift}(Z, N) \;=\; 21,</code></pre>
+<p><em>for all <code class="language-math math-inline">(Z, N)</code> with <code class="language-math math-inline">A = Z + N \geq 2</code>, and hence, with base case <code class="language-math math-inline">\mathrm{shift}(1, 1) = 40</code>,</em></p>
+<pre><code class="language-math math-display">  \mathrm{shift}(Z, N) \;=\; 18Z + 21N + 1.</code></pre>
+<p><strong>Evidence.</strong> The closed form follows from the two increments by induction on <code class="language-math math-inline">Z</code> and <code class="language-math math-inline">N</code> from the base case <code class="language-math math-inline">40 = 18 + 21 + 1</code>, so the content of the conjecture is the increments. Both are exact for the computed transitions up to <code class="language-math math-inline">A = 6</code> (deuteron through <code class="language-math math-inline">{}^6</code>Li). Two values are established by exact symbolic Hoefsmit pole-order computation: for the proton, <code class="language-math math-inline">\mathrm{ord}_{u=0}\,\mathrm{tr}_M(\mathcal{B}_p) = 19 = 18 + 1</code>; for the deuteron, the per-term orders <code class="language-math math-inline">\mathrm{ord}_{u=0}(y_\lambda \chi^\lambda)</code> in <code class="language-math math-inline">H_6(q)</code> have a unique maximum <code class="language-math math-inline">40</code> at <code class="language-math math-inline">\lambda = (4,1,1)</code>, so no cancellation can lower it and <code class="language-math math-inline">\mathrm{ord}_{u=0}\,\mathrm{tr}_M(\beta_D) = 40</code>. A proof for all <code class="language-math math-inline">(Z, N)</code> needs a general argument for the <code class="language-math math-inline">u = 0</code> pole order of <code class="language-math math-inline">\mathrm{tr}_M</code> when one nucleon block is appended, including that the leading term does not cancel. Each new nucleon adds <code class="language-math math-inline">12</code> generators to the braid word, so the increments correspond to pole increments of <code class="language-math math-inline">9</code> and <code class="language-math math-inline">10.5</code>, that is cancellations of <code class="language-math math-inline">3</code> and <code class="language-math math-inline">1.5</code> against the generator count; these cancellation counts are observed, not derived.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:per-nucleon-shift-additive-linearity</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Per-new-nucleon additive linearity: $\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot</dd>
+<dt>tags</dt><dd><ul><li>atomic-markov-trace</li><li>shift-exponent</li><li>per-nucleon-decomposition</li><li>additive-linearity</li><li>canonical-pppnnn-ordering</li><li>d-u-closed-form</li><li>isotope-prediction</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity</dd>
+<dt>text</dt><dd>per-nucleon-shift-additive-linearity.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

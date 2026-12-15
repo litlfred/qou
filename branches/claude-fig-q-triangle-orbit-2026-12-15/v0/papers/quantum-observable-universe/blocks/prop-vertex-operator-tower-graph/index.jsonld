@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vertex-operator-tower-graph",
+  "kind": "proposition",
+  "title": "The vertex operator acts on the tower graph: given matrix units on each block, the Bratteli path action and the Kron tower agree on commuting new-strand pivots",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-path-action",
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-kron-tower",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-operator-tower-graph"
+  ],
+  "cites": [
+    "references/goodman-delaharpe-jones1989",
+    "references/wenzl1988",
+    "references/jones1983"
+  ],
+  "tags": [
+    "vertex-operator",
+    "tower-graph",
+    "bratteli-graph",
+    "kron-reduction",
+    "quantum-dimension"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerStar.star_formula",
+  "text": "vertex-operator-tower-graph.md",
+  "provenance": "authored"
+}

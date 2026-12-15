@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-annulus-index-classification",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:annulus-index-classification",
+  "kind": "proposition",
+  "title": "Classification of two-component three-braid closures by the orientation-annulus index",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-orientation-annulus-index"
+  ],
+  "tags": [
+    "generation",
+    "two-component-link",
+    "annulus",
+    "torus-link",
+    "three-braid"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.AnnulusHypotheses.classification",
+  "text": "annulus-index-classification.md",
+  "provenance": "authored"
+}

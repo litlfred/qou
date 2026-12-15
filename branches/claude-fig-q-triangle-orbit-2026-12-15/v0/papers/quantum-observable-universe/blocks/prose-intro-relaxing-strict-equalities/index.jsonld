@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-relaxing-strict-equalities",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-relaxing-strict-equalities",
+  "kind": "prose",
+  "text": "intro-relaxing-strict-equalities.md",
+  "provenance": "authored"
+}

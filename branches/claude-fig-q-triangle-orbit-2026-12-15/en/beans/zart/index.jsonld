@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "zart",
+  "dcterms:title": "Session: zeta4 fibre-cyclotomic refutation (0zr0 follow-through)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-04T13:11:29Z",
+  "dcterms:modified": "2026-07-04T13:11:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/zart--session-zeta4-fibre-cyclotomic-refutation-0zr0-fol.md"
+  },
+  "dcterms:description": ""
+}

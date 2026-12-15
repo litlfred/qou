@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0rzk",
+  "dcterms:title": "Session: alpha_EM per-loop measure — flat-torus Maxwell 1-loop partition function (pi + reciprocal)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-18T08:19:19Z",
+  "dcterms:modified": "2026-07-18T08:19:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0rzk--session-alpha-em-per-loop-measure-flat-torus-maxwe.md"
+  },
+  "dcterms:description": ""
+}

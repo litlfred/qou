@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-demazure-fiber-share",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:demazure-fiber-share",
+  "kind": "remark",
+  "title": "The Demazure-fiber functional below the longest element: a $q$-weighted share",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace",
+  "cites": [
+    "references/kashiwara1991",
+    "references/lecouvey2007"
+  ],
+  "tags": [
+    "demazure",
+    "crystal",
+    "markov-trace"
+  ],
+  "text": "demazure-fiber-share.md",
+  "provenance": "authored"
+}

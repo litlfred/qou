@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vqep",
+  "dcterms:title": "EPIC fix 95 genuine Lean vacuity defects",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-06-28T00:00:00Z",
+  "dcterms:modified": "2026-06-28T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vqep--epic-fix-95-genuine-vacuity-defects.md"
+  },
+  "dcterms:description": "Fix all 95 genuine Lean vacuity defects (triage: `docs/audits/2026-06-26-vacuity-candidate-triage.md`). Playbook: `docs/audits/vacuity-fix-playbook.md`. Compile-verified Mathlib toolchain is set up and persists on disk.\n\n**Done: 4/95** (witness_4He/8Be/12C = pattern A; descartes_braid_structure = pattern B).\n\nRemaining 91 defects across 31 swarmable child beans - each self-contained, safe to parallelise across high-quality agents:\n- `vq01` - braids-and-knots (2)\n- `vq02` - information-theory (1)\n- `vq03` - lean/Archimedean (8)\n- `vq04` - lean/Archimedean (3)\n- `vq05` - lean/ArchimedeanUniverse (4)\n- `vq06` - lean/BaryonWeight (1)\n- `vq07` - lean/BraidKnot (8)\n- `vq08` - lean/BraidKnot (2)\n- `vq09` - lean/BraidsAndKnots (2)\n- `vq10` - lean/Brings (2)\n- `vq11` - lean/CategoricalReeb (1)\n- `vq12` - lean/CommutativeQOU (1)\n- `vq13` - lean/Descent (1)\n- `vq14` - lean/Encounter (1)\n- `vq15` - lean/Experimental (2)\n- `vq16` - lean/FeynmanPathIntegrals (1)\n- `vq17` - lean/FrobeniusHopfData (1)\n- `vq18` - lean/HadronicMass (1)\n- `vq19` - lean/Hecke (1)\n- `vq20` - lean/HyperellipticQuintic (1)\n- `vq21` - lean/Interactions (2)\n- `vq22` - lean/Machinery (1)\n- `vq23` - lean/Molecular (5)\n- `vq24` - lean/ParticleInteractions (8)\n- `vq25` - lean/ParticleInteractions (4)\n- `vq26` - lean/QOU-root (8)\n- `vq27` - lean/QOU-root (8)\n- `vq28` - lean/QuantumObservableUniverse (2)\n- `vq29` - mass-theory (7)\n- `vq30` - predicted-spectra (1)\n- `vq31` - quantum-observable-universes (1)\n\nSwarm protocol: one agent per child bean; set status in_progress on claim; verify each file (lake build + audit) before committing; mark completed when its file-list is 0-flags green."
+}

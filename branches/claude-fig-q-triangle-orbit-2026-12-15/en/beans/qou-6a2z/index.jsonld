@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6a2z",
+  "dcterms:title": "base-ring-audit post-merge findings: 5 new files add Field on the algebraic side",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-27T19:42:33Z",
+  "dcterms:modified": "2026-12-01T16:56:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dk7p/",
+    "dcterms:identifier": "qou-dk7p",
+    "dcterms:title": "Analytic / transcendental stratification"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6a2z--base-ring-audit-post-merge-findings-5-new-files-ad.md"
+  },
+  "dcterms:description": "First post-merge run of scripts/base-ring-audit.py --check (main after #9613, 2026-11-27) reports NEW field markers in 5 files merged after the check landed:\n- CompactQuantumMetrics/OqSU2HaarState.lean: field-class 1, field_simp 6\n- QCalculus/HabiroCyclotomicSeries.lean: field-class 1\n- QOU/Core/KashaevHabiroBridge.lean: field-class 1\n- QOU/Nuclear/NucleonDownStrandSelfEnergy.lean: field-class 1, field_simp 1\n- QOU/Nuclear/NucleonSplitFullTower.lean: field-class 1, field_simp 1\nAn automatic Field->CommRing swap compiles on none of them (2 could not be baseline-compiled here: missing oleans for new deps). Each needs a hand restatement over Rˣ / clearing denominators, or a recorded reason it needs a field. Not absorbed into the baseline on purpose.\n\nClosed post-merge: landed on origin/main in PR #10739 (c613e247981f)."
+}

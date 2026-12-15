@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-filtration-depth-upper-bound",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-filtration-depth-upper-bound",
+  "kind": "remark",
+  "title": "The upper bound $L(n) \\le \\lfloor n^2/4 \\rfloor$ on the photon stopping depth",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "photon",
+    "hecke-algebra",
+    "filtration",
+    "open-derivation"
+  ],
+  "text": "rem-photon-filtration-depth-upper-bound.md",
+  "provenance": "authored"
+}

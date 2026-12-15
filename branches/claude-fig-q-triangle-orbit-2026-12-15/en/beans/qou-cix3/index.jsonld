@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cix3",
+  "dcterms:title": "Cite 1806.09450v1.pdf at prose:sm-open-problems",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:32Z",
+  "dcterms:modified": "2026-11-15T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19m0/",
+    "dcterms:identifier": "qou-19m0",
+    "dcterms:title": "Cite queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cix3--cite-180609450v1pdf-at-prosesm-open-problems.md"
+  },
+  "dcterms:description": "The Z_6 row of prose:sm-open-problems attributes a derivation to named authors with no citation; this is that derivation.\n\n**From the source**\n- eq. (1.4) = eq. (4.4), sec. 4 — The intersection of the maximal-rank subgroups Spin(9) and SU(3)xSU(3)/Z_3 inside the compact automorphism group of the exceptional Jordan algebra is S[U(2)xU(3)] = (SU(3)xSU(2)xU(1))/Z_6, i.e. the Standard Model gauge group in its Z_6 global form.\n  Use here: Sources the 'geometric F_4-stabilizer derivation' half of the Z_6 grounding claimed in prose:sm-open-problems and used as the battery condition tau/3 + w/2 + Y/2 in Z for conj:sm-hypercharge-invariant.\n\nSource: `library/arxiv-1806.09450v1/1806.09450v1.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-1806.09450v1/  ->  [todorov2018]\n  Deducing the symmetry of the standard model from the automorphism and structure groups of the exceptional Jordan algebra\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [todorov2018] as the citation key when you do it.\n\nDONE 2026-11-15 on branch claude/exposition-cite-queue-2026-11-15 (thread \"Polish the paper's exposition\"). Citation added with a locator checked against the held library text; wording scoped to what the source proves."
+}

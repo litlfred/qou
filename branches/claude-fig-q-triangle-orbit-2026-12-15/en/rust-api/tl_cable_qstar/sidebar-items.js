@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BRAID_4_1","BRAID_5_2","Q_STAR_STR"],"fn":["aggregate","c_prime","catalan","ckpt_read","f_tilde","fi","fpowi","j_twist","log","main","mem_available_gb"]};

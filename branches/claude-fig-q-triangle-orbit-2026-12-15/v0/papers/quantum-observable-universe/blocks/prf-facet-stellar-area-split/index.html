@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:facet-stellar-area-split</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-facet-stellar-area-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:facet-stellar-area-split",
+  "kind": "proof",
+  "title": "Proof of the facet stellar area-split proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-facet-stellar-area-split",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.FacetStellarCotan.cotEnergy2_eq",
+  "text": "facet-stellar-area-split-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-facet-stellar-area-split/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:facet-stellar-area-split</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-facet-stellar-area-split</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:facet-stellar-area-split">en/quantum-observable-universe/#prf:facet-stellar-area-split</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the facet stellar area-split proposition.</strong> <em>Item 1.</em> <code class="language-math math-inline">D(a, b, c)</code> is the cross product <code class="language-math math-inline">(b - a)\times(c - a)</code>, which is unchanged by translating all three points. Translate so that <code class="language-math math-inline">p</code> is the origin. Then <code class="language-math math-inline">D(p, a, b) = a \times b</code>, and the three children sum to <code class="language-math math-inline">a \times b + b \times c + c \times a</code>, which is the shoelace formula for twice the signed area of the triangle <code class="language-math math-inline">(a, b, c)</code>. Expanding <code class="language-math math-inline">(b - a)\times(c - a)</code> gives exactly these three terms, because <code class="language-math math-inline">a \times a = 0</code>.</p>
+<p><em>Item 2.</em> The idea is that <code class="language-math math-inline">\mathcal{E}_2</code> is the squared length of a cleared gradient. Write <code class="language-math math-inline">f_a, f_b, f_c</code> for the corner values. Expanding the three dot products shows that, for any corner values,</p>
+<pre><code class="language-math math-display">\mathcal{E}_2 = \bigl((f_b - f_a)(c - a)_2 - (f_c - f_a)(b - a)_2\bigr)^2 + \bigl((f_c - f_a)(b - a)_1 - (f_b - f_a)(c - a)_1\bigr)^2 ,</code></pre>
+<p>and the two brackets are <code class="language-math math-inline">D(a, b, c)</code> times the components of the gradient of the affine interpolant of the corner values (Cramer's rule for the <code class="language-math math-inline">2 \times 2</code> system <code class="language-math math-inline">\nabla \cdot (b - a) = f_b - f_a</code>, <code class="language-math math-inline">\nabla \cdot (c - a) = f_c - f_a</code>). For an affine field <code class="language-math math-inline">\varphi(u) = g \cdot u + k</code> the interpolant is <code class="language-math math-inline">\varphi</code> itself, its gradient is <code class="language-math math-inline">g</code>, and so <code class="language-math math-inline">\mathcal{E}_2 = D^2 (g \cdot g)</code>. The same field restricted to a child has the same gradient <code class="language-math math-inline">g</code>, so <code class="language-math math-inline">\mathcal{E}_2(\text{child}) = D(\text{child})^2 (g \cdot g)</code>. Dividing <code class="language-math math-inline">\mathcal{E}_2 = 2D \cdot E</code> by <code class="language-math math-inline">2D</code>, the child's energy is <code class="language-math math-inline">D(\text{child})(g \cdot g)/2</code>, which is the fraction <code class="language-math math-inline">D(\text{child})/D(a, b, c)</code> of the parent's.</p>
+<p><em>Item 3.</em> This is linear precision of the cotangent Laplacian, and the reason is that the fan's opposite edges close up. In one child triangle, say <code class="language-math math-inline">(p, a, b)</code>, the contribution of the two legs <code class="language-math math-inline">pa, pb</code> to the cotangent Kirchhoff sum at <code class="language-math math-inline">p</code> is, up to a fixed factor, the gradient of the field on that triangle dotted with the rotated opposite edge <code class="language-math math-inline">J(b - a)</code>: the cotangent weights are what the gradient of the hat function at <code class="language-math math-inline">p</code>, which is perpendicular to the opposite edge, produces. An affine field has the same gradient <code class="language-math math-inline">g</code> on all three children, so the fan's total is a fixed multiple of <code class="language-math math-inline">g \cdot J\bigl((b - a) + (c - b) + (a - c)\bigr) = g \cdot J(0) = 0</code>. Each leg is shared by two children, which is why each weight is a sum of two cotangents. Multiplying through by <code class="language-math math-inline">D_1 D_2 D_3</code> clears the cotangent denominators and gives the stated polynomial identity; as a polynomial identity in the coordinates of <code class="language-math math-inline">p, a, b, c</code> and in <code class="language-math math-inline">(g, k)</code>, it holds over every commutative ring.</p>
+<p><em>Item 4.</em> Induction on the tree: at a node of area <code class="language-math math-inline">A \ne 0</code> with children of areas <code class="language-math math-inline">a_1 + a_2 + a_3 = A</code>, the shares <code class="language-math math-inline">E a_i / A</code> sum to <code class="language-math math-inline">E</code>.</p>
+<p><em>Item 5.</em> <code class="language-math math-inline">2s/y + 2s/z + 2s/x = 2s^2/(xyz)</code>, so the star–mesh term between <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> is <code class="language-math math-inline">(4s^2/(yz)) \cdot xyz/(2s^2) = 2x</code>, and <code class="language-math math-inline">-x + 2x = x</code>; likewise on the other sides.</p>
+<p><em>Item 6.</em> Since <code class="language-math math-inline">D_b D_c + D_c D_a + D_a D_b = A^2</code> (a ring identity), the weights <code class="language-math math-inline">(1/y : 1/z : 1/x)</code> equal <code class="language-math math-inline">(D_b D_c : D_c D_a : D_a D_b)/A^2</code>, and then <code class="language-math math-inline">D(p,a,b) = D_a D_b / A</code>. With these, both conductances are rational identities in the corner coordinates, cleared and checked by ring normalisation; the cyclic cases follow because the centre is unchanged by rotating the corners.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/facet-stellar-area-split-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/facet-stellar-area-split-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:facet-stellar-area-split</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the facet stellar area-split proposition</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-facet-stellar-area-split</li><li>papers/quantum-observable-universe/blocks/prop-kron-reduction</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.FacetStellarCotan.cotEnergy2_eq</dd>
+<dt>text</dt><dd>facet-stellar-area-split-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

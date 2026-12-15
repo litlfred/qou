@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hfoa",
+  "dcterms:title": "Categorical: monodromy Jordan structure at every rank (functor-assignment brick) + Mathlib exchange-gap finding",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T06:53:04Z",
+  "dcterms:modified": "2026-07-19T06:53:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hfoa--categorical-monodromy-jordan-structure-at-every-ra.md"
+  },
+  "dcterms:description": ""
+}

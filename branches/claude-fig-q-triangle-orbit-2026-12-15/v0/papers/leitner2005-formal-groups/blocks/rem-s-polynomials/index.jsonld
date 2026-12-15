@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/rem-s-polynomials",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:s-polynomials",
+  "kind": "remark",
+  "title": "Remark 5.2.3 (The S-polynomials; homogenisation)",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/prop-dist-presentation",
+    "papers/leitner2005-formal-groups/blocks/prop-jacobi-gs",
+    "papers/leitner2005-formal-groups/blocks/rem-multiplicative-basis-setup"
+  ],
+  "cites": [
+    "references/leitner2005",
+    "references/gerstenhaberschack1992"
+  ],
+  "tags": [
+    "s-polynomial",
+    "homogenization",
+    "deformation"
+  ],
+  "text": "s-polynomials.md",
+  "provenance": "authored"
+}

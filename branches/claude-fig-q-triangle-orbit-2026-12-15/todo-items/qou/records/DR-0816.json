@@ -1,0 +1,84 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0816",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Illustrations are one content type in the general authoring, review and adjudication process, not a process of their own: strong written requirements before drawing, a blind…",
+  "decides": "Illustrations are one content type in the general authoring, review and adjudication process, not a process of their own: strong written requirements before drawing, a blind…",
+  "statement": "Illustrations are one content type in the general authoring, review and adjudication process, not a process of their own: strong written requirements before drawing, a blind critical review, rounds of feedback, and mock-ups offered to the owner on cards.",
+  "topics": [
+    "decision-cards",
+    "knowledge-graph",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L275",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L275",
+      "quote": "Can you have an agent take a critical review after the realizations have been drafted to see if they are actually illustrating the intended concept. You need to make sure that you have strong requirements of what it's supposed to be in illustration before doing it so that the agent can check. It needs to be a blind check so that we can do a feedback cycle. Due to rounds of iterations and provide mock-ups for me for each of the illustrations as and give me cards to choose from … Please update the knowledge graph on the processes. This is a specific example of a generalized process that should a"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 275"
+    }
+  ],
+  "summary": "Illustrations are one content type in the general authoring, review and adjudication process, not a process of their own: strong written requirements before drawing, a blind…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L275",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

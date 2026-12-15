@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/beck-robins2015",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "stated-restricted",
+    "basis": "Springer Undergraduate Texts in Mathematics, 2nd ed. (2015); the uploaded file ccd.pdf is the authors' posted version dated June 19, 2020. Copyright Springer / the authors. PDF not committed: it stays in litlfred/qou-private uploads/ (commit 2ec34800a11a, owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "F12 ingest child (session_01EucfRqbTahMRmJVKhaFcEe)"
+  },
+  "meta": {
+    "doc_id": "beck-robins2015",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@2ec34800a11a:uploads/ccd.pdf",
+    "source_sha256": "a4f300a86d80f057214e7d83b8ab759879baae3899a9f567a28ad861238ee4c8",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

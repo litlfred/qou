@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aanp",
+  "dcterms:title": "A_ω route 2: pentagon/Faddeev–Volkov rigidity — two Φ_b faces forced to one datum (dup of #3813 authorized)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-17T20:20:36Z",
+  "dcterms:modified": "2026-07-17T20:20:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aanp--a-%CF%89-route-2-pentagonfaddeevvolkov-rigidity-two-%CF%86.md"
+  },
+  "dcterms:description": ""
+}

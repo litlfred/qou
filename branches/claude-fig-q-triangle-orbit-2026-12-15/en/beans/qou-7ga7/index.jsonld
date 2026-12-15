@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7ga7",
+  "dcterms:title": "P1: RSK correspondence",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T07:03:46Z",
+  "dcterms:modified": "2026-08-08T07:05:01Z",
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-sk7g/",
+      "dcterms:identifier": "qou-sk7g",
+      "dcterms:title": "P3: RSK consequences — involutions, branching, skew bound"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ga7--p1-rsk-correspondence.md"
+  },
+  "dcterms:description": "The Robinson-Schensted-Knuth correspondence. Absent from Mathlib (0 files).\n\nNeeded by `sum_dimSYT_eq_involution` (RSK restricted to involutions gives\nΣ_{λ⊢k} f^λ = I(k)), and it is the natural home for the branching and\nskew-tableau results.\n\n## Sizing\nMulti-week. Row insertion, the bumping algorithm, and the inverse map all\nhave to be defined and proved mutually inverse.\n\n## Reasons for Scrapping\n\nDuplicate. This work was already tracked, in more detail and further\nalong, before I filed this — I created it without checking for existing\nbeans first, which the project guidance explicitly requires.\n\nCanonical trackers:\n- `sp00` — EPIC: Specht/S_n formalization program, phase-ordered with\n  children sp01–sp09. Already records `specht_submodule_dichotomy` (James\n  submodule theorem) as fully sorry-free since 2026-07-05, and carries the\n  real critical path: sp01 form_nondegenerate → specht_isSimple;\n  sp02 straightening + sp03 triangular-relocation → sp04 finrank=numSYT;\n  sp05 pairwise_noniso + sp06 exhausts → sp07; sp09 is the FRT\n  hook-length brick.\n- `qou-0ap1` — EPIC: Sₙ rep-theory infra build-out (Specht / SYT /\n  hook-length / seminormal).\n- `qou-v4if` / `qou-n4pv` — the Hadamard chain, already carrying the\n  actual proof route for the PI-2 Weierstrass estimate.\n- `qou-lbth` — complex-analysis Mathlib gaps.\n\nNothing here is lost: `qou-joo5` keeps the cross-cutting audit of all 14\nsorries and now points at these."
+}

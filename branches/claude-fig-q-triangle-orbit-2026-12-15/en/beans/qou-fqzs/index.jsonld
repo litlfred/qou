@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fqzs",
+  "dcterms:title": "Session: standard-model QOU derivation — 4 fronts (EM-linking, N=3 gerbe, GMO deviation, SM reference surface)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T06:12:42Z",
+  "dcterms:modified": "2026-08-30T08:47:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fqzs--session-standard-model-qou-derivation-4-fronts-em.md"
+  },
+  "dcterms:description": "---\n\n**Completed 2026-08-30** — the tranche landed on `main` as `c2df0caed6` (PR\n#5744, merge commit; rebase was refused on 8 main-merges).\n\nMarked completed on a Copilot finding I merged over: the review arrived at\n07:52:18Z on the exact head I merged, and I did not read it before merging. It\nobserved this milestone still read `status: todo` while the PR body said the\ntranche was complete."
+}

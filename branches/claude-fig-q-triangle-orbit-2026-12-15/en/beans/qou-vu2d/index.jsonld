@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vu2d",
+  "dcterms:title": "Mathlib gap: CommRing (FreeAlgebra K (Fin 1)) — blocks inverting the rank-1 Iwahori-Hecke comparison map",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T17:53:01Z",
+  "dcterms:modified": "2026-08-29T18:13:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vu2d--mathlib-gap-commring-freealgebra-k-fin-1-blocks-in.md"
+  },
+  "dcterms:description": "## The gap, exactly\n\n`AdjoinRoot.liftHom` requires a **commutative** target. `IwahoriHecke K q 1`\n(= H2(q), the RingQuot of FreeAlgebra K (Fin 1) by the Hecke quadratic) carries\nonly `Ring`. `RingQuot` inherits `CommRing` **solely** from a `CommRing` base\n(Mathlib/Algebra/RingQuot.lean:362), and Mathlib has NO\n`CommRing (FreeAlgebra K (Fin 1))` — no instance, and no\n`FreeAlgebra K (Fin 1) ≃ₐ[K] K[X]` to transport one along (measured 2026-08-29).\n\n## Why it matters\n\nIt is the ONLY thing blocking the inverse of\n`QOU.Hecke.IwahoriHecke.toAdjoinRoot` (new, sorry-free, this branch), which\nwould give the first isomorphism between the uniform general-n Iwahori-Hecke\nfamily and a concrete rank object. Supply commutativity and the rank-1\nidentification `IwahoriHecke K q 1 ≅ K[X]/(X²-(q-1)X-q)` follows immediately,\nand semisimplicity transports from the proved H2 result.\n\n## Scope\n\nSmall, self-contained, independently worthwhile as a Mathlib contribution, and\nfar better specified than 'the T_w basis'. Free algebra on a ONE-element\ngenerating set is commutative — the content is an equiv to the polynomial ring.\n\n## What it does NOT buy\n\nNothing about P!=NP. `counting_faithfulness_of_one_lt` needs `(∀ n, ss n)`;\nno finite set of ranks entails that. See qou-z0pr and\ndocs/audits/2026-08-29-pneqnp-gap-inventory-refresh.md §3.2.\n\n## 2026-08-29 — SCRAPPED: my premise was wrong, the inverse is BUILT\n\nThis bean claimed the rank-1 inverse was blocked on a missing\n`CommRing (FreeAlgebra K (Fin 1))`. **Every factual statement in it is true and\nthe conclusion drawn from them is false.** It IS true that:\n`AdjoinRoot.liftHom` requires a commutative target; `IwahoriHecke K q 1` carries\nonly `Ring`; `RingQuot` inherits `CommRing` solely from a `CommRing` base; and\nMathlib has no `CommRing (FreeAlgebra K (Fin 1))`.\n\n**But `AdjoinRoot.liftHom` is not the only way out of an `AdjoinRoot`.** Mathlib\ncarries `Polynomial.eval₂AlgHom'`, which evaluates into a NONCOMMUTATIVE algebra\ngiven only that scalars commute with the chosen element (`Algebra.commutes`\nsupplies exactly that), and `Ideal.Quotient.liftₐ` descends it through the\nquotient. Composing the two builds the inverse with no commutativity hypothesis\nanywhere.\n\nLanded sorry-free in QOU/Hecke/IwahoriHeckeRankOne.lean:\n`evalSigma`, `evalSigma_heckePoly`, `fromAdjoinRoot`, `fromAdjoinRoot_root`,\n`rankOneEquiv : IwahoriHecke K q 1 ≃ₐ[K] AdjoinRoot (X²-(q-1)X-q)`, and\n`commute_rankOne` — commutativity of H₂(q) falls out as a COROLLARY of the\nisomorphism rather than being a prerequisite for it. All 9 decls #print axioms\nclean.\n\n**The lesson, which is the durable part:** 'this construction, via this API, does\nnot go through' is a scope-(a) negative about a route. It is not a structural\nexclusion and must not be written down as one. No invariant forbade the inverse;\nonly the obvious lemma did not apply. Recorded in the file's own docstring as a\nretraction so the next reader sees it."
+}

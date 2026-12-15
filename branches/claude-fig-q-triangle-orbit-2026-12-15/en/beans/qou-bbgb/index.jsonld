@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bbgb",
+  "dcterms:title": "Content blocks (Milnor voice): remarks/examples/definitions covering HH, HKR, distinguished triangles, ch, K_0, categorical trace = Markov trace, S^1, FM, Orlov, DG/Cech-de Rham",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T18:28:10Z",
+  "dcterms:modified": "2026-10-04T15:12:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bbgb--content-blocks-milnor-voice-remarksexamplesdefinit.md"
+  },
+  "dcterms:description": "Definitions as general as possible; examples concrete for a 2nd-year grad audience; no assumption stated as theorem.\n\n2026-09-15: starting E2 — blocks referenced by E1 first (rem:three-euler-characteristics, rem:hkr-theorem, conj:wigner-axiom, rem:euler-characteristic-of-the-regular-representation, rem:trace-ledger, rem:chern-character-and-riemann-roch), then the rest of analysis §12 B.\n\n2026-09-15 owner: 'bean up and roast as recommended' — proceeding with the MINIMAL mergeable set first: rem:three-euler-characteristics, rem:hkr-theorem, conj:wigner-axiom (+ Lean class), rem:euler-characteristic-of-the-regular-representation, rem:trace-ledger, rem:chern-character-and-riemann-roch, plus references brown-zhang-2008 / hadfield-krahmer-2005 / feng-tsygan-1991; the wider §12-B list follows on the same branch unless the owner says merge first.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up."
+}

@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-kuh8th4kxt.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-kuh8th4kxt","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:22:01Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;da-false-claim&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-circular&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-overclaim&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-hidden-dof&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-non-sequitur&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-lean-narrative-divergence&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-citation-misuse&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-definitional-ambiguity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-empirical-fragility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-physical-implausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-reproducibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-referee-verdict&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;,
+      &quot;reviewed_sha&quot;: &quot;69257b35f0732d1d15e1288a5c38fde18f9dbcad&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T23:33:29.067070+00:00&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;fit-section-chapter&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {},
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;expo-milnor-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:16:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;715a9a708c210d840f41c621cb20b53301cf19b6&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-19&quot;
+      },
+      &quot;evidence&quot;: &quot;Block is quite long, consider breaking it up for clarity.&quot;
+    }
+  ],
+  &quot;milnor-brevity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:57:28.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6a617d821de3072f2e8f793f0040f6b30e70e192&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.690Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.730Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.770Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.812Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.852Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.893Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.934Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:25.974Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:26.054Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;&#39;This produces the only stable hadronic states, the proton and neutron.&#39; The maximum-strength &#39;the only&#39; is asserted without qualification and is false as written: the free neutron is not stable, it beta-decays with a mean life of about 880 s. The block contradicts itself three paragraphs later, where the entire E_0 derivation is built on the decay n -&gt; p + e^- + nubar_e. The proton is the only stable hadron; the neutron is stable only when bound.&quot;,
+      &quot;notes&quot;: &quot;flagged, not fixed — correcting it is a physics edit, not a punctuation one. Proposed: &#39;This produces the only stable hadronic states: the proton, and the neutron when bound.&#39; FIVE FURTHER FINDINGS, none fixed inline. (1) DEAD/DEPRECATED WITNESS CITATIONS: of the three witnesses the block cites, meson-nucleon-nf.witness.json and beta-decay-energy-scale.witness.json exist ONLY under computations/_deprecated/; only confinement-operator-selection.witness.json is live. (2) That live witness carries z = 0.4993203340335982, which is exactly z_C = sqrt(q)/(q+1) = 0.499320334034, not z_D = q^3/(q^2+1) = 0.612688050546 — and it is used as the Markov parameter building the 6x6 Gram (G_{01} = 0.49932...), so this is a genuine convention-C dependence, not the harmless positivity-inequality use. Convention D was made canonical and C excised by the 2026-08-15 owner ruling. (3) The same witness has y0_star, y_star, dual_obj, duality_gap all null with the status string &#39;STUB — re-run script through lp_dual_solver.py to populate&#39;, so it does not satisfy the AGENTS.md LP/SDP first-class-dual requirement it is subject to. It also records gram_det = -0.1892052530713217, i.e. NONZERO, while its sibling block prf:knot-operator-selection asserts &#39;on H_n itself det G = 0 exactly&#39;. Those two statements are consistent only if one is convention-C and the other convention-D — which is exactly the split I measure — so the chapter is carrying both conventions at once. (4) DISPLAYED ARITHMETIC DOES NOT REPRODUCE: &#39;E_0 = 0.782/0.1883 approx 4.155 MeV&#39; — the printed division gives 4.1529, not 4.155. The RESULT is right (the witness has E0_MeV = 4.154925) because it was computed from Q = 0.7823334 and |Delta net| = 0.18829062; it is the rounded display that fails to reproduce it. Proposed: quote 0.78233/0.18829. (5) CIRCULARITY, stated as a verification: &#39;The six terms sum exactly to Q_beta.&#39; E_0 is DEFINED as Q_beta/|Delta net| and Delta net is by the block&#39;s own linearity clause the sum of the six coefficient differences, so sum_i Delta_i E_0 = Q_beta identically. That is the definition unfolded, not a check, and it should not be presented as one. Related: &#39;Untyped composition yields net approx 1.506. The CODATA proton net is approx 0.999. Typed crossings close this gap.&#39; — CODATA measures masses, not &#39;nets&#39;; 0.999 is a target, and the typed-crossing shift h_A is introduced to reach it, landing on 0.9991. That is the shape of a fit and should be labelled per the production-vs-exploratory discipline. Two lesser notes: the bold banner &#39;**Full derivation.**&#39; is followed by three summary sentences that derive nothing (the dangling-banner pattern); and the block says &#39;CODATA 2022&#39; while its witness carries CODATA-2018 masses (m_p = 938.27208816 against the 2022 value 938.27208943). The witness&#39;s own auditOnly pointer, docs/audits/categorical-vs-fitted-q-decay-ba.md, does not exist.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;33b211cf9442&quot;,
+        &quot;ts&quot;: &quot;578ce09485ef&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:l00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T04:17:26.013Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c28c86622bed6f4a44b0773b63c00c6654055b4&quot;,
+      &quot;evidence&quot;: &quot;Full read of the whole remark (baryon-number argument, meson instability, three pair productions, typed crossings, the E_0 scale derivation, the &#39;Full derivation&#39; paragraph and the witness list). Verified what is verifiable: baryon-number arithmetic B(qqbar)=0, B(q)=1/3, sum 1/3 vs 1 for a baryon — correct; charged-pion lifetime 26 ns — correct (26.03 ns); Borromean braid (sigma_0 sigma_1^{-1})^3 — correct, its permutation is the identity, 3 components; dim H_3(q) = 6 as stated; Q_beta = m_n - m_p - m_e = 0.78233 MeV — correct; the +-0.6 eV precision claim — correct, the backing witness records 6.13e-07 MeV; net difference 0.8108 - 0.9991 = -0.1883 — correct, and both nucleon nets match beta-decay-energy-scale.witness.json (0.8108345, 0.9991251). No em-dash outside compounds, no pivot, no meta-commentary, no warmth, no aphorism, no non-speakable chain.&quot;,
+      &quot;notes&quot;: &quot;no trap of this class; full-context read&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

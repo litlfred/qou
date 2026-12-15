@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["main","matrix_field","parse_mpfr","run","scalar_field","vec_field"]};

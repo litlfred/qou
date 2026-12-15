@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wf9n",
+  "dcterms:title": "RSK: prove skew_le_straight by the explicit skew-SYT into straight-SYT injection",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-08T17:40:00Z",
+  "dcterms:modified": "2026-08-08T17:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wf9n--rsk-prove-skew-le-straight-by-the-explicit-skew-sy.md"
+  },
+  "dcterms:description": "Branch: `claude/sorry-audit-joo5` (qou).\nFile: `content/quantum-observable-universe/lean/QOU/BraidKnot/YoungTableauStandard.lean`.\n\n## Why it was closeable when its two siblings are not\n\n`skew_le_straight` is an **inequality** between two counts, and an inequality\nneeds only an *injection*. `branching_two_one` and `sum_dimSYT_eq_involution` are\n**equalities** and genuinely need the RSK bijection. The file's scope note had\nlumped all three together as \"discharged by the RSK correspondence\", which\noverstated the first one's difficulty — it needs no RSK at all.\n\n## The injection\n\nFor `(2,1) ⊆ Y`, extend a skew SYT of shape `Y/(2,1)` to a straight SYT of `Y`:\n\n* fill `(2,1)` with the fixed standard tableau `κ = 1, 2, 3`;\n* shift every skew value into `{4, …, |Y|}` (`+4`, not `+3`: the target\n  `QOU.Mathlib.StandardYoungTableau` is 1-indexed via `Set.BijOn … (Icc 1 |Y|)`,\n  while `SkewStandardYoungTableau` is 0-indexed via `content = range d`);\n* `0` off `Y`.\n\nRow/column monotonicity splits three ways in each direction — both cells in\n`(2,1)`, one in one out, both skew — and the \"one in one out\" case is free\n(`κ ≤ 3 < 4 ≤ shifted`). The lower-set property of `(2,1)` rules out the fourth\ncombination. Injectivity of the extension is recovered by subtracting the shift.\n\nShapes not containing `(2,1)` contribute `0` on the left via the `fDimSkew`\nguard (qou-2tkh), so they need nothing.\n\n## Todo\n\n- [x] `mu21_cells`, `mu21_card`, `mem_mu21` — the three cells, by `decide`\n- [x] `kappa21` + `_pos` / `_le` / `_row` / `_col` / `_injOn` / `_surj`\n- [x] `skew_entry_lt` / `_surj` / `_injOn` from the `content` field\n- [x] `straightEntry`, `straightSsyt`, `straightOfSkew`\n- [x] `straightEntry_mapsTo` / `_injOn` / `_surjOn` — the `Set.BijOn`\n- [x] `straightOfSkew_injective`, `card_skew_le_card_straight`\n- [x] `skew_le_straight` proved\n- [x] scope notes updated (four places said \"the three cited sorries\")\n\n## Summary of Changes\n\n`skew_le_straight` is proved; the file is down from three cited `sorry`s to two.\n\nOne incidental fix worth keeping: `fDimSkew`'s guard originally needed\n`Classical` for `Decidable (inner ≤ outer)`, and an ambient `open scoped\nClassical` made the `\\` in `Y.cells \\ mu21.cells` pick a *different*\n`DecidableEq (ℕ × ℕ)` instance than the one baked into\n`SkewStandardYoungTableau.content` — so the two would not rewrite against each\nother. Replaced by a real instance, `decidableLEYoungDiagram`, built from\n`YoungDiagram.cells_subset_iff` (which is `Iff.rfl`; instance search just cannot\nsee through the `Preorder` wrapper). No `Classical` anywhere now.\n\nAlso: `Finset.card_sdiff` at this Mathlib rev is `#(s \\ t) = #s - #(t ∩ s)` with\nno subset hypothesis — the subset-hypothesis form no longer exists under that\nname."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zkzs",
+  "dcterms:title": "Land Milnor exposition drain — review+prepare-merge ~9 block-split PRs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:43:42Z",
+  "dcterms:modified": "2026-11-28T15:18:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zkzs--land-milnor-exposition-drain-reviewprepare-merge-9.md"
+  },
+  "dcterms:description": "- **2026-11-28 (merge-steward)**: Verified already merged on `origin/main` and verified in PR `#10041` (`c62fa6218d668f8cfe923830e90be84130c8f9b3`). Marked `completed`."
+}

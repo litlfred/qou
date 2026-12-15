@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lvux",
+  "dcterms:title": "Front 4: eightfold housekeeping — retire stale qou-8fl1 items, fix cheat-sheet 4-C title, Sym2Gate vacuity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:37:54Z",
+  "dcterms:modified": "2026-09-03T16:15:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-icj2/",
+    "dcterms:identifier": "qou-icj2",
+    "dcterms:title": "Session: 8-fold way derivation status + four fronts (claude/8-fold-way-qou-derivation-qj9uzv)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lvux--front-4-eightfold-housekeeping-retire-stale-qou-8f.md"
+  },
+  "dcterms:description": "## DONE 2026-09-03 (PR #6458) — all three housekeeping targets closed\n\n- qou-8fl1 items 1, 2, 5 retired by re-measurement (commit ab3decad); items 6, 7\n  remain research-gated.\n- Cheat-sheet 4-C heading retitled to match its own banner (ab3decad).\n- Sym2Gate.lean RETIRED (this commit): its three theorems were arithmetic\n  tautologies (3*4/2 = 6; 1+5 = 6 ∧ 1 ≥ 1; 6 = 6 ∧ 0 < 1) carrying content only\n  in their names (Strict Lean Discipline item 5). prop:color-su3-from-g2 lean.ref\n  now → Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three; the three prose\n  sites (schur-weyl-eightfold ×2, open-problems ledger rows 19/30 + item 1) and\n  the definition index repointed; nothing imported the file. Both blocks\n  render-checked (markdownToLatex + validateLatexAst) and qa-swept.\n\nCompleted 2026-09-03: PR #6458 rebase-merged to main at bf97976176."
+}

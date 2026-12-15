@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:three-parameters-wedderburn</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:three-parameters-wedderburn",
+  "kind": "proposition",
+  "title": "Wedderburn-Artin decomposition of $H_3(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-parameters-wedderburn"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "wedderburn",
+    "irrep",
+    "hecke-algebra",
+    "young-symmetrizer",
+    "on-shell"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.three_parameters_wedderburn",
+  "text": "three-parameters-wedderburn.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:three-parameters-wedderburn</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:three-parameters-wedderburn">en/quantum-observable-universe/#prop:three-parameters-wedderburn</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Wedderburn-Artin decomposition of <code class="language-math math-inline">H_3(q)</code>.</strong> <em>Let <code class="language-math math-inline">k</code> be an algebraically closed field containing the fraction field of <code class="language-math math-inline">R</code>, and let <code class="language-math math-inline">q</code> be generic, in the sense that <code class="language-math math-inline">(q^2+1)(q^4+q^2+1)</code> is invertible in <code class="language-math math-inline">k</code>. Then the Iwahori--Hecke algebra <code class="language-math math-inline">H_3(R, q) \otimes_R k</code> is semisimple, its irreducible representations are labelled by the three partitions of <code class="language-math math-inline">3</code>, and</em></p>
+<pre><code class="language-math math-display">  H_3(R, q) \otimes_R k
+  \;\cong\;
+  \underbrace{M_1(k)}_{\lambda = (3)}
+  \;\oplus\;
+  \underbrace{M_2(k)}_{\lambda = (2,1)}
+  \;\oplus\;
+  \underbrace{M_1(k)}_{\lambda = (1{,}1{,}1)}</code></pre>
+<p><em>with dimensions <code class="language-math math-inline">1^2 + 2^2 + 1^2 = 1 + 4 + 1 = 6 = \dim H_3(R, q)</code>. On the representations labelled <code class="language-math math-inline">(3)</code>, <code class="language-math math-inline">(2,1)</code>, <code class="language-math math-inline">(1,1,1)</code> each generator <code class="language-math math-inline">\sigma_i</code> acts with eigenvalue <code class="language-math math-inline">q</code>, with the two eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, and with eigenvalue <code class="language-math math-inline">-q^{-1}</code>, respectively.</em></p>
+<p>The number of calibration inputs
+(<a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">calibration inputs</a>)
+is read as this number of <strong>irreducible representations</strong> of
+<code class="language-math math-inline">H_3(R, q)</code>, the number of partitions of <code class="language-math math-inline">3</code>. This identification,
+the physical sectors in the table below, and the on-shell reduction
+that follows are a physical reading of the decomposition, not
+consequences of it.</p>
+<p>Each simple component corresponds to an irreducible
+representation labelled by a partition <code class="language-math math-inline">\lambda \vdash 3</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Partition</th>
+<th align="center">Irrep</th>
+<th align="center"><code class="language-math math-inline">\dim V_\lambda</code></th>
+<th align="center">Eigenvalue of <code class="language-math math-inline">\sigma_i</code></th>
+<th align="left">Physical sector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">(3)</code></td>
+<td align="center">Symmetric</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">+q</code></td>
+<td align="left">Shape (deformation)</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">(2,1)</code></td>
+<td align="center">Standard</td>
+<td align="center"><code class="language-math math-inline">2</code></td>
+<td align="center"><code class="language-math math-inline">+q</code> and <code class="language-math math-inline">-q^{-1}</code> mixed</td>
+<td align="left">Scale (mass ruler)</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">(1{,}1{,}1)</code></td>
+<td align="center">Alternating</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">-q^{-1}</code></td>
+<td align="left">Interaction (hadronic)</td>
+</tr>
+</tbody>
+</table>
+<h2>On-shell projection</h2>
+<p>The Lagrangian endomorphism <code class="language-math math-inline">\Phi \in \mathrm{End}_{\mathbf{C}}(A)</code>
+(<a href="../../../../../en/quantum-observable-universe/#def:categorical-action">categorical action</a>) decomposes
+over the three irreps via the central idempotents <code class="language-math math-inline">e_\lambda</code>:</p>
+<pre><code class="language-math math-display">  \Phi
+  =
+  \alpha_1 \cdot e_{(3)}
+  +
+  \alpha_2 \cdot e_{(2,1)}
+  +
+  \alpha_3 \cdot e_{(1{,}1{,}1)}</code></pre>
+<p>The on-shell condition <code class="language-math math-inline">\star_q F = F</code>, observability
+<code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>, and gauge
+invariance reduce each component to one real scalar:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Component</th>
+<th align="center">Raw dim</th>
+<th align="center"><code class="language-math math-inline">-</code> Ad</th>
+<th align="center"><code class="language-math math-inline">-</code> <code class="language-math math-inline">\star</code></th>
+<th align="center"><code class="language-math math-inline">-</code> gauge</th>
+<th align="center">Surviving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">M_1</code> (symmetric)</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><strong><code class="language-math math-inline">1</code></strong></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">M_2</code> (standard)</td>
+<td align="center"><code class="language-math math-inline">4</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><strong><code class="language-math math-inline">1</code></strong></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">M_1</code> (alternating)</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><strong><code class="language-math math-inline">1</code></strong></td>
+</tr>
+<tr>
+<td align="center"><strong>Total</strong></td>
+<td align="center"><code class="language-math math-inline">6</code></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><strong><code class="language-math math-inline">3</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three irreps, three surviving parameters, three calibration
+inputs.</p>
+<p>The physical identification of the three parameters, the sufficiency
+argument for all <code class="language-math math-inline">A</code>, and the leptonic-sector cross-check are collected in
+<a href="../../../../../en/quantum-observable-universe/#rem:three-parameters-wedderburn-context">the three-parameter context</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:three-parameters-wedderburn</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Wedderburn-Artin decomposition of $H_3(q)$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-calibration-inputs</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-three-parameters-wedderburn</dd>
+<dt>cites</dt><dd>references/geckpfeiffer2000</dd>
+<dt>tags</dt><dd><ul><li>wedderburn</li><li>irrep</li><li>hecke-algebra</li><li>young-symmetrizer</li><li>on-shell</li></ul></dd>
+<dt>leanRef</dt><dd>qou:HeckeTemperleyLieb.three_parameters_wedderburn</dd>
+<dt>text</dt><dd>three-parameters-wedderburn.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/miller2006",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Charge Symmetry Breaking and QCD",
+  "dcterms:creator": [
+    "Miller, G. A.",
+    "Opper, A. K.",
+    "Stephenson, E. J."
+  ],
+  "dcterms:issued": "2006",
+  "bibo:doi": "10.1146/annurev.nucl.56.080805.140446",
+  "dcterms:identifier": "https://arxiv.org/abs/nucl-ex/0602021"
+}

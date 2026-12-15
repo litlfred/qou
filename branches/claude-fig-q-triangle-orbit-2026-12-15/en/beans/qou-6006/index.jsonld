@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6006",
+  "dcterms:title": "TRY: mu-bar-123 vs eightfold-way §8 -- does the deg-2 invariant fill the falsified-writhe Y slot?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T03:05:01Z",
+  "dcterms:modified": "2026-08-09T10:33:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5b8n/",
+    "dcterms:identifier": "qou-5b8n",
+    "dcterms:title": "Session: stalled-PR cleanup (4579/4591/4594/4596/4597) + SM flavour-gap continuation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6006--try-mu-bar-123-vs-eightfold-way-8-does-the-deg-2-i.md"
+  },
+  "dcterms:description": "RESULT (2026-08-09): battery reduction PROVED sorry-free (HyperchargeBatteryReduction.lean).\nRH half of battery 2 is an identity (GMN at I3=0 pins Y=2Q uniquely) -> 0 independent\nconditions, same vacuity as Gell-Mann-Okubo. LH half is exactly B - L. Battery 1 is the\nL=0 restriction Y=B. So battery 2 imposes ONE condition: derive B-L on the LH sector.\nmu-bar_123 = B supplies the B half only; the L half stays open.\n\nREMAINS OPEN - needs OWNER decision, not an agent call:\nPR #4597's candidate table EXCLUDES the framing phase q^(w.c)/ribbon twist ('factors\nthrough w'), while the LANDED flavor-charge-assignments.md names the ribbon-framing\ntwist T(t) as THE candidate direction, asserting T(t) is independent of the crossing\nword. Possibly different objects (a phase built from w factors through w; an independent\nper-strand twist datum need not). As written the two documents contradict; one is wrong.\nCannot resolve without the owner's definition of T(t).\n\n\nRESOLVED 2026-08-09 — the contradiction was MY mislabelling, not a real disagreement.\ndef:strand-twist-datum's T(t) is a free per-strand Z label; its Lean sibling proves\nexists_same_writhe_ne_totalTwist, so it provably does NOT factor through w. My audit\ntable had lumped 'framing phase q^(w.c) / ribbon twist' into ONE row and excluded it;\nthe phase does factor through w, the twist datum does not. Split into 1a/1b + appended\ncorrection. No owner decision needed after all.\n\nFOLLOW-ON (new, open): T(t) is independent precisely because it is FREELY ASSIGNABLE,\nso the published enumeration gives no corroboration -- TwistBatteryVacuity.lean proves\nthe battery collapses to T = 3Q per flavour and 4 = 1x2x2x1 is multiset counting.\nThe parameter-free repair (canonical ribbon twist, Q = contentSum(lambda)/3) was TESTED\nand FAILS: n=3 gives integer charges {+1,0,-1}, no n<=8 gives both quark charges.\nScope-(a), plain content-sum reading only. Remaining untested normalisations:\nkappa = <lambda,lambda+2rho>, colour-tube-weighted content, framed braid words per\nchiral fermion (the chapter's own route)."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2g2v",
+  "dcterms:title": "B3-U1/U2/U3: u-side parity descent gates (basis image, parity descent, D(q) placement)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T11:42:27Z",
+  "dcterms:modified": "2026-07-07T11:49:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2g2v--b3-u1u2u3-u-side-parity-descent-gates-basis-image.md"
+  },
+  "dcterms:description": ""
+}

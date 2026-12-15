@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:electroweak-vev-fixed-point",
+  "kind": "conjecture",
+  "title": "The electroweak scale is the Bring–Schwinger fixed point",
+  "tags": [
+    "electroweak",
+    "higgs-vev"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+  "text": "electroweak-vev-fixed-point.md",
+  "provenance": "authored"
+}

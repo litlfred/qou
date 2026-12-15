@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/elrifai-morton1994",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Algorithms for positive braids",
+  "dcterms:creator": [
+    "El-Rifai, Elsayed A.",
+    "Morton, Hugh R."
+  ],
+  "dcterms:issued": "1994",
+  "dcterms:isPartOf": "The Quarterly Journal of Mathematics",
+  "bibo:volume": "45",
+  "bibo:issue": "4",
+  "bibo:pages": "479-497",
+  "bibo:doi": "10.1093/qmath/45.4.479",
+  "dcterms:identifier": "https://doi.org/10.1093/qmath/45.4.479"
+}

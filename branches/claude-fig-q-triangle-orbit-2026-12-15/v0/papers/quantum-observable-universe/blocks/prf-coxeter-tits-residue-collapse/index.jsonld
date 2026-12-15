@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coxeter-tits-residue-collapse",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coxeter-tits-residue-collapse",
+  "kind": "proof",
+  "title": "Proof that the dihedral cell word is reduced exactly when the simple reflections differ",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coxeter-tits-residue-collapse",
+    "papers/quantum-observable-universe/blocks/prop-coxeter-strong-exchange"
+  ],
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.isReduced_iji_iff",
+  "text": "coxeter-tits-residue-collapse-proof.md",
+  "provenance": "authored"
+}

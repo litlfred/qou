@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ap1",
+  "dcterms:title": "EPIC: Sₙ rep-theory Lean infra build-out (Specht / SYT / hook-length / seminormal)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:56:15Z",
+  "dcterms:modified": "2026-10-04T15:15:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ap1--epic-s%E2%82%99-rep-theory-lean-infra-build-out-specht-s.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `sp00` (work-plan reorganisation 2026-10-04). Evidence: [B] empty body; sp00 (completed 2026-09-26) is the Specht programme and records every brick axiom-clean\nContent is untouched; only this work item is closed."
+}

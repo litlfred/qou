@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/rem-no-biderivation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:no-biderivation",
+  "kind": "remark",
+  "title": "Remark 6.2.1 (No bi-derivation respects $p$-powers)",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/rem-dist-quotient-setup"
+  ],
+  "cites": [
+    "references/leitner2005"
+  ],
+  "tags": [
+    "bi-derivation",
+    "p-power"
+  ],
+  "text": "no-biderivation.md",
+  "provenance": "authored"
+}

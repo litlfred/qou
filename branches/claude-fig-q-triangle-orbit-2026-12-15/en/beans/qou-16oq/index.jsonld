@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-16oq",
+  "dcterms:title": "Formalise content-genfun-palindromic C_n(1) = I(n) in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-14T14:25:24Z",
+  "dcterms:modified": "2026-12-14T16:55:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-16oq--formalise-content-genfun-palindromic-c-n1-in-in-le.md"
+  },
+  "dcterms:description": "prop content-genfun-palindromic cites C_n(1) = Σ f^λ = I(n) (number of involutions, via RSK) to stanley1999 Cor. 7.13.9. Palindromicity, first moment and (q-1)^2 divisibility are proved in the sibling Lean for all n. Formalise the involution count, ring-first, no sorry.\n\n\n2026-12-14: claimed by thread 'Add more sibling to proof drain' on branch claude/formalize-cited-1214 (owner: \"Do the formalizations\").\n\n\n2026-12-14: proved in Lean on branch claude/formalize-cited-1214 (pending review/merge)."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-um8z",
+  "dcterms:title": "Identify the Jimbo state sum with the convention-D trace wtrace on Hecke K q q⁻¹ n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T15:50:00Z",
+  "dcterms:modified": "2026-12-11T15:50:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-um8z--jimbo-state-sum-equals-wtrace.md"
+  },
+  "dcterms:description": "Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-framing (rem). Markov invariance is proved on the Jimbo braid carrier (BraidKnotOctonion.JonesNormalisation: jonesFn_conj, jonesFn_peel, jonesFn_peel_neg) but not on the Hecke carrier of categorical_mass_markov. Reviewer nit: cite eq_wtrace_of_markov (MarkovTraceInstance.lean:194) and link thm:hecke-radical-is-tl-kernel in categorical-mass-markov.\n\n## Done when\n\nLean proves the identification so the invariance lands on the Hecke carrier; the remark cites it."
+}

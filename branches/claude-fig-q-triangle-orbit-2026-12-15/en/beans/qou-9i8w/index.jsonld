@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9i8w",
+  "dcterms:title": "Non-abelian Kron: derive the electrical braid relation from elimination; TL3(d) bridge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T18:40:00Z",
+  "dcterms:modified": "2026-11-29T18:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9i8w--non-abelian-kron-derive-the-electrical-braid.md"
+  },
+  "dcterms:description": "From NonabelianKron.lean (PR #10404) open items: (1) prove `electrical_braid` from `elim_comm` / `elim_star_center` (both sides as Schur complements of one Laplacian); (2) bridge to ElectricalTL.lean's TL3(d) realisation with e' = -e; (3) induction from two eliminations to full Kron over a ring with pivot-unit bookkeeping.\n## Done when\n(1) and (2) proved, or a precise obstruction recorded."
+}

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vwca",
+  "dcterms:title": "LWC-1: unused simp arguments (105) — remove unused lemma args from simp calls (OctonionSUNRankSix, HeckeHNWedderburn, GramIndefinite, HyperbolicVolumeTranscendence, …); mechanical, lean-direct verify each file",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-20T13:39:04Z",
+  "dcterms:modified": "2026-07-20T13:39:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vwca--lwc-1-unused-simp-arguments-105-remove-unused-lemm.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-symbolic-character-table",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:symbolic-character-table",
+  "kind": "conjecture",
+  "title": "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+  ],
+  "tags": [
+    "character",
+    "seminormal",
+    "symbolic",
+    "partition",
+    "self-conjugate"
+  ],
+  "text": "symbolic-character-table.md",
+  "provenance": "authored"
+}

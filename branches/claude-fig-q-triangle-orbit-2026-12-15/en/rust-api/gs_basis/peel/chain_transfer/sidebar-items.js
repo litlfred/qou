@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["transfer_step"],"struct":["ChainNormalForm"]};

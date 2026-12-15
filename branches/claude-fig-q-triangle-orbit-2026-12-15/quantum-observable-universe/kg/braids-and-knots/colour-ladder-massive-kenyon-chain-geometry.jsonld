@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-colour-ladder-massive-kenyon-chain-geometry",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:colour-ladder-massive-kenyon-chain-geometry",
+  "kind": "remark",
+  "title": "The massive Kenyon chain over the reals: hyperbolic angles and strip geometry",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
+  "cites": [
+    "references/kenyon2002",
+    "references/boutillier-detiliere-raschel2017"
+  ],
+  "tags": [
+    "kenyon",
+    "isoradial",
+    "massive-laplacian",
+    "hyperbolic-geometry",
+    "electrical-network"
+  ],
+  "text": "colour-ladder-massive-kenyon-chain-geometry.md",
+  "provenance": "authored"
+}

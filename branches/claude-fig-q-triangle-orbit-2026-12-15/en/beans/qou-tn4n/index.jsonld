@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tn4n",
+  "dcterms:title": "B2 item 1: Lean-discharge scalar-commutant (std abs-irred ⟹ commutant scalar)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T21:10:24Z",
+  "dcterms:modified": "2026-07-25T03:05:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tn4n--b2-item-1-lean-discharge-scalar-commutant-std-abs.md"
+  },
+  "dcterms:description": ""
+}

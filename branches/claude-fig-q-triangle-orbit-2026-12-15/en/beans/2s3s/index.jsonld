@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2s3s",
+  "dcterms:title": "Credit existing sorry-free Lean for prop:isovector-chiral-residue (checker false-negative)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:31:26Z",
+  "dcterms:modified": "2026-07-11T11:37:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2s3s--credit-existing-sorry-free-lean-for-propisovector.md"
+  },
+  "dcterms:description": "Swarm triage: sorry-free §3b-cond Lean QOU.BraidKnot.binding_isovector_mirror_from_chiral (rw+ring) matches the .ts ref; compute checkers don't credit it (same resolver false-negative as jones-mobius). Fix via checker/validation, not a probe (kappa is open/gated — a witness would be fabricated). Block has no .md — verify block shape too.\n\n## Root-cause diagnosis (2026-07-06)\n\nSame infra root cause as g2go (LEAN_PACKAGES unconfigured at qa-sweep runtime). ADDITIONAL\nwrinkle: this block's ref `qou:QOU.BraidKnot.binding_isovector_mirror_from_chiral` has\nmodule `QOU.BraidKnot` (a directory) and name `binding_isovector_mirror_from_chiral` (a\ndecl, ≠ filename `BindingIsovectorChiralResidue.lean`). So even once the registry is\nconfigured, `resolveCanonicalLean`'s (a)-direct + (b)-basename both miss — it also needs a\ndecl→file strategy (scan the Lake tree for the decl), OR the block should carry a\nmodule-level ref. g2go is fixed by the bootstrap alone; 2s3s needs bootstrap + resolver\ndecl-lookup."
+}

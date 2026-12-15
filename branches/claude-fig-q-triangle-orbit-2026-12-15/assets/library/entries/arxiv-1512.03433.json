@@ -1,0 +1,272 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1512.03433",
+  "blocks": [
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "JHEP08(2017)016\nPublished for SISSA by\n Springer\nReceived: July 4, 2017\nAccepted: July 15, 2017\nPublished: August 4, 2017\n2, 84, 30, 993, 560, 15456, 11962, 261485, : : ::\nhigher dimension operators in the SM EFT\nBrian Henning,a Xiaochuan Lu,b Tom Meliac;d and Hitoshi Murayama c;d;e\naDepartment of Physics, Yale University,\n216 Prospect St, New Haven, CT 06511, U.S.A.\nbDepartment of Physics, University of California Davis,\nOne Shields Ave, Davis, CA 95616, U.S.A.\ncDepartment of Physics, University of California,\nBerkeley, CA 94720, U.S.A.\ndTheoretical Physics Group, Lawrence Berkeley National L",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "2 Method 2\n2.1 Computing the Hilbert series 4\n2.2 A viewpoint of IBP redundancy using di\nerential forms 5\n3 Hilbert series for the SM EFT 7\n4 Selected results 12\n4.1 Operator bases at dimension 7 and 8 12\n4.2 Counting at higher dimensions with arbitrary Nf 15\n5 Discussion 17\nA Explicit comparison with [ 7] at dim-8 17\nA.1 A quick example: operator class H4XD2 17\nA.2 LM over counts IBP relations 18\nA.3 The list of dim-8 operators with two and three derivatives 19\n1 Introduction\nIn this paper we apply a newly developed technique which counts the dimension of operator\nbases in e\nective \neld theor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Method",
+      "pageStart": 3,
+      "pageEnd": 5,
+      "target": "../sections/sec-001-method.md",
+      "narrative": null,
+      "content": "ed in the accompanying Mathematica notebook,\nwhich we encourage the interested reader to study. In this paper we aim to present the\nmethod with a minimal amount of technical details, but to the level at which it can be\nreproduced and applied to other phenomenological Lagrangians of interest.\nWhile the SM EFT is of obvious phenomenological utility, study of it has also led to\ninteresting theoretical questions and developments. Our investigations are motivated by\nthe di\u000eculties in determining the operator content of the SM EFT, as well as interesting\nfeatures so far uncovered in the well develop",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Computing the Hilbert series",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-002-computing-the-hilbert-series.md",
+      "narrative": null,
+      "content": "The computation of the Hilbert series proceeds via elementary use of characters and rep-\nresentation theory. Here we only provide a schematic picture of the procedure and then\nquote the \nnal formula, eq. ( 2.7), that is our launching point.\nWe start with the character for each generating representation, which is a product of\nits character under the conformal group and its character under the gauge symmetries,\n\u001f\na =\u001f\na;SO(d+2;C)\u001f\na;gauge: (2.2)\nWe recall that the character for a representation R of a Lie group G is given by \u001fR(g) =\nTrR(g) for g2 G. For connected G, all g2 G may be conjugated in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A viewpoint of IBP redundancy using differential forms",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-003-a-viewpoint-of-ibp-redundancy-using-differential.md",
+      "narrative": null,
+      "content": "erential forms\nThe IBP redundancy states that total derivative operators are zero. In our method, this\nredundancy is accounted for by throwing away all the descendants while only keeping\nthe primaries in each irreducible conformal group representation. However, with a little\nhelp from the Hodge dual of di\nerential forms, one can obtain a quite useful alternative\ntreatment of the IBP redundancy, which reveals the cohomological nature of this problem.\nThis picture makes contact with the way that IBP relations were discussed for one space-\ntime dimension in [ 11], where it is explained how IBP re",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hilbert series for the SM EFT",
+      "pageStart": 8,
+      "pageEnd": 13,
+      "target": "../sections/sec-004-hilbert-series-for-the-sm-eft.md",
+      "narrative": null,
+      "content": "In this section we discuss each of the elements of eq. ( 2.7) explicitly for application to\nthe SM EFT. We then explain how operators are counted in mass dimension, provide an\nexample calculation for the SM Hilbert series, discuss how one can use the Hilbert series to\naid in obtaining the explicit form of higher dimension operators, and show how to include\nmultiple fermion \navors.\nElements of eq. (2.7)\nWe work in Euclidean space with Lorentz group SO(4)’SU(2)L\u0002SU(2)R. Representations\nare labeled by (j1;j 2); those needed are for scalars (0 ; 0), left-handed fermions ( 1\n2; 0) and\ntheir right-h",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Selected results",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/sec-005-selected-results.md",
+      "narrative": null,
+      "content": "Full Hilbert series for the SM EFT up to mass dimension 12 are supplied as an auxiliary\nMathematica \nle to this paper. In this section we present selected results. Our convention\nis to separately count operators which are related by hermitian conjugation; this counts all\nCP-even and CP-odd operators independently.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Operator bases at dimension 7 and 8",
+      "pageStart": 13,
+      "pageEnd": 16,
+      "target": "../sections/sec-006-operator-bases-at-dimension-7-and-8.md",
+      "narrative": null,
+      "content": "In this section we revisit the SM EFT operator basis at dimension 7 and 8 for arbitrary\nnumber of \navors Nf. We \nnd that the existing analysis [ 7] | which includes full Nf\ndependence at dimension 7, andNf = 1 at dimension 8 | missed some operators containing\ntwo or more derivatives. In the present section we will explain why that analysis missed\nsome operators and then summarize the dim-7 and dim-8 operator content. Appendix A\ncontains a comprehensive listing and analysis of the operators missing from [ 7].\nFrom a strictly computational point of view, the only di\nerence in our method com-\npar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Counting at higher dimensions with arbitrary N(f)",
+      "pageStart": 16,
+      "pageEnd": 18,
+      "target": "../sections/sec-007-counting-at-higher-dimensions-with-arbitrary-nf.md",
+      "narrative": null,
+      "content": "Here we present the number of independent operators in the SM EFT as a function of Nf,\nup to mass dimension 15. The counting is split up into (\u0001 B = 0) + (\u0001B = 1) + (\u0001B = 2)\nparts (B is baryon number) up to dimension 12, with the understanding that when there\nis only one bracket, it is \u0001 B = 0, and when there are only two, the \nrst is \u0001 B = 0 and\nthe second is \u0001B = 1. We \nnd,\n# Dim 5 =\n\u0012\nNf +N 2\nf\n\u0013\n# Dim 6 =\n\u0012\n15+ 135\n4 N 2\nf + 1\n2N 3\nf + 107\n4 N 4\nf\n\u0013\n+\n\u00122\n3N 2\nf +N 3\nf + 19\n3 N 4\nf\n\u0013\n# Dim 7 =\n\u0012\n2Nf + 26\n3 N 2\nf +N 3\nf + 31\n3 N 4\nf\n\u0013\n+\n\u0012\nN 3\nf +7N 4\nf\n\u0013\n# Dim 8 =\n\u0012\n89+ 789\n2 N 2\nf + 823\n2 N",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discussion",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/sec-008-discussion.md",
+      "narrative": null,
+      "content": "The method we have outlined in this paper can be extended trivially to determining the con-\ntent and number of higher dimension operators for any four-dimensional relativistic gauge\ntheory with scalar and fermionic matter. The master equation is eq. ( 3.16), which needs to\nbe modi\ned from the SM to the theory of interest. The pieces of eq. ( 3.16) which are SM\nspeci\nc are the gauge groups (and as such the Haar measures that need to be integrated over\nto produce gauge singlets), and the \neld content (which enters the plethystic exponential).\nIn the present work we studied the expansion of eq. (",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Explicit comparison with [7] at dim-8",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/sec-009-explicit-comparison-with-7-at-dim-8.md",
+      "narrative": null,
+      "content": "In this appendix we present the comparison with the results and method of Lehman and\nMartin (LM) [ 7]. As explained in section 4 , di\nerences will occur as, operationally, LM\nonly use the \nrst two terms in eq. ( 2.13) to account for IBP.\nIn section A.1 we highlight a simple discrepancy in the operator class H4XD2 by fully\nreconstructing the SM EFT operators and \nnding operators not present in LM. In sec-\ntion A.2, we explicitly show how the LM analysis over counts the IBP relations in this class.\nFinally in section A.3, we give a full list of dim-8 operators with two and three derivatives,\nhig",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A quick example: operator class H**4 X mathcalD**2",
+      "pageStart": 18,
+      "pageEnd": 19,
+      "target": "../sections/sec-010-a-quick-example-operator-class-h4-x-mathcald2.md",
+      "narrative": null,
+      "content": "The Hilbert series using our method and that of LM gives:\nOur analysis: bH8\u001b 2H2Hy2WLD2 +H2Hy2BLD2 + h.c. (A.1)\nLM’s analysis: bH8\u001b H2Hy2WLD2 + h.c. (A.2)\n{ 17 {\nJHEP08(2017)016\nIt is straightforward to explicitly construct the operators in the class H4XD2; one \nnds\nthat the following three operators and their hermitian conjugates 5 are all independent:\nh\n(D\u0016H)y(D\u0017H)\ni\n(HyH)BL\n\u0016\u0017 (A.3)\nh\n(D\u0016H)y\na(D\u0017H)\ni\n(HyH)WL;a\n\u0016\u0017 ;\nh\n(D\u0016H)y(D\u0017H)\ni\n(Hy\naH)WL;a\n\u0016\u0017 : (A.4)\ni.e. there are six operators in this class, which is consistent with our result in eq. ( A.1)\nand table 3. The LM analysis does not \nnd the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "LM over counts IBP relations",
+      "pageStart": 19,
+      "pageEnd": 20,
+      "target": "../sections/sec-011-lm-over-counts-ibp-relations.md",
+      "narrative": null,
+      "content": "Here we will show how IBPs are over-counted for the operator classH2Hy2BLD2 discussed\nabove. Without imposing IBP, there are two independent operators:\nh\n(D\u0016H)y(D\u0017H)\ni\n(HyH)BL\n\u0016\u0017;\nh\n(HyD\u0016H)\nih\n(D\u0017H)yH\ni\nBL\n\u0016\u0017: (A.5)\nWith one less power of D, there are also two:\nA1\u0016 =\nh\nHy(D\u0017H)\ni\n(HyH)BL\n\u0016\u0017; A 2\u0016 =\nh\n(HyH)\nih\n(D\u0017H)yH\ni\nBL\n\u0016\u0017: (A.6)\nIn the LM analysis, both A1\u0016 and A2\u0016 are assumed to give an independent IBP relation\n(recall, IBP relations arise from 0 = @\u0016Ai\u0016). Therefore after removing IBP redundancy, it\ngives the number of operators as 2\u0000 2 = 0. However, one can check that the IBP relations\ngen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1512.03433/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The list of dim-8 operators with two and three derivatives",
+      "pageStart": 20,
+      "pageEnd": 24,
+      "target": "../sections/sec-012-the-list-of-dim-8-operators-with-two-and-three-d.md",
+      "narrative": null,
+      "content": "In this subsection, we list out all the independent dim-8 operators involving two and three\nderivatives, highlighting the 62 operators (for Nf = 1) not found by the LM analysis.\nTwo derivatives. For classes involving two derivatives, we \nnd an additional 60 opera-\ntors compared to the LM analysis. We \nnd both larger coe\u000ecients in the Hilbert series for\nsome of the operators found in LM, and also operators which were missing entirely. We\npresent the general Nf case and highlight the di\nerences with LM in the case Nf = 1 in\nthe text.\nClass H6D2:\nSelf conjugate:\n2H3Hy 3D2 (A.10)\nClass H4XD2:\nH2Hy",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

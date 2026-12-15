@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1202.4556v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1202.4556v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-extremely-low-loss-acoustic-phonons-in-a-quartz.md",
+      "narrative": null,
+      "content": "Resonator at Millikelvin Temperature\nMaxim Goryachev,1, 2 Daniel L. Creedon,1 Eugene N. Ivanov,1 Serge Galliou,2 Roger Bourquin,2 and Michael E.\nTobar1, a)\n1)ARC Centre of Excellence for Engineered Quantum Systems, University of Western Australia, 35 Stirling Highway,\nCrawley WA 6009, Australia\n2)Department of Time and Frequency, FEMTO-ST Institute, ENSMM, 26 Chemin de l’´Epitaphe, 25000, Besan¸con,\nFrance\n(Dated: 6 November 2018)\nLow-loss, high frequency acoustic resonators cooled to millikelvin temperatures are a topic of great interest\nfor application to hybrid quantum systems. When cooled",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1202.4556v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Temperature (K)",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-001-temperature-k.md",
+      "narrative": null,
+      "content": "Q(nTH = 1)\nSilicon13\n1.96×104\n2×109\n4\n4.3×106 677\nSapphire10\n5.33×104\n6×108\n4\n1.6×106 554\nSilica7\n7.0×107\n104\n0.6\n179\n81\nSpoke-Anchored Silica22\n7.8×107\n2.2 × 104 0.65\n1.7\n83\nFBAR4\n6.07×109\n260\n0.025\n9×10−6 260\nAl5\n1.06×107\n3.3×105\n0.015\n29.1\n1.6×104\nSilicon beam6,23\n3.68×109\n4×105\n20\n113\n5.1×103\nNb-Al-SiN beam8\n6.3×106\n106\n0.10\n330\n4.4×103\nQuartz BAW - 5th overtone\n1.56×107\n2×109\n0.018\n23.5\n1.2×108\nQuartz BAW - 21st overtone 6.54×107\n1.2×109\n0.021\n6.2\n2.6×108\nto −35 dBm.\nAt higher powers still, close to 0 dBm,\nnonlinear eﬀects typical in BAW quartz resonators were\nseen. The Q-factor at −35 dB",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

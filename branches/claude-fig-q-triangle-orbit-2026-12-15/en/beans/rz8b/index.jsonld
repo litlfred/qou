@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "rz8b",
+  "dcterms:title": "Trefoil: division-free Lean telescope -> sorry-free StrongAJTrefoil instance",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T00:09:24Z",
+  "dcterms:modified": "2026-07-04T07:43:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rz8b--trefoil-division-free-lean-telescope-sorry-free-st.md"
+  },
+  "dcterms:description": ""
+}

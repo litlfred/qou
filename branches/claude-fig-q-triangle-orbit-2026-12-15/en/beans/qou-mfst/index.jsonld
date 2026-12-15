@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mfst",
+  "dcterms:title": "INFRA: lake-manifest.json still lists doc-gen4 after qou-dg4x commented the require out — FIXED ON MAIN",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-09-04T21:50:32Z",
+  "dcterms:modified": "2026-09-26T11:03:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mfst--lake-manifest-still-lists-doc-gen4-after-the-require-was-commented.md"
+  },
+  "dcterms:description": "## RESOLVED 2026-08-08 — fixed on main, not by me\n\nRe-checked against `origin/main` at `ea0a74245e`:\n\n```sh\ngit show origin/main:content/quantum-observable-universe/lean/lake-manifest.json \\\n  | grep -c 'doc-gen4'      # 0\n```\n\n`«doc-gen4»` and its transitive deps `UnicodeBasic`, `BibtexQuery`, `MD4Lean`\nare gone from the manifest. The \"To fix\" below — regenerate and diff the pins,\nconfirming nothing but the doc-gen4 group moved — is exactly what happened:\nchecked against the same diff, **Mathlib's rev did not move**, so the\nrequirement that no unrelated pin churn was met.\n\nClosing as done. Nothing was owed by this lane.\n\n## ⚠ Second instance of the same process failure — this is the lesson\n\nThis bean was about to ship in a PR with `status: todo`, describing a live\nproblem that main had **already fixed**. That is the *second* time in one\nsession; `qou-lkrd` did the same thing, asserting 22 `lake build` errors in two\nmodules that current main compiles clean.\n\nBoth have the same cause, and it is not \"forgot to fetch\". It is structural:\n\n> **A bean written on a long-lived branch is a claim about the base that branch\n> was cut from, and it silently ages into a claim about `main`.** Nothing in the\n> bean records which base it was measured against, so by the time it ships the\n> reader has no way to know it is stale — and neither does the author.\n\nThe fix is cheap and belongs in the bean format, not in anyone's discipline:\n**state the base sha in the bean when recording a measurement**, and re-check\nany `todo` infra bean against fresh `main` immediately before it ships. Both\nbeans corrected here now carry their measurement base explicitly.\n\n## What (as originally recorded — the drift it describes is now gone)\n\n`qou-dg4x` re-commented the `doc-gen4` `[[require]]` in\n`content/quantum-observable-universe/lean/lakefile.toml`, but left\n`lake-manifest.json` alone. The manifest still lists `«doc-gen4»` and its\ntransitive deps `UnicodeBasic`, `BibtexQuery`, `MD4Lean`, so lockfile and\nlakefile now disagree.\n\n## Why it was left\n\nDeliberate, and recorded at the time:\n\n* the build is **unaffected** — verified, `lake build QOU.QBeta.FiveTwoCyclotomicBloch`\n  green at 707 jobs with the require commented and the manifest stale;\n* the docs workflow runs `lake update doc-gen4` immediately after enabling the\n  block, which reconciles the lockfile itself;\n* regenerating the manifest risks churning **unrelated package pins** — and it was\n  found on a PR about the 5₂ sum rule, where that would be scope creep.\n\n## To fix\n\nRegenerate deliberately and **diff the pins**, confirming nothing but the\ndoc-gen4 group moved. Do not do it as a side effect of another change.\n\n## Refs\n\n* `qou-dg4x` (the fix that created this drift, and why it stopped there)"
+}

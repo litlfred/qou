@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-inner-gamma-w-radiative-box-beta-shift",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:inner-gamma-w-radiative-box-beta-shift",
+  "kind": "conjecture",
+  "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-inner-gamma-w-radiative-box-beta-shift",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point",
+    "papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley",
+    "papers/quantum-observable-universe/blocks/conj-neutron-lifetime-weak-bridge",
+    "papers/quantum-observable-universe/blocks/conj-neutron-outer-radiative-dressing",
+    "papers/quantum-observable-universe/blocks/conj-fcc-gamow-teller-halflife-selection"
+  ],
+  "cites": [
+    "references/sirlin1967",
+    "references/sirlin1978",
+    "references/marciano-sirlin2006",
+    "references/cirigliano-et-al2022",
+    "references/hardy-towner2020"
+  ],
+  "tags": [
+    "beta-decay",
+    "radiative-corrections",
+    "electroweak",
+    "neutron-lifetime",
+    "superallowed-fermi",
+    "atomic-binding"
+  ],
+  "leanRef": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
+  "text": "inner-gamma-w-radiative-box-beta-shift-conjecture.md",
+  "provenance": "authored"
+}

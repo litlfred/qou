@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-09e0",
+  "dcterms:title": "F5 indexing: find a filtration putting a SECOND central element in F_1, or prove none exists",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T03:37:39Z",
+  "dcterms:modified": "2026-08-26T04:08:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-09e0--f5-indexing-find-a-filtration-putting-a-second-cen.md"
+  },
+  "dcterms:description": "## RESULT (2026-08-26): (b), over a precisely-named class\n\n**Scope-(b) exclusion.** No filtration of `H_n(R,q)` that EITHER places the unit\nin degree 0 OR is MONOMIAL in the GS normal-form basis (each `F_k` spanned by a\nsubset of `{T_w}`) induces the `gbDepth` grading on the centre — for any\n`n >= 4`, under any shift. All three corpus readings of `J^*` are both, so each\nis excluded twice over. So is the Jucys–Murphy content filtration, the most\nnatural fourth candidate.\n\n**Answer to the front as posed** ('put a SECOND central element in `F_1`'):\nimpossible for a monomial filtration. `tau(e_lambda) != 0` puts `T_e` in the\nsupport of EVERY central primitive idempotent, so the first monomial piece\nadmitting any `e_lambda` admits `1`, hence admits ALL of them. There is no\n`F_1` with two central elements and not all of them.\n\n**The quantifier is deliberate.** NOT excluded: the Wedderburn-block filtration,\nwhich is neither monomial nor unit-in-degree-0, and which realises the\nidentification trivially (the sibling's caveat, preserved). Those two hypotheses\nare exactly what separate the classes — verified mechanically.\n\n**Positive characterisation the negative comes with:** any realising filtration\nmust place the unit in the TOP occupied degree `n - c`. So any depth statistic\nwith `d(empty word) = 0` is dead on arrival — not a shape a rewriting-depth\nnotion naturally has. That is the next agent's concrete instruction.\n\n**Bonus, independent of the bridge:** `prf:quantum-dilogarithm-stratified` Step 1\ntransports an anti-diagonal annihilator duality from the WHOLE ALGEBRA to the\ncentre's IDEMPOTENT strata. On `Z` the pairing is diag(phi(e_lambda)) — DIAGONAL\n— so there is no Poincare duality of curvature-rank strata. That site is NOT\nrepaired by supplying the bridge; it needs its own correction.\n\n**Artifacts**\n- probe `docs/audits/scripts/central_idempotent_unit_coefficient.py` — exact,\n  QQ + F_p, n=2..5; measures `tau(e_lambda) != 0` as a rank (no idempotent\n  splitting needed). No float64.\n- lean `QOU/BraidKnot/GSFiltrationUnitObstruction.lean` — 9 decls, sorry-free,\n  `#print axioms` clean, non-vacuity PROVED (satisfiability witness) and all 12\n  hypotheses shown load-bearing by a delete-a-binder sweep.\n- audit `docs/audits/2026-08-26-the-unit-coefficient-excludes-gs-definable-filtrations.md`\n\n**Value caveat, stated plainly:** this supplies the INDEX, not the magnitude\n(a Seiberg–Witten period). Necessary, not sufficient. Six consumer sites: the\nClass A / Class B split stands; Class B's conjecture should now record the route\nas EXCLUDED rather than candidate-free, and quantum-dilogarithm-stratified moves\nout of both classes."
+}

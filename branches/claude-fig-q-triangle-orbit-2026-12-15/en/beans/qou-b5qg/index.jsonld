@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b5qg",
+  "dcterms:title": "tau-correspondence proof: sigma->J functorial => per-loop a0 (Clause A / the 1/pi wall)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-18T14:56:55Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5qg--tau-correspondence-proof-sigma-j-functorial-per-lo.md"
+  },
+  "dcterms:description": ""
+}

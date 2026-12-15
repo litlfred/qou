@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9iab",
+  "dcterms:title": "[SKILLS2 S14] Model qou-prepare-merge as BPMN. Use the skill-bound activities in §2, and wrap the dashboards as Tools",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:52Z",
+  "dcterms:modified": "2026-11-27T14:18:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7vh1/",
+    "dcterms:identifier": "qou-7vh1",
+    "dcterms:title": "Migration: skills, processes, rulings and agent guidance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9iab--skills2-s14-6-s14-model-qou-prepare-merge-as-bpmn.md"
+  },
+  "dcterms:description": "From the SKILLS2 migration analysis (2026-10-04), story S14. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n6. S14 Model `qou-prepare-merge` as BPMN. Use the skill-bound activities in §2, and wrap the dashboards as Tools. Done when: `workflow_next` walks every step of the 679-line command, and the old and new step lists match. Size M. Depends on GAP-3 and S12.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3a0w",
+  "dcterms:title": "Bond rule beyond three particles: land #10301 and re-run N = 3..8 at the Stokes-form q₀",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:44:46Z",
+  "dcterms:modified": "2026-11-29T16:44:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qdpz/",
+    "dcterms:identifier": "qou-qdpz",
+    "dcterms:title": "EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3a0w--bond-rule-beyond-three-particles-land-10301-and-re.md"
+  },
+  "dcterms:description": "Draft PR #10301 (issue #10300): Lean BondRuleGeneralN, ChainILPOptimum, ladder character (sorry-free) and a transfer-matrix probe. The optima 30, 36, 50, 60, 70, 80 were computed at the old 50-digit q₀; after the CAL-2 Stokes-form ruling they must be re-run (the Lean theorems take them as hypotheses, so the proofs stand). Also open: k-independence attempt near q = 1, waiting on an owner card in thread \"Prove the bond rule for any number of particles\".\n\nSource: /mnt/project-files/bond-rule-general-n-2026-11-29/ (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+}

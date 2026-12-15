@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bogner2010b",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Properties of Feynman graph polynomials",
+  "dcterms:creator": [
+    "Bogner, C."
+  ],
+  "dcterms:issued": "2010",
+  "bibo:doi": "10.1016/j.nuclphysbps.2010.08.029",
+  "dcterms:identifier": "https://arxiv.org/abs/1006.4099"
+}

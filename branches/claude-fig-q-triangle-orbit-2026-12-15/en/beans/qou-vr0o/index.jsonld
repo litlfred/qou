@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vr0o",
+  "dcterms:title": "Derive the q-Weitzenbock identity with curvature endomorphism c(R_q)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-14T20:00:00Z",
+  "dcterms:modified": "2026-12-14T20:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vr0o--q-weitzenbock-identity-curvature-endomorphism.md"
+  },
+  "dcterms:description": "Tracking work item for conj:categorical-lichnerowicz, restated 2026-12-14 (owner card \"Curvature endomorphism form\") as Delta_q = D^2 - c(R_q), with c(R_q) -> R/4 as q -> 1.\n\nOpen inputs: (1) the q-Weitzenbock identity Delta_q = D^2 + C for the categorical Dirac operator; (2) an independent definition of the spinor curvature R_q and its Clifford image c, with C = -c(R_q) on the instanton saddle. Model case: the Podles sphere (Mesland-Rennie arXiv:2406.18483, Thm 5.5, Prop 5.6), recorded in prop:podles-spinor-curvature-trace.\n\n## Done when\nBoth inputs are proved in Lean (ring-first) for the categorical connection, or the conjecture is restated again by the owner."
+}

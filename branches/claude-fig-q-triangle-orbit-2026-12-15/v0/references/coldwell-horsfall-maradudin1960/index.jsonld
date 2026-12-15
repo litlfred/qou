@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/coldwell-horsfall-maradudin1960",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Zero-Point Energy of an Electron Lattice",
+  "dcterms:creator": [
+    "Coldwell-Horsfall, Rosemary A.",
+    "Maradudin, Alexei A."
+  ],
+  "dcterms:issued": "1960",
+  "dcterms:isPartOf": "Journal of Mathematical Physics",
+  "bibo:volume": "1",
+  "bibo:issue": "5",
+  "bibo:pages": "395-404"
+}

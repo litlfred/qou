@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s5ik",
+  "dcterms:title": "the matrix-m chi producer and chi_via_rust_lossless write the SAME witness filename",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T03:43:16Z",
+  "dcterms:modified": "2026-11-29T10:24:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s5ik--the-matrix-m-chi-producer-and-chi-via-rust-lossles.md"
+  },
+  "dcterms:description": "## Two producers, one filename\n\nBoth of these write `chi-{atom}-h{n}-at-q0-{dps}dps-matrix-m.witness.json`:\n\n- [`chi_at_q0_via_matrix_m_mpfr.py:185`](../computations/chi_at_q0_via_matrix_m_mpfr.py)\n  — `out_path = HERE / f\"chi-{atom_name}-h{n}-at-q0-{dps}dps-matrix-m.witness.json\"`\n- [`chi_via_rust_lossless.py:75`](../computations/chi_via_rust_lossless.py)\n  — `out = HERE / f\"chi-{atom}-h{n}-at-q0-50dps-matrix-m.witness.json\"`\n\nSo whichever ran last owns the file, and `witness.producer` / `scriptFile`\nflip-flops between `matrix-m-chi-q-via-gp` and the rust-lossless producer\ndepending on run order. Nothing detects this: the producer-orphan audit checks\nthat a witness *has* a producer, not that only one producer claims it.\n\n## How it surfaced\n\nFound while draining the raw-float64 ratchet (PR #5163). The two producers\ndisagree on the *type* of `compute_time_sec` — matrix-m now writes a string\n(wall clock, like `chi_at_q0_via_hoefsmit_mpfr.py`), rust-lossless writes an\n`int` — and `chi_via_rust_lossless.py:89` reads the cache back with a bare\n`int(cached.get(\"compute_time_sec\", 0) or 0)`. Reading a matrix-m-written cache\nthere raises `ValueError: invalid literal for int() with base 10: '0.05'`.\n\nPatched at the read site (`int(float(...))`) so it tolerates either producer,\nwhich is the right defensive fix but not the root fix.\n\n## How to attack\n\n1. **Decide which producer owns the name.** They are not interchangeable —\n   matrix-m is the mpfr matrix-M backend, rust-lossless goes through\n   `chi_q_via_gp`. Two different computations should not share an output path.\n2. **Rename one.** `-matrix-m` describes the matrix-M backend, so\n   `chi_via_rust_lossless.py` is the one carrying the wrong suffix; a\n   `-rust-lossless` suffix would say what it is. Check consumers before\n   renaming — `li6_h18_amplification_discriminator_probe.py` names\n   `chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json` explicitly,\n   and there may be others.\n3. **Add a guard to the orphan audit**: flag any witness filename that more\n   than one producer can emit. That is the check that would have caught this\n   without a type mismatch to trip over.\n\n## Worth checking while in there\n\nWhether the two producers actually agree numerically on a shared atom. If they\ndo, the collision has been harmless so far and the fix is pure hygiene. If they\ndo not, the corpus has been silently serving whichever ran last.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fq4l",
+  "dcterms:title": "Open conjecture conj:unified-curvature-rank-mass-formula: settle or keep tracked",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:37:51Z",
+  "dcterms:modified": "2026-12-07T23:37:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fq4l--open-conjecture-conjunified-curvature-rank-mass-fo.md"
+  },
+  "dcterms:description": "Tracking bean for the open conjecture conj:unified-curvature-rank-mass-formula (folio/quantum-observable-universe/mass-theory/unified-curvature-rank-mass-formula.ts), created by the mass-theory q-z result-completeness drain (qou-165j) so the conjecture is tracked (case (b) of skills/local/result-completeness.md). Done when the conjecture is proved with agreeing narrative and Lean, refuted, or cited to a paper that settles it."
+}

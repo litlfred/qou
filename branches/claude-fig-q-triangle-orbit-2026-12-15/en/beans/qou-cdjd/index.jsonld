@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cdjd",
+  "dcterms:title": "Sweep verdicts depend on an unrecorded environment: mpmath absent made 55 producers unrunnable and the harness did not say so",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:14:20Z",
+  "dcterms:modified": "2026-11-29T10:14:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdjd--sweep-verdicts-depend-on-an-unrecorded-environment.md"
+  },
+  "dcterms:description": "## What happened\n\nThis container came up without `mpmath`. Every one of the 55 producers dies on\nits import line, so the sweep measured nothing — and reported 23 of 23 as\n`UNCHANGED/ASSERT-FAIL` in 54 seconds, including `alpha_5_lp_dual_crystal`,\nwhich needs more than 420s to run. The tell was the runtime, not the verdict.\n\nTwo distinct defects, only one of which is now fixed:\n\n1. **FIXED (`eec749e9be`)** — `CRASH` was unreachable. `produced` was\n   `bool(moved) or canon(wp) is not None`, and `canon(wp)` reads the *committed*\n   witness, present on disk regardless of what the run did. So a producer that\n   wrote nothing fell through to `UNCHANGED`: \"reproduces its committed\n   artifact; the anchor move is the ONLY thing that will change it\". `produced`\n   is now an mtime delta.\n\n2. **OPEN (this bean)** — the verdict file records nothing about the\n   environment that produced it. A `--out` from a container missing `mpmath`,\n   or missing `pyhecke_native`, is indistinguishable from one where every\n   producer ran. Verdicts are only comparable across containers if the file\n   says what it ran against.\n\n## Proposed fix\n\nStamp the `--out` file with an environment block — Python version and the\nresolved versions of `mpmath`, `sympy`, `numpy`, `pyhecke_native` — and refuse\nto start when a module every producer imports is missing, rather than\nattributing the resulting silence to the corpus. `witness.py` already records\n`environment` per witness; the sweep should record it once per run.\n\n## Evidence this is not hypothetical\n\nThe four verdicts re-measured after installing `mpmath` agree 4/4 with the\nreclaimed container's independent run (`SUBSTANTIVE/ASSERT-FAIL`, `TIMEOUT`,\n`UNCHANGED +1 sibling`, `SUBSTANTIVE`). The uniform `UNCHANGED` was entirely an\nartifact of the environment, and nothing in the output said so.\n\nThe failure mode is asymmetric: a corpus-wide \"nothing is pre-existing stale\"\nis precisely the conclusion PR #5519 exists to establish, so this bug fails\ntowards the answer that gets believed.\n\nIn-progress in Round 102 PR litlfred/qou#8453.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): computations/audits/q0_muon_witness_staleness_triage.py:233-241 refuses to start when mpmath/sympy/numpy missing and :293 stamps an 'environment' block (python + mpmath/sympy/numpy/scipy/pyhecke_native versions) into --out; sibling q0_old_muon_b_witness_triage.py:339-347,382 does the same. Both proposed fixes are on main.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

@@ -1,0 +1,401 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "anderson1992-variational-bicomplex",
+  "title": "anderson1992-variational-bicomplex",
+  "variant": "pdf",
+  "pages": 23,
+  "tocSource": "none",
+  "tocMethod": "font",
+  "toc": [],
+  "sections": [
+    {
+      "id": "sec-000-document",
+      "number": null,
+      "title": "Document",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 7,
+      "labelStart": "51",
+      "labelEnd": "57",
+      "words": 2324,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "variational bicomplex",
+          "heading": false
+        },
+        {
+          "term": "variational calculus",
+          "heading": false
+        },
+        {
+          "term": "joo",
+          "heading": false
+        },
+        {
+          "term": "euler-lagrange operator",
+          "heading": false
+        },
+        {
+          "term": "basic variational",
+          "heading": false
+        },
+        {
+          "term": "euler-lagrange equations",
+          "heading": false
+        },
+        {
+          "term": "variational formula",
+          "heading": false
+        },
+        {
+          "term": "euler-lagrange complex",
+          "heading": false
+        }
+      ],
+      "extract": "bz Contemporary Mathematics Volume 132, 1992 INTRODUCTION TO THE VARIATIONAL BICOMPLEX §1. Introduction. Ian M. Anderson Department of Mathematics Utah State University Logan, Utah 84322 The variational bicomplex was first introduced in the mid 1970's as a means of studying the inverse problem of the calculus of variations . This is the problem of characterizing those differential equations which are the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-ax",
+      "number": null,
+      "title": "ax'",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 17,
+      "labelStart": "57",
+      "labelEnd": "67",
+      "words": 3748,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "variational bicomplex",
+          "heading": false
+        },
+        {
+          "term": "bundle joo",
+          "heading": false
+        },
+        {
+          "term": "idv ibv",
+          "heading": false
+        },
+        {
+          "term": "augmented variational",
+          "heading": false
+        },
+        {
+          "term": "variational calculus",
+          "heading": false
+        },
+        {
+          "term": "global variational",
+          "heading": false
+        },
+        {
+          "term": "variational bicomplexes",
+          "heading": false
+        },
+        {
+          "term": "variational problem",
+          "heading": false
+        }
+      ],
+      "extract": "DEFINITION 2.4. A p form w on JCXJ (E) is said to be of type (r, s), where r + s = p, if at each point u = jCXJ (s) of JCXJ (E), whenever either (i) more than s of the vectors Xl, X 2 , .. • , Xp are 7fM vert ical, or (ii) more than r of the vectors Xl, X 2 , .•. , Xp annihilate all contact one forms . Denote the' space of type (r,s) forms on JCXJ (E) by or,s(J CXJ (E)) . In local coordinates, a type (r, s) form is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-vu-uv",
+      "number": null,
+      "title": "vu-uv",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 23,
+      "labelStart": "67",
+      "labelEnd": "73",
+      "words": 2688,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "variational bicomplex",
+          "heading": false
+        },
+        {
+          "term": "variational principles",
+          "heading": false
+        },
+        {
+          "term": "natural variational",
+          "heading": false
+        },
+        {
+          "term": "invariant variational",
+          "heading": false
+        },
+        {
+          "term": "joo",
+          "heading": false
+        },
+        {
+          "term": "fuks cohomology",
+          "heading": false
+        },
+        {
+          "term": "differential equations",
+          "heading": false
+        },
+        {
+          "term": "conservation laws",
+          "heading": false
+        }
+      ],
+      "extract": "U +v but there does not exist a G invariant Lagrangian for this system. EXAMPLE. The Natural Variational Bicomplex for Regular Plane Curves. For this example we let E be the trivial bundle R x R 2 -+ R and we let n be the open subset of Joo(E) consisting of jets (x, 'U, V, it, V, u, v, ... ) with u2 + v2 :f. O. Sections s of E with joo(s) E n define regular (immersed) plane curves. The natural variational bicomplex",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "variational bicomplex",
+      "heading": false
+    },
+    {
+      "term": "bundle joo",
+      "heading": false
+    },
+    {
+      "term": "variational calculus",
+      "heading": false
+    },
+    {
+      "term": "variational bicomplexes",
+      "heading": false
+    },
+    {
+      "term": "global variational",
+      "heading": false
+    },
+    {
+      "term": "variational problem",
+      "heading": false
+    },
+    {
+      "term": "augmented variational",
+      "heading": false
+    },
+    {
+      "term": "invariant variational",
+      "heading": false
+    },
+    {
+      "term": "basic variational",
+      "heading": false
+    },
+    {
+      "term": "variational formula",
+      "heading": false
+    },
+    {
+      "term": "variational principles",
+      "heading": false
+    },
+    {
+      "term": "euler-lagrange equations",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "51",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "52",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "53",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "54",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "55",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "56",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "57",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "58",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "59",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "60",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "61",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "62",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "63",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "64",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "65",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "66",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "67",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "68",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "69",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "70",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "71",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "72",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "73",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "none",
+      "note": "no outline in the PDF and none inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 3,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p17); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 3 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/anderson1992-variational-bicomplex"
+  }
+}

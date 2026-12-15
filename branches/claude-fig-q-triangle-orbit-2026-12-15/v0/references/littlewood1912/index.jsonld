@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/littlewood1912",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Quelques conséquences de l'hypothèse que la fonction $\\zeta(s)$ de Riemann n'a pas de zéros dans le demi-plan $\\mathrm{Re}(s) > 1/2$",
+  "dcterms:creator": [
+    "Littlewood, John Edensor"
+  ],
+  "dcterms:issued": "1912",
+  "dcterms:isPartOf": "Comptes Rendus de l'Académie des Sciences Paris",
+  "bibo:volume": "154",
+  "bibo:pages": "263-266"
+}

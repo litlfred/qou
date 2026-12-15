@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g7t2",
+  "dcterms:title": "FALSIFIED: qou-gwe9 says Copilot review never arrives — it did, on #6121",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T08:01:18Z",
+  "dcterms:modified": "2026-08-30T08:40:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g7t2--falsified-qou-gwe9-says-copilot-review-never-arriv.md"
+  },
+  "dcterms:description": "## SCRAPPED 2026-08-30 — a sibling got there first, and measured it better\n\nSuperseded by the REOPENED section of `qou-gwe9` and by\n`docs/audits/2026-08-30-copilot-review-works-again.md`, both of which landed on\nmain before this bean existed. I found the conflict only when rebasing.\n\nTheir measurement is strictly stronger than mine:\n\n  - n=2 CONTROLLED with timings (qou#6122 requested 07:24Z -> reviewed 07:27:39Z;\n    folio-assistant#153 requested 07:48Z -> reviewed 07:51:52Z), where I had one\n    uncontrolled observation on #6121;\n  - the second row is a DIFFERENT REPO, which rules out a qou-specific setting --\n    something one observation in one repo cannot do;\n  - an actionable rule falls out of it (request ONCE per PR when the branch is\n    ready, wait ~3-4 min), which mine did not supply.\n\n**And they correct my framing.** I titled this 'FALSIFIED'. That is too strong:\n`qou-gwe9` recorded n=2 controlled, called its five background PRs weak\nevidence, and said outright it did NOT prove org-level disablement. A bean that\nscoped itself honestly is not falsified by the behaviour later changing --\nit is superseded. The stronger claim was mine, not the bean's.\n\nFourth time this session I have re-derived something the corpus already held\n(the others: alpha's derivation in my own #5864, the D-frame H_3 weights, the\nbar-parity results). Same root cause each time: I search the vocabulary I just\ninvented rather than the corpus's."
+}

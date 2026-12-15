@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["linear_cost","pottier_graver_basis","promote_stratum_columns","reduced_costs"],"struct":["BinomialBasis","BinomialRule","IntegerMatrix"]};

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-60vx",
+  "dcterms:title": "PR #3671 CLOSED-unmerged: octonion G₂ Cayley-Dickson infra — superseded, confirm abandon",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-18T23:14:01Z",
+  "dcterms:modified": "2026-07-25T02:11:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w1z0/",
+    "dcterms:identifier": "qou-w1z0",
+    "dcterms:title": "Session: stalled-PR triage (4012/4009/4010/4006/3948/3683/3671) + follow-up work beans"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-60vx--pr-3671-closed-unmerged-octonion-g-cayley-dickson.md"
+  },
+  "dcterms:description": "state=closed, merged=false, dirty. Multi-week tiered octonion→G₂ infra (16 files, 18 commits). Closed 2026-07-17. Superseded by the newer octonion line #3860 (su3 stabilizer) + #3948 (rank6). Likely intentionally abandoned in favor of the focused follow-ons. Confirm with owner it stays closed; no re-land needed unless a Tier-1/2 piece is worth cherry-picking."
+}
