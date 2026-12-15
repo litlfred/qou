@@ -245,10 +245,10 @@ theorem categorical_irreducible {C : Type u} [CategoryTheory.Category.{v} C]
     The pointer this docstring carried until 2026-09-07 — "for the
     derivation of self-duality from the variational principle see
     `variational_einstein`" — went to the wrong place.
-    `QOU.variational_einstein` states `ca.gravity = einsteinTensor +
-    stressTensor`, the Einstein equation, and is itself a projection of
-    `HasCategoricalEOM.einstein`; `variational_yang_mills` states the
-    gauge equation of motion.  Neither is the self-duality step.
+    That name stated `ca.gravity = einsteinTensor + stressTensor`, the
+    Einstein equation, as a projection of `HasCategoricalEOM.einstein`
+    (retired 2026-12-15; the field itself is the hypothesis), and
+    `variational_yang_mills` stated the gauge equation of motion.  Neither is the self-duality step.
 
     The derivation the block claims — that every critical point of the
     categorical Yang-Mills functional is an instanton — is the Bogomolny

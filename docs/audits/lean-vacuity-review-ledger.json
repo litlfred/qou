@@ -4255,7 +4255,8 @@
       "evidence": "Self-assuming projection through an ANONYMOUS instance binder (qou-1ccx): `HasCategoricalEOM.einstein` has the conclusion's type character for character (class field at :194) and is returned verbatim. The only instance, `hasCategoricalEOM_of_facts`, is built from `Fact` hypotheses that ARE the three equations, so nothing derives the Einstein equation. Matches the hand reading recorded on bean qou-1ccx (2026-09-15).",
       "reviewer": "agent",
       "reviewed_at": "2026-12-15T03:30:00Z",
-      "disposition": "restate-to-derive-or-demote"
+      "disposition": "restate-to-derive-or-demote",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed, the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
     },
     "folio/quantum-observable-universe/lean/QOU/Core/GaugeTheory.lean::variational_yang_mills::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -4266,7 +4267,8 @@
       "evidence": "Self-assuming projection through an ANONYMOUS instance binder (qou-1ccx): `HasCategoricalEOM.yang_mills` has the conclusion's type character for character (class field at :197) and is returned verbatim. The only instance, `hasCategoricalEOM_of_facts`, is built from `Fact` hypotheses that ARE the three equations, so nothing derives the Yang-Mills equation. Matches the hand reading recorded on bean qou-1ccx (2026-09-15).",
       "reviewer": "agent",
       "reviewed_at": "2026-12-15T03:30:00Z",
-      "disposition": "restate-to-derive-or-demote"
+      "disposition": "restate-to-derive-or-demote",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed, the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
     },
     "folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean::tannaka_krein_isomorphism::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
