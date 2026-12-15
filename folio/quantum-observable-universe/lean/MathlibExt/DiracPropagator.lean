@@ -102,6 +102,20 @@ theorem oddPropagator_mul {D γ m : R} (hodd : D * γ + γ * D = 0) (hγ : γ * 
     rw [hsq]; exact (Commute.refl _).mul_right (Commute.refl _)
   rw [oddPropagator, mul_assoc, ← hc.units_inv_right.eq, ← mul_assoc, ← hsq, Units.mul_inv]
 
+/-- **Propagator, both sides** (Lorentzian form): `S = (D − m)(D² − m²)⁻¹` is a two-sided
+inverse of `D + m` whenever `D` and `m` commute. -/
+theorem propagator_two_sided {D m : R} (h : Commute D m) (u : Rˣ)
+    (hu : (u : R) = D * D - m * m) :
+    (D + m) * propagator D m u = 1 ∧ propagator D m u * (D + m) = 1 :=
+  ⟨mul_propagator h u hu, propagator_mul h u hu⟩
+
+/-- **Propagator, both sides** (odd-mass form): `(D + mγ)(D² + m²)⁻¹` is a two-sided inverse of
+`D + mγ`. -/
+theorem oddPropagator_two_sided {D γ m : R} (hodd : D * γ + γ * D = 0) (hγ : γ * γ = 1)
+    (hmD : Commute m D) (hmγ : Commute m γ) (u : Rˣ) (hu : (u : R) = D * D + m * m) :
+    (D + m * γ) * oddPropagator D γ m u = 1 ∧ oddPropagator D γ m u * (D + m * γ) = 1 :=
+  ⟨mul_oddPropagator hodd hγ hmD hmγ u hu, oddPropagator_mul hodd hγ hmD hmγ u hu⟩
+
 end RingLevel
 
 section Categorical

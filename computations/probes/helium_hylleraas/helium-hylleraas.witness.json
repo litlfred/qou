@@ -1,0 +1,74 @@
+{
+ "probe": "helium_hylleraas",
+ "preregistration": "PREREGISTRATION.md",
+ "Z": 2,
+ "units": "Hartree",
+ "dps": 50,
+ "results": [
+  {
+   "omega": 0,
+   "n": 1,
+   "zeta": "27/16",
+   "E": "-2.84765625",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 1,
+   "n": 3,
+   "zeta": "29/16",
+   "E": "-2.89123230241966065503602452315",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 2,
+   "n": 7,
+   "zeta": "29/16",
+   "E": "-2.90342579016507351105090139124",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 3,
+   "n": 13,
+   "zeta": "15/8",
+   "E": "-2.90363936848303229968412677708",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 4,
+   "n": 22,
+   "zeta": "33/16",
+   "E": "-2.90371374698317837309525537077",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 5,
+   "n": 34,
+   "zeta": "17/8",
+   "E": "-2.90372095831758026259138108752",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 6,
+   "n": 50,
+   "zeta": "9/4",
+   "E": "-2.90372369716871393046318903844",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 7,
+   "n": 70,
+   "zeta": "37/16",
+   "E": "-2.90372410496695498759800395506",
+   "zeta_on_grid_edge": false
+  },
+  {
+   "omega": 8,
+   "n": 95,
+   "zeta": "39/16",
+   "E": "-2.90372430517538685016249993244",
+   "zeta_on_grid_edge": false
+  }
+ ],
+ "reference_computed_not_measured": "-2.903724377034119598311",
+ "reference_source": "Schwartz 2006, arXiv:math-ph/0605018"
+}
