@@ -195,12 +195,19 @@ def main():
 
     # ---- 4. next-order ratio + anchor evaluation (REPORT-ONLY) ------------
     ratio = v3 / (2 * tau)  # Φ₄/Φ₂ · (1/1): corr(u) = 1 + ratio·u²
+    _cusp_phase_w = json.loads(
+        open(
+            os.path.join(HERE, "..", "qbeta", "qbeta-c3-barodd-pole-cusp-phase.witness.json"),
+            encoding="utf-8",
+        ).read()
+    )
+    _ed_mag = _cusp_phase_w["data"]["ed_coord_magnitude"]
     anchors = {
-        # #3573 witness (qbeta-c3-barodd-pole-cusp-phase): coordinate values
-        "muon_z_ED": {"u": mp.mpf("0.104388058259"), "S": mp.mpf("0.00968298"),
-                      "leading_scale_sq": mp.mpf("0.00943696339002")},
+        # #3573 witness (qbeta-c3-barodd-pole-cusp-phase): coordinate values loaded live
+        "muon_z_ED": {"u": mp.mpf(str(_ed_mag["z_ED"])), "S": mp.mpf("0.00968298"),
+                      "leading_scale_sq": mp.mpf(str(_ed_mag["scale_z_ED_sq"]))},
         "proton_HA": {"u": mp.mpf("0.209060298796"), "S": mp.mpf("-0.03945936"),
-                      "leading_scale_sq": mp.mpf("0.0378506868923")},
+                      "leading_scale_sq": mp.mpf(str(_ed_mag["scale_HA_sq"]))},
     }
     anchor_report = {}
     for name, a in anchors.items():

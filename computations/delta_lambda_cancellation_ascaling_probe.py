@@ -49,15 +49,17 @@ _T0 = _time.monotonic()
 import json, math, os, hashlib, datetime
 from mpmath import mp, mpf
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
 )
 
-set_compute_dps()
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -122,16 +124,17 @@ CONVENTIONS = {
     "fake_degree": lambda p, q: q**n_lambda(p) * _dim_from(p, q, qunbal),
 }
 
-M_E_MEV = mpf("0.51099895069")
 ISOTOPES = {
     "D":   ("atom-chi-rust-d.witness.json",   "6",  AME_B_DEUTERON_MEV_VALIDATION, 2),
     "T":   ("atom-chi-rust-t.witness.json",   "9",  AME_B_TRITIUM_MEV_VALIDATION, 3),
     "3He": ("atom-chi-rust-3he.witness.json", "9",  AME_B_HE3_MEV_VALIDATION, 3),
     "4He": ("atom-chi-rust-4he.witness.json", "12", AME_B_HE4_MEV_VALIDATION, 4),
 }
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 def main():
+    set_compute_dps(85)
     ywit = os.path.join(HERE, "y-lambda-at-q0.witness.json")
     ydat = json.load(open(ywit))["data"]["by_n"]
     q0 = mpf(json.load(open(ywit))["parameters"]["q_0"])
@@ -148,7 +151,8 @@ def main():
                 p = tuple(e["partition"])
                 net += yl[p] * mpf(e["chi_lambda"]) * sgn_w0_young(conj(list(p))) * fn(list(p), q0)
             netrat[cname] = float(net / target)
-        rows.append({"atom": name, "A": A, "B_AME_MeV": B,
+        rows.append({"atom": name, "A": A,
+                     "B_AME_MeV": fmt_datum(B, _AME_SIG[name]),
                      "net_over_target": netrat})
 
     # per-convention isotope spread (max/min of net/target across the 4 isotopes)

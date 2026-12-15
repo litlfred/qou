@@ -336,7 +336,7 @@
     "QOU.StandardModel.Particles.wBosonWord"
    ],
    "id_status": "Conditional",
-   "condition": "conj:electroweak-higgs-torus-link-triplet",
+   "condition": "ident:electroweak-higgs-torus-link-triplet",
    "conflict": "def:w-boson, def:z-boson and def:higgs-boson were added 2026-12-07 (PR #13031) with no ruling; the 2026-12-04 ruling keeps the Higgs open"
   },
   {
@@ -373,7 +373,7 @@
     "QOU.StandardModel.Particles.antiparticleCP"
    ],
    "id_status": "Conditional",
-   "condition": "conj:electroweak-higgs-torus-link-triplet",
+   "condition": "ident:electroweak-higgs-torus-link-triplet",
    "conflict": "def:w-boson, def:z-boson and def:higgs-boson were added 2026-12-07 (PR #13031) with no ruling; the 2026-12-04 ruling keeps the Higgs open"
   },
   {
@@ -421,7 +421,7 @@
     "QOU.StandardModel.Particles.zBosonWord"
    ],
    "id_status": "Conditional",
-   "condition": "conj:electroweak-higgs-torus-link-triplet",
+   "condition": "ident:electroweak-higgs-torus-link-triplet",
    "conflict": "def:w-boson, def:z-boson and def:higgs-boson were added 2026-12-07 (PR #13031) with no ruling; the 2026-12-04 ruling keeps the Higgs open"
   },
   {

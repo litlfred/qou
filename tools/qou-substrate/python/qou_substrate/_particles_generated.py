@@ -165,12 +165,12 @@ FAMILIES = (
     # defined-in: def:stable-nucleus
     # lean-ref: qou:QOU.Torsion.StableNucleus defines
     {'label': 'def:stable-nucleus', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.Torsion.StableNucleus'},
-    # defined-in: def:isotope-knot
-    # lean-ref: qou:QOU.BraidsAndKnots.IsotopeKnot defines
-    {'label': 'def:isotope-knot', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.BraidsAndKnots.IsotopeKnot'},
-    # defined-in: def:atom-knot
-    # lean-ref: qou:QOU.BraidKnot.AtomKnot defines
-    {'label': 'def:atom-knot', 'kind': 'atom', 'lean_ref': 'qou:QOU.BraidKnot.AtomKnot'},
+    # defined-in: def:isotope-word
+    # lean-ref: qou:QOU.BraidsAndKnots.IsotopeWord defines
+    {'label': 'def:isotope-word', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.BraidsAndKnots.IsotopeWord'},
+    # defined-in: def:atom-word
+    # lean-ref: qou:QOU.BraidKnot.AtomWord defines
+    {'label': 'def:atom-word', 'kind': 'atom', 'lean_ref': 'qou:QOU.BraidKnot.AtomWord'},
     # defined-in: def:atomic-braid
     # lean-ref: qou:NeutralAtom defines
     {'label': 'def:atomic-braid', 'kind': 'atom', 'lean_ref': 'qou:NeutralAtom'},

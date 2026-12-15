@@ -1924,7 +1924,7 @@
    "field-class": 4
   },
   "QOU/BraidsAndKnots/GLnResidues.lean": {
-   "field-class": 2,
+   "field-class": 1,
    "field-tactic": 1
   },
   "QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
@@ -1932,9 +1932,6 @@
   },
   "QOU/BraidsAndKnots/HeckeReebHolonomyLaplacian.lean": {
    "field-class": 1
-  },
-  "QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean": {
-   "field-class": 4
   },
   "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
    "field-class": 2,
@@ -2635,10 +2632,6 @@
   "QOU/MassTheory/BindingRecurrenceSpectral.lean": {
    "field-class": 2
   },
-  "QOU/MassTheory/BindingResidualAmplification.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
   "QOU/MassTheory/BindingScalarKernelParityExclusion.lean": {
    "field-class": 7,
    "field-tactic": 1
@@ -2670,10 +2663,6 @@
    "field-tactic": 6
   },
   "QOU/MassTheory/BondFactorClassicalFloor.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
-  "QOU/MassTheory/BondWeightIsospinSplit.lean": {
    "field-class": 1,
    "field-tactic": 2
   },
@@ -2776,10 +2765,6 @@
   "QOU/MassTheory/ConcaveDeficitNonExclusion.lean": {
    "field-class": 2
   },
-  "QOU/MassTheory/ConvolutionFlowParity.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/CoordinationSaturation.lean": {
    "field-tactic": 2
   },
@@ -2793,10 +2778,6 @@
   },
   "QOU/MassTheory/CyclotomicBoundaryKeystone.lean": {
    "field-tactic": 4
-  },
-  "QOU/MassTheory/DeficitRecursionReduction.lean": {
-   "field-class": 3,
-   "field-tactic": 1
   },
   "QOU/MassTheory/DeltaLambdaMirrorTransport.lean": {
    "field-class": 1
@@ -2852,10 +2833,6 @@
   "QOU/MassTheory/FigureEightGluingFromMonodromy.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/FiveTwoAPolynomialFromFareyWord.lean": {
-   "field-class": 2,
-   "field-tactic": 2
-  },
   "QOU/MassTheory/FlavourSplitNormalisation.lean": {
    "field-class": 1,
    "field-tactic": 5
@@ -2863,10 +2840,6 @@
   "QOU/MassTheory/FourOneAPolynomialFromGluing.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/MassTheory/FrameAmbiguitySecondOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 2
   },
   "QOU/MassTheory/FramingSpinOrbitDiracScale.lean": {
    "field-class": 1
@@ -3020,10 +2993,6 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/MirrorBarCancellationAndTwoRowCapRatio.lean": {
-   "field-tactic": 1
-  },
-  "QOU/MassTheory/MirrorPairBondScaling.lean": {
-   "field-class": 5,
    "field-tactic": 1
   },
   "QOU/MassTheory/MixedMultibondMuBarIntegrality.lean": {
@@ -3449,10 +3418,6 @@
    "field-class": 3,
    "field-tactic": 1
   },
-  "QOU/Nuclear/CAL3AnchorStructure.lean": {
-   "field-class": 4,
-   "field-tactic": 2
-  },
   "QOU/Nuclear/ChargePhaseYangBaxterObstruction.lean": {
    "field-class": 1,
    "field-tactic": 2
@@ -3547,13 +3512,6 @@
    "field-class": 2,
    "field-tactic": 4
   },
-  "QOU/Nuclear/EntangledLeptonPairTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
-  "QOU/Nuclear/EvenFaceMassShadow.lean": {
-   "field-class": 4
-  },
   "QOU/Nuclear/Fig8CyclotomicBarInvariance.lean": {
    "field-class": 7,
    "field-tactic": 1
@@ -3628,19 +3586,11 @@
    "field-class": 8,
    "field-tactic": 1
   },
-  "QOU/Nuclear/LadderFrameChange.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
   "QOU/Nuclear/LadderPhaseFromWeights.lean": {
    "field-class": 1,
    "field-tactic": 4
   },
   "QOU/Nuclear/LadderPhaseMirrorCovariance.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
-  "QOU/Nuclear/LadderRungAmplification.lean": {
    "field-class": 1,
    "field-tactic": 2
   },
@@ -3773,10 +3723,6 @@
   "QOU/Nuclear/QuarkWeightTrace.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/Nuclear/RationalCoeffRecurrence.lean": {
-   "field-class": 3,
-   "field-tactic": 1
   },
   "QOU/Nuclear/SLeakMagnitudeTaylorRatio.lean": {
    "field-tactic": 3
@@ -3935,9 +3881,6 @@
   "QOU/StandardModel/ChargeConjugationTrace.lean": {
    "field-class": 2,
    "field-tactic": 1
-  },
-  "QOU/StandardModel/ColourBridge.lean": {
-   "field-class": 4
   },
   "QOU/StandardModel/ColourBridgeObstructions.lean": {
    "field-class": 1

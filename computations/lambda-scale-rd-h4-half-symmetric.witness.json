@@ -1,24 +1,24 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-10T19:46:25.947531+00:00",
-  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+  "computedAt": "2026-12-15T20:56:57.779278+00:00",
+  "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 1295,
+  "durationMs": 1229,
   "computation": "lambda-scale-rd-h4-half-symmetric",
   "scriptFile": "lambda_scale_rd_h4_half_symmetric.py",
-  "scriptHash": "4200b396ca3f",
-  "scriptCommitSha": "cd202d5190cdd2d05983c145ef79bdc89c126c8c",
+  "scriptHash": "d25679406739",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -82,5 +82,8 @@
       "h4_value_at_q0": 0.0,
       "interpretation": "If h0=5/2 AND h2=-G validate, the conjecture is structurally verified and h4 gives c_4 in closed q-rational form (extends automatically to all higher c_2k via the same series)."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

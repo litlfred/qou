@@ -82,6 +82,12 @@
 #              rust-api step adds to the same hub (scripts/build-python-api-site.py).
 #              Runs before rust-api. Installs pdoc if absent. Issue #11252.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
+#   deploy-exclude (final) the paths scripts/site-deploy-exclude.txt lists,
+#              removed from the built site before it is published (GitHub
+#              Pages' 1 GB limit; owner, 2026-12-13), and the excluded locales'
+#              entries from the whole search index. A final step, so the CI
+#              publish (stage-local) applies it too: until 2026-12-15 only
+#              build-site.sh did, and every CI deploy shipped them.
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
 #              QA pages report the published results instead of "QA: not
@@ -322,7 +328,7 @@ lean)
     cat > "$DIR/en/lean/index.html" <<HTML
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
-<body><main><h1>Lean</h1>
+<body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul></main></body></html>
 HTML
@@ -434,6 +440,17 @@ simulations)
   # visualizers load), at /simulators/, and a page listing them that the
   # landing links (issue #11098 Stage 0 follow-up).
   python3 -I scripts/site-extras.py --simulators "$DIR"
+  ;;
+deploy-exclude)
+  while IFS= read -r pat; do
+    case "$pat" in ''|'#'*) continue;; esac
+    # shellcheck disable=SC2086
+    ( cd "$DIR" && rm -rf $pat ) || true
+  done < scripts/site-deploy-exclude.txt
+  echo "== site-step deploy-exclude: exclusions applied ($(du -sm "$DIR" | cut -f1) MB left)"
+  # The same ruling for the whole search index: drop the excluded locales'
+  # entries, so the file stays under GitHub's 100 MiB limit (GH001, 2026-12-15).
+  python3 scripts/site-search-data-trim.py --site "$DIR" --exclude scripts/site-deploy-exclude.txt
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

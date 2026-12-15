@@ -39,6 +39,7 @@ import numpy as np  # noqa: E402
 
 from codata_constants import M_E_MEV  # noqa: E402
 from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
@@ -328,7 +329,7 @@ def main():
         for i, (key, acc, md) in enumerate(pool.imap_unordered(_work, tasks, chunksize=1)):
             raw[key] = acc
             min_deg_seen = min(min_deg_seen, md)
-            fh.write(json.dumps({"A": key[0], "ax": key[1], "beta": key[2], "acc": acc, "md": md}) + "\n")
+            fh.write(json.dumps({"A": key[0], "ax": key[1], "beta": key[2], "acc": acc, "md": md}, default=_mpf_strict_json_default) + "\n")
             fh.flush()
             if i % 23 == 22:
                 print(f"{i + 1}/{len(tasks)} cells, {time.time() - t0:.0f}s", flush=True)

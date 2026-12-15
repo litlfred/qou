@@ -46,18 +46,16 @@ noncomputable def gN_sym (q : ℝ) : ℝ := q⁻¹ * (qBracket2 q / 2)^2
 /-- Neutron alternating (sign) channel factor: `(−q) · (½[2]_q)²`. -/
 noncomputable def gN_alt (q : ℝ) : ℝ := (-q) * (qBracket2 q / 2)^2
 
-/-- **Proton channel sum** `a = Σ_c G_P(c) = −h/2` (`h = q − q⁻¹`),
-    stated conditionally on the standard-channel summed expectation
-    `stdP = ⟨v₁|Δ₃|v₁⟩ + ⟨v₂|Δ₃|v₂⟩`.  The two standard-channel values
-    are the quadratic-root eigendata of `e⁻ = σ₀σ₁σ₀` in the 2-dim
-    standard representation — not elementary in `q` — and are computed in
-    `def:typed-crossing-operator`; this lemma verifies that, summed with
-    the explicit symmetric/alternating factors, they give `−h/2`
+/-- **Proton channel sum** `a = Σ_c G_P(c) = −h³/4` (`h = q − q⁻¹`), the regular
+    (Frobenius) trace of the proton's typed product over the four channels, stated
+    conditionally on the standard-channel summed value `stdP`.  The standard module
+    `S^(2,1)` is 2-dimensional and enters the regular trace with multiplicity 2, so
+    `stdP = 2 · tr_{(2,1)}(σ₀(σ₁ − h/2)(σ₀ − h/2)) = −h(q² + q⁻²)/2`
     (§3b-cond conditional pattern). -/
 -- Ref: [leitner2026] def:typed-crossing-operator (standard-channel Δ₃ eigendata)
 theorem protonChannelSum (q : ℝ) (hq : q ≠ 0) (stdP : ℝ)
-    (hstd : stdP = -(q - q⁻¹) * (2 + (q + q⁻¹)^2) / 4) :
-    gP_sym q + stdP + gP_alt q = -(q - q⁻¹) / 2 := by
+    (hstd : stdP = -(q - q⁻¹) * (q^2 + q⁻¹^2) / 2) :
+    gP_sym q + stdP + gP_alt q = -(q - q⁻¹)^3 / 4 := by
   subst hstd
   simp only [gP_sym, gP_alt, qBracket2]
   field_simp
@@ -79,10 +77,11 @@ theorem neutronChannelSum (q : ℝ) (hq : q ≠ 0) (stdN : ℝ)
     the sign input to the branching factorization `a^Z · b^{N−1} · (a − b)`. -/
 -- Ref: [leitner2026] Ch 11 §9 / branching-qvalue-factorization
 theorem branchingFactorizationSigns (q : ℝ) (hq : q > 1) :
-    (-(q - q⁻¹)/2 : ℝ) < 0 ∧ -3*(q^2 - 1)*(q^2 + 1)^2 / (4*q^3) < 0 := by
+    (-(q - q⁻¹)^3/4 : ℝ) < 0 ∧ -3*(q^2 - 1)*(q^2 + 1)^2 / (4*q^3) < 0 := by
   have hq0 : q > 0 := by linarith
   have hqinv : q⁻¹ < q := by
     rw [inv_lt_iff_one_lt_mul₀ hq0]; nlinarith
+  have hc : (q - q⁻¹)^3 > 0 := pow_pos (by linarith) 3
   refine ⟨by linarith, ?_⟩
   have h1 : q^2 - 1 > 0 := by nlinarith
   have hpos : (0:ℝ) < 3*(q^2 - 1)*(q^2 + 1)^2 / (4*q^3) :=

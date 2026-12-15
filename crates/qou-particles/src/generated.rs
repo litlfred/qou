@@ -629,12 +629,12 @@ pub static FAMILIES: [Family; 25] = [
     // defined-in: def:stable-nucleus
     // lean-ref: qou:QOU.Torsion.StableNucleus defines
     Family { label: "def:stable-nucleus", kind: Kind::Nucleus, lean_ref: "qou:QOU.Torsion.StableNucleus" },
-    // defined-in: def:isotope-knot
-    // lean-ref: qou:QOU.BraidsAndKnots.IsotopeKnot defines
-    Family { label: "def:isotope-knot", kind: Kind::Nucleus, lean_ref: "qou:QOU.BraidsAndKnots.IsotopeKnot" },
-    // defined-in: def:atom-knot
-    // lean-ref: qou:QOU.BraidKnot.AtomKnot defines
-    Family { label: "def:atom-knot", kind: Kind::Atom, lean_ref: "qou:QOU.BraidKnot.AtomKnot" },
+    // defined-in: def:isotope-word
+    // lean-ref: qou:QOU.BraidsAndKnots.IsotopeWord defines
+    Family { label: "def:isotope-word", kind: Kind::Nucleus, lean_ref: "qou:QOU.BraidsAndKnots.IsotopeWord" },
+    // defined-in: def:atom-word
+    // lean-ref: qou:QOU.BraidKnot.AtomWord defines
+    Family { label: "def:atom-word", kind: Kind::Atom, lean_ref: "qou:QOU.BraidKnot.AtomWord" },
     // defined-in: def:atomic-braid
     // lean-ref: qou:NeutralAtom defines
     Family { label: "def:atomic-braid", kind: Kind::Atom, lean_ref: "qou:NeutralAtom" },

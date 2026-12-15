@@ -95,7 +95,28 @@ def main() -> int:
     check("palindromic", SEXTIC == SEXTIC[::-1],
           f"coefficients {SEXTIC} read the same backwards")
 
-    roots = mp.polyroots([mp.mpf(c) for c in SEXTIC], maxsteps=300, extraprec=300)
+    # Exact Cardano + reciprocal-quadratic roots of SEXTIC via u³ - u + 2/5 = 0,
+    # w = (5/4)u - 1/2 (16w³ + 24w² - 13w + 2 = 0), and z² - w z + 1 = 0.
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s6 = mp.sqrt(mp.mpf(6)) / 45
+        _up = -((mp.mpf(1) / 5 - _s6) ** _third)
+        _um = -((mp.mpf(1) / 5 + _s6) ** _third)
+        _om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        _u_roots = [_up + _um, _om * _up + mp.conj(_om) * _um, mp.conj(_om) * _up + _om * _um]
+        _w_raw = [mp.mpf(5) / 4 * _u - mp.mpf(1) / 2 for _u in _u_roots]
+        for _w in _w_raw:
+            assert abs(16 * _w ** 3 + 24 * _w ** 2 - 13 * _w + 2) < mp.mpf("1e-70")
+        _z_raw = []
+        for _w in _w_raw:
+            _dz = mp.sqrt(mp.mpc(_w) * mp.mpc(_w) - 4)
+            _z_raw.append((_w + _dz) / 2)
+            _z_raw.append((_w - _dz) / 2)
+        for _z in _z_raw:
+            assert abs(sum(mp.mpf(SEXTIC[_i]) * _z ** (6 - _i) for _i in range(7))) < mp.mpf("1e-70")
+    w_exact = [+mp.mpf(mp.re(_w_raw[0]))] + [+mp.mpc(mp.re(_w), mp.im(_w)) for _w in _w_raw[1:]]
+    roots = [+mp.mpc(mp.re(_z), mp.im(_z)) for _z in _z_raw]
     check("root_count", len(roots) == 6, f"{len(roots)} roots")
 
     # 2. reciprocal pairing
@@ -187,8 +208,7 @@ def main() -> int:
     # 6. THE NEGATIVE: xi = 1/sqrt(2) against the simple invariants of z_c
     zc = [r for r in roots if mp.im(r) > 0 and abs(r) < 1][0]
     xi = 1 / mp.sqrt(2)
-    wc = [w for w in mp.polyroots([mp.mpf(x) for x in (16, 24, -13, 2)],
-                                  maxsteps=300, extraprec=300) if mp.im(w) > 0][0]
+    wc = [w for w in w_exact if mp.im(w) > 0][0]
     ratios = {
         "abs_zc": abs(zc) / xi,
         "abs_zc_sq": abs(zc) ** 2 / xi,

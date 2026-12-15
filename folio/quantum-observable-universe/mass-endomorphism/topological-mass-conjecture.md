@@ -11,7 +11,7 @@ $$
 
 where $\Phi_q(z_i)$ gives the quantum dilogarithm ([quantum dilogarithm](#conj:quantum-dilogarithm)) evaluated at the $i$-th blow-up centre $z_i$, and $\varrho_0$ forms the unknot core of $\varrho$. Every term lies in the coefficient ring of the [mass identity](#def:mass-identity); absolute values enter only when a value is compared with a measurement.
 
-## Relationship to the proved theorem
+**Relationship to the proved theorem**
 
 The analogous decomposition for morphisms supported along the recursive brane tower ([recursive brane tower](#def:recursive-brane-tower)) is itself conjectural ([Topological Decomposition of Mass](#conj:topological-mass)); only its upper bound is proved ([upper bound](#prop:topological-mass-upper-bound)). That conjecture uses the :refterm[descent projection]{#descent-involution} $\hat\tau_n$ and Frobenius categorical traces to split $\mathfrak{m}(\varrho)$ into descended and transient parts.
 

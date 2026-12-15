@@ -417,26 +417,31 @@ def main():
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
 
     wout = os.path.join(HERE, "qbeta-exponentiated-per-block.witness.json")
-    with open(wout, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=None)
-        # Explicit `comparison` stamp (bean qou-9ugp): this producer reads BOTH
-        # pins deliberately, so no anchor list can classify it and it was going
-        # out unstamped. The reason string is kept ASCII on purpose: this
-        # witness is written with json.dump, whose ensure_ascii=True turns any
-        # non-ASCII into a \\uXXXX escape and collapses the shape guard.
-        apply_q0_comparison(out,
-            muon=Q0_MUON, proton=Q0_PROTON,
-            reason='compares the exponentiated per-block c_3 against the empirical target at BOTH pins; both pins are read on purpose and each has its own target',
-        )
-        json.dump(out, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import (
+        WitnessBuilder as _WB,
+        atomic_write_json as _atomic_write_json,
+    )
+    out.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=None)
+    # Explicit `comparison` stamp (bean qou-9ugp): this producer reads BOTH
+    # pins deliberately, so no anchor list can classify it and it was going
+    # out unstamped. The reason string is kept ASCII on purpose: ensure_ascii=True
+    # turns any non-ASCII into a \\uXXXX escape and collapses the shape guard.
+    apply_q0_comparison(out,
+        muon=Q0_MUON, proton=Q0_PROTON,
+        reason='compares the exponentiated per-block c_3 against the empirical target at BOTH pins; both pins are read on purpose and each has its own target',
+    )
+    _atomic_write_json(
+        wout,
+        out,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {wout}")
     return out
 

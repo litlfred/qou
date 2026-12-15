@@ -71,7 +71,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 
     - **tower depth** $N$ — the brane-tower truncation index, as in $\mathfrak{E}_0^{(N)}$ and $N_v = 120\,q_0^{90}$. This is the one sense the register already carried, inside the energy row of the fraktur table, where nothing marked it as a claim on the word.
 
-  Two further names are *identified* with senses above by propositions rather than by definition, and are therefore one object or two according to those propositions' status: **NF support depth** (asserted equal to tower depth by [Brane-tower truncation depth = NF support depth](#conj:phi-q-categorical-truncation); with GB-depth fixed as the $a$-function, [Cell-depth truncation of a trace](#prop:cell-depth-truncation) shows the two agree by definition and both equal $\binom n2$ on $T_w$, while the level-wise $\Phi_q$ identification is false) and **slicing depth** (given as the Coxeter length $\ell(w)$ in the atom-knot mass derivation's dictionary). Cite the proposition when using either as a synonym. **"cyclotomic depth"** and **"Bring-natural depth"** read as transcendence depth under a different adjective — recorded as probably synonymous, not measured to be.
+  Two further names are *identified* with senses above by propositions rather than by definition, and are therefore one object or two according to those propositions' status: **NF support depth** (asserted equal to tower depth by [Brane-tower truncation depth = NF support depth](#conj:phi-q-categorical-truncation); with GB-depth fixed as the $a$-function, [Cell-depth truncation of a trace](#prop:cell-depth-truncation) shows the two agree by definition and both equal $\binom n2$ on $T_w$, while the level-wise $\Phi_q$ identification is false) and **slicing depth** (given as the Coxeter length $\ell(w)$ in the atom-word mass derivation's dictionary). Cite the proposition when using either as a synonym. **"cyclotomic depth"** and **"Bring-natural depth"** read as transcendence depth under a different adjective — recorded as probably synonymous, not measured to be.
 
 - **Three partition-weight families** — Markov $y_\lambda$, q-deformed Wedderburn $w_\lambda(q)$, classical Plancherel $w_\lambda(1)$ — are distinct at $q \neq 1$ and must not be conflated. They coincide at $q = 1$. Specifically:
     - $y_\lambda$ = Jones–Markov central coefficient ($\mathrm{tr}_M = \sum y_\lambda \chi_\lambda$, Wenzl hook–content closed form);
@@ -163,7 +163,7 @@ These are genuine functors (they act on morphisms). What is **not** a functor is
 $$ B_{\mathrm{sym}} / B_{\mathrm{lin}} \;\approx\; q_0^{\,5(2A-1)}, $$
 i.e. the $\Delta_\lambda = B_{\mathrm{AME}}/B_{\mathrm{lin}}$ residual. One always subscripts $B$. A bare $B$ in prose denotes the production $B_{\mathrm{lin}}$.
 
-## Mass: endomorphism $\mathcal{M}$ vs element $\Phi_{\mathrm{mass}}$ vs functional $\mathfrak{m}$
+**Mass: endomorphism $\mathcal{M}$ vs element $\Phi_{\mathrm{mass}}$ vs functional $\mathfrak{m}$**
 
 The phrase "mass endomorphism" names **three** distinct objects across the mass
 chapter. They must not be conflated: only the first is an endomorphism, only the
@@ -215,7 +215,7 @@ Convention: reserve $\mathcal{M}$ (calligraphic operator) for the **endomorphism
 > case rather than by a blanket substitution; some earlier text still uses
 > $\mathcal{M}$ in the functional sense.
 
-## Quantum dilogarithm: $\Phi_q$ (compact) vs $\Phi_b$ (Faddeev non-compact)
+**Quantum dilogarithm: $\Phi_q$ (compact) vs $\Phi_b$ (Faddeev non-compact)**
 
 Two distinct functions were historically both called "Faddeev $\Phi_q$",
 which is **forbidden**:
@@ -238,7 +238,7 @@ which is **forbidden**:
   meant. That collision is unresolved: no distinct glyph is reserved for it
   here, so disambiguate from the surrounding prose.
 
-## Photon $\gamma$ vs the unknot $0_1$
+**Photon $\gamma$ vs the unknot $0_1$**
 
 The photon and the unknot are **different objects** and must never be
 identified:
@@ -253,14 +253,12 @@ $H_n(R, q)$, with no closed strand at all. The unknot $0_1$ is a **closed
 strand** and represents the neutrino. The closure of the photon's identity
 word on $n$ strands is $n$ disjoint unknots; describing that *closure* as
 disjoint unknots is correct, but assigning the single unknot $0_1$ to the
-photon as its knot identity is a canon violation. Authoritative statements:
-[Two photons hitting a heavy nucleus](../nuclear-interactions/two-photon-pair-production.md)
-("the photon $\gamma$ is the empty knot $\varnothing$ … distinct from the
-unknot $0_1$ representing the neutrino") and the atlas registry
-([Atlas registry](../appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md):
+photon as its knot identity is a canon violation. Authoritative statement:
+the atlas registry
+([Atlas registry](../appendix-knot-periodic-table/recursive-atom-atlas-registry.md):
 "the bare photon (identity $\mathbf{1}$, not the unknot)").
 
-## Bar-even / bar-odd: always the coefficient half
+**Bar-even / bar-odd: always the coefficient half**
 
 The words **bar-even** and **bar-odd** label four different gradings in this
 paper. They are not four involutions. All four descend from the single
@@ -328,7 +326,7 @@ independently by the Temperley--Lieb loop weight — see
 [Primitive Markov-trace axioms](../quantum-observable-universes/markov-axioms-primitive.md)).
 When the object being graded lies in the algebra, use both halves.
 
-## QCD vocabulary: five words that mean something else here
+**QCD vocabulary: five words that mean something else here**
 
 Every collision above is **internal** — two objects inside this framework
 wearing one glyph. This section records a different hazard: five terms that
@@ -359,7 +357,7 @@ families in
 the same discipline — resolve a name to its definition before reasoning about
 what it denotes.
 
-## "One-dimensional": four senses, and the spatial one is the rarest
+**"One-dimensional": four senses, and the spatial one is the rarest**
 
 Four unrelated senses share the phrase *one-dimensional*:
 
@@ -380,7 +378,7 @@ it explicitly as $\dim M_k = 1$ or qualify it in words as *spatially
 one-dimensional* / *one spatial dimension*; a bare *one-dimensional* without
 spatial qualification denotes algebraic or representation dimension.
 
-## Demand magnitude: always $|\mathrm{dem}|$, never $|\mathrm{def}|$
+**Demand magnitude: always $|\mathrm{dem}|$, never $|\mathrm{def}|$**
 
 [Demand profile of a derived atom](#def:demand-profile) defines, for a derived atom in
 normal form $\mathcal{A}(Z,N) = \sum_w c_w \cdot w$,
@@ -398,7 +396,7 @@ symbol: $|\mathrm{dem}|$.** In prose, *deficit-free*, *deficit closure*, and
 [O-16: doubly magic at $Z = N = 8$](#ex:o16-derived-nf)), whereas the mathematical
 symbol is always $|\mathrm{dem}|$ and never $|\mathrm{def}|$.
 
-## Translation generators $P_\mu$ and the mass-shell quadric $P^2$
+**Translation generators $P_\mu$ and the mass-shell quadric $P^2$**
 
 The four-momentum of a free field is written $P_\mu$ and called the
 *translation generators*; in light-cone coordinates

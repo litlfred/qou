@@ -4,7 +4,7 @@ import QOU.Core.SobolevHkRegularity
 # QOU.FluidDynamics.quantum_peter_weyl
 
 **Canonical declaration** for content block
-[`conj:quantum-peter-weyl`](../../../quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.md): *QOU.FluidDynamics.quantum_peter_weyl*.
+[`prop:quantum-peter-weyl`](../../../quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.md): *QOU.FluidDynamics.quantum_peter_weyl*.
 
 This module states the manuscript claim over a context class so the `lean.ref` URI resolves to a real, compiling declaration in the `qou` Lake package (§3b-conditional). See the declaration docstring below for what the term discharges versus what is carried as a context-class axiom.
 -/

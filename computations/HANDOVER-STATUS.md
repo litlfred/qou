@@ -46,7 +46,7 @@ Nucleon-level ILP ground states cached for all atoms D → ²⁰Ne.
 
 - `def:knot-operator-energy` (LP shadow price)
 - `def:confinement-level` (filtration J^ℓ(q))
-- `def:atom-knot`, `def:isotope-knot`, `def:stable-atom`, `def:unstable-atom`
+- `def:atom-word`, `def:isotope-word`, `def:stable-atom`, `def:unstable-atom`
 - `def:local-shadow-ordering` (local ≤_q)
 - `prop:*-exists`, `prop:*-unique` companions for each
 - `rem:ilp-solution-count-unwrap`

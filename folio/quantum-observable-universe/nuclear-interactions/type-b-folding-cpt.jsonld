@@ -14,12 +14,12 @@
   "kind": "conjecture",
   "title": "Type-B Coxeter folding realises CPT via Hecke-algebra $\\mathbb{Z}/2$ fixed points",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-type-b-folding-half-twist",
     "papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure",
     "papers/quantum-observable-universe/blocks/conj-c-from-color-flavor-swap",
     "papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror",
     "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",
-    "papers/quantum-observable-universe/blocks/rem-breit-wheeler-vertex",
-    "papers/quantum-observable-universe/blocks/conj-symmetric-crystal-pair-production"
+    "papers/quantum-observable-universe/blocks/rem-breit-wheeler-vertex"
   ],
   "cites": [
     "references/kashiwara1991",

@@ -1,11 +1,6 @@
 {
  "boundary": "QOU/Transcendental/",
  "quantities": {
-  "BirthdayAxiomAudit.lean": {
-   "flatScalarGrading": [
-    "limit-existence"
-   ]
-  },
   "BraidKnotOctonion/CechDominantCover.lean": {
    "IsOpenCover": [
     "limit-existence"
@@ -69,16 +64,6 @@
     "classical-choice"
    ]
   },
-  "MassTheory/HyperbolicMetric.lean": {
-   "dH": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/McSpiritRolenModularResurgence.lean": {
-   "MaassWaveformHalf.periodic": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/CechChernGoodCoverLift.lean": {
    "nullHomotopicRealLift": [
     "classical-choice"
@@ -89,11 +74,6 @@
     "classical-choice"
    ]
   },
-  "Nuclear/PressureRadiusGrowth.lean": {
-   "lam0": [
-    "limit-existence"
-   ]
-  },
   "Observations/ConjecturesReal.lean": {
    "ClassicalLimitIsStandardPart.instProvable": [
     "classical-choice"
@@ -101,19 +81,11 @@
    "KashaevSurrealReal": [
     "classical-choice"
    ],
-   "classicalLimit": [
-    "classical-choice"
-   ],
    "surrealExp": [
     "classical-choice"
    ],
    "surrealLog": [
     "classical-choice"
-   ]
-  },
-  "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "f1": [
-    "limit-existence"
    ]
   }
  },

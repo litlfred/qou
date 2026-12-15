@@ -5,7 +5,7 @@ Uses:
     (f64 path: ~10s for ⁴He H_12; MPFR-50dps path: ~15min)
   - mpmath-direct y_λ(q_0) via wedderburn_jones_markov.y_lambda_at
     (sub-second for n=18; cached for n ≤ 21)
-  - IsotopeRecord schema for per-atom knot-operator catalogue
+  - IsotopeRecord schema for per-atom word-operator catalogue
 
 For each atom in the user-provided list:
   1. Build IsotopeRecord with knot-operator catalogue + braid word.
@@ -459,7 +459,7 @@ def lookup_nucleon_mass_canonical(
 
     The Borromean-tower figure is not lost — it remains in its own witness,
     which is the right place for a prediction conditional on
-    `conj:borromean-baryon-mass-formula`. It is simply no longer served as the
+    `ident:borromean-baryon-mass-formula`. It is simply no longer served as the
     canonical absolute mass. `borromean` is still accepted so existing call
     sites keep working; it is unused.
 
@@ -608,7 +608,7 @@ def main() -> int:
     #     α-cluster, light-isotope cross-reference)
     #   - m-p-borromean-verification-50dps.witness.json (m_p, m_n,
     #     m_μ at 0.25 ppm via Borromean tower; conditional on
-    #     conj:borromean-baryon-mass-formula)
+    #     ident:borromean-baryon-mass-formula)
     builder = WitnessBuilder("canonical-mass-table-extended", engine=engine_str)
     mass_table_ppb_data: dict | None = None
     borromean_data: dict | None = None
@@ -759,7 +759,7 @@ def main() -> int:
             "explicit knot-operator catalogue (intra-nucleon, inter-nucleon "
             "interfaces, closure topology). For p and n, the prediction "
             "column is the Borromean-tower nucleon mass (conditional on "
-            "conj:borromean-baryon-mass-formula, sub-ppm vs CODATA); for "
+            "ident:borromean-baryon-mass-formula, sub-ppm vs CODATA); for "
             "D and up the prediction column is the mass-table-ppb binding "
             "energy (Kashaev law / α-cluster / volume-match)."
         )

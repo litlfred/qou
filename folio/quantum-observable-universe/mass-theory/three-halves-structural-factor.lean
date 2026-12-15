@@ -63,7 +63,7 @@ Ref: [leitner2026] docs/audits/2026-05-25-lepton-bring-surface-h3-3channel-conve
 Ref: [leitner2026] computations/t6_three_halves_factor_probes.py
 Ref: [leitner2026] computations/probes/tau_amphichiral_sdp_probe.py
 Ref: [leitner2026] conj:lepton-bring-surface-h3-3channel
-Ref: [leitner2026] conj:lepton-tower-h-n-plus-1-branching
+Ref: [leitner2026] ident:lepton-tower-h-n-plus-1-branching
 -/
 
 namespace QOU.BraidKnot.ThreeHalvesStructuralFactor
@@ -139,7 +139,7 @@ reduces to a single fundamental identity analogous to muon's
 
 This is the m=3 case of the symmetric q-bracket family
 `[2m+1]_q · [2m-1]_q / [2m+2]_q` covering both muon (m=2) and tau
-(m=3) under `conj:lepton-tower-h-n-plus-1-branching`. -/
+(m=3) under `ident:lepton-tower-h-n-plus-1-branching`. -/
 
 /-- **THEOREM (algebraic — tau structural).** [6]_q = [2]_q · [3]_q · (1 + h²).
     The fundamental identity behind the tau closure
@@ -218,6 +218,6 @@ the structural closure factor is a ratio of q-brackets whose
 fundamental identity expresses `[2m+2]_q` as `[2]_q · [2m]_q · (1 + ?_m h²)`
 or similar. Muon (m=2) has `[4]_q = [2]_q · (2 + h²)`, tau (m=3) has
 `[6]_q = [2]_q · [3]_q · (1 + h²)`. The pattern beyond is the subject
-of `conj:lepton-tower-h-n-plus-1-branching`. -/
+of `ident:lepton-tower-h-n-plus-1-branching`. -/
 
 end QOU.BraidKnot.ThreeHalvesStructuralFactor

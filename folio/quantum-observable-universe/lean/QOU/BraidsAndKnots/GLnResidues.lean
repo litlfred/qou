@@ -1,6 +1,7 @@
 import QOU.BraidsAndKnots.FuchsianFormal
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # The `𝔤𝔩_n` residues of the KZ system: infinitesimal braid relations and non-resonance
@@ -198,45 +199,73 @@ end Transpositions
 
 section Perm
 
-variable (K : Type*) [Field K] (n : ℕ) {m : ℕ}
+open Matrix (of of_apply one_apply mul_apply sum_apply mulVec toLin' toLin'_apply toLin'_mul toLin'_one)
+
+/-- Concrete coordinate bridge for `FuchsianFormal.permEnd`: the permutation matrix of `σ`, whose
+`j`-th column is the basis vector `e_{σ j}`, over any commutative ring. -/
+def permMat (R : Type*) [CommRing R] {ι : Type*} [DecidableEq ι] (σ : ι → ι) : Matrix ι ι R :=
+  of fun i j => if σ j = i then 1 else 0
+
+theorem toLin'_permMat {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (σ : ι → ι) : toLin' (permMat R σ) = permEnd R σ := by
+  apply LinearMap.ext; intro v; funext i
+  rw [toLin'_apply]
+  simp [mulVec, dotProduct, permMat]
+
+theorem permMat_mul (R : Type*) [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (σ τ : ι → ι) : permMat R σ * permMat R τ = permMat R (σ ∘ τ) := by
+  apply LinearMap.toMatrix'.symm.injective
+  change toLin' (permMat R σ * permMat R τ) = toLin' (permMat R (σ ∘ τ))
+  rw [toLin'_mul, toLin'_permMat, toLin'_permMat, toLin'_permMat]
+  exact permEnd_mul R σ τ
+
+theorem permMat_id (R : Type*) [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι] :
+    permMat R (id : ι → ι) = 1 := by
+  apply LinearMap.toMatrix'.symm.injective
+  change toLin' (permMat R (id : ι → ι)) = toLin' 1
+  rw [toLin'_permMat, permEnd_id, toLin'_one]
+  rfl
+
+private abbrev TensorMat (R : Type*) (m n : ℕ) := Matrix (Fin m → Fin n) (Fin m → Fin n) R
+
+variable (K : Type*) [CommRing K] (n : ℕ) {m : ℕ}
 
 /-- The action of `σ ∈ S_m` on `V^{⊗m}`, `V = K^n`, as a matrix indexed by `Fin m → Fin n`
 (column `x` is the basis vector `e_{x ∘ σ}`). -/
-def permP (σ : Equiv.Perm (Fin m)) : Matrix (Fin m → Fin n) (Fin m → Fin n) K :=
+def permP (σ : Equiv.Perm (Fin m)) : TensorMat K m n :=
   permMat K (fun x => x ∘ σ)
 
 theorem permP_mul (σ τ : Equiv.Perm (Fin m)) :
     permP K n σ * permP K n τ = permP K n (τ * σ) :=
   permMat_mul K _ _
 
-theorem permP_one : permP K n (1 : Equiv.Perm (Fin m)) = 1 := by
-  ext i j
-  simp [permP, permMat, Matrix.one_apply, eq_comm]
+theorem permP_one : permP K n (1 : Equiv.Perm (Fin m)) = 1 :=
+  permMat_id K
 
 theorem permP_mul_self_of_mul_self {σ : Equiv.Perm (Fin m)} (h : σ * σ = 1) :
     permP K n σ * permP K n σ = 1 := by
   rw [permP_mul, h, permP_one]
 
 /-- The flip `P_{ij}` of the tensor legs `i` and `j`. -/
-abbrev flipP (i j : Fin m) : Matrix (Fin m → Fin n) (Fin m → Fin n) K :=
+abbrev flipP (i j : Fin m) : TensorMat K m n :=
   permP K n (Equiv.swap i j)
 
 theorem flipP_mul_self (i j : Fin m) : flipP K n i j * flipP K n i j = 1 :=
   permP_mul_self_of_mul_self K n (Equiv.swap_mul_self i j)
 
 /-- The elementary matrix `E_{ab}` acting on tensor leg `i` of `V^{⊗m}`. -/
-def legE (i : Fin m) (a b : Fin n) : Matrix (Fin m → Fin n) (Fin m → Fin n) K :=
-  Matrix.of fun x y => if y i = b ∧ x = Function.update y i a then 1 else 0
+def legE (i : Fin m) (a b : Fin n) : TensorMat K m n :=
+  of fun x y => if y i = b ∧ x = Function.update y i a then 1 else 0
 
 /-- The split `𝔤𝔩_n` Casimir (trace form) on legs `i, j`: `t_{ij} = ∑_{a,b} E^{(i)}_{ab} E^{(j)}_{ba}`. -/
-def casimirLeg (i j : Fin m) : Matrix (Fin m → Fin n) (Fin m → Fin n) K :=
+def casimirLeg (i j : Fin m) : TensorMat K m n :=
   ∑ a : Fin n, ∑ b : Fin n, legE K n i a b * legE K n j b a
 
 /-- **The split Casimir on legs `i ≠ j` is the flip `P_{ij}`.** -/
 theorem casimirLeg_eq_flipP {i j : Fin m} (hij : i ≠ j) :
     casimirLeg K n i j = flipP K n i j := by
   ext x z
-  simp only [casimirLeg, legE, Matrix.sum_apply, Matrix.mul_apply, Matrix.of_apply, permP,
+  simp only [casimirLeg, legE, sum_apply, mul_apply, of_apply, permP,
     permMat, flipP]
   simp only [mul_ite, mul_one, mul_zero, ite_and]
   simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.sum_ite_eq',

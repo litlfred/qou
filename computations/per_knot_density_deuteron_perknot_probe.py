@@ -43,7 +43,8 @@ VOL_B3 = 8 * mp.catalan                      # Vol(𝓑₃) = 8·G (Adams 1985),
 # corpus at probes/gap_a4_T2_per_knot_vol_probe.py, so the two disagreed.
 # Vol(6₂) has no closed form, hence a literal; it is checked by
 # computations/hyperbolic_volume_literal_audit.py.
-VOL_6_2 = mp.mpf("4.40083251612304610144120386564")
+from knot_volumes import vol_at  # noqa: E402
+VOL_6_2 = vol_at("6_2", mp.mp.dps)
 M_D_AME = mp.mpf(M_D_MEV_VALIDATION)            # deuteron mass (CODATA/AME), MeV
 
 # canonical H₆ deuteron trace tr_M(β_D) from the chi-deuteron-h6 cache
