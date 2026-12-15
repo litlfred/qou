@@ -95,3 +95,50 @@ On V1 the same two terms lead: symmetry 1.087 (22.1 → 15.0) and Coulomb 1.021 
 * So the heavy excess has two named sources: Coulomb too weak by 3–14 % (the site-sum Coulomb of PR #14430 is the
   derived candidate) and symmetry too soft by about 11 % (open; needs an O(h⁰) SU(4)-breaking derivation). The volume
   and surface coefficients are not the main carriers.
+
+## 6. Arm W: a_surf from facet energies and the Wulff shape (addendum 2)
+
+Witness `wulff.json`, script `wulff.py`.
+
+The facet energies of the ordered cell count are computed on slabs with T = 8 and L = 7. The central columns with
+c = 2 and c = 3 agree to 12 figures, and the mid-plane density equals a_vol∞ to 2.7·10⁻¹¹.
+
+| | σ(100) | σ(110) | σ(111) | Wulff shape | Energy share {111} / {100} | **a_surf^W** |
+|---|---|---|---|---|---|---|
+| production weights | 2.5785 | 2.7132 | 2.0691 | truncated octahedron (24 vertices; {110} absent) | 0.818 / 0.182 | **18.360 MeV** |
+| O1 | 2.8844 | 2.8850 | 2.2002 | truncated octahedron | 0.860 / 0.140 | 19.683 MeV |
+
+σ is in MeV per u², with u = d/√2. The identity Σσ_f A_f = 3V_W checks to 1.0.
+
+* **The predictions held:**
+  * σ(111) < σ(100) < σ(110);
+  * a_surf^W lies in [15, 20];
+  * it is below V1's 19.62. The shell fit carries about 7 % of edge, corner and non-Wulff shape energy.
+* **The surface coefficient is now derived without any regression.** With a_vol∞ = 15.379 and a_surf^W = 18.360,
+  neither bulk coefficient of the cell count is fitted. The ratio a_s/a_v is 1.194.
+
+| Arm | a_vol | a_surf | Binding | Q_α | Signed median dB: A 57–150 / A ≥ 151 | Three-term residual |
+|---|---|---|---|---|---|---|
+| P | 14.760 (fit) | 15.927 (fit) | 0.56 % | 18.4 % | +1.9 / +22.8 | +0.57, −2.56, −0.55 |
+| W | 15.379 (derived) | 18.360 (derived) | 2.32 % | 43.6 % | +12.9 / +60.8 | +1.18, −4.95, −0.55 |
+
+* **W fails, as predicted**: the heavy band binds more (+60.8). With production's other terms unchanged, the derived
+  bulk pair overbinds by about 1.2 MeV per nucleon (volume residual +1.18). D1 says the A-growth is carried by Coulomb
+  and symmetry.
+* **What this means.** Production's fitted pair (14.76, 15.93) absorbed about 0.6 MeV per nucleon of volume and about
+  2.4·A^(2/3) of surface on behalf of the other terms. Read with the derived bulk, the missing pieces show at their real
+  size: the symmetry and Coulomb shortfalls of D1, plus about 1.2 MeV per nucleon of volume.
+
+## 7. A saturating volume repulsion: literature and corpus (step 3)
+
+* **Corpus.** `2026-12-04-quantum-pressure-stability.md` found that no production row contains a kinetic or
+  quantum-pressure term. The only bulk repulsive object in the corpus is the Fermi-gas kinetic energy (3/5)ε_F = 3·(3/5)
+  a_kin ≈ 23.7 MeV per nucleon, about 20× the 1.2 MeV that W leaves. Adding it to the cell count would treat the cell
+  weights as pure potential energies, which nothing in the corpus states. The cell count is read as net binding.
+  No density-dependent (three-body or saturating) cell weight exists in the corpus.
+* **Literature.** Saturation in nuclear matter comes from three-nucleon repulsion and the density dependence of
+  effective interactions (the reason for Skyrme's t₃ρ^α term). That is a fitted functional form, so it has no value
+  this probe could import.
+* **Verdict: no derivable volume repulsion.** The open volume piece (about 1.2 MeV per nucleon with the derived bulk)
+  needs a new corpus object: a cell weight that depends on local density (coordination), or a derived split of the cell
+  weights into kinetic and potential parts. It is recorded as open.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score the derived bulk coefficients in the production producer (PREREGISTRATION.md). Nothing is written to the
 producer's witness; AME2020 enters only the scores (comparison side).
-Arms: P (production as is), V1, V2; O1, O1V1, O1V2 (w_oct = n_eff(1) w_tet).
+Arms: P (production as is), V1, V2, W (Wulff a_surf, addendum 2); O1, O1V1, O1V2 (w_oct = n_eff(1) w_tet).
   V1: a_vol = a_vol_inf, a_surf = V1 fit (derive.json).  V2: plus -a_curv A^(1/3) in the bulk binding.
 Usage: score.py ARM
 """
@@ -18,10 +18,10 @@ COMP = HERE.parents[1]
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2"), arm
+assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W"), arm
 D = json.loads((HERE / "derive.json").read_text())
 base = "O1" if arm.startswith("O1") else "production"
-V = arm[-2:] if arm.endswith(("V1", "V2")) else None
+V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm == "W" else None)
 
 import mpmath as mp  # noqa: E402
 
@@ -65,6 +65,8 @@ avol = asurf = None
 acurv = mp.mpf(0)
 if V == "V1":
     avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V1"]["a_surf"])
+elif V == "W":  # addendum 2: a_surf from facet energies and the Wulff shape (wulff.json)
+    avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(json.loads((HERE / "wulff.json").read_text())[base]["a_surf_W"])
 elif V == "V2":
     avol, asurf, acurv = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V2"]["a_surf"]), mp.mpf(B["V2"]["a_curv"])
 g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_coeff_score", "__file__": str(PROD), "_H": {},
