@@ -1,13 +1,13 @@
 ---
 # qou-ngrm
 title: gs-graded-markov-trace-existence contradicts the descent iff
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:54Z
-updated_at: 2026-12-15T13:09:40Z
+updated_at: 2026-12-15T13:28:40Z
 parent: qou-uisz
 ---
 
@@ -17,3 +17,6 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 
 2026-12-15 13:10Z (thread File and reconcile unfiled and exposition beans): PR #14699 (issue #14698, owner card "Correct all three") with the merge steward; complete on merge.
+
+
+2026-12-15 13:30Z (thread File and reconcile unfiled and exposition beans): done, PR #14699 merged (owner card "Correct all three").
