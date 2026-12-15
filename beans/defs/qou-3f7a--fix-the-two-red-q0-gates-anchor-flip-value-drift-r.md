@@ -1,6 +1,5 @@
 ---
 # qou-3f7a
-$schema: bean/1.0.0
 title: 'Fix the two RED q0 gates: anchor flip + value drift ratchet'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-15T12:19:37Z
+updated_at: 2026-12-15T18:52:02Z
 parent: qou-cdx1
 ---
 
@@ -369,3 +368,9 @@ q0_anchor_ratchet.py on main 1292118838: baseline 1462, drained since baseline 9
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+
+2026-12-15 (thread Reconcile the compute and accuracy backlog):
+- FOR THE LAMB THREAD: computations/lamb/q_continuum_probe.py stays UNSTAMPED (no q0Anchor). Re-run did not finish in 1500 s; its log shows overflowing values ~1e+3181. Not debugged here (manager ruling). Stamp it producer-side once the lamb thread makes it run.
+- Stamped producer-side: figures 9 (#14948), lamb 5 (#14976). Port cap 8 and averaged_strong_readout 5 in progress; lattice_stiffness_fcc 2 left to the stiffness thread.
+- Strangler false block fixed in #15002 (issue #14996): base tree now includes folio content, so main's own result-completeness findings no longer read as new.
