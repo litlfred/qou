@@ -174,6 +174,24 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T08:16:53.654Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: rephrasing of the convention-D vs convention-C sentence; same parameter z = q^3/(q^2+1). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lean/QOU/BraidsAndKnots/y_lambda_recipe_from_partition.lean:49-53 `def y_lambda_recipe_from_partition [ctx : …Context] … := ctx.claim_y_lambda_recipe_from_partition` (self-assuming; docstring :44 still says `rational function in √q`). Sibling .lean differs: :296-299 `axiom y_lambda_recipe_correct_axiom … JonesMarkovCoefficient q lam = yLambdaRecipe lam q` with JonesMarkovCoefficient `opaque … := 0` (:274-275) — the claimed value fixes the constant; :311-317 plancherel axiom hypothesis `∀ lam : List ℕ, lam.foldr (·+·) 0 = n → lam ∈ parts` is unsatisfiable ([1],[0,1],[0,0,1],… for n=1) so the axiom is vacuous; :334,:339-341 `opaque YLambdaRecipeCyclotomicFactor : Prop` asserted. Only universalX_eq_lattice (:164) and the n=2 example (:369) are real proofs&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5933c8f15904&quot;,
+        &quot;ts&quot;: &quot;48c3eaafabde&quot;,
+        &quot;lean&quot;: &quot;52b7a41daa92&quot;,
+        &quot;lean_statement&quot;: &quot;8df28949b5be&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:36:30.810Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref names a def; no theorem states that y_lambda = s_lambda(1,Q)/(1+q^2)^n. The closed form Z_n = sum_mu f^mu s_mu(1,Q) = (1+Q)^n needs Schur polynomials and SYT counts with the Frobenius identity, and the identification with Markov weights is Wenzl&#39;s cited theorem; too large for this pass.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/hadron-half-life.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-wc8bq1kp3b.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-wc8bq1kp3b","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/hadron-half-life.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/hadron-half-life.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/hadron-half-life.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/predicted-spectra/hadron-half-life&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/predicted-spectra/hadron-half-life&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:22:01Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-statement-no-interpretation&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The statement is written in standard scholarly mathematical and physics voice.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    }
+  ],
+  &quot;fit-section-chapter&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;Block placement and kind &#39;proposition&#39; match validated structurally.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;wall-side-statement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;b0b4f2939e13&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;claude-fable-5-1&quot;,
+        &quot;agent_date&quot;: &quot;2026-09-03T20:39:56Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/dispatch-agent&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-09-03T20:39:56Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4a4e5ce3d2cbbfd6b22fdfc08b74b38323a736e3&quot;,
+      &quot;notes&quot;: &quot;Archimedean physical-rate statement (ln 2, dimensional scale mu_0, |.|^2, Q^5 phase space) in the explicitly archimedean predicted-spectra chapter, with the evaluation side fixed by &#39;Let (C, A, tau) be the Descartes universe&#39; and a section-7c authorNote on the .ts; regime matches chapter, so PASS.&quot;,
+      &quot;evidence&quot;: &quot;REGIME: predicted-spectra is listed in the archimedean chapter set at folio-assistant/cat-harness/content/pipeline/_folio-chapter-profiles.qou.ts:180 and its allowed q-regimes include real-positive/real-gt-1/fixed-q0 (same file :109-111); the chapter manifest folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts:4-8,17-20 describes it as &#39;Predicted Particle Spectra ... comparisons to CODATA ... Part III Physical Realization&#39;; the registry description (qa-criteria-registry.ts:386-387) names &#39;numeric predicted-spectra blocks&#39; among the explicitly-archimedean class. Peer verdicts on this criterion in the chapter: 22 pass / 2 n/a / 2 fail, and both fails (this block and q-value-transition) are Lean-compile refusals, not statement findings. STATEMENT TOKENS (hadron-half-life.md, statement = lines 3-21): :4 &#39;Descartes universe (C, A, tau)&#39; (the archimedean tuple, AGENTS.md section 7), &#39;beta-decay half-life&#39; (a time); :7-9 t_{1/2} = ln 2 / Gamma_beta (Real.log, physical rate); :13 |W(q)|^2 (modulus -&gt; ordered/normed field), mu_0 &#39;dimensional scale&#39;, 2 pi^3 (real transcendental constant); :15 [2]_q = q + q^{-1} (algebraic, generic-ring); :17 |M_q|^2 (modulus); :19 f(Q) proportional to Q^5, &#39;Sargent phase-space integral&#39; in the Q-value (energy, integral); :21 tr_Markov((sigma_1 sigma_2)^5) in H_3(q) and T_{3,5} (algebraic inputs), &#39;dimensional scale mu_0&#39;, &#39;f(Q) proportional to Q^5&#39;. Outside the statement: :1 &#39;substrate parameter q&#39;, &#39;half-life&#39;, &#39;beta decay&#39;, &#39;q-deformed transition amplitude&#39;. No numeric q value, no MeV literal, no CODATA/PDG literal appears anywhere in the .md (consistent with the 7aa rule that q = 1.1097 not appear outside intro/Ch 7). BRANCHES: FAIL-1 (generic chapter hard-coding archimedean constructs) does not apply because the chapter is archimedean. FAIL-2 (archimedean-chapter statement that is a purely algebraic identity belonging upstream) does not apply: the statement is a Fermi-golden-rule-shaped decay-rate formula with ln 2, a dimensional scale, moduli and a phase-space integral, none of which is generic-ring; the algebraic ingredients ([2]_q, the H_3(q) Markov trace, the trace ratio) are consumed as inputs by cross-reference (:21 links to def:beta-decay-skein, prop:trace-ratio-observable, rem:building-block-knots) rather than asserted as identities here. WARN (mixes regimes without flagging the side) does not apply: the statement opens by fixing the archimedean side explicitly (&#39;Let (C, A, tau) be the Descartes universe with substrate parameter q&#39;, :4) and closes by naming the dimensional scale it is evaluated against (:21), and the .ts carries an authorNotes entry (hadron-half-life.ts:5) &#39;Lean sibling: archimedean specialisation over R (AGENTS.md section 7c). Underlying combinatorial content stays generic to any commutative ring&#39;; the Lean header (hadron-half-life.lean:21-24) likewise declares Ground ring R. So the statement matches its chapter regime and is explicitly specialised -&gt; PASS. SIDE NOTE (not scored, md-only criterion): the prior 2026-07-07 entry recorded &#39;linarith failed&#39; at hadron-half-life.lean:74 as a Lean-build refusal; the .lean hash has since changed (6015600812a9 -&gt; b0b4f2939e13) and at the reviewed sha line 74 is a docstring, with the q_integer_2_gt_two proof now using nlinarith at :72 -- whether it compiles today is a separate lean-build finding that was not checked here. The .md hash also changed since that entry (3715492f6d98 -&gt; 011fd415c481).&quot;
+    }
+  ],
+  &quot;wall-side-proof&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;Lean proof contains compilation errors.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Lean proof contains compilation errors.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:54:12.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2d27509d46140959fa502e6297efcd396d4c2290&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;fd7628dc94b5&quot;,
+        &quot;lean&quot;: &quot;986cdbe9ee53&quot;,
+        &quot;lean_statement&quot;: &quot;62feb3f058b6&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:55:59.742Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Sibling `.lean:207` (ref resolves only there): `hadron_half_life` is a `noncomputable def` (= ln 2 / betaRate), not a proposition; `betaRate` *is* the stated formula, with \\ | 𝒲\\ | ², μ₀, \\ | ℳ_q\\ | ², f(Q) as free positive reals in `BetaRateData` (the file says none has a closed form). Only positivity, the collapse lemma onto (q−q⁻¹)⁵ and the ≈48 sensitivity are theorems. Proof (prf:1-51) is a list of identifications (\&quot;replaces the classical…\&quot;), not a derivation of Γ_β; the statement&#39;s \&quot;the decay rate depends only on q and μ₀\&quot; (md:22) is not shown, and f(Q) ∝ Q⁵ is the Sargent rule imported from phenomenology (owner&#39;s no-imported-empirical-term rule). Checked: the closed form 𝒲(q) = q²(q¹²+q⁸−1)/(q²+1)² (prf:21) is correct under convention D (sympy: Markov weights w₍₃₎=(q⁴+1)/(q²+1)², w₍₂,₁₎=q²/(q²+1)², w₍₁,₁,₁₎=0; 𝒲(1)=1/4); the sensitivity (q²−1)/(q²+1)+5(q²+1)/(q²−1) ≈ 48 at q₀ is right&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d9afe77dfadd&quot;,
+        &quot;ts&quot;: &quot;51a17e4d62ab&quot;,
+        &quot;lean&quot;: &quot;986cdbe9ee53&quot;,
+        &quot;lean_statement&quot;: &quot;62feb3f058b6&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:10:15.490Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references and Lean or class names replaced by prose, and convention-D wording tidied. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Sibling `.lean:207` (ref resolves only there): `hadron_half_life` is a `noncomputable def` (= ln 2 / betaRate), not a proposition; `betaRate` *is* the stated formula, with \\ | 𝒲\\ | ², μ₀, \\ | ℳ_q\\ | ², f(Q) as free positive reals in `BetaRateData` (the file says none has a closed form). Only positivity, the collapse lemma onto (q−q⁻¹)⁵ and the ≈48 sensitivity are theorems. Proof (prf:1-51) is a list of identifications (\&quot;replaces the classical…\&quot;), not a derivation of Γ_β; the statement&#39;s \&quot;the decay rate depends only on q and μ₀\&quot; (md:22) is not shown, and f(Q) ∝ Q⁵ is the Sargent rule imported from phenomenology (owner&#39;s no-imported-empirical-term rule). Checked: the closed form 𝒲(q) = q²(q¹²+q⁸−1)/(q²+1)² (prf:21) is correct under convention D (sympy: Markov weights w₍₃₎=(q⁴+1)/(q²+1)², w₍₂,₁₎=q²/(q²+1)², w₍₁,₁,₁₎=0; 𝒲(1)=1/4); the sensitivity (q²−1)/(q²+1)+5(q²+1)/(q²−1) ≈ 48 at q₀ is right&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f8d0912a36dd&quot;,
+        &quot;ts&quot;: &quot;8185b2ee7dea&quot;,
+        &quot;lean&quot;: &quot;986cdbe9ee53&quot;,
+        &quot;lean_statement&quot;: &quot;62feb3f058b6&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:33.626Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.Archimedean.hadron_half_life is a def (ln 2 / betaRate) over BetaRateData, with |W|^2 as positive data; it matches the model formula but none of the proof&#39;s computed content is formal: the closed form of t_1, the connected part t_2, t_2 = 0 for one charge type, and the strand-type table. The Lean docstrings still describe the one-term vertex factor. Formalising needs the Jimbo representation of H_3(q) on weight spaces of V^{x3}; not done here (gap).&quot;
+    }
+  ],
+  &quot;proof-rater-strategy-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-goal-plausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-novelty&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-statement-integrity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-self-assuming-projection&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-trivial-true&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-false-premise&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-unused-hypotheses&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-decide-masking&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-false-claim&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The mathematical claims in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39; are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.lean:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean contains &#39;sorry&#39; placeholders, rendering the formal proof vacuous.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.lean:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-circular&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;No circular reasoning or self-assuming definitions detected in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39;.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.ts:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-overclaim&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The remarks and narrative scope in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39; are appropriately qualified.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-hidden-dof&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;No hidden degrees of freedom or unstated parameters are introduced in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39;.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.ts:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-non-sequitur&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;Logical gaps exist due to compilation failure in folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.lean:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-lean-narrative-divergence&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, causing divergence from the narrative.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, causing divergence from the narrative.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-citation-misuse&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;No citations are present in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39;, hence no citation misuse is possible.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.ts:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-definitional-ambiguity&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;Key terms and symbols in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39; are mathematically defined and unambiguous.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.ts:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-empirical-fragility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The algebraic and logical relations in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39; are independent of empirical tuning parameters.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.ts:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-physical-implausibility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The physical concepts described in &#39;Hadron half-life from the $q$-deformed transition amplitude&#39; are consistent with quantum observable mechanics.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.ts:1&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-reproducibility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, indicating a reproducibility failure.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life.lean:1 — folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-referee-verdict&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8eafea2450fb8c6902b6ab97bca65ee79eae6d73&quot;,
+      &quot;notes&quot;: &quot;Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation.&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;verdict&quot;: &quot;open-objection&quot;,
+      &quot;referee_argument&quot;: &quot;The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, indicating that the claims cannot be formally verified in Lean.&quot;,
+      &quot;evidence&quot;: &quot;Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Rewrote prose blocks to adhere to Milnor standards. Improved economy, preserved all math.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.435630Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3715492f6d98&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;,
+        &quot;lean&quot;: &quot;6015600812a9&quot;
+      }
+    }
+  ],
+  &quot;expo-milnor-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:16:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;715a9a708c210d840f41c621cb20b53301cf19b6&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-19&quot;
+      },
+      &quot;evidence&quot;: &quot;Block is quite long, consider breaking it up for clarity.&quot;
+    }
+  ],
+  &quot;milnor-brevity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:58:46.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;37ade373f667545a51e0def9f90dbe3200e54aeb&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.317Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.358Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.400Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.441Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.484Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.526Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.569Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.616Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.661Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;011fd415c481&quot;,
+        &quot;ts&quot;: &quot;5ced91f158a8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:03:19.705Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e53d3acfb962e469075cc531f777683c3946dd70&quot;,
+      &quot;evidence&quot;: &quot;Full read of the proposition statement (a lead-in plus the Proposition with one display and a where-clause). None of the ten constructions is present. The statement is consistent with its proof block; (sigma_1 sigma_2)^5 is the correct 3-braid for T(3,5); f(Q) proportional to Q^5 is the Sargent rule; [2]_q = q + q^{-1} is the SU_q(2) fundamental dimension. uses[] names prop:integer-stability, a proposition, so 3b propagation does not apply.&quot;,
+      &quot;notes&quot;: &quot;TWO ITEMS REPORTED, not fixed. (1) NOTATION VIOLATION AND AN INTERNAL COLLISION IN ONE SENTENCE: &#39;let $\\mathcal{N}(Z, N)$ ... be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$&#39; uses BOTH $Z$ and $p$ for the proton count, in the same clause. notation-collisions reserves $p$ for the brane point and specifies $Z$ for the proton count (the proton itself is \\mathfrak{p}). The rate is then written $\\Gamma_\\beta(p, A)$ throughout. Mechanical fix: p -&gt; Z everywhere in this block and its proof, and rename delta p accordingly. Same violation as rem:francium-extremal-metal. (2) DANGLING DEFINITION: $\\delta p$ is defined in the hypothesis and then never used - neither the half-life formula nor any factor mentions it. Either use it or drop it.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

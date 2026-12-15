@@ -194,6 +194,75 @@
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: &#39;We define&#39; reworded to &#39;Define&#39;. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lean.ref demazure_fiber_markov_trace names no declaration (the def is demazureFiberMarkovTrace). Lean defines the functional and proves saturation at w0 (= y_lambda, with y_lambda opaque). The claim that it bounds the LP/SDP costs is not encoded; the functional is over R though principal specialisation is algebraic.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e56863716f26&quot;,
+        &quot;ts&quot;: &quot;4dde29d1a765&quot;,
+        &quot;lean&quot;: &quot;75ffad8bb038&quot;,
+        &quot;lean_statement&quot;: &quot;316da74c4554&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:34:22.845Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;51955dbf0c73e5d987b56e22501174a8d663541e&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Lean assumes part of the conclusion. demazure-fiber-markov-trace.md: &#39;For q &gt; 1 the denominator D_{w0}(lambda) is non-zero, so the functional is defined&#39;, proved in -proof.md Step 1. The lean.ref demazure_at_w0_equals_y_lambda (mass-theory/demazure-fiber-markov-trace.lean) gets this as the class field DemazureModel.schur_nonzero; DemazureModel has no instance anywhere in the repo, and demazureCharacter, w0 are free data, so the formal content is y*(a/a) = y given a ≠ 0. Compiled, axioms standard. Fix (author): either formalise Step 1 (positivity of the principal specialisation of s_lambda) for a concrete model, or cite it (provedIn macdonald1995 with locator, plus a Lean bean) and say in the narrative that the Lean takes non-vanishing as a model hypothesis.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c353456f09a&quot;,
+        &quot;ts&quot;: &quot;5bd31dfe4345&quot;,
+        &quot;lean&quot;: &quot;4ae0eb6c7cf8&quot;,
+        &quot;lean_statement&quot;: &quot;3aa006adeb8e&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rr-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T16:27:20.250Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f03c166e2fdaef35e7e676d1192788aa0812f410&quot;,
+      &quot;evidence&quot;: &quot;round 2, Class C hypothesis drift: .md:13 assumes l(lambda)&lt;=n and q&gt;0 only; lean.ref demazure_at_w0_equals_y_lambda_of_tableau_sum (.lean:141-150, compiles, std axioms, no schur_nonzero) also takes hD (D_w0 = sum_{T in S} q^{e T}) and hS (S.Nonempty) over an arbitrary Finset S. hD is honest (implied by the cited expansion with S = SSYT(lambda,n); weaker hypothesis) but is not named in the statement or proof as a Lean hypothesis, and hS is exactly the step the proof derives from l(lambda)&lt;=n (-proof.md:16-19), which the Lean assumes; l(lambda) does not occur in the Lean. Citation: no locator; kashiwara1991 is not the proving source for D_w0 = s_lambda (bean qou-iicg gives macdonald1995 I (5.12) for the SSYT sum only). Fix: say in the narrative that the Lean takes the cited expansion as hD and the non-emptiness proved in Step 1 as hS, and give locators for both cited facts.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c353456f09a&quot;,
+        &quot;ts&quot;: &quot;d06c964c14f6&quot;,
+        &quot;lean&quot;: &quot;62f0b8f2e508&quot;,
+        &quot;lean_statement&quot;: &quot;8ee057364210&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r3-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:01:41.446Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9fa8f2d8a8004197ac2118115f4e5a09851bcbef&quot;,
+      &quot;evidence&quot;: &quot;demazure-fiber-markov-trace-proof.md:14-20 says hD is the Lean&#39;s &#39;one hypothesis&#39;, but demazure-fiber-markov-trace.lean:187-197 (demazure_at_w0_equals_y_lambda_of_ssyt_sum, compiles, axioms propext/Classical.choice/Quot.sound) also takes [inst : DemazureModel Partition n] (lean:57-73), whose fields schur_nonzero (q&gt;1) and schur_recovery (D_w0 = opaque macdonaldHookPrincipal) are assumed; no instance exists in the repo and none with inhabited Partition n can be built (schur_nonzero needs an opaque real to be non-zero). The theorem does not use these fields, so fix: state it over a class/structure with only demazureCharacter and w0 (or explicit D, w0), or name the instance in the narrative. Secondary: the shape mu (lean:189) is a free YoungDiagram not tied to lam, and e is arbitrary, so &#39;proved from l(lambda) &lt;= n&#39; (proof.md:19-20) is really from mu.colLen 0 &lt;= n for the mu the reader instantiates as the shape of lambda; say so. Step 1 (proof.md:22-26, Demazure module at w0 = V(lambda) via lowest-weight vector generating under U(b)) is correct.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c353456f09a&quot;,
+        &quot;ts&quot;: &quot;7478740683bc&quot;,
+        &quot;lean&quot;: &quot;d3247a144cc1&quot;,
+        &quot;lean_statement&quot;: &quot;eced5985051c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r4-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:25:32.566Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8d83aeb8c8c1f744652d72160b8d410c598654a9&quot;,
+      &quot;evidence&quot;: &quot;Round 4 (diff e7f828d34..8d83aeb8c). lean.ref demazure_trace_at_w0_eq_y_of_ssyt_sum (demazure-fiber-markov-trace.lean:270-286, section Explicit, no class): #check shows binders D w0 y lam, hq : 0&lt;q, mu, hmu : mu.colLen 0 &lt;= n, S, hS (S contains every SSYT of shape mu with entries &lt; n), e, hD : D lam w0 q = sum_{T in S} q^(e T); no instance argument (ssyt_set_nonempty and principal_tableau_sum_pos also carry no DemazureModel instance per #check). hD is the only hypothesis on D; hmu/hS constrain only mu and S; D lam w0 q != 0 is derived (sum_pos over S nonempty from highestWeight), not assumed; y is free so nothing is assumed about y_lambda, matching proof.md:15-16. Compiles (lean-direct exit 0, no sorry); #print axioms: propext, Classical.choice, Quot.sound. proof.md:18-28 &#39;What the Lean assumes&#39; now names D, w0, y as explicit arguments, says mu is read as the shape of lambda and that e is arbitrary (more general than the entry sum): resolves the r3 fails (hidden DemazureModel class; mu not tied to lambda). Bridge demazureFiberMarkovTrace_eq_traceOf is rfl. Statement .md:13 (l(lambda)&lt;=n, q&gt;0) matches hmu, hq.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [
@@ -504,6 +573,40 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c353456f09a&quot;,
+        &quot;ts&quot;: &quot;d06c964c14f6&quot;,
+        &quot;lean&quot;: &quot;62f0b8f2e508&quot;,
+        &quot;lean_statement&quot;: &quot;8ee057364210&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r3-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:01:41.470Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9fa8f2d8a8004197ac2118115f4e5a09851bcbef&quot;,
+      &quot;evidence&quot;: &quot;demazure-fiber-markov-trace-proof.md:4-9,31: locators fulton-harris1991 Thm. 6.3, macdonald1995 I (5.12), I.3 Ex. 1 not verified against the books (no access). Reviewer recollection: Macdonald I (5.12) is s_{lambda/mu} = sum_T x^T over SSYT (consistent); I.3 Ex. 1 is the principal specialisation hook-content formula (consistent); FH Thm 6.3 gives char S_lambda V = s_lambda and irreducibility but, as recalled, not the identification of S_lambda C^n with the irreducible of highest weight lambda (FH Lecture 15, ~Prop. 15.15 / sec. 15.5, unverified), which the proof&#39;s first cited fact also attributes to Thm 6.3.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c353456f09a&quot;,
+        &quot;ts&quot;: &quot;7478740683bc&quot;,
+        &quot;lean&quot;: &quot;d3247a144cc1&quot;,
+        &quot;lean_statement&quot;: &quot;eced5985051c&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r4-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:25:32.618Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8d83aeb8c8c1f744652d72160b8d410c598654a9&quot;,
+      &quot;evidence&quot;: &quot;Citations are now stated honestly. proof.md:7-11: character formula cited to fulton-harris1991 Thm. 6.3; the highest-weight identification of S_lambda C^n is cited to the same book &#39;without a theorem number, because we could not check one against it&#39;, and the narrative names it as the step of Step 1 that rests on the citation; .lean:20-21 says &#39;(no locator checked)&#39;. That is a book-level citation of a standard fact with the step named: warn, not fail. Residual: no one has checked Thm. 6.3 (character of S_lambda V) or macdonald1995 I (5.12), I.3 Ex. 1 against the books; reviewer recollection agrees with all three but is unverified, and the highest-weight half is likely FH Lecture 15 (around Prop. 15.15), also unverified. Owner should check the locators against the books (bean qou-iicg).&quot;
     }
   ],
   &quot;da-definitional-ambiguity&quot;: [

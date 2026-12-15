@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;proof-narrative-lean-equiv&quot;: [
@@ -193,6 +193,58 @@
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: &#39;We have&#39; reworded to &#39;Then&#39;. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: t_beta_collapse proves only X = S implies X*X = S*S in a commutative ring (the substrate model A = R). The md claim (minimiser of the twisted Markov-Frobenius norm on H_n is S*1, unique up to the radical of three-or-more-row blocks) is not encoded.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e2a1f965b1fa&quot;,
+        &quot;ts&quot;: &quot;f1e4586ecfba&quot;,
+        &quot;lean&quot;: &quot;9d4ef92a4224&quot;,
+        &quot;lean_statement&quot;: &quot;564a245a8ce1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:58:12.523Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Old Lean assumes non-degeneracy, which fails at z=q^3/(q^2+1) where the statement says the radical is nonzero. Partial Backing/TBetaMarkovFrobeniusCollapse proves min-norm S^2 at S.1, unique up to the null cone, but takes positivity of the twisted Markov form as a hypothesis and does not identify the radical with the &gt;=3-row blocks.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5224ac9f9472&quot;,
+        &quot;ts&quot;: &quot;b884ecc388cc&quot;,
+        &quot;lean&quot;: &quot;9d4ef92a4224&quot;,
+        &quot;lean_statement&quot;: &quot;564a245a8ce1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T14:25:25.138Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5d69adea8ea3109a4150bfd1f6218bba6c09849&quot;,
+      &quot;evidence&quot;: &quot;t_beta_collapse_mod_radical (TBetaMarkovFrobeniusCollapse.lean:49-57) proves, for any unital R-algebra H over an ordered comm ring with linear tau (tau 1=1), linear dag (dag 1=1), (I) tau(dag X)=tau X and (P) 0&lt;=tau(Y dag Y): tau(S.1)=S, ||S.1||^2=S^2, S^2&lt;=||X||^2 for tau X=S, and equality iff X-S.1 is in the null cone - exactly the conclusion of t-beta-markov-frobenius-collapse.md:6-10, with (I),(P) stated as explicit hypotheses (md:3-4), so nothing is hidden. Lean is strictly more general (dag need not be multiplicative/involutive; tau need not be a trace); H_n(R,q) is an instance, and the statement does not claim (P) is proved. Not vacuous: hypotheses do not assume the conclusion. Proof narrative (proof.md:1-32) is the completing_the_square argument (:31-46) step for step, identity checked by hand, and correctly states which hypotheses are used. Note: .ts authorNotes caveat dated 2026-11-29 refers to the old t_beta_collapse and is stale.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5224ac9f9472&quot;,
+        &quot;ts&quot;: &quot;bb017e91d7a2&quot;,
+        &quot;lean&quot;: &quot;9d4ef92a4224&quot;,
+        &quot;lean_statement&quot;: &quot;564a245a8ce1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T14:30:02.021Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5d69adea8ea3109a4150bfd1f6218bba6c09849&quot;,
+      &quot;evidence&quot;: &quot;t_beta_collapse_mod_radical (TBetaMarkovFrobeniusCollapse.lean:49-67) proves, over a CommRing with PartialOrder+IsOrderedRing (ordered commutative ring) and any unital R-algebra H, for R-linear tau with tau 1 = 1 and R-linear dag with dag 1 = 1, hypothesis (I) hτdag :52 and (P) hpos :53: tau(S.1)=S, ||S.1||^2 = S*S, S*S &lt;= ||X||^2 for tau X = S, and equality iff tau((X-S.1)(X-S.1)^dag)=0 (:54-57). These are exactly the statement&#39;s constraint, boxed bound, and null-cone equality clause; Lean hypotheses are weaker (dag need only be linear with 1^dag=1, tau any linear functional), so the Hecke case is an instance. Not vacuous (H=R, dag=id, tau=id satisfies all hypotheses). Proof .md lines 9-26 reproduce completing_the_square (:31-46): same expansion, same use of (I), tr(1)=1 and constraint, giving ||X||^2 = ||X-S.1||^2 + S^2; line 34 correctly lists exactly the hypotheses used. Only nit: proof line 7 calls the twisted form the &#39;Frobenius norm-squared&#39;; harmless.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

@@ -157,6 +157,39 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ff37c74e86ae&quot;,
+        &quot;ts&quot;: &quot;a9b057dc6c3b&quot;,
+        &quot;lean&quot;: &quot;48c79a00e947&quot;,
+        &quot;lean_statement&quot;: &quot;1dc35c20c196&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-nuclear-b2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:17.672Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Class B/C: md:59-60 parts 1-2 are for general z&gt;0, and part 2 claims the primal and dual optima exist with equal value; lean/QOU/Confinement/ConfinementLP.lean:312 confinement_lp_parts proves parts 1-2 only under hz : z*(q^2+1)=q^3 (z_D), and its docstring says &#39;Strong duality ... is not formalised here&#39;. The derivation of the dual program (md:34-53) is not formalised either. Part 3 (value 0 at z_D, sign element optimal, optimal iff trace 0) does agree. Fix: conjoin confinement_lp_feasible/objective_nonneg at general z, and mark the duality step as cited.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6de20d4759d3&quot;,
+        &quot;ts&quot;: &quot;78251efb3d9c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:36:52.007Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1&quot;,
+      &quot;evidence&quot;: &quot;confinement_lp_statement (ConfinementLP.lean, new section): (1) n e1 feasible every z&gt;0, (2) objective = (Gx)_1 &gt;= 0 every z, (3) at z(q^2+1)=q^3 with c(q-1)(q^2-q+1)=n and M &gt;= c q^2 the sign element is optimal with value 0 and optimal iff trace 0. Matches narrowed statement. Axioms standard. Dual/quadratic moved to remarks.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

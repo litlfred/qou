@@ -193,6 +193,75 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e06ae5405803&quot;,
+        &quot;ts&quot;: &quot;858d33a8ebca&quot;,
+        &quot;lean&quot;: &quot;17c6239ef8cd&quot;,
+        &quot;lean_statement&quot;: &quot;8bda00a512d8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:41.056Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Lean shell_closure_terminality matches the three facts of step 3, but claim 1&#39;s key inequality u0Prev &lt;= u0Next is a field of class ShellClosureMonotone (self-assuming); the narrative derives it from block domination. Gap: needs an SDP dual-lift formalisation.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e8feabe7bf63&quot;,
+        &quot;ts&quot;: &quot;b9510013090b&quot;,
+        &quot;lean&quot;: &quot;17c6239ef8cd&quot;,
+        &quot;lean_statement&quot;: &quot;8bda00a512d8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-nuclear-b0&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:59.278Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean/QOU/BraidsAndKnots/ShellClosureStability.lean:56 HasFrobeniusStability.sigma : R_q → ℝ is an arbitrary class-supplied function, not the SDP dual optimum of md:13-21; :128 ShellClosureMonotone carries field &#39;dual_lift_shadow_le : u0Prev ≤ u0Next&#39;, i.e. the monotonicity the narrative derives from block domination (proof.md:14-27) is assumed, and block domination appears nowhere. Claim 3 (md:25 &#39;&gt;= mu tight blocks of the SDP&#39;) becomes &#39;bindingMultiplicity ≥ 2&#39; (:248-262), taken from the NobleGasMultiOperator class field (ElectronShell.lean:77); no SDP, no tight blocks, no &#39;q &gt; 1 generic&#39;.&quot;,
+      &quot;notes&quot;: &quot;Fix: formalise the dual SDP over Wedderburn blocks and prove the dual-lift lemma under an explicit block-domination hypothesis; or restate claims 1 and 3 as conditional on the shadow-price inequality.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b28d39300117&quot;,
+        &quot;ts&quot;: &quot;5c5bd897c8c0&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:37:13.008Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;shell_closure_stability_statement (ShellClosureStability.lean, new) proves an abstract dual lift with an arbitrary constraint predicate ok and the increment arithmetic of claim 2 (axioms standard). The step &#39;the cost splits as T^(Z) = iota_* T^(Z-1) + T_new, so the old block constraints are unchanged at step Z&#39; (shell-closure-stability-proof.md, part 1) is asserted as a fact in the narrative, not stated in the statement, and is assumed in Lean by reusing the same ok on old blocks; nothing ties ok to the confinement SDP. Hidden hypothesis (rule 2).&quot;,
+      &quot;notes&quot;: &quot;State in claim 1 that it is conditional on the cost splitting (old Wedderburn block constraints carry over unchanged under cabling) as well as on block domination, or cite where that splitting is proved; the Lean docstring should say the SDP is modelled by the abstract predicate.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c69cebd8f6ec&quot;,
+        &quot;ts&quot;: &quot;6387362b221b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rr-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T16:32:17.231Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;df06f768d4addf5b42801a4d7923f7d0fecfdbed&quot;,
+      &quot;evidence&quot;: &quot;ShellClosureStability.lean:278-331 compiled, axioms standard. Claim 1 now states cost splitting (one constraint per block in u0,u_lambda; old block constraints reappear unchanged) = Lean&#39;s shared predicate ok with hypothesis hold, and block domination = hdom (ok b u0 0); u_lambda&gt;=0 = hu; conclusion n*u0 &lt;= sigma_next. Proof paragraph 1 names cost splitting as an assumption, not derived; closing sentence lists it. Claim 2 = second conjunct (nonneg increments hypothesised, strict peak -&gt; rises with negative second difference). No hidden hypothesis left.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [
@@ -759,6 +828,41 @@
       &quot;reviewed_at&quot;: &quot;2026-08-15T21:31:01.995Z&quot;,
       &quot;reviewed_sha&quot;: &quot;d2f71737eb00163e064480f0ba1a82d4a2cf9191&quot;,
       &quot;evidence&quot;: &quot;Full-context read; prose parses aloud; noun chains within normal mathematical register.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e8feabe7bf63&quot;,
+        &quot;ts&quot;: &quot;b9510013090b&quot;,
+        &quot;lean&quot;: &quot;17c6239ef8cd&quot;,
+        &quot;lean_statement&quot;: &quot;8bda00a512d8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-nuclear-b0&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:19:02.198Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;ShellClosureStability.lean:150 ShellClosureMonotone.dual_lift_shadow_le (u0Prev ≤ u0Next) and ElectronShell.lean:77 NobleGasMultiOperator.multi (μ ≥ 2) are class fields that encode the conclusions of shell_closure_terminality :248; sigma (:58) is free data, so the theorem is mul_le_mul_of_nonneg_left on assumed inputs.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c69cebd8f6ec&quot;,
+        &quot;ts&quot;: &quot;6387362b221b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rr-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T16:32:17.812Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;df06f768d4addf5b42801a4d7923f7d0fecfdbed&quot;,
+      &quot;evidence&quot;: &quot;Dec-08 fail (class fields ShellClosureMonotone.dual_lift_shadow_le / NobleGasMultiOperator encoding the conclusion) no longer applies: lean.ref is shell_closure_stability_statement (ShellClosureStability.lean:308), which proves the dual lift from explicit hypotheses hold/hdom/hopt with no class carrying the conclusion.&quot;
     }
   ]
 }</pre></dd>

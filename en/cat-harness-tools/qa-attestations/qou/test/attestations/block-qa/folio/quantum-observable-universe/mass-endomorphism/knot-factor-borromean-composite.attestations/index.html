@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;voice-scholarly-default&quot;: [
@@ -356,6 +356,58 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;471b15454cd3&quot;,
+        &quot;ts&quot;: &quot;1bb9e7701cf7&quot;,
+        &quot;lean&quot;: &quot;8e102a5f914c&quot;,
+        &quot;lean_statement&quot;: &quot;54a95e65857a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:57:24.905Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;evidence&quot;: &quot;knot-factor-borromean-composite.lean:84-89 `knot_factor_borromean (huniform : ∀ i, component i = 1 - h ^ 2) (decouple : BrunnianDecoupling k component composite) : composite = (1 - h ^ 2) ^ k` matches md:1-10 hypotheses and conclusion; ℝ gratuitous&quot;,
+      &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;789076f79171&quot;,
+        &quot;ts&quot;: &quot;9ee0848c732e&quot;,
+        &quot;lean&quot;: &quot;8e102a5f914c&quot;,
+        &quot;lean_statement&quot;: &quot;54a95e65857a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:18:08.078Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: one label replaced by its title and the sentence &#39;Both forms of the composite are stated in the Lean sibling&#39; removed; the md hypotheses and conclusion still match knot_factor_borromean. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: knot-factor-borromean-composite.lean:84-89 `knot_factor_borromean (huniform : ∀ i, component i = 1 - h ^ 2) (decouple : BrunnianDecoupling k component composite) : composite = (1 - h ^ 2) ^ k` matches md:1-10 hypotheses and conclusion; ℝ gratuitous&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9434d98cc421&quot;,
+        &quot;ts&quot;: &quot;9ee0848c732e&quot;,
+        &quot;lean&quot;: &quot;13af9a19a364&quot;,
+        &quot;lean_statement&quot;: &quot;54a95e65857a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-i-p-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:38:49.499Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;evidence&quot;: &quot;Statement is conditional on decoupling a_Bor = prod a_i; knot_factor_borromean proves composite = (1-h^2)^k from BrunnianDecoupling and uniform components, knot_factor_borromean_of_uniform the general a^k. Hypotheses and conclusion match; the per-component value is a hypothesis in both.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

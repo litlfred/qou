@@ -319,6 +319,21 @@
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes and the convention-C/D historical sentence reworded; the argument is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of cor:spectral-decomposition-qvalue row) Sibling `.lean:122` (ref resolves only there): `x · ∏_{τ∈E} F τ = x · F active` given `hInactive : ∀ τ ≠ active, F τ = 1`, i.e. `Finset.prod_eq_single` with the cancellation as hypothesis; F and E are arbitrary, and the decomposition Q = Q_bare·∏F, the case definition of F, and (v) exactness are not encoded (Q_bare only as a `def`). PR #7915 touches this `.md` (notation `𝔈 → 𝔈_int` only), not the issue. Narrative: (v) \&quot;The decomposition is exact. No higher-order corrections exist\&quot; (md:58) contradicts the block&#39;s own md:54, which says the fully-filled (Pauli) case gives F = 0, hence Q = 0 for every magic-number shell under convention D, and that \&quot;a replacement projection has not been derived\&quot;; the proof block adds that F_deg2 ≈ 3.68 &gt; 1 \&quot;is not a proportion\&quot; and that the old 0.6382 Pauli value \&quot;is not reproduced\&quot; (prf:44,64). Proof step 1 (completeness of 𝓔_g as a basis of the representation ring \&quot;by Möbius inversion\&quot; and self-duality, prf:3,21) is asserted: six knots cannot span R(H_n(q)) for all n, and no orthogonality is computed&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;dce4622de311&quot;,
+        &quot;ts&quot;: &quot;7b140da33d43&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:33:10Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;Objection no longer applies: (v) now claims only finiteness (six knots on Sigma_4, none of degree &gt;=3) with an explicit no-completeness sentence; the Pauli case is excluded from the statement&#39;s scope and the proof explains why (three-row Ocneanu weights vanish at z=q^3/(q^2+1)). Fixes: removed the unproved claims that degree-1 shells have F=1 and the RJ-weighted F_deg2 formula (neither in the statement, the latter inconsistent with case (iii)); the degree-3 genus bound now handles r=2 (s&gt;=3, genus&gt;=13) and r&gt;=3 (genus&gt;=7) separately; a dangling Delta_beta replaced by T_beta-decay.&quot;
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [
@@ -626,6 +641,38 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Steps 1-5 and the &#39;Shell correction proportions&#39; section run on strings of 6-12 word declaratives created by splitting subordinated sentences: &#39;This is the quantum-dimension weighted trace...&#39;, &#39;The operator Delta_beta = ... is the beta-decay difference operator.&#39;, &#39;Schur orthogonality forces this structure.&#39;, &#39;This is computed from the Rosso-Jones expansion.&#39;, &#39;An example is 137Cs with N = 82.&#39; Side-by-side with the orphaned -interpretation.md the same content is one flowing sentence each, so the split is mechanical, not authorial.&quot;,
       &quot;notes&quot;: &quot;proposed: restore the subordinated forms preserved in spectral-decomposition-qvalue-interpretation.md (e.g. &#39;..., where J(tau(r,s)) is the Rosso-Jones invariant (the quantum-dimension weighted trace of the full twist on each irrep of H_r(q)), and Delta_beta = T_mix - T_nn is the beta-decay difference operator.&#39;). Structural - spans ~20 sentences.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;dce4622de311&quot;,
+        &quot;ts&quot;: &quot;7b140da33d43&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:33:10Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;Objection no longer applies: the short split declaratives (&#39;Schur orthogonality forces this structure.&#39;, &#39;This is computed from the Rosso-Jones expansion.&#39;, &#39;An example is 137Cs&#39;) and the shell-proportions section are gone; steps are full subordinated sentences, and the Delta_beta definition paragraph was removed in this pass.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;dce4622de311&quot;,
+        &quot;ts&quot;: &quot;7b140da33d43&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:33:10Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;New sorry-free QOU.Archimedean.spectral_decomposition_qvalue_genus_four in spectral-decomposition-qvalue.lean: shell-product collapse to the active factor when every other shell is non-embeddable or unchanged (Steps 2-3, part iv), genus_le_four_iff (for 2&lt;=r&lt;s coprime, (r-1)(s-1)&lt;=8 iff (r,s) is one of the six labels; Step 4), degree_three_not_on_genus_four (Step 4/6, part v). Requires lean.ref repoint from spectral_decomposition_qvalue.&quot;
     }
   ]
 }</pre></dd>

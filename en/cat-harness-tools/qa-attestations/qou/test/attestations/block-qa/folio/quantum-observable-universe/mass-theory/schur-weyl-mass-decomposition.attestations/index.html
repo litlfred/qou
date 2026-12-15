@@ -304,6 +304,24 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;evidence&quot;: &quot;S↔L: the ref names a declaration that exists nowhere. The library file is \&quot;intentionally empty\&quot; (lean/QOU/BraidKnot/schur_weyl_mass_decomposition.lean:4), and the sibling has no `schur_weyl_mass_decomposition`, only the class `SchurWeylMassDecomposition` (lean:63). That class is self-assuming: `decomposition : markovTrace = Σ …` (lean:73-76), with `markovTrace` a free field. The constituents are stubs with wrong values: `qHookProduct … := (n.factorial : ℝ)` (lean:35-36), `schurAtQ … := (n : ℝ)` (lean:39), `spechtCharacter … := 0` (lean:43-44). So every weighted sum is 0, and the partition list is free data that can be empty (lean:109-116, admitted in ts:36-49). Nothing states the md identity (md:3-12). The file is ℝ with an opaque `atomicBraid : Unit`. The md also carries an empirical claim: \&quot;causing the observed 5%–20% binding-energy drift in the approximation\&quot; (md:18), plus \&quot;For light atoms, the discarded weights remain negligible\&quot; (md:18). No proof block.&quot;,
       &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f52c578df5de&quot;,
+        &quot;ts&quot;: &quot;a35a50e5c0a5&quot;,
+        &quot;lean&quot;: &quot;a388cba9bba4&quot;,
+        &quot;lean_statement&quot;: &quot;5a204e0fe30b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:36:30.779Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref names a class taking the decomposition as a field over caller-supplied weights and characters; quantum Schur-Weyl duality, the R-matrix model of tr_M and the hook-content formula are not formalised. Too large for this pass.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

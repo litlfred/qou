@@ -192,6 +192,24 @@
       &quot;reviewed_sha&quot;: &quot;80343b17f5eb4b7602b01d951ca3a83583167b1e&quot;,
       &quot;evidence&quot;: &quot;Full read after #8888 commit 2ec8e9db (C12): wigner_coefficient_axiom and the 68.896 MeV bound at q0 = 1.109978595554181 deleted; wigner_coefficient now proves [5]_q! m_e = [1]..[5] m_e (lean-direct exit 0; axioms [propext, Classical.choice, Quot.sound]). Removing the empirical axiom is correct. The Lean now proves only the definitional unfolding of qFactorial 5 (true by unfold + Finset.prod_range_succ), which says nothing about the Wigner term; the .md claims the Wigner term coefficient IS [5]_q! m_e conditional on conj:q-integer-mass-formula, but the Lean neither carries that conjecture as a class hypothesis (section 3b-cond) nor mentions the Wigner term. Disclosed in the new authorNote. Separately, the 2026-10-11 authorNote still says in the present tense that the theorem \&quot;is discharged by wigner_coefficient_axiom\&quot;, now false. qFactorial / wignerCoefficient stay over R for an algebraic identity (section 7c, pre-existing).&quot;,
       &quot;severity&quot;: &quot;major&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;839400556ce6&quot;,
+        &quot;ts&quot;: &quot;3ea2d6222466&quot;,
+        &quot;lean&quot;: &quot;10101bb81770&quot;,
+        &quot;lean_statement&quot;: &quot;88bb5f3396f9&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:06:27.558Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;The Lean theorem only unfolds wignerCoefficient 5 = [1][2][3][4][5] m_e, a definition. The claim that the BW Wigner term has this coefficient is a physical identification; the narrative proof itself says the step from tr_M(T^2) to [5]_q! m_e is missing and the cited conjecture does not supply it.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

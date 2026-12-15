@@ -387,6 +387,24 @@
       &quot;reviewed_sha&quot;: &quot;06a3439cc5ff0cdc91182a4199f03868f80ab9b8&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;lean.ref is a def: markov_trace_factorization is defined as the product of (z a_i + b_i), and markov_trace_factorization_mul is fold algebra. The md claim that this product equals tr_M of the grouped nuclear word is not encoded. Over R with q &gt; 1 though the identity is algebraic.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;38f383009c25&quot;,
+        &quot;ts&quot;: &quot;6845559be346&quot;,
+        &quot;lean&quot;: &quot;ea5d5d97da46&quot;,
+        &quot;lean_statement&quot;: &quot;bed2bcd00e84&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:56:53.175Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;tr_chainWord proves, for every genuine Ocneanu/Markov trace (tower of subalgebras, cyclicity, tr 1 = 1, Markov stabilisation tr(a g_n)=z tr a for a in H_n) over any CommRing, that tr((a_n g_n + b_n)...(a_{n+k-1} g_{n+k-1} + b_{n+k-1})) = prod (a_i z + b_i): the boxed theorem with (a_i,b_i) the reduced coefficients. Ref moved from the R_q = Z[q^+-1] specialisation, which cannot hold z = q^3/(q^2+1) or the 1/2 coefficients. The trailing asymptotic paragraph (ratio -&gt; 1/(1-q^-1) ~ 10.09) is not backed by Lean or the proof.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

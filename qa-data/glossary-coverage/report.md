@@ -1,6 +1,6 @@
 # Glossary coverage QA
 
-Commit `e9b83dcc688a`. Advisory: a gap is a warning, never a publish block.
+Commit `6fcf4f721eb9`. Advisory: a gap is a warning, never a publish block.
 
 ## fothleitner2003-quaternionic-flags
 
@@ -85,10 +85,10 @@ Commit `e9b83dcc688a`. Advisory: a gap is a warning, never a publish block.
 | ... with no glossary entry | 12 |
 | Glossary entries | 603 |
 | ... linking a Lean declaration | 446 |
-| Blocks scanned | 5255 |
-| Blocks with every term linked (pass) | 2715 |
-| Blocks with a gap (warn) | 2019 |
-| Blocks using no listed term (n/a) | 521 |
+| Blocks scanned | 5262 |
+| Blocks with every term linked (pass) | 2718 |
+| Blocks with a gap (warn) | 2021 |
+| Blocks using no listed term (n/a) | 523 |
 
 ### Model terms (physical names): defined in Lean and indexed
 
@@ -96,7 +96,7 @@ Commit `e9b83dcc688a`. Advisory: a gap is a warning, never a publish block.
 |---|---:|---|---|---|
 | baryon | 127 | `def:borromean-baryon` | `qou:QOU.Archimedean.BorromeanBaryon` | unregistered |
 | nucleon | 398 | `def:nucleon-hecke-element` | `qou:NucleonHeckeElement` | linked |
-| proton | 315 | `def:categorical-proton` | `qou:QOU.StandardModel.Particles.protonContent` | linked |
+| proton | 314 | `def:categorical-proton` | `qou:QOU.StandardModel.Particles.protonContent` | linked |
 | electron | 265 | `def:electron-knot` | `qou:QOU.StandardModel.Particles.electronWord` | linked |
 | quark | 263 | `def:quark` | `qou:QOU.StandardModel.Particles.Quark` | linked |
 | neutron | 231 | `def:categorical-neutron` | `qou:QOU.StandardModel.Particles.neutronContent` | linked |
@@ -106,7 +106,7 @@ Commit `e9b83dcc688a`. Advisory: a gap is a warning, never a publish block.
 | nucleus | 168 | `def:stable-nucleus` | `qou:QOU.Torsion.StableNucleus` | linked |
 | muon | 116 | `def:muon` | `qou:QOU.StandardModel.Particles.muonWord` | linked |
 | hadron | 111 | `def:hadron` | `qou:QOU.Hadron` | linked |
-| deuteron | 105 | `def:deuteron` | `qou:QOU.StandardModel.Particles.deuteron` | linked |
+| deuteron | 103 | `def:deuteron` | `qou:QOU.StandardModel.Particles.deuteron` | linked |
 | meson | 83 | `def:categorical-meson` | `qou:QOU.Torsion.CategoricalMeson` | linked |
 | fermion | 71 | `def:fermion-boson-decomposition` | `qou:QOU.Fermion` | linked |
 | antiparticle | 67 | `def:antiparticle` | `qou:QOU.StandardModel.Particles.antiparticleCP` | linked |

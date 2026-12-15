@@ -641,6 +641,23 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T20:15:00.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;85c994b4d891a5975521c1761a995390eb48a623&quot;,
       &quot;evidence&quot;: &quot;Re-read at 85c994b (.md unchanged). The 2026-11-21 status note now says the two moved claims went to rem:lp-dual-stability-confinement-reading, &#39;which records that neither is currently checked&#39;. The 2026-08-08 §7c note is rewritten for the current Lean (LP over R, order x &gt;= 0, in-repo LP duality over R) and says the t_norm / kappa_G record is gone. The Lean module docstring now opens &#39;Until 2026-11-21 the block claimed four things&#39;. lean-direct -DautoImplicit=false -s 65536 on lp_dual_stability.lean: exit 0; #print axioms for lp_dual_stability, stable_of_feasible, count_of_feasible, primalObj_opSelCost, dualObj_opSelRhs: propext, Classical.choice, Quot.sound. No instance.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1a83ce37bd82&quot;,
+        &quot;ts&quot;: &quot;682e3852a5d3&quot;,
+        &quot;lean&quot;: &quot;61496f60ec99&quot;,
+        &quot;lean_statement&quot;: &quot;d519863cf107&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-nuclear-b1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:16.559Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
+      &quot;evidence&quot;: &quot;lean/QOU/Confinement/lp_dual_stability.lean:126 lp_dual_stability: at PrimalOptimal of the standard-form LP, G x &gt;= 0 per channel, sum x = n, and exists DualOptimal l with t.x = n*l_last, via sorry-free lp_strong_duality_uncond (Farkas instance discharged); kernel clause is lpStable_radical_invariant :47. Generality k &gt;= 6 channels; n_target is Nat in Lean (minor).&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

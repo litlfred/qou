@@ -242,6 +242,94 @@
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: probe script names, Lean declaration names and the Lean theorem table removed from the prose; the mathematics is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean ref `toffoli_lp_stable` is about the retired convention-C diagonal q + √q − 1 (its own docstring says it \&quot;must not be cited\&quot;). Statement keeps item 3&#39;s bound with κ = λ_max/\\|λ_min\\|while saying the Gram is singular, so the claim is undefined; the proof states its reduction step is open. Exact checks (sympy): (G t)₅ = z² + 2hz + 3h²z² + h³z + h⁴z² ✓; the degree-4 relation ✓; the alternative representative ✓; P₆,₇ + P₇,₆ = q(q−1)²(q+1)²/(2(q²+1)) ✓; positive root of the numerator 0.894480292911 ✓. Warn: the block is a long research log (probe scripts, measurements) inside a proposition&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;586f0e0997c0&quot;,
+        &quot;ts&quot;: &quot;57e9fb92dd06&quot;,
+        &quot;lean&quot;: &quot;033bb989d8e5&quot;,
+        &quot;lean_statement&quot;: &quot;46524342229f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:29.153Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Partial. lean.ref toffoli_all_eight_orderings_cone_pos_of_one_lt proves the eight-ordering cone positivity for every q &gt; 1 over an ordered field, which the narrative now gives as the same 48 positive-coefficient expansions in u = q - 1; the same file proves the radical vector (gramConvDCleared_mul_antisymVec_eq_zero) and the antisymmetry-defect identity. Not in Lean: the amplitude sign analysis of item 1, the eigenvalues and kappa_quot of item 3, the all-proton threshold q_c, and the degree-2 and curve identities of item 4.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;dd5bbb9e2bc2&quot;,
+        &quot;ts&quot;: &quot;8353a7b26f70&quot;,
+        &quot;lean&quot;: &quot;033bb989d8e5&quot;,
+        &quot;lean_statement&quot;: &quot;46524342229f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:37:18.894Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;toffoli_lp_stability (ToffoliTransferAmplitudes.lean:332) plus companions coneRow5_degree_two_relation (:288), coneRow5_allProton_zh, toffoli_zh_curve_relation prove items 1, 3, the q&gt;1 cone positivity and row 5 for q&gt;=9/10 (axioms standard). The statement still asserts unproved claims (toffoli-lp-stability.md item 4): rows 0,2,3 positive for all q&gt;0, rows 1,4 positive for q&gt;=9/10, &#39;feasibility of Gt&gt;=0 holds exactly for q&gt;=q_c&#39;, and the bullet &#39;(Gt)_5 changes sign at q_c&#39; on [1/2,9/10]; the 2026-12-07 author note and the Lean docstring (:330) list these as not formalised.&quot;,
+      &quot;notes&quot;: &quot;Rule 3 not completed: move the all-proton rows 0-4 sign claims, &#39;exactly for q &gt;= q_c&#39; and the q_c sign-change bullet to rem:toffoli-lp-stability-spectrum, or prove them (rows 0-4 are elementary polynomial positivity; q_c needs strict monotonicity of u^5+u^3-u^2+u-1 and a sign change at q=1/2).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5c0460831bf7&quot;,
+        &quot;ts&quot;: &quot;c5c01551c630&quot;,
+        &quot;lean&quot;: &quot;033bb989d8e5&quot;,
+        &quot;lean_statement&quot;: &quot;46524342229f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rr-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T16:32:16.543Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;df06f768d4addf5b42801a4d7923f7d0fecfdbed&quot;,
+      &quot;evidence&quot;: &quot;ToffoliLPStabilityRows.lean: the new rows/threshold/non-monomial theorems are correct and compile with standard axioms (allProtonCone_rows_cleared, allProtonCone_signs, coneRow5_numerator_strictMono, allProtonCone_threshold via IVT on [1/2,9/10], allProtonCone_row5_not_monomial; p(1/4)=-815/1024, p(81/100)&gt;0 checked exactly). But the lean.ref toffoli_lp_stability_statement (ToffoliLPStabilityRows.lean:289-308) keeps only rows 0-4 signs, the q_c threshold and the non-monomial clause: line 306 takes (toffoli_lp_stability_at hq).2 and drops .1, so items 1 (amplitudes, signs, zeros, antisymmetry defect), 2, 3 (v_rad in ker G), the eight-orderings positivity for q&gt;1, the row-5 closed form, strict monotonicity of the numerator, positivity of P77 W_std and P76 on (0,1), the degree-2 relation, the (z,hbar) form and the curve relation are not in the referenced declaration; its docstring (lines 283-287) says the pointwise statement toffoli_lp_stability_at is included, which is false. Fix: make the first conjunct fun q hq =&gt; toffoli_lp_stability_at hq (whole), and add coneRow5_numerator_strictMono, allProtonCone_row5_not_monomial (both parts), coneRow5_degree_two_relation, coneRow5_allProton_zh, toffoli_zh_curve_relation as conjuncts.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5c0460831bf7&quot;,
+        &quot;ts&quot;: &quot;bd0ff90bdfde&quot;,
+        &quot;lean&quot;: &quot;033bb989d8e5&quot;,
+        &quot;lean_statement&quot;: &quot;46524342229f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r3-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:02:58.095Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fd81b4819368dc4c74c03a88db38f44b96880d72&quot;,
+      &quot;evidence&quot;: &quot;ToffoliLPStabilityRows.lean toffoli_lp_stability_statement (compiled at fd81b4819, axioms propext/Classical.choice/Quot.sound) now has a conjunct for every claim of items 1, 2 and 4 except two: item 3 (v_rad in ker G) and the all-eight-orderings cone positivity (item 4) are stated via conjunct (a) about gramConvDCleared and toffoli8NFCleared, hard-coded integer-polynomial tables (ToffoliAllOrderingsConeAndRadical.lean:174, :250) with no Lean theorem identifying them with (q^2+1)^2 gramMatrixZH(q^3/(q^2+1), q-1/q) (= G) and q^3 toffoli8NF (= 8t). The identities are true and not rfl: reviewer scratch proves both over R for q&gt;0 by fin_cases; field_simp; ring. Fix: add the two bridge lemmas and put them (or the restated conjuncts) in the bundle. Minor: item 3 says &#39;for every q&#39;, bundle has q&gt;0; P77 W_std = (q^7+q^3)/(q^4+4q^2+1) only follows from (d) by algebra.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;13ed25fb0a40&quot;,
+        &quot;ts&quot;: &quot;b313f936c004&quot;,
+        &quot;lean&quot;: &quot;033bb989d8e5&quot;,
+        &quot;lean_statement&quot;: &quot;46524342229f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r4-vol56-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:27:47.932Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b74384d35bf9d40a89e8b41c55927ca16b2c2d71&quot;,
+      &quot;evidence&quot;: &quot;r4 review of fix round 3 (diff 60d341a66..b74384d35). ToffoliLPStabilityRows.lean:88 gramConvDCleared_eq_gramMatrixZH and :131 toffoli8NFCleared_eq_toffoli8NF (CommRing, unit witnesses q*qi=1, (q^2+1)*di=1) identify the cleared tables with (q^2+1)^2 G and q^3*8t; :187 gramMatrixZH_mul_antisymVec_eq_zero (item 3, G v_rad=0, q!=0) and :309 gramMatrixZH_toffoli8NF_pos_of_one_lt (item 4, all 8 orderings, q&gt;1) are stated for gramMatrixZH/toffoli8NF themselves; both are conjuncts 10-11 of toffoli_lp_stability_statement via toffoli_lp_stability_bridges. gramMatrixZH checked against an independent H_3 Hecke/Markov-trace computation (all 36 entries equal). Scratch: G applied to unscaled v_rad=(1,-1/q,-1/q,1/q^2,1/q^2,-1/q^3) is 0 for q!=0 follows from the bundle. Item 3 narrative now q!=0, matches. Proof Parts 3-4 explain the clearing. File compiles in private overlay; #print axioms bundle and all new decls = [propext, Classical.choice, Quot.sound]. maxHeartbeats 400000 scoped with &#39;in&#39; on the statement only, commented; without it elaboration times out at line 695 (verified); qou-lean-rules.md has no rule against it. Every statement item now has a conjunct about G and t.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

@@ -2,14 +2,12 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "proof-no-placeholder-stub",
  "family": "proof-integrity",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 224
+  "pass": 50
  },
  "stale": 0,
  "by_reviewer": {
-  "script:pass": 177,
-  "script:n/a": 86,
-  "agent:pass": 47
+  "agent:pass": 50
  }
 }

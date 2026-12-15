@@ -157,6 +157,114 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;evidence&quot;: &quot;S↔L: the .ts ref `QOU.ParticleInteractions.ConfinementSDP` names no declaration in the sibling, which has class `ConfinementSDPData` and `confinement_sdp`. The library theorem is `QOU.Interactions.ConfinementSDP` (Interactions/ConfinementSDP.lean:207), so the ref and the sibling differ. Both are self-assuming. Sibling lean:40-41: field `strong_duality : (∃ Φ, PosDef Φ ∧ Feasible Φ) → primalOpt = nTarget * y0Star` is projected (lean:56). Library: `exact hi.strong_duality` from the supplied `HasConfinementSDPStrongDuality` (l.219), and l.233-236 shows Slater is freely dischargeable. PosDef/Feasible are abstract, so none of the primal constraints or the dual inequality (md:9-23) are encoded, and neither is complementary slackness. The sibling uses ℝ while the library uses R_q. S↔P: the standard Slater ⇒ conic-duality sketch is sound, and the stated dual matches the primal because the 2×2 pair PSD constraints are implied by Φ ⪰ 0 when they are principal minors. The prf does not establish Slater (\&quot;available at generic q where |q+q⁻¹|&gt;0\&quot;, prf:16), though Φ₀ = (n_target/N)·I works when n_target &gt; 0. prf:30-32 says the Lean step is \&quot;deferred there via `sorry`\&quot;, which is false: there is no sorry in either Lean file.&quot;,
       &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d7b77dbd94ec&quot;,
+        &quot;ts&quot;: &quot;90c7aa3dc9cb&quot;,
+        &quot;lean&quot;: &quot;1cf507f01fa7&quot;,
+        &quot;lean_statement&quot;: &quot;9fe56a9da2c1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:59:48.522Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Lean carries strong duality as a structure field of ConfinementSDPData (claim-carrying context) plus one 2x2 example; conic/Slater duality is not in Mathlib. Narrative cites Boyd-Vandenberghe.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;716a9062a226&quot;,
+        &quot;ts&quot;: &quot;84335ade05b3&quot;,
+        &quot;lean&quot;: &quot;86ffd653c619&quot;,
+        &quot;lean_statement&quot;: &quot;43517d35cefe&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-b4-indep-review-2026-12-14a&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:28:37.765Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7ff6907b8039a6acfa5c25e354ac213cd2ce86e5&quot;,
+      &quot;evidence&quot;: &quot;confinement-sdp.lean confinement_sdp_optimal_pair compiles, axioms propext/choice/Quot.sound; hyps are data only (T symmetric, π PSD, nT&gt;0, N&gt;0); conclusion covers primal items 1-3 + optimality, dual (y0,0,0) optimality over all (y,yλ≥0,Zi⪰0), strong duality, Φ*(T-y0 I)=0; proof.md steps 1-5 match (step 3 = slaterSeparation_real, step 5 = mul_eq_zero_of_trace_mul_eq_zero).&quot;,
+      &quot;notes&quot;: &quot;Minor: .ts:41 caveat 2026-12-07 (&#39;complementary slackness ... not stated as separate theorems&#39;) is now stale; .ts lean.validation not_checked left in place.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;716a9062a226&quot;,
+        &quot;ts&quot;: &quot;baaee527e46b&quot;,
+        &quot;lean&quot;: &quot;a19bf51f5648&quot;,
+        &quot;lean_statement&quot;: &quot;34631315c4e7&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-b4-indep-review-2026-12-14e&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:53:22.180Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;156644415cb344c47af7f75aabcb03a74a090aaa&quot;,
+      &quot;evidence&quot;: &quot;confinement-sdp.md:31 claims (in the italic statement) that items 1-2 are implied by Phi&gt;=0 for EVERY Phi and that dropping them leaves the primal optimum unchanged; confinement-sdp.lean:261-263,341-344 states optimality only over Phi satisfying items 1-2 as hypotheses, and no declaration proves 0&lt;=tr(pi Phi) for PSD pi,Phi (item-1 implication). Item-2 implication exists only as the side lemma endPSD_adjoint_conj (l.234), not in the referenced decl. Rest faithful: compiles, axioms propext/Classical.choice/Quot.sound, End/trace/adjoint formulation matches matrix statement (P_i generalised to arbitrary maps), primal/dual optimality, strong duality, CS all proved; narrative steps 2-6 explanatory and match Lean.&quot;,
+      &quot;notes&quot;: &quot;Fix: drop the two unused hypotheses (proof already ignores them, l.299 &#39;fun Phi hPhi _ _ htr&#39;) from the optimality clause, and add a conjunct/lemma forall Phi, EndPSD Phi -&gt; forall l, 0 &lt;= endPair (pi l) Phi (trace_mul_comm + endPair_eq_sum on Phi&#39;s eigenbasis); or move md:31 to a remark.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;65cf0daf711d&quot;,
+        &quot;ts&quot;: &quot;baaee527e46b&quot;,
+        &quot;lean&quot;: &quot;a19bf51f5648&quot;,
+        &quot;lean_statement&quot;: &quot;34631315c4e7&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-b4-indep-review-2026-12-14f&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:54:14.431Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;156644415cb344c47af7f75aabcb03a74a090aaa&quot;,
+      &quot;evidence&quot;: &quot;Statement now faithful: md no longer claims items 1-2 follow from Phi&gt;=0; confinement_sdp_optimal_pair (lean:332) compiles, axioms propext/Classical.choice/Quot.sound, proves primal feasibility+optimality (over Phi with items 1-3), dual feasibility of (y0,0,0) and optimality, strong duality, Phi*(T-y0 I)=0; P_i generalised to arbitrary linear maps. Proof steps 2-6 explain and match the Lean. But proof step 1 (confinement-sdp-proof.md:3, inside the proof, not Remarks) still asserts &#39;Items 1 and 2 follow from Phi&gt;=0 ... the trace pairing of two PSD matrices is non-negative&#39; for general Phi; the decl does not prove this (optimality takes items 1-2 as hypotheses and ignores them, lean:299 &#39;fun Phi hPhi _ _ htr&#39;); no End-form lemma 0&lt;=endPair(pi l) Phi for PSD Phi exists.&quot;,
+      &quot;notes&quot;: &quot;Same unformalized claim moved from statement into proof step 1. Fix: reduce step 1 to &#39;step 3 uses only Phi&gt;=0 and item 3 (items 1-2 are not needed)&#39;, leaving the implication to the Remarks; or prove it in Lean.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;65cf0daf711d&quot;,
+        &quot;ts&quot;: &quot;baaee527e46b&quot;,
+        &quot;lean&quot;: &quot;a19bf51f5648&quot;,
+        &quot;lean_statement&quot;: &quot;34631315c4e7&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-b4-indep-review-2026-12-14g&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:55:04.716Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;156644415cb344c47af7f75aabcb03a74a090aaa&quot;,
+      &quot;evidence&quot;: &quot;Lean compiles; confinement_sdp_optimal_pair axioms = propext, Classical.choice, Quot.sound. Statement items (attainment, strong duality, CS, dual form y_l*=0,Z_i*=0) and proof steps 1,2,4,5,6 match the Lean (step 1 matches the unused hypotheses in the optimality branch; step 4 matches hS.2 v with adjoint rewrite). Remaining gap: proof step 3 asserts &#39;items 1 to 3 hold&#39; for Phi* but explains only items 1 and 3; item 2 (P_i^T Phi* P_i PSD) has no narrative reason, while the Lean proves it by a dedicated step, endPSD_adjoint_conj hPhis (P i) (compression of a PSD operator is PSD). Fix: one sentence in step 3, e.g. x^T P_i^T Phi* P_i x = n_target (v^T P_i x)^2 &gt;= 0.&quot;,
+      &quot;notes&quot;: &quot;Earlier Phi&gt;=0 =&gt; items 1-2 issue resolved; one narrative step missing for item 2 of Phi*.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;65cf0daf711d&quot;,
+        &quot;ts&quot;: &quot;baaee527e46b&quot;,
+        &quot;lean&quot;: &quot;a19bf51f5648&quot;,
+        &quot;lean_statement&quot;: &quot;34631315c4e7&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-b4-indep-review-2026-12-14h&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:55:41.513Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;156644415cb344c47af7f75aabcb03a74a090aaa&quot;,
+      &quot;evidence&quot;: &quot;Re-checked whole block against QOU.ParticleInteractions.confinement_sdp_optimal_pair (via _of_finrank). Statement: attainment, dual form (y0*,0,0), strong duality, CS Phi*(T-y0 I)=0 all in the conclusion; P_i arbitrary maps and Lambda/iota fintypes generalise the statement. Proof steps 1-6 match: step 1 = unused hypotheses in optimality branch; step 2 = endPair_eq_sum/inner_apply_eq_sum; step 3 items 1,3 = hPair, item 2 now justified (nT (v^T P_i u)^2 &gt;= 0, the content of endPSD_adjoint_conj), comparison = sum_le_sum with hmin; step 4 = hquad and hS.2 v with adjoint rewrite; step 6 = ext with hT symmetry. Remarks excluded.&quot;,
+      &quot;notes&quot;: &quot;Step-3 item-2 gap closed; no remaining mismatch.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

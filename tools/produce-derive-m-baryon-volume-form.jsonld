@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-derive-m-baryon-volume-form",
       "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/derive_m_baryon_volume_form.py`, which writes `computations/codata-masses.witness.json`, `computations/m-baryon-volume-form.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/figure-8-muon-mass-cross-check.ts`, `folio/quantum-observable-universe/mass-theory/borromean-baryon-mass-formula.ts`, `folio/quantum-observable-universe/mass-theory/delta-skein-substrate-identity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/derive_m_baryon_volume_form.py`, which writes `computations/codata-masses.witness.json`, `computations/m-baryon-volume-form.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/borromean-baryon-mass-formula.ts`, `folio/quantum-observable-universe/mass-theory/delta-skein-substrate-identity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

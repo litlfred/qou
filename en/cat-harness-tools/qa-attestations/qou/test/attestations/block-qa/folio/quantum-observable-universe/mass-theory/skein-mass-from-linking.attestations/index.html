@@ -311,6 +311,54 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6c2660f1191d&quot;,
+        &quot;ts&quot;: &quot;bc66361ff2a2&quot;,
+        &quot;lean&quot;: &quot;e86b34c88fc9&quot;,
+        &quot;lean_statement&quot;: &quot;2252e140b246&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-qz-drain-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:37:05.122Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The bookkeeping agrees: skein_mass_from_linking_of_resolution takes (T) as hT : H = Q L_Hopf + sum K_i in a real module M, (L) as mass : M -&gt;l[R] R, (V) as hV, and rewrites; skein_mass_torus_constituents is the torus case. Two gaps against the narrative proof: (1) Q is an arbitrary real in Lean, while the statement says Q(q) in Z[q^(+-1)] and the proof&#39;s first paragraph is spent proving that (products of +-1 and +-(q - q^-1) along branches); nothing in Lean ties Q to a Laurent polynomial. (2) The proof stresses (L) is linearity only along the terminal resolution, not a global functional; in Lean (L) is a global linear map on M (harmless for an arbitrary M, but if M is the skein module this is the global relation the proof rules out). Fix: take Q = (LaurentPolynomial.eval q) P for P : Z[T;T^-1] (or a hypothesis of that form) and replace mass : M -&gt;l R by additivity/homogeneity on the terms of hT only, or say in the narrative which reading the Lean uses.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b3a9aa50ec03&quot;,
+        &quot;ts&quot;: &quot;55abaa748bb0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:34:11.614Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;51955dbf0c73e5d987b56e22501174a8d663541e&quot;,
+      &quot;evidence&quot;: &quot;Statement with (T),(L),(V) (skein-mass-from-linking.md) = lean/BraidKnotOctonion/skein_mass_from_linking.lean:165 skein_mass_from_linking_of_resolution (M real module, mass linear map, hT, hV, hbarQ q = 1-q^-1); compiled, axioms standard. Proof is the linearity bookkeeping the Lean does (map_add/map_smul/map_sum). Q in Z[q^±1], torus-knot case and the restriction of (L) moved to rem:skein-mass-linking-coefficient. Nit: module docstring lines 6-102 still describe the older def-only disposition.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b3a9aa50ec03&quot;,
+        &quot;ts&quot;: &quot;55abaa748bb0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rr-vol4a-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T16:27:22.571Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f03c166e2fdaef35e7e676d1192788aa0812f410&quot;,
+      &quot;evidence&quot;: &quot;round 2: only the Lean module/def docstrings changed (skein_mass_from_linking.lean:69-109,128-130), now describing (T),(L),(V) and skein_mass_from_linking_of_resolution; file compiles lean-direct, lean.ref axioms propext/choice/Quot.sound; statement and proof unchanged&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

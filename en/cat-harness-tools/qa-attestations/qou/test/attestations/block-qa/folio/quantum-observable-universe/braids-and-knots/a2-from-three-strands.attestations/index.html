@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-ghgrniepq.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-ghgrniepq","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/a2-from-three-strands&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:22:35.606Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:37.735Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Scope banner &#39;this is NOT the A_2 = sl_3 of flavour SU(3)&#39; and the withdrawn-formula note are load-bearing disambiguation / honest retraction; substantive.&quot;,
+      &quot;notes&quot;: &quot;Flags (not edited): (1) 7a divergence: generators named T_1, T_2 rather than sigma_i; (2) math error in item 3: parenthetical &#39;that is, 120 deg between a root and its negative&#39; is wrong - a root and its negative are 180 deg apart; 120 deg is the angle between the two simple roots. Proposed fix: &#39;adjacent roots are pi/3 apart; the two simple roots meet at 2pi/3&#39;.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:37.776Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no rhetorical-pivot construction present in context.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:37.820Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no load-bearing em-dash construction present in context.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:37.867Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no compulsive-triple construction present in context.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:37.912Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no closing-aphorism construction present in context.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:37.957Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no meta-commentary construction present in context.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:38.001Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no thesis-restatement construction present in context.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:38.045Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no performed-warmth construction present in context.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:38.087Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no superlative-inflation construction present in context.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f024128c8d87&quot;,
+        &quot;ts&quot;: &quot;301c0b99a75b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:19:38.129Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
+      &quot;evidence&quot;: &quot;Agent full-block read; no non-speakable-syntax construction present in context.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e3a2aa16166b&quot;,
+        &quot;ts&quot;: &quot;c06b0e1b8797&quot;,
+        &quot;lean&quot;: &quot;e2fdc78b940d&quot;,
+        &quot;lean_statement&quot;: &quot;0d5d18738b02&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:32.709Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[disagree] Statement (.md:1-3) claims &#39;H_3(q) has Coxeter type A_2, and the associated weight lattice supplies the (I_3, Y) coordinates&#39;, plus item 2 (Cartan from a_ij = -2cos(pi/m_ij)), item 3 root angles 60/120 deg, the weight-lattice paragraph (3 = triangle, 8 = hexagon with multiplicity 2 at origin). Lean a2_from_three_strands (.lean:76) proves only: a 6x6 matrix model L1,L2 satisfying the factored Hecke relation and braid relation (a representation, not a presentation/Coxeter-type statement); &#39;cartan 0 0 = 2 ∧ ... cartan 1 0 = -1&#39; by `decide` on the literal &#39;def cartan := !![2, -1; -1, 2]&#39; (.lean:41, answer baked into the def); norm-2 integer vectors = six roots; the two q-integer identities. Docstring itself says &#39;Readings of angles through cos(pi/m) are not formalised&#39;; the (I_3,Y) weight paragraph and 3/8 weight diagrams are not formalised at all. The narrative proof also cites the wrong Lean: a2-from-three-strands-proof.md:53 &#39;(`cartanMatrix_A2`, `cartan_A2_offdiag`, `serre_exponent_A2`, `root_angle_ratio_A2`)&#39; (WeylInvarianceQDeformation) instead of the ref&#39;d hecke_braid_model / roots_A2 / quantum_killing_A2, and derives the roots by Weyl-orbit while Lean characterises them as Cartan-norm-2 lattice vectors (step not tied). No sorry/axiom in cone (BorromeanNormalForm L1_hecke/L_braid clean). Exposition is a real explanation.&quot;,
+      &quot;notes&quot;: &quot;Proposed fix: Narrow the statement (or a scope line) to what is proved: the Hecke+braid relations have a 6x6 model, Cartan entries, roots = norm-2 vectors, q-Killing entries; mark item 2 cosines/angles and the (I_3,Y) weight paragraph as unformalised. Repoint the proof&#39;s Lean citations to hecke_braid_model, roots_A2, quantum_killing_A2. Missing Lean to make it pass: the weight-coordinate map (1,0),(0,1),(-1,-1) -&gt; (I_3,Y) and the 3⊗3̄ weight multiset (six roots + 0 thrice).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c54426a5a464&quot;,
+        &quot;ts&quot;: &quot;e963ed13532f&quot;,
+        &quot;lean&quot;: &quot;e2fdc78b940d&quot;,
+        &quot;lean_statement&quot;: &quot;0d5d18738b02&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-rereview-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:02:59.779Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d492e6a3e46898bc2ecdfe13c7f96cf13f371a08&quot;,
+      &quot;notes&quot;: &quot;Re-review after statement scoping. Both earlier findings are fixed in d492e6a3e. (1) .md scope now says &#39;The Cartan matrix of item 2 enters the Lean as a definition, so its derivation from m_12 = 3 is part of the cosine input&#39;, which matches &#39;def cartan : Matrix (Fin 2) (Fin 2) ℤ := !![2, -1; -1, 2]&#39; (.lean:41) and &#39;by decide&#39; (.lean:88). (2) The weight paragraph now uses &#39;the quark-count coordinates (λ1, λ2) = (n_u - n_s, n_d - n_s)&#39;. Checked in exact rationals: u, d, s map to (1/2, 1/3), (-1/2, 1/3), (0, -2/3); the 3⊗3̄ differences are six roots plus 0 three times. The &#39;What is machine-checked&#39; paragraph matches the Lean. hec&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9186cece60c0&quot;,
+        &quot;ts&quot;: &quot;e963ed13532f&quot;,
+        &quot;lean&quot;: &quot;e2fdc78b940d&quot;,
+        &quot;lean_statement&quot;: &quot;0d5d18738b02&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-10&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-10T19:03:17.824Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5accae36f3fbbb57cf4ed8d7277892cf81bb0264&quot;,
+      &quot;notes&quot;: &quot;Independent re-review after the rewording (reviewer did not author). Lean unchanged (a2-from-three-strands.lean hash e2fdc78b940d, as at the 2026-12-08 independent pass). The md changes are scope wording only (&#39;used throughout this chapter&#39; -&gt; &#39;of the A_2 weight lattice&#39; / &#39;what later chapters use&#39;; quark-count coordinates -&gt; counts n_i of the fibre basis vectors e_i). a2_from_three_strands still proves exactly what the &#39;What is machine-checked&#39; paragraph lists (6x6 model of the Hecke and braid relations with involutions at q = q^-1, Cartan entries, the six roots as the integer vectors of Cartan norm 2, the quantum Killing entries); the cosine reading, root angles and the weight-lattice paragraph are declared standard inputs (humphreys1990). Narrative proof explains the chain m_12 -&gt; Cartan -&gt; roots -&gt; weights. Not compiled (Lean unchanged since the compiled review).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c0b53443743d&quot;,
+        &quot;ts&quot;: &quot;0f2529d6b183&quot;,
+        &quot;lean&quot;: &quot;e2fdc78b940d&quot;,
+        &quot;lean_statement&quot;: &quot;0d5d18738b02&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14397&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:14:21.558Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2eb62a75dd0d980d63944773b5404c201b515f78&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14397. Only changes (lines 15-26): heading &#39;What is machine-checked&#39; became &#39;What is proved by computation&#39;; &#39;enters the Lean as a definition&#39; became &#39;enters this computation as a definition&#39;; Lie-theory inputs still &#39;stated here as inputs&#39; (the &#39;not formalised&#39; wording moved to .ts authorNotes). The proved list (6x6 model, six roots, quantum Killing entries) and the input list are unchanged, matching QOU.Eightfold.A2.a2_from_three_strands in a2-from-three-strands.lean. Earlier pass carries over.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

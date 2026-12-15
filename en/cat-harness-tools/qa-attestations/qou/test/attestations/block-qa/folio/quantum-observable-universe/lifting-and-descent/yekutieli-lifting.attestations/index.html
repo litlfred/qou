@@ -136,6 +136,23 @@
         &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
         &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6afd50a52645&quot;,
+        &quot;ts&quot;: &quot;76424303f1b4&quot;,
+        &quot;lean&quot;: &quot;ce2e34551e44&quot;,
+        &quot;lean_statement&quot;: &quot;1ed37e8b5662&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:vbjg-bni2-tranche3-2026-11-28&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-28T22:55:41.724Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cce1e95fb1c82fd7b53a90bfc879ec6e6360818d&quot;,
+      &quot;notes&quot;: &quot;Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3).&quot;
     }
   ],
   &quot;voice-scholarly-default&quot;: [
@@ -296,6 +313,41 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;082a046e7c00&quot;,
+        &quot;ts&quot;: &quot;e9d1ef58342d&quot;,
+        &quot;lean&quot;: &quot;edc382f19170&quot;,
+        &quot;lean_statement&quot;: &quot;3c4f41ba2965&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T22:00:13.943Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[sidecar review 2026-11-15, issue #8030] `lean.ref` `QOU.YekutieliLifting` is a `structure` whose fields are the lifting criterion (`lift_of_vanishing`, `no_lift_of_nonzero`) and `persistence`; nothing is proved about the brane tower. `perpetual_obstruction` is an induction on the `persistence` field (honestly re-scoped 2026-11-15). S↔P: Step 2 says lift automorphisms are \&quot;parameterised by the abelian sheaf 𝓑 of quantum characteristic classes\&quot;, conflating the band 𝓑 with classes (which are elements of H²(𝓑), not sections of 𝓑); Step 3 says the obstruction cocycle \&quot;classifies the 𝓑-torsor structure on the set of lifts\&quot;, but torsors are classified in H¹; together with the gerbe language this is the same H² vs H³ degree question as prop:quantum-characteristic-classes-exists. The md&#39;s closing paragraph (H²(M,𝒪^×) ≅ H³(M,ℤ) = 0 on a closed surface, via the exponential sequence with H²(M,𝒪) = H³(M,𝒪) = 0) is correct, and it …&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;df98aa86ad0e&quot;,
+        &quot;ts&quot;: &quot;34fb18171da1&quot;,
+        &quot;lean&quot;: &quot;9c30ddc1df51&quot;,
+        &quot;lean_statement&quot;: &quot;1ed37e8b5662&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qou-snrz-drain-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:06:42.164Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57e6581303dbe0058fbddc7315963de74147d313&quot;,
+      &quot;evidence&quot;: &quot;Read statement, prf:yekutieli-lifting and yekutieli-lifting.lean. lift_iff is the group-level criterion (obstructionClass = 1 iff a lift exists) for a tower of central extensions; perpetual_obstruction and no_lift_of_persistent are the persistence induction with persistence as hypothesis, as the statement says. The gerbe-level form rests on the cited [yekutieli2010, Thm 4.17]; the gerbe hypothesis and the vanishing of H^2(M,O^x) on a closed surface are argued in the narrative and named there as not formalised.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

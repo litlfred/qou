@@ -308,6 +308,44 @@
       &quot;evidence&quot;: &quot;Verified: binom(5,3)=10, decuplet weight table standard, N=2 symmetric channel dim 4.&quot;,
       &quot;notes&quot;: &quot;Minor: symmetriser written e_(3)=sum T_sigma without q-weights (q-symmetriser usually sum q^l(sigma) T_sigma); left to Lean/formal siblings.&quot;
     }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7b13e40cc444&quot;,
+        &quot;ts&quot;: &quot;3449e6c35b6c&quot;,
+        &quot;lean&quot;: &quot;6b99794195cd&quot;,
+        &quot;lean_statement&quot;: &quot;48bace0b9fcf&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:38.594Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[disagree] Ref proves &#39;weylDimSym 3 = 10 ∧ weylDimMixed 3 = 8 ∧ weylDimAlt 3 = 1 ∧ 3^3 = ...&#39; by `decide`, with &#39;def weylDimSym (N) := (N + 2).choose 3&#39; (:84): binomial arithmetic on definitions that encode the hook-content answer. The headline (.md:1-4) says the decuplet &#39;is realized by the Borromean baryon ... with symmetric quark content&#39; — not formalised, and the body itself says the Borromean topology &#39;does not select&#39; the channel. The Hecke symmetriser argument of the proof (T_i e_(3) = q e_(3), e_(3)^2 = c e_(3), c = (1+q^2)(1+q^2+q^4)) has no Lean. The genuine Lean the proof cites does exist and is sound: SymmetricChannelDimension.decuplet_dim/quadruplet_dim (finrank of degree-3 forms via stars-and-bars) and HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10 (q-dim identity, Ocneanu normalisation needs [3]_q ≠ 0, which the .md&#39;s &#39;for every q ≠ 0&#39; omits) — but neither is the ref. Minor .md slip: &#39;(10.6690 + 2 × 8.2641 + 1 = 28.1973 = [3]_{q0}^3)&#39; is given as the w-normalisation but these are dim_q values, not w_lambda.&quot;,
+      &quot;notes&quot;: &quot;Proposed fix: Repoint lean.ref to QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10 (or SymmetricChannelDimension.decuplet_dim) and narrow the headline to &#39;the symmetric channel has dimension 10 with the listed weights; the Borromean baryon is a consistent (not selecting) carrier&#39;. Add a Lean lemma for the Hecke symmetriser (T_i e = q e, e^2 = c e). State the [3]_q ≠ 0 hypothesis for the Ocneanu normalisation.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bed609671390&quot;,
+        &quot;ts&quot;: &quot;56598f41be35&quot;,
+        &quot;lean&quot;: &quot;3c041807302a&quot;,
+        &quot;lean_statement&quot;: &quot;edd1ad09d4a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-rereview-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:03:05.363Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d492e6a3e46898bc2ecdfe13c7f96cf13f371a08&quot;,
+      &quot;notes&quot;: &quot;Re-review after statement scoping. The earlier hypothesis mismatch is fixed. The .md now reads &#39;Over any field, for q ≠ 0 with [3]_q ≠ 0, the quantum dimensions ... satisfy the identity&#39;, matching &#39;(hq : q ≠ 0) (hb3 : qBracket3 q ≠ 0)&#39; at :299. The headline (dim 10 at dim V = 3, dim 4 at dim V = 2, ten distinct weights, Borromean = carrier not selector) is backed as follows. The 10 and 4 are finrank of MvPolynomial.homogeneousSubmodule (Fin 3/Fin 2) K 3 (:300-301), genuine. Distinct weights: decuplet_weights_nodup (OctetWeightDegeneracy.lean:89, decide on a literal list); I recomputed the list from the monomials u^a d^b s^c and&quot;
+    }
   ]
 }</pre></dd>
 </dl>

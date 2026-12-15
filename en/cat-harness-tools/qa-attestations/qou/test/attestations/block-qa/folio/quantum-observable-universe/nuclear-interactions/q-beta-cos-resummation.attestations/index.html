@@ -241,6 +241,23 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T19:30:00.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;da84b0638b865e5ad2fb78f8eb09caff44827982&quot;,
       &quot;evidence&quot;: &quot;Full read of the .md (unchanged since 2026-11-15) and the .ts at da84b06 (change since the last review: uses[] edge to conj:q-beta-spectral-bridge dropped, with a comment; uses[] is now empty). The .md does not cite the bridge; the conditional input (the posited spectrum of M_β on V_(2,1)) is carried as the Lean class TransferMatrixEigenphase. The .md and Lean now agree in scope: both are conditional on the posited eigenphase, and the .md says the cosine is &#39;the definition being tested&#39;. The main theorem `q_beta_cos_resummation` (.lean:404-408) is one rewrite of the class field trace_eq, so the displayed &#39;½tr = cos α&#39; is assumed (as trace) rather than derived from the spectrum; for a 2×2 block this is equivalent. The contraction lemma is genuine. Downgraded from the earlier fail/major because the CODATA comparison the earlier evidence cited is no longer in the proposition block.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9647b9617005&quot;,
+        &quot;ts&quot;: &quot;db95268dd09c&quot;,
+        &quot;lean&quot;: &quot;fd2a8578aa19&quot;,
+        &quot;lean_statement&quot;: &quot;d2f70bb0296c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-nuclear-b1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:25.930Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
+      &quot;evidence&quot;: &quot;q-beta-cos-resummation.lean:513 q_beta_cos_resummation (formA*(tr M/2) = formA*cos alpha under class TransferMatrixEigenphase: tr=2cos alpha, det=1) matches the conditional trace identity; contraction :526 and bar defect markovZD_bar_ne :167, eigenphase_bar_even_sum :183, eigenphase_not_bar_odd :195 match the proof. Note: the class has no instance (only a circular rotation witness), and the narrative proof correctly states the posit as an open input; the ref decl itself is a one-line restatement of the class field.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

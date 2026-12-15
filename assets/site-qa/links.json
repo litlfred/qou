@@ -1,31 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 93615,
+ "pages": 100404,
  "unresolved": [
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
-  },
   {
    "page": "ar/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
@@ -57,22 +33,6 @@
   {
    "page": "en/python-api/qou_substrate/particles.html",
    "href": "../lean/qou/m/BraidKnotOctonion.BraidGroupNStrand/#QOU.BraidKnot.borromeanBraidWord3"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../q-geometric-langlands/modular-s-transform-q-q-tilde.md"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../q-geometric-langlands/q-oper.md"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
@@ -155,30 +115,6 @@
    "href": "../mass-theory/kashaev-volume-conjecture.md"
   },
   {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
-  },
-  {
    "page": "es/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -193,30 +129,6 @@
   {
    "page": "es/speculative-open-problems/index.html",
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
    "page": "fr/speculative-open-problems/index.html",
@@ -241,30 +153,6 @@
   {
    "page": "index.html",
    "href": "decisions/"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
    "page": "ru/speculative-open-problems/index.html",
@@ -368,11 +256,11 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure/index.html",
-   "href": "../../../../../en/quantum-observable-universe/p-from-braid-mirror.md"
+   "href": "../../../../../en/mass-endomorphism/t-from-trace-cyclicity.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure/index.html",
-   "href": "../../../../../en/quantum-observable-universe/t-from-trace-cyclicity.md"
+   "href": "../../../../../en/quantum-observable-universe/p-from-braid-mirror.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion/index.html",
@@ -495,14 +383,6 @@
    "href": "../../../../../en/lean/QOU/MassTheory/MuonQuantumVolume.lean"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
-   "href": "../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
-   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-n-v-leading-order-derivation/index.html",
    "href": "../../../../../en/quantum-observable-universe/n-v-bring-action.md"
   },
@@ -536,7 +416,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
-   "href": "../../../../../en/nuclear-interactions/t-from-trace-cyclicity.md"
+   "href": "../../../../../en/mass-endomorphism/t-from-trace-cyclicity.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation/index.html",
@@ -545,10 +425,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification/index.html",
    "href": "../../../../../en/mass-theory/dim-master-pentagon.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification/index.html",
-   "href": "../../../../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-plancherel-term-7-formulation/index.html",
@@ -568,7 +444,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference/index.html",
-   "href": "../../../../../en/quantum-observable-universe/t-beta-markov-frobenius-collapse.md"
+   "href": "../../../../../en/mass-endomorphism/t-beta-markov-frobenius-collapse.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-q-beta-radius-of-convergence-gate/index.html",
@@ -712,11 +588,11 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prf-borromean-h4-categorical-derivation/index.html",
-   "href": "../../../../../en/quantum-observable-universe/borromean-markov-trace-closed-form.md"
+   "href": "../../../../../en/mass-endomorphism/borromean-markov-trace-closed-form.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prf-borromean-h4-categorical-derivation/index.html",
-   "href": "../../../../../en/quantum-observable-universe/h3-markov-wenzl-weights.md"
+   "href": "../../../../../en/mass-endomorphism/h3-markov-wenzl-weights.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prf-flavor-mass-splitting-bound/index.html",
@@ -836,19 +712,27 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net/index.html",
+   "href": "../../../../../en/mass-theory/borromean-quark.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net/index.html",
+   "href": "../../../../../en/mass-theory/borromean-quark.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net/index.html",
    "href": "../../../../../en/nuclear-interactions/neutron-qvalue-symbolic.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net/index.html",
-   "href": "../../../../../en/predicted-spectra/borromean-quark.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net/index.html",
-   "href": "../../../../../en/predicted-spectra/borromean-quark.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-even-strand-generation/index.html",
    "href": "../../../../../en/quantum-observable-universe/hecke-sign-channel-is-fermi.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit/index.html",
+   "href": "../../../../../en/quantum-observable-universe/site-packed-charge.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit/index.html",
+   "href": "../../../../../en/quantum-observable-universe/uniform-sphere-fcc-charge.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-figure-eight-reeb-rotation/index.html",
@@ -1124,10 +1008,6 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/braids-and-knots/markov-axioms-primitive.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/eightfold-way/eightfold-open-problems.md"
   },
   {
@@ -1156,7 +1036,15 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../en/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../en/mass-endomorphism/h3-markov-wenzl-weights.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
@@ -1165,14 +1053,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/mass-theory/borromean-markov-trace-closed-form.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/mass-theory/h3-markov-wenzl-weights.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
@@ -1212,15 +1092,15 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/q-geometric-langlands/q-oper.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-register.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/quantum-observable-universes/categorical-reeb-derivation.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../en/quantum-observable-universes/markov-axioms-primitive.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
@@ -1244,7 +1124,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-borromean-h4-categorical-derivation-context/index.html",
-   "href": "../../../../../en/quantum-observable-universe/h3-markov-wenzl-weights.md"
+   "href": "../../../../../en/mass-endomorphism/h3-markov-wenzl-weights.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-borromean-h4-categorical-derivation-context/index.html",
@@ -1252,7 +1132,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-brings-q-hyperbolic-geometry/index.html",
-   "href": "../../../../../en/mass-theory/jackson-q-bessel-contiguity-recurrence.md"
+   "href": "../../../../../en/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-calibration-inputs/index.html",
@@ -1284,11 +1164,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit/index.html",
-   "href": "../../../../../en/mass-theory/q-gaussian-obstruction-at-q0.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
-   "href": "../../../../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "href": "../../../../../en/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
@@ -1297,6 +1173,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
    "href": "../../../../../en/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
+   "href": "../../../../../en/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
@@ -1392,11 +1272,11 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-h3-markov-wenzl-weights-context/index.html",
-   "href": "../../../../../en/models-of-qous/symmetric-point-resolution-loss.md"
+   "href": "../../../../../en/mass-theory/borromean-h4-categorical-derivation.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-h3-markov-wenzl-weights-context/index.html",
-   "href": "../../../../../en/quantum-observable-universe/borromean-h4-categorical-derivation.md"
+   "href": "../../../../../en/models-of-qous/symmetric-point-resolution-loss.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-homological-shell-condensation-interpretation/index.html",
@@ -1456,7 +1336,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-isospin-mass-split-em-localisation/index.html",
-   "href": "../../../../../en/quantum-observable-universe/chirality-dual-space-derivation.md"
+   "href": "../../../../../en/mass-endomorphism/chirality-dual-space-derivation.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-isospin-mass-split-em-localisation/index.html",
@@ -1472,11 +1352,11 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-k12-barrier-bypass/index.html",
-   "href": "../../../../../en/mass-endomorphism/homological-shell-condensation.md"
+   "href": "../../../../../en/braids-and-knots/hoefsmit-seminormal-form.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-k12-barrier-bypass/index.html",
-   "href": "../../../../../en/mass-theory/hoefsmit-seminormal-form.md"
+   "href": "../../../../../en/mass-endomorphism/homological-shell-condensation.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-kashaev-volume-density/index.html",
@@ -1521,10 +1401,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-phi-n-global-section/index.html",
    "href": "../../../../../en/quantum-observable-universe/homological-shell-condensation.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-phi-q-aj-machinery-identification-details/index.html",
-   "href": "../../../../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-phi-q-tower-jsj-bridge/index.html",
@@ -1576,15 +1452,15 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-quantum-bloch-group-framework-connection/index.html",
-   "href": "../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md"
+   "href": "../../../../../en/mass-theory/borromean-bloch-group-element.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-quantum-bloch-group-framework-connection/index.html",
-   "href": "../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md"
+   "href": "../../../../../en/mass-theory/borromean-bloch-group-element.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-quantum-bloch-group-framework-connection/index.html",
-   "href": "../../../../../en/quantum-observable-universe/rho-k-graded-expansion.md"
+   "href": "../../../../../en/mass-theory/rho-k-graded-expansion.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-recomputed-low-isotope-mass-table/index.html",
@@ -1680,10 +1556,6 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table3-data/index.html",
-   "href": "../../../../../en/braids-and-knots/markov-axioms-primitive.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table3-data/index.html",
    "href": "../../../../../en/mass-theory/plancherel-term-7-formulation.md"
   },
   {
@@ -1701,6 +1573,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table3-data/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-collisions.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table3-data/index.html",
+   "href": "../../../../../en/quantum-observable-universes/markov-axioms-primitive.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table4-data/index.html",
@@ -1725,30 +1601,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table7-data/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-collisions.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
    "page": "zh/speculative-open-problems/index.html",

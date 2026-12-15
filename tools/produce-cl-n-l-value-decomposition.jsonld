@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-cl-n-l-value-decomposition",
       "title": "Produce cl-n-l-value-decomposition.witness.json",
-      "description": "Run the computation `computations/cl_n_l_value_decomposition.py`, which writes `computations/cl-n-l-value-decomposition.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/q-geometric-langlands/cyclotomic-l-value-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/cl_n_l_value_decomposition.py`, which writes `computations/cl-n-l-value-decomposition.witness.json`. Wired from 1 content block(s): `folio/speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

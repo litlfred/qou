@@ -227,6 +227,24 @@
       &quot;reviewed_sha&quot;: &quot;677b0a1284456bd582792110bdc22f48ab47322d&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Re-read 2026-11-17. plancherel_via_recipe concludes &#39;some d_i y_i != 0&#39; from ctx.normalization, a context field that is the md identity sum d_l y_l = 1. The identity (tr_M(1) = 1 plus the Wedderburn expansion) is assumed; the Lean proves a weaker consequence of it.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4d2ef93e6612&quot;,
+        &quot;ts&quot;: &quot;d8808404fcad&quot;,
+        &quot;lean&quot;: &quot;3ebcfee827ee&quot;,
+        &quot;lean_statement&quot;: &quot;d716334ac753&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-qz-drain-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:46.843Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;The lean.ref QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe (over R) proves (a) sum_i d_i * (s_i/Z) = 1 for arbitrary data with Z = sum d_j s_j != 0 and (b) some block has d_i y_i != 0, where the identity sum d_i y_i = 1 is the field ctx.normalization; it never mentions H_n, the Markov trace or partitions (the .ts caveat of 2026-11-29 says the same). The narrative proof argues tr_M = sum_lambda y_lambda chi^lambda and evaluates at 1. Closer Lean exists: mass-theory/y-lambda-recipe-from-partition.lean&#39;s plancherel_via_recipe (Field R, sum over partitionsOf n of hookDim * yLambdaRecipe = 1); with WenzlRecipeSpec (y_lambda is the Jones-Markov coefficient) it would match. Fix: repoint lean.ref to a capstone combining those two and say in the proof that the identity is the recipe normalisation plus the Wenzl identification.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

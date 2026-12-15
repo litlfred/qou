@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-lp-bootstrap-dual-gaps-chamber-gs-model-a-b-probe",
       "title": "Produce chamber-gs-model-a-b.witness.json",
-      "description": "Run the computation `computations/probes/lp_bootstrap_dual_gaps/chamber_gs_model_a_b_probe.py`, which writes `computations/probes/lp_bootstrap_dual_gaps/chamber-gs-model-a-b.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-groebner-basis.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/lp_bootstrap_dual_gaps/chamber_gs_model_a_b_probe.py`, which writes `computations/probes/lp_bootstrap_dual_gaps/chamber-gs-model-a-b.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration.ts`, `folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-groebner-basis.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

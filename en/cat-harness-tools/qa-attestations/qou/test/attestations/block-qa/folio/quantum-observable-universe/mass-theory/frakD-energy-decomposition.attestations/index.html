@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-iztze8l4ab.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-iztze8l4ab","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;697b99f9add4&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;,
+        &quot;lean&quot;: &quot;1d1c34eda9c4&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;697b99f9add4&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;,
+        &quot;lean&quot;: &quot;1d1c34eda9c4&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Fixed. \&quot;(the landed data weakly favour a bar-even unit)\&quot; -&gt; \&quot;(the available data weakly favour a bar-even unit)\&quot;; the section \&quot;## Already tabulated\&quot; and \&quot;The mass-binding dashboard&#39;s **Entanglement** table computes this split ... its `retained E` column ... its `emitted E` column\&quot; -&gt; \&quot;## The split across the light nuclei\&quot; and \&quot;The split has been computed for every light nucleus: the retained energy is ... and the emitted energy is ...\&quot;. The 0.96 -&gt; 1.00 ratio trend and the open parity assignment for the physical E_unit are unchanged.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T12:00:00Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-rereview&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.711Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;This keeps E_unit inside the three calibrations (the width frakD is the CAL-2 datum), RATHER THAN a fourth calibration - substantive and exactly the three-calibration discipline: the alternative named is a real and forbidden one, and the sentence says which calibration absorbs the unit.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.464Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.500Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.533Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.566Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.747Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;The proposition formalizes the DECOMPOSITION ITSELF, which holds regardless; the parity assignment of the physical E_unit is the open input - this is the load-bearing-disambiguation false positive and is exactly the defined-residual-is-not-a-derived-decomposition discipline stated correctly. Keep verbatim.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.603Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.640Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.783Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The split has been computed for EVERY LIGHT NUCLEUS - a maximal quantifier over an unstated range, with only two points then exhibited (deuteron and 6Li). Compounded by the deuteron being called THE LEAST SATURATED, MOST DECAY-LIKE light binding in the same sentence.&quot;,
+      &quot;notes&quot;: &quot;STRUCTURAL (the fix is to state the range and the witness, not to trim a word). Proposed: The split has been computed for the light nuclei 2H through 6Li, with the emitted/retained ratio rising from 0.96 to 1.00 - and cite the witness. RIGOR: (1) VERIFIED CORRECT - E = (E + sigma E)/2 + (E - sigma E)/2 is the standard char != 2 eigendecomposition of an order-2 involution, the bar-even/bar-odd assignment is right, and the vanishing criterion is immediate. (2) CAL LABELLING IS CORRECT: the width frakD is named as the CAL-2 datum, matching the decay-width ruling (CAL-2 = frakD_beta); this block does NOT commit the recurring Q_beta-as-CAL-3 error. (3) QUESTIONABLE PHYSICS: the deuteron is described as most decay-like ... matching its beta-threshold character. The deuteron is stable - it has no beta decay channel - so beta-threshold character needs support or removal. (4) UNVERIFIABLE HERE: B(2H) = 5g E_unit and the 0.96 -&gt; 1.00 emitted/retained ratios carry no witness reference; g is not defined in the block.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c236b316c1f&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:13:59.677Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4a7cf9c46519&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;,
+        &quot;lean&quot;: &quot;8eebc0fa0f9d&quot;,
+        &quot;lean_statement&quot;: &quot;eb524d2d8db9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:57:35.034Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;evidence&quot;: &quot;frakD-energy-decomposition.lean:89 `even_add_odd`, :72, :80, :98 cover md:1-12&quot;,
+      &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7d3f68361946&quot;,
+        &quot;ts&quot;: &quot;bebae6295e30&quot;,
+        &quot;lean&quot;: &quot;8eebc0fa0f9d&quot;,
+        &quot;lean_statement&quot;: &quot;eb524d2d8db9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:15:56.816Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration name removed from a parenthetical. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: frakD-energy-decomposition.lean:89 `even_add_odd`, :72, :80, :98 cover md:1-12&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ac79cee9c571&quot;,
+        &quot;ts&quot;: &quot;792b0f93f794&quot;,
+        &quot;lean&quot;: &quot;9f8104da7a27&quot;,
+        &quot;lean_statement&quot;: &quot;d8012d74c17a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-b1-indep-review-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:50:01.737Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fc0acd09a620bd43ef2368feb7d2196e1879cfb3&quot;,
+      &quot;evidence&quot;: &quot;bar_parity_decomposition (CommRing with Invertible 2, involutive ring endo sigma): even+odd=E, sigma(even)=even, sigma(odd)=-odd, odd=0 &lt;-&gt; sigma E=E; compiled, standard axioms only&quot;,
+      &quot;notes&quot;: &quot;Lean generalises field char!=2 to 2 invertible; narrative proof explains the eigenspace argument&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;34ca832f3226&quot;,
+        &quot;ts&quot;: &quot;792b0f93f794&quot;,
+        &quot;lean&quot;: &quot;9f8104da7a27&quot;,
+        &quot;lean_statement&quot;: &quot;d8012d74c17a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5:review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T19:05:07.943Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;14b428b4b00ed8003b14a3ac69a14d9eb53ca85e&quot;,
+      &quot;evidence&quot;: &quot;Statement unchanged; the inline proof moved to the prf block, whose four steps are even_add_odd, evenPart_barEven, oddPart_barOdd, oddPart_eq_zero_iff_barEven, bundled as bar_parity_decomposition over a commutative ring with 2 invertible. The prf block notes that uniqueness is a short computation with no separate lemma and that the E_unit reading is not part of what is proved; both accurate.&quot;,
+      &quot;notes&quot;: &quot;Re-review for PR #13037 (one proof per block), 2026-12-11.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;02ab56be4012&quot;,
+        &quot;ts&quot;: &quot;f9b5e8fa5ff7&quot;,
+        &quot;lean&quot;: &quot;9f8104da7a27&quot;,
+        &quot;lean_statement&quot;: &quot;d8012d74c17a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14401&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:12:40.900Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: &#39;proposition formalizes the decomposition itself&#39; became &#39;proposition states the decomposition itself&#39; (frakD-energy-decomposition.md:30), original in a .ts authorNote; the caveat that the parity of the physical E_unit is an open input is unchanged. Statement (bar involution, E = even + odd, even part sigma-fixed, odd part sigma-negated, odd part vanishes iff E is retained) matches bar_parity_decomposition (frakD-energy-decomposition.lean:124), stated over a CommRing with Invertible 2, which covers the field of characteristic not 2 of the statement.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

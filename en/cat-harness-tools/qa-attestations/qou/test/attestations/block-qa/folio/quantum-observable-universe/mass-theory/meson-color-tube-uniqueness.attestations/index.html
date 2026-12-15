@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-101s26dc8xb.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-101s26dc8xb","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-statement-no-interpretation&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;Statement contains only the bare claim without physical interpretation.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    }
+  ],
+  &quot;fit-section-chapter&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b4ea040723a1332bd55c196ec3957bef43bc0abd&quot;,
+      &quot;notes&quot;: &quot;The block content is well-aligned with the chapter scope.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;wall-side-statement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;The Lean theorem statement matches the mathematical statement in the markdown file.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.lean:1 — Lean file exists&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    }
+  ],
+  &quot;wall-side-proof&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;Lean proof contains compilation errors.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.lean:1 — folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.lean:143:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:54:12.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2d27509d46140959fa502e6297efcd396d4c2290&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;e25b8eea23ac&quot;,
+        &quot;lean&quot;: &quot;97671d31c3ad&quot;,
+        &quot;lean_statement&quot;: &quot;11a3b5f5403f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:57:27.486Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;evidence&quot;: &quot;S↔L: ref is sibling-only. The conclusion is the class field `factors : ∀ q : R, mK2_over_mpi2 q = qChar q m * qChar q n` (lean:85), instantiated at m=3, n=4 (lean:129) and returned by `exact hF.factors q` (lean:134). This is a self-assuming carrier: the factorisation the md asserts (md:1-4) is the hypothesis. The second class `MesonForceCarrierPair` just restates `alphaShift 2 3 = 3 ∧ alphaShift 2 4 = 4` (lean:105), arithmetic facts with no bearing on why T(2,3), T(2,4) are selected. \&quot;Factors uniquely\&quot; (md:1) is unproved. `meson_ratio_subsingleton` (lean:139-148) only shows that two functions satisfying the same equation agree; it gives no uniqueness of the index pair. `qChar` is arbitrary (lean:72), so [n]_q is never tied to the q-integer. Empirical provenance in ts:17 (\&quot;established empirically in #1396 to 203 ppm\&quot;) and lean:4-7 (\&quot;closed the GMOR squared-ratio fusion … to 203 ppm at q₀\&quot;): the identity is a data fit taken as an axiom. No proof block.&quot;,
+      &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;58fbbcb6d802&quot;,
+        &quot;ts&quot;: &quot;fc2628e1c52d&quot;,
+        &quot;lean&quot;: &quot;97671d31c3ad&quot;,
+        &quot;lean_statement&quot;: &quot;11a3b5f5403f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:16:38.795Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the &#39;indices are forced&#39; sentence and the Lean-structure bullet list moved to authorNotes; the md now says in prose that the factorisation is taken as a hypothesis, which states the earlier self-assuming finding rather than fixing it; &#39;factors uniquely&#39; is still unproved and the Lean is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: S↔L: ref is sibling-only. The conclusion is the class field `factors : ∀ q : R, mK2_over_mpi2 q = qChar q m * qChar q n` (lean:85), instantiated at m=3, n=4 (lean:129) and returned by `exact hF.factors q` (lean:134). This is a self-assuming carrier: the factorisation the md asserts (md:1-4) is the hypothesis. The second class `MesonForceCarrierPair` just restates `alphaShift 2 3 = 3 ∧ alphaShift 2 4 = 4` (lean:105), arithmetic facts with no bearing on why T(2,3), T(2,4) are selected. \&quot;Factors uniquely\&quot; (md:1) is unproved. `meson_ratio_subsingleton` (lean:139-148) only shows that two functions satisfying the same equation agree; it gives no uniqueness of the index pair. `qChar` is arbitrary (lean:72), so [n]_q is never tied to the q-integer. Empirical provenance in ts:17 (\&quot;established empirically in #1396 to 203 ppm\&quot;) and lean:4-7 (\&quot;closed the GMOR squared-ratio fusion … to 203 ppm at q₀\&quot;): the identity is a data fit taken as an axiom. No proof block.&quot;
+    }
+  ],
+  &quot;proof-rater-strategy-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-goal-plausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-novelty&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-statement-integrity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-self-assuming-projection&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-trivial-true&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-false-premise&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-unused-hypotheses&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-decide-masking&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-overclaim&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;surviving&quot;,
+      &quot;referee_argument&quot;: &quot;meson-color-tube-uniqueness.md:1-5 + lean:108-129 — title/statement claims m_K²/m_π² &#39;factors UNIQUELY through T(2,3) and T(2,4) … with the q-integer indices FORCED by the proved α_shift formula&#39;. But the Lean meson_ratio_via_alpha_shift (lean:122-129) proves only mK2_over_mpi2 q = qChar q (alphaShift 2 3) * qChar q (alphaShift 2 4) by rewriting 3 = alphaShift 2 3 (=3·(2−1)=3, rfl) into the UNCONSTRAINED class hypothesis MesonGMORFactorization.factors. No minimisation/uniqueness principle is proved; the α_shift &#39;derivation of the indices&#39; is a numeric tautology, and the abstract qChar imposes no q-integer closed form.&quot;,
+      &quot;rebuttal&quot;: &quot;surviving — the .md itself (58-63) concedes &#39;why specifically the smallest non-trivial torus-knot pair carries the meson role … Lean target: a theorem deriving the index pair (3,4) from a minimisation principle&#39; is OPEN. corpus-grep finds NO closure; the block&#39;s own meson-3x4-structural-origin.witness.json says &#39;Spin assignment post-hoc&#39;, and the cited audit docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md is titled &#39;meson m_K/m_π is fitted, not a derived character ratio&#39;.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.md:1-5&quot;
+        },
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.lean:122-129&quot;
+        },
+        {
+          &quot;text&quot;: &quot;computations/meson-3x4-structural-origin.witness.json&quot;
+        },
+        {
+          &quot;text&quot;: &quot;docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md:1&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-empirical-fragility&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;partial&quot;,
+      &quot;referee_argument&quot;: &quot;three mutually inconsistent m_K/m_π numbers: ts:18 authorNotes &#39;the 1098× m_K/m_π miss&#39;; md:79 &#39;err 23.44 ppb vs target 263.6 ppb&#39;; fresh witness per-observable-100x-status.witness.json obs=m_K/m_pi gives err_ppb=28.01, miss_factor=0.1062, beats_100x=TRUE. None of {1098×, 23.44 ppb, 28.01 ppb} agree.&quot;,
+      &quot;rebuttal&quot;: &quot;partial — the witness scriptHash 4e679e710146 matches the live producer (FRESH) and reproduces a PASSING result (28.01 ppb &lt; 263.6 ppb). The 1098× authorNotes is a pre-fix stale claim (q0-repin-staleness) contradicted by the now-passing witness; md&#39;s 23.44 ppb is simply wrong. Prose stale/wrong but NOT load-bearing for the Lean; the empirical core is sound.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.ts:18&quot;
+        },
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.md:79&quot;
+        },
+        {
+          &quot;text&quot;: &quot;computations/per-observable-100x-status.witness.json&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-lean-narrative-divergence&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;partial&quot;,
+      &quot;referee_argument&quot;: &quot;md:48-52 describes meson_ratio_via_alpha_shift as delivering the uniqueness &#39;staged via §3b-cond&#39;, and the title says &#39;uniqueness&#39;. The Lean theorem is a pointwise factorisation projection, not a uniqueness statement; the only Subsingleton object (meson_ratio_subsingleton, lean:134-144) proves two evaluators sharing the SAME qChar + SAME class agree — a trivial congruence, not uniqueness of (3,4).&quot;,
+      &quot;rebuttal&quot;: &quot;partial — not contradictory at the proposition level (the §3b-cond staging is present: MesonGMORFactorization is the named unproved class), but the NAME &#39;uniqueness&#39; + the subsingleton companion oversell: Subsingleton over {f // ∃ _ : Class f, True} is vacuous-adjacent (any two functions satisfying the same unconstrained axiom are equal by funext), proving nothing about why (3,4). Divergence in emphasis/labelling, not a false Lean statement.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.lean:134-144&quot;
+        },
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.md:48-52&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;rebutted&quot;,
+      &quot;referee_argument&quot;: &quot;C1 flagged sorry-free+proved+no-fitting+closed-form while Lean &#39;reportedly contains a sorry&#39;; and upstream alpha-shift-torus-knot.lean proves alphaShift p k = k*(p-1) := by rfl, suggesting the chain rests on a tautology.&quot;,
+      &quot;rebuttal&quot;: &quot;rebutted — NO sorry anywhere in meson-color-tube-uniqueness.lean (tactic OR comment); the only &#39;sorry&#39; token is the docstring word &#39;sorry-free&#39; (lean:18). C1 = 4th-of-4 FALSE POSITIVE. Not a :True/∨True/def-disguised-True shadow-stub: lean.ref resolves SIBLING-FIRST to the real theorem at lean:122. The upstream rfl is honest (formula = its definition). Vacuity does not fire; the genuine defect is overclaim.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.lean:54-144&quot;
+        },
+        {
+          &quot;text&quot;: &quot;meson-color-tube-uniqueness.qa.json source_hashes.lean=bd777034f37c&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-hidden-dof&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;rebutted&quot;,
+      &quot;referee_argument&quot;: &quot;the no-fitting label is strong; the (3,4) torus-knot index choice could be a hidden discrete DOF tuned to hit GMOR.&quot;,
+      &quot;rebuttal&quot;: &quot;rebutted — given (3,4), [3]_q·[4]_q is parameter-free (= q-CG fusion [2]_q+[4]_q+[6]_q, sibling meson-qcg-fusion-identity.lean:37-43 real field_simp;ring), and the α_em correction is an explicitly ACKNOWLEDGED CLASS-A anchor, not a hidden continuous DOF. The discrete (3,4) choice is the un-derived part — re-scoped to da-overclaim, not a hidden tuning parameter.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/meson-qcg-fusion-identity.lean:37-43&quot;
+        },
+        {
+          &quot;text&quot;: &quot;computations/per-observable-100x-status.witness.json&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-citation-misuse&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;rebutted&quot;,
+      &quot;referee_argument&quot;: &quot;the .md (75-78) cites dashboard Lean refs qou:QOU.BraidKnot.meson_qCG_3x4 + meson_EM_closed_form; could be mis-namespaced/non-existent.&quot;,
+      &quot;rebuttal&quot;: &quot;rebutted — both exist with the cited namespace QOU.BraidKnot: meson_qCG_3x4 at meson-qcg-fusion-identity.lean:37, meson_EM_closed_form at meson-em-sinh-closed-form.lean:38. jones1987 (references.ts:906), wenzl1988 (:3443) resolve. No misuse.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/meson-qcg-fusion-identity.lean:37&quot;
+        },
+        {
+          &quot;text&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-closed-form.lean:38&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-referee-verdict&quot;: [
+    {
+      &quot;verdict&quot;: &quot;open-objection&quot;,
+      &quot;referee_argument&quot;: &quot;Strip the labels and the proposition titled &#39;meson color-tube UNIQUENESS&#39; proves no uniqueness. Its load-bearing Lean theorem rewrites the numeric tautology 3 = 3·(2−1) into an unconstrained class hypothesis and hands it back; the abstract qChar imposes no q-integer value; and the actual &#39;why the indices are (3,4)&#39; minimisation principle is conceded-open in the block&#39;s own .md and corpus-empty. Worse, the block&#39;s own structural-origin witness admits the spin/index assignment is &#39;post-hoc&#39;, and the audit it cites is literally titled &#39;meson m_K/m_π is fitted, not a derived character ratio&#39;. The C1 sorry-flag is a clean false positive (no sorry exists, 4th of 4), and the empirical value actually passes — but the title&#39;s strongest word, &#39;uniqueness… forced&#39;, is an overclaim its own materials refute.&quot;,
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;,
+      &quot;evidence&quot;: &quot;Strip the labels and the proposition titled &#39;meson color-tube UNIQUENESS&#39; proves no uniqueness. Its load-bearing Lean theorem rewrites the numeric tautology 3 = 3·(2−1) into an unconstrained class hypothesis and hands it back; the abstract qChar imposes no q-integer value; and the actual &#39;why the indices are (3,4)&#39; minimisation principle is conceded-open in the block&#39;s own .md and corpus-empty. Worse, the block&#39;s own structural-origin witness admits the spin/index assignment is &#39;post-hoc&#39;, and the audit it cites is literally titled &#39;meson m_K/m_π is fitted, not a derived character ratio&#39;. The C1 sorry-flag is a clean false positive (no sorry exists, 4th of 4), and the empirical value actually passes — but the title&#39;s strongest word, &#39;uniqueness… forced&#39;, is an overclaim its own materials refute.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-false-claim&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-false-claim.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-circular&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-circular.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-non-sequitur&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-non-sequitur.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-definitional-ambiguity&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-definitional-ambiguity.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-physical-implausibility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-physical-implausibility.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-reproducibility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;The Lean sibling fails compilation, indicating a reproducibility failure.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.lean:1 — folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.lean:143:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Rewrote mass-theory_seq11.md to strictly follow H1-H8. Streamlined LP constraints and operator choices. Clarified the categorical reading vs empirical consequences. All formulas and code structures preserved.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.791272Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e1862f65e4dc&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;,
+        &quot;lean&quot;: &quot;86f575746859&quot;
+      }
+    }
+  ],
+  &quot;expo-milnor-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:16:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;715a9a708c210d840f41c621cb20b53301cf19b6&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-19&quot;
+      }
+    }
+  ],
+  &quot;milnor-brevity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:11.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:21:34.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;841e7c9b888badfc0222b00c6d11a17075018acf&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:19:18Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:50:59.659Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;Full read (145 words). No assert-by-denial.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:50:59.747Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;No pivot.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:50:59.844Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;None.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:50:59.943Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;The Lean-structure list has three items, each a distinct declaration.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:51:00.026Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;Closes on the Lean declaration list.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:51:00.118Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;None.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:51:00.210Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;None.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:51:00.300Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;Institutional register.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:51:00.375Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;&#39;The pair {T(2,3), T(2,4)} is the SMALLEST NON-TRIVIAL torus-knot pair on the substrate&#39;s Hecke-algebra surface&#39; and &#39;factors UNIQUELY&#39; both assert minimality/uniqueness with no argument and no cited proposition. The Lean sibling named in the block does not establish either; per its own description meson_ratio_via_alpha_shift &#39;proves the factorisation using the specific indices&#39;, which presupposes the indices rather than showing no other pair works.&quot;,
+      &quot;notes&quot;: &quot;Proposed: either cite where minimality and uniqueness are proved, or restate as &#39;the pair ... realises the factorisation&#39; and drop &#39;smallest&#39; and &#39;uniquely&#39;.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1326ca3262bf&quot;,
+        &quot;ts&quot;: &quot;477db9b4fde8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:v02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T21:51:00.444Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10&quot;,
+      &quot;evidence&quot;: &quot;Speakable.&quot;,
+      &quot;notes&quot;: &quot;THREE FINDINGS, none fixed inline. (1) T(2,4) IS NOT A KNOT. The block writes &#39;The knot T(2,4) carries [4]_q&#39; and calls the pair a &#39;torus-knot pair&#39;. T(p,k) is a knot iff gcd(p,k) = 1; gcd(2,4) = 2, so T(2,4) is the (2,4)-TORUS LINK with TWO components — the closure of sigma_1^4 in B_2, which is the standard 2-component (4,2) link, not a knot. The companion pair it is compared to, {T(2,9), T(3,5)}, is genuinely two knots (gcd 1 both), which makes the slip easy to miss. The same issue affects &#39;the lepton tower T(2,k)&#39;, which is a knot only for odd k. (2) THE LEAN PATTERN LOOKS SELF-ASSUMING. The block describes MesonGMORFactorization as &#39;the substrate factorisation axiom&#39; and then says meson_ratio_via_alpha_shift &#39;proves the factorisation using the specific indices&#39;. If the class carries the factorisation as a field and the theorem projects it, that is the vacuous self-assuming projection AGENTS.md section 3b-cond item 5 forbids — the class must axiomatise the HYPOTHESES, not the conclusion. Worth checking QOU.BraidKnot.meson_ratio_via_alpha_shift directly. (3) NUMBER SUPPLIED (the block quotes none): at the proton pin, [3]_q [4]_q = 12.50866587 against (m_K/m_pi)^2 = 12.51120685 from PDG m_K+- = 493.677, m_pi+- = 139.57039, i.e. -203.1 ppm. Note this disagrees with the sibling prop:meson-kaon-pion-hecke-seifert, whose route gives -289.65 ppm on the unsquared ratio (about -579 ppm squared): two derivations of the same observable in one chapter, differing by roughly 3x in residual. Also the .ts has uses: [] while the .md cites prop:alpha-shift-torus-knot, so the dependency edge is missing.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

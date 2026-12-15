@@ -183,6 +183,95 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-07&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cbe55c2a0df6&quot;,
+        &quot;ts&quot;: &quot;3ad0548abfc7&quot;,
+        &quot;lean&quot;: &quot;95499630c960&quot;,
+        &quot;lean_statement&quot;: &quot;b7e3eb1242f1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:55:58.345Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Lean (sibling) class field H3 *defines* `blockTrace` (named tr(A^λ_{μν}(I)·(ρ_μ(β₁)⊗ρ_ν(β₂)))) as the block-diagonal sum of the branched matrix, so `branch_trace` is just `Fintype.sum_sigma` (trace = sum of diagonal blocks). The content (that each diagonal block&#39;s trace equals tr(A(I)·(ρ_μ⊗ρ_ν))) is assumed; A, ρ_μ, ρ_ν, the LR multiplicities do not appear. Proof: the identity is true (β₁, β₂ ∈ H_n⊗H_m act block-diagonally, so tr of the (p,p) block of β₁Iβ₂ = tr(I_pp·(ρ_μ(β₁)⊗ρ_ν(β₂))) by cyclicity), but the proof&#39;s \&quot;the action … on the (μ,ν) component factors as A(I)·(ρ_μ⊗ρ_ν)\&quot; is wrong as stated: I is not block-diagonal; only the diagonal block, after cyclic rearrangement, has that form. Corollary&#39;s Pythagorean formula divides by d_μd_ν where the block has dimension c^λ_{μν}·d_μd_ν&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;62d0c31595f1&quot;,
+        &quot;ts&quot;: &quot;3ad0548abfc7&quot;,
+        &quot;lean&quot;: &quot;95499630c960&quot;,
+        &quot;lean_statement&quot;: &quot;b7e3eb1242f1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:04:22.915Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a label ref became its title. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean (sibling) class field H3 *defines* `blockTrace` (named tr(A^λ_{μν}(I)·(ρ_μ(β₁)⊗ρ_ν(β₂)))) as the block-diagonal sum of the branched matrix, so `branch_trace` is just `Fintype.sum_sigma` (trace = sum of diagonal blocks). The content (that each diagonal block&#39;s trace equals tr(A(I)·(ρ_μ⊗ρ_ν))) is assumed; A, ρ_μ, ρ_ν, the LR multiplicities do not appear. Proof: the identity is true (β₁, β₂ ∈ H_n⊗H_m act block-diagonally, so tr of the (p,p) block of β₁Iβ₂ = tr(I_pp·(ρ_μ(β₁)⊗ρ_ν(β₂))) by cyclicity), but the proof&#39;s \&quot;the action … on the (μ,ν) component factors as A(I)·(ρ_μ⊗ρ_ν)\&quot; is wrong as stated: I is not block-diagonal; only the diagonal block, after cyclic rearrangement, has that form. Corollary&#39;s Pythagorean formula divides by d_μd_ν where the block has dimension c^λ_{μν}·d_μd_ν&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d036671c06fe&quot;,
+        &quot;ts&quot;: &quot;36497789c14c&quot;,
+        &quot;lean&quot;: &quot;765ca2ecba65&quot;,
+        &quot;lean_statement&quot;: &quot;9843b0e7b8a4&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-hecke-markov-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:13:49.314Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b01730556f1525975cab76be163ffa1dc99b0218&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;lean.ref branch_trace_of_branching (generic CommRing) derives tr(M₁ M_I M₂) = Σ_p tr(blockDiag&#39; M_I p · (ρ_μ ⊗ ρ_ν)) from the branching rule as hypotheses h₁, h₂ (ρ_λ(β₁) = ⊕ ρ_μ(β₁)⊗1, ρ_λ(β₂) = ⊕ 1⊗ρ_ν(β₂) in the branched basis; cited halverson_ram_1998 Thm 2.4, already cited by the statement). This is the narrative&#39;s cyclicity argument. Not formalised: existence of the branched basis/LR multiplicities for H_n(q), and the corollary&#39;s Frobenius-norm identity.&quot;,
+      &quot;notes&quot;: &quot;Conditional on the cited branching rule only. Sorry-free, axioms propext/Classical.choice/Quot.sound. The narrative&#39;s &#39;the action factors as A(I)·(ρ_μ⊗ρ_ν)&#39; is now stated correctly in the proof (only diagonal blocks contribute).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;943579c34cc6&quot;,
+        &quot;ts&quot;: &quot;cabff2aefea6&quot;,
+        &quot;lean&quot;: &quot;e7c57842900c&quot;,
+        &quot;lean_statement&quot;: &quot;4404434b122a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b8&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:11:42.006Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e48d33dc1507d1c1ab010c17d8e77f413c134b75&quot;,
+      &quot;evidence&quot;: &quot;lean.ref hecke_branching_trace_decomposition (hecke-branching-trace-decomposition.lean:216-229), any CommRing R: hypotheses h1,h2 are exactly the statement&#39;s branched-basis bullets (blockDiagonal&#39; of rho_mu p kron 1 and 1 kron rho_nu p on index Sigma p, Tmu p x Tnu p); conclusion 1 is tr(M1 M_I M2) = sum_p tr(blockDiag&#39; M_I p * (rho_mu p kron rho_nu p)), conclusion 2 the beta1=beta2=1 corollary. Hypotheses do not contain the conclusion; the content is cyclicity + mixed-product + trace_mul_blockDiagonal&#39; (:172-184). Narrative Steps 1-4 follow branch_trace_of_branching (:194-207: trace_mul_cycle, hcomm via mul_kronecker_mul, trace_mul_comm, trace_mul_blockDiagonal&#39;) and the corollary via blockDiagonal&#39;_one. The cited Halverson-Ram branching existence sits outside the italic statement, correctly marked. Minor: the old class HeckeBranchingTraceDecomposition (:76-142, q : R, Wenzl-regime docstring) is dead weight in the same file.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;943579c34cc6&quot;,
+        &quot;ts&quot;: &quot;23502ab57d78&quot;,
+        &quot;lean&quot;: &quot;f7543248e456&quot;,
+        &quot;lean_statement&quot;: &quot;f52326dbf0e6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:vol-i-ii-follow-ups-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T18:36:29.091Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;47b430a65224a41cbd04141eea4de7edda13a3e0&quot;,
+      &quot;evidence&quot;: &quot;Re-reviewed after the dead class HeckeBranchingTraceDecomposition (q : R) and branch_trace / branch_trace_character were removed (archived in fsh-guts). lean.ref hecke_branching_trace_decomposition is unchanged, over any CommRing R: h1, h2 are the statement&#39;s two branched-basis bullets (blockDiagonal&#39; of rho_mu p kron 1 and 1 kron rho_nu p on Sigma p, Tmu p x Tnu p); conclusion 1 is tr(M1 M_I M2) = sum_p tr(blockDiag&#39; M_I p * (rho_mu p kron rho_nu p)), conclusion 2 the beta1 = beta2 = 1 corollary tr M_I = sum_p tr A_p(I). Proof: trace cyclicity, mixed-product rule, trace_mul_blockDiagonal&#39;. lean-verify exit 0, sorry-free. The Halverson-Ram existence of the branched basis is outside the italic statement and cited (bean qou-ihyq).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

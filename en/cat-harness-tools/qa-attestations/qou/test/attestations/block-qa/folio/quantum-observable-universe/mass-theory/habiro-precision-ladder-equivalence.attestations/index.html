@@ -194,6 +194,24 @@
       &quot;reviewed_sha&quot;: &quot;f1dd59aff4ed174281d361c4d7533738ac1d1d9c&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Re-stamp after PR #8818. Lean diff on this PR is comment/docstring only (-- Ref: lines and reference keys); no declaration, statement or proof changed, and the file compiles (lean-direct, exit 0). No change to the mathematics, so the earlier verdict stands. Earlier finding: habiro_integral and habiro_evaluation_determined are near-trivial; existence of the finite expansion is not tied to tr_M. This PR&#39;s docstring now says correctly that habiro2004 Thm 4.5 gives an infinite sum for a knot and no finite bound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8a7daa7303fb&quot;,
+        &quot;ts&quot;: &quot;2d3b7b586d0e&quot;,
+        &quot;lean&quot;: &quot;21f152165534&quot;,
+        &quot;lean_statement&quot;: &quot;0f9657b36a30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-b2-indep-review-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T01:16:39.587Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9806a6c5c4a13af76b6c01acbf53655c8cf989b3&quot;,
+      &quot;evidence&quot;: &quot;QOU.BraidKnot.habiro_expansion_atomic: every p in Z[X] has a HabiroExpansion (a_m in Z[X], deg a_m &lt;= m, finite support, reconstructs p), unique coefficientwise, with a_m = 0 for m &gt;= M and M(M-1) &lt;= 2 deg p (= top index T(M_top) &lt;= deg p); compiles, standard axioms only&quot;,
+      &quot;notes&quot;: &quot;Statement now claims only the Z[u] expansion of the numerator; Lean covers existence, uniqueness and the triangular-number bound; narrative proof explains the triangular basis.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

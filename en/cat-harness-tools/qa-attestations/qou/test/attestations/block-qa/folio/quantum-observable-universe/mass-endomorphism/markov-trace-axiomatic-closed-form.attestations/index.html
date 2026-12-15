@@ -219,6 +219,23 @@
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a label ref became its title. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean (sibling; ref resolves there) proves only the three coefficient polynomials A,B,C in h (checked: sympy agrees). No trace, no z, no uniqueness, no denominator; the docstring still says `z = 1/(q^{1/2}+q^{-1/2})` (convention C) against the statement&#39;s D; `heckePowerA_degree_increasing` is a placeholder (∃ p, natDegree p = k−1, witnessed by X^(k−1)). Algebra checked (sympy): closed form, denominator q⁷(q²+1)², value 1.884319467254975 at q₀, 1836.15267/that = 974.438. Proof Step 3 has a false step (\&quot;Markov axiom to α = σ₂σ₁ ∈ H₃ gives tr(σ₂σ₁σ₂) = z·tr(σ₂σ₁)\&quot; — σ₂ is not the new generator; the \&quot;Hecke-quadratic identity σ₁σ₂σ₁ − σ₂σ₁σ₂ = 0\&quot; is the braid relation) though the final h z² + z is right. Statement carries the empirical anchor ρ_p^CODATA = (m_p/m_e)/ | tr | ≈ 974.44 and a seminormal 14-digit comparison; the proof also carries the CODATA ratio&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d52399c44ccd&quot;,
+        &quot;ts&quot;: &quot;48cb091a895d&quot;,
+        &quot;lean&quot;: &quot;0cbb5a6ac2a0&quot;,
+        &quot;lean_statement&quot;: &quot;0ed2965a393c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-hecke-markov-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:13:49.247Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b01730556f1525975cab76be163ffa1dc99b0218&quot;,
+      &quot;notes&quot;: &quot;lean.ref markov_trace_axiomatic_closed_form (sibling): on the presented Hecke tower over any CommRing every normalised linear functional with the Markov axiom, and towerTr, takes a₇a₄z² + (a₇b₄+b₇a₄)z + b₇b₄ on σ₀⁷σ₁⁴ (block&#39;s σ₁⁷σ₂⁴); over a field at h = q − q⁻¹, z = q³/(q²+1), value = N(q)/(q⁷(q²+1)²) with N(0) = −1 and N(q) = −28 when q² = −1 (so the reduced denominator is q⁷(q²+1)² in characteristic ≠ 2, 7; the md&#39;s N(i) = i¹³·28i agrees). Steps 1-5 of the narrative match (twGen_pow_eq_heckePower is Step 1). Sorry-free, axioms propext/Classical.choice/Quot.sound.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

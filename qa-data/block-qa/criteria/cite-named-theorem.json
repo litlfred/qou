@@ -2,15 +2,12 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "cite-named-theorem",
  "family": "other",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 3343,
-  "fail": 44
+  "pass": 2
  },
  "stale": 0,
  "by_reviewer": {
-  "script:pass": 3341,
-  "script:fail": 44,
   "agent:pass": 2
  }
 }

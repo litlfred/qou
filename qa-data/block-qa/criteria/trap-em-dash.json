@@ -2,19 +2,17 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "trap-em-dash",
  "family": "one-voice",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 3281,
-  "warn": 1,
-  "fail": 57
+  "pass": 3321,
+  "warn": 2,
+  "fail": 41
  },
  "stale": 0,
  "by_reviewer": {
+  "agent:pass": 3321,
   "agent:n/a": 62,
-  "agent:pass": 2926,
-  "script:pass": 355,
-  "script:fail": 27,
-  "agent:fail": 30,
-  "agent:warn": 1
+  "agent:fail": 41,
+  "agent:warn": 2
  }
 }

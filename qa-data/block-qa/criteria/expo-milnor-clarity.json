@@ -2,19 +2,19 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "expo-milnor-clarity",
  "family": "exposition",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 39,
-  "warn": 9,
-  "fail": 1,
-  "unknown": 2440
+  "pass": 40,
+  "warn": 74,
+  "fail": 126,
+  "unknown": 2158
  },
- "stale": 2440,
+ "stale": 2158,
  "by_reviewer": {
-  "agent:unknown": 2440,
-  "agent:pass": 39,
-  "agent:warn": 9,
-  "agent:n/a": 38,
-  "agent:fail": 1
+  "agent:unknown": 2158,
+  "agent:pass": 40,
+  "agent:fail": 126,
+  "agent:warn": 74,
+  "agent:n/a": 172
  }
 }

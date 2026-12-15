@@ -439,6 +439,21 @@
       &quot;reviewed_sha&quot;: &quot;845e2f8200142fec69a10571d6695218dce8525e&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration names removed from the prose, voice edits. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] **The statement&#39;s uniqueness claim is false as written.** \&quot;H_∞(q) carries a unique tracial state tr_M satisfying positivity.\&quot; Counterexample: the one-dimensional representation σ_i ↦ q (compatible with every inclusion H_n ⊂ H_{n+1}) is a *-homomorphism to ℂ for real q with σ_i* = σ_i, so τ(x*x) = \\ | τ(x)\\ | ² ≥ 0, τ(1) = 1, and τ is tracial; but τ(σ_i) = q ≠ z_D = tr_M(σ_i). Uniqueness needs the Markov condition, which the prf uses but the statement omits. The rest of the prf (colimit, Markov extension, Jones positivity on TL with δ = [2]_q ≥ 2, GNS) is a reasonable assembly of cited results. The codomain \&quot;R⊗ℝ\&quot; for a general ring R is undefined; positivity needs an ordered field.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;52820fcb678e&quot;,
+        &quot;ts&quot;: &quot;9261fcb4e119&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:27:34Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;Objection no longer applies: the statement now asserts uniqueness only among normalised traces compatible with the inclusions AND satisfying the Markov condition (Ocneanu), which is what the proof uses. Fix: the proof now says so explicitly (with the one-dimensional sigma_i -&gt; q trace as the reason the Markov condition is needed), the codomain matches the statement (R tensor R, not R tensor Q), separability cites the reduced-word basis, and the Ocneanu citation uses the bracket syntax. Checked z = q^3/(q^2+1) is the TL (sl_2 quantum-trace) Markov parameter for sigma^2 = (q - q^-1)sigma + 1.&quot;
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [
@@ -864,6 +879,24 @@
       &quot;reviewed_at&quot;: &quot;2026-08-15T11:25:48.872Z&quot;,
       &quot;reviewed_sha&quot;: &quot;0f9e02182b25b9691476d4545c85c32a243eb5cb&quot;,
       &quot;evidence&quot;: &quot;full-text read; no non-speakable syntax construction found&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;52820fcb678e&quot;,
+        &quot;ts&quot;: &quot;9261fcb4e119&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:39:14Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;evidence&quot;: &quot;Partial. lean.ref QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal proves, for any positive tracial real functional on a star-algebra, that the null set is closed under addition and under left and right multiplication: the &#39;N is an ideal&#39; step of the GNS paragraph. Not formalised: the Ocneanu/Jones-Markov trace on the Hecke tower, its positivity at z = q^3/(q^2+1) (TL factorisation, delta = [2]_q &gt;= 2), the Hilbert completion, boundedness of left multiplication and faithfulness on the quotient. A full formalisation is large; left as a gap.&quot;,
+      &quot;notes&quot;: &quot;Partial. lean.ref QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal proves, for any positive tracial real functional on a star-algebra, that the null set is closed under addition and under left and right multiplication: the &#39;N is an ideal&#39; step of the GNS paragraph. Not formalised: the Ocneanu/Jones-Markov trace on the Hecke tower, its positivity at z = q^3/(q^2+1) (TL factorisation, delta = [2]_q &gt;= 2), the Hilbert completion, boundedness of left multiplication and faithfulness on the quotient. A full formalisation is large; left as a gap.&quot;
     }
   ]
 }</pre></dd>

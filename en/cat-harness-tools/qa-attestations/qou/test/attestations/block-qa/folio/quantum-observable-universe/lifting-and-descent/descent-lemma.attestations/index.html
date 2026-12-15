@@ -224,6 +224,23 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[sidecar review 2026-11-15, issue #8030] S↔L: sibling `descent_surjective` is a `def … : Prop` over a caller-supplied map, never asserted (the file says so honestly); `lean.ref` `QOU.DescentLemma` names a namespace, not a declaration; QOU-preservation and G_q-intertwining unencoded. S↔P: Step 1 defines r_n by ε on the first factor of A⊗Ω¹(A), which lands in Ω¹(A), not A; \&quot;unit section η⊗id : Ω¹(A)↪A⊗Ω¹(A)\&quot; embeds Ω¹, not A; Step 3 \&quot;since we recover A\&quot; identifies A_{n-1} with A, conflating levels; the statement is about End_C(A_n)→End_C(A_{n-1}) but the proof proves a map of section algebras Γ(J¹S_n,…)&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f9edd25f29ec&quot;,
+        &quot;ts&quot;: &quot;e1f619cf2b34&quot;,
+        &quot;lean&quot;: &quot;0092f1900696&quot;,
+        &quot;lean_statement&quot;: &quot;71f914b8bd63&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qou-snrz-drain-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:06:42.103Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57e6581303dbe0058fbddc7315963de74147d313&quot;,
+      &quot;evidence&quot;: &quot;Read statement, prf:descent and descent-lemma.lean (lean-verify: exit 0, sorry-free). descentHom_surjective is the block-diagonal surjective algebra hom (Step 3); descentCompression_not_multiplicative and not_surjective_matrix_algHom are the two negative clauses; hopf_r/l_equivariant, descentCompression_hopf_intertwines, rho_mem_blockEnd are Step 4; archDescent_star, archDescentHom_surjective the archimedean paragraph. The tower construction (Steps 1-2) and the section-algebra identification are named in the proof as not formalised.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-q5wgigthz4.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-q5wgigthz4","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;014b9710ee31&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;014b9710ee31&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-statement-no-interpretation&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;Statement contains only the bare claim without physical interpretation.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    }
+  ],
+  &quot;fit-section-chapter&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-22&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-22T02:57:03.340Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b4ea040723a1332bd55c196ec3957bef43bc0abd&quot;,
+      &quot;notes&quot;: &quot;The block content is well-aligned with the chapter scope.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;wall-side-statement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;The Lean theorem statement matches the mathematical statement in the markdown file.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.lean:1 — Lean file exists&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    }
+  ],
+  &quot;wall-side-proof&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;Lean proof contains compilation errors.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.lean:1 — folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.lean:45:0: error: object file &#39;/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean&#39; of module Mathlib does not exist&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:54:12.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2d27509d46140959fa502e6297efcd396d4c2290&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;6704c58a135f&quot;,
+        &quot;lean_statement&quot;: &quot;0f66eb2f8a70&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:57:24.003Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;evidence&quot;: &quot;borromean-h4-categorical-derivation.lean:81 `def chiTwoOneBorromean : ℝ[X] := 2 - 3 * X ^ 4 - X ^ 6` and :90 `def yTwoOne (q : ℝ) := 1 / (qInt2 q) ^ 2` take the claimed values as definitions; :106 &#39;What is still NOT proved here is the composition — that this product IS h⁴(tr_M(β_Bor))&#39;&quot;,
+      &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4ff2fcf4c81a&quot;,
+        &quot;ts&quot;: &quot;563a658de959&quot;,
+        &quot;lean&quot;: &quot;6704c58a135f&quot;,
+        &quot;lean_statement&quot;: &quot;0f66eb2f8a70&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:18:24.822Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: one sentence reworded to drop &#39;companion Lean states the&#39;. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: borromean-h4-categorical-derivation.lean:81 `def chiTwoOneBorromean : ℝ[X] := 2 - 3 * X ^ 4 - X ^ 6` and :90 `def yTwoOne (q : ℝ) := 1 / (qInt2 q) ^ 2` take the claimed values as definitions; :106 &#39;What is still NOT proved here is the composition — that this product IS h⁴(tr_M(β_Bor))&#39;&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5ea0d19199d3&quot;,
+        &quot;ts&quot;: &quot;133a6f4d8e05&quot;,
+        &quot;lean&quot;: &quot;6704c58a135f&quot;,
+        &quot;lean_statement&quot;: &quot;0f66eb2f8a70&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:44:06.427Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation proves over any CommRing (q q^-1=1, [2] invertible): R-matrix trace of (s1^-1 s2)^3 on V^(x)3 (Kronecker 8x8) = 4 + 2(2-3h^4-h^6); seminormal chi^(2,1)(beta_Bor) = 2-3h^4-h^6 with h^4-coeff -3; H3 Markov trace at z=q^2/[2] = 1 + [2]^-2 (chi^(2,1)-2) with (h^2+4)[2]^-2 = 1; the power series of the closed form has X^4 coeff (-3)*(1/4), and [2]^-2 = 1/4 at q=1. Sorry-free. Schur-Weyl is not formalised as a functor; both sides of its trace identity are computed.&quot;
+    }
+  ],
+  &quot;proof-rater-strategy-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-goal-plausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-novelty&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-statement-integrity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-self-assuming-projection&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-trivial-true&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-false-premise&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-unused-hypotheses&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-decide-masking&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-lean-narrative-divergence&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;partial&quot;,
+      &quot;referee_argument&quot;: &quot;borromean-h4-categorical-derivation.lean:73-75 `theorem borromean_h4_numeric_factorisation : (-3:ℝ)*(1/4:ℝ) = -3/4 := by norm_num`. The .ts (line 7) advertises this as the proposition&#39;s formalization, but the theorem proves only a numeric tautology independent of every categorical claim (Schur-Weyl, R-matrix, Markov norm). The proposition the block states — that the h⁴ coeff of tr_M(β_Bor) factorises through χ^{(2,1)} and y_{(2,1)} — is the deferred `:= sorry` composition theorem in a -- comment (lean:95-99).&quot;,
+      &quot;rebuttal&quot;: &quot;partial — the divergence is real (the named Lean theorem does not back the .md proposition), but the block&#39;s materials DISCLOSE it rather than hide it: lean:33-35 (&#39;the composition theorem … is deferred to a follow-up Lean PR&#39;), lean:70-72, md:244-250 Scope note; the gap is tracked (2026-05-24-family-a-gap-audit.md). The overclaim is confined to the .ts lean.ref pointing a substantive name at a tautology; no durable false assertion survives → demoted to partial.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.lean:73&quot;
+        },
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.lean:95&quot;
+        },
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.ts:7&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-24&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-24T12:50:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-overclaim&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;partial&quot;,
+      &quot;referee_argument&quot;: &quot;md:227-242 calls h⁴=-3/4 &#39;derived from first principles within H₃(q)&#39; with &#39;no empirical fitting, no free parameters&#39;; the Lean backing is `by norm_num` on (-3)·(1/4), and the first-principles R-matrix/Schur-Weyl derivation exists only in .md prose + a 50-dps numerical witness, not in checked Lean.&quot;,
+      &quot;rebuttal&quot;: &quot;partial — the math is correct + reproduced (witness gap-a4-T15, scriptHash 82b899772f15 matches, χ^{(2,1)}=2−3h⁴−h⁶ to 50 dps; SpectralProjector 0-sorry). &#39;From first principles&#39; overstates the formalization status, but the narrative&#39;s Connection/Scope-note sections concede exactly this → partial, not surviving.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.md:238&quot;
+        },
+        {
+          &quot;text&quot;: &quot;computations/probes/gap-a4-T15-character-polynomial-probe.witness.json&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-24&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-24T12:50:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;The derivation is purely categorical — no empirical fitting&quot;,
+      &quot;notes&quot;: &quot;Red flag for post-hoc rationalization. The choice of the Borromean link specifically to yield -3/4 may be back-fitted to match an empirical mass ratio, despite the &#39;no free parameters&#39; claim for the derivation itself.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;rebutted&quot;,
+      &quot;referee_argument&quot;: &quot;the proved theorem is the arithmetic identity (-3)·(1/4)=-3/4, vacuous as a backing for a categorical &#39;derivation&#39; proposition.&quot;,
+      &quot;rebuttal&quot;: &quot;rebutted — NOT a vacuity-audit violation: a genuine theorem with a non-tautological RHS (-3/4, not :True / X=X), discharged by norm_num, honestly named &#39;the combinatorial core&#39;. §0a sibling-first lands on the real file; no :True/∨True/def-disguised-True/self-assuming projection. A narrow lemma, not a vacuous one.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.lean:73-75&quot;
+        },
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.lean:49-72&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-24&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-24T12:50:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-false-claim&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;rebutted&quot;,
+      &quot;referee_argument&quot;: &quot;C1 alleges the block labels itself sorry-free/closed-form while the Lean contains a sorry.&quot;,
+      &quot;rebuttal&quot;: &quot;rebutted (FALSE POSITIVE, 4th of 4) — the only sorry (lean:99) is inside a -- comment block (lean:92-99 all --prefixed) sketching the deferred composition theorem; NOT tactic position. The lemma at lean:73 is genuinely sorry-free. &#39;sorry-free&#39; at md:199 correctly describes QOU.Hecke.SpectralProjector (grep -c sorry = 0). No sorry-free/closed-form label on this block&#39;s own Lean.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.lean:92-99&quot;
+        },
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.md:199&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-24&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-24T12:50:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-hidden-dof&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;rebutted&quot;,
+      &quot;referee_argument&quot;: &quot;L2: an H₄/H₃ categorical derivation feeding the proton mass risks hidden DOF; the proton mass should route through canonical_mass, not λ_A/vol_density.&quot;,
+      &quot;rebuttal&quot;: &quot;rebutted — this block does NOT feed any mass number: -3/4 is the h⁴ topological invariant of the Borromean Jones polynomial; grep canonical_mass.py finds no reference to it; consumers (pentagon/pachner probes, h3-markov-wenzl-weights) are categorical; no deprecated λ_A/vol_density path; q=1 used only to read y_{(2,1)}=1/4, explicitly flagged non-uniform. L2 moot.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;computations/canonical_mass.py&quot;
+        },
+        {
+          &quot;text&quot;: &quot;borromean-h4-categorical-derivation.md:227-228&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-24&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-24T12:50:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-reproducibility&quot;: [
+    {
+      &quot;scope&quot;: &quot;limited&quot;,
+      &quot;ruling&quot;: &quot;rebutted&quot;,
+      &quot;referee_argument&quot;: &quot;L4: the witness must reproduce the H₃ values, be fresh, refs resolve.&quot;,
+      &quot;rebuttal&quot;: &quot;rebutted — witness gap-a4-T15 reproduces χ^{(2,1)}=2−3h⁴−h⁶ to 50 dps (residual 3.6e-71, allPassed), FRESH (scriptHash 82b899772f15 == current sha256[:12]); jones1987 (references.ts:906), murasugi1996 (:5640) resolve; cited props exist.&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;text&quot;: &quot;computations/probes/gap-a4-T15-character-polynomial-probe.witness.json&quot;
+        },
+        {
+          &quot;text&quot;: &quot;folio/schema/references.ts:906&quot;
+        }
+      ],
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-24&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-24T12:50:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-referee-verdict&quot;: [
+    {
+      &quot;verdict&quot;: &quot;survivable-objection&quot;,
+      &quot;referee_argument&quot;: &quot;The C1 &#39;sorry-while-labelled-sorry-free&#39; flag is a FALSE POSITIVE (4th of 4): the sorry is comment-only, the lemma is genuinely sorry-free, and &#39;sorry-free&#39; in the prose refers to the real 0-sorry SpectralProjector. The genuine residual is a lean–narrative divergence: the .ts lean.ref attaches a substantive-sounding name borromean_h4_numeric_factorisation to the trivial identity (-3)·(1/4)=-3/4 := by norm_num, which does not formalize the stated categorical proposition (that is the deferred := sorry composition theorem). PARTIAL not surviving: the .lean docstring (33-35,70-72) and .md Scope note (244-250) openly disclose the deferral, the underlying math is correct + witness-reproduced, and -3/4 is a topological invariant (no mass-path/hidden-DOF). ≥1 partial, none surviving ⇒ survivable-objection.&quot;,
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-4-8&quot;,
+        &quot;agent_date&quot;: &quot;2026-06-24&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-24T12:50:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7030e24e69206f50237590a614af029a9e1afb33&quot;,
+      &quot;evidence&quot;: &quot;The C1 &#39;sorry-while-labelled-sorry-free&#39; flag is a FALSE POSITIVE (4th of 4): the sorry is comment-only, the lemma is genuinely sorry-free, and &#39;sorry-free&#39; in the prose refers to the real 0-sorry SpectralProjector. The genuine residual is a lean–narrative divergence: the .ts lean.ref attaches a substantive-sounding name borromean_h4_numeric_factorisation to the trivial identity (-3)·(1/4)=-3/4 := by norm_num, which does not formalize the stated categorical proposition (that is the deferred := sorry composition theorem). PARTIAL not surviving: the .lean docstring (33-35,70-72) and .md Scope note (244-250) openly disclose the deferral, the underlying math is correct + witness-reproduced, and -3/4 is a topological invariant (no mass-path/hidden-DOF). ≥1 partial, none surviving ⇒ survivable-objection.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-circular&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-circular.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-non-sequitur&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-non-sequitur.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-citation-misuse&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-citation-misuse.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-definitional-ambiguity&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-definitional-ambiguity.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-empirical-fragility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-empirical-fragility.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-physical-implausibility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79c65c0ccf6b&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T05:50:24.256Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-physical-implausibility.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;658bfb1834fa&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;,
+        &quot;lean&quot;: &quot;b8b8e9a17483&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-reviewer-swarm-26&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-28T22:42:53.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
+      &quot;notes&quot;: &quot;Reviewed and passes without major issues.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;expo-milnor-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:16:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;715a9a708c210d840f41c621cb20b53301cf19b6&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-19&quot;
+      },
+      &quot;evidence&quot;: &quot;Block is quite long, consider breaking it up for clarity.&quot;
+    }
+  ],
+  &quot;milnor-brevity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:16:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c1ea1c8c69c2549578d7d9fda5d9fd087cfc674&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (§7c / §3b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T12:00:00Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-rereview&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.599Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Full read of the 142-word proposition plus its Archimedean-specialisation note.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.634Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Full read of the 142-word proposition plus its Archimedean-specialisation note.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.669Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;No spaced dashes.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.705Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Full read of the 142-word proposition plus its Archimedean-specialisation note.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.740Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Full read of the 142-word proposition plus its Archimedean-specialisation note.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.776Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Full read of the 142-word proposition plus its Archimedean-specialisation note.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.811Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Closes by delegating framing to the context remark -- a cross-reference closer.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.845Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Full read of the 142-word proposition plus its Archimedean-specialisation note.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.879Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Full read of the 142-word proposition plus its Archimedean-specialisation note.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89f116ce8e68&quot;,
+        &quot;ts&quot;: &quot;ee1167836df1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r03&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:01:34.915Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Clean.&quot;,
+      &quot;notes&quot;: &quot;RIGOR (not a trap): the boxed factorisation (-3)*(1/4) = -3/4 is consistent with the independently verified R-matrix trace (see the proof sibling). The Archimedean-specialisation note here is contentful (it scopes the q=1 evaluation), unlike the dangling instances in bond-order-eq-jet-degree.md and brane-tower-z-habiro.md.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

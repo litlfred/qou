@@ -139,6 +139,59 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7fae561432a3&quot;,
+        &quot;ts&quot;: &quot;ada183e545d2&quot;,
+        &quot;lean&quot;: &quot;7f01cb78f330&quot;,
+        &quot;lean_statement&quot;: &quot;c9ed4123fbf3&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:57:27.286Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;evidence&quot;: &quot;S↔L: the derivation (lean:182-192) is sound, but its coefficient `iteratedLR` is a stub that gives wrong values. `| ν, (_lam :: μs) =&gt; iteratedLR ν μs` (l.108) drops λ₁, so c^{(2)}_{(1),(1)} evaluates to iteratedLR (2) [(1)] = 0 instead of 1. `lrCoefficient` returns 0 in all nontrivial cases (l.97-100). The class hypothesis is therefore false for actual Hecke characters: for ν = (2), β = 1⊗1 it forces χ = 0 against the true 1. It is inhabited only by the trivial all-zero model (l.197-207). The .ts authorNote (ts:22) still says the Lean is a \&quot;`1 = 1` placeholder … deferred via `sorry`\&quot;, which no longer matches. S↔P: the identity is the standard parabolic-restriction (LR) rule and the sketch is the right one. It rests wholly on prop:hecke-branching-trace-decomposition, which is conditional in its own Lean (lean:19-23), and it states no q-range, while the md is over arbitrary H_n(R,q). It holds for Specht characters by polynomiality, but the prf does not say so.&quot;,
+      &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e8876d85df40&quot;,
+        &quot;ts&quot;: &quot;57b76dadaef2&quot;,
+        &quot;lean&quot;: &quot;7f01cb78f330&quot;,
+        &quot;lean_statement&quot;: &quot;c9ed4123fbf3&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:16:53.590Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: sentence rephrased to passive voice about the Lean sibling taking the hypothesis. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: S↔L: the derivation (lean:182-192) is sound, but its coefficient `iteratedLR` is a stub that gives wrong values. `| ν, (_lam :: μs) =&gt; iteratedLR ν μs` (l.108) drops λ₁, so c^{(2)}_{(1),(1)} evaluates to iteratedLR (2) [(1)] = 0 instead of 1. `lrCoefficient` returns 0 in all nontrivial cases (l.97-100). The class hypothesis is therefore false for actual Hecke characters: for ν = (2), β = 1⊗1 it forces χ = 0 against the true 1. It is inhabited only by the trivial all-zero model (l.197-207). The .ts authorNote (ts:22) still says the Lean is a \&quot;`1 = 1` placeholder … deferred via `sorry`\&quot;, which no longer matches. S↔P: the identity is the standard parabolic-restriction (LR) rule and the sketch is the right one. It rests wholly on prop:hecke-branching-trace-decomposition, which is conditional in its own Lean (lean:19-23), and it states no q-range, while the md is over arbitrary H_n(R,q). It holds for Specht characters by polynomiality, but the prf does not say so.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;899d0369524d&quot;,
+        &quot;ts&quot;: &quot;0f4e593cb841&quot;,
+        &quot;lean&quot;: &quot;7f01cb78f330&quot;,
+        &quot;lean_statement&quot;: &quot;c9ed4123fbf3&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:44:51.936Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;QOU.BraidsAndKnots.lr_tensor_character_bridge is conditional on a Context class whose field is the sum-over-copies identity, and iteratedLR/lrCoefficient are structural stubs (not LR coefficients; Partition unvalidated). The formal content is only &#39;sum of a constant over Fin c is c*x&#39;; the Hecke LR character rule itself is not proved.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

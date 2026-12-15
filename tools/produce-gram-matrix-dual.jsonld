@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-gram-matrix-dual",
       "title": "Produce 3 witnesses",
-      "description": "Run the computation `computations/gram-matrix-dual.py`, which writes `computations/gram-h3-symbolic-regression.witness.json`, `computations/gram-matrix-dual.witness.json`, `computations/probes/gram-h3-convention-frame-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/mass-theory/delta-max-uniform-bound.ts`, `folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts`, `folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/gram-matrix-dual.py`, which writes `computations/gram-h3-symbolic-regression.witness.json`, `computations/gram-matrix-dual.witness.json`, `computations/probes/gram-h3-convention-frame-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/delta-max-uniform-bound.ts`, `folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

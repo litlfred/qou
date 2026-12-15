@@ -682,6 +682,46 @@
       &quot;reviewed_sha&quot;: &quot;85c994b4d891a5975521c1761a995390eb48a623&quot;,
       &quot;evidence&quot;: &quot;Re-read at 85c994b. The paragraph after the statement now reads: &#39;The equivalence holds because a q-dilogarithm datum is defined by this pentagon, so it restates that definition. It does not show that the rigid-monoidal axioms of C force Li_2^q; that would need the categorical-to-scalar descent marked below as not formalised.&#39; This agrees with the 2026-11-21 caveat and the Lean docstring of pentagon_iff_isDilog. The rendered overclaim &#39;forced by the rigid-monoidal axioms&#39; is gone. The comma splice in the unrendered 2026-10-11 status note in the .ts (&#39;(`#print axioms` reports no dependency), The categorical → scalar descent ...&#39;) is still there.&quot;
     }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f7ae0d65130a&quot;,
+        &quot;ts&quot;: &quot;a169f171912a&quot;,
+        &quot;lean&quot;: &quot;cb08ea74f3a2&quot;,
+        &quot;lean_statement&quot;: &quot;7eea4804eb89&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-qou-universes-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:53:37.794Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0c251307f48d7ea058125d623513c5727532312a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Core/DilogPentagonAssociator.lean:75 &#39;structure QDilogData (H : Type*) [Add H] where args : DilogArgs H; eval : H -&gt; H; five_term : FiveTerm args eval&#39; and :97 &#39;theorem pentagon_iff_isDilog ... : FiveTerm A f &lt;-&gt; exists L : QDilogData H, L.args = A and L.eval = f&#39; proved by &#39;&lt;&lt;A, f, hf&gt;, rfl, rfl&gt;&#39; / &#39;L.five_term&#39;; the .md itself says &#39;a q-dilogarithm datum is defined by this pentagon, so it restates that definition&#39;.&quot;,
+      &quot;notes&quot;: &quot;Definitional laundering: the structure&#39;s field is the claim, so the biconditional is a field projection and carries no content (the .ts caveat of 2026-11-21 concedes this). The .md and the Lean agree with each other, but the block is titled and kinded as a proposition &#39;pentagon coherence is equivalent to being a q-dilogarithm&#39; while neither proves anything beyond the definition; the substantive categorical-to-scalar descent is cited, not proved. DilogArgs also leaves complement/division abstract rather than 1-x and x/y.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f7ae0d65130a&quot;,
+        &quot;ts&quot;: &quot;a169f171912a&quot;,
+        &quot;lean&quot;: &quot;cb08ea74f3a2&quot;,
+        &quot;lean_statement&quot;: &quot;7eea4804eb89&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-qou-universes-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:54:08.523Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0c251307f48d7ea058125d623513c5727532312a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean/QOU/Core/DilogPentagonAssociator.lean:81 &#39;structure QDilogData (H : Type*) [Add H] where args : DilogArgs H; eval : H -&gt; H; five_term : FiveTerm args eval&#39; and :101 &#39;theorem pentagon_iff_isDilog ... : FiveTerm A f &lt;-&gt; exists L : QDilogData H, L.args = A and L.eval = f&#39; proved by &#39;&lt;&lt;A, f, hf&gt;, rfl, rfl&gt;&#39; / &#39;L.five_term&#39;; the .md itself says &#39;a q-dilogarithm datum is defined by this pentagon, so it restates that definition&#39;.&quot;,
+      &quot;notes&quot;: &quot;Definitional laundering: the structure&#39;s field is the claim, so the biconditional is a field projection and carries no content (the .ts caveat of 2026-11-21 concedes this). The .md and the Lean agree with each other, but the block is titled and kinded as a proposition &#39;pentagon coherence is equivalent to being a q-dilogarithm&#39; while neither proves anything beyond the definition; the substantive categorical-to-scalar descent is cited, not proved. DilogArgs also leaves complement/division abstract rather than 1-x and x/y.&quot;
+    }
   ]
 }</pre></dd>
 </dl>

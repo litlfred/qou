@@ -188,6 +188,42 @@
       &quot;reviewed_sha&quot;: &quot;d452093fabf877690aeba624197ad015c6b9aa74&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;lean.ref is the data structure SelfDualPairingData. The sibling now proves the unconstrained isomorphism claim false (Bool counterexample). The md quasi-isomorphism to the dualizing complex and the Serre duality are not encoded; the true statement needs snake laws as fields.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;14becb0a7cb9&quot;,
+        &quot;ts&quot;: &quot;d202f65c194a&quot;,
+        &quot;lean&quot;: &quot;747fb32b9983&quot;,
+        &quot;lean_statement&quot;: &quot;1adc7c6116b6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-review2-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:15:29.508Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;24f603e0ea6b9e761dba24f36be9fede5b1d7fe2&quot;,
+      &quot;notes&quot;: &quot;Statement matches selfDual and selfDual_bimodule exactly (field, finite-dimensional, nondegenerate pairing; bimodule identity for symmetric lambda), cone has no sorry/axiom; the proof explains injectivity, dimension count and the single use of symmetry, and the dualizing-complex, Serre and Nakayama material is a clearly separated remark.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bd31ef0533bf&quot;,
+        &quot;ts&quot;: &quot;686774961294&quot;,
+        &quot;lean&quot;: &quot;747fb32b9983&quot;,
+        &quot;lean_statement&quot;: &quot;1adc7c6116b6&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:46:20.500Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;substrate-self-duality.lean: theorem selfDual_bimodule ... : selfDual lam h (x * a * y) b = selfDual lam h a (y * b * x); module doc: &#39;The identification of A^* with the rigid dualizing complex is cited&#39;; md: &#39;A → ω_A• quasi-isomorphism in D(A) ... implies a Serre-type duality&#39;.&quot;,
+      &quot;notes&quot;: &quot;md headline is the quasi-isomorphism A ≃ ω_A• in D(A), plus Serre-type duality and uniqueness of φ up to central units. Lean ref QOU.FrobeniusSelfDuality.selfDual_bimodule proves only Step 2: a ↦ λ(a·-) (selfDual, a linear iso A ≃ A* from nondegeneracy) satisfies φ(x a y)(b) = φ(a)(y b x) under symmetry; selfDual_nakayama covers the twisted case. Step 1 (A* is the rigid dualizing complex), Serre duality and central-unit uniqueness are cited/unformalised. Proposed fix: point lean.ref at a bundled statement (selfDual as an A-bimodule iso A ≃ A*) and narrow the formal claim in the md to &#39;A ≅ A* as bimodules; A* ≅ ω_A cited [yekutieli-zhang1999]&#39;, or add provedIn for Step 1.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

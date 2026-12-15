@@ -2,18 +2,17 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "trap-superlative",
  "family": "one-voice",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 3056,
-  "warn": 1,
-  "fail": 281
+  "pass": 3015,
+  "warn": 3,
+  "fail": 345
  },
  "stale": 0,
  "by_reviewer": {
+  "agent:pass": 3015,
   "agent:n/a": 62,
-  "agent:pass": 2682,
-  "agent:fail": 281,
-  "script:pass": 374,
-  "agent:warn": 1
+  "agent:fail": 345,
+  "agent:warn": 3
  }
 }

@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/fluid-dynamics/core-levi-form&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/fluid-dynamics/core-levi-form&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/brings-surface/core-levi-form&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/brings-surface/core-levi-form&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;voice-scholarly-default&quot;: [
@@ -284,6 +284,78 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4b066a25799e&quot;,
+        &quot;ts&quot;: &quot;b014b6f584d8&quot;,
+        &quot;lean&quot;: &quot;983df022b07f&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:55:11.059Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dd3595d7dc1ecd1099ddcb695fb47671676c4ba6&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Lean encodes the pointwise algebra of (c) and (d) over a generic ring with C abstracting curl ξ and g abstracting ∇f: faithful core. Warn: (b) (the wedge identity) and the identification C = curl ξ are not in Lean. Inline proof checked: v×w ∥ ξ for v,w ⊥ ξ ✓; curl(\\|ω\\|ξ) = \\|ω\\|curl ξ + ∇\\|ω\\|×ξ ✓&quot;,
+      &quot;notes&quot;: &quot;Hand review 2026-11-15 (statement vs Lean); issue #8020. &quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;02596952deac&quot;,
+        &quot;ts&quot;: &quot;e5dbd47438ab&quot;,
+        &quot;lean&quot;: &quot;983df022b07f&quot;,
+        &quot;lean_statement&quot;: &quot;51d5f051c31b&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T07:55:06.180Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a pointer to conj:levi-degeneracy was removed. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean encodes the pointwise algebra of (c) and (d) over a generic ring with C abstracting curl ξ and g abstracting ∇f: faithful core. Warn: (b) (the wedge identity) and the identification C = curl ξ are not in Lean. Inline proof checked: v×w ∥ ξ for v,w ⊥ ξ ✓; curl(\\|ω\\|ξ) = \\|ω\\|curl ξ + ∇\\|ω\\|×ξ ✓&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;14baf0e44336&quot;,
+        &quot;ts&quot;: &quot;1a80dbdf20a9&quot;,
+        &quot;lean&quot;: &quot;983df022b07f&quot;,
+        &quot;lean_statement&quot;: &quot;51d5f051c31b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-review-A-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:46:05.211Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;core-levi-form.lean:119 core_levi_form is pointwise Fin 3 algebra over a CommRing: &#39;C stands for the value of curl xi&#39; (header). The differential-form facts &#39;xi♭ ∧ dxi♭ = (xi·curl xi) vol&#39; and &#39;dxi♭(v,w) = (curl xi)·(v × w)&#39; are &#39;stated, not formalised&#39; (lines 18-21). So .md (b) Theta∧dTheta formula and (a) are not in the Lean; (c),(d) only their algebraic core (Binet-Cauchy rank-one, helicity_rescale). contact_iff_rescale is not part of the referenced theorem. Narrative proof is explanatory and matches structure. Class B: Lean proves the algebraic core only.&quot;,
+      &quot;notes&quot;: &quot;Narrow .md to the pointwise algebraic identities (state the two form identities as cited inputs), or formalise d of a 1-form on R^3 and conjoin contact_iff_rescale.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ba0b5e712e0f&quot;,
+        &quot;ts&quot;: &quot;f586c992681e&quot;,
+        &quot;lean&quot;: &quot;983df022b07f&quot;,
+        &quot;lean_statement&quot;: &quot;51d5f051c31b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-review-R1-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:27:47.760Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0c251307f48d7ea058125d623513c5727532312a&quot;,
+      &quot;evidence&quot;: &quot;Sibling fluid-dynamics/core-levi-form.lean core_levi_form: hyps &#39;ξ ⬝ᵥ ξ = 1&#39;, &#39;ξ ⬝ᵥ v = 0&#39;, &#39;ξ ⬝ᵥ w = 0&#39;; conclusion (a) &#39;f * (C ⬝ᵥ (v ⨯₃ w)) = (f * leviScalar ξ C) * (ξ ⬝ᵥ (v ⨯₃ w))&#39; and (b) &#39;(f • ξ) ⬝ᵥ (f • C + g ⨯₃ ξ) = f ^ 2 * leviScalar ξ C&#39;, exactly the .md (a),(b) over a CommRing. Proof via Binet-Cauchy (cross_dot_cross) as the narrative says. Differential-form identities are in a Remark explicitly marked &#39;inputs here, not proved&#39;. No sorry/axiom; lean-verify exit 0. (Note: QOU/FluidDynamics/core_levi_form.lean is a docs-only stub; the sibling carries the declaration.)&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

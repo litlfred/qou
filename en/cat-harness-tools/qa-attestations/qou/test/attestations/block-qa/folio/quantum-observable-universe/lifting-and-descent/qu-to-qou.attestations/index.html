@@ -221,6 +221,39 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7bd3c6893aac&quot;,
+        &quot;ts&quot;: &quot;1f1ebb256f68&quot;,
+        &quot;lean&quot;: &quot;a94e01493f9d&quot;,
+        &quot;lean_statement&quot;: &quot;781085030331&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T22:00:13.967Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[sidecar review 2026-11-15, issue #8030] library ref `qu_to_qou` (`Torsion/YekutieliTriple.lean:149`) proves only χ_n = 2−2g from the `EulerCharStability.stable` field; it encodes none of items 1–6 (the `.ts` authorNote already says so). The hashed sibling packages all five properties as structure fields (`trace_map`, `kummer_persistence`, `riemann_hurwitz`, `terminates`) and projects them. Item 6 is genuinely proved elsewhere (`PresheafCentralExtension.exists_lift_iff`, per the authorNote; not re-checked here). S↔P: items 2 and 3 are correct (I checked the exponential-sequence and Kummer-sequence arguments; n∈{1,2,3,6} for χ = −6 is right). Item 4 is **false as stated** when χ &gt; 0: Riemann–Hurwitz gives R_tot = 2d − χ(S), which equals 2d + | χ | only for χ(S) ≤ 0; counterexample: the identity ℙ¹ → ℙ¹ (d = 1, R_tot = 0, but 2d+ | χ&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5c36dda969a7&quot;,
+        &quot;ts&quot;: &quot;04f89fd15796&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r9-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T21:48:25.865Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f99dbc70291c40904a06b309ae4c3d156d4b82bf&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.LiftingDescent.QuToQou.qu_to_qou_items (QuToQou.lean:131-153) compiles, axioms propext/Classical.choice/Quot.sound, no sorry. Item 1 = descent_terminates (first m &lt;= d0 with d m = 0, all earlier positive) = statement item 1 with the strict-drop and finite d0 hypotheses explicit; prf item (1) explains the d_n + n &lt;= d_0 induction of dim_add_step_le. Item 3 arithmetic = kummer_arithmetic (n-th root iff class in Z/n vanishes iff n | chi; finitely many n for chi != 0), prf item (3) separates the Kummer-sequence identification (narrative, bean qou-tx5g) from this arithmetic. Item 5 = exists_lift_iff, matches statement and prf item (5). Items 2 and 4 cite lem:unit-tangent-euler-number (Milnor-Stasheff Cor 11.12) and lem:riemann-hurwitz (Forster Thm 17.14); item 4 now restricted to a holomorphic map of compact Riemann surfaces so the citation applies. Old item 5 is rem:qu-to-qou-terminal-fibre; old .lean retired to fsh-guts retired-blocks/lifting-and-descent/qu-to-qou.lean. Note: prf (1) &#39;the centre is Artinian&#39; needs the centre Noetherian (pre-existing).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

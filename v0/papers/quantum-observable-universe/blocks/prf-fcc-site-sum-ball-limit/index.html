@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fcc-site-sum-ball-limit</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fcc-site-sum-ball-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fcc-site-sum-ball-limit",
+  "kind": "proof",
+  "title": "Proof that the FCC site sum has the uniform-ball limit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccBallCoulombLimit.FccBallSiteSumBound.bound_seq",
+  "text": "fcc-site-sum-ball-limit-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fcc-site-sum-ball-limit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fcc-site-sum-ball-limit</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fcc-site-sum-ball-limit</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fcc-site-sum-ball-limit">en/quantum-observable-universe/#prf:fcc-site-sum-ball-limit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the FCC site sum has the uniform-ball limit.</strong> <strong>Proof.</strong> The idea is to replace the point charges by a smooth charge in two steps, each costing only <code class="language-math math-inline">O(A)</code>, while the energy itself is of order <code class="language-math math-inline">A^{5/3}</code>. First each point charge is spread over its own lattice cell; then the union of cells is replaced by a round ball. The first step is cheap because the cell is so symmetric; the second because the cells and the ball differ only in a thin shell at the surface.</p>
+<p>The cell of the lattice (the set of points closer to <code class="language-math math-inline">0</code> than to any other site) is a rhombic dodecahedron <code class="language-math math-inline">V</code>. It has volume <code class="language-math math-inline">2</code>, every point of it is within distance <code class="language-math math-inline">1</code> of its centre, and it has the full symmetry of the cube.</p>
+<p><em>Where the sites are.</em> Let <code class="language-math math-inline">R = |x_A|</code>. Every site in the open ball of radius <code class="language-math math-inline">R</code> is among the first <code class="language-math math-inline">A</code>, and all of the first <code class="language-math math-inline">A</code> lie in the closed ball. The cells of the sites with <code class="language-math math-inline">|x| &#x3C; R</code> cover the ball of radius <code class="language-math math-inline">R - 1</code>, and the cells of the sites with <code class="language-math math-inline">|x| \le R</code> lie in the ball of radius <code class="language-math math-inline">R + 1</code>. Each cell has volume <code class="language-math math-inline">2</code>, so <code class="language-math math-inline">\tfrac{4\pi}{3}(R - 1)^3 \le 2A \le \tfrac{4\pi}{3}(R + 1)^3</code>, that is <code class="language-math math-inline">|R - \rho_A| \le 1</code>.</p>
+<p><em>From points to cells.</em> Spread each unit charge uniformly over its cell, <code class="language-math math-inline">\mu_i</code> with density <code class="language-math math-inline">\tfrac12</code> on <code class="language-math math-inline">x_i + V</code>. Take two sites at distance <code class="language-math math-inline">r > 4</code>. For <code class="language-math math-inline">y</code> in the second cell, <code class="language-math math-inline">x \mapsto 1/|x - y|</code> is harmonic on the first. The average of a harmonic function over a body symmetric under <code class="language-math math-inline">x \mapsto -x</code> loses all odd terms of its Taylor expansion about the centre. Under the cube's symmetry the second-moment matrix of the body is a multiple of the identity, so the quadratic term is a multiple of the Laplacian and also vanishes. What remains is the fourth-order term, of size <code class="language-math math-inline">O(r^{-5})</code>. Doing this for both cells, the smeared pair energy differs from <code class="language-math math-inline">1/r</code> by <code class="language-math math-inline">O(r^{-5})</code>. Pairs with <code class="language-math math-inline">r \le 4</code> number at most a fixed amount per site, and for them both energies are bounded. Since <code class="language-math math-inline">\sum_{0 \ne x \in \Lambda} |x|^{-5}</code> converges, summing over pairs changes the energy by <code class="language-math math-inline">O(A)</code>. Adding the self-energies of the <code class="language-math math-inline">A</code> smeared charges, which are <code class="language-math math-inline">A</code> copies of one number, gives <code class="language-math math-inline">S_A = \tfrac12 E(\mu) + O(A)</code>, where <code class="language-math math-inline">\mu = \sum_i \mu_i</code> and <code class="language-math math-inline">E(\mu) = \iint d\mu(x)\,d\mu(y)/|x - y|</code>.</p>
+<p><em>From cells to the ball.</em> Let <code class="language-math math-inline">\nu</code> have density <code class="language-math math-inline">\tfrac12</code> on the ball of radius <code class="language-math math-inline">\rho_A</code>. Both <code class="language-math math-inline">\mu</code> and <code class="language-math math-inline">\nu</code> carry total charge <code class="language-math math-inline">A</code> and have density at most <code class="language-math math-inline">\tfrac12</code>, and by the first step they agree outside the shell <code class="language-math math-inline">\rho_A - 2 \le |x| \le \rho_A + 2</code>, whose volume is <code class="language-math math-inline">O(\rho_A^2)</code>. With <code class="language-math math-inline">\sigma = \mu - \nu</code>,</p>
+<pre><code class="language-math math-display">E(\mu) = E(\nu) + 2\int \varphi_\nu\,d\sigma + E(\sigma),</code></pre>
+<p>where <code class="language-math math-inline">\varphi_\nu</code> is the potential of <code class="language-math math-inline">\nu</code>. As <code class="language-math math-inline">\sigma</code> has total charge zero, the middle integral is <code class="language-math math-inline">\int (\varphi_\nu - \varphi_\nu(\rho_A))\,d\sigma</code>. On the shell the field of <code class="language-math math-inline">\nu</code> is at most a constant times <code class="language-math math-inline">A/\rho_A^2</code>, so <code class="language-math math-inline">|\varphi_\nu - \varphi_\nu(\rho_A)| = O(A/\rho_A^2)</code> there, and the integral is <code class="language-math math-inline">O(A/\rho_A^2 \cdot \rho_A^2) = O(A)</code>. A bounded density on a shell of fixed thickness and radius <code class="language-math math-inline">\rho</code> has potential <code class="language-math math-inline">O(\rho)</code> everywhere, so <code class="language-math math-inline">E(\sigma) = O(\rho_A \cdot \rho_A^2) = O(A)</code>. Finally <code class="language-math math-inline">\tfrac12 E(\nu) = \tfrac35 A^2/\rho_A</code> is the energy of a uniformly charged ball, by Newton's shell theorem. This proves the bound.</p>
+<p><em>The coefficient.</em> A lattice distance <code class="language-math math-inline">|x|</code> is the physical distance <code class="language-math math-inline">|x|\,d/\sqrt2</code>, so the Coulomb energy per proton pair is <code class="language-math math-inline">\alpha\hbar c\,\sqrt2\,S_A/(d\,A(A-1)/2)</code> after the isospin average. Setting it equal to the uniform-ball value gives <code class="language-math math-inline">c_E(A) = \tfrac35 A(A-1)\,d/(\sqrt2\,\bar\lambda_\pi A^{1/3} S_A)</code>. Replace <code class="language-math math-inline">S_A</code> by <code class="language-math math-inline">\tfrac35 A^2/\rho_A\,(1 + O(A^{-2/3}))</code> and use <code class="language-math math-inline">\rho_A^3 = 3A/(2\pi)</code> and <code class="language-math math-inline">d = \tfrac32\bar\lambda_\pi</code>. The powers of <code class="language-math math-inline">A</code> cancel and</p>
+<pre><code class="language-math math-display">c_E(A) = \frac{3}{2\sqrt2}\Bigl(\frac{3}{2\pi}\Bigr)^{1/3}\bigl(1 + O(A^{-2/3})\bigr) = c_{\mathrm{fcc}}\bigl(1 + O(A^{-2/3})\bigr),</code></pre>
+<p>the factor <code class="language-math math-inline">(A-1)/A</code> adding only <code class="language-math math-inline">O(1/A)</code>. The cube of the constant obeys <code class="language-math math-inline">32\pi\sqrt2\,c_{\mathrm{fcc}}^3 = 81</code>: this is the cell reading, the ball of <code class="language-math math-inline">A</code> cells, now reached from the site sum.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/fcc-site-sum-ball-limit-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/fcc-site-sum-ball-limit-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fcc-site-sum-ball-limit</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the FCC site sum has the uniform-ball limit</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FccBallCoulombLimit.FccBallSiteSumBound.bound_seq</dd>
+<dt>text</dt><dd>fcc-site-sum-ball-limit-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

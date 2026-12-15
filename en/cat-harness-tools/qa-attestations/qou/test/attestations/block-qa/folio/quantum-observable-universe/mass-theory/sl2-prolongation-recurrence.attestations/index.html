@@ -319,6 +319,42 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T08:18:08.013Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: cross-reference labels replaced by titles, a sentence pointing at the downstream block reworded, &#39;in the Lean sibling&#39; dropped; the Lean still takes the Cayley-Hamilton relation as the hypothesis hCH. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: sl2-prolongation-recurrence.lean:33 &#39;(hCH : B ^ 2 = τ • B - 1)&#39; taken as hypothesis&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ca6c3c9f611f&quot;,
+        &quot;ts&quot;: &quot;550f93ffe540&quot;,
+        &quot;lean&quot;: &quot;ea4f0f48f77f&quot;,
+        &quot;lean_statement&quot;: &quot;7c29064a5037&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:58:12.307Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Backing/Sl2ProlongationRecurrence proves over a CommRing: if B^T Omega B = Omega for the alternating form with unit entry w, then det B = 1, B^2 = tr(B) B - 1, and phi(B^(n+2) v0) = tr(B) phi(B^(n+1) v0) - phi(B^n v0) for all n. Preservation of the polarisation is the geometric hypothesis; the n&lt;=4 scope table is numerical and not formalised.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7cd2d66cb57e&quot;,
+        &quot;ts&quot;: &quot;550f93ffe540&quot;,
+        &quot;lean&quot;: &quot;ea4f0f48f77f&quot;,
+        &quot;lean_statement&quot;: &quot;7c29064a5037&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14493&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T00:07:30.030Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;be3b204df58a0ac6d785cbb794051a78b8925574&quot;,
+      &quot;evidence&quot;: &quot;Flagged &#39;please check&#39;; checked. The only change is inside the parenthetical justifying that the W-isotypic Hodge plane is 2-dimensional: &#39;[sign-twisted module](rem:...)&#39; becomes &#39;a sign-twisted module&#39;. Hypothesis (P), the plane, the Cayley-Hamilton pointer for n &lt;= 4 and the conclusion are unchanged.&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

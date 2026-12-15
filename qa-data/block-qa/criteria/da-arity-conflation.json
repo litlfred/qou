@@ -2,14 +2,13 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "da-arity-conflation",
  "family": "other",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 19
+  "pass": 27
  },
  "stale": 0,
  "by_reviewer": {
-  "script:n/a": 421,
-  "agent:pass": 19,
+  "agent:pass": 27,
   "agent:n/a": 1
  }
 }

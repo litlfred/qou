@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/feynman-markov-identification&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/feynman-markov-identification&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/feynman-markov-identification&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/feynman-markov-identification&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;voice-scholarly-default&quot;: [
@@ -400,6 +400,24 @@
       &quot;reviewed_at&quot;: &quot;2026-11-18T04:24:16.225Z&quot;,
       &quot;reviewed_sha&quot;: &quot;58fda9aae90fcf186b1e8727b1c68d3224748fcb&quot;,
       &quot;evidence&quot;: &quot;Re-read 2026-11-18. lean.ref markov_identification_of_markovTrace proves amplitude = tr_M at z_D with Ocneanu weights and seminormal traces; markovTrace_eq_two_row_sum proves the restriction to two rows. The closed form dim_q V/dim_q V^n is derived in the proof from ocneanuWeight_conventionD_eq_schurPrincipal plus a one-line q-integer computation, not in Lean.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;04299c0033e7&quot;,
+        &quot;ts&quot;: &quot;1c3a89e78302&quot;,
+        &quot;lean&quot;: &quot;af8caf9bd70c&quot;,
+        &quot;lean_statement&quot;: &quot;56b9f0c2cc34&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:ah-drain-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:37:57.415Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;evidence&quot;: &quot;Statement: q real, not a root of unity, q² + 1 ≠ 0, tr_M a Markov trace at z = q³/(q²+1); the eigenbasis amplitude Σ_λ w_λ tr_{S_λ}(x), w_λ the Ocneanu weight, equals tr_M(x). Lean markov_identification_of_markovTrace (hq21, hgen : (q²)^i ≠ 1 for i &gt; 0, T : MarkovTraceFamily at that z) proves amplitudeEigenbasis (ocneanuWeight …) (seminormalRep … .trace) = T.tr n x. The narrative&#39;s uniqueness argument (the weighted sum is a Markov trace at z, and Markov traces at z are unique) is the route the Lean takes through markovTrace_eq_weighted_sum.&quot;,
+      &quot;notes&quot;: &quot;Independent statement/narrative/Lean agreement review, thread &#39;Drain mass-theory proofs, blocks a–h&#39; (bean qou-9x7j); the reviewer did not write this proof.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

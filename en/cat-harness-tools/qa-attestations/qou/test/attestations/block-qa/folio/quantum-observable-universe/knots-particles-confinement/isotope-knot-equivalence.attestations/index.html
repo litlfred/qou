@@ -314,6 +314,42 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The ref `IsotopeKnot.equivalence` is not declared in the sibling, so it resolves to the library file, which is a self-assuming class (`claim_reflexivity/symmetry/transitivity` fields returned). The sibling `.lean` has a genuine refl/symm/trans of `isIsotope` (Z and proton block equal) under other names, and the sidecar hashes that one. Narrative: `def:isotope-knot` requires N₁ ≠ N₂, so as defined the relation is irreflexive and the proof&#39;s reflexivity step contradicts the definition. The proof also says classes are \&quot;parameterised by the neutron block\&quot;, but the class invariant is the proton block&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c61815cd8480&quot;,
+        &quot;ts&quot;: &quot;870dae6bdf0c&quot;,
+        &quot;lean&quot;: &quot;22fda5b1b490&quot;,
+        &quot;lean_statement&quot;: &quot;b5c8a7c146b1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:kpc-review-D&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:45:50.904Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.BraidsAndKnots.IsotopeKnot.equivalence (lean/QOU/BraidsAndKnots/IsotopeKnot/equivalence.lean:73) is &#39;theorem equivalence [ctx : EquivalenceContext] : Equivalence ctx.isotope&#39;, where the class carries the conclusion as fields, e.g. :31 &#39;claim_reflexivity : ∀ K : AtomKnot, isotope K K&#39; (and symmetry, transitivity); AtomKnot and isotope are abstract fields, unrelated to proton blocks. File header: &#39;Placeholder canonical ... The full Lean statement is pending&#39;. Conclusion baked into hypotheses: vacuous.&quot;,
+      &quot;notes&quot;: &quot;Smallest fix: repoint lean.ref to a theorem &#39;Equivalence AtomKnot.isIsotope&#39; over QOU.BraidKnot.AtomKnot (the sibling isotope-knot-equivalence.lean already proves refl/symm/trans; add the bundled Equivalence) or to QOU.BraidKnot.IsotopeKnot.isoEquiv_equivalence; delete the EquivalenceContext stub.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c61815cd8480&quot;,
+        &quot;ts&quot;: &quot;870dae6bdf0c&quot;,
+        &quot;lean&quot;: &quot;7227569eb850&quot;,
+        &quot;lean_statement&quot;: &quot;97eba6eb7be5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:kpc-rereview-R1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:39:11.100Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4610fb7932719b257d6993713be2a0f0b073f54b&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.BraidsAndKnots.IsotopeKnot.equivalence (lean/QOU/BraidsAndKnots/IsotopeKnot/equivalence.lean:49) is &#39;Equivalence isIsotope ∧ ∀ Z : ℕ, Equivalence (fun K₁ K₂ : {K : AtomKnot // K.Z = Z} =&gt; K₁.1.protonBlock = K₂.1.protonBlock)&#39;, on the concrete QOU.BraidKnot.AtomKnot record (protonBlock field), with isIsotope K1 K2 := Z equal ∧ protonBlock equal. The second conjunct is exactly the .md (fixed Z, agreement of proton-quark blocks). The old EquivalenceContext stub with claim_* fields is gone; proof goes via isIsotope_iff_isoEquiv to the kernel-of-a-map equivalence, no assumed conclusion, no sorry; olean srcsha matches. Narrative proof (isotope-knot-equivalence-proof.md) gives the f(K1)=f(K2) mechanism for both forms, matching the Lean. The result is elementary but the statement claims nothing more.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

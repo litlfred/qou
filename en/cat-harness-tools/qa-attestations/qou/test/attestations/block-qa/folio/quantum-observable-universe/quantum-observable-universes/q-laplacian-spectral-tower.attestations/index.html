@@ -314,6 +314,95 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Lean proves only q^r − q^{−r} = 0 at ζ. The main claim, spec Δ_q = {[k]_q²}, is not encoded.&quot;,
       &quot;notes&quot;: &quot;Hand review 2026-11-15 (statement vs Lean); issue #8020. &quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;86d8acd859a1&quot;,
+        &quot;ts&quot;: &quot;77bbfd9fad54&quot;,
+        &quot;lean&quot;: &quot;5eb60fad76c2&quot;,
+        &quot;lean_statement&quot;: &quot;b4c391acd939&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:46:27.514Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;q-laplacian-spectral-tower.lean:84-86 &#39;theorem q_laplacian_spectral_tower ... : ∃ j &lt; r, qint u v k ^ 2 = qint u v j ^ 2&#39; — proves only the truncation; [r]_q = 0 is qint_root (line 66), the eigenvalue is monomial_eigen, and nonvanishing of [1]_q..[r-1]_q is not formalised. The proof&#39;s last paragraph and the decl docstring say this decl proves [r]_q = 0, which its statement does not contain.&quot;,
+      &quot;notes&quot;: &quot;Ring-first (u*v=1, no fractions, IsDomain, q^{2r}=1, q≠q^{-1}), no sorry/axiom (grep); the truncation argument via periodicity qint_sq_add matches the narrative. Proposed fix: make the ref decl conclude qint u v r = 0 ∧ ∀k ∃ j&lt;r ... (and the monomial_eigen conjunct), and either formalise [k]_q ≠ 0 for 0&lt;k&lt;r under primitivity or drop &#39;nonzero values are exactly&#39; to &#39;contained in&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b3d0957f5362&quot;,
+        &quot;ts&quot;: &quot;69724638539f&quot;,
+        &quot;lean&quot;: &quot;09d338f241b5&quot;,
+        &quot;lean_statement&quot;: &quot;c834fc2df2c5&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-review3-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:42:03.942Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;bafe5a6303bbbad1885238259c71cb04603a87e8&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;q-laplacian-spectral-tower.md:11: &#39;yielding the Verlinde / ADE quantum-dimension data ... By Kazhdan–Lusztig ... the semisimplified truncated category is the modular tensor category&#39;&quot;,
+      &quot;notes&quot;: &quot;q_laplacian_spectral_tower_statement matches the proved core (monomial eigenvalue of sigma-tau, [r]=0, period-r truncation, [k]!=0 for 0&lt;k&lt;r, set equality) and the proof explains it; but the statement paragraph asserts cited, unproved material (Verlinde/ADE data, values in Q(zeta_r), the Kazhdan-Lusztig MTC equivalence, q_0 not a root of unity) inline without a Remark marker, and the proof&#39;s last paragraph says the eigenvalue computation holds over any commutative ring although D_q divides by q-q^{-1} (Lean proves it for sigma-tau). Fix: move those sentences under &#39;Remark (not part of the proved statement)&#39; and say the eigenvalue claim needs q-q^{-1} invertible (or is stated for (q-q^{-1})zD_q).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;da49fbaa4279&quot;,
+        &quot;ts&quot;: &quot;69724638539f&quot;,
+        &quot;lean&quot;: &quot;09d338f241b5&quot;,
+        &quot;lean_statement&quot;: &quot;c834fc2df2c5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-review4-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T01:04:42.053Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1d94e3f5fa47daa8aa9211f13ee2440695b82d4b&quot;,
+      &quot;notes&quot;: &quot;q_laplacian_spectral_tower_statement gives the monomial action of sigma - tau = (q - q^-1) z D_q and its square, [r]_q = 0, period-r truncation, [k]_q != 0 for 0&lt;k&lt;r, and the set equality, for a primitive 2r-th root in a domain, r &gt;= 2; the proof explains why the eigenvalue of z D_q itself needs q - q^-1 invertible (as D_q&#39;s definition presupposes). Verlinde/KL/cyclotomic content is a marked remark. Cosmetic: the statement sentence ends in a stray comma after the displayed set (md line 13).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bc71a2498cc2&quot;,
+        &quot;ts&quot;: &quot;69724638539f&quot;,
+        &quot;lean&quot;: &quot;09d338f241b5&quot;,
+        &quot;lean_statement&quot;: &quot;c834fc2df2c5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14284&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T17:04:26.214Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7ed7dec62fe08a25b67f6479cd2de3ac39792807&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14284 (owner card 2026-12-07, &#39;Use all three rules&#39;). The only change to this block&#39;s narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: &#39;not proved here&#39; became &#39;pending&#39; or &#39;cited; its Lean statement is pending&#39;. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6bd4d077ec18&quot;,
+        &quot;ts&quot;: &quot;8cf79d976fe2&quot;,
+        &quot;lean&quot;: &quot;09d338f241b5&quot;,
+        &quot;lean_statement&quot;: &quot;c834fc2df2c5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14399&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:13:48.774Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;30ba64612d15b4ff3b78a873ef6e4ec4b06780f2&quot;,
+      &quot;notes&quot;: &quot;PR #14399 changed only one sentence of the &#39;Remark (not part of the proved statement)&#39; at .md:15: &#39;These identifications are cited; their Lean statements are pending&#39; became &#39;cited and used as inputs, not reproved&#39;; old wording kept as a .ts authorNote. The Verlinde/Kazhdan-Lusztig identifications stay marked as cited and outside the proposition. Statement, proof, lean.ref q_laplacian_spectral_tower_statement and its .lean are unchanged; agreement carries over.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

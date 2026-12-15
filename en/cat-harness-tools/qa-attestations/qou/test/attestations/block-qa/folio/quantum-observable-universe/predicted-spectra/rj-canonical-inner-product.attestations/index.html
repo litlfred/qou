@@ -169,6 +169,43 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;934d11bf07e3&quot;,
+        &quot;ts&quot;: &quot;40b0dfa887c9&quot;,
+        &quot;lean&quot;: &quot;c9151369ff72&quot;,
+        &quot;lean_statement&quot;: &quot;dcde51ef2118&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:35.875Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.MassTheory.rj_canonical_inner_product does not resolve; the declaration is QOU.Archimedean.rj_canonical_inner_product in lean/QOU/MassTheory/rj_canonical_inner_product.lean (generic R: z=q^2/[2], hook product identity, part iii at r=2), with h3_markov_rossoJones / RossoJonesH4 covering r=3,4. Partial: part (i) descent and part (iii) for general r are not formal. Needs lean.ref repoint (no sibling .lean to add to).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;754f25287fdf&quot;,
+        &quot;ts&quot;: &quot;40b0dfa887c9&quot;,
+        &quot;lean&quot;: &quot;c9151369ff72&quot;,
+        &quot;lean_statement&quot;: &quot;dcde51ef2118&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:45:43.339Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean/QOU/MassTheory/rj_canonical_inner_product.lean rj_canonical_inner_product (sorry-free, generic field) proves only z_D = q^2/[2], the one-row hook product prod_{i&lt;r}[2+i] = [r+1] prod_{i&lt;r}[r-i], and part (iii) at r=2 ([2]^2 tr(sigma^s) = [3]q^s + (-q^-1)^s). The statement claims for every r: (i) tr_M descends to &lt;[l],[m]&gt; = d_l delta_lm with weights d_l/[2]^r and radical = classes with &gt;2 rows; (ii) the idempotent formula and Markov uniqueness; (iii) Rosso-Jones [r+1]q^{s(r-1)} - [r-1]q^{s(r-3)} for all coprime (r,s). The Lean is a special case (r=2; r=3,4 elsewhere, not in the ref); (i), (ii) and general-r (iii) are unformalised. Narrative proof cites Rosso-Jones and Ocneanu rather than proving them.&quot;,
+      &quot;notes&quot;: &quot;Owner decision needed to restrict the formal claim (e.g. part (iii) for r&lt;=4, citing rosso-jones1993 for general r) or keep the general statement as a cited theorem without a Lean equivalence claim. Mechanical step: bundle h3_markov_rossoJones and h4_markov_rossoJones and markov_unique into the lean.ref theorem.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

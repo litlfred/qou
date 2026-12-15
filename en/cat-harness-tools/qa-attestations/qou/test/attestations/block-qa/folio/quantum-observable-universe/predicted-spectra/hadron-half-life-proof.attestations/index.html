@@ -168,6 +168,21 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T17:55:08.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;5d946066acee0ea26cd843f8b9a9a8c3df021b86&quot;,
       &quot;evidence&quot;: &quot;Re-read of step 4: the nucleus action is now attributed to prop:skein-generation and lem:pair-skein-mass-formula. No instance.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;21242aa4ae9d&quot;,
+        &quot;ts&quot;: &quot;53cfc9bd2764&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:27:49Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;Item 5 now states the positive claim: mu_0 is a choice of units, fixing the scale of Gamma_beta and leaving ratios of rates unchanged.&quot;
     }
   ],
   &quot;trap-rhetorical-pivot&quot;: [
@@ -508,6 +523,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Only the crossing-partition sentence changed (electron word e⁻ = σ₀σ₁σ₀ as a braid factor of the vertex, citing weakVertex_eq_electron_mul). The earlier finding stands: the rate Γ_β = |𝒲|²μ₀/(2π³)·[2]_q·|ℳ_q|²·f(Q) is asserted rather than derived, and the sibling Lean takes |𝒲|², μ₀, |ℳ_q|², f(Q) as free positive reals, so &#39;the parameter q fixes every factor&#39; does not follow (μ₀ is itself called a free parameter in item 5). Pre-existing.&quot;,
       &quot;notes&quot;: &quot;Ruling note (pre-existing, not introduced by this PR): the β-decay rate route uses the one-term canonical Markov trace for 𝒲(q); the 2026-11-21 ruling asks all β-decay routes to use the two-term Lagrangian trace.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;21242aa4ae9d&quot;,
+        &quot;ts&quot;: &quot;53cfc9bd2764&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:27:49Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;The ruling note no longer applies: the rate now carries |W_2(q)|^2 with W_2 = t_1 + c_em t_2, the two-term Lagrangian trace (item 1 computes t_1, the connected part t_2, when it vanishes, and the strand-type table). The proof also says plainly that the rate is the defining model and that f(Q), c_em, strand charges and E are inputs, matching the narrowed statement. Fixed in passing: dropped the MeV mention and the &#39;not a physical parameter&#39; contrast in item 5.&quot;
     }
   ],
   &quot;da-citation-misuse&quot;: [
@@ -542,6 +572,24 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T17:55:08.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;5d946066acee0ea26cd843f8b9a9a8c3df021b86&quot;,
       &quot;evidence&quot;: &quot;Re-read of step 4: the nucleus action is now attributed to prop:skein-generation and lem:pair-skein-mass-formula. Added prop:skein-generation and lem:pair-skein-mass-formula to uses[].&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;21242aa4ae9d&quot;,
+        &quot;ts&quot;: &quot;53cfc9bd2764&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:27:49Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.Archimedean.hadron_half_life is a def (ln 2 / betaRate) over BetaRateData, with |W|^2 as positive data; it matches the model formula but none of the proof&#39;s computed content is formal: the closed form of t_1, the connected part t_2, t_2 = 0 for one charge type, and the strand-type table. The Lean docstrings still describe the one-term vertex factor. Formalising needs the Jimbo representation of H_3(q) on weight spaces of V^{x3}; not done here (gap).&quot;,
+      &quot;notes&quot;: &quot;lean.ref QOU.Archimedean.hadron_half_life is a def (ln 2 / betaRate) over BetaRateData, with |W|^2 as positive data; it matches the model formula but none of the proof&#39;s computed content is formal: the closed form of t_1, the connected part t_2, t_2 = 0 for one charge type, and the strand-type table. The Lean docstrings still describe the one-term vertex factor. Formalising needs the Jimbo representation of H_3(q) on weight spaces of V^{x3}; not done here (gap).&quot;
     }
   ]
 }</pre></dd>

@@ -345,6 +345,43 @@
       &quot;evidence&quot;: &quot;Prose is speakable.&quot;,
       &quot;notes&quot;: &quot;CONVENTION FLAG for the report, and the dependence IS determinable here. The block writes the Markov parameter as z(q) = sqrt(q)/(1+q), the EXCISED convention C, and its whole bridge turns on the identity w = z^2 = 1/(2(cosh eta + 1)). I verified that identity holds for C to 1e-31 and FAILS for the canonical convention D (z = q^3/(q^2+1)): z_D^2 = 0.3753866 against 1/(2(cosh eta+1)) = 0.2493208, a 51 pct gap. So the toroidal-harmonic change of variables, the JSJ reading, and the c_lambda evaluation all depend on convention C and do not survive a substitution of z_D. SYMBOL COLLISION: &#39;The Markov parameter recursion c_k&#39; collides with the Q_beta precision-ladder c_k, and c_lambda is a third c in the same block.&quot;
     }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;16b40aef1849&quot;,
+        &quot;ts&quot;: &quot;2509cec373d1&quot;,
+        &quot;lean&quot;: &quot;343ce402b804&quot;,
+        &quot;lean_statement&quot;: &quot;6a73cc869086&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:39:25.694Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_harmonics_delta_lambda proves, for a derivation D with D w = 1, that E = -2w^2 D satisfies E x = 1 at x = 1/(2w)-1 and carries the half-integer toroidal Legendre operator (times 4) to 4w^2(4w-1)f&#39;&#39;+16w^2 f&#39;+(4n^2-1)f; plus z_- = 1/(q(q^2+1)), z(1/q) = z_-, z z_- = 1/[2]_q^2 and 1/(2 z z_-) - 1 = (q^2+q^-2)/2 (= cosh 2eta, separate real lemma). Open identifications are not claimed.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;16b40aef1849&quot;,
+        &quot;ts&quot;: &quot;2509cec373d1&quot;,
+        &quot;lean&quot;: &quot;dbf00ff99376&quot;,
+        &quot;lean_statement&quot;: &quot;345ead8c1ab6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T20:10:26.772Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0&quot;,
+      &quot;evidence&quot;: &quot;toroidal_harmonics_delta_lambda, over commutative rings with unit hypotheses (no field, no fractions): for D w = 1 and 2w·u = 1, E = -2w²D gives E(u-1) = 1 and 4[(1-x²)E²f - 2xEf] + (4n²-1)f = 4w²(4w-1)D²f + 16w²Df + (4n²-1)f; for q, q²+1 units, z = q³(q²+1)⁻¹: q(q²+1)z₋ = 1, z(q⁻¹) = z₋, (q+q⁻¹)²zz₋ = 1, and 2zz₋(x+1) = 1 implies 2x = q²+q⁻². The cosh 2η reading over ℝ is the separate archimedean step QOU.Transcendental.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_coordinate_cosh.&quot;
+    }
   ]
 }</pre></dd>
 </dl>

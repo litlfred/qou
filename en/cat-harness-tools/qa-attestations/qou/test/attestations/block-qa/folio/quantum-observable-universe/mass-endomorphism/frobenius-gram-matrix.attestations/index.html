@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/frobenius-gram-matrix&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/frobenius-gram-matrix&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;milnor-amalgamated-flow&quot;: [
@@ -151,6 +151,75 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ea050c5ad8a0&quot;,
+        &quot;ts&quot;: &quot;85d4ca7501f2&quot;,
+        &quot;lean&quot;: &quot;5ee7e2178e67&quot;,
+        &quot;lean_statement&quot;: &quot;c7240e09eb0d&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:50:39.015Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Ref does not resolve; actual decl QOU.Archimedean.frobenius_gram_matrix proves only G[0,0]=1 of a literal matrix (lookup table). Partial Lean Backing.FrobeniusGramMatrix.frobenius_gram_partial derives every Gram entry from the H3 product and Markov trace, symmetry, and det G = 0 at z = q^3/(q^2+1) via an explicit kernel vector; the det closed form, 5x5 minor, characteristic polynomials and spectra/signatures are not formalised.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f173d73a9fe9&quot;,
+        &quot;ts&quot;: &quot;99feeeb44af9&quot;,
+        &quot;lean&quot;: &quot;a62a8bdfbd3d&quot;,
+        &quot;lean_statement&quot;: &quot;207610955004&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T14:25:23.866Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5d69adea8ea3109a4150bfd1f6218bba6c09849&quot;,
+      &quot;evidence&quot;: &quot;All entry, symmetry, det (z,h), det-in-q (q*qi=1), antisymmetriser kernel, det G=0 and cleared leading-minor claims of frobenius-gram-matrix.md:4-32 are conjuncts of frobenius_gram_matrix (FrobeniusGramMatrix.lean:176-186), over any CommRing with q^{-1} as unit witness qi and z by (q^2+1)z=q^3; gram is trM(mulNF b_i b_j) (not a hard-coded table) and gram_det reduces to HeckeH3GramNondegeneracy.lean:111 gramMatrix_det; no sorry, not vacuous. GAP: the statement&#39;s sign claim &#39;so det G_5 &lt; 0 whenever the coefficients are ordered, in particular for real q&#39; (frobenius-gram-matrix.md:34) is NOT in the referenced declaration; it is the sibling leadingMinor_det_neg (FrobeniusGramMatrix.lean:132-144, StrictOrderedRing). Fix: add an ordered-ring conjunct to frobenius_gram_matrix or point the clause at leadingMinor_det_neg. Narrative proof (frobenius-gram-matrix-proof.md) is explanatory and matches; its sentence at :9 that v spans the (1^3) block with Wedderburn weight y_(1^3)=0 is not proved by this Lean (context only). Stale: .ts:54 caveat (2026-11-29) says the Lean proves only the (0,0) entry - now false.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f173d73a9fe9&quot;,
+        &quot;ts&quot;: &quot;7ddc3af8a7fd&quot;,
+        &quot;lean&quot;: &quot;fb8f335e5aa6&quot;,
+        &quot;lean_statement&quot;: &quot;1f5628b46d8d&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T14:30:01.527Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5d69adea8ea3109a4150bfd1f6218bba6c09849&quot;,
+      &quot;evidence&quot;: &quot;Main claims all match frobenius_gram_matrix (FrobeniusGramMatrix.lean:178-205): entries (gram_eq_stated :68), symmetry, det for all z,h over CommRing (:180, via HeckeH3GramNondegeneracy.lean:111 gramMatrix_det, sorry-free ring proof), q-form with unit witness q*qi=1 (:182), kernel vector/det=0/cleared 5x5 minor at (q^2+1)z=q^3 (:184-188), det G5&lt;0 over ordered comm ring (:189-190, leadingMinor_det_neg :132). Not vacuous. FAIL on one false equation in the italic statement (frobenius-gram-matrix.md, g15 bullet): &#39;sigma_1 . e^- = L_+ L_+ = h e^- + L_+&#39; is internally inconsistent in either orientation: with L_+=sigma0 sigma1, L_-=sigma1 sigma0 (the orientation forced by the same bullet&#39;s sigma0 e^- = h e^- + L_- and by the proof line 3), sigma1 e^- = L_- L_- = h e^- + L_+ while L_+L_+ = h e^- + L_-; checked against mulNF (MarkovTraceOnHecke.lean:193): b2*b5 = b3*b3 = h e^- + b4. Fix: replace &#39;L_+ L_+&#39; by &#39;L_- L_-&#39;. Secondary (warn): statement and proof line 5 attribute symmetry to cyclicity of tr_M, but the Lean gets symmetry by reading the explicit matrix (FrobeniusGramMatrix.lean:193-196, rfl), not from cyclicity; reword to &#39;symmetric, as the displayed matrix shows&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;baa1c787f78c&quot;,
+        &quot;ts&quot;: &quot;7ddc3af8a7fd&quot;,
+        &quot;lean&quot;: &quot;fb8f335e5aa6&quot;,
+        &quot;lean_statement&quot;: &quot;1f5628b46d8d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T14:31:51.928Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d5d69adea8ea3109a4150bfd1f6218bba6c09849&quot;,
+      &quot;evidence&quot;: &quot;Statement (frobenius-gram-matrix.md:4-34) matches QOU.MassTheory.Backing.FrobeniusGramMatrix.frobenius_gram_matrix (FrobeniusGramMatrix.lean:178-205) conjunct by conjunct: entries+symmetry via gram_eq_stated (:68, gram = trM(mulNF) of basis, stated :54-65 = md:6-23); det for all z,h (:104 via HeckeH3GramNondegeneracy gramMatrix_det; md:28); q-form with q*qi=1 (:149; md:30); at (q^2+1)z=q^3 kernel (-q^3,q^2,q^2,-q,-q,1), det=0, (q^2+1)^10 det G5 = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4 (:184-188; md:30-32); det G5&lt;0 over ordered ring (:189-190, :132; md:34). Independent sympy check (/tmp/fgm/chk.py, own S3-word Hecke algebra with sigma_i^2=h sigma_i+1, L+=s0s1, L-=s1s0, e-=s0s1s0): all five displayed reduced products in md:20-23 correct, 36 entries equal stated, closed forms of g15,g34,g35,g55 correct, both det factorisations, kernel and 5x5 minor verified; mulNF (MarkovTraceOnHecke.lean:193) equals the Hecke product up to the documented 3&lt;-&gt;4 relabel, under which the matrix, kernel vector and leading minor are invariant (Lean :17-19). Not vacuous (q=qi=1, z=1/2 over Q). Proof md explains reductions, trace values, det factorisation, kernel and minor sign; Wedderburn y_(1^3) remark explicitly marked as not used (proof:9). Non-blocking: proof:9 &#39;every row sums to zero&#39; means each row dotted with v; proof gets det=0 from the factor while Lean uses the kernel+adjugate (:90-93), both valid; .ts computation comment/authorNotes 2026-06-04/08-09 still say the table is uncorrected (stale, superseded by 2026-12-11 note).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

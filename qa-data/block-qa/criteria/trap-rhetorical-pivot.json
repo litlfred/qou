@@ -2,16 +2,17 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "trap-rhetorical-pivot",
  "family": "one-voice",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 3332,
-  "fail": 7
+  "pass": 3353,
+  "warn": 1,
+  "fail": 10
  },
  "stale": 0,
  "by_reviewer": {
+  "agent:pass": 3353,
   "agent:n/a": 62,
-  "agent:pass": 2947,
-  "script:pass": 385,
-  "agent:fail": 7
+  "agent:fail": 10,
+  "agent:warn": 1
  }
 }

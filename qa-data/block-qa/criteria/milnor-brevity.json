@@ -2,14 +2,16 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "milnor-brevity",
  "family": "exposition",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 40,
-  "unknown": 2436
+  "pass": 51,
+  "warn": 6,
+  "unknown": 2462
  },
- "stale": 2436,
+ "stale": 2462,
  "by_reviewer": {
-  "agent:unknown": 2436,
-  "agent:pass": 40
+  "agent:unknown": 2462,
+  "agent:pass": 51,
+  "agent:warn": 6
  }
 }

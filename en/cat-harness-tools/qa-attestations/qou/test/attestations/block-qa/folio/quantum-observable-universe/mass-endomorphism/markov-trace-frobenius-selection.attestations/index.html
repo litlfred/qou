@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;da-circular&quot;: [
@@ -478,6 +478,57 @@
       &quot;evidence&quot;: &quot;Re-read at 68ebfb21a05: Lean ref markovWeights_eq_jones_of_fibre_categorical unchanged; it encodes part (ii) at n=3 (derives [2]^2 y_(2,1)=1, y_(3)=1-2y_(2,1), z[2]=q^2). Not encoded: (i) uniqueness at fixed z on the tower, (iii) radical = TL ideal for all n, tau = tr_M at every level, the general-n closed form, and now the added dim TL_n = Catalan(n) claim (TemperleyLiebTower.lean has n=3,4 dimension counts only).&quot;,
       &quot;notes&quot;: &quot;Pre-existing warn major; #8889 adds one more uncited-in-Lean claim, but it is cited to Kim-Lee 2018 in the prose.&quot;,
       &quot;severity&quot;: &quot;major&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;446cf20cf37a&quot;,
+        &quot;ts&quot;: &quot;1fc8f1820efd&quot;,
+        &quot;lean&quot;: &quot;f816c23dd168&quot;,
+        &quot;lean_statement&quot;: &quot;5e185fbb2cf9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-b2-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:19:04.636Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9cfcc8c27571d2e89e9d48f516584d081ec1d6b5&quot;,
+      &quot;evidence&quot;: &quot;Compared the italic statement with markovWeights_eq_jones_of_fibre_categorical (BraidKnotOctonion/FibreCategoricalTraceForcesJones.lean, sorry-free once the stale MathlibExt.RowCapObstruction olean is rebuilt): from the premise class (row-cap support, faithfulness), N = 2 and the three Markov equations it derives [2]^2 y21 = 1, y3 = 1-2y21, z[2] = q^2, by the same elimination the narrative explains, including where faithfulness cancels y21 and why the trivial root z = q survives without it; the class is shown satisfiable. Honest gaps: the three equations from the H3 character table are hypotheses in Lean and asserted in prose, and the &#39;without the row cap z is free&#39; clause is argued only by the equation count.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;41fec8c6ae4a&quot;,
+        &quot;ts&quot;: &quot;16c5af76678c&quot;,
+        &quot;lean&quot;: &quot;f816c23dd168&quot;,
+        &quot;lean_statement&quot;: &quot;5e185fbb2cf9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-10&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-10T19:05:17.204Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8f796e9c2af6ef19e8db66415a183c67130afcf3&quot;,
+      &quot;notes&quot;: &quot;Independent re-review (reviewer did not author). The only md change removes the &#39;Computational consequence&#39; section (moved to the witness-table remark in mass-theory); the italic statement is unchanged from the version passed on 2026-12-08 (agent:independent-review-b2). markovWeights_eq_jones_of_fibre_categorical still derives [2]^2 y_(2,1) = 1, y_(3) = 1 - 2 y_(2,1), z[2] = q^2 from the premise class (row cap, faithfulness), N = 2 and the three Markov equations, matching the conditional statement. Not compiled (Lean unchanged); read carefully.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f484545c55b9&quot;,
+        &quot;ts&quot;: &quot;9fcfbd01a86b&quot;,
+        &quot;lean&quot;: &quot;f816c23dd168&quot;,
+        &quot;lean_statement&quot;: &quot;5e185fbb2cf9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14397&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:14:51.957Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2eb62a75dd0d980d63944773b5404c201b515f78&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14397. Changes: line 21 raw label def:quantum-observable-universe became the linked phrase &#39;a quantum observable universe&#39;; line 23 &#39;cited, and their formalisation in this paper is open&#39; became &#39;cited&#39;, under the heading &#39;Known results around the selection, not claimed here&#39;, which keeps the scope. Antecedent and statement unchanged; QOU.BraidsAndKnots.markovWeights_eq_jones_of_fibre_categorical (markov-trace-frobenius-selection.lean) still proves the conditional. Earlier pass carries over.&quot;
     }
   ],
   &quot;proof-no-decide-masking&quot;: [

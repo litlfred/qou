@@ -224,6 +224,23 @@
       &quot;reviewed_at&quot;: &quot;2026-11-20T17:43:45.385Z&quot;,
       &quot;reviewed_sha&quot;: &quot;08a520eec3ff0f69f02772f35d377a90cf9e65b3&quot;,
       &quot;evidence&quot;: &quot;braiding_induced_ordering_holds (folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering.lean:232) = ∀n, WellFounded DegLex on List (Fin n) ∧ DegLex w w&#39; → DegLex (u++w++v) (u++w&#39;++v); matches the .md. Lean fixes the natural order on Fin n where the .md says &#39;fix a total order&#39;; any total order on a finite alphabet is order-isomorphic to it.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;28b34e652329&quot;,
+        &quot;ts&quot;: &quot;f954005b69bd&quot;,
+        &quot;lean&quot;: &quot;58d36b823784&quot;,
+        &quot;lean_statement&quot;: &quot;e76216b9f04f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:07:44.799Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[full review 2026-11-21; statement rescoped and Lean rewritten] The statement is now: degree-lex on the free monoid W_n is well-founded and compatible with concatenation. The braiding only fixes which letters are positive crossings, the letter order is a choice, so the order is not canonical, and c^2 != id is not used on words. lean.ref QOU.braiding_induced_ordering_holds proves exactly this: WellFounded (DegLex) for every Fin n alphabet (degLex_wellOrdered, via a base-n encoding, replacing an earlier false appeal to well-foundedness of List.Lex) and DegLex w w&#39; -&gt; DegLex (u++w++v) (u++w&#39;++v). No braiding hypothesis appears, which matches the md. Small difference: the Lean alphabet is Fin n, not n-1 letters, but the claim holds for every finite alphabet.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

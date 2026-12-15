@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-probe-d-dressing-is-proton-net",
       "title": "Produce probe-d-dressing-is-proton-net.witness.json",
-      "description": "Run the computation `computations/probes/probe_d_dressing_is_proton_net.py`, which writes `computations/probes/probe-d-dressing-is-proton-net.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/probe_d_dressing_is_proton_net.py`, which writes `computations/probes/probe-d-dressing-is-proton-net.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deuteron-binding-dressing-proton-net.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

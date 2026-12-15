@@ -211,6 +211,41 @@
       &quot;reviewed_sha&quot;: &quot;06a3439cc5ff0cdc91182a4199f03868f80ab9b8&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;lean.ref is class HabiroCompletion with the Habiro-ideal property as a field, so item 2 is assumed. It is provable for any integer polynomial (habiro_expansion_exists in habiro-expansion-atomic). Items 1 and 3 are not encoded; I checked item 3 by hand (i^3 = -i, so (1+q^2)z = q^3 fails at q = i).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;96719f6d68d6&quot;,
+        &quot;ts&quot;: &quot;9da46116f12e&quot;,
+        &quot;lean&quot;: &quot;be4f20117114&quot;,
+        &quot;lean_statement&quot;: &quot;b20b2fb27b92&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:19.533Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Ref names class HabiroCompletion that assumes the cyclotomic expansion. Part 1 (tr_M(T_w) polynomial of degree &lt;= n-1 in z over Z[h]) needs the Hecke standard basis and Markov trace on it; part 2 needs the Habiro ring (not in Mathlib). Only part 3 (z not in the Habiro ring, via evaluation at q=i) is elementary; not formalised as a whole.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7f4665089837&quot;,
+        &quot;ts&quot;: &quot;f166feb338b6&quot;,
+        &quot;lean&quot;: &quot;be4f20117114&quot;,
+        &quot;lean_statement&quot;: &quot;b20b2fb27b92&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fill-lean-review-R1-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T20:55:39.988Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b1eede7b84ac7b4241f37615bab5c089fb8c8baa&quot;,
+      &quot;evidence&quot;: &quot;R1 after rebase onto main 08e06d9: folio/quantum-observable-universe/lean/QOU/MassTheory/MarkovTracePoleStructure.lean:809 full_pole_structure_mass_trace compiled, axioms propext/Classical.choice/Quot.sound. Hypotheses qi*q=1, (q^2+1)z=q^3, x in Z[q-qi,q*qi]-adjoin of sigma_i match the .md &#39;sigma^2=h sigma+1, h=q-q^-1, z=q^3/(q^2+1), x with coefficients in Z[h]&#39; (braid images via braidWordImage_mem :786). Item 1: zSpan coeffRing z m (deg &lt;= m=n-1 over Z[h]) + markovTrace_cleared_laurent q^e(q^2+1)^m tr=P(q). Item 2: Habiro ring = compatible families in prod Z[q]/((q;q)_k) (habiroRing :594) = the inverse limit of .md and def:habiro-ring; nu with q^e nu = P exists (isUnit_toHabiro_X :651), embedding toHabiro_injective :628, expansion levelwise = &#39;partial sum agrees with N modulo (q;q)_M&#39; (habiro_cyclotomic_expansion :678). Item 3: no y with (1+q^2)y=q^3 via evalI to Z[i] (:748). Not vacuous, nothing assumed that is the conclusion. -proof.md explains the coset closure, z-induction, residues/inverse/telescoping and evaluation at i, matching the Lean steps without copying. Nits (no change made): .ts caveat 2026-11-29 and the &#39;archimedean specialisation over R&#39; note are stale; old sibling mass-theory/full-pole-structure-mass-trace.lean still carries the superseded class HabiroCompletion with a docstring putting tr_M itself in the Habiro ring (contradicts item 3) - retire to fsh-guts.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

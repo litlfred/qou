@@ -139,6 +139,24 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7f73a5d1ed9f&quot;,
+        &quot;ts&quot;: &quot;13b56a346374&quot;,
+        &quot;lean&quot;: &quot;41e956b4c4cc&quot;,
+        &quot;lean_statement&quot;: &quot;9c38e4f6f0a8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:57:26.046Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;evidence&quot;: &quot;S↔L: atom-knot-mass-derivation.lean:183-185 `MassIdentity cert := B_pred ≥ 0 ∧ |B_pred − B_AME| ≤ B_AME/4` is a 25% empirical tolerance vs AME, not M = ν·[tr_M + tower + tr_M(C)] / B = m_e·M (md:4,10); class fields pred_nonneg/residual_bound (l.237-241) are the two conjuncts of the conclusion (self-assuming), IsPipelineDerived abstract; Yekutieli/E2 hyps are `Nonempty`/`2=2` (l.88,104). S↔P: proof concludes single-term `B = m_e·ν·tr_M(T_w)` (prf:95) — the retired shorthand — and never addresses tower(T_w) or tr_M(C_dim_q) of md:4; statement md:15 asserts \&quot;ten AME-validated atoms ... proved to satisfy the identity\&quot; (empirical, via ℝ literals); proof l.112-116 substitutes SnapPy volumes for ²H/³H/³He.&quot;,
+      &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

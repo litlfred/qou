@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/markov-trace-product&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/markov-trace-product&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/markov-trace-product&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/markov-trace-product&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;proof-narrative-lean-equiv&quot;: [
@@ -157,6 +157,23 @@
       &quot;reviewed_sha&quot;: &quot;06a3439cc5ff0cdc91182a4199f03868f80ab9b8&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;markov_trace_product builds a MarkovTraceProduct whose traceValue is set to the product, so the conclusion is rfl (the proof comment says so). The md theorem (tr_M of a generator-monotone word equals the product) is not encoded. I checked the md counterexample: sigma0 sigma1 sigma0 sigma1 gives h^2z^2 + hz + z^2 against (hz+1)^2, difference -(q^4+q^2+1)/(q^2+1)^2.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c9f7fbb83009&quot;,
+        &quot;ts&quot;: &quot;2d062d9da723&quot;,
+        &quot;lean&quot;: &quot;405b74ba81a4&quot;,
+        &quot;lean_statement&quot;: &quot;2324e6afd3ad&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-i-p-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:38:46.299Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;evidence&quot;: &quot;markov_trace_product (MarkovTraceProduct.lean) proves tr(chainListWord) = prod (z a_i + b_i) for every Markov trace from the Markov axiom by induction, as the narrative does; a_i, b_i are the reduced letters a_i sigma_i + b_i the statement introduces. Rotation invariance is tr_mul_comm. The counterexample sigma0 sigma1 sigma0 sigma1 is tr_interleaved_sigma01_sq_sub_grouped and markov_interleaved_defect_cleared (BlockMultiplicativityVFree.lean).&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

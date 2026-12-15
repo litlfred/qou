@@ -415,6 +415,42 @@
       &quot;reviewed_sha&quot;: &quot;845e2f8200142fec69a10571d6695218dce8525e&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: &#39;We substitute&#39; became &#39;Substitute&#39;. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Library `color_elliptic` is a `def … : Prop` naming the cubic. `colorCubic_key_identity` ((X−z)·cubic = P(X)−P(z), P(t)=t⁴+t³+t²+t) and `color_elliptic_of_powerSum` are genuine. But the md claim \&quot;for generic z this cubic defines an elliptic curve 𝓔_z\&quot; is wrong as stated: at fixed z it is a cubic in one variable X, so it cuts out 3 points, not a curve. Read in (X,z) jointly it is a plane quartic-type relation, not shown to be genus 1. The j-invariant and the monodromy = holonomy H₁,H₂ claims are not encoded. The statement also uses X both for the triple (x₂,x₃,x₄) and a scalar. prf: a 6-line sketch (\&quot;reducing by Newton identities yields the cubic\&quot;) with an unspecified constant C; never computes the cubic, the curve, j, or the monodromy.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;74578d4be62b&quot;,
+        &quot;ts&quot;: &quot;ea2cb61411dd&quot;,
+        &quot;lean&quot;: &quot;fbe541aeb661&quot;,
+        &quot;lean_statement&quot;: &quot;1be8232da3c7&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:bring-drain-reviewer-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:35:51.473Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;disagree: color_elliptic_of_powerSum (color_elliptic.lean:93-96) proves only the difference-quotient elimination; derivation of h_3 from p1=p2=p3=0, smoothness, 50a1, branch sextic and j-variation are absent from the decl.&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain Bring&#39;s surface proofs&#39;, bean qou-lfe3.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;70ec06a574ac&quot;,
+        &quot;ts&quot;: &quot;4adac29d4bdb&quot;,
+        &quot;lean&quot;: &quot;fbe541aeb661&quot;,
+        &quot;lean_statement&quot;: &quot;1be8232da3c7&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol3-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:39:03.900Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c67db3ea0d6beb4392fcf5277155c1d2d74570b&quot;,
+      &quot;evidence&quot;: &quot;md items 1-2 vs lean/QOU/BringsSurface/ColorEllipticStatement.lean color_elliptic_statement: h3 in power-sum ideal (6 unit), F = h3(X,z,1), M and 5M^{-1} carry 50a1 &lt;-&gt; h3 (CommRing), c4=25, Delta=-1250, j=-25/2, disc_F = -D(z,1), D(1,0)=16, jz(0)=128, jz(2)=110592/739. Genus-1 via degree-genus formula cited; &#39;six zeros&#39; correctly weakened. Axioms standard.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

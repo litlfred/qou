@@ -2,19 +2,19 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "da-physical-implausibility",
  "family": "other",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 151,
-  "warn": 1,
+  "pass": 178,
+  "warn": 3,
   "fail": 1,
-  "unknown": 2153
+  "unknown": 2432
  },
- "stale": 2153,
+ "stale": 2432,
  "by_reviewer": {
-  "agent:unknown": 2153,
-  "script:n/a": 411,
-  "agent:pass": 151,
-  "agent:fail": 1,
-  "agent:warn": 1
+  "agent:unknown": 2432,
+  "agent:pass": 178,
+  "agent:warn": 3,
+  "agent:n/a": 2,
+  "agent:fail": 1
  }
 }

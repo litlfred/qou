@@ -157,6 +157,42 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6f9effe6f21e&quot;,
+        &quot;ts&quot;: &quot;82293409829f&quot;,
+        &quot;lean&quot;: &quot;acb877333334&quot;,
+        &quot;lean_statement&quot;: &quot;de60a1fa628b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-nuclear-b2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:35.136Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Class B/D: lean.ref resolves to lean/QOU/Confinement/GramMatrixH3Symbolic.lean:192 &#39;noncomputable def gramMatrix (u : ℝ)&#39;, a definition and not a theorem, built on the convention-C entries (:143 &#39;in convention C (z = √q/(q+1))&#39;). The statement (md:1-27) is about general z: det factorisation, det = 0 at z = q^3/(q^2+1), rank 5, and det ≠ 0 off the four roots. The matching Lean is HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean:111 QOU.Machinery.H3.gramMatrix_det and :181 gramMatrix_det_ne_zero, plus GramMatrixH3Symbolic.lean:678/694 gramMatrixD_mulVec_radical/det_eq_zero. Rank exactly 5 is not in the ref&#39;d cone. Fix: repoint lean.ref to a package of these.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6f9effe6f21e&quot;,
+        &quot;ts&quot;: &quot;93e3e8ff5cd1&quot;,
+        &quot;lean&quot;: &quot;2955d9826bc5&quot;,
+        &quot;lean_statement&quot;: &quot;0b085470f451&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:w9p5-slice-e-drain&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-10T06:01:02.832Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4165974bbc7e9edf25f08e577aa7ba177793e983&quot;,
+      &quot;evidence&quot;: &quot;gram-matrix-h3-symbolic.lean gram_matrix_h3_symbolic_complete proves Items 1-4: trace pairing &amp; symmetry/G[0,0]=1 for all (z,h); split det G(q,z) factorization over [Field K] (q != 0); at z = q^3/(q^2+1), det = 0, leading 5x5 minor != 0, rank = 5, 1D radical span(-q^3,q^2,q^2,-q,-q,1) = -q^3(-q^-1)^ell_i, not PosDef; and det != 0 iff z avoids the 4 roots (0 sorry).&quot;,
+      &quot;notes&quot;: &quot;Created co-located complete bundle over general z and canonical z_D with rank=5 proof, and repointed lean.ref.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

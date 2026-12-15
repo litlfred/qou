@@ -189,6 +189,41 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T15:49:16.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;68ebfb21a05c58a51fa7d62fe1fa0fb5e4abbe6b&quot;,
       &quot;evidence&quot;: &quot;Re-read at 68ebfb21a05. #8889 changes the .md and the BlockBindingFraction docstring identically (Hecke word in H_{3A}(q)); lean-direct -DautoImplicit=false -s 65536 exit 0, empty output; #print axioms on the file&#39;s theorems shows no sorryAx. The md&#39;s balance, quotient form at |tr_M|&gt;0, collapse at Delta=0 and trace-zero case are encoded by RhoKH3ARefinement.consistent, rho_k_h3a_refinement, rho_k_eq_LO_of_isLeadingOrder and rho_k_refinement_degenerate; not_rhoKH3ARefinementNaive proves the for-every-list refutation.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5e75679c55cd&quot;,
+        &quot;ts&quot;: &quot;c13006852266&quot;,
+        &quot;lean&quot;: &quot;fbb727d10592&quot;,
+        &quot;lean_statement&quot;: &quot;9f9a86ce5e41&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-qz-drain-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:36.748Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Close match: RefinementConsistent is the division-free balance; rho_k_h3a_refinement (quotient form for t&gt;0), rho_k_refinement_degenerate (t=0 forces S=0) and not_rhoKH3ARefinementNaive (the forall-Lambda form is empty) are the narrative proof&#39;s cases, over R as the .ts note says. One mismatch: the collapse is stated for Delta_lambda = 0 for every lambda in Lambda, but rho_k_eq_LO_of_isLeadingOrder assumes IsLeadingOrder (Delta = 0 for every list lam), a stronger hypothesis, so the Lean collapse is weaker than the narrative one. The &#39;constrains rho_K not at all&#39; clause is argued in prose only. Fix: restate the collapse with (forall lam in inst.partitions, delta lam = 0); the induction already only uses list members.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;806fe313da00&quot;,
+        &quot;ts&quot;: &quot;c13006852266&quot;,
+        &quot;lean&quot;: &quot;c215b5f0e7c5&quot;,
+        &quot;lean_statement&quot;: &quot;f50376f213c1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:w9p1-proof-narrative-drain-2026-12-09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T23:34:47.554Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
+      &quot;notes&quot;: &quot;1-to-1 match verified: rho-k-h3a-refinement.lean proves the quotient form (rho_k_h3a_refinement / rho_k_eq_LO_add_div), collapse when Delta_lambda = 0 on the carried partition list Lambda (blockCorrectionSum_eq_zero_of_mem / rho_k_eq_LO_of_mem_partitions), degenerate-anchor vanishing and density freedom (rho_k_refinement_degenerate / refinementConsistent_at_zero_unconstrained), and refutation of universal list quantification (not_rhoKH3ARefinementNaive), matching rho-k-h3a-refinement-proof.md.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

@@ -642,6 +642,80 @@
       &quot;reviewed_sha&quot;: &quot;9e5f5d771b9d330e27c4c4734650331ad8cf39dc&quot;,
       &quot;evidence&quot;: &quot;Read md:1-37: no instance of this trap; the one negation (md:35 &#39;does not construct the pivotal trace&#39;) is a scope statement that is the claim.&quot;
     }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3ff417d2ae2f&quot;,
+        &quot;ts&quot;: &quot;fd26a1147b06&quot;,
+        &quot;lean&quot;: &quot;ccaca0bb0486&quot;,
+        &quot;lean_statement&quot;: &quot;27142b18b3f0&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:kpc-review-D&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:45:50.838Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref names only QOU.QuantumObservableUniverses.PointCopoint.tensorResid_split (lean/QOU/Core/HiggsVacuumResidual.lean:419): &#39;P.tensorResid ≫ symPart c (β_ X X).hom + P.tensorResid ≫ altPart c (β_ X X).hom = P.tensorResid&#39;, the first clause of item 5 only (a one-line consequence of P+ + P- = id). Items 1-4, the idempotence/orthogonality of item 5, 6, 7 and 8 are proved sorry-free in sibling declarations of the same module (proj_idem, resid_idem, pt_comp_resid, symPart_idem, tensorResid_eq, residSq_symPart_idem, tr_proj, tr_resid, ...), checked: composition order matches (copt ≫ pt = rho∘rho*). The referenced declaration is strictly weaker than the block.&quot;,
+      &quot;notes&quot;: &quot;Smallest fix: add one theorem conjoining items 1-8 (from the existing lemmas) and point lean.ref at it; no new mathematics needed. Narrative proof argues only a sample of items (e∘e, P+², item 5, 6, 8).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;477ac8815b6e&quot;,
+        &quot;ts&quot;: &quot;75e18ec07dbe&quot;,
+        &quot;lean&quot;: &quot;d3874d641657&quot;,
+        &quot;lean_statement&quot;: &quot;2c954ad5d090&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:kpc-rereview-R1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:39:11.055Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4610fb7932719b257d6993713be2a0f0b073f54b&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref PointCopoint.higgs_vacuum_residual_idempotent (lean/QOU/Core/HiggsVacuumResidual.lean:457) &#39;theorem higgs_vacuum_residual_idempotent {c : K} (hc : c + c = 1) (T : CyclicTrace K C)&#39; now bundles items 1-8 faithfully (composition order checked: copt ≫ pt = ϱ∘ϱ*, symPart ≫ altPart = P-∘P+, etc.), sorry-free. But the bundled theorem sits in section Symmetric ([MonoidalCategory C] [MonoidalPreadditive C] [SymmetricCategory C], :344-346) and takes hc : c + c = 1 as a global hypothesis, so the referenced declaration proves items 1-3 and 8 only for symmetric monoidal C and only when char K ≠ 2; the .md states (a) and (c) for any K-linear category over any field (&#39;Let C be a K-linear category over a field K&#39;; &#39;Items 1-7 use no rigidity&#39;). Lean ref is a special case of (a)/(c); the general proofs exist (proj_idem ... tr_resid, sections PointCopointSection/TraceSection) but are not under the ref.&quot;,
+      &quot;notes&quot;: &quot;Smallest fix: move hc inside the (b),4,5,7 conjuncts (∀ c, c + c = 1 → ...), and make the ref a statement that quantifies the general-category part separately, e.g. (∀ K-linear C, items 1-3, (b), 8) ∧ (∀ symmetric monoidal-preadditive C, items 4-7); or narrow the .md to state (a)/(c) under the same symmetric/char≠2 hypotheses (worse).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;477ac8815b6e&quot;,
+        &quot;ts&quot;: &quot;75e18ec07dbe&quot;,
+        &quot;lean&quot;: &quot;362a22bfa63a&quot;,
+        &quot;lean_statement&quot;: &quot;2b15ff52e6f5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:kpc-rereview-R6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:51:31.262Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;81bd5a45b1a084ee323b60033bdc69bd0363976a&quot;,
+      &quot;evidence&quot;: &quot;lean.ref PointCopoint.higgs_vacuum_residual_idempotent (lean/QOU/Core/HiggsVacuumResidual.lean:476) now splits into (forall K-linear preadditive C, items 1-3, (b) with &#39;forall c : K, c + c = 1 -&gt;&#39; local to (b), and (c)8 over any CyclicTrace incl. VacuumPairing tr_proj = 1) and (forall symmetric monoidal-preadditive C, items 4, 6, and &#39;forall c, c + c = 1 -&gt;&#39; items 5, 7). Composition orders checked against .md: copt &gt;&gt; pt = rho o rho*, symPart &gt;&gt; altPart = P- o P+, (R&gt;&gt;P+)&gt;&gt;(R&gt;&gt;P-) = (P- o R) o (P+ o R), symPart &gt;&gt; sigma = sigma o P+. PointCopoint has pt &gt;&gt; copt = t . id, t != 0 (:77-87); CyclicTrace is additive, homogeneous, cyclic (:176) as the .md hypothesises. No sorry/axiom in module. R1 issue (global hc, symmetric section for (a)/(c)) resolved. Narrative proof explains the two cancellations (loop t, involution c) and derives every item.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f6e897e52797&quot;,
+        &quot;ts&quot;: &quot;9cc5795da200&quot;,
+        &quot;lean&quot;: &quot;362a22bfa63a&quot;,
+        &quot;lean_statement&quot;: &quot;2b15ff52e6f5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14397&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:14:40.551Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2eb62a75dd0d980d63944773b5404c201b515f78&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14397. Only change (line 47): the closing sentence naming QOU.QuantumObservableUniverses.PointCopoint.higgs_vacuum_residual_idempotent and Mathlib&#39;s diagrammatic order moved to a .ts authorNote. Items 1-8 and the proof are unchanged; the prose composition convention is self-consistent and the Lean (lean/QOU/Core/HiggsVacuumResidual.lean) proves the same eight items in g &gt;&gt; f order. Earlier pass carries over.&quot;
+    }
   ]
 }</pre></dd>
 </dl>

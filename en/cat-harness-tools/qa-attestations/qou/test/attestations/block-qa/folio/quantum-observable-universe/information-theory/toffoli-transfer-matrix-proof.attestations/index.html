@@ -361,6 +361,37 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Still asserts \&quot;Antisymmetry: P₆,₇ = −P₇,₆\&quot; (refuted: sum = q(q−1)²(q+1)²/(2(q²+1)) ≠ 0, Lean `toffoli_not_antisymmetric`), keeps a table with Φ in every row, and ends with the convention-C \&quot;golden ratio zero of P₇,₇\&quot;. Contradicts its own Open note and prop:toffoli-lp-stability&quot;,
       &quot;notes&quot;: &quot;Hand review 2026-11-15 (statement vs narrative proof); issue #8020. &quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;149a8cd10edb&quot;,
+        &quot;ts&quot;: &quot;650caf85979b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:37:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;evidence&quot;: &quot;The 2026-11-15 objections (antisymmetry claim, Phi table, golden-ratio zero) no longer apply to the current statement. Re-derivation found the proof&#39;s key lemma wrong: it took sigma_1 as the control-control crossing with Delta_1 = 0, but in the model that yields items 3, 4 and 6 (and in Lean ToffoliAllOrderingsConeAndRadical.offDiagTransfer8) the target strand enters both generators, and P76 = -(h/2)(z^2+1) needs both jet terms. Proof rewritten: traced volumes from the chain reduction, both jet terms, closed forms for P76, P67, the defect h^2 z/2, the three control-pair amplitudes with pairwise differences shown non-zero for q &gt; 0, q != 1, the (q-1) factor and the diagonals. Not stamped pass because the statement is wrong in two places: item 2&#39;s decimals at q = 111/100 (-0.1306, -0.1177, -0.1070) contradict item 3 (P76(1.11) = -0.14380) and match no strand convention of the model, and item 1 labels V_1(k1,k2) by the control pair while sigma_1 crosses control 2 with the target.&quot;,
+      &quot;notes&quot;: &quot;The 2026-11-15 objections (antisymmetry claim, Phi table, golden-ratio zero) no longer apply to the current statement. Re-derivation found the proof&#39;s key lemma wrong: it took sigma_1 as the control-control crossing with Delta_1 = 0, but in the model that yields items 3, 4 and 6 (and in Lean ToffoliAllOrderingsConeAndRadical.offDiagTransfer8) the target strand enters both generators, and P76 = -(h/2)(z^2+1) needs both jet terms. Proof rewritten: traced volumes from the chain reduction, both jet terms, closed forms for P76, P67, the defect h^2 z/2, the three control-pair amplitudes with pairwise differences shown non-zero for q &gt; 0, q != 1, the (q-1) factor and the diagonals. Not stamped pass because the statement is wrong in two places: item 2&#39;s decimals at q = 111/100 (-0.1306, -0.1177, -0.1070) contradict item 3 (P76(1.11) = -0.14380) and match no strand convention of the model, and item 1 labels V_1(k1,k2) by the control pair while sigma_1 crosses control 2 with the target.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1294c784e609&quot;,
+        &quot;ts&quot;: &quot;650caf85979b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:04:12.978Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1a9f91891e6ef84b50d66e7753a0f10ba120a59f&quot;,
+      &quot;notes&quot;: &quot;Statement fixed (statement fix 8): item 2&#39;s decimals replaced by the closed forms -(h/2)(z^2+1), -(h/8)(3h^2-6hz+4z^2+4), -(h/2)(2h^2-3hz+z^2+1), h = q - q^-1, which the proof derives and which agree with item 3 (checked symbolically); item 1&#39;s table relabelled as the crossing-type table of the (2,3) crossing at sigma_1, matching the proof&#39;s chain reduction. The proof now names c_23, d_23 accordingly.&quot;
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [
@@ -804,6 +835,23 @@
       &quot;reviewed_at&quot;: &quot;2026-08-15T12:04:34.742Z&quot;,
       &quot;reviewed_sha&quot;: &quot;8e47117bbb5ff870fa9c5597b1456fdab3141d7e&quot;,
       &quot;evidence&quot;: &quot;full-block agent read; no such construction present&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;149a8cd10edb&quot;,
+        &quot;ts&quot;: &quot;650caf85979b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:37:45Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;New sibling information-theory/toffoli-transfer-matrix.lean (verified exit 0, sorry-free, Mathlib only) defines QOU.InformationTheory.toffoli_transfer_matrix, the name the statement&#39;s lean.ref already uses (it did not resolve before): over any characteristic-zero field it proves in (z, h) the P76 and P67 closed forms, the defect h^2 z/2, the diagonals P77 and P66, and the three control-pair amplitudes, which are the steps of the rewritten narrative. The substitution z = q^3/(q^2+1) and the positivity/non-vanishing in q are one-line remarks, not formalised. Item 2&#39;s decimals are not covered (they are wrong).&quot;
     }
   ]
 }</pre></dd>

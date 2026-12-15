@@ -241,6 +241,95 @@
       &quot;reviewed_sha&quot;: &quot;5129eb80c629ee10c53ae6c160e9dee2f501657a&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The ruling conflict in the previous entry is fixed: the R-I curl is now added to &#39;the diagram of the electron&#39;s closure&#39; with the trefoil named as backup and the Hopf link as the ruled closure; &#39;link type&#39; replaces &#39;knot type&#39;. The earlier statement-vs-Lean mismatch is unchanged (no Lean edit in this PR). Pre-existing.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2c248e7a2518&quot;,
+        &quot;ts&quot;: &quot;7682a76f0877&quot;,
+        &quot;lean&quot;: &quot;0ac8db37f820&quot;,
+        &quot;lean_statement&quot;: &quot;7b0030bc91fb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-qa-rerun-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:33.745Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
+      &quot;notes&quot;: &quot;New section QOU.Archimedean.ShellEigenvaluesRing in the sibling .lean (verified exit 0, sorry-free), over any commutative ring with q a unit: transfer_sq (T^2 = hT + 1), transfer_eigen (eigenvectors for q and -q^{-1}), shellVolumeD_zero/one (V(0) = z, V(1) = zh + 1), shellVolumeD_rec (three-term recurrence), shellVolumeD_closed ((q+q^{-1})V(n) = alpha q^n - beta(-q^{-1})^n). These are the narrative&#39;s steps with the statement&#39;s V-hat; the older shellVolume (different initial value) is not used. lean.ref (QOU.MassTheory.shell_structure_eigenvalues, does not resolve) should point to shellVolumeD_rec or shellVolumeD_closed.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ec79540a8901&quot;,
+        &quot;ts&quot;: &quot;712bed3c5f7c&quot;,
+        &quot;lean&quot;: &quot;b2bf697e4f8e&quot;,
+        &quot;lean_statement&quot;: &quot;7b0030bc91fb&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:37:27.701Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref qou:QOU.Archimedean.shell_structure_eigenvalues resolves to lean/QOU/MassTheory/shell_structure_eigenvalues.lean:105, which proves only Vieta (lp*lm=-1, lp+lm=q-q^-1) and the Binet recurrence for HYPOTHESISED distinct roots lp,lm over R; it never mentions the transfer matrix, the exact eigenvalues q and -q^-1, V-hat(n)=z(T^n)11+(T^n)21, its initial values V(0)=z, V(1)=zh+1, or the closed form. The statement (md:1-140) claims all of these. They ARE proved sorry-free in the sibling shell-structure-eigenvalues.lean:197-271 (ShellEigenvaluesRing: transfer_sq, transfer_eigen, shellVolumeD_zero/one/rec/closed; verified exit 0), but lean.ref does not name them. Also unproved in any Lean: the Chebyshev identity (T^n)21 = i^-(n-1) U_{n-1}(ih/2) (md:100, checked by hand n=3, true) and the decimals at the proton-anchored q0 (md:51-55), which depend on a calibrated value. The sibling&#39;s older shellVolume (:92) uses V(0)=1 and a convention-C z, not the statement&#39;s V-hat. Narrative proof (shell-structure-eigenvalues-proof.md) argues the ring-section content correctly and states q&gt;1.&quot;,
+      &quot;notes&quot;: &quot;Add a bundled theorem in ShellEigenvaluesRing (transfer_eigen + shellVolumeD_zero/one/rec/closed) and point lean.ref at it; move the q0 decimals (md:49-55) to a remark or computation block; either formalise the U_{n-1} identity or mark it as a remark; delete or rename the legacy shellVolume (V(0)=1) so it is not mistaken for the statement&#39;s V-hat.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ec79540a8901&quot;,
+        &quot;ts&quot;: &quot;571d6d5e96e8&quot;,
+        &quot;lean&quot;: &quot;bc01147b4d29&quot;,
+        &quot;lean_statement&quot;: &quot;a5ff4aac8462&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-rereview-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:17:49.421Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a535903b36b72697ba864c73eb0ed5b20fc15ce2&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;lean.ref ShellEigenvaluesRing.shell_structure_eigenvalues_statement (shell-structure-eigenvalues.lean:398 approx; bundle at end of file), lean-verify exit 0 sorry-free, axioms propext/Classical.choice/Quot.sound. Over any CommRing with q a unit it now states: charpoly det(T-l)=(l-q)(l+q^-1), discriminant h^2+4=[2]_q^2 and lambda=(h+-[2]_q)/2 multiplied out, eigenvectors (q,1),(-q^-1,1), Binet forms of (T^n)11,(T^n)21, i^n (T^{n+1})21 = U_n(x) with 2x=ih (equivalent to md&#39;s i^{-(n-1)}U_{n-1}), closed form (q+q^-1)V(n)=alpha q^n - beta(-q^-1)^n, V(0)=z, V(1)=zh+1, recurrence. z is left free (stronger than md&#39;s z=q^3/(q^2+1), fine). Missing: (a) the last conjunct &#39;forall r:R, 1&lt;r -&gt; |-r^-1|&lt;1 and 1&lt;|r|&#39; is disconnected from T and q, a bare real-number fact, so the dominance |lambda_+|&gt;1&gt;|lambda_-| of THIS matrix is not stated; (b) the large-n asymptotic V(n) ~ alpha/(lambda_+ - lambda_-) lambda_+^n with exponentially decaying alternating correction (md &#39;The traced volume&#39; section) is not in the Lean. The q0 decimals are rightly kept out of the formal claim (calibrated anchor). Narrative proof argues the same algebra and states q&gt;1 explicitly.&quot;,
+      &quot;notes&quot;: &quot;No statement change: specialise to R=Real with 1&lt;q and state |(-q^-1)|&lt;1&lt;|q| for that q, plus the asymptotic as an exact error identity (q+q^-1)V(n) - alpha q^n = -beta(-q^-1)^n with |.|=|beta| q^-n -&gt; 0 (or Tendsto V(n)/q^n to alpha/(q+q^-1)). Statement change (owner): the md statement uses |lambda_+|&gt;1&gt;|lambda_-| without the hypothesis q&gt;1 the proof assumes; and the q0 decimals line is a calibrated value inside the statement, better a remark.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ec79540a8901&quot;,
+        &quot;ts&quot;: &quot;571d6d5e96e8&quot;,
+        &quot;lean&quot;: &quot;30d0ee5cf6c4&quot;,
+        &quot;lean_statement&quot;: &quot;d16f93e350c1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T23:27:22.703Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
+      &quot;notes&quot;: &quot;Extended QOU.Archimedean.ShellEigenvaluesRing.shell_structure_eigenvalues_statement (shell-structure-eigenvalues.lean, verified exit 0, sorry-free) with the exact real asymptotic error identity |(r + r^-1) * shellVolumeD z r n - (z*r + 1)*r^n| = |z*(-r^-1) + 1| * (r^-1)^n and exponential decay (r^-1)^n &lt; eps for r &gt; 1 alongside charpoly, discriminant, eigenvectors, Binet/Chebyshev U_n forms, and three-term recurrence.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;225fe9140eb8&quot;,
+        &quot;ts&quot;: &quot;571d6d5e96e8&quot;,
+        &quot;lean&quot;: &quot;30d0ee5cf6c4&quot;,
+        &quot;lean_statement&quot;: &quot;d16f93e350c1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r3-left-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:03:45.571Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2427dddc14dca24948c9add79a7ae402ebbf7094&quot;,
+      &quot;evidence&quot;: &quot;Lean shell_structure_eigenvalues_statement (.lean:403) uses V(n)=z(T^n)_11+(T^n)_21 exactly as the .md. New text checked: (0,1)T=(1,0) and T symmetric give z(T^n)_11+(T^n)_21 = z(T^{n+1})_21+(T^{n+1})_22, so V(n) is the second-row readout of n+1 pp crossings; V(0)=z = one crossing (matches skein-polynomial single pp crossing), V(1)=zh+1 = two crossings; m=n+1 closed form is the same formula reindexed; asymptotics unchanged and consistent. Compiled, axioms propext Classical.choice Quot.sound.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

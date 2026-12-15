@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-2a1spdjly59.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-2a1spdjly59","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.181Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Eight assert-by-denial constructions in 613 words, two of them in section headers: &#39;Cusp equations were expected to be harder and are not&#39;, &#39;Two predicted ceilings, neither of which exists&#39;, &#39;Both were expected to bite; both were measured, and neither did.&#39;, &#39;It is a limit on the *named lemmas*, not on the argument&#39;, &#39;not merely a pile of separate equations&#39;, &#39;Nothing is guessed&#39;. The genuinely substantive ones are the closing scope statements (&#39;hyperbolicity is not established anywhere&#39;, &#39;None of the underlying mathematics is new&#39;), which are exactly the honest-limits kind the corpus wants and are kept.&quot;,
+      &quot;notes&quot;: &quot;PROPOSED (structural, header-level — not applied): &#39;## Cusp equations were expected to be harder and are not&#39; -&gt; &#39;## Cusp equations reduce to the edge case&#39;; &#39;## Two predicted ceilings, neither of which exists&#39; -&gt; &#39;## Certificate growth and tetrahedron count&#39;; &#39;Both were expected to bite; both were measured, and neither did.&#39; -&gt; &#39;Both were measured; neither binds.&#39; One instance was removed as part of the trap-thesis-restatement fix.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.632Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Six negation-contrast constructions in 4.1k chars, most of them framing rather than content: header \&quot;Two predicted ceilings, neither of which exists\&quot;; header \&quot;Cusp equations were expected to be harder and are not\&quot;; \&quot;Both were expected to bite; both were measured, and neither did.\&quot;; \&quot;It is a limit on the named lemmas, not on the argument\&quot;; \&quot;... a certificate that the triangulation satisfies its gluing system - not merely a pile of separate equations.\&quot;; and the block-final \&quot;None of the underlying mathematics is new. What is contributed is ...\&quot;. The named-lemmas one is substantive; the rest assert by denying.&quot;,
+      &quot;notes&quot;: &quot;Structural (headers + math-adjacent), not edited. Proposed: retitle to \&quot;The reach of the exact gluing verification\&quot; and \&quot;Cusp equations reduce to the edge case\&quot;; replace \&quot;Both were expected to bite; both were measured, and neither did.\&quot; with the measured statement (\&quot;Both were measured: certificates grow with degree but cost tracks call count, and the tetrahedron bound is on the named lemmas only.\&quot;); state the net-reach sentence positively.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.237Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Three setup-then-reframe constructions, the block&#39;s dominant rhetorical device. (i) &#39;Cusp equations carry **negative** exponents, which suggests they need each parameter&#39;s inverse as an explicit polynomial plus integer-power bookkeeping threaded through every statement. They do not.&#39; (ii) &#39;The obvious worries about scaling this up are that ... Both were expected to bite; both were measured, and neither did.&#39; (iii) &#39;The finite-product lemmas available off the shelf stop at eight, which reads like a hard limit at nine tetrahedra. It is a limit on the *named lemmas*, not on the argument&#39;. In each case the second clause carries the whole content and the first exists only to be overturned.&quot;,
+      &quot;notes&quot;: &quot;PROPOSED (structural, multi-sentence — not applied): state each result directly and keep the expectation only where it is genuinely informative, e.g. (i) &#39;Cusp equations carry negative exponents, but every edge parameter is a unit, so the negative side moves across and both sides carry natural exponents; no integer-power machinery is needed.&#39; The measurements themselves are the block&#39;s value and are unaffected.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.671Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;evidence&quot;: &quot;\&quot;The obvious worries ... are that X and that Y\&quot; names two concrete, checkable predictions that the two following paragraphs then measure. The structure carries content rather than deferring it to a second clause.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.270Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;Four em-dashes in 613 words after the fixes, each introducing a genuine qualification (&#39;removes the root-selection problem entirely — otherwise one would have to prove...&#39;; &#39;hyperbolicity is not established anywhere — that needs Im z &gt; 0&#39;).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.712Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;evidence&quot;: &quot;Three spaced em-dashes in 4.1k (~0.7/1k), below the density at which the dash is substituting for sentence structure; two are true parentheticals.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.303Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;No three-item list; the block is organised in pairs (two consequences, two ceilings).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.757Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;evidence&quot;: &quot;No reflex three-item lists; enumerations are two-part (two consequences, two ceilings) and match the content.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.337Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;The block ends on a contribution-statement pair written for quotability: &#39;**None of the underlying mathematics is new.** What is contributed is the exact, mechanically checked form, and the measurement of how far it reaches before anything breaks.&#39; The first sentence is a genuine and valuable scope disclaimer; the second is a self-assessment of the work&#39;s contribution, which belongs in a PR description or authorNotes rather than in a theorem block.&quot;,
+      &quot;notes&quot;: &quot;PROPOSED (not applied — the disclaimer is substantive and must survive): keep &#39;None of the underlying mathematics is new.&#39; in prose, and move &#39;What is contributed is ...&#39; to authorNotes kind &#39;note&#39;. Also coined mid-block: &#39;Wide-but-few is cheap.&#39; — kept, because it states the measured cost model compactly and is immediately preceded by the quantitative version.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.796Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Block ends \&quot;None of the underlying mathematics is new. What is contributed is the exact, mechanically checked form, and the measurement of how far it reaches before anything breaks.\&quot; - a quotable two-beat closer. Mid-block \&quot;Wide-but-few is cheap.\&quot; is the same construction closing the Degree paragraph.&quot;,
+      &quot;notes&quot;: &quot;Structural (the first sentence is a real novelty disclaimer matching the witness field not_established; meaning is at stake). Proposed: \&quot;The underlying mathematics is standard; the contribution is its exact, mechanically checked form and the measured reach of that form.\&quot; Delete \&quot;Wide-but-few is cheap.\&quot; - the preceding sentence already states the finding.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.376Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;&#39;The reason the naive extrapolation overshoots is worth recording:&#39; — announces that what follows deserves attention instead of simply stating it.&quot;,
+      &quot;notes&quot;: &quot;FIXED: &#39;The reason the naive extrapolation overshoots is worth recording: **cost tracks ...**&#39; -&gt; &#39;The naive extrapolation overshoots because **cost tracks ...**&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.834Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;evidence&quot;: &quot;\&quot;Two consequences make the whole thing mechanical.\&quot; announces structure but does not narrate emphasis.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.421Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;The cost finding was stated three times consecutively: the bolded &#39;cost tracks the number of ring-normalisation calls far more than the size of any one of them&#39;, then &#39;Wide-but-few is cheap.&#39;, then &#39;So certificate size — the quantity that visibly grows — is not the quantity that predicts cost.&#39;&quot;,
+      &quot;notes&quot;: &quot;FIXED: the third sentence deleted (&#39;So certificate size — the quantity that visibly grows — is not the quantity that predicts cost.&#39;). The quantitative statement and its one-line summary are kept.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.874Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;evidence&quot;: &quot;The \&quot;Net reach:\&quot; sentence carries concrete new numbers (degrees 2-14, 2-14 tetrahedra) rather than restating.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.461Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;No personal register; the first person never appears.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.913Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;evidence&quot;: &quot;None.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.518Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;&#39;entirely&#39;, &#39;exactly&#39;, &#39;anywhere&#39;, &#39;Nothing is guessed&#39; are all precise in context — the ring-quotient argument really does hold at every root, and the scope disclaimers really are absolute.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.950Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Absolutes throughout - \&quot;no numerics enter at any step\&quot;, \&quot;removes the root-selection problem entirely\&quot;, \&quot;Nothing is guessed\&quot;, \&quot;no integer-power machinery appears anywhere\&quot;, \&quot;neither of which exists\&quot; - and they sit beside three quantitative claims the cited witness does not record. Checked computations/qbeta-route75-multiknot-gluing-symbolic.witness.json: it has no certificate sizes and no Lean timings. Of the four numbers: \&quot;single largest certificate is over thirty thousand characters\&quot; CONFIRMED (K10100.edge_7 in GeneratedGluingHigh.lean is 30569 chars); degrees 2-14 and 2-14 tetrahedra CONFIRMED (G8.scaled, 27 entries); \&quot;verifies in about two minutes\&quot; NOT SUPPORTED - the witness records 10_100 at 7.2s total / 0.12s verify; \&quot;emitted size grows fivefold from degree 4 to degree 9\&quot; NOT REPRODUCED - 7_7 (deg 4) 10022 chars -&gt; 7_6 (deg 9) 23094 chars = 2.3x by namespace, 642 -&gt; 2363 = 3.7x by largest single certificate.&quot;,
+      &quot;notes&quot;: &quot;Reported, not edited (numeric). Route: if \&quot;two minutes\&quot; is Lean elaboration time it is recorded nowhere in the cited witness - either cite the source or drop it; recheck \&quot;fivefold\&quot; against whatever quantity was measured.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26fc96e59a48&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T16:16:14.560Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;46a559af0035410e71ef14d8b2ee0cb454bfb92a&quot;,
+      &quot;evidence&quot;: &quot;This block reads aloud better than most in the batch: short sentences, concrete subjects, no noun-stacking.&quot;,
+      &quot;notes&quot;: &quot;CHECKS. (1) THE CENTRAL IDENTITY IS CORRECT: with Thurston&#39;s shape relations z&#39; = 1/(1-z) and z&#39;&#39; = (z-1)/z, the gluing condition prod z^a (z&#39;)^b (z&#39;&#39;)^c = 1 clears to prod z^a prod (z-1)^c = prod (1-z)^b prod z^c, exactly as displayed — I re-derived it. (2) CONSISTENT with the sibling thm:gluing-equations-do-not-detect-hyperbolicity: both say the trefoil&#39;s flat shapes satisfy the edge equations exactly and that Im z &gt; 0 is the separate condition. (3) UNWITNESSED NUMBERS: &#39;cofactor degree roughly quadruples&#39;, &#39;emitted size grows fivefold from degree 4 to degree 9&#39;, &#39;over thirty thousand characters&#39;, &#39;about two minutes&#39;, &#39;degrees 2 through 14&#39; — none is tied to a field of the witness the .ts names (qbeta-route75-multiknot-gluing-symbolic.witness.json); a reader cannot check any of them. (4) KIND: the .ts declares theorem() with label thm:..., but the .md contains no theorem statement — it is an essay about the certification&#39;s reach, with one displayed identity. Either state the theorem, or make the block a remark. (5) ONE-VOICE: two section headers carry a warning sign glyph (&#39;## warning-sign Two predicted ceilings ...&#39;, &#39;## warning-sign What this does not establish&#39;); the one-voice audit strips such glyphs from scholarly prose. (6) RENDER ADVISORY: &#39;$\\operatorname{Im} z &gt; 0$&#39; uses \\operatorname, which AGENTS.md&#39;s render-QA gate says KaTeX rejects in favour of \\mathrm. Not block-specific — 11 files in this chapter use it — so either the corpus has a latent render defect or that rule is stale; worth one decision rather than 11 edits.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ed3754707847&quot;,
+        &quot;ts&quot;: &quot;c58ca2b8a748&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:n02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.988Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
+      &quot;evidence&quot;: &quot;\&quot;cost tracks the number of ring-normalisation calls far more than the size of any one of them\&quot; is dense but speakable.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5a528b697b65&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;,
+        &quot;lean&quot;: &quot;a5803bd48c75&quot;,
+        &quot;lean_statement&quot;: &quot;26dd64bf173b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:02:00.519Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;New Backing theorem bundles all 27 listed triangulations: for each, at any complex root t of its minimal polynomial, the shapes Q_j(t) form a ShapedTriangulation (z_j != 0,1 proved by Bezout certificates) satisfying every edge equation of its integer gluing matrix. Old ref covered only 10_100.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

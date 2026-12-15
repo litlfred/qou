@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-6qn0gyn9on.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-6qn0gyn9on","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.632Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;Full read of the ~450-word proposition (statement + grading display, negative-to-positive conversion, M2 scoping paragraph, Lean structure). The block is dense in denials — &#39;the DT count is not a number but a Z/2-graded object&#39;, &#39;not a generic cohomological-Hall computation&#39;, &#39;**not** a construction of it&#39;, &#39;does not build ... does not compute ... does not derive&#39;, &#39;has no literature support and is not derivable&#39; — and every one is load-bearing: the first is the block&#39;s actual thesis (scalar vs graded), and the rest are anti-laundering scope disclaimers naming exactly what M2 does NOT establish. This is the substantive-contrast false-positive class, and the disclaimer density is the corpus discipline working, not a trap.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.671Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;&#39;The scalar exclusion ... is a *negative* statement. The bar-eigenspace decomposition converts it into a *positive* one:&#39; is the paradigm shape of a rhetorical pivot but is here the mathematical content — the block immediately discharges it with the equivalence &#39;No scalar serves the datum&#39; is exactly &#39;the bar-odd part is nonzero&#39;, verified arithmetically in the block (5_2: odd = 4 - 3 = 1 nonzero; 4_1: odd = 0). The second clause is proved, not merely asserted.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.717Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;Four spaced dashes: one true paired parenthetical around the definition of tau, and two appending a consequence (&#39;— **not** a construction of it&#39;, &#39;— the spectrum would be *abelian*&#39;). Two appending dashes across ~450 words is below the density that makes this the tell, though both could be full stops; see trap-nonspeakable for the sentence-length problem they contribute to.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.754Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;&#39;does not build ..., does not compute ..., and does not derive A_omega&#39; is a three-item list of three distinct unmet milestones (M1, the categorical cohomology, the derivation of A_omega), each independently checkable; the scalar-exclusion list has four members.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.791Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;Ends &#39;it is not carried here&#39; — a scope exclusion pointing at the audit doc that refuted the A_omega-to-S bridge. The opposite of a placed quotable line.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.827Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;No emphasis narration; the bolded &#39;**not**&#39; places emphasis directly.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.863Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;The closing sentences narrow scope (M3 stays open; the S-bridge is not carried) rather than restating the grading result.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.897Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;No affective register.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.934Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;evidence&quot;: &quot;The strongest claims are negative and sourced: &#39;has no literature support and is not derivable&#39; cites docs/audits/2026-08-14-aomega-to-S-bridge-refuted-O2-negative.md. Arithmetic checked: d+ = 4, d- = 3 gives even = 7, odd = 1, and the faithful reconstruction 2d+- = even +- odd holds (8 = 7+1, 6 = 7-1).&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18d395d7257b&quot;,
+        &quot;ts&quot;: &quot;0436cba1611d&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:r06&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-21T15:55:59.980Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b6f0bef2378759eea7d316be4b4e2a7d68c4b3a7&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The M2 paragraph is written for the eye. Its central sentence runs ~85 words through two parentheticals, two dashes and a colon: &#39;Milestone M2 supplies a *structural characterization* ... — **not** a construction of it: taking the certified eq-(98) constants as Donaldson-Thomas invariants (conditional on the DT/BPS bridge ...), every Borel ray is distinct, so the Davison-Meinhardt plethystic log is trivial and dim BPS_d = |Omega_d| with no superpotential and no motivic q-correction — the spectrum would be *abelian*, which is why A_omega and the whole Stokes tower are integers rather than Poincare polynomials (...).&#39; The participle &#39;taking ...&#39; dangles: its implied subject is not &#39;every Borel ray&#39;, the clause that follows it. The next sentence is ~70 words. Earlier, &#39;the chirality-refined, set-valued count the exclusion forces&#39; stacks two hyphenated premodifiers in front of a reduced relative clause.&quot;,
+      &quot;notes&quot;: &quot;Proposed (structural — a multi-sentence rewrite of a paragraph carrying conditional claims, so not edited inline): split at the colon and give the participle a subject, e.g. &#39;Milestone M2 supplies a structural characterization of the putative closed-sector BPS spectrum, not a construction of it. Take the certified eq-(98) constants as Donaldson-Thomas invariants (conditional on conj:stokes-dt-bps-bridge). Then every Borel ray is distinct, so the Davison-Meinhardt plethystic log is trivial and dim BPS_d = |Omega_d|, with no superpotential and no motivic q-correction. The spectrum would be abelian — which is why A_omega and the whole Stokes tower are integers rather than Poincare polynomials.&#39; No claim changes. SEPARATE manifest observation: the .ts has uses: [] while the .md cross-references conj:stokes-dt-bps-bridge twice; the italic STATEMENT is unconditional integer arithmetic so AGENTS.md §3b propagation is not breached, but the discussion&#39;s conditional dependency is invisible to the dependency graph.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2a58cbcd2ed7&quot;,
+        &quot;ts&quot;: &quot;3fb93e5ac481&quot;,
+        &quot;lean&quot;: &quot;d169b15c09ef&quot;,
+        &quot;lean_statement&quot;: &quot;d254e12d8744&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:07:39.007Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;New dt_spectrum_bar_eigenspace: for every pair the swap is an involution fixing a+b, negating a-b, with 2a=even+odd, 2b=even-odd; on the cited 5_2 pair (4,3) the grading is (7,1), the pair is moved by tau, and every tau-symmetric g agrees on it and its mirror; on the 4_1 pair (3,3) the odd part is 0. Input constants are cited, as in the narrative.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

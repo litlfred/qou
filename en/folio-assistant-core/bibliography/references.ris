@@ -9281,6 +9281,20 @@ UR  - https://arxiv.org/abs/2602.15276
 ER  - 
 
 TY  - JOUR
+ID  - coldwell-horsfall-maradudin1960
+AU  - Coldwell-Horsfall, Rosemary A.
+AU  - Maradudin, Alexei A.
+TI  - Zero-Point Energy of an Electron Lattice
+T2  - Journal of Mathematical Physics
+PY  - 1960
+DA  - 1960
+VL  - 1
+IS  - 5
+SP  - 395
+EP  - 404
+ER  - 
+
+TY  - JOUR
 ID  - colemanglashow1961
 AU  - Coleman, Sidney
 AU  - Glashow, Sheldon L.
@@ -19103,6 +19117,17 @@ DO  - 10.1515/crll.1937.177.215
 UR  - https://resolver.sub.uni-goettingen.de/purl?PPN243919689_0177
 ER  - 
 
+TY  - BOOK
+ID  - hasse-myers1988
+AU  - Hasse, R. W.
+AU  - Myers, W. D.
+TI  - Geometrical Relationships of Macroscopic Nuclear Physics
+PY  - 1988
+DA  - 1988
+PB  - Springer
+DO  - 10.1007/978-3-642-83017-3
+ER  - 
+
 TY  - UNPB
 ID  - hatcher-3manifolds-notes
 AU  - Hatcher, Allen
@@ -20912,6 +20937,16 @@ IS  - 3
 SP  - 517
 EP  - 521
 DO  - 10.1103/PhysRev.106.517
+ER  - 
+
+TY  - BOOK
+ID  - jackson1999
+AU  - Jackson, J. D.
+TI  - Classical Electrodynamics
+PY  - 1999
+DA  - 1999
+PB  - Wiley
+SN  - 978-0-471-30932-1
 ER  - 
 
 TY  - JOUR
@@ -25701,6 +25736,21 @@ DA  - 1997
 PB  - Springer
 DO  - 10.1007/978-1-4612-0691-0
 SN  - 978-0-387-98254-0
+ER  - 
+
+TY  - JOUR
+ID  - lieb-narnhofer1975
+AU  - Lieb, Elliott H.
+AU  - Narnhofer, Heide
+TI  - The Thermodynamic Limit for Jellium
+T2  - Journal of Statistical Physics
+PY  - 1975
+DA  - 1975
+VL  - 12
+IS  - 4
+SP  - 291
+EP  - 310
+DO  - 10.1007/BF01012066
 ER  - 
 
 TY  - GEN
@@ -31850,6 +31900,22 @@ IS  - 2
 SP  - 229
 EP  - 252
 DO  - 10.1016/j.difgeo.2004.10.005
+ER  - 
+
+TY  - JOUR
+ID  - petrache-serfaty2017
+AU  - Petrache, Mircea
+AU  - Serfaty, Sylvia
+TI  - Next Order Asymptotics and Renormalized Energy for Riesz Interactions
+T2  - Journal of the Institute of Mathematics of Jussieu
+PY  - 2017
+DA  - 2017
+VL  - 16
+IS  - 3
+SP  - 501
+EP  - 569
+DO  - 10.1017/S1474748015000201
+UR  - https://arxiv.org/abs/1409.7534
 ER  - 
 
 TY  - GEN
@@ -39729,6 +39795,20 @@ IS  - 2
 SP  - 106
 EP  - 119
 DO  - 10.1103/PhysRev.51.106
+ER  - 
+
+TY  - JOUR
+ID  - wigner1939
+AU  - Wigner, Eugene P.
+TI  - On Unitary Representations of the Inhomogeneous Lorentz Group
+T2  - Annals of Mathematics
+PY  - 1939
+DA  - 1939
+VL  - 40
+IS  - 1
+SP  - 149
+EP  - 204
+DO  - 10.2307/1968551
 ER  - 
 
 TY  - JOUR

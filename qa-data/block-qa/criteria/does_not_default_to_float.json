@@ -2,10 +2,17 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "does_not_default_to_float",
  "family": "other",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
- "counts": {},
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
+ "counts": {
+  "pass": 2,
+  "warn": 1,
+  "fail": 1
+ },
  "stale": 0,
  "by_reviewer": {
-  "agent:n/a": 4
+  "agent:n/a": 23,
+  "agent:warn": 1,
+  "agent:fail": 1,
+  "agent:pass": 2
  }
 }

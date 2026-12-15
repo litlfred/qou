@@ -2,19 +2,16 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "proof-no-self-assuming-projection",
  "family": "proof-integrity",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 39,
+  "pass": 45,
   "warn": 1,
-  "fail": 1,
-  "unknown": 1017
+  "unknown": 1025
  },
- "stale": 1017,
+ "stale": 1025,
  "by_reviewer": {
-  "agent:unknown": 1017,
-  "script:n/a": 20,
-  "agent:pass": 39,
-  "agent:warn": 1,
-  "script:fail": 1
+  "agent:unknown": 1025,
+  "agent:pass": 45,
+  "agent:warn": 1
  }
 }

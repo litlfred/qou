@@ -451,6 +451,23 @@
       &quot;reviewed_sha&quot;: &quot;c8da524af60efd7fb0100edf8b23bd586f1ca0c1&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands. Earlier verdict carried: [sidecar review 2026-11-15, issue #8030] sibling `def jp_categorical_jet : Nonempty C := ⟨fhd.obj⟩` (vacuous). Library ref returns the class field `antipode_involutive` (S&#39;²=id), which is not in the statement and is false for general Hopf algebras. S↔P: Step 2 asserts that Δ restricts to Δ&#39; : J¹→J¹⊗J¹ \&quot;by the Frobenius relation\&quot; with no computation; Step 1&#39;s \&quot;ε∘m non-degenerate ⇒ Ω¹ is a direct summand of A⊗A\&quot; needs a splitting of m (special/separable Frobenius), not stated; the char-p paragraph cites [leitner2005] for a different construction (Dist(G))&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3b05ca4547f1&quot;,
+        &quot;ts&quot;: &quot;36f9ca0820b5&quot;,
+        &quot;lean&quot;: &quot;5f625bba7999&quot;,
+        &quot;lean_statement&quot;: &quot;8dd74fdbc2c2&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qou-snrz-drain-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:06:48.974Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57e6581303dbe0058fbddc7315963de74147d313&quot;,
+      &quot;evidence&quot;: &quot;Read statement, proof and MathlibExt/JetModuleSplitting.lean. jetRetract_comp_jetSection (r o l = id, both R-algebra maps by construction), jet_split, ker_jetRetract (ker r = image of I) and kaehlerEquivKerJetRetract (ker r = I/I^2 = Omega) cover every clause, for any commutative R-algebra S.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

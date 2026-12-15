@@ -174,6 +174,41 @@
       &quot;reviewed_at&quot;: &quot;2026-11-16T07:08:54.724Z&quot;,
       &quot;reviewed_sha&quot;: &quot;06a3439cc5ff0cdc91182a4199f03868f80ab9b8&quot;,
       &quot;evidence&quot;: &quot;Ring identity 1 - b^2 hbar^4 = 1 + (-1)(b hbar^2)^2 over any commutative ring. The md is scoped honestly: it re-reads the N=2 factor and does not derive it.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bd2e16e2f892&quot;,
+        &quot;ts&quot;: &quot;39eaadb4e493&quot;,
+        &quot;lean&quot;: &quot;8a1e46082569&quot;,
+        &quot;lean_statement&quot;: &quot;b5b5d60304b6&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-qz-drain-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:36.672Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Lean (c_2_value, partial_ladder_N2_factor) proves 1 - b^2 hbar^4 = 1 + (-1)(b hbar^2)^2 in any CommRing: c_2 = -1 is a consistent choice. The narrative proof goes further: the u^2 coefficient of the ladder product is c_2 and matching &#39;forces c_2 = -1&#39;. That uniqueness step is not in the Lean and is false over an arbitrary commutative ring (u^2 may be a zero divisor, e.g. u^2 = 0). Fix: add a Lean lemma &#39;IsRegular (u^2) -&gt; 1 + c*u^2 = 1 - u^2 -&gt; c = -1&#39; (or state it in the polynomial ring Z[b,hbar]) and say in the narrative that u^2 is regular; or drop &#39;forces&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bd2e16e2f892&quot;,
+        &quot;ts&quot;: &quot;39eaadb4e493&quot;,
+        &quot;lean&quot;: &quot;431acb46faf8&quot;,
+        &quot;lean_statement&quot;: &quot;3de5f7112205&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:w9p1-proof-narrative-drain-2026-12-09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T23:34:47.596Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
+      &quot;notes&quot;: &quot;1-to-1 match verified: q-beta-c-2-eq-neg-one-structural.lean proves 1 - b^2 hbar^4 = 1 - (b hbar^2)^2 = 1 + (-1)(b hbar^2)^2 over any CommRing R (c_2_eq_neg_one_structural, c_2_value, partial_ladder_N2_factor) and uniqueness of c_2 = -1 whenever u_ladder^2 is a non-zero-divisor (c_2_unique_of_mul_right_cancel), matching q-beta-c-2-eq-neg-one-structural-proof.md.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

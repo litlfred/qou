@@ -184,6 +184,41 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T21:40:00.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;1bcf31483c5e86f9c6e8a618491799b1ee108a11&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.FlavorDressing.dressed_mass_from_substrate_split (library). Fixed since 2895422c26: the banner names FlavorSplitSubstrateMass (no instance) and says the proposition is derived; the statement now takes m_p, m_n, M_N=(m_p+m_n)/2, q&gt;1; the closing paragraph names the two assumed inputs (the class&#39;s leading-order equality and PairSkeinNucleonSplit) and the division by q+q^-1&gt;0, which is exactly the Lean proof (eq_div_iff, h.nucleon_split, ring). The O((dm/M_N)^2) term is stated as absorbed in the inputs; the Lean conclusion has no O term, consistent with that. lean-direct exit 0 at this head; #print axioms gives propext, Classical.choice, Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18e01bc4c749&quot;,
+        &quot;ts&quot;: &quot;4de2cacd4cf2&quot;,
+        &quot;lean&quot;: &quot;ad9ac3be14fc&quot;,
+        &quot;lean_statement&quot;: &quot;c845d415c401&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:18:26.498Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;flavor_dressed_mass_from_substrate_split: under the conjecture&#39;s hypothesis class (q&gt;1, M_N&gt;0, nucleon split m_n-m_p = M_N (q-1)^2(1-q^-4)/3; carries the input, not the conclusion) and the nucleon pair-Skein relation (derived by pairSkeinNucleonSplit_of_nucleonMassD), proves mu_d - mu_u = M_N s(q), the factored form (M_N/3) hbar^2 h [2] / kappa, and mu_d = mu_u + M_N s(q). The O((dm/M_N)^2) term is dropped, as the proof&#39;s scope states.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18e01bc4c749&quot;,
+        &quot;ts&quot;: &quot;4de2cacd4cf2&quot;,
+        &quot;lean&quot;: &quot;194a4fdd424f&quot;,
+        &quot;lean_statement&quot;: &quot;c845d415c401&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T20:15:41.231Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0&quot;,
+      &quot;evidence&quot;: &quot;flavor_dressed_mass_from_substrate_split proves both displays (product form and factored (M_N/3) h_q^2 [2]_q kappa^{-1} form) and the mu_d = mu_u + ... identity from the class and pair Skein hypothesis; the factored form is now derived by an explicit q q^{-1} = 1 certificate, statement unchanged.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

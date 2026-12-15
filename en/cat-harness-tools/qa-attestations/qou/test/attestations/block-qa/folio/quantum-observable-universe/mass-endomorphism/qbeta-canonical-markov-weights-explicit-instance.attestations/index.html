@@ -182,6 +182,42 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-07&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b43fd879d47e&quot;,
+        &quot;ts&quot;: &quot;45785e27320b&quot;,
+        &quot;lean&quot;: &quot;e9c3727ac272&quot;,
+        &quot;lean_statement&quot;: &quot;0188149b6c6c&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-endo-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:01:11.361Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b01730556f1525975cab76be163ffa1dc99b0218&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;qbeta-canonical-markov-weights-explicit-instance-proof.md: &#39;The three values equal the unique n = 3 Markov weights solved from tr_M(1) = 1, tr_M(σ_1) = q^3/(q^2+1), and the Markov relation&#39; — not formalised.&quot;,
+      &quot;notes&quot;: &quot;lean.ref repointed from the def CanonicalMarkovWeightsH3.explicitInstance to new QOU.BraidKnot.canonicalMarkovWeightsH3_explicitInstance_spec (lean/QOU/Transcendental/BraidsAndKnots/QBetaCanonicalMarkovWeightsExplicitSpec.lean): weights (z, 1/2 − z, z) with z = √q/(1+q), normalisation for q &gt; 0, z = 1/(√q + 1/√q), class inhabited. Plus canonical_weights_normalisation_generic ((q^4+1) + 2q^2 = (q^2+1)^2 over any CommRing). Scope: the class has one field (normalisation), so inhabitation is weak (explicitInstanceOfZ inhabits it for every z).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b43fd879d47e&quot;,
+        &quot;ts&quot;: &quot;45785e27320b&quot;,
+        &quot;lean&quot;: &quot;7097431745bc&quot;,
+        &quot;lean_statement&quot;: &quot;e6dd500cfce4&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-endo-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:19:36.847Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b01730556f1525975cab76be163ffa1dc99b0218&quot;,
+      &quot;notes&quot;: &quot;Supersedes the warn entry of the same run (the Markov-axiom derivation is already in Lean). lean.ref repointed from the def CanonicalMarkovWeightsH3.explicitInstance to new QOU.BraidKnot.canonicalMarkovWeightsH3_explicitInstance_spec (lean/QOU/Transcendental/BraidsAndKnots/QBetaCanonicalMarkovWeightsExplicitSpec.lean): weights (z, 1/2 − z, z) with z = √q/(1+q), normalisation for q &gt; 0, z = 1/(√q + 1/√q), class inhabited. Same file: canonicalMarkovWeightsH3_canonical_spec (canonical weights (q^4+1)/(q^2+1)^2, q^2/(q^2+1)^2, 0 equal HeckeMarkov3.markovWeight0/2/1 at z_D, the n = 3 weights solved from the Markov axioms, via canonicalInstance_eq_markovWeights) and canonical_weights_normalisation_generic. All sorry-free, axioms propext/Classical.choice/Quot.sound. Scope: the class has one field (normalisation), so inhabitation is weak (explicitInstanceOfZ inhabits it for every z).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

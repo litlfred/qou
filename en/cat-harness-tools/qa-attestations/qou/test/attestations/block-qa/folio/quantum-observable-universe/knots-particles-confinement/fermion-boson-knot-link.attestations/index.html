@@ -314,6 +314,24 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Dangling ref: `QOU.Braiding.fermion_boson_knot_link` is declared nowhere. The sibling has no namespace and proves only gcd(2,n)=1 ↔ n odd. α_V and fermion/boson are not encoded. Proof: the even-n case asserts that the two components have \&quot;opposite vertical winding ±1\&quot;. That is unargued, and for the standard torus-link orientation both components are parallel (n/2,1) curves. \&quot;T(2,n) on Bring&#39;s surface\&quot; is not defined (torus links live on a torus). The proof file carries a spin-statistics physics section after □&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e5bdc8974cca&quot;,
+        &quot;ts&quot;: &quot;843295dfa5ab&quot;,
+        &quot;lean&quot;: &quot;a45d935be603&quot;,
+        &quot;lean_statement&quot;: &quot;f4cae31fbbea&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:kpc-review-C&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:45:30.461Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;evidence&quot;: &quot;Statement: closure of σ0^n ∈ B2 has gcd(2,n) components; knot iff n odd, two-component link iff n even. Lean fermion-boson-knot-link.lean:121-123 &#39;t2_knot_iff_odd_link_iff_even (n : ℕ) : (closureComponents (braidPerm 1 (t2Braid n)) = 1 ↔ n % 2 = 1) ∧ (... = 2 ↔ n % 2 = 0)&#39; with t2Braid n = σ 0 ^ n (:76), closureComponents = number of orbits of ⟨π⟩ (BraidKnotOctonion/ClosureComponentsSignInvariant.lean:175-179, the standard closure-component count), and :108 t2_closure_components giving gcd(2,n). Component count is derived from the braid permutation, not defined as gcd; holds for all n (generalises n ≥ 2). prf argues the same orbit computation.&quot;,
+      &quot;notes&quot;: &quot;The gcd(2,n) count is t2_closure_components, not the ref; it follows from the ref&#39;s two iffs but could be added as a conjunct.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

@@ -182,6 +182,41 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-07&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;092b3a3a2af4&quot;,
+        &quot;ts&quot;: &quot;12a34d820e0d&quot;,
+        &quot;lean&quot;: &quot;01707f3bcda9&quot;,
+        &quot;lean_statement&quot;: &quot;00b06e21f101&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-hecke-markov-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:13:49.391Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b01730556f1525975cab76be163ffa1dc99b0218&quot;,
+      &quot;notes&quot;: &quot;lean.ref q_hecke_seminormal_character_closure (new sibling): the canonical reducer towerTr (trWord on positive words), read on H_{n+1}(q) via σ_i ↦ σ_i, is a MarkovTraceFamily (reducerFamily) and equals Σ_λ s_λ(1,q²)/(q²+1)^{n+1} · tr ρ_λ(x) exactly, for every x and generic q; every Markov trace family at z_D does; three-row weights vanish. The Lean is stronger than the statement&#39;s &#39;to numerical precision at q = q₀&#39; (exact identity, q₀ generic). Sorry-free, axioms propext/Classical.choice/Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9d06a055a70a&quot;,
+        &quot;ts&quot;: &quot;12a34d820e0d&quot;,
+        &quot;lean&quot;: &quot;01707f3bcda9&quot;,
+        &quot;lean_statement&quot;: &quot;00b06e21f101&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5:review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T19:04:12.257Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2481b5ddb8efaee24a05ba20c66d2ab52a0cadd5&quot;,
+      &quot;evidence&quot;: &quot;The PR replaces &#39;to numerical precision&#39; by &#39;exactly, for every element of H_n(q) and every generic q (q ≠ 0, not a root of unity, q²+1 ≠ 0)&#39;. Lean q_hecke_seminormal_character_closure proves exactly that: for every n and every x, towerTr at z_D equals Σ_λ y_λ tr ρ_λ(x), under q ≠ 0, NotRootOfUnity q, q²+1 ≠ 0 and q² of infinite order (implied by not a root of unity). The q₀ table is now framed as a check, as in the Lean docstring.&quot;,
+      &quot;notes&quot;: &quot;Re-review after the PR #13151 wording fix (2026-12-11).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

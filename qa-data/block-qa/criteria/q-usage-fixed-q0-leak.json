@@ -2,16 +2,13 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "q-usage-fixed-q0-leak",
  "family": "q-usage",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 373,
-  "fail": 1
+  "pass": 2
  },
  "stale": 0,
  "by_reviewer": {
-  "script:n/a": 2943,
-  "script:pass": 372,
   "agent:pass": 1,
-  "script:fail": 1
+  "human:pass": 1
  }
 }

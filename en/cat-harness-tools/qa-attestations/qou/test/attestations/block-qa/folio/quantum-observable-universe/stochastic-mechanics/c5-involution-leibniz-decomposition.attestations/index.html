@@ -246,6 +246,23 @@
       &quot;reviewed_sha&quot;: &quot;a5b6a61db09f7c8c21533bc71258f15761f886db&quot;,
       &quot;evidence&quot;: &quot;Full read of the proposition as restated in #8888 (head a5b6a61d) against c5_decomposition_via_quantum_two. Checked by hand: b^2 = 1 - q^2/(q^2+1)^2 = 1 - 1/[2]_q^2, c5dec = -3/2 + 1/[2]_q^2, and at q = 1+sqrt2, [2]_q = 2 sqrt2 so -b^2 = -7/8. The statement now matches the Lean and explicitly disclaims the ladder identification. The proof block (c5-involution-leibniz-decomposition-proof.md, untouched) still argues the identification: Step 1 calls the bar involution an anti-ring-automorphism, Step 2 says each averaged crossing contributes h/2 = 1/2 (h = q - q^{-1} is not 1), Steps 3-4 propagate to ladder rungs. Narrative and Lean still prove different things; pre-existing fail on main, not resolved by the restatement.&quot;,
       &quot;severity&quot;: &quot;major&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f8363aae819a&quot;,
+        &quot;ts&quot;: &quot;4732d37c33d6&quot;,
+        &quot;lean&quot;: &quot;ecda018a26f3&quot;,
+        &quot;lean_statement&quot;: &quot;40cd0f07821c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T23:25:39.007Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 against QOU.BraidKnot.c5_decomposition_via_quantum_two, hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared, and b_squared_at_silver_ratio (c5-involution-leibniz-decomposition.lean:65-90,323, sorry-free): b(q)^2 = 1 - 1/[2]_q^2, c5Decomposition(q) = -3/2 + 1/[2]_q^2 for q != 0, and b^2(1+sqrt(2)) = 7/8.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-15191h7nm4g.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-15191h7nm4g","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:22:35.606Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f0dafd6376c3&quot;,
+        &quot;ts&quot;: &quot;a3851edd5911&quot;,
+        &quot;lean&quot;: &quot;7ab018669b27&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f0dafd6376c3&quot;,
+        &quot;ts&quot;: &quot;a3851edd5911&quot;,
+        &quot;lean&quot;: &quot;7ab018669b27&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.041Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;&#39;does not flow with the substrate modulus, in contrast to the modulus-carrying hyperbolic winding pair&#39; is the proposition&#39;s content (zeta_3 rigidity vs q^{±2k}) — substantive. tr M=-1, det M=1, M^3=Id verified numerically.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.083Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; no setup-then-reframe pivot.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.126Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; em-dashes absent or parenthetical/range only, low density.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.169Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; no reflex three-item list.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.214Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; no quotable-flourish closer.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.254Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; no narration of the block&#39;s own emphasis.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.295Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; no block-final restatement of established content.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.335Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; no personal register in institutional prose.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.376Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; no unqualified maximum-strength claim.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;3105d62e4f95&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:q07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-15T21:02:25.419Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;edd7ff1e13299fd2295da5346560d43ca7b9b636&quot;,
+      &quot;evidence&quot;: &quot;Read in full; prose parses aloud cleanly.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a198a968c2d7&quot;,
+        &quot;ts&quot;: &quot;875a8c6dc34e&quot;,
+        &quot;lean&quot;: &quot;45c9c7230a51&quot;,
+        &quot;lean_statement&quot;: &quot;7898ffffa15b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:26:48.382Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;notes&quot;: &quot;Statement and Lean threeStrand_cubes_to_one agree: generic CommRing, q a unit, a and beta constrained (a(1-q^4)=h, beta^2=a_-2 a+1), hypothesis 1-q^2 a unit, conclusion M^3=1; trace/det lemmas carry the eigenvalue claim.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;252e2859712a&quot;,
+        &quot;ts&quot;: &quot;875a8c6dc34e&quot;,
+        &quot;lean&quot;: &quot;45c9c7230a51&quot;,
+        &quot;lean_statement&quot;: &quot;7898ffffa15b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T22:57:01.259Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f84776ece33e7b2ccfa5cfa386fc4c0238ec4a2d&quot;,
+      &quot;evidence&quot;: &quot;Re-review after 9fb2b100f. Statement hypothesis is now 1−q⁴ invertible; the Lean (generic CommRing, β and a₂ constrained, needs only 1−q² invertible for the trace) is weaker in hypothesis, hence implies the statement. Notational note: the statement writes a₂ = (q−q⁻¹)/(1−q⁴) while the proof block labels that entry a_{−2}.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;70c918b5574c&quot;,
+        &quot;ts&quot;: &quot;875a8c6dc34e&quot;,
+        &quot;lean&quot;: &quot;45c9c7230a51&quot;,
+        &quot;lean_statement&quot;: &quot;7898ffffa15b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T23:30:07.106Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c87aa9c757e841db81341bde59da76b34fd2ece6&quot;,
+      &quot;evidence&quot;: &quot;Re-review after #8075 (label a_{-2} now used consistently). The Lean&#39;s constrained variable satisfies a·(1−q⁴) = h, which is a_{−2}, as the narrative now says; Lean needs only 1−q² invertible, weaker than the statement&#39;s 1−q⁴.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6d612979662d&quot;,
+        &quot;ts&quot;: &quot;fbc8fb4b963b&quot;,
+        &quot;lean&quot;: &quot;45c9c7230a51&quot;,
+        &quot;lean_statement&quot;: &quot;7898ffffa15b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T07:53:40.689Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: sentences about the Lean sibling reworded. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Re-review after #8075 (label a_{-2} now used consistently). The Lean&#39;s constrained variable satisfies a·(1−q⁴) = h, which is a_{−2}, as the narrative now says; Lean needs only 1−q² invertible, weaker than the statement&#39;s 1−q⁴.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;db195206d3ad&quot;,
+        &quot;ts&quot;: &quot;fbc8fb4b963b&quot;,
+        &quot;lean&quot;: &quot;5a73a54658d6&quot;,
+        &quot;lean_statement&quot;: &quot;9ba009834ba8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:braids-knots-drain-reviewer-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:53:11.798Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.BraidsAndKnots.threeStrand_cubes_to_one (three-strand-color-winding-rigidity.lean:176) concludes only &#39;M2.mul M (M2.mul M M) = M2.one&#39; (from ha : a*(1 − q^4) = h, IsUnit (1 − q^2), hβ). The statement asserts four things: tr M = −1, det M = 1, M^3 = Id, and that the eigenvalues are the primitive cube roots of unity. tr and det are sibling lemmas (threeStrand_trace, threeStrand_det) used as proof steps, not conclusions of the referenced declaration, and M^3 = Id does not imply them (M = Id). The eigenvalue claim (threeStrand_eigenvalue_primitive_cube_root, line 282) is a standalone lemma about roots of λ²+λ+1, not tied to M, and &#39;primitive&#39; needs IsDomain and 3 ≠ 0, which the statement does not state. Sorry-free and non-vacuous otherwise; the hypothesis/variable conventions agree with the narrative (Lean&#39;s a is a_{−2}). Fix: bundle tr = −1 ∧ det = 1 ∧ M^3 = 1 into the referenced theorem, and either add the characteristic hypothesis for primitivity or say &#39;cube roots of unity, primitive when 3 is a non-zero-divisor&#39;.&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bde63eedc96a&quot;,
+        &quot;ts&quot;: &quot;c41242691ea7&quot;,
+        &quot;lean&quot;: &quot;e596a01687b4&quot;,
+        &quot;lean_statement&quot;: &quot;f1aa0a834aad&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:braids-knots-rereview-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:19:59.784Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2e33aa2037e2293044a364e8b32a2177e205b09f&quot;,
+      &quot;evidence&quot;: &quot;QOU.BraidsAndKnots.threeStrand_color_winding_rigidity (braids-and-knots/three-strand-color-winding-rigidity.lean:297): CommRing R, q unit, 1-q^4 unit, a(1-q^4)=h (narrative a_-2), beta^2 = a_2 a_-2 + 1 with a_2 = -q^4 a (= h/(1-q^-4)): M = diag(q,-q^-1)*[[a,beta],[beta,a_2]] has tr -1, det 1, M^2 = -M-1, M^3 = Id, and roots of lam^2+lam+1 satisfy lam^3=1, lam!=1 over a domain with 3!=0. Entries match prf matrix exactly; more general than the statement. Sorry-free, Mathlib-only.&quot;,
+      &quot;notes&quot;: &quot;Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

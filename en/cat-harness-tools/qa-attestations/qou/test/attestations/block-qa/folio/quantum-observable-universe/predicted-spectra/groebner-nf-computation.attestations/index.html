@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/groebner-nf-computation.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-1mxzoorw1g0.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1mxzoorw1g0","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/groebner-nf-computation.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/groebner-nf-computation.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/groebner-nf-computation.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/predicted-spectra/groebner-nf-computation&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/predicted-spectra/groebner-nf-computation&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:22:01Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;fit-section-chapter&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {},
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;da-false-claim&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-circular&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-overclaim&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-hidden-dof&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-non-sequitur&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-lean-narrative-divergence&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-citation-misuse&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-definitional-ambiguity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-empirical-fragility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-physical-implausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-reproducibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;da-referee-verdict&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;expo-milnor-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:16:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;715a9a708c210d840f41c621cb20b53301cf19b6&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-19&quot;
+      },
+      &quot;evidence&quot;: &quot;Block is quite long, consider breaking it up for clarity.&quot;
+    }
+  ],
+  &quot;milnor-brevity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-13T01:53:35.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7dccf62ad58dafbfb9e0918b4d5920362159574c&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-13&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:11.975Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;Every denial is substantive and, in the important case, PROVED. &#39;No per-generator transfer matrix can compute it&#39; is a genuine scope-(b) structural exclusion and the block supplies the invariant that licenses it: symmetric and standard irreps share the eigenvalue pair {q, -q^{-1}}, so no per-generator matrix can separate them (verified above). &#39;The Pauli exclusion principle acts between pairs of fermions, not on individual crossings&#39; is the physical content of that argument. &#39;No physical data is lost&#39; is a checkable claim about the stripping procedure. This block is the one place in the batch where a durable negative is correctly scoped with a named invariant.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:12.057Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;&#39;One might expect an enlarged $6\\times6$ transfer matrix ... Symbolic proof shows otherwise.&#39; has the surface shape of a setup-then-reframe but is standard mathematical objection-handling: the expectation is the natural one, and the block then refutes it with an eigenvalue computation rather than with a reframing. Substantive.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:11.564Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;Full read of a long eight-section remark. No spaced em-dash (only the Groebner--Shirshov and Iwahori--Hecke name en-dashes), no reflex triple, no aphoristic closer (it ends on &#39;We compute the A-universal histogram h(l) once from the minimal case N(1,A-1)&#39;), no warm register. The strong-sounding claims are all earned: &#39;exactly two distinct eigenvalues, each with multiplicity 3&#39; for T_6 is CORRECT and I verified it - the regular representation of H_3(q) decomposes as triv + 2.std + sgn (1+4+1=6), sigma_0 has eigenvalue q in triv and one q in each copy of std, giving multiplicity 3, and likewise 3 for -q^{-1}. Other numerics verified: q - q^{-1} = 0.209060 (quoted 0.209); 6.64/4.96 = 1.3387, quoted as 1.34 and a 34% enhancement (33.87%, rounds correctly); He-6(2,4) is even-even and Li-6(3,3) odd-odd, correctly classified; the alternating trace uses -q^{-1}, the antisymmetric Hecke eigenvalue, per 7a; sigma_4 sigma_6 sigma_7 sigma_8 does skip sigma_5.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:11.652Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;Full read of a long eight-section remark. No spaced em-dash (only the Groebner--Shirshov and Iwahori--Hecke name en-dashes), no reflex triple, no aphoristic closer (it ends on &#39;We compute the A-universal histogram h(l) once from the minimal case N(1,A-1)&#39;), no warm register. The strong-sounding claims are all earned: &#39;exactly two distinct eigenvalues, each with multiplicity 3&#39; for T_6 is CORRECT and I verified it - the regular representation of H_3(q) decomposes as triv + 2.std + sgn (1+4+1=6), sigma_0 has eigenvalue q in triv and one q in each copy of std, giving multiplicity 3, and likewise 3 for -q^{-1}. Other numerics verified: q - q^{-1} = 0.209060 (quoted 0.209); 6.64/4.96 = 1.3387, quoted as 1.34 and a 34% enhancement (33.87%, rounds correctly); He-6(2,4) is even-even and Li-6(3,3) odd-odd, correctly classified; the alternating trace uses -q^{-1}, the antisymmetric Hecke eigenvalue, per 7a; sigma_4 sigma_6 sigma_7 sigma_8 does skip sigma_5.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:11.726Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;Full read of a long eight-section remark. No spaced em-dash (only the Groebner--Shirshov and Iwahori--Hecke name en-dashes), no reflex triple, no aphoristic closer (it ends on &#39;We compute the A-universal histogram h(l) once from the minimal case N(1,A-1)&#39;), no warm register. The strong-sounding claims are all earned: &#39;exactly two distinct eigenvalues, each with multiplicity 3&#39; for T_6 is CORRECT and I verified it - the regular representation of H_3(q) decomposes as triv + 2.std + sgn (1+4+1=6), sigma_0 has eigenvalue q in triv and one q in each copy of std, giving multiplicity 3, and likewise 3 for -q^{-1}. Other numerics verified: q - q^{-1} = 0.209060 (quoted 0.209); 6.64/4.96 = 1.3387, quoted as 1.34 and a 34% enhancement (33.87%, rounds correctly); He-6(2,4) is even-even and Li-6(3,3) odd-odd, correctly classified; the alternating trace uses -q^{-1}, the antisymmetric Hecke eigenvalue, per 7a; sigma_4 sigma_6 sigma_7 sigma_8 does skip sigma_5.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:12.141Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;&#39;One might expect&#39; introduces a hypothesis, not the author&#39;s emphasis; no narration of what to notice.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:12.226Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The multi-generator claim is stated four times across three sections: the heading &#39;The Pauli factor is a multi-generator phenomenon&#39;; then &#39;Irrep separation demands the multi-generator interaction ... This requires the full Groebner--Shirshov normal form.&#39;; then the heading &#39;The $6\\times6$ transfer matrix provides no shortcut&#39;; then, as that section&#39;s closer, &#39;The Pauli factor $F_{Pauli}$ is irreducibly multi-generator. No per-generator transfer matrix can compute it.&#39; The final pair is a section-closing restatement of a claim the eigenvalue computation two sentences earlier has just established.&quot;,
+      &quot;notes&quot;: &quot;Structural, not edited. Proposed fix: delete &#39;The Pauli factor $F_{Pauli}$ is irreducibly multi-generator.&#39; and keep only &#39;No per-generator transfer matrix can compute it.&#39;, which is the sharper statement and the one the eigenvalue argument actually licenses.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:11.796Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;Full read of a long eight-section remark. No spaced em-dash (only the Groebner--Shirshov and Iwahori--Hecke name en-dashes), no reflex triple, no aphoristic closer (it ends on &#39;We compute the A-universal histogram h(l) once from the minimal case N(1,A-1)&#39;), no warm register. The strong-sounding claims are all earned: &#39;exactly two distinct eigenvalues, each with multiplicity 3&#39; for T_6 is CORRECT and I verified it - the regular representation of H_3(q) decomposes as triv + 2.std + sgn (1+4+1=6), sigma_0 has eigenvalue q in triv and one q in each copy of std, giving multiplicity 3, and likewise 3 for -q^{-1}. Other numerics verified: q - q^{-1} = 0.209060 (quoted 0.209); 6.64/4.96 = 1.3387, quoted as 1.34 and a 34% enhancement (33.87%, rounds correctly); He-6(2,4) is even-even and Li-6(3,3) odd-odd, correctly classified; the alternating trace uses -q^{-1}, the antisymmetric Hecke eigenvalue, per 7a; sigma_4 sigma_6 sigma_7 sigma_8 does skip sigma_5.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:11.886Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;evidence&quot;: &quot;Full read of a long eight-section remark. No spaced em-dash (only the Groebner--Shirshov and Iwahori--Hecke name en-dashes), no reflex triple, no aphoristic closer (it ends on &#39;We compute the A-universal histogram h(l) once from the minimal case N(1,A-1)&#39;), no warm register. The strong-sounding claims are all earned: &#39;exactly two distinct eigenvalues, each with multiplicity 3&#39; for T_6 is CORRECT and I verified it - the regular representation of H_3(q) decomposes as triv + 2.std + sgn (1+4+1=6), sigma_0 has eigenvalue q in triv and one q in each copy of std, giving multiplicity 3, and likewise 3 for -q^{-1}. Other numerics verified: q - q^{-1} = 0.209060 (quoted 0.209); 6.64/4.96 = 1.3387, quoted as 1.34 and a 34% enhancement (33.87%, rounds correctly); He-6(2,4) is even-even and Li-6(3,3) odd-odd, correctly classified; the alternating trace uses -q^{-1}, the antisymmetric Hecke eigenvalue, per 7a; sigma_4 sigma_6 sigma_7 sigma_8 does skip sigma_5.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a6c64c48fe0&quot;,
+        &quot;ts&quot;: &quot;67a8b103d357&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:e02&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T01:57:12.305Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a9b119aae64ca7e5db518b7141e039153605e425&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Three agentless nominalisations in the argumentative sections, where clarity matters most: &#39;Irrep separation demands the multi-generator interaction, determining how $\\sigma_0$ and $\\sigma_1$ act together.&#39; (nominal subject plus a participle with no clear head), &#39;This quantity eludes the $2\\times2$ transfer matrix.&#39; (&#39;eludes&#39; for &#39;cannot be computed by&#39;), and &#39;Adjacency correlation represents the non-commutative coupling between neighbouring crossings.&#39; (&#39;represents&#39; for &#39;is&#39;).&quot;,
+      &quot;notes&quot;: &quot;Structural, not edited. Proposed fix for the first: &#39;Separating the irreps requires knowing how $\\sigma_0$ and $\\sigma_1$ act together, which no single generator determines.&#39; Two content items reported to the batch: (i) &#39;The weight grows exponentially&#39; sits directly beside &#39;This scales by $q-q^{-1}\\approx0.209$&#39;, a factor below 1, so the two sentences pull opposite ways and the reader cannot tell whether h(l) growth is meant to dominate; (ii) &#39;For $^{16}O$ at strand 8, $\\sigma_7\\sigma_8$ appears 52,230 times&#39; - a 3-braid indexing convention sigma_0..sigma_{A-2} puts sigma_8 at 10 strands, so the strand-count indexing needs stating.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

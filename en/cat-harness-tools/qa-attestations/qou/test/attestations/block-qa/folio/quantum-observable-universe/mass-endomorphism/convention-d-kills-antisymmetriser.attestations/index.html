@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/convention-d-kills-antisymmetriser&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/convention-d-kills-antisymmetriser&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;trap-negation-contrast&quot;: [
@@ -296,6 +296,43 @@
       &quot;reviewed_sha&quot;: &quot;ad7dc61dc75fd994ce7ffb8d6747212496335a17&quot;,
       &quot;evidence&quot;: &quot;Body prose is speakable.&quot;,
       &quot;notes&quot;: &quot;The boilerplate &#39;Archimedean specialisation&#39; banner carries a four-item noun chain (&#39;real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation&#39;); corpus-wide stock text, not this block&#39;s drafting.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;12341d0dad8d&quot;,
+        &quot;ts&quot;: &quot;f401ce87eeb1&quot;,
+        &quot;lean&quot;: &quot;502ac7746163&quot;,
+        &quot;lean_statement&quot;: &quot;47269941ad9a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:04:30.850Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;antisym_vanishes_iff_two_roots: over an ordered field, q&gt;0, from the three Hoefsmit normalisation equations, y_(1^3)=0 iff z=q or z(q^2+1)=q^3, and z=q forces (1,0,0); the uniqueness clause is conventionD_unique_nontrivial in the same file.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f73ad55907ce&quot;,
+        &quot;ts&quot;: &quot;f401ce87eeb1&quot;,
+        &quot;lean&quot;: &quot;502ac7746163&quot;,
+        &quot;lean_statement&quot;: &quot;47269941ad9a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-10&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-10T19:04:45.750Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;73dc78b893424ec92e7d94c411735d0a09072c3a&quot;,
+      &quot;notes&quot;: &quot;Independent re-review after the rewording (reviewer did not author). Statement unchanged; the only md change is in the trivial-branch paragraph (&#39;no nucleon-pair structure&#39; -&gt; &#39;no mixed-symmetry (2,1) block survives&#39;), consistent with y_(2,1) = 0 there. QOU.QBeta.TemperleyLiebTower.antisym_vanishes_iff_two_roots (ordered field, q &gt; 0, the three Hoefsmit normalisations): y_(1^3) = 0 iff z = q or z(q^2+1) = q^3, and z = q forces (1,0,0): matches the boxed statement and its first-root clause. &#39;Unique non-trivial&#39; follows from the iff. Not compiled (Lean unchanged by this PR); read carefully.&quot;
     }
   ]
 }</pre></dd>

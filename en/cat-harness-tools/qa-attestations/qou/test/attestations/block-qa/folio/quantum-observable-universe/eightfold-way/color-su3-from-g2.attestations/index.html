@@ -309,6 +309,59 @@
       &quot;reviewed_sha&quot;: &quot;2ae8b6c0421cd48887030461faefa3c8d3ee05cd&quot;,
       &quot;evidence&quot;: &quot;Verified: |PSL(2,7)|=168=1+9+9+36+49+64, Hurwitz 84(3-1), Fermat Aut order 96, S4 order profile 1/9/8/6 sums to 24, genus arithmetic 3+1=4; all correct.&quot;
     }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;86083d60daea&quot;,
+        &quot;ts&quot;: &quot;1d0e9de8a304&quot;,
+        &quot;lean&quot;: &quot;b199e1485ef4&quot;,
+        &quot;lean_statement&quot;: &quot;ed51a1df5a1b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:41.581Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[disagree] Headline (.md:1-7): PSL(2,7) arises from G_2 via the Fano plane; the S_4 bridge facts; exclusion of the genus degeneration; PSL(2,7) irreps {1,3,3̄,6,7,8}. The ref proves only: given Passes S fs m dual (defined as sym2Singlets = 0, where &#39;def sym2Singlets ... | .real =&gt; (m i + 1).choose 2 | .quaternionic =&gt; (m i).choose 2 | .complex =&gt; m i * m (dual i)&#39; (:126-130) is &#39;the model, cited not derived&#39;), QuaternionicEvenDim (a hypothesis) and dimOf = 3, some summand is complex. That is the Frobenius–Schur singlet-count model, not anything about G_2, Fano, PSL(2,7), S_4 or plane quartics. The ts itself concedes &#39;the headline ... has no Lean formalisation anywhere in the corpus&#39; and the marked-pair obstruction is Python-only. Cross-block inconsistency: color-su3-from-g2-proof.md:76-77 &#39;That the Günaydin--Gürsey triple is of complex type is the cited input&#39; whereas schur-weyl-eightfold.md:131 says it is &#39;now proved rather than cited&#39;, and QOU/StandardModel/OctonionColourTripletComplexType.lean (colourTriple_sym2_singlet_eq_zero, colourTriple_not_selfConjugate, sorry-free) does prove it. Narrative mathematics checked: point stabiliser of order 24 ≅ S_4, orbit facts, A_4 character norm (9+3)/12 = 1 — correct.&quot;,
+      &quot;notes&quot;: &quot;Proposed fix: Narrow the italic statement to scope the Lean-backed part (the Sym^2 gate at dim 3 forces complex type; GG triple is complex type) and mark the Fano/PSL(2,7)/S_4/degeneration content as exact-arithmetic computation, not Lean. Update the proof to cite OctonionColourTripletComplexType.colourTriple_not_selfConjugate instead of calling GG complex type a cited input. Missing Lean for a pass: S_4 3-dim rep absolutely irreducible / no invariant line (finite check).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d81acd8156d1&quot;,
+        &quot;ts&quot;: &quot;596f70ab51fe&quot;,
+        &quot;lean&quot;: &quot;b199e1485ef4&quot;,
+        &quot;lean_statement&quot;: &quot;ed51a1df5a1b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-rereview-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:03:08.074Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d492e6a3e46898bc2ecdfe13c7f96cf13f371a08&quot;,
+      &quot;notes&quot;: &quot;Re-review after statement scoping. The Scope note (.md:9-19) names exactly the two machine-checked steps. (1) gate_forces_complex_of_dim_three (:196) in the Frobenius-Schur singlet-count model (:126 sym2Singlets, docstring &#39;the count is the model&#39;, cited), with QuaternionicEvenDim carried as a hypothesis, which the proof states as &#39;an irreducible symplectic representation has even dimension&#39;. (2) colourTriple_not_selfConjugate and colourTriple_sym2_singlet_eq_zero (StandardModel/OctonionColourTripletComplexType.lean:241, :231). There su3 is the kernel of evaluation at e1 in Der(O) (Core/OctonionSU3Stabilizer.lean:78), and J6-co&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6563df732acf&quot;,
+        &quot;ts&quot;: &quot;0b07e205a65b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14398&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:12:55.394Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:9,19 Scope note: &#39;machine-checked&#39; became &#39;proved in full&#39; and &#39;not in Lean&#39; was dropped (moved to the .ts note). The note still separates the two fully proved steps (the Sym^2 gate at dimension three forces complex type, Sym2GateFSTrichotomy.lean:196 gate_forces_complex_of_dim_three; the colour triple is complex type) from the rest, which it marks as resting on a standard input, the arguments of the proof and exact-arithmetic computation. proof.md:23 &#39;cited; its Lean statement is pending&#39; became &#39;cited&#39;. Statement and Lean unchanged; the agreement holds.&quot;
+    }
   ]
 }</pre></dd>
 </dl>

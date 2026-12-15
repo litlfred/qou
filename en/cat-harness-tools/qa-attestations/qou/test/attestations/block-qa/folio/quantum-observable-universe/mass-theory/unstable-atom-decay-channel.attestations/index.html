@@ -360,6 +360,24 @@
       &quot;reviewed_sha&quot;: &quot;a5b6a61db09f7c8c21533bc71258f15761f886db&quot;,
       &quot;evidence&quot;: &quot;Full read of the proposition as restated in #8888 (head a5b6a61d) against decay_channel in the sibling .lean. The STATEMENT now matches the Lean. The PROOF block (unstable-atom-decay-channel-proof.md, untouched by this PR) still argues the old, stronger claim: it derives lambda* from an LP relaxation (\&quot;the relaxation is the convex hull of integer solutions\&quot;, \&quot;the unique optimal vertex\&quot; of a cone with no objective) and asserts generic uniqueness, none of which is the Lean argument (selection is a hypothesis). Narrative and Lean still prove different things; pre-existing fail on main, not introduced by this PR, but not resolved by the restatement.&quot;,
       &quot;severity&quot;: &quot;major&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0f9fc90dfa33&quot;,
+        &quot;ts&quot;: &quot;6f3edb125a8f&quot;,
+        &quot;lean&quot;: &quot;82458b96ae28&quot;,
+        &quot;lean_statement&quot;: &quot;51981c205027&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:16.125Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Ref corrected to QOU.BraidKnot.UnstableAtom.decay_channel (mass-theory sibling .lean, sorry-free): with the LP-duality selection input as hypothesis (as the statement assumes), any two minimisers coincide; and IVT gives E(lambda*,q*)=0 on [q1,q2]. Matches the two numbered claims; existence excluded as in the statement.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

@@ -2,17 +2,19 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "da-citation-misuse",
  "family": "other",
- "commit": "e9b83dcc688a306b6ede5e61dbd18928069e6c0b",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
  "counts": {
-  "pass": 152,
+  "pass": 182,
   "warn": 5,
-  "unknown": 2150
+  "fail": 1,
+  "unknown": 2426
  },
- "stale": 2150,
+ "stale": 2426,
  "by_reviewer": {
-  "agent:unknown": 2150,
-  "script:n/a": 410,
-  "agent:pass": 152,
-  "agent:warn": 5
+  "agent:unknown": 2426,
+  "agent:pass": 182,
+  "agent:warn": 5,
+  "agent:n/a": 3,
+  "agent:fail": 1
  }
 }

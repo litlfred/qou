@@ -583,6 +583,23 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T17:30:00.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;df85ca0b9cd707f7e4e793afb1c901254ac9ccee&quot;,
       &quot;evidence&quot;: &quot;Independent re-QA of #8897 at df85ca0b9c. Prior minor resolved. The .md now states the hypotheses (char not 3, q^{1/2} != 0, q^{1/2}+q^{-1/2} != 0, [2]_q != 0) and claims a bijection; Lean `terminal_resolution` takes exactly hs, hD, h2, h3 over a generic field and bundles (i) neutron_sub_proton, injectivity and the new `surjective`. Determinant in (ii) matches det_eq up to the stated common factor. Lean sibling lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms surjective/terminal_resolution/injective/det_eq = [propext, Classical.choice, Quot.sound].&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;383ee651f7a2&quot;,
+        &quot;ts&quot;: &quot;d223a81d5497&quot;,
+        &quot;lean&quot;: &quot;4e52d6d521f9&quot;,
+        &quot;lean_statement&quot;: &quot;f53ac9e85182&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:w9p1-proof-narrative-drain-2026-12-09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T23:34:47.423Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
+      &quot;notes&quot;: &quot;1-to-1 match verified: statement (terminal-resolution.md), narrative proof (observations/terminal-resolution-proof.md), and terminal-resolution.lean (neutron_sub_proton, proton_linear, neutron_linear, det_eq, kappaD_ne_zero, up_eq, down_eq, injective, surjective, terminal_resolution) prove the exact same splitting and bijection over a generic field K of char != 3.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

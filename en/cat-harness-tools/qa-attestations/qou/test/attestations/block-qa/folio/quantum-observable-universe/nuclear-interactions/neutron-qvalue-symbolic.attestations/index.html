@@ -391,6 +391,38 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;fed7508b11d2&quot;,
+        &quot;ts&quot;: &quot;00151f2488a1&quot;,
+        &quot;lean&quot;: &quot;b738532620b8&quot;,
+        &quot;lean_statement&quot;: &quot;f9319127ca86&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-nuclear-b1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:25.879Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
+      &quot;evidence&quot;: &quot;lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201 neutron_qvalue_symbolic proves, over an ordered comm ring with explicit inputs NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear tr with tr1=1, tr s_i=z, z(q^2+1)=q^3, E0*q(q-1)(1-hbar^2)=m_e, that |tr(NF(n)-NF(p))|*E0*2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1): exactly proof steps 1-4. Finding: statement .md:48,:55 carries measured inputs/comparisons (m_e ~ 0.511 MeV, CODATA 0.7823 MeV, percentages) inside the proposition block; Form A/Form B O(h^2) relation unformalised.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4959b8da0d24&quot;,
+        &quot;ts&quot;: &quot;8f65c691470d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14400&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:12:10.824Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6268a5caae760f18513d93c2093eaf968b78d5c5&quot;,
+      &quot;notes&quot;: &quot;PR #14400 (#14394 group C) removed parenthetical Lean names from the comparison paragraphs (neutron-qvalue-symbolic.md:75, :82, :94, :100): DecayFunctionalIsWeightTrace / sectorDecay_isWeightTrace, isWeightTrace_iff_eq_epsIso, epsFlavourV3_eq_neg_h_trace, pivot_conj_lower / bar_lower_eq_raise_coeff, pivot_trace_three, lower_kms, all now in .ts author notes; each still exists (DecayConjectures.lean:127, FlavourDecayIsospinCommutator.lean:122 and :152, PivotVertexCommutation.lean:46, :56, :64, :91). The mathematical claims they backed (C1 a theorem, the isospin-commutator form, the KMS factor q^-2, the pivotal trace [2]_q^3) are stated unchanged, and the conditionality on C2 and C3 is kept. The headline statement and neutron_qvalue_symbolic (lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201) are untouched, so the agreement recorded by reviewer-nuclear-b1 stands.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

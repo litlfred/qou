@@ -13385,6 +13385,33 @@
     "note": "arXiv:2602.15276 [hep-th]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2602.15276v1/. Rated supporting in the bean qou-jl8h library relevance triage (compact Q-balls in a CP^N Skyrme-Faddeev model)."
   },
   {
+    "id": "coldwell-horsfall-maradudin1960",
+    "type": "article-journal",
+    "title": "Zero-Point Energy of an Electron Lattice",
+    "author": [
+      {
+        "family": "Coldwell-Horsfall",
+        "given": "Rosemary A."
+      },
+      {
+        "family": "Maradudin",
+        "given": "Alexei A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1960
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Physics",
+    "volume": "1",
+    "issue": "5",
+    "page": "395-404",
+    "note": "Madelung energies of the bcc, fcc and sc Wigner lattices in a uniform background; fcc 0.895873 e^2/r_s per electron. Cited for the conjectured A^(-2/3) coefficient of prop:fcc-site-sum-ball-limit. DOI not checked (Crossref unreachable from the session)."
+  },
+  {
     "id": "colemanglashow1961",
     "type": "article-journal",
     "title": "Electrodynamic Properties of Baryons in the Unitary Symmetry Scheme",
@@ -28933,6 +28960,32 @@
     "note": "PDF library/hasse-schmidt-1937-differentialquotienten/ — GDZ Göttingen open-access scan (LOG_0022 + LOG_0023, pp. 215–237, extracted with deu+eng OCR). Introduces iterative higher derivations (D^{(n)})_{n>=0} satisfying Leibniz and Vandermonde-binomial composition D^{(i)} ∘ D^{(j)} = C(i+j,i) D^{(i+j)} as the characteristic-free / char-p replacement for the formal exponential exp(tD) = ∑ t^n D^n / n! (Pillar 4, bean qou-oaex)."
   },
   {
+    "id": "hasse-myers1988",
+    "type": "book",
+    "title": "Geometrical Relationships of Macroscopic Nuclear Physics",
+    "author": [
+      {
+        "family": "Hasse",
+        "given": "R. W."
+      },
+      {
+        "family": "Myers",
+        "given": "W. D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "DOI": "10.1007/978-3-642-83017-3",
+    "publisher-place": "Berlin, Heidelberg",
+    "note": "Surface and Coulomb shape factors B_s, B_C of deformed drops; the second-order quadrupole coefficients 2/5 and -1/5. Cited by QOU/Nuclear/BohrWheelerSpheroidShapeFactors.lean. Light ingest: citation only."
+  },
+  {
     "id": "hatcher-3manifolds-notes",
     "type": "manuscript",
     "title": "Notes on basic 3-manifold topology",
@@ -31348,6 +31401,29 @@
     "page": "517-521",
     "DOI": "10.1103/PhysRev.106.517",
     "note": "Spin-summed beta-decay rate with the nucleon factor |C_V|^2 + 3|C_A|^2 (Fermi plus Gamow-Teller). Cited by QOU/Core/BetaSpinSum.lean (bean qou-g0jn)."
+  },
+  {
+    "id": "jackson1999",
+    "type": "book",
+    "title": "Classical Electrodynamics",
+    "author": [
+      {
+        "family": "Jackson",
+        "given": "J. D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "publisher": "Wiley",
+    "ISBN": "978-0-471-30932-1",
+    "edition": "3",
+    "publisher-place": "New York",
+    "note": "Section 3.6: expansion of 1/|x - x'| in spherical harmonics, giving the potential 4 pi R sigma_l /(2l+1) of an l-pole surface layer on a sphere; Section 1.11 and Newton's shell theorem for the uniform ball. The cited premise of coulombJet15 in QOU/Nuclear/BohrWheelerSpheroidShapeFactors.lean. Light ingest: citation only."
   },
   {
     "id": "jaco-rubinstein2002-0efficient",
@@ -40559,6 +40635,34 @@
     "collection-number": "175"
   },
   {
+    "id": "lieb-narnhofer1975",
+    "type": "article-journal",
+    "title": "The Thermodynamic Limit for Jellium",
+    "author": [
+      {
+        "family": "Lieb",
+        "given": "Elliott H."
+      },
+      {
+        "family": "Narnhofer",
+        "given": "Heide"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "container-title": "Journal of Statistical Physics",
+    "volume": "12",
+    "issue": "4",
+    "page": "291-310",
+    "DOI": "10.1007/BF01012066",
+    "note": "Existence of the thermodynamic limit for jellium (point charges in a uniform neutralising background). Background for the A^(-2/3) Madelung coefficient in prop:fcc-site-sum-ball-limit."
+  },
+  {
     "id": "lim2020",
     "type": "article-journal",
     "title": "Hodge Laplacians on graphs",
@@ -48853,6 +48957,35 @@
     "issue": "2",
     "page": "229-252",
     "DOI": "10.1016/j.difgeo.2004.10.005"
+  },
+  {
+    "id": "petrache-serfaty2017",
+    "type": "article-journal",
+    "title": "Next Order Asymptotics and Renormalized Energy for Riesz Interactions",
+    "author": [
+      {
+        "family": "Petrache",
+        "given": "Mircea"
+      },
+      {
+        "family": "Serfaty",
+        "given": "Sylvia"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Journal of the Institute of Mathematics of Jussieu",
+    "volume": "16",
+    "issue": "3",
+    "page": "501-569",
+    "DOI": "10.1017/S1474748015000201",
+    "URL": "https://arxiv.org/abs/1409.7534",
+    "note": "Next-order (N^{1+s/d}) term of Coulomb and Riesz point energies for minimisers; prop:fcc-site-sum-ball-limit treats fixed lattice points, where the estimate is elementary."
   },
   {
     "id": "pham1965",
@@ -58997,6 +59130,29 @@
     "page": "106-119",
     "DOI": "10.1103/PhysRev.51.106",
     "note": "Wigner SU(4) supermultiplet symmetry — foundational for the spin-isospin structure used in the QOU mass theory. ACCESS (checked 2026-12-04, bean qou-zghj): publisher subscription (APS); no open-access copy found; light ingest, citation only."
+  },
+  {
+    "id": "wigner1939",
+    "type": "article-journal",
+    "title": "On Unitary Representations of the Inhomogeneous Lorentz Group",
+    "author": [
+      {
+        "family": "Wigner",
+        "given": "Eugene P."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1939
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "40",
+    "issue": "1",
+    "page": "149-204",
+    "DOI": "10.2307/1968551"
   },
   {
     "id": "wiles1995",

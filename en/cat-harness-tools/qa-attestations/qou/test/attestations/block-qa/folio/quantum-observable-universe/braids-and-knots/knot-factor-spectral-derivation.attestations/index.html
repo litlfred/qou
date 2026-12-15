@@ -122,8 +122,8 @@
 <dt>family</dt><dd>block-qa</dd>
 <dt>subject</dt><dd><pre>{
   &quot;kind&quot;: &quot;block&quot;,
-  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/knot-factor-spectral-derivation&quot;,
-  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/knot-factor-spectral-derivation&quot;
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/knot-factor-spectral-derivation&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/knot-factor-spectral-derivation&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
   &quot;milnor-amalgamated-flow&quot;: [
@@ -191,6 +191,24 @@
       &quot;reviewed_sha&quot;: &quot;677b0a1284456bd582792110bdc22f48ab47322d&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Re-read 2026-11-17. knot_factor_spectral_form is rfl: knotFactor is defined as the right-hand sum over HeckeExpansion data, which carries no algebra. The md identity tau(pi(b) b*) = sum w_l chi(b) chi(b*)/d_l^2 is not encoded. Checked by hand from tau(e_l x) = y_l chi_l(x): the identity is correct, so this is a formalisation gap, not a false claim.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d9caaf4fd18f&quot;,
+        &quot;ts&quot;: &quot;f9ecbcda8861&quot;,
+        &quot;lean&quot;: &quot;3dcd3441aaf6&quot;,
+        &quot;lean_statement&quot;: &quot;3b9d94a98ab9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:15:48.184Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;New Backing theorem: (1) in any K-algebra with e_l summing to 1, functionals chi with chi_m(e_l x) = delta chi_l(x), d_l != 0, tau = sum y chi, tau 1 = 1: tau(pi b b&#39;) = tau(pi b pi b&#39;) = sum w chi(b)chi(b&#39;)/d^2, w = tau(e) = y d, sum w = 1, a_1 = 1; (2) every Markov trace on H_n(q) at z = q^3/(q^2+1) equals the Ocneanu-weighted block sum, with zero weight on every shape with &gt;= 3 rows. Old ref was rfl on a data record.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

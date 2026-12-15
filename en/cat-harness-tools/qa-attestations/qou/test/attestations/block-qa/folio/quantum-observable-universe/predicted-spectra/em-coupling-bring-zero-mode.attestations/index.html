@@ -291,6 +291,25 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f1e5fa6be92c&quot;,
+        &quot;ts&quot;: &quot;ee505bf429db&quot;,
+        &quot;lean&quot;: &quot;6f8ac39b9133&quot;,
+        &quot;lean_statement&quot;: &quot;7540509000b1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:03.033Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref bring_zero_mode_additive_form (lean/QOU/Transcendental/MassTheory/EmCouplingBringZeroModeBloch.lean:127, compiles) assumes [BringZeroModeBlochClass] and returns its field: an algebraic Bloch-Wigner combination with value hodgeRatio 4. That class is documented as expected false with no instance. The md statement (md:2-12) is: under the additive postulate and the [10]_q coefficient, 1/alpha_EM = q[9]_q[10]_q + 2g/(4pi(g-1)) + O(alpha), with 2/(3pi) = b_1/Area = Vol(S^2)/(3 Vol(S^3)). Nothing of that (alpha_EM, the additive hypothesis, b_1, Gauss-Bonnet area, sphere volumes) is in the Lean statement; the narrative proof does not use any Bloch class (the md itself says one &#39;is not needed&#39;). The O(alpha) term is not a formal claim at all. Lean validation is marked not_checked.&quot;,
+      &quot;notes&quot;: &quot;Retarget lean.ref to a theorem taking the additive postulate as an explicit hypothesis (invAlpha = tree + b1/Area + r) and concluding invAlpha = q[9]_q[10]_q + 2/(3pi) + r using hodgeRatio_at_g4 and the Gauss-Bonnet/tiling lemmas in QOU/MassTheory/EmCouplingBringZeroMode.lean; drop O(alpha) from the formal statement (owner: wording of the statement). Keep the CODATA comparison out of the proposition (it is already outside statement/proof).&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1250,6 +1269,27 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T15:49:16.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;68ebfb21a05c58a51fa7d62fe1fa0fb5e4abbe6b&quot;,
       &quot;evidence&quot;: &quot;Full read of em-coupling-bring-zero-mode.md at 68ebfb21a05 (#8889 changed only the .ts: riera-rodriguez-1992 added to cites, for the (2,4,5) triangle group and the 240-triangle tiling used by the Lean sibling&#39;s -- Ref: lines; the md itself does not mention the tiling). No negation-contrast, pivot, triple, warmth or unspeakable notation.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f1e5fa6be92c&quot;,
+        &quot;ts&quot;: &quot;ee505bf429db&quot;,
+        &quot;lean&quot;: &quot;6f8ac39b9133&quot;,
+        &quot;lean_statement&quot;: &quot;7540509000b1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:10.451Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;bring_zero_mode_additive_form is rw [hodgeRatio_at_g4]; exact hZ.bring_zero_mode_realised: the conclusion is the class field restated (self-assuming), and the class is documented as expected false, so the theorem carries no content.&quot;,
+      &quot;notes&quot;: &quot;See proof-narrative-lean-equiv notes.&quot;
     }
   ]
 }</pre></dd>

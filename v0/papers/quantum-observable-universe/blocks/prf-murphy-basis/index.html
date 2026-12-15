@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:murphy-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-murphy-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:murphy-basis",
+  "kind": "proof",
+  "title": "Proof that the Murphy elements form a basis of $H_n(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-murphy-basis"
+  ],
+  "cites": [
+    "references/murphy1995",
+    "references/mathas1999"
+  ],
+  "text": "murphy-basis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-murphy-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:murphy-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-murphy-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:murphy-basis">en/quantum-observable-universe/#prf:murphy-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the Murphy elements form a basis of <code class="language-math math-inline">H_n(q)</code>.</strong> The proof has two halves of very different weight. Independence is a counting argument;
+the work is in showing that the Murphy elements span. Write <code class="language-math math-inline">\mathcal M</code> for their
+<code class="language-math math-inline">R</code>-span.</p>
+<p><strong>Why spanning is enough.</strong> By the Robinson–Schensted correspondence the pairs
+<code class="language-math math-inline">(\mathfrak s, \mathfrak t)</code> of standard tableaux of a common shape <code class="language-math math-inline">\lambda \vdash n</code> are
+in bijection with <code class="language-math math-inline">\mathfrak S_n</code>, so there are exactly <code class="language-math math-inline">n!</code> Murphy elements, as many as
+elements of the basis <code class="language-math math-inline">\{T_w\}</code>. Choosing the bijection, the Murphy elements define an
+<code class="language-math math-inline">R</code>-linear map <code class="language-math math-inline">R^{n!} \to H_n \cong R^{n!}</code>. If they span, this is a surjective
+endomorphism of a finitely generated module over a commutative ring, and such a map is
+always injective (Vasconcelos; over a field this is the rank count). So spanning gives
+independence for free, over any <code class="language-math math-inline">R</code>.</p>
+<p><strong>The shape of the spanning argument.</strong> Order the partitions of <code class="language-math math-inline">n</code> lexicographically. It
+is proved, by downward induction in this order, that for every <code class="language-math math-inline">\mu \vdash n</code> and all
+<code class="language-math math-inline">a, b \in H_n</code>,</p>
+<pre><code class="language-math math-display">  a\, x_\mu\, b \;\in\; \mathcal M_{\ge \mu}
+  := \operatorname{span}_R \{ m_{\mathfrak s \mathfrak t} : \operatorname{shape} \ge \mu \}. \tag{$\ast$}</code></pre>
+<p>The induction ends at the smallest partition, the single column <code class="language-math math-inline">(1^n)</code>. Its row
+stabiliser is trivial, so <code class="language-math math-inline">x_{(1^n)} = 1</code>, and <code class="language-math math-inline">(\ast)</code> for <code class="language-math math-inline">\mu = (1^n)</code> says
+<code class="language-math math-inline">H_n = H_n \cdot 1 \cdot H_n \subseteq \mathcal M</code>. So everything reduces to <code class="language-math math-inline">(\ast)</code>.
+Write <code class="language-math math-inline">I_{>\mu}</code> for the two-sided ideal generated by the <code class="language-math math-inline">x_\nu</code> with <code class="language-math math-inline">\nu > \mu</code>. The
+induction hypothesis says exactly that <code class="language-math math-inline">I_{>\mu} \subseteq \mathcal M_{> \mu}</code>.</p>
+<p><strong>Step 1: right multiples of <code class="language-math math-inline">x_\mu</code>.</strong> Each <code class="language-math math-inline">w \in \mathfrak S_n</code> factors as <code class="language-math math-inline">w = v d</code>
+with <code class="language-math math-inline">v \in \mathfrak S_\mu</code> and <code class="language-math math-inline">d</code> the shortest element of its coset
+<code class="language-math math-inline">\mathfrak S_\mu w</code>; the lengths add, so <code class="language-math math-inline">T_w = T_v T_d</code>. Since <code class="language-math math-inline">x_\mu T_v = q^{\ell(v)}
+x_\mu</code>, the right ideal <code class="language-math math-inline">x_\mu H_n</code> is spanned by the <code class="language-math math-inline">x_\mu T_d</code> with <code class="language-math math-inline">d</code> distinguished.
+These <code class="language-math math-inline">d</code> are exactly the <code class="language-math math-inline">d(\mathfrak t)</code> for the row-standard tableaux <code class="language-math math-inline">\mathfrak t</code> of
+shape <code class="language-math math-inline">\mu</code>. When <code class="language-math math-inline">\mathfrak t</code> is standard, <code class="language-math math-inline">x_\mu T_{d(\mathfrak t)} = m_{\mathfrak t^\mu
+\mathfrak t}</code> already. When it is not, some column has a descent: an entry exceeds the
+entry below it. The Garnir relation for that descent (Mathas's Lemmas 3.12–3.13, organised
+by his Corollary 3.8 on double cosets) rewrites <code class="language-math math-inline">x_\mu T_{d(\mathfrak t)}</code> as a combination
+of terms <code class="language-math math-inline">x_\mu T_{d(\mathfrak t')}</code> with <code class="language-math math-inline">\mathfrak t'</code> row-standard and strictly more
+dominant than <code class="language-math math-inline">\mathfrak t</code>, plus elements of the two-sided ideal generated by
+<code class="language-math math-inline">x_\gamma</code>, where <code class="language-math math-inline">\gamma</code> is the <em>Garnir composition</em>: it merges the part of row <code class="language-math math-inline">i</code> to
+the right of the descent with the part of row <code class="language-math math-inline">i+1</code> to its left. Dominance on row-standard
+tableaux of a fixed shape is well founded, so by induction on it</p>
+<pre><code class="language-math math-display">  x_\mu H_n \;\subseteq\; \operatorname{span}_R\{ x_\mu T_{d(\mathfrak t)} : \mathfrak t \in \operatorname{Std}(\mu) \} \;+\; \textstyle\sum_\gamma H_n x_\gamma H_n .</code></pre>
+<p><strong>Step 2: the Garnir terms lie higher.</strong> A composition is not a partition, but sorting
+its parts gives one, and <code class="language-math math-inline">x_\gamma</code> only depends on its Young subgroup. If two compositions
+have the same multiset of parts, their Young subgroups are conjugate by a distinguished
+permutation <code class="language-math math-inline">d</code> that carries one block structure to the other, and <code class="language-math math-inline">T_d</code> intertwines
+them: <code class="language-math math-inline">x_\gamma T_d = T_d x_{\gamma'}</code>. When <code class="language-math math-inline">q</code> is a unit every <code class="language-math math-inline">T_d</code> is invertible, so
+<code class="language-math math-inline">x_\gamma</code> and <code class="language-math math-inline">x_{\gamma'}</code> generate the same two-sided ideal. This is the one place the
+invertibility of <code class="language-math math-inline">q</code> is used. Sorting the Garnir composition gives the <em>Garnir shape</em>
+<code class="language-math math-inline">\nu \vdash n</code>. Its first part that differs from <code class="language-math math-inline">\mu</code> comes from the merged block, which
+is longer than the row of <code class="language-math math-inline">\mu</code> in that position, so <code class="language-math math-inline">\nu</code> is lexicographically larger
+than <code class="language-math math-inline">\mu</code>. Hence <code class="language-math math-inline">H_n x_\gamma H_n = H_n x_\nu H_n
+\subseteq I_{>\mu}</code>, and Step 1 becomes</p>
+<pre><code class="language-math math-display">  x_\mu H_n \;\subseteq\; \operatorname{span}_R\{ x_\mu T_{d(\mathfrak t)} : \mathfrak t \in \operatorname{Std}(\mu) \} + I_{>\mu}.</code></pre>
+<p><strong>Step 3: both sides.</strong> Three moves finish <code class="language-math math-inline">(\ast)</code>. The anti-involution fixes <code class="language-math math-inline">x_\mu</code> (its
+sum is closed under inversion), sends <code class="language-math math-inline">m_{\mathfrak s \mathfrak t}</code> to
+<code class="language-math math-inline">m_{\mathfrak t \mathfrak s}</code>, and preserves <code class="language-math math-inline">I_{>\mu}</code>.</p>
+<p><em>Row standard on the left, standard on the right.</em> Let <code class="language-math math-inline">\mathfrak s</code> be row standard and
+<code class="language-math math-inline">\mathfrak u</code> standard. By Step 2, <code class="language-math math-inline">x_\mu T_{d(\mathfrak s)}</code> is a combination of
+<code class="language-math math-inline">x_\mu T_{d(\mathfrak v)}</code> with <code class="language-math math-inline">\mathfrak v</code> standard plus an element of <code class="language-math math-inline">I_{>\mu}</code>, so
+<code class="language-math math-inline">T_{d(\mathfrak u)}^{*} x_\mu T_{d(\mathfrak s)}</code> is a combination of the
+<code class="language-math math-inline">m_{\mathfrak u \mathfrak v}</code> plus an element of <code class="language-math math-inline">I_{>\mu}</code>. Applying <code class="language-math math-inline">*</code> gives the same
+for <code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak u)}</code>.</p>
+<p><em>Row standard on both sides.</em> For <code class="language-math math-inline">\mathfrak s</code>, <code class="language-math math-inline">\mathfrak t</code> row standard, expand
+<code class="language-math math-inline">x_\mu T_{d(\mathfrak t)}</code> by Step 2 and multiply on the left by <code class="language-math math-inline">T_{d(\mathfrak s)}^{*}</code>:
+each resulting term <code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak u)}</code>, <code class="language-math math-inline">\mathfrak u</code>
+standard, is handled by the previous move, and <code class="language-math math-inline">I_{>\mu}</code> is an ideal. So
+<code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak t)} \in \mathcal M_{\ge\mu} + I_{>\mu}</code>.</p>
+<p><em>Arbitrary <code class="language-math math-inline">a\, x_\mu\, b</code>.</em> It is enough to take <code class="language-math math-inline">a = T_v</code> and <code class="language-math math-inline">b = T_w</code>. By Mathas's
+Lemma 3.9 on double cosets <span class="cite" data-keys="mathas1999">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mathas1999/">Mathas 1999</a>]</span>, <code class="language-math math-inline">T_v x_\mu T_w</code> is a combination of elements
+<code class="language-math math-inline">T_d\, x_\mu\, T_e</code> in which <code class="language-math math-inline">d</code> and <code class="language-math math-inline">e</code> are the shortest elements of their cosets of
+<code class="language-math math-inline">\mathfrak S_\mu</code>, on the left and on the right respectively (one factors <code class="language-math math-inline">v</code> and <code class="language-math math-inline">w</code> through <code class="language-math math-inline">\mathfrak S_\mu</code> and absorbs the
+<code class="language-math math-inline">\mathfrak S_\mu</code> parts into <code class="language-math math-inline">x_\mu</code>). Distinguished coset representatives are exactly
+the <code class="language-math math-inline">d(\mathfrak t)</code> of row-standard tableaux, so these elements are
+<code class="language-math math-inline">T_{d(\mathfrak s)}^{*} x_\mu T_{d(\mathfrak t)}</code> with <code class="language-math math-inline">\mathfrak s</code>, <code class="language-math math-inline">\mathfrak t</code> row
+standard, and the previous move applies. By the induction hypothesis
+<code class="language-math math-inline">I_{>\mu} \subseteq \mathcal M_{>\mu}</code>, which proves <code class="language-math math-inline">(\ast)</code> and with it the theorem.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/murphy-basis-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/murphy-basis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:murphy-basis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Murphy elements form a basis of $H_n(q)$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-murphy-basis</dd>
+<dt>cites</dt><dd><ul><li>references/murphy1995</li><li>references/mathas1999</li></ul></dd>
+<dt>text</dt><dd>murphy-basis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

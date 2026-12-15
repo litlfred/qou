@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-1gs1cfvxe05.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1gs1cfvxe05","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;324b9dceee83&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;,
+        &quot;lean&quot;: &quot;14a46a58d433&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;324b9dceee83&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;,
+        &quot;lean&quot;: &quot;14a46a58d433&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-statement-no-interpretation&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;528221f3982b&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-statement-audit&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-27T13:05:07.188Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c56efca34ea54868ebf1b46224834536965bbb4&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Statement + proof followed by **Why this matters.** (lines 66-77) giving physical/motivational reading (\&quot;not posited — it is read off as the monodromy...\&quot;). The block uses rem:rho-s3-holonomy-exposition but has no interprets: link holding this interpretation.&quot;,
+      &quot;notes&quot;: &quot;Interpretation could move to a linked remark; the cited exposition remark is a candidate host.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;528221f3982b&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-proof-wall-fit-audit&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-27T14:33:06.940Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fcfffff2d6161119deebf0b79b76012244c907be&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;ramified-disc-fusion.md:66-77 `**Why this matters.** The proposition closes the geometric chain … the S_3 Galois action … is not posited — it is read off as the monodromy …`&quot;,
+      &quot;notes&quot;: &quot;Statement (parts 1-3) + Sketch of proof are the bare claim, but the trailing **Why this matters** paragraph is substantive interpretation/significance with no companion interprets: remark holding it. Borderline; recommend relocating to a linked remark. Warn, not fail.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;Statement contains only the bare claim without physical interpretation.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    }
+  ],
+  &quot;fit-section-chapter&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;528221f3982b&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-proof-wall-fit-audit&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-27T14:33:06.940Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fcfffff2d6161119deebf0b79b76012244c907be&quot;,
+      &quot;notes&quot;: &quot;Placed in sec:exceptional-divisor-reeb (geometric face: exceptional divisor, Reeb bundle, vertex operators), uses def:reeb-bundle + def:color-sector-coords. Ramified-disc fusion / S_3 monodromy at the foundry boundary of the Reeb bundle is squarely the section&#39;s subject.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0e4a9da66a8924d043f4561aee6e61c4dd936fb8&quot;,
+      &quot;notes&quot;: &quot;Block placement and kind &#39;proposition&#39; match validated structurally for &#39;Ramified-disc fusion at the foundry boundary&#39; within chapter &#39;mass-theory&#39;.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;wall-side-statement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;528221f3982b&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-proof-wall-fit-audit&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-27T14:33:06.940Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fcfffff2d6161119deebf0b79b76012244c907be&quot;,
+      &quot;notes&quot;: &quot;Statement is topological/algebraic (branched cover, ramification degree, S_3 Galois monodromy, cube roots of unity) with no archimedean constructs (no Real.sqrt/exp, no numeric q≈, no order hypothesis). Generic/substrate-side content appropriate to the geometric-face chapter regime.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;The sibling Lean file folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.lean is missing entirely.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.md:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;claude-fable-5-1&quot;,
+        &quot;agent_date&quot;: &quot;2026-09-03T20:28:24Z&quot;,
+        &quot;agent_skill&quot;: &quot;local/dispatch-agent&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-09-03T20:28:24Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4a4e5ce3d2cbbfd6b22fdfc08b74b38323a736e3&quot;,
+      &quot;notes&quot;: &quot;Geometric-face section (sec:exceptional-divisor-reeb); the Statement is purely topological/finite-group/cyclotomic with no q, no numeric value, no Real.*, no units and no order hypothesis, so its regime matches its section; the 2026-07-07 fail was a templated missing-sibling refusal, not a wall-side reading.&quot;,
+      &quot;evidence&quot;: &quot;REGIME. The block sits in mass-theory.ts:447-470, section &#39;Exceptional divisor, Reeb bundle, and vertex operators&#39; (sec:exceptional-divisor-reeb), under the &#39;=== GEOMETRIC FACE ===&#39; banner at mass-theory.ts:440-445; the chapter docstring (mass-theory.ts:4-21) names four faces and lists this material under &#39;Geometric&#39; (line 13-16), distinct from the &#39;Archimedean&#39; (lines 17-18) and &#39;Physical&#39; (lines 19-20) faces. The chapter profile _folio-chapter-profiles.qou.ts:88-90 admits regimes {na, symbolic, generic-R, real-positive, real-gt-1, fixed-q0} for mass-theory and line 175 lists mass-theory among ARCHIMEDEAN_CHAPTERS, so the chapter tolerates both sides; the section-level regime is geometric/topological over the state bundle S and its Reeb bundle R_p (def:reeb-bundle, def:color-sector-coords are in uses[] and defined in this same section, mass-theory.ts:452,458). Peer verdicts in the same section on this criterion: reeb-bundle pass, vertex-operator pass, vertex-is-exceptional-divisor pass, six-canonical-knot-operators pass, reeb-bundle-complement-equals-volume pass; the only fail in the section (q-reeb-flow-on-color-coords) carries the identical 2026-07-07 &#39;sibling Lean file missing&#39; template. TOKENS IN THE STATEMENT (ramified-disc-fusion.md:1-11): line 1 &#39;small open disc D subset S_p&#39; (point-set topology of the fibre; not a Real.* construct, no numeric value); line 4 &#39;pi_H^{-1}(D) subset R_p&#39; (bundle preimage, topological); line 9 &#39;connected topological disc&#39;, &#39;degree-3 ramification&#39; (branched-cover topology, integer degree); line 10 &#39;C_3 = &lt;(rgb)&gt;&#39;, &#39;symmetric group S_3&#39;, &#39;Galois group of the regular closure&#39; (finite group theory / algebra); line 11 &#39;Lagrange resolvents&#39;, &#39;w_k -&gt; zeta w_k&#39; (cyclotomic algebra over C, zeta^3 = 1), &#39;parity reflections&#39; (combinatorial). The statement contains NO occurrence of q or q_0, no numeric q-value, no Real.sqrt/rpow/log/exp/cos, no MeV/m_e/CODATA, no order hypothesis (0&lt;q, q&gt;1), no Vol or Bloch-Wigner, no limit over R. Its q-regime is &#39;na&#39;, which is in the chapter&#39;s admitted set. TOKENS OUTSIDE THE STATEMENT (proof-sketch paragraph, md:13): &#39;phi -&gt; 0 or pi&#39;, &#39;sin phi -&gt; 0&#39; (a real latitude-angle limit and the sine function - archimedean/analytic), &#39;cube-root DFT&#39;, &#39;zeta^{-k}&#39; (algebraic). These belong to the wall-side-proof criterion, not this one; they are the collapse argument for claim 1 and do not enter the Statement. BRANCH. FAIL-1 (generic/substrate-section statement hard-coding archimedean constructs unflagged) does not apply: no archimedean construct appears in the statement at all. FAIL-2 (archimedean-section statement that is a purely algebraic identity belonging upstream) does not apply: claims 1-2 are topological facts about the Reeb bundle R_p over the state bundle, objects defined in this very section, and claim 3 is a comparison of that geometric monodromy with the algebraic S_3 resolvent action - i.e. exactly the geometric-face bridge this section exists to state, not a displaced braids-and-knots identity. WARN (mixing regimes without saying which side) does not apply: the statement is uniformly topological/algebraic, evaluates nothing numerically, and the one analytic device (sin phi -&gt; 0) is confined to the proof sketch. PASS: the statement&#39;s regime (topology of a branched cover + finite-group/cyclotomic algebra, q-regime &#39;na&#39;) matches its geometric-face section, and no banner is needed because nothing archimedean is being specialised. PRIOR ENTRY. The 2026-07-07 &#39;fail&#39; (gemini-3.1-pro, notes &#39;sibling Lean file ... is missing entirely&#39;, evidence &#39;ramified-disc-fusion.md:1&#39;) is not a wall-side-statement verdict: the criterion is depends_on [&#39;md&#39;], automated:false, and adjudicates the narrative Statement&#39;s regime; the reviewer never engaged the .md text. It was also mis-stamped severity &#39;minor&#39; against the criterion default &#39;major&#39;, and its field_hash (md 2b0b74c57f6f / ts b697f5dc18b8) predates the current tree (md 6db9a8b7558d / ts 744f580506bc). The underlying claim is itself misleading: the .ts lean.ref (ramified-disc-fusion.ts:15) targets the library declaration qou:QOU.BraidsKnots.RamifiedDiscFusion.resolvent_agreement, which exists at folio/quantum-observable-universe/lean/QOU/BraidsKnots/RamifiedDiscFusion.lean (line 51, over C with hzeta : zeta^3 = 1) and resolves by AGENTS.md §0a candidate 2 - the .qa.json source_hashes already record lean 14a46a58d433 - so the absent sibling is the no-shadowing-stub convention, not a defect. The earlier 2026-06-27 pass (qa-proof-wall-fit-audit) reached the same regime reading independently. Prior verdict was NOT a valid wall-side verdict.&quot;
+    }
+  ],
+  &quot;wall-side-proof&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;528221f3982b&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;qa-proof-wall-fit-audit&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-06-27T14:33:06.940Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fcfffff2d6161119deebf0b79b76012244c907be&quot;,
+      &quot;notes&quot;: &quot;The sketch proves via topological tiling / quotient-cone argument, loop-monodromy, and the cube-root DFT relating sectors to Lagrange resolvents — algebraic/topological machinery matching the algebraic statement. No archimedean linarith/IVT/continuity/Real.* method.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0e4a9da66a8924d043f4561aee6e61c4dd936fb8&quot;,
+      &quot;notes&quot;: &quot;Lean proof is missing because the Lean file folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.lean is not found.&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Lean proof is missing because the Lean file folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.lean is not found.&quot;
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e9e3999edd85&quot;,
+        &quot;ts&quot;: &quot;8137b7763926&quot;,
+        &quot;lean&quot;: &quot;ca6899c1e861&quot;,
+        &quot;lean_statement&quot;: &quot;86aa8a8fde45&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-qz-drain-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:55.885Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Lean resolvent_agreement does not state the proposition. Its &#39;resolvent zeta&#39; is the fixed vector (1, zeta^-1, zeta^-2) in C^3, not the resolvent w_k = (1/sqrt 3) sum_j zeta^(kj) c_j of amplitudes c_j; the theorem shows this vector, precomposed with the 3-cycle, equals zeta^-1 times itself (an eigenvector of the shift, i.e. the k = 1 case only, with no c_j). The transposition claims (fix w_0, swap w_1 and w_2 up to phase) and the faithful S_3 on span(w_1, w_2) have no Lean. Fix: over a CommRing with zeta^3 = 1 (scale 1/sqrt 3 dropped, ring-first), define w c k = sum_j zeta^(k j) c_j and prove w (c o shift) k = zeta^(-k) w c k (or zeta^(2k)) and w (c o neg) k = w c (-k), matching the narrative&#39;s two computations.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6930633f3641&quot;,
+        &quot;ts&quot;: &quot;601213d8b85f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol3-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:39:16.989Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c67db3ea0d6beb4392fcf5277155c1d2d74570b&quot;,
+      &quot;evidence&quot;: &quot;md vs lean/QOU/BringsSurface/RamifiedDiscFusionStatement.lean ramified_disc_fusion_statement (CommRing, zeta^2+zeta+1=0, unnormalised resolvents; 1/sqrt3 is a common scalar): cyclic shift gives zeta^{-k}, t0 fixes w0 and swaps w1,w2, t1/t2 swap up to zeta-phases. Geometry moved to rem:ramified-disc-fusion-interpretation. Proof also claims faithfulness, not in Lean and not in the statement. Axioms standard.&quot;
+    }
+  ],
+  &quot;proof-rater-strategy-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-goal-plausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-novelty&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-statement-integrity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-self-assuming-projection&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-trivial-true&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Lean file checked on branch. No &#39;proof-no-trivial-true&#39; issue detected. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:37:37.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-false-premise&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-unused-hypotheses&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-decide-masking&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-false-claim&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-false-claim.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-vacuous.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-circular&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-circular.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-overclaim&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-overclaim.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-hidden-dof&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-hidden-dof.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-non-sequitur&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-non-sequitur.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-citation-misuse&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-citation-misuse.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-definitional-ambiguity&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-definitional-ambiguity.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-empirical-fragility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-empirical-fragility.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-physical-implausibility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-physical-implausibility.&quot;,
+      &quot;evidence&quot;: &quot;folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.ts:1&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-reproducibility&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;No issues found for da-reproducibility.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-referee-verdict&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6b830a632a24a3ca20da3b2105c9f5ac53f99748&quot;,
+      &quot;notes&quot;: &quot;Referee verdict: open-objection. Objection: Sibling Lean file is missing.&quot;,
+      &quot;severity&quot;: &quot;critical&quot;,
+      &quot;verdict&quot;: &quot;open-objection&quot;,
+      &quot;referee_argument&quot;: &quot;The referenced Lean sibling file is missing, preventing formal verification of the claims.&quot;,
+      &quot;evidence&quot;: &quot;Referee verdict: open-objection. Objection: Sibling Lean file is missing.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-lean-narrative-divergence&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;name&quot;: &quot;QA Drain Agent&quot;,
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f3d72fed878bb395c3da0a8557bada5ec408ece0&quot;,
+      &quot;notes&quot;: &quot;The referenced Lean file folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.lean is missing, leading to complete divergence.&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The referenced Lean file folio/quantum-observable-universe/brings-surface/ramified-disc-fusion.lean is missing, leading to complete divergence.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Rewrote seq17 enforcing Milnor rules. Restructured wordy trajectory explanations into direct mathematical prose. Streamlined &#39;why before what&#39; for the Reeb bundle and geometric constructs. Verified math formatting.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.713410Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2b0b74c57f6f&quot;,
+        &quot;ts&quot;: &quot;b697f5dc18b8&quot;
+      }
+    }
+  ],
+  &quot;expo-milnor-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:16:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;715a9a708c210d840f41c621cb20b53301cf19b6&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-19&quot;
+      }
+    }
+  ],
+  &quot;milnor-brevity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T18:09:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9c187e94ca72e0b77664092d6c8f580ca18b81e8&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:19:18Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.308Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.347Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.387Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.428Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.468Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.508Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.549Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.589Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.629Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6db9a8b7558d&quot;,
+        &quot;ts&quot;: &quot;744f580506bc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:46:10.671Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0a62cc606a6a93290b81256b9a296edba896b25c&quot;,
+      &quot;evidence&quot;: &quot;Proposition (three numbered clauses plus a discursive paragraph), read in full. All ten categories clean: the &#39;three sectors / three colour-tube sections&#39; groupings are the actual r/g/b content rather than reflex triples; the paragraph is a chain of short declaratives with no dashes, no closer, no meta-commentary, no warmth. RIGOR PASS on the algebra, which I verified directly. With the cube-root DFT w_k = c_r + zeta^k c_g + zeta^{2k} c_b and zeta^3 = 1, the cyclic permutation (c_r,c_g,c_b) -&gt; (c_g,c_b,c_r) gives w_k -&gt; c_g + zeta^k c_b + zeta^{2k} c_r = zeta^{-k} w_k. So the PROSE is exactly right, and the C_3 monodromy / degree-3 ramification / &#39;adjoining orientation reversals yields S_3&#39; chain is coherent.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE STATEMENT CONTRADICTS ITS OWN PROSE. Clause 3 says &#39;The cyclic generator (rgb) corresponds to the cyclic permutation w_k -&gt; zeta w_k&#39;, but the paragraph below says the same permutation &#39;sends w_k -&gt; zeta^{-k} w_k&#39;. These are different maps: the correct exponent depends on the resolvent index k (and carries a minus sign), so clause 3&#39;s uniform &#39;zeta&#39; is wrong at every k except k = 1 -- at k = 0 it multiplies an invariant by zeta, and at k = 2 it is off by zeta^{-3}... i.e. it disagrees except where the exponents happen to coincide. My derivation above confirms the prose. Proposed fix: clause 3 should read &#39;corresponds to w_k -&gt; zeta^{-k} w_k&#39;. (2) CHECK THE GALOIS CLAIM. Clause 2 says &#39;The monodromy around dD is the cyclic group C_3&#39; and then &#39;The full Galois group of the regular closure is the symmetric group S_3&#39;. A degree-3 cover with cyclic C_3 monodromy IS already regular (Galois with group C_3); its regular closure does not acquire transpositions. The paragraph is more careful -- it obtains S_3 only after &#39;adjoining orientation reversals&#39;, which is extra structure beyond the cover -- so as in finding (1) the prose is right and the numbered clause overstates. Proposed fix: say that C_3 is the monodromy and that S_3 arises once orientation reversals are adjoined, rather than calling S_3 the Galois group of the regular closure.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

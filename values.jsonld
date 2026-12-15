@@ -580,7 +580,7 @@
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
    "formatted": "9.6",
-   "value": "9.6272473926254897302",
+   "value": "9.5859651804969188035",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.qbeta_production_median_err_pct"

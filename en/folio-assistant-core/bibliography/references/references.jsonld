@@ -8286,6 +8286,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/2602.15276"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/coldwell-horsfall-maradudin1960",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Zero-Point Energy of an Electron Lattice",
+      "dcterms:creator": [
+        "Coldwell-Horsfall, Rosemary A.",
+        "Maradudin, Alexei A."
+      ],
+      "dcterms:issued": "1960",
+      "dcterms:isPartOf": "Journal of Mathematical Physics",
+      "bibo:volume": "1",
+      "bibo:issue": "5",
+      "bibo:pages": "395-404"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/colemanglashow1961",
       "@type": [
         "fabio:Work",
@@ -17754,6 +17771,21 @@
       "dcterms:identifier": "https://resolver.sub.uni-goettingen.de/purl?PPN243919689_0177"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hasse-myers1988",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Geometrical Relationships of Macroscopic Nuclear Physics",
+      "dcterms:creator": [
+        "Hasse, R. W.",
+        "Myers, W. D."
+      ],
+      "dcterms:issued": "1988",
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-3-642-83017-3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hatcher-3manifolds-notes",
       "@type": [
         "fabio:Work",
@@ -19262,6 +19294,20 @@
       "bibo:issue": "3",
       "bibo:pages": "517-521",
       "bibo:doi": "10.1103/PhysRev.106.517"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jackson1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Classical Electrodynamics",
+      "dcterms:creator": [
+        "Jackson, J. D."
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:publisher": "Wiley",
+      "bibo:isbn": "978-0-471-30932-1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/jaco-rubinstein2002-0efficient",
@@ -24045,6 +24091,24 @@
       "dcterms:publisher": "Springer",
       "bibo:doi": "10.1007/978-1-4612-0691-0",
       "bibo:isbn": "978-0-387-98254-0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lieb-narnhofer1975",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Thermodynamic Limit for Jellium",
+      "dcterms:creator": [
+        "Lieb, Elliott H.",
+        "Narnhofer, Heide"
+      ],
+      "dcterms:issued": "1975",
+      "dcterms:isPartOf": "Journal of Statistical Physics",
+      "bibo:volume": "12",
+      "bibo:issue": "4",
+      "bibo:pages": "291-310",
+      "bibo:doi": "10.1007/BF01012066"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lim2020",
@@ -29397,6 +29461,25 @@
       "bibo:issue": "2",
       "bibo:pages": "229-252",
       "bibo:doi": "10.1016/j.difgeo.2004.10.005"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/petrache-serfaty2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Next Order Asymptotics and Renormalized Energy for Riesz Interactions",
+      "dcterms:creator": [
+        "Petrache, Mircea",
+        "Serfaty, Sylvia"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Journal of the Institute of Mathematics of Jussieu",
+      "bibo:volume": "16",
+      "bibo:issue": "3",
+      "bibo:pages": "501-569",
+      "bibo:doi": "10.1017/S1474748015000201",
+      "dcterms:identifier": "https://arxiv.org/abs/1409.7534"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pham1965",
@@ -36019,6 +36102,23 @@
       "bibo:issue": "2",
       "bibo:pages": "106-119",
       "bibo:doi": "10.1103/PhysRev.51.106"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wigner1939",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On Unitary Representations of the Inhomogeneous Lorentz Group",
+      "dcterms:creator": [
+        "Wigner, Eugene P."
+      ],
+      "dcterms:issued": "1939",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "40",
+      "bibo:issue": "1",
+      "bibo:pages": "149-204",
+      "bibo:doi": "10.2307/1968551"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/wiles1995",

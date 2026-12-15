@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fcc-site-sum-ball-limit</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fcc-site-sum-ball-limit",
+  "kind": "proposition",
+  "title": "The FCC site-sum Coulomb energy has the uniform-ball limit $c_{\\mathrm{fcc}}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-site-packed-charge",
+    "papers/quantum-observable-universe/blocks/conj-uniform-sphere-fcc-charge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fcc-site-sum-ball-limit"
+  ],
+  "cites": [
+    "references/lieb-narnhofer1975",
+    "references/petrache-serfaty2017",
+    "references/coldwell-horsfall-maradudin1960"
+  ],
+  "tags": [
+    "coulomb",
+    "nuclear-radius",
+    "fcc",
+    "lattice-sum"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccBallCoulombLimit.fccSiteSumBall_limit",
+  "text": "fcc-site-sum-ball-limit.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fcc-site-sum-ball-limit</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fcc-site-sum-ball-limit">en/quantum-observable-universe/#prop:fcc-site-sum-ball-limit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The FCC site-sum Coulomb energy has the uniform-ball limit <code class="language-math math-inline">c_{\mathrm{fcc}}</code>.</strong> <strong>Proposition.</strong> Let <code class="language-math math-inline">\Lambda = \{x \in \mathbb{Z}^3 : x_1 + x_2 + x_3 \text{ even}\}</code> be the face-centred cubic lattice with nearest-neighbour distance <code class="language-math math-inline">\sqrt2</code>, and let <code class="language-math math-inline">x_1, x_2, \dots</code> list its points in order of non-decreasing <code class="language-math math-inline">|x|</code>, ties in any order. Put a unit point charge on each of the first <code class="language-math math-inline">A</code> sites, let <code class="language-math math-inline">S_A = \sum_{1 \le i &#x3C; j \le A} 1/|x_i - x_j|</code> be their Coulomb energy, and let <code class="language-math math-inline">\rho_A</code> be the radius of the ball whose volume is <code class="language-math math-inline">A</code> cells, <code class="language-math math-inline">\tfrac{4\pi}{3}\rho_A^3 = 2A</code>. Then there is a constant <code class="language-math math-inline">K</code> with</p>
+<pre><code class="language-math math-display">\Bigl|\,S_A - \tfrac35\,\frac{A^2}{\rho_A}\Bigr| \le K A \qquad (A \ge 2).</code></pre>
+<p>Consequently, at the ruled spacing <code class="language-math math-inline">d = \tfrac32\bar\lambda_\pi</code>, the coefficient <code class="language-math math-inline">c_E(A)</code> of the uniform ball with the same Coulomb energy, <code class="language-math math-inline">\tfrac35 Z(Z-1)\,\alpha\hbar c/(c_E\,\bar\lambda_\pi A^{1/3})</code>, satisfies</p>
+<pre><code class="language-math math-display">c_E(A) \to c_{\mathrm{fcc}} = \tfrac32\Bigl(\frac{3}{4\pi\sqrt2}\Bigr)^{1/3}, \qquad \frac{c_E(A)}{c_{\mathrm{fcc}}} - 1 = O\bigl(A^{-2/3}\bigr).</code></pre>
+<p>The uniform-sphere law of <a href="../../../../../en/quantum-observable-universe/uniform-sphere-fcc-charge.md">the uniform-sphere FCC charge conjecture</a> is therefore not a separate premise in the bulk: under <a href="../../../../../en/quantum-observable-universe/site-packed-charge.md">the site-packed charge conjecture</a> with point charges, it is the large-<code class="language-math math-inline">A</code> limit of the site sum, and the ball it reads is the ball of <code class="language-math math-inline">A</code> Wigner–Seitz cells. What stays conjectural is the spacing <code class="language-math math-inline">d = \tfrac32\bar\lambda_\pi</code> and that the charge sits on the sites. The few-body end is different: <code class="language-math math-inline">c_E(4) \approx 1.35</code>, so the bulk value is a limit and not a constant.</p>
+<p>The correction is of order <code class="language-math math-inline">A^{-2/3}</code>, the ratio of one Wigner–Seitz cell's energy to the whole ball's. Its coefficient is expected to be <code class="language-math math-inline">\tfrac53 M</code> with <code class="language-math math-inline">M = 0.895873\ldots</code> the Madelung constant of the face-centred cubic Wigner lattice in its neutralising background (Coldwell-Horsfall and Maradudin 1960), so <code class="language-math math-inline">c_E(A)/c_{\mathrm{fcc}} \approx 1 + 1.4931\,A^{-2/3}</code>. That value is not proved here: it needs the surface part of the estimate to be <code class="language-math math-inline">o(A)</code>. A direct sum gives <code class="language-math math-inline">(S_A - \tfrac35 A^2/\rho_A)/A = -1.0626, -1.1029, -1.1246, -1.1445</code> at <code class="language-math math-inline">A = 10^3, 4\cdot10^3, 1.6\cdot10^4, 6.4\cdot10^4</code>, approaching <code class="language-math math-inline">-M/a = -1.1462</code>, where <code class="language-math math-inline">a = (3/(2\pi))^{1/3}</code> is the Wigner–Seitz radius in lattice units.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/fcc-site-sum-ball-limit.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/fcc-site-sum-ball-limit.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fcc-site-sum-ball-limit</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The FCC site-sum Coulomb energy has the uniform-ball limit $c_{\mathrm{fcc}}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-site-packed-charge</li><li>papers/quantum-observable-universe/blocks/conj-uniform-sphere-fcc-charge</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fcc-site-sum-ball-limit</dd>
+<dt>cites</dt><dd><ul><li>references/lieb-narnhofer1975</li><li>references/petrache-serfaty2017</li><li>references/coldwell-horsfall-maradudin1960</li></ul></dd>
+<dt>tags</dt><dd><ul><li>coulomb</li><li>nuclear-radius</li><li>fcc</li><li>lattice-sum</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FccBallCoulombLimit.fccSiteSumBall_limit</dd>
+<dt>text</dt><dd>fcc-site-sum-ball-limit.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
