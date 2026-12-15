@@ -1,0 +1,19 @@
+---
+# qou-c76x
+title: 'The ³He pair-knot probe''s ''31% covered'' Coulomb claim is stale: upstream coverage is now 5.91%'
+status: todo
+type: bug
+priority: normal
+tags:
+    - milestone-drain-2026-12-15
+created_at: 2026-12-15T14:39:35Z
+updated_at: 2026-12-15T14:39:35Z
+---
+
+charge-coulomb-tn3he-derived.witness.json: fraction_of_split_covered moved 0.2897 -> 0.0591 in db484518e0 (2026-11-27, 'refresh on the ruled nucleon word'; owner ruling 2026-09-05 made the confinement core beta_Bor = (sigma_0 sigma_1^-1)^3; B_pp 2.12836 -> 0.434439 MeV, remaining factor 3.45x -> 16.91x).
+
+computations/probes/he3_pairknot_composite_lp_probe.py still asserts 0.1 < covered < 1 (magnitude_open_partial_not_closed) and quotes '31%' in its docstring, verdict and witness prose. Re-run on 2026-12-15 (PR for bean qou-f7af): the assertion flips 1 -> 0, allPassed True -> False. Unmodified main producer gives the same 0, so the flip is upstream, not the LP migration.
+
+Other places quoting the old figure (grep on main, 2026-12-15): computations/probes/mtower/briefs/f10j_cable_register.md:104 ('~31% of the split'); dated audits docs/audits/2026-06-03-charge-coulomb-tn3he-derived.md:34 and docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md:62 (historical records). No paper block (folio/**) quotes it.
+
+Done when: the probe's assertion and prose are restated for the ruled word (decide whether 5.91% is 'partial coverage' or the route is closed), the f10j brief is corrected, and the witness passes or records a stated negative. Site-sum Coulomb owner: thread 'Probe lattice stiffness and anisotropy'.
