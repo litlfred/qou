@@ -84,3 +84,17 @@ exact polynomial whose coefficients lie in ℚ[C_K(q₀), 11/500]. It agrees wit
 Strutinsky, so it is the same physics without the width. The α step it gives is worse than
 arm_4's interpolated shell table, and the misfit is the closure jump, set by the spectrum's sharp
 gaps. Nothing is adopted.
+
+## Exact rewrite (owner card 2026-12-15, "Rewrite with exact intervals")
+
+`stage_x.py` and `stage_x4.py` now compute every quantity of the stage exactly (`exact_iv.py`). The
+producer's values are read as the exact rationals they denote. The shell moments, their interpolating
+polynomials, the smooth density and every sum are exact rationals. The smooth chemical potential, the
+cube roots `A^{1/3}` and π are closed rational intervals proved to contain them (exact bisection of an
+increasing function whose monotonicity is checked, Machin's series with its alternating remainder).
+Medians are taken as intervals (the median is monotone in each argument). The widest interval used is
+below 10⁻⁵⁴ (`max_enclosure_width` in both JSON files).
+
+Every number reported above is unchanged: all 222 numeric fields of `stage-x.json` and all 59 of
+`stage-x4.json` agree with the earlier run to 10⁻⁹ relative (the earlier run's own display rounding).
+The interpolation and step identities, previously checked to 10⁻³⁰, now hold exactly or on the intervals.
