@@ -223,3 +223,9 @@ Bond: 7 scrapped with notes (19jc, c6gx, 5d6k, q7ga, 8r6b, 4g4a, kj4v), 8 re-sco
 ## 2026-12-15 — Lane 2 (Lean infra) update, PR #14681 head ce00cdb20
 - Done this lane: qou-x7wk completed; qou-vspi tranche (Reeb vector, contact forms on manifolds, pullback, ℝ³ example); qou-jvua tranche 3 (k-tensor bundle, C^n sections). Gates: strangler-ratchet-diff clean (14), KG-UPDATE PASS. Handed to merge steward.
 - Not started, needs a large Mathlib build-out or owner input: qou-pan0 (spectral sequences absent from Mathlib), qou-533j (retirement needs owner consent), qou-3fxj / qou-tx5g (citation vs formalisation choice), qou-tmeq, qou-oilr, qou-6ers (research-size gaps). Left as todo, unclaimed.
+
+## 2026-12-15 13:35Z — batch lattice-shell (thread "Probe lattice stiffness and anisotropy")
+C3 B done: exact rational reading-3 LP lands, all three preregistered rules pass (PR #14707, qou-ygwv). C1 B done:
+Fock-Slater site-sum arm scored (PR #14730, stacked on #14648, qou-pj0t): loses to arm_4 on B/Q_α/Q_β, mirrors
+0.603 → 0.372 MeV; combined wiring card posted in the thread (rec. A: keep arm_4, re-derive bulk first). C2 B card
+posted (rec. exact probe of arm_4's half-space surface energy first; #14626 already covers the plain missing-bond limit).
