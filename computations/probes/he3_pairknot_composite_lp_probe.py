@@ -1,5 +1,12 @@
 """³He proton pair-knot composite — LP-dual + def:coulomb-charge probe.
 
+⚠ STALE FIGURE (note 2026-12-15, bean qou-f7af follow-up): every "31%" below
+is the 2026-08 coverage on the grouped nucleon word σ₀³σ₁⁻³.  On the ruled
+confinement core β_Bor = (σ₀σ₁⁻¹)³ (owner ruling 2026-09-05; upstream refresh
+db484518e0, 2026-11-27) charge-coulomb-tn3he-derived covers 5.91%, below this
+probe's 10% floor, so `magnitude_open_partial_not_closed` now FAILS.  The
+assertion note and the verdict print the measured value.
+
 The #2467 fix direction for the inverted A=3 mirror ordering was "an LP-dual
 pair-knot composite for the proton near-pole pair + an explicit Z(Z−1) Coulomb
 term". The Coulomb half is ALREADY derived (def:coulomb-charge, Q_pp=+1, ratio
@@ -192,8 +199,9 @@ def main() -> int:
     print()
     print("VERDICT: the pair-knot composite is the RIGHT OBJECT (removes the "
           "spurious per-generator over-count; carries def:coulomb-charge Q_pp=+1, "
-          "correct sign) but its magnitude is the known-OPEN invariant (31% "
-          "covered; residual forbidden-to-fit). A DIRECT LP-dual is "
+          "correct sign) but its magnitude is the known-OPEN invariant "
+          f"({mp.nstr(frac_covered * 100, 3)}% covered; residual forbidden-to-fit). "
+          "A DIRECT LP-dual is "
           "degenerate/intractable — the invariant must come analytically "
           "(C_λ·S_λ, audit §7d). Scopes the open item; does not close it. No fit.")
 
@@ -218,8 +226,9 @@ def main() -> int:
         {"name": "magnitude_open_partial_not_closed",
          "computed": 1 if (mp.mpf("0.1") < frac_covered < mp.mpf("1.0")) else 0,
          "expected": 1, "tolerance": 0,
-         "note": "31% covered — right order, partial, residual is the open "
-                 "(forbidden-to-fit) brane-pairing invariant"},
+         "note": (f"{mp.nstr(frac_covered * 100, 3)}% covered (needs 10-100%); "
+                  "was 31% on the pre-2026-09-05 grouped word. Residual is "
+                  "the open (forbidden-to-fit) brane-pairing invariant")},
     ]
     all_passed = all(a["computed"] == a["expected"] for a in assertions)
 
