@@ -17,7 +17,10 @@ The owner tapped *"Publish result, Lean and prose"* at 13:08:43Z. This note reco
 - `borromean_not_lpStable_at_zD_forall`: so it does not hold for every $q > 1$.
 - `borromean_lpStable_at_eleven_tenths`: stability holds at $q = 11/10$.
 - `CategoricalProton.lpStable_at_zD` and `CategoricalNeutron.lpStable_at_zD` restate the result in the block siblings.
-- That stability holds on all of $1 < q \le q^*$ is not formalised.
+- `borromean_lpStable_zD_iff` (any ordered commutative ring, ring-first hypotheses $q\,q_i = 1$, $z(q^2+1) = q^3$): for $q > 1$, stable $\iff$ `sigmaPoly q ≤ 0`. Each channel is cleared by an explicit `linear_combination` certificate.
+- `sigmaPoly_nonpos_of_le`: the stable set is an initial segment (via $s = q^2 - 1$).
+- `borromean_lpStable_zD_range`: stable for $1 < q \le 31/20$, unstable for $q \ge 311/200$.
+- So stability holds exactly on $1 < q \le q^*$; this is proved, not just sampled.
 
 **Basis.** `gramMatrix` is invariant under swapping the two length-2 words, so the product-orientation convention does not affect the result.
 
