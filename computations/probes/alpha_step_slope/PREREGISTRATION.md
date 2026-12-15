@@ -168,3 +168,30 @@ to emitters with Z, N ≤ 150.
 **Expectation.** δE negative at the closures, a few ħω·10⁻¹ in size; the N126 and Z82 jumps within
 a factor two of AME; the median below S1's 45 %. Whether it beats arm_4's 18.44 % is open.
 Precision: mpmath at 20 dps (diagnostic; well above the MeV-level differences reported).
+
+## Addendum 4: stage S3, shell plus pairing in the removed-orbital trace (2026-12-15, owner card "Add pairing to the trace"; before S3 runs)
+
+**Literature.** Strutinsky with pairing (Brack et al. 1972, §III.C; Nilsson et al., Nucl. Phys.
+A131 (1969) 1): the microscopic correction is δE + δP, δP = E_pair − P̃, with E_pair the BCS
+(here Lipkin–Nogami) energy minus the sharp-occupation energy in the pairing window, and
+P̃ = −½ g̃(λ̃) Δ̃² the smooth pairing energy. Lipkin (1960), Nogami (1964) for λ₂.
+
+**Construction.** Spectrum, smoothing and width as S2 primary (order 6, γ* = 1.0 ħω, ordinary
+trace). Pairing, all in units of ħω at the shared Ā = A − 2:
+- Average gap Δ̃ = (3/2)·w_tet·... exactly the producer's `delta_bar` form 3 w_tet/√Ā (a labelled
+  reading, not derived: owner card 2026-12-11).
+- Window: 10 Kramers doublets below and 10 above the Fermi level, as the producer.
+- G from the producer's smooth-gap rule: 1/G = Σ_{m=1}^{10} 1/√(((m − ½) d̃)² + Δ̃²), d̃ = 1/g̃(λ̃)
+  per doublet, g̃ the S2 smoothed density (per state, divided by 2 for doublets).
+- BCS on the actual levels of the window (gap and number equations, damped fixed point plus
+  bisection, as the producer), then the Lipkin–Nogami λ₂ = (G/4)(S₁S₃ − S₄)/(S₂² − S₄), clipped to
+  [0, G/4] as the producer, and E_LN = E_BCS − 4 λ₂ S₂ (no ε-shift loop; a stated simplification).
+- δP(M) = [E_LN − E_sharp]_window − P̃. Odd M: the mean of δP(M − 1) and δP(M + 1) (the producer's
+  odd-M rule for its LN table).
+- The α step per species: (δE + δP)(M) − (δE + δP)(M − 2), times ħω; it replaces arm_4's shell
+  step. Rows: LN (primary) and BCS only (λ₂ = 0, secondary); each with and without arm_4's
+  deformation step. arm_4's own pairing term `dpair` is kept: its α step is zero at the median (D3).
+
+**Metrics.** As addendum 3. **Expectation.** The Z82 and N126 jumps shrink toward AME (pairing
+smears the occupations across the gap); the median improves on S2's 35 %. Whether it beats 18.44 %
+is open. The q-weighted row is not run again (it failed at both S1 and S2, every order).
