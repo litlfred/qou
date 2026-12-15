@@ -24,6 +24,27 @@
           "conj-atom-braid-exterior-algebra.ts:20-28,35,40: the 2026-05-25 status note and the tags 'exterior-algebra', 'fermion-fock-space', 'open-conjecture' contradict the restated proposition; mark the note superseded and retag (no deletion, fsh-guts rule)."
         ],
         "notes": "Mathematics checked and correct: (a) one-generator subalgebra commutative; Lambda^*(R^m), m>=2, non-commutative when 2 invertible. (b) T_s T_w rule, F_jF_k in F_{j+k}, t_s t_w = t_{sw} or 0, t_s^2=0, w_S of length |S| and distinct, gr H_n free on t_w, so truncated polynomial algebra with ranks C(m,k), total 2^m. (c) ceil((n-1)/2) bound via pairs {2j-1,2j}; n=12 gives 6<10, 2^{3A-Z}=2^10 for He-4. Hypotheses do not restate conclusions. Lean namespace QOU.BraidKnot.AtomBraidWord compiles (verify-lean-direct, EXIT 0); all four theorems use only propext, Classical.choice, Quot.sound. Lean indices: range n with n=number of generators, so (n_gen+1)/2 = ceil((n-1)/2); helium case range 11 -> 6, consistent. Lean ref covers part (a) only; the coverage paragraph is accurate except the omissions listed."
+      },
+      {
+        "field_hash": {
+          "md": "04786fe18512",
+          "ts": "9216c77adcf3",
+          "lean": "0dfc2ccec160",
+          "lean_statement": "a2e66deae656"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:44:43Z",
+        "reviewed_sha": "c77dd04411e36492f833411c09234e1fb47af71f",
+        "evidence": [
+          "conj-atom-braid-exterior-algebra.md:5 / .ts:9: 'the canonical atomic word T_w(Z,N) of the nuclear core' is still undefined and uses[] is empty (def:atomic-braid lives in H_{A+Z}, not H_{3A}). Fix: delete 'in particular by the canonical atomic word $T_w(Z, N)$ of the nuclear core,' (part (a) holds for any element), or cite its defining block in uses[].",
+          "conj-atom-braid-exterior-algebra.md:1: (a) and (c) fail over the zero ring (then e_1e_2 = 0 and every T_i commutes). Fix: 'over a commutative ring $R \\neq 0$'."
+        ],
+        "notes": "Re-review at head. Earlier fixes landed: coverage paragraph now lists non-commutation of T_i,T_{i+1} and total rank 2^m as prose-only; md:15 step now uses distinct basis elements; .ts note marked superseded and tags retagged. Mathematics of (a)-(c) and the closing remark (agreement iff 2=0) checked correct given R != 0. Lean matches the coverage paragraph exactly (adjoin_singleton_mul_comm, card_subsets_eq_choose, card_le_of_no_consecutive with (n_gen+1)/2 = ceil((n-1)/2), helium_needs_more_than_commuting for range 11 -> 6). Hypotheses do not restate conclusions. verify-lean-direct EXIT 0; axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }
