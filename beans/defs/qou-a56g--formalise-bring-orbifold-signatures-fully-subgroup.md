@@ -14,3 +14,5 @@ parent: qou-rtxm
 ---
 
 Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/BringOrbifoldSignaturesBlock.lean derives fixed cells of every element of S5 and ties them to the cone formula. Remaining: (a) class distributions of the 19 subgroup classes (table subgroupClasses is from the enumeration probe) and exhaustiveness; (b) Burnside double count and orbit-stabiliser from fixed cells to d*n_d/|H| cone points; (c) item (ii) table sigRefl from the quotient complexes of the barycentric (2,4,5) triangulation (currently probe data). A kernel decide over explicit subgroups ran out of memory (>13 GB); needs a Nat-encoded permutation model or a structural proof. Block: brings-surface/bring-orbifold-signatures.
+
+2026-12-15 (thread "Build Riemann-surface and Bring Lean layer", session_01Qmmkt6KbKDCAexMvPyNHc9): item (b) general part PROVED in MathlibExt/OrbitStabiliserCount.lean (PR #14662, issue #14661, head 27938beaf): d*n_d = |G|*c_d; Burnside double count; prime stabilisers give sum_{g!=1}|Fix g| = (p-1) n_p (edges p=2, faces p=5). Not yet wired to an explicit S5 action on the cells; vertex (C4) case, items (a) and (c) open. Keep open.
