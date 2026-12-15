@@ -1222,6 +1222,7 @@ import QOU.Core.QuantumDilogTrunc
 import QOU.Core.QuantumLanglandsDual
 import QOU.Core.QuantumObservableUniverse
 import QOU.Core.QuaternionPoincareExtension
+import QOU.Core.PoincareDistanceInvariant
 import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Core.ReebWorldlineSignature
 import QOU.Core.ReesFiltration
