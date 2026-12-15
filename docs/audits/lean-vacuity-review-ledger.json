@@ -494,7 +494,8 @@
       },
       "reviewed_at": "2026-08-09T20:45:00Z",
       "disposition": "restate-to-derive-or-demote",
-      "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 7bea19725, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `genuine` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\n`MatrixChainEqBuildChains.eq` IS the conclusion; theorem is `:= hi.eq`. Genuine as a projection — but the MOST honest of the nine: the name ends in `_axiom`, and the class docstring states the gap exactly (`List.foldl_eq_foldr_of_comm` is not in Mathlib, so callers witness the equality per (config, j)). The content is real and open; the defect is only that the accessor reads as a proved theorem. Fix is cheap: the docstring's own argument (transfer matrices commute ⇒ foldl = foldr) is provable once the commutation is stated as a field, which would make the class carry a HYPOTHESIS rather than the claim."
+      "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 7bea19725, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `genuine` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\n`MatrixChainEqBuildChains.eq` IS the conclusion; theorem is `:= hi.eq`. Genuine as a projection — but the MOST honest of the nine: the name ends in `_axiom`, and the class docstring states the gap exactly (`List.foldl_eq_foldr_of_comm` is not in Mathlib, so callers witness the equality per (config, j)). The content is real and open; the defect is only that the accessor reads as a proved theorem. Fix is cheap: the docstring's own argument (transfer matrices commute ⇒ foldl = foldr) is provable once the commutation is stated as a field, which would make the class carry a HYPOTHESIS rather than the claim.",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/Archimedean/archimedean.lean::descartes::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -1619,7 +1620,8 @@
         "agent_model": "claude-opus-5",
         "agent_date": "2026-09-14"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/Interactions/GramMatrixH3Symbolic.lean::gramEntryD_zero_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -2844,7 +2846,8 @@
       "reviewed_at": "2026-08-24T10:52:56.000Z",
       "disposition": "structure-field-accessor",
       "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 6401f805d, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `legit` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\nRe-review after this file changed on main. The change was elsewhere in the file -- main's `q : R_q` / `qinv` work on CategoricalQExtDeriv -- and this declaration appears NOWHERE in that diff (0 matching +/- lines, measured against 9a41a7ca574..origin/main). That is the basis for restoring the prior verdict rather than re-deriving it. Prior evidence stands: `CategoricalJet` is a STRUCTURE DEFINING an object, not a class carrying a claim, and `exact` is its defining exactness axiom. Universally quantified over `cj`, so this is Mathlib's `mul_assoc := Group.mul_assoc` idiom.",
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/QSchurWeyl.lean::markov_add::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -2943,7 +2946,8 @@
       "reviewed_at": "2026-09-07T09:35:00Z",
       "disposition": "accessor-for-a-defining-or-disclosed-field",
       "evidence": "RE-VERIFIED 2026-09-07. The declaration is BYTE-IDENTICAL to its text at 097603189, the revision whose file_sha this entry recorded; only the rest of the file moved, and `file_sha` is a whole-file hash, so the expiry was never about this declaration. The prior reading applies unchanged, so the verdict `legit` is restored rather than re-decided. Evidence: scripts/lean-vacuity-ledger-reverify.py, 14/14 IDENTICAL.\n\nFLAGGED, NOT OVERTURNED: this `legit` verdict sits on a carrier with ZERO builders, while qou-z9ws's discriminator is that a projection is the legitimate accessor idiom ONLY when something builds the bundle. Two of the corpus's own criteria disagree here. A re-verification restores what was decided; it does not re-decide it. See docs/audits/2026-09-07-self-assuming-projection-reaches-the-paper.md Addendum 5.\n\n--- prior evidence, unchanged ---\nJetProlongationQOU DEFINES an object -- a jet prolongation of a C QOU: base, instanton connection, prolonged universe, prolonged connection, plus two coherence conditions. `dim_preserved` is one of its defining conditions, so the accessor is Mathlib's `Group.mul_assoc := Group.mul_assoc` idiom (class (a) in scripts/vacuity-carrier-shape-triage.py's taxonomy). Measured: `prolonged` and `base` are INDEPENDENT fields, so nothing forces their `n` to agree except `dim_preserved` -- there is no derivation available from the other fields, and none is expected of a defining axiom. What WAS wrong is the label: it read \"Corollary\", which tells a reader the statement follows from something when it IS the something. Docstring corrected in this commit; the term is unchanged. Verdict changed from genuine to legit.",
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/Torsion/KnotParticleGeneration.lean::KnotParticleGenerationContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
@@ -4213,6 +4217,16 @@
       "verdict": "needs-agent",
       "file_sha": "fbca35cfaa55",
       "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+    },
+    "folio/quantum-observable-universe/lean/MathlibExt/HasseSchmidtAndQDividedPowerRMatrix.lean::toFun_zero::proof-self-assuming-projection-py": {
+      "category": "proof-self-assuming-projection-py",
+      "pattern": "class-field-is-conclusion",
+      "line": 102,
+      "verdict": "legit",
+      "evidence": "Mathlib API idiom, not a claimed result: `HasseSchmidtDerivation.map_zero_deg'` is a defining axiom of the structure, and `toFun_zero` is its unprimed `@[simp]` form (as Mathlib's `map_zero'` / `map_zero`). No content block cites it.",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T07:00:00Z",
+      "source": "scripts/lean-self-assuming-audit.py; owner card \"Fix all 30 in batches now\" (batch 2)"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/GaugeTheory.lean::variational_einstein::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",

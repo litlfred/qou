@@ -404,15 +404,9 @@ structure CategoricalJet (C : Type u) [CategoryTheory.Category.{v} C]
   /-- **Exactness**: `kernelIncl ≫ jetEval = 0`. -/
   exact : kernelIncl ≫ jetEval = 0
 
-/-- Not derived here: this returns the structure field
-    `CategoricalJet.exact` as it is, so the content is carried by that
-    structure argument. A derivation is pending (§3b placeholder). -/
-theorem kernelIncl_exact {C : Type u}
-    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C]
-    (cj : CategoricalJet C) :
-    cj.kernelIncl ≫ cj.jetEval = 0 :=
-  cj.exact
+-- `kernelIncl_exact` restated the hypothesis `CategoricalJet.exact` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch2/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalJet.exact`.
 
 /-- **Proposition (Jet prolongation).**
     LaTeX: `\label{prop:categorical-jet-prolongation}` -/
