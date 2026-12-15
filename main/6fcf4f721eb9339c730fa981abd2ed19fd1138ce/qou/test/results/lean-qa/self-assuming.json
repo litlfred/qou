@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "self-assuming",
+  "title": "Self-assuming projections (`theorem f (h : P) : P := h`)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-self-assuming-audit.py",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 19.8,
+  "output_sha256": "7163de5c78fd4df35b37179db811b46b16a19f8c3a15a38e0046200507f73359",
+  "output_head": "scanned 10620 .lean files — 66 self-assuming candidate(s)\n     2  hypothesis-is-conclusion\n    27  class-field-is-conclusion\n     5  conjunction-is-conclusion\n     0  hypotheses-conjunction-is-conclusion\n     0  instance-is-conclusion\n    32  rewrite-by-own-hypotheses\nnote: carriers are resolved WITHIN the declaring file only — a `class`/`structure`\n      imported from another module, or inherited via `extends`, is not resolved,\n      so these counts are a LOWER BOUND, not a clean bill.\n── hypothesis-is-conclusion (2) ────────────────────\n  theorem series_relation\n    folio/quantum-observable-universe/lean/QOU/Observations/DivisionFreeInertiaRelations.lean:23\n    (h : μ * (m₁ + m₂) = m₁ * m₂)  ⊢  μ * (m₁ + m₂) = m₁ * m₂",
+  "counts": {
+    "pass": 1
+  }
+}

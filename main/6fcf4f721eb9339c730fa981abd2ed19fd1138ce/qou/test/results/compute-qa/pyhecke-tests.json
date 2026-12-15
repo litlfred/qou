@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "pyhecke-tests",
+  "node": "Task_LpDual",
+  "title": "Unit tests \u2014 provenance, the rescue, and every backend site",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 63.7,
+  "output_sha256": "121ce6323bff0fca64955f6ea88a592f50c33f82eee230c89dc16619848a9dda",
+  "output_head": "........sssss.......................................s..........sssssssss [ 26%]\n........................................................................ [ 52%]\n...F.............sssss..ss.............................................. [ 79%]\n........................................................                 [100%]\n=================================== FAILURES ===================================\n_______________ test_native_build_atom_nf_matches_python[20-20] ________________\n\nz = 20, n = 20\n\n    @pytest.mark.parametrize(\"z,n\", [(1, 0), (1, 1), (2, 1), (2, 2), (6, 6), (8, 8), (20, 20)])\n    def test_native_build_atom_nf_matches_python(z, n):\n        \"\"\"Rust build_atom_nf must be byte-identical to Python for every\n        physically relevant (Z, N).\"\"\"\n        import pyhecke_native",
+  "counts": {
+    "fail": 1
+  }
+}

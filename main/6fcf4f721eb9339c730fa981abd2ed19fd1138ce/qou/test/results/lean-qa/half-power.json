@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "half-power",
+  "title": "Half-powers of q only shrink (restate over Z[q^±1] where the elements are Laurent in q)",
+  "mode": "strict",
+  "because": "owner ruling 2026-12-11: \"where can restate w/o q^½ do so\"; bean qou-ewqp, milestone qou-ifwe",
+  "command": "python3 scripts/half-power-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 15.0,
+  "output_sha256": "88f7088ea6a0d673c6b1da26ee119d3c48b806089228056a8802039037e366e5",
+  "output_head": "SHRANK folio/quantum-observable-universe/braids-and-knots/chi-std-pernucleon-closed-form.lean  (1 -> 0)  run --shrink and commit the baseline\nhalf-power uses: 1406 in 252 files (baseline 1407 in 253), new/grew 0",
+  "counts": {
+    "pass": 1
+  }
+}

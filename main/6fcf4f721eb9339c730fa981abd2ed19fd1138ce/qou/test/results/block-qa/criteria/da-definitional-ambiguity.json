@@ -1,0 +1,19 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-definitional-ambiguity",
+ "family": "other",
+ "commit": "6fcf4f721eb9339c730fa981abd2ed19fd1138ce",
+ "counts": {
+  "pass": 183,
+  "warn": 10,
+  "fail": 1,
+  "unknown": 2423
+ },
+ "stale": 2423,
+ "by_reviewer": {
+  "agent:unknown": 2423,
+  "agent:pass": 183,
+  "agent:warn": 10,
+  "agent:fail": 1
+ }
+}
