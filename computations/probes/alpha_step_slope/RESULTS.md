@@ -188,3 +188,24 @@ of the filling order is not the ground state of the simplex functional, so a rea
 C_A" is a rearrangement to the wrong target. A consistent α step needs ground-state clusters
 of the same functional at both A and A − 4 (the ILP pick of the 2026-12-04 ruling), with the γγ
 count taken between those two ground states. Nothing is adopted. No energy per vertex is assumed.
+
+## 10. Stage L: relaxed clusters at A and A − 4 (addendum 7; `stage_l.py` → `stage-l.json`)
+
+32 clusters (A = 144…268, step 4), each relaxed by single-site moves to a certified local optimum
+(no single-site move raises Y; one full certification scan each).
+
+- **Many radial clusters are already local optima.** A = 152–176 and 232–240 need no move. Where
+  both C_A and C_{A−4} are local optima in the same basin, the α step is clean: R* = 0 γγ vertices, and
+  the step is constant, 45.2–45.5 MeV (A = 156–176) and 46.4–46.8 MeV (A = 232–240).
+- **Elsewhere relaxation gains 7–50 MeV per cluster** (above A ≈ 184), but the local optima at A and
+  A − 4 lie in different basins: R* = 10–69 vertices, and the relaxed step jitters more than the fixed
+  one (sd 8.6 against 5.6 MeV). Single-site relaxation does not give comparable states.
+- **Scores are negative.** (a) relaxed step in place of S_reg: 141 % (carries the p = ½ offset,
+  S* − S_reg = −9.0 MeV on average); (b) relaxation effect only, on top of production: 67.5 %
+  (arm_4 16.4 % on the same 899 emitters).
+
+**Reading.** The α step of the simplex functional is well defined where the clusters at A and
+A − 4 share a basin, and there it is a constant: about 45.4 MeV below A ≈ 180 and 46.8 MeV near
+A ≈ 236. That is a QOU-internal smooth step with zero rearrangement. Its level differs from S_reg
+(51–52 MeV) by the p = ½ reading. Away from those windows, comparing the two needs a global ground
+state, which single-site moves do not reach. Nothing is adopted.
