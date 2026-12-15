@@ -90,6 +90,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement, conditional on the Borromean quark model: with h = q − q⁻¹, 𝔈₀ = m_e/(q(q−1)), net(p) = 1 − h/2, net(n) = 1 − 3h/2 + h²/2 and Q_β = |net(n) − net(p)|𝔈₀, 𝔈₀·net(p)·Δtr = Q_β·Δtr/h. Lean binding_dressing_eq_qbeta_over_h [BorromeanQuark] (class in Confinement/neutron_qvalue_symbolic.lean carrying exactly these definitions and 0 < h) proves the same identity; the narrative's step net(n) − net(p) = −h·net(p) is the computation. The condition on the quark model is the class, as the statement says.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "e91717a1ff33",
+          "ts": "4f18a4f6f97e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14495",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T00:11:12.782Z",
+        "reviewed_sha": "aec99e1ab0291813e19191e57541176cb1429042",
+        "evidence": "Block moved mass-theory -> nuclear-interactions. Only text change: the two relative links to def:borromean-quark change path from ../predicted-spectra/borromean-quark.md to ../mass-theory/borromean-quark.md because that block moved in the same PR; the link target and the 'Conditional on' clause are the same. QOU/MassTheory/DeuteronBindingDressing.lean changes only Ref/docstring paths; delta_net_eq_neg_h_net_p and qbeta_eq_E0_h_net_p are unchanged.",
+        "notes": "Re-review after PR #14495 (reading-order move of the block from mass-theory to nuclear-interactions). Statement, hypotheses and proof unchanged; the .lean diff is doc-comment paths only. The earlier pass carries over."
       }
     ],
     "proof-statement-integrity": [

@@ -69,7 +69,7 @@ BASELINE="$ROOT/scripts/lint-baseline.json"
 PAPER_LEAN="folio/quantum-observable-universe/lean"
 LEAN_LIBS=(MathlibExt QCalculus TwistedFrobeniusHopf ToricConicOpt CompactQuantumMetrics HeckeTemperleyLieb BraidKnotOctonion)
 ACTIONLINT_MIN="1.7.12"
-TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs lean-refs lean-kg)
+TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs lean-refs lean-kg references-bib)
 
 ONLY="" JSON_OUT="" WRITE_BASELINE=0
 while [ $# -gt 0 ]; do
@@ -361,6 +361,21 @@ run_lean_kg() {
   put lean-kg:needs-block "$(printf '%s\n' "$out" | awk -F'\t' '$1=="lean-kg:needs-block"{print $2}')" "library Lean modules with no KG node (no block lean.ref)"
 }
 
+# The committed references.bib against what the bibliography generates
+# (scripts/check-references-bib.ts; C9 story B6, bean qou-8tlx). Owner,
+# 2026-12-15 card R4: keep references.bib committed and regenerate it, with
+# this drift check reported here. 0 = current, 1 = drifted.
+run_references_bib() {
+  command -v bun >/dev/null || { skip references-bib "bun not installed"; return; }
+  local rc
+  $NICE bun scripts/check-references-bib.ts >/dev/null 2>&1; rc=$?
+  case $rc in
+    0) put references-bib 0 "references.bib matches the generated bibliography" ;;
+    1) put references-bib 1 "references.bib has drifted: bun scripts/check-references-bib.ts --write" ;;
+    *) skip references-bib "check-references-bib.ts could not run" ;;
+  esac
+}
+
 want ruff       && run_ruff
 want clippy     && run_clippy
 want rustfmt    && run_rustfmt
@@ -374,6 +389,7 @@ want term-links && run_term_links
 want lean-callouts && run_lean_callouts
 want internal-refs && run_internal_refs
 want lean-refs  && run_lean_refs
+want references-bib && run_references_bib
 want lean-kg    && run_lean_kg
 
 # ---------------------------------------------------------------- compare
