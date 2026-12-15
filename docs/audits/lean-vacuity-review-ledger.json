@@ -1,6 +1,6 @@
 {
   "$schema": "lean-vacuity-review/v1",
-  "updated_at": "2026-12-07T17:00:00Z",
+  "updated_at": "2026-12-15T03:30:00Z",
   "entries": {
     "folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean::antipode_on_generator::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -4245,6 +4245,39 @@
       "verdict": "needs-agent",
       "file_sha": "a5accba1fecb",
       "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/GaugeTheory.lean::variational_einstein::proof-no-self-assuming-projection": {
+      "category": "proof-no-self-assuming-projection",
+      "pattern": "anonymous-binder-projection",
+      "line": 226,
+      "verdict": "genuine",
+      "file_sha": "9aeb1bdd7180",
+      "evidence": "Self-assuming projection through an ANONYMOUS instance binder (qou-1ccx): `HasCategoricalEOM.einstein` has the conclusion's type character for character (class field at :194) and is returned verbatim. The only instance, `hasCategoricalEOM_of_facts`, is built from `Fact` hypotheses that ARE the three equations, so nothing derives the Einstein equation. Matches the hand reading recorded on bean qou-1ccx (2026-09-15).",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T03:30:00Z",
+      "disposition": "restate-to-derive-or-demote"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/GaugeTheory.lean::variational_yang_mills::proof-no-self-assuming-projection": {
+      "category": "proof-no-self-assuming-projection",
+      "pattern": "anonymous-binder-projection",
+      "line": 238,
+      "verdict": "genuine",
+      "file_sha": "9aeb1bdd7180",
+      "evidence": "Self-assuming projection through an ANONYMOUS instance binder (qou-1ccx): `HasCategoricalEOM.yang_mills` has the conclusion's type character for character (class field at :197) and is returned verbatim. The only instance, `hasCategoricalEOM_of_facts`, is built from `Fact` hypotheses that ARE the three equations, so nothing derives the Yang-Mills equation. Matches the hand reading recorded on bean qou-1ccx (2026-09-15).",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T03:30:00Z",
+      "disposition": "restate-to-derive-or-demote"
+    },
+    "folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean::tannaka_krein_isomorphism::proof-no-self-assuming-projection": {
+      "category": "proof-no-self-assuming-projection",
+      "pattern": "anonymous-binder-projection",
+      "line": 102,
+      "verdict": "advisory",
+      "file_sha": "a5accba1fecb",
+      "evidence": "Projection through an anonymous instance binder: `IsTannakaKreinDual.equiv_over_fibre` is the conclusion verbatim. ADVISORY, not genuine: the file sits in speculative-open-problems and the docstring says plainly 'A projection, and labelled as one. It exists so the conjecture has a name to be cited by, not to suggest anything was derived.' An honest conjecture carrier.",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T03:30:00Z",
+      "disposition": "no-change"
     }
   }
 }

@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "coldwell-horsfall-maradudin1960",
+  "type": "article-journal",
+  "title": "Zero-Point Energy of an Electron Lattice",
+  "author": [
+    {
+      "family": "Coldwell-Horsfall",
+      "given": "Rosemary A."
+    },
+    {
+      "family": "Maradudin",
+      "given": "Alexei A."
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "1",
+  "issue": "5",
+  "page": "395-404",
+  "issued": {
+    "date-parts": [
+      [
+        1960
+      ]
+    ]
+  },
+  "note": "Madelung energies of the bcc, fcc and sc Wigner lattices in a uniform background; fcc 0.895873 e^2/r_s per electron. Cited for the conjectured A^(-2/3) coefficient of prop:fcc-site-sum-ball-limit. DOI not checked (Crossref unreachable from the session)."
+}
