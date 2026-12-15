@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T21:47:41.466840+00:00",
-  "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
+  "computedAt": "2026-12-15T13:50:58.137127+00:00",
+  "commitSha": "8c7bd0777c1cb2ff8bb3ee3a91c5da9b787fae84",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 269,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
-  "scriptHash": "a617eee58392",
-  "scriptCommitSha": "7939e4d5005289d5d27c0a5b39610717b3700d91",
+  "scriptHash": "60b42527ad81",
+  "scriptCommitSha": "ab5376c290865d1245540feab2f9cb2e11dd79dd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,8 +31,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -54,7 +56,7 @@
         "sigma_exp_ppb": "0.3091",
         "target_100x_ppb": "0.003091",
         "miss_factor": "N/A (anchor round-trip)",
-        "roundtrip_residual_ppb": "7.197e-43",
+        "roundtrip_residual_ppb": "9.883e-63",
         "roundtrip_anchor_MeV": "938.2720894273242473639400",
         "codata_rounding_ppb": "0.002852",
         "is_anchor_roundtrip": true,
@@ -94,7 +96,7 @@
         "beats_1x_experimental": false,
         "beats_100x_experimental": false,
         "source_witness": "DERIVED proton-anchored prediction m_e·Vol(4_1)/ℏ_q² at the package default one-term proton pin (m_p/m_e re-pin 2026-05-28); never read from the muon-flipped Borromean muon_check per bean tnjb / AGENTS.md §q₀-anchor STRICT rule 1",
-        "sigma_source": "COMPARISON TARGET (codata_MeV), NOT the prediction: m_e × (m_μ/m_e)_CODATA = 0.5109989506900000000000000000000000000000000000000005654434719000544678 × 206.7682827000000000000000000000000000000000000000000223638476790838774 (ratio-derived; independently-quoted 105.6583755(23) MeV). The PREDICTION (pred_MeV) is the INDEPENDENT categorical value m_μ = m_e·Vol(4_1)/ℏ_q² from the Borromean witness — post the 2026-05-29 q₀ re-pin it is a genuine 9.5σ PREDICTION, NOT ratio-derived. The ~210 ppb pred-vs-codata gap (963.6× the 100× target) is the real μ-p tension; m_μ does NOT meet L2. Do not read 'ratio-derived' as 'm_μ trivially meets' (the error PR #1556 made).",
+        "sigma_source": "COMPARISON TARGET (codata_MeV), NOT the prediction: m_e × (m_μ/m_e)_CODATA = 0.51099895069 × 206.7682827 (ratio-derived; independently-quoted 105.6583755(23) MeV). The PREDICTION (pred_MeV) is the INDEPENDENT categorical value m_μ = m_e·Vol(4_1)/ℏ_q² from the Borromean witness — post the 2026-05-29 q₀ re-pin it is a genuine 9.5σ PREDICTION, NOT ratio-derived. The ~210 ppb pred-vs-codata gap (963.6× the 100× target) is the real μ-p tension; m_μ does NOT meet L2. Do not read 'ratio-derived' as 'm_μ trivially meets' (the error PR #1556 made).",
         "compute_truncation_ppb": "9.464e-54",
         "compute_output_dps": 60,
         "two_term_qed_diagnostics": {
@@ -283,13 +285,13 @@
           "pred_two_term_plain_MeV": "939.132635657",
           "err_two_term_plain_ppb": "4.606e+5",
           "primary_ruled_zD_score_untouched": true,
-          "substrate_identity_m_n_1term_MeV": "939.731432557",
-          "substrate_identity_m_n_1term_err_ppb": "1.767e+5",
-          "substrate_identity_m_n_2term_scored_MeV": "939.731432557",
-          "substrate_identity_m_n_2term_scored_err_ppb": "1.767e+5",
-          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "1.766e+5",
-          "substrate_identity_m_n_2term_plain_MeV": "939.731100861",
-          "substrate_identity_m_n_2term_plain_err_ppb": "1.763e+5",
+          "substrate_identity_m_n_1term_MeV": "939.548178863",
+          "substrate_identity_m_n_1term_err_ppb": "-1.835e+4",
+          "substrate_identity_m_n_2term_scored_MeV": "939.548178863",
+          "substrate_identity_m_n_2term_scored_err_ppb": "-1.835e+4",
+          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "-1.849e+4",
+          "substrate_identity_m_n_2term_plain_MeV": "939.547847167",
+          "substrate_identity_m_n_2term_plain_err_ppb": "-1.871e+4",
           "substrate_identity_residual_reduction_pct": "0.0"
         },
         "one_term": {
@@ -388,21 +390,21 @@
       {
         "obs": "alpha_em_inv",
         "role": "validation (gauge coupling)",
-        "pred_MeV": "137.035999127",
+        "pred_MeV": "137.035999174",
         "codata_MeV": "137.035999177",
         "sigma_exp_MeV": "2.10000e-8",
-        "err_ppb": "0.3652",
+        "err_ppb": "0.02411",
         "sigma_exp_ppb": "0.1532",
         "target_100x_ppb": "0.001532",
-        "miss_factor": "238.3",
+        "miss_factor": "15.73",
         "roundtrip_residual_ppb": null,
         "roundtrip_anchor_MeV": null,
         "codata_rounding_ppb": null,
         "is_anchor_roundtrip": false,
-        "note": "CANONICAL FORM OPEN (qou-aemx): see `arms` for the CS tower, 8x8 Seifert CS, Form A, Form B, and conditional two-loop Bloch-B_3 Form C arms. 1-LOOP SCHWINGER FACTOR NOW DERIVED (#9360, `0 sorry`): `QOU.Archimedean.EmFermionLoopFourTopology` proves symbolically over Q(q) that summing all 4 signed chiral 2-vertex crossing topologies (eps1, eps2) in {+,-}^2 on U_q(sl_2) `EmFermionLoop` cancels the +/-h*m(sigma_2) chiral tadpoles identically (which caused the 1-topology 2026-07-14 check to give +0.1281) and yields -1 * h^2, making `(1 - h^2 alpha)` in Form B derived (`137.03599912695`, `-0.3652 ppb`, `-2.383 sigma`, 238.3x L2 100x bar), with the Bring zero-mode classes (`ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass`) and un-averaged U(1) skein vertex normalization carried as named `§3b-cond` inputs. Conditional two-loop Bloch-B_3(C) Form C (`QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger`, #9360, `§3b-cond AlphaEmTwoLoopBlochSchwingerClass`) evaluates c2_bloch_b3 = H*(zeta(3) - Li_3(q^-2))/(8*pi) to `137.035999173696...` (`-0.0241 ppb`, `-0.157 sigma`, within 1 sigma_exp; 15.7x L2 bar). CODATA 2022 reference read from `qou_substrate.codata`.",
-        "beats_1x_experimental": false,
+        "note": "CANONICAL FORM: Form C (owner card 2026-12-15, bean qou-aemx), the two-loop conjecture conj:alpha-em-two-loop-bloch-schwinger. Form B is kept beside it as the rival zero-defect statement (the same equation with nothing added at order alpha^2); see `arms` for it, Form A and the retired CS tower backup. 1-LOOP SCHWINGER FACTOR NOW DERIVED (#9360, `0 sorry`): `QOU.Archimedean.EmFermionLoopFourTopology` proves symbolically over Q(q) that summing all 4 signed chiral 2-vertex crossing topologies (eps1, eps2) in {+,-}^2 on U_q(sl_2) `EmFermionLoop` cancels the +/-h*m(sigma_2) chiral tadpoles identically (which caused the 1-topology 2026-07-14 check to give +0.1281) and yields -1 * h^2, making `(1 - h^2 alpha)` in Form B derived (`137.03599912695`, `-0.3652 ppb`, `-2.383 sigma`, 238.3x L2 100x bar), with the Bring zero-mode classes (`ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass`) and un-averaged U(1) skein vertex normalization carried as named `§3b-cond` inputs. Conditional two-loop Bloch-B_3(C) Form C (`QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger`, #9360, `§3b-cond AlphaEmTwoLoopBlochSchwingerClass`) evaluates c2_bloch_b3 = H*(zeta(3) - Li_3(q^-2))/(8*pi) to `137.035999173696...` (`-0.0241 ppb`, `-0.157 sigma`, within 1 sigma_exp; 15.7x L2 bar). CODATA 2022 reference read from `qou_substrate.codata`.",
+        "beats_1x_experimental": true,
         "beats_100x_experimental": false,
-        "source_witness": "alpha-em-schwinger-ladder.witness.json :: data.ladder_proton.form_B_alpha_inv (cubic form with the derived Schwinger factor (1-h^2 alpha), proton pin)",
+        "source_witness": "alpha-em-schwinger-ladder.witness.json :: data.ladder_proton.form_C_alpha_inv (Form C two-loop cubic, the canonical form by owner card 2026-12-15, proton pin)",
         "sigma_source": "qou_substrate.codata registry — 'inverse fine-structure constant', CODATA 2022",
         "compute_truncation_ppb": "7.297e-54",
         "compute_output_dps": 60,
@@ -436,14 +438,14 @@
             "source_witness": "alpha-em-schwinger-ladder.witness.json :: form_C_alpha_inv (conditional §3b-cond AlphaEmTwoLoopBlochSchwingerClass, #9360)"
           }
         },
-        "headline_arm": "additive_B_c1",
-        "canonical_form": "OPEN (qou-aemx); arms reported side by side",
-        "consumer_arm": "cs_tower",
+        "headline_arm": "additive_C_bloch_b3",
+        "canonical_form": "Form C (owner card 2026-12-15, qou-aemx); Form B kept beside as the rival zero-defect statement",
+        "consumer_arm": "additive_C_bloch_b3",
         "one_term": {
-          "pred_MeV": "137.035999127",
-          "err_ppb": "0.3652",
-          "miss_factor": "238.3",
-          "beats_1x_experimental": false,
+          "pred_MeV": "137.035999174",
+          "err_ppb": "0.02411",
+          "miss_factor": "15.73",
+          "beats_1x_experimental": true,
           "beats_100x_experimental": false
         },
         "scored_form": "two_term_covariant_all_pairs_qtrace",
@@ -457,13 +459,13 @@
         "two_term_alternatives_not_scored": {
           "q0_two_term_adjacent_derived_weighting": {
             "q0_comparison_pin": "1.10997858782912318193491643900",
-            "pred": "137.03600341072908380",
-            "err_ppb": "30.8950"
+            "pred": "137.03600345747393086",
+            "err_ppb": "31.2361"
           },
           "q0_two_term_adjacent_plain_weighting_8554": {
             "q0_comparison_pin": "1.10997859515088599908756520360",
-            "pred": "137.03600958764939725",
-            "err_ppb": "75.9702"
+            "pred": "137.03600963439424259",
+            "err_ppb": "76.3113"
           }
         }
       },
@@ -524,20 +526,20 @@
         "two_term_alternatives_not_scored": {
           "q0_two_term_adjacent_derived_weighting": {
             "q0_comparison_pin": "1.10997858782912318193491643900",
-            "pred": "3.5371186272467449191",
+            "pred": "3.5371186272466223332",
             "err_ppb": "53.2354"
           },
           "q0_two_term_adjacent_plain_weighting_8554": {
             "q0_comparison_pin": "1.10997859515088599908756520360",
-            "pred": "3.5371186364653777360",
-            "err_ppb": "55.8417"
+            "pred": "3.5371186364652551501",
+            "err_ppb": "55.8416"
           }
         }
       }
     ],
     "summary": {
       "total": 8,
-      "beats_1x_count": 2,
+      "beats_1x_count": 3,
       "beats_100x_count": 2,
       "scoreable_total": 6,
       "beats_100x_scoreable": 1,
@@ -609,15 +611,15 @@
       "note": "STRONGER THAN THE CONVENTION-FRAME NOTE, AND SEPARATE FROM IT. That note says the c_k LADDER is convention-C. This says the BASE the ladder sits on uses a functional convention D provably excludes: the published closed form solves to z = 1, which is not a root of the (1^3) weight numerator. The best ADMISSIBLE cell is +12.47% (the augmentation on Delta_S) against the published 0.16776%, and the RULED cell is -43.157% -- the ruled cell is the FARTHEST of the three from CODATA, which is the anti-fit directive working as designed, not a defect in the ruling. WHICH FUNCTIONAL TO ADOPT IS NO LONGER OPEN: the owner ruled 2026-09-08 that eps is the Markov trace at z_D = q^3/(q^2+1) (convention D, two-row truncation, D7), and authorised the dashboard re-score on 2026-09-12 with its price measured first (qbeta/qbeta-zd-rescore-price.witness.json). The Q_beta row is scored on the ruled base from that date, so this field records the admissibility EVIDENCE rather than a live defect -- it becomes the live warning again only if the re-score's calibration against this witness fails. Do NOT relate any cell to the ~1279 ppb the retired row used to show: that was post-ladder, and no ladder has been derived on an admissible base (qou-cds1, blocked on the phase qou-pdix), so what the ruled base would become with one is UNKNOWN. Applies to the m_n and Delta_pn rows, which are derived from this value -- and unlike the convention note, it is written ONTO those rows rather than cross-referenced from this one."
     },
     "qbeta_ruled_base": {
-      "Q_beta_MeV": "0.349878974933203847104572759489618059110582176494604148268836",
+      "Q_beta_MeV": "0.349878974933203847104572759489618059110582176494603761111911",
       "markov_parameter": "z_D = q^3/(q^2+1)",
       "E0_form": "tower_summed (canonical, qbeta_e0.canonical)",
-      "E0_MeV": "4.54503176348431906147179635655544547173652403526569704820219",
+      "E0_MeV": "4.54503176348431906147179635655544547173652403526569201891879",
       "E0_tower_series_is_open": "qou-y3bm -- canonical by the 2026-09-03 full-tower ruling, series not derived",
-      "Q_beta_MeV_at_order_zero_E0": "0.322239083177755972151417132303108697054889325413393465816932",
+      "Q_beta_MeV_at_order_zero_E0": "0.322239083177755972151417132303108697054889325413393109244799",
       "E0_choice_moves_row_pct": "8.57745",
-      "err_pct": "-55.2775193177461332718329966678189822123147575019493912814137",
-      "err_pct_at_order_zero_E0": "-58.8105253388384172969095109566265990872019101786071625378851",
+      "err_pct": "-55.2775193177461332718329966678189822123147575019494326245623",
+      "err_pct_at_order_zero_E0": "-58.8105253388384172969095109566265990872019101786072006149897",
       "recorded_err_pct_in_probe_witness": "-58.4021515",
       "calibration_compares": "Q_beta_MeV (tower E_0) and eps_flavour(V^3) vs the V^3 cell of probes/qbeta_flavour_weight_split/qbeta-flavour-weight-split.witness.json (same q0, same E_0 form)",
       "functional": "eps_flavour(V^3) = T^3 weight split of the z_D trace Tr(K^{(x)3} .)/[2]^3 on W_n - W_p (global [2]^3 normalisation) = (q^2-1)P(q)/(q^4(q^2+1)^3)",
@@ -626,13 +628,13 @@
       "ruling_D2": "owner 2026-11-20, D2 = Q_beta: |eps_flavour(V^3)|*E0 is Q_beta, not m_n - m_p; the m_n - m_p sign (neutron sector smaller under mass ~ trace) stays OPEN",
       "unscored_history_cells": {
         "nuc11_interleaved (scored 2026-09-12 .. 2026-11-20)": {
-          "Q_beta_MeV": "0.700820650306517739705917762284026941372057977085087816136136",
-          "err_pct": "-10.4192013794441784923871947041930173731616272207122930162298",
+          "Q_beta_MeV": "0.700820650306517739705917762284026941372057977085087040646360",
+          "err_pct": "-10.4192013794441784923871947041930173731616272207123758281002",
           "status": "unscored history (superseded by owner D1 = A)"
         },
         "delta_S (content blocks until 2026-11-20)": {
-          "Q_beta_MeV": "0.482844357523662174962186509693064777538695492048793010539268",
-          "err_pct": "-38.2815230437615809348340366169757660809587784921079761663137",
+          "Q_beta_MeV": "0.482844357523662174962186509693064777538695492048792476250128",
+          "err_pct": "-38.2815230437615809348340366169757660809587784921080332212026",
           "status": "unscored history (superseded by owner D1 = A)"
         }
       },
@@ -660,7 +662,7 @@
       "element_ruled_scope": "V^3 = (sigma_0 sigma_1^-1)^3: all 6 letters are three gamma-gamma vertices, selected by confinement reading 3 as the cost-minimal survivor (PR #8564). HISTORY (nuc11_interleaved, scored until 2026-11-20): the 6-letter core (sigma_0, sigma_1)^3 = three gamma-gamma vertices. The 3-letter quark block is odd and the 2-letter gluon pair has both letters positive, so neither is gamma-gamma reachable -- gammaGamma_length_even, sorry-free. qou-ales says 'shouldn't use census' and 5 of 11 letters are still census-derived; those 5 have no derived constraint and are where a closing Delta would have to come from (bean qou-99qc, 2026-09-12)",
       "element_authority": "owner gamma-gamma ruling qou-ales 2026-09-08 + GammaGammaWordSelection.vertex on main (a gamma-gamma word's 2nd letter is negative, which excludes the gen-grouped core)",
       "element_superseded": "nuc11_interleaved (scored 2026-09-12 .. 2026-11-20) and delta_S (short NF, census-derived; cell -43.157175% at order-zero E_0) -- both unscored history since owner D1 = A 2026-11-20",
-      "Q_beta_MeV_on_superseded_delta_S": "0.482844357523662174962186509693064777538695492048793010539268",
+      "Q_beta_MeV_on_superseded_delta_S": "0.482844357523662174962186509693064777538695492048792476250128",
       "element_ordering_proof_open_in": "PR #7212 (Lean lemma for the 2nd-letter exclusion; corroboration, not the authority)",
       "element_candidates_level2_pct": {
         "delta_S short NF": "-43.157",
@@ -671,12 +673,12 @@
       "element_tracked_by": "qou-99qc (eps question stays open per rule 13a: 58 % miss, beyond the ladder cap, and a sign problem under mass ~ trace)"
     },
     "qbeta_conditional_t3_split": {
-      "Q_beta_MeV": "0.349878974933203847104572759489618059110582176494604148268836",
-      "err_pct": "-55.2775193177461332718329966678189822123147575019493912814137",
+      "Q_beta_MeV": "0.349878974933203847104572759489618059110582176494603761111911",
+      "err_pct": "-55.2775193177461332718329966678189822123147575019494326245623",
       "element": "V^3 = (sigma_1 sigma_2^-1)^3 for both nucleons (gamma-gamma + reading 3, PR #8564)",
       "functional": "eps_n - eps_p, T^3 components of Tr(K^{x3} .)/[2]^3 (= the z_D Markov trace), PR #8586",
       "epsilon_flavour_V3": "-0.0769805346013641724322626958124447513637075921354867324288828",
-      "E0_MeV": "4.54503176348431906147179635655544547173652403526569704820219",
+      "E0_MeV": "4.54503176348431906147179635655544547173652403526569201891879",
       "E0_form": "tower_summed (canonical, qbeta_e0.canonical) -- posited, C3",
       "status": "CONDITIONAL on C2-C3; C1 derived from N33 (sector-mass difference), NOT a derived prediction",
       "conjectures": [
@@ -695,19 +697,19 @@
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "0276cb8aa32efbe77a55c2cfb9666366d34392552b46484303d5a757ac2c22a5",
-        "size_bytes": 12904,
-        "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
-        "scriptCommitSha": "3ae35348fe79327877325592c8aef649feb134e1",
-        "computedAt": "2026-12-05T09:12:07.958045+00:00"
+        "sha256": "bd7721d763bf25fa8ebd5d2409fb7f2dbb5eeb7e0a43c9324a444bb466df587c",
+        "size_bytes": 12980,
+        "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
+        "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
+        "computedAt": "2026-12-07T21:08:38.519305+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
-        "sha256": "aa4550e6b7d4dd99e35434d32b19d2512e01635517f82b9ee9a52d5e3e0cbcfa",
-        "size_bytes": 12316,
-        "commitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "scriptCommitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "computedAt": "2026-11-24T09:34:49.561308+00:00"
+        "sha256": "37155017c70945c91fa2a0a7d4f85debf05de38c1eaa36edbf12008d58c8851a",
+        "size_bytes": 12261,
+        "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+        "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
+        "computedAt": "2026-12-10T19:36:32.140811+00:00"
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",
@@ -743,11 +745,11 @@
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
-        "sha256": "e80e079b1431a107b16689e497e61347303461b5b87def0630537f7e86b4cab0",
-        "size_bytes": 7145,
-        "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
-        "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
-        "computedAt": "2026-12-04T18:38:32.652948+00:00"
+        "sha256": "ef70c9e45dd84099c0227bb787cce3ef2733b5734e1ff24dcc72741f5789b5ad",
+        "size_bytes": 7223,
+        "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+        "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+        "computedAt": "2026-12-15T12:05:39.100914+00:00"
       }
     ]
   },
