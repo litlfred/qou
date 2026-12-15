@@ -598,6 +598,7 @@ import QOU.BraidsAndKnots.HeckeAnyonicSubstrate
 import QOU.BraidsAndKnots.HeckeCanonicalTypeABridge
 import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
+import QOU.BraidsAndKnots.HeckeSelfBraidingIndecomposable
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HookEvenPowerContentAndA2Bounds
