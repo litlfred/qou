@@ -20,7 +20,7 @@
 | [def:q-exponential](#def:q-exponential) | $q$-Exponential (grouplike) | Ch 3 | [`QOU.QExponential`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QExponential) |
 | [def:q-heat-equation](#def:q-heat-equation) | $q$-Heat equation | Ch 3 | [`QOU.QHeatEquation`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QHeatEquation) |
 | [def:q-hodge-star](#def:q-hodge-star) | $q$-Hodge star | Ch 3 | [`QOU.QHodgeStar`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.VolumeForm/QOU.QHodgeStar) |
-| [def:q-logarithm](#def:q-logarithm) | $q$-Logarithm (categorical adjoint) | Ch 3 | [`QOU.QLogarithm`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QLogarithm) |
+| [def:q-logarithm](#def:q-logarithm) | $q$-Logarithm (categorical adjoint) | Ch 3 | [`QOU.QLogarithm.inverse`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QLogarithmExists/QOU.QLogarithm.inverse) |
 | [def:q-momentum](#def:q-momentum) | $q$-Momentum from the braid writhe | Ch 11 | [`QOU.MassTheory.QMomentum`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.QMomentum) |
 | [def:q-pochhammer-partial-product](#def:q-pochhammer-partial-product) | $q$-Pochhammer partial product $\Phi_n(x; q)$ | Ch 12 | [`QOU.QPochhammer.partialProduct`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QPochhammerPartialProduct/QOU.QPochhammer.partialProduct) |
 | [def:q-resolvent](#def:q-resolvent) | $q$-Resolvent (categorical) | Ch 3 | [`QOU.QResolvent`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QResolvent) |
