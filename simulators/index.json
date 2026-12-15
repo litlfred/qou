@@ -104,10 +104,10 @@
         }
       ],
       "url": "simulators/braid_closure.html?word=s0+s1%5E-1+s0+s1%5E-1+s0+s1%5E-1+s0+s0+s1+s0+s0",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#top",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -313,6 +313,37 @@
       "fetches": [],
       "mirrors": [
         "computations/probes/facet-subdivision/sqrt3_tet_probe.py"
+      ]
+    },
+    {
+      "ref": "sim:jet-tower",
+      "title": "Jet tower of the $q$-exponential",
+      "page": "simulators/jet_tower.html",
+      "block": "folio/quantum-observable-universe/information-theory/jet-tower-sim.ts",
+      "uses": [
+        "prop:q-exponential-taylor",
+        "thm:graded-observational-completeness-and-inner-outer-ca"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Levels $N = 0, \\dots, 4$ at $q = 3/2$",
+          "params": {
+            "q": "3/2",
+            "top": 4,
+            "tmax": "2"
+          }
+        }
+      ],
+      "url": "simulators/jet_tower.html?q=3%2F2&top=4&tmax=2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/jet_tower/jet_tower.py"
       ]
     },
     {
@@ -593,7 +624,7 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/ring-mesh-stepper-sim.ts",
       "uses": [
-        "prop:kron-reduction"
+        "quantum-observable-universe:prop:kron-reduction"
       ],
       "views": [
         {
@@ -784,18 +815,17 @@
     },
     {
       "page": "simulators/q_tetrahedra.html",
-      "contract": false,
+      "contract": true,
       "registers": null,
-      "figure": null,
+      "figure": "#f3",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
     }
   ],
   "findings": [
-    "sim:braid-closure: simulators/braid_closure.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",

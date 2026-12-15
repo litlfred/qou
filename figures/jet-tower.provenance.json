@@ -1,0 +1,30 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "id": "fig:jet-tower",
+  "title": "Jet tower of exp_q at illustrative q = 3/2, levels N = 0..4",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:jet-tower",
+    "title": "Jet tower of the q-exponential",
+    "path": "simulators/jet_tower.html"
+  },
+  "view": "default",
+  "params": {
+    "q": "3/2",
+    "top": 4,
+    "tmax": "2"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "prop:q-exponential-taylor",
+    "thm:graded-observational-completeness-and-inner-outer-ca"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/jet-tower.svg"
+  }
+}
