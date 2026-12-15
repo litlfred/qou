@@ -6,12 +6,9 @@ Arms: P (production as is), V1, V2, W (Wulff a_surf, addendum 2); O1, O1V1, O1V2
 Usage: score.py ARM
 """
 import json
-import statistics as st
 import sys
 from collections import defaultdict
 from pathlib import Path
-
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
@@ -82,52 +79,72 @@ for (z, n), (ec, es) in H["terms"].items():
     if not e or e.get("binding_energy_per_A_estimated") or e.get("binding_energy_per_A_keV") is None:
         continue
     a = z + n
-    rows.append((a, float(H["bmap"][(z, n)]) - float(e["binding_energy_per_A_keV"]) * a / 1000, z, n))
-band = lambda lo, hi: st.median([d for a, d, *_ in rows if lo <= a <= hi])  # noqa: E731
+    rows.append((a, H["bmap"][(z, n)] - mp.mpf(str(e["binding_energy_per_A_keV"])) * a / 1000, z, n))
+
+
+def median(v):
+    v = sorted(v)
+    m = len(v) // 2
+    return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+
+def normal_solve(cols, y):
+    """Least squares by the exact normal equations (closed form) in mpmath; returns coefficients and residuals."""
+    k = len(cols)
+    G, b = mp.matrix(k, k), mp.matrix(k, 1)
+    for i in range(k):
+        b[i] = mp.fsum(ci * yi for ci, yi in zip(cols[i], y))
+        for j in range(k):
+            G[i, j] = mp.fsum(ci * cj for ci, cj in zip(cols[i], cols[j]))
+    c = mp.lu_solve(G, b)
+    return [c[i] for i in range(k)], [yi - mp.fsum(c[i] * cols[i][t] for i in range(k)) for t, yi in enumerate(y)]
+
+
+band = lambda lo, hi: median([d for a, d, *_ in rows if lo <= a <= hi])  # noqa: E731
 cls = g["classify_nuclear_phase"]
 bulk = [(a, d, z) for a, d, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"]
-Ab = np.array([a for a, _, _ in bulk], float)
-Zb = np.array([z for _, _, z in bulk], float)
-db = np.array([d for _, d, _ in bulk])
-Xg = np.c_[Ab, Ab ** (2 / 3), (Ab - 2 * Zb) ** 2 / Ab]
-c, *_ = np.linalg.lstsq(Xg, db, rcond=None)
+db = [d for _, d, _ in bulk]
+Xg = [[mp.mpf(a) for a, _, _ in bulk], [mp.mpf(a) ** (mp.mpf(2) / 3) for a, _, _ in bulk],
+      [mp.mpf(a - 2 * z) ** 2 / a for a, _, z in bulk]]
+c, res3 = normal_solve(Xg, db)
 out = {"arm": arm, "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
        "binding_2548_median_pct": a4["binding_2548_median_pct"],
        "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"],
        "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"],
        "qbeta_1013_unified_median_pct": a4["qbeta_1013_unified_median_pct"],
        "signed_median_dB_MeV": {"A57-150": band(57, 150), "A151-208": band(151, 208), "A>208": band(209, 999), "A>=151": band(151, 999)},
-       "three_term_residual_vol_surf_asym": [float(v) for v in c],
-       "three_term_rms_MeV": float(np.sqrt(((db - Xg @ c) ** 2).sum() / (len(db) - 3))),
-       "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())}}
+       "three_term_residual_vol_surf_asym": c,
+       "three_term_rms_MeV": mp.sqrt(mp.fsum(r * r for r in res3) / (len(db) - 3)),
+       "B_model_MeV_by_Z_N": {f"{z},{n}": b for (z, n), b in sorted(H["bmap"].items())}}
 # Addendum 1 (D1): per-term medians by band and single-term scale diagnostics (no scale is used anywhere).
 TERMS = ("vol", "surf", "curv", "sym", "shell", "deform", "octupole", "pairing", "pauli", "coulomb")
-brow = [(a, d, {k: float(v) for k, v in H["parts"][(z, n)].items()}) for a, d, z, n in rows
+brow = [(a, d, {k: mp.mpf(v) for k, v in H["parts"][(z, n)].items()}) for a, d, z, n in rows
         if a >= 57 and cls(z, n) == "bulkFccHoneycomb"]
 bands = {"57-150": (57, 150), "151-208": (151, 208), ">208": (209, 999)}
-d1 = {"band_median_terms": {b: {t: st.median([pt[t] for a, _d, pt in brow if lo <= a <= hi]) for t in TERMS}
-                            | {"dB": st.median([_d for a, _d, pt in brow if lo <= a <= hi])} for b, (lo, hi) in bands.items()}}
-dvec = np.array([d for _a, d, _p in brow])
-avec = np.array([a for a, _d, _p in brow])
+d1 = {"band_median_terms": {b: {t: median([pt[t] for a, _d, pt in brow if lo <= a <= hi]) for t in TERMS}
+                            | {"dB": median([_d for a, _d, pt in brow if lo <= a <= hi])} for b, (lo, hi) in bands.items()}}
+dvec = [d for _a, d, _p in brow]
+avec = [a for a, _d, _p in brow]
 
 
 def band_rms(res):
-    meds = [np.median(res[(avec >= lo) & (avec <= hi)]) for lo, hi in bands.values()]
-    return float(np.sqrt(np.mean(np.square(meds))))
+    meds = [median([r for r, a in zip(res, avec) if lo <= a <= hi]) for lo, hi in bands.values()]
+    return mp.sqrt(mp.fsum(m * m for m in meds) / len(meds))
 
 
 single = {}
 for t in TERMS:
-    x = np.array([pt[t] for _a, _d, pt in brow])
-    if not np.any(x):
+    x = [pt[t] for _a, _d, pt in brow]
+    if not any(x):
         continue
-    k = float(x @ dvec / (x @ x))  # dB ~ k * T  =>  scale s = 1 - k removes it
-    single[t] = {"scale": 1 - k, "band_rms_before": band_rms(dvec), "band_rms_after": band_rms(dvec - k * x)}
-Xall = np.array([[pt[t] for t in TERMS if any(q[t] for _a, _d, q in brow)] for _a, _d, pt in brow])
-kall, *_ = np.linalg.lstsq(Xall, dvec, rcond=None)
+    k = mp.fsum(u * v for u, v in zip(x, dvec)) / mp.fsum(u * u for u in x)  # dB ~ k * T  =>  scale s = 1 - k removes it
+    single[t] = {"scale": 1 - k, "band_rms_before": band_rms(dvec),
+                 "band_rms_after": band_rms([dv - k * u for dv, u in zip(dvec, x)])}
+live = [t for t in TERMS if any(q[t] for _a, _d, q in brow)]
+kall, res_all = normal_solve([[pt[t] for _a, _d, pt in brow] for t in live], dvec)
 d1["single_term_scale"] = single
-d1["joint_scales"] = {t: 1 - float(k) for t, k in zip([t for t in TERMS if any(q[t] for _a, _d, q in brow)], kall)}
-d1["joint_band_rms_after"] = band_rms(dvec - Xall @ kall)
+d1["joint_scales"] = {t: 1 - k for t, k in zip(live, kall)}
+d1["joint_band_rms_after"] = band_rms(res_all)
 out["D1"] = d1
-(HERE / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
-print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=float))
+(HERE / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=lambda v: mp.nstr(v, 20)) + "\n")
+print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=lambda v: mp.nstr(v, 10)))

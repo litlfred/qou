@@ -107,3 +107,9 @@ v₀ = 2 u³ per site. Production weights; the O1 variant is a secondary column.
 * With a_surf^W below V1, arm W binds the heavy band *more* than V1. It fails the pass test (the heavy median halved).
 
 This arm derives a_surf; it does not, by itself, try to fix the excess, which D1 places in Coulomb and symmetry.
+
+## Addendum 3: exact arithmetic (owner, 2026-12-15, same ruling as PR 14430's "make exact"), methods only
+
+`score.py` no longer uses numpy, `statistics` or float64: the three-term residual and the D1 joint scales use the exact
+normal equations in mpmath (`mp.lu_solve` on the Gram matrix), and the medians are exact. `wulff.py` keys its facet
+normals by integers. No arm, prediction or pass criterion changes.

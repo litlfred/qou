@@ -101,7 +101,7 @@ def wulff_volume(sig):
             A += (cr.T * n_)[0] / 2
         A = abs(A)
         vol += h * A / 3
-        key = tuple(round(float(t), 3) for t in n_)
+        key = tuple(int(mp.nint(t * 1000)) for t in n_)  # normal to 3 decimals, as integers
         areas[key] = A
     return vol, len(verts), areas
 

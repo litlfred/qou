@@ -142,3 +142,9 @@ c = 2 and c = 3 agree to 12 figures, and the mid-plane density equals a_vol∞ t
 * **Verdict: no derivable volume repulsion.** The open volume piece (about 1.2 MeV per nucleon with the derived bulk)
   needs a new corpus object: a cell weight that depends on local density (coordination), or a derived split of the cell
   weights into kinetic and potential parts. It is recorded as open.
+
+## 8. Exact arithmetic (addendum 3)
+
+All seven score arms were rerun with `score.py` in exact mpmath arithmetic. Every number in sections 1–6 agrees with
+the float64 run to better than 10⁻³ relative, so no table here moves. `wulff.json` is identical.
+`scripts/nonexact-compute-audit.py --check` lists none of this probe's files.
