@@ -218,3 +218,23 @@ flagged. D2 is rerun on both.
 * The binding median is within ±0.2 points of WX (0.51 %) or WXF (0.70 %).
 * **Pass (the "fully derived" bar):** the binding median is below 1 % and every signed band is within ±15 MeV, for
   at least one of the two arms.
+
+## Addendum 8: Q_α by term (diagnostic D3), recommended option on the owner's next-step card, pushed before it runs
+
+Diagnostic only: nothing fitted, nothing fed back. It covers parents with A ≥ 100 whose α daughter (Z − 2, N − 2) is
+also a non-estimated AME2020 entry, and whose Q_AME > 0. Both Q-values use the same mass table:
+Q = B(Z−2, N−2) + B(⁴He) − B(Z, N).
+* The residual is r_α = Q_model − Q_AME. Report the median of r_α and of |r_α|/Q_AME per band (100–150, 151–208,
+  > 208).
+* Split the model Q into its producer parts: volume, surface, curvature, symmetry, shell, deformation, octupole,
+  pairing, Pauli and Coulomb, plus ⁴He's own model binding. Report the band medians of each part for P, W, WX and
+  WXL.
+
+**Predictions.**
+* The bulk change from P to W shifts the parent-to-daughter part of Q by 4Δa_vol − Δa_surf(A^(2/3) − (A − 4)^(2/3)),
+  with Δa_vol = +0.619 and Δa_surf = +2.433. That is about −1.4 MeV at A = 208, from volume and surface alone, plus
+  any change in ⁴He's model binding.
+* The W − P change in the median r_α is carried at least 80 % by the volume and surface parts together with the ⁴He
+  part.
+* From W to WX the Coulomb part changes the median r_α by under a third of the P → W change. So Q_α's loss is mainly
+  the derived volume and surface, not the Coulomb.
