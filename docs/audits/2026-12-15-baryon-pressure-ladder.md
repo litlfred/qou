@@ -3,7 +3,7 @@
 - **Date:** 2026-12-15
 - **Thread:** "Explore q phase transitions for BAO and little red dots". Owner: *"qou accounts for baryonnic accoustic flucaions in CMB --- look at q phase transitions for when q-IDP / q-pressue allows baryon to emerge. related calculations for JSWT little red dots"*, *"and the sound horizon"*, *"qIDP ---> q-ILP"*, *"keep pushing on BAO"*. Card taps: "Baryon-to-photon ratio η"; "Lean + audit note, draft PR".
 - **Lean:** [`QOU/MassTheory/BaryonPressureLadder.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BaryonPressureLadder.lean), sorry-free; `#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound`.
-- **Probes and preregistrations:** [`computations/probes/baryon_pressure_ladder/`](../../computations/probes/baryon_pressure_ladder/) (three rounds, each preregistered before it first ran; sympy exact, mpmath, exact rationals).
+- **Probes and preregistrations:** four rounds, each preregistered before it first ran, kept in the project files at `bao-lrd-2026-12-15/` (`PREREG*.md`, `bao_lrd_probe.py`, `bao_round2_probe.py`, `eta_count_probe.py`, `eta_ideal_gas_probe.py` and their `.out.txt`). They use mpmath root-finding and quadrature, which the non-exact-compute ratchet does not admit under `computations/`; every statement in §2 is proved in Lean and needs none of them.
 - **Builds on:** [`2026-11-28-nucleon-threshold-and-pair-window.md`](2026-11-28-nucleon-threshold-and-pair-window.md) (bean qou-jocz); `GammaGammaNucleonThreshold.lean`, `GammaGammaStageLadderAlg.lean`.
 
 Mathematics first. No measured value enters any statement in §2–§3; observations appear only in the sections marked *comparison*. No paper block changes.
