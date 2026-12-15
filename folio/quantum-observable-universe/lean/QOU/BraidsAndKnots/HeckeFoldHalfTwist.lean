@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.IwahoriHecke
+import HeckeTemperleyLieb.HeckeLanglandsDual
 
 /-!
 # The diagram fold of `H_{n+1}(q)` is conjugation by the half twist
@@ -17,7 +17,7 @@ this gives, for every algebra map `θ` with `θ σ_i = σ_{n-1-i}` (the diagram 
   `Δ · x = θ x · Δ`  for every `x ∈ H`               (`halfTwist_mul_eq_fold_mul`),
 
 over any commutative ring `K` and any `q`, with no inverse taken. When `q` is a unit
-`Δ` is a unit (`halfTwist_isUnit`), so `θ` is the inner automorphism `x ↦ Δ x Δ⁻¹`, and an
+`Δ` is a unit (`halfTwist_isUnit`), hence `θ` is the inner automorphism `x ↦ Δ x Δ⁻¹`, and an
 element is `θ`-fixed exactly when it commutes with `Δ` (`fold_fixed_iff_commute`).
 Also `Δ²` is central (`halfTwist_sq_commute`).
 
@@ -25,7 +25,7 @@ The same relation is proved on the Hecke tower as `garsideWord_mul_twGen` in
 `mass-endomorphism/markov-trace-hecke-functional.lean`; the proof here is that argument,
 stated for any braid family with the index bounds carried along.
 
--- Ref: [garside1969] Garside, "The braid group and other groups", Quart. J. Math. 20 (1969), Lemma 2
+-- Ref: [garside1969] Garside, "The braid group and other groups", Quart. J. Math. 20 (1969)
 -- Ref: [leitner2026] conj:type-b-folding-cpt
 -/
 
@@ -213,9 +213,11 @@ theorem halfTwist_mul_eq_fold_mul (θ : IwahoriHecke K q n →ₐ[K] IwahoriHeck
 
 /-- `Δ²` is central. -/
 theorem halfTwist_sq_commute (θ : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n)
-    (hθ : ∀ i, θ (σ K q n i) = σ K q n i.rev) (hinv : ∀ x, θ (θ x) = x)
-    (x : IwahoriHecke K q n) :
+    (hθ : ∀ i, θ (σ K q n i) = σ K q n i.rev) (x : IwahoriHecke K q n) :
     halfTwist K q n * halfTwist K q n * x = x * (halfTwist K q n * halfTwist K q n) := by
+  have hinv : ∀ y, θ (θ y) = y := by
+    have hc : θ.comp θ = AlgHom.id K _ := algHom_ext fun i => by simp [hθ, Fin.rev_rev]
+    exact fun y => congrArg (fun f : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n => f y) hc
   calc halfTwist K q n * halfTwist K q n * x
       = halfTwist K q n * (θ x * halfTwist K q n) := by
         rw [mul_assoc, halfTwist_mul_eq_fold_mul K q n θ hθ x]

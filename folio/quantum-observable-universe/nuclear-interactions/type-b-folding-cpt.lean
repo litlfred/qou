@@ -272,6 +272,10 @@ generators indexed from `0`), with `heckeFold_involutive`. Stable matter and ant
 the fixed and moved elements, `IsFoldStable` and `IsFoldMoved`, which are complementary by
 definition.
 
+The fold is conjugation by the half twist `Δ` (`halfTwist_mul_eq_heckeFold_mul`, from
+`QOU.BraidsAndKnots.HeckeFoldHalfTwist`), so stable matter is the centraliser of `Δ` when `q`
+is a unit (`isFoldStable_iff_commute_halfTwist`).
+
 The conjectural content of the block (that the fixed algebra is the type-`B` Hecke algebra of
 Lusztig's quasisplit weight function, and the C·P·T reading) is not stated: the corpus has no
 type-`B` Hecke algebra to compare with. The block's kind and prose are unchanged.
