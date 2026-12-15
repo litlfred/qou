@@ -134,3 +134,5 @@ Reconciled 30 un-noted rows against main 129211883: none completed or superseded
 12:40Z: q5pf done as audit PR #14598 (issue #14597): 40-site sample, D 13 / R 16 / L 11; CODATA-2018 alpha typed in 62 files. Lattice probe PR #14459 now carries the closed-form Wulff-limit comparison.
 
 12:10Z lean-foundations batch: 3 theme cards saved unposted (check clean) in milestone-drain-2026-12-15/batch-lean-foundations-cards; manager messaged. 4 beans completed, 2 noted. Chore PR: folio-assistant-sci #305. PR #14465 handed to merge steward.
+
+2026-12-15 round 2, Exposition batch (thread File and reconcile unfiled and exposition beans): all 237 un-noted rows were reconciled in round 1; z2pd, xbs1, lyni now completed on fresh evidence. PR #14603 (dangling Lean refs, x78p) handed to the steward.
