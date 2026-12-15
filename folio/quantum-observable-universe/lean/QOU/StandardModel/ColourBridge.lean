@@ -57,6 +57,12 @@ Proved here:
 * `ColourBridge.q_eq_one_of_e01_mem` — if the image of `Φ` contains the root vector `E₀₁`, the
   crossing field forces `q = 1`. This is `JimboClassicalLimit.primitive_commute_rCheckN_iff`
   read through the class. By the audit (§0, §8, §8.1) the class is a `q = 1` statement.
+* `ColourBridge.q_eq_one_of_lie_ne_zero` — the general form: a single nonzero bracket in `g`
+  forces `q = 1`, whatever the image of `Φ`. The ring-first core is
+  `offdiag_of_primDelta_commute_rCheckN` (over any `CommRing`, `q - 1` and `qi - 1` kill every
+  off-diagonal entry of a kernel whose primitive coproduct commutes with `Ř(q, qi)`) with
+  `smul_commutator_entry_eq_of_offdiag`; so at `q ≠ 1` every `g` with the bridge is abelian
+  (`ColourBridge.lie_eq_zero_of_ne_one`).
 * `colourBridge_gl3_one` — calibration: at `q = 1` the class is satisfiable, by `gl₃(K)` itself
   with `Φ = id`. So the class is not vacuous at the classical point.
 
@@ -85,13 +91,76 @@ theorem ColourBridge.q_eq_one_of_e01_mem {K : Type*} [Field K] {g : Type*} [LieR
     (x : g) (hx : Φ x = e01) : q = 1 :=
   ((primitive_commute_rCheckN_iff q q⁻¹).mp (hx ▸ hΦ x)).1
 
-/-- At `q = 1` Jimbo's crossing is the flip. -/
-private theorem rCheckN_one_inv_one {K : Type*} [Field K] :
-    rCheckN (d := 3) (1 : K) (1 : K)⁻¹ = Matrix.of fun a b => if a = b.swap then 1 else 0 := by
+/-- **Every off-diagonal entry is killed by `q - 1` and `qi - 1`.** If the primitive coproduct of a
+`3 × 3` kernel `x` commutes with Jimbo's crossing `Ř(q, qi)`, then `(q - 1) x_ab = 0` and
+`(qi - 1) x_ab = 0` for every `a ≠ b`. The `((a,a),(b,a))` and `((a,a),(a,b))` entries of the
+commutator carry these factors; `comm_entry_q`, `comm_entry_qi` are the case `x = E₀₁`. -/
+theorem offdiag_of_primDelta_commute_rCheckN {R : Type*} [CommRing R] (q qi : R)
+    (x : Fin 3 → Fin 3 → R)
+    (h : rCheckN q qi * primDelta x = primDelta x * rCheckN q qi) (a b : Fin 3) (hab : a ≠ b) :
+    (q - 1) * x a b = 0 ∧ (qi - 1) * x a b = 0 := by
+  have e1 := congrArg (fun M => M (a, a) (b, a)) h
+  have e2 := congrArg (fun M => M (a, a) (a, b)) h
+  fin_cases a <;> fin_cases b <;> simp at hab <;>
+  simp [mul_apply, Fintype.sum_prod_type, Fin.sum_univ_three, primDelta,
+    rCheckN_apply, Prod.ext_iff] at e1 e2 <;>
+  simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+  constructor <;> first
+    | linear_combination e1 | linear_combination -e1
+    | linear_combination e2
+
+/-- **Kernels whose off-diagonal part is killed by `c` commute up to `c`.** Each term
+`X_ak Y_kb - Y_ak X_kb` of the commutator has an off-diagonal factor, or is `X_aa Y_aa - Y_aa X_aa`. -/
+theorem smul_commutator_entry_eq_of_offdiag {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
+    [DecidableEq ι] (c : R) (X Y : ι → ι → R)
+    (hX : ∀ a b, a ≠ b → c * X a b = 0) (hY : ∀ a b, a ≠ b → c * Y a b = 0) (a b : ι) :
+    c * ∑ k, X a k * Y k b = c * ∑ k, Y a k * X k b := by
+  rw [← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib, Finset.mul_sum]
+  refine Finset.sum_eq_zero fun k _ => ?_
+  by_cases hak : a = k
+  · subst hak
+    by_cases hab : a = b
+    · subst hab; ring
+    · linear_combination X a a * hY a b hab - Y a a * hX a b hab
+  · linear_combination Y k b * hX a k hak - X k b * hY a k hak
+
+section QOneObstruction
+
+variable {K : Type*} [Field K] {g : Type*} [LieRing g] [LieAlgebra K g] {q : K}
+  [hb : ColourBridge K g q]
+include hb
+
+/-- **The crossing field kills `(q - 1)` times every bracket.** Each image matrix has its
+off-diagonal part killed by `q - 1`, so `(q - 1)` times a commutator of image matrices vanishes, and
+injectivity of `Φ` pulls this back to `g`. -/
+theorem ColourBridge.smul_lie_eq_zero (x y : g) : (q - 1) • ⁅x, y⁆ = 0 := by
+  obtain ⟨Φ, hinj, hΦ⟩ := hb.bridge
+  apply hinj
+  rw [LieHom.map_smul, LieHom.map_lie, LieHom.map_zero, Ring.lie_def]
+  ext a b
+  simp only [smul_apply, sub_apply, mul_apply, zero_apply, smul_eq_mul, mul_sub]
+  exact sub_eq_zero.mpr (smul_commutator_entry_eq_of_offdiag _ _ _
+    (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q q⁻¹ _ (hΦ x) a b hab).1)
+    (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q q⁻¹ _ (hΦ y) a b hab).1) a b)
+
+/-- **At `q ≠ 1` the colour algebra is abelian.** -/
+theorem ColourBridge.lie_eq_zero_of_ne_one (hq : q ≠ 1) (x y : g) : ⁅x, y⁆ = 0 :=
+  (smul_eq_zero.mp (ColourBridge.smul_lie_eq_zero x y)).resolve_left (sub_ne_zero.mpr hq)
+
+/-- **The `q = 1` obstruction.** One nonzero bracket in `g` forces `q = 1`. The intended colour
+algebra `su3 e ⊗ ℚ(i)` is not abelian, so the class holds for it at `q = 1` or not at all. -/
+theorem ColourBridge.q_eq_one_of_lie_ne_zero {x y : g} (hxy : ⁅x, y⁆ ≠ 0) : q = 1 :=
+  sub_eq_zero.mp ((smul_eq_zero.mp (ColourBridge.smul_lie_eq_zero x y)).resolve_right hxy)
+
+end QOneObstruction
+
+/-- At `q = qi = 1` Jimbo's crossing is the flip (over any commutative ring). -/
+private theorem rCheckN_one_one_flip {R : Type*} [CommRing R] :
+    rCheckN (d := 3) (1 : R) 1 = Matrix.of fun a b => if a = b.swap then 1 else 0 := by
   ext a b
   rcases a with ⟨a1, a2⟩
   rcases b with ⟨b1, b2⟩
-  simp only [rCheckN_apply, inv_one, sub_self, Matrix.of_apply, Prod.swap_prod_mk, Prod.ext_iff]
+  simp only [rCheckN_apply, sub_self, Matrix.of_apply, Prod.swap_prod_mk, Prod.ext_iff]
   by_cases h1 : a1 = b1 <;> by_cases h2 : a2 = b2 <;> by_cases h3 : b1 = b2 <;>
     by_cases h4 : b1 < b2 <;> simp_all
 
@@ -99,7 +168,7 @@ private theorem rCheckN_one_inv_one {K : Type*} [Field K] :
 theorem colourBridge_gl3_one (K : Type*) [Field K] :
     ColourBridge K (Matrix (Fin 3) (Fin 3) K) 1 := by
   refine ⟨⟨LieHom.id, Function.injective_id, fun x => ?_⟩⟩
-  rw [rCheckN_one_inv_one]
+  rw [inv_one, rCheckN_one_one_flip]
   ext ⟨a1, a2⟩ ⟨b1, b2⟩
   simp only [Matrix.mul_apply, Matrix.of_apply, Fintype.sum_prod_type, primDelta,
     Prod.swap_prod_mk, Prod.ext_iff, LieHom.coe_id, id_eq]
