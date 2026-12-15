@@ -851,6 +851,34 @@
     "URL": "https://doi.org/10.1007/BF02099431"
   },
   {
+    "id": "alekseevsky-guha1996",
+    "type": "article-journal",
+    "title": "On decomposability of Nambu-Poisson tensor",
+    "author": [
+      {
+        "family": "Alekseevsky",
+        "given": "Dmitri"
+      },
+      {
+        "family": "Guha",
+        "given": "Partha"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Acta Mathematica Universitatis Comenianae",
+    "volume": "65",
+    "issue": "1",
+    "page": "1-9",
+    "URL": "https://emis.univie.ac.at/journals/AMUC/_vol-65/_no_1/_aleksee/alekseev.html",
+    "note": "Added 2026-12-15 for the corrected Lemma 3.6 of fothleitner2003 (decomposability of Nambu-Poisson tensors of order at least 3). Bibliographic data from the publisher's listing; review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "aleksejevs-barkanova-2013",
     "type": "paper-conference",
     "title": "Hadron Structure in Chiral Perturbation Theory",
@@ -2001,6 +2029,26 @@
     "page": "789-808",
     "DOI": "10.2969/jmsj/04840789",
     "URL": "https://doi.org/10.2969/jmsj/04840789"
+  },
+  {
+    "id": "ariki2007finite",
+    "type": "article",
+    "title": "Finite dimensional Hecke algebras",
+    "author": [
+      {
+        "family": "Ariki",
+        "given": "Susumu"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/0708.0446",
+    "number": "arXiv:0708.0446"
   },
   {
     "id": "arinkin-gaitsgory2015",
@@ -22053,6 +22101,37 @@
     "DOI": "10.2307/2946626"
   },
   {
+    "id": "freedman-larsen-wang2002",
+    "type": "article-journal",
+    "title": "The two-eigenvalue problem and density of Jones representation of braid groups",
+    "author": [
+      {
+        "family": "Freedman",
+        "given": "Michael H."
+      },
+      {
+        "family": "Larsen",
+        "given": "Michael J."
+      },
+      {
+        "family": "Wang",
+        "given": "Zhenghan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "228",
+    "page": "177-199",
+    "DOI": "10.1007/s002200200636",
+    "URL": "https://doi.org/10.1007/s002200200636"
+  },
+  {
     "id": "frenkel-reshetikhin1998",
     "type": "article-journal",
     "title": "Deformations of W-algebras associated to simple Lie algebras",
@@ -24558,6 +24637,28 @@
     "page": "95-128",
     "DOI": "10.1016/j.jpaa.2003.12.011",
     "URL": "https://arxiv.org/abs/math/0211450"
+  },
+  {
+    "id": "gautheron1996",
+    "type": "article-journal",
+    "title": "Some remarks concerning Nambu mechanics",
+    "author": [
+      {
+        "family": "Gautheron",
+        "given": "Philippe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Letters in Mathematical Physics",
+    "volume": "37",
+    "page": "103-116",
+    "note": "Added 2026-12-15 for the corrected Lemma 3.6 of fothleitner2003 (decomposability of Nambu-Poisson tensors of order at least 3). Bibliographic data from the publisher's listing; review status stays unreviewed until a human validates it."
   },
   {
     "id": "gauthier2019",
@@ -27285,6 +27386,26 @@
     },
     "container-title": "arXiv preprint",
     "URL": "https://arxiv.org/abs/1701.01717"
+  },
+  {
+    "id": "grojnowski1999",
+    "type": "article",
+    "title": "Affine sl_p controls the representation theory of the symmetric group and related Hecke algebras",
+    "author": [
+      {
+        "family": "Grojnowski",
+        "given": "Ian"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/9907129",
+    "number": "arXiv:math/9907129"
   },
   {
     "id": "gromada2020-thesis",

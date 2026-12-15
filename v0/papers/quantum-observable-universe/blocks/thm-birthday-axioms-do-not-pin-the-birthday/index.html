@@ -74,8 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-birthday-axioms-do-not-pin-the-birthday</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:birthday-axioms-do-not-pin-the-birthday">en/quantum-observable-universe/#thm:birthday-axioms-do-not-pin-the-birthday</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem</span> <strong>The six birthday axioms admit a two-valued model, so they bound birthday only from above.</strong></p>
-<h2>The six birthday axioms constrain only from above</h2>
+<p><span class="fa-block-kind">Theorem D.23</span> <strong>The six birthday axioms admit a two-valued model, so they bound birthday only from above.</strong> <strong>The six birthday axioms constrain only from above</strong></p>
 <p>The appendix's surreal carrier axiomatises a birthday function by six conditions. Attempting to realise them on the hyperreals exposed what they do and do not say.</p>
 <p>The two-valued function</p>
 <pre><code class="language-math math-display">  \mathrm{birthday}_{\flat}(x) \;=\; \begin{cases} 0 &#x26; x = 0 \\ 1 &#x26; x \neq 0 \end{cases}</code></pre>
@@ -84,21 +83,21 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>No lower bound on birthday is derivable from these axioms.</strong> Any statement <code class="language-math math-inline">\mathrm{birthday}(x) \ge f(x)</code> with <code class="language-math math-inline">f</code> unbounded is refuted by the flat model.</p>
 </blockquote>
 <p>Upper bounds are untouched, which is exactly why the bounds actually proved in the appendix survive — they are all upper bounds, and correspondingly weak.</p>
-<h2>The gap in one pair of statements</h2>
+<p><strong>The gap in one pair of statements</strong></p>
 <p>For the naturals the asymmetry becomes concrete. One half is <strong>already a theorem</strong> from the existing axioms, by induction on the unit and the additivity bound:</p>
 <pre><code class="language-math math-display">  \mathrm{birthday}\bigl((n : \mathbb{N})\bigr) \;\le\; n .</code></pre>
 <p>Nothing supplies the matching <code class="language-math math-inline">\ge</code>, and by the flat model nothing can. So the missing content is not a missing proof but a missing axiom, and it is a single equation:</p>
 <pre><code class="language-math math-display">  \mathrm{birthday}\bigl((n : \mathbb{N})\bigr) \;=\; n .</code></pre>
-<h2>Why this is a mixin and not a repair of the axioms</h2>
+<p><strong>Why this is a mixin and not a repair of the axioms</strong></p>
 <p>Strengthening the carrier itself would touch every user of it, most of which never mention birthdays at all. Adding the equation as an <strong>opt-in mixin</strong> instead makes the dependency visible in the hypotheses of anything that needs genuine birthday content, and leaves the birthday-free theory — the standard-part and limit-transfer results in particular — exactly where it was. The appendix already uses this pattern elsewhere for the blow-up structure.</p>
 <p>Combined with the inequality above, the mixin pins <code class="language-math math-inline">\mathrm{birthday}(n)</code> exactly. It supplies only the missing half.</p>
-<h2>The independence is a theorem</h2>
+<p><strong>The independence is a theorem</strong></p>
 <p>The flat model fails the mixin at <code class="language-math math-inline">n = 2</code>: two is nonzero, so <code class="language-math math-inline">\mathrm{birthday}_{\flat}(2) = 1 \neq 2</code>. Since the flat model <em>does</em> satisfy all six original axioms, this is a proof that</p>
 <blockquote>
 <p>the mixin is <strong>not derivable</strong> from them — the six axioms are satisfiable together with the <em>negation</em> of the added equation.</p>
 </blockquote>
 <p>An earlier form of this claim asserted that adding the matching <code class="language-math math-inline">\ge</code> "would kill the flat model outright". That assertion is now checked rather than asserted.</p>
-<h2>⚠ What is not claimed</h2>
+<p><strong>⚠ What is not claimed</strong></p>
 <p>That the mixin is <strong>sufficient</strong> to characterise Conway's birthday. It rules out <em>the flat model</em>; it does not rule out every degenerate model, and whether the strengthened axiom set is categorical is open and untouched here.</p>
 <p>Nor does any of this bear on the appendix's standard-part theory, which never mentions birthdays — a point worth keeping separate, because the limit-transfer results are sometimes read as needing the surreal carrier when they need only its birthday-free part.</p>
 </div>

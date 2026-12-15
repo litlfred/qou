@@ -74,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-gram-weighted-qvalue</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:gram-weighted-qvalue">en/quantum-observable-universe/#rem:gram-weighted-qvalue</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Gram-weighted <code class="language-math math-inline">\mathcal{Q}_q</code>-value from Frobenius norm of conversion channels.</strong></p>
+<p><span class="fa-block-kind">Remark II.9.110</span> <strong>Gram-weighted <code class="language-math math-inline">\mathcal{Q}_q</code>-value from Frobenius norm of conversion channels.</strong></p>
 <blockquote>
 <p><strong>Scope.</strong> Three auxiliary properties below are stated as open hypotheses: that <code class="language-math math-inline">\Delta_k > 0</code>, that the Gram weights favour boundary neutrons, and that <code class="language-math math-inline">G</code> is indefinite. Treat them as open.</p>
 </blockquote>
@@ -123,14 +123,14 @@ addEventListener("DOMContentLoaded", () => {
 \end{equation}" loading="lazy"></div>
 <p><em>where <code class="language-math math-inline">\lVert \cdot \rVert_F</code> is the Frobenius norm induced by the Gram matrix.</em></p>
 <p><strong>Inputs.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> mass <code class="language-math math-inline">m_e</code>. There are no other parameters.</p>
-<h2>Structure of the formula</h2>
+<p><strong>Structure of the formula</strong></p>
 <p>The <code class="language-math math-inline">Q</code>-value contains three factors:</p>
 <ul>
 <li><strong><code class="language-math math-inline">\Delta_k</code></strong> (NF reduction cost). This measures how much algebraic complexity the nucleus sheds when neutron <code class="language-math math-inline">k</code> converts. The daughter has fewer <code class="language-math math-inline">nn</code> crossings. The claim <code class="language-math math-inline">\lVert \mathcal{G}_{\mathrm{dau}}^{(k)} \rVert_1 &#x3C; \lVert \mathcal{G}_{\mathrm{par}} \rVert_1</code>, hence <code class="language-math math-inline">\Delta_k > 0</code>, is expected; pending.</li>
 <li><strong><code class="language-math math-inline">w_k^G</code></strong> (Gram weight). The Frobenius norm of <code class="language-math math-inline">\delta_k</code> measures how far the parent sits from each daughter. Boundary neutrons produce larger <code class="language-math math-inline">\lVert \delta_k \rVert_F</code> than interior neutrons. This gives them higher weight. The weights sum to <code class="language-math math-inline">1</code>.</li>
 <li><strong><code class="language-math math-inline">N</code></strong> (neutron count). This is the coherent sum over all conversion channels.</li>
 </ul>
-<h2>Non-uniformity of the Gram weight</h2>
+<p><strong>Non-uniformity of the Gram weight</strong></p>
 <p>The Gram matrix <code class="language-math math-inline">G</code> on <code class="language-math math-inline">H_A(q)</code> is symmetric but not positive definite. It possesses both positive and negative eigenvalues. Each difference element <code class="language-math math-inline">\delta_k</code> projects onto both the positive and negative eigenspaces of <code class="language-math math-inline">G</code>. Neutrons deep in the interior of the neutron shell have <code class="language-math math-inline">\delta_k</code> dominated by the negative eigenspace. This suppresses their Frobenius norm. Boundary neutrons have more balanced projections, yielding larger <code class="language-math math-inline">\lVert \delta_k \rVert_F</code>. This demonstrates the adjoint character of the Frobenius algebra. The matrix <code class="language-math math-inline">G</code> acts as an averaging operator over the representation. It suppresses interior conversion channels and enhances boundary ones.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">

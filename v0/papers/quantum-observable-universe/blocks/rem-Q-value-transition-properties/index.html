@@ -77,10 +77,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-Q-value-transition-properties</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:Q-value-transition-properties">en/quantum-observable-universe/#rem:Q-value-transition-properties</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Crossing-level decomposition, the <code class="language-math math-inline">q</code>-anomaly, and non-conservation of <code class="language-math math-inline">\mathcal{Q}_q</code>.</strong> This section develops the <code class="language-math math-inline">Q</code>-value of a nuclear transition. It analyses its precision behaviour, crossing-level decomposition, <code class="language-math math-inline">q</code>-anomaly, and the non-conservation of <code class="language-math math-inline">q</code>-momentum. The <code class="language-math math-inline">q</code>-anomaly breaks classical energy conservation.</p>
+<p><span class="fa-block-kind">Remark III.1.7</span> <strong>Crossing-level decomposition, the <code class="language-math math-inline">q</code>-anomaly, and non-conservation of <code class="language-math math-inline">\mathcal{Q}_q</code>.</strong> This section develops the <code class="language-math math-inline">Q</code>-value of a nuclear transition. It analyses its precision behaviour, crossing-level decomposition, <code class="language-math math-inline">q</code>-anomaly, and the non-conservation of <code class="language-math math-inline">q</code>-momentum. The <code class="language-math math-inline">q</code>-anomaly breaks classical energy conservation.</p>
 <p>This definition is consistent with mass accuracy. If <code class="language-math math-inline">|\Delta M/M| \approx 0.002\%</code>, then <code class="language-math math-inline">Q</code>-values for transitions with <code class="language-math math-inline">Q \gg \Delta M</code> inherit the same precision. For transitions with small <code class="language-math math-inline">Q</code> (e.g. <code class="language-math math-inline">{}^3\mathrm{H} \to {}^3\mathrm{He}</code>, <code class="language-math math-inline">Q = 18.6</code> keV), catastrophic cancellation amplifies the mass error: <code class="language-math math-inline">\delta Q/Q \approx (M/Q) \times (\delta M/M)</code>.</p>
 <p>At <code class="language-math math-inline">k = 11</code>: <code class="language-math math-inline">Q(n \to {}^1\mathrm{H}) = 0.782</code> MeV (<code class="language-math math-inline">0.00\%</code>), <code class="language-math math-inline">Q({}^3\mathrm{H} \to {}^3\mathrm{He}) = 0.01823</code> MeV (<code class="language-math math-inline">-2.1\%</code>).</p>
-<h2>Crossing-level decomposition</h2>
+<p><strong>Crossing-level decomposition</strong></p>
 <p>The parent normal form <code class="language-math math-inline">\mathcal{N}(p,n)</code> and daughter normal form <code class="language-math math-inline">\mathcal{N}(p+1, n-1)</code> differ at exactly <code class="language-math math-inline">|\delta p|</code> crossings. These are the quarks of the converting nucleon. At each changed crossing:</p>
 <pre><code class="language-math math-display">  \Delta \mathfrak{E}_\times
   = 
@@ -92,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
   \sum_{\text{changed crossings}} \Delta \mathfrak{E}_\times
   -  \mathfrak{S}_q(e).</code></pre>
 <p>The unknot has trivial action. Drop <code class="language-math math-inline">\mathfrak{S}_q(\nu^{\sigma}) = 0</code>.</p>
-<h2>Classical limit and the <code class="language-math math-inline">q</code>-anomaly</h2>
+<p><strong>Classical limit and the <code class="language-math math-inline">q</code>-anomaly</strong></p>
 <p><strong>Warning.</strong> Classical energy conservation is not assumed.</p>
 <p>In classical physics, conservation of energy defines the <code class="language-math math-inline">Q</code>-value:</p>
 <pre><code class="language-math math-display">  Q_{\mathrm{classical}}
@@ -112,7 +112,7 @@ addEventListener("DOMContentLoaded", () => {
   - 
   (T_e + T_{\nu^{\sigma}} + T_{\mathrm{recoil}}).</code></pre>
 <p>This anomaly is a genuine physical effect of the <code class="language-math math-inline">q</code>-deformation. It does not vanish in general.</p>
-<h2>Structure of the <code class="language-math math-inline">q</code>-anomaly</h2>
+<p><strong>Structure of the <code class="language-math math-inline">q</code>-anomaly</strong></p>
 <p>The <code class="language-math math-inline">q</code>-anomaly arises from the non-commutativity of the Iwahori--Hecke algebra. The Skein crossing change converts one quark. The re-reduction to Gröbner--Shirshov normal form introduces R2 moves <code class="language-math math-inline">T^2 = (q - q^{-1})T + 1</code>. Each R2 move shifts the local <code class="language-math math-inline">q</code>-environment:</p>
 <pre><code class="language-math math-display">  q_{\mathrm{eff}} \mapsto q_{\mathrm{eff}} + \Delta q,</code></pre>
 <p>where <code class="language-math math-inline">\Delta q \propto \hbar_q^2 = (1 - q^{-1})^2</code>.</p>
@@ -128,7 +128,7 @@ addEventListener("DOMContentLoaded", () => {
   \underbrace{\frac{\partial \mathfrak{S}_q}{\partial q} \cdot \Delta q_{\mathrm{eff}}}_{\delta_q \text{ (q-anomaly)}}.</code></pre>
 <p><strong>At <code class="language-math math-inline">q = 1</code>:</strong> <code class="language-math math-inline">\delta_q = 0</code> and <code class="language-math math-inline">Q \to Q_{\mathrm{classical}}</code>. Classical conservation is restored.</p>
 <p><strong>At the aether parameter <code class="language-math math-inline">q</code>:</strong> <code class="language-math math-inline">\delta_q \neq 0</code>. For tritium (<code class="language-math math-inline">A = 3</code>), <code class="language-math math-inline">\Delta q_{\mathrm{eff}} = 2/9 \cdot \hbar_q^2 \approx 0.0022</code>. This gives a correction <code class="language-math math-inline">\delta_q / Q \sim 5\%</code>. This correction brings the tritium half-life prediction from 13 yr to 12.4 yr (observed 12.32 yr).</p>
-<h2><code class="language-math math-inline">Q</code> is not conserved</h2>
+<p><strong><code class="language-math math-inline">Q</code> is not conserved</strong></p>
 <p>The <code class="language-math math-inline">q</code>-anomaly <code class="language-math math-inline">\delta_q</code> implies that <code class="language-math math-inline">Q</code> is not the sum of kinetic energies. The <code class="language-math math-inline">q</code>-deformation of the vacuum absorbs the missing energy. The effective aether parameter shifts from <code class="language-math math-inline">q</code> to <code class="language-math math-inline">q + \Delta q_{\mathrm{eff}}</code>.</p>
 <p>This is the <code class="language-math math-inline">q</code>-deformed quantum anomaly. The full categorical action <code class="language-math math-inline">\mathfrak{S}_q</code> of the entire system is the conserved quantity:</p>
 <pre><code class="language-math math-display">  \mathfrak{S}_q(\mathrm{par})
@@ -141,7 +141,7 @@ addEventListener("DOMContentLoaded", () => {
   + 
   \text{kinetic terms}.</code></pre>
 <p>Evaluate the daughter at the shifted <code class="language-math math-inline">q</code>. This is the <code class="language-math math-inline">q</code>-analogue of energy conservation.</p>
-<h2>Limits</h2>
+<p><strong>Limits</strong></p>
 <table>
 <thead>
 <tr>
@@ -172,7 +172,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<h2><code class="language-math math-inline">q</code>-Momentum</h2>
+<p><strong><code class="language-math math-inline">q</code>-Momentum</strong></p>
 <p>The <code class="language-math math-inline">q</code>-momentum satisfies a similar non-conservation. Classically:</p>
 <pre><code class="language-math math-display">  \vec{p}_{\mathrm{par}} = \vec{p}_{\mathrm{dau}} + \vec{p}_e + \vec{p}_{\nu^{\sigma}}.</code></pre>
 <p>In the <code class="language-math math-inline">q</code>-deformed case, the Iwahori--Hecke algebra non-commutativity implies:</p>

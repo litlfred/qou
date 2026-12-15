@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Frobenius antipode $S\\colon \\sigma \\leftrightarrow \\sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kl-bar-hecke-anti-involution",
     "papers/quantum-observable-universe/blocks/prop-chirality-dual-space-derivation",
     "papers/quantum-observable-universe/blocks/def-six-term-mass-expression"
   ],

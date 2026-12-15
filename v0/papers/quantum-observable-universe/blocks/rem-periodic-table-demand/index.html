@@ -75,14 +75,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-periodic-table-demand</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:periodic-table-demand">en/quantum-observable-universe/#rem:periodic-table-demand</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>The valley of stability is the demand-minimizing locus in <code class="language-math math-inline">(Z, N)</code>-space.</strong> <strong>Conjecture.</strong>
+<p><span class="fa-block-kind">Remark II.9.95</span> <strong>The valley of stability is the demand-minimizing locus in <code class="language-math math-inline">(Z, N)</code>-space.</strong> <strong>Conjecture.</strong>
 <em>For each mass number <code class="language-math math-inline">A = Z + N</code>, the experimentally observed stable isotope <code class="language-math math-inline">(Z_*, N_*)</code> is the unique minimizer of the demand magnitude:</em></p>
 <pre><code class="language-math math-display">  (Z_*, N_*)
   =
   \arg\min_{Z + N = A}
   |\mathrm{dem}(\mathcal{A}(Z, N))|</code></pre>
 <p><em>where <code class="language-math math-inline">\mathcal{A}(Z, N)</code> is the derived atom (<a href="../../../../../en/quantum-observable-universe/#def:derived-atom">derived atom</a>) and <code class="language-math math-inline">|\mathrm{dem}|</code> is the demand magnitude (<a href="../../../../../en/quantum-observable-universe/#prop:demand-stability">demand stability</a>).</em></p>
-<h2>Formal statement</h2>
+<p><strong>Formal statement</strong></p>
 <p>Let <code class="language-math math-inline">\mathcal{V} \subset \mathbb{Z}_{\geq 0}^2</code> be the set of pairs <code class="language-math math-inline">(Z, N)</code> such that <code class="language-math math-inline">\mathcal{A}(Z, N)</code> minimizes demand at fixed <code class="language-math math-inline">A</code>:</p>
 <pre><code class="language-math math-display">  \mathcal{V}
   =
@@ -95,14 +95,14 @@ addEventListener("DOMContentLoaded", () => {
     \text{ for all } Z' + N' = Z + N
   \right\}.</code></pre>
 <p><strong>Conjecture.</strong> <em><code class="language-math math-inline">\mathcal{V}</code> coincides with the experimentally observed valley of stability for all <code class="language-math math-inline">A \leq 238</code>.</em></p>
-<h2>Subsidiary conjectures</h2>
+<p><strong>Subsidiary conjectures</strong></p>
 <p><strong>(i) Magic numbers from demand closure.</strong>
 <em>The nuclear magic numbers <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> are the values of <code class="language-math math-inline">Z</code> (or <code class="language-math math-inline">N</code>) at which the nucleus <code class="language-math math-inline">\mathcal{N}(Z, N)</code> achieves demand closure <code class="language-math math-inline">\mathrm{dem}(\mathcal{N}) = \varnothing</code> for at least one value of the complementary quantum number.</em></p>
 <p><strong>(ii) Shell closure from electron demand.</strong>
 <em>The atomic noble gases (<code class="language-math math-inline">Z = 2, 10, 18, 36, 54, 86</code>) are the values of <code class="language-math math-inline">Z</code> at which the atom <code class="language-math math-inline">\mathcal{A}(Z, N_*)</code> achieves <code class="language-math math-inline">\mathrm{dem}(\mathcal{A}) = \varnothing</code> for the most abundant stable isotope <code class="language-math math-inline">N_*</code>.</em></p>
 <p><strong>(iii) Drip lines from Layer-2 binomial dissociation.</strong>
 <em>Microscopic braid reduction (<a href="../../../../../en/quantum-observable-universe/#prop:nuclear-groebner-reduction">Unique nuclear normal form via Gröbner reduction in <code class="language-math math-inline">H_n(q)</code></a>) terminates with a finite normal form for every braid word. The proton and neutron drip lines arise instead in the macroscopic toric layer (<a href="../../../../../en/quantum-observable-universe/#prop:nuclear-chamber-groebner-basis">Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck</a>): crossing the drip wall flips the binomial orientation <code class="language-math math-inline">x_{(Z, N \pm 1)} \to x_{(Z, N)} x_{p/n}</code>, so the normal form ceases to be a connected degree-<code class="language-math math-inline">1</code> nuclide monomial (<a href="../../../../../en/quantum-observable-universe/#def:lp-confined">LP-confined element of <code class="language-math math-inline">H_3(q)</code></a>) and reduces to a disconnected product <code class="language-math math-inline">x_{\mathrm{core}} x_{p/n}^k</code> (or exceeds the finite hole capacity <code class="language-math math-inline">u_s + w_s = C_s</code> of the active Mayer--Jensen shells).</em></p>
-<h2>Inductive verification</h2>
+<p><strong>Inductive verification</strong></p>
 <p>This conjecture is verified computationally by inductive Gröbner--Shirshov reduction (<a href="../../../../../en/quantum-observable-universe/#def:derived-atom">derived atom</a>). For each <code class="language-math math-inline">A</code>:</p>
 <ol>
 <li>Compute <code class="language-math math-inline">\mathcal{A}(Z, A - Z)</code> for all <code class="language-math math-inline">0 \leq Z \leq A</code>.</li>
@@ -110,7 +110,7 @@ addEventListener("DOMContentLoaded", () => {
 <li>Check that the minimizer matches the known stable isotope(s).</li>
 </ol>
 <p>The inductive reduction ensures polynomial scaling. Each new nucleon multiplies a bounded-size normal form element by a typed crossing and reduces. For <code class="language-math math-inline">A \leq 12</code>, this is computationally tractable. For <code class="language-math math-inline">A > 12</code>, the transfer matrix identities <code class="language-math math-inline">C_{pp}^2 = h_{\mathrm{A}} C_{pp} + \mathbf{1}</code> and <code class="language-math math-inline">C_{nn}^2 = h_{\mathrm{A}} C_{nn} + \mathbf{1}</code> compress the calculation.</p>
-<h2>Predicted vs observed for <code class="language-math math-inline">A \leq 4</code></h2>
+<p><strong>Predicted vs observed for <code class="language-math math-inline">A \leq 4</code></strong></p>
 <table>
 <thead>
 <tr>

@@ -62,7 +62,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:borromean-markov-trace-closed-form">en/quantum-observable-universe/#prf:borromean-markov-trace-closed-form</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of Borromean Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)</code>.</strong> The trace is computed directly in <code class="language-math math-inline">H_3(q)</code>: multiply the braid word out with the Hecke relation, apply the Markov trace to the resulting normal form, and then impose the Markov parameter. Everything is a polynomial identity until the very last step, where the relation defining <code class="language-math math-inline">z</code> turns <code class="language-math math-inline">(h^2 + 4)\,z(z - h)</code> into <code class="language-math math-inline">1</code>.</p>
-<h2>Multiplying out the braid</h2>
+<p><strong>Multiplying out the braid</strong></p>
 <p>In <code class="language-math math-inline">H_3(q)</code> the generators satisfy <code class="language-math math-inline">\sigma_i^2 = h\,\sigma_i + 1</code> with <code class="language-math math-inline">h = q - q^{-1}</code>, so <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - h</code>, and <code class="language-math math-inline">\mathrm{tr}_M</code> is the Markov trace with <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> and <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_2) = z\,\mathrm{tr}_M(x)</code> for <code class="language-math math-inline">x \in H_2(q)</code>. Write elements in the normal-form basis <code class="language-math math-inline">1, \sigma_1, \sigma_2, \sigma_2\sigma_1, \sigma_1\sigma_2, \sigma_1\sigma_2\sigma_1</code>, on which the trace takes the values <code class="language-math math-inline">1, z, z, z^2, z^2, hz^2 + z</code>.</p>
 <p>One factor <code class="language-math math-inline">\sigma_1^{-1}\sigma_2 = \sigma_1\sigma_2 - h\sigma_2</code> is already in normal form. Multiplying by a second factor and reducing every <code class="language-math math-inline">\sigma_i^2</code> with the Hecke relation gives</p>
 <pre><code class="language-math math-display">  (\sigma_1^{-1}\sigma_2)^2 = h^2 - h\,\sigma_1 + h^3\sigma_2 + \sigma_2\sigma_1 - h^2 \sigma_1\sigma_2,</code></pre>
@@ -70,13 +70,13 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \beta_{\mathrm{Bor}} = (\sigma_1^{-1}\sigma_2)^3
   = (1 - h^4) + h^3\sigma_1 - (h^5 + h^3)\sigma_2 - h^2\,\sigma_2\sigma_1 + (h^4 + h^2)\,\sigma_1\sigma_2 .</code></pre>
 <p>The longest word <code class="language-math math-inline">\sigma_1\sigma_2\sigma_1</code> does not occur: the cube of <code class="language-math math-inline">\sigma_1^{-1}\sigma_2</code> reduces entirely into words of length at most two.</p>
-<h2>Evaluating the trace</h2>
+<p><strong>Evaluating the trace</strong></p>
 <p>Applying the trace coefficient by coefficient,</p>
 <pre><code class="language-math math-display">  \mathrm{tr}_M(\beta_{\mathrm{Bor}})
   = (1 - h^4) + h^3 z - (h^5 + h^3) z - h^2 z^2 + (h^4 + h^2) z^2
   = 1 - h^4 - h^5 z + h^4 z^2 ,</code></pre>
 <p>for every value of the Markov parameter <code class="language-math math-inline">z</code>. In particular <code class="language-math math-inline">\mathrm{tr}_M(\beta_{\mathrm{Bor}}) - 1 = h^4\,(z^2 - hz - 1)</code>: there is no correction below order <code class="language-math math-inline">h^4</code>, whatever <code class="language-math math-inline">z</code> is.</p>
-<h2>Imposing the Markov parameter</h2>
+<p><strong>Imposing the Markov parameter</strong></p>
 <p>At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2 + 1)</code>, put <code class="language-math math-inline">s = q + q^{-1}</code>, so that <code class="language-math math-inline">s^2 = h^2 + 4</code>. Then <code class="language-math math-inline">s z = q^2</code> and <code class="language-math math-inline">s(z - h) = q^2 - (q + q^{-1})(q - q^{-1}) = q^{-2}</code>, and multiplying the two,</p>
 <pre><code class="language-math math-display">  (h^2 + 4)\, z (z - h) = s z \cdot s(z - h) = q^2 q^{-2} = 1 .</code></pre>
 <p>Multiplying the trace by <code class="language-math math-inline">h^2 + 4</code> and using this,</p>
@@ -85,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
   = (h^2 + 4)(1 - h^4) + h^4
   = 4 + h^2 - 3h^4 - h^6 ,</code></pre>
 <p>which is the closed form. <code class="language-math math-inline">\square</code></p>
-<h2>Remarks (not used in the proof)</h2>
+<p><strong>Remarks (not used in the proof)</strong></p>
 <p><strong>Cross-check with the Jones polynomial.</strong> The Jones polynomial of the Borromean rings is
 <span class="cite" data-keys="murasugi1996">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murasugi1996/">Murasugi 1996</a>]</span>:</p>
 <pre><code class="language-math math-display">  V(\mathcal{B}_3, t)

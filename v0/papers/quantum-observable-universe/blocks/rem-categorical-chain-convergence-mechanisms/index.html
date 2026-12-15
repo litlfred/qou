@@ -80,14 +80,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:categorical-chain-convergence-mechanisms">en/quantum-observable-universe/#rem:categorical-chain-convergence-mechanisms</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Convergence of <code class="language-math math-inline">\mathfrak{Q}_\beta^{\text{cat}}</code>'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation).</strong> <strong>Conditional on <a href="../../../../../en/quantum-observable-universe/#conj:archimedean-remainder-exponential-decay">exponential decay of the archimedean brane-tower truncation remainder</a>.</strong> <strong>Categorical-chain convergence: per-knot finite truncation + inter-knot linking-number locality.</strong></p>
+<p><span class="fa-block-kind">Remark II.6.158</span> <strong>Convergence of <code class="language-math math-inline">\mathfrak{Q}_\beta^{\text{cat}}</code>'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation).</strong> <strong>Conditional on <a href="../../../../../en/quantum-observable-universe/#conj:archimedean-remainder-exponential-decay">exponential decay of the archimedean brane-tower truncation remainder</a>.</strong> <strong>Categorical-chain convergence: per-knot finite truncation + inter-knot linking-number locality.</strong></p>
 <p>The categorical-derivation precision ladder <code class="language-math math-inline">\mathfrak{Q}_\beta^{\text{cat}}</code> is formally an <strong>infinite product</strong> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-habiro-ring">Habiro ring</a> (cyclotomic-Pochhammer completion of <code class="language-math math-inline">\mathbb{Z}[q]</code>). For any <strong>single isolated knot</strong>, this product reduces to a <strong>finite truncation</strong> at sub-CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> precision through two convergence mechanisms.</p>
-<h2>Mechanism 1: Per-knot c(K) brane-tower bound</h2>
+<p><strong>Mechanism 1: Per-knot c(K) brane-tower bound</strong></p>
 <p>Under the hypothesis named in the opening banner, the truncation residual at depth <code class="language-math math-inline">N</code> satisfies:</p>
 <pre><code class="language-math math-display">  \lvert R_N \rvert \;\le\; \frac{\hbar_q^{2(N+1)}}{1 - \hbar_q^2},</code></pre>
 <p>where <code class="language-math math-inline">\hbar_q = (q-1)/q</code>. At the aether <code class="language-math math-inline">q_0 \approx 1.110</code>, <code class="language-math math-inline">\hbar_q^2 \approx 9.8 \times 10^{-3}</code>, meaning each new rung tightens the prediction by approximately <code class="language-math math-inline">100\times</code> (see <a href="../../../../../en/quantum-observable-universe/#tbl:categorical-chain-convergence-mechanisms-table-data">Table</a>).</p>
 <p>The truncation depth this bound yields for free-neutron <code class="language-math math-inline">\beta</code>-decay at <code class="language-math math-inline">1\,\mathrm{ppb}</code> is evaluated immediately after the convergence table.</p>
-<h2>Mechanism 2: Inter-knot locality</h2>
+<p><strong>Mechanism 2: Inter-knot locality</strong></p>
 <p>For the <strong>full base-space sum</strong> over all atomic knots, split knot pairs contribute no cross terms. If <code class="language-math math-inline">K_1 \sqcup K_2</code> is a split pair, presented by braid words <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code> on disjoint blocks of strands separated by an unused generator, the split form of the <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-recursive-reducer">recursive reducer</a> gives the factorisation of the trace of <code class="language-math math-inline">\alpha \otimes \beta</code></p>
 <pre><code class="language-math math-display">  \mathrm{tr}_M(K_1 \sqcup K_2) \;=\; \mathrm{tr}_M(K_1) \cdot \mathrm{tr}_M(K_2) \quad (\text{split pair}).</code></pre>
 <p>Linking number zero is not enough: the Whitehead link has <code class="language-math math-inline">\mathrm{lk} = 0</code> and is not split, and its trace does not factorise. For split pairs the categorical-chain contributions are additive in <code class="language-math math-inline">\log \mathfrak{Q}_\beta^{\text{cat}}</code>:</p>
@@ -98,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
    \log \mathfrak{Q}_\beta^{\text{cat}}(K_2)
    .</code></pre>
 <p>Cross-coupling correction terms enter only for pairs that are not split.</p>
-<h2>Combined picture</h2>
+<p><strong>Combined picture</strong></p>
 <p>For a dense aether with numerous atomic-knot configurations, the full prediction factorises:</p>
 <pre><code class="language-math math-display">\boxed{
   \mathfrak{Q}_\beta^{\text{cat,full}}
@@ -110,14 +110,14 @@ addEventListener("DOMContentLoaded", () => {
      (\text{cross-coupling factor}_{ij}).
 }</code></pre>
 <p>Here a linked cluster is a component of the relation "not split". The inner product (per linked cluster) is finite via Mechanism 1, while the outer product is finite when most pairs are split.</p>
-<h2>Mechanism in the QOU framework</h2>
+<p><strong>Mechanism in the QOU framework</strong></p>
 <p>This constitutes the categorical analog of asymptotic freedom:</p>
 <ul>
 <li>At high aether density (small <code class="language-math math-inline">\hbar_q</code>), the per-knot tower truncates sharply.</li>
 <li>At wide spatial dilution (most <code class="language-math math-inline">K_i, K_j</code> pairs split), the inter-knot coupling vanishes.</li>
 </ul>
 <p>Both limits converge a formally-infinite Habiro-ring element to a finite-precision real-valued prediction.</p>
-<h2>Pre-archimedean home</h2>
+<p><strong>Pre-archimedean home</strong></p>
 <p>In the Habiro ring <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}_{\text{Hab}}</code>:</p>
 <ul>
 <li>Each <code class="language-math math-inline">F_k = 1 + c_k \cdot b^k \cdot \hbar_q^{2k}</code> constructs a Pochhammer-graded element at depth <code class="language-math math-inline">k</code>.</li>

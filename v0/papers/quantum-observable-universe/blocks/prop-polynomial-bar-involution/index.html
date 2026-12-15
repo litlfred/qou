@@ -84,18 +84,18 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>every odd-degree monomial <code class="language-math math-inline">X^{2n+1}</code> is <strong>bar-anti-symmetric</strong>;</em></li>
 <li><em>the bar-symmetric subring contains <code class="language-math math-inline">R[X^2]</code>, and equals it when <code class="language-math math-inline">2</code> is not a zero divisor in <code class="language-math math-inline">R</code>. Over <code class="language-math math-inline">\mathbb{F}_2</code> the inclusion is strict, since <code class="language-math math-inline">X = -X</code> there.</em></li>
 </ul>
-<h2>Categorical role</h2>
+<p><strong>Categorical role</strong></p>
 <p>This is the canonical non-trivial bar-involution in QOU. It provides a concrete categorical setting where the polynomial indeterminate <code class="language-math math-inline">X</code> plays the role of the bar-anti-symmetric Hecke skein</p>
 <pre><code class="language-math math-display">h \;=\; q - q^{-1},</code></pre>
 <p>with the correct bar-action <code class="language-math math-inline">h \mapsto -h</code> matching the general definition (<a href="../../../../../en/quantum-observable-universe/#def:bar-involution">Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections</a>).</p>
 <p>The work is in <code class="language-math math-inline">R[X]</code> rather than directly with the Hecke skein for three reasons. First, algebraic decidability: the substitution identities for polynomial composition give the four ring-involution axioms directly. Second, no analysis is needed: unlike <code class="language-math math-inline">\mathbb{C}</code> with conjugation, the bar map is defined by formal substitution. Third, concrete bar-symmetric subring identification: when <code class="language-math math-inline">2</code> is not a zero divisor in <code class="language-math math-inline">R</code>, the bar-symmetric subring is exactly <code class="language-math math-inline">R[X^2]</code>, providing a concrete model of "<code class="language-math math-inline">P_{\mathrm{avg}}</code> kills odd powers".</p>
-<h2>Proved identities</h2>
+<p><strong>Proved identities</strong></p>
 <p>The identities established for the polynomial bar are collected in <a href="../../../../../en/quantum-observable-universe/#tbl:polynomial-bar-involution-table-data">Table</a>. All proofs use only the substitution identities for polynomial composition.</p>
-<h2>Connection to the three-layer synthesis</h2>
+<p><strong>Connection to the three-layer synthesis</strong></p>
 <p>In the bar-symmetric three-layer synthesis, the universal kernel is bar-anti-symmetric. The polynomial indeterminate <code class="language-math math-inline">X</code> is the canonical such kernel. The series, phase, and gain layers are all even-power polynomials in <code class="language-math math-inline">X</code>, hence in <code class="language-math math-inline">R[X^2]</code>. Each layer functor is concretely realised as a bar-Hecke functor on <code class="language-math math-inline">R[X]</code> sending bar-anti-symmetric inputs to bar-symmetric outputs. The data of the synthesis become explicit elements of <code class="language-math math-inline">R[X^2]</code>.</p>
-<h2>Proofs</h2>
+<p><strong>Proofs</strong></p>
 <p>The core bar-involution proofs use only the four ring-involution axioms plus the substitution identities for polynomial composition.</p>
-<h3>Core bar-involution axioms</h3>
+<p><strong>Core bar-involution axioms</strong></p>
 <p><code class="language-math math-inline">\overline X = -X</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">

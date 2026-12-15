@@ -73,11 +73,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Worked examples (light nuclei).</strong></p>
 <p>These examples work the complete <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> computation for small nuclei by hand. The light nuclei are small enough that the abstract construction can be verified by eye. Walking through them makes the <code class="language-math math-inline">\binom{A}{2}</code> cost concrete: one transfer-matrix multiplication per nucleon pair.</p>
 <p>Throughout these symbolic formulas, <code class="language-math math-inline">z = q^3/(q^2+1) = q^2/[2]_q</code> denotes the Markov trace weight (<code class="language-math math-inline">z(q_0^{(p)}) \approx 0.612688</code>). Because both <code class="language-math math-inline">z(q)</code> and the transfer matrices <code class="language-math math-inline">T(c, d) \in \mathrm{M}_2(\mathbb{Z}[\tfrac{1}{2}][q^{\pm 1}])</code> are rational functions of integer powers of <code class="language-math math-inline">q</code>, every factor <code class="language-math math-inline">\hat{V}_i(q)</code> and nuclear Skein polynomial <code class="language-math math-inline">P_{\mathcal{N}}(q)</code> lies in <code class="language-math math-inline">\mathbb{Q}(q)</code> with no half-integer powers <code class="language-math math-inline">q^{1/2}</code>.</p>
-<h2>Example 1: Hydrogen (<code class="language-math math-inline">A = 1</code>, <code class="language-math math-inline">Z = 1</code>)</h2>
+<p><strong>Example 1: Hydrogen (<code class="language-math math-inline">A = 1</code>, <code class="language-math math-inline">Z = 1</code>)</strong></p>
 <p>Hydrogen fixes the empty-product convention. With one proton there are no nucleon pairs, hence zero generators and zero transfer matrix multiplications.</p>
 <pre><code class="language-math math-display">  P_{{}^1\mathrm{H}}(q) = 1 \quad\text{(empty product)}</code></pre>
 <p>Hydrogen has no nuclear Skein polynomial. Its mass comes entirely from the proton's internal knot structure and the electron shell.</p>
-<h2>Example 2: Deuterium (<code class="language-math math-inline">A = 2</code>, <code class="language-math math-inline">Z = 1</code>, <code class="language-math math-inline">N = 1</code>)</h2>
+<p><strong>Example 2: Deuterium (<code class="language-math math-inline">A = 2</code>, <code class="language-math math-inline">Z = 1</code>, <code class="language-math math-inline">N = 1</code>)</strong></p>
 <p>Deuterium is the first case with braiding: one proton and one neutron, ordered as <code class="language-math math-inline">[\mathfrak{p}, \mathfrak{n}]</code>. This single pair gives one generator <code class="language-math math-inline">\sigma_0</code> with one mixed <code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{n}</code> crossing. The transfer matrix is:</p>
 <pre><code class="language-math math-display">  M_0(q) = T_{\mathrm{mix}}(q) = \begin{pmatrix} \frac{q - q^{-1}}{2} &#x26; 1 \\[4pt] 1 &#x26; -\frac{q - q^{-1}}{2} \end{pmatrix}</code></pre>
 <p>Taking the Markov trace against <code class="language-math math-inline">z</code> gives the traced volume:</p>
@@ -85,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>The nuclear Skein polynomial is this single factor:</p>
 <pre><code class="language-math math-display">  P_{{}^2\mathrm{H}}(q) = \hat{V}_0(q)</code></pre>
 <p>This is the single-crossing trace <code class="language-math math-inline">z + d</code> with <code class="language-math math-inline">d = -\tfrac12(q - q^{-1})</code>. This rational function in <code class="language-math math-inline">\mathbb{Q}(q)</code> requires <code class="language-math math-inline">\binom{2}{2} = 1</code> matrix evaluation.</p>
-<h2>Example 3: Helium-3 (<code class="language-math math-inline">A = 3</code>, <code class="language-math math-inline">Z = 2</code>, <code class="language-math math-inline">N = 1</code>)</h2>
+<p><strong>Example 3: Helium-3 (<code class="language-math math-inline">A = 3</code>, <code class="language-math math-inline">Z = 2</code>, <code class="language-math math-inline">N = 1</code>)</strong></p>
 <p>Helium-3 is the first case with a genuine product of transfer matrices. Its nucleons are <code class="language-math math-inline">[\mathfrak{p}_0, \mathfrak{p}_1, \mathfrak{n}_2]</code>, giving generators <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code>.</p>
 <p>At generator <code class="language-math math-inline">\sigma_0</code>, there are two crossings: <code class="language-math math-inline">(0, 1)</code> and <code class="language-math math-inline">(0, 2)</code>. See <a href="../../../../../en/quantum-observable-universe/#tbl:tm-worked-examples-table1-data">Table 1</a>. The product in decreasing <code class="language-math math-inline">j</code> is:</p>
 <pre><code class="language-math math-display">  M_0(q) = T_{pp}(q) \cdot T_{\mathrm{mix}}(q)</code></pre>
@@ -96,7 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>The nuclear Skein polynomial is:</p>
 <pre><code class="language-math math-display">  P_{{}^3\mathrm{He}}(q) = \hat{V}_0(q) \cdot \hat{V}_1(q)</code></pre>
 <p>This requires <code class="language-math math-inline">\binom{3}{2} = 3</code> multiplications.</p>
-<h2>Example 4: Helium-4 (<code class="language-math math-inline">A = 4</code>, <code class="language-math math-inline">Z = 2</code>, <code class="language-math math-inline">N = 2</code>)</h2>
+<p><strong>Example 4: Helium-4 (<code class="language-math math-inline">A = 4</code>, <code class="language-math math-inline">Z = 2</code>, <code class="language-math math-inline">N = 2</code>)</strong></p>
 <p>Helium-4 shows the full triangular pattern. Nucleons <code class="language-math math-inline">[\mathfrak{p}_0, \mathfrak{p}_1, \mathfrak{n}_2, \mathfrak{n}_3]</code> give generators <code class="language-math math-inline">\sigma_0, \sigma_1, \sigma_2</code> carrying three, two, and one crossings.</p>
 <ul>
 <li><code class="language-math math-inline">\sigma_0</code> (3 crossings): <code class="language-math math-inline">M_0(q) = T_{pp} \cdot T_{\mathrm{mix}} \cdot T_{\mathrm{mix}}</code> (See <a href="../../../../../en/quantum-observable-universe/#tbl:tm-worked-examples-table3-data">Table 3</a>)</li>
@@ -106,7 +106,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>The nuclear Skein polynomial is:</p>
 <pre><code class="language-math math-display">  P_{{}^4\mathrm{He}}(q) = \hat{V}_0(q) \cdot \hat{V}_1(q) \cdot \hat{V}_2(q)</code></pre>
 <p>This requires <code class="language-math math-inline">\binom{4}{2} = 6</code> multiplications.</p>
-<h2>Example 5: Tritium beta decay (<code class="language-math math-inline">{}^3\mathrm{H} \to {}^3\mathrm{He}</code>)</h2>
+<p><strong>Example 5: Tritium beta decay (<code class="language-math math-inline">{}^3\mathrm{H} \to {}^3\mathrm{He}</code>)</strong></p>
 <p>Converting nucleon: position 1 (<code class="language-math math-inline">\mathfrak{n} \to \mathfrak{p}</code>).</p>
 <p>Parent (<code class="language-math math-inline">{}^3\mathrm{H}</code>):</p>
 <ul>
@@ -123,7 +123,7 @@ At <code class="language-math math-inline">\sigma_0</code>, only <code class="la
 At <code class="language-math math-inline">\sigma_1</code>, <code class="language-math math-inline">(1,2)</code> changes (<code class="language-math math-inline">T_{nn} \to T_{\mathrm{mix}}</code>): <code class="language-math math-inline">\Delta M_1 = \Delta_\beta</code>.</p>
 <p>The <code class="language-math math-inline">Q</code>-value is:</p>
 <pre><code class="language-math math-display">  \ln \frac{P_{{}^3\mathrm{He}}}{P_{{}^3\mathrm{H}}} = \ln \frac{\hat{V}_0^{\mathrm{dau}}}{\hat{V}_0^{\mathrm{par}}} + \ln \frac{\hat{V}_1^{\mathrm{dau}}}{\hat{V}_1^{\mathrm{par}}}</code></pre>
-<h2>Quick-reference: computation count</h2>
+<p><strong>Quick-reference: computation count</strong></p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:tm-worked-examples-table10-data">Table 10</a>.</p>
 
 </section>

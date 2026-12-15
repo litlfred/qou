@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/alekseevsky-guha1996",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On decomposability of Nambu-Poisson tensor",
+  "dcterms:creator": [
+    "Alekseevsky, Dmitri",
+    "Guha, Partha"
+  ],
+  "dcterms:issued": "1996",
+  "dcterms:isPartOf": "Acta Mathematica Universitatis Comenianae",
+  "bibo:volume": "65",
+  "bibo:issue": "1",
+  "bibo:pages": "1-9",
+  "dcterms:identifier": "https://emis.univie.ac.at/journals/AMUC/_vol-65/_no_1/_aleksee/alekseev.html"
+}

@@ -62,10 +62,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-confinement-grading-correspondence-conditional-witness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:confinement-grading-correspondence-conditional-witness">en/quantum-observable-universe/#rem:confinement-grading-correspondence-conditional-witness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Upstream-conjecture status, empirical witness, and engine corollary.</strong></p>
-<h2>Conditional dependence on the upstream grading identification</h2>
+<p><span class="fa-block-kind">Remark II.4.164</span> <strong>Upstream-conjecture status, empirical witness, and engine corollary.</strong> <strong>Conditional dependence on the upstream grading identification</strong></p>
 <p>The Brundan–Kleshchev isomorphism is proved in <span class="cite" data-keys="brundankleshchev2009">[<a href="../../../../../en/folio-assistant-core/bibliography/references/brundankleshchev2009/">Brundan and Kleshchev 2009</a>]</span> for abstract algebras over a field. What remains conjectural is the identification of the QOU shadow-price ordering on knot-operator energies with the KLR <code class="language-math math-inline">\mathbb{Z}</code>-grading on the cyclotomic quotient. This identification is precisely the content of the upstream conjecture.</p>
-<h2>Empirical witness</h2>
+<p><strong>Empirical witness</strong></p>
 <p>For every atomic knot <code class="language-math math-inline">K</code> at <code class="language-math math-inline">k_{\max} \leq 7</code>, the LP/SDP active set <code class="language-math math-inline">\{\lambda \mid y_\lambda^* > 0\}</code> matches the KLR-graded support predicted by the conditional theorem.</p>
 <table>
 <thead>
@@ -104,7 +103,7 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>These computations provide empirical evidence for the upstream conjecture. Once the upstream conjecture is settled, this witness becomes an unconditional theorem.</p>
-<h2>Computational corollary</h2>
+<p><strong>Computational corollary</strong></p>
 <p>The conditional theorem licenses the engine optimisation. One enforces the KLR grading bound before any crystal step. Given a target confinement level <code class="language-math math-inline">\ell</code>, the engine restricts crystal traversal to the subgraph spanned by KLR-modules of degree <code class="language-math math-inline">\leq \ell</code>. Any application of <code class="language-math math-inline">\tilde f_i</code> that pushes a state into degree <code class="language-math math-inline">\ell + 1</code> is geometrically forbidden. This justifies the heuristic confinement cutoff in the engine.</p>
 <p>This reduces engine-side combinatorics to a Bruhat-prefix Demazure filtration. The Demazure-fiber Markov-trace functional <code class="language-math math-inline">T^{\mathrm{Dem}}(\lambda;\, w)</code> provides the explicit quantitative form of the resonance widths inside each KLR-graded layer.</p>
 </div>

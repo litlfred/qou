@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-type-b-folding-half-twist",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:type-b-folding-half-twist",
+  "kind": "proof",
+  "title": "Proof that the diagram fold is conjugation by the half twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-type-b-folding-half-twist"
+  ],
+  "cites": [
+    "references/garside1969"
+  ],
+  "text": "type-b-folding-half-twist-proof.md",
+  "provenance": "authored"
+}

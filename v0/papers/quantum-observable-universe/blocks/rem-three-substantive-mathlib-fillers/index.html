@@ -79,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-three-substantive-mathlib-fillers</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:three-substantive-mathlib-fillers">en/quantum-observable-universe/#rem:three-substantive-mathlib-fillers</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Three substantive Mathlib gaps: BlochGroup quotient, <code class="language-math math-inline">\mathrm{Cl}_2</code> pentagon, Faddeev-Kashaev limit.</strong> The file <a href="../../../../../en/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"><code>QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean</code></a> addresses three Mathlib gaps:</p>
+<p><span class="fa-block-kind">Remark E.7</span> <strong>Three substantive Mathlib gaps: BlochGroup quotient, <code class="language-math math-inline">\mathrm{Cl}_2</code> pentagon, Faddeev-Kashaev limit.</strong> The file <a href="../../../../../en/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"><code>QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean</code></a> addresses three Mathlib gaps:</p>
 <table>
 <thead>
 <tr>
@@ -111,7 +111,7 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>A synthesis class <code>HasAllSubstantiveFillers F</code> collects all three into a single hypothesis. A consistency theorem <code>three_substantive_fillers_synthesis_consistent</code> shows this synthesis is structurally well-formed.</p>
-<h2>(1) <code>BlochGroup F</code></h2>
+<p><strong>(1) <code>BlochGroup F</code></strong></p>
 <p>Downstream files require carrier types and class hooks for the Bloch group. The Lean file provides this structural carrier:</p>
 <ul>
 <li><code>PreBlochElement F</code> is a structure carrying <code>val : F</code> with <code>val ≠ 0</code> and <code>val ≠ 1</code>. These elements generate the Bloch group.</li>
@@ -120,7 +120,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code>HasBlochGroup F</code> axiomatizes the quotient as an abelian group and asserts the Bloch-Wigner regulator.</li>
 </ul>
 <p>This construction defers the explicit enumeration of pentagon relations and the proof of the quotient group universal property.</p>
-<h2>(2) Pentagon identity for <code class="language-math math-inline">\mathrm{Cl}_2</code></h2>
+<p><strong>(2) Pentagon identity for <code class="language-math math-inline">\mathrm{Cl}_2</code></strong></p>
 <p>The five-term identity for <code class="language-math math-inline">\mathrm{Cl}_2</code> is the imaginary-part projection of the standard <code class="language-math math-inline">\mathrm{Li}_2</code> pentagon:</p>
 <pre><code class="language-math math-display">  \mathrm{Cl}_2(\alpha) - \mathrm{Cl}_2(\beta) + \mathrm{Cl}_2(\gamma)
    - \mathrm{Cl}_2(\delta) + \mathrm{Cl}_2(\varepsilon) = 0</code></pre>
@@ -130,7 +130,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code>Cl_2_PentagonHolds</code>, a typeclass with one field asserting the pentagon on that condition. It is inhabited by <code>instCl_2_PentagonHolds</code> (<code>Cl2PentagonFromBlochWigner.lean</code>). That instance restricts the proved five-term relation of the Bloch–Wigner function <code class="language-math math-inline">D</code> to the unit circle, where <code class="language-math math-inline">D(e^{i\theta}) = \mathrm{Cl}_2(\theta)</code>.</li>
 <li><code>Cl_2_pentagon_at_zero</code>, a theorem showing the pentagon holds at the boundary <code class="language-math math-inline">\mathrm{Cl}_2(0) = 0</code>.</li>
 </ul>
-<h2>(3) Faddeev-Kashaev quasi-classical limit</h2>
+<p><strong>(3) Faddeev-Kashaev quasi-classical limit</strong></p>
 <p>The relation <a href="../../../../../en/quantum-observable-universe/#conj:dilogarithm-archimedean-limit"><code class="language-math math-inline">(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)</code> under <code class="language-math math-inline">\tau_{\mathrm{arch}}</code></a> specifies the convergence</p>
 <pre><code class="language-math math-display">  (1 - q) \cdot \log \Phi_n(x; q) \;\to\; \mathrm{Li}_2(x)</code></pre>
 <p>along <code class="language-math math-inline">q \to 1</code>, <code class="language-math math-inline">n \to \infty</code>, and <code class="language-math math-inline">n(1-q) \to \infty</code>. The file adds:</p>
@@ -138,9 +138,9 @@ addEventListener("DOMContentLoaded", () => {
 <li><code>FaddeevKashaevQuasiClassicalLimit x</code>, a typeclass for the upstream <code>ArchimedeanLimit</code> class. It formalizes the limit from Faddeev (1994) and Kashaev (1997).</li>
 <li><code>faddeev_kashaev_at_zero</code>, a boundary theorem holding by definition at <code class="language-math math-inline">x = 0</code>.</li>
 </ul>
-<h2>Closed content</h2>
+<p><strong>Closed content</strong></p>
 <p>The three class hooks provide named carrier infrastructure. The synthesis class <code>HasAllSubstantiveFillers F</code> provides a single hypothesis for downstream results. The consistency theorem confirms the synthesis is well-formed.</p>
-<h2>Remaining content</h2>
+<p><strong>Remaining content</strong></p>
 <p>The open content comprises two tasks:</p>
 <ol>
 <li><strong>An explicit <code>HasBlochGroup F</code> instance.</strong> This requires the full <code>FreeAbelianGroup</code> quotient construction.</li>

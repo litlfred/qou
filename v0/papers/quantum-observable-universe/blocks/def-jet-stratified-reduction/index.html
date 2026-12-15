@@ -101,7 +101,7 @@ by a rule whose leading monomial has degree <code class="language-math math-inli
 </li>
 </ol>
 <hr>
-<h2>Algorithm 1: Jet-Stratified GS Verification</h2>
+<p><strong>Algorithm 1: Jet-Stratified GS Verification</strong></p>
 <p><strong>Input:</strong> Rewriting system <code class="language-math math-inline">\Sigma_{n+1}</code> at level <code class="language-math math-inline">n+1</code>,
 partitioned as <code class="language-math math-inline">\Sigma_{n+1} = \Sigma_n^{\mathrm{desc}} \cup
 \Sigma_{n+1}^{\mathrm{trans}}</code>; proof that <code class="language-math math-inline">\Sigma_n</code> is a GS
@@ -133,7 +133,7 @@ basis".</p>
 The savings over naive Buchberger are <code class="language-math math-inline">\binom{m}{2}</code> skipped
 pairs.</p>
 <hr>
-<h2>Algorithm 2: Degree-Bucketed Division</h2>
+<p><strong>Algorithm 2: Degree-Bucketed Division</strong></p>
 <p><strong>Input:</strong> Element <code class="language-math math-inline">f \in A_{n+1}</code>, GS basis <code class="language-math math-inline">\Sigma_{n+1}</code>
 partitioned into degree buckets <code class="language-math math-inline">B_0, B_1, B_2, \ldots</code> where
 <code class="language-math math-inline">B_d</code> contains rules whose leading monomial has degree <code class="language-math math-inline">d</code>.</p>
@@ -165,7 +165,7 @@ Hecke algebra, <code class="language-math math-inline">|B_2| = O(n)</code> (Heck
 <code class="language-math math-inline">|B_3| = O(n)</code> (Yang--Baxter), so most reductions scan <code class="language-math math-inline">O(n)</code>
 rules instead of <code class="language-math math-inline">O(n^2)</code>.</p>
 <hr>
-<h2>Algorithm 3: Combined Jet-Stratified + Degree-Bucketed Reduction</h2>
+<p><strong>Algorithm 3: Combined Jet-Stratified + Degree-Bucketed Reduction</strong></p>
 <p><strong>Input:</strong> Element <code class="language-math math-inline">f \in A_{n+1}</code>; jet-stratified system
 <code class="language-math math-inline">(\Sigma_n^{\mathrm{desc}}, \Sigma_{n+1}^{\mathrm{trans}})</code>;
 degree buckets <code class="language-math math-inline">B_0, \ldots, B_D</code>; normal-form cache
@@ -214,7 +214,7 @@ extension by transient rules (the leading monomials of transient
 rules involve new generators that cannot appear in descended
 monomials).</p>
 <hr>
-<h2>Complexity summary</h2>
+<p><strong>Complexity summary</strong></p>
 <table>
 <thead>
 <tr>

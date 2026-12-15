@@ -62,7 +62,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-expansion-atomic">en/quantum-observable-universe/#prf:habiro-expansion-atomic</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of Atomic-braid Habiro expansion: integrality and termination.</strong> The idea is that the <code class="language-math math-inline">q</code>-Pochhammer symbols form a staircase, <code class="language-math math-inline">(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})</code>, so an integer polynomial can be expanded in them by dividing successively by <code class="language-math math-inline">1 - u, 1 - u^2, 1 - u^3, \ldots</code> and keeping the remainder at each stage. Each division takes the remainder as the next coefficient and lowers the degree of the quotient by the degree of the divisor, so the process stops, and the degree bound on the remainders makes the coefficients unique. The general existence of a cyclotomic expansion of the cleared numerator, with no termination claim, is part 2 of the <a href="../../../../../en/quantum-observable-universe/#prop:full-pole-structure-mass-trace">Habiro completion</a>; nothing below uses it, and the steps below prove existence, termination and the depth bound for the polynomial <code class="language-math math-inline">p</code> directly.</p>
-<h3>Step 1: Integrality of <code class="language-math math-inline">p(u)</code></h3>
+<p><strong>Step 1: Integrality of <code class="language-math math-inline">p(u)</code></strong></p>
 <p>The Markov trace on the standard Hecke basis has rational
 expression in <code class="language-math math-inline">q</code> with cyclotomic denominators: each Markov
 factor <code class="language-math math-inline">z = u/(u^2+1)</code> contributes <code class="language-math math-inline">(u^2+1)^{-k}</code>, and the
@@ -73,7 +73,7 @@ Schur–Weyl decomposition
 Markov–Jones integrality <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span> Thm 3 gives
 <code class="language-math math-inline">\mathrm{tr}_M(T_w, q) \in \mathbb{Z}[u, u^{-1}] \cdot D(u)^{-1}</code>;
 multiplying by <code class="language-math math-inline">D(u)</code> yields a Laurent polynomial in <code class="language-math math-inline">\mathbb{Z}[u, u^{-1}]</code>, and multiplying further by a suitable power <code class="language-math math-inline">u^{e}</code> clears its negative powers. Write <code class="language-math math-inline">p(u) \in \mathbb{Z}[u]</code> for the resulting polynomial and <code class="language-math math-inline">d := \deg p</code>.</p>
-<h3>Step 2: Sequential cyclotomic division</h3>
+<p><strong>Step 2: Sequential cyclotomic division</strong></p>
 <p>Define <code class="language-math math-inline">p_0 := p</code> and, for <code class="language-math math-inline">m \geq 0</code>,</p>
 <pre><code class="language-math math-display">  a_m(u) \;:=\; p_m(u) \bmod (1 - u^{m+1}),
   \qquad
@@ -82,7 +82,7 @@ multiplying by <code class="language-math math-inline">D(u)</code> yields a Laur
 division in <code class="language-math math-inline">\mathbb{Z}[u]</code> produces <code class="language-math math-inline">a_m \in \mathbb{Z}[u]</code> of
 degree <code class="language-math math-inline">\leq m</code> and a quotient <code class="language-math math-inline">p_{m+1} \in \mathbb{Z}[u]</code>. This
 gives <strong>integrality</strong> and the <strong>degree bound</strong>.</p>
-<h3>Step 3: Termination</h3>
+<p><strong>Step 3: Termination</strong></p>
 <p>If <code class="language-math math-inline">\deg p_m \leq m</code>, then <code class="language-math math-inline">a_m = p_m</code> and <code class="language-math math-inline">p_{m+1} = 0</code>, so the
 recursion stops. If <code class="language-math math-inline">\deg p_m > m</code>, then <code class="language-math math-inline">\deg(p_m - a_m) = \deg p_m</code>
 because <code class="language-math math-inline">\deg a_m \leq m</code>, and therefore
@@ -90,13 +90,13 @@ because <code class="language-math math-inline">\deg a_m \leq m</code>, and ther
 runs, <code class="language-math math-inline">\deg p_m = d - \sum_{k=0}^{m-1}(k+1) = d - \binom{m+1}{2}</code>,
 which is strictly decreasing, and the process terminates after finitely
 many steps. The last step <code class="language-math math-inline">M = m_{\max}</code> is reached with <code class="language-math math-inline">p_M \neq 0</code> (for <code class="language-math math-inline">p \neq 0</code>), so <code class="language-math math-inline">\deg p_M = d - \binom{M+1}{2} \geq 0</code>, which is the bound <code class="language-math math-inline">M(M+1)/2 \leq d</code> of the statement, and hence <code class="language-math math-inline">M \leq \lceil \sqrt{2d} \rceil</code>.</p>
-<h3>Step 4: Reconstruction and uniqueness</h3>
+<p><strong>Step 4: Reconstruction and uniqueness</strong></p>
 <p>Unrolling the recursion, <code class="language-math math-inline">p_m = a_m + (1 - u^{m+1})\,p_{m+1}</code> at each stage, so substituting each line into the one before gives
 <code class="language-math math-inline">p(u) = \sum_{m \leq m_{\max}} a_m(u)\,(u; u)_m</code>. For uniqueness,
 suppose two such expansions differ and let <code class="language-math math-inline">m</code> be the smallest index where <code class="language-math math-inline">a_m \neq a_m'</code>. Subtracting the expansions, the terms below <code class="language-math math-inline">m</code> cancel, every term above <code class="language-math math-inline">m</code> contains the factor <code class="language-math math-inline">(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})</code>, and cancelling the common factor <code class="language-math math-inline">(u;u)_m</code> (a nonzero element of the domain <code class="language-math math-inline">\mathbb{Z}[u]</code>) shows that
 <code class="language-math math-inline">a_m - a_m'</code> is divisible by <code class="language-math math-inline">1 - u^{m+1}</code>, but
 <code class="language-math math-inline">\deg(a_m - a_m') \leq m &#x3C; m+1 = \deg(1 - u^{m+1})</code> — contradiction.</p>
-<h2>Examples</h2>
+<p><strong>Examples</strong></p>
 <p>For the smallest atomic braids the algorithm gives:</p>
 <table>
 <thead>

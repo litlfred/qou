@@ -69,7 +69,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sim:beta-decay-halflife">en/quantum-observable-universe/#sim:beta-decay-halflife</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Simulator</span> <strong>Beta-Decay Half-Life Simulator.</strong> This simulator computes nuclear beta-decay half-lives from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>. It evaluates the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> Skein polynomial.</p>
-<h2>Computed quantities</h2>
+<p><strong>Computed quantities</strong></p>
 <p>For a nucleus <code class="language-math math-inline">\mathcal{N}(Z, N)</code>, the simulator determines:</p>
 <ol>
 <li><strong>Skein polynomials.</strong> It evaluates <code class="language-math math-inline">P_{\mathrm{par}}(q)</code> and <code class="language-math math-inline">P_{\mathrm{dau}}(q)</code>.</li>
@@ -77,19 +77,19 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Phase-space integral.</strong> It evaluates <code class="language-math math-inline">f(Z, Q)</code> with the Skein-Coulomb Fermi function <code class="language-math math-inline">F_q(Z, E)</code>.</li>
 <li><strong>Half-life.</strong> It computes <code class="language-math math-inline">t_{1/2} = \ln 2 / \Gamma_\beta</code>.</li>
 </ol>
-<h2>Operating modes</h2>
+<p><strong>Operating modes</strong></p>
 <ul>
 <li><strong>From <code class="language-math math-inline">q</code>.</strong> The simulator predicts the <code class="language-math math-inline">Q</code>-value from the transfer matrix ratio.</li>
 <li><strong>From <code class="language-math math-inline">Q_{\mathrm{exp}}</code>.</strong> The simulator isolates the <code class="language-math math-inline">q</code>-dependent prefactors and Coulomb enhancement using experimental <code class="language-math math-inline">Q</code>-values.</li>
 </ul>
-<h2>Physical regimes</h2>
+<p><strong>Physical regimes</strong></p>
 <p>The plot illustrates three regimes:</p>
 <ul>
 <li><strong>Classical</strong> (<code class="language-math math-inline">q \to 1</code>). <code class="language-math math-inline">\Gamma_\beta \to 0</code>. No beta decay.</li>
 <li><strong>Descartes</strong> (<code class="language-math math-inline">q = q_0</code>). Recovers observed nuclear lifetimes.</li>
 <li><strong>Deep quantum</strong> (<code class="language-math math-inline">q \to \infty</code>). <code class="language-math math-inline">\Gamma_\beta \to \infty</code>. Instantaneous decay.</li>
 </ul>
-<h2>Benchmark nuclei</h2>
+<p><strong>Benchmark nuclei</strong></p>
 <p>The verification nuclei and data are tabulated in <a href="../../../../../en/quantum-observable-universe/#tbl:beta-decay-simulator-table-data">Table: Verification nuclei</a>.</p>
 </div>
 

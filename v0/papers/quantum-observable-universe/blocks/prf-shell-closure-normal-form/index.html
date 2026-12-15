@@ -66,7 +66,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:shell-closure-normal-form">en/quantum-observable-universe/#prf:shell-closure-normal-form</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of Shell closure as symmetric Poincaré distribution in the Hecke normal form.</strong> The idea is that the statement needs nothing about nuclei. Any element of <code class="language-math math-inline">H_A(q)</code>, however it was produced, reduces to a unique normal form once a complete Gröbner--Shirshov basis is available, and the normal-form words index a basis of the algebra. The sequential build only supplies the element to be reduced. The one external input is that the relations listed below form a complete Gröbner--Shirshov basis of <code class="language-math math-inline">H_A(q)</code> whose normal words number <code class="language-math math-inline">A!</code>; this is <span class="cite" data-keys="kangleeleeoh2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kangleeleeoh2002/">Kang et al. 2002</a>]</span>, §4, Prop. 4.3.</p>
-<h2>Construction</h2>
+<p><strong>Construction</strong></p>
 <p>The nucleus is built one nucleon at a time by alternating proton--neutron Hopf linking:</p>
 <ol>
 <li>Start with <code class="language-math math-inline">\mathcal{N}(1, 0) = \mathbf{1}</code>, the identity of <code class="language-math math-inline">H_1(q)</code>.</li>
@@ -75,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <li>Record the Hecke reduction energy <code class="language-math math-inline">\Delta E_k</code> (<a href="../../../../../en/quantum-observable-universe/#thm:groebner-shirshov-energy">Gröbner--Shirshov energy</a>) and the word-length histogram <code class="language-math math-inline">h_k(\ell)</code>, the number of words of length <code class="language-math math-inline">\ell</code> in the support of <code class="language-math math-inline">\mathcal{N}</code>.</li>
 </ol>
 <p>The step is repeated until <code class="language-math math-inline">A = p + n</code> nucleons are linked.</p>
-<h2>The raw normal form</h2>
+<p><strong>The raw normal form</strong></p>
 <p>The argument is by induction on <code class="language-math math-inline">A</code>.</p>
 <p><strong>Base case.</strong> The identity <code class="language-math math-inline">\mathbf{1}</code> is the empty word. It contains no leading monomial of any element of <code class="language-math math-inline">G</code>, so it is already in normal form.</p>
 <p><strong>Inductive step.</strong> Suppose <code class="language-math math-inline">\mathcal{N}(A)</code> is in normal form. Linking one more nucleon gives</p>
@@ -88,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 </ul>
 <p>So <code class="language-math math-inline">\mathcal{N}(A+1)</code> is in normal form, and the induction closes. The inductive hypothesis is not actually needed: the remainder is in normal form whatever the starting element. The induction only records that every stage of the build is reduced.</p>
 <p><strong>The bound <code class="language-math math-inline">A!</code>.</strong> The composition--diamond lemma says more than uniqueness: the words that avoid every leading word of <code class="language-math math-inline">G</code> form a linear basis of <code class="language-math math-inline">H_A(q)</code>. For the Hecke algebra the normal words are the standard monomials <code class="language-math math-inline">T_{1,j_1}\cdots T_{A-1,j_{A-1}}</code> of <span class="cite" data-keys="kangleeleeoh2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kangleeleeoh2002/">Kang et al. 2002</a>]</span>, §4, in bijection with the permutations of <code class="language-math math-inline">S_A</code>, so there are <code class="language-math math-inline">A!</code> of them. Any element in normal form is a combination of distinct basis words, so <code class="language-math math-inline">\mathcal{N}(p, n)</code> has at most <code class="language-math math-inline">A!</code> terms. This gives a finite representation for every nucleus.</p>
-<h2>Relation to the optimal normal form</h2>
+<p><strong>Relation to the optimal normal form</strong></p>
 <p>The raw normal form can have up to <code class="language-math math-inline">A!</code> terms. The refinement that quotients by the adjacency and chain-collapse ideals and leaves exactly <code class="language-math math-inline">A</code> terms in the valley of stability is treated separately. <code class="language-math math-inline">\square</code></p>
 </div>
 

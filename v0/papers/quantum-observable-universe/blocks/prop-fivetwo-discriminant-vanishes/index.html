@@ -71,11 +71,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fivetwo-discriminant-vanishes</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-discriminant-vanishes">en/quantum-observable-universe/#prop:fivetwo-discriminant-vanishes</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>The GGM curve's discriminant vanishes on the unit circle — two root branches do collide on the arc.</strong> <em>The discriminant of the GGM curve vanishes somewhere on the
+<p><span class="fa-block-kind">Proposition B.19</span> <strong>The GGM curve's discriminant vanishes on the unit circle — two root branches do collide on the arc.</strong> <em>The discriminant of the GGM curve vanishes somewhere on the
 unit circle:</em></p>
 <pre><code class="language-math math-display">\exists\, x \in \mathbb{C}, \quad \|x\| = 1 \ \text{ and } \ \mathrm{disc}(x) = 0 .</code></pre>
 <p><em>So two of the three root branches collide on the arc.</em></p>
-<h2>What this refutes</h2>
+<p><strong>What this refutes</strong></p>
 <p>The transport argument had recorded a sub-gap as closed on the grounds that</p>
 <blockquote>
 <p>the three branches <code class="language-math math-inline">y_j(x)</code> are continuous and <strong>never collide on the arc</strong>
@@ -87,7 +87,7 @@ the same constant. <strong>Both are false.</strong></p>
 The dip is narrow — <code class="language-math math-inline">|\mathrm{disc}'| \approx 87</code> near the zero — so refining the
 scan gives <code class="language-math math-inline">0.068</code>, then <code class="language-math math-inline">0.0068</code>, then <code class="language-math math-inline">0</code>. A minimum over samples is a bound on
 the samples, not on the function.</p>
-<h2>Why the refutation is short</h2>
+<p><strong>Why the refutation is short</strong></p>
 <p>It needs no analysis of the branches at all. Three ingredients:</p>
 <p><strong>The discriminant is palindromic.</strong> Hence <code class="language-math math-inline">\mathrm{disc}(x) = x^{4}\,Q(x + 1/x)</code>
 with</p>
@@ -100,7 +100,7 @@ intermediate value theorem gives a real root there. (It sits at
 <code class="language-math math-inline">x + 1/x</code> real in <code class="language-math math-inline">[-2,2]</code>, which contains <code class="language-math math-inline">(-2,-1)</code>.</p>
 <p>So the whole argument is polynomial algebra plus one application of the IVT, and
 the two evaluations are exact rational arithmetic.</p>
-<h2>The conclusion survives; only the argument dies</h2>
+<p><strong>The conclusion survives; only the argument dies</strong></p>
 <p>This refutes the <em>reasoning</em>, not the transport's result. <code class="language-math math-inline">S</code> sums over <strong>all</strong>
 roots and is therefore symmetric, and a collision merely permutes the roots — a
 symmetric function cannot notice a permutation. Numerically,
@@ -110,7 +110,7 @@ the branch point.</p>
 why the envelope statement
 (<a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-envelope-transport">The <code class="language-math math-inline">5_2</code> envelope transports to <code class="language-math math-inline">S(\pi) - S(0) = \pi^2</code></a>) is phrased
 to tolerate exactly one exceptional point: that point is this collision.</p>
-<h2>Two appearances of <code class="language-math math-inline">-23</code>, one meaningful and one not</h2>
+<p><strong>Two appearances of <code class="language-math math-inline">-23</code>, one meaningful and one not</strong></p>
 <p>At <code class="language-math math-inline">x = 1</code> the curve degenerates to the saddle cubic <code class="language-math math-inline">y^{3} - 2y^{2} + 3y - 1</code>,
 so <code class="language-math math-inline">\mathrm{disc}(1) = -23</code> <strong>is</strong> the trace-field discriminant
 (<a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-trace-field">The <code class="language-math math-inline">5_2</code> saddle cubic has discriminant <code class="language-math math-inline">-23</code></a>) — the same object,

@@ -75,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><strong>Transfer matrices of knot pairs.</strong></p>
 <p>A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> records how a single crossing between two knotted strands acts on the Hecke chain. Each knot pair contributes a <code class="language-math math-inline">2 \times 2</code> block determined by its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chebyshev-torus-coefficients">crossing coefficients</a> <code class="language-math math-inline">c</code> and <code class="language-math math-inline">d</code>. Every nuclear and electromagnetic crossing reduces to one of just three classes (summarised at the end of this section). This section lists every transfer matrix for each knot pair over <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}]</code>.</p>
-<h2>1. Trivial transfer matrices</h2>
+<p><strong>1. Trivial transfer matrices</strong></p>
 <p><strong>1a. Unknot--unknot (vacuum--vacuum)</strong>
 Knots: <code class="language-math math-inline">K_1 = T_{1,0}</code>, <code class="language-math math-inline">K_2 = T_{1,0}</code>.
 Jones polynomials: <code class="language-math math-inline">J_{T_{1,0}}(q) = 1</code>, <code class="language-math math-inline">J_{T_{1,0} \# T_{1,0}}(q) = 1</code>.
@@ -86,7 +86,7 @@ Crossing coefficients: <code class="language-math math-inline">c = 1</code>, <co
 When two strands do not cross at generator <code class="language-math math-inline">\sigma_i</code>, the transfer matrix is the identity:</p>
 <pre><code class="language-math math-display">  T_{\varnothing}(q) = \begin{pmatrix} 1 &#x26; 0 \\ 0 &#x26; 1 \end{pmatrix} = \mathbb{I}</code></pre>
 <p>This is the <code class="language-math math-inline">c = 0, d = 1</code> case.</p>
-<h2>2. Nuclear transfer matrices (proton--neutron pairs)</h2>
+<p><strong>2. Nuclear transfer matrices (proton--neutron pairs)</strong></p>
 <p>These three matrices govern all nuclear interactions.</p>
 <p><strong>2a. Proton--proton (<code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code>)</strong>
 Strands: two up quarks, each an unknot strand of <code class="language-math math-inline">\mathcal{B}_3</code> with weight <code class="language-math math-inline">T_3 = +\tfrac12</code> (lepton partner <code class="language-math math-inline">T_{2,3}</code>).
@@ -103,7 +103,7 @@ Strands: one up and one down quark, unknot strands of opposite crossing orientat
 Crossing coefficients: <code class="language-math math-inline">c = 1</code>, <code class="language-math math-inline">d = -\frac{1}{2}(q - q^{-1})</code>.</p>
 <pre><code class="language-math math-display">  T_{\mathrm{mix}}(q) = \begin{pmatrix} \frac{q - q^{-1}}{2} &#x26; 1 \\ 1 &#x26; -\frac{q - q^{-1}}{2} \end{pmatrix}</code></pre>
 <p>Explicit entries are in <a href="../../../../../en/quantum-observable-universe/#tbl:tm-knot-pairs-table3-data">Table 3</a>. Midpoint property: <code class="language-math math-inline">T_{\mathrm{mix}}(q) = \frac{1}{2}(T_{pp}(q) + T_{nn}(q))</code>. This gives beta decay a universal matrix.</p>
-<h2>3. Electromagnetic transfer matrices</h2>
+<p><strong>3. Electromagnetic transfer matrices</strong></p>
 <p><strong>3a. The photon has no crossing matrix.</strong>
 The <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a> <code class="language-math math-inline">\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}</code> is an element of <code class="language-math math-inline">H_3(q)</code>, not a knot, so it has no crossing coefficients <code class="language-math math-inline">c, d</code>. It acts on <code class="language-math math-inline">H_3(q)</code> by left multiplication <code class="language-math math-inline">L_\gamma</code>. The vertex term <code class="language-math math-inline">\varphi_{01}\sigma_0\sigma_1^{-1}</code> uses two generators, so no single-generator <code class="language-math math-inline">2 \times 2</code> matrix can carry it (<a href="../../../../../en/quantum-observable-universe/#rem:transfer-matrix-operator-properties">the photon's action</a>). The earlier entries for photon--electron, photon--photon and photon--positron, all set equal to <code class="language-math math-inline">T_{pp}</code>, came from a retired reading of the photon as an empty knot, and are withdrawn.</p>
 <p><strong>3b. Electron--electron (<code class="language-math math-inline">e</code>-<code class="language-math math-inline">e</code>)</strong>
@@ -112,7 +112,7 @@ Motifs: two electrons <code class="language-math math-inline">e^- = \sigma_0\sig
 <p><strong>3c. Electron--positron (<code class="language-math math-inline">e^-</code>-<code class="language-math math-inline">e^+</code>)</strong>
 Opposite-chirality pair <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> and <code class="language-math math-inline">e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code>:</p>
 <pre><code class="language-math math-display">  T_{e^-e^+}(q) = T_{\mathrm{mix}}(q) = \begin{pmatrix} \frac{q - q^{-1}}{2} &#x26; 1 \\ 1 &#x26; -\frac{q - q^{-1}}{2} \end{pmatrix}</code></pre>
-<h2>4. Higher-generation transfer matrices</h2>
+<p><strong>4. Higher-generation transfer matrices</strong></p>
 <p><strong>4a. Unknot--trefoil (general: any partner with unknot)</strong>
 For any knot <code class="language-math math-inline">K</code> paired with the unknot <code class="language-math math-inline">T_{1,0}</code>, the connected sum gives <code class="language-math math-inline">c = 1</code>. In the nuclear context, the unknot contributes <code class="language-math math-inline">c = 1, d = 0</code>. Therefore <code class="language-math math-inline">T_{T_{1,0}, K}(q) = T_{pp}(q)</code> for every knot <code class="language-math math-inline">K</code>. The unknot is universally invisible.</p>
 <p><strong>4b. Cinquefoil--cinquefoil (<code class="language-math math-inline">\mathfrak{b}</code>-<code class="language-math math-inline">\mathfrak{b}</code>)</strong>
@@ -126,7 +126,7 @@ Knots: <code class="language-math math-inline">K_1 = T_{3,4}</code>, <code class
 <code class="language-math math-inline">c = 1, d = 0</code>. Thus <code class="language-math math-inline">T_{\mathfrak{t}\mathfrak{t}}(q) = T_{pp}(q)</code>.</p>
 <p><strong>4e. Knot--mirror knot (any <code class="language-math math-inline">K</code> with <code class="language-math math-inline">K^{\sigma}</code>)</strong>
 Via connected sum, <code class="language-math math-inline">T_{K,K^{\sigma}} = T_{pp}</code>. But for nucleon crossings (via Hecke product), non-trivial coefficients arise. This distinguishes <code class="language-math math-inline">T_{nn}</code> and <code class="language-math math-inline">T_{\mathrm{mix}}</code>.</p>
-<h2>5. Summary: classification of all transfer matrices</h2>
+<p><strong>5. Summary: classification of all transfer matrices</strong></p>
 <p>Every transfer matrix falls into one of three classes. See <a href="../../../../../en/quantum-observable-universe/#tbl:tm-knot-pairs-table4-data">Table 4</a>. The identity matrix <code class="language-math math-inline">\mathbb{I}</code> is the degenerate <code class="language-math math-inline">c = 0</code>, <code class="language-math math-inline">d = 1</code> case. Key identities: <code class="language-math math-inline">T_{\mathrm{mix}} = \frac{1}{2}(T_{pp} + T_{nn})</code>, <code class="language-math math-inline">T_{nn} = T_{pp} - (q - q^{-1}) \mathbb{I}</code>, and <code class="language-math math-inline">T_{ee} = T_{\nu\nu} = T_{\mathfrak{b}\mathfrak{b}} = T_{\mathfrak{t}\mathfrak{t}} = T_{pp}</code>. The photon has no entry here (§3a).</p>
 
 </section>

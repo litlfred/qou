@@ -69,15 +69,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-qbeta-c-k-closed-forms-derivation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:qbeta-c-k-closed-forms-derivation">en/quantum-observable-universe/#rem:qbeta-c-k-closed-forms-derivation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Open derivation paths, precision leverage, and SDP evidence for the <code class="language-math math-inline">c_k</code>.</strong></p>
-<h2>Derivation paths</h2>
+<p><span class="fa-block-kind">Remark II.6.154</span> <strong>Open derivation paths, precision leverage, and SDP evidence for the <code class="language-math math-inline">c_k</code>.</strong> <strong>Derivation paths</strong></p>
 <p>Three formal derivation paths stand open:</p>
 <ol>
 <li><strong>Khovanov–Rozansky polynomial at finite <code class="language-math math-inline">q</code></strong>: Compute <code class="language-math math-inline">\mathrm{Kh}(L)(q, t)</code> for the typed-<code class="language-math math-inline">\mathbf{B}_3</code> Markov-closure link <code class="language-math math-inline">L</code> at the aether <code class="language-math math-inline">q_0</code> (not merely <code class="language-math math-inline">q = 1</code>). The Taylor coefficients should return <code class="language-math math-inline">c_4, c_5, c_6, c_7</code>.</li>
 <li><strong>KLR canonical-basis trace formula</strong>: Calculate the per-Wedderburn-block canonical-basis Markov trace at orders <code class="language-math math-inline">\varepsilon^8, \varepsilon^{10}, \varepsilon^{12}</code>. The explicit per-block trace formula is required.</li>
 <li><strong>Spectral-sequence stratification</strong>: Currently declined; the framework lacks a suitable candidate spectral sequence.</li>
 </ol>
-<h2>Comparison with extracted values</h2>
+<p><strong>Comparison with extracted values</strong></p>
 <table>
 <thead>
 <tr>
@@ -115,7 +114,7 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>Match quality degrades at higher <code class="language-math math-inline">k</code>. For <code class="language-math math-inline">c_7</code>, the signed relative error is approximately <code class="language-math math-inline">114\%</code> (magnitude error <code class="language-math math-inline">86\%</code>). One retains the conjecture because the <code class="language-math math-inline">N=7</code> correction's leverage on the cumulative <code class="language-math math-inline">\mathfrak{Q}_\beta</code> residual operates at the <code class="language-math math-inline">10^{-13}</code> scale. Any <code class="language-math math-inline">c_7 \in [-100, +100]</code> closes the gap to within <code class="language-math math-inline">10^{-4}</code> ppb, leaving the numerical value highly under-determined.</p>
-<h2>Precision</h2>
+<p><strong>Precision</strong></p>
 <p>The <code class="language-math math-inline">+6.02</code> ppb residual at <code class="language-math math-inline">N=3</code> recorded for this ladder, and the sub-<code class="language-math math-inline">1</code> ppb
 figures the higher rungs (<code class="language-math math-inline">c_4</code> to <code class="language-math math-inline">c_7</code>) reach, are <strong>not</strong> a current statement
 that the <code class="language-math math-inline">100\times</code> accuracy target for <code class="language-math math-inline">\mathfrak{Q}_\beta</code> is met. Both are
@@ -141,7 +140,7 @@ The two numbers evaluate distinct functionals and must not be conflated.</p>
 fits: they encode the CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> datum they are matched to, so they are a calibration
 record rather than a prediction, and any downstream claim relying on them must
 declare that dependency.</p>
-<h2>Evidence</h2>
+<p><strong>Evidence</strong></p>
 <p>A 50-decimal-place SDP-<code class="language-math math-inline">T_\beta</code> sweep at <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt{q}/(q+1)</code> recorded the following numerical extractions:</p>
 <div class="fa-tex"><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/mass-endomorphism/rendered/conj-qbeta-c-k-closed-forms-derivation-0.svg" alt="c_2 extracted = -1.0171   (vs framework -1)
 c_3 extracted = -2.0098   (pre-reanchoring value; see anchor table below)

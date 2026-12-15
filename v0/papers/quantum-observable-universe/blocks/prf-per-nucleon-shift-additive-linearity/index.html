@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:per-nucleon-shift-additive-linearity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-per-nucleon-shift-additive-linearity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:per-nucleon-shift-additive-linearity",
+  "kind": "proof",
+  "title": "Proof of the per-nucleon additivity of the pole order",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "text": "per-nucleon-shift-additive-linearity-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-per-nucleon-shift-additive-linearity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:per-nucleon-shift-additive-linearity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-per-nucleon-shift-additive-linearity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:per-nucleon-shift-additive-linearity">en/quantum-observable-universe/#prf:per-nucleon-shift-additive-linearity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the per-nucleon additivity of the pole order.</strong> The point is that the trace of the atom word is a <em>product</em>, not a sum, so its order at a point is a sum of orders and nothing can cancel.</p>
+<p><strong>The trace is a product.</strong> On any Markov trace on a braided tower, a word whose blocks sit in consecutive strand windows has trace equal to the product of the block traces, each block read on strands <code class="language-math math-inline">0, 1, 2</code>; this is the disjoint-block law of the Ocneanu trace, proved from the three Hecke relations. A bond letter <code class="language-math math-inline">\sigma_{3k+2} + d_k</code> between two windows contributes the scalar <code class="language-math math-inline">z + d_k</code>, by the Markov property. Together these give</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M W \;=\; \prod_{\text{bonds}} (z + d_k)\cdot P_p^{\,Z}\, P_n^{\,N}</code></pre>
+<p>(Lean <code>AtomTraceFactorisation.tr_atomWord</code>).</p>
+<p><strong>Orders add.</strong> An additive valuation satisfies <code class="language-math math-inline">v(xy) = v(x) + v(y)</code>, so <code class="language-math math-inline">v(\mathrm{tr}_M W) = \sum_k v(z + d_k) + Z\,v(P_p) + N\,v(P_n)</code> (Lean <code>v_tr_atomWord</code>). In the ordering with all protons first there are <code class="language-math math-inline">Z - 1</code> proton–proton bonds, one proton–neutron bond and <code class="language-math math-inline">N - 1</code> neutron–neutron bonds; collecting terms gives the displayed affine formula (Lean <code>v_tr_atomWord_canonical</code>), and adding one nucleon changes the order by <code class="language-math math-inline">v(P_p) + v(z)</code> or <code class="language-math math-inline">v(P_n) + v(z - h)</code> independently of the rest (Lean <code>v_tr_atomWord_canonical_succ_left</code>, <code>_succ_right</code>). This is why no argument about a leading term is needed: there is no sum whose leading parts could cancel.</p>
+<p><strong>The five orders in convention D.</strong> Take <code class="language-math math-inline">v = \mathrm{ord}_{q=0}</code> on <code class="language-math math-inline">\mathbb{Q}(q)</code>. Each factor is a power of <code class="language-math math-inline">q</code> times a quotient of polynomials with non-zero constant terms, and the power is its order:</p>
+<ul>
+<li><code class="language-math math-inline">P_p = (q^4+1)(q^{18} - \dots + 3q^2 - 1)\,/\,4q^9(q^2+1)^2</code> and <code class="language-math math-inline">P_n = (q^4+1)(q^{14} - \dots + 3q^2 - 1)\,/\,4q^9</code> (Lean <code>protonPoly_conventionD</code>, <code>neutronPoly_conventionD</code>): order <code class="language-math math-inline">-9</code> each;</li>
+<li><code class="language-math math-inline">z = q^3/(q^2+1)</code>: order <code class="language-math math-inline">3</code>;</li>
+<li><code class="language-math math-inline">z - h = 1/\bigl(q(q^2+1)\bigr)</code> (Lean <code>bond_nn_conventionD</code>): order <code class="language-math math-inline">-1</code>;</li>
+<li><code class="language-math math-inline">z + d_{pn} = (q^{10} - 2q^9 + \dots - 2q + 1)/\bigl(12 q^5 (q^2+1)\bigr)</code> (Lean <code>bond_pn_conventionD</code>): order <code class="language-math math-inline">-5</code>.</li>
+</ul>
+<p>So <code class="language-math math-inline">\mathrm{ord}_{q=0}\,\mathrm{tr}_M W = Z(-9 + 3) + N(-9 - 1) + (-5 - 3 + 1) = -(6Z + 10N + 7)</code>. Since <code class="language-math math-inline">q = u^2</code>, the order in <code class="language-math math-inline">u</code> is twice that, and the pole order at <code class="language-math math-inline">u = 0</code> is <code class="language-math math-inline">12Z + 20N + 14</code>. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:per-nucleon-shift-additive-linearity</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the per-nucleon additivity of the pole order</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity</dd>
+<dt>cites</dt><dd>references/jones1987</dd>
+<dt>text</dt><dd>per-nucleon-shift-additive-linearity-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

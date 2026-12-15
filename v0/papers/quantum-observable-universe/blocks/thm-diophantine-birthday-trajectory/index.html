@@ -74,13 +74,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-diophantine-birthday-trajectory</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:diophantine-birthday-trajectory">en/quantum-observable-universe/#thm:diophantine-birthday-trajectory</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem</span> <strong>The birthday-trajectory separation: impossible at the birthday, unobstructed at the trajectory, and blocked only by a quantifier.</strong> <strong>Archimedean specialisation.</strong> ## What "separated by birthday trajectory" can and cannot mean</p>
+<p><span class="fa-block-kind">Theorem D.64</span> <strong>The birthday-trajectory separation: impossible at the birthday, unobstructed at the trajectory, and blocked only by a quantifier.</strong> <strong>Archimedean specialisation.</strong> ## What "separated by birthday trajectory" can and cannot mean</p>
 <p>The appendix carries a conjecture that algebraic and transcendental numbers are separated by <em>birthday trajectory</em>, motivated by Liouville and Roth. Taken literally as a statement about the birthday of the number, it is not open — it is <strong>impossible</strong>.</p>
 <p>The axiom <code class="language-math math-inline">\mathrm{birthday}(\iota r) \le \omega</code> places every real, algebraic and transcendental alike, inside <code class="language-math math-inline">[0,\omega]</code>. In Conway's surreals the collapse is total: the dyadic rationals are born strictly before day <code class="language-math math-inline">\omega</code> and <strong>every other real is born exactly on day <code class="language-math math-inline">\omega</code></strong>, so</p>
 <pre><code class="language-math math-display">  \mathrm{birthday}(\sqrt{2}) \;=\; \omega \;=\; \mathrm{birthday}(\pi).</code></pre>
 <p>Two numbers with equal birthday are indistinguishable to every predicate of the birthday, so no criterion phrased in <code class="language-math math-inline">\mathrm{birthday} \circ \iota</code> can separate them, however cleverly chosen.</p>
 <p>The conjecture's own wording already said where to look. <em>Trajectory</em> is load-bearing: Liouville and Roth are about how fast rationals approximate <code class="language-math math-inline">\alpha</code>, which in surreal terms is the shape of the <strong>sign expansion</strong> — the path — not the ordinal at which it terminates.</p>
-<h2>The obstruction does not transfer</h2>
+<p><strong>The obstruction does not transfer</strong></p>
 <p>Moving to trajectories invites the same collapse a second time. Two reals whose sign expansions share a tail differ by a dyadic rational, so any criterion that is a function of the <em>trajectory</em> must be invariant under adding a rational. That is exactly the kind of blanket invariance which flattened the birthday version.</p>
 <p>It survives, and for a reason that is a theorem:</p>
 <table>
@@ -105,10 +105,10 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>Approximability to order <code class="language-math math-inline">p</code> is invariant under a rational shift <em>and</em> takes both truth values. So the redirection moves to a criterion that survives the invariance its own encoding forces.</p>
-<h2>⚠ Two things the conjecture's framing gets wrong</h2>
+<p><strong>⚠ Two things the conjecture's framing gets wrong</strong></p>
 <p><strong>One direction is already a theorem.</strong> Liouville's theorem — a real approximable to every order is transcendental — is a classical theorem, with <code class="language-math math-inline">\sum 2^{-n!}</code> as a concrete example. Presenting the separation as wholly open overstates what is open.</p>
 <p><strong>Roth does not help, though the motivation cites it.</strong> Roth sharpens the direction that is <em>already closed</em>: an algebraic irrational has approximation exponent exactly <code class="language-math math-inline">2</code>, so approximability to any order <code class="language-math math-inline">p>2</code> already forces transcendence, improving Liouville's degree-dependent bound. It says nothing about reals that approximate <em>slowly</em>. The naive converse — that slow approximation implies algebraicity — is <strong>false at every <code class="language-math math-inline">p</code></strong>, since almost every real is transcendental with exponent exactly <code class="language-math math-inline">2</code>.</p>
-<h2>The bridge, and where the exponent actually lives</h2>
+<p><strong>The bridge, and where the exponent actually lives</strong></p>
 <p>The sign expansion of a real is the greedy bisection: emit <code class="language-math math-inline">+</code> when the current value undershoots <code class="language-math math-inline">\alpha</code>, <code class="language-math math-inline">-</code> otherwise. It provably brackets <code class="language-math math-inline">\alpha</code> at every step, and once bracketed each further sign halves the bracket, giving</p>
 <pre><code class="language-math math-display">  \bigl\lvert \alpha - v_{n+k} \bigr\rvert \;\le\; \frac{\mathrm{gap}_n}{2^{k}} .</code></pre>
 <p><strong>That rate alone certifies nothing.</strong> The error falls as <code class="language-math math-inline">2^{-k}</code> but the denominator grows as <code class="language-math math-inline">2^{k}</code> too, so it is approximation of exponent <code class="language-math math-inline">1</code> — and <em>every</em> real is approximable to order <code class="language-math math-inline">1</code> for free.</p>
@@ -122,7 +122,7 @@ addEventListener("DOMContentLoaded", () => {
   \quad\Longrightarrow\quad
   \mathrm{LiouvilleWith}\ t\ \alpha .</code></pre>
 <p>So the trajectory picture's central assertion — that run structure in the sign expansion controls the Diophantine exponent — is a proved implication. Irrationality is not a technicality here: a rational <code class="language-math math-inline">\alpha</code> eventually <em>is</em> one of its own dyadic approximants, and the standard predicate excludes that case by definition.</p>
-<h2>⚠ The remaining input is a theorem, not a conjecture</h2>
+<p><strong>⚠ The remaining input is a theorem, not a conjecture</strong></p>
 <p>What makes the criterion separate is <strong>Thue–Siegel–Roth</strong>: an algebraic irrational has approximation exponent exactly <code class="language-math math-inline">2</code>, hence is not approximable to any order <code class="language-math math-inline">p > 2</code>. Granting that, "approximable to order <code class="language-math math-inline">3</code>" does what a separation must — it fails on <em>every</em> algebraic irrational and holds on an exhibited transcendental:</p>
 <pre><code class="language-math math-display">  \text{Roth}
   \;\Longrightarrow\;

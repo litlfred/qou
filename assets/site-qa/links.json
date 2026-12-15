@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 99019,
+ "pages": 99163,
  "unresolved": [
   {
    "page": "ar/speculative-open-problems/index.html",
@@ -168,7 +168,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-share-is-contact-count/index.html",
-   "href": "../../../../../en/quantum-observable-universe/bond-uses-one-fundamental-port.md"
+   "href": "../../../../../en/quantum-observable-universe/bond-factor-tree-vs-cycle.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-share-is-contact-count/index.html",
@@ -239,14 +239,6 @@
    "href": "../../../../../en/stochastic-mechanics/bar-involution-table4-data.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure/index.html",
-   "href": "../../../../../en/mass-endomorphism/t-from-trace-cyclicity.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure/index.html",
-   "href": "../../../../../en/quantum-observable-universe/p-from-braid-mirror.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion/index.html",
    "href": "../../../../../en/mass-endomorphism/categorical-neutrality-saturated-shells.md"
   },
@@ -257,50 +249,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-h2s-angle-s3-braid-holonomy/index.html",
    "href": "../../../../../en/brings-surface/bring-trefoil-cinquefoil-channel.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/mass-endomorphism/categorical-mass-markov.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/predicted-spectra/hadron-half-life-fermi.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/predicted-spectra/hadron-half-life.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/predicted-spectra/hadron-half-life.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/quantum-observable-universe/conj-rho-k-pair-gen-canonical-form.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/quantum-observable-universe/lepton-mass-tower-canonical.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/quantum-observable-universe/lusztig-vs-hermitian-bar.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/quantum-observable-universe/q-zero-complex-extension.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/quantum-observable-universe/q-zero-complex-extension.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/quantum-observable-universe/rem-im-q-vs-p-skew.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
-   "href": "../../../../../en/quantum-observable-universe/rem-im-q-vs-p-skew.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube/index.html",
@@ -381,26 +329,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-one-nuclear-density/index.html",
    "href": "../../../../../en/quantum-observable-universe/site-packed-charge.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
-   "href": "../../../../../en/braids-and-knots/bar-involution.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
-   "href": "../../../../../en/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
-   "href": "../../../../../en/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
-   "href": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
-   "href": "../../../../../en/mass-endomorphism/t-from-trace-cyclicity.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation/index.html",
@@ -627,6 +555,10 @@
    "href": "../../../../../en/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-bond-factor-tree-vs-cycle/index.html",
+   "href": "../../../../../en/quantum-observable-universe/bond-share-is-contact-count.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign/index.html",
    "href": "../../../../../en/quantum-observable-universe/hypercharge-sign-is-bring-orientation.md"
   },
@@ -689,6 +621,18 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-confinement-level-unique/index.html",
    "href": "../../../../../en/quantum-observable-universe/confinement-level-exists.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure/index.html",
+   "href": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure/index.html",
+   "href": "../../../../../en/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure/index.html",
+   "href": "../../../../../en/quantum-observable-universe/p-from-braid-mirror.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net/index.html",
@@ -797,6 +741,26 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-odd-strands-force-chirality/index.html",
    "href": "../../../../../en/quantum-observable-universe/even-strand-generation.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../en/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../en/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../en/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../en/mass-endomorphism/t-from-trace-cyclicity.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-qbeta-canonical-markov-weights-explicit-instance/index.html",
@@ -1052,10 +1016,6 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/nuclear-interactions/two-photon-pair-production.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/observations/crossing-energy-decomposition.md"
   },
   {
@@ -1281,6 +1241,50 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-hook-weight-derivation-sketch/index.html",
    "href": "../../../../../en/observations/feynman-qou-comparison.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/predicted-spectra/hadron-half-life-fermi.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/predicted-spectra/hadron-half-life.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/predicted-spectra/hadron-half-life.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/quantum-observable-universe/conj-rho-k-pair-gen-canonical-form.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/quantum-observable-universe/lepton-mass-tower-canonical.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/quantum-observable-universe/lusztig-vs-hermitian-bar.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/quantum-observable-universe/q-zero-complex-extension.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/quantum-observable-universe/q-zero-complex-extension.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/quantum-observable-universe/rem-im-q-vs-p-skew.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../en/quantum-observable-universe/rem-im-q-vs-p-skew.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-im-q-vs-p-skew/index.html",
@@ -9382,6 +9386,6 @@
   }
  ],
  "content": [],
- "diagrams": 172,
+ "diagrams": 165,
  "inDiagrams": []
 }

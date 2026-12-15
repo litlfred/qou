@@ -74,8 +74,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-confinement-lp</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:confinement-lp">en/quantum-observable-universe/#prop:confinement-lp</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Confinement as linear program over the Hecke normal form basis.</strong> Recast the confinement operator selection as a linear program over the NF basis of <code class="language-math math-inline">H_3(q)</code>. This connects the categorical minimum-action principle to linear programming, and it shows what the program alone can and cannot select.</p>
-<h2>Primal program (operator selection)</h2>
+<p><span class="fa-block-kind">Proposition II.9.14</span> <strong>Confinement as linear program over the Hecke normal form basis.</strong> Recast the confinement operator selection as a linear program over the NF basis of <code class="language-math math-inline">H_3(q)</code>. This connects the categorical minimum-action principle to linear programming, and it shows what the program alone can and cannot select.</p>
+<p><strong>Primal program (operator selection)</strong></p>
 <p><em>Let <code class="language-math math-inline">q > 1</code>, let <code class="language-math math-inline">z > 0</code> be the Markov parameter, and let <code class="language-math math-inline">b_1 = \gamma = 1, b_2 = \sigma_0, b_3 = \sigma_1, b_4 = L_+, b_5 = L_-, b_6 = e^-</code> be the NF basis of <code class="language-math math-inline">H_3(q)</code>. For quark types <code class="language-math math-inline">(f_1, f_2, f_3)</code> the confinement program for <code class="language-math math-inline">\Phi = \sum_{i=1}^{6} x_i b_i</code> is:</em></p>
 <pre><code class="language-math math-display">  \min_x \quad \sum_{i=1}^{6} t_i \cdot x_i
   \qquad (\text{minimize Markov trace})</code></pre>
@@ -89,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
   \qquad (\text{boundedness})</code></pre>
 <p><em>where <code class="language-math math-inline">t_i = \mathrm{tr}_M(b_i)</code> are the Markov traces of the basis elements, <code class="language-math math-inline">G_{ij} = \mathrm{tr}_M(b_i b_j)</code> is the Frobenius Gram matrix, <code class="language-math math-inline">n_{\mathrm{target}} \ge 0</code> is the invariant net demand of the state, and <code class="language-math math-inline">M \ge 0</code> is a constant.</em></p>
 <p>The objective <code class="language-math math-inline">\sum t_i x_i = \mathrm{tr}_M(\Phi)</code> is the categorical action. The Frobenius positivity constraint <code class="language-math math-inline">Gx \geq 0</code> ensures that <code class="language-math math-inline">\Phi</code> pairs non-negatively with all basis elements.</p>
-<h2>What the program decides</h2>
+<p><strong>What the program decides</strong></p>
 <p><em>With the data above:</em></p>
 <ol>
 <li><em>For every <code class="language-math math-inline">z > 0</code> the program is feasible: <code class="language-math math-inline">x = n_{\mathrm{target}}\,e_1</code>, that is <code class="language-math math-inline">\Phi = n_{\mathrm{target}}\cdot 1</code>, satisfies every constraint.</em></li>

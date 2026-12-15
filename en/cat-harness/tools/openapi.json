@@ -10323,6 +10323,10 @@
                     "$ref": "#/components/schemas/RepoPath",
                     "description": "Content tree whose blocks' `lean.ref` become `formalizes` edges."
                   },
+                  "formalDeps": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio's formal cache (`lean-atlas-deps/v1`): each declaration lists the blocks whose Lean uses it. Default `docs/audits/lean-atlas-deps.json` beside the content root, when present."
+                  },
                   "repo": {
                     "$ref": "#/components/schemas/RepoFullName",
                     "description": "`owner/repo` for block links."

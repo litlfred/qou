@@ -364,6 +364,22 @@
       &quot;reviewed_sha&quot;: &quot;22f0cf5e1d5be0199275bc0e62409f32d4d04287&quot;,
       &quot;evidence&quot;: &quot;Only change in #14956: the remark after the statement now says the theorem is about any a, b &lt; 0 and that whether the per-nucleon channel sums satisfy the hypotheses is unverified (issue #14936). The statement (a, b &lt; 0 in a strictly ordered field, N &gt;= 1, A = Z + N, (-1)^{A-1} a^Z b^{N-1} &gt; 0) and the proof (N = M + 1, a = -a&#39;, b = -b&#39;, the sign (-1)^{2(Z+M)} cancels, a product of positives is positive) are unchanged and match QOU.ParticleInteractions.parity_regime_selection (CommRing, LinearOrder, IsStrictOrderedRing: a strictly ordered commutative ring, so the field statement is a special case; hypotheses ha, hb, hN; conclusion 0 &lt; (-1)^(Z+N-1) * (a^Z * b^(N-1))). .lean unchanged (hash 9a6c676da8d5), no sorry.&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #14956. Non-blocking, for the PR author: the closing paragraph of parity-regime-selection-proof.md still says the spectator normalization \&quot;supplies\&quot; a &lt; 0 and b &lt; 0 for the per-nucleon channel sums at every q &gt; 1, which the new remark marks unverified.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;090e9592aba5&quot;,
+        &quot;ts&quot;: &quot;429cd47ab31c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-15005&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:03:58.339Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e3c1c0d1afe1f8dd106349522550466df893783e&quot;,
+      &quot;evidence&quot;: &quot;Only changes in #15005: the remark after the statement now gives a = -(q-q^-1)^3/4 and b = -3(q^2-1)(q^2+1)^2/(4q^3) and says both are negative for q &gt; 1, and the proof closing paragraph says the spectator normalization supplies a, b &lt; 0. The italic statement (a, b &lt; 0 in a strictly ordered field, N &gt;= 1, A = Z + N, (-1)^{A-1} a^Z b^{N-1} &gt; 0) and the proof (N = M + 1, a = -a&#39;, b = -b&#39;, (-1)^{2(Z+M)} cancels, product of positives) are unchanged and match QOU.ParticleInteractions.parity_regime_selection (CommRing, LinearOrder, IsStrictOrderedRing; ha, hb, hN; 0 &lt; (-1)^(Z+N-1) * (a^Z * b^(N-1))), file unchanged from main, lean-verify exit 0, sorry-free. The remark negativity claim matches spectator-normalization.lean spectatorSign at this head (protonChannelSum&#39; q = -(q-q^-1)^3/4, neutronChannelSum as stated; lean-verify exit 0, sorry-free).&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #15005. Non-blocking: the remark \&quot;so they satisfy the hypotheses\&quot; rests on def:spectator-normalization identifying these closed forms with the channel traces; that identification is that block&#39;s claim, not checked here.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

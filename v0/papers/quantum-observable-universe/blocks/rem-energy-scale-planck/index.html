@@ -70,8 +70,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-energy-scale-planck</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:energy-scale-planck">en/quantum-observable-universe/#rem:energy-scale-planck</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Energy scale <code class="language-math math-inline">E_0</code> and the Planck time.</strong> The energy scale <code class="language-math math-inline">E_0 = m_e\,c_q^2\,\hbar_q</code> is a candidate scale built from CAL-1 (<code class="language-math math-inline">m_e</code>) and CAL-2 (<code class="language-math math-inline">q_0</code>) alone; it is not derived as the map from Hecke energy to MeV. It consumes no <code class="language-math math-inline">\beta</code>-decay calibration. It is the backup of convention U-1 stated below, whose unit is the electron's class unit <code class="language-math math-inline">m_e/f = E_0/u</code>; every quantity scaled by either holds in that convention.</p>
-<h2>Candidate form</h2>
+<p><span class="fa-block-kind">Remark II.9.112</span> <strong>Energy scale <code class="language-math math-inline">E_0</code> and the Planck time.</strong> The energy scale <code class="language-math math-inline">E_0 = m_e\,c_q^2\,\hbar_q</code> is a candidate scale built from CAL-1 (<code class="language-math math-inline">m_e</code>) and CAL-2 (<code class="language-math math-inline">q_0</code>) alone; it is not derived as the map from Hecke energy to MeV. It consumes no <code class="language-math math-inline">\beta</code>-decay calibration. It is the backup of convention U-1 stated below, whose unit is the electron's class unit <code class="language-math math-inline">m_e/f = E_0/u</code>; every quantity scaled by either holds in that convention.</p>
+<p><strong>Candidate form</strong></p>
 <pre><code class="language-math math-display">  \boxed{
   E_0
   =
@@ -89,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
   f(q) = \frac{q^2(q^2-1)}{q^4+1} = q(q-1)\,u(q),
   \quad u(q) = \frac{q(q+1)}{q^4+1},</code></pre>
 <p>where <code class="language-math math-inline">f</code> is the rewrite share of the electron's mass, a link invariant that is even in <code class="language-math math-inline">q</code>, and <code class="language-math math-inline">u(1) = 1</code>. U-1 takes the unit to be the scale whose rewrite share is <code class="language-math math-inline">m_e</code>, namely <code class="language-math math-inline">m_e/f</code>. The form <code class="language-math math-inline">E_0 = m_e/(q(q-1))</code> is its truncation <code class="language-math math-inline">u \to 1</code> and is kept as the documented backup. The truncation is also what breaks the symmetry <code class="language-math math-inline">q \mapsto -q</code> of the Hecke algebra: <code class="language-math math-inline">f</code> respects it and <code class="language-math math-inline">q(q-1)</code> does not. U-1 is a convention, chosen by structure; the electron's open word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> is reduced, and the rewrite comes from closing it.</p>
-<h2>What the pole does</h2>
+<p><strong>What the pole does</strong></p>
 <p>The scored <code class="language-math math-inline">\beta</code>-decay amplitude is the weak flavour split
 <code class="language-math math-inline">\varepsilon(q) = (q^2-1)\,P(q)/\bigl(q^4(q^2+1)^3\bigr)</code> with
 <code class="language-math math-inline">P = q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1</code>, and <code class="language-math math-inline">\mathfrak{Q}_\beta = \lvert\varepsilon\rvert\,E_0</code>.
@@ -108,10 +108,10 @@ The input errors are CAL-1 <code class="language-math math-inline">\sigma_{m_e}/
   \sqrt{(0.3\,\mathrm{ppb})^2 + (11.09 \times 1.22\,\mathrm{ppb})^2}
   \approx 13.5\,\mathrm{ppb}.</code></pre>
 <p>This yields <code class="language-math math-inline">\sigma_{E_0} \approx 5.7 \times 10^{-8}</code> MeV. This error is negligible at the keV scale of <code class="language-math math-inline">\beta</code>-decay observables.</p>
-<h2>Calibration-cross-check</h2>
+<p><strong>Calibration-cross-check</strong></p>
 <p>A historical calibrated <code class="language-math math-inline">E_0</code> definition used the measured <code class="language-math math-inline">\mathfrak{Q}_\beta</code> as input via <code class="language-math math-inline">E_0^{(\text{cal})} = \mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\Delta(\mathrm{net})\rvert \approx 4.155</code> MeV. This form is no longer used in the prediction pipeline, because it consumes the measured value rather than predicting it.</p>
 <p>The candidate <code class="language-math math-inline">E_0 \approx 4.186</code> MeV and the cross-check <code class="language-math math-inline">\approx 4.155</code> MeV differ by 0.74%. One reading attributes the gap to the brane-tower truncation residual at <code class="language-math math-inline">N=0</code>, which the structural bound puts at <code class="language-math math-inline">O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%</code>; this reading is not a derivation of the gap.</p>
-<h2>A Planck-unit reading</h2>
+<p><strong>A Planck-unit reading</strong></p>
 <pre><code class="language-math math-display">  m_e \cdot c_q^2 \cdot \hbar_q
   =
   \frac{m_e \cdot c_q^2}{t_P},
@@ -120,9 +120,9 @@ The input errors are CAL-1 <code class="language-math math-inline">\sigma_{m_e}/
 <p>Read this way, <code class="language-math math-inline">E_0</code> is the electron's rest energy per information-theoretic Planck time. The reading is not dimensionally consistent: with <code class="language-math math-inline">c_q</code> a speed and <code class="language-math math-inline">\hbar_q</code> an action, <code class="language-math math-inline">m_e c_q^2 \hbar_q</code> has the dimension of energy times action, not energy, and <code class="language-math math-inline">1/\hbar_q</code> is not a time. The only energy linear in <code class="language-math math-inline">m_e</code> built from <code class="language-math math-inline">c_q</code>, <code class="language-math math-inline">\hbar_q</code> and <code class="language-math math-inline">G_q</code> is <code class="language-math math-inline">m_e c_q^2 \approx 42.25</code> MeV.</p>
 <p>The corpus also carries a second Planck time, <code class="language-math math-inline">t_P^2 = q(q-1)^2</code> from <code class="language-math math-inline">G_q = c_q^2/\hbar_q^2</code>; the two differ for <code class="language-math math-inline">1 &#x3C; q &#x3C; 3/2</code>, so "one Planck tick" does not name a single quantity.</p>
 <p>A further reading writes <code class="language-math math-inline">E_0/m_e = \sum_{k \geq 2} q^{-k}</code>, the <code class="language-math math-inline">q^{-1}</code> eigenvalue channel of <code class="language-math math-inline">\sigma^{-1}</code> summed over the powers that can be rewritten. It is a reading; it does not derive <code class="language-math math-inline">E_0</code>.</p>
-<h2>Historical calibration by free neutron decay</h2>
+<p><strong>Historical calibration by free neutron decay</strong></p>
 <p>The free neutron decay <code class="language-math math-inline">n \to p + e^- + \bar\nu_e</code> involves one crossing change <code class="language-math math-inline">\mathfrak{d} \to \mathfrak{u}</code> inside one nucleon. Dividing the measured Q-value <code class="language-math math-inline">\mathfrak{Q}_\beta = 0.782</code> MeV by the dimensionless Hecke NF difference <code class="language-math math-inline">\lvert\Delta\mathrm{net}\rvert \approx 0.188</code> gives <code class="language-math math-inline">E_0 = \mathfrak{Q}_\beta / \lvert\Delta\mathrm{net}\rvert \approx 4.179</code> MeV. This uses a measured value and is kept as a record, not as a calibration.</p>
-<h2>Calibration inputs in Planck units</h2>
+<p><strong>Calibration inputs in Planck units</strong></p>
 <p>Using the three <code class="language-math math-inline">q</code>-constants <code class="language-math math-inline">c_q, \hbar_q, t_P</code>, the categorical three-calibration inputs become:</p>
 <table>
 <thead>

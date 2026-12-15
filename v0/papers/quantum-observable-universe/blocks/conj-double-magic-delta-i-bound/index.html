@@ -77,13 +77,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-double-magic-delta-i-bound</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:double-magic-delta-i-bound">en/quantum-observable-universe/#conj:double-magic-delta-i-bound</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture</span> <strong>Empirical double-magic isotopes satisfy <code class="language-math math-inline">|\Delta i| \leq 1</code> across Bring shell indices.</strong> <em>Let <code class="language-math math-inline">(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}</code> be the Bring shell indices of an isotope's <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> magic numbers. Define <code class="language-math math-inline">\Delta i := i_N - i_Z</code>. Then every empirically observed doubly-magic isotope has</em></p>
+<p><span class="fa-block-kind">Conjecture III.2.127</span> <strong>Empirical double-magic isotopes satisfy <code class="language-math math-inline">|\Delta i| \leq 1</code> across Bring shell indices.</strong> <em>Let <code class="language-math math-inline">(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}</code> be the Bring shell indices of an isotope's <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> magic numbers. Define <code class="language-math math-inline">\Delta i := i_N - i_Z</code>. Then every empirically observed doubly-magic isotope has</em></p>
 <pre><code class="language-math math-display">  \Delta i \;\in\; \{0, 1\}.</code></pre>
 <p><em>No isotope with <code class="language-math math-inline">\Delta i \geq 2</code> is doubly-magic.</em></p>
-<h2>Empirical data</h2>
+<p><strong>Empirical data</strong></p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:double-magic-delta-i-bound-table1-data">Table 1</a>.</p>
 <p>All nine observed doubly-magic isotopes have <code class="language-math math-inline">\Delta i \in \{0, 1\}</code>. No empirical isotope with <code class="language-math math-inline">\Delta i \geq 2</code> is doubly-magic.</p>
-<h2>Categorical interpretation</h2>
+<p><strong>Categorical interpretation</strong></p>
 <p>Per <a href="../../../../../en/quantum-observable-universe/#conj:diagrammatic-double-magic-lr-fusion">diagrammatic double-magic LR-fusion rigidity</a>, double-magic stability requires the LR-fusion</p>
 <pre><code class="language-math math-display">  V_{\lambda_Z} \otimes V_{\lambda_N}
   \;\hookrightarrow\;
@@ -97,20 +97,20 @@ addEventListener("DOMContentLoaded", () => {
 <li><code class="language-math math-inline">j \geq i + 2</code>: The LR-tensor has multiple competing components. None are dominant, preventing rank-1 collapse (incompatible).</li>
 </ul>
 <p>The <code class="language-math math-inline">\Delta i \leq 1</code> rule forms the LR-fusion compatibility constraint between Bring shells.</p>
-<h2>Discussion</h2>
+<p><strong>Discussion</strong></p>
 <p>Conjecture:</p>
 <ul>
 <li><strong>Forward direction</strong> (<code class="language-math math-inline">\Delta i \leq 1 \Rightarrow</code> LR-fusion compatible): Relies on the LR-rigidity of adjacent Bring shells.</li>
 <li><strong>Reverse direction</strong> (<code class="language-math math-inline">\Delta i \geq 2 \Rightarrow</code> LR-fusion shattered): Relies on a categorical shell-gap argument.</li>
 </ul>
 <p>The empirical fact (<code class="language-math math-inline">\Delta i \in \{0, 1\}</code> for all known double-magics) confirms the prediction.</p>
-<h2>Predictions</h2>
+<p><strong>Predictions</strong></p>
 <ol>
 <li><strong>No <code class="language-math math-inline">\Delta i \geq 2</code> doubly-magic</strong>: Isotopes like <code class="language-math math-inline">(Z, N) = (20, 50)</code> or <code class="language-math math-inline">(28, 82)</code> are not doubly-magic. Empirically, these are far from the valley of stability and decay rapidly.</li>
 <li><strong>Heaviest doubly-magic is <code class="language-math math-inline">(i, j) = (6, 7)</code></strong>: Predicts <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code> as the terminus. Empirically confirmed.</li>
 <li><strong>Symmetric <code class="language-math math-inline">(6, 6)</code> and <code class="language-math math-inline">(7, 7)</code> are categorically allowed</strong> (<code class="language-math math-inline">\Delta i = 0</code>): Excluded by the valley-of-stability dynamical input. These correspond to <code class="language-math math-inline">A = 164</code> and <code class="language-math math-inline">A = 252</code> superheavies, both unstable.</li>
 </ol>
-<h2>Compute optimisations</h2>
+<p><strong>Compute optimisations</strong></p>
 <p>The <code class="language-math math-inline">\Delta i \leq 1</code> constraint reduces the search space for double-magic LR-fusion verification:</p>
 <ul>
 <li><strong>Without rule</strong>: Check all <code class="language-math math-inline">7 \times 7 = 49</code> index pairs <code class="language-math math-inline">(i_Z, i_N)</code>.</li>

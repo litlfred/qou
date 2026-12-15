@@ -69,14 +69,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mass-tower-syt-cells</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mass-tower-syt-cells">en/quantum-observable-universe/#rem:mass-tower-syt-cells</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>SYT / Jucys–Murphy reindexing of the mass tower pair set.</strong> This remark reframes the pair blow-up set <code class="language-math math-inline">\mathcal{P}_n</code>
+<p><span class="fa-block-kind">Remark II.8.304</span> <strong>SYT / Jucys–Murphy reindexing of the mass tower pair set.</strong> This remark reframes the pair blow-up set <code class="language-math math-inline">\mathcal{P}_n</code>
 (<a href="../../../../../en/quantum-observable-universe/#rem:mass-endomorphism-jet-tower">jet-brane reformulation</a>)
 using the Jucys--Murphy (JM) elements and standard Young tableaux
 (SYT). The motivation: empirical probes show the optimal
 <code class="language-math math-inline">\mathcal{P}_n</code> is <em>all pairs with no distance restriction</em>
 ([<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> rate categorical](#sim:descent-rate-canonical evaluation)), which
 is most accordingly expressed in the JM / SYT cell basis.</p>
-<h2>Jucys--Murphy elements</h2>
+<p><strong>Jucys--Murphy elements</strong></p>
 <p>For <code class="language-math math-inline">H_n(R, q)</code> with generators <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-1}</code>, the
 <strong>Jucys--Murphy (JM) elements</strong> are</p>
 <pre><code class="language-math math-display">  L_k = \sigma_{k-1} \sigma_{k-2} \cdots \sigma_1 \sigma_1 \cdots \sigma_{k-1},
@@ -88,7 +88,7 @@ act diagonally on the Young basis: for a SYT <code class="language-math math-inl
   = q^{2 c_T(k)} \, v_T,</code></pre>
 <p>where <code class="language-math math-inline">c_T(k) = j - i</code> is the content of the cell of <code class="language-math math-inline">T</code>
 containing the integer <code class="language-math math-inline">k</code> (cell at row <code class="language-math math-inline">i</code>, column <code class="language-math math-inline">j</code>).</p>
-<h2>SYT cell reindexing</h2>
+<p><strong>SYT cell reindexing</strong></p>
 <p>The pair set <code class="language-math math-inline">\mathcal{P}_n</code> in
 <a href="../../../../../en/quantum-observable-universe/#rem:mass-endomorphism-jet-tower">jet-brane form</a> is accordingly
 <strong>cell-indexed</strong> via JM:</p>
@@ -115,7 +115,7 @@ construction. This matches the empirical finding that
 <code class="language-math math-inline">\beta(d) = 1</code> uniformly across distances
 ([<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> rate canonical evaluation](#sim:descent-rate-canonical evaluation)).</li>
 </ul>
-<h2>Reformulated mass tower</h2>
+<p><strong>Reformulated mass tower</strong></p>
 <p>Using JM / SYT cells, the per-jet-level contribution becomes:</p>
 <div class="fa-tex"><a id="eq:syt-cell-tower"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/mass-theory/rendered/mass-tower-syt-cells-0.svg" alt="\begin{equation}\label{eq:syt-cell-tower}
   \mathfrak{m}^{(n)}(\varrho)
@@ -144,7 +144,7 @@ factor <code class="language-math math-inline">z</code>, so <code class="languag
 SYT reindexing this is automatic — <code class="language-math math-inline">[L_i, L_j] = 0</code> makes every pair
 structurally equivalent to the far-commuting case covered by the
 factorization theorem.</p>
-<h2>Advantages</h2>
+<p><strong>Advantages</strong></p>
 <ol>
 <li><strong>All pairs automatic.</strong> <code class="language-math math-inline">[L_i, L_j] = 0</code> gives a symmetric
 pair sum with no adjacent/far distinction — consistent with the
@@ -159,7 +159,7 @@ becomes summing over the SYT tree: each level adds one cell.
 The jet tower <code class="language-math math-inline">\{A_n\}</code> is built by box additions; the mass
 tower sums contributions at each addition.</li>
 </ol>
-<h2>Implementation path</h2>
+<p><strong>Implementation path</strong></p>
 <ol>
 <li>Compute <code class="language-math math-inline">L_k</code> seminormal eigenvalues <code class="language-math math-inline">q^{2 c_T(k)}</code> per SYT
 (from the seminormal matrix representation).</li>
@@ -169,7 +169,7 @@ over SYTs.</li>
 no distance filter).</li>
 <li>Iterate over jet levels <code class="language-math math-inline">n = 0, 1, \ldots, N</code> and sum.</li>
 </ol>
-<h2>Empirical validation</h2>
+<p><strong>Empirical validation</strong></p>
 <p>Direct evaluation computes
 <code class="language-math math-inline">\hat V_k^{\mathrm{JM}}</code> for <code class="language-math math-inline">k = 1, \ldots, 3A</code> on the atom braid
 word and assembles the tower of
@@ -206,7 +206,7 @@ with <code class="language-math math-inline">E_0</code> calibrated per path on t
 <a href="../../../../../en/quantum-observable-universe/#conj:mass-endomorphism-tower">mass-endomorphism-tower.md</a>'s
 all-pairs form is used; the JM path closes the residual by carrying
 the per-SYT content structure missing from a scalar factorization.</p>
-<h2>Open question</h2>
+<p><strong>Open question</strong></p>
 <p>Does the SYT-cell form reproduce the generator-indexed form at
 each <code class="language-math math-inline">n</code>, or only up to a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a>? Naively the two
 should agree at the per-irrep level (change of basis within each

@@ -817,6 +817,21 @@ DO  - 10.1007/BF02099431
 UR  - https://doi.org/10.1007/BF02099431
 ER  - 
 
+TY  - JOUR
+ID  - alekseevsky-guha1996
+AU  - Alekseevsky, Dmitri
+AU  - Guha, Partha
+TI  - On decomposability of Nambu-Poisson tensor
+T2  - Acta Mathematica Universitatis Comenianae
+PY  - 1996
+DA  - 1996
+VL  - 65
+IS  - 1
+SP  - 1
+EP  - 9
+UR  - https://emis.univie.ac.at/journals/AMUC/_vol-65/_no_1/_aleksee/alekseev.html
+ER  - 
+
 TY  - CPAPER
 ID  - aleksejevs-barkanova-2013
 AU  - Aleksejevs, A.
@@ -1669,6 +1684,15 @@ SP  - 789
 EP  - 808
 DO  - 10.2969/jmsj/04840789
 UR  - https://doi.org/10.2969/jmsj/04840789
+ER  - 
+
+TY  - JOUR
+ID  - ariki2007finite
+AU  - Ariki, Susumu
+TI  - Finite dimensional Hecke algebras
+PY  - 2007
+DA  - 2007
+UR  - https://arxiv.org/abs/0708.0446
 ER  - 
 
 TY  - JOUR
@@ -13939,6 +13963,22 @@ DO  - 10.2307/2946626
 ER  - 
 
 TY  - JOUR
+ID  - freedman-larsen-wang2002
+AU  - Freedman, Michael H.
+AU  - Larsen, Michael J.
+AU  - Wang, Zhenghan
+TI  - The two-eigenvalue problem and density of Jones representation of braid groups
+T2  - Communications in Mathematical Physics
+PY  - 2002
+DA  - 2002
+VL  - 228
+SP  - 177
+EP  - 199
+DO  - 10.1007/s002200200636
+UR  - https://doi.org/10.1007/s002200200636
+ER  - 
+
+TY  - JOUR
 ID  - frenkel-reshetikhin1998
 AU  - Frenkel, Edward
 AU  - Reshetikhin, Nikolai
@@ -15585,6 +15625,18 @@ UR  - https://arxiv.org/abs/math/0211450
 ER  - 
 
 TY  - JOUR
+ID  - gautheron1996
+AU  - Gautheron, Philippe
+TI  - Some remarks concerning Nambu mechanics
+T2  - Letters in Mathematical Physics
+PY  - 1996
+DA  - 1996
+VL  - 37
+SP  - 103
+EP  - 116
+ER  - 
+
+TY  - JOUR
 ID  - gauthier2019
 AU  - Gauthier, Guillaume
 AU  - Reeves, Matthew T.
@@ -17078,6 +17130,15 @@ T2  - arXiv preprint
 PY  - 2017
 DA  - 2017
 UR  - https://arxiv.org/abs/1701.01717
+ER  - 
+
+TY  - JOUR
+ID  - grojnowski1999
+AU  - Grojnowski, Ian
+TI  - Affine sl_p controls the representation theory of the symmetric group and related Hecke algebras
+PY  - 1999
+DA  - 1999
+UR  - https://arxiv.org/abs/math/9907129
 ER  - 
 
 TY  - THES

@@ -73,13 +73,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-atom-knot-mass-derivation-proof-sketch</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:atom-knot-mass-derivation-proof-sketch">en/quantum-observable-universe/#rem:atom-knot-mass-derivation-proof-sketch</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Proof sketch: the end-to-end mass derivation <code class="language-math math-inline">B = \rho \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(\widehat{T_w})</code>.</strong> <strong>Proof sketch.</strong> After the pre-Archimedean / post-Archimedean simplification
+<p><span class="fa-block-kind">Remark II.8.650</span> <strong>Proof sketch: the end-to-end mass derivation <code class="language-math math-inline">B = \rho \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(\widehat{T_w})</code>.</strong> <strong>Proof sketch.</strong> After the pre-Archimedean / post-Archimedean simplification
 (Yekutieli at finite slices replaces any geometric-leg construction
 with finite-categorical Markov trace), the proof is a single
 pre-Archimedean categorical pipeline, terminated by the Archimedean
 realization functor. The algebraic content is treated first and then
 the functor.</p>
-<h3>Categorical (pre-Archimedean) leg</h3>
+<p><strong>Categorical (pre-Archimedean) leg</strong></p>
 <p>By <a href="../../../../../en/quantum-observable-universe/#prop:confinement-sdp">the confinement semidefinite program</a>, at aether <code class="language-math math-inline">q_0</code>
 the joint mass-tower SDP admits a solution whose certificate
 includes, per atom <code class="language-math math-inline">\mathfrak{H}</code> of strand count <code class="language-math math-inline">n_0</code>, the canonical
@@ -121,7 +121,7 @@ Wedderburn decomposition (renamed from <code class="language-math math-inline">\
 disambiguate from the categorical density <code class="language-math math-inline">\rho_K</code> of
 <a href="../../../../../en/mass-endomorphism/atomic-mass-gb-nf.md">Atomic mass as Markov trace of the Gröbner–Shirshov normal form</a> and the Hoefsmit
 irrep <code class="language-math math-inline">\rho_\lambda</code>).</p>
-<h3>Archimedean realization</h3>
+<p><strong>Archimedean realization</strong></p>
 <p>The Archimedean realization functor
 (<a href="../../../../../en/quantum-observable-universe/#def:archimedean-realization-functor">archimedean realization functor <code class="language-math math-inline">\mathcal{R}_{\mathrm{top}}</code></a>)
 sends <code class="language-math math-inline">\mathbb{Q}(q) \to \mathbb{R}</code> by evaluating at <code class="language-math math-inline">q_0</code> and fixes
@@ -129,7 +129,7 @@ the dimensional bridge so that <code class="language-math math-inline">m_e \cdot
 has units of MeV:</p>
 <pre><code class="language-math math-display">B(\mathfrak{H}) \;:=\; m_e \cdot M(\mathfrak{H}) \big|_{q = q_0} \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0} \;\in\; \mathbb{R}.</code></pre>
 <p>This is the binding-energy prediction.</p>
-<h3>Post-Archimedean naming (borrowed, not part of derivation)</h3>
+<p><strong>Post-Archimedean naming (borrowed, not part of derivation)</strong></p>
 <p>If <code class="language-math math-inline">K = \widehat{T_w}</code> is hyperbolic then by the volume conjecture
 <span class="cite" data-keys="kashaev1997 murakami-murakami2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span> the asymptotic
 <code class="language-math math-inline">2\pi \lim_{N \to \infty} (1/N) \log |J_K(\zeta_N)|</code> at roots of unity
@@ -142,14 +142,14 @@ the conventional 3-manifold-theory name <code class="language-math math-inline">
 mass identity above does not depend on the volume conjecture in any
 way: it is a finite-sum categorical statement, terminated by the
 Archimedean realisation.</p>
-<h3>Concluding identity</h3>
+<p><strong>Concluding identity</strong></p>
 <p>Combining the categorical leg and the Archimedean realisation,</p>
 <pre><code class="language-math math-display">B(\mathfrak{H}) \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0}.</code></pre>
 <p>For hyperbolic <code class="language-math math-inline">K = \widehat{T_w}</code> this number coincides with
 <code class="language-math math-inline">\nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(K)</code> via the volume
 conjecture, which is the conventional way of writing the same
 identity. <code class="language-math math-inline">\square</code></p>
-<h3>Methodological preconditions</h3>
+<p><strong>Methodological preconditions</strong></p>
 <p>The proof above presumes the joint-tower SDP is constructively in
 place (step 1 of the algorithm). Within the present implementation:</p>
 <ul>

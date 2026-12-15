@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:nucleon-q-tensor-element</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nucleon-q-tensor-element",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-q-tensor-element",
+  "kind": "proof",
+  "title": "Proof that the nucleon $q$-tensor element is one number",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-q-tensor-element"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/kirillov-reshetikhin1989"
+  ],
+  "text": "nucleon-q-tensor-element-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-nucleon-q-tensor-element/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:nucleon-q-tensor-element</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-nucleon-q-tensor-element</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:nucleon-q-tensor-element">en/quantum-observable-universe/#prf:nucleon-q-tensor-element</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the nucleon <code class="language-math math-inline">q</code>-tensor element is one number.</strong> <strong>Idea.</strong> Under the <code class="language-math math-inline">q</code>-adjoint action, <code class="language-math math-inline">\mathrm{End}(V)</code> splits into the line through the identity and a three-dimensional spin-1 copy, and the quantum trace <code class="language-math math-inline">A \mapsto \mathrm{tr}(KA)</code> tells the two apart. On diagonal operators, the spin-1 copy is one line, spanned by <code class="language-math math-inline">Z</code>. On the nucleon block the same holds in each factor, so the (adjoint, adjoint) part on weight <code class="language-math math-inline">(0,0)</code> is the single line through <code class="language-math math-inline">Z \otimes Z</code>. The diagonal of <code class="language-math math-inline">Z</code> is <code class="language-math math-inline">(q^{-1}, -q)</code>, not <code class="language-math math-inline">(1, -1)</code>, and that is where the factor <code class="language-math math-inline">-q^2</code> between neutron and proton comes from.</p>
+<p>Throughout, <code class="language-math math-inline">q</code> is invertible, with inverse <code class="language-math math-inline">q^{-1}</code>. The proof uses no other division. Over a field, <code class="language-math math-inline">q^2 \neq 1</code> makes <code class="language-math math-inline">q^2 - 1</code> a non-zero-divisor, which is what Step 2 uses.</p>
+<p><strong>Step 1: the adjoint action and its invariant trace.</strong> With antipode <code class="language-math math-inline">S(E) = -EK^{-1}</code> and <code class="language-math math-inline">S(F) = -KF</code>, the adjoint action <code class="language-math math-inline">\mathrm{ad}_x(A) = \sum x_{(1)} A\, S(x_{(2)})</code> is</p>
+<pre><code class="language-math math-display">\mathrm{ad}_E A = (EA - AE)K^{-1}, \qquad \mathrm{ad}_F A = FA - K^{-1}AKF, \qquad \mathrm{ad}_K A = KAK^{-1}.</code></pre>
+<p>A direct computation gives <code class="language-math math-inline">\mathrm{tr}(K\,\mathrm{ad}_E A) = \mathrm{tr}(K\,\mathrm{ad}_F A) = 0</code> and <code class="language-math math-inline">\mathrm{tr}(K\,\mathrm{ad}_K A) = \mathrm{tr}(KA)</code>. So the quantum trace <code class="language-math math-inline">\mathrm{qtr}(A) = \mathrm{tr}(KA)</code> is invariant, and its kernel is a submodule. Since <code class="language-math math-inline">\mathrm{qtr}(1) = [2]_q</code> is invertible, <code class="language-math math-inline">\mathrm{End}(V) = R \cdot 1 \oplus \ker \mathrm{qtr}</code>, and <code class="language-math math-inline">\ker \mathrm{qtr}</code> is the adjoint copy <span class="cite" data-keys="kirillov-reshetikhin1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kirillov-reshetikhin1989/">Kirillov and Reshetikhin 1990</a>]</span>.</p>
+<p><strong>Step 2: weight zero in one factor.</strong> An operator fixed by <code class="language-math math-inline">\mathrm{ad}_K</code> has off-diagonal entries killed by <code class="language-math math-inline">q^2 - 1</code>, so for <code class="language-math math-inline">q^2 \neq 1</code> the weight-zero operators are the diagonal ones. For <code class="language-math math-inline">A = \mathrm{diag}(a, b)</code>,</p>
+<pre><code class="language-math math-display">[2]_q\, A = \mathrm{qtr}(A)\cdot 1 + (a - b)\, Z, \qquad Z = \mathrm{ad}_E(F) = \mathrm{diag}(q^{-1}, -q),</code></pre>
+<p>and <code class="language-math math-inline">\mathrm{qtr}(Z) = 0</code>. If <code class="language-math math-inline">\mathrm{qtr}(A) = qa + q^{-1}b = 0</code>, then <code class="language-math math-inline">b = -q^2 a</code> and <code class="language-math math-inline">A = qa\, Z</code>. So the weight-zero part of the adjoint copy is the line through <code class="language-math math-inline">Z</code>.</p>
+<p><strong>Step 3: the nucleon block.</strong> On <code class="language-math math-inline">V \boxtimes V</code> the two factors carry independent actions, so weight <code class="language-math math-inline">(0,0)</code> again means diagonal, with entries <code class="language-math math-inline">a_{st}</code> (spin <code class="language-math math-inline">s</code>, isospin <code class="language-math math-inline">t</code>, index <code class="language-math math-inline">0</code> for up and for the proton). The (adjoint, adjoint) part is where both partial quantum traces vanish:</p>
+<pre><code class="language-math math-display">q\,a_{0t} + q^{-1} a_{1t} = 0 \quad (t = 0, 1), \qquad q\,a_{s0} + q^{-1} a_{s1} = 0 \quad (s = 0).</code></pre>
+<p>These give <code class="language-math math-inline">a_{01} = a_{10} = -q^2 a_{00}</code> and <code class="language-math math-inline">a_{11} = q^4 a_{00}</code>, which is <code class="language-math math-inline">a = \beta\,(Z \otimes Z)</code> with <code class="language-math math-inline">\beta = q^2 a_{00}</code>. That is the displayed list of four elements. Two operators of this kind are then both multiples of <code class="language-math math-inline">Z \otimes Z</code>, which is item 1. Item 2 is <code class="language-math math-inline">a_{01} = -q^2 a_{00}</code>; it equals <code class="language-math math-inline">-a_{00}</code> exactly when <code class="language-math math-inline">(q^2 - 1)a_{00} = 0</code>. For item 3, the pattern <code class="language-math math-inline">(1, -1, -1, 1)</code> gives <code class="language-math math-inline">q - q^{-1}</code> for the first partial trace, which vanishes exactly when <code class="language-math math-inline">q^2 = 1</code>.</p>
+<p><strong>Step 4: from three quarks to the nucleon block.</strong> Since <code class="language-math math-inline">[2]_q</code> and <code class="language-math math-inline">[3]_q</code> are non-zero, <code class="language-math math-inline">V^{\otimes 3}</code> is semisimple, and its spin-<code class="language-math math-inline">\tfrac12</code> part is <code class="language-math math-inline">V \otimes M</code> with a two-dimensional multiplicity space <code class="language-math math-inline">M</code> <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, and the same holds for isospin. Compressing an operator to the <code class="language-math math-inline">(\tfrac12, \tfrac12)</code> isotypic part commutes with the adjoint action, because the projection is a module map. On that part an operator is a matrix over <code class="language-math math-inline">\mathrm{End}(M_{\mathrm{spin}} \otimes M_{\mathrm{iso}})</code> whose entries lie in <code class="language-math math-inline">\mathrm{End}(V \boxtimes V)</code>, and the action touches only those entries. So Step 3 applies entry by entry: the (adjoint, adjoint) weight-<code class="language-math math-inline">(0,0)</code> part is <code class="language-math math-inline">Z \otimes Z \otimes \rho</code> for one operator <code class="language-math math-inline">\rho</code> on the multiplicity space. A nucleon state with multiplicity vector <code class="language-math math-inline">v</code> then reads the number <code class="language-math math-inline">\beta = \langle v, \rho\, v\rangle</code>, times the four entries of <code class="language-math math-inline">Z \otimes Z</code>. <code class="language-math math-inline">\square</code></p>
+<p>The invariance in Step 1 is machine-checked in Lean in any ring with a cyclic trace, and the diagonal algebra of Steps 2 and 3 over any commutative ring in which <code class="language-math math-inline">q</code> is invertible. The <code class="language-math math-inline">2 \times 2</code> computations <code class="language-math math-inline">Z = \mathrm{ad}_E(F)</code> and "weight zero is diagonal", the splitting of Step 1, and the reduction of Step 4 are stated in the Lean file's header as the facts it rests on.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/nucleon-q-tensor-element-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/nucleon-q-tensor-element-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:nucleon-q-tensor-element</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the nucleon $q$-tensor element is one number</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-nucleon-q-tensor-element</dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/kirillov-reshetikhin1989</li></ul></dd>
+<dt>text</dt><dd>nucleon-q-tensor-element-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -24,7 +24,7 @@
   "kind": "conjecture",
   "title": "Charge conjugation $C$ as the color-sheet flavor-swap $u \\leftrightarrow \\bar u$, $d \\leftrightarrow \\bar d$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure",
+    "papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure",
     "papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube",
     "papers/quantum-observable-universe/blocks/conj-cpt-orbit-closure-density",
     "papers/quantum-observable-universe/blocks/def-bar-involution"
@@ -79,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-c-from-color-flavor-swap</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:c-from-color-flavor-swap">en/quantum-observable-universe/#conj:c-from-color-flavor-swap</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture</span> <strong>Charge conjugation <code class="language-math math-inline">C</code> as the color-sheet flavor-swap <code class="language-math math-inline">u \leftrightarrow \bar u</code>, <code class="language-math math-inline">d \leftrightarrow \bar d</code>.</strong> <strong>Conditional on <a href="../../../../../en/quantum-observable-universe/#conj:inter-nucleon-channel-color-tube">Inter-nucleon Hecke channel assignment from Bring color-tube weighting</a>.</strong>
+<p><span class="fa-block-kind">Conjecture II.3.127</span> <strong>Charge conjugation <code class="language-math math-inline">C</code> as the color-sheet flavor-swap <code class="language-math math-inline">u \leftrightarrow \bar u</code>, <code class="language-math math-inline">d \leftrightarrow \bar d</code>.</strong> <strong>Conditional on <a href="../../../../../en/quantum-observable-universe/#conj:inter-nucleon-channel-color-tube">Inter-nucleon Hecke channel assignment from Bring color-tube weighting</a>.</strong>
 <em>Within the QOU framework, charge conjugation <code class="language-math math-inline">C</code> acts as the <strong>flavor swap on color sheets</strong> that exchanges each quark flavor with its antimatter-conjugate:</em></p>
 <pre><code class="language-math math-display">  C \;:\;
   \begin{cases}
@@ -87,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
     d \;\longleftrightarrow\; \bar d,
   \end{cases}</code></pre>
 <p><em>applied independently to each of the three color sheets of every nucleon-coloured braid strand. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> flavor triple <code class="language-math math-inline">(u, u, d)</code> maps to <code class="language-math math-inline">(\bar u, \bar u, \bar d)</code> (the antiproton); the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> flavor triple <code class="language-math math-inline">(u, d, d)</code> maps to <code class="language-math math-inline">(\bar u, \bar d, \bar d)</code> (the antineutron). <code class="language-math math-inline">C</code> is an involution (<code class="language-math math-inline">C^2 = \mathrm{id}</code>) and commutes with the color-tube weighted averaging of <a href="../../../../../en/quantum-observable-universe/#conj:inter-nucleon-channel-color-tube">Inter-nucleon Hecke channel assignment from Bring color-tube weighting</a>.</em></p>
-<h2>Separating <code class="language-math math-inline">C</code> from the CPT composite</h2>
+<p><strong>Separating <code class="language-math math-inline">C</code> from the CPT composite</strong></p>
 <p>The framework historically collapses C, P, T into the single bar-involution <a href="../../../../../en/quantum-observable-universe/#def:bar-involution">Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections</a> on Hecke generators (<code class="language-math math-inline">q \mapsto q^{-1}</code> together with <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code>). That conflation suppresses the <strong>distinct categorical sources</strong> of the three discrete symmetries:</p>
 <table>
 <thead>
@@ -116,7 +116,7 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>On Markov traces, the bar-involution <code class="language-math math-inline">q \mapsto q^{-1}</code>, <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> acts as the <strong>composite CPT</strong> in this categorisation, not as C alone. As maps of <code class="language-math math-inline">H_n(q)</code> it does not factor this way: the mirror <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> is an algebra map only together with <code class="language-math math-inline">q \mapsto q^{-1}</code>, so <code class="language-math math-inline">P</code> is already the bar-involution, and <code class="language-math math-inline">T</code> is the non-trivial anti-involution <code class="language-math math-inline">\sigma_w \mapsto \sigma_{w^{-1}}</code>. The C-component acts on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).</p>
-<h2>The conjectural content</h2>
+<p><strong>The conjectural content</strong></p>
 <p>The proposition relies on the color-sheet flavor structure established in <a href="../../../../../en/quantum-observable-universe/#conj:inter-nucleon-channel-color-tube">Inter-nucleon Hecke channel assignment from Bring color-tube weighting</a>. Specifically:</p>
 <ol>
 <li><strong>C is well-defined.</strong> The flavor-content map <code class="language-math math-inline">(F_1, F_2) \mapsto (\bar F_1, \bar F_2)</code> commutes with the color-tube weight tensor <code class="language-math math-inline">W_{c_1 c_2}(F_1, F_2)</code>—i.e. <code class="language-math math-inline">W_{c_1 c_2}(\bar F_1, \bar F_2) = W_{c_1 c_2}(F_1, F_2)</code> (the weights are flavor-conjugation invariant).</li>
@@ -124,20 +124,20 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>CPT factors on traces.</strong> For the Markov trace, <code class="language-math math-inline">\mathrm{tr} \circ \overline{(\cdot)} = \mathrm{tr} \circ (C \circ P \circ T)</code>: <code class="language-math math-inline">C</code> acts on colour-sheet labels only, so it fixes <code class="language-math math-inline">H_n(q)</code>, and word reversal <code class="language-math math-inline">T</code> preserves the Markov trace, so on traces the composite is the mirror <code class="language-math math-inline">P</code>, which is the bar-involution of <a href="../../../../../en/braids-and-knots/bar-involution.md">Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections</a>. This item holds without any conjecture; items 1 and 2 are the conjectural content.</li>
 </ol>
 <p>When all three hold, <code class="language-math math-inline">C</code> constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. On Markov traces the CPT composite factors as <code class="language-math math-inline">\mathrm{CPT} = C \cdot P \cdot T</code> in the natural order.</p>
-<h2>Algebraic invariants</h2>
+<p><strong>Algebraic invariants</strong></p>
 <ul>
 <li><strong>Gröbner–Shirshov filtration degree.</strong> Degree zero: <code class="language-math math-inline">C</code> is a <code class="language-math math-inline">\mathbb{Z}/2</code> symmetry on color-sheet labels rather than on Hecke words of positive Coxeter length.</li>
 <li><strong>Jet order.</strong> Order <code class="language-math math-inline">h^0</code>: the <code class="language-math math-inline">C</code>-action is independent of <code class="language-math math-inline">q</code> and lifts directly through the color-tube tensor.</li>
 <li><strong>Bar-symmetry.</strong> <code class="language-math math-inline">C</code> is bar-symmetric: it preserves <code class="language-math math-inline">q</code> and commutes with <code class="language-math math-inline">\sigma_i \leftrightarrow \sigma_i^{-1}</code>, since it acts on color-sheet labels rather than on Hecke generators. Composing <code class="language-math math-inline">C</code> with <code class="language-math math-inline">PT</code> yields the bar-involution, while <code class="language-math math-inline">C</code> alone is bar-trivial (<a href="../../../../../en/stochastic-mechanics/bar-involution-table4-data.md">discrete-symmetry bar-involution table</a>).</li>
 </ul>
-<h2>The hypothesis in summary</h2>
+<p><strong>The hypothesis in summary</strong></p>
 <p>The conjecture asserts a map <code class="language-math math-inline">C</code> on color-sheet flavors with <code class="language-math math-inline">C^2 = \mathrm{id}</code>, with <code class="language-math math-inline">W_{c_1 c_2}(C F_1, C F_2) = W_{c_1 c_2}(F_1, F_2)</code> for all nucleon flavor contents <code class="language-math math-inline">F_1, F_2</code> and color sheets <code class="language-math math-inline">c_1, c_2</code>, and with the Markov trace of the bar-involution factoring as <code class="language-math math-inline">\mathrm{tr} \circ (C \circ P \circ T)</code>, where <code class="language-math math-inline">P</code> is the braid-diagram mirror and <code class="language-math math-inline">T</code> is the Markov-trace word reversal. These data are supplied by the color-tube weighting once <a href="../../../../../en/quantum-observable-universe/#conj:inter-nucleon-channel-color-tube">Inter-nucleon Hecke channel assignment from Bring color-tube weighting</a> is established.</p>
-<h2>Downstream consequence</h2>
+<p><strong>Downstream consequence</strong></p>
 <p>The matter/antimatter sheet structure on Bring's quintic surface (<a href="../../../../../en/quantum-observable-universe/color-tube-fibers.md">Color tube fibers</a>) acquires an induced <code class="language-math math-inline">C</code>-action that descends to the <code class="language-math math-inline">\mathrm{SO}(3)</code> fiber.</p>
-<h2>Numerical evaluation and open inputs</h2>
+<p><strong>Numerical evaluation and open inputs</strong></p>
 <p>At the 50-digit aether parameter <code class="language-math math-inline">q_0</code>, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant across all sixteen nucleon pairs in <code class="language-math math-inline">\{p, n, \bar p, \bar n\}</code>, in both the diagonal two-dimensional Hecke representation and a non-diagonal conjugate of it, with the <code class="language-math math-inline">\epsilon</code> and <code class="language-math math-inline">W</code> tensors invariant entry by entry under the uniform specialization <code class="language-math math-inline">W = 1/9</code> while the closed form of <code class="language-math math-inline">W</code> remains open.</p>
 <p>The statement is conjectural only for as long as <a href="../../../../../en/quantum-observable-universe/#conj:inter-nucleon-channel-color-tube">Inter-nucleon Hecke channel assignment from Bring color-tube weighting</a> and the <code class="language-math math-inline">S_5 \leftrightarrow \mathrm{SO}(3)</code> fiber-action conjecture remain open; establishing both makes it unconditional.</p>
-<h2>Cross-references</h2>
+<p><strong>Cross-references</strong></p>
 <ul>
 <li>Upstream class: <a href="../../../../../en/quantum-observable-universe/#conj:inter-nucleon-channel-color-tube">Inter-nucleon Hecke channel assignment from Bring color-tube weighting</a></li>
 <li><a href="../../../../../en/braids-and-knots/bar-involution.md">Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections</a>—the bar-involution = CPT composite identification on Markov traces</li>
@@ -151,7 +151,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:c-from-color-flavor-swap</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure</li><li>papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube</li><li>papers/quantum-observable-universe/blocks/conj-cpt-orbit-closure-density</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure</li><li>papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube</li><li>papers/quantum-observable-universe/blocks/conj-cpt-orbit-closure-density</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kashiwara1991</li><li>references/khovanovlauda2009</li><li>references/wigner1937</li></ul></dd>
 <dt>tags</dt><dd><ul><li>charge-conjugation</li><li>color-tube</li><li>duality-d6</li><li>cpt-decomposition</li><li>axiom-class</li><li>open-problem</li><li>conditional-on-class</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.CFromColorFlavorSwap</dd>

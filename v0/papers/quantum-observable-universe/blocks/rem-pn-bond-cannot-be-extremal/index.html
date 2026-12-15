@@ -74,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-pn-bond-cannot-be-extremal</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:pn-bond-cannot-be-extremal">en/quantum-observable-universe/#rem:pn-bond-cannot-be-extremal</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>The <code class="language-math math-inline">pn</code> bond constant is a convex combination of the <code class="language-math math-inline">pp</code> and <code class="language-math math-inline">nn</code> constants, so it can never be extremal.</strong> <em>At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the three interface letters are <code class="language-math math-inline">\sigma + d</code> with</em></p>
+<p><span class="fa-block-kind">Remark II.8.619</span> <strong>The <code class="language-math math-inline">pn</code> bond constant is a convex combination of the <code class="language-math math-inline">pp</code> and <code class="language-math math-inline">nn</code> constants, so it can never be extremal.</strong> <em>At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the three interface letters are <code class="language-math math-inline">\sigma + d</code> with</em></p>
 <pre><code class="language-math math-display">  d_{pp} = 0, \qquad d_{nn} = -h, \qquad d_{pn} = -h\,(1 - \delta/2)/2,
   \qquad h = q - q^{-1},</code></pre>
 <p><em>and the third is exactly the weighted average of the first two:</em></p>
@@ -89,7 +89,7 @@ an affine map sends that convex combination to the same convex combination, so
 <code class="language-math math-inline">L = -\log(z+d)</code> is strictly decreasing in <code class="language-math math-inline">d</code>. Hence</em></p>
 <pre><code class="language-math math-display">  L_{pp} \;&#x3C;\; L_{pn} \;&#x3C;\; L_{nn}
   \qquad\text{for every } q > 0 \text{ and every } \delta \in (0,2).</code></pre>
-<h2>Why it matters at <code class="language-math math-inline">A = 2</code></h2>
+<p><strong>Why it matters at <code class="language-math math-inline">A = 2</code></strong></p>
 <p>At two nucleons there is one bond, one word, and no ordering or arrangement
 convention to choose, so nothing mediates between the bond constants and the
 prediction:</p>
@@ -134,7 +134,7 @@ overshot by <code class="language-math math-inline">1.274\times</code>.</p>
 <p>Nothing here is tunable. <code class="language-math math-inline">\delta = (q-1)^2(1-q^{-4})/3</code> equals <code class="language-math math-inline">0.00138</code> at
 <code class="language-math math-inline">q_0</code>, and would have to reach <code class="language-math math-inline">2</code> — at <code class="language-math math-inline">q \approx 3.458</code> against
 <code class="language-math math-inline">q_0 = 1.10998</code> — before the convexity even breaks.</p>
-<h2>The caveat, before the conclusion</h2>
+<p><strong>The caveat, before the conclusion</strong></p>
 <p>This arc's <code class="language-math math-inline">L</code> carries no spin, and the real distinction <em>is</em> a spin one: the
 deuteron binds in the <code class="language-math math-inline">^3S_1</code> triplet channel, and every <code class="language-math math-inline">^1S_0</code> two-body
 system — <code class="language-math math-inline">pp</code>, <code class="language-math math-inline">pn</code>, <code class="language-math math-inline">nn</code> alike — is unbound. A spinless bond constant cannot
@@ -143,7 +143,7 @@ should. What does not follow from the absence of spin is the <em>order</em>: not
 about lacking a spin channel requires the unbound <code class="language-math math-inline">nn</code> system to be ranked
 above the bound <code class="language-math math-inline">pn</code> one. That ranking comes from the averaging convention,
 and would survive into a spin-resolved theory that kept the same letter.</p>
-<h2>Not a contradiction with the <code class="language-math math-inline">np</code>-pairing channel</h2>
+<p><strong>Not a contradiction with the <code class="language-math math-inline">np</code>-pairing channel</strong></p>
 <p>The corpus's <code class="language-math math-inline">np</code> preference does not live in the bond constants. It lives in
 the self-conjugate <code class="language-math math-inline">(2,2) \vdash 4</code> partition, as the categorical Wigner energy
 <code class="language-math math-inline">\Delta_{(2,2)} = m_e [3]_q [2]_q^2 = 6.2894</code> MeV of
@@ -153,7 +153,7 @@ statements are consistent — which is the difficulty, because it leaves the
 two-body ordering with nothing to rescue it.</p>
 <p>The ordering result above constrains <code class="language-math math-inline">L</code>, which is a free-energy difference;
 whether <code class="language-math math-inline">B = \alpha L</code> is a binding energy at all is the separate open claim.</p>
-<h2>What would have to change</h2>
+<p><strong>What would have to change</strong></p>
 <p>One of these, none of them settled here: the <code class="language-math math-inline">pn</code> interface stops being an
 average over crossing sign, so that its letter falls outside the segment
 <code class="language-math math-inline">[d_{nn}, d_{pp}]</code>; or the bond constant stops being what ranks binding, and a
@@ -161,7 +161,7 @@ channel the two-body sector actually possesses carries the <code class="language
 the framework declares the bond constant channel-averaged and says explicitly
 what it averages over, since at <code class="language-math math-inline">A = 2</code> the <code class="language-math math-inline">^1S_0</code> / <code class="language-math math-inline">^3S_1</code> split is the
 entire content.</p>
-<h2>What is proved</h2>
+<p><strong>What is proved</strong></p>
 <p>The convex-combination identity, the strict betweenness of the offsets
 for <code class="language-math math-inline">0 &#x3C; \delta &#x3C; 2</code>, its transport through the affine
 trace, and the ordering <code class="language-math math-inline">L_{pp} &#x3C; L_{pn} &#x3C; L_{nn}</code>

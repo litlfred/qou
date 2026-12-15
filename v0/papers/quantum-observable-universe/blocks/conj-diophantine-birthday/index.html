@@ -79,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-diophantine-birthday</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:diophantine-birthday">en/quantum-observable-universe/#conj:diophantine-birthday</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture</span> <strong>Algebraic vs transcendental numbers are separated by birthday trajectory.</strong> <strong>Archimedean specialisation.</strong> Liouville's theorem and Roth's theorem bound the approximability
+<p><span class="fa-block-kind">Conjecture D.63</span> <strong>Algebraic vs transcendental numbers are separated by birthday trajectory.</strong> <strong>Archimedean specialisation.</strong> Liouville's theorem and Roth's theorem bound the approximability
 of an algebraic irrational by rationals: if <code class="language-math math-inline">\alpha</code> is algebraic of
 degree <code class="language-math math-inline">d</code>, then <code class="language-math math-inline">|\alpha - p/q| > c/q^d</code> for sufficiently large
 <code class="language-math math-inline">q</code> (Liouville), and Roth improves the exponent to <code class="language-math math-inline">2 + \delta</code> for
@@ -87,7 +87,7 @@ any <code class="language-math math-inline">\delta > 0</code>.  Use <code class=
 to avoid collision with the surreal infinitesimal <code class="language-math math-inline">\varepsilon =
 1/\omega</code> used elsewhere in this appendix.</p>
 <p>These are analytic statements about approximation rates. The surreal framework suggests a <strong>direct algebraic shadow</strong>. Algebraic and transcendental numbers distinguish themselves by the <em>birthday trajectory</em> of their sign sequences (<a href="../../../../../en/quantum-observable-universe/#def:birthday-grading">birthday grading</a>).</p>
-<h2>Setup</h2>
+<p><strong>Setup</strong></p>
 <p>Every real number <code class="language-math math-inline">\alpha \in \mathbb{R} \subset \mathbf{No}</code> has a
 canonical sign sequence <code class="language-math math-inline">s_\alpha : \alpha_{\mathrm{birth}} \to
 \{+, -\}</code> with <code class="language-math math-inline">\alpha_{\mathrm{birth}} = b(\alpha)</code>. For reals,
@@ -97,7 +97,7 @@ birthday-<code class="language-math math-inline">\leq\omega</code> subfield of <
 <pre><code class="language-math math-display">  b_\alpha : \mathbb{N} \to \mathbb{N},
   \qquad b_\alpha(n) := \text{minimum birthday of}~p/q~\text{with}~q \leq n,~|\alpha - p/q|~\text{minimal}.</code></pre>
 <p>This serves as the birthday analogue of the classical continued-fraction convergent sequence. Two regimes bracket the behaviour. A quadratic irrational has an eventually periodic continued fraction, limiting its birthday trajectory to logarithmic growth. In contrast, a Liouville number has unboundedly growing partial quotients, forcing a trajectory that climbs toward <code class="language-math math-inline">\omega</code>.</p>
-<h2>Conjecture</h2>
+<p><strong>Conjecture</strong></p>
 <p><strong>Conjecture (Algebraic-transcendental discrimination via birthday trajectory).</strong>
 The birthday trajectory discriminates algebraic from transcendental numbers:</p>
 <ol>
@@ -130,7 +130,7 @@ algebraic); for transcendental <code class="language-math math-inline">\alpha</c
 unboundedly.</p>
 </li>
 </ol>
-<h2>Naturality of the construction</h2>
+<p><strong>Naturality of the construction</strong></p>
 <p>Surreal construction is <em>exactly</em> the continued-fraction-like
 recursive construction of reals:</p>
 <ul>
@@ -145,7 +145,7 @@ analytically (via <code class="language-math math-inline">|\alpha - p/q|</code>)
 measures it algebraically (via birthday trajectory).</p>
 <p>Both are studying the same
 object: <strong>how efficiently rationals approach a real</strong>.</p>
-<h2>Conjectural consequences</h2>
+<p><strong>Conjectural consequences</strong></p>
 <ol>
 <li>
 <p><strong>New proof strategy for Roth's theorem</strong>: Roth's theorem
@@ -173,7 +173,7 @@ transcendental) has a specific birthday trajectory. If
 computable, this would <em>decide</em> its algebraic status.</p>
 </li>
 </ol>
-<h2>Specialisation to QOU</h2>
+<p><strong>Specialisation to QOU</strong></p>
 <p>The aether parameter <code class="language-math math-inline">q_0</code> is the observed aether value at the point of observation; it is extracted by a canonical categorical procedure (via fibre-functor rigidity, Tannaka-Krein, etc.) but its numerical value is empirical. The conjecture predicts:</p>
 <ul>
 <li>if <code class="language-math math-inline">q_0</code> is algebraic, its birthday <em>trajectory</em> <code class="language-math math-inline">b_{q_0}(n)</code>
@@ -195,7 +195,7 @@ growth rate of its rational-approximation trajectory.</p>
 <li>decide its algebraic status (open in this paper);</li>
 <li>give a birthday-based characterisation of the QOU aether.</li>
 </ul>
-<h2>Proof strategy</h2>
+<p><strong>Proof strategy</strong></p>
 <p><strong>Reduction to continued fractions (provable now, modulo the
 algebraicity conjecture)</strong>:</p>
 <ol>
@@ -241,12 +241,12 @@ trajectory grows super-logarithmically. This would either:</p>
 </ul>
 <p>Conversely, find a transcendental number with logarithmic birthday
 trajectory and bounded continued-fraction quotients — this would
-refute conjecture <span class="fa-cite" id="cite-404">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>.</p>
+refute conjecture (2).</p>
 <p><strong>Provability assessment</strong>: structurally clean once continued-
 fraction <code class="language-math math-inline">\leftrightarrow</code> birthday bijection is established. The deep content
 (distinguishing algebraic from transcendental) depends on Roth's
 theorem, which is deep but classical.</p>
-<h2>Discussion</h2>
+<p><strong>Discussion</strong></p>
 <p><strong>Open</strong>, but the reduction to continued fractions is
 classical. The conjecture restates Roth / Liouville in
 surreal-combinatorial language.</p>

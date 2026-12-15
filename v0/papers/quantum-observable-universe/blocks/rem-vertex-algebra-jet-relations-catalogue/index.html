@@ -76,15 +76,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-vertex-algebra-jet-relations-catalogue</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:vertex-algebra-jet-relations-catalogue">en/quantum-observable-universe/#rem:vertex-algebra-jet-relations-catalogue</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>The QU/QUO and cohomological relations on the jet bundle.</strong> The jet embedding <code class="language-math math-inline">\ell_n</code> sends each Hecke generator to the generator of the same index one level up, so each relation of the QU/QUO catalogue (<a href="../../../../../en/quantum-observable-universe/#rem:vertex-algebra-relations-catalogue">catalogue</a>) can be written again with <code class="language-math math-inline">\sigma_i^{(n)}</code> and <code class="language-math math-inline">\mathrm{tr}_M^{(n)}</code> in place of <code class="language-math math-inline">\sigma_i</code> and <code class="language-math math-inline">\mathrm{tr}_M</code>. Because <code class="language-math math-inline">\mathfrak{d}_{n+1} \circ \ell_n = \mathrm{id}</code>, the composite <code class="language-math math-inline">\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}</code> is idempotent, and it sorts the level-<code class="language-math math-inline">(n{+}1)</code> generators and relations into <strong>descended</strong> ones (inherited from level <code class="language-math math-inline">n</code>) and <strong>transient</strong> ones (new at level <code class="language-math math-inline">n{+}1</code>). This remark records the resulting relations on <code class="language-math math-inline">J^n(A) = A_n</code>: the structural relations at level <code class="language-math math-inline">n</code> (part I), the descent decomposition (part II), the cohomological relations at level <code class="language-math math-inline">n</code> (part III), and the count (part IV), 24 relations in all, 11 structural, 4 <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> and 9 cohomological, collected in <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table1-data">Table 1</a>, <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table2-data">Table 2</a> and <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table3-data">Table 3</a>. Two of them are proved here, the idempotence of the descent projection and observability at each level (J-5), in <a href="../../../../../en/quantum-observable-universe/#prop:vertex-algebra-jet-relations">the proposition</a>; the others are recorded as the level-<code class="language-math math-inline">n</code> translation of the catalogue and are pending. That they present the jet algebra is conjectural.</p>
-<h2>I. Structural relations on <code class="language-math math-inline">J^n(A)</code></h2>
-<h3>J-1: Hecke relations (level <code class="language-math math-inline">n</code>)</h3>
+<p><span class="fa-block-kind">Remark II.7.28</span> <strong>The QU/QUO and cohomological relations on the jet bundle.</strong> The jet embedding <code class="language-math math-inline">\ell_n</code> sends each Hecke generator to the generator of the same index one level up, so each relation of the QU/QUO catalogue (<a href="../../../../../en/quantum-observable-universe/#rem:vertex-algebra-relations-catalogue">catalogue</a>) can be written again with <code class="language-math math-inline">\sigma_i^{(n)}</code> and <code class="language-math math-inline">\mathrm{tr}_M^{(n)}</code> in place of <code class="language-math math-inline">\sigma_i</code> and <code class="language-math math-inline">\mathrm{tr}_M</code>. Because <code class="language-math math-inline">\mathfrak{d}_{n+1} \circ \ell_n = \mathrm{id}</code>, the composite <code class="language-math math-inline">\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}</code> is idempotent, and it sorts the level-<code class="language-math math-inline">(n{+}1)</code> generators and relations into <strong>descended</strong> ones (inherited from level <code class="language-math math-inline">n</code>) and <strong>transient</strong> ones (new at level <code class="language-math math-inline">n{+}1</code>). This remark records the resulting relations on <code class="language-math math-inline">J^n(A) = A_n</code>: the structural relations at level <code class="language-math math-inline">n</code> (part I), the descent decomposition (part II), the cohomological relations at level <code class="language-math math-inline">n</code> (part III), and the count (part IV), 24 relations in all, 11 structural, 4 <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> and 9 cohomological, collected in <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table1-data">Table 1</a>, <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table2-data">Table 2</a> and <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table3-data">Table 3</a>. Two of them are proved here, the idempotence of the descent projection and observability at each level (J-5), in <a href="../../../../../en/quantum-observable-universe/#prop:vertex-algebra-jet-relations">the proposition</a>; the others are recorded as the level-<code class="language-math math-inline">n</code> translation of the catalogue and are pending. That they present the jet algebra is conjectural.</p>
+<p><strong>I. Structural relations on <code class="language-math math-inline">J^n(A)</code></strong></p>
+<p><strong>J-1: Hecke relations (level <code class="language-math math-inline">n</code>)</strong></p>
 <p>The Hecke generators at every brane level satisfy the identical quadratic, braid, and locality relations:</p>
 <p><strong>(J-1a)</strong> <code class="language-math math-inline">\sigma_i^{(n)2} =  (q - q^{-1})\sigma_i^{(n)} + 1</code></p>
 <p><strong>(J-1b)</strong> <code class="language-math math-inline">\sigma_i^{(n)} \sigma_{i+1}^{(n)} \sigma_i^{(n)} =  \sigma_{i+1}^{(n)} \sigma_i^{(n)} \sigma_{i+1}^{(n)}</code></p>
 <p><strong>(J-1c)</strong> <code class="language-math math-inline">\sigma_i^{(n)} \sigma_j^{(n)} =  \sigma_j^{(n)} \sigma_i^{(n)} \qquad (|i - j| \geq 2)</code></p>
 <p>The aether parameter <code class="language-math math-inline">q</code> is the <strong>same at every level</strong>. This manifests the Euler characteristic stability <code class="language-math math-inline">\chi(A_n) = \chi(A_0)</code>.</p>
-<h3>J-2: Jet-prolonged Frobenius--Hopf relations</h3>
+<p><strong>J-2: Jet-prolonged Frobenius--Hopf relations</strong></p>
 <p>The multiplication <code class="language-math math-inline">\mu_n</code>, comultiplication <code class="language-math math-inline">\Delta_n</code>, and antipode <code class="language-math math-inline">S_n</code> on <code class="language-math math-inline">A_n</code> inherit from <code class="language-math math-inline">A_0</code> by jet prolongation. The Frobenius relation lifts level by level:</p>
 <p><strong>(J-2a) Frobenius sliding at level <code class="language-math math-inline">n</code></strong>:</p>
 <pre><code class="language-math math-display">  (\mu_n \otimes \mathrm{id}) \circ
@@ -107,7 +107,7 @@ addEventListener("DOMContentLoaded", () => {
     \rho_n(\hat{\beta}_a \cdot \hat{\beta}_b)
   \bigr).</code></pre>
 <p>At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2 + 1)</code>, <code class="language-math math-inline">\det G^{(n)} = 0</code> identically on the full <code class="language-math math-inline">m</code>-strand Hecke algebra <code class="language-math math-inline">H_m^{(n)}(q)</code> for <code class="language-math math-inline">m \geq 3</code> (the Young diagrams with at least three rows forming <code class="language-math math-inline">\mathrm{rad}\,\mathrm{tr}_M^{(n)}</code>); non-degeneracy holds on the level-<code class="language-math math-inline">n</code> Temperley--Lieb quotient <code class="language-math math-inline">\mathrm{TL}_m^{(n)}(q) := H_m^{(n)}(q)/\mathrm{rad}\,\mathrm{tr}_M^{(n)}</code> of dimension <code class="language-math math-inline">C_m</code>, where <code class="language-math math-inline">\det G^{(n)}\big|_{\mathrm{TL}_m^{(n)}(q)} \neq 0</code> at every brane level.</p>
-<h3>J-3: Markov trace at level <code class="language-math math-inline">n</code></h3>
+<p><strong>J-3: Markov trace at level <code class="language-math math-inline">n</code></strong></p>
 <p><strong>(J-3a) Conjugation invariance</strong>:</p>
 <pre><code class="language-math math-display">  \mathrm{tr}_M^{(n)}(\sigma_i^{(n)} \cdot w)
   = 
@@ -128,7 +128,7 @@ addEventListener("DOMContentLoaded", () => {
   \mathrm{tr}_M^{(n)}(w)
   \qquad \forall w \in H^{(n)}(q).</code></pre>
 <p>This acts as the knot-variable form of Euler stability: the Jones polynomial of a knot remains independent of brane level.</p>
-<h3>J-4: Translation operator between levels</h3>
+<p><strong>J-4: Translation operator between levels</strong></p>
 <p><strong>(J-4a) Mode relation across levels</strong>:</p>
 <pre><code class="language-math math-display">  [L_{-1}, a_m^{(n)}] =  -m a_{m-1}^{(n+1)},</code></pre>
 <p>where <code class="language-math math-inline">a_m^{(n)} = \mathrm{tr}_M^{(n)}(\check{R}^{(n)}_{(a)} z^m)</code> represents the <code class="language-math math-inline">m</code>-th mode at level <code class="language-math math-inline">n</code>. The commutator maps level-<code class="language-math math-inline">n</code> modes to level-<code class="language-math math-inline">(n{+}1)</code> modes. The translation operator operates as the <strong>inter-level ladder</strong>.</p>
@@ -136,21 +136,21 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  |0\rangle^{(n)} =  \ell_{n-1} \circ \cdots \circ \ell_0(|0\rangle)
   =  1 \in A_n.</code></pre>
 <p>The unknot embeds identically at every level.</p>
-<h3>J-5: Observability at level <code class="language-math math-inline">n</code></h3>
+<p><strong>J-5: Observability at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  \sigma_i^{(n)} w \sigma_i^{(n)-1} = w
    \forall i
   \quad\Longleftrightarrow\quad
   w \in Z\bigl(H^{(n)}(q)\bigr).</code></pre>
 <p>This is QUO-2 applied to <code class="language-math math-inline">H^{(n)}(q)</code>, which by J-1 has the same Hecke presentation as <code class="language-math math-inline">H_n(R, q)</code>: the generators <code class="language-math math-inline">\sigma_i^{(n)}</code> generate <code class="language-math math-inline">H^{(n)}(q)</code>, so an element that commutes with each of them is central, and on each Wedderburn block it acts as a scalar by Schur's lemma. The relation is imposed at each level separately rather than inherited through <code class="language-math math-inline">\ell_n</code>, since a central element of a smaller Hecke algebra need not stay central in a larger one: <code class="language-math math-inline">\sigma_1</code> is central in <code class="language-math math-inline">H_2(q)</code> but does not commute with <code class="language-math math-inline">\sigma_2</code> in <code class="language-math math-inline">H_3(q)</code>.</p>
-<h3>J-6: Volume constraint at level <code class="language-math math-inline">n</code></h3>
+<p><strong>J-6: Volume constraint at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  \epsilon_n \circ \mathrm{Alt}_2^{(n)} =  \epsilon_n,
   \qquad
   \epsilon_n \circ (\Lambda^2 g_V^{(n)}) = \epsilon_n.</code></pre>
 <p>The <code class="language-math math-inline">q</code>-antisymmetriser <code class="language-math math-inline">\mathrm{Alt}_2^{(n)} = \frac{1}{[2]_q}(\mathrm{id} - q^{-1} \sigma_1^{(n)})</code> adopts the same form at every level (same <code class="language-math math-inline">q</code>). The volume constraint is thus <strong>level-independent</strong>.</p>
 <hr>
-<h2>II. <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">Descent</a> decomposition of relations</h2>
+<p><strong>II. <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">Descent</a> decomposition of relations</strong></p>
 <p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}</code> operates idempotently on <code class="language-math math-inline">H^{(n+1)}(q)</code> and splits every relation into descended and transient parts.</p>
-<h3>D-1: Descended Hecke generators</h3>
+<p><strong>D-1: Descended Hecke generators</strong></p>
 <pre><code class="language-math math-display">  \hat{\tau}_n(\sigma_i^{(n+1)})
   = 
   \ell_n\!\bigl(\mathfrak{d}_{n+1}(\sigma_i^{(n+1)})\bigr)
@@ -159,7 +159,7 @@ addEventListener("DOMContentLoaded", () => {
   = 
   \sigma_i^{(n+1)}.</code></pre>
 <p>For <code class="language-math math-inline">i \leq n-1</code>: the base Hecke generators are <strong>entirely descended</strong>. They signify the exact same crossing at every level. The Hecke relation QU-1a is purely descended.</p>
-<h3>D-2: Transient generators</h3>
+<p><strong>D-2: Transient generators</strong></p>
 <p>At level <code class="language-math math-inline">n{+}1</code>, the jet prolongation may produce new generators <code class="language-math math-inline">\sigma^{(n+1)}_{\mathrm{new}}</code> in the transient complement <code class="language-math math-inline">\mathcal{A}^{\mathrm{trans}}_{n+1} = \ker\hat{\tau}_n</code>. These satisfy:</p>
 <pre><code class="language-math math-display">  \hat{\tau}_n(\sigma^{(n+1)}_{\mathrm{new}}) =  0,
   \qquad
@@ -169,7 +169,7 @@ addEventListener("DOMContentLoaded", () => {
     \mathfrak{d}_{n+1}(\sigma^{(n+1)}_{\mathrm{new}})
   \bigr)
   =  0.</code></pre>
-<h3>D-3: <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">Descent</a> of the Frobenius relation</h3>
+<p><strong>D-3: <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">Descent</a> of the Frobenius relation</strong></p>
 <p>The Frobenius sliding relation (J-2a) decomposes as:</p>
 <pre><code class="language-math math-display">  \Delta_n \circ \mu_n
   = 
@@ -181,7 +181,7 @@ addEventListener("DOMContentLoaded", () => {
     (1 - \hat{\tau}_n)(\Delta_{n+1} \circ \mu_{n+1})
   }_{\text{transient correction}}.</code></pre>
 <p>The transient correction captures the <strong>jet curvature</strong>: the failure of the level-<code class="language-math math-inline">(n{+}1)</code> Frobenius relation to be entirely governed by level <code class="language-math math-inline">n</code>.</p>
-<h3>D-4: Bosonic vs fermionic modes</h3>
+<p><strong>D-4: Bosonic vs fermionic modes</strong></p>
 <p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> eigenspaces (<a href="../../../../../en/quantum-observable-universe/#prop:descent-eigenspaces"><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> eigenspaces</a>) partition modes by statistics:</p>
 <ul>
 <li><strong>Bosonic (longitudinal)</strong>: <code class="language-math math-inline">w \in \mathcal{A}^{\mathrm{desc}}_{n+1}</code> obeys <code class="language-math math-inline">\hat{\tau}_n(w) = w</code>. In knot coordinates: braid words whose Markov trace is fully fixed at level <code class="language-math math-inline">n</code>:</li>
@@ -193,17 +193,17 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \mathrm{tr}_M^{(n)}(\mathfrak{d}_{n+1}(w)) =  0.</code></pre>
 <p>Fermionic modes are the jet-created braid words without an analogue at the prior level.</p>
 <hr>
-<h2>III. Cohomological relations on <code class="language-math math-inline">J^n(A)</code></h2>
-<h3>JC-1: De Rham complex at level <code class="language-math math-inline">n</code></h3>
+<p><strong>III. Cohomological relations on <code class="language-math math-inline">J^n(A)</code></strong></p>
+<p><strong>JC-1: De Rham complex at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  d_n^2 =  0
   \qquad\text{on } \Omega^k_H(A_n),</code></pre>
 <p>where <code class="language-math math-inline">\Omega^k_H(A_n)</code> signifies the horizontal subcomplex at level <code class="language-math math-inline">n</code> (braid words with zero writhe at level <code class="language-math math-inline">n</code>).</p>
-<h3>JC-2: <code class="language-math math-inline">q</code>-Obstruction at level <code class="language-math math-inline">n</code></h3>
+<p><strong>JC-2: <code class="language-math math-inline">q</code>-Obstruction at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  d_{q,n}^2\alpha
   = 
   q^{-1}(1 - q^{-1})\omega_V^{(n)} \wedge_q [\xi_n, \alpha],</code></pre>
 <p>where <code class="language-math math-inline">\omega_V^{(n)} = \sum_{i&#x3C;j}(\sigma_i^{(n)} \sigma_j^{(n)} - \sigma_j^{(n)} \sigma_i^{(n)})dz^i \wedge dz^j</code> defines the level-<code class="language-math math-inline">n</code> Hecke Casimir. Because <code class="language-math math-inline">q</code> is level-independent, the obstruction to <code class="language-math math-inline">d_q^2 = 0</code> preserves the <strong>same algebraic form</strong> at every level while acting on a larger algebra.</p>
-<h3>JC-3: Euler characteristic stability</h3>
+<p><strong>JC-3: Euler characteristic stability</strong></p>
 <pre><code class="language-math math-display">  \chi(A_n)
   = 
   \mathrm{tr}_M^{(n)}(\mathrm{id}_{H^{(n)}(q)})
@@ -213,7 +213,7 @@ addEventListener("DOMContentLoaded", () => {
   \chi(A_0)
   =  -6.</code></pre>
 <p>The rigidity trace of the identity remains level-invariant. In Hecke generators: the quantum factorial <code class="language-math math-inline">[n]_q!</code> at the base strand count persists through jet prolongation.</p>
-<h3>JC-4: obstruction at level <code class="language-math math-inline">n</code></h3>
+<p><strong>JC-4: obstruction at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  \kappa_n
   = 
   \mathrm{tr}_M^{(n+1)}\!\bigl(
@@ -227,7 +227,7 @@ addEventListener("DOMContentLoaded", () => {
     (1 - \hat{\tau}_n) \check{R}^{(n+1)}
   \bigr).</code></pre>
 <p>This expression is a difference of two scalars: by J-3, <code class="language-math math-inline">\kappa_n = \mathrm{tr}_M^{(n+1)}(\check{R}^{(n+1)}) - \mathrm{tr}_M^{(n)}(\check{R}^{(n)})</code>. It vanishes whenever <code class="language-math math-inline">\check{R}^{(n+1)} = \ell_n(\check{R}^{(n)})</code>, in particular for <code class="language-math math-inline">\check{R}^{(n)} = \sigma_i^{(n)}</code>, since <code class="language-math math-inline">\ell_n(\sigma_i^{(n)}) = \sigma_i^{(n+1)}</code>. A nonzero value therefore requires a level-<code class="language-math math-inline">(n{+}1)</code> <code class="language-math math-inline">R</code>-matrix with a genuine transient component outside <code class="language-math math-inline">\mathrm{im}\,\ell_n</code>; by contrast, in the Kummer filtration (<a href="../../../../../en/quantum-observable-universe/#thm:qu-to-qou">QU-to-QOU</a> item 3), the <code class="language-math math-inline">n</code>-th-root obstruction <code class="language-math math-inline">\chi(\mathcal{S}) \bmod n</code> vanishes for <code class="language-math math-inline">n \mid 6</code> and persists for every <code class="language-math math-inline">n \nmid 6</code>.</p>
-<h3>JC-5: Betti numbers across levels</h3>
+<p><strong>JC-5: Betti numbers across levels</strong></p>
 <pre><code class="language-math math-display">  b_k(A_{n+1})
   = 
   b_k^{\mathrm{desc}}(A_{n+1}) + b_k^{\mathrm{trans}}(A_{n+1}),</code></pre>
@@ -248,7 +248,7 @@ addEventListener("DOMContentLoaded", () => {
   \Longrightarrow
   H^{p+r}(A_{n+1}),</code></pre>
 <p>with differentials managed by <code class="language-math math-inline">\kappa_n</code>.</p>
-<h3>JC-6: Instanton constraint at level <code class="language-math math-inline">n</code></h3>
+<p><strong>JC-6: Instanton constraint at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  S_n\!\bigl([\sigma_i^{(n)}, \sigma_j^{(n)}]\bigr)^*
   = 
   [\sigma_i^{(n)}, \sigma_j^{(n)}].</code></pre>
@@ -257,7 +257,7 @@ addEventListener("DOMContentLoaded", () => {
   = 
   c_2^{\mathrm{desc}}(A_n) + c_2^{\mathrm{trans}}(A_n),</code></pre>
 <p>where <code class="language-math math-inline">c_2^{\mathrm{desc}} = c_2(A_{n-1})</code> is descended and <code class="language-math math-inline">c_2^{\mathrm{trans}}</code> constitutes the topological charge of the transient sector.</p>
-<h3>JC-7: Harmonic braid words at level <code class="language-math math-inline">n</code></h3>
+<p><strong>JC-7: Harmonic braid words at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  \Delta_{q,n} T_\beta^{(n)} = 0
   \quad\Longleftrightarrow\quad
   d_{q,n} T_\beta^{(n)} = 0
@@ -274,7 +274,7 @@ addEventListener("DOMContentLoaded", () => {
     \ker \Delta_{q,n+1} \cap \mathcal{A}^{\mathrm{trans}}_{n+1}
   }_{\text{new particles at level $n{+}1$}}.</code></pre>
 <p>Descended harmonics represent the particles already populated at level <code class="language-math math-inline">n</code>; transient harmonics are <strong>new particle states</strong> spawned by the jet prolongation.</p>
-<h3>JC-8: Čech cocycle at level <code class="language-math math-inline">n</code></h3>
+<p><strong>JC-8: Čech cocycle at level <code class="language-math math-inline">n</code></strong></p>
 <pre><code class="language-math math-display">  T_{g^{(n)}_{ijk}} \cdot T_{g^{(n)}_{jkl}}
   = 
   T_{a^{(n)}_{ij}} \cdot T_{g^{(n)}_{ikl}} \cdot
@@ -284,7 +284,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \ell_n(T_{g^{(n)}_{ijk}}) =  T_{g^{(n+1)}_{\delta^i(ijk)}},
   \qquad
   \mathfrak{d}_{n+1}(T_{g^{(n+1)}_{ijk}}) =  T_{g^{(n)}_{\sigma^j(ijk)}}.</code></pre>
-<h3>JC-9: Global gluing (direct limit)</h3>
+<p><strong>JC-9: Global gluing (direct limit)</strong></p>
 <p>The direct limit <code class="language-math math-inline">\mathcal{A}_\infty = \varinjlim H^{(n)}(q)</code> defines the <strong>infinite-level Iwahori--Hecke algebra</strong>. A braid word <code class="language-math math-inline">w_\infty \in \mathcal{A}_\infty</code> embodies a compatible sequence <code class="language-math math-inline">(w^{(0)}, w^{(1)}, w^{(2)}, \ldots)</code> satisfying <code class="language-math math-inline">\ell_n(w^{(n)}) = \hat{\tau}_n(w^{(n+1)})</code> for all <code class="language-math math-inline">n</code>. The global Markov trace reads:</p>
 <pre><code class="language-math math-display">  \mathrm{tr}_M^{(\infty)}(w_\infty)
   = 
@@ -294,7 +294,7 @@ addEventListener("DOMContentLoaded", () => {
   \qquad\text{(level-independent)}.</code></pre>
 <p>Every structural and cohomological relation holds precisely in <code class="language-math math-inline">\mathcal{A}_\infty</code>. The global gluing condition requires locally defined braid words to patch into a well-defined element of the direct limit.</p>
 <hr>
-<h2>IV. Summary: relations on <code class="language-math math-inline">J^n(A)</code></h2>
+<p><strong>IV. Summary: relations on <code class="language-math math-inline">J^n(A)</code></strong></p>
 <p><strong>Structural (level-<code class="language-math math-inline">n</code> lifts of QU/QUO)</strong>:</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table1-data">Table 1</a>.</p>
 <p><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">Descent</a> decomposition</strong>:</p>

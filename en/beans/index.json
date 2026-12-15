@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2182,
+      "count": 2184,
       "unit": "open beans"
     }
   },
@@ -16414,7 +16414,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T18:18:25Z",
-      "updatedAt": "2026-12-04T23:45:00Z",
+      "updatedAt": "2026-12-15T19:37:55Z",
       "preview": "Demoted from prop:descended-level-zero on 2026-11-30 (owner: \"be honest in paper. if needs to be a conj. make it so\"; F9 card option 1, applied by the M_tower lead). No proof exists: the Lean ref QOU.LiftingDescent.descended_level_zero names the claim as an open Prop (see bean qou-lo1t), and there is no narrative proof. It rests on conj:mass-endomorphism-tower and prf:topological-mass. Task: give ",
       "file": "beans/defs/qou-3d49--prove-or-refute-conjdescended-level-zero-descended.md",
       "page": "qou-3d49/"
@@ -22337,10 +22337,25 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T14:45:00Z",
-      "updatedAt": "2026-12-15T17:30:00Z",
+      "updatedAt": "2026-12-15T20:30:00Z",
       "preview": "Owner card 2026-12-15 14:37Z: \"Full proof with van der Corput\". Goal: in Lean,\nS_A = (3/5)A^2/rho_A - (M/a) A + o(A) for the FCC ball site sum, so c_E(A)/c_fcc = 1 + (5M/3)A^(-2/3) + o(A^(-2/3)).\nFollows qou-ver3 (merged, PR #14748), which proved the O(A) bound by cube-cross smearing.\n\nProbe (preregistered, project files fcc-5M3-2026-12-15/): E(A) = (S_A - (3/5)A^2/rho)/A + M/a ~ 0.49 A^(-1/3)\nwit",
       "file": "beans/defs/qou-5m3c--prove-the-fcc-madelung-coefficient-5m-3.md",
       "page": "qou-5m3c/"
+    },
+    {
+      "id": "qou-5m3s",
+      "title": "Discharge FccBallSurfaceEnergySmall: surface-layer self-energy E(h,h) = o(A) for FCC ball fillings",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5m3c",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-15T20:30:00Z",
+      "updatedAt": "2026-12-15T21:40:00Z",
+      "preview": "Tracks the one premise of fccBall_madelung (QOU/Transcendental/FccMadelung/MadelungAssembly.lean,\nbranch claude/5m3-radial-1797351098). Owner card 2026-12-15 18:11Z \"Premise first, then discharge\";\nowner 19:47Z: \"The only assumption is that the surface layer's self-energy is o(A). can we prove explicitly?\"\n\nPremise: h = fP - gB rho (cube-cross smeared filling minus uniform ball), |E(h,h)| <= eps *",
+      "file": "beans/defs/qou-5m3s--discharge-fcc-ball-surface-energy-premise.md",
+      "page": "qou-5m3s/"
     },
     {
       "id": "qou-5m4f",
@@ -36150,7 +36165,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T17:35:38Z",
-      "updatedAt": "2026-12-15T13:00:00Z",
+      "updatedAt": "2026-12-15T19:55:12Z",
       "preview": "## What\n\n85 producers resolve q0 by reading the ANCHOR-DEFINING witness directly:\n\n    Q_PIN = _pb.witness_path(\"q-pinning-50-digit.witness.json\", HERE)\n    q = mp.mpf(record_upstream(Q_PIN, ...)[\"derived_50_digit\"][\"q\"])\n\n`derived_50_digit.q` is what `witness._q0_value_for_anchor(\"muon\")` returns --\nit IS the muon anchor's definition. So these producers compute at muon\nregardless of what `q_param",
       "file": "beans/defs/qou-aj91--architecture-85-producers-read-the-anchor-defining.md",
       "page": "qou-aj91/"
@@ -45762,7 +45777,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T21:42:27Z",
-      "updatedAt": "2026-12-15T13:00:00Z",
+      "updatedAt": "2026-12-15T19:55:13Z",
       "preview": "## Provenance: the generalization of a defect found and fixed in PR #5723\n\n`tr_m_q_hecke_seminormal` resolves PROTON (undeclared ⇒ runtime default) while\nits `REF_WITNESS` was the base-name `atomic-tr-m-mpfr-50dps.witness.json`, which\nis `ideal_muon`. A proton-pinned twin sat beside it, unread. Measured:\n\n    atom       vs MUON ref     vs PROTON ref\n    proton      7.8403e-8       4.67e-51\n    deu",
       "file": "beans/defs/qou-dld9--gap-12-producers-compare-results-against-a-q0-refe.md",
       "page": "qou-dld9/"
@@ -46246,6 +46261,21 @@
       "preview": "",
       "file": "beans/defs/qou-ds78--read-phase-4-1444-zero-mode-proof-extract-the-exac.md",
       "page": "qou-ds78/"
+    },
+    {
+      "id": "qou-dsh3",
+      "title": "Derive deformed (β₂, β₄) shell & FCC Otsuka tensor terms from QOU without standard ansätze",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-15T19:48:00Z",
+      "updatedAt": "2026-12-15T20:57:00Z",
+      "preview": "Filed on owner directive 2026-12-15 (*\"is ooption 2 was deriveable do it\"*; *\"same for option 3\"*) together with the 2026-12-15 ruling in `docs/coordination/owner-rulings.md` line 19 (*\"No standard nuclear-structure fix ... enters the α-step shell derivation unless QOU drives it. Owner, verbatim: 'I don't want a standard fixed unless we can drive it from qou.'\"*).\n\n## 1. Derivation Audit Verdict (",
+      "file": "beans/defs/qou-dsh3--derive-deformed-beta2-beta4-shell-and-fcc-otsuka-t.md",
+      "page": "qou-dsh3/"
     },
     {
       "id": "qou-dsif",
@@ -49897,7 +49927,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T07:36:54Z",
-      "updatedAt": "2026-12-15T17:17:28Z",
+      "updatedAt": "2026-12-15T20:30:20Z",
       "preview": "Asked directly while working `qou/augu`: *what are the carved floats, and is\nanything beaned to fix them?* Answer to the second half: **no.**\n\n## What they are\n\nSeven field names — `x_star`, `y_star`, `y0_star`, `u_lambda_star`,\n`primal_obj`, `dual_obj`, `duality_gap` — raw LP/SDP solver output.\nMeasured 2026-08-22:\n\n```\ncarved-name floats, live tree      4,246 in 45 witnesses\n  of which SHADOWED ",
       "file": "beans/defs/qou-f7af--no-open-bean-tracks-eliminating-the-4052-carved-lp.md",
       "page": "qou-f7af/"
@@ -58965,14 +58995,14 @@
     {
       "id": "qou-ihlj",
       "title": "Settle conj:per-nucleon-shift-additive-linearity: prove, refute, or narrow",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "b9cj",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:39:38Z",
-      "updatedAt": "2026-12-15T12:45:00Z",
+      "updatedAt": "2026-12-15T19:37:55Z",
       "preview": "Tracking bean for the conjecture `conj:per-nucleon-shift-additive-linearity` (folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity.ts), required by the result-completeness rule (case b: a conjecture names its tracking work). Created by thread \"Drain mass-theory proofs, blocks i–p\" (epic qou-hitc).\n\n## Done when\nThe conjecture is proved (narrative proof plus consistent",
       "file": "beans/defs/qou-ihlj--settle-conjper-nucleon-shift-additive-linearity-pr.md",
       "page": "qou-ihlj/"
@@ -62478,6 +62508,21 @@
       "preview": "",
       "file": "beans/defs/qou-jshd--tl-minimality-formalize-tr4-l31-33-â-is-the-minim.md",
       "page": "qou-jshd/"
+    },
+    {
+      "id": "qou-jsjv",
+      "title": "Settle conj:jsj-decomposition-linearity: volume claim needs the atom knot to be a braid",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-15T19:37:55Z",
+      "updatedAt": "2026-12-15T19:37:55Z",
+      "preview": "Tracking bean for `conj:jsj-decomposition-linearity` (result-completeness case b). Owner card tap 19:34:37Z 2026-12-15, \"Add trace part, keep volume open\". The trace side is proved (tr_atomWord, AtomTracePoleOrder). The volume claim is open because each production nucleon block contains two averaged letters (σ+σ⁻¹)/2, so the atom word is not a braid and has no single closure.\n\n## Done when\ndef:ato",
+      "file": "beans/defs/qou-jsjv--jsj-volume-linearity-needs-a-braid-atom-knot.md",
+      "page": "qou-jsjv/"
     },
     {
       "id": "qou-jsm0",
@@ -79395,7 +79440,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T02:20:19Z",
-      "updatedAt": "2026-12-15T13:00:00Z",
+      "updatedAt": "2026-12-15T21:05:43Z",
       "preview": "## Opened retroactively — this work was done UNCLAIMED\n\nFound while investigating `a-K-via-lp-dual-hecke-basis`, the last invalid-JSON\nwitness on bean `qou-mnrd`. The a-K fix itself was in that bean's scope; **this\nfinding is not**, and it was diagnosed, fixed and committed (`0a5b2b6c7`) before\na bean existed for it. Recording that here rather than leaving it implied.\n\n## The finding\n\n`computation",
       "file": "beans/defs/qou-po7i--q0-anchor-is-selected-by-sysargv0-2384-of-2785-pro.md",
       "page": "qou-po7i/"
@@ -89841,7 +89886,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-15T19:29:00Z",
+      "updatedAt": "2026-12-15T21:13:00Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -90338,7 +90383,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-14T06:35:57Z",
-      "updatedAt": "2026-12-15T16:40:00Z",
+      "updatedAt": "2026-12-15T20:51:00Z",
       "preview": "## The mechanism\n\n`_PROTON_G0`/`_PROTON_G1` (and the neutron pair) are the canonical eleven\nletters **bucketed by generator**. `mass_at_3A_proper` says so where it imports\nthem: they \"cannot express the interleaving, which is the whole point of\n`nucleon_word_letters`\". And `pyhecke.atom.nucleon_word_letters` defines the\nlegacy ordering as exactly one line:\n\n```python\nif intra_order == \"grouped\":\n ",
       "file": "beans/defs/qou-t29k--18-sites-hand-assemble-the-grouped-intra-nucleon-w.md",
       "page": "qou-t29k/"
@@ -116615,14 +116660,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 988,
+        "total": 989,
         "closed": 458,
-        "open": 530,
-        "inProgress": 33,
+        "open": 531,
+        "inProgress": 34,
         "todo": 497,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.46356275303643724,
+        "share": 0.46309403437815977,
         "page": "qou-10v9/"
       },
       {
@@ -116776,13 +116821,13 @@
         "status": "in-progress",
         "epics": 29,
         "total": 614,
-        "closed": 198,
-        "open": 408,
+        "closed": 199,
+        "open": 407,
         "inProgress": 9,
-        "todo": 398,
+        "todo": 397,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.32673267326732675,
+        "share": 0.32838283828382836,
         "page": "b9cj/"
       },
       {
@@ -116882,8 +116927,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 111,
-    "openTotal": 2182,
+    "orphanOpen": 113,
+    "openTotal": 2184,
     "coveredOpen": 2056,
     "duplicateIds": 0
   }

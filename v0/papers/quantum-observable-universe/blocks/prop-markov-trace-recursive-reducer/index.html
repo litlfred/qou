@@ -80,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-recursive-reducer">en/quantum-observable-universe/#prop:markov-trace-recursive-reducer</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Existence of a recursive symbolic Markov-trace reducer for <code class="language-math math-inline">H_n(q)</code> with disjoint-product property.</strong> <em>Let <code class="language-math math-inline">\beta \in B_n</code> be any braid word. There is a terminating structural recursion on words that returns a closed-form symbolic expression for <code class="language-math math-inline">\mathrm{tr}_M(\beta) \in \mathbb{Q}(q)</code> using only:</em></p>
+<p><span class="fa-block-kind">Proposition II.6.49</span> <strong>Existence of a recursive symbolic Markov-trace reducer for <code class="language-math math-inline">H_n(q)</code> with disjoint-product property.</strong> <em>Let <code class="language-math math-inline">\beta \in B_n</code> be any braid word. There is a terminating structural recursion on words that returns a closed-form symbolic expression for <code class="language-math math-inline">\mathrm{tr}_M(\beta) \in \mathbb{Q}(q)</code> using only:</em></p>
 <ul>
 <li><em>the Hecke quadratic <code class="language-math math-inline">\sigma_i^2 = h \sigma_i + 1</code> (with <code class="language-math math-inline">h = q - q^{-1}</code>);</em></li>
 <li><em>the Markov axiom <code class="language-math math-inline">\mathrm{tr}_M(\alpha \sigma_n) = z \mathrm{tr}_M(\alpha)</code> for <code class="language-math math-inline">\alpha \in H_n \subset H_{n+1}</code>, for the Markov parameter <code class="language-math math-inline">z</code>;</em></li>
@@ -94,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>The algorithm is <strong>parametric in <code class="language-math math-inline">z</code></strong>: no step below
 evaluates the Markov parameter, so the statement holds for whatever value the
 Markov axiom is given. The <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a> is the case <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>.</p>
-<h2>The algorithm</h2>
+<p><strong>The algorithm</strong></p>
 <p><strong>Input:</strong> braid word <code class="language-math math-inline">\beta = \sigma_{i_1}^{\varepsilon_1} \cdots \sigma_{i_m}^{\varepsilon_m}</code> with <code class="language-math math-inline">\varepsilon_j \in \{\pm 1\}</code> and <code class="language-math math-inline">1 \leq i_j \leq n - 1</code>.</p>
 <p><strong>Step 1 (Hecke expansion).</strong> Expand <code class="language-math math-inline">\beta</code> into the standard Iwahori-Hecke basis <code class="language-math math-inline">T_w</code> for <code class="language-math math-inline">w \in S_n</code>:</p>
 <pre><code class="language-math math-display">  \beta \;=\; \sum_{w \in S_n} c_w(q) T_w.</code></pre>
@@ -116,7 +116,7 @@ Markov axiom is given. The <a href="../../../../../en/quantum-observable-univers
     return z * Σ_{w' ∈ E} c_{w'} · tr_M(T_{w'}, n)
 </code></pre>
 <p><strong>Step 3 (combine).</strong> Output <code class="language-math math-inline">\mathrm{tr}_M(\beta) = \sum_w c_w \cdot \mathrm{tr}_M(T_w)</code>.</p>
-<h2>Remark on the axioms</h2>
+<p><strong>Remark on the axioms</strong></p>
 <p>Besides stripping and cyclicity, the trace uses two properties that do not follow from them: <strong>normalisation</strong> <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, and <strong>stability under the trivial embedding</strong> <code class="language-math math-inline">H_n \subset H_{n+1}</code>, so that the value of a word does not depend on the ambient algebra.</p>
 <p>Stripping and cyclicity alone admit a counter-model. Put <code class="language-math math-inline">\mathrm{tr}_M</code> on
 <code class="language-math math-inline">H_n</code> equal to <code class="language-math math-inline">2^n</code> for every word, with <code class="language-math math-inline">z = 2</code>. Stripping holds, since
@@ -132,7 +132,7 @@ quadratic, braid and far-commutation relations. For the same reason, peeling
 the top letter yields <code class="language-math math-inline">z^{\ell(\beta)}</code> only when every generator of <code class="language-math math-inline">\beta</code>
 occurs once; for repeated generators the recursion alternates peeling with the
 quadratic relation <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code>.</p>
-<h2>Empirical verification</h2>
+<p><strong>Empirical verification</strong></p>
 <table>
 <thead>
 <tr>
@@ -177,7 +177,7 @@ precision. These are the substantive checks: each is a prediction of the axioms
 that the reducer reaches by an independent route (Hecke-basis expansion, then
 recursive descent), whereas the two table entries above have no independent
 reference to be checked against.</p>
-<h2>References</h2>
+<p><strong>References</strong></p>
 <ul>
 <li>[Jones 1987] <em>Hecke algebra representations of braid groups and link polynomials</em>, Annals of Math. <strong>126</strong>, 335-388.</li>
 <li>[Kassel 1995] <em>Quantum Groups</em>, Springer GTM 155, Ch. III §3.</li>

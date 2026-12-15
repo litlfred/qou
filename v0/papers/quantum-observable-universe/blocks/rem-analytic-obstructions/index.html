@@ -80,14 +80,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-analytic-obstructions</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:analytic-obstructions">en/quantum-observable-universe/#rem:analytic-obstructions</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Analytic obstructions: what breaks under surreal replacement.</strong> <strong>Archimedean specialisation.</strong> A first pass at a surreal lift of QOU would catalogue the
+<p><span class="fa-block-kind">Remark D.55</span> <strong>Analytic obstructions: what breaks under surreal replacement.</strong> <strong>Archimedean specialisation.</strong> A first pass at a surreal lift of QOU would catalogue the
 general-purpose obstructions — Lebesgue measure, Hilbert-space
 completion, hyperbolic geometry — that surreal numbers famously
 lack <span class="cite" data-keys="alling1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/alling1987/">Alling 1987</a>]</span>. An honest audit of the <strong>actual</strong> QOU
 content, however, finds that most of these obstructions are
 <em>not triggered</em> by the main paper. This remark records which
 obstructions genuinely bite and which are only apparent.</p>
-<h2>0. An audit, not an axiomatisation</h2>
+<p><strong>0. An audit, not an axiomatisation</strong></p>
 <p>The shortcut of axiomatising a single integration operator on <code class="language-math math-inline">\mathbf{No}</code> is mathematically closed. Costin, Ehrlich, and Friedman <span class="cite" data-keys="costin-ehrlich-friedman2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/costin-ehrlich-friedman2015/">Costin et al. 2015</a>]</span> prove a two-sided result on integration over the surreals:</p>
 <ul>
 <li><strong>Positive direction.</strong> A robust algebraic integral exists for
@@ -108,7 +108,7 @@ disconnected, <code class="language-math math-inline">C(\mathbf{No})</code> cont
 <code class="language-math math-inline">\sigma</code>-additive, and non-degenerate.</li>
 </ul>
 <p>No measure on all of <code class="language-math math-inline">C(\mathbf{No})</code> is postulated. That object does not exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing <code class="language-math math-inline">\int_A : A \otimes A \to \mathbf{1}</code> at <code class="language-math math-inline">A = C(\mathbf{No})</code>) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to <code class="language-math math-inline">\mathbf{No}</code> on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.</p>
-<h2>1. Lebesgue measure: one genuine use, no others</h2>
+<p><strong>1. Lebesgue measure: one genuine use, no others</strong></p>
 <p>Lebesgue, Haar, and Hausdorff measures are evaluated throughout this paper. Almost all instances are <em>categorical</em> or <em>algebraic</em> upon inspection:</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:analytic-obstructions-table1-data">Table 1</a>.</p>
 <p><strong>Net effect.</strong> The Möbius energy proof is the only block whose
@@ -117,7 +117,7 @@ as a motivational cross-check rather than as a load-bearing step
 in the mass formula. The mass formula itself — Hoefsmit <code class="language-math math-inline">\to</code>
 Markov trace <code class="language-math math-inline">\to</code> Jones <code class="language-math math-inline">\to</code> aether value <code class="language-math math-inline">\to</code> categorical mass —
 never integrates.</p>
-<h2>2. Hilbert-space completion: stylistic, not load-bearing</h2>
+<p><strong>2. Hilbert-space completion: stylistic, not load-bearing</strong></p>
 <p>Only one place in this paper writes down a Hilbert-
 space completion: <a href="../../../../../en/quantum-observable-universe/#prf:knot-eigenbasis-complete">Proof of Completeness of the knot-type eigenbasis</a> (part 3 of
 the proof). The passage reads:</p>
@@ -127,7 +127,7 @@ space whose completion <code class="language-math math-inline">\mathcal{H}_{\mat
 separable (each <code class="language-math math-inline">V^{\otimes n}</code> is finite-dimensional). The
 union of the finite-dimensional subspaces <code class="language-math math-inline">V^{\otimes n}</code> is
 dense by construction, and each is completely decomposed by
-<span class="fa-cite" id="cite-403">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>. Hence the irreducible summands, indexed by knot types via
+(1). Hence the irreducible summands, indexed by knot types via
 the closure map, span a dense subspace.</p>
 </blockquote>
 <p>Close reading shows that the only step that invokes Hilbert
@@ -150,7 +150,7 @@ over <code class="language-math math-inline">\mathbb{C}(q)</code>.</p>
 <strong>future</strong> work (e.g. a rigorous scattering-pipeline formulation
 with physical Hilbert spaces). The current paper survives without
 it.</p>
-<h2>3. Genuine obstructions that remain</h2>
+<p><strong>3. Genuine obstructions that remain</strong></p>
 <p>Three narrow obstructions do bite:</p>
 <ol>
 <li>
@@ -183,7 +183,7 @@ limit becomes the standard-part of evaluation at
 which is an <em>exact substitute</em>, not a weakening.</p>
 </li>
 </ol>
-<h2>4. Things that look like obstructions but are not</h2>
+<p><strong>4. Things that look like obstructions but are not</strong></p>
 <p>For bookkeeping, the following were considered and ruled out as
 obstructions after audit:</p>
 <ul>
@@ -204,7 +204,7 @@ gives it algebraically over <code class="language-math math-inline">\mathbb{Q}(q
 used only in knot-complement discussion and Möbius energy
 setup; not load-bearing for the mass formula.</li>
 </ul>
-<h2>5. Revised summary</h2>
+<p><strong>5. Revised summary</strong></p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:analytic-obstructions-table2-data">Table 2</a>.</p>
 <p><strong>Conclusion.</strong> The surreal lift preserves nearly all structure. With two narrow exceptions — the Möbius energy integral and the hyperbolic-volume side of the Kashaev comparison — every load-bearing step of the mass formula and categorical axioms transfers to <code class="language-math math-inline">\mathbf{No}</code> without modification. The remaining work constructs new structures (birthday grading, <code class="language-math math-inline">\varepsilon</code>-relaxed axioms, standard-part map) in the surreal ambient.</p>
 </div>

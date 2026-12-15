@@ -82,9 +82,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-recursive-atom-knot-atlas-registry</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:recursive-atom-knot-atlas-registry">en/quantum-observable-universe/#rem:recursive-atom-knot-atlas-registry</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference.</strong> This registry records the full derivation of <a href="../../../../../en/quantum-observable-universe/#def:recursive-atom-knot-atlas">Recursive atom-knot atlas at <code class="language-math math-inline">q_0</code> — particles to atoms via Markov-NF braids and hyperbolic-knot closures</a>: the methodology classification, notation legend, braid-closure gallery, the per-level atlas, and the per-element AME 2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> cross-reference. It carries no logical content beyond the proposition it supports.</p>
+<p><span class="fa-block-kind">Remark A.10</span> <strong>Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference.</strong> This registry records the full derivation of <a href="../../../../../en/quantum-observable-universe/#def:recursive-atom-knot-atlas">Recursive atom-knot atlas at <code class="language-math math-inline">q_0</code> — particles to atoms via Markov-NF braids and hyperbolic-knot closures</a>: the methodology classification, notation legend, braid-closure gallery, the per-level atlas, and the per-element AME 2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> cross-reference. It carries no logical content beyond the proposition it supports.</p>
 <p>This atlas identifies the specific knot or link for each confined braid at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> value <code class="language-math math-inline">q_0</code>, verifying whether its invariant reproduces the measured mass or binding energy. A single <code class="language-math math-inline">q_0</code>-indexed registry enables recursive construction of composite entries from nucleon and <code class="language-math math-inline">\alpha</code>-cluster constituents, ensuring uniform comparison against the AME 2020 reference. Where a free-nucleon entry lists an absolute mass in MeV, that figure is the dimensionless ratio <code class="language-math math-inline">\mathfrak{m}/m_e</code> rendered against the <code class="language-math math-inline">m_e</code> scale (the leptonic mass calibration unit <code class="language-math math-inline">m_e</code>), not an independent absolute-mass prediction; the framework's predictive content is the ratio, the binding energy, and the mass splitting. The precise identification mechanics are detailed below; a layered extension then applies this machinery to every isotope.</p>
-<h2>Methodology classification (STRICT)</h2>
+<p><strong>Methodology classification (STRICT)</strong></p>
 <p>Every entry carries a <strong>methodology tag</strong> recording its derivation method.</p>
 <table>
 <thead>
@@ -124,7 +124,7 @@ addEventListener("DOMContentLoaded", () => {
 </table>
 <p>The principled pipeline computes <code class="language-math math-inline">\mathrm{Vol}_{\mathrm{hyp}}</code> from the <code class="language-math math-inline">\sigma</code>-braid word at <code class="language-math math-inline">\geq 50</code> decimal digits via SnapPy's <code>Link(braid_closure=...).exterior.high_precision</code> and <code>mpmath.workdps(50)</code>. The Wenzl bridge supplies symbolic-in-<code class="language-math math-inline">q</code> Markov-trace coefficients <code class="language-math math-inline">y_\lambda</code>.</p>
 <p>For atoms <code class="language-math math-inline">A \geq 5</code>, the combinatorics of <code class="language-math math-inline">\mathcal{H}_{3A}</code> explode and SnapPea limits fail. This is sidestepped by computing the exact symbolic trace restricted to active block-partitions. The model quantity is the trace <code class="language-math math-inline">\mathrm{tr}_M \in \mathbb{Q}(q)</code> itself, a ring element. Its comparison reading <code class="language-math math-inline">B_{sym} = -\alpha \ln |\varphi(\mathrm{tr}_M)|</code>, with <code class="language-math math-inline">\varphi</code> evaluation at the aether parameter, is shown alongside the rigorous Q-CLT finite-sum approximation <code class="language-math math-inline">B_{qCLT} = -\alpha \sum \ln |\hat{V}_i|</code>.</p>
-<h2>Notation legend (auto-included)</h2>
+<p><strong>Notation legend (auto-included)</strong></p>
 <table>
 <thead>
 <tr>
@@ -203,19 +203,19 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<h2>Braid-closure visualisations (gallery before table)</h2>
+<p><strong>Braid-closure visualisations (gallery before table)</strong></p>
 <p>The following closures appear in the atlas, providing the braid word and its closed knot/link form.</p>
-<h3><code class="language-math math-inline">\widehat{\sigma_1^3}</code> in <code class="language-math math-inline">B_2</code> — the <strong>trefoil <code class="language-math math-inline">3_1 = T_{2, 3}</code></strong></h3>
+<p><strong><code class="language-math math-inline">\widehat{\sigma_1^3}</code> in <code class="language-math math-inline">B_2</code> — the trefoil <code class="language-math math-inline">3_1 = T_{2, 3}</code></strong></p>
 <p>Word: <code class="language-math math-inline">\sigma_1^3</code>. Closure: the <strong>trefoil knot</strong> (<code class="language-math math-inline">T_{2, 3}</code>, left-handed, or simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron (<code class="language-math math-inline">e^-</code>; the three-strand electron braid is <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, below), and as the nucleon binding factor in <code class="language-math math-inline">H_3</code>. Hyperbolic volume: <code class="language-math math-inline">0</code> (torus knot).</p>
-<h3><code class="language-math math-inline">\widehat{(\sigma_1 \sigma_2^{-1})^3}</code> in <code class="language-math math-inline">B_3</code> — <strong>Borromean rings <code class="language-math math-inline">\mathcal{B}_3</code></strong></h3>
+<p><strong><code class="language-math math-inline">\widehat{(\sigma_1 \sigma_2^{-1})^3}</code> in <code class="language-math math-inline">B_3</code> — Borromean rings <code class="language-math math-inline">\mathcal{B}_3</code></strong></p>
 <p>Word: <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^3</code>. Closure: three pairwise-unlinked circles that are jointly linked. Hyperbolic volume: <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8 G \approx 7.328</code>. Used for: the <strong>proton</strong> <code class="language-math math-inline">B_3(\mathrm{uud})</code> and <strong>neutron</strong> <code class="language-math math-inline">B_3(\mathrm{udd})</code>, where flavor labels colour the crossings.</p>
-<h3><code class="language-math math-inline">\widehat{(\sigma_1 \sigma_2^{-1})^2}</code> in <code class="language-math math-inline">B_3</code> — <strong>figure-eight <code class="language-math math-inline">4_1</code></strong></h3>
+<p><strong><code class="language-math math-inline">\widehat{(\sigma_1 \sigma_2^{-1})^2}</code> in <code class="language-math math-inline">B_3</code> — figure-eight <code class="language-math math-inline">4_1</code></strong></p>
 <p>Word: <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^2</code>. Closure: the amphichiral <strong>figure-eight knot</strong>. Hyperbolic volume: <code class="language-math math-inline">\mathrm{Vol}(4_1) = 2.02988</code> (smallest hyperbolic volume). Used for: the <strong>Higgs field</strong> (mass mechanism).</p>
-<h3><code class="language-math math-inline">\widehat{\sigma_1^2}</code> in <code class="language-math math-inline">B_2</code> — <strong>Hopf link <code class="language-math math-inline">L_H</code></strong></h3>
+<p><strong><code class="language-math math-inline">\widehat{\sigma_1^2}</code> in <code class="language-math math-inline">B_2</code> — Hopf link <code class="language-math math-inline">L_H</code></strong></p>
 <p>Word: <code class="language-math math-inline">\sigma_1^2</code>. Closure: two circles linked once. Hyperbolic volume: <code class="language-math math-inline">0</code> (torus link). Used for: the <strong>gluon</strong> (lowest force carrier) and the binding link in deuteron <code class="language-math math-inline">D = [\mathfrak{p}, \mathfrak{n}]_{L_H}</code>.</p>
-<h3><code class="language-math math-inline">\widehat{\mathbf{1}_{B_4}}</code> — <strong>photon (<code class="language-math math-inline">\gamma</code>)</strong></h3>
+<p><strong><code class="language-math math-inline">\widehat{\mathbf{1}_{B_4}}</code> — photon (<code class="language-math math-inline">\gamma</code>)</strong></p>
 <p>Word: chiral 3-strand superposition <code class="language-math math-inline">1 + \phi_0\sigma_0 + \phi_1\sigma_1 + \phi_{01}\sigma_0\sigma_1^{-1} \in H_3(q_0)</code> (with bare identity sector <code class="language-math math-inline">\mathbf{1}</code> carrying zero crossings). Used for: the <strong>photon</strong> (massless gauge carrier).</p>
-<h3>Hyperbolic atom-knots inventory</h3>
+<p><strong>Hyperbolic atom-knots inventory</strong></p>
 <p>This inventory lists hyperbolic-knot identifications and their methodology tags.</p>
 <table>
 <thead>
@@ -263,7 +263,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<h2>Atlas</h2>
+<p><strong>Atlas</strong></p>
 <table>
 <thead>
 <tr>
@@ -273,7 +273,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </thead>
 </table>
-<h3><code class="language-math math-inline">\ell = 0</code> — quark / lepton level</h3>
+<p><strong><code class="language-math math-inline">\ell = 0</code> — quark / lepton level</strong></p>
 <p><strong>Neutrino <code class="language-math math-inline">\nu</code></strong> (vacuum-drag particle, no mass)</p>
 <table>
 <thead>
@@ -331,7 +331,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<h3><code class="language-math math-inline">\ell = 1</code> — single-nucleon / lepton</h3>
+<p><strong><code class="language-math math-inline">\ell = 1</code> — single-nucleon / lepton</strong></p>
 <p><strong>Electron <code class="language-math math-inline">e^-</code></strong> (Hopf-link closure)</p>
 <table>
 <thead>
@@ -389,7 +389,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<h3><code class="language-math math-inline">\ell = 2</code> — light atoms (recursive: ref to nucleon entries above)</h3>
+<p><strong><code class="language-math math-inline">\ell = 2</code> — light atoms (recursive: ref to nucleon entries above)</strong></p>
 <p><strong>Deuterium <code class="language-math math-inline">{}^2</code>H = D = <code class="language-math math-inline">[\mathfrak{p}, \mathfrak{n}]_{L_H}</code></strong></p>
 <table>
 <thead>
@@ -470,7 +470,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<h3><code class="language-math math-inline">\ell = 2</code> — α-cluster atoms (recursive: ref to <code class="language-math math-inline">{}^{4}</code>He)</h3>
+<p><strong><code class="language-math math-inline">\ell = 2</code> — α-cluster atoms (recursive: ref to <code class="language-math math-inline">{}^{4}</code>He)</strong></p>
 <p><strong>Beryllium-8 <code class="language-math math-inline">{}^{8}</code>Be = <code class="language-math math-inline">2 \cdot {}^4\mathrm{He} + 1 \cdot c_{\alpha\alpha}</code></strong></p>
 <table>
 <thead>
@@ -528,7 +528,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<h2>Statistical summary</h2>
+<p><strong>Statistical summary</strong></p>
 <p>Principled entry summary:</p>
 <ul>
 <li>Tritium <code class="language-math math-inline">^3</code>H: <code class="language-math math-inline">\sim 1.6 \times 10^{-3}</code> error (<code>manual-historical</code>).</li>
@@ -536,7 +536,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code class="language-math math-inline">\alpha</code>-cluster atoms <code class="language-math math-inline">{}^{8}</code>Be–<code class="language-math math-inline">{}^{40}</code>Ca: mean <code class="language-math math-inline">|\mathrm{err}| \sim 8</code>% (<code>recursive-on-⁴He</code>).</li>
 </ul>
 <p>The atlas covers <code class="language-math math-inline">\ell \leq 2</code> at <code class="language-math math-inline">q_0</code>. The all-isotopes extension below covers <code class="language-math math-inline">\ell = 3</code> molecules and heavier nuclei.</p>
-<h2>All-atoms / all-isotopes extension</h2>
+<p><strong>All-atoms / all-isotopes extension</strong></p>
 <p>A layered framework extends the atlas to all isotopes under a single registry:</p>
 <table>
 <thead>
@@ -575,7 +575,7 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>Each per-isotope record carries an explicit knot-operator catalogue.</p>
-<h3>Knot-operator catalogue — per-step primitives</h3>
+<p><strong>Knot-operator catalogue — per-step primitives</strong></p>
 <p>Each per-isotope record lists the knot operators used to build its canonical braid:</p>
 <p><strong>Intra-nucleon operators</strong> (acting on the 3 strands at base <code class="language-math math-inline">3k</code>):</p>
 <table>
@@ -691,7 +691,7 @@ forms differ by <code class="language-math math-inline">h\delta/4 \approx 7.190 
 </tbody>
 </table>
 <p>For an atom with mass number <code class="language-math math-inline">A</code>, build the canonical braid word in <code class="language-math math-inline">B_{3A}</code> sequentially per nucleon. At each <code class="language-math math-inline">k \in \{0, \dots, A-1\}</code>, apply the intra block at base <code class="language-math math-inline">3k</code> and <code class="language-math math-inline">3k+1</code>. For <code class="language-math math-inline">k &#x3C; A-1</code>, then apply the inter-nucleon interface at <code class="language-math math-inline">3k+2</code> between nucleon <code class="language-math math-inline">k</code> and <code class="language-math math-inline">k+1</code>. This sequential rule uniquely specifies the canonical braid word for every <code class="language-math math-inline">(Z, N)</code>.</p>
-<h3>Layer-1 canonical <code class="language-math math-inline">|\mathrm{tr}_M(q_0)|</code> table</h3>
+<p><strong>Layer-1 canonical <code class="language-math math-inline">|\mathrm{tr}_M(q_0)|</code> table</strong></p>
 <p><strong>The binding column is census-assigned, not derived.</strong> Each atom's knot is
 selected so its volume reproduces <code class="language-math math-inline">B_\mathrm{AME}/m_e</code>, and the <code class="language-math math-inline">^4</code>He row is
 <code class="language-math math-inline">4\times</code> the <code class="language-math math-inline">^3</code>He row using the same <code class="language-math math-inline">8G</code>. The <code>± 0.0000 %</code> is the AME
@@ -806,7 +806,7 @@ not a binding prediction.</p>
 </table>
 <p><em>Computed by the extended canonical mass-table computation (method: auto); nucleon masses (m_p, m_n) from the canonical nucleon-mass routine. Constituent calibration floor from <code class="language-math math-inline">(m_e, \mathfrak{D}_\beta)</code> Fréchet--Jacobian propagation: <code class="language-math math-inline">\ge 0.31\;\mathrm{ppb}</code> (proton) to <code class="language-math math-inline">\sim 0.45\;\mathrm{ppb}</code> (heavy nuclei).</em></p>
 <!-- AUTO:canonical-tr-m-table END -->
-<h2>Per-element stability summary (<code class="language-math math-inline">Z = 1</code> to <code class="language-math math-inline">92</code>)</h2>
+<p><strong>Per-element stability summary (<code class="language-math math-inline">Z = 1</code> to <code class="language-math math-inline">92</code>)</strong></p>
 <p><em>This table summarizes element stability: predicted neutron count <code class="language-math math-inline">N_{\mathrm{pred}}</code>, closed <code class="language-math math-inline">\alpha</code> sub-links <code class="language-math math-inline">k_\alpha</code>, and the mass <code class="language-math math-inline">M_q</code> (the framework's dimensionless mass ratio rendered against the <code class="language-math math-inline">m_e</code> scale) versus observed AME2020 mass <code class="language-math math-inline">M_o</code>. The subsequent per-Z sections provide full isotope chains and layer attributions. See <a href="../../../../../en/quantum-observable-universe/#prose:knot-periodic-table">knot-periodic-table intro</a> for derivations and conventions.</em></p>
 <!-- AUTO:stability-summary BEGIN -->
 <table>
@@ -1933,9 +1933,9 @@ not a binding prediction.</p>
 </table>
 <!-- AUTO:stability-summary END -->
 <!-- AUTO:per-z-sections BEGIN -->
-<h2>Per-element coverage (AME 2020 cross-reference)</h2>
+<p><strong>Per-element coverage (AME 2020 cross-reference)</strong></p>
 <p>_Rendered from the per-element isotope computations. Each row carries the framework value, the AME 2020 reference, and the residual. For free nucleons (p, n) the entry is the <code class="language-math math-inline">m_e</code>-scaled rendering of the mass ratio conditional on the <a href="../../../../../en/quantum-observable-universe/#conj:borromean-baryon-mass-formula">Borromean baryon mass formula</a>. For D and up, the prediction is the binding energy; the AME 2020 reference is the total binding energy. <code class="language-math math-inline">M_{\mathrm{atom}}</code> is the composite atomic mass <code class="language-math math-inline">N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>. The <strong>Calibration <code class="language-math math-inline">\sigma_{\mathrm{pred}}</code> (ppb)</strong> column records the 80-dps Fréchet--Jacobian uncertainty propagated from the physical calibration inputs <code class="language-math math-inline">(m_e, \mathfrak{D}_\beta)</code> across the constituent mass sum <code class="language-math math-inline">Z(m_{\mathfrak{p}} + m_e) + N m_{\mathfrak{n}}</code> (including the <code class="language-math math-inline">0.31\;\mathrm{ppb}</code> electron-mass scale uncertainty even at <code class="language-math math-inline">N = 0</code>).</p>
-<h3>neutron (Z = 0)</h3>
+<p><strong>neutron (Z = 0)</strong></p>
 <p><em>0 of 1 isotopes with a framework prediction; 1 of 1 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -1965,7 +1965,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Hydrogen (Z = 1)</h3>
+<p><strong>Hydrogen (Z = 1)</strong></p>
 <p><em>2 of 7 isotopes with a framework prediction; 3 of 7 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -2061,7 +2061,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Helium (Z = 2)</h3>
+<p><strong>Helium (Z = 2)</strong></p>
 <p><em>2 of 8 isotopes with a framework prediction; 2 of 8 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -2168,7 +2168,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Lithium (Z = 3)</h3>
+<p><strong>Lithium (Z = 3)</strong></p>
 <p><em>2 of 11 isotopes with a framework prediction; 0 of 11 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -2308,7 +2308,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Beryllium (Z = 4)</h3>
+<p><strong>Beryllium (Z = 4)</strong></p>
 <p><em>3 of 12 isotopes with a framework prediction; 1 of 12 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -2459,7 +2459,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Boron (Z = 5)</h3>
+<p><strong>Boron (Z = 5)</strong></p>
 <p><em>2 of 16 isotopes with a framework prediction; 0 of 16 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -2654,7 +2654,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Carbon (Z = 6)</h3>
+<p><strong>Carbon (Z = 6)</strong></p>
 <p><em>2 of 16 isotopes with a framework prediction; 1 of 16 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -2849,7 +2849,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Nitrogen (Z = 7)</h3>
+<p><strong>Nitrogen (Z = 7)</strong></p>
 <p><em>2 of 16 isotopes with a framework prediction; 0 of 16 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -3044,7 +3044,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Oxygen (Z = 8)</h3>
+<p><strong>Oxygen (Z = 8)</strong></p>
 <p><em>3 of 18 isotopes with a framework prediction; 1 of 18 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -3261,7 +3261,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Fluorine (Z = 9)</h3>
+<p><strong>Fluorine (Z = 9)</strong></p>
 <p><em>1 of 19 isotopes with a framework prediction; 0 of 19 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -3489,7 +3489,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Neon (Z = 10)</h3>
+<p><strong>Neon (Z = 10)</strong></p>
 <p><em>3 of 20 isotopes with a framework prediction; 1 of 20 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -3728,7 +3728,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Fermium (Z = 100)</h3>
+<p><strong>Fermium (Z = 100)</strong></p>
 <p><em>20 of 20 isotopes with a framework prediction; 20 of 20 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -3967,7 +3967,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Mendelevium (Z = 101)</h3>
+<p><strong>Mendelevium (Z = 101)</strong></p>
 <p><em>19 of 19 isotopes with a framework prediction; 19 of 19 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -4195,7 +4195,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Nobelium (Z = 102)</h3>
+<p><strong>Nobelium (Z = 102)</strong></p>
 <p><em>17 of 17 isotopes with a framework prediction; 17 of 17 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -4401,7 +4401,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Lawrencium (Z = 103)</h3>
+<p><strong>Lawrencium (Z = 103)</strong></p>
 <p><em>16 of 16 isotopes with a framework prediction; 16 of 16 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -4596,7 +4596,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Rutherfordium (Z = 104)</h3>
+<p><strong>Rutherfordium (Z = 104)</strong></p>
 <p><em>16 of 16 isotopes with a framework prediction; 16 of 16 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -4791,7 +4791,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Dubnium (Z = 105)</h3>
+<p><strong>Dubnium (Z = 105)</strong></p>
 <p><em>16 of 16 isotopes with a framework prediction; 16 of 16 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -4986,7 +4986,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Seaborgium (Z = 106)</h3>
+<p><strong>Seaborgium (Z = 106)</strong></p>
 <p><em>16 of 16 isotopes with a framework prediction; 16 of 16 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -5181,7 +5181,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Bohrium (Z = 107)</h3>
+<p><strong>Bohrium (Z = 107)</strong></p>
 <p><em>19 of 19 isotopes with a framework prediction; 19 of 19 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -5409,7 +5409,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Hassium (Z = 108)</h3>
+<p><strong>Hassium (Z = 108)</strong></p>
 <p><em>18 of 18 isotopes with a framework prediction; 18 of 18 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -5626,7 +5626,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Meitnerium (Z = 109)</h3>
+<p><strong>Meitnerium (Z = 109)</strong></p>
 <p><em>18 of 18 isotopes with a framework prediction; 18 of 18 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -5843,7 +5843,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Sodium (Z = 11)</h3>
+<p><strong>Sodium (Z = 11)</strong></p>
 <p><em>0 of 23 isotopes with a framework prediction; 0 of 23 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -6115,7 +6115,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Darmstadtium (Z = 110)</h3>
+<p><strong>Darmstadtium (Z = 110)</strong></p>
 <p><em>18 of 18 isotopes with a framework prediction; 18 of 18 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -6332,7 +6332,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Roentgenium (Z = 111)</h3>
+<p><strong>Roentgenium (Z = 111)</strong></p>
 <p><em>15 of 15 isotopes with a framework prediction; 15 of 15 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -6516,7 +6516,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Copernicium (Z = 112)</h3>
+<p><strong>Copernicium (Z = 112)</strong></p>
 <p><em>13 of 13 isotopes with a framework prediction; 13 of 13 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -6678,7 +6678,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Nihonium (Z = 113)</h3>
+<p><strong>Nihonium (Z = 113)</strong></p>
 <p><em>13 of 13 isotopes with a framework prediction; 13 of 13 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -6840,7 +6840,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Flerovium (Z = 114)</h3>
+<p><strong>Flerovium (Z = 114)</strong></p>
 <p><em>8 of 8 isotopes with a framework prediction; 8 of 8 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -6947,7 +6947,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Moscovium (Z = 115)</h3>
+<p><strong>Moscovium (Z = 115)</strong></p>
 <p><em>6 of 6 isotopes with a framework prediction; 6 of 6 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -7032,7 +7032,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Livermorium (Z = 116)</h3>
+<p><strong>Livermorium (Z = 116)</strong></p>
 <p><em>5 of 5 isotopes with a framework prediction; 5 of 5 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -7106,7 +7106,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Tennessine (Z = 117)</h3>
+<p><strong>Tennessine (Z = 117)</strong></p>
 <p><em>4 of 4 isotopes with a framework prediction; 4 of 4 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -7169,7 +7169,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Oganesson (Z = 118)</h3>
+<p><strong>Oganesson (Z = 118)</strong></p>
 <p><em>3 of 3 isotopes with a framework prediction; 3 of 3 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -7221,7 +7221,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Magnesium (Z = 12)</h3>
+<p><strong>Magnesium (Z = 12)</strong></p>
 <p><em>2 of 23 isotopes with a framework prediction; 2 of 23 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -7493,7 +7493,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Aluminium (Z = 13)</h3>
+<p><strong>Aluminium (Z = 13)</strong></p>
 <p><em>3 of 23 isotopes with a framework prediction; 3 of 23 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -7765,7 +7765,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Silicon (Z = 14)</h3>
+<p><strong>Silicon (Z = 14)</strong></p>
 <p><em>5 of 24 isotopes with a framework prediction; 5 of 24 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -8048,7 +8048,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Phosphorus (Z = 15)</h3>
+<p><strong>Phosphorus (Z = 15)</strong></p>
 <p><em>7 of 24 isotopes with a framework prediction; 7 of 24 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -8331,7 +8331,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Sulfur (Z = 16)</h3>
+<p><strong>Sulfur (Z = 16)</strong></p>
 <p><em>9 of 24 isotopes with a framework prediction; 9 of 24 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -8614,7 +8614,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Chlorine (Z = 17)</h3>
+<p><strong>Chlorine (Z = 17)</strong></p>
 <p><em>12 of 25 isotopes with a framework prediction; 12 of 25 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -8908,7 +8908,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Argon (Z = 18)</h3>
+<p><strong>Argon (Z = 18)</strong></p>
 <p><em>14 of 26 isotopes with a framework prediction; 14 of 26 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -9213,7 +9213,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Potassium (Z = 19)</h3>
+<p><strong>Potassium (Z = 19)</strong></p>
 <p><em>19 of 29 isotopes with a framework prediction; 19 of 29 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -9551,7 +9551,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Calcium (Z = 20)</h3>
+<p><strong>Calcium (Z = 20)</strong></p>
 <p><em>22 of 29 isotopes with a framework prediction; 22 of 29 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -9889,7 +9889,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Scandium (Z = 21)</h3>
+<p><strong>Scandium (Z = 21)</strong></p>
 <p><em>23 of 29 isotopes with a framework prediction; 23 of 29 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -10227,7 +10227,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Titanium (Z = 22)</h3>
+<p><strong>Titanium (Z = 22)</strong></p>
 <p><em>25 of 29 isotopes with a framework prediction; 25 of 29 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -10565,7 +10565,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Vanadium (Z = 23)</h3>
+<p><strong>Vanadium (Z = 23)</strong></p>
 <p><em>27 of 29 isotopes with a framework prediction; 27 of 29 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -10903,7 +10903,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Chromium (Z = 24)</h3>
+<p><strong>Chromium (Z = 24)</strong></p>
 <p><em>30 of 30 isotopes with a framework prediction; 30 of 30 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -11252,7 +11252,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Manganese (Z = 25)</h3>
+<p><strong>Manganese (Z = 25)</strong></p>
 <p><em>31 of 31 isotopes with a framework prediction; 31 of 31 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -11612,7 +11612,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Iron (Z = 26)</h3>
+<p><strong>Iron (Z = 26)</strong></p>
 <p><em>32 of 32 isotopes with a framework prediction; 32 of 32 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -11983,7 +11983,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Cobalt (Z = 27)</h3>
+<p><strong>Cobalt (Z = 27)</strong></p>
 <p><em>32 of 32 isotopes with a framework prediction; 32 of 32 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -12354,7 +12354,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Nickel (Z = 28)</h3>
+<p><strong>Nickel (Z = 28)</strong></p>
 <p><em>35 of 35 isotopes with a framework prediction; 35 of 35 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -12758,7 +12758,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Copper (Z = 29)</h3>
+<p><strong>Copper (Z = 29)</strong></p>
 <p><em>33 of 33 isotopes with a framework prediction; 33 of 33 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -13140,7 +13140,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Zinc (Z = 30)</h3>
+<p><strong>Zinc (Z = 30)</strong></p>
 <p><em>33 of 33 isotopes with a framework prediction; 33 of 33 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -13522,7 +13522,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Gallium (Z = 31)</h3>
+<p><strong>Gallium (Z = 31)</strong></p>
 <p><em>33 of 33 isotopes with a framework prediction; 33 of 33 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -13904,7 +13904,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Germanium (Z = 32)</h3>
+<p><strong>Germanium (Z = 32)</strong></p>
 <p><em>33 of 33 isotopes with a framework prediction; 33 of 33 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -14286,7 +14286,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Arsenic (Z = 33)</h3>
+<p><strong>Arsenic (Z = 33)</strong></p>
 <p><em>33 of 33 isotopes with a framework prediction; 33 of 33 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -14668,7 +14668,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Selenium (Z = 34)</h3>
+<p><strong>Selenium (Z = 34)</strong></p>
 <p><em>33 of 33 isotopes with a framework prediction; 33 of 33 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -15050,7 +15050,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Bromine (Z = 35)</h3>
+<p><strong>Bromine (Z = 35)</strong></p>
 <p><em>34 of 34 isotopes with a framework prediction; 34 of 34 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -15443,7 +15443,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Krypton (Z = 36)</h3>
+<p><strong>Krypton (Z = 36)</strong></p>
 <p><em>35 of 35 isotopes with a framework prediction; 35 of 35 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -15847,7 +15847,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Rubidium (Z = 37)</h3>
+<p><strong>Rubidium (Z = 37)</strong></p>
 <p><em>34 of 34 isotopes with a framework prediction; 34 of 34 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -16240,7 +16240,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Strontium (Z = 38)</h3>
+<p><strong>Strontium (Z = 38)</strong></p>
 <p><em>35 of 35 isotopes with a framework prediction; 35 of 35 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -16644,7 +16644,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Yttrium (Z = 39)</h3>
+<p><strong>Yttrium (Z = 39)</strong></p>
 <p><em>35 of 35 isotopes with a framework prediction; 35 of 35 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -17048,7 +17048,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Zirconium (Z = 40)</h3>
+<p><strong>Zirconium (Z = 40)</strong></p>
 <p><em>37 of 37 isotopes with a framework prediction; 37 of 37 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -17474,7 +17474,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Niobium (Z = 41)</h3>
+<p><strong>Niobium (Z = 41)</strong></p>
 <p><em>38 of 38 isotopes with a framework prediction; 38 of 38 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -17911,7 +17911,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Molybdenum (Z = 42)</h3>
+<p><strong>Molybdenum (Z = 42)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -18359,7 +18359,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Technetium (Z = 43)</h3>
+<p><strong>Technetium (Z = 43)</strong></p>
 <p><em>40 of 40 isotopes with a framework prediction; 40 of 40 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -18818,7 +18818,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Ruthenium (Z = 44)</h3>
+<p><strong>Ruthenium (Z = 44)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -19288,7 +19288,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Rhodium (Z = 45)</h3>
+<p><strong>Rhodium (Z = 45)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -19758,7 +19758,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Palladium (Z = 46)</h3>
+<p><strong>Palladium (Z = 46)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -20239,7 +20239,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Silver (Z = 47)</h3>
+<p><strong>Silver (Z = 47)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -20720,7 +20720,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Cadmium (Z = 48)</h3>
+<p><strong>Cadmium (Z = 48)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -21201,7 +21201,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Indium (Z = 49)</h3>
+<p><strong>Indium (Z = 49)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -21682,7 +21682,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Tin (Z = 50)</h3>
+<p><strong>Tin (Z = 50)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -22163,7 +22163,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Antimony (Z = 51)</h3>
+<p><strong>Antimony (Z = 51)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -22633,7 +22633,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Tellurium (Z = 52)</h3>
+<p><strong>Tellurium (Z = 52)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -23114,7 +23114,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Iodine (Z = 53)</h3>
+<p><strong>Iodine (Z = 53)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -23595,7 +23595,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Xenon (Z = 54)</h3>
+<p><strong>Xenon (Z = 54)</strong></p>
 <p><em>43 of 43 isotopes with a framework prediction; 43 of 43 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -24087,7 +24087,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Caesium (Z = 55)</h3>
+<p><strong>Caesium (Z = 55)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -24568,7 +24568,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Barium (Z = 56)</h3>
+<p><strong>Barium (Z = 56)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -25049,7 +25049,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Lanthanum (Z = 57)</h3>
+<p><strong>Lanthanum (Z = 57)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -25530,7 +25530,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Cerium (Z = 58)</h3>
+<p><strong>Cerium (Z = 58)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -26000,7 +26000,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Praseodymium (Z = 59)</h3>
+<p><strong>Praseodymium (Z = 59)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -26470,7 +26470,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Neodymium (Z = 60)</h3>
+<p><strong>Neodymium (Z = 60)</strong></p>
 <p><em>40 of 40 isotopes with a framework prediction; 40 of 40 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -26929,7 +26929,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Promethium (Z = 61)</h3>
+<p><strong>Promethium (Z = 61)</strong></p>
 <p><em>40 of 40 isotopes with a framework prediction; 40 of 40 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -27388,7 +27388,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Samarium (Z = 62)</h3>
+<p><strong>Samarium (Z = 62)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -27858,7 +27858,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Europium (Z = 63)</h3>
+<p><strong>Europium (Z = 63)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -28328,7 +28328,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Gadolinium (Z = 64)</h3>
+<p><strong>Gadolinium (Z = 64)</strong></p>
 <p><em>40 of 40 isotopes with a framework prediction; 40 of 40 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -28787,7 +28787,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Terbium (Z = 65)</h3>
+<p><strong>Terbium (Z = 65)</strong></p>
 <p><em>40 of 40 isotopes with a framework prediction; 40 of 40 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -29246,7 +29246,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Dysprosium (Z = 66)</h3>
+<p><strong>Dysprosium (Z = 66)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -29694,7 +29694,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Holmium (Z = 67)</h3>
+<p><strong>Holmium (Z = 67)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -30142,7 +30142,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Erbium (Z = 68)</h3>
+<p><strong>Erbium (Z = 68)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -30590,7 +30590,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Thulium (Z = 69)</h3>
+<p><strong>Thulium (Z = 69)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -31038,7 +31038,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Ytterbium (Z = 70)</h3>
+<p><strong>Ytterbium (Z = 70)</strong></p>
 <p><em>38 of 38 isotopes with a framework prediction; 38 of 38 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -31475,7 +31475,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Lutetium (Z = 71)</h3>
+<p><strong>Lutetium (Z = 71)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -31923,7 +31923,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Hafnium (Z = 72)</h3>
+<p><strong>Hafnium (Z = 72)</strong></p>
 <p><em>38 of 38 isotopes with a framework prediction; 38 of 38 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -32360,7 +32360,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Tantalum (Z = 73)</h3>
+<p><strong>Tantalum (Z = 73)</strong></p>
 <p><em>40 of 40 isotopes with a framework prediction; 40 of 40 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -32819,7 +32819,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Tungsten (Z = 74)</h3>
+<p><strong>Tungsten (Z = 74)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -33289,7 +33289,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Rhenium (Z = 75)</h3>
+<p><strong>Rhenium (Z = 75)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -33759,7 +33759,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Osmium (Z = 76)</h3>
+<p><strong>Osmium (Z = 76)</strong></p>
 <p><em>43 of 43 isotopes with a framework prediction; 43 of 43 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -34251,7 +34251,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Iridium (Z = 77)</h3>
+<p><strong>Iridium (Z = 77)</strong></p>
 <p><em>43 of 43 isotopes with a framework prediction; 43 of 43 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -34743,7 +34743,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Platinum (Z = 78)</h3>
+<p><strong>Platinum (Z = 78)</strong></p>
 <p><em>44 of 44 isotopes with a framework prediction; 44 of 44 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -35246,7 +35246,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Gold (Z = 79)</h3>
+<p><strong>Gold (Z = 79)</strong></p>
 <p><em>43 of 43 isotopes with a framework prediction; 43 of 43 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -35738,7 +35738,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Mercury (Z = 80)</h3>
+<p><strong>Mercury (Z = 80)</strong></p>
 <p><em>47 of 47 isotopes with a framework prediction; 47 of 47 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -36274,7 +36274,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Thallium (Z = 81)</h3>
+<p><strong>Thallium (Z = 81)</strong></p>
 <p><em>43 of 43 isotopes with a framework prediction; 43 of 43 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -36766,7 +36766,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Lead (Z = 82)</h3>
+<p><strong>Lead (Z = 82)</strong></p>
 <p><em>43 of 43 isotopes with a framework prediction; 43 of 43 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -37258,7 +37258,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Bismuth (Z = 83)</h3>
+<p><strong>Bismuth (Z = 83)</strong></p>
 <p><em>41 of 41 isotopes with a framework prediction; 41 of 41 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -37728,7 +37728,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Polonium (Z = 84)</h3>
+<p><strong>Polonium (Z = 84)</strong></p>
 <p><em>42 of 42 isotopes with a framework prediction; 42 of 42 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -38209,7 +38209,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Astatine (Z = 85)</h3>
+<p><strong>Astatine (Z = 85)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -38657,7 +38657,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Radon (Z = 86)</h3>
+<p><strong>Radon (Z = 86)</strong></p>
 <p><em>39 of 39 isotopes with a framework prediction; 39 of 39 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -39105,7 +39105,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Francium (Z = 87)</h3>
+<p><strong>Francium (Z = 87)</strong></p>
 <p><em>37 of 37 isotopes with a framework prediction; 37 of 37 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -39531,7 +39531,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Radium (Z = 88)</h3>
+<p><strong>Radium (Z = 88)</strong></p>
 <p><em>35 of 35 isotopes with a framework prediction; 35 of 35 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -39935,7 +39935,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Actinium (Z = 89)</h3>
+<p><strong>Actinium (Z = 89)</strong></p>
 <p><em>33 of 33 isotopes with a framework prediction; 33 of 33 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -40317,7 +40317,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Thorium (Z = 90)</h3>
+<p><strong>Thorium (Z = 90)</strong></p>
 <p><em>32 of 32 isotopes with a framework prediction; 32 of 32 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -40688,7 +40688,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Protactinium (Z = 91)</h3>
+<p><strong>Protactinium (Z = 91)</strong></p>
 <p><em>31 of 31 isotopes with a framework prediction; 31 of 31 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -41048,7 +41048,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Uranium (Z = 92)</h3>
+<p><strong>Uranium (Z = 92)</strong></p>
 <p><em>29 of 29 isotopes with a framework prediction; 29 of 29 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -41386,7 +41386,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Neptunium (Z = 93)</h3>
+<p><strong>Neptunium (Z = 93)</strong></p>
 <p><em>27 of 27 isotopes with a framework prediction; 27 of 27 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -41702,7 +41702,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Plutonium (Z = 94)</h3>
+<p><strong>Plutonium (Z = 94)</strong></p>
 <p><em>27 of 27 isotopes with a framework prediction; 27 of 27 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -42018,7 +42018,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Americium (Z = 95)</h3>
+<p><strong>Americium (Z = 95)</strong></p>
 <p><em>27 of 27 isotopes with a framework prediction; 27 of 27 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -42334,7 +42334,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Curium (Z = 96)</h3>
+<p><strong>Curium (Z = 96)</strong></p>
 <p><em>22 of 22 isotopes with a framework prediction; 22 of 22 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -42595,7 +42595,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Berkelium (Z = 97)</h3>
+<p><strong>Berkelium (Z = 97)</strong></p>
 <p><em>22 of 22 isotopes with a framework prediction; 22 of 22 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -42856,7 +42856,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Californium (Z = 98)</h3>
+<p><strong>Californium (Z = 98)</strong></p>
 <p><em>20 of 20 isotopes with a framework prediction; 20 of 20 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>
@@ -43095,7 +43095,7 @@ not a binding prediction.</p>
 </tr>
 </tbody>
 </table>
-<h3>Einsteinium (Z = 99)</h3>
+<p><strong>Einsteinium (Z = 99)</strong></p>
 <p><em>20 of 20 isotopes with a framework prediction; 20 of 20 with <code class="language-math math-inline">M_{\mathrm{atom}}</code> <code class="language-math math-inline">M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B</code>.</em></p>
 <table>
 <thead>

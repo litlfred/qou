@@ -74,13 +74,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-flavor-split-habiro-derivation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:flavor-split-habiro-derivation">en/quantum-observable-universe/#conj:flavor-split-habiro-derivation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture</span> <strong>Habiro element for the flavor split <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}}</code> via the <code class="language-math math-inline">H_4</code> alternating channel.</strong> <em>The residual of the nucleon flavor split <code class="language-math math-inline">\Delta_{pn}</code> against its baseline coupling closes multiplicatively through the alternating channel of <code class="language-math math-inline">H_4(q)</code>: the weak two-vertex insertion, weighted by the alternating quantum dimension <code class="language-math math-inline">1/[4]_q!</code>, refines the baseline as</em></p>
+<p><span class="fa-block-kind">Conjecture II.8.455</span> <strong>Habiro element for the flavor split <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}}</code> via the <code class="language-math math-inline">H_4</code> alternating channel.</strong> <em>The residual of the nucleon flavor split <code class="language-math math-inline">\Delta_{pn}</code> against its baseline coupling closes multiplicatively through the alternating channel of <code class="language-math math-inline">H_4(q)</code>: the weak two-vertex insertion, weighted by the alternating quantum dimension <code class="language-math math-inline">1/[4]_q!</code>, refines the baseline as</em></p>
 <pre><code class="language-math math-display">  X_{\mathrm{exact}}(q) \;=\; X_{\mathrm{baseline}}(q) \cdot
   \Bigl[\, 1 + \mathcal{O}\!\bigl(h^{2}/[4]_q!\bigr) \,\Bigr],
   \qquad h = q - q^{-1},</code></pre>
 <p><em>in structural parallel with the <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> refinement <code class="language-math math-inline">[2]_q\,(1 - h^{2}\alpha)</code>.</em></p>
 <p>The goal is to derive structurally, rather than merely evaluate numerically, the residual for the nucleon flavor split, treating the weak <code class="language-math math-inline">\beta</code>-decay insertion the same way the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">photon</a> vertex is treated in the <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> derivation (<a href="../../../../../en/quantum-observable-universe/#prop:alpha-em-habiro-bar-involution"><code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> Habiro element</a>).</p>
-<h2>Topological parity and the Hopf antipode</h2>
+<p><strong>Topological parity and the Hopf antipode</strong></p>
 <p>The proton (<code class="language-math math-inline">uud</code>) and neutron (<code class="language-math math-inline">udd</code>) differ topologically by a single crossing reversal, which corresponds to the Hopf antipode <code class="language-math math-inline">S(T_w) = T_{w^{-1}}</code> in the Hecke algebra <code class="language-math math-inline">H_n(q)</code>. The mass difference is driven by the trace difference <code class="language-math math-inline">\mathrm{tr}_M(T_{w^{-1}}) - \mathrm{tr}_M(T_w)</code>. For the 3-strand nucleon braid word <code class="language-math math-inline">\sigma_1^{3}</code>, the crossing reversal evaluates algebraically as</p>
 <pre><code class="language-math math-display">  \sigma_1^{3} - \sigma_1^{-3}
   \;=\;
@@ -90,13 +90,13 @@ addEventListener("DOMContentLoaded", () => {
   \;=\;
   q^{3} - q^{-3}.</code></pre>
 <p>The bare topological difference is thus a central scalar: the chiral <code class="language-math math-inline">\sigma_1</code> terms cancel identically, leaving exactly <code class="language-math math-inline">q^{3} - q^{-3} = h\,(h^{2}+3)</code>. This identity is exact algebra over any commutative ring containing the Hecke data.</p>
-<h2>The <code class="language-math math-inline">X(q)</code> baseline coupling</h2>
+<p><strong>The <code class="language-math math-inline">X(q)</code> baseline coupling</strong></p>
 <p>The empirical flavor split is the fractional difference</p>
 <pre><code class="language-math math-display">  \Delta_{\mathrm{target}} \;=\; \frac{\mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}}}{(\mathfrak{m}_{\mathfrak{p}} + \mathfrak{m}_{\mathfrak{n}})/2} \;\approx\; 0.00137748 .</code></pre>
 <p>The baseline topological coupling evaluated at <code class="language-math math-inline">q_0</code>,</p>
 <pre><code class="language-math math-display">  X_{\mathrm{baseline}}(q) \;=\; \frac{(q-1)^{2}\,(1 - q^{-4})}{3} \;\approx\; 0.00137571 ,</code></pre>
 <p>is a structured near-match, not a derived closed form: it reproduces the target to a residual of <code class="language-math math-inline">\approx 1.76 \times 10^{-6}</code> absolute (<code class="language-math math-inline">\approx 0.128\%</code> relative), and its status is that of a candidate whose categorical derivation is open.</p>
-<h2>The conjectured <code class="language-math math-inline">X(q)</code> Habiro element</h2>
+<p><strong>The conjectured <code class="language-math math-inline">X(q)</code> Habiro element</strong></p>
 <p>In the <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> case, the <code class="language-math math-inline">\mathcal{O}(\alpha^{2})</code> residual <code class="language-math math-inline">(1 - h^{2}\alpha)</code> arises by projecting the two-vertex insertion onto the fully antisymmetric (singlet) photon-exchange channel, whose <code class="language-math math-inline">\sigma_i</code> eigenvalue is <code class="language-math math-inline">-q^{-1}</code>. The conjecture transports this mechanism to the weak <code class="language-math math-inline">\beta</code>-decay flavor split:</p>
 <ol>
 <li>The <code class="language-math math-inline">W</code>-boson interaction involves four fermion strands (matter strand and neutrino strand), placing the evaluation at <code class="language-math math-inline">H_4(q)</code>.</li>

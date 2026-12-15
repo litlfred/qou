@@ -62,9 +62,9 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:operator-selection-lp">en/quantum-observable-universe/#prf:operator-selection-lp</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of Knot operator selection as linear program with LP duality.</strong> The whole argument rests on one observation: the NF basis contains the identity <code class="language-math math-inline">b_1 = \mathbf{1}</code>, so the first row of the Gram matrix is the objective vector, <code class="language-math math-inline">G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j</code>. This supplies an explicit dual certificate directly and locates the common optimal value of the two programs. The price, discussed in <a href="../../../../../en/quantum-observable-universe/#rem:operator-selection-lp-degeneracy">the degeneracy of the program</a>, is that the bound the certificate gives is the constraint <code class="language-math math-inline">t \cdot x \geq 0</code> itself.</p>
-<h2>Item 1: the objective is bounded by its own constraint</h2>
+<p><strong>Item 1: the objective is bounded by its own constraint</strong></p>
 <p>The Frobenius constraint at <code class="language-math math-inline">i = 1</code> reads <code class="language-math math-inline">(Gx)_1 = \sum_j G_{1j} x_j = \sum_j t_j x_j \geq 0</code>, because <code class="language-math math-inline">G_{1j} = t_j</code>. So every feasible <code class="language-math math-inline">x</code> has non-negative objective.</p>
-<h2>Item 2: weak duality</h2>
+<p><strong>Item 2: weak duality</strong></p>
 <p>Let <code class="language-math math-inline">x</code> be primal-feasible and <code class="language-math math-inline">(y_0, y, w)</code> dual-feasible. Substitute the dual
 equality <code class="language-math math-inline">t_j = y_0 + \sum_i G_{ij} y_i + w_j</code> into the objective and regroup:</p>
 <pre><code class="language-math math-display">  \sum_j t_j x_j
@@ -74,7 +74,7 @@ equality <code class="language-math math-inline">t_j = y_0 + \sum_i G_{ij} y_i +
 constraint, the second by Frobenius positivity together with <code class="language-math math-inline">y_i \geq 0</code>,
 the third by the box together with <code class="language-math math-inline">w_j \geq 0</code>. Every primal value
 therefore bounds every dual value from above.</p>
-<h2>Items 3 and 4: the identity-row certificate</h2>
+<p><strong>Items 3 and 4: the identity-row certificate</strong></p>
 <p>The point <code class="language-math math-inline">y_0 = 0</code>, <code class="language-math math-inline">y = e_1</code>, <code class="language-math math-inline">w = 0</code> has <code class="language-math math-inline">y \ge 0</code> and <code class="language-math math-inline">w \ge 0</code>, and its dual
 equality reads <code class="language-math math-inline">t_j = G_{1j}</code>, which holds; its dual value is
 <code class="language-math math-inline">n_{\mathrm{target}} \cdot 0 - M \cdot 0 = 0</code>. This is item 3.</p>

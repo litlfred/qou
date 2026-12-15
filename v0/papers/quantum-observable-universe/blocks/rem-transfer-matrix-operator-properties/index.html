@@ -79,12 +79,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-transfer-matrix-operator-properties</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:transfer-matrix-operator-properties">en/quantum-observable-universe/#rem:transfer-matrix-operator-properties</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Action on the GS ideal, operator algebra, interaction catalogue, and composition rules.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">transfer matrix</a>
+<p><span class="fa-block-kind">Remark II.8.491</span> <strong>Action on the GS ideal, operator algebra, interaction catalogue, and composition rules.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">transfer matrix</a>
 <code class="language-math math-inline">T_{K_1, K_2}(q)</code> acts on the Gröbner--Shirshov-reduced Hecke chain,
 generates a non-commutative operator algebra under composition, and
 catalogues every particle interaction together with its <code class="language-math math-inline">\Delta</code>
 operator and composition rules.</p>
-<h2>Action on the Gröbner--Shirshov ideal</h2>
+<p><strong>Action on the Gröbner--Shirshov ideal</strong></p>
 <p>The transfer matrix acts on the Iwahori--Hecke algebra element
 <code class="language-math math-inline">a\sigma_i + b</code> (the Gröbner--Shirshov-reduced chain at generator
 <code class="language-math math-inline">\sigma_i</code>) by left multiplication followed by Hecke reduction:</p>
@@ -106,7 +106,7 @@ operator and composition rules.</p>
 <p>The product of <code class="language-math math-inline">k</code> transfer matrices at generator <code class="language-math math-inline">\sigma_i</code>
 gives the full chain reduction <code class="language-math math-inline">M_i = \prod_{j} T_j(q)</code>, and
 the Markov-traced volume is <code class="language-math math-inline">\hat{V}_i = z \cdot (M_i)_{21} + (M_i)_{22}</code>, read from the second row of <code class="language-math math-inline">M_i</code>.</p>
-<h2>The operator algebra</h2>
+<p><strong>The operator algebra</strong></p>
 <p>Transfer matrices compose: if strands <code class="language-math math-inline">K_1</code>, <code class="language-math math-inline">K_2</code>, <code class="language-math math-inline">K_3</code>
 cross in sequence at generator <code class="language-math math-inline">\sigma_i</code>, the combined
 operator is:</p>
@@ -123,11 +123,11 @@ order of crossings matters.</p>
 eliminated by the Hecke relation (<code class="language-math math-inline">T^2 = (q - q^{-1})T + 1</code>).
 The transfer matrix product <code class="language-math math-inline">M_i(q)</code> is the <strong>quotient</strong> — the
 element surviving after modding out <code class="language-math math-inline">I_i</code>.</p>
-<h2>Interaction catalogue</h2>
+<p><strong>Interaction catalogue</strong></p>
 <p>Every particle interaction corresponds to a transfer matrix.
 The <strong>interaction type</strong> is determined by the knot types of
 the two strands at the crossing:</p>
-<h3>Nuclear interactions (quark-level, Level 1)</h3>
+<p><strong>Nuclear interactions (quark-level, Level 1)</strong></p>
 <p>Each quark is an unknot strand of <code class="language-math math-inline">\mathcal{B}_3</code> (<a href="../../../../../en/quantum-observable-universe/#def:up-quark">up quark</a>); the strands are distinguished by crossing orientation, not knot type.</p>
 <table>
 <thead>
@@ -163,7 +163,7 @@ the two strands at the crossing:</p>
 </tr>
 </tbody>
 </table>
-<h3>Electromagnetic interactions (electron-level)</h3>
+<p><strong>Electromagnetic interactions (electron-level)</strong></p>
 <table>
 <thead>
 <tr>
@@ -194,7 +194,7 @@ the two strands at the crossing:</p>
 </tr>
 </tbody>
 </table>
-<h3>The photon acts by left multiplication on <code class="language-math math-inline">H_3(q)</code></h3>
+<p><strong>The photon acts by left multiplication on <code class="language-math math-inline">H_3(q)</code></strong></p>
 <p>The <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a> is <code class="language-math math-inline">\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}V</code> with vertex <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code>. It is a linear combination of four braid words on two generators, not a crossing of two knots. The <code class="language-math math-inline">2 \times 2</code> matrices <code class="language-math math-inline">T_{K_1, K_2}</code> above act on one generator at a time, so they cannot carry the vertex <code class="language-math math-inline">V</code>, which interleaves <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code> (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">factorization caveat</a>). The photon's transfer matrix is left multiplication <code class="language-math math-inline">L_\gamma</code> on all of <code class="language-math math-inline">H_3(q)</code>. Over a field with <code class="language-math math-inline">[2]_q[3]_q \neq 0</code>, <code class="language-math math-inline">H_3(q)</code> splits into the trivial block, the sign block and the two-dimensional block <code class="language-math math-inline">V_{(2,1)}</code>, and <code class="language-math math-inline">L_\gamma</code> acts on them by</p>
 <pre><code class="language-math math-display">  1 + q(\varphi_0 + \varphi_1) + \varphi_{01},
   \qquad
@@ -202,11 +202,11 @@ the two strands at the crossing:</p>
   \qquad
   1 + \varphi_0 S_0 + \varphi_1 S_1 + \varphi_{01}\,S_0 S_1^{-1},</code></pre>
 <p>where <code class="language-math math-inline">S_0, S_1</code> are the images of <code class="language-math math-inline">\sigma_0, \sigma_1</code> in <code class="language-math math-inline">V_{(2,1)}</code>. Both one-dimensional characters send <code class="language-math math-inline">V</code> to <code class="language-math math-inline">1</code>. On <code class="language-math math-inline">V_{(2,1)}</code>, <code class="language-math math-inline">\det V = 1</code> and <code class="language-math math-inline">\operatorname{tr} V = 2 - [3]_q</code> (<a href="../../../../../en/quantum-observable-universe/#prop:photon-vertex-sl2">vertex trace</a>).</p>
-<h3>Powers of a single generator</h3>
+<p><strong>Powers of a single generator</strong></p>
 <p>The matrix <code class="language-math math-inline">T_{pp}</code> is left multiplication by <code class="language-math math-inline">\sigma</code> on the basis <code class="language-math math-inline">(\sigma, 1)</code> of <code class="language-math math-inline">H_2(q)</code>. Its eigenvalues are the two Hecke eigenvalues,</p>
 <pre><code class="language-math math-display">  \lambda_{\pm} = \tfrac{1}{2}\bigl[(q - q^{-1}) \pm \sqrt{(q - q^{-1})^2 + 4}\,\bigr] \in \{\,q,\ -q^{-1}\,\},</code></pre>
 <p>because <code class="language-math math-inline">(q - q^{-1})^2 + 4 = (q + q^{-1})^2</code>. Its powers satisfy the second-order recurrence of the <a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-difference-equation">transfer-matrix difference equation</a>: <code class="language-math math-inline">\sigma^n = a_n\sigma + a_{n-1}</code> with <code class="language-math math-inline">a_n = \bigl(q^n - (-q^{-1})^n\bigr)/(q + q^{-1})</code>. For <code class="language-math math-inline">q > 1</code> the dominant growth is <code class="language-math math-inline">q^n</code>.</p>
-<h2>Interaction as Δ operator</h2>
+<p><strong>Interaction as Δ operator</strong></p>
 <p>Any interaction that changes the crossing type from
 <code class="language-math math-inline">(K_1, K_2) \to (K_1', K_2')</code> is encoded by the
 <strong>interaction operator</strong>:</p>
@@ -252,7 +252,7 @@ the same matrix for every nucleus.</p>
 an <strong>extension</strong>: the photon <code class="language-math math-inline">\gamma(\varphi)</code> multiplies the word
 on the left. It is not a single <code class="language-math math-inline">2 \times 2</code> factor, because its
 vertex <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> involves two generators.</p>
-<h2>Composition rules</h2>
+<p><strong>Composition rules</strong></p>
 <p><strong>Sequential interactions</strong> (two interactions in sequence at
 the same generator):</p>
 <pre><code class="language-math math-display">  \Delta_{\mathrm{total}} = \Delta_2 \cdot T_{\mathrm{between}} \cdot \Delta_1 + \Delta_1 + \Delta_2</code></pre>

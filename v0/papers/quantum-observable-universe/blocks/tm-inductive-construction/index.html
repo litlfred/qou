@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><strong>Inductive construction (<code class="language-math math-inline">A \to A+1</code>).</strong></p>
 <p>Given a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> with <code class="language-math math-inline">A</code> nucleons and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> chains <code class="language-math math-inline">\{M_i\}_{i=0}^{A-2}</code>, this describes how adding one nucleon produces the <code class="language-math math-inline">A+1</code> nucleus. This inductive step is the engine behind every Skein polynomial computation.</p>
-<h2>The inductive step: <code class="language-math math-inline">A \to A+1</code></h2>
+<p><strong>The inductive step: <code class="language-math math-inline">A \to A+1</code></strong></p>
 <p>Given nucleus <code class="language-math math-inline">\mathcal{N}(Z, N)</code> with <code class="language-math math-inline">A</code> nucleons ordered <code class="language-math math-inline">[\tau_0, \ldots, \tau_{A-1}]</code> where <code class="language-math math-inline">\tau_k \in \{\mathfrak{p}, \mathfrak{n}\}</code>. The braid has generators <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{A-2}</code> with transfer matrix products <code class="language-math math-inline">M_i</code> and traced volumes <code class="language-math math-inline">\hat{V}_i</code>.
 Add nucleon <code class="language-math math-inline">\tau_A</code> at position <code class="language-math math-inline">A</code>.
 Result: Nucleus <code class="language-math math-inline">\mathcal{N}'</code> with <code class="language-math math-inline">A+1</code> nucleons, generators <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{A-1}</code>, and updated products <code class="language-math math-inline">M_i'</code>.</p>
@@ -89,22 +89,22 @@ Result: Nucleus <code class="language-math math-inline">\mathcal{N}'</code> with
 <pre><code class="language-math math-display">  P_{\mathcal{N}'}(q) = \left( \prod_{i=0}^{A-2} \hat{V}_i'(q) \right) \cdot \hat{V}_{A-1}'(q)</code></pre>
 <p>where <code class="language-math math-inline">\hat{V}_i'(q) = z \cdot (M_i')_{21} + (M_i')_{22}</code>, the second row of <code class="language-math math-inline">M_i'</code>.</p>
 <p><strong>Rule 4: Crossing count grows by <code class="language-math math-inline">A</code>.</strong> Adding the <code class="language-math math-inline">(A+1)</code>-th nucleon creates <code class="language-math math-inline">A</code> new crossings. The total crossing count goes from <code class="language-math math-inline">\binom{A}{2}</code> to <code class="language-math math-inline">\binom{A+1}{2}</code>.</p>
-<h2>The recurrence at each generator</h2>
+<p><strong>The recurrence at each generator</strong></p>
 <p>At generator <code class="language-math math-inline">\sigma_i</code>, the coefficients <code class="language-math math-inline">(a_i, b_i)</code> in <code class="language-math math-inline">M_i = \bigl(\begin{smallmatrix} a_i \\ b_i \end{smallmatrix}\bigr)</code> satisfy the transfer matrix recurrence. Starting from <code class="language-math math-inline">(a, b) = (0, 1)</code>, each new crossing with nucleon <code class="language-math math-inline">j</code> updates:</p>
 <pre><code class="language-math math-display">  \begin{pmatrix} a' \\ b' \end{pmatrix} = T(c_j, d_j) \cdot \begin{pmatrix} a \\ b \end{pmatrix}</code></pre>
 <p>Explicitly: <code class="language-math math-inline">a' = ac_j(q - q^{-1}) + ad_j + bc_j</code> and <code class="language-math math-inline">b' = ac_j + bd_j</code>.</p>
-<h2>Jet expansion interpretation</h2>
+<p><strong>Jet expansion interpretation</strong></p>
 <p>The crossing product stratifies into jet orders. Jet order <code class="language-math math-inline">r</code> is the <code class="language-math math-inline">(r+1)</code>-body correlation, present with multiplicity <code class="language-math math-inline">\binom{k_i}{r}</code>. Adding nucleon <code class="language-math math-inline">A</code> increases the chiral degree at every existing generator by 1. Single beta decay is a 1-jet variation. The <code class="language-math math-inline">Q</code>-value sums only over generators <code class="language-math math-inline">\sigma_i</code> with <code class="language-math math-inline">i \leq p</code>, where <code class="language-math math-inline">p</code> is the converting nucleon's position. Unaffected generators cancel exactly.</p>
-<h2>Gröbner--Shirshov normal form</h2>
+<p><strong>Gröbner--Shirshov normal form</strong></p>
 <p>The inductive construction produces a canonical normal form at every step. By Rules 1 and 2 the crossings at a fixed generator are contiguous in the braid word and the blocks are ordered by increasing generator index, so the nucleus element is a block-ordered product of linear factors <code class="language-math math-inline">c\,\sigma_i + d \in H_A(q)</code>.</p>
-<h2>Shell closure signatures</h2>
+<p><strong>Shell closure signatures</strong></p>
 <p>At doubly-magic configurations <code class="language-math math-inline">(p, p)</code>, the normal form exhibits special structure:</p>
 <ol>
 <li><strong>Palindromic histogram.</strong> The word-length histogram is a palindrome. For <code class="language-math math-inline">p \neq n</code>, it is not.</li>
 <li><strong>Dominant term jump.</strong> The dominant coefficient jumps discontinuously. The ratio is larger at shell closures.</li>
 <li><strong>Shell energy gap.</strong> The Hecke reduction energy drops at shell closures and jumps at the next step.</li>
 </ol>
-<h2>Complexity bound and magic-shell folding</h2>
+<p><strong>Complexity bound and magic-shell folding</strong></p>
 <p>The total number of matrix multiplications to build <code class="language-math math-inline">\bar{\mathcal{N}}(A)</code> without shell-folding is <code class="language-math math-inline">C_{\mathrm{bare}}(A) = \binom{A}{2}</code>.</p>
 <p>At a magic configuration <code class="language-math math-inline">m \in \{2, 8, 20, 28, 50, 82, 126\}</code>, the shell-closure signatures identify the closed shell as a single Markov-equivalence class. When the next nucleon is added, it interacts with the collective torus-knot operator <code class="language-math math-inline">T_{2, k}</code> instead of <code class="language-math math-inline">k</code> internal nucleons separately. The folded step costs <code class="language-math math-inline">O(1)</code> matrix multiplications. Folding preserves Reidemeister equivalence because the palindromic histogram certifies the closed shell is in the totally-antisymmetric Wedderburn block. The polynomial agrees identically with the unfolded product.</p>
 <div class="fa-block fa-block-proposition" markdown="1">
