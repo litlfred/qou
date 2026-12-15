@@ -1,4 +1,4 @@
-*Let $F$ be a commutative ring, with $\mathcal{P}(F)$, $\mathcal{B}(F)$ and $\delta[z] = z \wedge (1-z)$ as in the [pre-Archimedean figure-eight class](#prop:pre-archimedean-figure-eight-bloch-class); a symbol $[z]$ is live when $z$ and $1-z$ are units. Let $y \in F$ satisfy $y^3 - 2y^2 + 3y - 1 = 0$, the cubic whose root in the upper half plane is the shape of the three tetrahedra of $S^3 \setminus 5_2$, and put $\varepsilon = y^2 - y + 1$. Then:*
+*Let $F$ be a nontrivial commutative ring, with $\mathcal{P}(F)$, $\mathcal{B}(F)$ and $\delta[z] = z \wedge (1-z)$ as in the [pre-Archimedean figure-eight class](#prop:pre-archimedean-figure-eight-bloch-class); a symbol $[z]$ is live when $z$ and $1-z$ are units. Let $y \in F$ satisfy $y^3 - 2y^2 + 3y - 1 = 0$, the cubic whose root in the upper half plane is the shape of the three tetrahedra of $S^3 \setminus 5_2$, and put $\varepsilon = y^2 - y + 1$. Then:*
 
 1. *$\varepsilon^3 = y$ and $\varepsilon^2 = 1 - y$. Hence $[y] \in \mathcal{B}(F)$, and $\delta[y] = 0$ already in $\bigwedge^2_{\mathbb{Z}} F^\times$.*
 2. *$3[y] = 6[\varepsilon]$ in $\mathcal{P}(F)$, and $3[y] \in \mathcal{B}(F)$.*
