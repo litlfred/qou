@@ -1,6 +1,5 @@
 ---
 # cj01
-$schema: bean/1.0.0
 title: 'Conjecture carrier: He4DemandClosure (NuclearOperatorRegimes.lean) — §3b, framework/substrate §3b carrier'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-29T10:25:26Z
+updated_at: 2026-12-15T02:32:37Z
 parent: qou-v2om
 ---
 
@@ -22,3 +21,9 @@ parent: qou-v2om
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — checked against main's Lean (milestone drain qou-sfms, batch A, theme card 'lean' option A)
+Carrier now at QOU/Confinement/NuclearOperatorRegimes.lean:142 as class He4DemandClosure with instances for [] and [c] only; the general closure is still open, so this stays as its tracking bean. Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
