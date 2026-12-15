@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-bohr-model-closure",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bohr-model-closure",
+  "kind": "conjecture",
+  "title": "Closure of the Bohr model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection"
+  ],
+  "tags": [
+    "hydrogen",
+    "bohr-model",
+    "gap",
+    "named-hypothesis",
+    "open"
+  ],
+  "text": "bohr-model-closure.md",
+  "provenance": "authored"
+}
