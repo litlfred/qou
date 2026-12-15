@@ -76,13 +76,15 @@ VOL_4_1 = 2 * V_TET  # figure-eight = 2 ideal tetrahedra ≈ 2.0299
 VOL_B3 = 2 * V_OCT  # Borromean = 2 ideal octahedra ≈ 7.3277
 VOL_WHITEHEAD = V_OCT  # Whitehead link = ONE ideal octahedron ≈ 3.6639
 
-# No closed form -- SnapPy census values, 30 significant digits, verified by
-# `tests/test_hyperbolic_volume_table.py` (skipped when snappy is absent).
-VOL_5_2 = mp.mpf("2.82812208833078316276389880928")
-VOL_6_1 = mp.mpf("3.16396322888314398399101471597")
-VOL_6_2 = mp.mpf("4.40083251612304610144120386564")
-VOL_6_3 = mp.mpf("5.69302109128130076511248327748")
-VOL_7_4 = mp.mpf("5.13794120187341776984134833947")
+from knot_volumes import vol_at
+
+# No closed form -- SnapPy census values routed from canonical `knot_volumes.vol_at`
+# (`bean qou-ckbv`), verified by `tests/test_hyperbolic_volume_table.py`.
+VOL_5_2 = vol_at("5_2", mp.mp.dps)
+VOL_6_1 = vol_at("6_1", mp.mp.dps)
+VOL_6_2 = vol_at("6_2", mp.mp.dps)
+VOL_6_3 = vol_at("6_3", mp.mp.dps)
+VOL_7_4 = vol_at("7_4", mp.mp.dps)
 VOL_8_1 = mp.mpf("3.42720524627401621986353959005")  # the KNOT 8_1, not Whitehead
 
 # UNVERIFIED: not in the SnapPy knot/link census under a name this script

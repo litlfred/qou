@@ -212,7 +212,7 @@ def main():
     eta_0 = mplog(q_0)
     h_0 = q_0 - 1 / q_0
     bracket_2q = 2 * mpcosh(eta_0)
-    G_catalan = mpf("0.91596559417721901505")
+    G_catalan = +mp.catalan
     vol_b3_over_4 = 2 * G_catalan
 
     def P_m(m):
