@@ -78,3 +78,7 @@ The remaining T6 content is only: Lie(Tannaka G) annihilates the morphism ε : V
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: T6: atomicity premise triage — sp₂=sl₂ (closeable) + de-axiomatize su2 torus + wire-in; rank G=rank Lie G and Tannakian G↪Sp(V) are IRREDUCIBLE premises (do not launder). Status todo; last recorded section before today: "2026-12-04 — T6 reduced to annihilation (PR #11307, head 25186ac)". Research or derivation, with no chore part; it stays open until a thread claims it.

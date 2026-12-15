@@ -143,3 +143,7 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: SW = E_q: is the colour elliptic curve a Seiberg-Witten curve? (NOT new — the 2026-06-08 audit already names it; disc(E_q) is degree 12, irreducible, 0 real roots). Status todo; last recorded section before today: "Claim reset 2026-11-22". Research or derivation, with no chore part; it stays open until a thread claims it.

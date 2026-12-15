@@ -8971,3 +8971,7 @@ Checked against origin/main: not completed and not superseded. Where this bean's
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved. Status todo; last recorded section before today: "2026-12-04: exact D-frame ladder of the scored row (qou PR #11616)". Research or derivation, with no chore part; it stays open until a thread claims it.

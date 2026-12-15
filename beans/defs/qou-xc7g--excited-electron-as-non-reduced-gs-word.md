@@ -28,3 +28,7 @@ Parent set to `qou-8lxd`: no parent (fell into roadmap Miscellaneous). No change
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: Excited electron as a non-reduced GS word? Two corpus excitation constructions disagree. Status todo; last recorded section before today: "2026-11-22 tracker hygiene (qou-w3yy, owner-approved)". Research or derivation, with no chore part; it stays open until a thread claims it.

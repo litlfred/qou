@@ -15,3 +15,7 @@ Report: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: Citations: prior-art and literature salvage from gist 35e9fe5c. Status todo; last recorded section before today: "none recorded". Research or derivation, with no chore part; it stays open until a thread claims it.

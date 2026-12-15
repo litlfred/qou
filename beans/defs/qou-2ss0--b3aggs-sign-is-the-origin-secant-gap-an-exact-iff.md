@@ -387,3 +387,7 @@ This bean's own note says its numbers sit on the pre-2026-11-15 interface letter
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: b3Agg's sign IS the origin-secant gap: an exact iff replacing two one-way convexity implications, and the fit trap that follows. Status todo; last recorded section before today: "2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)". Research or derivation, with no chore part; it stays open until a thread claims it.

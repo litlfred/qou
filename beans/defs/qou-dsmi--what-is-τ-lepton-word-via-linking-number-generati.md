@@ -53,3 +53,7 @@ K5 and K7 are the same oriented link T(2,6) and the same Markov class (scope b).
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: What is τ: lepton word via linking-number generation grading. Status todo; last recorded section before today: "2026-11-29 ruling (owner tapped 'Yes, rule it and apply edits')". Research or derivation, with no chore part; it stays open until a thread claims it.

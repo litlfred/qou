@@ -93,3 +93,7 @@ This bean's own note says its numbers sit on the pre-2026-11-15 interface letter
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: Step-2 option C (research): the sl2 KZ connection on Conf3(C) pulled back along the colour cubic's root map, at the level FIXED BY q0 (q0 is input; forever-gate) — does its monodromy reproduce the Hecke quadratic and z_D = q^3/(q^2+1)?. Status todo; last recorded section before today: "2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)". Research or derivation, with no chore part; it stays open until a thread claims it.
