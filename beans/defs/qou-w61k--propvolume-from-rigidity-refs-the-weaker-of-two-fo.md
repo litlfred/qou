@@ -72,3 +72,6 @@ Folded into P5: the rigidity route is replaced by the Poincare-polyhedron route 
 
 ## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P5 (#14934) gives Vol(4_1), Vol(5_2) via Poincare's polyhedron theorem, replacing the rigidity route for these knots. Revisit the label at merge.
+
+## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
+Second look after P5 merged (#14934): correction to the earlier note. This bean is a mis-aimed `lean.ref` on a monoidal-category factorisation block (`volume-from-rigidity`), not a volume computation, so the Poincare-polyhedron route does not bear on it. Stays open; not hyperbolic-library work.

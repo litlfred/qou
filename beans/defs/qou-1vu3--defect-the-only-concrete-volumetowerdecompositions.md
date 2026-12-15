@@ -33,3 +33,6 @@ Folded into P5 (partly): P5 makes Vol(4_1) and Vol(5_2) unconditional; the basel
 
 ## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P5 (#14934) makes Vol(4_1) and Vol(5_2) unconditional. The baseline tower decompositions remain a separate defect; revisit after merge.
+
+## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
+Second look after P5 merged (#14934): the unconditional volumes `quotientVolume_figureEight_proved` / `quotientVolume_fiveTwo_proved` do not use `VolumeTowerDecomposition`, so this defect is untouched by the library. Stays open; not hyperbolic-library work.

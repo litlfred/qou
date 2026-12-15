@@ -1162,3 +1162,6 @@ Folded into P5: once IdealPoincarePolyhedron is discharged, the volume of the gl
 
 ## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P5 (#14934) discharges `IdealPoincarePolyhedron`, so the glued-manifold volume is the sum of the chimney volumes with no hypothesis. Check H4-1..5 at merge; close or narrow.
+
+## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
+Second look after P5 merged (#14934): H4-1..5 are met. The only open item is the owner call on the shared cited `geodesicPlaneThrough` identification. The knot-volume route (`hypVolume_placedIdealTet`, `placedIdealTet_eq_halfSpaces`, P4h, P5) does not import `geodesicPlaneThrough`. The citation is load-bearing only for the vertex-defined forms (IdealTetFromVertices, ObtuseTiling, MostowIdealTetVolume). Owner card posted in the library thread.
