@@ -2,7 +2,7 @@
 # qou-qcy6
 $schema: bean/1.0.0
 title: 'TOOL: proof-underdetermined-product — free class fields that occur only as a product'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -192,3 +192,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-15 — product half built (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 PR litlfred/qou#14900 (issue #14899): `detectProductOnlyFields`, pattern `product-underdetermined-fields`, plus calibration test `folio/pipeline/lean-vacuity-product-fields.test.ts`. Scalar fields only (operators are composition), inverse pairs skipped. 30 candidates on main (list in the PR body and /mnt/project-files/milestone-drain-2026-12-15/r3-slice00-cards/product-underdetermined-candidates.txt); 3 hand-checked, all real (UnderdeterminedProductContext, Term6BindingDensity alpha·T_6, ConfinementSDPData nTarget·y0Star). Bean can complete when #14900 merges; the 30 still need per-class verdicts in the vacuity ledger.
+
+## 2026-12-15 — completed
+Both halves of the tool are on main: the self-discharged Prop pair (#6930) and the product shape (#14900, merged 16:36Z). The 30 candidates the detector finds on main are listed in /mnt/project-files/milestone-drain-2026-12-15/r3-slice00-cards/product-underdetermined-candidates.txt; giving each a verdict is review work, not part of this tool bean.
