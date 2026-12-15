@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T03:55:00Z
+updated_at: 2026-12-15T02:26:09Z
 parent: qou-swrm
 ---
 
@@ -93,3 +93,5 @@ Batch A from this thread so far: 29 status changes (20 completed, 8 scrapped, pl
 
 ## 2026-12-15 03:55Z — batch D, card L returned (51 beans)
 Reconciled: 3 completed (e9hg, ldcp earlier; iqjk today). Tooling PR #14562 (qou-1ccx). Three theme cards drafted, unposted, checker clean: L-A vacuous Lean (30), L-B Gist + Spec(Z) (14), L-C issue mirrors (11). Ledger: /mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/theme-L-reconcile.md.
+
+- 2026-12-15 02:27Z heartbeat 3: open beans 2507 → 2349 (−158: 135 completed, 25 scrapped). Siblings active: A (bond/convC/lean reconcile), C (citations PR, q-log/q-heat Lean), D (LC issue check, LB ingests, PR #14562), E (N53 cap drop, card E2 pending), carriers (residuals), figures thread. Owner card pending: LA (vacuous Lean), E2 (chart).
