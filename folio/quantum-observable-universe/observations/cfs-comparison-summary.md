@@ -1,4 +1,4 @@
-Causal fermion systems (CFS), developed by Felix Finster, Niky Kamran, and Marco Oppio \cite{finster2021}, Felix Finster, Maximilian Jokel, and Claudio F. Paganini \cite{finster2022}, and Felix Finster, Johannes Kleiner, and Claudio F. Paganini \cite{finster2024}, provide a parallel continuum unification programme in which spacetime points are finite-rank self-adjoint operators $x, y$ on a Hilbert space $\mathcal{H}$. Translating both frameworks into tracial non-commutative probability places their spectral functionals on a common footing.
+Causal fermion systems (CFS), developed by Felix Finster, Niky Kamran, and Marco Oppio \cite{finster2021} and by Felix Finster, Johannes Kleiner, and Claudio F. Paganini \cite{finster2024}, and applied by Felix Finster, Maximilian Jokel, and Claudio F. Paganini to propose a mechanism of baryogenesis \cite{finster2022}, provide a parallel continuum unification programme in which spacetime points are finite-rank self-adjoint operators $x, y$ on a Hilbert space $\mathcal{H}$. Translating both frameworks into tracial non-commutative probability places their spectral functionals on a common footing.
 
 ## Structural agreements
 
@@ -8,7 +8,7 @@ Causal fermion systems (CFS), developed by Felix Finster, Niky Kamran, and Marco
 
 ## Structural differences
 
-QOU evaluates the Frobenius Gram pairing $G(x, y) := \mathrm{tr}_M(x \cdot y)$, whereas the CFS causal action principle \cite{finster2021, finster2022, finster2024} evaluates symmetric functions of the absolute-value differences $|\lambda_i^{xy}| - |\lambda_j^{xy}|$ of the $2n$ non-trivial eigenvalues of the operator product $x y$.
+QOU evaluates the Frobenius Gram pairing $G(x, y) := \mathrm{tr}_M(x \cdot y)$, whereas the CFS causal action principle \cite{finster2021, finster2024} evaluates symmetric functions of the absolute-value differences $|\lambda_i^{xy}| - |\lambda_j^{xy}|$ of the $2n$ non-trivial eigenvalues of the operator product $x y$.
 
 This yields three functional mismatches:
 - **Pointwise mismatch.** $G(1, 1) = 1$, whereas identical eigenvalue magnitudes give $\mathcal{L}_{\mathrm{CFS}}(1, 1) = 0$.
