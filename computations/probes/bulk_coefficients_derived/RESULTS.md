@@ -271,3 +271,33 @@ proved tail bound of 3.3·10⁻¹⁴.
 times the target (2.2–2.9). The weak link is the strength reading. For comparison only, and never used: the
 measured OPE prefactor (f²/4π)(m_π/3) ≈ 3.5 MeV would give a_T^U ≈ 3.1 MeV. The corpus has no f_π and only a g_A in
 tension, so the strength is the open input.
+
+## 13. Arms WXL, WXFL: every bulk piece derived (addendum 7)
+
+Witnesses `score-WXL.json`, `score-WXFL.json`. The virial half is the Wigner-force Hartree–Fock exchange (§18 of
+`bulk_terms_site_geometry`) evaluated at the derived a_vol∞: c_pot = 13.012 MeV.
+
+| Arm | Volume, surface | Coulomb | Kinetic half | Virial half | Binding | Q_α | Q_β 1009 | Signed dB: 57–150 / 151–208 / > 208 | Asym. residual |
+|---|---|---|---|---|---|---|---|---|---|
+| P | fit | ball | κ_ss | reading | 0.56 % | 18.4 % | 9.6 % | +1.9 / +16.2 / +30.1 | −0.55 |
+| WX | derived | site sum | κ_ss | reading | 0.51 % | 59.0 % | 25.3 % | −2.4 / −9.7 / −11.0 | +1.56 |
+| **WXL** | derived | site sum | κ_ss | **derived (Wigner)** | **0.49 %** | 59.2 % | 26.3 % | **−2.1 / −9.2 / −10.0** | +1.66 |
+| WXFL | derived | site sum | **κ_k (derived)** | derived (Wigner) | 0.66 % | 57.6 % | 19.2 % | −3.8 / −11.9 / −14.97 | +1.08 |
+
+D2 for WXL is median ΔZ₀ 0 / −1 / −2 (means −0.49 / −1.19 / −1.55). Its step residual moves by under 0.1 MeV from
+WX's.
+
+| Prediction | Outcome |
+|---|---|
+| c_pot = 13.01 MeV | **held**: 13.012 |
+| D2 heavy ΔZ₀ in [−2.5, −1]; step moves by under 0.3 MeV | **held** for both arms |
+| Binding within ±0.2 points of WX or WXF | **held**: −0.03 and −0.04 |
+| Pass bar (binding < 1 %, all bands within ±15 MeV) | **held** for both. WXFL's heaviest band, −14.97, sits just inside |
+
+**Reading.** WXL derives every bulk term: volume, surface, Coulomb, and both symmetry halves, the virial half under
+the Wigner-force reading. It binds the 2548 nuclei to a 0.49 % median, better than production's fitted 0.56 %, with
+nothing fitted. The cost is the Q-values (Q_α 59 %, Q_β 26 %). D2 puts that cost on the symmetry strength, which the
+site-sum Coulomb now exposes. The asymmetry residual (+1.66 in (N−Z)²/A) and the valley shift (−1 to −2 protons) are
+the same gap seen from two sides: the potential half needs about +2.9 MeV, roughly x₀ ≈ 0.11 in the exchange mixture.
+For orientation only: large N_c puts SU(4) breaking at O(1/N_c²) ≈ 0.11, which is a power count with an unknown O(1)
+coefficient, not a derivation.

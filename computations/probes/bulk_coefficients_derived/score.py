@@ -17,11 +17,11 @@ COMP = HERE.parents[1]
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF"), arm
+assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF", "WXL", "WXFL"), arm
 D = json.loads((HERE / "derive.json").read_text())
 base = "O1" if arm.startswith("O1") else "production"
 V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm.startswith("W") else None)
-SITE = arm in ("WX", "WXF")
+SITE = arm in ("WX", "WXF", "WXL", "WXFL")
 BT = HERE.parent / "bulk_terms_site_geometry"
 
 import mpmath as mp  # noqa: E402
@@ -49,15 +49,19 @@ if SITE:
     _yuk = ("    def ec_single_yukawa(z_i: int, a_i: int, r0_fm: mp.mpf) -> mp.mpf:\n"
             "        if z_i < 2 or a_i < 1:\n            return zero\n")
     edits.append((_yuk, _yuk + "        return _SITE(z_i, a_i)\n"))
-if arm == "WXF":
-    _KK = json.loads((BT / "fermi-split.json").read_text())["Y_half"]["kappa_k"]
+if arm in ("WXF", "WXL", "WXFL"):
+    # Kinetic half: kappa_k (F1) or kappa_ss. Virial half: a_kin (reading) or the L1 Wigner-exchange c_pot (addendum 7).
+    _KK = ("mp.mpf('" + json.loads((BT / "fermi-split.json").read_text())["Y_half"]["kappa_k"] + "')") if "F" in arm else "kappa_ss"
+    _CP = "(((one) / three) * (a_vol_tfcg + (mp.mpf(9) / five) * a_kin_fcc))" if "L" in arm else "a_kin_fcc"
     _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
-    edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)) * (mp.mpf(d_iso * d_iso) / am)"
-                  " - (a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 4)) / am)\n"))
+    edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + " + _KK + " * ua)) * (mp.mpf(d_iso * d_iso) / am)"
+                  " - (" + _CP + " / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 4)) / am)\n"))
     _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
-    edits.append((_qb, "            _ak = a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)\n"
-                  "            d_sym = (-_ak * (mp.mpf(df * df - di * di) / am)) - (a_kin_fcc / (one + kappa_ss * ua))"
+    edits.append((_qb, "            _ak = a_kin_fcc / (one + " + _KK + " * ua)\n"
+                  "            d_sym = (-_ak * (mp.mpf(df * df - di * di) / am)) - (" + _CP + " / (one + kappa_ss * ua))"
                   " * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)\n"))
+    if "L" in arm:
+        edits.append(("    _H['a_vol'] = a_vol_tfcg\n", "    _H['a_vol'] = a_vol_tfcg\n    _H['c_pot'] = " + _CP + "\n"))
 if base == "O1":
     edits.append(("    w_oct = b_pair * (rho_q1 ** 4)\n", "    w_oct = b_pair * (rho_q1 ** 4)\n    w_oct = _NEFF * w_tet\n"))
 for a, b in edits:
@@ -140,7 +144,7 @@ db = [d for _, d, _ in bulk]
 Xg = [[mp.mpf(a) for a, _, _ in bulk], [mp.mpf(a) ** (mp.mpf(2) / 3) for a, _, _ in bulk],
       [mp.mpf(a - 2 * z) ** 2 / a for a, _, z in bulk]]
 c, res3 = normal_solve(Xg, db)
-out = {"arm": arm, "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
+out = {"arm": arm, "c_pot": H.get("c_pot"), "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
        "binding_2548_median_pct": a4["binding_2548_median_pct"],
        "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"],
        "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"],
