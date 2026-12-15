@@ -4,4 +4,4 @@ $$
   \mathcal{E}_q(\log_q) \;=\; \exp_q .
 $$
 
-There is at most one such primitive ([uniqueness of the $q$-logarithm](#prop:q-logarithm-unique)), so $\log_q$ names it. In the power-series ring $R[[x]]$ the relation reads $\exp_q\bigl(\log_q(1 + y)\bigr) = 1 + y$: there $\log_q(1 + y)$ is the compositional inverse of $\exp_q(x) - 1$, which exists and is unique ([existence of $\log_q$](#prop:q-logarithm-exists)).
+There is at most one such primitive ([uniqueness of the $q$-logarithm](#prop:q-logarithm-unique)), so $\log_q$, when it exists, names it. Its series reading inverts $\exp_q$ under composition: in $R[[y]]$ there is exactly one series $\log_q(1 + y) \in y\,R[[y]]$ with $\exp_q\bigl(\log_q(1 + y)\bigr) = 1 + y$ ([existence of $\log_q$](#prop:q-logarithm-exists)).

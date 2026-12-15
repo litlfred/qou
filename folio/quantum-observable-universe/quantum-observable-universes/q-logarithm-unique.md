@@ -6,4 +6,4 @@ $$
 
 converges in $\widehat{\mathcal{H}}_q$. Then there is at most one primitive $p \in \widehat{\mathcal{H}}_q$ with $\mathcal{E}_q(p) = \exp_q$: if $\ell_1$ and $\ell_2$ are primitives with $\mathcal{E}_q(\ell_1) = \mathcal{E}_q(\ell_2) = \exp_q$, then $\ell_1 = \ell_2$. More generally, $\mathcal{E}_q$ is injective on the elements of $\widehat{\mathcal{H}}_q$ with no component in degree $0$.
 
-This is what makes the [$q$-logarithm](#def:q-logarithm), the primitive with $\mathcal{E}_q(\log_q) = \exp_q$, well defined. In the power-series ring $R[[x]]$, where $\log_q(1+y)$ is the compositional inverse of $\exp_q(x) - 1$, uniqueness is part of the [existence statement](#prop:q-logarithm-exists).
+This is what makes the [$q$-logarithm](#def:q-logarithm), the primitive with $\mathcal{E}_q(\log_q) = \exp_q$, well defined whenever it exists. For its series reading, the compositional inverse $\log_q(1+y)$ of $\exp_q$ in $R[[y]]$, both existence and uniqueness are part of the [existence statement](#prop:q-logarithm-exists).
