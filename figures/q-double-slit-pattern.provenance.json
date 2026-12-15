@@ -1,12 +1,41 @@
 {
   "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
   "id": "fig:q-double-slit-pattern",
   "title": "q-deformed double-slit pattern at illustrative q = 1, 6/5, 3/2, d/a = 3 (spin-core terms omitted)",
   "generator": {
     "kind": "simulator",
     "ref": "sim:q-double-slit-pattern",
     "title": "q-deformed double-slit pattern",
-    "path": "simulators/q_double_slit_pattern.html"
+    "path": "simulators/q_double_slit_pattern.html",
+    "commit": "b21168930f0c3a4b36de1703a13902399fa8c7a1",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/qou-exact.js": "390a5f132e4aaeb09051fbfb628ad852c8357799e0e724ee9fa16737e4089c63",
+      "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410",
+      "simulators/q_double_slit_pattern.html": "4950a19eeec595cb65761c91ba3adf7228abcf8fb77d2c72de5f15c16ff84d27"
+    },
+    "engine": "JavaScript in the page (exact BigInt rationals for marker positions, lib/qou-exact.js)"
   },
   "view": "default",
   "params": {
@@ -24,6 +53,13 @@
   ],
   "empiricalInputs": false,
   "output": {
-    "path": "figures/q-double-slit-pattern.svg"
-  }
+    "path": "figures/q-double-slit-pattern.svg",
+    "pdf": "figures/q-double-slit-pattern.pdf",
+    "mime": "image/svg+xml",
+    "sha256": "1ba389b00b50838d54c26314d49356ecdce878b959dad3830937cdcab034039b"
+  },
+  "sceneUrl": "simulators/q_double_slit_pattern.html?qs=1%2C6%2F5%2C3%2F2&ratio=3&xmax=5",
+  "generatedAt": "2026-12-15T01:52:38Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
+  "generatedWith": "Generated with: q-deformed double-slit pattern (sim:q-double-slit-pattern), view default, qs = 1,6/5,3/2, ratio = 3, xmax = 5; simulators/q_double_slit_pattern.html at b211689 (JavaScript in the page (exact BigInt rationals for marker positions, lib/qou-exact.js)); no random seed; output sha256 1ba389b00b50; 2026-12-15."
 }
