@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. Released under CC BY 4.0.
+Copyright (c) 2026 Frederick Leitner. Released under CC BY 4.0.
 
 # Deuteron descent split and the split channel of the master sum
 

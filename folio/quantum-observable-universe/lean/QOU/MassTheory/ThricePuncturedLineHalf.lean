@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. Released under CC BY 4.0.
+Copyright (c) 2026 Frederick Leitner. Released under CC BY 4.0.
 
 # N43's ½ and the thrice-punctured line `X = P¹∖{0,1,∞}` over `ℤ` and over a commutative ring
 
