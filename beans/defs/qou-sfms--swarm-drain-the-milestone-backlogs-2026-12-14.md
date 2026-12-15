@@ -261,3 +261,7 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 - 2026-12-15 15:31Z manager heartbeat: open beans 2507 → 2194 (round 2: 2338 → 2194, −144). 4,914 completed / 427 scrapped overall. Table: /mnt/project-files/milestone-drain-2026-12-15/RESULT-round2-1530Z.md. Most lanes now owner-gated (cards in their own threads) or done.
 - 2026-12-15T16:30Z round 3 (thread "Drain figure and chore backlogs"): filed 38 unfiled beans under milestones (7 more via their epics); round-3 notes on all 91 beans of slice 02 (re-measured 26f2, px38, 6irj); cards R3-A binding (33), R3-B keystone (14), R3-C witness/exactness drains (33) posted to the owner; 11 platform/content/Lean rows noted.
 - 2026-12-15: qou-nhd1 in PR #14847, with steward.
+
+## 2026-12-15 16:05Z — round 3 slice 03 log (thread "Drain the stability backlog chores")
+
+53 of the 110 were already reconciled this morning. The other 57 now carry dated re-measure notes (ledger: r3-slice-03-work/reconcile-new57.tsv). None can be completed or scrapped on evidence. qou-srvu is down to 362 zero-assertion witnesses. qou-b7wd still fails on main. qou-fa1x is blocked cross-repo, and the Lean column is back in definition-index.md. Three cards (W witness readers, E prose sweeps, M Buchberger check) are posted in this thread; their files are in r3-slice-03-cards/. No direct non-math chore was found that this session can land.
