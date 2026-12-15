@@ -68,3 +68,38 @@ probe does not decide either point.
 * Not run, and named for the next step: a finer offset average (for example 8³ points) to see whether the bond
   scatter falls like 1/√N (cubature noise) or stays (shell structure), and the Cauchy–Crofton continuum limit σ_FCC
   as the noise-free reference.
+
+## Rerun on the 8³ offset grid (preregistration addendum 2)
+
+Same probe, 512 offsets instead of 64 (`PROBE_MP=8`, about 77 min on 4 cores; per-cell checkpoints). Output
+[`stiffness-mp8.out.txt`](stiffness-mp8.out.txt), witness [`stiffness-mp8.witness.json`](stiffness-mp8.witness.json),
+errors [`uncertainty-mp8.out.txt`](uncertainty-mp8.out.txt). Gate G0 passed again.
+
+| A | raw missing neighbours | missing tetrahedra | arm_4 bond | site-sum Coulomb | R (prereg band) |
+|---|---|---|---|---|---|
+| 150 | +0.87 ± 0.03 | +1.36 ± 0.07 | +0.32 ± 0.16 | −0.41 ± 0.00 | 0.37 ("weak") |
+| 166 | +0.89 ± 0.03 | +0.97 ± 0.05 | +1.01 ± 0.13 | −0.42 ± 0.00 | 1.13 ("carries surface stiffness") |
+| 238 | +1.04 ± 0.03 | +1.10 ± 0.05 | +1.42 ± 0.10 | −0.42 ± 0.00 | 1.36 ("carries surface stiffness") |
+
+**Decision rule (addendum 2).** The κ standard error fell, from 4³ to 8³, by 2.0 / 2.7 / 2.0 for the raw count
+(mean 2.2) and 1.4 / 2.5 / 2.7 for arm_4 (mean 2.2). Both are ≥ 2, so the preregistered verdict is **cubature noise**
+(√8 ≈ 2.8 is the white-noise expectation; 2.2 says most, not all, of the scatter averages away).
+
+What changes against the 4³ reading:
+
+1. **The 4³ error bars were too small.** arm_4's κ moved by more than them (A = 150: 1.11 → 0.32; A = 166: −0.04 →
+   1.01). The residuals are correlated, so the least-squares σ is a lower bound, as stated.
+2. **The raw missing-neighbour curvature is now resolved and smooth in A:** κ_raw = 0.87, 0.89, 1.04, that is
+   10–30 % above the continuum 4/5. The A = 166 dip at 4³ was noise.
+3. **arm_4's bond functional is surface-sensitive, but its curvature is still not smooth in A** (0.32, 1.01, 1.42,
+   spread beyond the errors). Its scatter is about 3× the raw count's at equal offsets. The port cap does not absorb
+   the surface (R ≥ 1 at two of three A), but a C₂(A) read from it would still carry an A-to-A wobble of order its size.
+4. **The raw count is anisotropic, with a consistent sign:** κ⟨111⟩ < κ⟨100⟩ at every A (Δ = −0.19, −0.45, −0.17;
+   κ⟨100⟩ = 1.02, 1.04, 1.10; κ⟨111⟩ = 0.86, 0.64, 0.91). That is outside the preregistered isotropy band
+   |Δ| < 0.1: deforming along a body diagonal costs fewer broken bonds than along a cube axis. arm_4's anisotropy
+   is still not resolved (Δ = −0.08, −2.1, −0.09).
+5. **The Coulomb results are unchanged:** κ_C = −0.41 to −0.42, isotropic within 2.2 %.
+
+MeV (d²E/dα₂²): lattice −57.1 / 247.7 / 473.7 (surface 145.9 / 487.4 / 870.3, Coulomb −203.0 / −239.8 / −396.6);
+Bohr–Wheeler 163.9 / 155.8 / 111.4; arm_4 `db_def` 81.9 / 77.9 / 55.7 (added to binding). The surface part,
+taken from arm_4's functional, is still not smooth in A.

@@ -9,7 +9,9 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-W = json.loads((HERE / "stiffness.witness.json").read_text())
+import sys
+
+W = json.loads((HERE / (sys.argv[1] if len(sys.argv) > 1 else "stiffness.witness.json")).read_text())
 B = np.array(W["betas"])
 M = np.stack([0.5 * B * B, B ** 3 / 6], 1)
 COV = np.linalg.inv(M.T @ M)

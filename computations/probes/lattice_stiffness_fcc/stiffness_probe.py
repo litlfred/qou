@@ -294,13 +294,23 @@ def main():
 
     import multiprocessing as mpc
 
-    tasks = [(A, ax, beta) for A, _Z in NUCLEI for ax in AXES for beta in BETAS]
-    with mpc.Pool(int(os.environ.get("PROBE_PROCS", "4")), initializer=_winit) as pool:
-        raw = {}
-        min_deg_seen = 99
+    # per-cell checkpoint, so an interrupted run resumes where it stopped
+    ckpt = Path(os.environ.get("PROBE_CKPT", f"/tmp/lattice_stiffness{TAG}.cells.jsonl"))
+    raw = {}
+    min_deg_seen = 99
+    if ckpt.exists():
+        for line in ckpt.read_text().splitlines():
+            d = json.loads(line)
+            raw[(d["A"], d["ax"], d["beta"])] = d["acc"]
+            min_deg_seen = min(min_deg_seen, d["md"])
+    tasks = [(A, ax, beta) for A, _Z in NUCLEI for ax in AXES for beta in BETAS if (A, ax, beta) not in raw]
+    print(f"{len(raw)} cells from checkpoint {ckpt}, {len(tasks)} to run", flush=True)
+    with mpc.Pool(int(os.environ.get("PROBE_PROCS", "4")), initializer=_winit) as pool, ckpt.open("a") as fh:
         for i, (key, acc, md) in enumerate(pool.imap_unordered(_work, tasks, chunksize=1)):
             raw[key] = acc
             min_deg_seen = min(min_deg_seen, md)
+            fh.write(json.dumps({"A": key[0], "ax": key[1], "beta": key[2], "acc": acc, "md": md}) + "\n")
+            fh.flush()
             if i % 23 == 22:
                 print(f"{i + 1}/{len(tasks)} cells, {time.time() - t0:.0f}s", flush=True)
 
