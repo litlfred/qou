@@ -19,6 +19,14 @@ provides additional channels that close the residual.
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 from pathlib import Path
@@ -99,7 +107,7 @@ def main() -> int:
          (mp.mpf(18)/24) * hbar_q_sq * h),
         # (f) Antisymmetric pair: (P_(2,2)) · h² · α_em/π
         ("(f) P_(2,2) · h² · α_em/π",
-         (mp.mpf(4)/24) * h2 * mp.mpf(1)/mp.mpf("137.035999084")/mp.pi),
+         (mp.mpf(4)/24) * h2 * mp.mpf(1)/_ALPHA_EM_INV/mp.pi),
         # (g) bare 1/24 with X-like multiplier
         ("(g) (1/24) · ℏ_q² · h · [2]_q²",
          (mp.mpf(1)/24) * hbar_q_sq * h * q2 ** 2),
