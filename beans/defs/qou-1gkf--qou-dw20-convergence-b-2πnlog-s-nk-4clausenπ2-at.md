@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - close-candidate
 created_at: 2026-08-02T08:33:15Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-n4nr
 ---
 
@@ -43,3 +43,7 @@ Re-scope, no status change. The analytic content is on `main` and unconditional:
 ## Drain note 2026-12-15
 
 Grouped on theme card A (figure-eight volume and the volume conjecture) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-check 2026-12-15: whitehead_vc_innerSum_half is proved (floor(N/2)); left: port to the (N-1)/2 class, or retarget it (plan P1 in /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/fig8-volume-plan.md).

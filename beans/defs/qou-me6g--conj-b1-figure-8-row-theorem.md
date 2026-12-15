@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-vwtg
 ---
 
@@ -22,3 +22,7 @@ Either a Lean proof states and proves the generation statement (with only cited 
 ## Drain note 2026-12-15
 
 Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-checked 2026-12-15 and handed to the Lean foundations work, rank 5 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.

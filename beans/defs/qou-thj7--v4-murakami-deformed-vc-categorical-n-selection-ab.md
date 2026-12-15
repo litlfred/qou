@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T02:56:27Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: b9cj
 ---
 
@@ -29,3 +29,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Drain note 2026-12-15
 
 Grouped on theme card A (figure-eight volume and the volume conjecture) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-check 2026-12-15: the winding bound is proved (FigureEightDeformedMeridianWinding.lean). The anchor-free q0 chain is a model claim; no work is proposed unless the owner asks (plan P3).

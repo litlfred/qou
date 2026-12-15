@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T16:48:48Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-0cyu
 ---
 
@@ -403,3 +403,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Drain note 2026-12-15
 
 Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-checked 2026-12-15 and handed to the Lean foundations work, rank 2 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.

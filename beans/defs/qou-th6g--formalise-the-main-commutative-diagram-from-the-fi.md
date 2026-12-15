@@ -2,7 +2,7 @@
 # qou-th6g
 $schema: bean/1.0.0
 title: Formalise the main commutative diagram from the field equation and the transport hypothesis (prop:main-commutative-diagram)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - tracking
     - apply-2026-12-11
 created_at: 2026-12-11T20:23:38Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-rtxm
 ---
 
@@ -22,3 +22,7 @@ The two hypotheses of the statement (the coupling q = 1 + |<L_Theta, F_A^+>| for
 ## Drain note 2026-12-15
 
 Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)
+
+## Summary of Changes
+
+Done: main_commutative_diagram_square takes both hypotheses as hypotheses and derives the agreement (owner card 2026-12-11, lean.ref retargeted). Re-check: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.

@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-08-12T10:22:30Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-8lxd
 ---
 
@@ -26,3 +26,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8183, closed o
 ## Drain note 2026-12-15
 
 Grouped on theme card A (figure-eight volume and the volume conjecture) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-check 2026-12-15: hecke_h3_figure_eight_reduction_noncomm proves the reduction; lepton-mass-tower-canonical.lean still uses a commutative-ring conjecture class and a True-typed declaration (plan P2).

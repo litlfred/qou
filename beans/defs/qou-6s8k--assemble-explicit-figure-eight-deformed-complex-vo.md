@@ -2,13 +2,13 @@
 # qou-6s8k
 $schema: bean/1.0.0
 title: Assemble explicit figure-eight deformed complex volume V_41(u)=Vol(u)+i*CS(u) from CuspShapeBarParity + NeumannZagierParity + Clausen; reduce SDeformedVolumeChannel.V from abstract field to concrete NZ function (formalize-first, no fit)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-26T20:31:56Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: b9cj
 ---
 
@@ -30,3 +30,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8270, closed o
 ## Drain note 2026-12-15
 
 Grouped on theme card A (figure-eight volume and the volume conjecture) for the owner. (thread "Draw the nine paper figures".)
+
+## Summary of Changes
+
+Done on main: FigureEightComplexVolume.lean defines V_41(u) = 2 Cl2(pi/3) + i (sqrt3/4) u^2 concretely (0 sorry, 0 axiom); the O(u^4) even tail is cited. Re-check: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/fig8-volume-plan.md (owner card 2026-12-15 "Re-check, then plan the proofs").
