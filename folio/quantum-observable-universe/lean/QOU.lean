@@ -2517,6 +2517,7 @@ import QOU.StandardModel.PhotonBraidedConjecture
 import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
+import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
@@ -3702,7 +3703,9 @@ import QOU.Transcendental.StandardModel.NeutronInnerRadiativeBox
 import QOU.Transcendental.StandardModel.NeutronOuterRadiativeCorrection
 import QOU.Transcendental.StandardModel.NeutronPhaseSpaceIntegral
 import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
+import QOU.Transcendental.StandardModel.PhotonBethePrefactorBridge
 import QOU.Transcendental.StandardModel.PhotonDiscussionChecks
+import QOU.Transcendental.StandardModel.PhotonModeDensityHeat
 import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal
 import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
