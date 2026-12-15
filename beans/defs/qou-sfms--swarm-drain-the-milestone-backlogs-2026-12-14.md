@@ -217,3 +217,4 @@ Bond: 7 scrapped with notes (19jc, c6gx, 5d6k, q7ga, 8r6b, 4g4a, kj4v), 8 re-sco
 - Card M (owner tap 13:02Z, all three): PR #14702 bf19 bar-odd wording + ruling row; PR #14712 9bei he_nu premise; v4ux nl84 HELD, card premise was wrong, follow-up card posted.
 - PR #14714 coherent-collapse q0 re-pin (stale-q₀ group). term5_aK_audit and qbeta_h4_route_a_gate_probe exceed 20 min; six_term blocked on qou-imkb.
 - Orphan stale-q₀ witnesses: readers check finds live code readers for several; not retiring blindly.
+- 2026-12-15 14:20Z thread "Formalise the finite-algebra cited results": qou-1cyn → PR #14722 (Plancherel weights of H_n(q), n!-multiplied form). Three PRs with the merge steward: #14654, #14674, #14722.
