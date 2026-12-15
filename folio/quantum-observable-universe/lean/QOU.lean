@@ -1934,6 +1934,7 @@ import QOU.Nuclear.BirkhoffAmplitudeWellPosed
 import QOU.Nuclear.BirkhoffBarOddPythagorasBridge
 import QOU.Nuclear.BlockSimilarityInvariants
 import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
+import QOU.Nuclear.FCCMissingBondStiffness
 import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo
@@ -3505,6 +3506,7 @@ import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.Nuclear.BarOddLadderShape
 import QOU.Transcendental.Nuclear.BetaVertexBudget
 import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
+import QOU.Transcendental.Nuclear.FCCMissingBondStiffness
 import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
 import QOU.Transcendental.Nuclear.BondWordOptionsReal
