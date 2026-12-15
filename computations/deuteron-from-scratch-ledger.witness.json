@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy+rust",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:52:52.184976+00:00",
-  "commitSha": "3d8a0c7b721939d313d9060dea4de412690d6933",
+  "computedAt": "2026-12-15T15:40:26.087475+00:00",
+  "commitSha": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
   "assertions": [
     {
       "name": "q0_pin_roundtrip",
@@ -36,11 +36,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 16,
   "computation": "deuteron-from-scratch-ledger",
   "scriptFile": "deuteron_from_scratch_ledger.py",
-  "scriptHash": "b385d5d8138a",
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptHash": "991eee31a6fd",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -49,13 +49,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -158,13 +158,19 @@
         "duality_gap": 3.675471791111477e-43,
         "primal_obj": 3.675483346202144e-43,
         "dual_obj": 1.155509066632219e-48,
+        "duality_gap_str": "3.6754717911114767731387940836233905132340837513002e-43",
+        "primal_obj_str": "3.6754833462021430953282668103542570623704232484799e-43",
+        "dual_obj_str": "1.1555090666322189472726730866549136339497179635451e-48",
         "strong_duality_holds": true,
         "diagnostic": "Real SDP bounded; strong duality holds."
       },
       "bounded_positive_norm_subspace": {
         "duality_gap": 1.3648726245612145e-42,
         "primal_obj": 0.03696468028280623,
-        "dual_obj": 0.03696468028280623
+        "dual_obj": 0.03696468028280623,
+        "duality_gap_str": "1.3648726245612144025840937796044497992171352383012e-42",
+        "primal_obj_str": "0.036964680282806226819182134794242000000000638745812",
+        "dual_obj_str": "0.036964680282806226819182134794241999999999273873188"
       },
       "production_default_encoding": "5_lr_branching_canonical",
       "tr_M_beta_D": 0.5751722457697739,
@@ -210,7 +216,7 @@
       "R4_diag_Qbeta_dtr": {
         "B_MeV": "0.11503952891212266302",
         "err_rel_pct": "-94.828675859944169653174230955876844568684249797568",
-        "ratio_AME_over_pred": "19.337407072479580801607300866630552804583322961597",
+        "ratio_AME_over_pred": "19.337407072479580801607300866630552804583322961598",
         "tier": "DIAGNOSTIC (Q_β scale, self-labeled wrong-scale)",
         "error_source": "scale mismatch: Q_β = ℏ/P_skew^β vs the E₀ family; the residual B_AME/B_pred IS the Δ_λ(D) object probed symbolically (P1)"
       },

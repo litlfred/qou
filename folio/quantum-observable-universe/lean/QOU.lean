@@ -88,6 +88,7 @@ import BraidKnotOctonion.OS.NonVacuity
 import BraidKnotOctonion.OS.Syntax
 import BraidKnotOctonion.OS.Unique
 import BraidKnotOctonion.OS.Universal
+import BraidKnotOctonion.OcneanuMarkovStabilisation
 import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
 import BraidKnotOctonion.OcneanuTraceFaithful
 import BraidKnotOctonion.OctonionCocycle
@@ -225,6 +226,7 @@ import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
 import HeckeTemperleyLieb.Fig8SeminormalTrace
+import HeckeTemperleyLieb.Fig8ClassCount
 import HeckeTemperleyLieb.FramedTangleAndReshetikhinTuraevFunctor
 import HeckeTemperleyLieb.GCTMultiplicityObstruction
 import HeckeTemperleyLieb.GCTSchurMultiplicity
@@ -376,6 +378,7 @@ import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ContactForms
 import MathlibExt.MultilinearBundleCore
+import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.ReebVector
 import MathlibExt.Core
 import MathlibExt.CuspShapeBarParity
@@ -3636,6 +3639,12 @@ import QOU.Transcendental.Nuclear.NewtonBallPotential
 import QOU.Transcendental.Nuclear.FccPairMultipole
 import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
 import QOU.Transcendental.Nuclear.FccBallSiteSumBound
+import QOU.Transcendental.ExpSum.BernoulliTruncation
+import QOU.Transcendental.ExpSum.EulerMaclaurin
+import QOU.Transcendental.ExpSum.RowEquidistribution
+import QOU.Transcendental.ExpSum.RowLemma
+import QOU.Transcendental.ExpSum.SecondDifference
+import QOU.Transcendental.ExpSum.VanDerCorput
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
