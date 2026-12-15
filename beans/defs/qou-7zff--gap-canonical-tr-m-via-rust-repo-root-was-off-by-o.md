@@ -2,13 +2,13 @@
 # qou-7zff
 $schema: bean/1.0.0
 title: 'GAP: canonical_tr_m_via_rust REPO_ROOT was off by one — the canonical tr_M was never computed'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T17:53:15Z
-updated_at: 2026-11-29T10:24:21Z
+updated_at: 2026-12-15T00:16:40Z
 parent: qou-trd0
 ---
 
@@ -161,3 +161,7 @@ canonical", and this note does not claim it is.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — closed on evidence (milestone drain qou-sfms, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+The defect this bean names is fixed on main: `computations/canonical_tr_m_via_rust.py:106` reads `REPO_ROOT = HERE.parent`, and line 316 asserts it, so the off-by-one cannot return silently. The fix and its guard landed in ca6b5d6dd9 (port #8170, which names this bean), after 6ee8b3521d. What the fix exposed, the extra tr_M(p, q0) values, was carried by qou-soj6, which is completed. Any re-run of downstream witnesses is number work and waits for the ACCURACY rebuild (qou-sfms witness theme).
