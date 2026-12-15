@@ -67,8 +67,13 @@ B_AME = {
     "4He": mp.mpf("28.295673"),
 }
 # Coulomb energy of the A=3 mirror (³He), two standard models (from #3990):
-E_C_3HE_SPHERE = mp.mpf("0.8487393706040641")   # 3/5 uniform charged sphere
-E_C_3HE_PAIR   = mp.mpf("0.7072828088367201")   # 1/2 discrete pp pair
+_COULOMB_MIRROR_W = json.loads(
+    (Path(__file__).resolve().parent / "deltalambda-coulomb-mirror-split.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+E_C_3HE_SPHERE = mp.mpf(str(_COULOMB_MIRROR_W["data"]["E_C_3He_uniform_sphere_MeV"]))
+E_C_3HE_PAIR   = mp.mpf(str(_COULOMB_MIRROR_W["data"]["E_C_3He_pairwise_MeV"]))
 
 B_D = B_AME["2H"]
 

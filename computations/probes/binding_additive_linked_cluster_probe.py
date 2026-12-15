@@ -25,6 +25,7 @@ Decisive observable: the convention-robust A-scaling B(4He)/B(D) = 12.72, plus
 the full per-atom error vs AME.  Parameter-free: tau_p, tau_n, E0, the per-bond
 factors are all canonical/derived; nothing is tuned to AME.
 """
+import json
 import sys
 from math import comb, log
 from pathlib import Path
@@ -59,7 +60,10 @@ import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Pa
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 Z_MK = C.markov_z(Q0)
 H_MK = C.hecke_h(Q0)
-TAU_P = mp.mpf("1.22036288908669305595736107223")
+_LINKED_CLUSTER_W = json.loads(
+    (COMP / "binding-additive-linked-cluster-scan.witness.json").read_text(encoding="utf-8")
+)
+TAU_P = mp.mpf(str(_LINKED_CLUSTER_W["parameters"]["tau_p"]))
 TRM_D = mp.mpf("0.7280918153466761555460727563")
 TAU_N = TRM_D / (TAU_P * Z_MK)  # solved from canonical deuteron trace
 

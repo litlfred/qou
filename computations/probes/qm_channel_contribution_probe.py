@@ -124,7 +124,7 @@ def main():
     print()
 
     # Vol(B_3)/4 = 2G (Catalan) — for the h^4 correction
-    G_catalan = mpf("0.91596559417721901505")
+    G_catalan = +mp.catalan
     vol_b3_over_4 = 2 * G_catalan
 
     # Current categorical Higgs formula (PR #1159) — using only P_m
