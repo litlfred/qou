@@ -907,6 +907,7 @@ import QOU.Core.BringMaassTypes
 import QOU.Core.BringSpectralSunset
 import QOU.Core.BulkShareUnknownMechanism
 import QOU.Core.C1ConnectionAlgebraicIdentities
+import QOU.Core.C1GevreyLinearCoeffAlgebra
 import QOU.Core.C1SeriesCoeffs
 import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.CatalanConstantTermPeriodResidues
@@ -1236,6 +1237,7 @@ import QOU.Core.QAnalysis
 import QOU.Core.QAnalysisUniquenessCounterexamples
 import QOU.Core.QBesselAndQJacobiPerturbationJets
 import QOU.Core.QBetaEnergyDictionary
+import QOU.Core.QCltEsseenSmoothingAlgebra
 import QOU.Core.QCltQBesselAndLittleQJacobiBridge
 import QOU.Core.QDifferenceHypertranscendence
 import QOU.Core.QDifferentialGeometry
@@ -1330,6 +1332,7 @@ import QOU.Core.UnitSphereInversion
 import QOU.Core.UniversalRMatrixPentagonBridge
 import QOU.Core.UniversalityVolumeBlindAlgebra
 import QOU.Core.UqSl2HochschildComplex
+import QOU.Core.VanDerPutReversatAlgebra
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
 import QOU.Core.WeakSpectralCompleteness
