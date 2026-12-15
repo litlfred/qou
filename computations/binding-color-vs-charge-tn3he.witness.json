@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-06T12:48:22.682763+00:00",
-  "commitSha": "647a6b4cff291f0c9c650c5a1320451745bc53fe",
+  "computedAt": "2026-12-15T12:05:42.743400+00:00",
+  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
   "assertions": [
     {
       "name": "color_too_small_for_tn3he",
@@ -16,8 +16,8 @@
   "durationMs": 19,
   "computation": "binding-color-vs-charge-tn3he",
   "scriptFile": "binding_color_vs_charge_tn3he.py",
-  "scriptHash": "37bf5bd99a95",
-  "scriptCommitSha": "6a946de00635e5f6ed3e3011a29ae394661802b0",
+  "scriptHash": "50f9ab5c0b66",
+  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,12 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "clarabel": "0.11.1"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -39,9 +42,9 @@
     "reproduce": "python3 -u computations/binding_color_vs_charge_tn3he.py"
   },
   "data": {
-    "q_0": "1.1099785827513808075916690956107688798744991218736",
+    "q_0": "1.10997858275138080759166909561",
     "delta_flavor_split": 0.001375710807027096,
-    "alpha_em": 0.007297352573756914,
+    "alpha_em": 0.007297352569283801,
     "B0_bonds_MeV": {
       "pp": 0.43443937894435775,
       "pn": 0.16455022397738905,

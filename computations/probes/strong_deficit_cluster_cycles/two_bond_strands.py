@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import collections
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import random
 import time
 from pathlib import Path
@@ -79,8 +80,8 @@ def main():
     cells = {ch: R.cell_avg(ch, "positive") for ch in "pn"}
     out = {"K5_layouts_pnpnp": k5_layouts(cells), "Be8_two_alphas_k_inter_bonds": be8(cells)}
     out["seconds"] = str(round(time.time() - t0))
-    (HERE / "two_bond_strands.out.json").write_text(json.dumps(out, indent=1) + "\n")
-    lines = [f"{k}: {json.dumps(v)}" for k, v in out.items()]
+    (HERE / "two_bond_strands.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    lines = [f"{k}: {json.dumps(v, default=_mpf_strict_json_default)}" for k, v in out.items()]
     (HERE / "two_bond_strands.out.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
