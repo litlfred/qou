@@ -165,3 +165,26 @@ placements per A). The class-count functional reproduces the producer's simplex 
 
 The q-weighted average is smooth in A (sd 0.7 MeV), as expected, but its level is wrong.
 Nothing is adopted.
+
+## 9. Stage G: the core rearrangement as γγ vertex moves (addendum 6; `stage_g.py` → `stage-g.json`, `stage-g-exact.json`)
+
+For every parent A (164 values) and every K₄ placement T, R(T) is the minimal summed hop count that
+carries C_{A−4} ∪ T onto the producer's A-site cluster C_A (one hop = one γγ vertex V = σᵢσᵢ₊₁⁻¹,
+holonomy q²). The generating polynomial P_A(q, t) = Σ_T q^{k(T)} t^{R(T)} ∈ ℤ[q, t] is written exactly
+to `stage-g-exact.json`.
+
+**The expectation failed.**
+- R at the best placement is never 0. Its median is 16 vertices (range 5–31), and the q₀-weighted
+  mean of R over placements is 22.7. The energy-best K₄ never sits where the radial filling order
+  puts the next four sites, which in general do not form a K₄ at all.
+- R does not track the stage-K deficit. Across A the Spearman correlation between R(T*) and
+  K-fix − K-gs is −0.21. Across placements at A = 150, 180, 208, 240 it is 0.23, 0.62, 0.14, 0.14.
+- The holonomy factor q₀^{2R} averages 228 over placements, so as a weight it would be dominated by
+  the farthest placements.
+
+**Reading.** The γγ count measures how far the producer's radial filling order is from
+energy-optimal α insertion. It does not measure an energy the insertion misses. The A-site cluster
+of the filling order is not the ground state of the simplex functional, so a rearrangement "to
+C_A" is a rearrangement to the wrong target. A consistent α step needs ground-state clusters
+of the same functional at both A and A − 4 (the ILP pick of the 2026-12-04 ruling), with the γγ
+count taken between those two ground states. Nothing is adopted. No energy per vertex is assumed.
