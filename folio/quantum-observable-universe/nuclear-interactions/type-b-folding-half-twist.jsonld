@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-type-b-folding-half-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:type-b-folding-half-twist",
+  "kind": "proposition",
+  "title": "The diagram fold of $H_n(q)$ is conjugation by the half twist",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-type-b-folding-half-twist"
+  ],
+  "cites": [
+    "references/garside1969"
+  ],
+  "tags": [
+    "type-b-folding",
+    "half-twist",
+    "garside",
+    "hecke-algebra",
+    "cpt"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.HalfTwist.halfTwist_mul_eq_fold_mul",
+  "text": "type-b-folding-half-twist.md",
+  "provenance": "authored"
+}

@@ -394,6 +394,8 @@ export default chapter({
         "cpt-d6-d7-d8-closure",
         "p-from-braid-mirror",
         "type-b-folding-cpt",
+        "type-b-folding-half-twist",
+        "type-b-folding-half-twist-proof",
         "bar-involution-invariance",
         "bar-involution-invariance-proof",
         "bar-involution-invariance-significance",
