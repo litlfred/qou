@@ -4,7 +4,7 @@ the canonical atomic braid word — and equip $H_{3A}(q)$ with the Gröbner--Shi
 filtration by Coxeter length $\ell(w)$
 ([Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$](#prop:gb-spectral-sequence)) read off through
 the jet-prefix order
-([Jet-level prefix formula via Gröbner–Shirshov filtration (candidate Term 6)](#conj:jet-prefix-gb-filtration)). Then the
+([jet-level prefix](#def:jet-prefix-block-idempotent)). Then the
 body-order decomposition of the binding coincides, term by term, with the
 jet-order filtration,
 
@@ -20,7 +20,7 @@ where $V_n$ is the [$n$-body term](#def:cluster-n-body-term), the cluster (Möbi
 2. the associated-graded component $\mathrm{gr}_n$ of the filtration is
    exactly the **$n$-body cluster contribution** $V_n$.
 
-The left side is defined; the right side needs the degree $\mathrm{gr}_n$ of the jet-prefix filtration, which [the jet-prefix conjecture](#conj:jet-prefix-gb-filtration) fixes through the Wedderburn block idempotents. With both sides fixed, the identity is a finite statement for each nucleus, to be tested exactly for the deuteron and ${}^4\mathrm{He}$.
+The left side is defined; the right side needs the degree $\mathrm{gr}_n$ of the jet-prefix filtration, which [the jet-level prefix](#def:jet-prefix-block-idempotent) fixes through the Wedderburn block idempotents. With both sides fixed, the identity is a finite statement for each nucleus, to be tested exactly for the deuteron and ${}^4\mathrm{He}$.
 
 The obligation-(C) identification, the exhaustiveness of the cluster
 decomposition, and the physical framing are collected in

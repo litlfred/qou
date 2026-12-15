@@ -9,7 +9,7 @@ export default conjecture({
   title: "Body order equals jet degree: the n-nucleon cluster sits at jet vertical degree n",
   uses: [
     "prop:gb-spectral-sequence",
-    "conj:jet-prefix-gb-filtration",
+    "def:jet-prefix-block-idempotent",
     "def:cluster-n-body-term",
   ],
   tracking: ["qou-t3bo"],
