@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-11T20:10:59.044973+00:00",
-  "commitSha": "d6cd5a3d84d61f66b2fc6405cd73749b02534999",
+  "computedAt": "2026-12-15T15:03:00.074708+00:00",
+  "commitSha": "e863b5b3232fbcfa383341a126606ba761205330",
   "assertions": [
     {
       "name": "g_A",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 153,
+  "durationMs": 109,
   "computation": "borromean-axial-coupling",
   "scriptFile": "borromean-axial-coupling.py",
-  "scriptHash": "bab02aac7b02",
-  "scriptCommitSha": "5e121467421ebe6edff9daaf669a081865e064cd",
+  "scriptHash": "473830c54832",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -196,6 +196,14 @@
       8.994665782048152,
       8.994665782048152,
       -8.103458861118249
+    ],
+    "x_star_str": [
+      "11.08190005118224152143765204642098518319",
+      "-9.983886377080148842478932158414712321072",
+      "-9.983886377080148842478932158414712321072",
+      "8.994665782048152712145250467651109701599",
+      "8.994665782048152712145250467651109701599",
+      "-8.103458861118249260770288664893779944242"
     ],
     "y0_star": 0.0,
     "y_star": [
