@@ -156,7 +156,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json", "§3.2c, §3.4b, §4 (cutoff-free 3-regime simplicial weld across all 2,548 measured A = 2..270 nuclides: 0.5604% med / 1.131% mean binding, A = 2..11 2.64% med, 1,013-transition Q_beta 9.745% med, & restored 3H -> 3He = 24.64 keV, conditional)"),
     ("computations/standard_model/sm-completeness-and-obstructions.witness.json", "§3.7c, §4 (35+1-operator QOU exhaustion vs 25/27-term Physics SM completeness, exact d <= 4 flat 1H bijection with O_SM^(27), & 85-dps Rows 28-36 beyond-SM suppression scales)"),
     ("computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json", "§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, & zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)"),
-    ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection, shared-A-core quadratic shape relaxation, & Pauli 4N-core blocking: 2,548 binding 0.5559% med, 1,009 Q_beta 9.595% med / 1,013 Q_beta 9.609% med, & 6-emitter derived-Q_alpha WKB 0.3588 dex med, conditional)"),
+    ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection, shared-A-core quadratic shape relaxation + spherical variational floor, & Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.912% med, 1,009 Q_beta 9.586% med / 1,013 Q_beta 9.616% med, & 6-emitter derived-Q_alpha WKB 0.8997 dex DN / 1.3528 dex Y1, conditional)"),
     ("computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json", "§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, & K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, & A >= 210 Q_alpha 7.476% med, conditional)"),
     ("computations/probes/color-tube-extensive-channel-binding-mass.witness.json", "§3.1b (inter-nucleon colour tube, four-hinge channel, on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, selected channel)"),
 ]
@@ -1809,7 +1809,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`conj:surface-symmetry-skin-and-alpha-quartet-hypothesis`](folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-hypothesis.md)"
     )
     binding_3d_band_rows.append(
-        f"| **Pauli $4N$-core pair blocking + Strutinsky–Lipkin–Nogami number projection across `2,548` nuclides** ($A = 2\\dots 270$, `0` fit; combined LN+shared-HF+Pauli single-Yukawa arm `{_fmt_fixed(_m(ln_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ln_a4['binding_2548_median_pct']), 4)}%`; ${{}}^{{208}}\\mathrm{{Pb}}$ neutral $Q_\\alpha = {_fmt_fixed(_m(ln_a4['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}} < 0$; Strutinsky $k^2=4$ + surface $K_4$ quartet arm `{_fmt_fixed(_m(ssaq_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ssaq_a4['binding_2548_median_pct']), 4)}%`, no arm selected) | `2548` | — | — | "
+        f"| **Pauli $4N$-core pair blocking + Strutinsky–Lipkin–Nogami number projection across `2,548` nuclides** ($A = 2\\dots 270$, `0` fit; combined LN+shared-HF+Pauli single-Yukawa arm `{_fmt_fixed(_m(ln_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ln_a4['binding_2548_median_pct']), 4)}%`; ${{}}^{{208}}\\mathrm{{Pb}}$ neutral $Q_\\alpha = {_fmt_fixed(_m(ln_a4['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}}$ vs AME $+0.517\\;\\mathrm{{MeV}}$; Strutinsky $k^2=4$ + surface $K_4$ quartet arm `{_fmt_fixed(_m(ssaq_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ssaq_a4['binding_2548_median_pct']), 4)}%`, no arm selected) | `2548` | — | — | "
         f"**`{_fmt_fixed(_m(ln_a3['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ln_a3['binding_2548_median_pct']), 4)}%`** | "
         f"`{_fmt_ppq(_m(ln_a3['binding_2548_median_pct']) / HUNDRED)}` | {ln_cond_link}: [`thm:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.md) |"
     )
@@ -3702,11 +3702,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     alpha_derived_rows.append(
         f"| **Pauli $4N$-Core Pair Blocking + Lipkin–Nogami Number Projection + Hartree–TFSD `6`-Emitter Derived-$Q_\\alpha$ Fröman+BCS WKB** | "
         f"`N = 6` (`210..214Po, 222Rn, 226Ra, 238U`) | "
-        f"`208Pb` stable (`{_fmt_fixed(_m(ln_a5['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV` DN / `{_fmt_fixed(_m(ln_a4['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV` $F_{{\\mathrm{{Y1}}}}$) | "
+        f"`208Pb` sub-MeV (`{_fmt_fixed(_m(ln_a5['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV` DN / `{_fmt_fixed(_m(ln_a4['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV` $F_{{\\mathrm{{Y1}}}}$ vs `+0.517`) | "
         f"`214Po`: **`{_fmt_fixed(_m(ln_b6['214Po']['Q_alpha_rel_err_pct']), 2, signed=True)}%`** (`+{_fmt_fixed(_m(ln_b6['214Po']['dex_prolate_BCS']), 3)} dex`); `222Rn`: **`{_fmt_fixed(_m(ln_b6['222Rn']['Q_alpha_rel_err_pct']), 2, signed=True)}%`** (`{_fmt_fixed(_m(ln_b6['222Rn']['dex_prolate_BCS']), 3)} dex`); `238U`: **`{_fmt_fixed(_m(ln_b6['238U']['Q_alpha_rel_err_pct']), 2, signed=True)}%`** (`{_fmt_fixed(_m(ln_b6['238U']['dex_prolate_BCS']), 3)} dex`) | "
         f"**6-Emitter WKB Med `{_fmt_fixed(_m(ln_a5['wkb_6_emitter_median_abs_dex']), 4)} dex`** (`{_fmt_fixed(_m(ln_a5['wkb_6_emitter_mean_abs_dex']), 4)} dex` mean; $F_{{\\mathrm{{Y1}}}}$ WKB `{_fmt_fixed(_m(ln_a4['wkb_6_emitter_median_abs_dex']), 4)} dex`, `1,051` $Q_\\alpha$ `{_fmt_fixed(_m(ln_a3['qalpha_1051_median_pct']), 2)}%`) | "
         f"`{_fmt_ppq(_m(ln_a3['qalpha_1051_median_pct']) / HUNDRED)}` | "
-        f"{ln_cond_link}: [`thm:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.md) cuts derived-$Q_\\alpha$ 6-emitter Fröman+BCS WKB median error `0.789` $\\to$ **`{_fmt_fixed(_m(ln_a5['wkb_6_emitter_median_abs_dex']), 4)} dex`** (`1.937` $\\to$ `{_fmt_fixed(_m(ln_a4['wkb_6_emitter_median_abs_dex']), 4)} dex` on $F_{{\\mathrm{{Y1}}}}$, `0` fit, no arm selected) |"
+        f"{ln_cond_link}: [`thm:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.md) + spherical variational floor cuts `1,051` derived-$Q_\\alpha$ median `18.97%` $\\to$ **`{_fmt_fixed(_m(ln_a4['qalpha_1051_median_pct']), 2)}%`** and 6-emitter Fröman+BCS WKB median `1.937` $\\to$ **`{_fmt_fixed(_m(ln_a5['wkb_6_emitter_median_abs_dex']), 4)} dex`** on DN (`1.937` $\\to$ `{_fmt_fixed(_m(ln_a4['wkb_6_emitter_median_abs_dex']), 4)} dex` on $F_{{\\mathrm{{Y1}}}}$, `0` fit, no arm selected) |"
     )
     alpha_derived_rows.append(
         f"| **Strutinsky $k^2 = 4$ Periodic-Orbit Second-Harmonic Table Damping + Zero-Fit $3 w_{{\\mathrm{{tet}}}}(q_0) A^{{-1/3}} u_p u_n$ Surface $K_4$ Quantum Star–Mesh Quartet (`1,051` & `544` Mid-Mass $Q_\\alpha$)** | "
@@ -3719,7 +3719,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     )
     alpha_derived_rows.append(
         f"| {_PROD_ROW_LABEL} derived $Q_\\alpha$ | `N = 1051` | "
-        f"`208Pb` stable (`{_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV`) | "
+        f"`208Pb` sub-MeV (`{_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV` vs `+0.517`) | "
         f"$A\\ge 150$ med `{_fmt_fixed(_m(prod_arm['qalpha_heavy_A_ge_150_median_pct']), 2)}%`; $150\\le A\\le 209$ med `{_fmt_fixed(_m(prod_arm['qalpha_midheavy_150_to_209_median_pct']), 2)}%` | "
         f"**Med `{_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}%`** | "
         f"`{_fmt_ppq(_m(prod_arm['qalpha_1051_median_pct']) / HUNDRED)}` | "
@@ -4712,7 +4712,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
         (
-            f"| $\\alpha$-decays of $1{{,}}051$ nuclei & $6$-emitter WKB half-lives, production arm | $^{{208}}\\mathrm{{Pb}}$ stable (${_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}}$) | "
+            f"| $\\alpha$-decays of $1{{,}}051$ nuclei & $6$-emitter WKB half-lives, production arm | $^{{208}}\\mathrm{{Pb}}$ sub-MeV (${_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}$ vs $+0.517\\;\\mathrm{{MeV}}$) | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}\\%$ in $Q_\\alpha$ (${_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)}\\;\\mathrm{{dex}}$ $6$-emitter WKB) | "
             f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
