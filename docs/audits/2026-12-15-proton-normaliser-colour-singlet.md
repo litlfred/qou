@@ -17,7 +17,7 @@ Both gates pass: G1, `σ_i x₋ = −q⁻¹x₋`; and G2, the corpus sl₃ trace
 | A3 N30 normalised projector | 1 | no | 1 |
 | A4 sl₃ Markov trace of `x₋` | `q̄³[2]/[3]²` | no | 2/9 |
 | **A5 sl₃ quantum trace (closure) `[3]³tr(x₋)`** | `q̄³[2][3] = [3]_q!/q³` | **yes** | 6 |
-| A6 sl₃ Markov trace of `e₋` | `q⁶/[3]_q!³`-type | no | 1/27 |
+| A6 sl₃ Markov trace of `e₋` | `1/[3]³` (the corpus `tr_singlet` value) | no | 1/27 |
 | A7 coefficient norm `Σ_w q^{−2ℓ(w)}` | `P_{S₃}(q⁻²)` | **yes** | 6 |
 
 **What is new.** A5 is not a tautology. The Reshetikhin–Turaev closure of the monic colour singlet in the colour (sl₃) skein is `λ · dim_q(Λ³V)`, and `dim_q(Λ³V) = 1` holds exactly because there are **three** colours. For sl_N it would be `c_sign·[N][N−1][N−2]/[3]!`. So the three readings A1, A5 and A7 (self-eigenvalue, colour closure, and the q-analogue of `ε_{abc}ε^{abc} = 3! = 6`) coincide at N = 3, and all three give `k = −3`. The mirror `k = +3` comes from the mirror eigenvalue. That is excluded once the colour singlet is the `−q⁻¹` block of the ruled Hecke relation (N34).
