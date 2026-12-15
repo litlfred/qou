@@ -167,4 +167,66 @@ theorem generatorModeUnit_of_linearSpectralMeasure {K : Type*} [CommRing K] [Lin
 
 end GeneratorMode
 
+
+section LaplacianLevel
+
+/-! ### The premise on the Laplacian grading (preregistration
+`computations/probes/spectral_unit_i0/PREREGISTRATION-laplacian-level.md`)
+
+In `𝒟 = q⁻¹N + ħ_q P` the Reeb term `P` is the A-block of the square of the odd Dirac operator
+(`prop:categorical-dirac-operator-exists`, item 4), and one horizontal step of `𝒟²` weighs `q⁻²`,
+two `N` steps. Laplacian level `j` is the Dirac word `X^{2j}Y`.
+
+* L1: level `j` weighs `ħ_q·(ρ²)ʲ`, and level 1 is mode 2 (`laplacianLevelWeight_eq`,
+  `laplacianLevelWeight_one`).
+* L2: normalising level `j` gives the class iff `j = 1` (`linearSpectralMeasure_laplacian_level_iff`).
+* L3: normalising level 1 of the Laplacian's own observation law `(1 − ρ²)(ρ²)ʲ` refutes the class
+  (`not_linearSpectralMeasure_of_laplacian_own_level_one`).
+
+So the Laplacian grading picks the level (the first), but the weight at that level must be the
+first-order observation `ħ_q`, not the second-order `1 − q⁻²`. -/
+
+variable {K : Type*} [CommRing K]
+
+/-- Weight of Laplacian level `j`: the Dirac word `X^{2j}Y`. -/
+def laplacianLevelWeight (ρ : K) (j : ℕ) : K := diracModeWeight ρ (2 * j)
+
+/-- **L1.** Level `j` weighs `ħ·(ρ²)ʲ`. -/
+theorem laplacianLevelWeight_eq (ρ : K) (j : ℕ) :
+    laplacianLevelWeight ρ j = (1 - ρ) * (ρ ^ 2) ^ j := by
+  unfold laplacianLevelWeight diracModeWeight; rw [pow_mul]
+
+/-- **L1.** The first Laplacian level is spectral mode 2. -/
+theorem laplacianLevelWeight_one (ρ : K) : laplacianLevelWeight ρ 1 = diracModeWeight ρ 2 := rfl
+
+/-- The Laplacian's own observation law: `(1 − ρ²)(ρ²)ʲ` (slot-depth law at `ρ²`). -/
+def laplacianOwnWeight (ρ : K) (j : ℕ) : K := (1 - ρ ^ 2) * (ρ ^ 2) ^ j
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **L2.** If the unit normalises Laplacian level `j`, the class holds iff `j = 1`. -/
+theorem linearSpectralMeasure_laplacian_level_iff {q me b1 c : K} (j : ℕ) (hq : 1 < q)
+    (hu : IsUnit q) (uρ : IsUnit (1 - Ring.inverse q)) (hme : IsUnit me) (hb1 : IsUnit b1)
+    (hc : c * laplacianLevelWeight (Ring.inverse q) j = 1) :
+    LinearSpectralMeasure K q me b1 (me * c * diracSpectralMeasure (Ring.inverse q) * b1) ↔
+      j = 1 := by
+  rw [linearSpectralMeasure_mode_normalised_iff (2 * j) hq hu uρ hme hb1 hc]
+  omega
+
+/-- **L3.** Normalising level 1 of the Laplacian's own law refutes the class for every `q > 1`. -/
+theorem not_linearSpectralMeasure_of_laplacian_own_level_one {q me b1 c : K} (hq : 1 < q)
+    (hu : IsUnit q) (uρ : IsUnit (1 - Ring.inverse q)) (hme : IsUnit me) (hb1 : IsUnit b1)
+    (hc : c * laplacianOwnWeight (Ring.inverse q) 1 = 1) :
+    ¬ LinearSpectralMeasure K q me b1 (me * c * diracSpectralMeasure (Ring.inverse q) * b1) := by
+  rw [linearSpectralMeasure_iff_mode_two hq hu uρ hme hb1]
+  intro h2
+  obtain ⟨hρ0, -⟩ := inverse_mem_Ioo hq hu
+  unfold laplacianOwnWeight at hc
+  unfold diracModeWeight at h2
+  have : Ring.inverse q = 0 := by
+    linear_combination hc - h2 - Ring.inverse q * h2
+  exact hρ0.ne' this
+
+end LaplacianLevel
+
 end QOU.Nuclear.SpectralMeasureUnit

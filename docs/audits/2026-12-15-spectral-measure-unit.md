@@ -69,6 +69,25 @@ then reads "the fundamental block carries `m_e`". That is a reading of the premi
 derivation of it: nothing in the corpus says which block of the Peter–Weyl decomposition carries
 the electron unit.
 
+## The Laplacian grading (owner follow-up, preregistered)
+
+Preregistration: `computations/probes/spectral_unit_i0/PREREGISTRATION-laplacian-level.md`,
+committed before the Lean. In `𝒟 = q⁻¹N + ħ_q P` the Reeb term `P` is the A-block of the odd
+Dirac square, the Laplacian (`prop:categorical-dirac-operator-exists`, item 4), and one
+horizontal `𝒟²` step is two `N` steps. Outcome, as predicted:
+
+| Claim | Result | Lean (`SpectralMeasureUnit.lean`) |
+|---|---|---|
+| L1 level `j` = word `X^{2j}Y`, weight `ħ_q(q⁻²)ʲ`; level 1 = mode 2 | **Proved** | `laplacianLevelWeight_eq`, `laplacianLevelWeight_one` |
+| L2 normalising level `j` gives the class iff `j = 1` | **Proved** | `linearSpectralMeasure_laplacian_level_iff` |
+| L3 normalising level 1 of the Laplacian's own law `(1 − q⁻²)(q⁻²)ʲ` | **Refutes** the class for every `q > 1` | `not_linearSpectralMeasure_of_laplacian_own_level_one` |
+
+So in the braided monoidal picture the premise reads "the first Laplacian level carries `m_e`,
+observed with the first-order weight `ħ_q`". The Laplacian grading picks the level; it does not
+pick the observation weight, and its own second-order weight gives the wrong value. Not derived:
+why the mass unit sits at the first Laplacian level (`def:mass-identity` reads mass through
+`∫_A`, not through `D²`).
+
 ## What is not derived
 
 * Which spectral mode carries `m_e`. The class is exactly "the generator mode `X²Y` does".
