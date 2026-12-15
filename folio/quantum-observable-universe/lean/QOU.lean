@@ -2086,6 +2086,7 @@ import QOU.Nuclear.EntangledLeptonPairTrace
 import QOU.Nuclear.EpCanonicalB3HeckeObstruction
 import QOU.Nuclear.EvenFaceMassShadow
 import QOU.Nuclear.FccGamowTellerSelection
+import QOU.Nuclear.FccLatticeOtsukaAndTwoSidedBeta4
 import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
