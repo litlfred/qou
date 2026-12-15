@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T12:55:28Z
+updated_at: 2026-12-15T13:06:34Z
 parent: qou-swrm
 ---
 
@@ -206,3 +205,8 @@ Claimed qou-1c4y, qou-bypn, qou-9ugp under card R "Everything, including migrati
 ## 2026-12-15 13:20Z — batch D round 2 log
 
 Reconcile is done (139 notes). PR #14630 (precision-gates reds) is with the steward. Cards G, L2 and T went to the manager, and G and L2 were posted to the owner. T (tsd2) is built on branch, with the PR awaiting the owner's card. s5ik: the static guard prototype is too noisy, so it stays open (note on the bean).
+
+
+
+## 2026-12-15 — compute-binding, manager option A on both cards, then chores
+Bond: 7 scrapped with notes (19jc, c6gx, 5d6k, q7ga, 8r6b, 4g4a, kj4v), 8 re-scoped. ConvC: re-measured on main (18 actionable producer sites, 51 C-sqrtvar, 1+1 witnesses; unchanged from 2026-12-14); ju05 and 46ab folded into qou-wgta, 18 noted. Chores: gl58 → PR #14644; rj7d re-measured (729 fields/116 witnesses), owner call; f7af re-measured (254 fields/19 witnesses); ontj completed (no production compute uses the bad split) + PR #14675; zrbv noted (Lean infra); d2yx → PR #14696. All PRs with the steward.
