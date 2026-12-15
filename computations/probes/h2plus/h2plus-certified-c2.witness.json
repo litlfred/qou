@@ -1,0 +1,40 @@
+{
+  "computation": "h2plus-certified-c2",
+  "issue": 14736,
+  "points": 3563,
+  "cells": 3562,
+  "bands": {
+    "2/5-1": {
+      "cells": 120,
+      "max_gap_Eh": "0.0003951"
+    },
+    "1-4": {
+      "cells": 3000,
+      "max_gap_Eh": "9.883e-7"
+    },
+    "3/2-7/2": {
+      "cells": 2000,
+      "max_gap_Eh": "2.111e-7"
+    },
+    "4-8": {
+      "cells": 400,
+      "max_gap_Eh": "2.585e-6"
+    },
+    "8-40": {
+      "cells": 42,
+      "max_gap_Eh": "0.001685"
+    }
+  },
+  "max_gap_Eh": "0.001685",
+  "worst_cell": [
+    "17/2",
+    "9"
+  ],
+  "assertions": [
+    {
+      "name": "every_cell_nonnegative_gap",
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

@@ -63,8 +63,13 @@ def certify_point(R, guess):
         if sign(R, a) == +1 and sign(R, b) == -1:
             lo, hi = a, b
     if lo is None:
-        lo, hi = R / 2, R
-        assert sign(R, lo) == +1 and sign(R, hi) == -1, R
+        lo = R / 2
+        assert sign(R, lo) == +1, R
+        for k in (F(6, 10), F(7, 10), F(8, 10), F(9, 10), F(1)):   # any certified upper end will do
+            if sign(R, k * R) == -1:
+                hi = k * R
+                break
+        assert hi is not None, R
     while hi - lo > TARGET:
         m = short((lo + hi) / 2)
         if not lo < m < hi:
@@ -91,7 +96,11 @@ def run_chunk(args):
             pred = m2 + (m2 - m1) * (R - R2) / (R2 - R1)   # linear extrapolation, then verified
             w = abs(m2 - m1) * (R - R2) / (R2 - R1) / 50 + F(1, 10 ** 9)
             guess = (short(pred - w), short(pred + w))
-        lo, hi = certify_point(R, guess)
+        try:
+            lo, hi = certify_point(R, guess)
+        except AssertionError:
+            print(f"no certificate at R={R}", flush=True)
+            continue
         hist.append((R, (lo + hi) / 2))
         Ulo = -2 * hi * hi / (R * R) + 1 / R
         Uhi = -2 * lo * lo / (R * R) + 1 / R

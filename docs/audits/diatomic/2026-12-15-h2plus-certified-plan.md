@@ -38,3 +38,17 @@ At R = 2 the interval contains the Bates–Ledsham–Stewart value −0.60263421
 - **C2, the curve between points.** Dilation: U_s⁻¹H(sR)U_s = s⁻²T + s⁻¹V_R, so h(s) = s²E_el(sR) = min_ψ(⟨T⟩ + s⟨V_R⟩) is **concave** in s. Proved point intervals on a grid then give a lower envelope (chords) and an upper envelope (extended neighbouring chords), with error of second order in the spacing. A spacing near 10⁻³ a₀ over the classically relevant range gives envelopes of about 10⁻⁸ E_h; the grid is a few thousand points (about 2 s each).
 - **C3, the nuclear levels.** Min–max monotonicity: the levels of −d²/(2μdR²) + U_lo ≤ the Born–Oppenheimer levels ≤ those with U_hi. Upper bounds: exact Rayleigh–Ritz with a Dirichlet polynomial basis on [R_min, R_max] (domain restriction only raises levels) and piecewise-polynomial envelopes, so the integrals stay rational. Lower bounds: Temple's inequality with the same trial functions (⟨H²⟩ is rational for piecewise-polynomial potentials), with the required lower bound on the next level from Neumann decoupling into constant-potential pieces (eigenvalues c_i + (kπ/L_i)²/(2μ), π bounded by rationals).
 - **C4.** Rational intervals for ΔG_{1/2}, G(2) − G(0), the N = 1, 2 intervals and D₀; the verdicts of the preregistration re-stated as proved inequalities; the iterative probe retired to the bin; `strangler-ratchet-diff.py` clean.
+
+## C2 results (2026-12-15)
+Proved point intervals for U(R) at 3563 of the 3585 grid points (`c2-points.jsonl`, `certify_c2_points.py`), each with p-bracket width ≤ 10⁻¹². The exact certificate fails at the 22 points beyond R ≈ 31 a₀ (the radial basis is too small there); that region is left to the cited large-R bounds in C3. Trial points are short dyadic rationals (denominator 2⁴⁶), which makes the exact LDLᵀ about 100 times faster and does not change what is proved.
+
+Envelopes (`certify_c2_envelope.py`, witness `h2plus-certified-c2.witness.json`; the envelope file is regenerated, not committed): largest gap h_hi − h_lo divided by R², in E_h:
+
+| R band (a₀) | gap |
+|---|---|
+| [3/2, 7/2] (the well, where v ≤ 2 live) | 2.1 × 10⁻⁷ at the inner edge, 4 × 10⁻⁸ to 1.4 × 10⁻⁷ from R_e outward |
+| [1, 4] | 9.9 × 10⁻⁷ |
+| [4, 8] | 2.6 × 10⁻⁶ |
+| [8, 31] | 1.7 × 10⁻³ |
+
+The plan's estimate of 10⁻⁸ E_h was optimistic by a factor of 4 to 20 inside the well; the gap is second order in the spacing, so a 2× finer grid there gains 4×. 10⁻⁷ E_h is 0.02 cm⁻¹, well below the 0.9 cm⁻¹ Born–Oppenheimer error, so C3 can go ahead on this grid.
