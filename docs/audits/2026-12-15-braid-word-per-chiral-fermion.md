@@ -85,3 +85,32 @@ The left-handed doublet `L_L = Λ³W* ⊗ V` does have a word whose permutation 
 ### Standing
 
 Framework tier, conditional on C-Δ (named choice) and on the Fock-space input that every reference above also assumes (open, `MatterHalfFromParity` §"What would stay open"). No Lean yet: R2 is a finite permutation fact that would go into Lean with `decide` if the owner wants the result kept.
+
+## Part 2 — vacuum neutrino and split word (preregistered before the second probe runs)
+
+Owner card tap 2026-12-15 12:42Z, verbatim option: *"Both: vacuum neutrino + split word"* on "Which fix should I preregister and test next?".
+
+### Setting added
+
+- A third label `𝟙` (the unit object): a `𝟙` strand adds no line, so `Y = 0` and `T₃ = 0` on it.
+- **Named choice (C-split):** the word of the sector `(a, b)` is `Δ_a ⊔ Δ_b`, the half twist on `a` strands labelled `W*` beside the half twist on `b` strands labelled `V` (the colour⊠weak split), times a generation winding `Δ_k^{2g}`, `k = a + b`.
+- **Named choice (C-ν):** the neutrino word `σ₁^{±1} ∈ B₂` (owner 2026-12-07) has both strands labelled `𝟙`: the Fock vacuum, with framing `±1`.
+
+Readout unchanged from Part 1.
+
+### Claims
+
+| # | Claim | Expected |
+|---|---|---|
+| S1 | For every sector `(a, b)`, `a ≤ 3`, `b ≤ 2`, the split word admits its labelling (constant on closure components): all 12 sectors, all 32 states, have a word. | holds |
+| S2 | `T₃ ≠ 0` (a weak doublet) exactly when the weak block is a single unbraided strand (`b = 1`, `Δ₁ = 1`). | holds |
+| S3 | The electron sector `(3, 0)` has word `Δ₃ ⊔ ∅ = σ₀σ₁σ₀`, the ruled word. | holds |
+| S4 | `σ₁^{±1}` with `𝟙 𝟙` is sector `(0, 0)`: `Y = 0`, `T₃ = 0`; the two words are distinct, with writhe `±1`. | holds |
+| S5 | The left-handed lepton doublet `(3, 1)` (`e_L`, `ν_L`) has the word `Δ₃ ⊔ 1`, the same word for both members; `T₃ = ±1/2` is the line of the free `V` strand. So the vacuum neutrino of S4 is the weak singlet (`ν̄_L`, conjugate `ν_R` in `(3, 2)`), **not** the doublet partner `ν_L` of the electron. | holds (a point for the owner) |
+| S6 | For every `k ≤ 7` and every labelling of `Δ_k` by `{V, W*, 𝟙}`, at most one of the three label counts is odd. So `𝟙` strands never let `Δ_k` carry `(1, 1)` or `(3, 1)`: the Part 1 no-go is robust. | holds |
+| S7 | Generation winding: `(Δ_a ⊔ Δ_b)·Δ_k^{2g}`, `g = 0, 1, 2`, admits the same labelling, and `Y`, `T₃`, chirality do not change. | holds |
+| S8 | Control: the word does not determine the sector: `(1, 0)` and `(0, 1)` share the word `1`, and `(2, 0)`, `(0, 2)` share writhe `1` with `Y = −2/3, 1`. `Y` is read from the labels, as the corpus no-gos require. | holds |
+
+Outcomes: all hold — the split word plus labels is a word per chiral fermion for the whole generation, with the ruled electron and neutrino words kept; S5 goes to the owner (the ruled neutrino is the sterile singlet under this reading). Any failure is reported as it stands.
+
+No measured value; exact arithmetic; nothing fitted.
