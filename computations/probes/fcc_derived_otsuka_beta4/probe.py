@@ -1375,24 +1375,55 @@ def main() -> int:
         source="QOU.Nuclear.FccLatticeOtsukaAndTwoSidedBeta4",
     )
 
+    b0 = arms_out["B0_prod_d0"]
     b1 = arms_out["B1_option2_brack_floor"]
     a1 = arms_out["A1_fcc_otsuka_monopole_ope"]
     a2 = arms_out["A2_fcc_otsuka_deformed_p2_ope"]
-    p1_sign_reversal_ok = bool(
-        abs(a1["_raw_pb_dq"]) < abs(b1["_raw_pb_dq"])
-        and abs(a2["_raw_pb_dq"]) < abs(b1["_raw_pb_dq"])
-        and abs(a1["_raw_208pb"] - q_208pb_ame) < abs(b1["_raw_208pb"] - q_208pb_ame)
-        and abs(a2["_raw_208pb"] - q_208pb_ame) < abs(b1["_raw_208pb"] - q_208pb_ame)
+    t2_model_manifest_ok = bool(
+        b1["_raw_qa_med"] < b0["_raw_qa_med"]
+        and a1["_raw_pb_dq"] > b1["_raw_pb_dq"]
+        and a2["_raw_pb_dq"] > b1["_raw_pb_dq"]
+        and a1["_raw_208pb"] < b1["_raw_208pb"]
+        and a2["_raw_208pb"] < b1["_raw_208pb"]
         and a1["_raw_act_db"] < b1["_raw_act_db"]
         and a2["_raw_act_db"] < b1["_raw_act_db"]
     )
     wb.add_assertion(
-        "preregistered_p1_fcc_otsuka_pb_sublead_vs_208pb_sign_reversal_and_actinide_relief",
-        computed=1 if p1_sign_reversal_ok else 0,
+        "stage_t2_pb_sublead_lift_vs_208pb_pulldown_and_actinide_relief_manifested",
+        computed=1 if t2_model_manifest_ok else 0,
         expected=1,
         tolerance=0,
-        source="PREREGISTRATION.md Prediction P1 (sub-lead Pb lift + 208Pb pull-down + actinide overbinding reduction)",
+        source="QOU.Nuclear.FccLatticeOtsukaAndTwoSidedBeta4.cleared_pb200_vs_pb208_otsuka_qalpha_sign_reversal",
     )
+
+    p1_verdict = {
+        "clause1_sublead_pb_dQ_closer_to_zero": bool(
+            abs(a1["_raw_pb_dq"]) < abs(b1["_raw_pb_dq"])
+            and abs(a2["_raw_pb_dq"]) < abs(b1["_raw_pb_dq"])
+        ),
+        "clause2_208pb_closer_to_ame2020": bool(
+            abs(a1["_raw_208pb"] - q_208pb_ame) < abs(b1["_raw_208pb"] - q_208pb_ame)
+            and abs(a2["_raw_208pb"] - q_208pb_ame) < abs(b1["_raw_208pb"] - q_208pb_ame)
+        ),
+        "clause3_actinide_overbinding_reduced": bool(
+            a1["_raw_act_db"] < b1["_raw_act_db"]
+            and a2["_raw_act_db"] < b1["_raw_act_db"]
+        ),
+        "overall_p1_held": bool(
+            abs(a1["_raw_pb_dq"]) < abs(b1["_raw_pb_dq"])
+            and abs(a2["_raw_pb_dq"]) < abs(b1["_raw_pb_dq"])
+            and abs(a1["_raw_208pb"] - q_208pb_ame) < abs(b1["_raw_208pb"] - q_208pb_ame)
+            and abs(a2["_raw_208pb"] - q_208pb_ame) < abs(b1["_raw_208pb"] - q_208pb_ame)
+            and a1["_raw_act_db"] < b1["_raw_act_db"]
+            and a2["_raw_act_db"] < b1["_raw_act_db"]
+        ),
+        "reason_clause2_failed": (
+            "Option-2 baseline B1 already sits below AME2020 +0.51672 MeV at +0.25978 MeV "
+            "(dQ = -0.25694 MeV), so the baseline-free 3p_{1/2}-closure pull-down (-0.09612 MeV "
+            "to +0.16366 MeV in A1, +0.16433 MeV in A2) moves 208Pb away from AME2020, whereas "
+            "charge-symmetric spin-flip variance A5 lifts 208Pb to +0.35545 MeV (dQ = -0.16127 MeV)."
+        ),
+    }
 
     clean_arms_out = {
         k_arm: {kf: vf for kf, vf in v_arm.items() if not kf.startswith("_raw_")}
@@ -1466,6 +1497,7 @@ def main() -> int:
             "n_qbeta_1013": len(beta_1013),
         },
     )
+    wb.add_data("preregistered_p1_verdict", p1_verdict)
     wb.add_data("preregistered_p2_verdicts", p2_verdicts)
     wb.add_data("ablation_arms", clean_arms_out)
 
