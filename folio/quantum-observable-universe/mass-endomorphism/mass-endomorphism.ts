@@ -185,6 +185,8 @@ export default chapter({
         "q-hecke-seminormal-character-closure",
         "q-hecke-seminormal-character-closure-proof",
         "categorical-neutrality-saturated-shells",
+        "full-twist-block-support",
+        "full-twist-block-support-proof",
       ],
     }),
     // ═══ THE COMPLEX VOLUME $\mathfrak{V}$ ═══════════════════════════════════

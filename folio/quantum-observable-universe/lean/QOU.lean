@@ -667,6 +667,7 @@ import QOU.BraidsAndKnots.RepresentationTheory
 import QOU.BraidsAndKnots.RibbonTwistRemainder
 import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.BraidsAndKnots.SeminormalFullTwist
+import QOU.BraidsAndKnots.FullTwistBlockSupport
 import QOU.BraidsAndKnots.SeminormalGeneral
 import HeckeTemperleyLieb.SeminormalHeckeRep
 import QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes
