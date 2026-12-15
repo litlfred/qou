@@ -15,7 +15,8 @@
   "title": "Body order equals jet degree: the n-nucleon cluster sits at jet vertical degree n",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
-    "papers/quantum-observable-universe/blocks/conj-jet-prefix-gb-filtration"
+    "papers/quantum-observable-universe/blocks/def-jet-prefix-block-idempotent",
+    "papers/quantum-observable-universe/blocks/def-cluster-n-body-term"
   ],
   "leanRef": "qou:QOU.Mass.bodyorder_eq_jet_total",
   "text": "bond-order-eq-jet-degree.md",

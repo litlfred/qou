@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-atom-braid-exterior-algebra",
+  "@id": "papers/quantum-observable-universe/blocks/prop-atom-braid-word-commutative",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:atom-braid-exterior-algebra",
-  "kind": "conjecture",
-  "title": "Canonical $3A$-strand atom braid in $H_{3A}(q)$ generates a shifted exterior subalgebra $\\Lambda^*(\\mathbb{C}^{3A-Z})$",
+  "label": "prop:atom-braid-word-commutative",
+  "kind": "proposition",
+  "title": "The atom word generates a commutative subalgebra; commuting generators give binomial ranks in the length-graded Hecke algebra",
   "tags": [
     "tier:S",
     "atom-braid",
@@ -24,7 +24,7 @@
     "R5-full",
     "open-conjecture"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AtomBraidExteriorAlgebra.AtomBraidExteriorAlgebraStructure",
+  "leanRef": "qou:QOU.BraidKnot.AtomBraidWord.adjoin_singleton_mul_comm",
   "text": "conj-atom-braid-exterior-algebra.md",
   "leanSource": "conj-atom-braid-exterior-algebra.lean",
   "provenance": "authored"
