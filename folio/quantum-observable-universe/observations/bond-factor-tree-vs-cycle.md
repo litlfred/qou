@@ -8,4 +8,8 @@ $$\mathrm{tr}\big(x \cdot v^{-1}\sigma_n v\big) = z\,\mathrm{tr}(x), \qquad \mat
 $$\mathrm{tr}(\sigma_0\sigma_1\sigma_0) - z\,\mathrm{tr}(\sigma_0\sigma_1) = -z\,(z - q)(z + q^{-1}).$$
 *At the corpus Markov parameter $z = q^3/(q^2+1)$ this defect is nonzero for every $q$ with $q \neq 0$ and $q^4 + q^2 + 1 \neq 0$, in particular for every real $q > 0$.*
 
-So on the trace, the [bond-share conjecture](bond-share-is-contact-count.md)'s degree independence holds on every bond network that is a forest and fails as soon as a bond closes a cycle.
+*(3) Cycles of every length. If $\sigma_m^2 = (q - q^{-1})\sigma_m + 1$ for every $m$, and the generators satisfy the braid relations $\sigma_{m+1}\sigma_m\sigma_{m+1} = \sigma_m\sigma_{m+1}\sigma_m$ and $\sigma_m\sigma_k = \sigma_k\sigma_m$ for $|m - k| \geq 2$, take on $t + 2$ strands the path $P = \sigma_0\sigma_1\cdots\sigma_t$ and the bond $C = v^{-1}\sigma_t v$, $v = \sigma_{t-1}\cdots\sigma_0$, from the first strand to the last, which closes a cycle of length $t + 2$. Then*
+$$\mathrm{tr}(P\,C) - z\,\mathrm{tr}(P) = -\,\bar z^{\,t}\,(z - q)(z + q^{-1}).$$
+*Relative to the tree value $z\,\mathrm{tr}(P) = z^{t+2}$, each extra edge multiplies the defect by $\bar z/z$, and at the corpus parameter $\bar z/z = q^{-4}$.*
+
+So on the trace, the [bond-share conjecture](bond-share-is-contact-count.md)'s degree independence holds on every bond network that is a forest and fails as soon as a bond closes a cycle, most strongly for the shortest cycles when $q > 1$.

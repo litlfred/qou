@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""`qou-gcmn` ANSWERED: `B_pp` is NOT A-independent — it declines. And the
+"""`qou-gcmn`: `B_pp` is NOT A-independent — it declines. And the
 `H_2A` trace was never intractable; the sparse route does A=4 in ~50 s.
 
 Owner, 2026-08-31: *"not intractable... use sparse matrices. recent compute
@@ -51,30 +51,30 @@ construction at higher `Z` gives the per-bond `pp` energy directly:
 
     B_pp(A) = E0 * [ S(A, 0, False) - S(A, 0, True) ] / (A - 1)
 
-**Method validated**: at `A = 2` this reproduces the committed
-`B_pp_strong_MeV = 2.12836094575708` to every recorded digit, via a different
-evaluator (sparse Schur-Weyl vs dense `chi_lambda_numerical`) and a different
-crossings entry point (`atom_canonical_crossings` vs
-`atomic_braid_to_crossings`). Two independent paths to the committed number.
+**Ordering.** The atomic word is built with the live default
+`intra_order="borromean"`: each nucleon is the Borromean baryon
+`(sigma_0 sigma_1^{-1})^3`, per owner ruling `qou-hu1f` (2026-09-05). The value
+committed before that ruling, `B_pp_strong_MeV = 2.12836094575708`, was computed
+on the grouped word `sigma_0^3 sigma_1^{-3}`. Check 1 reproduces it with
+`intra_order="grouped"` at `A = 2`, which pins the whole difference on the
+ruling (issue #14922, `docs/audits/2026-12-15-bpp-rebaseline-ruled-ordering.md`).
 
-## The result
+## The result (ruled ordering, re-baselined 2026-12-15)
 
     A    bonds   B_pp per bond (MeV)   vs A=2
-    2      1         2.128360946       1.0000
-    3      2         1.966342608       0.9239
-    4      3         1.851585614       0.8700
+    2      1         0.642115075       1.0000
+    3      2         0.325844629       0.5075
+    4      3         0.168530678       0.2625
 
-`B_pp` **declines** — 7.6 % by `A = 3`, 13.0 % by `A = 4` — against a chain bond
-frozen at `2.050709692` for every `A`. So the `qou-gcmn` confound is **real,
-signed, and now measured** on three points.
+`B_pp` **declines**, roughly halving per added proton. No trend beyond the
+measured points is claimed.
 
 ## What it does to kappa — direction, not a corrected series
 
 `kappa(A) = dB_AME / [ (A-1)/2 * ratio * B_pp ]` was computed holding `B_pp` at
 its `A = 2` value. Correcting it multiplies by `B_pp(2)/B_pp(A) > 1`, so the
-true `kappa` is **larger** than the held one and increasingly so with `A`. The
-measured `kappa` decline (3.45 -> 1.74 over `A = 3..39`) therefore **overstates**
-the invariant's decline: part of it is the bond shrinking, exactly the confound
+true `kappa` is **larger** than the held one and increasingly so with `A`. A
+held-`B_pp` `kappa` series therefore **overstates** the invariant's decline: part of it is the bond shrinking, exactly the confound
 the bean names.
 
 **This probe does NOT correct the series**, and the reason is the honest one:
@@ -129,8 +129,9 @@ _spec.loader.exec_module(_cw)
 COMMITTED_B_PP_A2 = "2.12836094575708"   # charge-coulomb-tn3he-derived.witness.json
 
 
-def S_of(Z, q, y_table, cache, d_blind, inter):
-    cr = atom_canonical_crossings(Z, 0, include_inter=inter)
+def S_of(Z, q, y_table, cache, d_blind, inter, intra_order="borromean"):
+    cr = atom_canonical_crossings(Z, 0, include_inter=inter,
+                                  intra_order=intra_order)
     tot, _, _ = _cw.schur_weyl_sum(q, cr, y_table, cache, d_blind)
     return tot
 
@@ -164,7 +165,7 @@ def main() -> int:
     d_blind = _cw.d_for_ctype("averaged", h)
 
     print("=" * 78)
-    print("  qou-gcmn ANSWERED: B_pp declines with A (sparse route, A = 2,3,4)")
+    print("  qou-gcmn: B_pp declines with A (sparse route, ruled ordering)")
     print("=" * 78)
     print(f"\n  E0 = {mp.nstr(E0, 20)} MeV")
     print(f"  committed B_pp(A=2) = {COMMITTED_B_PP_A2} MeV\n")
@@ -206,27 +207,30 @@ def main() -> int:
 
     _as = sorted(per_bond)
 
-    # -------------------------------------------------- 1. method validation
+    # -------------------------------------------------- 1. ordering anchor
     print("\n" + "-" * 78)
-    print("  1. The sparse route reproduces the committed A=2 value")
+    print("  1. The pre-ruling value is the GROUPED word (qou-hu1f, #14922)")
     print("-" * 78)
-    got = mp.nstr(per_bond[2], 15) if 2 in per_bond else "(A=2 not in run)"
-    agree = (2 not in per_bond) or \
-        abs(per_bond[2] - mp.mpf(COMMITTED_B_PP_A2)) < mp.mpf("1e-10")
-    print(f"\n  committed : {COMMITTED_B_PP_A2}")
-    print(f"  this probe: {got}")
-    check("method validated against the committed number, by a DIFFERENT path",
+    cr2 = atom_canonical_crossings(2, 0, include_inter=True)
+    n2 = max(g for g, _ in cr2) + 2
+    yt2 = y_lambda_at(n2, q)
+    cache2 = _cw.build_sparse_cache(q, yt2, n2)
+    grouped_a2 = E0 * (S_of(2, q, yt2, cache2, d_blind, False, "grouped")
+                       - S_of(2, q, yt2, cache2, d_blind, True, "grouped"))
+    got = mp.nstr(grouped_a2, 15)
+    agree = abs(grouped_a2 - mp.mpf(COMMITTED_B_PP_A2)) < mp.mpf("1e-10")
+    print(f"\n  committed (2026-09-04, grouped): {COMMITTED_B_PP_A2}")
+    print(f"  this probe, intra_order=grouped: {got}")
+    check("the pre-ruling committed value is reproduced by the grouped word",
           agree,
-          f"agrees to <1e-10: computed {got} against committed "
-          f"{COMMITTED_B_PP_A2}. Different evaluator (sparse Schur-Weyl vs "
-          f"dense chi_lambda_numerical) and different crossings entry point "
-          f"(atom_canonical_crossings vs atomic_braid_to_crossings). Two "
-          f"independent routes to the committed B_pp_strong_MeV.",
-          on_fail=(f"DOES NOT agree: computed {got} against committed "
-                   f"{COMMITTED_B_PP_A2}. Every B_pp value below is on a "
-                   f"different scale from the committed series and must NOT "
-                   f"be used or committed. Check the environment before "
-                   f"reading anything downstream."))
+          f"intra_order='grouped' gives {got} against the committed "
+          f"{COMMITTED_B_PP_A2} (<1e-10), so the committed value differs from "
+          f"the series below only by owner ruling qou-hu1f (2026-09-05), which "
+          f"made each nucleon the Borromean baryon (sigma_0 sigma_1^-1)^3.",
+          on_fail=(f"DOES NOT agree: intra_order='grouped' gives {got} against "
+                   f"committed {COMMITTED_B_PP_A2}. Something besides the "
+                   f"ordering ruling moved B_pp; the series below must NOT be "
+                   f"used or committed."))
 
     # -------------------------------------------------- 2. the decline
     print("\n" + "-" * 78)
@@ -249,10 +253,8 @@ def main() -> int:
           f"{len(_as)} points",
           declining and drop_last > mp.mpf("0.05"),
           f"{ladder} MeV/bond over A = {', '.join(str(A) for A in _as)}, a "
-          f"{mp.nstr(100*drop_last, 4)} % drop by A={a_last}, against a chain "
-          f"bond frozen at 2.0507 for every A. The companion probe's FIRST "
-          f"disjunction branch (trace bond also A-independent) is WITHDRAWN; "
-          f"the second is the true one.")
+          f"{mp.nstr(100*drop_last, 4)} % drop by A={a_last} (ruled ordering). "
+          f"No trend beyond the measured points is claimed.")
 
     # -------------------------------------------------- 3. what it does to kappa
     print("\n" + "-" * 78)
@@ -268,9 +270,8 @@ def main() -> int:
       A={a_second}  x {mp.nstr(corr3, 8)}        A={a_last}  x {mp.nstr(corr4, 8)}
 
   Both > 1, so the TRUE kappa is LARGER than the held one, increasingly with A.
-  The measured kappa decline (3.45 -> 1.74 over A = 3..39) therefore OVERSTATES
-  the invariant's decline: part of it is the bond shrinking — exactly the
-  confound qou-gcmn names.
+  A held-B_pp kappa series therefore OVERSTATES the invariant's decline: part
+  of it is the bond shrinking — exactly the confound qou-gcmn names.
 
   NOT corrected here. The mirror pairs run to A = 39; B_pp is measured to
   A = {a_last}. Extrapolating a {len(_as)}-point decline across a factor of ten
@@ -350,23 +351,22 @@ def main() -> int:
         "$schema": "https://litlfred.github.io/qou/schemas/witness/v1",
         "name": "bpp-higher-a-sparse",
         "description": (
-            "qou-gcmn ANSWERED. B_pp per bond on pure-proton chains: 2.128360946 "
-            "(A=2, reproducing the committed value by a different evaluator), "
-            "1.966342608 (A=3), 1.851585614 (A=4) MeV — a monotone 13.0% decline, "
-            "against an A-independent chain bond of 2.050709692. So B_pp is NOT "
-            "A-independent, the confound is real and signed, and the measured "
-            "kappa decline OVERSTATES the EM-linking invariant. The companion "
-            "probe's first disjunction branch is withdrawn. Also: the H_2A trace "
-            "was never intractable — the sparse Hoefsmit multiply does A=4 (n=12, "
-            "max dim 297) in ~50s where the dense evaluator does not return in "
-            "600s. Scope (a); the series is NOT corrected past A=4, which would "
-            "be a fit."),
+            "qou-gcmn: B_pp per bond on pure-proton chains under the ruled "
+            "ordering (each nucleon the Borromean baryon (sigma_0 sigma_1^-1)^3, "
+            "owner ruling qou-hu1f, 2026-09-05); values in data.B_pp_per_bond. "
+            "The pre-ruling committed 2.12836094575708 is reproduced by "
+            "intra_order='grouped' (check 1), so the ruling is the whole "
+            "difference (issue #14922). B_pp declines with A, so the confound "
+            "is real and signed; the kappa series is NOT corrected, which would "
+            "be a fit. Re-baselined 2026-12-15 on owner instruction. Scope (a)."),
         "computedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "data": {
             "q0": Q_50_DIGIT_STR,
             "q0_anchor": "proton",
             "E0_MeV": mp.nstr(E0, 30),
-            "committed_B_pp_A2": COMMITTED_B_PP_A2,
+            "committed_B_pp_A2_grouped": COMMITTED_B_PP_A2,
+            "B_pp_A2_grouped_recomputed": mp.nstr(grouped_a2, 25),
+            "intra_order": "borromean",
             "rows": rows,
             "B_pp_per_bond": {str(A): mp.nstr(per_bond[A], 25)
                               for A in sorted(per_bond)},
@@ -378,7 +378,6 @@ def main() -> int:
             "decline_first_A": _as[0],
             "kappa_correction_A3": mp.nstr(corr3, 20),
             "kappa_correction_A4": mp.nstr(corr4, 20),
-            "chain_bond_MeV": "2.050709692381",
             "assertions": assertions,
             "allPassed": ok,
         },

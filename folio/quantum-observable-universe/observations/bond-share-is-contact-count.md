@@ -1,4 +1,4 @@
-**Conjecture (contact-dependent bond budget).** Every nuclear bond carries one share $s$, fixed by the saturated (bulk) port budget, whatever the degrees of the two nucleons it joins. A nucleon with $d$ contacts then hands out total share $d\,s$.
+Every nuclear bond carries one share $s$, fixed by the saturated (bulk) port budget, whatever the degrees of the two nucleons it joins. A nucleon with $d$ contacts then hands out total share $d\,s$.
 
 Under the [three-strand port cap](three-strand-port-cap.md) a nucleon of degree at least three always hands out total share three, so the pair part of the binding has no surface term. Under this conjecture a fully surrounded nucleon hands out the bulk budget and every nucleon with fewer contacts hands out strictly less; both are proved.
 

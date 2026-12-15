@@ -1,4 +1,4 @@
-**Proposition.** In $H_2(q) = \mathrm{span}\{1, \sigma\}$ with
+In $H_2(q) = \mathrm{span}\{1, \sigma\}$ with
 $\sigma^2 = (q - q^{-1})\sigma + 1$, let
 $p_+ = (\sigma + q^{-1})/(q + q^{-1})$ and $p_- = (q - \sigma)/(q + q^{-1})$ be the idempotents
 of the $q$ and $-q^{-1}$ channels of
