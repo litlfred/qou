@@ -2,13 +2,13 @@
 # qou-26f2
 $schema: bean/1.0.0
 title: 266 witness assertions compare an expression to itself and pass by construction
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-11-29T10:25:30Z
+updated_at: 2026-12-15T00:05:29Z
 parent: qou-5vkl
 ---
 
@@ -549,3 +549,7 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — claimed (milestone drain qou-sfms, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+The 2026-08-30 drain to 0 did not hold: `python3 scripts/tautological-assertion-census.py` reads 38 in 28 files at main bef0c2941d. PR #14494 (issue #14491) gives the census `--max` and `--self-test` and runs it from scripts/precision-gates.sh as a blocking ratchet at 38. Draining the 38 changes witness content, so it waits for the ACCURACY rebuild (qou-sfms witness theme).
