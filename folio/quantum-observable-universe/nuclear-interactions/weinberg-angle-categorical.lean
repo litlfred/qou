@@ -33,6 +33,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Abel
 
 namespace QOU.BraidsAndKnots
 
@@ -170,5 +171,55 @@ theorem cosSqWeinberg_mul_cotSq_add_one
     exact mul_ne_zero h (pow_ne_zero 2 hB)
   rw [div_mul_eq_mul_div, div_eq_iff hden]
   ring
+
+/-! ## The braid side collapses: `tr_B = q⁴ · tr_W`
+
+The definition of `θ_W` reads two traces. On the symmetric channel each braid generator acts
+by its eigenvalue `q`, so the powers `σ₁⁴`, `σ₅⁸` only contribute `q⁴`, `q⁸`; and the Markov
+property gives both symmetric projectors the same trace. So `tr_B = q⁴ · tr_W` for every `q`,
+and the class's identification holds with `cot θ_W = q⁻⁴` whenever `tr_W ≠ 0`. This is the
+whole braid side of the conjecture; what is left is the reading "θ_W *is* this scalar". -/
+
+section Collapse
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- An element `e` with `e σ = q e` absorbs powers of `σ` as powers of `q`. -/
+theorem eigen_mul_pow (q : R) (e σ : A) (h : e * σ = algebraMap R A q * e) (k : ℕ) :
+    e * σ ^ k = algebraMap R A (q ^ k) * e := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, ← mul_assoc, ih, mul_assoc, h, ← mul_assoc, ← map_mul, ← pow_succ]
+
+/-- The (unnormalised) symmetric projector `σ + q⁻¹` is a right `q`-eigenvector of `σ`,
+from the Hecke relation `σ² = (q − q⁻¹) σ + 1` alone (ring-first: `qi` is `q⁻¹`, `q qi = 1`). -/
+theorem sym_mul_sigma (q qi : R) (hq : q * qi = 1) (σ : A)
+    (hσ : σ ^ 2 = algebraMap R A (q - qi) * σ + 1) :
+    (σ + algebraMap R A qi) * σ = algebraMap R A q * (σ + algebraMap R A qi) := by
+  rw [add_mul, ← pow_two, hσ, mul_add, ← map_mul, hq, map_one, map_sub, sub_mul]
+  abel
+
+/-- **Collapse.** If `e_W σ₁ = q e_W`, `e_B σ₅ = q e_B` and `tr(e_W) = tr(e_B)` (Markov), then
+`tr(e_B σ₅⁸) = q⁴ · tr(e_W σ₁⁴)`. -/
+theorem trB_eq_q4_trW (q : R) (d : EWHoefsmitData R A)
+    (hW : d.eW * d.σ₁ = algebraMap R A q * d.eW)
+    (hB : d.eB * d.σ₅ = algebraMap R A q * d.eB)
+    (htr : d.trM d.eW = d.trM d.eB) :
+    d.trB = q ^ 4 * d.trW := by
+  unfold EWHoefsmitData.trB EWHoefsmitData.trW
+  rw [eigen_mul_pow q _ _ hB, eigen_mul_pow q _ _ hW, ← Algebra.smul_def, ← Algebra.smul_def,
+    LinearMap.map_smul, LinearMap.map_smul, htr, smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- So the class's identification is automatic, with `cot θ_W = q⁻⁴` (`qi = q⁻¹`). -/
+theorem cot_identification_of_collapse (q qi : R) (hq : q * qi = 1) (d : EWHoefsmitData R A)
+    (hW : d.eW * d.σ₁ = algebraMap R A q * d.eW)
+    (hB : d.eB * d.σ₅ = algebraMap R A q * d.eB)
+    (htr : d.trM d.eW = d.trM d.eB) :
+    qi ^ 4 * d.trB = d.trW := by
+  rw [trB_eq_q4_trW q d hW hB htr, ← mul_assoc, ← mul_pow, mul_comm qi q, hq, one_pow, one_mul]
+
+end Collapse
 
 end QOU.BraidsAndKnots
