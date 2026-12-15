@@ -1,0 +1,61 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5bd112bf9369",
+          "ts": "781467126985",
+          "lean": "dd9a5691bf57",
+          "lean_statement": "d48cd4cec749"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:57:40.442Z",
+        "reviewed_sha": "660c0c817c4d7d3c2f49cd7169586d13569557fc",
+        "evidence": "Reviewed at 660c0c817c4. Items 1-5 = trace_block, silent_block_inaudible, live_block_audible, radical_iff_live_blocks_vanish, live_character_mod_radical; hypotheses match (central hcent, idempotent, orthogonal, A->+R characters, live = non-zero-divisor weight, non-degeneracy hnd, silent-or-live dichotomy, sum e_i = 1 for item 4). Proof explains the mechanism (e_mu kills other blocks) and unfolds each step. H_3 paragraph checked: y^(3) = ([4]/[2]^3, 1/[2]^2, 0) with sum y*dim = 1; (1,1,1) is the q-antisymmetriser line, H_3/(1,1,1) = TL_3; Wedderburn form and non-degeneracy marked cited (wenzl1988, goodman-delaharpe-jones1989), y^(3) taken from prop:gamma-gamma-endpoint-selection. Minor: item 5 inherits non-degeneracy from item 4's hypotheses (Lean takes hnd explicitly); 'live' also tacitly needs q^2+1 invertible for the weights to be defined."
+      },
+      {
+        "field_hash": {
+          "md": "e40172d35537",
+          "ts": "f848f3198800",
+          "lean": "dd9a5691bf57",
+          "lean_statement": "d48cd4cec749"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:51.905Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only change (line 21): 'cited, not proved here' became 'cited' for the block decomposition of the Markov trace; 'Lean statement pending' moved to .ts. The weighted form remains a cited input outside items 1-4, which QOU.LiveBlocksAudible.radical_iff_live_blocks_vanish (lean/QOU/Confinement/LiveBlocksAudible.lean) proves unchanged. Earlier pass carries over."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "5bd112bf9369",
+          "ts": "781467126985",
+          "lean": "dd9a5691bf57",
+          "lean_statement": "d48cd4cec749"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:57:44.895Z",
+        "reviewed_sha": "660c0c817c4d7d3c2f49cd7169586d13569557fc",
+        "evidence": "No sorry; #print axioms on radical_iff_live_blocks_vanish and live_character_mod_radical gives propext/Classical.choice/Quot.sound only (re-checked with lean). Hypotheses satisfiable non-trivially (e.g. semisimple H_3(q) blocks, or A=R^n with coordinate idempotents and positive weights); proofs are genuine Finset.sum_eq_single / sum_eq_zero block computations, no definitional laundering."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T21:14:51.905Z"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3a8c041f3fec",
+          "ts": "87c9b148d404",
+          "lean": "7ded9ecfba65",
+          "proof_md": "c21c2759e14a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot05-ac8h",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:30:00.000Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Verified 1-to-1 item-by-item equivalence between thm:composite-beta-shape-and-benchmark-upgrade (Items 1-3) and prf:composite-beta-shape-and-benchmark-upgrade against Stage-T2 QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade (composite_beta_shape_and_benchmark_package, behrens_buhring_uniform_sphere_dirac_polynomials, delta_lambda2_fns_cross_cleared_pos, behrensBuhring1uShape_decomposition_and_screening, composite_fns_radiative_halflife_reduction, compositeQBeta_replacement_identity, wignerSu4_casimir_step_exceeds_tzSq_by_sixteen, table34a_six_benchmarks_wigner_and_racah_steps, fermiHopRank2SchurPoly_identities, radialStarPoly4_one_step_cleared, compositeQBeta3D_exothermic_and_surpass) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R] with 0 sorry, 0 [Field], 0 Matrix, 0 ModuleCat, 0 classical, and 0 Real imports."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T05:30:00.000Z"
+}

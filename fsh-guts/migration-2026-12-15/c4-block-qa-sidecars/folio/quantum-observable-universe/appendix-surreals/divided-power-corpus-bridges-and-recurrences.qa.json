@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6cba382d0407",
+          "ts": "27f88275e06b",
+          "lean": "9f0a7d62cb04",
+          "lean_statement": "c6025e248133"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:45.216Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean/QOU/Core/DividedPowerCorpusBridgesAndRecurrences.lean:82-83: '(∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), scaled24DenExpected k ∣ 1925) ∧ (∀ n ∈ ([0, ..., 9] : List ℕ), oeisA301733 n ∣ 1925)' (scaled24DenExpected/oeisA301733 are literal tables, proved by decide) vs divided-power-corpus-bridges-and-recurrences.md:27 'every reduced denominator of $24^k z_k$ and of the unlogged moment sequence $M_n$ ($0 \\le n \\le 9$) divides $1925' ",
+        "notes": "divided_power_corpus_bridges_and_recurrences bundles items 1,2,4 faithfully (dpSeries ODEs, Ursell Z1..Z8, cleared Habiro jets), but item 3's localisation claim is stated about hard-coded denominator tables, not about the reduced denominators of 24^k z_k and M_n; the link (scaled24_z41_den_coprime_six, oeis_A301732_A301733_bridge) is proved in the library but not part of the ref'd statement."
+      },
+      {
+        "field_hash": {
+          "md": "6cba382d0407",
+          "ts": "27f88275e06b",
+          "lean": "486d2b784d95",
+          "lean_statement": "daede161cbd1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:21.352Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "Item 3 now states (scaledCumulant k).den | 1925 and (garoufalidisExpCoeff n).den | 1925, i.e. reduced denominators of 24^k z_k and of M_n computed by the moment recurrence (linked to garoufalidisMomentSeq), not literal tables; items 1, 2, 4 unchanged and faithful over any CommRing with DividedPowers. Narrative proof describes the same computation. Sorry-free, standard axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T01:25:21.352Z"
+}

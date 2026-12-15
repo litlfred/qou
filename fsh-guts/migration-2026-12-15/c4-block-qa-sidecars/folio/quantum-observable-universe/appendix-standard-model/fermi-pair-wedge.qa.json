@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bd2ded76f24f",
+          "ts": "16deafb739f3",
+          "lean": "a5e4e08918bb",
+          "lean_statement": "6e940ddded03"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:52.366Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1: fermi_diag_zero (l.42), fermi_ext (l.47). Item 2: card_colourColour/Iso/isoIso = 3/6/1 (l.62-65). Item 3: fermi_removes_charge_two (l.69): qWeight10(1/6) 3 3 = 2, 3 4 = 1, isoIso = {(3,4)}. Item 4: cubic_5bar = -30, cubic_wedge = 30, cubic_5 = 30, cubic_sym = 270 (l.93-103; checked by hand: 3(-64)+6(1)+216 = 30, plus diagonal 3(-64)+2(216) = 240 gives 270) and cubic_cancel_iff (l.106). Inputs (Fermi exchange, strand counts, cubic cancellation) are declared in Scope. Minor: the proof of items 2-4 is one sentence ('finite computations'); one line of the cubic arithmetic would help, but i"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:52.366Z"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "a4701c4c5dee",
+          "ts": "2a376bf2e4c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.726Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ]
+  },
+  "updated_at": "2026-11-28T22:55:41.726Z"
+}

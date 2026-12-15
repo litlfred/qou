@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "be5a62327885",
+          "ts": "97de2849ded0",
+          "lean": "1d3f6b10afab",
+          "lean_statement": "219f8b6e9797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:01.546Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New bundle QOU.MassTheory.Backing.MtowerQBase.mtower_q_base (real q>1): HasSum of (h/n) q^-(2m+1)n to 1/(n[n]_q) for n>=1, HasSum of q^-(2m+1) to 1/h, and q - 1/[2]_q = q^3/(q^2+1). The product-form paragraph after the items is outside the itemised claim."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:01.546Z"
+}

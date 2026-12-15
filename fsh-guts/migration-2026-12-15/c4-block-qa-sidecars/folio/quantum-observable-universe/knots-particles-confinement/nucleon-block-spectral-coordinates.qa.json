@@ -1,0 +1,45 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "02f7f0c1052f",
+          "ts": "4b31866da238",
+          "lean": "9077c64661f5",
+          "lean_statement": "8a7721e1dee9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-E",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:14.380Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Item 3 asserts 'tr_λ(x^k) = Σ_S M(j,|S|) ∏ P_k(c_a,d_a) ∏ u_a^k'. Lean nucleon-block-spectral-coordinates.lean:49-53 proves only 'blockTrace mult u B k = Σ_S mult S.card * ∏ chebP … * ∏ u a ^ k' where NucleonSpectralVariety.lean:115-117 defines blockTrace as that same sum with (B a ^ k).trace, for arbitrary 'mult', so item 3 is item 1 lifted through a definition; the identification with the Specht-module trace (Gelfand–Tsetlin splitting, Schur–Weyl spins 3/2,1/2) is not stated (file docstring :20-23 says so). Item 2's u_a = q^{w_a}, d_a = (-1)^{ℓ_a} for a braid word is reduced to generic list-product lemmas (:45-47) without the eigenvalue facts q, -q⁻¹. Items 1, 4, 5 are faithful and substantive (trace_jet_relation, coup_eq_M, linear_relation_A2 by decide).",
+        "notes": "Smallest fix: narrow item 3 (and items 4-5 accordingly) to 'define T_λ := Σ_S M(j,|S|)∏tr(B_a^k)∏u_a^k; then it depends only on (c_a,d_a)…', moving 'this is the trace on S^λ' to a cited remark; or formalise the Specht-module trace identity. Instantiate mult := fun r => M A r J in the Lean item 3 so M(j,r) is the coupling count, not arbitrary."
+      },
+      {
+        "field_hash": {
+          "md": "f1e669192b8c",
+          "ts": "ebe724aacf81",
+          "lean": "b824901bbdbb",
+          "lean_statement": "db6945ee77a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:50.658Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "nucleon_block_spectral_coordinates (nucleon-block-spectral-coordinates.lean:134-162): (1) trace_pow_eq_chebP with chebP P0=2,P1=c,Pk+2=cPk+1-dPk; (2) p3_word u=q^writhe and p21_word_det det=(-1)^length on explicit p21 matrices (p21Letter_inv shows negative letters are inverses); (3) nucleonBlockTrace = blockTrace with weights M A r J (couple of r twice-spins 1 and A-r twice-spins 3, matches M(j,r)) rewritten through chebP; (4) blockTrace_perm; (5) sum_J T_J * jetWeight i J = 0 for all i<A via nucleonBlockTrace_eq_sum, trace_jet_relation, coup_eq_M; A=2 relation follows (i=0, jetWeight = +-1/0 pattern) plus linear_relation_A2 on M. Specht-module identification is a remark marked not formalised. Proof explains mechanism (Cayley-Hamilton, divisibility by chi_1/2^A).",
+        "notes": "Minor: the count 'floor(A/2) such relations' is an index count, not formalised; Lean proves the relation for all i<A (the wrong-parity ones are trivially zero)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:38:50.658Z"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3244fc327762",
+          "ts": "682ccd6bd416"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:48:25.906Z",
+        "reviewed_sha": "f99dbc70291c40904a06b309ae4c3d156d4b82bf",
+        "evidence": "Cited result (provedIn forster1981 Thm. 17.14, Lean bean qou-vfmg exists). chi(S) = d chi(Y) - R_tot is Forster's 2g-2 = b + n(2g'-2) with chi = 2-2g (checked algebraically); hypotheses (non-constant holomorphic map of compact Riemann surfaces) match. The theorem number 17.14 could not be confirmed from an online copy of Forster (no readable TOC/text reachable); bib metadata DOI 10.1007/978-1-4612-5961-9 already CrossRef-verified. No Lean exists, none claimed."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:48:25.906Z"
+}

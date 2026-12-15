@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0705c75b8bb0",
+          "ts": "cad7a010ef8b",
+          "lean": "44eefbd21a63",
+          "lean_statement": "3571f69efc04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:09.220Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "divided_power_exp_log (QOU/Observations/DividedPowerExpLog.lean) states all four items over any CommRing with DividedPowers I and a,h in I: exp a * exp(-a)=1, the coefficient formula and q(1-q^-1)=q-1 for oneSubExpNeg = 1 - exp(-a), the cleared iff, d/dX exp = a exp and (1-hX) d/dX pdLog = h with pdLog_n=(n-1)! gamma_n(h); the narrative proof follows the same lemmas (exp_add, dpow_mul, mul_dpow, geometric telescoping). Checks sorry-free, standard axioms only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:53:09.220Z"
+}

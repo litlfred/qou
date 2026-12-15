@@ -1,0 +1,22 @@
+{
+  "label": null,
+  "criteria": {
+  "da-non-sequitur": [
+    {
+      "field_hash": {
+        "md": "74ba7067c547",
+        "ts": "0c30759b1c29"
+      },
+      "result": "pass",
+      "reviewer": {
+        "kind": "agent",
+        "id": "agent:narrative-proofs-D-2026-12-07",
+        "version": "v1"
+      },
+      "reviewed_at": "2026-12-07T14:53:27.000Z",
+      "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+      "notes": "New proof of the restated theorem: |phi(F_p)| > 1 makes phi(F_p) a non-unit of Z for p >= N, ring homs preserve units so F_p is a non-unit and differs from 1; exceptional set is {p < N}. Matches Lean motivic_perpetual_obstruction_frobenius with h_bound as hypothesis."
+    }
+  ]
+}
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "aee3ffbffd23",
+          "ts": "c45e77c95ae2",
+          "lean": "f8d9fbdcebe9",
+          "lean_statement": "190ae9846443"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:51:45.773Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.Mass.BorromeanWordForcing.minimal_pure_zeroLinking (QOU/MassTheory/BorromeanWordForcing.lean:490): conjunction of (1) reduced pure zero-linking B3 words of length <=5 are [], (2) length 6 => eval w = 1 or IsConj to eval borromean, (3) eval borromean != 1 -- exactly items 1-3 of the .md. Sorry-free: finite checks by decide +kernel over all words, conjugacy via Delta=s0 s1 s0 in Mathlib-style BraidGroup 2, non-triviality via integer Burau at t=-1 ([[13,8],[8,5]]), matching the narrative proof step for step. PureZeroLinking is a genuine strand/linking tracker, not a placeholder.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:51:45.773Z"
+}

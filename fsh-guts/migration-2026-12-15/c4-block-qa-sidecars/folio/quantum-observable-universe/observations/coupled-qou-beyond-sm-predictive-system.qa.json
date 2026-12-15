@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e96bbe4b0d42",
+          "ts": "85154db47b5d",
+          "lean": "0b4e646869b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T22:35:18.089Z",
+        "reviewed_sha": "51e0765a831be0b46fcefe96cf2e7f492f888f55",
+        "notes": "Verified exact 1-to-1 clause and proof-step equivalence between Parts 1-3 of thm:coupled-qou-beyond-sm-predictive-system / prf:coupled-qou-beyond-sm-predictive-system and Stage-T2 declarations h2_decoupling_cleared30_gauge_slope_shift, three_stage_gqw_telescoping_and_h2_shift, three_stage_weinberg_strict_monotonicity_in_LH2, coupled_yukawa_and_weinberg_dim5_threshold_algebra, isobaric_atomic_qbeta_decomposition, alpha_atomic_qalpha_decomposition, opposite_sign_atomic_boundary_dichotomy, polynomial_atomic_binding_superadditivity, tfsd_cube_sum_superadditivity_identity, tfsd_superadditive_and_lowers_neutral_qalpha, tfsd_strictly_increasing_and_lifts_neutral_qbeta, and coupled_beyond_sm_predictive_system_package in QOU/StandardModel/CoupledBeyondSmPredictiveSystem.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 R/C/Q/Float)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T22:35:18.089Z"
+}

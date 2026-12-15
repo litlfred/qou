@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5269749701a8",
+          "ts": "38505877eb48"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:59.203Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "tl_bratteli_walk (QStepIdentities.lean:329): items 1-3 and uniform bound p_down >= 1/[2]^2 behind item 4; a.s. step cited (mathlib2020, conditional Borel-Cantelli), bean qou-lkpr exists; old item 5 moved to rem. Axioms standard. Minor: the bundled theorem states item 1 only at t=[2] in an ordered field; walk_sum is the general lemma."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T15:36:59.203Z"
+}

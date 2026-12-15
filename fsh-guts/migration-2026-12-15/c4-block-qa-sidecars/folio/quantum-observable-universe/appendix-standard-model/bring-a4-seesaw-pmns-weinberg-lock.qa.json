@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "36d694d451be",
+          "ts": "7b66180d8b80",
+          "lean": "e3c21a8d2752",
+          "lean_statement": "34f7aaa6dad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot13-w6s6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T07:50:00.000Z",
+        "reviewed_sha": "7f7b1363081dff71abbe6411274cb7d8d89c9ac1",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:bring-a4-seesaw-pmns-weinberg-lock (and prf:bring-a4-seesaw-pmns-weinberg-lock) and the four conjuncts of QOU.StandardModel.BringA4SeesawPMNS.bring_a4_seesaw_pmns_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T07:50:00.000Z"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ea229b664d9e",
+          "ts": "475125e70383",
+          "lean": "48e03d9b4e40",
+          "lean_statement": "672c39b7c5b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:11.389Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement (K a field, σ_i²=hσ_i+1, braid relation, R_i(u)=(u−u⁻¹)σ_i+u⁻¹h, u,v∈K^×) matches baxter_ybe exactly (hu, hv, H0, H1, Hb; baxter def line 244; baxter_eq gives the uσ−u⁻¹σ⁻¹ form). Narrative proof expands both sides, cancels cubic and mixed terms, reduces squares by the quadratic, and checks the residual coefficient vanishes, which is what match_scalars/field_simp/ring do.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "0ddf12ad5605",
+          "ts": "a457f7e94440",
+          "lean": "48e03d9b4e40",
+          "lean_statement": "672c39b7c5b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14401",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:11.607Z",
+        "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
+        "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: the remark sentence 'These consequences are standard and are not formalised here' became '... are taken from the literature' (baxterised-hecke-ybe.md:15), original moved to a .ts authorNote. That sentence is about the transfer-matrix/Hamiltonian consequences outside the proposition, and still marks them as not proved here. Statement (field K, sigma_i^2 = h sigma_i + 1, braid relation, u,v nonzero, R0(u)R1(uv)R0(v) = R1(v)R0(uv)R1(u)) and proof (expand, braid + quadratic relations, scalar identity) unchanged and match QOU.TransferMatrixLie.baxter_ybe (lean/QOU/StandardModel/TransferMatrixLie.lean:262; hypotheses H0,H1,Hb,hu,hv; proof by expansion, match_scalars, field_simp, ring)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T21:12:11.607Z"
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "69797941bcb7",
+          "ts": "678900d6a4fc",
+          "lean": "2f7e654d093d",
+          "lean_statement": "73f42bf50ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:27.697Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.PhotonDiscussionChecks.bracket_lands_in_W (PhotonDiscussionChecks.lean:55) proves the bracket identity in any algebra with the H3 relations, V = sigma0(sigma1-h); nonzero clause in model_s1_sub_s0_ne_zero; sorry-free.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "76395791e4b1",
+          "ts": "bd681b6f9169",
+          "lean": "2f7e654d093d",
+          "lean_statement": "73f42bf50ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-14247",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:04:37.342Z",
+        "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
+        "evidence": "Identity = Core/PhotonDiscussionChecks.lean:55 bracket_lands_in_W (any R-algebra with HeckeH3Rel, V=vertex h a b = sigma0(sigma1-h)); sigma1-sigma0 != 0 = model_s1_sub_s0_ne_zero (:70, [Nontrivial R], read at T_e coordinate 1 as in the md). Hand-checked the expansion XY-YX = b-a+bab-aba as the proof states. 'W not closed under commutator' = HeckeH3Model.commutator_not_mem_F1 (HeckeH3Model.lean:138), stronger (not in span{1}+W). The removed Q(q) dimension paragraph now lives in prop:photon-lie-closure-trace-kernel (Lean). BCH remark is interpretive. Minor: 2026-12-03 authorNote still says the dimension statement is not in Lean; superseded by the 2026-12-14 note, harmless."
+      },
+      {
+        "field_hash": {
+          "md": "76395791e4b1",
+          "ts": "be064223ffaf",
+          "lean": "2f7e654d093d",
+          "lean_statement": "73f42bf50ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-14247",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:19:40.039Z",
+        "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
+        "evidence": "bracket_lands_in_W (Core/PhotonDiscussionChecks.lean:55), model_s1_sub_s0_ne_zero (:70), HeckeH3Model.commutator_not_mem_F1.",
+        "notes": "Only the .ts status note changed (pointer to the Lie-closure namespace's file) after the independent pass."
+      },
+      {
+        "field_hash": {
+          "md": "9261b66ba941",
+          "ts": "22d7bdb8589d",
+          "lean": "2f7e654d093d",
+          "lean_statement": "73f42bf50ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:55.869Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Change (line 11, remark after the proof): the Lean citation QOU.HeckeH3Model.commutator_not_mem_F1 (moved to .ts) was replaced by its mathematical reason: in the standard basis of H_3(q), sigma0 sigma1 - sigma1 sigma0 has coefficient -1 on sigma1 sigma0, while span{1} + W = span{1, sigma0, sigma1, sigma0 sigma1} (V = sigma0 sigma1 - h sigma0). Checked against lean/QOU/StandardModel/HeckeH3Model.lean:141-147, which compares coordinate 4 against c0 + c1 sigma0 + c2 sigma1 + c3 V. Statement, proof and lean.ref bracket_lands_in_W unchanged. Earlier pass carries over."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T21:14:55.869Z"
+}

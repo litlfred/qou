@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b065087f0fa4",
+          "ts": "cba6bba33292",
+          "lean": "9b0eb1909ddf",
+          "lean_statement": "828d0b884493"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:42.185Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Statement (commutative semiring with strong rank condition, Sym^3 of free rank-2 = degree-3 forms, dim 4; 2I_3 = n_u - n_d takes exactly 3,1,-1,-3, odd, injective) matches quadruplet_dim (via general finrank_homogeneousSubmodule = C(N+n-1,n), stars-and-bars through wdEquivSym, not a hardcoded table) plus twoI3_quartetPoint, twoI3_mem_ladder, twoI3_odd, twoI3_injOn in the same file; hypotheses [CommSemiring K] [StrongRankCondition K] match the .md. No sorry/axiom. Inline proof explains stars-and-bars and n_u + n_d = 3 => 2I_3 = 3 - 2n_d."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:42.185Z"
+}

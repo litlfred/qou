@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "583a7a69a5ca",
+          "ts": "fd5934815513",
+          "lean": "48e03d9b4e40",
+          "lean_statement": "672c39b7c5b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-i-p-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:39.385Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "Statement (ab^-1)^3 = a^2 b^2 a^-2 b^-2 under aba=bab is exactly vertex_cube_eq_commutator (TransferMatrixLie.lean:68), any group; the commutator reading [A01,A12] is vertex_cube_eq_commutatorElement (:122). Narrative D=aba conjugation argument is the Lean's route. Kohno paragraph is an unproved remark after the proof, not part of the statement."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:39.385Z"
+}

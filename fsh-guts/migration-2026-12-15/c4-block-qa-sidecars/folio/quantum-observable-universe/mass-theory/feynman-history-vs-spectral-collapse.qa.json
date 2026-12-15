@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "36b3d3297c4c",
+          "ts": "b41e470ef3eb",
+          "lean": "f482c2e7c09e",
+          "lean_statement": "4838d1357760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a2-feynman-t2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T13:53:13.359Z",
+        "notes": "Verified 1-to-1 equivalence between all 3 items of thm:feynman-history-vs-spectral-collapse / prf:feynman-history-vs-spectral-collapse and Stage-T2 package feynman_history_vs_spectral_collapse_package in QOU/MassTheory/FeynmanHistoryVsSpectralCollapse.lean (0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T13:53:13.359Z"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c53eb7ff1792",
+          "ts": "be021f1f8041",
+          "lean": "957a9f396854",
+          "lean_statement": "1953a90ec546"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:41.559Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.Braiding.ColourRelabel.swap01_eps_proportional_iff (lean/BraidKnotOctonion/ColourRelabel.lean:56): over a Field K with q ≠ 0, '(∃ c : K, swapT (eps q) = fun a b d => c * eps q a b d) ↔ q ^ 2 = 1'. Same hypotheses (field, q unit), same normalisation (eps q 0 1 2 = 1), same swap of colours 0,1 acting on all three slots. eps is the explicit q-antisymmetric vector, shown to be the singlet of Jimbo's braiding by R12_eps/R23_eps and singlet_unique (JimboGl3Singlet.lean). Both directions proved sorry-free by entry evaluation and fin_cases; the scalar -q⁻¹ is the witness of the reverse direction (swap01_eps_of_sq_eq_one, line 47) and is forced by the (0,1,2) entry. Narrative proof (prf:colour-relabel-singlet) is the same entry computation, explained.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:41.559Z"
+}

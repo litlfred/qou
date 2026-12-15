@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0b91398747c9",
+          "ts": "001540731181",
+          "lean": "693f5369c57b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:w9a1-lipkin-nogami",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:54:00.099Z",
+        "reviewed_sha": "00cdc0c931b9d7f35262191548cca2e38077da19",
+        "notes": "Verified 1-to-1 structural correspondence between Items 1-4 of thm:lipkin-nogami-shared-core-qbeta-qalpha / prf:lipkin-nogami-shared-core-qbeta-qalpha and QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.lipkin_nogami_isobaric_and_alpha_package (Stage T2, 0 sorry, 0 custom axioms)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:54:00.099Z"
+}

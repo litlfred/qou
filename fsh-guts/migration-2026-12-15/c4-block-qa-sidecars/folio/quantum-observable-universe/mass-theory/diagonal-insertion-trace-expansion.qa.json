@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f7fcb8bb9203",
+          "ts": "3890f153879d",
+          "lean": "dd8fdf9fd867",
+          "lean_statement": "bdf598262f7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:07:11.291Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Parts 1-2 are proved in DiagonalInsertionExpansionCommRing (Hecke quadratic, cleared trace, eps-jet of Delta, subset expansion, eps^(k+1) truncation). Part 3 is not: the c_k conversion is proved only to cubic order (hbar_jet_cubic_from_eps), and the c2/b3/b4 tables are bare rational defs (lookup table), with the 'canonical interleaved nucleon words' never defined or traced in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "e63aea8620f4",
+          "ts": "3890f153879d",
+          "lean": "dd8fdf9fd867",
+          "lean_statement": "bdf598262f7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T14:00:37.085Z",
+        "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
+        "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T14:00:37.085Z"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "741c35d49f7c",
+          "ts": "d3785a258215"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:11:39.256Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "severity": "major",
+        "evidence": "Class B scope mismatch (first review), recorded in the block's own 2026-11-28 note. lean.ref skew_poisson_integrates (Thesis/FormalGroups.lean:134) is the preprint's Thm 3.7, a related result with different hypotheses: it assumes a skew-symmetric Poisson bracket with Jacobi on the splay and strong multiplicativity as a global identity, whereas Prop 6.2.13 assumes an SPL1 object (Gröbner–Shirshov condition 6.2.4.1(a) and (6.2.7.1) on generators) and concludes D = TX/I ≅ Dist(H) as k-modules, weakly integrating star_1, and that D is the distribution bialgebra of a possibly non-commutative formal group. Hypotheses are not shown equivalent, so the Lean does not prove the md.",
+        "notes": "Fix options for the owner: restate Prop 6.2.13 with the Lean's hypotheses, or formalise SPL1 and the prop as stated; the existing note already says 'a related result, not this statement'."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T01:11:39.256Z"
+}

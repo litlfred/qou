@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "159eba54789e",
+          "ts": "0bfcb6c2361a",
+          "lean": "c05a815a1460",
+          "lean_statement": "3807acb02c3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:11:32.184Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine.birthday_axioms_underdetermine proves the two-valued beta on R* satisfies all six birthday axioms (zero, one, negation, sum bound, average bound, reals <= omega) and is not Conway's: beta 2 = 1 and omega (above every natural) has beta < omega. The old ref proved the average bound only. The limit-transfer discussion in the statement is commentary, not part of the italic claim."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:11:32.184Z"
+}

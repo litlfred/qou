@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "5ff75252cc33",
+          "ts": "a8b97d9c19fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.708Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5ff75252cc33",
+          "ts": "a8b97d9c19fe",
+          "lean": "73c33d6aea0a",
+          "lean_statement": "254ba83525c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:19.713Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1 = quark_iff_slotSubset (:95, decide +kernel over evenSubsets), slotSubset_injective (:82), slotSubset_mem_even (:79), card_quarkEven = 12 (:99), card_leptonEven = 4 (:102) (the four named singletons are not listed in Lean, but are forced by the count and correct: ∅, {3,4}, {3}^c, {4}^c). Item 2 = stateCharge_slotSubset (:117) with qWeight5_sixth (:106) giving y = (-1/3,-1/3,-1/3,1,0), and slotCharge_values (StrandSlotSeparatesGen1.lean:100) colour 1/3, colIso3 2/3, colIso4 -1/3, colCol -2/3, matching the .md's +2/3,-1/3,-2/3,+1/3 for colour∧3, colour∧4, colour∧colour, colour; degree-4 c"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:19.713Z"
+}

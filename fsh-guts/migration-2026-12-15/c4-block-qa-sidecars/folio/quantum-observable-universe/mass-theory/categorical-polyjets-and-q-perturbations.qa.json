@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9b072047ab7a",
+          "ts": "5fc71a942554",
+          "lean": "25225425cc3d",
+          "lean_statement": "d1913adefedb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:03:28.849Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New bundling theorem categorical_polyjets_and_q_perturbations proves all three parts: decimation/Euler intertwining and PolyJetCat composition law, Li_w eigenvalues, linear independence, arctan annihilation; Eisenstein/non-Eisenstein (incl. Bessel-Siegel), (1-4X)B^2=1, log/exp transcendence, remainder transfer over any ordered ring; eps=0 lift, q-Pochhammer, q-factorial eps^0/eps^1, q-Bessel eps^1 mode, little q-Jacobi eps^0..eps^2."
+      },
+      {
+        "field_hash": {
+          "md": "9b072047ab7a",
+          "ts": "5fc71a942554",
+          "lean": "4d0c2845a4b6",
+          "lean_statement": "2d0018a00820"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:15:38.413Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "categorical_polyjets_and_q_perturbations proves all three parts; the eps^1 q-Bessel coefficient is stated with factorials cleared (4 k! (nu+k)! [X^k] = -(-1)^k (k(k-1)+(nu+k)(nu+k-1))), equivalent to the narrative's quotient form; sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T20:15:38.413Z"
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a694ce46a528",
+          "ts": "38cece3a8e53",
+          "lean": "ba053161a765",
+          "lean_statement": "1f4a2370e0d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:41.438Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "stern_brocot_lawvere_cuts bundles all claims: braid relation, RL!=LR (nontrivial R), J^2=1, JLJ=R, q-braid relation and L_q L_q^adj = q*1 over any CommRing; nodeAt w N (= L w_0...w_{N-1}, checked by the step rules) has ad=bc+1, monotone/antitone brackets, width 1/(cd) <= 1/(N+1), and limitCut located. Same route as narrative (mediant step, c+d >= N+2); sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "e7025f55b43b",
+          "ts": "c43f73bdf201"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14399",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:13:49.924Z",
+        "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
+        "notes": "PR #14399 changed only the last sentence of the attribution paragraph at .md:37: 'are not formalised here' became 'lie outside the results of this section'; old wording kept as a .ts authorNote. The scope limit (uniqueness of the finite word, stabilisation of q-deformed limits for irrationals are not established) is still stated in words, and .md:37 still lists exactly what is established, matching stern_brocot_lawvere_cuts (lean/QOU/Observations/SternBrocotLawvereCuts.lean). Statement, proof and Lean unchanged; agreement carries over."
+      }
+    ]
+  },
+  "updated_at": "2026-12-14T21:13:49.924Z"
+}
