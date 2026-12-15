@@ -1,13 +1,13 @@
 ---
 # qou-jyqd
 title: convention-C audit skips _deprecated, but two deprecated producers are still named by content
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:36:56Z
-updated_at: 2026-12-15T01:51:00Z
+updated_at: 2026-12-15T12:03:56Z
 parent: qou-cdx1
 ---
 
@@ -243,3 +243,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8357, closed o
 Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
 The residue is tracked on qou-wgta. This bean's own open items were not verified closed, so its status is unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+## 2026-12-15: completed (milestone drain, round 2)
+The detector this bean added, `scripts/convention-c-deprecated-citation-audit.py`, is on main 12921188384. Today it reports 3 deprecated convention-C producers named by content (570 deprecated producers, 139 with a C shape). All 5 hits are CITATIONS, not dependencies: the integer-lp-gluon notes in categorical-neutron/proton-properties and gluon-stabiliser-ledger record the withdrawal; markov-trace-factorization's note records the corrected readout; qvalue-observation-table-data labels its rows as convention-C output. The live convention-C values in that table belong to qou-46ab / qou-bvk7.
