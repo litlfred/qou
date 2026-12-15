@@ -166,3 +166,5 @@ Re-measured all 162 against main 129211883 and the 124 PRs merged since 2026-12-
 
 ## 2026-12-15 12:40Z — G3 hand-off (32 hyperbolic-volume beans under b9cj) mapped by the library thread
 Folded into P5: qou-w3eg, qou-8mtd, qou-1vu3 (partly), qou-w61k. Adjacent: m015. Out of scope with notes: 27. Closed: 0 (no milestone merged yet).
+
+2026-12-15 lane riemann-surfaces-bring (thread "Build Riemann-surface and Bring Lean layer"): qou-bqt0 (a) Aut(S5) inner proved, PR #14642 handed to the merge steward.
