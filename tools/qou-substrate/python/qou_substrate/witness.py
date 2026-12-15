@@ -137,6 +137,9 @@ class WitnessBuilder:
     ):
         self.name = name
         self.engine = engine
+        # Declared serialisation precision (``set_output_dps``); None means
+        # the package OUTPUT_DPS. Bean qou-8zve.
+        self._output_dps: Optional[int] = None
         self.engine_version = engine_version or self._detect_version(engine)
         # `start_time` lets callers pre-stamp the duration baseline at
         # the *start* of an expensive computation, then construct the
@@ -285,6 +288,17 @@ class WitnessBuilder:
     def add_data(self, key: str, value: Any) -> "WitnessBuilder":
         """Attach arbitrary computation data."""
         self.data[key] = value
+        return self
+
+    def set_output_dps(self, dps: int) -> "WitnessBuilder":
+        """Declare the digits values are serialised at, when not ``OUTPUT_DPS``.
+
+        ``precisionMetadata.output_dps`` records this; ``compute_dps`` is read
+        from the live ``mp.mp.dps`` at build time. Bean qou-8zve: the block
+        used to copy the package defaults (70/60) even when a producer ran
+        ``set_compute_dps(95)`` and serialised at 85.
+        """
+        self._output_dps = int(dps)
         return self
 
     def add_caveat(self, text: str) -> "WitnessBuilder":
@@ -857,14 +871,17 @@ class WitnessBuilder:
         # Records the compute library's error floor so downstream
         # consumers know the truncation bound of every serialized value.
         try:
-            from qou_substrate.precision import (
-                COMPUTE_DPS, OUTPUT_DPS, PRECISION_GUARD,
-            )
+            from qou_substrate.precision import OUTPUT_DPS
+            import mpmath as _mpm
+            # The live working precision, not the package default: a producer
+            # that ran set_compute_dps(95) computed at 95 (bean qou-8zve).
+            _compute = int(_mpm.mp.dps)
+            _output = self._output_dps if self._output_dps is not None else OUTPUT_DPS
             witness["precisionMetadata"] = {
-                "compute_dps": COMPUTE_DPS,
-                "output_dps": OUTPUT_DPS,
-                "guard_digits": PRECISION_GUARD,
-                "truncation_bound": f"1e-{OUTPUT_DPS}",
+                "compute_dps": _compute,
+                "output_dps": _output,
+                "guard_digits": _compute - _output,
+                "truncation_bound": f"1e-{_output}",
             }
         except ImportError:
             pass
