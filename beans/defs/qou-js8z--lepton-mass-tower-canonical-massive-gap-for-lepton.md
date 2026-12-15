@@ -2,7 +2,7 @@
 # qou-js8z
 $schema: bean/1.0.0
 title: 'lepton-mass-tower-canonical: Massive gap for lepton_mass_ratio and figure_eight_reduction'
-status: todo
+status: in-progress
 pr: 8183
 type: task
 priority: normal
@@ -30,3 +30,7 @@ Grouped on theme card A (figure-eight volume and the volume conjecture) for the 
 ## Re-check 2026-12-15
 
 Re-check 2026-12-15: hecke_h3_figure_eight_reduction_noncomm proves the reduction; lepton-mass-tower-canonical.lean still uses a commutative-ring conjecture class and a True-typed declaration (plan P2).
+
+## Lean PR 2026-12-15
+
+PR #14787 (issue #14786), owner card "Do P1 and P2 as one Lean PR"; compiles with lean-direct, KG pass, strangler clean; handed to the merge steward. Completes on merge.
