@@ -1,14 +1,13 @@
 ---
 # qou-59x9
-$schema: bean/1.0.0
 title: 'GAP: prop:content-scaling-correspondence — BoxContent.lean has no theorem; the content ↦ m_j claim is unformalised'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T06:21:23Z
-updated_at: 2026-11-22T21:54:21Z
+updated_at: 2026-12-15T01:51:52Z
 parent: qou-10v9
 ---
 
@@ -33,3 +32,9 @@ Was in-progress with no bean update since 2026-09-04 and no main commit naming i
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Re-checked 2026-12-15 (theme card 'lean' option A). The gap this bean names, 'BoxContent.lean has no theorem', is closed on main a9aa42ae43: folio/quantum-observable-universe/lean/BraidKnotOctonion/BoxContent.lean now has 10 theorems that formalise the content ↦ weight question and refute the literal claim (boxContent_eq_content, top_content_not_weight, twoRow_all_weights_forces_two_zero, …). Compiled lean-direct with 0 sorry; #print axioms: [propext, Classical.choice, Quot.sound]. What the proposition should say instead is tracked on qou-kpx7 (owner's go).
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).
