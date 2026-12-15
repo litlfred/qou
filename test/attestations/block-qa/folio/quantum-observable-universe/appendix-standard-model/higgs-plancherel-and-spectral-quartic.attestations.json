@@ -22,6 +22,24 @@
         "reviewed_at": "2026-12-09T07:16:28.161Z",
         "reviewed_sha": "0d70ca3aa651d3c648b0412b58e7b1037a534d4d",
         "notes": "Verified 1-to-1 clause equivalence between thm:higgs-plancherel-and-spectral-quartic / prf:higgs-plancherel-and-spectral-quartic and QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package across all 4 [CommRing R] clauses ([3]_q - 3 = (q - q^-1)^2 + H_3 Plancherel sums, N_c=3 colour-triplet Tr_2^2 = 3 Tr_4, full-generation 7 Tr_4 - Tr_2^2 Cauchy SOS decomposition, and cleared [3]_q^2 - 9 = h_A^2 (6 + h_A^2) + 36 (2 lambda) v^2 = [3]_q^2 v^2)."
+      },
+      {
+        "field_hash": {
+          "md": "34ad6e33b702",
+          "ts": "46dec4e83324",
+          "lean": "b898c06390ca",
+          "lean_statement": "e271d1fabbf4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15037",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:49:22.446Z",
+        "reviewed_sha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
+        "evidence": "Only change in #15037: one prose link anchor #conj:electroweak-higgs-torus-link-triplet -> #ident:electroweak-higgs-torus-link-triplet in the hypotheses paragraph, plus the same id in uses[] and the KG node. Statement, proof and Lean unchanged; prior pass stands.",
+        "notes": "Re-review after PR #15037 (Identification relabel). Reviewer did not author #15037. Diff read from the PR's file list."
       }
     ]
   }
