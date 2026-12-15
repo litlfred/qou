@@ -90,3 +90,24 @@ All nine exploratory DVR levels from the Born–Oppenheimer probe lie inside the
 - Narrow the widths by making the grid finer where the C2 gap is largest, near R ≈ 1.5 and in [4, 8].
 - Certify the corrections themselves. The adiabatic integrals are polynomial-exponential once the eigenfunction bounds are in hand.
 - Then retire the exploratory Born–Oppenheimer probe and two_centre.py to fsh-guts, and repoint the correction probes at the certified curve.
+
+## Lean: the algebra under the certificates (2026-12-15)
+Owner, 17:30Z: "keep going", "len prove what you can". Five Core modules have been added. Each one is sorry-free and axiom-free, is checked with `scripts/lean-verify.sh`, is stated over an ordered commutative ring with no fractions and no `Matrix`, and is clean under the strangler ratchets.
+
+| Module | What it proves | Where the certificate uses it |
+|---|---|---|
+| [`Core/SpectralGapVarianceBounds.lean`](../../../folio/quantum-observable-universe/lean/QOU/Core/SpectralGapVarianceBounds.lean) | Variance identity. **Kato–Temple** in product form, (β − η)(η − l) ≤ q₂ − η² when no spectral point lies in (l, β). **Weinstein**: some point lies within the standard deviation. `kato_temple_window`: a window [η − t, η + t] ⊂ (α, β) finds the one allowed eigenvalue, and Temple bounds it. | C3 lower bounds |
+| [`Core/ConcaveChordEnvelope.lean`](../../../folio/quantum-observable-universe/lean/QOU/Core/ConcaveChordEnvelope.lean) | A minimum of affine functions is concave (the dilation argument for h = R²E_el). The chord through lower bounds lies below a concave function; the neighbouring chords, extended into a cell from either side, lie above it. | C2 envelopes |
+| [`Core/LDLNegativePivotSubspace.lean`](../../../folio/quantum-observable-universe/lean/QOU/Core/LDLNegativePivotSubspace.lean) | The negative pivots of a diagonalised form span a subspace on which the form is negative definite. | C3 upper bounds (Sylvester count) |
+| [`Core/MorseLevelLadder.lean`](../../../folio/quantum-observable-universe/lean/QOU/Core/MorseLevelLadder.lean) | The Morse ladder ε_k = (2k+1)(2ℓ − (2k+1)), its step 4(ℓ − 2k − 2), and its strict rise while 2k < ℓ. | C3 gap bound β |
+| [`Core/TwoBodyRecoilMass.lean`](../../../folio/quantum-observable-universe/lean/QOU/Core/TwoBodyRecoilMass.lean) | (2M+1)M − (2M−1)(M+1) = 1: the H + p reduced mass and the large-R nonadiabatic mass agree to order M⁻³. | nonadiabatic NA0 limit |
+
+What is **cited, not formalised**:
+- the spectral theorem (passing from an operator to its spectral measure);
+- the min–max principle (Reed–Simon IV, Thm XIII.1);
+- the exact Morse spectrum (Morse 1929);
+- the dilation identity for the two-centre Hamiltonian;
+- E_el ≥ −2;
+- the Lieb–Simon monotonicity.
+
+The numerical side of each certificate is the exact-rational Python, which the nonexact-compute ratchet now reports clean. The C3 lower bounds pick their trial vectors by exact inverse iteration, with no mpmath precision setting.

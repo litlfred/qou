@@ -127,24 +127,40 @@ def check_morse():
 
 
 # ---------- Kato-Temple -------------------------------------------------------------------------------------
-def band_solve(M, n, rhs):
-    """Solve M x = rhs for a symmetric banded mp matrix given as rows of dicts (upper part), LDL^T, no pivoting."""
-    L = [dict() for _ in range(n)]
+GRID = 2 ** 160
+
+
+def _g(x):
+    """Round to the 2^-160 grid: the factorisation below only chooses trial vectors, so it need not be exact."""
+    return F(round(x * GRID), GRID)
+
+
+def ldl(H, S, n, sigma):
+    """Banded LDL^T of H - sigma S on a 2^-160 grid (rows of dicts, upper part); returns (L, D).
+    Used only for inverse iteration; the inertia certificate is the exact C3.negatives."""
+    W = [dict() for _ in range(n)]
+    for i in range(n):
+        for j in set(H[i]) | set(S[i]):
+            W[i][j] = _g(H[i].get(j, 0) - sigma * S[i].get(j, 0))
+    L = [dict() for _ in range(n)]                 # L[i][k] for k < i
     D = [None] * n
-    W = [dict(M[i]) for i in range(n)]
     for k in range(n):
         d = W[k][k]
         D[k] = d
         row = {j: v for j, v in W[k].items() if j > k}
         for i, vi in row.items():
-            L[i][k] = vi / d
+            L[i][k] = _g(vi / d)
             for j, vj in row.items():
                 if j >= i:
-                    W[i][j] = W[i].get(j, 0) - vi / d * vj
+                    W[i][j] = _g(W[i].get(j, 0) - L[i][k] * vj)
+    return L, D
+
+
+def ldl_solve(L, D, n, rhs):
     y = list(rhs)
     for i in range(n):
         y[i] -= sum(l * y[k] for k, l in L[i].items())
-    x = [y[i] / D[i] for i in range(n)]
+    x = [_g(y[i] / D[i]) for i in range(n)]
     up = [dict() for _ in range(n)]
     for i in range(n):
         for k, l in L[i].items():
@@ -154,37 +170,33 @@ def band_solve(M, n, rhs):
     return x
 
 
-def inverse_iteration(H, S, n, shift, iters=8):
-    """Approximate eigenvector of H x = E S x near the shift (mpmath; only chooses the trial function)."""
-    q = lambda v: mp.mpf(v.numerator) / v.denominator
-    Mm = [{j: q(H[i][j]) - shift * q(S[i].get(j, F(0))) for j in H[i]} for i in range(n)]
-    Sm = [{j: q(v) for j, v in S[i].items()} for i in range(n)]
+def smul(S, n, x):
+    y = [F(0)] * n
+    for i in range(n):
+        for j, v in S[i].items():
+            y[i] += v * x[j]
+            if j != i:
+                y[j] += v * x[i]
+    return y
 
-    def smul(x):
-        y = [mp.mpf(0)] * n
-        for i in range(n):
-            for j, v in Sm[i].items():
-                y[i] += v * x[j]
-                if j != i:
-                    y[j] += v * x[i]
-        return y
-    x = [mp.mpf(1)] * n
+
+def inverse_iteration(H, S, n, shift, iters=6):
+    """Trial vector near the shift by exact inverse iteration, each iterate rounded to a 2^-64 grid
+    (any trial vector is valid; rounding only keeps the numbers short)."""
+    L, D = ldl(H, S, n, shift)
+    x = [F(1)] * n
     for _ in range(iters):
-        x = band_solve(Mm, n, smul(x))
+        x = ldl_solve(L, D, n, smul(S, n, x))
         m = max(abs(t) for t in x)
-        x = [t / m for t in x]
+        x = [F(round(t / m * 2 ** 64), 2 ** 64) for t in x]
     return x
 
 
-def ritz_vectors(N, shifts, which="lo", dps=40):
+def ritz_vectors(N, shifts, which="lo"):
     cells = C3.envelope(which)
     H, S, n = C3.assemble(cells, N)
     emap = C3.assemble.emap
-    mp.mp.dps = dps
-    vecs = []
-    for sh in shifts:
-        c = inverse_iteration(H, S, n, mp.mpf(sh.numerator) / sh.denominator)
-        vecs.append([F(int(mp.nint(t * 2 ** 100)), 2 ** 100) for t in c])
+    vecs = [inverse_iteration(H, S, n, sh) for sh in shifts]
     return cells, emap, vecs, (H, S, n)
 
 

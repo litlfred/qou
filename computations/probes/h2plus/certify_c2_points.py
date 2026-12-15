@@ -39,6 +39,10 @@ def grid():
         k0, k1 = int(lo * den), int(hi * den)
         pts += [F(k, den) for k in range(k0, k1)]
     pts.append(F(40))
+    # refinement (C4): halve the spacing where the bound states live, and tighten [4, 6]
+    for lo, hi, den in ((F(6, 5), F(4), 2000), (F(4), F(6), 400)):
+        k0, k1 = int(lo * den), int(hi * den)
+        pts += [F(k, den) for k in range(k0, k1)]
     return sorted(set(pts))
 
 
