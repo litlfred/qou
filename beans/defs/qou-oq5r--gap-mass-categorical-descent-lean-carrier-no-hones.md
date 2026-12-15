@@ -2,13 +2,13 @@
 # qou-oq5r
 $schema: bean/1.0.0
 title: 'GAP: mass_categorical_descent Lean carrier — no honest conditional fix exists. Flat B = B_desc + B_trans is refutable (qou-octr) and has NO upstream sub-hypotheses in the corpus: any conditional class collapses into a self-assuming projection (forbidden, §3b-cond item 5); a residual-split (B_res field + residual_vanishes) is the defined-residual laundering pattern. Honest dispositions: (a) demote prop:mass-categorical-descent to conjecture with a content-bearing carrier class (no instance, no projection theorem, §3b-tax) — requires prop→conj re-kind + uses[] cone audit in mass-theory; or (b) real formalization: additive carrier + linear binding functional + centre/exceptional-divisor decomposition, deriving additivity — a project, not a chip. Owner input useful on (a) vs (b). Found during q-NS post-SF4 session (PR #5019).'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-14T16:14:50Z
-updated_at: 2026-12-15T12:25:00Z
+updated_at: 2026-12-15T12:45:00Z
 parent: qou-v2om
 ---
 
@@ -30,3 +30,6 @@ Owner card tap 04:50:55Z "Build the real formalisation". Claimed by thread "Form
 
 ## 2026-12-15 — #14577 merged
 Steps 1–3 on main. Step 4 (H_{n+1}(q) splitting, file in /mnt/project-files/mass-descent-2026-12-15/step4/) awaits the owner card on strangler admission.
+
+## 2026-12-15 — closed
+Route (b) landed in #14577 (prop:mass-categorical-descent). Step 4 (Lean Hecke splitting) parked by owner card 12:42Z "Wait for a ring-level Hecke stack"; file in /mnt/project-files/mass-descent-2026-12-15/step4/, to land with bean qou-phir.

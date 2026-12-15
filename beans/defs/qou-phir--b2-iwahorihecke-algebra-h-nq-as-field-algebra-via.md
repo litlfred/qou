@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:21:38Z
-updated_at: 2026-12-15T01:36:03Z
+updated_at: 2026-12-15T12:45:00Z
 parent: qou-k4oq
 ---
 
@@ -1322,3 +1322,6 @@ Brick 3 is the one with real mathematical content; 1, 2 and 4 are plumbing over 
 
 
 2026-12-15 (batch-B drain thread): sl₃ faithfulness over any ring is DONE on PR #14505 (head 2f9a40b1fe, handed to merge steward). Sl3FaithfulAnyRing.jHom_eq_zero_iff_toA2 and a2Jimbo_injective hold over any CommRing with q·qi = 1, sorry-free, standard axioms. Route: Jimbo word support/top coefficient (Sl3TensorWord), sorted coset elements strictly shortest (PermColourCoset), easy half of Schensted (SchenstedFirstRow), Mirsky-sorted RSK family (Sl3RSKFamily), unitriangular block + Orzech against quotientBasis. No Specht-module theory needed. Once #14505 merges, this bean's sl₃ item is complete.
+
+## 2026-12-15 — waiting downstream file
+The Lean centre–cocentre splitting of H_{n+1}(q) (qou-oq5r step 4, /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) lands once this stack is over a ring (owner card 12:42Z "Wait for a ring-level Hecke stack"). It then turns the cited Hecke splitting in prop:mass-categorical-descent into a proof.
