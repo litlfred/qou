@@ -16,9 +16,9 @@ Laplacian (`oddDirac_sq`: the square of the odd Dirac operator is a Laplacian).
 * `odd_mass_sq`: if `D γ + γ D = 0`, `γ² = 1` and `m` commutes with `D` and `γ`, then
   `(D + mγ)² = D² + m²` (the cross terms cancel because `D` is odd).
 * `oddPropagator_mul`, `mul_oddPropagator`: if `u` is a unit with `↑u = D² + m²`, then
-  `(D + mγ)·u⁻¹` is a two-sided inverse of `D + mγ` (the Euclidean form: the inverse of a
-  positive massive Laplacian, i.e. the Yukawa Green function, gives the Dirac propagator).
-* `oddDirac_grading_sq`, `oddDirac_massive_sq`: the categorical instance on the odd Dirac
+  `(D + mγ)·u⁻¹` is a two-sided inverse of `D + mγ` (the Euclidean form: an inverse of the
+  massive Laplacian `D² + m²` gives the Dirac propagator; its existence is assumed, not proved).
+* `grading_sq`, `oddDirac_massive_sq`: the categorical instance on the odd Dirac
   operator of `MathlibExt.OddDirac`, where `D² = Δ₀ ⊕ Δ₁`.
 
 ## References

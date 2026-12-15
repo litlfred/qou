@@ -12,15 +12,16 @@ common `1s` orbital of scale `s`, around a nucleus of charge `Z`:
 
 where `J` is the Coulomb (Green-function) pairing of the two `1s` densities at unit scale.
 
-* `laplaceMoment k b = k! · b^(k+1)`: the radial moment `∫₀^∞ r^k e^{−r/b} dr`, written with
-  the reciprocal `b` of the exponent so that no division appears.
+* `OneSMoments`: the radial moments `M = ∫₀^∞ r^k e^{−ar} dr`, given by `a^(k+1) · M = k!`
+  (no division, no `1/2`).
 * `density_normalised`, `nuclear_moment`: the unit-scale `1s` density `ρ(r) = 4 r² e^{−2r}` has
-  total `1`, and `⟨1/r⟩ = 1`, when `2h = 1`.
+  total `1`, and `⟨1/r⟩ = 1`.
 * `pairMoment_mul_eight`: the pairing `J = ∬ ρ(r₁) ρ(r₂) / max(r₁, r₂)` (Newton's shell theorem
   for the spherical average of the Green function) is `5/8`: `8 J = 5`.
 * `helium_balance_min`: the minimum of `E(s)` is `−(2Z − J)² κ² / (8τ)`.
 * `helium_balance_hartree`: with `8J = 5` and the Hartree unit `E_h = κ²/(2τ)`,
   `256 · E_min = −(16Z − 5)² · E_h`, i.e. `E_min = −(Z − 5/16)² E_h` (`−729/256 E_h` at `Z = 2`).
+* `helium_balance_of_moments`: the same with `J` the pairing computed from the moments.
 
 **What is an input.** The two-electron energy functional itself: kinetic term the aether quantum
 pressure of each electron, attraction and repulsion the Green function of the same Laplacian
@@ -45,39 +46,51 @@ open QOU.Observations.RydbergContentLadder
 
 variable {K : Type*} [CommRing K]
 
-/-- The radial Laplace moment `∫₀^∞ r^k e^{−r/b} dr = k! · b^(k+1)`. -/
-def laplaceMoment (k : ℕ) (b : K) : K := (k.factorial : K) * b ^ (k + 1)
+/-- **Radial Laplace moments, without division.** `M` is the moment
+`∫₀^∞ r^k e^{−a r} dr` exactly when `a^(k+1) · M = k!`; the five moments used below are taken
+as data with these defining identities (`a = 2` for one density, `a = 4` for the product of two). -/
+structure OneSMoments (K : Type*) [CommRing K] where
+  /-- `∫ r e^{−2r}` -/
+  m1a2 : K
+  /-- `∫ r² e^{−2r}` -/
+  m2a2 : K
+  /-- `∫ r e^{−4r}` -/
+  m1a4 : K
+  /-- `∫ r² e^{−4r}` -/
+  m2a4 : K
+  /-- `∫ r³ e^{−4r}` -/
+  m3a4 : K
+  h1a2 : 2 ^ 2 * m1a2 = 1
+  h2a2 : 2 ^ 3 * m2a2 = 2
+  h1a4 : 4 ^ 2 * m1a4 = 1
+  h2a4 : 4 ^ 3 * m2a4 = 2
+  h3a4 : 4 ^ 4 * m3a4 = 6
 
-/-- The unit-scale `1s` density `4 r² e^{−2r}` has total `1` (here `h` is `1/2`). -/
-theorem density_normalised (h : K) (h2 : 2 * h = 1) : 4 * laplaceMoment 2 h = 1 := by
-  unfold laplaceMoment
-  norm_num [Nat.factorial]
-  linear_combination (4 * h ^ 2 + 2 * h + 1) * h2
+variable (M : OneSMoments K)
+
+/-- The unit-scale `1s` density `4 r² e^{−2r}` has total `1`. -/
+theorem density_normalised (h2 : IsUnit (2 : K)) : 4 * M.m2a2 = 1 := by
+  apply h2.mul_left_cancel
+  linear_combination M.h2a2
 
 /-- `⟨1/r⟩ = 4 ∫ r e^{−2r} dr = 1` at unit scale. -/
-theorem nuclear_moment (h : K) (h2 : 2 * h = 1) : 4 * laplaceMoment 1 h = 1 := by
-  unfold laplaceMoment
-  norm_num [Nat.factorial]
-  linear_combination (2 * h + 1) * h2
+theorem nuclear_moment : 4 * M.m1a2 = 1 := by
+  linear_combination M.h1a2
 
 /-- **The electron–electron pairing** at unit scale,
 `J = 2 ∫ ρ(R)/R dR − 2 ∫ ρ(R)/R · e^{−2R}(1 + 2R + 2R²) dR`,
 from the shell theorem and `∫₀^R ρ = 1 − e^{−2R}(1 + 2R + 2R²)`. The first integral is
-`4·M₁(1/2)`, the second `4·(M₁ + 2M₂ + 2M₃)(1/4)`. -/
-def pairMoment (h : K) : K :=
-  2 * (4 * laplaceMoment 1 h) -
-    2 * (4 * (laplaceMoment 1 (h ^ 2) + 2 * laplaceMoment 2 (h ^ 2) + 2 * laplaceMoment 3 (h ^ 2)))
+`4·M₁(a = 2)`, the second `4·(M₁ + 2M₂ + 2M₃)(a = 4)`. -/
+def pairMoment : K :=
+  2 * (4 * M.m1a2) - 2 * (4 * (M.m1a4 + 2 * M.m2a4 + 2 * M.m3a4))
 
-/-- **`J = 5/8`.** -/
-theorem pairMoment_mul_eight (h : K) (h2 : 2 * h = 1) : pairMoment h * 8 = 5 := by
-  unfold pairMoment laplaceMoment
-  norm_num [Nat.factorial]
-  -- with x = 2h: 16(x² − 1) − 4(x⁴ − 1) − 4(x⁶ − 1) − 3(x⁸ − 1) = 0
-  linear_combination
-    (16 * (1 + 2 * h) - 4 * (1 + 2 * h + (2 * h) ^ 2 + (2 * h) ^ 3)
-      - 4 * (1 + 2 * h + (2 * h) ^ 2 + (2 * h) ^ 3 + (2 * h) ^ 4 + (2 * h) ^ 5)
-      - 3 * (1 + 2 * h + (2 * h) ^ 2 + (2 * h) ^ 3 + (2 * h) ^ 4 + (2 * h) ^ 5 + (2 * h) ^ 6
-        + (2 * h) ^ 7)) * h2
+/-- **`J = 5/8`**, with the denominator cleared: `8 J = 5` when `2` is a unit. -/
+theorem pairMoment_mul_eight (h2 : IsUnit (2 : K)) : pairMoment M * 8 = 5 := by
+  have h16 : IsUnit (16 : K) := by
+    have := (h2.pow 4); norm_num at this; exact this
+  apply h16.mul_left_cancel
+  unfold pairMoment
+  linear_combination (256 : K) * M.h1a2 - 64 * M.h1a4 - 32 * M.h2a4 - 8 * M.h3a4
 
 /-- The two-electron scale functional `2τ/s² − (2Z − J)κ/s`. -/
 noncomputable def heliumEnergy (τ κ Z J s : K) : K := scaleEnergy (2 * τ) ((2 * Z - J) * κ) s
@@ -108,10 +121,12 @@ theorem helium_balance_hartree (τ κ Z J : K) (h2 : IsUnit (2 : K)) (hτ : IsUn
   rw [← hz]
   ring
 
-/-- **Ionisation of the balance.** Against the hydrogen-like ion (`−Z² E_h/2`), the two-electron
-balance at `J = 5/8` gives `256 · (E_ion − E_min) = ((16Z − 5)² − 128 Z²) · E_h`
-(`217/256 E_h` at `Z = 2`). Stated as the ring identity behind it. -/
-theorem helium_ionisation_numerator (Z : K) :
-    (16 * Z - 5) ^ 2 - 128 * Z ^ 2 = 128 * Z ^ 2 - 160 * Z + 25 := by ring
+/-- **Helium from the moments.** The balance with `J` the `1s` pairing of `OneSMoments`:
+`256 · E_min = −(16Z − 5)² E_h`. -/
+theorem helium_balance_of_moments (τ κ Z : K) (h2 : IsUnit (2 : K)) (hτ : IsUnit τ)
+    (hκ : IsUnit ((2 * Z - pairMoment M) * κ)) :
+    256 * heliumEnergy τ κ Z (pairMoment M) (2 * (2 * τ) * Ring.inverse ((2 * Z - pairMoment M) * κ)) =
+      -(16 * Z - 5) ^ 2 * (κ ^ 2 * Ring.inverse (2 * τ)) :=
+  helium_balance_hartree τ κ Z _ h2 hτ hκ (pairMoment_mul_eight M h2)
 
 end QOU.Observations.HeliumScaleBalance
