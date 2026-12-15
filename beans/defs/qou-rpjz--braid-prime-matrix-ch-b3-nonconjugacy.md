@@ -2,7 +2,7 @@
 # qou-rpjz
 $schema: bean/1.0.0
 title: 'Formalise ring-first the matrix specialisation and B3 non-conjugacy for the braid-prime tests'
-status: todo
+status: in-progress
 type: task
 parent: qou-rtxm
 priority: normal
@@ -27,3 +27,6 @@ Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — formalised ring-first (PR #14909, issue #14908)
+QOU/BraidsAndKnots/BraidPrimeTestsRingFirst.lean: hand-rolled M2 over a CommRing (no Matrix), cayley_hamilton, sq_of_trace_det, trace_conj, rho : B3 →* (M2 ℤ)ˣ, rho_braid37/41 (traces 40, 36), stern_brocot_not_conj. 0 sorry; axioms propext, Classical.choice, Quot.sound. lean.ref of rem:braid-prime-tests-interpretation. Ratchets clean, KG PASS. Complete when #14909 merges.
