@@ -27,7 +27,7 @@ $$
 $$
 *The remainder at depth $N$ in the brane-tower truncation decays exponentially.*
 
-## Refutation
+**Refutation**
 
 The traced volume of a single crossing factor $\sigma + d$ is its Markov trace, read off the second row of $T = \begin{pmatrix} h + d & 1 \\ 1 & d \end{pmatrix}$: $\hat V = z \cdot 1 + d$. Hence
 $$

@@ -29,7 +29,7 @@ $$
 
 *where $T^\vee = \sum_{i,j \in A^*} u_i^* (G^{-1})_{ij}\,b_j$ is the **:refterm[Frobenius dual]{#frobenius-dual-h3}** of $T$ on the active subspace.*
 
-## Sketch of Proof
+**Sketch of Proof**
 
 The proof has two parts.
 

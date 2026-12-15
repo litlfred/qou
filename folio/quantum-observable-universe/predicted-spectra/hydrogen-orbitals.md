@@ -4,9 +4,9 @@ Hydrogen couples an electron to a small Borromean :refterm[proton]{#categorical-
 
 ```tex
 \begin{tikzcd}[row sep=4em, column sep=5em]
-  & \underset{\text{\normalsize electron } e^- = \sigma_0\sigma_1\sigma_0}{\bigcirc\!\!\!\bigcirc}
+  & \underset{\text{electron } e^- = \sigma_0\sigma_1\sigma_0}{\bigcirc\!\!\!\bigcirc}
     \ar[d, "\oplus"', "\text{Hopf}", dashed] & \\
-  & \underset{\text{\normalsize small } \mathcal{B}_3}{\bullet}
+  & \underset{\text{small } \mathcal{B}_3}{\bullet}
     & \\
   & \underset{\text{proton (anchor)}}{\mathrm{Vol} \approx 7.328} &
 \end{tikzcd}

@@ -1,6 +1,6 @@
 The contact-geometric machinery of the QOU framework aligns structurally with the canonical quantum-gravity programmes (ADM, Ashtekar, Smolin–Rovelli LQG). The ADM 3+1 foliation reappears as the :refterm[contact affine chart]{#contact-affine-chart} $H = \ker \varTheta_A$ (the spatial slice), with the Reeb flow $\phi_t = \exp(t\xi)$ in the role of lapse-and-shift. The substantive differences are not which structures appear but where they live. QOU treats them as native categorical data, whereas canonical LQG bolts them onto a continuous background and recovers algebraic data as a regularisation patch.
 
-## Dictionary
+**Dictionary**
 
 | Canonical programme | QOU realisation |
 |---|---|
@@ -26,7 +26,7 @@ The contact-geometric machinery of the QOU framework aligns structurally with th
 | **LQC bounce & CCC** | Big Bang = $q\to1^+$; heat death = $q\to\infty$ |
 | **Discrete geometry** | Algebraic discreteness (finite Wedderburn blocks plus finite GS-filtration slices) |
 
-## Three structural advantages
+**Three structural advantages**
 
 The dictionary tightens around three points where QOU avoids known obstructions of the canonical programmes:
 
@@ -34,6 +34,6 @@ The dictionary tightens around three points where QOU avoids known obstructions 
 2. **No Barbero–Immirzi fudge factor.** The continuous Ashtekar connection uses $\gamma$ as a free parameter to match black-hole entropy. The corresponding parameter in QOU is the aether $q_0$, which is categorically extracted (unique extraction procedure) and observed at the energy scale of observation — not a tunable coupling constant.
 3. **Native self-duality.** Ashtekar's original formulation made the Hamiltonian constraint polynomial via complex self-duality, but required intractable "reality conditions". QOU recovers exact self-duality $\star_q F_\nabla = F_\nabla$ directly. The adelic product and continuous deformation select the real Lorentzian archimedean projection without auxiliary reality constraints.
 
-## Limitations of the claim
+**Limitations of the claim**
 
 It is not claimed that QOU derives LQG from first principles. Canonical loop quantum gravity is a self-contained research programme. Every structural ingredient that the canonical programmes introduce as a separate assumption appears in QOU as a derived output of the categorical aether plus Bring-curve constraint. The relevant categorical outputs depend on the OS reflection-positivity conjecture and the surreal mass-gap bound. Granting both, the comparison yields a structural equivalence at the level of the Hamiltonian-constraint reduction.

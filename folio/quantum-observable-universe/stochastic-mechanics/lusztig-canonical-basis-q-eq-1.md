@@ -16,7 +16,7 @@ $$
   \end{array}
 $$
 
-## The full limit-duality picture
+**The full limit-duality picture**
 
 | Limit | Categorical structure |
 |-------|----------------------|
@@ -27,12 +27,12 @@ $$
 
 This conjecture ties the Kashiwara limit to the bar involution via the decategorification functor: the Lusztig canonical basis at $q = 1$ is the bar-invariant Kazhdan–Lusztig basis of the group algebra. The Kashiwara crystal at $q \to 0$ is its quantum lift via canonical-basis-preserving deformation.
 
-## Connection to isospin and Type-B folding
+**Connection to isospin and Type-B folding**
 
 - The isospin $\mathbb{Z}/2$ swap acts on the Lusztig canonical basis as the sign character of the abelianised $S_n$. This provides a classical-limit picture of the canonical isospin.
 - Type-B folding provides the symmetric-crystal structure that descends to a bar-invariant Lusztig basis at $q = 1$. This closes the Cluster A (CPT) story at the decategorification level.
 
-## Diagnostics
+**Diagnostics**
 
 - **GB filtration**: KL polynomials are filtered by length $\ell(w)$, the same filtration as the Hecke algebra.
 - **Jet order**: evaluated at $q = 1$, the KL polynomials are integers (the canonical-basis multiplicities).

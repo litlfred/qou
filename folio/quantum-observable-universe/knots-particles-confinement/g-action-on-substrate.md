@@ -1,6 +1,6 @@
 The proposal is that the Frobenius–Hopf :refterm[aether]{#aether} $A$ in $\mathbf{Rep}(\mathrm{SU}_q(2))$ admits a unique $G$-equivariant structure under $G = \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$. This structure is governed by four constraints linking the categorical data to the electroweak sector. The constraints are intended to give the symmetric-channel Frobenius trace $\mathcal{N}_{\rm sym}(q) = \mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ in closed form. The closed form depends on how the trace composes across the hosts, which is not yet fixed (see below).
 
-### The four constraints
+**The four constraints**
 
 **Constraint (G-1) — $G$-isotypic decomposition.**
 The aether $A$ decomposes as a direct sum of $G$-isotypic components:
@@ -50,7 +50,7 @@ $$
 
 The idempotent factors through the monoidal unit: $e_H = \varrho_\Phi \circ \bigl(t^{-1}\varrho_\Phi^*\bigr)$ with $t = \mathrm{tr}_F(\varrho_\Phi^* \cdot \varrho_\Phi)$, and $\varrho_\Phi^* \cdot \varrho_\Phi = t \cdot \mathrm{id}_{\mathbf{1}}$. Cyclicity of the trace gives $\mathrm{tr}_F(e_H) = \mathrm{tr}_F(\mathrm{id}_{\mathbf{1}})$, which is $1$ for a unit-normalised cyclic trace. The value $[2]_q$ of (G-2) is the $q$-dimension of all of $A^{(H)}$, not the trace of its rank-one image.
 
-### The closed form for $\mathcal{N}_{\rm sym}(q)$
+**The closed form for $\mathcal{N}_{\rm sym}(q)$**
 
 Writing
 $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ as $\dim_q$ of the image of $e_{\rm sym}^{\rm EW}$ on $A^{(W^+)} \oplus A^{(W^-)} \oplus A^{(Z)}$ times $\dim_q(e_H \cdot A^{(H)})$, and then multiplying the per-host dimensions, is not justified, for two reasons.
@@ -87,7 +87,7 @@ taking $e_{\rm sym}^{\rm EW}$ to act as the identity on each host, as (G-2) assu
 
 The factor $1$ in both readings is (G-4): $e_H$ factors through $\mathbf{1}$ ([the Higgs vacuum-residual idempotent](#prop:higgs-vacuum-residual-idempotent)). The host labels $T(2,4)$ and $T(2,6)$ of (G-2) come from [the electroweak/Higgs torus-link identification](#conj:electroweak-higgs-torus-link-triplet), which is itself a conjecture. See [Table 2](#tbl:g-action-on-aether-table2-data).
 
-### The value on the strand-pair slots
+**The value on the strand-pair slots**
 
 Suppose the hosts of (G-1) are the strand pairs of the [Hoefsmit realisation](#thm:hoefsmit-ew-cell-content): $W$, $Z$ and $H$ act on the strand pairs $(1,2)$, $(3,4)$, $(5,6)$ of $V^{\otimes 6}$, with carriers $\sigma_1^4$, $\sigma_3^6$, $\sigma_5^8$. Call this hypothesis (H1). The labels $W$, $Z$, $H$ come from [the torus-link identification](#conj:electroweak-higgs-torus-link-triplet), so (H1) is conditional on that conjecture, and (G-1) as stated, a direct sum, does not imply it. Under (H1) and a choice of trace, stated in step 3, the value of $\mathcal{N}_{\rm sym}$ is forced:
 
@@ -104,7 +104,7 @@ $$
 
 This is none of readings (a) and (b) and differs from the slot value $[4]_q\,[6]_q$ above, which took (G-2) as given. Under (H1), (G-2) does not hold: the symmetric image of every carrier is the adjoint $V_1$, of $q$-dimension $[3]_q$ for each $k$, which is the adjoint of [Table 1](#tbl:g-action-on-aether-table1-data), and not $V_{k-1/2}$ of $q$-dimension $[2k]_q$. The idempotent $e_H = e^{-}(\sigma_5)$ is the alternating eigenprojector, whereas [the torus-link identification](#conj:electroweak-higgs-torus-link-triplet) places $H$ in the bar-even part $A_+$ of $\sigma_5^8$, a grading component rather than a spectral projector; the two descriptions are not reconciled.
 
-### The anchor value is not a host trace
+**The anchor value is not a host trace**
 
 The anchor value $\mathcal{N}_{\rm sym}(q_0) \approx 213.11$ is defined as $N_v / \prod_{k=2,3,4} [2k]_q^2/[2]_q$, with $N_v = v/(E_\times \mu_0)$. Since the electron [trefoil](#def:lepton-meson-torus-knot-dictionary) $T(2,3)$ has three crossings, $m_e = 3\,E_\times \mu_0$, so this $N_v$ is $v$ counted in crossings, $3v/m_e$. Writing it through the weak scale $v/m_p$ of [the torus-link identification](#conj:electroweak-higgs-torus-link-triplet) gives the identity
 

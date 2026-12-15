@@ -44,11 +44,11 @@ As $q \to 1$: $z \to \tfrac12$ and $h / \ln q \to 2$, so the ratio tends to $\tf
 
 *Exponential remainder.* Both truncations inhabit the spectral decomposition of the q-Hamiltonian along the Gröbner basis filtration of the free-neutron sector $K \subset H_3(q)$ at $q = q_0$. Under the exponential-remainder hypothesis, each finite-depth truncation $\mathfrak{Q}_\beta^{(N)}$ incurs an error bounded by $C(K) \cdot e^{-c(K) N}$, where $C, c > 0$ are structural constants. This remainder hypothesis does not repair a leading-order mismatch.
 
-## Reading
+**Reading**
 
 Under the corrected readout Form B at single wrap is the logarithm of a monomial: $V_{\mathrm{pp}}/V_{\mathrm{nn}} = q^4$ is the ratio of Markov traces $\mathrm{tr}(\sigma)/\mathrm{tr}(\sigma^{-1})$ with $\mathrm{tr}(1) = 1$. It has one archimedean step, $\ln q$, and the rest is algebraic. Form A and Form B, with the normalisations $E_0$ and $E_0/z$ as stated, are not the same observable: their ratio tends to $\tfrac14$.
 
-## Numerical evaluation
+**Numerical evaluation**
 
 Checked numerically at 50 decimal places:
 

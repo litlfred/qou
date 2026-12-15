@@ -6,7 +6,7 @@ $$
 
 *the :refterm[bar involution]{#bar-involution} $q \leftrightarrow q^{-1}$, $\sigma_i \leftrightarrow \sigma_i^{-1}$, the :refterm[Frobenius pairing]{#frobenius-pairing} $\langle\cdot,\cdot\rangle_F$, and the Markov trace $\mathrm{tr}_M$—is stated polymorphically in $R$. The specialization $R = \mathbb{C}$ with $q_0 \in \mathbb{C}$ and $\lvert q_0 \rvert > 1$ is admissible. The aether identities transfer verbatim, with $\lvert q \rvert > 1$ replacing the archimedean ordering $q > 1$ as the aether-level non-degeneracy condition.*
 
-## Significance
+**Significance**
 
 The proposition makes explicit that the framework's pre-Archimedean content is independent of the choice of $\mathrm{Im}(q)$. The current convention $q_0 \in \mathbb{R}$, $q_0 > 1$ is one valid specialization.
 

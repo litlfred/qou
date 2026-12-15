@@ -1,8 +1,8 @@
-## Methodology generalisation
+**Methodology generalisation**
 
 The same reduction applies to a closed braid $K \in B_n$ whose word factors as $\sigma_{i_1}^{k_1} \sigma_{i_2}^{k_2} \cdots$ with disjoint or commuting generator clusters. Each generator power $\sigma_i^{k}$ reduces via the recurrence $(a_k, b_k)$. One then reads the resulting linear combination off the $H_n(q)$ basis. For non-disjoint clusters (e.g., neutron $\sigma_1^6 \sigma_2^4 \sigma_1^{-1}$ with mixed signatures), the recurrence applies after the extra step $\sigma_i^{-1} = \sigma_i - h$ from the Hecke quadratic.
 
-## Categorical interpretation
+**Categorical interpretation**
 
 This proposition provides the direct categorical-mass anchor for the proton. The formula $\mathrm{tr}_M(\sigma_1^7\sigma_2^4)(q)$ evaluates the Frobenius integral on $H_3(q)$ applied to the canonical atomic-braid representative of the proton's GB-filtration normal form ([Atomic mass as Markov trace of the Gröbner–Shirshov normal form](#def:atomic-mass-gb-nf)). The axiomatic derivation makes the construction independent of any representation-theoretic parameterisation.
 
@@ -15,7 +15,7 @@ $$
 
 whose denominator is not $12 q^{10}$, so it is not $p(q)/(12 q^{10})$. Nor is it self- or anti-self-reciprocal: $\mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(1/q) \neq \pm\, \mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(q)$, as direct substitution of $1/q$ into the factored form shows. The polynomial symmetry therefore transfers to no statement about this trace. Both the Markov trace and a Plancherel-weighted trace expand as finite linear combinations of irreducible characters, with different weights ($y_\lambda$ Jones–Markov against $w_\lambda$ Plancherel), so they are different linear functionals on $H_3(q)$.
 
-## Evaluation at $q_0$ and the comparison with measurement
+**Evaluation at $q_0$ and the comparison with measurement**
 
 Substituting $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$ into the closed form and evaluating at the aether parameter $q_0$ gives
 

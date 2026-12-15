@@ -11,7 +11,7 @@
 
 The mirror here and the word reversal of [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity) are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words. With the mirror read as parity $P$, word reversal is time reversal $T$, and braid inversion is their composite $PT$.
 
-## The action
+**The action**
 
 For a braid word $\beta = \sigma_{i_1}^{\epsilon_1} \cdots
 \sigma_{i_\ell}^{\epsilon_\ell}$ in $B_n$, write $\beta^*$ for its mirror word:
@@ -26,7 +26,7 @@ On the writhe, this gives $w(\beta^*) = -w(\beta)$ — a sign flip on
 the bar-anti-symmetric writhe quantity classified in
 [`bar-involution-table3-data`](../braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data).
 
-## The mirror and the bar-involution
+**The mirror and the bar-involution**
 
 The bar-involution acts as both:
 
@@ -47,7 +47,7 @@ The former reading split bar into three factors:
 
 The mirror (this conjecture) is the first row. It fixes $q$, fixes color-sheet flavors, and fixes trace cyclicity; it only mirrors the diagram. It does not preserve the Markov trace at fixed $q$: it carries the trace at $q$ to the trace at $q^{-1}$ (see the last section), which is why the mass of an antiparticle is read at $q^{-1}$ ([antiparticle mass readout](#def:antiparticle-mass-readout)). At the letter level the bar-involution keeps both eigenlines (see the next section), so the factorisation bar $= P \cdot C \cdot T$ is not supported.
 
-## Structural invariants
+**Structural invariants**
 
 - **GB filtration level**: ℓ-dependent per-atom (the mirror preserves Coxeter
   length but flips signs of generators).
@@ -61,7 +61,7 @@ Writhe $w(K)$ (the observable that the mirror negates) is classified in
 [`bar-involution-table3-data`](../braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data)
 as bar-anti-symmetric, consistent: the bar-involution and the mirror both reverse every crossing.
 
-## Scope at the Hecke-letter level
+**Scope at the Hecke-letter level**
 
 **The mirror is a map on braid words, not on $H_n(q)$.** The conjecture defines the mirror by $\sigma_i \mapsto \sigma_i^{-1}$ with $q$ held fixed. On the braid group $B_n$ this is an involution. It does not descend to the Hecke algebra: an algebra map of $H_n(q)$ that is linear over the scalars and sends a generator to its inverse forces $2(q - q^{-1}) = 0$, so it exists only when $q^2 = 1$ in characteristic other than $2$. The reason is that $\sigma_i^{-1}$ satisfies the Hecke relation at the parameter $q^{-1}$, not at $q$.
 
@@ -75,18 +75,18 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 **Item 1 below.** Multiplying $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ by $\sigma_i^{-2}$ gives $(\sigma_i^{-1})^2 = (q^{-1} - q)\,\sigma_i^{-1} + 1$, which is the Hecke relation at $q^{-1}$. The quadratic at $q$ is therefore not preserved by the mirror with $q$ fixed.
 
-## The hypothesis in summary
+**The hypothesis in summary**
 
 The conjecture asserts an involution on braid-group elements, $\beta \mapsto \beta^*$ with $(\beta^*)^* = \beta$, sending each generator $\sigma_i$ to $\sigma_i^{-1}$, fixing $q$, and negating the writhe; it is parity, the word part of the [antiparticle](#def:antiparticle).
 
-## Consumers / downstream
+**Consumers / downstream**
 
 - The writhe-based chirality classification
   [Chirality factor $1 + w \cdot h$ from ribbon-twist framing (writhe $w$)](#prop:chirality-writhe-ribbon-derivation)
   gets a categorical home: chirality measures the mirror-anti-symmetric
   part of a knot, separately from C and from word reversal.
 
-## What remains open
+**What remains open**
 
 1. **Invariance of the Hecke quadratic under the mirror.** The earlier claim was
    that the quadratic $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ is invariant under the
@@ -96,14 +96,14 @@ The conjecture asserts an involution on braid-group elements, $\beta \mapsto \be
    [antiparticle](#def:antiparticle). At the letter level the
    eigenline profiles above do not yet match that reading.
 
-## Cross-references
+**Cross-references**
 
 - The sibling $\mathbb{Z}/2$ factors — charge conjugation and word reversal:
   [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../brings-surface/c-from-color-flavor-swap.md),
   [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](../mass-endomorphism/t-from-trace-cyclicity.md)
 - Bar-involution: [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) Tables 1-4
 
-## Refutation of trace preservation at fixed $q$
+**Refutation of trace preservation at fixed $q$**
 
 The mirror with $q$ held fixed does not preserve the Markov trace. The smallest counterexample is the one-letter braid $\sigma_0 \in B_2$: $\mathrm{tr}_M(\sigma_0) = z$ while $\mathrm{tr}_M(\sigma_0^{-1}) = z - (q - q^{-1})$, and the failure already occurs for a concrete trace on $H_2$.
 

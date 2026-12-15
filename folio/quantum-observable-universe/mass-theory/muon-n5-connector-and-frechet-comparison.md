@@ -2,7 +2,7 @@
 
 1. *Topological origin of the figure-eight carrier from the three-strand lepton words.* Although the standalone closure of $\beta_\mu = \sigma_0^4\sigma_1^{-1}$ is the torus link $T(2,4)$ rather than $4_1$, Item 1 shows in pure three-strand Artin braid algebra (prior to any ground ring or matrix representation) that the relative transition connector $\gamma_{\mu e} = \beta_\mu\beta_e^{-1}$ has four positive and four negative crossings (zero net writhe) and conjugates via $(\sigma_0^2)^{-1}(-)\sigma_0^2$ to the elementary hyperbolic step $V = \sigma_0\sigma_1^{-1}$ \cite{manin-marcolli2002}. Under the standard homomorphic representation $B_3 \to \mathrm{SL}(2, \mathbb{Z})$, $V$ maps to Arnold's cat matrix $\bigl(\begin{smallmatrix}2 & 1 \\ 1 & 1\end{smallmatrix}\bigr)$ (trace $3$), its quadratic propagator square $(\sigma_0^2)^{-1}\gamma_{\mu e}^2\sigma_0^2 = V^2 = W_{4_1}$ maps to $\bigl(\begin{smallmatrix}5 & 3 \\ 3 & 2\end{smallmatrix}\bigr)$ (trace $7$, closing to the figure-eight complement of hyperbolic volume $\mathrm{Vol}(4_1)$), and its cube $(\sigma_0^2)^{-1}\gamma_{\mu e}^3\sigma_0^2 = V^3 = W_{\mathrm{Bor}}$ maps to $\bigl(\begin{smallmatrix}13 & 8 \\ 8 & 5\end{smallmatrix}\bigr)$ (trace $18$, closing to the Borromean rings).
 
-## Closed-form Fréchet elasticity $J_{\mu,12}$ and the $11.99955$ counterterm match
+**Closed-form Fréchet elasticity $J_{\mu,12}$ and the $11.99955$ counterterm match**
 
 In the proton calibration identity $M_\mu(q)\,C_p(q) - K_{12} = m_p / m_e$ ($K_{12} = 12$), cancelling $h^2 + 4 = (q + q^{-1})^2$ via Item 2 expresses the canonical Borromean proton carrier in closed rational form as
 $$

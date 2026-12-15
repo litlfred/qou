@@ -12,7 +12,7 @@ $$
 $$
 eliminating external empirical $\alpha_{\mathrm{EM}}(M_Z)$ altogether while keeping the $\overline{\mathrm{MS}}$ running angle strictly distinct from Sirlin's on-shell boson-mass ratio $1 - M_W^2 / M_Z^2$ \cite{sirlin1980}.
 
-## Empirical comparison against PDG 2024, Hardy and Towner 2020, and FLAG 2024
+**Empirical comparison against PDG 2024, Hardy and Towner 2020, and FLAG 2024**
 
 At the proton-pinned modulus $q_0 \approx :val[ew_tri_q0_85dps]$ ($a^\star(q_0) \approx :val[ew_tri_a_star]$, $b^\star = 0$, $c^\star(q_0) \approx :val[ew_tri_c_star]$), comparison against the Particle Data Group \cite{pdg2024}, Hardy and Towner \cite{hardy-towner2020}, Marciano and Sirlin \cite{marciano-sirlin2006}, and the Flavour Lattice Averaging Group \cite{flag2024} yields:
 

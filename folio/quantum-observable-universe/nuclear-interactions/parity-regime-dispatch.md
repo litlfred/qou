@@ -6,7 +6,7 @@ The [sign identity](#thm:parity-regime-selection) is used to select one of three
 
 The comparison of $a$ against $b$ is fixed: $a - b = (q^2-1)\bigl(3(q^2+1)^2 - 2q^2\bigr)/(4q^3) > 0$ for $q > 1$, so $|b| > |a|$.
 
-## Empirical comparison
+**Empirical comparison**
 
 The values below are the ones the corpus derives under the current framework (two-term Lagrangian trace, photon $1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$, electron $\sigma_0\sigma_1\sigma_0$).
 
