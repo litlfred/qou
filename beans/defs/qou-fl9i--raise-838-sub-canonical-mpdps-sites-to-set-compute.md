@@ -352,3 +352,6 @@ Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites
 
 ## 2026-12-15 — batch 2 (PR #14968, issue #14967); batch 1 merged (#14920)
 16 more scripts 50 → 70 dps, witnesses regenerated; accepted where every rewritten witness agrees with the committed one to 40 significant digits (metadata and sub-1e-40 residuals excepted). 24 of 40 left out: failures/timeouts, and stale witnesses whose values moved for non-precision reasons (oscillator_ladder, composite_qbeta_error_ablation, quantum_pressure_stability, asymmetry_pairing_residual, gg_binding_mass_chart): those need a separate staleness review before any dps change. Next batches: the same rule on computations/ outside probes/.
+
+## 2026-12-15 — batch 3 (PR #14991, issue #14990)
+19 scripts outside probes/ raised 50 → 70 dps, 7 witnesses regenerated, same 40-digit rule. Across batches 2–3, 34 scripts were refused because a rerun moved real values (stale witnesses, not precision): listed with the first differing field in /mnt/project-files/milestone-drain-2026-12-15/precision-stale-witnesses.txt. Notable: computations/derivation_chain_validator.py now reports passed: False (rc=2), and cross_check_trM_wenzl_lr_1ppb value_a moved 0.575 → 0.152. Those need a staleness review before any dps change.
