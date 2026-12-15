@@ -53,16 +53,23 @@ export default paper({
     "Particles are braids, which interact on Bring's surface of genus four, and a mass is the " +
     "Jones--Markov trace of a braid in the Iwahori--Hecke algebra $H_n(q)$, computed " +
     "exactly over $\\mathbb{Q}(q)$ and set beside experiment only at the end.  " +
+    "Results come in exact closed form, most often a rational number or a rational function " +
+    "of $q$, and are evaluated numerically only when they meet a measurement.  Each prediction is a " +
+    "self-contained module whose exact computation runs on an ordinary desktop computer.  " +
     "The shape of the Standard Model follows from five strands: colour on three and the " +
     "weak force on two, one generation as the sixteen even states, hypercharges forced by " +
     "anomaly cancellation, and $27$ interaction terms matching the Standard Model with " +
     "massive neutrinos; the inputs these steps rest on are named in the text.  " +
     "With three measured calibrations and one fitted whole number (the $12$ in the proton " +
-    "identity that fixes $q$), the tau-to-electron mass " +
+    "identity that fixes $q$ at $q_0 \\approx 1.10998$), the tau-to-electron mass " +
     "ratio is derived within its experimental error bar; the fine-structure constant, the " +
     "electroweak scale, the electron's magnetic anomaly $\\alpha/2\\pi$ and nuclear binding " +
     "energies across the chart of nuclides follow " +
-    "conditionally on named premises.  Negative results are reported beside them: the $12$ is " +
+    "conditionally on named premises.  For the fine-structure constant the conjectured form is " +
+    "the two-loop fixed-point equation " +
+    "$\\alpha^{-1} = q[9]_q[10]_q + \\tfrac{2}{3\\pi} + \\alpha H_q(1 - h^2\\alpha) + c_2\\alpha^2$ " +
+    "on Bring's surface, with $h = q - q^{-1}$, $H_q$ the Habiro norm and $c_2$ a weight-three " +
+    "Bloch defect; the index $9$ and the prefactor $q$ in it are chosen, not derived.  Negative results are reported beside them: the $12$ is " +
     "not yet derived, and giving each lepton the hyperbolic volume of its braid caps the tau " +
     "far below its measured mass.  Every agreement and every gap is reported as " +
     "calculated, and the results are formalised in Lean 4 alongside the text.",
