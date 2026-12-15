@@ -229,3 +229,5 @@ C3 B done: exact rational reading-3 LP lands, all three preregistered rules pass
 Fock-Slater site-sum arm scored (PR #14730, stacked on #14648, qou-pj0t): loses to arm_4 on B/Q_α/Q_β, mirrors
 0.603 → 0.372 MeV; combined wiring card posted in the thread (rec. A: keep arm_4, re-derive bulk first). C2 B card
 posted (rec. exact probe of arm_4's half-space surface energy first; #14626 already covers the plain missing-bond limit).
+
+- 2026-12-15 13:29Z manager heartbeat (round 2): open beans 2507 → 2226 (round-1 close 2338; −112 in round 2). Policy from 13:08Z: siblings post owner cards in their own threads (sibling auto mode refuses relayed taps). Unposted: figures cards (3). New owner taps since 12:57Z: Hecke block migration A, gerbe→Čech A, LP stability A (result: not LP-stable for all q>1, fails at q=2, holds at 11/10).
