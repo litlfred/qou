@@ -240,3 +240,18 @@ For any trial response y, 2⟨y, f⟩ − ⟨y, (H − λ₀)y⟩ is a lower bou
 The exploratory probe values at R = 2 (W_∥ = 0.0866773, W_⊥/R² = 0.0188967) lie inside.
 
 **C5.3 is now complete at the three points.** Every correction term (adiabatic, nonadiabatic ∥ and ⊥, mass–velocity, Darwin) is proved for the exact electronic state. C5.4 is next: run these certificates on a grid in R, and turn them into certified bounds on the corrected rovibrational levels. That needs either many more points or a certified interpolation, such as Lipschitz bounds in R from the same resolvent estimates.
+
+## C5.4 design: corrections bounded on whole cells of R (owner card 2026-12-15: "Prove R-Lipschitz bounds, sparse grid")
+The owner chose derivative bounds and a sparse grid over a dense brute-force grid. The plan below is a sharper form of the same idea. On each cell [R₀, R₁], the trial state is a polynomial in s = R − R_c, Chebyshev-interpolated from about 8 node trials with one exponent a per cell. Every certificate of C5.1–C5.3 is then rerun with s as a variable, so each bound holds for every R in the cell at once. A separate Lipschitz constant is not needed, because the s-dependence is explicit.
+
+- **Residual.** N(s) = Σ s^k N_k. By the triangle inequality in L², ‖N(s)‖ ≤ Σ (h/2)^k ‖N_k‖, and each ‖N_k‖ is one log integral.
+- **Gap.** f_ij is non-increasing in p and non-decreasing in R (the radial form has +2Rξ). For fixed β, p(R) = R√(−β/2) grows with R, so f(p(R), R) ≤ f(p(R₀), R₁). One separation certificate at (p(R₀), R₁) covers the whole cell.
+- **Expectations and responses** become polynomials in s with interval coefficients. Responses are Chebyshev-interpolated in the same way.
+- **Levels.** On each C3 cell, ΔU = E_ad + E_MV + E_D gets an enclosure. The nonadiabatic masses enter as cell-wise bounds on the coefficient of the kinetic form, which is monotone in that coefficient. Then the C3 Ritz upper bounds and Temple lower bounds are rerun for the corrected radial operator. Cells are fine where the v ≤ 2 states live (R ∈ [1.2, 3.5]) and coarse elsewhere, where only valid bounds are needed.
+
+**C5.4a (done): closed-form log moments.** This makes the above affordable: a C5.1 log integral took about 2 minutes, and there will be thousands. [`certified_logmoments.py`](../../../computations/probes/h2plus/certified_logmoments.py) shows that m_n(b) = ∫₁^∞ xⁿ e^{−b(x−1)} ln((x+1)/(x−1)) dx is an exact rational combination of ln 2, Ê = e^{2b}E₁(2b) and γ + ln b.
+- The two pieces come from Γ′(j+1) = j!(H_j − γ) and a recurrence for ∫₂^∞ u^j e^{−bu} ln u.
+- Ê is enclosed by consecutive convergents of its Stieltjes continued fraction (cited: Abramowitz–Stegun 5.1.22). γ + ln b = Ein(2b) − E₁(2b) − ln 2, with Ein enclosed by its alternating series.
+- Only m₋₁ = ∫ e^{−b(x−1)}L/x is left as a special integral. It is enclosed once per b by the C5.1 Taylor models.
+
+All cancellation now happens in exact rationals. Enclosure widths fall from about 10⁻²⁷ to about 10⁻⁴⁹, and each integral after the per-b constants is a dot product. At b = 14/5 the new routine agrees with the old one on every test polynomial.
