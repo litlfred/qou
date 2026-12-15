@@ -14,5 +14,6 @@ export default proposition({
       date: "2026-12-03",
       body: "Owner card 2026-12-03 (\"All three\", proposal docs/proposals/2026-12-03-exposition-rework-formal-groups-pilot-wave.md, move 2). Lean: `QOU.PhotonDiscussionChecks.bracket_lands_in_W`, `model_s1_sub_s0_ne_zero` (sorry-free, lean-direct exit 0). The dimension statement (closure of dimension 5, not containing 1) is an exact sympy computation over Q(q) (`computations/probes/photon_lie_closure_probe.py`) and is not in Lean.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): QOU.HeckeH3Model.commutator_not_mem_F1" },
   ],
 });

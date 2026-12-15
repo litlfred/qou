@@ -56,19 +56,13 @@ namespace QOU.BraidKnot.ConfinementNFPartial
 
 open QOU.BraidKnot
 
-/-- Strong duality for the certified optimal pair (Schrijver Cor. 7.1g).  A projection
-of the hypothesis `[HasFiniteLPDuality lp]`. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, Cor. 7.1g
-theorem strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
-    lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=
-  HasFiniteLPDuality.theorem_3_via_class lp
+-- `strong_duality` restated the hypothesis `HasFiniteLPDuality.dualityGapZero` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `HasFiniteLPDuality.dualityGapZero`.
 
-/-- Theorem 3 of the partial proof: the duality gap of the operator-selection LP is
-zero at its certified optimum.  Conditional on `[HasFiniteLPDuality lp]`. -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986, Cor. 7.1g
-theorem theorem_3_strong_duality (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
-    lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=
-  strong_duality lp
+-- `theorem_3_strong_duality` restated the hypothesis `HasFiniteLPDuality.dualityGapZero` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `HasFiniteLPDuality.dualityGapZero`.
 
 /-- Complementary slackness (Schrijver §7.9): at the certified optimum a constraint
 with positive shadow price is tight.  Proved from feasibility and zero gap. -/
@@ -153,8 +147,8 @@ theorem theorem_2_shift_decomposition_of_zero_gap
   have h0 : deltaResid = 0 := abs_nonpos_iff.mp (hgap ▸ hresid)
   exact ⟨h0, by rw [hdecomp, h0, add_zero]⟩
 
-/-- Part 3 with the gap of a library LP at its certified optimal pair, which
-`strong_duality` sets to zero. -/
+/-- Part 3 with the gap of a library LP at its certified optimal pair, which the
+hypothesis field `HasFiniteLPDuality.dualityGapZero` sets to zero. -/
 theorem theorem_2_shift_decomposition_of_lpDuality
     (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp]
     (shift alphaShift deltaStruct deltaResid : ℝ)
@@ -162,7 +156,7 @@ theorem theorem_2_shift_decomposition_of_lpDuality
     (hresid : |deltaResid| ≤ lp.duality_gap hyp.x hyp.y₀ hyp.w) :
     shift = alphaShift + deltaStruct :=
   (theorem_2_shift_decomposition_of_zero_gap shift alphaShift deltaStruct deltaResid _
-    hdecomp hresid (strong_duality lp)).2
+    hdecomp hresid hyp.dualityGapZero).2
 
 /-- The hypotheses of `theorem_2_shift_decomposition_of_zero_gap` are satisfiable with a
 non-zero shift, so the theorem is not vacuous. -/

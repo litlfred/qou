@@ -42,11 +42,4 @@ integral, together with the location of the minimum of $\mathrm{Cl}_2$
 $(2\pi/N)\log\langle K \rangle_N$ between two envelopes with the same limit.
 $\square$
 
-The proof is formalised in Lean without `sorry`. The algebraic part is stated over
-the Habiro ring (for $4_1$); only the limit uses the real numbers, and that part sits in the
-transcendental layer of the formalisation (`FigureEightVolumeSqueeze`,
-`BorromeanVolume`). Two points of scope. The Lean statements are about the Habiro
-element and the explicit positive sums; that these equal the coloured Jones
-invariants at $\zeta_N$ is Habiro's cyclotomic expansion \cite{habiro2008}
-(for $B_3$ together with a sign check), cited and not itself formalised. No
-statement about the transcendence of the volumes is made.
+The algebraic part of the proof takes place in the Habiro ring (for $4_1$); only the limit uses the real numbers. Two points of scope. The theorem is about the Habiro element and the explicit positive sums; that these equal the coloured Jones invariants at $\zeta_N$ is Habiro's cyclotomic expansion \cite{habiro2008} (for $B_3$ together with a sign check), which is cited. No statement about the transcendence of the volumes is made.

@@ -12,4 +12,7 @@ export default proposition({
   ],
   proofs: ["prf:categorical-q-connection-unique"],
   tags: ["uniqueness", "q-connection"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"; it is the subject of the [gauge-inheritance conjecture](#conj:categorical-q-connection-gauge-inheritance)\" (forward link; the conjecture links back to the connection.)" },
+  ],
 });

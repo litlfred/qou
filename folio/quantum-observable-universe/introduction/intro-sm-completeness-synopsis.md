@@ -17,7 +17,7 @@ Why only these? Every two-port step is a $2 \times 2$ matrix. A $2 \times 2$ mat
 
 **What is still open.** One sector is not settled: closed braids with zero net writhe, which no Standard Model gauge field can see (Row 36). Either no such states exist below the second-doublet scale, and the Standard Model is complete at low energy, or some survive as gauge-silent neutral knots. That choice is [the completeness question](#conj:physics-sm-completeness-against-qou), with its two branches.
 
-The [operator ledger tables](#prose:sm-operator-ledger-tables) in the Standard Model appendix give each row's index, its algebraic mechanism, its physical reading and its status. Their last table, linking each family to a braid relation, a tetrahedral operation and a transfer channel, is an interpretive dictionary ([row–channel dictionary](#rem:gqou-row-channel-dictionary)), not a proved correspondence.
+The [operator ledger tables](#prose:sm-operator-comparison-tables) in the Standard Model appendix give each row's index, its algebraic mechanism, its physical reading and its status. Their last table, linking each family to a braid relation, a tetrahedral operation and a transfer channel, is an interpretive dictionary ([row–channel dictionary](#rem:gqou-row-channel-dictionary)), not a proved correspondence.
 
 ## Propositions, Theorems, and Conjectures on Standard Model Completeness and Realization
 

@@ -14,4 +14,4 @@ and the two factors commute. If $\lambda^2 - a\lambda - 1$ were a unit, $\lambda
 
 *Step 2.* The second root of $X^2 - aX - 1$ is $a - q = -q^{-1}$, since $X^2 - aX - 1 = (X - q)(X - (a - q))$ by $q(a - q) = -1$. Every eigenvalue is a root, so the spectrum lies in $\{q, -q^{-1}\}$. Conversely each root $\mu$ is an eigenvalue: by Step 3 for $\mu$, $(\beta - \mu)(\beta + \mu^{-1}) = 0$, and $\beta + \mu^{-1} \neq 0$ because $\beta$ is not a scalar, so $\beta - \mu$ is a zero divisor and not invertible.
 
-Only the passage from "not a unit" to "zero" uses that $R$ is a field; Steps 1 and 3 and the inclusion of the roots in the spectrum are identities over any commutative ring. Whether the qou braiding has a two-dimensional endomorphism algebra in the Hecke normalisation is the [braiding Hecke conjecture](#conj:braiding-eigenvalue-extraction-conjecture). $\square$
+Only the passage from "not a unit" to "zero" uses that $R$ is a field; Steps 1 and 3 and the inclusion of the roots in the spectrum are identities over any commutative ring. $\square$

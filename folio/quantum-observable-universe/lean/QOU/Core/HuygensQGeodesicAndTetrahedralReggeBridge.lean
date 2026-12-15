@@ -68,7 +68,7 @@ theorems establishing two structural bridges of the Quantum Observable Universe 
 -- Ref: [huygens1673] C. Huygens, Horologium Oscillatorium (1673), Pars II.
 -- Ref: [huygens1690] C. Huygens, Traité de la Lumière (1690), Ch. I.
 -- Ref: [arnold-gusein-zade-varchenko1988] V. I. Arnold, S. M. Gusein-Zade, A. N. Varchenko, Singularities of Differentiable Maps, Vol. I (1985).
--- Ref: [yekutieli2010] A. Yekutieli, Adv. Math. 225 (2010) 445–507.
+-- Ref: [yekutieli2010] A. Yekutieli, Central Extensions of Gerbes, Adv. Math. 225 (2010) 445–486.
 -- Ref: [regge1961] T. Regge, Nuovo Cimento 19 (1961) 558–571.
 -- Ref: [bring1786] E. S. Bring, Meletemata quaedam mathematica (1786).
 -- Ref: [mayer1949] M. Goeppert Mayer, Phys. Rev. 75 (1949) 1969–1970.

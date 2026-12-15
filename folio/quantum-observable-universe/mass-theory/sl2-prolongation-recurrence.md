@@ -2,7 +2,7 @@ Assume (P) that the prolonged Seiberg--Witten periods are the values
 $a_D^{(n)} = \varphi(B^n v_0)$ of a single $2\times 2$ prolongation operator $B$
 on the $W$-isotypic Hodge plane, for a fixed vector $v_0$ and period functional
 $\varphi$, over a range of $n$. (The $S_5$-Hodge count $H^1 = 2(W \otimes \mathrm{sgn})$,
-[sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading), makes this plane
+a sign-twisted module, makes this plane
 $2$-dimensional, and
 [A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)](#prop:prolonged-periods-fixed-depth)
 supplies (P) for $n \le 4$ only.) Then the kernel of the recurrence is

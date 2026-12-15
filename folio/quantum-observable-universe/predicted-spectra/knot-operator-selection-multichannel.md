@@ -18,7 +18,7 @@ $$
   \bigr).
 $$
 
-Several channels contribute at once because the sum has more than one nonzero term. The labelling of each irrep $\lambda$ by a torus knot $\tau(r,s)$ through the knot eigenbasis, which produces the words $\beta(\tau_\lambda)$, is a modelling assignment and is not proved. None of this is formalised in Lean.
+Several channels contribute at once because the sum has more than one nonzero term. The labelling of each irrep $\lambda$ by a torus knot $\tau(r,s)$ through the knot eigenbasis, which produces the words $\beta(\tau_\lambda)$, is a modelling assignment and is not proved.
 
 ## Multi-channel interpretation
 

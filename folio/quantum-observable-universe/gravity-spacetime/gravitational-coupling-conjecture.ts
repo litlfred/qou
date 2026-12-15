@@ -19,6 +19,7 @@ export default conjecture({
   ],
   cites: ["fefferman1976", "lee1986", "graham1987", "cap-gover2006"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): The statement of 2026-11-29 asked for" },
     {
       kind: "note",
       date: "2026-11-29",

@@ -27,8 +27,4 @@ export default prose({
         "`HeckeTemperleyLieb/JonesNormalisation.lean` (`trace_sigma_sq_conventionD`, `hopf_link`). " +
         "The only number not in $\\mathbb{Q}(q)$ is $q_0$, substituted in the last step and labelled as the proton pin.",
     },
-  ],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/intro-worked-miniature-0.svg", blockIndex: 0, hash: "8e415acdda82" },
-  ],
-});
+  ],});

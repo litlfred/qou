@@ -989,6 +989,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wigner 1960: Unreasonable effectiveness ───────────────────
   { id: "wigner1960" },
+  { id: "wigner1939" },
 
   // ── Margolus & Levitin 1998: Quantum speed limit ─────────────
   { id: "margolus1998" },
@@ -1783,6 +1784,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kerman1961" },
   { id: "strutinsky1967" },
   { id: "bohr-wheeler1939" },
+  { id: "hasse-myers1988" },
+  { id: "jackson1999" },
   { id: "nilsson1955" },
   { id: "zauner-verstraete2016" },
   { id: "viro2001" },
@@ -4287,6 +4290,22 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "banica-vergnioux2008-growth-estimates" },
   { id: "kyed2008-l2-betti-coamenable" },
   { id: "lindemann1882" },
+  { id: "lieb-narnhofer1975" },
+  { id: "petrache-serfaty2017" },
+  { id: "coldwell-horsfall-maradudin1960" },
+  { id: "brio-wu1988" },
+  { id: "luck-schick1999" },
+  { id: "menasco1984" },
+  { id: "dariano-perinotti2014" },
+  { id: "raynal2017" },
+  { id: "hattori-takesue1991" },
+  { id: "boykett2003" },
+  { id: "takahashi-satsuma1990" },
+  { id: "hatayama-kuniba-okado-takagi-yamada2000" },
+  { id: "bialynicki-birula1994" },
+  { id: "dimolfetta-brachet-debbasch2014" },
+  { id: "hamburger1921" },
+  { id: "morishita2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
