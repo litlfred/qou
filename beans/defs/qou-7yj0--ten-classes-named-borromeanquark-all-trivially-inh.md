@@ -1,6 +1,5 @@
 ---
 # qou-7yj0
-$schema: bean/1.0.0
 title: 'Ten classes named BorromeanQuark, all trivially inhabited: conditional-on-conjecture is decorative'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T12:32:32Z
-updated_at: 2026-11-29T10:24:59Z
+updated_at: 2026-12-15T11:56:10Z
 parent: qou-5p7n
 ---
 
@@ -257,3 +256,5 @@ Was in-progress with no bean update since 2026-09-04 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-15 12:10Z drain manager, re-measured on main 129211883: 2 of 10 `class BorromeanQuark` declarations left: QOU/Confinement/neutron_qvalue_symbolic.lean:59 and QOU/Core/ShellTransitionKnot.lean:70 (MassTheory/BorromeanQuark.lean now only mentions the old class in a comment).
