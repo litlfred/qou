@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-26T14:28:50Z
-updated_at: 2026-11-27T14:18:30Z
+updated_at: 2026-12-15T12:11:10Z
 parent: qou-9nnz
 ---
 
@@ -503,3 +503,6 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8332, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-26: "beans(qou-epxx): the g1 run completed and REFUTED my own prediction -- zero numbers moved"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-15: state on main (milestone drain, round 2)
+Both source fixes are on main (PR #7457, be07fbd97f), so nothing is left to drain as a pure precision increase. The remaining work is a re-run that moves numbers, not precision. Re-running `computations/probes/bn_minus_bp_brane_tower_parity_probe.py` on main 1292118838 (243 s) does write q0_proton with full digits, but it also changes the exact rational coefficients (for example "1": "1/2" -> "10", "2": "3/8" -> "-3/8") and FAILS its own assertion `n3_reproduces_proved_closed_forms_and_canonical_bar_odd`. The witness was not committed. Its committed copy is dated 2026-07-18; atom-vhyp-bar-trace-test's is dated 2026-06-22 and is self-stale (scriptHash e0fae8252fd6 vs live 26d245ee9ab2). Both re-runs move to the re-run card (card R, convention-D group).
