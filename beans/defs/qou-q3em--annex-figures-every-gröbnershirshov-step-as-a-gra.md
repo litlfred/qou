@@ -2,7 +2,7 @@
 # qou-q3em
 $schema: bean/1.0.0
 title: 'Annex figures: every Gröbner–Shirshov step as a graph move, one worked example'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -19,3 +19,7 @@ Report: /mnt/project-files/braid-graph-rewrites-2026-11-29/report.md (thread 'Ex
 ## Drain note 2026-12-15
 
 Figure drawn: sim:gs-graph-moves + sympy mirror + snapshot fig:gs-graph-moves, PR #14593 (issue #14592), handed to the merge steward. Placement card posted to the owner (annex recommended); no insertion until the owner picks. (thread "Draw the nine paper figures".)
+
+## Summary of Changes
+
+sim:gs-graph-moves and fig:gs-graph-moves (PR #14593); figure inserted in Annex F after the GS glossary entry (PR #14811, merged 2026-12-15T15:05Z, owner card "Annex, after the GS glossary").
