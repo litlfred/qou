@@ -1,14 +1,14 @@
 ---
 # qou-sfms
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
-status: completed
+status: in-progress
 type: task
 priority: high
 tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T06:25:00Z
+updated_at: 2026-12-15T11:53:43Z
 parent: qou-swrm
 ---
 
@@ -104,3 +104,5 @@ Reconciled: 3 completed (e9hg, ldcp earlier; iqjk today). Tooling PR #14562 (qou
 - #14573 (q re-point) merged; q0lp completed.
 - Vacuous Lean batch 1: PR #14575 handed to the steward (head c28f8be13fb4). Batches 2–4 (gydc's 27 projections) continue under owner card "Fix all 30 in batches now".
 - 2026-12-15T05:20Z figures sibling: 8 of 9 figure beans completed and merged (v3bp 14531, hmv1 14539, ds3f 14541, tuig 14548, 9gxz 14550, 2foe 14558 site only, 96jx 14564, sptw 14566). o0lc remains in-progress: its generator is in open PR #14290; insertion needs that PR merged and the owner's go.
+
+- 2026-12-15 11:58Z round 2 reopened (owner 11:51Z "drain milestone back log with idle siblings", 11:52Z "tell siblings to keep workign"). 1,859 free todo beans in 12 batches: /mnt/project-files/milestone-drain-2026-12-15/. Manager takes conjectures-transcendental (410).
