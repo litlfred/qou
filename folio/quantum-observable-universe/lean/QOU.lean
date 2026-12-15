@@ -405,6 +405,7 @@ import MathlibExt.H4VertexEnergy
 import MathlibExt.HbarQCanonical
 import MathlibExt.HochschildChainComplexAndHKR
 import MathlibExt.HochschildCochainCupAndGerstenhaber
+import MathlibExt.HochschildSeparableVanishing
 import MathlibExt.HurwitzBessel
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
 import MathlibExt.LaurentTwoValuation
