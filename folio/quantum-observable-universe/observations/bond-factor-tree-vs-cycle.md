@@ -6,7 +6,7 @@ $$\mathrm{tr}\big(x \cdot v^{-1}\sigma_n v\big) = z\,\mathrm{tr}(x), \qquad \mat
 
 *(2) Cycle bonds. If moreover $\sigma_0^2 = (q - q^{-1})\sigma_0 + 1$, then on the path $\sigma_0\sigma_1$ the bond $\sigma_0$, which joins two strands that are already connected, has*
 $$\mathrm{tr}(\sigma_0\sigma_1\sigma_0) - z\,\mathrm{tr}(\sigma_0\sigma_1) = -z\,(z - q)(z + q^{-1}).$$
-*At the corpus Markov parameter $z = q^3/(q^2+1)$ this defect is nonzero for every $q$ with $q \neq 0$ and $q^4 + q^2 + 1 \neq 0$, in particular for every real $q > 0$.*
+*Over a ring without zero divisors, at the corpus Markov parameter $(q^2+1)\,z = q^3$, this defect is nonzero whenever $z \neq 0$, $q \neq 0$ and $q^4 + q^2 + 1 \neq 0$, in particular for every real $q > 0$.*
 
 *(3) Cycles of every length. If $\sigma_m^2 = (q - q^{-1})\sigma_m + 1$ for every $m$, and the generators satisfy the braid relations $\sigma_{m+1}\sigma_m\sigma_{m+1} = \sigma_m\sigma_{m+1}\sigma_m$ and $\sigma_m\sigma_k = \sigma_k\sigma_m$ for $|m - k| \geq 2$, take on $t + 2$ strands the path $P = \sigma_0\sigma_1\cdots\sigma_t$ and the bond $C = v^{-1}\sigma_t v$, $v = \sigma_{t-1}\cdots\sigma_0$, from the first strand to the last, which closes a cycle of length $t + 2$. Then*
 $$\mathrm{tr}(P\,C) - z\,\mathrm{tr}(P) = -\,\bar z^{\,t}\,(z - q)(z + q^{-1}).$$
