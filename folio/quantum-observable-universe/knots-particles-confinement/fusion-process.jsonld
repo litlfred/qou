@@ -27,7 +27,7 @@
   "defines": [
     "fusion-process"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.FusionProcessBlock.Process.isRearrangement",
+  "leanRef": "qou:QOU.Interactions.FusionProcessBlock.Process.isRearrangement",
   "text": "fusion-process.md",
   "leanSource": "fusion-process.lean",
   "provenance": "authored"

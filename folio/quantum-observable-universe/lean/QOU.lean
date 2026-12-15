@@ -2288,6 +2288,7 @@ import QOU.Nuclear.PauliKineticSymmetryShape
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
+import QOU.Nuclear.V23GapOrder
 import QOU.Nuclear.VertexAverageIdentities
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.WeightShiftZeroTrace
@@ -3610,6 +3611,7 @@ import QOU.Transcendental.Nuclear.UnitaryLineNoEnergy
 import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
 import QOU.Transcendental.Nuclear.WeylLevelLaw
 import QOU.Transcendental.Nuclear.WindingGFTransform
+import QOU.Transcendental.Nuclear.V23GapOrder
 import QOU.Transcendental.Observations.BraneTowerResolvent
 import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
 import QOU.Transcendental.Observations.ConjecturesReal

@@ -92,8 +92,10 @@ export default chapter({
         "brings-intrinsic-resolution",
         "briggs-klein-chart",
         "brings-smoothness",
+        "bring-tessellation-at-branch-point-figure",
         "colour-ratio-mobius-matrix",
         "approach-to-exceptional-divisor",
+        "knot-in-exceptional-divisor-figure",
         "thurston-relaxation",
       ],
     }),
@@ -199,6 +201,7 @@ export default chapter({
       label: "sec:bring-harmonics-sunset-orbifolds",
       blocks: [
         "bring-harmonics-sunset-orbifolds-intro",
+        "bar-involution-geometric-kac-sunada",
         "bring-isospectrality-question",
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
@@ -223,7 +226,6 @@ export default chapter({
       blocks: [
         "cohomological-embedding-chebyshev-genus-intro",
         "photon-stopping-depth",
-        "borromean-photon-factorisations",
         "cohomological-embedding",
         "cohomological-embedding-table1-data",
         "cohomological-embedding-proof",

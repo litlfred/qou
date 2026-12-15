@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/murphy-basis",
+    "path": "folio/quantum-observable-universe/braids-and-knots/murphy-basis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0237d495b324",
+          "ts": "d3a08b3db730",
+          "lean": "6b4dab184d72",
+          "lean_statement": "4d1c8234a752"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14416",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T22:32:36.701Z",
+        "reviewed_sha": "c8562f420eb369a54caf47ce815ed777fa26c6d5",
+        "evidence": "Independent review at head c8562f420 (reviewer is not the PR author). Hypotheses: R commutative, q a unit = [CommRing K], [Invertible q]. Elements: m_st = T*_{d(s)} x_lambda T_{d(t)} = MurphySpanning.mStar, with t^lambda row-superstandard (TableauPerm.refTab) and d(t) = TableauPerm.dOf (smul_refTab); * fixes each T_i (HeckeStarRing.hstar_sigma). Conclusion: R-basis indexed by pairs of standard tableaux of partitions = MurphyBasis.murphyBasis over MurphyIndex (n+1); IwahoriHecke K q n is H_{n+1}, noted in authorNotes. Proof: Step 1 = MurphySpanningRight.xComp_mul_Tw_mem_spanStd_sup (3.12, 3.13, Cor. 3.8, dominance induction, no invertibility); Step 2 = garnir_mem_idealAbove via GarnirCompositionSort.exists_garnirMatch, CompositionIdeal.exists_xComp_swap, GarnirShape.garnirShape_lexGt (the only use of invertible q, as the narrative says); Step 3 = left_mem, rowStd_mem and Lemma 3.9 (CompositionDoubleCoset.mul_xComp_mul_mem) inside mul_xComp_mul_mem_spanMurphy, lex induction ending at the one-column shape (xComp_column = 1, spanMurphy_eq_top); independence = linearIndependent_murphyStarFamily (Robinson-Schensted count, OrzechProperty / Vasconcelos). The earlier route mismatch in Step 3 (PR comment 7716016153) is fixed. No cited premise is claimed as proved; no sorry or axiom in the diff.",
+        "notes": "First review found Step 3 did not follow the Lean (Lemma 3.9 unmentioned); fixed in c8562f420. Lean not rebuilt by the reviewer; validation leanok rests on the author's lean-direct run."
+      }
+    ]
+  }
+}

@@ -3305,7 +3305,7 @@
       "definition": "The **neutrino** corresponds to the unknot $K_{0_1}$.",
       "notation": "neutrino-knot",
       "scopeNote": "Defined at def:neutrino-knot (definition) in \"Predicted Particle Spectra\", section \"Fundamental fermions\"; Lean: qou:QOU.StandardModel.Particles.neutrinoWord.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/neutrino-knot.md#def:neutrino-knot",
+      "source": "folio/quantum-observable-universe/mass-theory/neutrino-knot.md#def:neutrino-knot",
       "status": "authored"
     },
     {
@@ -4034,7 +4034,7 @@
       "definition": "The configuration space $\\mathrm{Conf}_N(U)$ of $N$ knot states in $U$ consists of the assignments of a site and a state to each of $N$ knots, $(U \\times S)^N$, taken up to permutation of the knots. The traced fugacity is $z = \\mathrm{tr}_M\\bigl(\\sum_{s \\in S} b_s\\bigr) = \\sum_s \\mathrm{tr}_M(b_s)$, and the partition function on $\\mathrm{Conf}_N(U)$ is the divided power $$ Z_q(U) = \\gamma_N\\bigl(|U|\\, z\\bigr), \\qquad N!\\; Z_q(U) = \\sum_{c \\,\\in\\, (U \\times S)^N} \\;\\prod_{i=1}^{N} \\mathrm{tr}_M\\bigl(b_{c_i}\\bigr). $$ The **quantum pressure** on $\\partial U$ is $$ P_q(U) = -\\,\\frac{\\partial F_q}{\\partial V_q}\\bigg|_{T_q}, $$ where $F_q = -T_q \\ln Z_q$ is the quantum free energy and $\\partial/\\partial V_q$ is the derivative in the site count of the real extension $x \\mapsto -T_q\\bigl(N \\ln x + \\ln \\gamma_N(z)\\bigr)$, which agrees with $F_q$ at every positive site count. At the ring level the volume step is the division-free identity $|U|^N\\, Z_q(U') = |U'|^N\\, Z_q(U)$.",
       "notation": "quantum-pressure",
       "scopeNote": "Defined at def:quantum-pressure (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy, temperature, pressure, and fibre knot volume\"; Lean: qou:QOU.Information.QuantumPressureWellFormed.partitionZ.",
-      "source": "folio/quantum-observable-universe/information-theory/quantum-pressure.md#def:quantum-pressure",
+      "source": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.md#def:quantum-pressure",
       "status": "authored"
     },
     {
@@ -4088,7 +4088,7 @@
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe, and let $\\mathcal{S} \\to M$ be the state bundle with Reeb bundle $S^3 \\to \\mathcal{S}_p$ at each brane point $p$. The **quantum volume** of a region $U \\subset M$ is $$ V_q(U) = \\int_U \\mathrm{Vol}_{S^3}(\\mathcal{S}_p)\\; \\epsilon_q(p), $$ where $\\epsilon_q$ is the categorical volume form on $\\Lambda^2 V$.",
       "notation": "quantum-volume",
       "scopeNote": "Defined at def:quantum-volume (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy, temperature, pressure, and fibre knot volume\"; Lean: qou:QOU.Information.quantumVolume.",
-      "source": "folio/quantum-observable-universe/information-theory/quantum-volume.md#def:quantum-volume",
+      "source": "folio/quantum-observable-universe/fluid-dynamics/quantum-volume.md#def:quantum-volume",
       "status": "authored"
     },
     {
