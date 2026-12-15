@@ -19,8 +19,10 @@ The owner tapped *"Publish result, Lean and prose"* at 13:08:43Z. This note reco
 - `CategoricalProton.lpStable_at_zD` and `CategoricalNeutron.lpStable_at_zD` restate the result in the block siblings.
 - `borromean_lpStable_zD_iff` (any ordered commutative ring, ring-first hypotheses $q\,q_i = 1$, $z(q^2+1) = q^3$): for $q > 1$, stable $\iff$ `sigmaPoly q ≤ 0`. Each channel is cleared by an explicit `linear_combination` certificate.
 - `sigmaPoly_nonpos_of_le`: the stable set is an initial segment (via $s = q^2 - 1$).
+- `sigmaPoly_neg_of_lt`: strictly below such a point `sigmaPoly` is negative, so it has at most one root above 1.
 - `borromean_lpStable_zD_range`: stable for $1 < q \le 31/20$, unstable for $q \ge 311/200$.
-- So stability holds exactly on $1 < q \le q^*$; this is proved, not just sampled.
+- The sibling theorems state the iff, the initial-segment and at-most-one-root lemmas over every ordered commutative ring (so over ℝ), and the two bounds over ℚ.
+- So stability holds exactly on $1 < q \le q^*$; this is proved, not just sampled. The one step not in Lean is the existence of the real root $q^*$ between the two bounds, which is the intermediate value theorem.
 
 **Basis.** `gramMatrix` is invariant under swapping the two length-2 words, so the product-orientation convention does not affect the result.
 

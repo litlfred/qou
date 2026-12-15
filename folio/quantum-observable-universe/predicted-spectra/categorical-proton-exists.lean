@@ -60,22 +60,26 @@ theorem CategoricalProton.exists_in_hecke {R : Type*} [CommRing R] (q : Rˣ) :
       BorromeanNF.eval s1 s2 v = (s1 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A))) ^ 3 :=
   BorromeanNF.borromean_word_well_defined ((q : R) - ↑q⁻¹)
 
-/-- **LP stability at `z_D = q³/(q²+1)`, settled for every `q > 1`.** The proton is the
-    Borromean element. With `h = q − q⁻¹` it is LP-stable exactly when `sigmaPoly q ≤ 0`; the
-    stable `q > 1` form an initial segment; it is stable for `1 < q ≤ 31/20` and unstable for
-    `q ≥ 311/200`. See `QOU/MassTheory/BorromeanLPStability.lean`. -/
+/-- **LP stability at `z_D = q³/(q²+1)`, settled for every `q > 1`.** The proton is the Borromean
+    element. Over any ordered commutative ring (so over `ℝ`), with `q·qi = 1`, `z(q²+1) = q³` and
+    `h = q − qi`, it is LP-stable exactly when `sigmaPoly q ≤ 0`, the stable `q > 1` form an
+    initial segment, and `sigmaPoly` has at most one root `q > 1`; over `ℚ`, it is stable for
+    `1 < q ≤ 31/20` and unstable for `q ≥ 311/200`. See `QOU/MassTheory/BorromeanLPStability.lean`. -/
 theorem CategoricalProton.lpStable_at_zD :
-    (∀ q : ℚ, 1 < q → (BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) ↔
-        BorromeanNF.sigmaPoly q ≤ 0)) ∧
-      (∀ q q' : ℚ, 1 < q' → q' ≤ q → BorromeanNF.sigmaPoly q ≤ 0 →
-        BorromeanNF.sigmaPoly q' ≤ 0) ∧
+    (∀ {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q qi z : R),
+        1 < q → q * qi = 1 → z * (q ^ 2 + 1) = q ^ 3 →
+        (BorromeanNF.BorromeanLPStableAt z (q - qi) ↔ BorromeanNF.sigmaPoly q ≤ 0)) ∧
+      (∀ {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q q' : R),
+        1 < q' → q' ≤ q → BorromeanNF.sigmaPoly q ≤ 0 → BorromeanNF.sigmaPoly q' ≤ 0) ∧
+      (∀ {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q q' : R),
+        1 < q' → q' < q → BorromeanNF.sigmaPoly q ≤ 0 → BorromeanNF.sigmaPoly q' < 0) ∧
       (∀ q : ℚ, 1 < q → q ≤ 31 / 20 →
         BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) ∧
       (∀ q : ℚ, 311 / 200 ≤ q →
         ¬ BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) :=
-  ⟨fun q hq => BorromeanNF.borromean_lpStable_zD_iff q q⁻¹ _ hq
-      (mul_inv_cancel₀ (by positivity)) (div_mul_cancel₀ _ (by positivity)),
+  ⟨fun q qi z hq hqi hz => BorromeanNF.borromean_lpStable_zD_iff q qi z hq hqi hz,
     fun _ _ h1 h2 h3 => BorromeanNF.sigmaPoly_nonpos_of_le h1 h2 h3,
+    fun _ _ h1 h2 h3 => BorromeanNF.sigmaPoly_neg_of_lt h1 h2 h3,
     BorromeanNF.borromean_lpStable_zD_range.1, BorromeanNF.borromean_lpStable_zD_range.2⟩
 
 end QOU

@@ -298,6 +298,43 @@ theorem sigmaPoly_nonpos_of_le {q q' : R} (hq' : 1 < q') (hle : q' ≤ q)
   have := le_of_mul_le_mul_right key hs3
   linarith
 
+/-- **Strictly below a non-positive value.** If `sigmaPoly q ≤ 0` and `1 < q' < q`, then
+    `sigmaPoly q' < 0`. So `sigmaPoly` has at most one root with `q > 1`. -/
+theorem sigmaPoly_neg_of_lt {q q' : R} (hq' : 1 < q') (hlt : q' < q)
+    (hP : sigmaPoly q ≤ 0) : sigmaPoly q' < 0 := by
+  have form : ∀ x : R, sigmaPoly x = (x ^ 2 - 1) ^ 5 * (6 + 4 * (x ^ 2 - 1) + (x ^ 2 - 1) ^ 2)
+      - (2 + 9 * (x ^ 2 - 1) + 16 * (x ^ 2 - 1) ^ 2 + 11 * (x ^ 2 - 1) ^ 3) := by
+    intro x; unfold sigmaPoly; ring
+  rw [form] at hP ⊢
+  set s := q ^ 2 - 1 with hs_def
+  set t := q' ^ 2 - 1 with ht_def
+  have ht : 0 < t := by nlinarith
+  have hts : t < s := by nlinarith
+  have hs : 0 < s := lt_trans ht hts
+  have h1 : t ^ 2 * (6 + 4 * t + t ^ 2) ≤ s ^ 2 * (6 + 4 * s + s ^ 2) := by gcongr
+  have h2 : (2 + 9 * s + 16 * s ^ 2 + 11 * s ^ 3) * t ^ 3
+      < (2 + 9 * t + 16 * t ^ 2 + 11 * t ^ 3) * s ^ 3 := by
+    have a1 : 2 * t ^ 3 < 2 * s ^ 3 := by gcongr
+    have a2 : 9 * s * t ^ 3 ≤ 9 * t * s ^ 3 := by
+      have : s * t * t ^ 2 ≤ s * t * s ^ 2 := by gcongr
+      nlinarith
+    have a3 : 16 * s ^ 2 * t ^ 3 ≤ 16 * t ^ 2 * s ^ 3 := by
+      have : s ^ 2 * t ^ 2 * t ≤ s ^ 2 * t ^ 2 * s := by gcongr
+      nlinarith
+    nlinarith
+  have hs3 : 0 < s ^ 3 := by positivity
+  have key : t ^ 5 * (6 + 4 * t + t ^ 2) * s ^ 3
+      < (2 + 9 * t + 16 * t ^ 2 + 11 * t ^ 3) * s ^ 3 := by
+    calc t ^ 5 * (6 + 4 * t + t ^ 2) * s ^ 3
+        = t ^ 3 * (t ^ 2 * (6 + 4 * t + t ^ 2)) * s ^ 3 := by ring
+      _ ≤ t ^ 3 * (s ^ 2 * (6 + 4 * s + s ^ 2)) * s ^ 3 := by gcongr
+      _ = t ^ 3 * (s ^ 5 * (6 + 4 * s + s ^ 2)) := by ring
+      _ ≤ t ^ 3 * (2 + 9 * s + 16 * s ^ 2 + 11 * s ^ 3) := by gcongr; linarith
+      _ = (2 + 9 * s + 16 * s ^ 2 + 11 * s ^ 3) * t ^ 3 := by ring
+      _ < (2 + 9 * t + 16 * t ^ 2 + 11 * t ^ 3) * s ^ 3 := h2
+  have := lt_of_mul_lt_mul_right key hs3.le
+  linarith
+
 /-- **Where it ends.** Over `ℚ`, with `z = q³/(q² + 1)` and `h = q − q⁻¹`: the Borromean
     element is LP-stable for every `1 < q ≤ 31/20` and for no `q ≥ 311/200`. Together with
     `borromean_lpStable_zD_iff` and `sigmaPoly_nonpos_of_le`, the stable `q > 1` are an initial
