@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.12",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[CDD] A. Carotenuto, L. Dabrowski, M. Dubois-Violette, Diﬀerential cal-culus on Jordan algebras and Jordan modules, arXiv:1803.08373 [math.QA].",
+  "issued": {
+    "date-parts": [
+      [
+        1803
+      ]
+    ]
+  }
+}
