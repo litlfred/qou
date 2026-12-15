@@ -1,5 +1,5 @@
 {
- "identity_max_MeV_units_hw": 5.616689645173604e-28,
+ "identity_symbolic_exact": true,
  "q0": 1.1099785827513808,
  "hw_pref_MeV": 43.226636008726175,
  "dE_unit_at_closures": {

@@ -40,4 +40,13 @@ theorem quantum_peter_weyl [ctx : QuantumPeterWeylContext] :
     ∀ n : ℕ, ctx.dim_V n = n + 1 :=
   ctx.impl_quantum_peter_weyl ctx.peter_weyl_active
 
+/-! ### Typed statement
+
+The class above takes `dim_V : ℕ → ℕ` as a free field and `peter_weyl_holds`
+as a caller-chosen `Prop`, so it is inhabited by `dim_V n = n + 1`, `True`,
+and `quantum_peter_weyl` asserts nothing about `SU_q(2)`. The claim stated
+over the corpus `O_q(SU(2))` is
+`QOU.AlgebraicSubstrate.OqSU2.QuantumPeterWeylStatement`
+(`CompactQuantumMetrics/OqSU2PeterWeylFiltration.lean`), with its witnesses. -/
+
 end QOU.FluidDynamics

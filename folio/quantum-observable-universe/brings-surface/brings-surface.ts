@@ -193,7 +193,7 @@ export default chapter({
         "photon-gauge-blind-readout",
         "photon-structure-ladder",
         "photon-filtration-depth-bounds",
-        "rem-photon-filtration-depth-upper-bound",
+        "photon-stopping-depth-upper-bound",
       ],
     }),
     section({

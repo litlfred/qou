@@ -75,7 +75,13 @@ def delta_n(n: int) -> mp.mpf:
 PHI = delta_n(1)
 DELTA_SILVER = delta_n(2)
 DELTA_BRONZE = delta_n(3)
-Q0 = mp.mpf("1.1099785955541805")
+# The live proton pin, exactly. The literal that stood here, 1.1099785955541805,
+# was a float64 rendering of the retired CODATA-2018 muon pin and matched no
+# documented anchor (q0 drift audit: STALE).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+
+Q0 = mp.mpf(Q_50_DIGIT_STR)
 
 
 # ── Markov-trace and Gram closed forms at n=2 ──────────────────────────

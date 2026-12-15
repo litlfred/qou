@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.9",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[B61] F. van der Blij, History of the octaves, Simon Stevin, Wis. en Naturkundig Tidschrift 34e Jaargang Aﬂevering III (Februari 1961) 106-125.",
+  "issued": {
+    "date-parts": [
+      [
+        1961
+      ]
+    ]
+  }
+}
