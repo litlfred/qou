@@ -82,13 +82,12 @@ structure FilamentHelicity where
   selfHelicity : ℝ
 
 /-- **Călugăreanu–White–Fuller relation** `Wr + Tw = Lk`, as a
-proposition about one caller-supplied filament.  Classical for the
-undeformed invariants; its `q`-deformation is asserted by the manuscript and
-is **not** proved here. -/
+proposition about one caller-supplied filament, for the classical integer
+writhe, twist and self-linking (the classical theorem; not proved here). -/
 -- Ref: [leitner2026] prop:helicity-conservation
 def CWFHolds (f : FilamentHelicity) : Prop := f.Wr + f.Tw = f.Lk
 
-/-- **Moffatt–Ricca self-helicity identity** `∮_ϱ v·ω ds = Lk_q(ϱ)·(Γ^{(q)})²`,
+/-- **Moffatt–Ricca self-helicity identity** `∮_ϱ v·ω ds = Lk(ϱ)·(Γ^{(q)})²`,
 as a proposition about one caller-supplied filament.  Not proved here. -/
 -- Ref: [leitner2026] prop:helicity-conservation
 def SelfHelicityIsLinking (f : FilamentHelicity) : Prop :=
