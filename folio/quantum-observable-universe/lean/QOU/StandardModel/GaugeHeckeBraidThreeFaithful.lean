@@ -254,4 +254,19 @@ theorem heckeBraidThree_injective : Function.Injective hecke := by
   have : k = 0 := by omega
   simp [this]
 
+/-! ## The `[2, 1]` character of `β β*` for `β = σ₁σ₂⁻¹` (mirror reading)
+
+With `β* = σ₁⁻¹σ₂` (letters inverted, order kept), `ββ* = σ₁σ₂⁻¹σ₁⁻¹σ₂`. Its character on the
+block `[2, 1]` is `−1 − h²`, with `h = q − q⁻¹`. The inverse of `σᵢ` is `σᵢ − h`. -/
+
+/-- **`χ_{[2,1]}(σ₁σ₂⁻¹σ₁⁻¹σ₂) = −1 − h²`.** -/
+theorem chi21_beta_mirror :
+    Matrix.trace (burauQ 0 * (burauQ 1 - (q - qi) • 1) * (burauQ 0 - (q - qi) • 1) * burauQ 1)
+      = -1 - (q - qi) ^ 2 := by
+  simp only [Matrix.trace, Fin.sum_univ_two, Matrix.diag, burauQ, Matrix.mul_apply,
+    Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+    Fin.isValue, smul_eq_mul, Fin.zero_eta, Fin.mk_one, if_true, Fin.reduceEq, if_false]
+  linear_combination (-qi ^ 2 + qi * q - q ^ 2 - 1) * q_mul_qi
+
 end QOU.StandardModel.GaugeHeckeBraidThree

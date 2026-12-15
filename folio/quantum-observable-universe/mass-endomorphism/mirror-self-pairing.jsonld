@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mirror-self-pairing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mirror-self-pairing",
+  "kind": "proposition",
+  "title": "The mirror self-pairing of $\\sigma_1\\sigma_2^{-1}$ is $z(z - h)$ under every Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frobenius-self-pairing-chirality",
+    "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mirror-self-pairing"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "chirality",
+    "self-pairing",
+    "markov-trace",
+    "figure-eight",
+    "mirror"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.MirrorSelfPairing.selfPairing_mirror",
+  "text": "mirror-self-pairing.md",
+  "provenance": "authored"
+}
