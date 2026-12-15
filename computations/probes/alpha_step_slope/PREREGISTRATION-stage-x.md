@@ -79,3 +79,36 @@ AME 2.4 MeV), whatever smooth part is subtracted. X3 fails by a near-constant of
 4 × 0.4 E_F per α step. Whether any row beats arm_4's 18.44 % is open; expected not.
 
 Precision: mpmath 40 dps; the smooth constants are exact rationals checked in the script.
+
+## Addendum X4: the exact smooth part with the shell moments (2026-12-15; after X0–X3 ran, before X4 runs)
+
+**Why.** X1 came out at 51 %, not near S2's 35 % (expectation failed): δE/ħω at 28, 50, 82, 126
+is −0.54, −1.81, −3.95, −7.10, against S2's −0.04, −0.53, −1.03, −1.31. The Weyl part of the bare
+degeneracy (N+1)(N+2) uses only each shell's centroid. The levels spread inside a shell
+(ℓ² and ℓ·s), and that spread changes the smooth part at second order; at N = 5, 6 the spread
+is about ħω/2, so the correction is about 1 % of Ẽ, the size of δE itself.
+
+**Exact construction (no width, order or fit).** Write each level as E = N + 3/2 + ε with
+ε = −D(ℓ(ℓ+1) − N(N+3)/2) − ℓC (j = ℓ + ½, multiplicity 2ℓ+2) or + (ℓ+1)C (j = ℓ − ½,
+multiplicity 2ℓ), C = C_K(q₀), D = 11/500, ℓ ≡ N mod 2. Taylor-expanding each delta function in
+ε, the sharp density is Σ_r (−1)^r/r! dʳ/dEʳ Σ_N m_r(N) δ(E − N − 3/2), with the shell moments
+m_r(N) = Σ_{ℓ, ±} mult · εʳ (m₀ = (N+1)(N+2), m₁ = 0). Each m_r is a quasi-polynomial in N of
+degree ≤ 2r + 2 (one polynomial on even N, one on odd N); by Poisson summation the smooth part
+of Σ_N p(N) δ(x − N) is p(x) exactly, and a (−1)^N part has no smooth part. So with p_r the
+average of the even and odd polynomials (each found by exact interpolation through 2r + 3
+values and checked on two more),
+
+ρ̃(E) = E² − 1/4 + Σ_{r=2}^{R} (−1)^r/r! p_r^{(r)}(E − 3/2),
+Ñ(E) = E³/3 − E/4 + Σ_{r=2}^{R} (−1)^r/r! p_r^{(r−1)}(E − 3/2)  (no new constant for r ≥ 1),
+
+λ̃(M) the root of Ñ(λ) = M above the r = 0 root (certified bisection), and the step
+Ẽ(M) − Ẽ(M−2) = ∫_{λ̃(M−2)}^{λ̃(M)} E ρ̃(E) dE by exact polynomial antiderivative. Every
+coefficient lies in ℚ[C, D]; only C is evaluated (40 dps).
+
+**Rows.** X4 (primary, R = 4) and X4-R2 (R = 2): the step of row X1 with this smooth part; each
+also without arm_4's deformation step. Metrics as above, plus δE/ħω at 28, 50, 82, 126 and the
+R = 2 → 4 change.
+
+**Expectation.** δE at the closures moves to within 0.3 ħω of S2's plateau values and the median
+to within 3 points of S2's 35 %; R = 2 and 4 agree to 1 point. The closure jumps do not change
+(they are the sharp gaps; a smooth part cannot move a jump). Not expected to beat 18.44 %.
