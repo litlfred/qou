@@ -1,53 +1,37 @@
 #!/usr/bin/env python3
-"""Arm MK (addendum 12): k-mass at the Fermi surface of the nearest-neighbour FCC band, filling 1/4 per species.
+"""Arm MK (addendum 12): k-mass at the Fermi surface of the nearest-neighbour FCC band, filling 1/4 per species. Exact.
 
 eps(k) = -4t sum_{i<j} cos k_i cos k_j (k in units sqrt2/d); band-bottom mass m_b = hbar^2/(4 t d^2).
-m_k/m_b = < 8 t k^2 / (k . grad eps) > over the Fermi shell (k = minimal image about Gamma; the cube [-pi, pi)^3 holds
-two Brillouin zones, k ~ k + (pi, pi, pi)). The grid average is a sampled estimate (numpy float64, reported to 4
-figures; a grid-convergence pair is recorded). Constants in mpmath. No AME.
+Pointwise radial k-mass: m_k(k)/m_b = 8 t |k|^2 / (k . grad eps), k the minimal image about Gamma (|k_i| <= pi).
+
+Exact bound (replaces the earlier sampled grid average): grad_x eps = 4t sin k_x (cos k_y + cos k_z), and for
+|x| <= pi, 0 <= x sin x <= x^2, while cos k_y + cos k_z <= 2. Hence k . grad eps <= 8t |k|^2 at every k, so wherever
+the k-mass is positive it is at least m_b: m_k/m_b is in [1, oo) pointwise, and so is any average over the Fermi
+surface. No grid, no float. (x^2 - x sin x is even, 0 at 0, with derivative x(1 - cos x) + (x - sin x) >= 0 on [0, pi].)
+N2 fixes t = b_pair (a reading): m_b/m = hbar^2/(4 b_pair d^2 m), a closed form. No AME.
 Usage: k_mass.py
 """
 import json
 import sys
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
+sys.path[:0] = [str(HERE.parent / "coulomb_fcc_site_radii"), str(HERE.parents[1])]
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 30
+set_compute_dps()
 C = S.constants()
 d = mp.mpf(3) / 2 * C["lam"]
 m_N = (mp.mpf("938.272088") + mp.mpf("939.565420")) / 2  # only sets N1's hopping; comparison-free unit as in arm K
 b_pair = mp.mpf("2.278280187")  # production b_pair (af-layer.json)
 
-
-def ratio(n, shell=0.01):
-    g = (np.arange(n) + 0.5) / n * 2 * np.pi - np.pi
-    kx, ky, kz = np.meshgrid(g, g, g, indexing="ij")
-    k = np.stack([kx, ky, kz]).reshape(3, -1)
-    for G in [np.array(s) * np.pi for s in [(a, b, c) for a in (1, -1) for b in (1, -1) for c in (1, -1)]]:
-        alt = k - G[:, None]
-        better = (alt ** 2).sum(0) < (k ** 2).sum(0)
-        k[:, better] = alt[:, better]
-    c, s_ = np.cos(k), np.sin(k)
-    eps = -4 * (c[0] * c[1] + c[0] * c[2] + c[1] * c[2])  # t = 1
-    grad = np.stack([4 * s_[0] * (c[1] + c[2]), 4 * s_[1] * (c[0] + c[2]), 4 * s_[2] * (c[0] + c[1])])
-    eF = np.quantile(eps, 0.25)
-    band = np.abs(eps - eF) < shell * 16  # bandwidth 16 t
-    k2 = (k[:, band] ** 2).sum(0)
-    kg = (k[:, band] * grad[:, band]).sum(0)
-    return float(np.mean(8 * k2 / kg)), float(eF), float(np.mean(np.sqrt(k2))), int(band.sum())
-
-
-r1 = ratio(96)
-r2 = ratio(160)
 mb_over_m_N2 = C["hbar_c"] ** 2 / (4 * b_pair * d ** 2 * m_N)
-out = {"m_k_over_m_b": r2[0], "m_k_over_m_b_grid96": r1[0], "eF_over_t": r2[1], "mean_kF_units_sqrt2_over_d": r2[2],
-       "shell_states": r2[3], "N1_m_k_over_m": r2[0], "N2_m_b_over_m": mb_over_m_N2, "N2_m_k_over_m": mb_over_m_N2 * r2[0],
-       "needed_m_star_over_m": 0.90}
-(HERE / "k-mass.json").write_text(json.dumps(out, indent=1, default=lambda x: mp.nstr(x, 10)) + "\n")
-print(json.dumps(out, indent=1, default=lambda x: mp.nstr(x, 6)))
+out = {"bound": "k . grad eps <= 8 t |k|^2 for |k_i| <= pi, so m_k(k) >= m_b wherever m_k(k) > 0",
+       "m_k_over_m_b_lower_bound": 1, "N1_m_k_over_m_lower_bound": 1,
+       "N2_m_b_over_m": mb_over_m_N2, "N2_m_k_over_m_lower_bound": mb_over_m_N2,
+       "corpus_dos_mass_same_filling": "2.437 (docs/audits/2026-12-06-asymmetry-volume-deficit-is-dos-mass.md)",
+       "needed_m_star_over_m": "0.90"}
+(HERE / "k-mass.json").write_text(json.dumps(out, indent=1, default=lambda v: mp.nstr(v, 10)) + "\n")
+print(json.dumps(out, indent=1, default=lambda v: mp.nstr(v, 6)))

@@ -430,3 +430,20 @@ The two readings bracket the target. Neither passes, by addendum 10's test.
 
 Note for the record: L1's c_pot = a_vol/3 + ε_F/5. The a_vol/3 part (5.11) is S3's mean-field cell c_S = 5.115,
 which is the same Wigner exchange read on the cells.
+
+## Addendum 14: exactness pass (owner, 2026-12-15: "Send back to make exact"), methods only
+
+No prediction, pass criterion or arm definition changes. Only the arithmetic changes:
+* `bulk_arms.py`: numpy, `statistics` and float64 are gone. Every regression diagnostic (the two-, three- and
+  four-term rows, the isobar refit) is the exact normal-equations solve in mpmath (`mp.lu_solve` on the Gram matrix).
+  The isobar refit's per-A intercepts are removed by within-A demeaning, which gives the same κ_C, κ_S (Frisch–Waugh–
+  Lovell). Medians are exact.
+* `fermi_split.py`, `kinetic_surface.py`: the radial midpoint sums are replaced by certified arb integrals
+  (`certified_profile.py`). The folded density is analytic between consecutive site radii and is a closed form past the
+  last one, so every integral over all r is a sum of certified pieces plus incomplete-gamma tails. The "central" ρ₀ is
+  the line average over r < R/2, the limit of the grid mean it replaces. The 10–90 % thickness is an enclosure of the
+  first crossings, proved by interval arithmetic.
+* `k_mass.py`: the sampled grid average is replaced by the exact bound k·∇ε ≤ 8t|k|², hence m_k ≥ m_b. The arm's
+  preregistered question (is m_k/m below 0.90?) is answered by the bound; the predicted size 1.2–1.6 is not tested.
+* `af_layer.py`: the closed forms are unchanged; the working precision comes from the repo helper.
+F1 and F2 are rerun with the certified κ_k, κ_v.

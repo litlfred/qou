@@ -18,8 +18,10 @@ import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
 from tetrahedral_3d_simplicial_binding import compute_k2_slot1_invariants  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 40
+# Every quantity below is a closed form in q0 and the k=2 slot invariants; the repo working precision only evaluates it.
+set_compute_dps()
 C = S.constants()
 d = mp.mpf(3) / 2 * C["lam"]
 pref = C["aq"] * C["hbar_c"] * C["lam_p"] ** 2 / 4 / d ** 3      # MeV per unit g_a g_b
@@ -28,7 +30,7 @@ afm_dirac = pref * 1 * 1 * mp.mpf(1)                               # (1/2 proton
 g_p, g_n = mp.mpf("2.79284734463"), mp.mpf("-1.91304276")          # comparison bound only
 afm_measured = pref * (g_p * g_p + g_n * g_n) / 2 * 1              # 1 like bond per nucleon, half pp half nn
 q0 = C["q0"]
-slot = compute_k2_slot1_invariants(q0, work_dps=40)
+slot = compute_k2_slot1_invariants(q0, work_dps=mp.mp.dps)
 q_m1_lin = (1 + q0) / (1 - 1 / q0) ** 3
 b_pair = mp.mpf(str(M_E_MEV)) * q_m1_lin * slot["b1_k2_markov"]
 like_prod = slot["w_like_over_pn"]
