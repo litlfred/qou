@@ -170,6 +170,8 @@ export default chapter({
         "interface-never-realises-isospin-weight-proof",
         "colour-tube-floor-overshoots-deuteron",
         "spin-from-so3-fiber",
+        "wigner-spin-isospin-singlet",
+        "wigner-spin-isospin-singlet-proof",
         "wigner-su4-from-spin-isospin",
         "alpha-wigner-supermultiplet-context",
         "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
