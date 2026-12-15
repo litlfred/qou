@@ -30,7 +30,7 @@ Instance done on the branch, sorry-free, axioms propext/Classical.choice/Quot.so
 debt 0: `FccBallSiteSumBound ℝ π (1/√m)` in `QOU/Transcendental/Nuclear/FccBallSiteSumBound.lean`
 (`fccBall_siteSum_bound`, K = 5(52·17·32⁴ + 740π)). Route (owner card 2026-12-15, cube cross): Newton's
 ball potential (`NewtonBallPotential.lean`), cube cross as a measure (`FccCubeCrossMeasure.lean`), pair
-multipole (`FccPairMultipole.lean`, Core `FccCrossMultipole.lean` with the exact 19/480 term), shell
-count (Core `FccLatticeSum.lean`). Block status note updated. Waiting on the owner's go for the math PR;
+multipole (`FccPairMultipole.lean`, Core `FccCrossMultipole.lean` with the exact 19/480 term); the
+sup-norm shell count is inside the main file. Block status note updated. Waiting on the owner's go for the math PR;
 complete this bean when it merges. Still open, separately: the A^(−2/3) coefficient 5M/3.
 
