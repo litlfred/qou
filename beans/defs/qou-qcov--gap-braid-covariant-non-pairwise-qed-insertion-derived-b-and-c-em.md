@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-20T08:45:45Z
-updated_at: 2026-11-20T14:39:28Z
+updated_at: 2026-12-15T12:20:00Z
 parent: qou-7xl8
 ---
 
@@ -42,3 +42,7 @@ Scope (a) only for non-local / second-order operators. Bean stays open.
 ## 2026-11-20T14:39:28Z W13 — owner asked "if derived+proved, update compute; if not, work on it"
 
 Measured status for the q_2t pin: NOT derived. The +220 eV is the adjacent-pair insertion, = minus the dropped pair (NucleonQEDCovariance.lean T3); covariant all-pairs gives b=0 and a proton term +3.09e-6 vs -4.31e-4 (opposite sign, ~0.7%); scale m_e selected among four. So q_2t is NOT adopted as a pin. This bean is the open premise; owner asked it to be worked on.
+
+## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Settled on main: Commutant of the crossing action on W_p, W_n is {a·1 + b·M}; all-pairs Coulomb projects to b = 0; adjacent insertion is not covariant (NucleonQEDCovariance, PR #8552). Strand-labelled candidate negative in its class (PR #8557).
+Still open: A covariant insertion with derived b ≠ 0, and the scale c_em without the Witten-κ sorry.
