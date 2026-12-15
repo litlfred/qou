@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nzi9",
+  "dcterms:title": "GAP: GapA4MuonBranching target_correction_constraint needs exact Wedderburn E_{3,2} polynomial evaluation to close the 210 ppb muon correction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T22:16:19Z",
+  "dcterms:modified": "2026-11-29T10:24:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nzi9--gap-gapa4muonbranching-target-correction-constrain.md"
+  },
+  "dcterms:description": "## 2026-11-16 — Wedderburn E_{(3,2)} Branching Split & Muon Target Correction (`QOU.Foundations.ConventionDKeystoneTraceTower`, PR #8214)\n- Formalized `wedderburn_E32_branching_trace_split` and `wedderburn_E32_target_correction_residual` in `folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDKeystoneTraceTower.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).\n- Commit: `7cc3c04b0719e92286ff6279855cbf3f0b9a7826` | PR: `https://github.com/litlfred/qou/pull/8214`\n- Kept at `status: in-progress` per merge-manager protocol.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "kxeg",
+  "dcterms:title": "Probe: tr_M(B·B^sharp) Gram-norm vs binding residuals, low isotopes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T05:45:33Z",
+  "dcterms:modified": "2026-07-03T06:35:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/kxeg--probe-tr-mbbsharp-gram-norm-vs-binding-residuals-l.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kennelly-stellar-exact",
+  "kind": "proposition",
+  "title": "Kron-exact refinements: the Kennelly identity, stellar and series subdivision, and an edge split that is not exact",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kennelly-stellar-exact"
+  ],
+  "cites": [
+    "references/kennelly1899",
+    "references/curtis-ingerman-morrow1998"
+  ],
+  "tags": [
+    "electrical-network",
+    "kron-reduction",
+    "star-mesh",
+    "kennelly",
+    "refinement"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.kennelly_stellar_exact_full",
+  "text": "kennelly-stellar-exact.md",
+  "leanSource": "kennelly-stellar-exact.lean",
+  "provenance": "authored"
+}

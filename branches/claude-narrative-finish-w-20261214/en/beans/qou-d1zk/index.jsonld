@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d1zk",
+  "dcterms:title": "Session: Drain Infra Gaps",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-08T14:00:13Z",
+  "dcterms:modified": "2026-07-08T14:00:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d1zk--session-drain-infra-gaps.md"
+  },
+  "dcterms:description": ""
+}

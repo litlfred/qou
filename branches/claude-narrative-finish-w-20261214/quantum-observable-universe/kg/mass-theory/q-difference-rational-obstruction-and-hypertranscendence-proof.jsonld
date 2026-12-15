@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-difference-rational-obstruction-and-hypertranscendence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-difference-rational-obstruction-and-hypertranscendence",
+  "kind": "proof",
+  "title": "Proof of algebraic rational-solution and differential-telescoping obstructions for first-order q-difference towers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-difference-rational-obstruction-and-hypertranscendence"
+  ],
+  "text": "q-difference-rational-obstruction-and-hypertranscendence-proof.md",
+  "provenance": "authored"
+}

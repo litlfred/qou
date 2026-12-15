@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-isotope-knot-equivalence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:isotope-knot-equivalence",
+  "kind": "proposition",
+  "title": "The isotope relation is an equivalence relation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-isotope-knot"
+  ],
+  "tags": [
+    "equivalence-relation",
+    "isotope",
+    "atom-knot"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeKnot.equivalence",
+  "text": "isotope-knot-equivalence.md",
+  "leanSource": "isotope-knot-equivalence.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-q-heat-equation-exists",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:q-heat-equation-exists",
+  "kind": "conjecture",
+  "title": "Existence of a formal solution of the $q$-heat equation with given initial data",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-heat-equation"
+  ],
+  "tags": [
+    "existence",
+    "q-heat-equation",
+    "well-posedness"
+  ],
+  "leanRef": "qou:QOU.QHeatEquation.exists_solution",
+  "text": "q-heat-equation-exists.md",
+  "leanSource": "q-heat-equation-exists.lean",
+  "provenance": "authored"
+}

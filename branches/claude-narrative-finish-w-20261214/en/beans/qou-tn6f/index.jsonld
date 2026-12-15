@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tn6f",
+  "dcterms:title": "GAP: count of surviving normal-form words in inductive GB reduction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:44Z",
+  "dcterms:modified": "2026-11-29T16:33:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tn6f--gap-count-of-surviving-normal-form-words-in-induct.md"
+  },
+  "dcterms:description": "prop:inductive-gb-reduction now proves min(6*12^{k-1}, n!). The table's reduced sizes 2, 8, 32, 128 and the earlier binomial bound C(A-1, floor((A-1)/2)) are underived and mutually inconsistent. Either derive a count of surviving normal-form words (with the strand count n of the nuclear word fixed: def:derived-atom says H_A(q) but nucleons live in H_3(q)) or remove the column.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

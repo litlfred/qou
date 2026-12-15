@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["NBLK","NCOLS","NHOLD","NMAX","R_FIT","R_ORD","W_WIN"],"fn":["build_rows","inv","jones_tower","main","mulmod","powmod","rref_nullspace","try_fit"]};

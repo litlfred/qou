@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rok2",
+  "dcterms:title": "PR #4884: verification gate — precision-gates, check-sidecars, lean-direct",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T07:07:53Z",
+  "dcterms:modified": "2026-08-10T12:53:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aemy/",
+    "dcterms:identifier": "qou-aemy",
+    "dcterms:title": "Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rok2--pr-4884-verification-gate-precision-gates-check-si.md"
+  },
+  "dcterms:description": "The Phase-4 gate for #4884. CI could not supply it — `build.yml` is\n`workflow_dispatch`-only under the 2026-06-30 Actions-billing directive and the\nPR carried **0 check runs** — so per AGENTS.md §\"QA is agent-owned\" this\nverification *was* the gate, and each line below was stated in the PR rather\nthan summarised as \"verified\".\n\n**Lean.** Everything was checked against a **118-module import cone rebuilt\nfrom source** post-rebase (`rc=0`, 0 failures), *not* against the restored\n`lake-cache` oleans — see `qou-hz0e` for why that cache was untrustworthy here.\n\n- 12 of 12 changed `.lean` files at `lean`-direct **exit 0, no warnings**\n  (⇒ sorry-free).\n- 51 new declarations, `#print axioms` = `[propext, Classical.choice,\n  Quot.sound]` on all of them, **zero `sorryAx`**.\n- Both aggregators (`QOU.AlgebraicSubstrate`, `QOU.Archimedean`) exit 0 —\n  including the newly-wired `TowerHeightAttack` import. This **closed the one\n  verification checkbox the authoring session had left open**: it had been\n  blocked only by the cache predating `PauliWitness.lean`, and building from\n  source removes that blocker rather than working around it.\n- §7c checked by hand: `ℝ` in `SurrealGradingPrune` is load-bearing, not\n  gratuitous — the archimedean property of `ℝ` *is* the invariant being proved.\n\n**Precision gates** (`scripts/precision-gates.sh`). The raw-float64 ratchet was\nred with 2 NEW dirty witnesses. One was attributable to this branch —\n`jet-algebraic-independence.witness.json`, 3 raw float64 fields, all\n`runs[i].elapsed_sec` emitted as `round(elapsed, 2)`. Drained **at the\nproducer** (`0516ca508`): not a baseline entry, not `--rebaseline`, not a\nhand-edit. `elapsed_sec` is diagnostic wall-clock, so it is now an int, which\nalso makes the probe's own docstring claim (\"exact, no floats anywhere\") true.\nRatchet after: NEW dirty 2 → 1, REGRESSED 0. The survivor\n(`kappa-shell8-excess-convention`, 25 fields) is inherited from main and\nuntouched — `qou-oflu`.\n\nThe regeneration was a re-run of the producer, so it doubles as an\n**independent reproduction of the PR's §3**: `minimal_relation_degree 7`,\n`algebraically_independent_up_to 6`, d=7 nullspace dim 3 stable at 421\nequations, positive control PASS — all bit-identical. Witness diff: 3 lines,\nall timings.\n\n**Stale committed audit witnesses** (`73090b045`). All three had moved *counts*,\nnot just provenance, so the gate's own rule says commit the regenerated witness\nand name the count. raw-float64: `new_not_baselined 2→1`, `drained_files\n19→20`, `dirty_witnesses 1578→1577`. q0-value-drift: proton-pin `697→699`,\nNEW drift 0. q0-anchor-consistency: `Q0_OK 582→583`, `Q0_ANCHOR_MISSING\n1892→1894`.\n\nThat last `+2` is the branch's own defect (`qou-5wuz`), and committing the\nregenerated audit is precisely what keeps it visible — leaving the witness\nstale would have read as if the count had never moved.\n\n**Sidecars** (`scripts/check-sidecars.sh`). Actioned: authors-note Lean-coverage\nstats refreshed via `scripts/refresh-authors-note.ts` (`5c7cac6fc`) — inherited\ndrift from main, stated as such. Left tracked and advisory, not silently\nabsorbed: P30, both new producers write witnesses without `WitnessBuilder` and\nso emit `PROV_MISSING`.\n\n**Transferable.** Two gate outputs here were red *because the base moved*, not\nbecause of the branch. Attribute every red before draining it; a red you did\nnot cause still has to be either fixed, or named with its owner."
+}

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-adiabatic-confinement-gap-stability",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:adiabatic-confinement-gap-stability",
+  "kind": "proof",
+  "title": "Proof of Reduced-cost fiber invariance, adiabatic gap stability, and cross-layer deconfinement flip",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-adiabatic-confinement-gap-stability",
+    "papers/quantum-observable-universe/blocks/def-iterated-confinement-layer"
+  ],
+  "cites": [
+    "references/bertsimas1997"
+  ],
+  "text": "adiabatic-confinement-gap-stability-proof.md",
+  "provenance": "authored"
+}

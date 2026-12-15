@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9f7a",
+  "dcterms:title": "D (FALLBACK): full τ-functor construction on the subcategory carrying the Markov weight to the Hodge metric (multi-session)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:54:56Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9f7a--d-fallback-full-%CF%84-functor-construction-on-the-sub.md"
+  },
+  "dcterms:description": "## Round 54 Implementation Progress (PR #8250)\n- **Status:** `in-progress` (per no-unilateral-closure policy)\n- **PR:** https://github.com/litlfred/qou/pull/8250 (head `6ee51e358507527bd6866f4cac2f3d6f10b8818b`, Commit 1 `ee378949fa465d0b0bd6d825c653bded4b4ca1c9`)\n- **Lean 4 Module & Theorems:** `QOU/AlphaEM/TauFunctorMarkovHodgeAndBorromeanCyclotomic.lean` (`hecke3_and_tl3_wedderburn_dimensions`, `hodge_markov_gram_pos_of_positive_weights`)\n- **80-dps Witness:** `computations/probes/round54-tau-functor-borromean-monotone-gs-pipeline.witness.json` (`scriptHash: de41a1d3c1e1`, `allPassed: true`, `0` raw `float64`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8250, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

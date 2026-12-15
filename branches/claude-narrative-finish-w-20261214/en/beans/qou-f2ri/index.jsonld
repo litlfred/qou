@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f2ri",
+  "dcterms:title": "[CONTENT C5] Owner list of editorial references",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:56Z",
+  "dcterms:modified": "2026-10-04T16:36:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lsb/",
+    "dcterms:identifier": "qou-5lsb",
+    "dcterms:title": "Migration: content data, QA sidecars and library"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f2ri--content-c5-5-c5-owner-list-of-editorial-references.md"
+  },
+  "dcterms:description": "From the CONTENT migration analysis (2026-10-04), story C5. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.\n\n5. C5: Owner list of editorial references (S; none). - Items: 2 cross-paper `uses` to missing labels, 2 `proofs[]`, 1 `examples[]`, the duplicate `def:witt-vector-lift`, 4 unsectioned blocks, 63 unlabeled prose blocks, 14 non-standard prose prefixes. - Done when: there is a ruling per item; any `.ts` change is to a reference field only; P-C holds.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check."
+}

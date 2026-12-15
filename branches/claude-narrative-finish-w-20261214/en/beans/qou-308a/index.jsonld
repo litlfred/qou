@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-308a",
+  "dcterms:title": "A2-s3 (parent qou-pk7l): full 24-dim wedderburn₄ iso — H4A wrapper + coordinate map + sympy-cofactor inverse (pipeline as wedderburn₃; block reps + 24×24 inverse data landed on PR #4096)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:57:54Z",
+  "dcterms:modified": "2026-07-26T20:24:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-308a--a2-s3-parent-qou-pk7l-full-24-dim-wedderburn-iso-h.md"
+  },
+  "dcterms:description": ""
+}

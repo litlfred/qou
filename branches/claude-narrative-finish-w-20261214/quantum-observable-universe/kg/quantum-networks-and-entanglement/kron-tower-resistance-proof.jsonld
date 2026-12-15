@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kron-tower-resistance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kron-tower-resistance",
+  "kind": "proof",
+  "title": "Proof of the network-tower proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kron-tower-resistance",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.KronTower.effRes_tower",
+  "text": "kron-tower-resistance-proof.md",
+  "provenance": "authored"
+}

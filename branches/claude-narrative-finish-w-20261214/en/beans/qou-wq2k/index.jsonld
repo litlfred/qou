@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wq2k",
+  "dcterms:title": "Formalise in Lean the cited result prop:field-normal-forms (provedIn li2002)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "2026-12-12T01:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wq2k--formalise-field-normal-forms-in-lean.md"
+  },
+  "dcterms:description": "Block `prop:field-normal-forms` (folio/leitner2005-formal-groups/groebner-shirshov-bases/field-normal-forms.ts) is provedIn `li2002` (Ch. 2, §2.3, Thm. 3.1). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-wq2k\"]`.\n\nThe block's lean.ref today is `leitner2005:GroebnerShirshov.isCompl_remainderModule`; check whether it states the cited result or is a partial model/wrapper.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted."
+}

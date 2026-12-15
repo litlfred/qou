@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hlbx",
+  "dcterms:title": "Formalize-first: LR-pushforward of the free composite, entangled deviation determines the binding, substrate-phase recursion class",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-16T01:38:59Z",
+  "dcterms:modified": "2026-11-29T10:25:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hlbx--formalize-first-lr-pushforward-of-the-free-composi.md"
+  },
+  "dcterms:description": "## 2026-09-16 — derived half landed\n\nQOU/MassTheory/BranchingPushforwardMultiplicativity.lean: BranchingData (two pairings inside a third via tensor, LR multiplicities c, branching rule, weight identity as HYPOTHESES — both measured on committed data by qou-7dal); trM_tensor (disjoint-union multiplicativity DERIVED from the weight identity); deviation; trM_eq_tensor_add_weighted_deviation; weighted_deviation_eq_zero_of_entangledSupp_empty; blockMass_tensor_char. ℝ companion BlockMeasureBindingFormArchimedean.lean gains bindingForm_tensor_eq: B = −α log(1 + Σ y δ / (tr a tr b)). lean-direct exit 0. HELD: the substrate-phase recursion class (Lean text in the SDP analysis doc; owner's reading needs confirming before commit).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress Update (Round 65 — PR #8267)\n- **Status**: `in-progress` (per active rule: no unilateral `qou` bean closures).\n- **PR**: [`litlfred/qou#8267`](https://github.com/litlfred/qou/pull/8267) (branch `feat/round65-radical-branching-bond-habiro-cusp-43c1`, Commit 1 `20143712c434683951cbe6f568953fd4a98454bc`, Commit 2 / Head `1ee46ede72413597113d706dd733554a25e327d5`).\n- **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/MassTheory/BranchingPushforwardMultiplicativity.lean (`trM_eq_tensor₃_add_weighted_deviation`, `weighted_deviation₃_eq_of_trM_eq_mul`)` (0 sorry, 0 findings across all 6 static vacuity audits).\n- **80-dps Witness**: `computations/probes/radical_branching_bond_habiro_cusp_probe.py` (`scriptHash: 949a90321cd5`) + `test/results/witnesses/radical-branching-bond-habiro-cusp.witness.json` (`allPassed: true`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

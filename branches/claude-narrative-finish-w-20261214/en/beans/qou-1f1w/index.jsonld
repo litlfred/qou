@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1f1w",
+  "dcterms:title": "[LEANNODES L3] First full build and known-red baseline",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:47Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ahxm/",
+    "dcterms:identifier": "qou-ahxm",
+    "dcterms:title": "Migration: Lean as compiled content nodes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1f1w--leannodes-l3.md"
+  },
+  "dcterms:description": "From the LEANNODES migration analysis (2026-10-04), story L3. Full report: docs/audits/2026-10-04-workplan-and-migration/LEANNODES_report.md.\n\n| L3 | First full build and known-red baseline | Sharded run; status JSON, known-red list and elaborated census recorded; cache contributed with traces; library census unchanged | L | L2, `qou-wumn`/`z9bx`/`lb0f` |\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n**2026-10-05 — L3 baseline measured locally (lean-verifier subagent).** Branch `claude/lean-l3-baseline-2026-10-05`. Files: `docs/audits/2026-10-05-lean-blocks-known-red-baseline.{json,md}`.\n- **Method.** 966 modules compiled with lean-direct (`-DautoImplicit=false -s 65536`) against `lake-cache/qou-v4-24-0` @ `a792c46d01b` and mathlib-gap @ `d7e3ae8c662`. First, the 76 library modules in the targets' cone were rebuilt from current source, chosen because their Lake trace source-hash had changed. All 76 built green. No lake, no CI.\n- **Result.** QOUBlocks 872 green / 30 red. UGBBlocks 22/0. Fred2005Blocks 12/0. QOUAudits 24/6. Nothing skipped or timed out, and there are **0 environment gaps**.\n- **The 30 QOUBlocks reds share one cause.** `FrobeniusHopfData` now takes `[BraidedCategory C]`, and its content-block consumers were not ported. Each is green against the stale snapshot and red against current source. They are real defects, not fixed here: the fix means editing `folio/` content.\n- **The 6 QOUAudits reds are not library defects.** 3 are dated audit records whose classes were removed by later repairs. 2 are concatenation fragments, which cannot work as standalone modules; that is an L2 glob membership question. 1 is a probe that is red by construction.\n- **Tooling gap.** `lean-content-sweep.sh`, `lean-library-sweep.py`, `lean-shadow-verify.sh` and `lean-restore-gap-oleans.sh` still glob `content/`. The cache tarball also stores `content/` paths, so restore it with `tar --transform 's,^content/,folio/,'`.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.\n\n## 2026-12-03 — the tooling gap noted above is closed\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\n- `grep -c 'content/'` gives 0 in lean-content-sweep.sh, lean-library-sweep.py and lean-restore-gap-oleans.sh. The single hit in lean-shadow-verify.sh is a comment (line 180). The L3 baseline itself still needs a full build, which is a resource-heavy story."
+}

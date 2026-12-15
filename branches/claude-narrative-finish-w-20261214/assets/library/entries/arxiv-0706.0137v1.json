@@ -1,0 +1,842 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-0706.0137v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:0706.0137v1  [math.DS]  1 Jun 2007\nResurgent functions and splitting problems\nDavid Sauzin (CNRS–IMCCE, Paris)\nApril 2006\nAbstract\nThe present text is an introduction to ´Ecalle’s theory of resurgent functions and alien\ncalculus, in connection with problems of exponentially small separatrix splitting. An outline\nof the resurgent treatment of Abel’s equation for resonant dynamics in one complex variable\nis included. Some proofs and details are omitted. The emphasis is on examples of nonlinear\ndiﬀerence equations, as a simple and natural way of introducing the concepts.\nContents\n1\nThe alge",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The algebra of resurgent functions",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-1-the-algebra-of-resurgent-functions.md",
+      "narrative": null,
+      "content": "The algebra of resurgent functions\nOur ﬁrst purpose is to present a part of ´Ecalle’s theory of resurgent functions and alien calculus\nin a self-contained way.\nOur main sources are the series of books [Eca81] (mainly the ﬁrst\ntwo volumes), a course taught by Jean ´Ecalle at Paris-Sud university (Orsay) in 1996 and the\nbook [CNP93].",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Formal Borel transform",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-001-11-formal-borel-transform.md",
+      "narrative": null,
+      "content": "Formal Borel transform\nA resurgent function can be viewed as a special kind of power series, the radius of convergence of\nwhich is zero, but which can be given an analytical meaning through Borel-Laplace summation.\nIt is convenient to deal with formal series “at inﬁnity”, i.e. with elements of C[[z−1]]. We denote\nby z−1C[[z−1]] the subset of formal series without constant term.\nDeﬁnition 1 The formal Borel transform is the linear operator\nB : ˜ϕ(z) =\nX\nn≥0\ncnz−n−1 ∈z−1C[[z−1]] 7→\nˆϕ(ζ) =\nX\nn≥0\ncn\nζn\nn! ∈C[[ζ]].\n(1)\nObserve that if ˜ϕ(z) has nonzero radius of convergence, say if ˜ϕ(z) converges",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Fine Borel-Laplace summation",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-002-fine-borel-laplace-summation.md",
+      "narrative": null,
+      "content": "Suppose now that B ˜ϕ = ˆϕ ∈C{ζ} but ˆϕ is not entire, i.e. ˆϕ has ﬁnite radius of convergence.\nThe radius of convergence of ˜ϕ is then zero. Still, it may happen that ˆϕ(ζ) extends analytically\nto a half-strip { ζ ∈C | dist(ζ, eiθ R+) ≤ρ }, with exponential type less than a τ ∈R. In such\na case, formula (2) makes sense and the formal series ˜ϕ appears as the asymptotic expansion\n1 Here, as sometimes in this text, we omit the details of the proof. See e.g. [Mal95] for the properties of the\nLaplace and Borel transforms.\nFigure 1: Laplace integral in the direction θ gives rise to functions analy",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Sectorial sums",
+      "pageStart": 4,
+      "pageEnd": 6,
+      "target": "../sections/sec-003-sectorial-sums.md",
+      "narrative": null,
+      "content": "Suppose that ˆϕ(ζ) converges near the origin and extends analytically to a sector { ζ ∈C | θ1 <\narg ζ < θ2 } (where θ1, θ2 ∈R, |θ2 −θ1| < 2π), with exponential type less than τ, then we can\nmove the direction of integration θ inside ]θ1, θ2[. According to the Cauchy theorem, Lθ′ ˆϕ is the\nanalytic continuation of Lθ ˆϕ when |θ′ −θ| < π, we can thus glue together these holomorphic\nfunctions and obtain a function L]θ1,θ2[ ˆϕ analytic in the union of the half-planes { ℜe(z eiθ) > τ },\nwhich is a sectorial neighbourhood of inﬁnity contained in { −θ2 −π/2 < arg z < −θ1 + π/2 }\n(see Figure 2). Notic",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Resurgent functions",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-004-resurgent-functions.md",
+      "narrative": null,
+      "content": "It is interesting to “measure” the singularities in the ζ-plane, since they can be considered as\nresponsible for the divergence of the common asymptotic expansion ˜ϕ(z) and for the exponen-\ntially small diﬀerences between the various Borel-Laplace sums. The resurgent functions can\nbe deﬁned as a class of formal series ˜ϕ such that the analytic continuation of the formal Borel\ntransform ˆϕ satisﬁes a certain condition regarding the possible singularities, which makes it\npossible to develop a kind of singularity calculus (named “alien calculus”). These notions were\nintroduced in the late 70s by",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Linear and nonlinear diﬀerence equations",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-005-12-linear-and-nonlinear-diﬀerence-equations.md",
+      "narrative": null,
+      "content": "Linear and nonlinear diﬀerence equations\nWe shall be interested in formal series ˜ϕ solutions of certain equations involving the ﬁrst-order\ndiﬀerence operator ˜ϕ(z) 7→˜ϕ(z + 1) −˜ϕ(z) (or second-order diﬀerences). This operator is well\ndeﬁned in C[[z−1]], e.g. by way of the Taylor formula\n˜ϕ(z + 1) −˜ϕ(z) = ∂˜ϕ(z) + 1\n2!∂2 ˜ϕ(z) + 1\n3!∂3 ˜ϕ(z) + · · · ,\n(4)\nwhere ∂=\nd\ndz and the series is formally convergent because of increasing valuations (we say that\nthe series P 1\nr!∂r ˜ϕ is formally convergent because the right-hand side of (4) is a well-deﬁned\nformal series, each coeﬃcient of which is gi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Two linear equations",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-006-two-linear-equations.md",
+      "narrative": null,
+      "content": "Let us illustrate this on two simple equations:\n˜ϕ(z + 1) −˜ϕ(z) = a(z),\na(z) ∈z−2C{z−1} given,\n(5)\n˜ψ(z + 1) −2 ˜ψ(z) + ˜ψ(z −1) = b(z),\nb(z) ∈z−3C{z−1} given.\n(6)\nThe corresponding equations for the formal Borel transforms are\n(e−ζ −1) ˆϕ(ζ) = ˆa(ζ),\n\u0012\n4 sinh2 ζ\n2\n\u0013\nˆψ(ζ) = ˆb(ζ).\nFigure 4: Borel-Laplace summation for the diﬀerence equation (5).\nHere the power series ˆa(ζ) and ˆb(ζ) converge to entire functions of bounded exponential type\nin every direction, vanishing at the origin; moreover ˆb′(0) = 0. We thus get in C[[ζ]] unique\nsolutions ˆϕ(ζ) = ˆa(ζ)/(e−ζ −1) and ˆψ(ζ) = ˆb(ζ)/\n\u0010\n4 sinh",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Nonlinear equations",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-007-nonlinear-equations.md",
+      "narrative": null,
+      "content": "In the present text we shall show how one can deal with nonlinear diﬀerence equations like\n˜ϕ(z + 1) −˜ϕ(z) = a\n\u0000z + ˜ϕ(z)\n\u0001\n,\na(z) ∈z−2C{z−1} given,\n(8)\nwhich is related to Abel’s equation and the classiﬁcation of holomorphic germs in one complex\nvariable, or\n˜ψ(z + 1) −2 ˜ψ(z) + ˜ψ(z −1) = b\n\u0000 ˜ψ(z), ˜ψ(z −1)\n\u0001\n,\n(9)\nwith certain b(x, y) ∈C{x, y}, which is related to splitting problems in two complex variables.\nDealing with nonlinear equations will require the study of convolution, which is the subject\nof sections 1.3 and 1.4. The Borel transforms ˆϕ(ζ) and ˆψ(ζ) will still be holomorphic at",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The problem of analytic continuation",
+      "pageStart": 8,
+      "pageEnd": 14,
+      "target": "../sections/sec-008-the-problem-of-analytic-continuation.md",
+      "narrative": null,
+      "content": "The formula can be given an analytic meaning in the case of Gevrey-1 formal series: if ˆϕ, ˆψ ∈\nC{ζ}, their convolution is convergent in the intersection of the discs of convergence of ˆϕ and ˆψ\nand deﬁnes a new holomorphic germ ˆϕ ∗ˆψ at the origin; formula (10) then holds as a relation\nbetween holomorphic functions, but only for |ζ| small enough (smaller than the radii of conver-\ngence of ˆϕ and ˆψ). What about the analytic continuation of ˆϕ ∗ˆψ when ˆϕ and ˆψ themselves\nadmit an analytic continuation beyond their discs of convergence? What about the case when ˆϕ\nand ˆψ extend to meromorphi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Alien calculus and Abel’s equation",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-009-2-alien-calculus-and-abels-equation.md",
+      "narrative": null,
+      "content": "Alien calculus and Abel’s equation\nWe now turn to the resurgent treatment of the nonlinear ﬁrst-order diﬀerence equation (8),\nbeginning with a few words of motivation.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Abel’s equation and tangent-to-identity holomorphic germs of (C, 0)",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-010-21-abels-equation-and-tangent-to-identity-holomo.md",
+      "narrative": null,
+      "content": "Abel’s equation and tangent-to-identity holomorphic germs of (C, 0)\nOne of the origins of ´Ecalle’s work on Resurgence theory is the problem of the classiﬁcation\nof holomorphic germs F of (C, 0) in the “resonant” case.\nThis is the question, important\nfor one-dimensional complex dynamics, of describing the conjugacy classes of the group G of\nlocal analytic transformations w 7→F(w) which are locally invertible, i.e. of the form F(w) =\nλw+O(w2) ∈C{w} with λ ∈C∗. It is well-known that, if the multiplier λ = F ′(0) has modulus̸\n= 1, then F is holomorphically linearizable: there exists H ∈G such tha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Non-degenerate parabolic germs",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-011-non-degenerate-parabolic-germs.md",
+      "narrative": null,
+      "content": "Here, for simplicity, we limit ourselves to F ′(0) = 1, i.e. to germs F which are tangent to\nidentity, with the further requirement that F ′′(0)̸ = 0, a condition which is easily seen to be\ninvariant by conjugacy. Rescaling the variable w if necessary, one can suppose F ′′(0) = 2. It\nwill be more convenient to work “near inﬁnity”, i.e. to use the variable z = −1/w.\nDeﬁnition 5 We call “non-degenerate parabolic germ at the origin” any F(w) ∈C{w} of the\nform\nF(w) = w + w2 + O(w3).\nWe call “non-degenerate parabolic germ at inﬁnity” a transformation z 7→f(z) which is conju-\ngated by z = −1/w to a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The related diﬀerence equations",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-012-the-related-diﬀerence-equations.md",
+      "narrative": null,
+      "content": "The simplest formal conjugacy class is the one corresponding to ρ = 0. Any non-degenerate\nparabolic germ f or F with vanishing resiter is conjugated by a formal h or H to z 7→f0(z) =\nz + 1 or w 7→F0(w) =\nw\n1−w. We can be slightly more speciﬁc:\nProposition 4 Let f(z) = z + 1 + a(z) be a non-degenerate parabolic germ at inﬁnity with\nvanishing resiter, i.e. a(z) ∈z−2C{z−1}. Then there exists a unique ˜ϕ(z) ∈z−1C[[z−1]] such\nthat the formal transformation ˜u = Id + ˜ϕ is solution of\nu−1 ◦f ◦u(z) = z + 1.\n(18)\nThe inverse formal transformation ˜v = ˜u−1 is the unique transformation of the form ˜v =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Resurgence in the case ρ = 0",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "../sections/sec-013-resurgence-in-the-case-ρ-0.md",
+      "narrative": null,
+      "content": "From now on we focus on the case ρ = 0, thus with “formal normal forms” f0(z) = z + 1 at\ninﬁnity or F0(w) =\nw\n1−w at the origin. We do not intend to give the complete resurgent solution\nof the classiﬁcation problem, but only to convey some of the ideas used in ´Ecalle’s approach.\nTheorem 2 In the case ρ = 0 (vanishing resiter), the formal series ˜ϕ(z), ˜ψ(z) ∈z−1C[[z−1]] in\nterms of which the solutions of equations (18) and (19) can be expressed as in (20) have formal\nBorel transforms ˆϕ(ζ) and ˆψ(ζ) which converge near the origin and extend holomorphically\nto R, with at most exponential growt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Sectorial normalisations (Fatou coordinates) and nonlinear Stokes phenomenon (horn maps)",
+      "pageStart": 19,
+      "pageEnd": 21,
+      "target": "../sections/sec-014-22-sectorial-normalisations-fatou-coordinates-an.md",
+      "narrative": null,
+      "content": "Sectorial normalisations (Fatou coordinates) and nonlinear Stokes phe-\nnomenon (horn maps)\nWe now apply the Borel-Laplace summation process and immediately get\nCorollary 1 With the hypothesis and notations of Theorem 2, for every θ0 ∈\n\u0003\n0, π\n2\n\u0002\n, there exists\nτ > 0 such that the Borel-Laplace sums\nϕ+ = Lθ ˆϕ,\nψ+ = Lθ ˆψ,\n−θ0 ≤θ ≤θ0,\nϕ−= Lθ ˆϕ,\nψ−= Lθ ˆψ,\nπ −θ0 ≤θ ≤π + θ0\nare analytic in D+, resp. D−, where\nD+ =\n[\n−θ0≤θ≤θ0\n{ ℜe(z eiθ) > τ },\nD−=\n[\nπ−θ0≤θ≤π+θ0\n{ ℜe(z eiθ) > τ },\nand deﬁne transformations u± = Id +ϕ± and v± = Id +ψ± which satisfy\nv+ ◦f = v+ + 1\nand\nu+ ◦v+ = v+ ◦u+ = Id\non D+,\nv−",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Splitting of the invariant foliation",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/sec-015-splitting-of-the-invariant-foliation.md",
+      "narrative": null,
+      "content": "The dynamical behaviour of F0 is easily visualized: the invariant foliation by horizontal lines\nfor f0 gives rise to an invariant foliation by circles for F0, as shown on Figure 6 (notice that, for\na global understanding of the dynamics of F0, one should let w vary on the Riemann sphere,\nincluding the point at inﬁnity, which is the image of 1). For the given parabolic germ f or F,\nwe can use the Fatou coordinates to deﬁne “stable” and “unstable” foliations: for each s ∈R,\nthe line Ls = {t + is, t ∈R} intersects D+ and D−along half-lines L+\ns = {t + is, t > −Ts}\nand L−\ns = {t + is, t < Ts} and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Note on another construction of the Fatou coordinates",
+      "pageStart": 21,
+      "pageEnd": 23,
+      "target": "../sections/sec-016-note-on-another-construction-of-the-fatou-coordi.md",
+      "narrative": null,
+      "content": "The result expressed in Corollary 1 can be obtained through formulas which are reminiscent of\nthe Note at the end of Section 1.2, being analogous to the explicit formulas available for the\nlinear case. Indeed, observe that, since f = Id +1 + a with lim|z|→∞|a(z)| = 0, f(D+) ⊂D+\nand f −1(D−) ⊂D−(provided these sets are deﬁned using a large enough constant τ); one\ncan thus iterate Abel’s equation forward or backward in these domains: setting v± = Id +ψ±,\nequation (21) yields\nψ+◦f k+1−ψ+◦f k = −a◦f k in D+,\nψ−◦f −(k+1)−ψ−◦f −k = a◦f −(k+1) in D−,\nk ≥0,\nFigure 6: Dynamics of w 7→F0(w) =\nw\n1−w.\nFig",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Alien calculus for simple resurgent fuctions",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/sec-017-23-alien-calculus-for-simple-resurgent-fuctions.md",
+      "narrative": null,
+      "content": "Alien calculus for simple resurgent fuctions\nIn Section 2.1, we saw how solving a diﬀerence equation could lead to Borel transforms ˆϕ(ζ)\nor ˆψ(ζ) which are holomorphic in R and likely to develop singularities at the integer multiples\nof 2πi. The purpose of “alien calculus” is to give an eﬃcient way of encoding these singularities\nand of obtaining information on them. We shall describe the general formalism of singularities\nand give the deﬁnition of alien derivations in Section 3, but we begin here with a class of\nresurgent functions for which the deﬁnitions are simpler and which is suﬃcient t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Simple resurgent functions",
+      "pageStart": 23,
+      "pageEnd": 25,
+      "target": "../sections/sec-018-simple-resurgent-functions.md",
+      "narrative": null,
+      "content": "Deﬁnition 6 Let ω ∈C. We say that a function ˆϕ, which is holomorphic in an open disc\nD ⊂C to which ω is adherent, “has a simple singularity at ω” if there exist C ∈C and\nˆΦ(ζ), reg(ζ) ∈C{ζ} such that\nˆϕ(ζ) =\nC\n2πi(ζ −ω) + 1\n2πi\nˆΦ(ζ −ω) log(ζ −ω) + reg(ζ −ω)\n(27)\nfor all ζ ∈D with |ζ −ω| small enough. We then use the notation\nsingω ˆϕ = C δ + ˆΦ ∈C δ ⊕C{ζ}.\nObviously, a change of branch of the logarithm in (27) only results in the replacement\nof reg(ζ) by another regular germ; the interesting part of the formula is the singularity encoded\nby the “residuum” C and the “variation” ˆΦ which are u",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Alien derivations",
+      "pageStart": 25,
+      "pageEnd": 30,
+      "target": "../sections/sec-019-alien-derivations.md",
+      "narrative": null,
+      "content": "Let ω and γ be as in Deﬁnition 7. For c δ+ ˆϕ ∈RESsimp, let Cγ and ˆΦγ denote the residuum and\nthe minor (variation) of the singularity of contγ ˆϕ at ω. It is clear that ˆΦγ, which is holomorphic\nat the origin by assumption, must extend holomorphically to R and possess itself only simple\nsingularities. The formula\nc δ + ˆϕ 7→Cγ δ + ˆΦγ = singω (contγ ˆϕ)\nthus deﬁnes a linear operator of RESsimp to itself.\nDeﬁnition 8 For each ω = ±2πi m, m ∈N∗, we deﬁne a linear operator ∆ω from RESsimp to\nitself by using 2m−1 particular paths γ:\n∆ω(c δ + ˆϕ) =\nX\nε1,...,εm−1∈{+,−}\np(ε)!q(ε)!\nm!\n\u0010\nCγ(ε)δ + ˆΦγ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bridge equation for non-degenerate parabolic germs",
+      "pageStart": 30,
+      "pageEnd": 31,
+      "target": "../sections/sec-020-24-bridge-equation-for-non-degenerate-parabolic.md",
+      "narrative": null,
+      "content": "Bridge equation for non-degenerate parabolic germs\nWe can now state ´Ecalle’s result for tangent-to-identity holomorphic germs, which is at the\norigin of the name “Resurgence”.\nTheorem 3 Let f be a non-degenerate parabolic germ at inﬁnity with vanishing resiter (ρ = 0),\nand let ˜v(z) = z + ˜ψ(z) and ˜u(z) = z + ˜ϕ(z) be the formal solutions of equations (18) and (19)\nwith ˜ϕ, ˜ψ ∈z−1C[[z−1]]. Then ˜ϕ, ˜ψ ∈]\nRESsimp, and there exists a sequence of complex numbers\n{Aω}ω∈2πi Z∗such that, for each ω ∈2πi Z∗,\n∆ω˜u = Aω∂˜u = Aω\n\u00001 + ∂˜ϕ(z)\n\u0001\n,\n∆ω˜v = −Aω e−ω(˜v(z)−z) = −Aω e−ω ˜ψ(z).\n(42)\nHere the n",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "´Ecalle’s analytic invariants",
+      "pageStart": 31,
+      "pageEnd": 32,
+      "target": "../sections/sec-021-ecalles-analytic-invariants.md",
+      "narrative": null,
+      "content": "The coeﬃcients Aω in the Bridge equation are called “´Ecalle’s analytic invariants”. Observe\nthat Aω can be deﬁned as the coeﬃcient of δ in ∆ω ˆϕ (or of −∆ω ˆψ), which is an average of the\nresidua of 2m−1 branchs of ˆϕ (or of −ˆψ) if ω = ±2πi m. These coeﬃcients form a complete\nsystem of analytic invariants in the following sense:\nProposition 7 Two non-degenerate parabolic germs f1 and f2 with vanishing resiter are ana-\nlytically conjugate if and only if there exists c ∈C such that A(2)\nω\n= e−ωcA(1)\nω\nfor all ω ∈2πi Z∗.\nThe proof of one implication is easy. Suppose that f2 = h−1 ◦f1 ◦h with h",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Relation with the horn maps",
+      "pageStart": 32,
+      "pageEnd": 38,
+      "target": "../sections/sec-022-relation-with-the-horn-maps.md",
+      "narrative": null,
+      "content": "Let us give the recipe before trying to justify it: if we work in the graded algebras\n]\nRESsimp[[e−2πi z]] =\n⊕\nω∈2πi N e−ωz ]\nRESsimp,\nresp.\n]\nRESsimp[[e2πi z]] =\n⊕\nω∈−2πi N e−ωz ]\nRESsimp\n(46)\n(so as to give a meaning to the\n•∆ω’s as internal operators, which commute with the multiplica-\ntion by e−ω0z for any ω0 and are ω-homogeneous17) and deﬁne the “directional alien derivations”\n16 Here is another interesting property of the Aω’s: since the normal form f0(z) = z +1 is the time-1 map of\n∂\n∂z ,\nwe can deﬁne its tth power of iteration by f [t]\n0 (z) = z + t for any t ∈C, and by formal conjuga",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Formalism of singularities, general resurgent functions and alien derivations",
+      "pageStart": 38,
+      "pageEnd": 39,
+      "target": "../sections/sec-023-3-formalism-of-singularities-general-resurgent-f.md",
+      "narrative": null,
+      "content": "Formalism of singularities, general resurgent functions and\nalien derivations\nLet us return to the convolution algebra b\nH(R), consisting of all holomorphic germs at the origin\nwhich extend to the Riemann surface R. In Section 2.3 we have focused on simple singularities\nand this led to the deﬁnition of RESsimp, but what about more complicated singularities than\nsimple ones?\nEven in the elementary situation described in Section 1.2 with the Borel transform ˆψ(ζ) of\nthe solution of the second linear equation (6), poles of order higher than 1 appear.\nOr, as alluded to in Section 2.1 after Proposi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "General singularities. Majors and minors. Integrable singularities",
+      "pageStart": 39,
+      "pageEnd": 42,
+      "target": "../sections/sec-024-31-general-singularities-majors-and-minors-integ.md",
+      "narrative": null,
+      "content": "General singularities. Majors and minors. Integrable singularities\nLet C\n• denote the Riemann surface of the logarithm, i.e.\nC\n• =\n^\n(C \\ {0}, 1) = {ζ = r eiθ | r > 0, θ ∈R}\n(cf. footnote 3 in Section 1.3). We denote by ζ ∈C\n• 7→\n•ζ ∈C \\ {0} the canonical projection\n(covering map).20\nWe are interested in analytic functions which are potentially singular at\nthe origin of C, possibly with multivalued analytic continuation around the origin. We thus\ndeﬁne ANA to be the space of the germs of functions analytic in a “spiralling neighbourhood of\nthe origin”, i.e. analytic in a domain of the form V =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The convolution algebra SING",
+      "pageStart": 42,
+      "pageEnd": 43,
+      "target": "../sections/sec-025-32-the-convolution-algebra-sing.md",
+      "narrative": null,
+      "content": "The convolution algebra SING\nStarting with Section 1.3, we have dealt with convolution of regular germs. But the space C{ζ}\nof regular germs is contained in the space ANAint of integrable minors, and we can extend the\nconvolution law:\n∧ϕ1,\n∧ϕ2 ∈ANAint 7→\n∧ϕ3 =\n∧ϕ1 ∗\n∧ϕ2 ∈ANAint,\n∧ϕ3(ζ) =\nZ ζ\n0\n∧ϕ1(ζ1)\n∧ϕ2(ζ −ζ1).\nIndeed, in any sector θ1 ≤arg ζ ≤θ2, using integrable functions f1, f2 : ]0, r∗] →]0, +∞[\nsuch that |\n∧ϕi(ζ)| ≤fi(|ζ|), we see that the formula makes sense for |ζ| ≤r∗and deﬁnes a\nholomorphic function such that |\n∧ϕ3(ζ)| ≤f3(|ζ|) with f3(r) =\nR 1\n0 f1(tr)f2((1 −t)r)r dt; the\npositive",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Convolution with integrable singularities",
+      "pageStart": 43,
+      "pageEnd": 46,
+      "target": "../sections/sec-026-convolution-with-integrable-singularities.md",
+      "narrative": null,
+      "content": "As an introduction to the deﬁnition of the convolution of general singularities, let us begin with\na more careful study of\n▽ϕ3 =\n▽ϕ1 ∗\n▽ϕ2 in the integrable case (59): we shall indicate formulas for\nthe minor and a major of\n▽ϕ3, which do not make reference to the minor\n∧ϕ1 but only to a major\nof ♭∧ϕ1.\nLemma 7 Let\n∧ϕ1,\n∧ϕ2 ∈ANAint,\n∧ϕ3 =\n∧ϕ1 ∗\n∧ϕ2, and let\n∨ϕ1 be any major of ♭∧ϕ1. Then, for ζ\nwith small enough modulus, one has\n∧ϕ3(ζ) =\nZ\nγζ\n∨ϕ1(ζ1)\n∧ϕ2(ζ −\n•ζ 1) dζ1,\n(60)\nwhere γζ is any path in C\n• which starts at ζ e−2πi, turns around the origin anticlockwise and\nends at ζ, e.g. the circular",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Convolution of general singularities. The convolution algebra SING",
+      "pageStart": 46,
+      "pageEnd": 50,
+      "target": "../sections/sec-027-convolution-of-general-singularities-the-convolu.md",
+      "narrative": null,
+      "content": "We just saw how the convolution of integrable minors gave rise to a convolution of inte-\ngrable singularities SINGint × SINGint →SINGint which could be extended to a convolution\nSING × SINGint →SING. We proceed with a further extension so as to view the space SING\nas an algebra, of which SINGint will appear as a subalgebra.\nTo this end, it is suﬃcient to imitate the arguments leading to Lemma 7 and to express\na major\n∨ϕ∗\n3,λ of the convolution product of two integrable singularities by a formula similar\nto (61), but referring to a major\n∨ϕ2 rather than to the minor\n∧ϕ2 of the second singularit",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Extensions of the formal Borel transform",
+      "pageStart": 50,
+      "pageEnd": 50,
+      "target": "../sections/sec-028-extensions-of-the-formal-borel-transform.md",
+      "narrative": null,
+      "content": "The formal Borel transform that we have used so far was deﬁned on the space of Gevrey-1\nformal series C[[z−1]]1. In the language of singularities, this means that we have an algebra\nisomorphism\nB : ˜ϕ =\nX\nn≥0\ncnz−n ∈C[[z−1]]1 7→\n▽ϕ = c0 δ + ♭∧ϕ ∈SINGsimp,\n∧ϕ(ζ) =\nX\nn≥1\ncn\nζn−1\n(n−1)!.\nThe ﬁeld of fractions of C[[z−1]]1 is C((z−1))1 = C[[z−1]]1[z], the space of sums of a polynomial\nin z and a Gevrey-1 series in z−1 (because, when c0̸ = 0, the above ˜ϕ admits a multiplicative\ninverse in C[[z−1]]1), and it is natural to extend the formal Borel transform by setting B(zn) =\nδ(n): we get an algebra",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Laplace transform of majors",
+      "pageStart": 50,
+      "pageEnd": 51,
+      "target": "../sections/sec-029-laplace-transform-of-majors.md",
+      "narrative": null,
+      "content": "Let us denote by Rθ, for any θ ∈R, the ray\n\u0003\n0, eiθ∞\n\u0002\nin C\n• . If the minor\n∧ϕ of a singularity\n▽ϕ = sing0\n\u0000 ∨ϕ\u0001\nextends analytically along Rθ and has at most exponential growth at inﬁnity in\nthis direction, one can deﬁne the Laplace transform by\n\u0000Lθ ▽ϕ\u0001\n(z) =\nZ a eiθ\na ei(θ−2π) e−zζ ∨ϕ(ζ) dζ +\nZ eiθ∞\na eiθ\ne−zζ ∧ϕ(ζ) dζ,\nwhere a > 0 is chosen small enough and the ﬁrst integral is taken over a circle centred at\nthe origin; the result then does not depend on the choice of a nor on the chosen major, it is a\nfunction holomorphic in a half-plane of the form ℜe(z eiθ) > τ. Observe that if\n▽ϕ is an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "General resurgent functions and alien derivations",
+      "pageStart": 51,
+      "pageEnd": 55,
+      "target": "../sections/sec-030-33-general-resurgent-functions-and-alien-derivat.md",
+      "narrative": null,
+      "content": "General resurgent functions and alien derivations\nWe are now ready to give deﬁnitions which are more general than in Sections 1.4 and 2.3. We\nshall not provide many details; the reader is referred to [Eca81, Vol. 3], [Eca92], [Eca93] or\n[CNP93].\nWe ﬁrst deﬁne the space of “resurgent minors”, [\nRES2πiZ, as the set of all the germs of ANA\nwhich extend to the universal cover\n^\n(C \\ 2πi Z, 1) (using the notation of footnote 3, meaning\nthat the holomorphic function\n∧ϕ determined by the germ in a spiralling neighbourhood of the\norigin V extends analytically along any path of C\n• which starts in V an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Splitting problems",
+      "pageStart": 55,
+      "pageEnd": 55,
+      "target": "../sections/sec-031-4-splitting-problems.md",
+      "narrative": null,
+      "content": "Splitting problems",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Second-order diﬀerence equations and complex splitting problems",
+      "pageStart": 55,
+      "pageEnd": 55,
+      "target": "../sections/sec-032-41-second-order-diﬀerence-equations-and-complex.md",
+      "narrative": null,
+      "content": "Second-order diﬀerence equations and complex splitting problems\nWe now wish to present the results of the article [GS01], and hint at some of the more general\nresults to be found in the work in progress [GS06], in the context of 2-dimensional holomorphic\ntransformations with a parabolic ﬁxed point.\nThe aim is to understand a part of the local dynamics for a germ\nF :\n\u0012x\ny\n\u0013\n7−→\n\u0012x + y + f(x, y)\ny + f(x, y)\n\u0013\n,\n(68)\nwhere f(x, y) ∈C{x, y} is of the form\nf(x, y) = −x2 −γxy + O3(x, y),\nγ ∈C.\nIt is shown in [GS06] that any germ of holomorphic map of (C2, 0) with double eigenvalue 1 but\nnon-identity",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Formal separatrix",
+      "pageStart": 55,
+      "pageEnd": 57,
+      "target": "../sections/sec-033-formal-separatrix.md",
+      "narrative": null,
+      "content": "Our main subject of investigation will be the formal separatrix of the map (68), which is a pair of\nformal series ˜p(z) =\n\u0000˜x0(z), ˜y0(z)\n\u0001\nsatisfying ˜p(z + 1) = F\n\u0000˜p(z)\n\u0001\nand formally asymptotic to the\norigin, and its Borel sums p+(z) and p−(z). A slightly more geometric way of introducing ˜p(z)\nis to consider ﬁrst the formal inﬁnitesimal generator of F.\nIndeed, it turns out that there exists a unique formal vector ﬁeld\n˜X =\n\u0000y + ˜A(x, y)\n\u0001 ∂\n∂x + ˜B(x, y) ∂\n∂y ,\n˜A(x, y), ˜B(x, y) = O2(x, y) ∈C[[x, y]],\nthe formal ﬂow of which ˜Φ(t, · , · ) = expt ˜X satisﬁes exp1 ˜X = F (the ﬂow of a form",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "First resurgence relations",
+      "pageStart": 57,
+      "pageEnd": 60,
+      "target": "../sections/sec-034-first-resurgence-relations.md",
+      "narrative": null,
+      "content": "From now on we thus set f(x, y) = −x2 and we keep using the notation (70) for the diﬀerence\noperators D and P.\nTheorem 5 The nonzero solutions x(z) ∈C[[z−1]] of the equation\nPx = −x2\n(71)\nare the formal series x(z) = ˜x0(z +a), where a ∈C is arbitrary and ˜x0(z) is the unique nonzero\neven formal solution:\n˜x0(z) = −6z−2 + 15\n2 z−4 −663\n40 z−6 + · · ·\nThey are resurgent and Borel summable: the formal Borel transform\n∧x0 = B˜x0 has positive\nradius of convergence and extends to R (\n∧x0(ζ) ∈b\nH(R) = C{ζ} ∩[\nRES2πiZ), with at most\nexponential growth at inﬁnity along non-vertical directions.\nIdea of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The parabolic curves p+(z) and p−(z) and their splitting",
+      "pageStart": 60,
+      "pageEnd": 62,
+      "target": "../sections/sec-035-the-parabolic-curves-pz-and-pz-and-their-splitti.md",
+      "narrative": null,
+      "content": "We pause here in the description of the resurgent structure of ˜x0 to give a look at the analytic\nconsequences we can already deduce from the above.\nBorel-Laplace summation yields two analytic solutions x+(z) and x−(z) of equation (71):\nx±(z) = L± ∧x0(z) ∼˜x0(z),\nz ∈D±\n(with notations analogous to those of Section 2). The analysis of the ﬁrst singularities of\n∧x0(ζ) is\nsuﬃcient to describe the asymptotic behaviour of the diﬀerence (x+ −x−)(z) when z ∈D+∩D−\nwith ℑm z > 0 or ℑm z < 0: when ℑm z < 0 for instance, one can argue as at the end of\nSection 2.4 and write\n(x+ −x−)(z) =\nZ\nγ1\ne−zζ ∧x0(ζ)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Formal integral and Bridge equation",
+      "pageStart": 62,
+      "pageEnd": 64,
+      "target": "../sections/sec-036-formal-integral-and-bridge-equation.md",
+      "narrative": null,
+      "content": "We end with the complete description of the resurgent structure of the formal solution ˜x0(z) of\nequation (71). Taking for granted the possibility of following the analytic continuation of\n∧x0(ζ)\nin R, as ascertained by Theorem 5, and consequently the possibility of deﬁning the singularities\n∆ω1 · · · ∆ωr\n▽x0 for all r ≥1 and ω1, . . . , ωr ∈2πi Z∗, we see that the there must exist complex\nnumbers Aω,0, Bω,0 such that A±2πi,0 = ±µ, B±2πi,0 = Θ and\n∆ω\n▽x0 = Aω,0\n▽ϕ1 + Bω,0\n▽ϕ2,\nω ∈2πi Z∗.\n(81)\nIndeed, the same arguments as those which led to Proposition 9 apply and each ∆ω\n▽x0 is a\nsolution of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Real splitting problems",
+      "pageStart": 64,
+      "pageEnd": 64,
+      "target": "../sections/sec-037-42-real-splitting-problems.md",
+      "narrative": null,
+      "content": "Real splitting problems\nWe now give a brief account of the work by V. Lazutkin and V. Gelfreich on the exponentially\nsmall splitting for area-preserving planar maps, indicating the connection with Section 4.1.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Two examples of exponentially small splitting",
+      "pageStart": 64,
+      "pageEnd": 65,
+      "target": "../sections/sec-038-two-examples-of-exponentially-small-splitting.md",
+      "narrative": null,
+      "content": "Let us consider a one-parameter family of real 2-dimensional symplectic maps\nGε :\n\u0012X\nY\n\u0013\n7−→\n\u0012X + Y + ε2g(X)\nY + ε2g(X)\n\u0013\n,\nwhere ε ≥0, and g : R →R is analytic with g(X) = X + O(X2). More speciﬁcally, we have in\nmind two examples in which g is a (possibly trigonometric) polynomial:\n• g(X) = gqu(X) = X(1−X) gives rise to Gε = Gqu\nε , which is a normal formal for non-trivial\nquadratic diﬀeomorphisms of the plane which are symplectic and possess two ﬁxed points\n(see [GS01, § 1.2] and the references therein);\n• g(X) = gsm(X) = sin X gives rise to Gε = Gsm\nε , the so-called standard map (see [GL01",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The map F as “inner system”",
+      "pageStart": 65,
+      "pageEnd": 66,
+      "target": "../sections/sec-039-the-map-f-as-inner-system.md",
+      "narrative": null,
+      "content": "The strategy for proving (87) is to represent the invariant manifolds W±\nε as parametrised curves\nP ±\nε (t) =\n\u0000x±\nε (t), y±\nε (t)\n\u0001\n, which are real-analytic, extend holomorphically to a half-plane ± ℜe t ≫\n0, with x±\nε (t) ∼const et as ± ℜe t →∞, and satisfy P ±\nε (t + ε) = Fε\n\u0000P ±\nε (t)\n\u0001\n.\nThe second\ncomponent can be eliminated: y±\nε (t) = x±\nε (t) −x±\nε (t −ε), and the ﬁrst is then solution of a\nnonlinear second-order diﬀerence equation with small step size:\nx±\nε (t + ε) −2x±\nε (t) + x±\nε (t −ε) = ε2g\n\u0000x±\nε (t)\n\u0001\n.\n(88)\nPictures in [GL01] or [GS01] show that both curves are close to the se",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Towards parametric resurgence",
+      "pageStart": 66,
+      "pageEnd": 67,
+      "target": "../sections/sec-040-towards-parametric-resurgence.md",
+      "narrative": null,
+      "content": "One can suggest another approach to the proof of (87). Equation (88) admits a formal solution\n˜xε(t) =\nX\nn≥0\nε2nxn(t),\n(90)\nwhere the ﬁrst term is the separatrix solution x0 of the limit ﬂow, and where the subsequent\nfunctions can be computed inductively. The formal solution is unique if one imposes the con-\ndition xn(0) = 0 for each n ≥1. One ﬁnds that each function xn(t) tends to 0 when t tends\nto +∞or to −∞. The formal solution is thus a candidate to represent the stable solution x+\nε (t)\nand the unstable one x−\nε (t) as well. What happens is that the formal series (90) is divergent for\nt̸",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Parametric resurgence for a cohomological equation",
+      "pageStart": 67,
+      "pageEnd": 70,
+      "target": "../sections/sec-041-43-parametric-resurgence-for-a-cohomological-equ.md",
+      "narrative": null,
+      "content": "Parametric resurgence for a cohomological equation\nSince we just alluded to a possible phenomenon of parametric resurgence, we end with two\nlinear examples which are comparable to equations (5) and (6) of Section 1.2 and can help to\nunderstand the origin of this phenomenon in diﬀerence equations with small step size.\nProposition 13 Let U be an open connected and simply connected subset of C and let H(U)\ndenote the space of all the functions holomorphic in U. Let α, β ∈H(U) and consider the two\ndiﬀerence equations\nϕ(t + ε) −ϕ(t) = εα(t),\nψ(t + ε) −2ψ(t) + ψ(t −ε) = ε2β(t).\n(91)\nThen there exist",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.0137v1/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 70,
+      "pageEnd": 70,
+      "target": "../sections/sec-042-references.md",
+      "narrative": null,
+      "content": "[CNP93]\nB. Candelpergher, J.-C. Nosmas and F. Pham. Approche de la r´esurgence. Actualit´es Math., Hermann, Paris,\n1993.\n[DH84]\nA. Douady, J. H. Hubbard. ´Etude dynamique des polynˆomes complexes. Publ. Math. d’Orsay, Partie I: 84-02,\nPartie II: 85-04, 1984, 1985.\n[Eca81]\nJ. ´Ecalle. Les fonctions r´esurgentes. Publ. Math. d’Orsay, Vol. 1: 81-05, Vol. 2: 81-06, Vol. 3: 85-05, 1981,\n1985.\n[Eca84]\nJ. ´Ecalle. Cinq applications des fonctions r´esurgentes. Publ. Math. d’Orsay 84-62, 1984.\n[Eca92]\nJ. ´Ecalle. Introduction aux fonctions analysables et preuve constructive de la conjecture de Dulac. A",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

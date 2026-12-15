@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-frobenius-gram-matrix-spectra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frobenius-gram-matrix-spectra",
+  "kind": "remark",
+  "title": "Rank, spectra and signatures of the $H_3(q)$ Gram matrix",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+    "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+  "tags": [
+    "gram-matrix",
+    "markov-trace",
+    "signature",
+    "star-pairing"
+  ],
+  "text": "frobenius-gram-matrix-spectra.md",
+  "provenance": "authored"
+}

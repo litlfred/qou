@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yuff",
+  "dcterms:title": "T2 monodromy Hecke module at q=i: Burau-at-i on the chi=i eigenspace; Hecke relation + Jordan non-semisimplicity vs VertexLocalTauModel",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:58:09Z",
+  "dcterms:modified": "2026-07-19T03:23:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a46k/",
+    "dcterms:identifier": "qou-a46k",
+    "dcterms:title": "F-construction: archimedean tau-functor via cyclic-cover monodromy (McMullen route)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yuff--t2-monodromy-hecke-module-at-qi-burau-at-i-on-the.md"
+  },
+  "dcterms:description": ""
+}

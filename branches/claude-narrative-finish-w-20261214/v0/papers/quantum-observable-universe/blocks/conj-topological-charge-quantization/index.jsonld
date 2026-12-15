@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-topological-charge-quantization",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:topological-charge-quantization",
+  "kind": "conjecture",
+  "title": "Quantization of topological charge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-unit-particle-state",
+    "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex"
+  ],
+  "cites": [
+    "references/yekutieli2015"
+  ],
+  "tags": [
+    "topological-charge",
+    "residue",
+    "quantization",
+    "algebraic-residue"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.topological_charge_quantization",
+  "text": "topological-charge-quantization.md",
+  "leanSource": "topological-charge-quantization.lean",
+  "provenance": "authored"
+}

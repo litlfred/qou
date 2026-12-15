@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:cosimplicial-crossed-groupoid",
+  "kind": "conjecture",
+  "title": "Cosimplicial crossed groupoid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-yekutieli-triple",
+    "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cosimplicial-crossed-groupoid"
+  ],
+  "tags": [
+    "cosimplicial",
+    "crossed-groupoid",
+    "gerbe",
+    "yekutieli"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.cosimplicial_crossed_groupoid_exists",
+  "text": "cosimplicial-crossed-groupoid.md",
+  "leanSource": "cosimplicial-crossed-groupoid.lean",
+  "provenance": "authored"
+}

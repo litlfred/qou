@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xhl6",
+  "dcterms:title": "Session: de-vacuify hoefsmit pipeline_functoriality (qou-kx92/qou-6qbv §3b-tax)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-18T01:45:17Z",
+  "dcterms:modified": "2026-07-18T01:45:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xhl6--session-de-vacuify-hoefsmit-pipeline-functoriality.md"
+  },
+  "dcterms:description": ""
+}

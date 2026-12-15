@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-93jy",
+  "dcterms:title": "Milestone: c_k^odd fibre attack (A1-A6, 5_2 target)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:22:55Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-93jy--milestone-c-kodd-fibre-attack-a1-a6-5-2-target.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-dvlt` (work-plan reorganisation 2026-10-04). Evidence: empty milestone (07-18) c_k^odd fibre attack; superseded by c_3 front qou-dvlt + qou-avt3; EMPTY body\nContent is untouched; only this work item is closed."
+}

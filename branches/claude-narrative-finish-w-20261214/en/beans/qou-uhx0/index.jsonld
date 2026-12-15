@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uhx0",
+  "dcterms:title": "EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, & Full Monograph Alignment",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T16:48:45Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uhx0--epic-groebner-shirshov-confluence-critical-lyapuno.md"
+  },
+  "dcterms:description": "Formalize Groebner-Shirshov confluence, Bokut-Shiao n>=4 completion, block-ordered nuclear Hecke-only reduction, critical exponential Lyapunov threshold alpha_crit = q_0, and full 3,635-block monograph alignment."
+}

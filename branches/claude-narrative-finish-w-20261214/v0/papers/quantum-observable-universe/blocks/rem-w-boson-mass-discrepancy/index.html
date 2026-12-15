@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:w-boson-mass-discrepancy</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-w-boson-mass-discrepancy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:w-boson-mass-discrepancy",
+  "kind": "remark",
+  "title": "Electroweak boson masses from vertex $\\delta q$ at the CODATA aether",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-half-life-as-q-probe",
+    "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-local-aether-q",
+  "tags": [
+    "W-boson",
+    "Z-boson",
+    "Higgs",
+    "mass",
+    "CDF",
+    "Fermilab",
+    "ATLAS",
+    "CMS",
+    "discrepancy",
+    "electroweak",
+    "local-substrate",
+    "q-distortion",
+    "prediction",
+    "experimental",
+    "Skein-polynomial",
+    "Markov-trace",
+    "Gauss--Bonnet",
+    "Euler-characteristic"
+  ],
+  "text": "w-boson-mass-discrepancy.md",
+  "leanSource": "w-boson-mass-discrepancy.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-w-boson-mass-discrepancy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:w-boson-mass-discrepancy</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-w-boson-mass-discrepancy</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:w-boson-mass-discrepancy">en/quantum-observable-universe/#rem:w-boson-mass-discrepancy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Electroweak boson masses from vertex <code class="language-math math-inline">\delta q</code> at the CODATA aether.</strong> Apply the local <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> proposition (<a href="../../../../../en/quantum-observable-universe/#prop:local-aether-q">local aether <code class="language-math math-inline">q</code></a>) to electroweak boson mass measurements. This yields a zero-free-parameter formula for the vertex aether perturbation <code class="language-math math-inline">\delta q</code>.</p>
+<h2>The vertex <code class="language-math math-inline">\delta q</code> formula</h2>
+<p>At an interaction vertex (the exceptional divisor <code class="language-math math-inline">\mathcal{S}_p</code>), the gauge-field curvature is non-negligible. The archimedean specialization gives:</p>
+<pre><code class="language-math math-display">  q(p) = 1 + \bigl\lvert\langle L_\varTheta,
+  F_A^+\rangle\bigr\rvert(p)
+   >  q_0.</code></pre>
+<p>The perturbation <code class="language-math math-inline">\delta q = q(p_{\mathrm{vertex}}) - q_0</code> depends on:</p>
+<ol>
+<li><strong>Topological charge at the vertex.</strong> <code class="language-math math-inline">\mathcal{Q}_{\mathrm{top}} = \alpha / (2\pi)</code>.</li>
+<li><strong>Geometric projection.</strong> A single production channel couples to one color tube, yielding a <code class="language-math math-inline">1/|\chi(\Sigma_4)| = 1/6</code> factor.</li>
+</ol>
+<p>Combining these:</p>
+<pre><code class="language-math math-display">  \boxed{
+  \delta q(\text{vertex})
+  = 
+  (q_0 - 1)
+   \cdot 
+  \frac{\alpha}{2\pi}
+   \cdot 
+  \frac{1}{|\chi(\Sigma_4)|}
+  }</code></pre>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:w-boson-mass-discrepancy-table1-data">Table 1</a>.</p>
+<h2>Predictions for each production channel</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:w-boson-mass-discrepancy-table2-data">Table 2</a>.</p>
+<p>The mass shift is computed from the sensitivity <code class="language-math math-inline">\partial \ln m / \partial \ln q \approx 9.62</code>:</p>
+<pre><code class="language-math math-display">  \delta m = \frac{\delta q}{q_0}
+  \cdot (\partial \ln m / \partial \ln q)
+  \cdot m.</code></pre>
+<h2>CDF–LHC discrepancy</h2>
+<p>CDF II collided protons with antiprotons. <code class="language-math math-inline">W</code> bosons were produced via valence quark--antiquark annihilation. This compact two-body vertex concentrates gauge-field curvature.</p>
+<p>At the LHC, protons lack valence antiquarks. Production requires sea antiquarks (<code class="language-math math-inline">x \sim 0.01</code>--<code class="language-math math-inline">0.05</code>). The effective topological charge is suppressed by <code class="language-math math-inline">x^2</code>:</p>
+<pre><code class="language-math math-display">  \mathcal{Q}_{\mathrm{top}}^{\mathrm{sea}}
+   \approx 
+  \frac{\alpha_W}{2\pi} \cdot x^2
+   \sim  10^{-5}.</code></pre>
+<p>This drives <code class="language-math math-inline">\delta q</code> below <code class="language-math math-inline">10^{-6}</code> at the LHC, explaining why ATLAS, CMS, and LHCb measure <code class="language-math math-inline">m_W \approx m_W^{\mathrm{SM}}</code> while CDF observes a <code class="language-math math-inline">77</code> MeV excess.</p>
+<h2>Higgs boson: multi-experiment comparison</h2>
+<p>The Higgs is produced via gluon--gluon fusion (<code class="language-math math-inline">\alpha = \alpha_s</code>). The vertex <code class="language-math math-inline">\delta q</code> formula predicts <code class="language-math math-inline">\delta q(gg \to H) = 3.4 \times 10^{-4}</code>.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:w-boson-mass-discrepancy-table3-data">Table 3</a>.
+See <a href="../../../../../en/quantum-observable-universe/#tbl:w-boson-mass-discrepancy-table4-data">Table 4</a>.</p>
+<h2>Inferred <code class="language-math math-inline">\delta q</code> per experiment</h2>
+<p>The backward-inferred <code class="language-math math-inline">\delta q</code> restates the mass deviations in units of the aether parameter.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:w-boson-mass-discrepancy-table5-data">Table 5</a>.
+See <a href="../../../../../en/quantum-observable-universe/#tbl:w-boson-mass-discrepancy-table6-data">Table 6</a>.</p>
+<h2>Correlation analysis</h2>
+<p>Four patterns are tested against the forward prediction:</p>
+<p><strong>1. Collision type (W boson): strongest signal.</strong> Match.
+<strong>2. Decay channel (Higgs): suggestive but noisy.</strong> Not statistically significant.
+<strong>3. Detector <code class="language-math math-inline">B</code>-field: no signal.</strong> Consistent with prediction.
+<strong>4. Collision energy <code class="language-math math-inline">\sqrt{s}</code>: no signal.</strong> Consistent with Higgs threshold production.</p>
+<h2>Summary</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:w-boson-mass-discrepancy-table7-data">Table 7</a>.</p>
+<h2>Experimental tests</h2>
+<ol>
+<li><strong>CDF versus LHC <code class="language-math math-inline">W</code> mass.</strong> The <code class="language-math math-inline">pp^{\sigma}</code>-vs-<code class="language-math math-inline">pp</code> split is the cleanest test.</li>
+<li><strong>Higgs <code class="language-math math-inline">\gamma\gamma</code> versus <code class="language-math math-inline">4\ell</code> across runs.</strong> Tests decay-vertex topology dependence.</li>
+<li><strong>Half-life measurements in high fields.</strong> Shifts would be <code class="language-math math-inline">\approx 0.5\%</code>.</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/w-boson-mass-discrepancy.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/w-boson-mass-discrepancy.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:w-boson-mass-discrepancy</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Electroweak boson masses from vertex $\delta q$ at the CODATA aether</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-half-life-as-q-probe</li><li>papers/quantum-observable-universe/blocks/rem-mass-comparison-table</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-local-aether-q</dd>
+<dt>tags</dt><dd><ul><li>W-boson</li><li>Z-boson</li><li>Higgs</li><li>mass</li><li>CDF</li><li>Fermilab</li><li>ATLAS</li><li>CMS</li><li>discrepancy</li><li>electroweak</li><li>local-substrate</li><li>q-distortion</li><li>prediction</li><li>experimental</li><li>Skein-polynomial</li><li>Markov-trace</li><li>Gauss--Bonnet</li><li>Euler-characteristic</li></ul></dd>
+<dt>text</dt><dd>w-boson-mass-discrepancy.md</dd>
+<dt>leanSource</dt><dd>w-boson-mass-discrepancy.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

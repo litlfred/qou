@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1p06",
+  "dcterms:title": "B4 classical-limit normalization: q->1 one-loop = a0*alpha via KL decategorification (7b) — hardest analytic piece",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:58:01Z",
+  "dcterms:modified": "2026-07-18T18:08:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-b5qg/",
+    "dcterms:identifier": "qou-b5qg",
+    "dcterms:title": "tau-correspondence proof: sigma->J functorial => per-loop a0 (Clause A / the 1/pi wall)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1p06--b4-classical-limit-normalization-q-1-one-loop-a0al.md"
+  },
+  "dcterms:description": ""
+}

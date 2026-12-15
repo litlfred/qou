@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-na7x",
+  "dcterms:title": "Port the one-strand trace law into the qou Lake package",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-11-29T23:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qdpz/",
+    "dcterms:identifier": "qou-qdpz",
+    "dcterms:title": "EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-na7x--port-the-one-strand-trace-law-into-the-qou-lake.md"
+  },
+  "dcterms:description": "BondWordOptions.lean (#10476) carries the one-strand law as a named hypothesis; it is proved in mass-endomorphism/ outside the Lake package.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nThe law is a theorem inside the package and the hypothesis is removed."
+}

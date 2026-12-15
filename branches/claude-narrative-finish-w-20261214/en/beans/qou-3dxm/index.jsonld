@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3dxm",
+  "dcterms:title": "A1: complex fibre-seeded Newton — derive seed phase from RoU accumulation (zeta_N nearest q0); corpus-grep first (parent qou-82w7)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T02:49:29Z",
+  "dcterms:modified": "2026-08-15T03:43:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3dxm--a1-complex-fibre-seeded-newton-derive-seed-phase-f.md"
+  },
+  "dcterms:description": "## Verdict (2026-08-15): PRUNED at the corpus-grep tripwire — no probe run\n\nThe option's seed-phase source (Habiro/Ohtsuki accumulation at the nearest\nζ_N to q₀) was ALREADY REFUTED 2026-06-04 (PR #1821, complex-singularity\nverdict): nearest RoU is ζ₁ = 1 at distance |q₀−1| ≈ 0.11, which is 2.5e5×\nbeyond the hypersensitivity scale b ≈ 4.4e-7 — \"root-of-unity evaluation\ncannot source the c₃ hypersensitivity\" (and KC21 subsequently re-scoped\nthat scale itself as the 1/u³ ladder-inversion artifact over a smooth\nzero). Independently, ANY fixed derived seed is anchor-blind at the 1e-8\nanchor separation (the pole-sign-family precedent). The A1 route as\nspecified is dead; a viable seed-phase derivation must be anchor-DEPENDENT\nand non-RoU-sourced — no such derived candidate is currently known.\nComposes with A2 (ModularRayDiagonalPrune): real axis, substrate diagonal\nray, and now the fixed-ζ_N seed family are all out."
+}

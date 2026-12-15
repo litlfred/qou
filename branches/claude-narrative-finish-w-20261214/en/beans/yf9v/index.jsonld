@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "yf9v",
+  "dcterms:title": "D3: CWF postulate <-> Whipple upgrade note",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T03:46:32Z",
+  "dcterms:modified": "2026-07-07T13:05:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yf9v--d3-cwf-postulate-whipple-upgrade-note.md"
+  },
+  "dcterms:description": ""
+}

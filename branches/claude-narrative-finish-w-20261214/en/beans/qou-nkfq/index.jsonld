@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nkfq",
+  "dcterms:title": "VACUITY: LiftingDescent 'open inputs' are tautologies (zero-count / unit definitions)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T11:22:37Z",
+  "dcterms:modified": "2026-10-04T15:25:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nkfq--vacuity-liftingdescent-open-inputs-are-tautologies.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-sk6h` (work-plan reorganisation 2026-10-04). Evidence: [M] same VACUITY finding (LiftingDescent open inputs tautologies); sk6h says RESOLVED\nContent is untouched; only this work item is closed."
+}

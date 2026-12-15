@@ -1,0 +1,538 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1503.00315v3",
+  "blocks": [
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 7,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Conway’s class “No” of surreal numbers is a remarkable mathematical structure\nintroduced in [Con76]. Besides being a universal domain for ordered ﬁelds (in the\nsense that every ordered ﬁeld whose domain is a set can be embedded in No), it\nadmits an exponential function exp : No →No [Gon86] and an interpretation of\nthe real analytic functions restricted to ﬁnite numbers [All87], making it, thanks\nto the results of [Res93, DMM94], into a model of the theory of the ﬁeld of real\nnumbers endowed with the exponential function and all the real analytic functions\nrestricted to a compact box [DE01].\nIt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1503.00315v3  [math.LO]  30 Jul 2015\nSURREAL NUMBERS, DERIVATIONS AND TRANSSERIES\nALESSANDRO BERARDUCCI AND VINCENZO MANTOVA\nAbstract. Several authors have conjectured that Conway’s ﬁeld of surreal\nnumbers, equipped with the exponential function of Kruskal and Gonshor,\ncan be described as a ﬁeld of transseries and admits a compatible diﬀerential\nstructure of Hardy-type. In this paper we give a complete positive solution\nto both problems. We also show that with this new diﬀerential structure, the\nsurreal numbers are Liouville closed, namely the derivation is surjective.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Surreal numbers",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-001-2-surreal-numbers.md",
+      "narrative": null,
+      "content": "7\n8.\nTransseries\n41\n8.1.\nAxiom ELT4 of [KM15]\n41\n8.2.\nAxiom T4 of [Sch01]\n43\n9.\nPre-derivations\n44\nReferences\n46\nAcknowledgement. The authors want to thank the referee for the very careful read-\ning of the manuscript. This work was completed while the ﬁrst author was a Lever-\nhulme Visiting Professor (VP2-2013-055) at the School of Mathematical Sciences,\nQueen Mary University of London. He wishes to thank the Leverhulme Trust for\nthe support and Dr. Ivan Tomašić for the invitation and the VP application.\n2. Surreal numbers\nWe assume some familiarity with the ordered ﬁeld of surreal numbers (se",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Order and simplicity",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-002-21-order-and-simplicity.md",
+      "narrative": null,
+      "content": "bers is by transﬁnite recursion, as in [Con76]. However, it is also possible to give a\nmore concrete equivalent deﬁnition, as in [Gon86].\nThe domain of No is the class No = 2<On of all binary sequences of some\nordinal length α ∈On, namely the functions of the form s : α →2 = {0, 1}\n(Gonshor writes “−, +” instead of “0, 1”). The length (also called birthday) of a\nsurreal number s is the ordinal number α = dom(s). Note that No is not a set\nbut a proper class, and all the relations and functions we shall deﬁne on No are\ngoing to be class-relations and class-functions, usually constructed by trans",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Field operations",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-003-22-field-operations.md",
+      "narrative": null,
+      "content": "simplicity as follows:\nx + y := {x′ + y, x + y′} | {x′′ + y, x + y′′}\nwhere x′ ranges over the numbers simpler than x such that x′ < x and x′′ ranges over\nthe numbers simpler than x such that x < x′′; in other words, when x = {x′} | {x′′}\nand y = {y′} | {y′′} are the canonical representations of x and y respectively.\nThe deﬁnition of the product is slightly more complicated:\nxy := {x′y + xy′ −x′y′, x′′y + xy′′ −x′′y′′} | {x′y + xy′′ −x′y′′, x′′y + xy′ −x′′y′}.\nThe ﬁrst expression in the left bracket ensures x′y + xy′ −x′y′ < xy, namely\n(x −x′)(y −y′) > 0. The mnemonic rule for the other expres",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hahn fields",
+      "pageStart": 9,
+      "pageEnd": 11,
+      "target": "../sections/sec-004-23-hahn-fields.md",
+      "narrative": null,
+      "content": "recall the deﬁnition of the Hahn ﬁeld R((Γ)) with coeﬃcients in R and “monomials”\nin Γ. The domain of R((Γ)) consists of all the functions f : Γ →R whose support\nS(f) := {m ∈Γ : f(m)̸ = 0} is a reverse well-ordered subset of Γ, namely every\nnon-empty subset of Γ has a maximum (when Γ is a proper class, we still require\nthat S(f) is a set). For each f which is not identically 0, S(f) has a maximum\nelement m; if f(m) > 0, we say that f is positive. For later reference, given m ∈M,\nthe truncation of f at m is the function f|m : M →R which coincides with f on\narguments > m and is zero on arguments",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Summability",
+      "pageStart": 11,
+      "pageEnd": 12,
+      "target": "../sections/sec-005-24-summability.md",
+      "narrative": null,
+      "content": "to No the notion of inﬁnite sum.\nDeﬁnition 2.9. Let I be a set and (xi : i ∈I) be an indexed family of surreal\nnumbers. We say that (xi : i ∈I) is summable if S\ni S(xi) is reverse well-ordered\nand if for each m ∈S\ni S(xi) there are only ﬁnitely many i ∈I such that m ∈S(xi).\nWhen (xi : i ∈I) is summable, we deﬁne its sum y := P\ni∈I xi as the unique\nsurreal number such that S(y) ⊆S\ni S(xi) and, for every m ∈M,\nym =\n X\ni∈I\nxi\n!\nm\n=\nX\ni∈I\n(xi)m.\nBy assumption, for each m there are ﬁnitely many i such that (xi)m̸ = 0, so that\neach ym is a well deﬁned real number.\nThe result is coherent with our pre",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Purely infinite numbers",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-006-25-purely-infinite-numbers.md",
+      "narrative": null,
+      "content": "relation.\nDeﬁnition 2.14. Given x, y ∈No we write\n• x ⪯y if |x| ≤k|y| for some k ∈N;\n• x ≺y if |x| < 1\nk|y| for all positive k ∈N;\n• x ≍y if 1\nk|y| ≤|x| ≤k|y| for some positive k ∈N;\n• x ∼y if x −y ≺x (equivalently\n\n1 −y\nx\n\n ≺1 when x̸ = 0).\nWe say that x ∈No is ﬁnite if x ⪯1. We say that x is inﬁnitesimal if x ≺1.\nWe shall denote the class of all inﬁnitesimal numbers by o(1). In general, we denote\nby o(x) the class of all y ∈No such that y\nx is inﬁnitesimal, namely such that y ≺x.\nNote that x ≍y if and only if x and y are in the same archimedean class.\nWe say that x ∈No is purely inﬁnite if a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The omega-map",
+      "pageStart": 12,
+      "pageEnd": 13,
+      "target": "../sections/sec-007-26-the-omega-map.md",
+      "narrative": null,
+      "content": "class M of monomials can be parametrized in a rather canonical way by the surreal\nnumbers themselves.\nDeﬁnition 2.15 ([Con76, p. 31]). Given x ∈No, we let\nωx := {0, kωx′} |\n\u001a 1\n2k ωx′′\u001b\nwhere k ranges over the natural numbers, x′ ranges over the surreal numbers such\nthat x′ <s x and x′ < x, and x′′ over the surreal numbers such that x′′ <s x and\nx < x′′.\nSURREAL NUMBERS, DERIVATIONS AND TRANSSERIES\n13\nAs in the case of the ring operations, the above deﬁnition is uniform, namely\nif x = A | B is any representation of x, the equation in the deﬁnition of ωx\nremains true if we let x′, x′′ range ove",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Exponentiation",
+      "pageStart": 13,
+      "pageEnd": 14,
+      "target": "../sections/sec-008-3-exponentiation.md",
+      "narrative": null,
+      "content": "3.1. Gonshor’s exponentiation. The surreal numbers admit a well behaved ex-\nponential function deﬁned as follows.\nDeﬁnition 3.1 ([Gon86, p. 145]). Let x = {x′} | {x′′} be the canonical represen-\ntation of x. We deﬁne inductively\nexp(x) := {0, exp(x′) · [x −x′]n, exp(x′′)[x −x′′]2n+1} |\n\u001a exp(x′′)\n[x′′ −x]n\n,\nexp(x′)\n[x′ −x]2n+1\n\u001b\n,\nwhere n ranges in N and\n[x]n = 1 + x\n1! + · · · + xn\nn! ,\nwith the further convention that the expressions containing terms of the form\n[y]2n+1 are to be considered only when [y]2n+1 > 0.\nIt can be shown that the function exp is a surjective homomorphism exp :\n(No,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Ressayre form",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-009-32-ressayre-form.md",
+      "narrative": null,
+      "content": "under exp of the purely inﬁnite surreal numbers:\nexp(J) = M = ωNo.\nSince No = R((M)) = R((ωNo)), it then follows that No = R((exp(J))) as well,\nnamely every surreal number x ∈No can be written uniquely in the form\nx =\nX\nγ∈J\nrγ exp(γ)\nwhere rγ̸ = 0 if and only if exp(γ) ∈S(x). We call this the Ressayre form of\nx ∈No. We stress the fact that, unlike the case of normal form x = P\ny∈No ayωy,\nthe summation is indexed by elements of J.\nDeﬁnition 3.6. Given a non-zero number x = P\nγ∈J rγ exp(γ) we deﬁne ℓ(x) ∈J\nas the maximal γ such that rγ̸ = 0, or in other words, as the logarithm γ of the\nlargest m",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A characterization of exp",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-010-33-a-characterization-of-exp.md",
+      "narrative": null,
+      "content": "exp and the simplicity relation <s, we ﬁrst give a rather short characterization of\nexp. We start with Gonshor’s description Fact 3.2 and we further simplify it by\ndropping any references to the omega-map or to the function g.\nTheorem 3.8. The function exp : No →No is uniquely determined by the fol-\nlowing properties:\n(1) if m ∈M>1 is an inﬁnite monomial, then\nexp(m) =\n\b\nmk, exp(m′)k\t\n|\nn\nexp(m′′)\n1\nk\no\nwhere k ranges in the positive integers and m′, m′′ range in the set of mono-\nmials simpler than m and such that respectively m′ < m and m < m′′;\n(2) if γ = P\nm∈M γmm ∈J is a purely inﬁnite sur",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Nested truncations",
+      "pageStart": 16,
+      "pageEnd": 19,
+      "target": "../sections/sec-011-4-nested-truncations.md",
+      "narrative": null,
+      "content": "Unlike the omega-map, the function exp is not monotone with respect to sim-\nplicity, as x ≤s y does not always imply exp(x) ≤s exp(y); for instance, we have\nω <s log(ω) while exp(log(ω)) = ω <s exp(ω). However, under some additional\nassumptions exp does preserve simplicity. For example, exp preserves simplicity if\nwe know that x is a truncation of y (this is well known, although it seems to have\nnever been stated in this form).\nProposition 4.1. Let γ, δ ∈J. If γ ⊴δ, then exp(γ) ≤s exp(δ).\nProof. The argument is similar to the one for Proposition 2.8, so we will be brief.\nAs in Theorem 3.8(2),",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Products and inverses of monomials",
+      "pageStart": 19,
+      "pageEnd": 21,
+      "target": "../sections/sec-012-41-products-and-inverses-of-monomials.md",
+      "narrative": null,
+      "content": "4.1. Products and inverses of monomials. We ﬁrst establish a few formulas for\nproducts and inverses of monomials in the case we are working with representations\nof a special type.\nDeﬁnition 4.13. Let x = A | B with x > 0. We say that A | B is a monomial\nrepresentation if for all y ∈No and k ∈N∗, we have A < y < B if and only if\nA < ky < B. Equivalently, A | B is a monomial representation if\n(1) for every a ∈A there is a′ ∈A such that 2a ≤a′;\n(2) for every b ∈B there is b′ ∈B such that b′ ≤1\n2b.\nAs the name suggests, monomial representations deﬁne monomials.\nProposition 4.14. If x ∈No>0 admits",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Simplicity",
+      "pageStart": 21,
+      "pageEnd": 24,
+      "target": "../sections/sec-013-42-simplicity.md",
+      "narrative": null,
+      "content": "results regarding the interaction between exp and ≤s.\nWe start by generalizing the implication x ⊴y →x ≤s y to sums in standard\nform.\nProposition 4.22. Let x, y, z ∈No. If both z + x and z + y are in standard form\nand x ≤s y, then z + x ≤s z + y.\nProof. Let z = {z′} | {z′′} and x = {x′} | {x′′} be canonical, and in particular\nsimple, representations. By deﬁnition of sum, we have z + x = A | B where\nA = {z′ + x, z + x′},\nB = {z′′ + x, z + x′′}.\n22\nALESSANDRO BERARDUCCI AND VINCENZO MANTOVA\nIt suﬃces to verify that A < z + y < B. Since x ≤s y and x = {x′} | {x′′} is\nsimple, we have x′ < y, y < x",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The nested truncation rank",
+      "pageStart": 24,
+      "pageEnd": 25,
+      "target": "../sections/sec-014-43-the-nested-truncation-rank.md",
+      "narrative": null,
+      "content": "deﬁne an appropriate notion of rank with ordinal values. We shall see in Section 8\nthat the existence of this rank is essentially equivalent to saying that No is a ﬁeld\nof transseries in the sense of Schmeling.\nDeﬁnition 4.27. For all x ∈No∗, the nested truncation rank NR(x) of x is\nthe foundation rank of −◭, namely, NR(x) := sup {NR(y) + 1 : y ◭x} ∈On. We\nalso set NR(0) := 0.\nNote that the real numbers have all rank zero, since they do not have proper\nnested truncations. We shall describe in Corollary 5.10 all the other numbers of\nrank zero. Note moreover that NR(x) = NR(−x) for all x ∈No by",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Log-atomic numbers",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/sec-015-5-log-atomic-numbers.md",
+      "narrative": null,
+      "content": "As anticipated in the introduction, a crucial subclass of No is the one of log-\natomic numbers. We deﬁned them as follows.\nDeﬁnition 5.1. A positive inﬁnite surreal number x ∈No is log-atomic if for\nevery n ∈N, logn(x) is an inﬁnite monomial. We call L the class of all log-atomic\nnumbers.\nNote that L ⊂M>1 and exp(L) = log(L) = L.\nIt turns out that the log-\natomic numbers are the natural representatives of a certain equivalence relation,\nsimilarly to how the monomials are the natural representatives of the archimedean\nequivalence ≍.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Levels",
+      "pageStart": 25,
+      "pageEnd": 27,
+      "target": "../sections/sec-016-51-levels.md",
+      "narrative": null,
+      "content": "than the dominance relation ⪯.\nDeﬁnition 5.2. Given two elements x, y ∈No with x, y > N, we write\n(1) x ⪯L y if x ≤exph (k logh(y)) for some h, k ∈N∗(equivalently, logh(x) ⪯\nlogh(y) for some h ∈N);\n(2) x ≺L y if x < exph\n\u0000 1\nk logh(y)\n\u0001\nfor all h, k ∈N∗(equivalently, logh(x) ≺\nlogh(y) for all h ∈N);\n(3) x ≍L y if exph\n\u0000 1\nk logh(y)\n\u0001\n≤x ≤exph (k logh(y)) for some h, k ∈N∗\n(equivalently, logh(x) ≍logh(y) for some h ∈N).\nWe call level of x the class [x] := {y ∈No : y > N, y ≍L x}.\nProposition 5.3. The relation ≍L is an equivalence relation. Moreover, x ≍L y if\nand only if there exists h ∈N such",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Parametrizing the levels",
+      "pageStart": 27,
+      "pageEnd": 29,
+      "target": "../sections/sec-017-52-parametrizing-the-levels.md",
+      "narrative": null,
+      "content": "is a natural way of deﬁning a function λ : No →No>N whose values are the simplest\nrepresentatives for the ≍L-equivalence classes.\nDeﬁnition 5.12. Let x ∈No and let x = {x′} | {x′′} be its canonical representa-\ntion. We deﬁne\nλx := {k, exph(k logh(λx′))} |\n\u001a\nexph\n\u00121\nk logh(λx′′)\n\u0013\u001b\nwhere h, k range in N∗.\nNote that the terms of the left-hand side are increasing in h and k, while those\non the right-hand side are decreasing in h and k.\nProposition 5.13. The function x 7→λx is well deﬁned, increasing, and if x < y,\nthen λx ≺L λy.\nProof. By abuse of notation we say “λx is well deﬁned” if there exis",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "-numbers",
+      "pageStart": 29,
+      "pageEnd": 30,
+      "target": "../sections/sec-018-53--numbers.md",
+      "narrative": null,
+      "content": "3.1]. They can be deﬁned using again an appropriate notion of magnitude.\nDeﬁnition 5.19. Given two elements x, y ∈No with x, y > N, we write\n(1) x ⪯K y if x ≤exph(y) for some h ∈N;\n(2) x ≺K y if x < logh(y) for all h ∈N;\n(3) x ≍K y if logh(y) ≤x ≤exph(y) for some h ∈N.\nIt is easy to verify that the relation ≍K is an equivalence relation, and that ⪯K\ninduces a total order on its equivalence classes. The following proposition is also\neasy, and its proof is left to the reader.\nProposition 5.20. For all x, y ∈No with x, y > N, x ≍L y implies x ≍K y.\nThe κ-numbers are a natural class of representat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Surreal derivations",
+      "pageStart": 30,
+      "pageEnd": 31,
+      "target": "../sections/sec-019-6-surreal-derivations.md",
+      "narrative": null,
+      "content": "6.1. Derivations. We begin with our deﬁnition of surreal derivation.\nIt is the\nspecialization to surreal numbers of other notions which have been deﬁned by several\nauthors in the context of H-ﬁelds or transseries.\nDeﬁnition 6.1. A surreal derivation is a function D : No →No satisfying the\nfollowing properties:\n(1) Leibniz rule: D(xy) = xD(y) + yD(x);\n(2) strong additivity: D\n\u0000P\ni∈I xi\n\u0001\n= P\ni∈I D(xi) if (xi : i ∈I) is summable;\n(3) compatibility with exponentiation: D(exp(x)) = exp(x)D(x);\n(4) constant ﬁeld R: ker(D) = R;\n(5) H-ﬁeld: if x > N, then D(x) > 0.\nConditions (4) and (5), together wi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Derivatives of log-atomic numbers",
+      "pageStart": 31,
+      "pageEnd": 33,
+      "target": "../sections/sec-020-62-derivatives-of-log-atomic-numbers.md",
+      "narrative": null,
+      "content": "shall construct a surreal derivation by ﬁrst giving its values on the class L. Clearly,\nif we want to take a function D : L →No and extend it to a surreal derivation,\nit must at least satisfy the inequality of Proposition 6.5, and also D(λ) > 0 for all\nλ ∈L.\nWith some heuristics, it is not diﬃcult to ﬁnd a map ∂′\nL : L →No>0 satisfying\nthe inequalities of Proposition 6.5 and compatible with exp. If λ ∈L, we note that\nwe must have ∂′\nL(λ) = λ·∂′\nL(log λ). Iterating, we obtain ∂′\nL(λ) = λ·log(λ)·log2(λ)·\n. . .·logi−1(λ)·∂′\nL(logi(λ)), or equivalently ∂′\nL(λ) = exp(log(λ)+ log2(λ)+ log3(λ)+\n. . .",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Path-derivatives",
+      "pageStart": 33,
+      "pageEnd": 35,
+      "target": "../sections/sec-021-63-path-derivatives.md",
+      "narrative": null,
+      "content": "Deﬁnition 6.11. We call path a sequence of terms P : N →R∗M such that\nP(i + 1) is a term of ℓ(P(i)) for all i ∈N. We call P(x) the set of paths such that\nP(0) is a term of x.\nNote that P(0) /∈R (as otherwise there would be no possible value for P(1)) and\nP(i + 1) ∈R∗M>1 for every i (because J ∩R∗M = R∗M>1).\nRemark 6.12. If λ ∈L there exists a unique path P such that P(0) = λ, and for\nthat path P(i) = logi(λ) ∈L for all i.\nDeﬁnition 6.13. Given a path P : N →R∗M we deﬁne its path-derivative\n∂(P) ∈RM as follows:\n(1) if there is k ∈N such that P(k) ∈L, we let ∂(P) := Q\ni<k P(i) · ∂L(P(k));\n(2) if",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A surreal derivation",
+      "pageStart": 35,
+      "pageEnd": 38,
+      "target": "../sections/sec-022-64-a-surreal-derivation.md",
+      "narrative": null,
+      "content": "∂: No →No by summing all the path-derivatives.\nDeﬁnition 6.21. We deﬁne ∂: No →No by\n∂(x) :=\nX\nP ∈P(x)\n∂(P).\nWe claim that ∂: No →No is indeed a surreal derivation.\nDeﬁnition 6.22. Given x ∈No \\ R, its dominant path is the path Q ∈P(x)\nsuch that Q(0) is the term of maximum non-zero ℓ-value of x and Q(i + 1) is the\nleading term of ℓ(Q(i)) for all i ∈N.\nLemma 6.23. If x ∈No \\ R and Q is the dominant path of x, then ∂(Q)̸ = 0 and\n∂(Q) is the leading term of ∂(x).\nProof. Let Q ∈P(x) be the dominant path of x. Without loss of generality, we may\nassume that x̸ ≍1 (if x ≍1, it suﬃces to subtract the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Integration",
+      "pageStart": 38,
+      "pageEnd": 41,
+      "target": "../sections/sec-023-7-integration.md",
+      "narrative": null,
+      "content": "We can easily prove that the derivation ∂of Deﬁnition 6.21 is surjective, or in\nother words, every surreal number has an integral. Our proof is based on a theorem\nof Rosenlicht that links the existence of integrals to the values of the logarithmic\nderivative [Ros83].\nWe quote here the relevant theorem. Let K be a Hardy ﬁeld. If f ∈K, we\ndenote by f ′ its derivative, and we let v be the valuation on K whose valuation\nring is the convex hull of Q in K. Recall that f ∼g means v(f −g) > v(g).\nFact 7.1 ([Ros83, Thm. 1]). Let K be a Hardy ﬁeld and consider the set of val-\nuations Ψ := {v(f ′/f) : f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Transseries",
+      "pageStart": 41,
+      "pageEnd": 44,
+      "target": "../sections/sec-024-8-transseries.md",
+      "narrative": null,
+      "content": "41\n8. Transseries\nAs anticipated in Section 4, the fact that the nested truncation −◭is well-founded\nis related in an essential way to the structure of No as a ﬁeld of transseries. We\ndiscuss here in which sense No can be seen as a ﬁeld of transseries and compare\nthe result to a previous conjecture.\n8.1. Axiom ELT4 of [KM15]. We mentioned in the introduction that a rather\nnatural object to consider is the smallest subﬁeld of No containing L and closed\nunder some natural operations.\nDeﬁnition 8.1. We call R⟨⟨L⟩⟩the smallest subﬁeld of No containing R(L) and\nclosed under inﬁnite sums, exponentia",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Pre-derivations",
+      "pageStart": 44,
+      "pageEnd": 46,
+      "target": "../sections/sec-025-9-pre-derivations.md",
+      "narrative": null,
+      "content": "The purpose of this section is to show that ∂L (Deﬁnition 6.7) is the simplest\nfunction (in the sense of 9.6) with positive values satisfying the inequalities of\nProposition 6.5. As anticipated in the introduction, we call such functions “pre-\nderivations”.\nDeﬁnition 9.1. A pre-derivation is a map DL : L →R>0M such that\nlog (DL(λ)) −log (DL(µ)) ≺max {λ, µ}\nand DL(exp(λ)) = exp(λ)DL(λ) for all λ, µ ∈L.\nBy Theorem 6.32, any pre-derivation can be extended to a surreal derivation.\nWe shall verify that ∂L has an inductive deﬁnition that involves a variant of the\ninequalities of Deﬁnition 9.1. As a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1503.00315v3/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 46,
+      "pageEnd": 47,
+      "target": "../sections/sec-026-references.md",
+      "narrative": null,
+      "content": "[AD02]\nMatthias Aschenbrenner and Lou van den Dries, H-ﬁelds and their Liouville extensions,\nMathematische Zeitschrift 242 (2002), no. 3, 543–588.\n[AD05]\n,\nAsymptotic diﬀerential algebra,\nAnalyzable Functions and Applications\n(Ovidiu Costin, Martin David Kruskal, and Angus Macintyre, eds.), Contemporary\nMathematics, vol. 373, American Mathematical Society, Providence, Rhode Island,\n2005, pp. 49–85.\n[ADH13]\nMatthias Aschenbrenner, Lou van den Dries, and Joris van der Hoeven, Toward a\nModel Theory for Transseries, Notre Dame Journal of Formal Logic 54 (2013), no. 3-4,\n279–310.\n[All87]\nNorman L.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

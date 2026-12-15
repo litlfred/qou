@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u9lt",
+  "dcterms:title": "Remark block: CAL-2 muon-mass proxy m_mu/m_e = Vol(4_1)/hbar_q^2 IS a Higgs-knot volume coupling per the canonical table (4_1 = Higgs) — interpretive remark linking table1 identity to the anchor formula; no new math claim",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:10:53Z",
+  "dcterms:modified": "2026-08-01T10:35:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u9lt--remark-block-cal-2-muon-mass-proxy-m-mum-e-vol4-1h.md"
+  },
+  "dcterms:description": ""
+}

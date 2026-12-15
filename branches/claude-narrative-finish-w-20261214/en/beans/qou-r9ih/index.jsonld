@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r9ih",
+  "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:57:00Z",
+  "dcterms:modified": "2026-11-22T22:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r9ih--dilog-conjecture-cusp-closure-part-b-toolkit-part.md"
+  },
+  "dcterms:description": "## 2026-07-24 reconciliation\n\nChildren: brick 1 (`qou-60ga`) ✅, brick 2 (`qou-4utw`) ✅, brick 3 reflection\n(`qou-er3g`) ✅ — landed on main as `LiTwo_reflection'` + `hasDerivAt_LiTwo`\n(the dilog derivative Mathlib lacked) via sibling sessions; brick 4 Tauberian\n(`qou-jbd5`) ⏳ OPEN.\n\n**Cusp closure** ✅ (`LiTwo 1 = π²/6`). **Part B toolkit** ✅ (pole-subtraction\n`log_neg_factor_split`; numerics in `docs/audits/2026-07-17-dilog-archimedean-\nlimit-partB-pole-cancellation.md`). **Dilog algebra** ✅ (special values,\nreflection, duplication, integral rep, Clausen — all sorry-free on main).\n\nThe milestone's remaining scope collapses to a SINGLE open item: **Part A\nTauberian/DCT convergence** `(1−q)·log Φ_n(x;q) → Li₂(x)` for `x∈(0,1)` —\ntracked in `qou-jbd5`, in-flight on `claude/dilog-litwo-neg-one-2026-07-18`.\nThis is also the wall the alpha-em 1/π thread reduces to. Keep milestone open\nuntil `ArchimedeanLimit x` is inhabited off `x=0`.\n\n\n\n## Reorganisation 2026-10-04\n\nNow the epic for P2.DILOG under UMBRELLA: open conjectures (formal mathematics only).\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** epic; children reviewed individually this pass."
+}

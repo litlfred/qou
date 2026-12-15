@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["q_barycentre","q_barycentre_weights"]};

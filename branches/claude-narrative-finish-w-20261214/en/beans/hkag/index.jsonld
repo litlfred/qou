@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "hkag",
+  "dcterms:title": "wall-side: folio PR — broaden MIXED to bare-R + add §7c acknowledgement-escape; land after all qou splits",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-05T23:22:56Z",
+  "dcterms:modified": "2026-07-05T23:49:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../lpjc/",
+    "dcterms:identifier": "lpjc",
+    "dcterms:title": "Session: wall-side R+generic-R §7c cleanup (13 blocks + checker broaden)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/hkag--wall-side-folio-pr-broaden-mixed-to-bare-r-add-7c.md"
+  },
+  "dcterms:description": ""
+}

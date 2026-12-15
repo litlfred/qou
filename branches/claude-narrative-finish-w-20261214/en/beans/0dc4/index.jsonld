@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "0dc4",
+  "dcterms:title": "Mature keystone: jet_filtered_knot_factor",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T15:51:16Z",
+  "dcterms:modified": "2026-11-28T14:42:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../vqau/",
+    "dcterms:identifier": "vqau",
+    "dcterms:title": "Session: mature §3b categorical-keystone conjecture classes (14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/0dc4--mature-keystone-jet-filtered-knot-factor.md"
+  },
+  "dcterms:description": "Faithful §3b class for conj:jet-filtered-knot-factor. File: .../BraidKnot/jet_filtered_knot_factor.lean ; .md: mass-theory/jet-filtered-knot-factor.md.\n\nMatured 2026-06-25: faithful §3b class (real relation over abstracted objects, §3b sorry instance). lean-direct exit 0; compile-validity gate clean. On branch claude/keystone-3b-maturation-2026-06-25.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10036` (`014807148e46` -> `a6e28adf8051481fee4e6a33043b1ce8c8fe5692`, `MISSING: 0`)."
+}

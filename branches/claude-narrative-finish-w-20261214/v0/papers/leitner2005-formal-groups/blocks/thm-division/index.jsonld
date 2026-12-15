@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/thm-division",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:division",
+  "kind": "theorem",
+  "title": "Theorem 3.1.2",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/def-admissible-system"
+  ],
+  "cites": [
+    "references/leitner2005",
+    "references/leitnerpawloski2004"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "normal-forms",
+    "freeness"
+  ],
+  "leanRef": "ugb:UGB.UnitalGroebner.MainTheorem.theorem2_free",
+  "text": "division-theorem.md",
+  "provenance": "authored"
+}

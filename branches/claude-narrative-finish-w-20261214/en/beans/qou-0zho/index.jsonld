@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0zho",
+  "dcterms:title": "#4591 m-tau: accept #4664 takeover of CS-blindness audit doc; keep probe unmerged",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T03:05:00Z",
+  "dcterms:modified": "2026-08-09T03:22:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5b8n/",
+    "dcterms:identifier": "qou-5b8n",
+    "dcterms:title": "Session: stalled-PR cleanup (4579/4591/4594/4596/4597) + SM flavour-gap continuation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0zho--4591-m-tau-accept-4664-takeover-of-cs-blindness-au.md"
+  },
+  "dcterms:description": ""
+}

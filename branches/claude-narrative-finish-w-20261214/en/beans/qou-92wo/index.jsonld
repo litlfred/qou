@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-92wo",
+  "dcterms:title": "q-NS T8: Yekutieli local-cohomology ⟺ Levi ⟺ κ_n|_Σ unification (ns-obstruction-tower c–e)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T19:49:24Z",
+  "dcterms:modified": "2026-07-18T19:51:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uznc/",
+    "dcterms:identifier": "qou-uznc",
+    "dcterms:title": "Session: q-NS classical (q→1) gap decomposition + attack"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-92wo--q-ns-t8-yekutieli-local-cohomology-levi-%CE%BA-n-%CF%83-un.md"
+  },
+  "dcterms:description": ""
+}

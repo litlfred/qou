@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-gaussian-solves-q-heat",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-gaussian-solves-q-heat",
+  "kind": "proof",
+  "title": "Proof of Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat"
+  ],
+  "text": "q-gaussian-solves-q-heat-proof.md",
+  "provenance": "authored"
+}

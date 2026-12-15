@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bi00",
+  "dcterms:title": "MEASURED: the tractable Mathlib-infra tier is exhausted — 38 carriers triaged",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T14:52:23Z",
+  "dcterms:modified": "2026-09-03T14:53:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bi00--measured-the-tractable-mathlib-infra-tier-is-exhau.md"
+  },
+  "dcterms:description": ""
+}

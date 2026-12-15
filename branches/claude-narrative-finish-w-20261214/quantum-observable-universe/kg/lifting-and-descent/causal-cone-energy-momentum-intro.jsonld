@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-causal-cone-energy-momentum-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:causal-cone-energy-momentum-intro",
+  "kind": "prose",
+  "text": "causal-cone-energy-momentum-intro.md",
+  "provenance": "authored"
+}

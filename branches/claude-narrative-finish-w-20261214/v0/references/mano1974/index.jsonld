@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/mano1974",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A remark on the Green's function for the face-centered cubic lattices",
+  "dcterms:creator": [
+    "Mano, Koichi"
+  ],
+  "dcterms:issued": "1974",
+  "dcterms:isPartOf": "Journal of Mathematical Physics",
+  "bibo:volume": "15",
+  "bibo:issue": "12",
+  "bibo:pages": "2175-2176",
+  "bibo:doi": "10.1063/1.1666598",
+  "dcterms:identifier": "https://doi.org/10.1063/1.1666598"
+}

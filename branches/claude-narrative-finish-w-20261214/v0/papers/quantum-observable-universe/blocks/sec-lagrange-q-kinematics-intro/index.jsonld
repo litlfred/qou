@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-lagrange-q-kinematics-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:lagrange-q-kinematics-intro",
+  "kind": "prose",
+  "text": "lagrange-q-kinematics-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}

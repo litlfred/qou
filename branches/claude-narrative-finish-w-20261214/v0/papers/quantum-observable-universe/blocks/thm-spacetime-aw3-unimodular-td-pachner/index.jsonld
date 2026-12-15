@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:spacetime-aw3-unimodular-td-pachner",
+  "kind": "theorem",
+  "title": "Askey--Wilson $q$-Heun accessory bijection on $(2, 1)$ kite heads, unimodular $T_d$ cometric cancellation of linear anisotropy drift, and the shaped $2 \\leftrightarrow 3$ Pachner Regge cocycle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-reeb-flow",
+    "papers/quantum-observable-universe/blocks/thm-reeb-hodge-continuum-maxwell-limit",
+    "papers/quantum-observable-universe/blocks/prop-q-cell-fcc-deficit-closed-form",
+    "papers/quantum-observable-universe/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spacetime-aw3-unimodular-td-pachner"
+  ],
+  "cites": [
+    "references/zhedanov1991",
+    "references/takemura2018",
+    "references/baseilhac-tsujimoto-vinet-zhedanov2019",
+    "references/kashaev-luo-vartanov2016",
+    "references/pachner1991",
+    "references/regge1961",
+    "references/bring1786"
+  ],
+  "tags": [
+    "askey-wilson-algebra",
+    "q-heun-equation",
+    "temperley-lieb",
+    "reeb-metric",
+    "tetrahedral-homogenization",
+    "pachner-moves",
+    "regge-calculus"
+  ],
+  "leanRef": "qou:QOU.Spacetime.OpenInterfaceClosures.spacetime_open_interface_closures_package",
+  "text": "spacetime-aw3-unimodular-td-pachner.md",
+  "leanSource": "spacetime-aw3-unimodular-td-pachner.lean",
+  "provenance": "authored"
+}

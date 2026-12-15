@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "olzz",
+  "dcterms:title": "Re-seed lake-cache/qou-v4-24-0 to include QOU.Shared.* + QOU.Hecke.* oleans (bare-import tranche 1eo6 follow-up)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-26T15:02:52Z",
+  "dcterms:modified": "2026-06-27T12:56:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/olzz--re-seed-lake-cacheqou-v4-24-0-to-include-qoushared.md"
+  },
+  "dcterms:description": ""
+}

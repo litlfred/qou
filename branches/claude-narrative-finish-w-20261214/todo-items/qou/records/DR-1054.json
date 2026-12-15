@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1054",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "named choices: label N50 (D_N = 11/500) a literature fit",
+  "decides": "Should PR #13478 land: named choices: label N50 (D_N = 11/500) a literature fit?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13478",
+      "url": "https://github.com/litlfred/qou/pull/13478"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:16:56Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:16:56Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "named choices: label N50 (D_N = 11/500) a literature fit",
+  "createdAt": "2026-12-11T15:16:56Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13478",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13478",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

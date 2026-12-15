@@ -1,0 +1,46 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-tetrahedron-plaquette-hinge-spectral-bridge",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:tetrahedron-plaquette-hinge-spectral-bridge",
+  "kind": "theorem",
+  "title": "Simplicial facet–cycle dichotomy, non-abelian Stokes hinge folding, and spectral loop-current scaling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kron-groebner-elimination",
+    "papers/quantum-observable-universe/blocks/prop-suq2-kirchhoff-gyrator-right-hand-rule",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge",
+    "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tetrahedron-plaquette-hinge-spectral-bridge"
+  ],
+  "cites": [
+    "references/weyl1923",
+    "references/lyons-peres2016",
+    "references/dorfler-bullo2013",
+    "references/yekutieli2015"
+  ],
+  "tags": [
+    "electrical-network",
+    "kron-reduction",
+    "non-abelian-stokes",
+    "tetrahedron",
+    "hinge-fold",
+    "spectral-multiplier",
+    "loop-current"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.tetrahedron_plaquette_hinge_spectral_bridge",
+  "text": "tetrahedron-plaquette-hinge-spectral-bridge.md",
+  "leanSource": "tetrahedron-plaquette-hinge-spectral-bridge.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-02w5",
+  "dcterms:title": "Isospin sweep: the bond-energy row at fixed A, both colour arms, and two routes to the mirror splitting differing 11x",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T05:28:16Z",
+  "dcterms:modified": "2026-08-31T05:29:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-02w5--isospin-sweep-the-bond-energy-row-at-fixed-a-both.md"
+  },
+  "dcterms:description": "## Measured 2026-08-31 — `computations/probes/isospin_sweep_bond_energy_probe.py` (8/8)\n\nCloses the scope caveat #6336 and #6365 both carried: *\"whether the pp bond\ninside a MIXED nucleus behaves this way is not tested here.\"*\n\n### The rows (blind arm = canonical)\n\n    A=2   Z=2  2.128360946   Z=1  2.330026199   Z=0  2.435584784\n    A=3   Z=3  3.932685215   Z=2  3.737937771   Z=1  3.719531467   Z=0  3.376754267\n    A=4   Z=4  5.554756841   Z=3  5.032709171   Z=2  4.687594960\n          Z=1  4.239298070   Z=0  3.722495004\n\nBoth pure endpoints reproduce the merged B_pp (#6336) and B_nn (#6365) totals.\n\n**The monotone DIRECTION flips between A=2 and A=3.** At A=2 the energy rises as\nZ falls (argmax Z=0); at A=3 and A=4 it falls (argmax Z=A). That is #6365's\nnn/pp crossover, now resolved across the whole row rather than only at its ends.\nNo interior extremum on any row.\n\n### The colour arm acts ONLY in the interior — structural, and it matters\n\nCrossing census: **pure compositions carry ZERO `averaged_weighted` crossings;\nevery mixed composition carries exactly ONE.** So the blind and colour-weighted\narms are identical at both endpoints *by construction* — verified numerically\nrather than short-circuited.\n\nConsequence: reproducing the merged endpoint totals validates the machinery and\nsays **nothing** about whether the arm choice is right at the interior points,\nwhich are the points the probe exists to measure. Both arms are therefore\nreported. The gap is small — 1.4e-4 to 3.4e-4 MeV, ~1e-4 relative — so the arm\nchoice does not explain any of the row structure.\n\nCanonical arm is BLIND, per `colour_weighting_across_mixed_nuclei_probe`\ncross-checking it against the canonical Rust value (#6309 for D; T/3He/4He\nthere). Not re-established here. NOTE: a different knob from the\n`bring_color_weighted` p/n convention of owner ruling R3, which governs\n`closed_form_tau_M`. Same adjective, different object.\n\n### Two routes to \"the model's mirror splitting\" differ 11x\n\n    D_kappa(3) = (A-1)/2 * tanh(ln q0) * B_pp(3) = 0.204428272713 MeV   (#6336)\n    D_chain(3) = B(3, Z=2) - B(3, Z=1)           = 0.018406303196 MeV   (here)\n    ratio 11.106\n\nNOT the same object and not required to agree — D_kappa isolates an EM-linking\nFRACTION of the pp bond; D_chain is the full composition difference. Recorded\nfor SIZE, not as an inconsistency finding. The comparison appears nowhere in the\ncorpus.\n\nContext: bean `adhb` records a THIRD route via the brane tower giving\n`T - 3He ~ -737 MeV` against CODATA `+0.019`, already documented as pathological\n(the archimedean Phi_q specialisation is not Markov-invariant). So this is a\nknown-hard quantity and an 11x gap is modest beside the documented failure.\n\n### Scope (a)\n\nChains, not nuclei — no spatial arrangement, and\n`QOU.MassTheory.ChainBondOrderDependence.orderIndependent_iff` already says a\nchain bond sum is arrangement-invariant only when L_pp = L_pn = L_nn. No AME\ncomparison, no fit, nothing wired. Interior compositions have no committed twin\nand are validated only through their own row's endpoints. A pn bond is NOT\nisolated: `include_inter` toggles all A-1 bonds together."
+}

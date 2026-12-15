@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-phb0",
+  "dcterms:title": "Derive or retract the count-to-energy maps for isospin weight count and nucleon shells",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-11-29T23:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qdpz/",
+    "dcterms:identifier": "qou-qdpz",
+    "dcterms:title": "EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-phb0--derive-or-retract-the-count-to-energy-maps-for-i.md"
+  },
+  "dcterms:description": "#10474 proves the (N−Z)²/(6A) log shape and the closed-shell identity, but FlavourCountEnergy and the shell energy map are named hypotheses with no instance.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nEach map derived, or the route recorded as closed."
+}

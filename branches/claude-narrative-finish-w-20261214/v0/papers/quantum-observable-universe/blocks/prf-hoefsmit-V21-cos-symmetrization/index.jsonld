@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hoefsmit-V21-cos-symmetrization",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hoefsmit-V21-cos-symmetrization",
+  "kind": "proof",
+  "title": "Proof of the Hoefsmit $V_{(2,1)}$ matrix identities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-V21-cos-symmetrization"
+  ],
+  "text": "hoefsmit-V21-cos-symmetrization-proof.md",
+  "provenance": "authored"
+}

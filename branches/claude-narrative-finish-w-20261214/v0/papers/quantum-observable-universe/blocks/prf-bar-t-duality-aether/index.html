@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bar-t-duality-aether</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bar-t-duality-aether",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bar-t-duality-aether",
+  "kind": "proof",
+  "title": "Proof of Aether-level bar T-duality: $\\mathcal{E}_q \\leftrightarrow \\mathcal{E}_{1/q}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether",
+    "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve",
+    "papers/quantum-observable-universe/blocks/prop-golden-skew-dual-node",
+    "papers/quantum-observable-universe/blocks/prop-bar-self-dual-confinement-band",
+    "papers/quantum-observable-universe/blocks/rem-t-duality-elliptic"
+  ],
+  "text": "bar-t-duality-substrate-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bar-t-duality-aether/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bar-t-duality-aether</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bar-t-duality-aether</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bar-t-duality-aether">en/quantum-observable-universe/#prf:bar-t-duality-aether</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Aether-level bar T-duality: <code class="language-math math-inline">\mathcal{E}_q \leftrightarrow \mathcal{E}_{1/q}</code>.</strong> The whole duality is visible in one variable. The Descartes curve depends on <code class="language-math math-inline">q</code> only through the spacetime ratio <code class="language-math math-inline">z = s - s^{-1}</code> with <code class="language-math math-inline">s = \sqrt{q}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:descartes-elliptic-curve">Descartes elliptic curve</a>), and the bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code> sends <code class="language-math math-inline">s \mapsto s^{-1}</code>, hence <code class="language-math math-inline">z \mapsto -z</code>. So <code class="language-math math-inline">\iota_*</code> is the reflection <code class="language-math math-inline">z \mapsto -z</code> of the family, and each claim of the proposition is a statement about how the Weierstrass coefficients behave under that reflection.</p>
+<p><strong>The family in <code class="language-math math-inline">z</code>.</strong> In the variable <code class="language-math math-inline">z</code> the Weierstrass coefficients are polynomials,</p>
+<pre><code class="language-math math-display">  p = \frac{2z^2 + z + 2}{3}, \qquad r = \frac{5(4z^3 + 3z^2 + 3z + 4)}{27} = \frac{5(z + 1)(4z^2 - z + 4)}{27},</code></pre>
+<p>and substituting <code class="language-math math-inline">z = s - s^{-1}</code> recovers the expressions in <code class="language-math math-inline">s</code> and in <code class="language-math math-inline">q</code>. The map <code class="language-math math-inline">\iota_*\colon (x, y, q) \mapsto (x, y, q^{-1})</code> on the total space <code class="language-math math-inline">\{y^2 = x^3 + p(q)\,x + r(q)\}</code> sends the fibre over <code class="language-math math-inline">q</code> to the curve with coefficients <code class="language-math math-inline">p(q^{-1})</code>, <code class="language-math math-inline">r(q^{-1})</code>, that is, to the fibre over <code class="language-math math-inline">-z</code>. Applying it twice returns every point, so it is an involution, and <code class="language-math math-inline">\iota_*\mathcal{E}_q = \mathcal{E}_{q^{-1}}</code>.</p>
+<p><strong>(1) Golden nodes.</strong> The quadratic factor <code class="language-math math-inline">4z^2 - z + 4</code> has negative discriminant, so the only real zero of <code class="language-math math-inline">r</code> is <code class="language-math math-inline">z = -1</code>. In terms of <code class="language-math math-inline">s</code> this is <code class="language-math math-inline">s^2 + s - 1 = 0</code>, so <code class="language-math math-inline">s = 1/\varphi</code> and <code class="language-math math-inline">q = 1/\varphi^2</code>. At that point <code class="language-math math-inline">r = 0</code> while <code class="language-math math-inline">p \neq 0</code>, so <code class="language-math math-inline">j(\mathcal{E}_q) = -1728 \cdot 4p^3/(-4p^3) = 1728</code>. The reflection sends <code class="language-math math-inline">z = -1</code> to <code class="language-math math-inline">z = 1</code>, which is <code class="language-math math-inline">s = \varphi</code> and <code class="language-math math-inline">q = \varphi^2</code>, so the zero of <code class="language-math math-inline">r(q^{-1})</code> lies at <code class="language-math math-inline">q = \varphi^2</code> (<a href="../../../../../en/quantum-observable-universe/#prop:golden-skew-dual-node">skew-dual golden node</a>). The two golden values are exchanged because they are the two signs of <code class="language-math math-inline">z = \pm 1</code>.</p>
+<p><strong>(2) The <code class="language-math math-inline">j</code>-invariant.</strong> The <code class="language-math math-inline">j</code>-invariant <code class="language-math math-inline">j = -1728 \cdot 4p^3/\Delta</code> is a rational function of <code class="language-math math-inline">z</code>. Its bar companion <code class="language-math math-inline">j^*(z) := j(-z)</code> is again a rational function, and <code class="language-math math-inline">j(\mathcal{E}_{1/q}) = j^*</code> evaluated at the <code class="language-math math-inline">z</code> of <code class="language-math math-inline">q</code>. This is the induced involution <code class="language-math math-inline">j \mapsto j^*</code>.</p>
+<p><strong>(3) Non-degeneracy and the band.</strong> The discriminant is <code class="language-math math-inline">\Delta = -4p^3 - 27r^2</code>. The quadratic <code class="language-math math-inline">2z^2 + z + 2</code> has negative discriminant and positive leading coefficient, so <code class="language-math math-inline">p > 0</code> for every real <code class="language-math math-inline">z</code>. Then <code class="language-math math-inline">-4p^3 &#x3C; 0</code> and <code class="language-math math-inline">-27r^2 \leq 0</code>, so <code class="language-math math-inline">\Delta &#x3C; 0</code> for every real <code class="language-math math-inline">z</code>, which is every <code class="language-math math-inline">q > 0</code>. Hence <code class="language-math math-inline">\mathcal{E}_q</code> is non-degenerate on all of <code class="language-math math-inline">\mathbb{R}_{>0}</code>, in particular on the band <code class="language-math math-inline">\mathcal{B} = (1/\varphi^2, \varphi^2)</code>. In <code class="language-math math-inline">z</code> the band is the interval <code class="language-math math-inline">(-1, 1)</code> between the two golden values, symmetric about <code class="language-math math-inline">z = 0</code>, so the reflection maps it onto itself and exchanges the wings <code class="language-math math-inline">(1/\varphi^2, 1)</code> and <code class="language-math math-inline">(1, \varphi^2)</code>. That <code class="language-math math-inline">\mathcal{B}</code> is the largest <code class="language-math math-inline">\iota</code>-invariant open interval avoiding the golden nodes is the <a href="../../../../../en/quantum-observable-universe/#prop:bar-self-dual-confinement-band">bar-self-dual confinement band</a>: an <code class="language-math math-inline">\iota</code>-invariant interval that contains <code class="language-math math-inline">q</code> also contains <code class="language-math math-inline">q^{-1}</code>, hence the point <code class="language-math math-inline">q = 1</code> between them, which is <code class="language-math math-inline">z = 0</code>; an interval through <code class="language-math math-inline">z = 0</code> that avoids <code class="language-math math-inline">z = \pm 1</code> lies inside <code class="language-math math-inline">(-1, 1)</code>.</p>
+<p><strong>Consequences and origin.</strong> Because <code class="language-math math-inline">\iota_*</code> maps fibres to fibres, any property of <code class="language-math math-inline">\mathcal{E}_q</code> proved for <code class="language-math math-inline">q</code> in an interval <code class="language-math math-inline">I \subset \mathcal{B}</code> holds for <code class="language-math math-inline">\mathcal{E}_{1/q}</code> on <code class="language-math math-inline">\iota(I)</code>. A statement on the sub-classical wing therefore transfers to the super-classical wing. The reflection <code class="language-math math-inline">z \mapsto -z</code> is the shadow on the parameter line of the Iwahori--Hecke <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code>, <code class="language-math math-inline">H_n(q) \to H_n(q^{-1})</code>, which inverts <code class="language-math math-inline">q</code> and so reverses the sign of <code class="language-math math-inline">z = q^{1/2} - q^{-1/2}</code>.</p>
+<p><strong>The <code class="language-math math-inline">\mathbb{Z}/2 \times \mathbb{Z}/2</code> action.</strong> The <a href="../../../../../en/quantum-observable-universe/#rem:t-duality-elliptic">target-space T-duality</a> swaps the coordinates <code class="language-math math-inline">X \leftrightarrow z</code> on the single curve <code class="language-math math-inline">\mathcal{E}_{\mathrm{col}}</code>, while bar T-duality reflects the parameter <code class="language-math math-inline">z</code>. The two involutions act on different objects, and the argument above does not show that they combine into an action of <code class="language-math math-inline">\mathbb{Z}/2 \times \mathbb{Z}/2</code> on one space. The reflection <code class="language-math math-inline">(X, z) \mapsto (X, -z)</code> does not preserve the cubic <code class="language-math math-inline">F(X, z)</code>, so a common space on which both act would have to be constructed first. The proposition states this as open. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bar-t-duality-aether</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Aether-level bar T-duality: $\mathcal{E}_q \leftrightarrow \mathcal{E}_{1/q}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether</li><li>papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve</li><li>papers/quantum-observable-universe/blocks/prop-golden-skew-dual-node</li><li>papers/quantum-observable-universe/blocks/prop-bar-self-dual-confinement-band</li><li>papers/quantum-observable-universe/blocks/rem-t-duality-elliptic</li></ul></dd>
+<dt>text</dt><dd>bar-t-duality-substrate-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

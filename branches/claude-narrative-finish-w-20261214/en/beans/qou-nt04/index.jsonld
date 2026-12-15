@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nt04",
+  "dcterms:title": "N-table D: Quark and hadron words (N4, N9, N11, N26)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T16:00:00Z",
+  "dcterms:modified": "2026-12-04T16:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt04--epic-n-table-quark-and-hadron-words-n4-n9-n11-n26.md"
+  },
+  "dcterms:description": "N9 (absorbs N10): quark = unknot strand carrying a weight of the rank-two fibre. N4 quark typing of p, n; N11 two-nucleon bond; N26 component principle (meson = Hopf σ₀^{±2}). Leads: N4 from charge/neutrality on the Borromean word; N26 vs N3 as one minimality principle; N11 from the two-photon table."
+}

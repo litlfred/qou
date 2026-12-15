@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "jjbj",
+  "dcterms:title": "Probe: mu-p dressing vs exact bar-even kernel (refuted-as-is; sign favors muon leg)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:31:56Z",
+  "dcterms:modified": "2026-07-03T19:31:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/jjbj--probe-mu-p-dressing-vs-exact-bar-even-kernel-refut.md"
+  },
+  "dcterms:description": ""
+}

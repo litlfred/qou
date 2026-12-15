@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-isotope-knot-equivalence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:isotope-knot-equivalence",
+  "kind": "proof",
+  "title": "Proof of a reflexive, symmetric, transitive isotope relation is an equivalence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-isotope-knot-equivalence"
+  ],
+  "text": "isotope-knot-equivalence-proof.md",
+  "provenance": "authored"
+}

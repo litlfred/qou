@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_CODATA_EDITION"],"enum":["CodataEdition","Role"],"fn":["ame2020_by_zn","ame2020_lookup","codata_lookup"],"mod":["ame2020","codata","codata2018","codata2022","pdg2024","q0"],"static":["AME_2020_TABLE","CODATA_2018_TABLE","CODATA_2022_TABLE"],"struct":["CodataValue","Nuclide"]};

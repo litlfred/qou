@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g9bi",
+  "dcterms:title": "Exposition: knots through the Bring map (medial link, Tait graphs, Chmutov-Pak bracket)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T16:10:06Z",
+  "dcterms:modified": "2026-11-29T16:10:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g9bi--exposition-knots-through-the-bring-map-medial-link.md"
+  },
+  "dcterms:description": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Option C, deferred. Define the medial graph M as the canonical alternating diagram on the map, Gamma and Gamma* as its Tait graphs, cite Thistlethwaite 1987, Kauffman 1989, Bollobas-Riordan 2002, Chmutov-Pak 2007, Dasbach et al 2008. CAVEAT (Gemini critique forwarded by owner): the text must distinguish (a) links in S^3 whose Seifert surfaces embed in Sigma_4 (how qou uses Sigma_4 for torus knots, g(K)<=4) from (b) surface-link diagrams on Sigma_4, i.e. links in Sigma_4 x I. qou's particle knots are S^3 braid closures; do not muddy Ch. 6/8 definitions."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g6hb",
+  "dcterms:title": "Compute: Fock–Goncharov / layered-triangulation volumes of qou braids as mapping tori",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:deferred",
+  "dcterms:created": "2026-11-29T17:10:49Z",
+  "dcterms:modified": "2026-11-29T17:14:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g6hb--compute-fockgoncharov-layered-triangulation-volume.md"
+  },
+  "dcterms:description": "Shear coordinates on the punctured disc give exact algebraic shape parameters for pseudo-Anosov braid mapping tori. Possible exact-arithmetic route to hyperbolic volumes of qou braid words; separate from Bring's closed surface. Speculative applicability.\n\nReport: /mnt/project-files/braid-graph-rewrites-2026-11-29/report.md (thread 'Explore braid relations as graph rewrites', 2026-11-29). Issue #10379."
+}

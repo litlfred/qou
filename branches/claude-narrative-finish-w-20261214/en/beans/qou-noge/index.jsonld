@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-noge",
+  "dcterms:title": "GAP-9: systematic-spread diagnostic — EVERY per-block weight candidate so far fails by isotope-to-isotope spread, not by a single-isotope miss (6.61x principal-spec, 34.1x heat eigenvalue). Test whether ANY per-block weight w_lambda can satisfy the D/T/3He/4He constraints simultaneously (a linear-algebra feasibility question, not a search) — if provably not, that is a scope-(b) exclusion of the whole per-block-weight class and redirects to many-body terms. (parent qou-xu6t)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-28T02:25:44Z",
+  "dcterms:modified": "2026-07-28T02:33:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-noge--gap-9-systematic-spread-diagnostic-every-per-block.md"
+  },
+  "dcterms:description": ""
+}

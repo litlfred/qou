@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-9905075v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-math-9905075v2",
+  "contains": [
+    "library/arxiv-math-9905075v2/sections/sec-front-matter",
+    "library/arxiv-math-9905075v2/sections/sec-000",
+    "library/arxiv-math-9905075v2/sections/sec-001",
+    "library/arxiv-math-9905075v2/sections/sec-002",
+    "library/arxiv-math-9905075v2/sections/sec-003"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "arXiv:math/9905075v2 [math.GT] 10 Jun 1999 — We show that the set of colored Jones polynomials and the set of generalized Alexander polynomials deﬁned by Akutsu, Deguchi and Oh- tsuki intersect\n\n**arXiv:math/9905075v2 [math.GT] 10 Jun 1999**\n\n*HITOSHI MURAKAMI AND JUN MURAKAMI*\n\n18 pp, 5 sections.\n\n**Abstract.** We show that the set of colored Jones polynomials and the set of generalized Alexander polynomials deﬁned by Akutsu, Deguchi and Oh- tsuki intersect non-trivially. Moreover it is shown that the intersection is (at least includes) the set of Kashaev’s quantum dilogarithm invariants for links. Therefore Kashaev’s conjecture can be restated as follows: The colored Jones polynomials determine the hyperbolic volume for a hyperbolic knot. Modi- fying this, we propose a stronger conjecture: The colored Jones polynomials determine the simplicial volume for any knot. If our conjecture is true, then we can prove that a knot is trivial if and only if all of its Vassiliev invariants are trivial. In [13], R.M. Kashaev deﬁned a family of complex valued link invariants indexed by integers N ≥2 using the quantum dilogarithm.\n\n**Outline.** Front matter; 1 Preliminaries; 2 The intersection of the generalized Alexande; 4 Kashaev's R-matrix and his invariant; 5 Relation between the simplicial volume and t\n\n**Extracted claims (proposals, not verified).**\n- Theorem 2.1: The Akutsu–Deguchi–Ohtsuki invariant with all the colors p =\n- Theorem 4.9: For any link L and any integer N ≥2, ⟨L⟩N and JN(L) coincide.\n- Proposition 4.2: Let RK and RJ be the ˇR-matrices deﬁned by as above. Then\n- Proposition 4.4: Kashaev’s ˇR-matrix RK satisﬁes the Yang–Baxter\n- Lemma 4.3: The matrices D and D−1 can go through RJ in pair, that is, the\n- Lemma 4.8: Let ξ be an n-braid. Then",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv metadata record (https://export.arxiv.org/oai2?verb=GetRecord&identifier=oai:arXiv.org:math/9905075&metadataPrefix=arXiv), submitted 1999-06-10, assumed licence per http://arxiv.org/licenses/assumed-1991-2003/",
+    "written_by": "arxiv-source.py"
+  },
+  "meta": {
+    "doc_id": "arxiv-math-9905075v2",
+    "source_file": "arxiv-math-9905075v2.pdf",
+    "source_sha256": "cd14ae98bd4fc51a7997669ac38810f51fb749307262e04a010681e30fcc5f74",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}
