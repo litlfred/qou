@@ -1,4 +1,4 @@
-**Conjecture.** In a nucleus of mass number $A$ the charge sits on the $A$ sites of the site-centred face-centred-cubic ball, with nearest-neighbour spacing $d = \tfrac{3}{2}\bar\lambda_\pi$, and each charge is spread with range $a = \bar\lambda_\pi/2$. The Coulomb energy is then a sum over distinct pairs of occupied sites, with no self-term. For mirror nuclei $(Z, Z+1)$ with isospin-averaged placement it gives
+In a nucleus of mass number $A$ the charge sits on the $A$ sites of the site-centred face-centred-cubic ball, with nearest-neighbour spacing $d = \tfrac{3}{2}\bar\lambda_\pi$, and each charge is spread with range $a = \bar\lambda_\pi/2$. The Coulomb energy is then a sum over distinct pairs of occupied sites, with no self-term. For mirror nuclei $(Z, Z+1)$ with isospin-averaged placement it gives
 
 $$
 \Delta E_C = \frac{2Z}{A(A-1)} \sum_{\text{site pairs}} V(r),

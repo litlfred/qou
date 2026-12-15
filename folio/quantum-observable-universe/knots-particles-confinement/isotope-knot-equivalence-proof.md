@@ -1,4 +1,4 @@
-**Proof.** The relation compares two atom-knots through a single feature, the
+The relation compares two atom-knots through a single feature, the
 proton-quark block of their normal forms, and asks only that the two blocks be
 equal. Any relation of the form "$f(K_1) = f(K_2)$" for a function $f$ is an
 equivalence relation, because equality is one; here $f$ sends an atom-knot of

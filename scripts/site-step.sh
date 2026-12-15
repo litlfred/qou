@@ -213,7 +213,12 @@ document)
     --index "Notation register=#sec:notation-register-section"
     --index "Index of definitions=#sec:definition-index"
   )
-  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
+  # The platform renderer resolves `:val[…]` only through a value registry the
+  # content repository configures (scripts/preload-registry.ts). Without the
+  # preload every `:val` reached the page raw: italic letters inside math, or a
+  # red KaTeX error (owner, 2026-12-15: "need QA to check for these rendering
+  # errros"; QA criterion render-value-resolves).
+  bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
   ;;
 landing)
   python3 -I scripts/site-extras.py --landing-source "$DIR"
@@ -249,7 +254,7 @@ export)
     # The Word file is document-export's editing copy (`docx`; Track Changes on, one
     # bookmark per block). Its `release` review copy needs LibreOffice for its PDF,
     # which this paper does not use (the PDF is LaTeX).
-    if bun run "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
+    if bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
       --out "$PDFDIR/docx-$s" --allow-dirty >"$PDFDIR.$s.docx.log" 2>&1; then
       cp "$PDFDIR/docx-$s/$s-offline-latest.docx" "$out/$docx"
     else

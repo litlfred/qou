@@ -1,4 +1,4 @@
-*Conjecture. Each coefficient of the QOU mass formula
+Each coefficient of the QOU mass formula
 is the shadow price (LP dual variable) of the corresponding
 partition's Frobenius positivity constraint in a
 partition-indexed operator-selection program.*

@@ -1,4 +1,4 @@
-**Proof.** The proposition is the general theorem read in one concrete category, so the work is to see that the abstract biproducts and composites become block matrices, after which the theorem does the rest.
+The proposition is the general theorem read in one concrete category, so the work is to see that the abstract biproducts and composites become block matrices, after which the theorem does the rest.
 
 **Biproducts.** In $\mathbf{Mat}_R$ composition is matrix multiplication, so the biproduct relations are identities between block matrices. The inclusion of $X$ into $X \sqcup Y$ is the matrix $(I \;\, 0)$ and the projection onto $X$ is its transpose; multiplying them in the two orders gives the identity of $X$ and the block-diagonal idempotent $\mathrm{diag}(I, 0)$ on $X \sqcup Y$. The same holds for $Y$, the mixed products vanish because the identity blocks sit in different rows and columns, and the two idempotents add up to the identity. That is item 1.
 

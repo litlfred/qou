@@ -1,4 +1,4 @@
-**Conjecture (the weak amplitude as a weight trace).** Let $V = \sigma_1\sigma_2^{-1}$, and let $M_p$ and $M_n$ be $V^3$ acting on the proton weight space $W_p$ and on the neutron weight space $W_n$ of the three-strand representation, as in [the γγ base](#def:nucleon-elements-gamma-gamma-base). The Cartan weight $K^{\otimes 3}$ acts as $q$ on $W_p$ and as $q^{-1}$ on $W_n$. The weak amplitude of free-neutron decay is the difference of the sector readings,
+Let $V = \sigma_1\sigma_2^{-1}$, and let $M_p$ and $M_n$ be $V^3$ acting on the proton weight space $W_p$ and on the neutron weight space $W_n$ of the three-strand representation, as in [the γγ base](#def:nucleon-elements-gamma-gamma-base). The Cartan weight $K^{\otimes 3}$ acts as $q$ on $W_p$ and as $q^{-1}$ on $W_n$. The weak amplitude of free-neutron decay is the difference of the sector readings,
 $$\varepsilon = \varphi\bigl(K^{\otimes 3} M_n\bigr) - \varphi\bigl(K^{\otimes 3} M_p\bigr),$$
 where $\varphi$ is a state on the sector algebra $\operatorname{End}(W)$: linear, tracial and unital.
 
