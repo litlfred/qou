@@ -9,6 +9,11 @@ import Mathlib.Data.Finset.Powerset
 /-!
 # QOU.BraidKnot.AtomBraidExteriorAlgebra
 
+**Superseded 2026-12-15 (issue #14939).** The exterior-algebra isomorphism below
+is false: a one-generator subalgebra is commutative. The restated block uses the
+namespace `QOU.BraidKnot.AtomBraidWord` at the end of this file. The class here
+is kept, unused, as a record; the old text is also in fsh-guts.
+
 Lean axiomatisation of the conjectural exterior-algebra structure
 of the canonical atom-braid `atom_braid_word_3A(Z, N)` in
 `H_{3A}(q)`. Empirically verified across D, T, ³He, ⁴He via the

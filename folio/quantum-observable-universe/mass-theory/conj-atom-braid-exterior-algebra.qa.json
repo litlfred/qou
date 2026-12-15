@@ -45,6 +45,28 @@
           "conj-atom-braid-exterior-algebra.md:1: (a) and (c) fail over the zero ring (then e_1e_2 = 0 and every T_i commutes). Fix: 'over a commutative ring $R \\neq 0$'."
         ],
         "notes": "Re-review at head. Earlier fixes landed: coverage paragraph now lists non-commutation of T_i,T_{i+1} and total rank 2^m as prose-only; md:15 step now uses distinct basis elements; .ts note marked superseded and tags retagged. Mathematics of (a)-(c) and the closing remark (agreement iff 2=0) checked correct given R != 0. Lean matches the coverage paragraph exactly (adjoin_singleton_mul_comm, card_subsets_eq_choose, card_le_of_no_consecutive with (n_gen+1)/2 = ceil((n-1)/2), helium_needs_more_than_commuting for range 11 -> 6). Hypotheses do not restate conclusions. verify-lean-direct EXIT 0; axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "ec0ba750f5f4",
+          "ts": "9216c77adcf3",
+          "lean": "0dfc2ccec160",
+          "lean_statement": "a2e66deae656"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:45:49Z",
+        "reviewed_sha": "e2b72402ab229f613b70d298da1951b6447586aa",
+        "evidence": [
+          "conj-atom-braid-exterior-algebra.md:5: 'the atomic word among them' still names an undefined object (uses[] empty; def:atomic-braid lives in H_{A+Z}, not H_{3A}). The claim holds for any element, so fix: delete ', the atomic word among them,' or cite the defining block in uses[].",
+          "conj-atom-braid-exterior-algebra.md:1: A, Z and q are used in (a) and (c) but not introduced. Fix: add to the preamble 'with $q \\in R$', and 'for a nucleus with $Z$ protons and mass number $A$'.",
+          "conj-atom-braid-exterior-algebra.lean:9-41,59-76,328: the older namespace QOU.BraidKnot.AtomBraidExteriorAlgebra in the same file still describes the exterior-algebra isomorphism as an empirically verified open conjecture (class AtomBraidExteriorAlgebraStructure, AtomBraidStep4Hypothesis), contradicting the restated block. Not the lean.ref, but mark it superseded in its docstring or retire it to fsh-guts."
+        ],
+        "notes": "Re-review at head. Zero-ring fix (R != 0) landed. Mathematics of (a)-(c) and the closing remark checked: T_sT_w rule for (T_s-q)(T_s+1)=0, F_jF_k in F_{j+k}, t_s t_w = t_{sw} or 0, w_S distinct of length |S|, truncated polynomial algebra with ranks C(m,k), total 2^m; ceil((n-1)/2) bound; n=12 gives 6 < 10. Lean AtomBraidWord matches the coverage paragraph exactly; every unformalised step (non-commutativity of Lambda, gr multiplication, independence of t_{w_S}, non-commutation of T_i,T_{i+1}, total rank 2^m) is disclosed. Lean index convention range n with n = number of generators: (n+1)/2 = ceil((n_strands-1)/2); helium case range 11 -> 6. No hypothesis restates a conclusion. verify-lean-direct EXIT 0; all four theorems use only propext, Classical.choice, Quot.sound."
       }
     ]
   }
