@@ -91,12 +91,14 @@ let data = null;
 
 /** Draw 3D strand pieces with over/under by depth: [{pts:[[x,y,depth]...], col}] */
 function strands3d(g, pieces, BG, w = 3) {
-  const segs = [];
-  pieces.forEach(({ pts, col }) => { for (let i = 0; i + 1 < pts.length; i++) segs.push({ a: pts[i], b: pts[i + 1], z: (pts[i][2] + pts[i + 1][2]) / 2, col }); });
-  segs.sort((s, t) => s.z - t.z);
-  segs.forEach(({ a, b, col }) => {
-    el("line", { x1: fmt(a[0]), y1: fmt(a[1]), x2: fmt(b[0]), y2: fmt(b[1]), stroke: BG, "stroke-width": w + 4, "stroke-linecap": "butt" }, g);
-    el("line", { x1: fmt(a[0]), y1: fmt(a[1]), x2: fmt(b[0]), y2: fmt(b[1]), stroke: col, "stroke-width": w, "stroke-linecap": "round" }, g);
+  // Short polyline chunks sorted by depth: a nearer chunk is drawn later, over a halo.
+  const chunks = [], K = 6;
+  pieces.forEach(({ pts, col }) => { for (let i = 0; i + 1 < pts.length; i += K) { const c = pts.slice(i, Math.min(pts.length, i + K + 1)); chunks.push({ c, z: c.reduce((s, q) => s + q[2], 0) / c.length, col }); } });
+  chunks.sort((s, t) => s.z - t.z);
+  chunks.forEach(({ c, col }) => {
+    const pts = c.map((q) => `${fmt(q[0])},${fmt(q[1])}`).join(" ");
+    el("polyline", { points: pts, fill: "none", stroke: BG, "stroke-width": w + 4, "stroke-linecap": "butt" }, g);
+    el("polyline", { points: pts, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
   });
 }
 
