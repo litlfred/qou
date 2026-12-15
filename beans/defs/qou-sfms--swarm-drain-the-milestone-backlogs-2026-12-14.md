@@ -275,3 +275,5 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 
 ## 2026-12-15 16:10Z — round 3 slice 01 (thread "Probe lattice stiffness and anisotropy")
 Completed with evidence: cdrf, epxx, 742w. PR #14854 (a9lv, Jones citation adjudication) with the steward. 94 math/content beans noted and grouped into three cards posted in the thread: Lean formalisation (13), precision hygiene (28), physics research (57 minus done). Earlier: #14459, #14598, #14648, #14707, #14730 merged.
+
+- 2026-12-15 15:47Z round 3: slice 03 (stability thread) 57 noted, 3 cards in its thread; slice 04 (carriers thread) zdz5 PR #14852, hbox completed, rbib ORDER drift from #14633, 23-formalisation card in its thread. Lines: /mnt/project-files/milestone-drain-2026-12-15/slice-04/progress-2026-12-15.md
