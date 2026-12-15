@@ -7,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-27T14:50:13Z
-updated_at: 2026-12-15T12:15:47Z
+updated_at: 2026-12-15T12:21:49Z
 parent: qou-dk7p
 ---
 
@@ -21,3 +21,6 @@ Umbrella for item 5. Owner picked 5.1 (child qou-28qh) and 5.2 (child qou-s5qs);
 Checked against origin/main 129211883: not completed, not superseded; stays todo.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-15 — not taken by the hyperbolic library thread
+That thread (issue #14395, P1–P5: Poincaré polyhedron theorem for ideal gluings, unconditional Vol(4₁), Vol(5₂)) declined: these are volume-conjecture analysis, not hyperbolic geometry. They stay in the resurgence lane. Cross-reference: its P5 supplies the volume target V(K) these asymptotics converge to.
