@@ -16,6 +16,7 @@ centre strand (j-1) mod 3 to strand 3j. L(k) = -ln tr(bond_1 ... bond_k).
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 import time
 from collections import defaultdict
@@ -231,7 +232,7 @@ def main():
         out["arms"][name] = rows
     out["q0"] = Q_50_DIGIT_STR
     out["ln_d"] = mp.nstr(lnd, 30)
-    (HERE / "tl-star-saturation.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "tl-star-saturation.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":
