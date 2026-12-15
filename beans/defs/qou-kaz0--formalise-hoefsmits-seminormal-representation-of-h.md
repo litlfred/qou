@@ -2,7 +2,7 @@
 # qou-kaz0
 $schema: bean/1.0.0
 title: Formalise Hoefsmit's seminormal representation of H_n(q) in Lean (prop:hoefsmit-seminormal-form, provedIn hoefsmit1974)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:39Z
-updated_at: 2026-12-15T13:40:00Z
+updated_at: 2026-12-15T13:23:00Z
 parent: qou-pcit
 ---
 
@@ -25,3 +25,7 @@ Lean defines the Hoefsmit matrices on SYT(λ) and proves the quadratic and braid
 ## 2026-12-15: PR #14674
 
 The relations were already on main (SeminormalGeneral.gen_sq/gen_braid/gen_comm, no context class). PR #14674 packages them as the representation `hoefsmit_seminormal_form_rep` (algebra map H_n(q) →ₐ End_R(R^SYT) on QOU.SchurWeyl.Hecke, Hoefsmit's formula on v_T), ring-first, axioms clean; block lean.ref repointed. Issue #14672. Closes when #14674 merges.
+
+## 2026-12-15 13:22Z: done
+
+PR #14674 merged.
