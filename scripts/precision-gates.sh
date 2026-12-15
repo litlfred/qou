@@ -288,6 +288,11 @@ GATES=(
   # Re-derived c_3 witnesses (CODATA 2022) may not carry superseded 2018/AME-2020 era
   # figures in their prose. Scope is the four witnesses it names, never dated audit docs.
   "c_3 superseded-literal guard|computations/audits/c3_superseded_literal_audit.py||yes|yes"
+  # No-growth ratchet on short decimals published at 60-70 dps (owner card
+  # 2026-12-15, "Fix at the record, plus a ratchet", bean qou-rj7d). A field
+  # that records an input constant is written with fmt_datum(value, digits);
+  # the baseline (729 fields / 116 witnesses) only drains.
+  "short-decimal padding ratchet|computations/audits/short_decimal_padding_audit.py|--strict|yes|yes"
   # ADVISORY, red on arrival, and never wired in at all until now.
   #
   # Catches a dependency renaming or removing a module-level name while the
