@@ -21,7 +21,7 @@ The dictionary between the two descriptions is:
 
 **Where sampling fails.** The inverse $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$ has the diagonal entry $-(q - q^{-1}) < 0$ on the configuration $10$. A change of basis by a diagonal matrix leaves diagonal entries unchanged, so no rescaling of the basis makes $\sigma_i^{-1}$ non-negative. The same holds for the neutron–neutron crossing of the transfer matrix. A sample average over such a word has terms of both signs, and its variance is not controlled by the trace.
 
-## Scope
+**Scope**
 
 - The identity holds for every $n$ and every operator $M$. It does not depend on $M$ being stochastic.
 - A sample average converges at the rate $N^{-1/2}$ in the number of samples $N$. It is a check on the exact trace, never a substitute for it.

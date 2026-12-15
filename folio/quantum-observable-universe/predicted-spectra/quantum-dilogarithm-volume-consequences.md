@@ -1,4 +1,4 @@
-## The beta-decay $Q$-value
+**The beta-decay $Q$-value**
 
 The $Q$-value for the transition $\mathcal{N}(Z, N) \to \mathcal{N}(p\!+\!1, n\!-\!1)$ is the mass difference:
 
@@ -16,7 +16,7 @@ $$
 
 where the sum runs only over the affected generators ($i \leq p$). For $i > p$, $\hat{V}_i^{\mathrm{par}} = \hat{V}_i^{\mathrm{dau}}$. The $Q$-value is intensive ($O(1)$ in MeV) because each log ratio is $O(1)$ and the sum contains $p + 1$ terms.
 
-## The half-life (complete formula)
+**The half-life (complete formula)**
 
 Substituting the quantum dilogarithm $Q$-value into the Fermi golden rule gives:
 
@@ -36,7 +36,7 @@ $$
 
 where $s = q^{1/2} - q^{-1/2}$ and $\mathfrak{E}_{\times} = \frac{1}{2}(q - q^{-1})$. The parameter $\mu_0$ is the single dimensional scale, and $N_v$ is the effective crossing count of the weak scale ($v = N_v\mathfrak{E}_{\times}\mu_0$). The prefactor replaces $G_F^2m_e^5/(2\pi^3)$ ([hadron half-life](#def:hadron-half-life)). Every quantity is determined by the Iwahori–Hecke algebra computation at $q$, plus $\mu_0$ (unit choice) and $N_v$ (topological invariant of the weak scale).
 
-## Two-level structure (cosimplicial)
+**Two-level structure (cosimplicial)**
 
 The computation has two levels, corresponding to levels 0 and 1 of the conjectured cosimplicial crossed groupoid ([cosimplicial crossed groupoid conjecture](#conj:cosimplicial-crossed-groupoid)):
 

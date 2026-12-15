@@ -2,7 +2,7 @@ This registry records the full derivation of [Recursive atom-knot atlas at $q_0$
 
 This atlas identifies the specific knot or link for each confined braid at the :refterm[aether]{#aether} value $q_0$, verifying whether its invariant reproduces the measured mass or binding energy. A single $q_0$-indexed registry enables recursive construction of composite entries from nucleon and $\alpha$-cluster constituents, ensuring uniform comparison against the AME 2020 reference. Where a free-nucleon entry lists an absolute mass in MeV, that figure is the dimensionless ratio $\mathfrak{m}/m_e$ rendered against the $m_e$ scale (the leptonic mass calibration unit $m_e$), not an independent absolute-mass prediction; the framework's predictive content is the ratio, the binding energy, and the mass splitting. The precise identification mechanics are detailed below; a layered extension then applies this machinery to every isotope.
 
-## Methodology classification (STRICT)
+**Methodology classification (STRICT)**
 
 Every entry carries a **methodology tag** recording its derivation method.
 
@@ -18,7 +18,7 @@ The principled pipeline computes $\mathrm{Vol}_{\mathrm{hyp}}$ from the $\sigma$
 
 For atoms $A \geq 5$, the combinatorics of $\mathcal{H}_{3A}$ explode and SnapPea limits fail. This is sidestepped by computing the exact symbolic trace restricted to active block-partitions. The model quantity is the trace $\mathrm{tr}_M \in \mathbb{Q}(q)$ itself, a ring element. Its comparison reading $B_{sym} = -\alpha \ln |\varphi(\mathrm{tr}_M)|$, with $\varphi$ evaluation at the aether parameter, is shown alongside the rigorous Q-CLT finite-sum approximation $B_{qCLT} = -\alpha \sum \ln |\hat{V}_i|$.
 
-## Notation legend (auto-included)
+**Notation legend (auto-included)**
 
 | Symbol | Meaning |
 |---|---|
@@ -40,31 +40,31 @@ For atoms $A \geq 5$, the combinatorics of $\mathcal{H}_{3A}$ explode and SnapPe
 | $[K_1, \ldots, K_n]_p$ | Composite hadron of valence $n$ with constituents $K_1, \ldots, K_n$ bound at link $p$. |
 | $\nu(\mathfrak{H})$ | Valence (number of constituent knots in a hadron). |
 
-## Braid-closure visualisations (gallery before table)
+**Braid-closure visualisations (gallery before table)**
 
 The following closures appear in the atlas, providing the braid word and its closed knot/link form.
 
-### $\widehat{\sigma_1^3}$ in $B_2$ — the **trefoil $3_1 = T_{2, 3}$**
+**$\widehat{\sigma_1^3}$ in $B_2$ — the trefoil $3_1 = T_{2, 3}$**
 
 Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, left-handed, or simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron ($e^-$; the three-strand electron braid is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
 
-### $\widehat{(\sigma_1 \sigma_2^{-1})^3}$ in $B_3$ — **Borromean rings $\mathcal{B}_3$**
+**$\widehat{(\sigma_1 \sigma_2^{-1})^3}$ in $B_3$ — Borromean rings $\mathcal{B}_3$**
 
 Word: $(\sigma_1 \sigma_2^{-1})^3$. Closure: three pairwise-unlinked circles that are jointly linked. Hyperbolic volume: $\mathrm{Vol}(\mathcal{B}_3) = 8 G \approx 7.328$. Used for: the **proton** $B_3(\mathrm{uud})$ and **neutron** $B_3(\mathrm{udd})$, where flavor labels colour the crossings.
 
-### $\widehat{(\sigma_1 \sigma_2^{-1})^2}$ in $B_3$ — **figure-eight $4_1$**
+**$\widehat{(\sigma_1 \sigma_2^{-1})^2}$ in $B_3$ — figure-eight $4_1$**
 
 Word: $(\sigma_1 \sigma_2^{-1})^2$. Closure: the amphichiral **figure-eight knot**. Hyperbolic volume: $\mathrm{Vol}(4_1) = {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}$ (smallest hyperbolic volume). Used for: the **Higgs field** (mass mechanism).
 
-### $\widehat{\sigma_1^2}$ in $B_2$ — **Hopf link $L_H$**
+**$\widehat{\sigma_1^2}$ in $B_2$ — Hopf link $L_H$**
 
 Word: $\sigma_1^2$. Closure: two circles linked once. Hyperbolic volume: $0$ (torus link). Used for: the **gluon** (lowest force carrier) and the binding link in deuteron $D = [\mathfrak{p}, \mathfrak{n}]_{L_H}$.
 
-### $\widehat{\mathbf{1}_{B_4}}$ — **photon ($\gamma$)**
+**$\widehat{\mathbf{1}_{B_4}}$ — photon ($\gamma$)**
 
 Word: chiral 3-strand superposition $1 + \phi_0\sigma_0 + \phi_1\sigma_1 + \phi_{01}\sigma_0\sigma_1^{-1} \in H_3(q_0)$ (with bare identity sector $\mathbf{1}$ carrying zero crossings). Used for: the **photon** (massless gauge carrier).
 
-### Hyperbolic atom-knots inventory
+**Hyperbolic atom-knots inventory**
 
 This inventory lists hyperbolic-knot identifications and their methodology tags.
 
@@ -75,12 +75,12 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | $L_{6a4}$ | Thistlethwaite link | 6 | 7.3277 | $^3$He | `manual-historical-volume-match` |
 | $\mathcal{B}_3$ | Borromean | 6 | 7.3277$\ldots$ (hp50) | Proton/neutron $B_3$ | `principled-derivation` (closure of $(\sigma_1 \sigma_2^{-1})^3$) |
 
-## Atlas
+**Atlas**
 
 | Particle / atom | Confinement level $\ell$ | $n_0$ |
 |:--:|:--:|:--:|
 
-### $\ell = 0$ — quark / lepton level
+**$\ell = 0$ — quark / lepton level**
 
 **Neutrino $\nu$** (vacuum-drag particle, no mass)
 
@@ -103,7 +103,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Braid (NF) | $T_w = \sigma_0 \in H_1(q_0)$. Confined within Borromean baryon. |
 | Prediction | Free-quark not observed (confinement); appears only inside hadrons. |
 
-### $\ell = 1$ — single-nucleon / lepton
+**$\ell = 1$ — single-nucleon / lepton**
 
 **Electron $e^-$** (Hopf-link closure)
 
@@ -126,7 +126,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Braid (NF) | $T_w = (\sigma_1 \sigma_2^{-1})^3$ with flavor coloring $\mathrm{udd}$. $\widehat{T_w} = \mathcal{B}_3(\mathrm{udd})$. |
 | Prediction | Ratio $m_\mathfrak{n}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{n} = 939.56542052$ MeV. The predictive content is the mass splitting $m_\mathfrak{n} - m_\mathfrak{p}$ (derived from flavor-flip cost, open); the absolute MeV figure is a rendering of the ratio, not an absolute-mass claim. |
 
-### $\ell = 2$ — light atoms (recursive: ref to nucleon entries above)
+**$\ell = 2$ — light atoms (recursive: ref to nucleon entries above)**
 
 **Deuterium ${}^2$H = D = $[\mathfrak{p}, \mathfrak{n}]_{L_H}$**
 
@@ -157,7 +157,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Braid (NF) | $T_w \in H_{12}(q_0)$. Magic A-rule formula: $B = A \cdot 8 G \cdot m_e$. |
 | Prediction | $B_\mathrm{pred} = 2 \cdot m_e \cdot 4 \cdot 8 G = 29.956$ MeV vs $B_\mathrm{AME} = 28.296$. **err = +5.87%**. |
 
-### $\ell = 2$ — α-cluster atoms (recursive: ref to ${}^{4}$He)
+**$\ell = 2$ — α-cluster atoms (recursive: ref to ${}^{4}$He)**
 
 **Beryllium-8 ${}^{8}$Be = $2 \cdot {}^4\mathrm{He} + 1 \cdot c_{\alpha\alpha}$**
 
@@ -180,7 +180,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Braid (NF) | Four α-cluster fused, six α–α pairs. |
 | Prediction | $B_\mathrm{pred} = 134.38$ MeV vs $B_\mathrm{AME} = 127.62$. **err = +5.30%**. |
 
-## Statistical summary
+**Statistical summary**
 
 Principled entry summary:
 
@@ -190,7 +190,7 @@ Principled entry summary:
 
 The atlas covers $\ell \leq 2$ at $q_0$. The all-isotopes extension below covers $\ell = 3$ molecules and heavier nuclei.
 
-## All-atoms / all-isotopes extension
+**All-atoms / all-isotopes extension**
 
 A layered framework extends the atlas to all isotopes under a single registry:
 
@@ -204,7 +204,7 @@ A layered framework extends the atlas to all isotopes under a single registry:
 
 Each per-isotope record carries an explicit knot-operator catalogue.
 
-### Knot-operator catalogue — per-step primitives
+**Knot-operator catalogue — per-step primitives**
 
 Each per-isotope record lists the knot operators used to build its canonical braid:
 
@@ -252,7 +252,7 @@ forms differ by $h\delta/4 \approx 7.190 \times 10^{-5}$ at the aether anchor.
 
 For an atom with mass number $A$, build the canonical braid word in $B_{3A}$ sequentially per nucleon. At each $k \in \{0, \dots, A-1\}$, apply the intra block at base $3k$ and $3k+1$. For $k < A-1$, then apply the inter-nucleon interface at $3k+2$ between nucleon $k$ and $k+1$. This sequential rule uniquely specifies the canonical braid word for every $(Z, N)$.
 
-### Layer-1 canonical $|\mathrm{tr}_M(q_0)|$ table
+**Layer-1 canonical $|\mathrm{tr}_M(q_0)|$ table**
 
 **The binding column is census-assigned, not derived.** Each atom's knot is
 selected so its volume reproduces $B_\mathrm{AME}/m_e$, and the $^4$He row is
@@ -278,7 +278,7 @@ _Computed by the extended canonical mass-table computation (method: auto); nucle
 
 <!-- AUTO:canonical-tr-m-table END -->
 
-## Per-element stability summary ($Z = 1$ to $92$)
+**Per-element stability summary ($Z = 1$ to $92$)**
 
 _This table summarizes element stability: predicted neutron count $N_{\mathrm{pred}}$, closed $\alpha$ sub-links $k_\alpha$, and the mass $M_q$ (the framework's dimensionless mass ratio rendered against the $m_e$ scale) versus observed AME2020 mass $M_o$. The subsequent per-Z sections provide full isotope chains and layer attributions. See [knot-periodic-table intro](#prose:knot-periodic-table) for derivations and conventions._
 
@@ -381,11 +381,11 @@ _This table summarizes element stability: predicted neutron count $N_{\mathrm{pr
 
 <!-- AUTO:per-z-sections BEGIN -->
 
-## Per-element coverage (AME 2020 cross-reference)
+**Per-element coverage (AME 2020 cross-reference)**
 
 _Rendered from the per-element isotope computations. Each row carries the framework value, the AME 2020 reference, and the residual. For free nucleons (p, n) the entry is the $m_e$-scaled rendering of the mass ratio conditional on the [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula). For D and up, the prediction is the binding energy; the AME 2020 reference is the total binding energy. $M_{\mathrm{atom}}$ is the composite atomic mass $N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$. The **Calibration $\sigma_{\mathrm{pred}}$ (ppb)** column records the 80-dps Fréchet--Jacobian uncertainty propagated from the physical calibration inputs $(m_e, \mathfrak{D}_\beta)$ across the constituent mass sum $Z(m_{\mathfrak{p}} + m_e) + N m_{\mathfrak{n}}$ (including the $0.31\;\mathrm{ppb}$ electron-mass scale uncertainty even at $N = 0$).
 
-### neutron (Z = 0)
+**neutron (Z = 0)**
 
 _0 of 1 isotopes with a framework prediction; 1 of 1 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -393,7 +393,7 @@ _0 of 1 isotopes with a framework prediction; 1 of 1 with $M_{\mathrm{atom}}$ $M
 |---|---|---|---|---|---|---|---|---|
 | $\mathfrak{n}$ | 1 | 1 | — | — | 939.5654 | 939.5654 | +1.04 ± 0.47 | ±0.65 |
 
-### Hydrogen (Z = 1)
+**Hydrogen (Z = 1)**
 
 _2 of 7 isotopes with a framework prediction; 3 of 7 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -407,7 +407,7 @@ _2 of 7 isotopes with a framework prediction; 3 of 7 with $M_{\mathrm{atom}}$ $M
 | ${}^{6}$H | 6 | 5 | — | — | — | 5630.8403 | — | ±0.54 |
 | ${}^{7}$H | 7 | 6 | — | — | — | 6569.5941 | — | ±0.56 |
 
-### Helium (Z = 2)
+**Helium (Z = 2)**
 
 _2 of 8 isotopes with a framework prediction; 2 of 8 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -422,7 +422,7 @@ _2 of 8 isotopes with a framework prediction; 2 of 8 with $M_{\mathrm{atom}}$ $M
 | ${}^{9}$He | 9 | 7 | — | — | — | 8424.3828 | — | ±0.51 |
 | ${}^{10}$He | 10 | 8 | — | — | — | 9364.1382 | — | ±0.52 |
 
-### Lithium (Z = 3)
+**Lithium (Z = 3)**
 
 _2 of 11 isotopes with a framework prediction; 0 of 11 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -440,7 +440,7 @@ _2 of 11 isotopes with a framework prediction; 0 of 11 with $M_{\mathrm{atom}}$ 
 | ${}^{12}$Li | 12 | 9 | — | — | — | 11226.9388 | — | ±0.49 |
 | ${}^{13}$Li | 13 | 10 | — | — | — | 12166.4042 | — | ±0.50 |
 
-### Beryllium (Z = 4)
+**Beryllium (Z = 4)**
 
 _3 of 12 isotopes with a framework prediction; 1 of 12 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -459,7 +459,7 @@ _3 of 12 isotopes with a framework prediction; 1 of 12 with $M_{\mathrm{atom}}$ 
 | ${}^{15}$Be | 15 | 11 | — | — | — | 14022.2374 | — | ±0.48 |
 | ${}^{16}$Be | 16 | 12 | — | — | — | 14961.3528 | — | ±0.49 |
 
-### Boron (Z = 5)
+**Boron (Z = 5)**
 
 _2 of 16 isotopes with a framework prediction; 0 of 16 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -482,7 +482,7 @@ _2 of 16 isotopes with a framework prediction; 0 of 16 with $M_{\mathrm{atom}}$ 
 | ${}^{20}$B | 20 | 15 | — | — | — | 18699.2836 | — | ±0.49 |
 | ${}^{21}$B | 21 | 16 | — | — | — | 19639.7591 | — | ±0.50 |
 
-### Carbon (Z = 6)
+**Carbon (Z = 6)**
 
 _2 of 16 isotopes with a framework prediction; 1 of 16 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -505,7 +505,7 @@ _2 of 16 isotopes with a framework prediction; 1 of 16 with $M_{\mathrm{atom}}$ 
 | ${}^{22}$C | 22 | 16 | — | — | — | 20546.4815 | — | ±0.48 |
 | ${}^{23}$C | 23 | 17 | — | — | — | 21488.5350 | — | ±0.48 |
 
-### Nitrogen (Z = 7)
+**Nitrogen (Z = 7)**
 
 _2 of 16 isotopes with a framework prediction; 0 of 16 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -528,7 +528,7 @@ _2 of 16 isotopes with a framework prediction; 0 of 16 with $M_{\mathrm{atom}}$ 
 | ${}^{24}$N | 24 | 17 | — | — | — | 22402.7965 | — | ±0.46 |
 | ${}^{25}$N | 25 | 18 | — | — | — | 23343.3354 | — | ±0.47 |
 
-### Oxygen (Z = 8)
+**Oxygen (Z = 8)**
 
 _3 of 18 isotopes with a framework prediction; 1 of 18 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -553,7 +553,7 @@ _3 of 18 isotopes with a framework prediction; 1 of 18 with $M_{\mathrm{atom}}$ 
 | ${}^{27}$O | 27 | 19 | — | — | — | 25195.0106 | — | ±0.46 |
 | ${}^{28}$O | 28 | 20 | — | — | — | 26133.9147 | — | ±0.47 |
 
-### Fluorine (Z = 9)
+**Fluorine (Z = 9)**
 
 _1 of 19 isotopes with a framework prediction; 0 of 19 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -579,7 +579,7 @@ _1 of 19 isotopes with a framework prediction; 0 of 19 with $M_{\mathrm{atom}}$ 
 | ${}^{30}$F | 30 | 21 | — | — | — | 27993.7834 | — | ±0.46 |
 | ${}^{31}$F | 31 | 22 | — | — | — | 28933.1598 | — | ±0.46 |
 
-### Neon (Z = 10)
+**Neon (Z = 10)**
 
 _3 of 20 isotopes with a framework prediction; 1 of 20 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -606,7 +606,7 @@ _3 of 20 isotopes with a framework prediction; 1 of 20 with $M_{\mathrm{atom}}$ 
 | ${}^{33}$Ne | 33 | 23 | — | — | — | 30785.4358 | — | ±0.46 |
 | ${}^{34}$Ne | 34 | 24 | — | — | — | 31723.6413 | — | ±0.46 |
 
-### Fermium (Z = 100)
+**Fermium (Z = 100)**
 
 _20 of 20 isotopes with a framework prediction; 20 of 20 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -633,7 +633,7 @@ _20 of 20 isotopes with a framework prediction; 20 of 20 with $M_{\mathrm{atom}}
 | ${}^{259}$Fm | 259 | 159 | -27.1704 | -1014162.98 ± 135.0074 | 243296.3815 | 241350.6774 | +8061730.23 ± 1173.29 | ±0.40 |
 | ${}^{260}$Fm | 260 | 160 | -20.6056 | -1010706.87 ± 270.1972 | 244229.3821 | 242284.2329 | +8028376.82 ± 1795.44 | ±0.40 |
 
-### Mendelevium (Z = 101)
+**Mendelevium (Z = 101)**
 
 _19 of 19 isotopes with a framework prediction; 19 of 19 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -659,7 +659,7 @@ _19 of 19 isotopes with a framework prediction; 19 of 19 with $M_{\mathrm{atom}}
 | ${}^{261}$Md | 261 | 160 | -38.9119 | -1020171.53 ± 270.5994 | 245186.4715 | 243218.5392 | +8091209.91 ± 2091.11 | ±0.40 |
 | ${}^{262}$Md | 262 | 161 | -32.3332 | -1016717.56 ± 270.9293 | 246119.4582 | 244153.1222 | +8053699.95 ± 1835.11 | ±0.40 |
 
-### Nobelium (Z = 102)
+**Nobelium (Z = 102)**
 
 _17 of 17 isotopes with a framework prediction; 17 of 17 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -683,7 +683,7 @@ _17 of 17 isotopes with a framework prediction; 17 of 17 with $M_{\mathrm{atom}}
 | ${}^{263}$No | 263 | 161 | -50.7926 | -1026183.28 ± 271.1497 | 247076.7007 | 245086.0787 | +8122134.12 ± 1999.16 | ±0.40 |
 | ${}^{264}$No | 264 | 162 | -44.2000 | -1022713.92 ± 271.3336 | 248009.6735 | 246019.4544 | +8089681.75 ± 2400.49 | ±0.40 |
 
-### Lawrencium (Z = 103)
+**Lawrencium (Z = 103)**
 
 _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -706,7 +706,7 @@ _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}
 | ${}^{265}$Lr | 265 | 162 | -62.8121 | -1032209.12 ± 271.7761 | 248967.0687 | 246954.1706 | +8150897.53 ± 2214.12 | ±0.40 |
 | ${}^{266}$Lr | 266 | 163 | -56.2057 | -1028752.15 ± 272.1459 | 249900.0277 | 247889.0935 | +8112233.42 ± 2175.71 | ±0.40 |
 
-### Rutherfordium (Z = 104)
+**Rutherfordium (Z = 104)**
 
 _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -729,7 +729,7 @@ _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}
 | ${}^{267}$Rf | 267 | 163 | -74.9699 | -1038243.83 ± 272.4053 | 250857.5750 | 248822.3696 | +8179350.80 ± 2309.81 | ±0.40 |
 | ${}^{268}$Rf | 268 | 164 | -68.3497 | -1034760.27 ± 272.5910 | 251790.5202 | 249755.8953 | +8146454.14 ± 2651.76 | ±0.40 |
 
-### Dubnium (Z = 105)
+**Dubnium (Z = 105)**
 
 _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -752,7 +752,7 @@ _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}
 | ${}^{269}$Db | 269 | 164 | -87.2655 | -1044299.76 ± 273.1121 | 252748.2191 | 250691.0622 | +8205944.30 ± 2485.81 | ±0.40 |
 | ${}^{270}$Db | 270 | 165 | -80.6315 | -1040830.64 ± 273.4482 | 253681.1506 | 251625.8054 | +8168260.68 ± 2284.07 | ±0.40 |
 
-### Seaborgium (Z = 106)
+**Seaborgium (Z = 106)**
 
 _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -775,7 +775,7 @@ _16 of 16 isotopes with a framework prediction; 16 of 16 with $M_{\mathrm{atom}}
 | ${}^{272}$Sg | 272 | 166 | -93.0508 | -1046856.39 ± 410.9026 | 255571.9183 | 253492.9164 | +8201420.25 ± 2730.25 | ±0.40 |
 | ${}^{273}$Sg | 273 | 167 | -86.4101 | -1043406.56 ± 137.1366 | 256504.8431 | 254427.8105 | +8163544.12 ± 1570.63 | ±0.40 |
 
-### Bohrium (Z = 107)
+**Bohrium (Z = 107)**
 
 _19 of 19 isotopes with a framework prediction; 19 of 19 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -801,7 +801,7 @@ _19 of 19 isotopes with a framework prediction; 19 of 19 with $M_{\mathrm{atom}}
 | ${}^{277}$Bh | 277 | 170 | -85.6650 | -1042597.80 ± 275.4821 | 260261.5774 | 258164.9667 | +8121205.30 ± 2323.64 | ±0.40 |
 | ${}^{278}$Bh | 278 | 171 | -79.0316 | -1039206.50 ± 137.9120 | 261194.5094 | 259099.7312 | +8084833.20 ± 1542.31 | ±0.40 |
 
-### Hassium (Z = 108)
+**Hassium (Z = 108)**
 
 _18 of 18 isotopes with a framework prediction; 18 of 18 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -826,7 +826,7 @@ _18 of 18 isotopes with a framework prediction; 18 of 18 with $M_{\mathrm{atom}}
 | ${}^{279}$Hs | 279 | 171 | -98.3169 | -1048652.51 ± 276.1287 | 262152.5777 | 260033.3547 | +8149811.97 ± 2306.94 | ±0.40 |
 | ${}^{280}$Hs | 280 | 172 | -91.6698 | -1045226.17 ± 276.2813 | 263085.4961 | 260966.7687 | +8118763.32 ± 2298.69 | ±0.40 |
 
-### Meitnerium (Z = 109)
+**Meitnerium (Z = 109)**
 
 _18 of 18 isotopes with a framework prediction; 18 of 18 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -851,7 +851,7 @@ _18 of 18 isotopes with a framework prediction; 18 of 18 with $M_{\mathrm{atom}}
 | ${}^{281}$Mt | 281 | 172 | -111.1048 | -1054725.37 ± 276.8166 | 264043.7142 | 261902.2430 | +8176604.79 ± 2290.48 | ±0.40 |
 | ${}^{282}$Mt | 282 | 173 | -104.4442 | -1051311.94 ± 277.0851 | 264976.6190 | 262836.7924 | +8141274.83 ± 1701.12 | ±0.40 |
 
-### Sodium (Z = 11)
+**Sodium (Z = 11)**
 
 _0 of 23 isotopes with a framework prediction; 0 of 23 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -881,7 +881,7 @@ _0 of 23 isotopes with a framework prediction; 0 of 23 with $M_{\mathrm{atom}}$ 
 | ${}^{38}$Na | 38 | 27 | — | — | — | 35458.6812 | — | ±0.46 |
 | ${}^{39}$Na | 39 | 28 | — | — | — | 36398.2467 | — | ±0.47 |
 
-### Darmstadtium (Z = 110)
+**Darmstadtium (Z = 110)**
 
 _18 of 18 isotopes with a framework prediction; 18 of 18 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -906,7 +906,7 @@ _18 of 18 isotopes with a framework prediction; 18 of 18 with $M_{\mathrm{atom}}
 | ${}^{283}$Ds | 283 | 173 | -124.0285 | -1060785.47 ± 277.3925 | 265934.9864 | 263770.6609 | +8205330.48 ± 1896.39 | ±0.40 |
 | ${}^{284}$Ds | 284 | 174 | -117.3544 | -1057335.87 ± 277.5080 | 266867.8777 | 264703.7851 | +8175525.41 ± 1889.71 | ±0.40 |
 
-### Roentgenium (Z = 111)
+**Roentgenium (Z = 111)**
 
 _15 of 15 isotopes with a framework prediction; 15 of 15 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -928,7 +928,7 @@ _15 of 15 isotopes with a framework prediction; 15 of 15 with $M_{\mathrm{atom}}
 | ${}^{285}$Rg | 285 | 174 | -137.0875 | -1066881.07 ± 278.0868 | 267826.3938 | 265639.5492 | +8232375.91 ± 2258.26 | ±0.40 |
 | ${}^{286}$Rg | 286 | 175 | -130.3998 | -1063457.69 ± 278.3577 | 268759.2716 | 266573.8238 | +8198283.61 ± 1719.21 | ±0.40 |
 
-### Copernicium (Z = 112)
+**Copernicium (Z = 112)**
 
 _13 of 13 isotopes with a framework prediction; 13 of 13 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -948,7 +948,7 @@ _13 of 13 isotopes with a framework prediction; 13 of 13 with $M_{\mathrm{atom}}
 | ${}^{287}$Cn | 287 | 175 | -150.2813 | -1072969.36 ± 278.7068 | 269717.9362 | 267508.1776 | +8260527.10 ± 2615.07 | ±0.40 |
 | ${}^{288}$Cn | 288 | 176 | -143.5802 | -1069492.94 ± 278.7845 | 270650.8005 | 268441.2320 | +8231107.07 ± 2605.98 | ±0.40 |
 
-### Nihonium (Z = 113)
+**Nihonium (Z = 113)**
 
 _13 of 13 isotopes with a framework prediction; 13 of 13 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -968,7 +968,7 @@ _13 of 13 isotopes with a framework prediction; 13 of 13 with $M_{\mathrm{atom}}
 | ${}^{289}$Nh | 289 | 176 | -163.6095 | -1079089.54 ± 279.4077 | 271609.6129 | 269377.3463 | +8286764.52 ± 1856.92 | ±0.40 |
 | ${}^{290}$Nh | 290 | 177 | -156.8950 | -1075645.59 ± 279.6421 | 272542.4638 | 270311.6051 | +8252915.18 ± 1733.34 | ±0.40 |
 
-### Flerovium (Z = 114)
+**Flerovium (Z = 114)**
 
 _8 of 8 isotopes with a framework prediction; 8 of 8 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -983,7 +983,7 @@ _8 of 8 isotopes with a framework prediction; 8 of 8 with $M_{\mathrm{atom}}$ $M
 | ${}^{290}$Fl | 290 | 176 | -183.8067 | -1088682.85 ± 279.8377 | 272568.5932 | 270312.0205 | +8348029.44 ± 2591.39 | ±0.40 |
 | ${}^{291}$Fl | 291 | 177 | -177.0718 | -1085211.33 ± 280.0728 | 273501.4237 | 271246.2839 | +8313993.16 ± 2579.03 | ±0.40 |
 
-### Moscovium (Z = 115)
+**Moscovium (Z = 115)**
 
 _6 of 6 isotopes with a framework prediction; 6 of 6 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -996,7 +996,7 @@ _6 of 6 isotopes with a framework prediction; 6 of 6 with $M_{\mathrm{atom}}$ $M
 | ${}^{291}$Mc | 291 | 176 | -204.1714 | -1098417.71 ± 420.8164 | 273527.7410 | 271248.9639 | +8401053.66 ± 2709.50 | ±0.40 |
 | ${}^{292}$Mc | 292 | 177 | -197.4160 | -1094902.04 ± 280.7412 | 274460.5510 | 272182.8780 | +8368171.47 ± 2570.15 | ±0.40 |
 
-### Livermorium (Z = 116)
+**Livermorium (Z = 116)**
 
 _5 of 5 isotopes with a framework prediction; 5 of 5 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1008,7 +1008,7 @@ _5 of 5 isotopes with a framework prediction; 5 of 5 with $M_{\mathrm{atom}}$ $M
 | ${}^{292}$Lv | 292 | 176 | -224.7031 | -1108140.96 ± 421.5852 | 274487.0557 | 272184.4112 | +8459869.20 ± 2802.86 | ±0.39 |
 | ${}^{293}$Lv | 293 | 177 | -217.9272 | -1104595.52 ± 281.2544 | 275419.8452 | 273118.3402 | +8426768.40 ± 1886.06 | ±0.40 |
 
-### Tennessine (Z = 117)
+**Tennessine (Z = 117)**
 
 _4 of 4 isotopes with a framework prediction; 4 of 4 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1019,7 +1019,7 @@ _4 of 4 isotopes with a framework prediction; 4 of 4 with $M_{\mathrm{atom}}$ $M
 | ${}^{293}$Ts | 293 | 176 | -245.4014 | -1118047.56 ± 422.8330 | 275446.5372 | 273122.2004 | +8510244.82 ± 2847.80 | ±0.39 |
 | ${}^{294}$Ts | 294 | 177 | -238.6049 | -1114436.18 ± 282.0079 | 276379.3061 | 274055.6627 | +8478727.91 ± 2165.11 | ±0.39 |
 
-### Oganesson (Z = 118)
+**Oganesson (Z = 118)**
 
 _3 of 3 isotopes with a framework prediction; 3 of 3 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1029,7 +1029,7 @@ _3 of 3 isotopes with a framework prediction; 3 of 3 with $M_{\mathrm{atom}}$ $M
 | ${}^{294}$Og | 294 | 176 | -266.2660 | -1127937.07 ± 282.5258 | 276406.1848 | 274058.5867 | +8566044.79 ± 2018.94 | ±0.39 |
 | ${}^{295}$Og | 295 | 177 | -259.4489 | -1124291.66 ± 282.6456 | 277338.9331 | 274992.1291 | +8534077.06 ± 2381.31 | ±0.39 |
 
-### Magnesium (Z = 12)
+**Magnesium (Z = 12)**
 
 _2 of 23 isotopes with a framework prediction; 2 of 23 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1059,7 +1059,7 @@ _2 of 23 isotopes with a framework prediction; 2 of 23 with $M_{\mathrm{atom}}$ 
 | ${}^{40}$Mg | 40 | 28 | — | — | — | 37309.3140 | — | ±0.46 |
 | ${}^{41}$Mg | 41 | 29 | 150.3903 | -429096.35 ± 1867.7043 | 38362.4040 | 38249.3583 | +2955492.50 ± 13077.67 | ±0.46 |
 
-### Aluminium (Z = 13)
+**Aluminium (Z = 13)**
 
 _3 of 23 isotopes with a framework prediction; 3 of 23 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1089,7 +1089,7 @@ _3 of 23 isotopes with a framework prediction; 3 of 23 with $M_{\mathrm{atom}}$ 
 | ${}^{42}$Al | 42 | 29 | 148.4366 | -482471.17 ± 1757.2119 | 39303.1408 | 39164.7422 | +3533754.34 ± 12772.01 | ±0.45 |
 | ${}^{43}$Al | 43 | 30 | 153.8222 | -467035.16 ± 2085.8164 | 40237.3207 | 40102.5165 | +3361488.96 ± 14958.72 | ±0.46 |
 
-### Silicon (Z = 14)
+**Silicon (Z = 14)**
 
 _5 of 24 isotopes with a framework prediction; 5 of 24 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1120,7 +1120,7 @@ _5 of 24 isotopes with a framework prediction; 5 of 24 with $M_{\mathrm{atom}}$ 
 | ${}^{44}$Si | 44 | 30 | 151.5629 | -518639.97 ± 1537.1716 | 41178.3630 | 41015.0510 | +3981758.26 ± 12195.82 | ±0.45 |
 | ${}^{45}$Si | 45 | 31 | 156.9717 | -501961.60 ± 1856.0822 | 42112.5196 | 41954.3249 | +3770641.09 ± 14298.46 | ±0.45 |
 
-### Phosphorus (Z = 15)
+**Phosphorus (Z = 15)**
 
 _7 of 24 isotopes with a framework prediction; 7 of 24 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1151,7 +1151,7 @@ _7 of 24 isotopes with a framework prediction; 7 of 24 with $M_{\mathrm{atom}}$ 
 | ${}^{46}$P | 46 | 31 | 154.4143 | -541416.40 ± 1502.7322 | 43053.8602 | 42871.5690 | +4252028.98 ± 11667.69 | ±0.44 |
 | ${}^{47}$P | 47 | 32 | 159.8462 | -528230.84 ± 1803.3014 | 43987.9936 | 43809.0331 | +4085014.99 ± 13693.12 | ±0.45 |
 
-### Sulfur (Z = 16)
+**Sulfur (Z = 16)**
 
 _9 of 24 isotopes with a framework prediction; 9 of 24 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1182,7 +1182,7 @@ _9 of 24 isotopes with a framework prediction; 9 of 24 with $M_{\mathrm{atom}}$ 
 | ${}^{48}$S | 48 | 32 | 156.9972 | -566899.41 ± 1324.1525 | 44929.6257 | 44724.1068 | +4595260.70 ± 11184.40 | ±0.44 |
 | ${}^{49}$S | 49 | 33 | 162.4523 | -551979.30 ± 1621.6216 | 45863.7361 | 45663.6024 | +4382782.56 ± 12769.81 | ±0.44 |
 
-### Chlorine (Z = 17)
+**Chlorine (Z = 17)**
 
 _12 of 25 isotopes with a framework prediction; 12 of 25 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1214,7 +1214,7 @@ _12 of 25 isotopes with a framework prediction; 12 of 25 with $M_{\mathrm{atom}}
 | ${}^{51}$Cl | 51 | 34 | 164.7960 | -570877.25 ± 1859.2297 | 47739.7409 | 47520.4893 | +4613831.39 ± 14721.06 | ±0.44 |
 | ${}^{52}$Cl | 52 | 35 | 170.2670 | -556679.55 ± 1760.0867 | 48673.8353 | 48460.0530 | +4411517.05 ± 14435.64 | ±0.44 |
 
-### Argon (Z = 18)
+**Argon (Z = 18)**
 
 _14 of 26 isotopes with a framework prediction; 14 of 26 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1247,7 +1247,7 @@ _14 of 26 isotopes with a framework prediction; 14 of 26 with $M_{\mathrm{atom}}
 | ${}^{53}$Ar | 53 | 35 | 166.8830 | -589848.25 ± 1693.3698 | 49616.0024 | 49375.9781 | +4861156.26 ± 14149.00 | ±0.43 |
 | ${}^{54}$Ar | 54 | 36 | 172.3765 | -578759.90 ± 1979.4141 | 50550.0743 | 50313.2419 | +4707159.21 ± 15903.44 | ±0.44 |
 
-### Potassium (Z = 19)
+**Potassium (Z = 19)**
 
 _19 of 29 isotopes with a framework prediction; 19 of 29 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1283,7 +1283,7 @@ _19 of 29 isotopes with a framework prediction; 19 of 29 with $M_{\mathrm{atom}}
 | ${}^{58}$K | 58 | 39 | 185.2445 | -570543.12 ± 1613.5539 | 54294.6857 | 54048.5882 | +4553263.75 ± 12943.02 | ±0.44 |
 | ${}^{59}$K | 59 | 40 | 190.7392 | -559074.20 ± 1909.4381 | 55228.7564 | 54986.9018 | +4398404.35 ± 14551.71 | ±0.44 |
 
-### Calcium (Z = 20)
+**Calcium (Z = 20)**
 
 _22 of 29 isotopes with a framework prediction; 22 of 29 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1319,7 +1319,7 @@ _22 of 29 isotopes with a framework prediction; 22 of 29 with $M_{\mathrm{atom}}
 | ${}^{60}$Ca | 60 | 40 | 186.8994 | -591583.93 ± 1573.3578 | 56171.3793 | 55900.6462 | +4843111.83 ± 12514.20 | ±0.44 |
 | ${}^{61}$Ca | 61 | 41 | 192.4157 | -579587.49 ± 1732.6403 | 57105.4284 | 56840.1503 | +4667091.49 ± 14077.26 | ±0.44 |
 
-### Scandium (Z = 21)
+**Scandium (Z = 21)**
 
 _23 of 29 isotopes with a framework prediction; 23 of 29 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1355,7 +1355,7 @@ _23 of 29 isotopes with a framework prediction; 23 of 29 with $M_{\mathrm{atom}}
 | ${}^{62}$Sc | 62 | 41 | 188.3115 | -604932.00 ± 1300.7284 | 58048.3157 | 57759.9448 | +4992575.08 ± 10385.78 | ±0.43 |
 | ${}^{63}$Sc | 63 | 42 | 193.8493 | -595294.79 ± 1446.7973 | 58982.3433 | 58697.1983 | +4857896.97 ± 11917.98 | ±0.44 |
 
-### Titanium (Z = 22)
+**Titanium (Z = 22)**
 
 _25 of 29 isotopes with a framework prediction; 25 of 29 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1391,7 +1391,7 @@ _25 of 29 isotopes with a framework prediction; 25 of 29 with $M_{\mathrm{atom}}
 | ${}^{64}$Ti | 64 | 42 | 189.4852 | -621683.37 ± 1150.0128 | 59925.4905 | 59614.1425 | +5222720.86 ± 10062.75 | ±0.43 |
 | ${}^{65}$Ti | 65 | 43 | 195.0444 | -611612.35 ± 1423.7639 | 60859.4967 | 60552.3266 | +5072804.90 ± 11552.85 | ±0.43 |
 
-### Vanadium (Z = 23)
+**Vanadium (Z = 23)**
 
 _27 of 29 isotopes with a framework prediction; 27 of 29 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1427,7 +1427,7 @@ _27 of 29 isotopes with a framework prediction; 27 of 29 with $M_{\mathrm{atom}}
 | ${}^{66}$V | 66 | 43 | 190.4242 | -634505.28 ± 1013.4279 | 61802.9000 | 61472.3112 | +5377849.72 ± 8137.20 | ±0.43 |
 | ${}^{67}$V | 67 | 44 | 196.0047 | -626332.42 ± 1149.5721 | 62736.8849 | 62408.3612 | +5264097.95 ± 9612.21 | ±0.43 |
 
-### Chromium (Z = 24)
+**Chromium (Z = 24)**
 
 _30 of 30 isotopes with a framework prediction; 30 of 30 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1464,7 +1464,7 @@ _30 of 30 isotopes with a framework prediction; 30 of 30 with $M_{\mathrm{atom}}
 | ${}^{69}$Cr | 69 | 45 | 196.7340 | -640859.44 ± 881.7231 | 64614.5042 | 64263.4634 | +5462525.52 ± 7783.77 | ±0.43 |
 | ${}^{70}$Cr | 70 | 46 | 202.3280 | -633384.08 ± 1141.5525 | 65548.4756 | 65198.9471 | +5360953.29 ± 9200.80 | ±0.43 |
 
-### Manganese (Z = 25)
+**Manganese (Z = 25)**
 
 _31 of 31 isotopes with a framework prediction; 31 of 31 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1502,7 +1502,7 @@ _31 of 31 isotopes with a framework prediction; 31 of 31 with $M_{\mathrm{atom}}
 | ${}^{72}$Mn | 72 | 47 | 202.8505 | -645836.82 ± 1005.6568 | 67426.3016 | 67056.4059 | +5516186.67 ± 8945.93 | ±0.43 |
 | ${}^{73}$Mn | 73 | 48 | 208.4578 | -638304.42 ± 1013.2996 | 68360.2597 | 67992.3693 | +5410759.27 ± 8822.79 | ±0.43 |
 
-### Iron (Z = 26)
+**Iron (Z = 26)**
 
 _32 of 32 isotopes with a framework prediction; 32 of 32 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1541,7 +1541,7 @@ _32 of 32 isotopes with a framework prediction; 32 of 32 with $M_{\mathrm{atom}}
 | ${}^{75}$Fe | 75 | 49 | 208.7765 | -651865.16 ± 1000.5003 | 70238.2895 | 69847.3579 | +5596942.96 ± 8588.47 | ±0.43 |
 | ${}^{76}$Fe | 76 | 50 | 214.3969 | -644843.09 ± 1007.1761 | 71172.2346 | 70782.9617 | +5499527.57 ± 8474.95 | ±0.43 |
 
-### Cobalt (Z = 27)
+**Cobalt (Z = 27)**
 
 _32 of 32 isotopes with a framework prediction; 32 of 32 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1580,7 +1580,7 @@ _32 of 32 isotopes with a framework prediction; 32 of 32 with $M_{\mathrm{atom}}
 | ${}^{77}$Co | 77 | 50 | 208.8736 | -664359.75 ± 989.8540 | 72116.5409 | 71703.1363 | +5765502.12 ± 8366.19 | ±0.43 |
 | ${}^{78}$Co | 78 | 51 | 214.5143 | -656098.05 ± 1125.4220 | 73050.4656 | 72641.2198 | +5633795.75 ± 9630.24 | ±0.43 |
 
-### Nickel (Z = 28)
+**Nickel (Z = 28)**
 
 _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1622,7 +1622,7 @@ _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}
 | ${}^{81}$Ni | 81 | 53 | 220.0665 | -660391.17 ± 1125.0000 | 75862.8274 | 75434.9327 | +5672367.42 ± 9273.58 | ±0.43 |
 | ${}^{82}$Ni | 82 | 54 | 225.7125 | -653107.60 ± 1260.2394 | 76796.7468 | 76371.7969 | +5564226.21 ± 10477.08 | ±0.43 |
 
-### Copper (Z = 29)
+**Copper (Z = 29)**
 
 _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1662,7 +1662,7 @@ _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}
 | ${}^{83}$Cu | 83 | 54 | 219.7695 | -670832.31 ± 745.8976 | 77741.4729 | 77293.6202 | +5794174.47 ± 6471.59 | ±0.43 |
 | ${}^{84}$Cu | 84 | 55 | 225.4353 | -663056.74 ± 753.2957 | 78675.3726 | 78231.7847 | +5670173.88 ± 6393.98 | ±0.43 |
 
-### Zinc (Z = 30)
+**Zinc (Z = 30)**
 
 _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1702,7 +1702,7 @@ _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}
 | ${}^{85}$Zn | 85 | 55 | 219.2591 | -681147.22 ± 741.6564 | 79620.3318 | 79151.8988 | +5918152.61 ± 6319.65 | ±0.42 |
 | ${}^{86}$Zn | 86 | 56 | 224.9446 | -674348.20 ± 747.0120 | 80554.2117 | 80088.4313 | +5815825.75 ± 6245.75 | ±0.43 |
 
-### Gallium (Z = 31)
+**Gallium (Z = 31)**
 
 _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1742,7 +1742,7 @@ _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}
 | ${}^{87}$Ga | 87 | 56 | 218.5380 | -690801.22 ± 738.5524 | 81499.4014 | 81011.1172 | +6027372.73 ± 6174.61 | ±0.42 |
 | ${}^{88}$Ga | 88 | 57 | 224.2431 | -683451.24 ± 745.3416 | 82433.2617 | 81949.0908 | +5908191.11 ± 6103.94 | ±0.42 |
 
-### Germanium (Z = 32)
+**Germanium (Z = 32)**
 
 _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1782,7 +1782,7 @@ _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}
 | ${}^{89}$Ge | 89 | 57 | 217.6085 | -700399.50 ± 490.1360 | 83378.6794 | 82869.9351 | +6139069.13 ± 4822.15 | ±0.42 |
 | ${}^{90}$Ge | 90 | 58 | 223.3332 | -693984.44 ± 739.9186 | 84312.5201 | 83805.9991 | +6043970.48 ± 5968.69 | ±0.42 |
 
-### Arsenic (Z = 33)
+**Arsenic (Z = 33)**
 
 _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1822,7 +1822,7 @@ _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}
 | ${}^{91}$As | 91 | 58 | 216.4731 | -709509.73 ± 488.4601 | 85258.1634 | 84729.4638 | +6239855.44 ± 4716.32 | ±0.42 |
 | ${}^{92}$As | 92 | 59 | 222.2172 | -702573.08 ± 615.6877 | 86191.9847 | 85667.0778 | +6127288.47 ± 5839.03 | ±0.42 |
 
-### Selenium (Z = 34)
+**Selenium (Z = 34)**
 
 _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1862,7 +1862,7 @@ _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}
 | ${}^{94}$Se | 94 | 60 | 220.8972 | -712717.54 ± 611.2469 | 88071.6531 | 87523.6424 | +6261287.87 ± 5715.17 | ±0.42 |
 | ${}^{95}$Se | 95 | 61 | 226.6528 | -705890.22 ± 616.3708 | 89005.4630 | 88461.4800 | +6149377.56 ± 5654.58 | ±0.42 |
 
-### Bromine (Z = 35)
+**Bromine (Z = 35)**
 
 _34 of 34 isotopes with a framework prediction; 34 of 34 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1903,7 +1903,7 @@ _34 of 34 isotopes with a framework prediction; 34 of 34 with $M_{\mathrm{atom}}
 | ${}^{97}$Br | 97 | 62 | 225.1502 | -714848.17 ± 491.4005 | 90885.3141 | 90320.9276 | +6248679.46 ± 4424.35 | ±0.42 |
 | ${}^{98}$Br | 98 | 63 | 230.9170 | -708307.01 ± 495.1721 | 91819.1127 | 91258.3721 | +6144539.12 ± 4378.90 | ±0.42 |
 
-### Krypton (Z = 36)
+**Krypton (Z = 36)**
 
 _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1945,7 +1945,7 @@ _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}
 | ${}^{100}$Kr | 100 | 64 | 229.2336 | -718178.56 ± 491.7630 | 93699.1447 | 93114.9404 | +6274011.94 ± 4291.59 | ±0.42 |
 | ${}^{101}$Kr | 101 | 65 | 235.0116 | -711845.55 ± 619.1950 | 94632.9321 | 94052.3244 | +6173241.63 ± 5318.45 | ±0.42 |
 
-### Rubidium (Z = 37)
+**Rubidium (Z = 37)**
 
 _34 of 34 isotopes with a framework prediction; 34 of 34 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -1986,7 +1986,7 @@ _34 of 34 isotopes with a framework prediction; 34 of 34 with $M_{\mathrm{atom}}
 | ${}^{103}$Rb | 103 | 66 | 233.1489 | -720958.85 ± 493.0966 | 96513.1432 | 95910.7324 | +6280953.18 ± 4166.49 | ±0.42 |
 | ${}^{104}$Rb | 104 | 67 | 238.9380 | -714846.61 ± 620.5784 | 97446.9196 | 96847.9366 | +6184778.11 ± 5164.93 | ±0.42 |
 
-### Strontium (Z = 38)
+**Strontium (Z = 38)**
 
 _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2028,7 +2028,7 @@ _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}
 | ${}^{106}$Sr | 106 | 68 | 236.8978 | -724564.32 ± 739.4627 | 99327.3083 | 98704.0746 | +6314163.84 ± 6077.58 | ±0.42 |
 | ${}^{107}$Sr | 107 | 69 | 242.6979 | -718480.27 ± 868.8097 | 100261.0737 | 99641.6187 | +6216829.04 ± 7020.68 | ±0.42 |
 
-### Yttrium (Z = 39)
+**Yttrium (Z = 39)**
 
 _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2070,7 +2070,7 @@ _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}
 | ${}^{108}$Y | 108 | 69 | 234.6633 | -732709.06 ± 738.0982 | 101207.8913 | 100564.5832 | +6396965.71 ± 5965.14 | ±0.42 |
 | ${}^{109}$Y | 109 | 70 | 240.4817 | -727252.55 ± 741.7481 | 102141.6383 | 101500.3770 | +6317821.85 ± 6892.11 | ±0.42 |
 
-### Zirconium (Z = 40)
+**Zirconium (Z = 40)**
 
 _37 of 37 isotopes with a framework prediction; 37 of 37 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2114,7 +2114,7 @@ _37 of 37 isotopes with a framework prediction; 37 of 37 with $M_{\mathrm{atom}}
 | ${}^{112}$Zr | 112 | 72 | 243.9020 | -730516.47 ± 742.4824 | 104956.1320 | 104294.9199 | +6339830.20 ± 6707.44 | ±0.42 |
 | ${}^{113}$Zr | 113 | 73 | 249.7237 | -724686.15 ± 373.7386 | 105889.8757 | 105232.4939 | +6246947.21 ± 2850.27 | ±0.42 |
 
-### Niobium (Z = 41)
+**Niobium (Z = 41)**
 
 _38 of 38 isotopes with a framework prediction; 38 of 38 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2159,7 +2159,7 @@ _38 of 38 isotopes with a framework prediction; 38 of 38 with $M_{\mathrm{atom}}
 | ${}^{115}$Nb | 115 | 74 | 247.1601 | -733380.72 ± 496.2164 | 107770.7878 | 107090.9420 | +6348304.15 ± 4670.91 | ±0.42 |
 | ${}^{116}$Nb | 116 | 75 | 252.9925 | -727787.13 ± 374.4383 | 108704.5209 | 108028.0856 | +6261661.34 ± 2776.51 | ±0.42 |
 
-### Molybdenum (Z = 42)
+**Molybdenum (Z = 42)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2205,7 +2205,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{118}$Mo | 118 | 76 | 250.2573 | -737098.77 ± 495.8473 | 110585.6046 | 109883.9339 | +6385562.25 ± 4552.19 | ±0.42 |
 | ${}^{119}$Mo | 119 | 77 | 256.1002 | -731624.53 ± 374.1115 | 111519.3270 | 110821.2182 | +6299415.19 ± 2706.53 | ±0.42 |
 
-### Technetium (Z = 43)
+**Technetium (Z = 43)**
 
 _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2252,7 +2252,7 @@ _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}
 | ${}^{121}$Tc | 121 | 78 | 253.1948 | -740188.82 ± 496.6476 | 113400.5809 | 112679.2462 | +6401664.98 ± 4439.26 | ±0.42 |
 | ${}^{122}$Tc | 122 | 79 | 259.0483 | -734946.08 ± 249.6567 | 114334.2929 | 113615.9753 | +6322329.29 ± 2639.96 | ±0.42 |
 
-### Ruthenium (Z = 44)
+**Ruthenium (Z = 44)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2300,7 +2300,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{124}$Ru | 124 | 80 | 255.9740 | -744041.31 ± 619.9628 | 116215.7157 | 115471.6792 | +6443454.20 ± 5195.06 | ±0.42 |
 | ${}^{125}$Ru | 125 | 81 | 261.8380 | -738912.65 ± 249.2833 | 117149.4172 | 116408.3934 | +6365724.63 ± 2576.63 | ±0.42 |
 
-### Rhodium (Z = 45)
+**Rhodium (Z = 45)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2348,7 +2348,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{127}$Rh | 127 | 82 | 258.5961 | -747370.98 ± 620.3474 | 119031.0075 | 118266.0208 | +6468355.70 ± 5072.31 | ±0.42 |
 | ${}^{128}$Rh | 128 | 83 | 264.4704 | -742050.57 ± 249.6879 | 119964.6987 | 119203.9050 | +6382288.28 ± 2516.20 | ±0.42 |
 
-### Palladium (Z = 46)
+**Palladium (Z = 46)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2397,7 +2397,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{130}$Pd | 130 | 84 | 261.0622 | -750413.78 ± 248.5707 | 121846.4554 | 121061.5036 | +6483909.27 ± 2477.59 | ±0.42 |
 | ${}^{131}$Pd | 131 | 85 | 266.9467 | -745056.75 ± 250.2189 | 122780.1363 | 121999.9876 | +6394661.70 ± 2458.53 | ±0.43 |
 
-### Silver (Z = 47)
+**Silver (Z = 47)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2446,7 +2446,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{132}$Ag | 132 | 85 | 257.4717 | -757786.77 ± 496.7093 | 123728.3944 | 122922.8216 | +6553484.27 ± 4069.32 | ±0.42 |
 | ${}^{133}$Ag | 133 | 86 | 263.3734 | -752870.16 ± 499.1888 | 124662.0581 | 123859.6355 | +6478483.42 ± 4038.54 | ±0.42 |
 
-### Cadmium (Z = 48)
+**Cadmium (Z = 48)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2495,7 +2495,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{134}$Cd | 134 | 86 | 253.7003 | -765856.35 ± 247.3411 | 125610.5143 | 124780.7499 | +6649778.88 ± 2403.74 | ±0.42 |
 | ${}^{135}$Cd | 135 | 87 | 259.6191 | -760688.82 ± 373.3201 | 126544.1609 | 125718.8837 | +6564464.54 ± 3178.61 | ±0.42 |
 
-### Indium (Z = 49)
+**Indium (Z = 49)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2544,7 +2544,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{136}$In | 136 | 87 | 249.7492 | -773032.84 ± 247.1882 | 127492.8139 | 126642.2282 | +6716446.05 ± 2368.41 | ±0.42 |
 | ${}^{137}$In | 137 | 88 | 255.6852 | -768246.00 ± 372.5320 | 128426.4434 | 127578.8623 | +6643585.59 ± 3132.27 | ±0.42 |
 
-### Tin (Z = 50)
+**Tin (Z = 50)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2593,7 +2593,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{139}$Sn | 139 | 89 | 251.5728 | -775811.19 ± 371.6091 | 130308.9042 | 129438.3704 | +6725469.45 ± 3087.27 | ±0.42 |
 | ${}^{140}$Sn | 140 | 90 | 257.5186 | -771159.70 ± 248.8181 | 131242.5239 | 130374.6841 | +6656505.62 ± 2300.61 | ±0.42 |
 
-### Antimony (Z = 51)
+**Antimony (Z = 51)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2641,7 +2641,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{141}$Sb | 141 | 90 | 247.2833 | -782651.80 ± 495.7244 | 132191.5422 | 131301.1286 | +6781462.26 ± 3809.66 | ±0.42 |
 | ${}^{142}$Sb | 142 | 91 | 253.2460 | -777822.05 ± 249.1591 | 133125.1450 | 132238.5526 | +6704492.92 ± 2268.18 | ±0.42 |
 
-### Tellurium (Z = 52)
+**Tellurium (Z = 52)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2690,7 +2690,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{144}$Te | 144 | 92 | 248.7975 | -785104.46 ± 248.7562 | 135007.9420 | 134098.9307 | +6778661.92 ± 2236.72 | ±0.42 |
 | ${}^{145}$Te | 145 | 93 | 254.7697 | -780316.00 ± 250.0625 | 135941.5352 | 135036.6351 | +6701145.10 ± 2221.18 | ±0.42 |
 
-### Iodine (Z = 53)
+**Iodine (Z = 53)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2739,7 +2739,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{146}$I | 146 | 93 | 244.1742 | -791753.72 ± 249.0350 | 136890.9138 | 135962.5989 | +6827722.57 ± 2206.06 | ±0.42 |
 | ${}^{147}$I | 147 | 94 | 250.1632 | -787302.81 ± 249.9688 | 137824.4903 | 136898.4329 | +6764558.18 ± 2190.98 | ±0.42 |
 
-### Xenon (Z = 54)
+**Xenon (Z = 54)**
 
 _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2789,7 +2789,7 @@ _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}
 | ${}^{149}$Xe | 149 | 95 | 245.3829 | -794373.16 ± 249.7191 | 139707.6190 | 138759.6214 | +6831941.28 ± 2161.59 | ±0.42 |
 | ${}^{150}$Xe | 150 | 96 | 251.3814 | -790069.41 ± 250.5324 | 140641.1860 | 139695.1256 | +6772322.00 ± 2147.11 | ±0.42 |
 
-### Caesium (Z = 55)
+**Caesium (Z = 55)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2838,7 +2838,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{151}$Cs | 151 | 96 | 240.4302 | -801291.28 ± 374.3916 | 141590.9202 | 140621.3297 | +6895045.69 ± 3557.16 | ±0.42 |
 | ${}^{152}$Cs | 152 | 97 | 246.4452 | -796823.32 ± 375.9398 | 142524.4707 | 141557.9741 | +6827567.35 ± 3533.62 | ±0.42 |
 
-### Barium (Z = 56)
+**Barium (Z = 56)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2887,7 +2887,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{153}$Ba | 153 | 97 | 235.3061 | -808307.59 ± 373.9250 | 143474.3929 | 142482.1280 | +6964135.70 ± 2804.64 | ±0.42 |
 | ${}^{154}$Ba | 154 | 98 | 241.3375 | -804133.64 ± 374.9531 | 144407.9269 | 143417.1720 | +6908202.17 ± 3487.81 | ±0.42 |
 
-### Lanthanum (Z = 57)
+**Lanthanum (Z = 57)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2936,7 +2936,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{156}$La | 156 | 99 | 236.0595 | -810778.82 ± 375.1407 | 146291.5534 | 145280.0298 | +6962578.24 ± 2750.63 | ±0.42 |
 | ${}^{157}$La | 157 | 100 | 242.1001 | -806568.11 ± 250.8781 | 147225.0782 | 146215.5042 | +6904698.44 ± 2051.36 | ±0.42 |
 
-### Cerium (Z = 58)
+**Cerium (Z = 58)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -2984,7 +2984,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{158}$Ce | 158 | 100 | 230.6121 | -817895.16 ± 374.2982 | 148175.3493 | 147139.5287 | +7039716.87 ± 2715.86 | ±0.41 |
 | ${}^{159}$Ce | 159 | 101 | 236.6691 | -813543.19 ± 375.7986 | 149108.8578 | 148076.2224 | +6973674.52 ± 3378.07 | ±0.42 |
 
-### Praseodymium (Z = 59)
+**Praseodymium (Z = 59)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3032,7 +3032,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{160}$Pr | 160 | 101 | 224.9964 | -824419.05 ± 249.7191 | 150059.3135 | 149002.8569 | +7090176.76 ± 2681.90 | ±0.41 |
 | ${}^{161}$Pr | 161 | 102 | 231.0697 | -820283.58 ± 375.6574 | 150992.8057 | 149938.0611 | +7034535.13 ± 3336.13 | ±0.41 |
 
-### Neodymium (Z = 60)
+**Neodymium (Z = 60)**
 
 _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3079,7 +3079,7 @@ _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}
 | ${}^{162}$Nd | 162 | 102 | 219.2135 | -831317.66 ± 249.3144 | 151943.4449 | 150863.0348 | +7161530.08 ± 2648.83 | ±0.41 |
 | ${}^{163}$Nd | 163 | 103 | 225.3029 | -827048.75 ± 375.3754 | 152876.9209 | 151799.4593 | +7097928.30 ± 3295.22 | ±0.41 |
 
-### Promethium (Z = 61)
+**Promethium (Z = 61)**
 
 _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3126,7 +3126,7 @@ _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}
 | ${}^{164}$Pm | 164 | 103 | 213.2643 | -837734.99 ± 249.5633 | 153827.7427 | 152726.6732 | +7209412.13 ± 2616.51 | ±0.41 |
 | ${}^{165}$Pm | 165 | 104 | 219.3698 | -833644.41 ± 375.3754 | 154761.2026 | 153661.8569 | +7154317.17 ± 3255.28 | ±0.41 |
 
-### Samarium (Z = 62)
+**Samarium (Z = 62)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3174,7 +3174,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{167}$Sm | 167 | 105 | 213.2713 | -840206.01 ± 375.3754 | 156645.6496 | 155524.1856 | +7210865.43 ± 3216.30 | ±0.41 |
 | ${}^{168}$Sm | 168 | 106 | 219.3856 | -836172.81 ± 250.9095 | 157579.1007 | 156459.3694 | +7156690.90 ± 1917.05 | ±0.41 |
 
-### Europium (Z = 63)
+**Europium (Z = 63)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3222,7 +3222,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{169}$Eu | 169 | 106 | 207.0083 | -846714.89 ± 375.4224 | 158530.2611 | 157386.8431 | +7265015.92 ± 3178.23 | ±0.41 |
 | ${}^{170}$Eu | 170 | 107 | 213.1386 | -842552.24 ± 376.7424 | 159463.6962 | 158323.1372 | +7203994.24 ± 3159.44 | ±0.41 |
 
-### Gadolinium (Z = 64)
+**Gadolinium (Z = 64)**
 
 _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3269,7 +3269,7 @@ _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}
 | ${}^{171}$Gd | 171 | 107 | 200.5818 | -853192.35 ± 375.4693 | 160415.0361 | 159249.2818 | +7320311.21 ± 3141.06 | ±0.41 |
 | ${}^{172}$Gd | 172 | 108 | 206.7280 | -849233.92 ± 250.8781 | 161348.4553 | 160184.0156 | +7269387.47 ± 1872.48 | ±0.41 |
 
-### Terbium (Z = 65)
+**Terbium (Z = 65)**
 
 _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3316,7 +3316,7 @@ _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}
 | ${}^{173}$Tb | 173 | 108 | 193.9927 | -859621.30 ± 375.5633 | 162299.9737 | 161111.9700 | +7373776.60 ± 3104.75 | ±0.41 |
 | ${}^{174}$Tb | 174 | 109 | 200.1548 | -855542.53 ± 376.7424 | 163233.3770 | 162048.0042 | +7314948.54 ± 3086.82 | ±0.41 |
 
-### Dysprosium (Z = 66)
+**Dysprosium (Z = 66)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3362,7 +3362,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{175}$Dy | 175 | 109 | 187.2418 | -866021.38 ± 375.6574 | 164185.0731 | 162974.7384 | +7426517.13 ± 3069.26 | ±0.41 |
 | ${}^{176}$Dy | 176 | 110 | 193.4197 | -862093.65 ± 376.4588 | 165118.4606 | 163909.3521 | +7376690.35 ± 3051.76 | ±0.41 |
 
-### Holmium (Z = 67)
+**Holmium (Z = 67)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3408,7 +3408,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{177}$Ho | 177 | 110 | 180.3301 | -872329.08 ± 375.9398 | 166070.3334 | 164838.1765 | +7474948.24 ± 3034.57 | ±0.41 |
 | ${}^{178}$Ho | 178 | 111 | 186.5237 | -868306.39 ± 377.0265 | 167003.7051 | 165773.8204 | +7419052.59 ± 3017.44 | ±0.41 |
 
-### Erbium (Z = 68)
+**Erbium (Z = 68)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3454,7 +3454,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{179}$Er | 179 | 111 | 173.2583 | -878645.53 ± 376.1284 | 167955.7537 | 166701.3650 | +7524765.41 ± 3000.65 | ±0.41 |
 | ${}^{180}$Er | 180 | 112 | 179.4676 | -874743.42 ± 376.8844 | 168889.1097 | 167635.7588 | +7476631.99 ± 2983.92 | ±0.41 |
 
-### Thulium (Z = 69)
+**Thulium (Z = 69)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3500,7 +3500,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{181}$Tm | 181 | 112 | 166.0273 | -884894.25 ± 376.4588 | 169841.3332 | 168564.9931 | +7571797.74 ± 2967.47 | ±0.41 |
 | ${}^{182}$Tm | 182 | 113 | 172.2523 | -880920.85 ± 377.4534 | 170774.6736 | 169500.4368 | +7517601.87 ± 2951.10 | ±0.41 |
 
-### Ytterbium (Z = 70)
+**Ytterbium (Z = 70)**
 
 _38 of 38 isotopes with a framework prediction; 38 of 38 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3545,7 +3545,7 @@ _38 of 38 isotopes with a framework prediction; 38 of 38 with $M_{\mathrm{atom}}
 | ${}^{184}$Yb | 184 | 114 | 164.8785 | -887299.87 ± 377.3110 | 172660.3959 | 171362.3147 | +7575068.31 ± 2935.34 | ±0.41 |
 | ${}^{185}$Yb | 185 | 115 | 171.1116 | -883348.77 ± 378.3579 | 173593.7282 | 172297.9288 | +7520690.76 ± 2903.18 | ±0.41 |
 
-### Lutetium (Z = 71)
+**Lutetium (Z = 71)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3591,7 +3591,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{187}$Lu | 187 | 116 | 163.5957 | -889581.82 ± 252.4296 | 175479.5926 | 174161.6277 | +7567481.76 ± 2294.48 | ±0.41 |
 | ${}^{188}$Lu | 188 | 117 | 169.8369 | -885690.54 ± 253.0685 | 176412.9169 | 175097.0713 | +7514948.79 ± 2282.23 | ±0.41 |
 
-### Hafnium (Z = 72)
+**Hafnium (Z = 72)**
 
 _38 of 38 isotopes with a framework prediction; 38 of 38 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3636,7 +3636,7 @@ _38 of 38 isotopes with a framework prediction; 38 of 38 with $M_{\mathrm{atom}}
 | ${}^{189}$Hf | 189 | 117 | 155.9228 | -895795.31 ± 252.6209 | 177365.6140 | 176025.2353 | +7614695.96 ± 1703.97 | ±0.41 |
 | ${}^{190}$Hf | 190 | 118 | 162.1795 | -892020.73 ± 253.0044 | 178298.9228 | 176959.0796 | +7571485.87 ± 2258.21 | ±0.41 |
 
-### Tantalum (Z = 73)
+**Tantalum (Z = 73)**
 
 _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3683,7 +3683,7 @@ _40 of 40 isotopes with a framework prediction; 40 of 40 with $M_{\mathrm{atom}}
 | ${}^{193}$Ta | 193 | 120 | 160.6305 | -894420.62 ± 253.7105 | 181118.3857 | 179757.5524 | +7570381.62 ± 2223.06 | ±0.41 |
 | ${}^{194}$Ta | 194 | 121 | 166.8878 | -890623.49 ± 381.4367 | 182051.6938 | 180692.7259 | +7520877.68 ± 2768.30 | ±0.41 |
 
-### Tungsten (Z = 74)
+**Tungsten (Z = 74)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3731,7 +3731,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{196}$W | 196 | 122 | 158.9493 | -896980.97 ± 254.0650 | 183937.9808 | 182554.1045 | +7580636.43 ± 2189.00 | ±0.41 |
 | ${}^{197}$W | 197 | 123 | 165.2146 | -893206.06 ± 254.6797 | 184871.2809 | 183489.4681 | +7530747.60 ± 2177.84 | ±0.41 |
 
-### Rhenium (Z = 75)
+**Rhenium (Z = 75)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3779,7 +3779,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{198}$Re | 198 | 123 | 150.8560 | -903078.61 ± 254.4206 | 185824.4226 | 184418.8421 | +7621675.32 ± 2166.87 | ±0.41 |
 | ${}^{199}$Re | 199 | 124 | 157.1365 | -899410.09 ± 254.7771 | 186757.7075 | 185352.5969 | +7580744.10 ± 2155.95 | ±0.41 |
 
-### Osmium (Z = 76)
+**Osmium (Z = 76)**
 
 _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3829,7 +3829,7 @@ _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}
 | ${}^{202}$Os | 202 | 126 | 155.1927 | -901992.48 ± 255.1346 | 189577.5652 | 188149.2785 | +7591242.22 ± 2123.90 | ±0.41 |
 | ${}^{203}$Os | 203 | 127 | 161.4740 | -898203.41 ± 255.9509 | 190510.8494 | 189086.0327 | +7535282.29 ± 2113.38 | ±0.41 |
 
-### Iridium (Z = 77)
+**Iridium (Z = 77)**
 
 _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3879,7 +3879,7 @@ _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}
 | ${}^{204}$Ir | 204 | 127 | 146.8222 | -907999.91 ± 255.6564 | 191464.2843 | 190015.2270 | +7626006.24 ± 2103.05 | ±0.41 |
 | ${}^{205}$Ir | 205 | 128 | 153.1185 | -904302.41 ± 256.2460 | 192397.5534 | 190950.6911 | +7577151.23 ± 2619.59 | ±0.41 |
 
-### Platinum (Z = 78)
+**Platinum (Z = 78)**
 
 _44 of 44 isotopes with a framework prediction; 44 of 44 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3930,7 +3930,7 @@ _44 of 44 isotopes with a framework prediction; 44 of 44 with $M_{\mathrm{atom}}
 | ${}^{207}$Pt | 207 | 129 | 144.6102 | -910401.41 ± 256.5089 | 194284.4102 | 192815.1399 | +7620098.09 ± 2072.51 | ±0.41 |
 | ${}^{208}$Pt | 208 | 130 | 150.9145 | -906741.61 ± 257.0694 | 195217.6714 | 193750.2734 | +7573656.60 ± 2062.51 | ±0.41 |
 
-### Gold (Z = 79)
+**Gold (Z = 79)**
 
 _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -3980,7 +3980,7 @@ _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}
 | ${}^{209}$Au | 209 | 130 | 135.9498 | -916455.47 ± 256.8713 | 196171.4191 | 194680.0377 | +7660679.76 ± 2052.66 | ±0.41 |
 | ${}^{210}$Au | 210 | 131 | 142.2690 | -912741.97 ± 257.5992 | 197104.6654 | 195616.4417 | +7607866.09 ± 2042.83 | ±0.41 |
 
-### Mercury (Z = 80)
+**Mercury (Z = 80)**
 
 _47 of 47 isotopes with a framework prediction; 47 of 47 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4034,7 +4034,7 @@ _47 of 47 isotopes with a framework prediction; 47 of 47 with $M_{\mathrm{atom}}
 | ${}^{215}$Hg | 215 | 135 | 152.4318 | -907935.94 ± 259.7065 | 201791.5473 | 200288.3420 | +7505206.25 ± 1995.18 | ±0.41 |
 | ${}^{216}$Hg | 216 | 136 | 158.7379 | -904372.44 ± 260.2472 | 202724.8066 | 201223.6468 | +7460156.04 ± 1985.90 | ±0.41 |
 
-### Thallium (Z = 81)
+**Thallium (Z = 81)**
 
 _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4084,7 +4084,7 @@ _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}
 | ${}^{217}$Tl | 217 | 136 | 143.5285 | -914022.94 ± 259.9766 | 203678.7992 | 202152.8802 | +7548341.59 ± 1976.78 | ±0.41 |
 | ${}^{218}$Tl | 218 | 137 | 149.8493 | -910403.79 ± 260.6882 | 204612.0438 | 203089.4249 | +7497283.14 ± 1967.66 | ±0.41 |
 
-### Lead (Z = 82)
+**Lead (Z = 82)**
 
 _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4134,7 +4134,7 @@ _43 of 43 isotopes with a framework prediction; 43 of 43 with $M_{\mathrm{atom}}
 | ${}^{219}$Pb | 219 | 137 | 134.4748 | -920088.47 ± 260.2811 | 205566.2014 | 204017.8283 | +7589400.91 ± 1958.71 | ±0.41 |
 | ${}^{220}$Pb | 220 | 138 | 140.8103 | -916551.89 ± 260.7562 | 206499.4313 | 204952.8332 | +7546117.10 ± 1949.77 | ±0.41 |
 
-### Bismuth (Z = 83)
+**Bismuth (Z = 83)**
 
 _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4182,7 +4182,7 @@ _41 of 41 isotopes with a framework prediction; 41 of 41 with $M_{\mathrm{atom}}
 | ${}^{223}$Bi | 223 | 140 | 137.9650 | -918978.89 ± 261.9172 | 209320.1905 | 207755.4251 | +7531766.94 ± 1923.47 | ±0.41 |
 | ${}^{224}$Bi | 224 | 141 | 144.3015 | -915414.50 ± 262.6050 | 210253.4194 | 208691.7490 | +7483144.26 ± 1914.84 | ±0.41 |
 
-### Polonium (Z = 84)
+**Polonium (Z = 84)**
 
 _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4231,7 +4231,7 @@ _42 of 42 isotopes with a framework prediction; 42 of 42 with $M_{\mathrm{atom}}
 | ${}^{226}$Po | 226 | 142 | 134.9930 | -921550.55 ± 262.6740 | 212141.0765 | 210555.2160 | +7531803.41 ± 1902.32 | ±0.41 |
 | ${}^{227}$Po | 227 | 143 | 141.3373 | -918031.69 ± 263.2965 | 213074.2976 | 211491.4421 | +7484253.29 ± 1893.89 | ±0.41 |
 
-### Astatine (Z = 85)
+**Astatine (Z = 85)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4277,7 +4277,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{228}$At | 228 | 143 | 125.5360 | -927514.95 ± 263.2965 | 214028.8820 | 212422.5356 | +7562033.64 ± 1881.21 | ±0.41 |
 | ${}^{229}$At | 229 | 144 | 131.8948 | -924065.95 ± 263.6783 | 214962.0886 | 213357.0394 | +7522832.24 ± 1872.97 | ±0.41 |
 
-### Radon (Z = 86)
+**Radon (Z = 86)**
 
 _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4323,7 +4323,7 @@ _39 of 39 isotopes with a framework prediction; 39 of 39 with $M_{\mathrm{atom}}
 | ${}^{230}$Rn | 230 | 144 | 115.9311 | -933634.20 ± 131.6656 | 215916.8354 | 214285.8135 | +7611431.83 ± 934.60 | ±0.41 |
 | ${}^{231}$Rn | 231 | 145 | 122.3044 | -930141.69 ± 131.9435 | 216850.0275 | 215221.6875 | +7565873.31 ± 1393.64 | ±0.41 |
 
-### Francium (Z = 87)
+**Francium (Z = 87)**
 
 _37 of 37 isotopes with a framework prediction; 37 of 37 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4367,7 +4367,7 @@ _37 of 37 isotopes with a framework prediction; 37 of 37 with $M_{\mathrm{atom}}
 | ${}^{232}$Fr | 232 | 145 | 106.1789 | -939616.47 ± 7.9426 | 217804.9361 | 216152.7049 | +7643814.45 ± 64.64 | ±0.41 |
 | ${}^{233}$Fr | 233 | 146 | 112.5666 | -936173.44 ± 11.0975 | 218738.1138 | 217087.0462 | +7605555.45 ± 90.11 | ±0.41 |
 
-### Radium (Z = 88)
+**Radium (Z = 88)**
 
 _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4409,7 +4409,7 @@ _35 of 35 isotopes with a framework prediction; 35 of 35 with $M_{\mathrm{atom}}
 | ${}^{234}$Ra | 234 | 146 | 96.2801 | -945693.80 ± 4.7251 | 219693.1834 | 218016.5509 | +7690391.03 ± 38.45 | ±0.41 |
 | ${}^{235}$Ra | 235 | 147 | 102.6822 | -942210.63 ± 132.2576 | 220626.3468 | 218952.2441 | +7645971.74 ± 1369.89 | ±0.41 |
 
-### Actinium (Z = 89)
+**Actinium (Z = 89)**
 
 _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4449,7 +4449,7 @@ _33 of 33 isotopes with a framework prediction; 33 of 33 with $M_{\mathrm{atom}}
 | ${}^{236}$Ac | 236 | 147 | 86.2351 | -951661.41 ± 21.4043 | 221581.5769 | 219883.8295 | +7721110.78 ± 173.69 | ±0.41 |
 | ${}^{237}$Ac | 237 | 148 | 92.6516 | -948220.54 ± 264.9007 | 222514.7259 | 220818.1227 | +7683260.40 ± 1809.68 | ±0.41 |
 
-### Thorium (Z = 90)
+**Thorium (Z = 90)**
 
 _32 of 32 isotopes with a framework prediction; 32 of 32 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4488,7 +4488,7 @@ _32 of 32 isotopes with a framework prediction; 32 of 32 with $M_{\mathrm{atom}}
 | ${}^{238}$Th | 238 | 148 | 76.0447 | -957708.09 ± 132.3627 | 223470.1159 | 221748.1218 | +7765540.77 ± 1277.01 | ±0.41 |
 | ${}^{239}$Th | 239 | 149 | 82.4754 | -954232.69 ± 265.2520 | 224403.2505 | 222683.5906 | +7722436.78 ± 1794.52 | ±0.41 |
 
-### Protactinium (Z = 91)
+**Protactinium (Z = 91)**
 
 _31 of 31 isotopes with a framework prediction; 31 of 31 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4526,7 +4526,7 @@ _31 of 31 isotopes with a framework prediction; 31 of 31 with $M_{\mathrm{atom}}
 | ${}^{240}$Pa | 240 | 149 | 65.7093 | -963674.06 ± 132.6788 | 225358.7998 | 223615.5951 | +7795541.49 ± 895.60 | ±0.41 |
 | ${}^{241}$Pa | 241 | 150 | 72.1543 | -960229.09 ± 132.8374 | 226291.9202 | 224549.8194 | +7758192.46 ± 1335.74 | ±0.41 |
 
-### Uranium (Z = 92)
+**Uranium (Z = 92)**
 
 _29 of 29 isotopes with a framework prediction; 29 of 29 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4562,7 +4562,7 @@ _29 of 29 isotopes with a framework prediction; 29 of 29 with $M_{\mathrm{atom}}
 | ${}^{242}$U | 242 | 150 | 55.2295 | -969699.83 ± 132.7669 | 227247.6281 | 225480.1930 | +7838538.30 ± 888.20 | ±0.41 |
 | ${}^{243}$U | 243 | 151 | 61.6887 | -966232.62 ± 133.0141 | 228180.7342 | 226415.5472 | +7796227.23 ± 1324.74 | ±0.41 |
 
-### Neptunium (Z = 93)
+**Neptunium (Z = 93)**
 
 _27 of 27 isotopes with a framework prediction; 27 of 27 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4596,7 +4596,7 @@ _27 of 27 isotopes with a framework prediction; 27 of 27 with $M_{\mathrm{atom}}
 | ${}^{244}$Np | 244 | 151 | 44.6058 | -975670.65 ± 0.0000 | 229136.6002 | 227347.8014 | +7868115.92 ± 438.40 | ±0.41 |
 | ${}^{245}$Np | 245 | 152 | 51.0793 | -972223.96 ± 133.2268 | 230069.6922 | 228281.9055 | +7831486.42 ± 877.30 | ±0.41 |
 
-### Plutonium (Z = 94)
+**Plutonium (Z = 94)**
 
 _27 of 27 isotopes with a framework prediction; 27 of 27 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4630,7 +4630,7 @@ _27 of 27 isotopes with a framework prediction; 27 of 27 with $M_{\mathrm{atom}}
 | ${}^{246}$Pu | 246 | 152 | 33.8389 | -981675.11 ± 8.1129 | 231025.7157 | 229212.9443 | +7908678.05 ± 65.38 | ±0.40 |
 | ${}^{247}$Pu | 247 | 153 | 40.3266 | -978210.94 ± 133.4579 | 231958.7934 | 230148.2536 | +7866841.39 ± 870.18 | ±0.41 |
 
-### Americium (Z = 95)
+**Americium (Z = 95)**
 
 _27 of 27 isotopes with a framework prediction; 27 of 27 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4664,7 +4664,7 @@ _27 of 27 isotopes with a framework prediction; 27 of 27 with $M_{\mathrm{atom}}
 | ${}^{248}$Am | 248 | 153 | 22.9292 | -987651.06 ± 133.5648 | 232914.9739 | 231081.1003 | +7936060.53 ± 866.67 | ±0.40 |
 | ${}^{249}$Am | 249 | 154 | 29.4310 | -984196.18 ± 133.7077 | 233848.0375 | 232015.1355 | +7899924.35 ± 1284.74 | ±0.40 |
 
-### Curium (Z = 96)
+**Curium (Z = 96)**
 
 _22 of 22 isotopes with a framework prediction; 22 of 22 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4693,7 +4693,7 @@ _22 of 22 isotopes with a framework prediction; 22 of 22 with $M_{\mathrm{atom}}
 | ${}^{251}$Cm | 251 | 155 | 18.3932 | -990185.84 ± 12.1071 | 235737.4238 | 233881.6680 | +7934592.88 ± 97.05 | ±0.40 |
 | ${}^{252}$Cm | 252 | 156 | 24.9021 | -986753.64 ± 134.0483 | 236670.4803 | 234815.5700 | +7899434.86 ± 1269.41 | ±0.41 |
 
-### Berkelium (Z = 97)
+**Berkelium (Z = 97)**
 
 _22 of 22 isotopes with a framework prediction; 22 of 22 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4722,7 +4722,7 @@ _22 of 22 isotopes with a framework prediction; 22 of 22 with $M_{\mathrm{atom}}
 | ${}^{253}$Bk | 253 | 156 | 7.2136 | -996173.36 ± 134.2102 | 237626.9519 | 235748.9364 | +7966167.26 ± 1521.22 | ±0.40 |
 | ${}^{254}$Bk | 254 | 157 | 13.7366 | -992731.05 ± 134.4086 | 238559.9944 | 236683.8957 | +7926600.42 ± 1259.39 | ±0.40 |
 
-### Californium (Z = 98)
+**Californium (Z = 98)**
 
 _20 of 20 isotopes with a framework prediction; 20 of 20 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 
@@ -4749,7 +4749,7 @@ _20 of 20 isotopes with a framework prediction; 20 of 20 with $M_{\mathrm{atom}}
 | ${}^{255}$Cf | 255 | 157 | -4.1072 | -1002165.44 ± 134.4447 | 239516.6212 | 237615.8053 | +7999535.01 ± 842.84 | ±0.40 |
 | ${}^{256}$Cf | 256 | 158 | 2.4298 | -998722.91 ± 134.5533 | 240449.6497 | 238549.5312 | +7965299.47 ± 1319.83 | ±0.40 |
 
-### Einsteinium (Z = 99)
+**Einsteinium (Z = 99)**
 
 _20 of 20 isotopes with a framework prediction; 20 of 20 with $M_{\mathrm{atom}}$ $M = N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$._
 

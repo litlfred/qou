@@ -3,7 +3,7 @@
 
 This volume covers [Nuclear Interactions and Binding](#chap:nuclear-interactions), [Molecular Construction from Nucleon Braids](#chap:molecular-construction), [Organic Chemistry from Hopf Chains](#chap:organic-chemistry), [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table), [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms). It has 31 definitions and 2 notation blocks. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.
 
-#### Definitions
+**Definitions**
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
@@ -39,7 +39,7 @@ This volume covers [Nuclear Interactions and Binding](#chap:nuclear-interactions
 | [def:atomic-valence-open-sites](#def:atomic-valence-open-sites) | Valence and lone pairs as open bonding sites | Molecular Construction from Nucleon Braids | [`QOU.Molecular.atomicValence`](https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.AtomicValenceOpenSites/QOU.Molecular.atomicValence) |
 | [def:h2o-molecular-braid](#def:h2o-molecular-braid) | Water $H_2O$ as a molecular braid | Molecular Construction from Nucleon Braids | [`QOU.Molecular.waterParts`](https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.H2oMolecularBraid/QOU.Molecular.waterParts) |
 
-#### Notation
+**Notation**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

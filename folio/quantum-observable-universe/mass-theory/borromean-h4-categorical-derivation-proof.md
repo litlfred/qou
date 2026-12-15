@@ -1,6 +1,6 @@
 The proof proceeds in two structural steps.
 
-### Step 1 — Schur–Weyl + R-matrix derivation of $\chi^{(2,1)}(\beta_{\mathrm{Bor}})$.
+**Step 1 — Schur–Weyl + R-matrix derivation of $\chi^{(2,1)}(\beta_{\mathrm{Bor}})$.**
 
 The q-Schur duality for $\mathrm{U}_q(\mathfrak{sl}_2)$ and $\mathrm{H}_3(q)$
 gives a $(\mathrm{U}_q(\mathfrak{sl}_2), \mathrm{H}_3(q))$-bimodule
@@ -83,7 +83,7 @@ derivable directly from the closed form of
 via the substitution $u = q^2 + q^{-2} = h^2 + 2$; the R-matrix
 derivation provides the categorical confirmation.)
 
-### Step 2 — Markov normalisation $y_{(2,1)}(q=1) = 1/[2]_q^2|_{q=1} = 1/4$.
+**Step 2 — Markov normalisation $y_{(2,1)}(q=1) = 1/[2]_q^2|_{q=1} = 1/4$.**
 
 The Frobenius expansion of the Markov trace on $\mathrm{H}_3(q)$:
 
@@ -142,7 +142,7 @@ derivation and for why a bar-involution uniformity argument fails (the
 Jones-normalised trace is chiral — not invariant under the sign-twist
 automorphism $\sigma \mapsto -q\,\sigma^{-1}$).
 
-### Combining Steps 1 and 2.
+**Combining Steps 1 and 2.**
 
 $$
   \bigl[h^4\text{-coeff of }\mathrm{tr}_M(\beta_{\mathrm{Bor}})\bigr]

@@ -1,4 +1,4 @@
-# Partial formal proof of confinement-NF-structure-forcing
+**Partial formal proof of confinement-NF-structure-forcing**
 
 **Proposition (conditional on Sub-lemma 2.1 for $T_2$).**
 *Let $n \ge 1$ and let $\Lambda$ be the set of partitions $\lambda \vdash n$. Consider a finite linear program in the variables $t = (t_\lambda)_{\lambda \in \Lambda}$: maximise $c^{\top} t$ subject to $t \ge 0$, the normalisation $\sum_\lambda t_\lambda \le 1$, and one constraint $a_\lambda^{\top} t \le b_\lambda$ with $b_\lambda \ge 0$ for each $\lambda \in \Lambda$. Write $y_\lambda \ge 0$ for the dual variable of the constraint indexed by $\lambda$, $\mathrm{duality\_gap}$ for the difference of the primal and dual optimal values, and $A = \{\lambda : y^*_\lambda > 0\}$ for the active set of an optimal dual solution $y^*$. Then:*
@@ -11,7 +11,7 @@
 
 Parts 1 and 2 are the classical duality and strict complementary slackness (Goldman–Tucker) theorems of linear programming \cite{schrijver1986theory,goldman-tucker1956} applied to this program; part 3 is the step specific to the braid. These are the three claims $T_1, T_2, T_3$ into which [Confinement → NF-structure forcing](#conj:confinement-nf-structure-forcing) decomposes, stated for a linear program whose constraints are indexed by partitions. The [operator-selection program](#prop:operator-selection-lp) has its constraints indexed instead by the $n!$ elements of the normal-form basis and fixes $\sum_i x_i = n_{\mathrm{target}}$; carrying $T_1$ and $T_3$ over to it requires identifying the partition-indexed constraints with a family of its constraints, which is not done here. The interface term $\alpha_{\mathrm{shift}}(I)$ is the torus-knot pole order of [the $\alpha$-shift proposition](#prop:alpha-shift-torus-knot).
 
-## Remarks (not part of the proof): the canonical pppnnn atom word
+**Remarks (not part of the proof): the canonical pppnnn atom word**
 
 For the atom word with $Z \ge 1$ protons followed by $N \ge 1$ neutrons, part 3 holds with $\Delta_{\mathrm{resid}} = 0$ for a simpler reason than branching: the Markov trace of the word is a product of one factor per nucleon and one per bond, so its order at $q = 0$ is the sum of the orders of the factors and nothing can cancel. In the current Markov parameter the per-proton, per-neutron and constant terms of the pole order at $u = 0$ are $12$, $20$ and $14$, so the pole order is $12Z + 20N + 14$ ([per-nucleon additivity of the pole order](#prop:per-nucleon-shift-additive-linearity)).
 
