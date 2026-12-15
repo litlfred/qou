@@ -1,5 +1,4 @@
 import QOU.MassTheory.TriangulationBlochClass
-import QOU.MassTheory.NeumannZagierBloch
 
 /-!
 # The `5₂` shape class in the Bloch group, before any regulator
@@ -30,16 +29,17 @@ At the admissible pair `(ε, ε²)` the five arguments of Suslin's relation are
 
   `3[y] = 6[ε]`  in  `P(F)`  (`fiveTwoClass_eq_six_smul`).
 
-## The gluing rows
+## The gluing rows put the class in the kernel
 
 The layered triangulation of `S³ ∖ 5₂` read off the Farey word `RL`
-(`FiveTwoGluingFromFareyWord`) has shapes `θ, θ, θ² − 1, θ² − 1` with
-`θ³ − θ + 1 = 0`. In terms of `ε` these are `θ = −(ε + ε²) = −ε⁻¹` and `θ² − 1 = ε`.
-Its derived rows `r₁, r₂, 2r₃` and the meridian row form integer matrices `(A | B)` with
-`A Bᵀ` symmetric and `det B = 2`. The Neumann–Zagier theorem
-(`NeumannZagierBloch.det_smul_nzClass_mem_blochGroup`) then puts `2·(2[θ] + 2[ε])` in
-`B(F)` from the rows alone (`layeredClass_two_smul_mem_blochGroup_of_gluing`). Directly,
-`2[θ] + 2[ε]` is already in `B(F)` (`layeredClass_mem_blochGroup`).
+(`FiveTwoGluingFromFareyWord`) has shapes `z, z, w, w` with `z = θ`, `w = θ² − 1`,
+`θ³ − θ + 1 = 0`. Two of its rows, the meridian row `w (1 − z)² (1 − w) = 1` and the
+square of edge row `r₃`, `(1 − z)² w⁴ = z²`, already force `2[z] + 2[w] ∈ B(F)` for any
+shapes that satisfy them (`shapeClass_mem_blochGroup_of_rows`): this is the
+Neumann–Zagier mechanism of `NeumannZagierBloch`, worked by hand for these rows, and no
+factor `det B` is left. In terms of `ε`, `θ = −(ε + ε²) = −ε⁻¹` and `θ² − 1 = ε`; these
+shapes solve the two rows (`layered_rows`), so `2[θ] + 2[ε] ∈ B(F)`
+(`layeredClass_mem_blochGroup_of_gluing`; directly, `layeredClass_mem_blochGroup`).
 
 ## Scope
 
@@ -47,7 +47,7 @@ Pre-Archimedean: no `ℝ`, `ℂ`, limit or regulator. The regulator is applied i
 `QOU.Transcendental.MassTheory.FiveTwoShapeRegulator`, as the last step. That the three
 tetrahedra of shape `y` and the layered four form ideal triangulations of `S³ ∖ 5₂` is
 cited (Thurston; the probe behind `FiveTwoGluingFromFareyWord`), not formalised.
-Whether `2[θ] + 2[ε]` equals `3[y]` in `P(F)` exactly, rather than up to torsion, is not
+How `2[θ] + 2[ε]` and `3[y]` compare in `P(F)` (both are Bloch classes of `S³ ∖ 5₂`) is not
 decided here.
 
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
@@ -59,7 +59,7 @@ decided here.
 namespace QOU.Archimedean.FiveTwoShapeBloch
 
 open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TriangulationBlochClass
-  QOU.Archimedean.NeumannZagierBloch
+
 
 set_option linter.unusedSectionVars false
 
@@ -102,7 +102,7 @@ theorem cls_mem_blochGroup_of_pow {z : F} (U : Fˣ) (m n : ℤ) (hz : z = ((U ^ 
   have h1' : 1 - z = ((1 * U ^ n : Fˣ) : F) := by rw [one_mul]; exact h1
   simp only [BlochGroup, AddMonoidHom.mem_ker]
   rw [deltaP_cls_of_pow 1 1 U m n hz' h1', ofMul_one, zero_add, zero_add]
-  simp [map_zsmul, wedge_self]
+  simp [map_zsmul]
 
 /-- **Up to signs.** If `z = S·U^m` and `1 − z = T·U^n` with `S² = T² = 1`, then
 `2[z] ∈ B(F)`. -/
@@ -191,9 +191,9 @@ theorem cls_eps_cube_eq_two_smul : cls (ε ^ 3) = (2 : ℕ) • cls ε := by
 
 /-- **The `5₂` class `3[ε³]` is `6[ε]`.** -/
 theorem shapeClass_eps_cube_eq : shapeClass ![ε ^ 3, ε ^ 3, ε ^ 3] = (6 : ℕ) • cls ε := by
-  simp only [shapeClass, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-  rw [cls_eps_cube_eq_two_smul h, ← add_nsmul, ← add_nsmul]
+  have e : shapeClass ![ε ^ 3, ε ^ 3, ε ^ 3] = cls (ε ^ 3) + cls (ε ^ 3) + cls (ε ^ 3) := by
+    simp [shapeClass, Fin.sum_univ_three]
+  rw [e, cls_eps_cube_eq_two_smul h, ← add_nsmul, ← add_nsmul]
 
 end Eps
 
@@ -240,31 +240,68 @@ end Shape
 
 /-! ## The layered triangulation and its gluing rows -/
 
-section Gluing
+section Rows
 
-open Matrix
+/-- **The layered class** `2[z] + 2[w]`: the shape family `z, z, w, w` of the layered
+triangulation, `z = θ`, `w = θ² − 1`. -/
+def layeredClass (w : F) : PreBloch F := shapeClass ![-(w + w ^ 2), -(w + w ^ 2), w, w]
 
-/-- The gluing rows `r₁, r₂, 2r₃` and the meridian row of the layered triangulation
-(`FiveTwoGluingFromFareyWord`): exponents of `z`. -/
-def gluingA : Matrix (Fin 4) (Fin 4) ℤ :=
-  !![1, 1, -1, -1; 0, 0, -1, -1; -2, 0, 2, 2; 0, 0, 1, 0]
+theorem layeredClass_eq {w : F} :
+    layeredClass w = (2 : ℕ) • cls (-(w + w ^ 2)) + (2 : ℕ) • cls w := by
+  simp only [layeredClass, shapeClass, Fin.sum_univ_four, two_nsmul]
+  simp
+  abel
 
-/-- Exponents of `1 − z`. -/
-def gluingB : Matrix (Fin 4) (Fin 4) ℤ :=
-  !![1, 1, 1, 1; -2, -2, -1, -1; 2, 0, 0, 0; 1, 1, 0, 1]
+/-- `u (a ^ n) = n • u a` for a unit `a`. -/
+theorem u_pow_of_isUnit {a : F} (ha : IsUnit a) (n : ℕ) : u (a ^ n) = n • u a := by
+  obtain ⟨A, rfl⟩ := ha
+  rw [← Units.val_pow_eq_pow_val, u_coe, u_coe, ofMul_pow]
 
-/-- The Neumann–Zagier symplectic property of these rows. -/
-theorem gluing_isSymm : (gluingA * gluingBᵀ).IsSymm := by decide
+theorem u_one' : u (1 : F) = 0 := by
+  rw [← Units.val_one, u_coe, ofMul_one]
 
-theorem gluingB_det : gluingB.det = 2 := by
-  simp [gluingB, Matrix.det_succ_row_zero, Fin.sum_univ_succ]
-  decide
+/-- **Two gluing rows put the layered shape family in `B(F)`.** Let `z, w` be shapes
+(`z, 1 − z, w, 1 − w` units) satisfying the meridian row `w (1 − z)² (1 − w) = 1` and the
+square of edge row `r₃`, `(1 − z)² w⁴ = z²` (`FiveTwoGluingFromFareyWord.meridian_row`,
+`row_three`). Then `2[z] + 2[w] ∈ B(F)`.
 
-end Gluing
+Writing `a, a', b, b'` for `z, 1 − z, w, 1 − w` in `F^×` additively, the rows say
+`b' = −b − 2a'` and `2a = 2a' + 4b`, so
+`δ = 2(a ∧ a') + 2(b ∧ b') = (2a − 4b) ∧ a' = 2(a' ∧ a') = 0`.
+This is the Neumann–Zagier mechanism (`NeumannZagierBloch.det_smul_nzClass_mem_blochGroup`)
+for this triangulation, worked by hand: two rows suffice, and no factor `det B` is left. -/
+theorem shapeClass_mem_blochGroup_of_rows {z w : F} (hz : IsUnit z) (hz' : IsUnit (1 - z))
+    (hw : IsUnit w) (hw' : IsUnit (1 - w)) (hm : w * (1 - z) ^ 2 * (1 - w) = 1)
+    (h3 : (1 - z) ^ 2 * w ^ 4 = z ^ 2) : shapeClass ![z, z, w, w] ∈ BlochGroup F := by
+  have rm : u w + 2 • u (1 - z) + u (1 - w) = 0 := by
+    have := congrArg u hm
+    rwa [u_mul ((hw.mul (hz'.pow 2))) hw', u_mul hw (hz'.pow 2), u_pow_of_isUnit hz',
+      u_one'] at this
+  have r3 : 2 • u (1 - z) + 4 • u w = 2 • u z := by
+    have := congrArg u h3
+    rwa [u_mul (hz'.pow 2) (hw.pow 4), u_pow_of_isUnit hz', u_pow_of_isUnit hw,
+      u_pow_of_isUnit hz] at this
+  have hb' : u (1 - w) = -(u w + 2 • u (1 - z)) := eq_neg_of_add_eq_zero_right (by
+    rw [← rm])
+  have e : shapeClass ![z, z, w, w] = cls z + cls z + cls w + cls w := by
+    simp [shapeClass, Fin.sum_univ_four]
+  simp only [BlochGroup, AddMonoidHom.mem_ker, e, map_add]
+  simp only [cls, deltaP_mk, delta_gen _ hz hz', delta_gen _ hw hw', hb']
+  have key : wedge F (2 • u z) (u (1 - z)) = wedge F (2 • u (1 - z) + 4 • u w) (u (1 - z)) := by
+    rw [r3]
+  simp only [map_add, map_nsmul, map_neg, AddMonoidHom.add_apply, AddMonoidHom.nsmul_apply,
+    wedge_self, smul_zero] at key ⊢
+  rw [wedge_antisymm (u (1 - z)) (u w)] at key
+  set A := wedge F (u z) (u (1 - z))
+  set B := wedge F (u w) (u (1 - z))
+  calc A + A + -(0 + 2 • B) + -(0 + 2 • B) = 2 • A - 4 • B := by abel
+    _ = 0 := by
+      rw [key, show B = - wedge F (u (1 - z)) (u w) from wedge_antisymm _ _]
+      abel
+
+end Rows
 
 section Layered
-
-open Matrix
 
 variable {ε : F} (h : ε ^ 3 + ε ^ 2 - 1 = 0)
 include h
@@ -276,36 +313,6 @@ theorem theta_cubic : (-(ε + ε ^ 2)) ^ 3 - (-(ε + ε ^ 2)) + 1 = 0 := by
 /-- `θ² − 1 = ε`. -/
 theorem theta_sq_sub_one : (-(ε + ε ^ 2)) ^ 2 - 1 = ε := by
   linear_combination (1 + ε) * h
-
-/-- `θ` as a unit, inverse `−ε`. -/
-def thetaUnit : Fˣ where
-  val := -(ε + ε ^ 2)
-  inv := -ε
-  val_inv := by linear_combination h
-  inv_val := by linear_combination h
-
-/-- `1 − θ = 1 + ε + ε²` as a unit, inverse `1 − ε²`. -/
-def thetaCUnit : Fˣ where
-  val := 1 + ε + ε ^ 2
-  inv := 1 - ε ^ 2
-  val_inv := by linear_combination (-ε) * h
-  inv_val := by linear_combination (-ε) * h
-
-/-- `1 − ε` as a unit, inverse `2 + 2ε + ε²`. -/
-def epsCUnit : Fˣ where
-  val := 1 - ε
-  inv := 2 + 2 * ε + ε ^ 2
-  val_inv := by linear_combination (-1 : F) * h
-  inv_val := by linear_combination (-1 : F) * h
-
-/-- **The layered class** `2[θ] + 2[ε]`, `θ = −(ε + ε²)`. -/
-def layeredClass (ε : F) : PreBloch F := shapeClass ![-(ε + ε ^ 2), -(ε + ε ^ 2), ε, ε]
-
-theorem layeredClass_eq : layeredClass ε = (2 : ℕ) • cls (-(ε + ε ^ 2)) + (2 : ℕ) • cls ε := by
-  simp only [layeredClass, shapeClass, Fin.sum_univ_four, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons,
-    Matrix.tail_cons, two_nsmul]
-  abel
 
 /-- `2[θ] ∈ B(F)`: `θ = (−1)·ε⁻¹` and `1 − θ = ε⁻³`. -/
 theorem two_smul_cls_theta_mem_blochGroup : (2 : ℕ) • cls (-(ε + ε ^ 2)) ∈ BlochGroup F := by
@@ -324,42 +331,26 @@ theorem two_smul_cls_theta_mem_blochGroup : (2 : ℕ) • cls (-(ε + ε ^ 2)) �
 
 /-- **The layered class is a Bloch class**, exactly. -/
 theorem layeredClass_mem_blochGroup : layeredClass ε ∈ BlochGroup F := by
-  rw [layeredClass_eq h]
+  rw [layeredClass_eq]
   exact add_mem (two_smul_cls_theta_mem_blochGroup h)
     (AddSubgroup.nsmul_mem _ (cls_eps_mem_blochGroup h) 2)
 
-/-- **The layered shapes solve the gluing rows.** -/
-def layeredSolution : NZSolution F (Fin 4) gluingA gluingB where
-  w := ![thetaUnit h, thetaUnit h, epsUnit h, epsUnit h]
-  w' := ![thetaCUnit h, thetaCUnit h, epsCUnit h, epsCUnit h]
-  hw' := by
-    intro i
-    fin_cases i <;> simp [thetaUnit, thetaCUnit, epsUnit, epsCUnit] <;> ring
-  rows := by
-    intro k
-    fin_cases k <;> ext <;>
-      simp [Fin.prod_univ_four, gluingA, gluingB, thetaUnit, thetaCUnit, epsUnit, epsCUnit,
-        zpow_neg, zpow_ofNat]
-    all_goals first
-      | linear_combination (1 + ε ^ 2 + ε ^ 3 - 2 * ε ^ 5 - 5 * ε ^ 6 - 4 * ε ^ 7 + 3 * ε ^ 9
-          + 3 * ε ^ 10 + ε ^ 11) * h
-      | linear_combination (1 - 3 * ε ^ 2 - 15 * ε ^ 3 - 15 * ε ^ 4 + 18 * ε ^ 5 + 41 * ε ^ 6
-          + 13 * ε ^ 7 - 26 * ε ^ 8 - 26 * ε ^ 9 - 3 * ε ^ 10 + 8 * ε ^ 11 + 5 * ε ^ 12
-          + ε ^ 13) * h
-      | linear_combination (1 + ε ^ 2 + ε ^ 3 + ε ^ 4 + 2 * ε ^ 5 + ε ^ 6 + ε ^ 7) * h
-      | linear_combination (1 - ε - ε ^ 3) * h
+/-- The layered shapes `θ = −(ε + ε²)`, `θ² − 1 = ε` solve the two gluing rows of
+`layeredClass_mem_blochGroup_of_rows`. -/
+theorem layered_rows :
+    ε * (1 - -(ε + ε ^ 2)) ^ 2 * (1 - ε) = 1 ∧
+      (1 - -(ε + ε ^ 2)) ^ 2 * ε ^ 4 = (-(ε + ε ^ 2)) ^ 2 :=
+  ⟨by linear_combination (1 - ε - ε ^ 3) * h,
+    by linear_combination (ε ^ 2 + 2 * ε ^ 3 + ε ^ 4 + ε ^ 5) * h⟩
 
-/-- The Neumann–Zagier class of the layered solution is the layered class. -/
-theorem nzClass_layeredSolution : nzClass (layeredSolution h) = layeredClass ε := by
-  simp [nzClass, nzSum, layeredSolution, layeredClass, shapeClass, Fin.sum_univ_four,
-    thetaUnit, epsUnit, cls]
-
-/-- **The gluing rows alone put `2·(2[θ] + 2[ε])` in `B(F)`**: the Neumann–Zagier
-theorem with `det B = 2`. -/
-theorem layeredClass_two_smul_mem_blochGroup_of_gluing :
-    (2 : ℤ) • layeredClass ε ∈ BlochGroup F := by
-  have := det_smul_nzClass_mem_blochGroup gluing_isSymm (layeredSolution h)
-  rwa [gluingB_det, nzClass_layeredSolution] at this
+/-- **The layered class is a Bloch class, from its gluing rows.** -/
+theorem layeredClass_mem_blochGroup_of_gluing : layeredClass ε ∈ BlochGroup F := by
+  obtain ⟨hm, h3⟩ := layered_rows h
+  refine shapeClass_mem_blochGroup_of_rows
+    (isUnit_of_mul_eq_one _ (-ε) (by linear_combination h))
+    (isUnit_of_mul_eq_one _ (1 - ε ^ 2) (by linear_combination (-ε) * h))
+    (Units.isUnit (epsUnit h))
+    (isUnit_of_mul_eq_one _ (2 + 2 * ε + ε ^ 2) (by linear_combination (-1 : F) * h)) hm h3
 
 end Layered
 
@@ -370,4 +361,5 @@ end QOU.Archimedean.FiveTwoShapeBloch
 #print axioms QOU.Archimedean.FiveTwoShapeBloch.fiveTwoClass_mem_blochGroup
 #print axioms QOU.Archimedean.FiveTwoShapeBloch.fiveTwoClass_eq_six_smul
 #print axioms QOU.Archimedean.FiveTwoShapeBloch.layeredClass_mem_blochGroup
-#print axioms QOU.Archimedean.FiveTwoShapeBloch.layeredClass_two_smul_mem_blochGroup_of_gluing
+#print axioms QOU.Archimedean.FiveTwoShapeBloch.shapeClass_mem_blochGroup_of_rows
+#print axioms QOU.Archimedean.FiveTwoShapeBloch.layeredClass_mem_blochGroup_of_gluing
