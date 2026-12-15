@@ -2,7 +2,7 @@
 # qou-a9lv
 $schema: bean/1.0.0
 title: '52 Lean -- Ref: lines across 39 files pair the jones1985 KEY with jones1987''s DOI — per-site adjudication, a blanket key-swap is wrong'
-status: todo
+status: completed
 type: task
 parent: qou-lpep
 priority: normal
@@ -90,3 +90,6 @@ Filed under milestone qou-lpep (Exposition & paper) in the round-3 unfiled sweep
 
 ## 2026-12-15 — PR #14854 (round 3 slice 01)
 Re-measured: 30 sites left (from 52). Per-site: 26 cite Jones-polynomial values (Bull AMS 1985), so the key stays and the DOI becomes 10.1090/S0273-0979-1985-15304-2; 4 cite the Hecke-algebra Markov trace or seminormal forms (per-braid-mass-tower, archimedean-remainder, color-spacetime tr_M, HoefsmitBBarInvariant), so the key becomes jones1987. Issue #14853. Complete when the PR merges.
+
+## 2026-12-15 — completed
+PR #14854 merged: no jones1985 + 10.2307/1971403 Ref line remains in any .lean file.
