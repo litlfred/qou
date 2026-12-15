@@ -46,7 +46,8 @@ from q_parameter import q_at
 # Exact-arithmetic port (issue #14781): q0 is the proton pin (owner ruling
 # 2026-11-28) read through q_parameter at the working precision, and every
 # derived scalar stays an mpf. QOU_Q0_ANCHOR=muon switches the pin.
-mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # the project's compute precision
 q0 = q_at(mp.dps)
 qi0 = 1 / q0
 h_val = q0 - qi0
