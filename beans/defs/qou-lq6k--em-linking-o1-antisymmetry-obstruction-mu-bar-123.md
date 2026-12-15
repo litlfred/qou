@@ -1,14 +1,13 @@
 ---
 # qou-lq6k
-$schema: bean/1.0.0
 title: 'EM-linking O1 (antisymmetry obstruction): mu-bar_123 is TOTALLY ANTISYMMETRIC under component permutation, but a per-pair repulsion energy is SYMMETRIC in its pair — so no symmetric pair energy can be read off the triple-linking integral directly. Any Milnor-route construction needs an explicit antisymmetry-breaking charge weighting. Also: the Thm-B helicity is of an AUXILIARY field on the configuration T^3, not a physical ambient field'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T20:31:20Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:56:00Z
 parent: qou-10v9
 ---
 
@@ -29,3 +28,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+
+## 2026-12-15: closed with evidence (binding handoff, thread 'Pinpoint outstanding decay, binding and mass errors')
+The obstruction is proved on origin/main in both channels: pair channel QOU.Mass.MilnorSignRepObstruction.equivariant_linearMap_eq_zero (sign rep → permutation module), triple channel lean/QOU/MassTheory/MilnorSignRepObstructionTripleChannel.lean (muBar_cannot_carry_symmetric_channel: sign and trivial are inequivalent S₃ irreducibles; generic CommRing without 2-torsion, with anti-vacuity witnesses). The charge-weighting escape was closed by the 2026-09-12 pigeonhole result (only two nucleon species). Nothing remains for this item; any new Milnor-route construction would be a new item.

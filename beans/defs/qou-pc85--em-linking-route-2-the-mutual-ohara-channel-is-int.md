@@ -1,15 +1,13 @@
 ---
 # qou-pc85
-$schema: bean/1.0.0
 title: 'EM-linking route 2: the MUTUAL O''Hara channel is integrable WITHOUT O''Hara''s theorem — no diagonal singularity, so bounded+measurable suffices (qou-o6ml)'
-status: todo
-pr: 8306
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T09:22:10Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:55:59Z
 parent: qou-v2om
 ---
 
@@ -277,3 +275,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+
+## 2026-12-15: closed with evidence (binding handoff, thread 'Pinpoint outstanding decay, binding and mass errors')
+On origin/main: lean/QOU/Transcendental/MassTheory/MobiusMutualChannel.lean holds mutualIntegrand_intervalIntegrable, innerPairEnergy_nonneg/_le/_ge/_reverse, disjoint_not_imp_uniformSeparation and the zero-mean kernel lemmas, no sorry (the one 'sorry' string is in a docstring); algebraic part in QOU/Core/MobiusMutualChannelAlgebra.lean. The bean's claim (mutual channel integrable without O'Hara's theorem) is proved. The self/diagonal channel stays with qou-bn8e; nothing here is claimed about κ(A).
