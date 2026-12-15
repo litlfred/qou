@@ -6,8 +6,19 @@ import Mathlib.Data.Nat.Choose.Sum
 /-!
 # The Clebsch–Gordan decomposition `V(m) ⊗ V(n) ≅ ⊕_{k ≤ min(m,n)} V(m + n − 2k)`
 
-Work in progress (qou-6fz0): coordinate vectors indexed by `ℕ` and their action, and the
-highest-weight vectors `w_k` of `V(m) ⊗ V(n)`.
+Over any commutative ring `R` in which `1, …, 2(m+n)+2` are units (`UnitsUpTo`):
+
+* `hwVec R m n k = Σ_{i ≤ k} a_{k,i} v_i ⊗ v_{k−i}`, with integral coefficients
+  `a_{k,i} = (−1)ⁱ (n−k+1)⋯(n−k+i) · (m−i)⋯(m−k+1)`, is a highest-weight vector of weight
+  `m + n − 2k` (`tv_e_hwVec`, `tv_h_hwVec`), and generates a copy `cgIncl` of `V(m + n − 2k)`;
+* `cgMap : ⊕_{k ≤ min(m,n)} V(m + n − 2k) → V(m) ⊗ V(n)` is a map of `sl₂`-modules
+  (`cgMap_intertwines`), injective because the summands have distinct Casimir eigenvalues
+  `N(N+2)` (`cgMap_injective`), and surjective by induction on the weight, using the
+  rising-factorial Vandermonde identity (`cgMap_surjective`);
+* for `m = n` the swap acts on the summand `V(2n − 2k)` by `(−1)ᵏ` (`comm_cgIncl`), with no unit
+  hypothesis.
+
+`su2_clebsch_gordan` collects these as the cited statement. In spin labels `V_j = V(2j)`.
 
 -- Ref: [fulton-harris1991] Fulton, Harris, "Representation Theory", Lecture 11, §11.2
 -/
@@ -64,20 +75,20 @@ variable (R) in
 noncomputable def TV (m n : ℕ) : Rep R ((Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R)) :=
   (V m).tensor (V n)
 
-lemma TV_h_tn (m n i j : ℕ) :
+lemma tv_h_tn (m n i j : ℕ) :
     (TV R m n).h (tn R m n i j) = ((m : R) + n - 2 * (i + j)) • tn R m n i j := by
   simp only [TV, Rep.tensor_h, LinearMap.add_apply, tn, LinearMap.rTensor_tmul,
     LinearMap.lTensor_tmul, v_h, hV_vn, smul_tmul', tmul_smul]
   rw [← add_tmul, ← add_smul]
   congr 2; ring
 
-lemma TV_f_tn (m n i j : ℕ) :
+lemma tv_f_tn (m n i j : ℕ) :
     (TV R m n).f (tn R m n i j) =
       ((i : R) + 1) • tn R m n (i + 1) j + ((j : R) + 1) • tn R m n i (j + 1) := by
   simp only [TV, Rep.tensor_f, LinearMap.add_apply, tn, LinearMap.rTensor_tmul,
     LinearMap.lTensor_tmul, v_f, fV_vn, smul_tmul', tmul_smul]
 
-lemma TV_e_tn (m n i j : ℕ) :
+lemma tv_e_tn (m n i j : ℕ) :
     (TV R m n).e (tn R m n i j) = eV m (vn R m i) ⊗ₜ vn R n j + vn R m i ⊗ₜ eV n (vn R n j) := by
   simp only [TV, Rep.tensor_e, LinearMap.add_apply, tn, LinearMap.rTensor_tmul,
     LinearMap.lTensor_tmul, v_e]
@@ -109,10 +120,10 @@ lemma hwCoef_rec (m n k i : ℕ) (hi : i < k) (hkm : k ≤ m) (hkn : k ≤ n) :
     Nat.cast_sub (show i + 1 ≤ k by omega), Nat.cast_sub (show i + 1 ≤ m by omega)]
   ring
 
-theorem TV_e_hwVec (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n) :
+theorem tv_e_hwVec (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n) :
     (TV R m n).e (hwVec R m n k) = 0 := by
   unfold hwVec
-  simp only [map_sum, map_smul, TV_e_tn, smul_add, Finset.sum_add_distrib]
+  simp only [map_sum, map_smul, tv_e_tn, smul_add, Finset.sum_add_distrib]
   rw [Finset.sum_range_succ', Finset.sum_range_succ]
   simp only [eV_vn_zero, zero_tmul, tmul_zero, smul_zero, add_zero, Nat.sub_self]
   simp only [eV_vn_succ]
@@ -124,10 +135,10 @@ theorem TV_e_hwVec (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n) :
   simp only [← smul_tmul', tmul_smul, smul_smul, ← add_smul]
   rw [hwCoef_rec m n k i hik hkm hkn, zero_smul]
 
-theorem TV_h_hwVec (m n k : ℕ) :
+theorem tv_h_hwVec (m n k : ℕ) :
     (TV R m n).h (hwVec R m n k) = ((m : R) + n - 2 * k) • hwVec R m n k := by
   unfold hwVec
-  simp only [map_sum, map_smul, TV_h_tn, Finset.smul_sum]
+  simp only [map_sum, map_smul, tv_h_tn, Finset.smul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hik : i ≤ k := by simp at hi; omega
   rw [smul_comm, Nat.cast_sub hik]
@@ -143,11 +154,11 @@ def filt (m n p : ℕ) : Submodule R ((Fin (m + 1) → R) ⊗[R] (Fin (n + 1) �
 lemma tn_mem_filt {m n p i j : ℕ} (h : p ≤ i + j) : tn R m n i j ∈ filt R m n p :=
   Submodule.subset_span ⟨i, j, h, rfl⟩
 
-lemma TV_f_filt (m n p : ℕ) {x} (hx : x ∈ filt R m n p) : (TV R m n).f x ∈ filt R m n (p + 1) := by
+lemma tv_f_filt (m n p : ℕ) {x} (hx : x ∈ filt R m n p) : (TV R m n).f x ∈ filt R m n (p + 1) := by
   have : filt R m n p ≤ (filt R m n (p + 1)).comap (TV R m n).f := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨i, j, hij, rfl⟩
-    simp only [SetLike.mem_coe, Submodule.mem_comap, TV_f_tn]
+    simp only [SetLike.mem_coe, Submodule.mem_comap, tv_f_tn]
     exact Submodule.add_mem _ (Submodule.smul_mem _ _ (tn_mem_filt (by omega)))
       (Submodule.smul_mem _ _ (tn_mem_filt (by omega)))
   exact this hx
@@ -162,11 +173,11 @@ lemma filt_eq_bot (m n p : ℕ) (hp : m + n < p) : filt R m n p = ⊥ := by
   · simp [tn, vn_eq_zero hi]
   · simp [tn, vn_eq_zero (show n < j by omega)]
 
-lemma TV_f_pow_filt (m n p r : ℕ) {x} (hx : x ∈ filt R m n p) :
+lemma tv_f_pow_filt (m n p r : ℕ) {x} (hx : x ∈ filt R m n p) :
     ((TV R m n).f ^ r) x ∈ filt R m n (p + r) := by
   induction r with
   | zero => simpa using hx
-  | succ r ih => rw [pow_succ', Module.End.mul_apply, ← add_assoc]; exact TV_f_filt m n _ ih
+  | succ r ih => rw [pow_succ', Module.End.mul_apply, ← add_assoc]; exact tv_f_filt m n _ ih
 
 lemma hwVec_mem_filt (m n k : ℕ) : hwVec R m n k ∈ filt R m n k :=
   Submodule.sum_mem _ fun i hi => Submodule.smul_mem _ _ (tn_mem_filt (by simp at hi; omega))
@@ -179,19 +190,19 @@ def UnitsUpTo (R : Type*) [CommRing R] (B : ℕ) : Prop := ∀ k : ℕ, 0 < k �
 lemma UnitsUpTo.mono {B B' : ℕ} (h : UnitsUpTo R B) (hB : B' ≤ B) : UnitsUpTo R B' :=
   fun k hk hkB => h k hk (hkB.trans hB)
 
-theorem TV_f_pow_hwVec (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n)
+theorem tv_f_pow_hwVec (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n)
     (hu : UnitsUpTo R (2 * (m + n) + 2)) :
     ((TV R m n).f ^ (m + n - 2 * k + 1)) (hwVec R m n k) = 0 := by
   set N := m + n - 2 * k with hN
   set ρ := TV R m n
-  have he : ρ.e (hwVec R m n k) = 0 := TV_e_hwVec m n k hkm hkn
+  have he : ρ.e (hwVec R m n k) = 0 := tv_e_hwVec m n k hkm hkn
   have hh : ρ.h (hwVec R m n k) = (N : R) • hwVec R m n k := by
-    rw [TV_h_hwVec, hN, Nat.cast_sub (by omega)]; push_cast; ring_nf
+    rw [tv_h_hwVec, hN, Nat.cast_sub (by omega)]; push_cast; ring_nf
   refine ρ.eq_zero_of_highest_weight (μ := (N : R) - 2 * (N + 1)) ?_ ?_ (m + n + 1) ?_ ?_
   · rw [ρ.e_f_pow_succ he hh]; simp
   · rw [ρ.h_f_pow hh]; push_cast; ring_nf
   · rw [← Module.End.mul_apply, ← pow_add]
-    have := TV_f_pow_filt (R := R) m n k (N + 1 + (m + n + 1)) (hwVec_mem_filt m n k)
+    have := tv_f_pow_filt (R := R) m n k (N + 1 + (m + n + 1)) (hwVec_mem_filt m n k)
     rw [filt_eq_bot m n _ (by omega), Submodule.mem_bot] at this
     rwa [add_comm (m + n + 1)]
   · intro r hr
@@ -211,9 +222,9 @@ noncomputable def cgIncl (m n k : ℕ) :
 theorem cgIncl_intertwines (m n k : ℕ) (hkm : k ≤ m) (hkn : k ≤ n)
     (hu : UnitsUpTo R (2 * (m + n) + 2)) :
     Intertwines (V (m + n - 2 * k)) (TV R m n) (cgIncl R m n k) := by
-  refine (TV R m n).hwMap_intertwines (TV_e_hwVec m n k hkm hkn) ?_
-    (TV_f_pow_hwVec m n k hkm hkn hu) (fun j hj hjN => hu j hj (by omega))
-  rw [TV_h_hwVec, Nat.cast_sub (by omega)]; push_cast; ring_nf
+  refine (TV R m n).hwMap_intertwines (tv_e_hwVec m n k hkm hkn) ?_
+    (tv_f_pow_hwVec m n k hkm hkn hu) (fun j hj hjN => hu j hj (by omega))
+  rw [tv_h_hwVec, Nat.cast_sub (by omega)]; push_cast; ring_nf
 
 /-! ### The Casimir -/
 
@@ -496,7 +507,7 @@ theorem cgMap_surjective (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
       | succ i ihi =>
         intro hip
         have h1 := hf _ (hprev i hip)
-        rw [TV_f_tn, show p - (i + 1) + 1 = p - i by omega] at h1
+        rw [tv_f_tn, show p - (i + 1) + 1 = p - i by omega] at h1
         have h2 := ihi (by omega)
         have hc : ((i : R) + 1) * ((-1 : R) ^ (i + 1) * (p.choose (i + 1) : R)) =
             -(((p - i : ℕ) : R) * ((-1 : R) ^ i * (p.choose i : R))) := by
@@ -565,5 +576,77 @@ theorem cgMap_surjective (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
     rwa [Nat.add_sub_cancel_left] at this
   intro x
   exact LinearMap.mem_range.mp (mem_of_tn_mem m n S hall x)
+
+/-! ### The theorem, and the symmetric and alternating parts when `m = n` -/
+
+/-- **Clebsch–Gordan.** Over a commutative ring in which `1, …, 2(m+n)+2` are units,
+`cgMap : ⊕_{k ≤ min(m,n)} V(m + n − 2k) → V(m) ⊗ V(n)` is an isomorphism of `sl₂`-modules. -/
+theorem clebsch_gordan (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
+    ∃ Φ : CGDom R m n ≃ₗ[R] (Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R),
+      Intertwines (cgDomRep R m n) (TV R m n) Φ.toLinearMap ∧ ∀ y, Φ y = cgMap R m n y :=
+  ⟨LinearEquiv.ofBijective _ ⟨cgMap_injective m n hu, cgMap_surjective m n hu⟩,
+    cgMap_intertwines m n hu, fun _ => rfl⟩
+
+lemma hwCoef_reflect (n k i : ℕ) (hkn : k ≤ n) (hik : i ≤ k) :
+    hwCoef R n n k (k - i) = (-1) ^ k * hwCoef R n n k i := by
+  unfold hwCoef
+  have h1 : (n - k + 1).ascFactorial (k - i) = (n - i).descFactorial (k - i) := by
+    rw [← Nat.add_descFactorial_eq_ascFactorial]; congr 1; omega
+  have h2 : (n - (k - i)).descFactorial (k - (k - i)) = (n - k + 1).ascFactorial i := by
+    rw [← Nat.add_descFactorial_eq_ascFactorial, show k - (k - i) = i by omega]; congr 1; omega
+  rw [h1, h2]
+  have hsq : ((-1 : R) ^ i) * (-1) ^ i = 1 := by rw [← mul_pow]; simp
+  have hk : ((-1 : R) ^ k) = (-1) ^ (k - i) * (-1) ^ i := by
+    rw [← pow_add, Nat.sub_add_cancel hik]
+  have h3 : ((-1 : R) ^ (k - i)) = (-1) ^ k * (-1) ^ i := by
+    calc ((-1 : R) ^ (k - i)) = (-1) ^ (k - i) * ((-1) ^ i * (-1) ^ i) := by rw [hsq, mul_one]
+      _ = (-1) ^ k * (-1) ^ i := by rw [hk]; ring
+  rw [h3]; ring
+
+lemma comm_tn (n i j : ℕ) :
+    TensorProduct.comm R (Fin (n + 1) → R) (Fin (n + 1) → R) (tn R n n i j) = tn R n n j i := rfl
+
+lemma comm_hwVec (n k : ℕ) (hkn : k ≤ n) :
+    TensorProduct.comm R (Fin (n + 1) → R) (Fin (n + 1) → R) (hwVec R n n k) =
+      (-1 : R) ^ k • hwVec R n n k := by
+  unfold hwVec
+  rw [map_sum, Finset.smul_sum, ← Finset.sum_range_reflect]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hik : i ≤ k := by have := Finset.mem_range.mp hi; omega
+  rw [map_smul, comm_tn, show k + 1 - 1 - i = k - i by omega, show k - (k - i) = i by omega,
+    hwCoef_reflect n k i hkn hik, smul_smul]
+
+/-- **The symmetric and alternating parts.** In `V(n) ⊗ V(n)` the swap acts on the summand
+`V(2n − 2k)` by `(−1)ᵏ`: the summand lies in `Sym²` when `k` is even and in `Λ²` when `k` is odd.
+No unit hypothesis is needed. -/
+theorem comm_cgIncl (n k : ℕ) (hkn : k ≤ n) (v : Fin (n + n - 2 * k + 1) → R) :
+    TensorProduct.comm R (Fin (n + 1) → R) (Fin (n + 1) → R) (cgIncl R n n k v) =
+      (-1 : R) ^ k • cgIncl R n n k v := by
+  have hc := tensor_comm_intertwines (V (R := R) n)
+  have hfc : ∀ x l, TensorProduct.comm R _ _ (((TV R n n).f ^ l) x) =
+      ((TV R n n).f ^ l) (TensorProduct.comm R _ _ x) := by
+    intro x l
+    induction l with
+    | zero => rfl
+    | succ l ih =>
+      rw [pow_succ', Module.End.mul_apply, Module.End.mul_apply, ← ih]
+      exact LinearMap.congr_fun hc.f _
+  simp only [cgIncl, Rep.hwMap, Fintype.linearCombination_apply, map_sum, map_smul, hfc,
+    comm_hwVec n k hkn, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  module
+
+/-- **Clebsch–Gordan for `SU(2)`, as cited** [fulton-harris1991, Lecture 11, §11.2]. For spins
+`j = m/2` and `j' = n/2`, `V_j ⊗ V_{j'} ≅ ⊕_{k=|j−j'|}^{j+j'} V_k` as `sl₂`-modules over any
+commutative ring in which `1, …, 2(m+n)+2` are units (e.g. `ℚ`, `ℝ`, `ℂ`); and for `j = j'`
+(here `m`) the swap acts on the summand `V(2m − 2k)` by `(−1)ᵏ`, so it lies in `Sym²(V_j)` when
+`k` is even and in `Λ²(V_j)` when `k` is odd. -/
+theorem su2_clebsch_gordan (m n : ℕ) (hu : UnitsUpTo R (2 * (m + n) + 2)) :
+    (∃ Φ : CGDom R m n ≃ₗ[R] (Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R),
+      Intertwines (cgDomRep R m n) (TV R m n) Φ.toLinearMap ∧ ∀ y, Φ y = cgMap R m n y) ∧
+    ∀ k, k ≤ m → ∀ v : Fin (m + m - 2 * k + 1) → R,
+      TensorProduct.comm R (Fin (m + 1) → R) (Fin (m + 1) → R) (cgIncl R m m k v) =
+        (-1 : R) ^ k • cgIncl R m m k v :=
+  ⟨clebsch_gordan m n hu, fun k hk v => comm_cgIncl m k hk v⟩
 
 end Sl2Mod
