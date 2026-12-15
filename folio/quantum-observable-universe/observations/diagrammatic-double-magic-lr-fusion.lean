@@ -388,7 +388,6 @@ theorem not_isSelfConjugateLRCompatible_two (N : ℕ) : ¬ IsSelfConjugateLRComp
 /-- The empty diagram as a partition of `0`. -/
 def emptyPartition : Partition 0 := ⟨⊥, LittlewoodRichardson.card_bot⟩
 
-open scoped Classical in
 /-- Non-vacuity, holding side: `Z = N = 0`, with `c^∅_{∅ ∅} = 1`. -/
 theorem isSelfConjugateLRCompatible_zero : IsSelfConjugateLRCompatible 0 0 := by
   refine ⟨emptyPartition, emptyPartition, emptyPartition, ?_, ?_, ?_⟩
