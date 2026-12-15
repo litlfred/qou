@@ -1,6 +1,5 @@
 ---
 # qou-rj7d
-$schema: bean/1.0.0
 title: 'The 60-dps record of a SHORT decimal: 734 confirmed fields the float64-padding ratchet cannot see, including CAL-1 m_e'
 status: todo
 type: bug
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T08:40:07Z
-updated_at: 2026-11-27T14:18:44Z
+updated_at: 2026-12-15T12:48:15Z
 parent: qou-9nnz
 ---
 
@@ -150,3 +149,8 @@ description above; the exact test is ~40 lines.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-15 — re-measured (milestone drain qou-sfms, round 2, batch compute-binding)
+The detector recommended above is on main: computations/audits/short_decimal_padding_audit.py (exact reconstruction, no baseline, not wired into precision-gates.sh). Run on main 088284e8f4: 4,517 witnesses scanned, 729 CONFIRMED fields in 116 witnesses (was 734 in 94). CAL-1 m_e still published as 0.51099895069000…0565…. Remaining work is the disposition (options 1–3 above), which is the owner's call; not a chore. Status unchanged.
