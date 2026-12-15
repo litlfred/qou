@@ -283,7 +283,7 @@ def main() -> int:
     # β ∈ B_n ↦ βσ_n^{±1} ∈ B_{n+1} shifts it by ±1 while presenting the same link. The four rows sit
     # at n(K) = 3(Z+N) strands, already recorded as `n_strands` above, and they are NOT all equal:
     #     D  n=6  w=4      T  n=9  w=4      ³He n=9  w=8      ⁴He n=12 w=8
-    # n(K) is the braid index (atom-knot.md), i.e. the lowest level of the substrate tower. Under the
+    # n(K) is the braid index (atom-word.md), i.e. the lowest level of the substrate tower. Under the
     # owner ruling (states are Gröbner–Shirshov normal forms; the observable is the trace at the
     # lowest level) these canonical words ARE the states, so the cross-isotope comparison compares
     # states, not two presentations of one state — it stands as written.

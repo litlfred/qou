@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-colour-weighted-channel-collapse",
     "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
-    "papers/quantum-observable-universe/blocks/prop-atom-knot-exists"
+    "papers/quantum-observable-universe/blocks/prop-atom-word-exists"
   ],
   "cites": [
     "references/kashaev1997",

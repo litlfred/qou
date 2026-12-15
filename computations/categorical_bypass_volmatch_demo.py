@@ -356,7 +356,7 @@ This is a real gap in the canonical chain (PR #442). Step 1 of the
             "canonical chain in PR #442 step (5)–(7) needs further "
             "resolution before sub-percent accuracy is possible."
         )
-        .set_content_block("prop:atom-knot-mass-derivation")
+        .set_content_block("prop:atom-word-mass-derivation")
         .add_parameter("q_0", str(Q_0))
         .add_parameter("m_e_MeV", M_E_MEV)
         .add_data("rows", rows)

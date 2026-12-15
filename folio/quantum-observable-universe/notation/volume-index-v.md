@@ -3,7 +3,7 @@
 
 This volume covers [Nuclear Interactions and Binding](#chap:nuclear-interactions), [Molecular Construction from Nucleon Braids](#chap:molecular-construction), [Organic Chemistry from Hopf Chains](#chap:organic-chemistry), [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table), [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms). It has 31 definitions and 2 notation blocks. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.
 
-**Definitions**
+#### Definitions
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
@@ -31,7 +31,7 @@ This volume covers [Nuclear Interactions and Binding](#chap:nuclear-interactions
 | [def:witness-4he](#def:witness-4he) | Pauli witness for ${}^4\mathrm{He}$ (exact in $q$) | Computational, Dual-Certificate, and Transfer-Matrix Algorithms | [`QOU.MassTheory.PauliWitness.witness_4He`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_4He) |
 | [def:witness-8be](#def:witness-8be) | Pauli witness for ${}^8\mathrm{Be}$ (exact in $q$) | Computational, Dual-Certificate, and Transfer-Matrix Algorithms | [`QOU.MassTheory.PauliWitness.witness_8Be`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_8Be) |
 | [def:per-nucleon-channel-decomposition](#def:per-nucleon-channel-decomposition) | Per-nucleon channel decomposition via $S_3^A$ branching | Nuclear Interactions and Binding | [`QOU.Confinement.PerNucleonChannelDecomposition`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.PerNucleonChannelDecomposition) |
-| [def:recursive-atom-knot-atlas](#def:recursive-atom-knot-atlas) | Recursive atom-knot atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`QOU.BraidsAndKnots.atomKnotAtlas`](https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixKnotPeriodicTable.RecursiveAtomKnotAtlas/QOU.BraidsAndKnots.atomKnotAtlas) |
+| [def:recursive-atom-atlas](#def:recursive-atom-atlas) | Recursive atom-word atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`QOU.BraidsAndKnots.atomAtlas`](https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixKnotPeriodicTable.RecursiveAtomAtlas/QOU.BraidsAndKnots.atomAtlas) |
 | [def:skein-binding-lagrangian](#def:skein-binding-lagrangian) | Skein binding Lagrangian for multi-nucleon links | Nuclear Interactions and Binding | [`QOU.Braiding.SkeinBindingLagrangian`](https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.SkeinBindingLagrangian/QOU.Braiding.SkeinBindingLagrangian) |
 | [def:spectator-normalization](#def:spectator-normalization) | Spectator normalization factor | Nuclear Interactions and Binding | [`QOU.Confinement.SpectatorNormalization`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.SpectatorNormalization) |
 | [def:threading-link](#def:threading-link) | Threading link $T(2,N)$ | Organic Chemistry from Hopf Chains | [`QOU.Organic.ThreadingLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/OrganicChemistry.MolecularHopfRing/QOU.Organic.ThreadingLink) |
@@ -39,9 +39,9 @@ This volume covers [Nuclear Interactions and Binding](#chap:nuclear-interactions
 | [def:atomic-valence-open-sites](#def:atomic-valence-open-sites) | Valence and lone pairs as open bonding sites | Molecular Construction from Nucleon Braids | [`QOU.Molecular.atomicValence`](https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.AtomicValenceOpenSites/QOU.Molecular.atomicValence) |
 | [def:h2o-molecular-braid](#def:h2o-molecular-braid) | Water $H_2O$ as a molecular braid | Molecular Construction from Nucleon Braids | [`QOU.Molecular.waterParts`](https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.H2oMolecularBraid/QOU.Molecular.waterParts) |
 
-**Notation**
+#### Notation
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas |
+| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas |
 | Notation and conventions | [tm-notation](#tm-notation) | Computational, Dual-Certificate, and Transfer-Matrix Algorithms |

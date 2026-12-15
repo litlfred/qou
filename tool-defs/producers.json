@@ -518,7 +518,7 @@
         "computations/unified-low-isotope-predictor.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.ts",
+        "folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation.ts",
         "folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.ts"
       ],
       "scriptExists": true
@@ -2673,8 +2673,8 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.ts",
+        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts",
+        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts",
         "folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts",
         "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.ts",
         "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts",

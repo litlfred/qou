@@ -3,7 +3,7 @@
 
 This volume covers [Quantum Universes](#chap:qu), [Quantum Observable Universes](#chap:qou), [Models of QOUs](#chap:models-qou), [Lifting and Descent](#chap:torsion), [Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations](#app:surreals). It has 103 definitions and 10 notation blocks. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.
 
-**Definitions**
+#### Definitions
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
@@ -111,7 +111,7 @@ This volume covers [Quantum Universes](#chap:qu), [Quantum Observable Universes]
 | [def:weight-decomposition](#def:weight-decomposition) | Weight decomposition | Quantum Observable Universes | [`QOU.WeightDecomposition`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalReebExists/QOU.WeightDecomposition) |
 | [def:witt-vector-lift](#def:witt-vector-lift) | Witt vector lift of a formal group | Models of QOUs | [`QOU.WittVectorLift`](https://litlfred.github.io/qou/en/lean/qou/#/m/ModelsOfQous.WittVectorLift/QOU.WittVectorLift) |
 
-**Notation**
+#### Notation
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

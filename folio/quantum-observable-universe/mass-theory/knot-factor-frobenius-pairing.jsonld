@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Knot factor as Frobenius self-pairing ratio",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-nuclear-knot-classification",
+    "papers/quantum-observable-universe/blocks/conj-nuclear-word-classification",
     "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity",
     "papers/quantum-observable-universe/blocks/conj-confinement-frobenius-reciprocity",
     "papers/quantum-observable-universe/blocks/def-q-casimir",

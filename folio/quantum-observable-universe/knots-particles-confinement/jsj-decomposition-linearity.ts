@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 /**
  * JSJ additivity of nucleon braids.
  *
- * Conjectures that the atomic knot complement of an isotope (Z, N)
+ * Conjectures that the complement of a branch link of the atom word of an isotope (Z, N)
  * JSJ-decomposes along the inter-nucleon essential tori into Z proton
  * and N neutron hyperbolic pieces, whence (by Thurston's volume
  * additivity over geometric pieces — the proved part) the hyperbolic
@@ -24,14 +24,14 @@ export default conjecture({
   // `QOU/BraidsKnots/JSJ_volume_additivity.lean`.
   //
   // Target: the `axiom JSJ_volume_additivity`, which states exactly this
-  // block's headline equation `Vol(AtomicKnot Z N) = Z·Vol_p + N·Vol_n`
+  // block's headline equation `Vol(AtomBranchComplement Z N) = Z·Vol_p + N·Vol_n`
   // (cited to [thurston1978]). The block's *decomposition hypothesis* —
   // that the complement JSJ-splits into exactly Z proton and N neutron
   // pieces — is the conjectural half and is not separately formalised;
   // the axiom bundles it into the additivity statement.
   lean: { ref: "qou:QOU.BraidsKnots.JSJ_volume_additivity" },
   uses: [
-    "def:atom-knot",
+    "def:atom-word",
     "prop:thurston-volume-additivity",
     "prop:per-nucleon-shift-additive-linearity",
   ],
@@ -72,7 +72,7 @@ export default conjecture({
   tags: [
     "jsj-decomposition",
     "hyperbolic-volume",
-    "atomic-knot",
+    "atom-word",
     "volume-additivity",
     "open-conjecture",
   ],

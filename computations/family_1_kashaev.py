@@ -20,7 +20,7 @@ per the watched-branch's methodology audit
 (`methodology-deprecation.witness.json`); the GB-NF derivation in
 H_{n_0}(q_0) is pending the watched-branch's H_5+ phase 4+ runs.
 
-Reference: prop:atom-knot-mass-derivation, recursive-atom-knot-atlas.md.
+Reference: prop:atom-word-mass-derivation, recursive-atom-atlas.md.
 See docs/b-over-a-error-budget.md.
 """
 from __future__ import annotations
@@ -71,7 +71,7 @@ KNOT_VOL = {
 }
 
 
-# Per-atom knot identification + structural prefactor ρ_F (in units of m_e).
+# Per-atom word identification + structural prefactor ρ_F (in units of m_e).
 # Values from binding_ladder_catalog.py:60+.
 FAMILY_1_REGISTRY: dict[tuple[int, int], dict] = {
     (1, 1): {

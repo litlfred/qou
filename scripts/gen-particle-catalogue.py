@@ -48,7 +48,7 @@ SCOPE_RE = re.compile(
     r"^def:(?:.*-)?(electron|positron|muon|tau-lepton|lepton|neutrino|antineutrino|quark|"
     r"photon|gluon|w-boson|z-boson|higgs-boson|pion|kaon|meson|hadron|baryon|proton|neutron|"
     r"nucleon-hecke-element|diquark|deuteron|triton|helion|alpha-particle|nucleus|nuclide|"
-    r"isotope-knot|atom-knot|atom|atomic-braid|molecular-braid|antiparticle)$"
+    r"isotope-word|atom-word|atom|atomic-braid|molecular-braid|antiparticle)$"
 )
 
 KINDS = {
