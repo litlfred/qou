@@ -177,8 +177,11 @@ theorem cosSqWeinberg_mul_cotSq_add_one
 The definition of `θ_W` reads two traces. On the symmetric channel each braid generator acts
 by its eigenvalue `q`, so the powers `σ₁⁴`, `σ₅⁸` only contribute `q⁴`, `q⁸`; and the Markov
 property gives both symmetric projectors the same trace. So `tr_B = q⁴ · tr_W` for every `q`,
-and the class's identification holds with `cot θ_W = q⁻⁴` whenever `tr_W ≠ 0`. This is the
-whole braid side of the conjecture; what is left is the reading "θ_W *is* this scalar". -/
+and the identification `cot θ_W · tr_B = tr_W` holds with `cot θ_W = q⁻⁴`. This needs the
+reading that `e_W⁺`, `e_B⁺` are the symmetric projectors `c·(σ + q⁻¹)` of the single generators
+`σ₁`, `σ₅` (`collapse_of_sym`); the class `WeinbergAngleCategorical` does not itself tie `eW`
+to `σ₁`, so these theorems do not decide its instances. What is left beyond the braid side is
+the reading "θ_W *is* this scalar". -/
 
 section Collapse
 
@@ -219,6 +222,24 @@ theorem cot_identification_of_collapse (q qi : R) (hq : q * qi = 1) (d : EWHoefs
     (htr : d.trM d.eW = d.trM d.eB) :
     qi ^ 4 * d.trB = d.trW := by
   rw [trB_eq_q4_trW q d hW hB htr, ← mul_assoc, ← mul_pow, mul_comm qi q, hq, one_pow, one_mul]
+
+/-- **Collapse for symmetric projectors of single generators.** If `e_W = c (σ₁ + q⁻¹)`,
+`e_B = c (σ₅ + q⁻¹)`, both generators satisfy the Hecke relation and `τ σ₁ = τ σ₅` (Markov),
+then `q⁻⁴ · tr_B = tr_W`. -/
+theorem collapse_of_sym (q qi c : R) (hq : q * qi = 1) (d : EWHoefsmitData R A)
+    (h1 : d.σ₁ ^ 2 = algebraMap R A (q - qi) * d.σ₁ + 1)
+    (h5 : d.σ₅ ^ 2 = algebraMap R A (q - qi) * d.σ₅ + 1)
+    (heW : d.eW = algebraMap R A c * (d.σ₁ + algebraMap R A qi))
+    (heB : d.eB = algebraMap R A c * (d.σ₅ + algebraMap R A qi))
+    (hz : d.trM d.σ₁ = d.trM d.σ₅) :
+    qi ^ 4 * d.trB = d.trW := by
+  refine cot_identification_of_collapse q qi hq d ?_ ?_ ?_
+  · rw [heW, mul_assoc, sym_mul_sigma q qi hq _ h1, ← mul_assoc, ← mul_assoc,
+      ← map_mul, ← map_mul, mul_comm]
+  · rw [heB, mul_assoc, sym_mul_sigma q qi hq _ h5, ← mul_assoc, ← mul_assoc,
+      ← map_mul, ← map_mul, mul_comm]
+  · rw [heW, heB, ← Algebra.smul_def, ← Algebra.smul_def, LinearMap.map_smul,
+      LinearMap.map_smul, map_add, map_add, hz]
 
 end Collapse
 

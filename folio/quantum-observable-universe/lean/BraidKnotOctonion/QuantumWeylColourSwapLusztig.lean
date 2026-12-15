@@ -15,8 +15,11 @@ is Lusztig's quantum Weyl element `T''_{α₀,1}` for the simple root `α₀` of
 which lie in `ℤ[q, q⁻¹]` (Lusztig's integral form acts integrally on `V^{⊗3}`). The lemmas
 `two_dE2`, `six_dE3`, `two_dF2`, `six_dF3` show `[a]_q! · E^(a) = E^a` and
 `[a]_q! · F^(a) = F^a`, so these are the divided powers whenever `[a]_q!` is not a zero
-divisor; no division is used. `DE3_pow_four`, `DF3_pow_four` show `E^4 = F^4 = 0` on
-`V^{⊗3}`, which is why the sum stops at `a, b, c ≤ 3`.
+divisor; no division is used. At the roots of unity where `[a]_q! = 0` the tables are still the
+specialisations of Lusztig's integral-form divided powers, because their entries lie in
+`ℤ[q, q⁻¹]` and the identity holds there; that step is not formalised here. `DE3_pow_four`, `DF3_pow_four` show `E^4 = F^4 = 0` on
+`V^{⊗3}`, consistent with the weights of `V^{⊗3}` lying in `−3, …, 3`, which is why the sum stops
+at `a, b, c ≤ 3`.
 
 **Weights.** `wproj n w` keeps the coordinates of `w` of `h₀`-weight `n` (colour `0` counts
 `+1`, colour `1` counts `−1`, colour `2` counts `0`); `wproj_sum` shows these seven pieces add

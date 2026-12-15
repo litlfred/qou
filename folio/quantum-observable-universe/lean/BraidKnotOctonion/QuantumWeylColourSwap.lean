@@ -9,8 +9,8 @@ simple root `α₀` of `U_q(gl₃)` (colours `0 ↔ 1`), written out entry by en
 corrected swap `e₀ ↦ −q e₁, e₁ ↦ e₀, e₂ ↦ e₂`. The table below was produced by the exact probe
 `computations/braiding/quantum_weyl_colour_swap_probe.py` from Lusztig's formula
 `T v = Σ_{a−b+c=−n} (−1)^b q^{b−ac} E^{(a)} F^{(b)} E^{(c)} v` (\cite{lusztig1993}, 5.2.1)
-with the coproduct of `JimboGl3Singlet`. That identification is the probe's; what this file
-proves is about `Tw` as defined here:
+with the coproduct of `JimboGl3Singlet`. That identification is proved in
+`QuantumWeylColourSwapLusztig.Tw_eq_lusztig`; this file proves, about `Tw` as defined here:
 
 * `Tw` commutes with both Jimbo braidings (`Tw_R12`, `Tw_R23`);
 * `Tw` fixes the colour singlet exactly (`Tw_eps`), for every `q`;
