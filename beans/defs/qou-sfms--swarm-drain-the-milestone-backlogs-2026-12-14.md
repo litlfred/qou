@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T12:21:05Z
+updated_at: 2026-12-15T12:55:28Z
 parent: qou-swrm
 ---
 
@@ -182,3 +181,5 @@ Closed: qou-7lyl (its last stage #14230 had merged). PR #14656 (issue #14655): H
 2026-12-15 lane riemann-surfaces-bring: qou-a56g (b) orbit-stabiliser/Burnside counts proved, PR #14662 to the merge steward.
 
 2026-12-15 13:35Z thread "File and reconcile unfiled and exposition beans": #14603 merged. With the steward: #14619 (card 4), #14629 (docstring), #14660 (card 2, q-logarithm definition). Starting card 3 (pvsb, ngrm, rn0v).
+
+12:52Z lean-foundations / Hecke core (card 2 A): migration plan #14616 (draft); step 1 #14653 bin two zero-consumer presentations; step 2 #14640 typeAEquiv A≅C; step 3 #14671 Markov moves on C + IwahoriHeckeAPI binned. All gates pass, handed to steward. Card 3 honesty re-measure handed to thread 'Pinpoint outstanding decay, binding and mass errors' after 8 closes.
