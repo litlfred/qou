@@ -150,3 +150,19 @@ dropped a vertex operator". Exact H_3(q) expansion (probe.out.txt). Findings:
    two mirror pairs, D = 0.915891, 0.578669, 0.578669, 0.915891 (sum 2.989120 = Vol). The layering
    is palindromic.
 No rule is proposed here. Testing reading 2 needs its own PREREG.
+
+## Two-channel τ (PREREG computations/probes/tau_two_channel, owner card, run once)
+Lean `GenerationTwistTrace.tower_split` proves x_{k+2} = x_k + h·x_{k+1} in any ring with
+s² = h·s + 1 (h central), and `tau_connector_split` the case σ0³σ1⁻¹ = V + h·σ0²σ1⁻¹. Treating the τ
+as additive over the two channels, with p extra Jackson directions on the h-channel:
+| rule | m_τ/m_μ at q0 | error |
+|---|---|---|
+| C(0) connector split | 1.275 | −92 % |
+| C(1) | 3.77 | −78 % |
+| C(2) | 28.98 | +72 % |
+| F(0) full-word split | 1.217 | −93 % |
+| F(1) | 3.19 | −81 % |
+| F(2) | 23.10 | +37 % |
+All fail (measured 16.82). The split is exact, but an additive channel rule overshoots or
+undershoots by integer powers of ħ, since h ≈ 0.21 and 1/ħ ≈ 10. The dropped vertex is real
+algebra; additivity is not the right way to put it back.
