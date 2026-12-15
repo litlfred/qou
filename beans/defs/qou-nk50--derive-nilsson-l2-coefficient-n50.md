@@ -25,3 +25,6 @@ D_N = 11/500 (units of ħω₀) is one point of the interval (0.02014, 0.02556) 
 **Rules.** No fitting except CAL-1/2/3; the chamber must not select the value; preregister any comparison. Coordinate with qou-dn2m (ΔN = 2 diagonalisation keeps arm_4's l² strength).
 
 **Done when** D is derived (N50 retired) or shown underivable from current structure (record why).
+
+## 2026-12-15 — reconciled, still open (milestone drain round 2, https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Progress not recorded here: preregistered probe 10141cf6d, result 58892d6257 on main: the degree-zero q-Dirac square gives no Nilsson l² term (R-fib 3/7, R-rad 3/7). One route ruled out; D_N is neither derived nor shown underivable.

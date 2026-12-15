@@ -2,14 +2,14 @@
 # qou-qyks
 $schema: bean/1.0.0
 title: 'Exact Wedderburn weight solve in option_e_phase1_h3_cross_check (np.linalg.lstsq on a consistent 6x3 system)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T18:00:00Z
+updated_at: 2026-12-15T12:10:00Z
 parent: qou-n72n
 ---
 
@@ -22,3 +22,6 @@ Exact route: traces chi_lambda(b_i) in Q(q) from the seminormal form, solve the 
 y_lambda are exact rational functions (or exact values at the pinned q), the residual is exactly 0, and the producer exits 0.
 
 Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.
+
+## 2026-12-15 — reconciled, completed (milestone drain round 2, batch massformula-ntable-exact, https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Done on main: cf513baa73 (PR #13546) solves the Wedderburn system exactly over Q(q); the header records y_(3) = (q⁴+1)/(q²+1)², y_(2,1) = q²/(q²+1)², y_(1,1,1) = 0 and np.linalg.lstsq is gone. Meets Done when.
