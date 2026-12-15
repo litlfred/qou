@@ -1208,6 +1208,8 @@ export default chapter({
         "crystal-isospin-degeneracy-table-data",
         "isospin-from-canonical-bowtie",
         "six-term-crystal-isospin-chirality-option-e-isospin-intro",
+        "kl-bar-hecke-anti-involution",
+        "kl-bar-hecke-anti-involution-proof",
         "frobenius-antipode-unifies-chirality-and-tower",
       ],
     }),

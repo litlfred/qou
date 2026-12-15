@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Inter-nucleon Hecke channel assignment from Bring color-tube weighting",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-weighted-channel-collapse",
     "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
     "papers/quantum-observable-universe/blocks/prop-atom-knot-exists"
