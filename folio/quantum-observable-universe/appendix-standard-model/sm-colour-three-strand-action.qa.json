@@ -34,8 +34,24 @@
         "reviewed_at": "2026-12-14T21:13:53.072Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 removed only the markdown 'Formal statements' paragraph (old .md:13: item 1 jimbo_three_strand_commutes, item 2 qDelta2_classical, item 3 'the cited declaration', i.e. the lean.ref colour_three_strand), kept verbatim as a .ts authorNote. It carried no scope caveat: 'cited declaration' named the lean.ref, not a literature citation. Statement .md:1-5, proof .md:7-11 and the 'What this does not settle' scope paragraph are unchanged, as are .ts lean.ref and lean/QOU/EightfoldWay/FureyIdealTowerTest.lean; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "d2a67bebea52",
+          "ts": "916a7c996575"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14493",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T00:07:27.929Z",
+        "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
+        "evidence": "Only change, in 'What this does not settle': the link on 'the colour stabilizer conjecture' is removed, words kept. Statement unchanged.",
+        "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-14T21:13:53.072Z"
+  "updated_at": "2026-12-15T00:07:27.929Z"
 }

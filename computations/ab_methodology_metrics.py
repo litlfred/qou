@@ -43,6 +43,8 @@ sys.path.insert(0, str(HERE))
 REPO = HERE.parents[0]
 
 from mpmath import mpf  # noqa: E402
+sys.path.insert(0, str(REPO / "scripts" / "lib"))
+import block_qa_store  # noqa: E402
 from _precision import fmt, set_compute_dps  # noqa: E402
 
 # `import _precision` does NOT set mp.dps (its own docstring says so) -- it
@@ -134,11 +136,9 @@ M5_STUBS = tuple(c for c in M5_CRITS if c in STUB_CRITERIA)
 
 def iter_first_verdicts():
     """Yield (block, criterion, first_entry, n_entries_until_pass)."""
-    for f in sorted((REPO / "folio").rglob("*.qa.json")):
-        try:
-            doc = json.loads(f.read_text())
-        except (OSError, json.JSONDecodeError):
-            continue
+    # Story C4: the record is the attestation store plus the derived report,
+    # composed by scripts/lib/block_qa_store.py; the id stays `<block>.qa.json`.
+    for br, doc in block_qa_store.iter_blocks("folio", REPO):
         crits = doc.get("criteria")
         if not isinstance(crits, dict):
             continue
@@ -182,7 +182,7 @@ def iter_first_verdicts():
                  if str(e.get("result", "")).lower() in PASS),
                 None,
             )
-            yield str(f.relative_to(REPO)), crit, dated[0], to_green
+            yield f"{br}.qa.json", crit, dated[0], to_green
 
 
 def main() -> int:

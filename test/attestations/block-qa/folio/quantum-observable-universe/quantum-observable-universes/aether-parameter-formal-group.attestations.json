@@ -1,0 +1,82 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "abc7281b8d2c",
+          "ts": "44465b8ed41e",
+          "lean": "06435672637c",
+          "lean_statement": "5a49d619e6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:14.074Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "notes": "Compared the displayed identity hbar_{qq'} = hbar_q + hbar_{q'} - hbar_q hbar_{q'} for units of a field with QOU.PhotonDiscussionChecks.hbar_mul (Transcendental/StandardModel/PhotonDiscussionChecks.lean:66): 1 - (q*q')^-1 = (1-q^-1)+(1-q'^-1)-(1-q^-1)(1-q'^-1) over any Field K, proved by mul_inv; ring, sorry-free (slightly more general: no unit hypothesis needed). Narrative proof (1-hbar multiplicative, expand) is the Lean argument. Notes: the trailing logarithm clause -log(1-hbar_q)=log q is not formalised (immediate from 1-hbar_q=q^-1); the decl is algebraic yet sits in a Transcendental module; uses field inverse rather than ring-first form. Proof is terse."
+      },
+      {
+        "field_hash": {
+          "md": "c3b22801ee81",
+          "ts": "55d135f4d283",
+          "lean": "06435672637c",
+          "lean_statement": "5a49d619e6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-14247",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:04:41.270Z",
+        "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
+        "evidence": "hbar_mul (declared in lean/QOU/Transcendental/StandardModel/PhotonDiscussionChecks.lean:66, namespace QOU.PhotonDiscussionChecks, so lean.ref resolves; the Core file only mentions it in its header at :29) proves 1-(qq')^-1 = h_q + h_q' - h_q h_q' over any field, at least the md's generality (units of a field). Non-vacuous ring identity after mul_inv. New final paragraph (md:13) is interpretive, makes no theorem-level claim needing Lean: q as braiding eigenvalue, G_m reparametrising a family of braidings, distinct from tangent directions in one End algebra. Wording 'G_m acts on a family of braided categories' is loose (it acts on the parameter of the family) but not false. Pre-existing log claim -log(1-h_q)=log q is immediate from 1-h_q=q^-1, stated in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "a12a1a4931aa",
+          "ts": "2e511e9e1a1a",
+          "lean": "06435672637c",
+          "lean_statement": "5a49d619e6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-14267",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:47:54.689Z",
+        "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
+        "evidence": "Statement/proof unchanged, lean.ref PhotonDiscussionChecks.hbar_mul. New last paragraph (md:15): q(δ-2) = (q-1)^2 is VacuumRingDescent.classical_point:164 (hypotheses q q'=1, q+q'=δ, more general than the block's field setting); δ-2 = q^-1(q-1)^2 so second-order vanishing and δ=2 at q=1 follow since q is a unit. 'ħ_q not fixed by the bar involution' is immediate (ħ_{q^-1} = 1-q ≠ 1-q^-1 unless q^2=1); no Lean needed. Minor: 'The bar-invariant coordinate' would read better as 'A bar-invariant coordinate' (any unit multiple works). Penultimate paragraph is interpretive (no mathematical claim needing Lean); 'acts on a family of braided categories' is informal but not false. lean-verify exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "d21c4f88dff1",
+          "ts": "2e511e9e1a1a",
+          "lean": "06435672637c",
+          "lean_statement": "5a49d619e6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-14267",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:48:26.834Z",
+        "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
+        "evidence": "hbar_mul for the statement; classical_point (VacuumRingDescent.lean) for q(δ−2) = (q−1)²; 'A bar-invariant coordinate' wording.",
+        "notes": "Fix applied verbatim from agent:independent-reviewer-14267's suggestion; no other change."
+      }
+    ]
+  }
+}
