@@ -263,6 +263,7 @@ import HeckeTemperleyLieb.HeckeToTemperleyLieb
 import HeckeTemperleyLieb.HeckeTowerBasicConstruction
 import HeckeTemperleyLieb.HeckeTowerBasicConstructionInstances
 import HeckeTemperleyLieb.HeckeWedderburn3
+import HeckeTemperleyLieb.HeckeWedderburn3Ring
 import HeckeTemperleyLieb.HeckeWedderburnData3
 import HeckeTemperleyLieb.HnMarkovTrace
 import HeckeTemperleyLieb.HoefsmitBBarParity
