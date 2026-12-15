@@ -201,3 +201,20 @@ The adiabatic correction is E_ad = (1/2μ)[‖∂_Rψ‖² + ‖∂_θψ‖²/R�
 The exploratory probe values (R = 2: ‖∂_Rψ‖² = 0.1030497, ‖∂_θψ‖² = 0.2869564, E_ad = 2.59139 × 10⁻⁴) lie inside. The widths are 0.14, 0.025 and 0.003 cm⁻¹. They are dominated by the weighted term ‖|r|∇δ‖, so a larger trial basis tightens them directly.
 
 Still open in C5.3: the nonadiabatic second-order terms (W_∥ along Σ_g, which reuses this response machinery, and W_⊥ through Π_g, which needs a Π_g gap) and the Darwin term (which needs a regularised identity).
+
+## C5.3c results: the Darwin term is certified (2026-12-15)
+Script [`certify_c5_darwin.py`](../../../computations/probes/h2plus/certify_c5_darwin.py); witness `h2plus-certified-c5-darwin.witness.json`. Exact rationals.
+
+The Darwin term is E_D = (πα²/2)(ψ(A)² + ψ(B)²). A point value is not controlled by the energy, so it is first rewritten as a global expectation. For an eigenfunction, using r̂/r² = −∇(1/r) and integrating by parts twice (the boundary terms vanish because ψ and ∇ψ are bounded at the nucleus):
+
+4π ψ(K)² = ∫ (1/r_K) [4(λ₀ − V)ψ² − 2|∇ψ|²].
+
+Hydrogen check: this gives 4π ψ(0)² = 4. Summed over both nuclei, U = 1/r_A + 1/r_B = 4ξ/(Rw), so the three integrals of the trial are an exact moment and two C5.1 log integrals. The step from trial to exact state uses Hardy's inequality on ∇δ, which gives ‖|∇δ|/r‖ ≤ 2‖Δδ‖. It also uses ‖Δδ‖ = 2‖Tδ‖, which is bounded by the residual, the Temple ε and ‖Vδ‖.
+
+| R (a₀) | ψ(nucleus)² (each) | E_D (E_h) |
+|---|---|---|
+| 3/2 | [0.2787488, 0.2791129] | [4.66330e-5, 4.66939e-5] |
+| 2 | [0.2096321, 0.2097064] | [3.507021e-5, 3.508264e-5] |
+| 3 | [0.1562327, 0.1562404] | [2.613680e-5, 2.613809e-5] |
+
+The relativistic probe's ψ(nucleus)² at R = 2 is 0.2096697, which lies inside. Together with C5.2 this certifies the whole one-electron α² Breit–Pauli shift for a Σ state, mass–velocity plus Darwin, since spin–orbit vanishes for Σ.
