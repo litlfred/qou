@@ -12,6 +12,7 @@ The closed triangle on the left of `a → b → c` is the set where the three si
   `cross_swap`, in its second).
 * `cross_mul_self`, `cross_pos_of_turn`: if `c − a = K (b − a)` with `Im K > 0` and `b ≠ a`,
   the triangle `a b c` is positively oriented.
+* `tri_rotate`: a cyclic rotation of the vertices gives the same triangle.
 * `mem_tri_translate`: translating the three vertices and the point by the same `d` does not
   change membership.
 
@@ -52,6 +53,12 @@ theorem cross_pos_of_turn {a b c K : ℂ} (hK : 0 < K.im) (hab : b ≠ a)
   rcases h with h | h
   · exact add_pos_of_pos_of_nonneg (mul_self_pos.mpr h) (mul_self_nonneg _)
   · exact add_pos_of_nonneg_of_pos (mul_self_nonneg _) (mul_self_pos.mpr h)
+
+/-- A triangle does not see a cyclic rotation of its vertices. -/
+theorem tri_rotate (a b c : ℂ) : tri a b c = tri b c a := by
+  ext z
+  simp only [tri, Set.mem_setOf_eq]
+  tauto
 
 /-- **Translation keeps a triangle.** -/
 theorem mem_tri_translate (a b c z d : ℂ) :
