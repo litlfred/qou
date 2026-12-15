@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T08:33:27Z
-updated_at: 2026-11-29T10:26:03Z
+updated_at: 2026-12-15T06:20:00Z
 parent: qou-5vkl
 ---
 
@@ -285,3 +285,7 @@ Defined recursive `k`-fold stabilisation `iteratedStab` in `folio/quantum-observ
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 batch 1 (owner card "Fix all 30 in batches now")
+
+PR #14575 (issue #14574) restates `gram_determinant_plancherel_ratio` as the Prop `GramPlancherelRatioConjecture`; old file in fsh-guts/retired-lean/vacuous-batch1/. `scripts/lean-vacuous-existential-audit.py` now reports 0. Complete this bean when #14575 merges.

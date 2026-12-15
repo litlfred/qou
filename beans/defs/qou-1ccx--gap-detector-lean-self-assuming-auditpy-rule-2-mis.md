@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:44:54Z
-updated_at: 2026-12-15T05:45:00Z
+updated_at: 2026-12-15T06:20:00Z
 parent: qou-5vkl
 ---
 
@@ -91,3 +91,7 @@ The Python rule-2 hunk is on main (PR #8919). PR https://github.com/litlfred/qou
 
 ## 2026-12-15 — PR #14562 merged
 The TS audit now catches anonymous-binder projections. The bean goes back to todo for what is left: 6 needs-agent ledger rows (proof-self-assuming-projection-py), and restating the two genuine GaugeTheory theorems, which is on batch D card L-A.
+
+## 2026-12-15 batch 1 (owner card "Fix all 30 in batches now")
+
+PR #14575 (issue #14574) removes `variational_einstein`, `variational_yang_mills` and `variational_transport` from Core/GaugeTheory.lean; the equations stay hypotheses of `HasCategoricalEOM`, and `variational_einstein_contracted` rewrites by `HasCategoricalEOM.einstein`. Old file in fsh-guts. The 6 `proof-self-assuming-projection-py` ledger rows (old QuantumObservableUniverse/ path) still need verdicts before this bean closes.
