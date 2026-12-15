@@ -58,35 +58,39 @@ theorem blocks_of_mem {M : Matrix (l ⊕ l) (l ⊕ l) R} (hM : M ∈ symplecticG
   · rw [← neg_neg (1 : Matrix l l R), ← h2]; abel
   · rw [← h3]; abel
 
-/-- **The Siegel identity, transpose form.** For blocks satisfying the symplectic relations and
-any `Ω`, with `P = AΩ + B`, `N = CΩ + D`: `PᵀN − NᵀP = Ωᵀ − Ω`. -/
+/-- **The Siegel identity in any ring.** Write `x'` for a transpose-like partner of `x`. If
+`a'c = c'a`, `b'd = d'b`, `a'd − c'b = 1` and `d'a − b'c = 1`, then for every `ω`
+`(ω'a' + b')(cω + d) − (ω'c' + d')(aω + b) = ω' − ω`. Only ring axioms are used; for a symplectic
+matrix the partners are the transposes (or, for real blocks, the conjugate transposes). -/
+theorem siegel_identity {A : Type*} [Ring A] {a b c d a' b' c' d' : A} (h₁ : a' * c = c' * a)
+    (h₂ : b' * d = d' * b) (h₃ : a' * d - c' * b = 1) (h₄ : d' * a - b' * c = 1) (ω ω' : A) :
+    (ω' * a' + b') * (c * ω + d) - (ω' * c' + d') * (a * ω + b) = ω' - ω := by
+  have key : (ω' * a' + b') * (c * ω + d) - (ω' * c' + d') * (a * ω + b) =
+      ω' * (a' * c - c' * a) * ω + ω' * (a' * d - c' * b) - (d' * a - b' * c) * ω +
+        (b' * d - d' * b) := by noncomm_ring
+  rw [key, sub_eq_zero.2 h₁, h₃, h₄, sub_eq_zero.2 h₂]
+  simp
+
+/-- The Siegel identity for transposes: `PᵀN − NᵀP = Ωᵀ − Ω`. -/
 theorem transpose_identity {A B C D : Matrix l l R} (h₁ : Aᵀ * C = Cᵀ * A)
     (h₂ : Bᵀ * D = Dᵀ * B) (h₃ : Aᵀ * D - Cᵀ * B = 1) (h₄ : Dᵀ * A - Bᵀ * C = 1)
     (Ω : Matrix l l R) :
     (A * Ω + B)ᵀ * (C * Ω + D) - (C * Ω + D)ᵀ * (A * Ω + B) = Ωᵀ - Ω := by
   simp only [transpose_add, transpose_mul]
-  have key : (Ωᵀ * Aᵀ + Bᵀ) * (C * Ω + D) - (Ωᵀ * Cᵀ + Dᵀ) * (A * Ω + B) =
-      Ωᵀ * (Aᵀ * C - Cᵀ * A) * Ω + Ωᵀ * (Aᵀ * D - Cᵀ * B) - (Dᵀ * A - Bᵀ * C) * Ω +
-        (Bᵀ * D - Dᵀ * B) := by noncomm_ring
-  rw [key, sub_eq_zero.2 h₁, h₃, h₄, sub_eq_zero.2 h₂]
-  simp
+  exact siegel_identity h₁ h₂ h₃ h₄ Ω Ωᵀ
 
 section Star
 
 variable [StarRing R]
 
-/-- **The Siegel identity, Hermitian form.** If moreover the blocks are real (`Xᴴ = Xᵀ`), then
+/-- The Siegel identity for conjugate transposes of real blocks (`Xᴴ = Xᵀ`):
 `PᴴN − NᴴP = Ωᴴ − Ω`. -/
 theorem conjTranspose_identity {A B C D : Matrix l l R} (h₁ : Aᵀ * C = Cᵀ * A)
     (h₂ : Bᵀ * D = Dᵀ * B) (h₃ : Aᵀ * D - Cᵀ * B = 1) (h₄ : Dᵀ * A - Bᵀ * C = 1)
     (hA : Aᴴ = Aᵀ) (hB : Bᴴ = Bᵀ) (hC : Cᴴ = Cᵀ) (hD : Dᴴ = Dᵀ) (Ω : Matrix l l R) :
     (A * Ω + B)ᴴ * (C * Ω + D) - (C * Ω + D)ᴴ * (A * Ω + B) = Ωᴴ - Ω := by
   simp only [conjTranspose_add, conjTranspose_mul, hA, hB, hC, hD]
-  have key : (Ωᴴ * Aᵀ + Bᵀ) * (C * Ω + D) - (Ωᴴ * Cᵀ + Dᵀ) * (A * Ω + B) =
-      Ωᴴ * (Aᵀ * C - Cᵀ * A) * Ω + Ωᴴ * (Aᵀ * D - Cᵀ * B) - (Dᵀ * A - Bᵀ * C) * Ω +
-        (Bᵀ * D - Dᵀ * B) := by noncomm_ring
-  rw [key, sub_eq_zero.2 h₁, h₃, h₄, sub_eq_zero.2 h₂]
-  simp
+  exact siegel_identity h₁ h₂ h₃ h₄ Ω Ωᴴ
 
 end Star
 
