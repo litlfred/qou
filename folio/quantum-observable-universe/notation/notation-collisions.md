@@ -253,10 +253,8 @@ $H_n(R, q)$, with no closed strand at all. The unknot $0_1$ is a **closed
 strand** and represents the neutrino. The closure of the photon's identity
 word on $n$ strands is $n$ disjoint unknots; describing that *closure* as
 disjoint unknots is correct, but assigning the single unknot $0_1$ to the
-photon as its knot identity is a canon violation. Authoritative statements:
-[Two photons hitting a heavy nucleus](../nuclear-interactions/two-photon-pair-production.md)
-("the photon $\gamma$ is the empty knot $\varnothing$ … distinct from the
-unknot $0_1$ representing the neutrino") and the atlas registry
+photon as its knot identity is a canon violation. Authoritative statement:
+the atlas registry
 ([Atlas registry](../appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md):
 "the bare photon (identity $\mathbf{1}$, not the unknot)").
 

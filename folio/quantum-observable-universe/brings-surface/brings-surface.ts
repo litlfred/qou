@@ -305,7 +305,6 @@ export default chapter({
       label: "sec:orbital-symmetry-embedding",
       blocks: [
         "orbital-symmetry-embedding-intro",
-        "orbital-space-normal-bundle",
         "orbital-fourier-decomposition",
         "fivefold-symmetry",
         "fivefold-symmetry-table2-data",

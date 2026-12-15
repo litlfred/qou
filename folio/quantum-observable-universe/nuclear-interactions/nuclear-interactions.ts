@@ -309,9 +309,6 @@ export default chapter({
       label: "sec:qbeta-spectral-bridge-silver-null",
       blocks: [
         "transfer-beta-decay-q-beta-spectral-intro",
-        "q-beta-spectral-bridge",
-        "q-beta-spectral-bridge-table-data",
-        "q-beta-spectral-bridge-proof",
         "archimedean-remainder-exponential-decay",
         "q-beta-form-a-n1-symbolic-table-data",
         "silver-ratio-beta-decay-null",
@@ -488,8 +485,6 @@ export default chapter({
       label: "sec:pair-production-anyon",
       blocks: [
         "intro-pair-production-anyon",
-        "symmetric-crystal-pair-production",
-        "two-photon-pair-production",
         "gamma-gamma-two-nucleon-tower-vertex",
         "gamma-gamma-two-nucleon-tower-vertex-proof",
         "gamma-gamma-two-nucleon-tower-scope",
