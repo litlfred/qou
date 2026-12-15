@@ -5,7 +5,7 @@ import Mathlib.Algebra.Module.Submodule.Map
 /-!
 # QOU.StochasticMechanics.ReverseCrystal — the bar image of a crystal base
 
-Lean side of [`prop:reverse-crystal-bar-image`](reverse-crystal-bar-image.md).
+Lean side of [`prop:reverse-crystal-bar-image`](reverse-limit-q-to-infinity.md).
 The three algebraic steps of the proof, stated for an abstract module `V` over a
 commutative ring `R` with a ring automorphism `σ` (the bar map `q ↦ q⁻¹`) and an
 additive, `σ`-semilinear map `ψ : V → V` (the bar involution of the module).
@@ -26,13 +26,16 @@ open Finset
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
 /-- **Kashiwara operators commute with the bar involution.** `ft` is any
-    function that sends `Σ F^{(n)} u_n` to `Σ F^{(n+1)} u_n` whenever every
-    `u_n` is killed by `E`; every vector has such a decomposition. -/
-theorem kashiwara_commute (F : ℕ → V →+ V) (E : V →+ V) (ψ : V →+ V)
-    (hF : ∀ n v, ψ (F n v) = F n (ψ v)) (hE : ∀ v, ψ (E v) = E (ψ v))
+    function that sends `Σ F^{(n)} u_n` to `Σ G_n u_n` whenever every `u_n` is
+    killed by `E`, where each `G_n` commutes with `ψ`; every vector has such a
+    decomposition. `G n = F (n + 1)` gives `f̃`; `G n = F (n - 1)` with
+    `G 0 = 0` gives `ẽ`. -/
+theorem kashiwara_commute (F G : ℕ → V →+ V) (E : V →+ V) (ψ : V →+ V)
+    (hF : ∀ n v, ψ (F n v) = F n (ψ v)) (hG : ∀ n v, ψ (G n v) = G n (ψ v))
+    (hE : ∀ v, ψ (E v) = E (ψ v))
     (ft : V → V)
     (hft : ∀ (s : Finset ℕ) (u : ℕ → V), (∀ n ∈ s, E (u n) = 0) →
-      ft (∑ n ∈ s, F n (u n)) = ∑ n ∈ s, F (n + 1) (u n))
+      ft (∑ n ∈ s, F n (u n)) = ∑ n ∈ s, G n (u n))
     (hdec : ∀ v, ∃ (s : Finset ℕ) (u : ℕ → V), (∀ n ∈ s, E (u n) = 0) ∧
       v = ∑ n ∈ s, F n (u n)) :
     ∀ v, ft (ψ v) = ψ (ft v) := by
@@ -42,7 +45,7 @@ theorem kashiwara_commute (F : ℕ → V →+ V) (E : V →+ V) (ψ : V →+ V)
   have h1 : ψ (∑ n ∈ s, F n (u n)) = ∑ n ∈ s, F n (ψ (u n)) := by
     rw [map_sum]; exact sum_congr rfl fun n _ => hF n _
   rw [h1, hft s _ hu', hft s u hu, map_sum]
-  exact sum_congr rfl fun n _ => (hF (n + 1) _).symm
+  exact sum_congr rfl fun n _ => (hG n _).symm
 
 /-- **The bar image keeps weights.** If `ψ (K v) = K' (ψ v)` with `K ∘ K' = id`,
     `ψ` is `σ`-semilinear, and `σ c * c = 1`, then `K v = c • v` implies

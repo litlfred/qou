@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1ba76f0a4f2",
+          "ts": "a07c538bb719",
+          "lean": "fbae5976a745",
+          "lean_statement": "c24a759ae9b8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:15:47Z",
+        "reviewed_sha": "50b9819a266cd487878c5fd54cb3919217d2f79d",
+        "evidence": "Math checked and correct: [k]_q >= q^(k-1) (top term j=0 of the symmetric sum), [k+1]_q = q[k]_q + q^-k (difference is the j=k term), spectrum = closure of {[k]^2} = the set (no finite accumulation point), multiplicity 2 via [k]=[-k] and strict increase, compact resolvent (entries -> 0), C_q^2 finite via (1+[k]^2)^-1 <= q^(-2(k-1)), Cauchy-Schwarz. Lean is correct and non-vacuous (q=2, p=1/2 satisfies the hypotheses). Gaps: (1) q-fourier-model-spectral-sobolev-proof.md:19 'What the Lean covers' names only compact resolvent and the passage to the full series as unformalised; it does not say that self-adjointness, non-negativity, the spectrum identification, the multiplicities, the recursion/strict monotonicity, continuity of the sum, the negative modes k<0 (Lean indexes k : N; main theorem's Cauchy-Schwarz is over Finset N, not Z), and the identification qInt q q^-1 k = [k]_q of the definition are also not formalised; the Lean also takes any p >= 0, not p*q = 1 (a harmless generalisation, undisclosed). Fix: list these explicitly. (2) q-fourier-model-spectral-sobolev.md:16 the n-th eigenvalue [ceil(n/2)]_q^2 is right only with n counted from 0; with 1-based counting n=1 gives [1]^2, not 0. Fix: 'for n = 0, 1, 2, ...'. (3) q-fourier-model-spectral-sobolev.md:3,5 parts are labelled (a) and (c) with no (b) (inherited from the conjecture); minor, consider a note or relabelling.",
+        "notes": "Step-to-Lean map: '[k]_q >= q^(k-1)' -> qInt_ge_pow (stated as q^k <= qInt (k+1)); '[k]^2 -> infinity' (input to compact resolvent) -> conjunct 1 via tendsto_qInt_sq; 'first factor finite' -> conjunct 2 via summable_inv_one_add_qInt_sq (geometric comparison with (q^2)^-1); Cauchy-Schwarz of part (c) -> conjunct 3 via sum_le_sobolev (Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul) on finite s subset N. Not in Lean: recursion, spectrum, multiplicities, self-adjointness, compactness, uniform convergence, Z-indexing. Compiled with scripts/verify-lean-direct.sh (Lean v4.24.0), EXIT 0; #print axioms q_fourier_model_spectral_sobolev: [propext, Classical.choice, Quot.sound] (standard only, no sorry). lean_statement hash covers 'theorem q_fourier_model_spectral_sobolev' up to but excluding ':= by'."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ffedb1a2da66",
+          "ts": "20d6e925888c",
+          "lean": "de000b0283ec",
+          "lean_statement": "7c63c143cc92"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:16:06Z",
+        "reviewed_sha": "50b9819a266cd487878c5fd54cb3919217d2f79d",
+        "evidence": [
+          "reverse-limit-q-to-infinity.md:21 says kashiwara_commute covers the Kashiwara operators (plural); the Lean (lean:31-38) proves only the f~_i case (F(n+1)); e~_i (F^{(n-1)}, with the n=0 term dropped) is not formalised. Fix: add an e~_i companion theorem or say only f~_i is formalised.",
+          "reverse-limit-q-to-infinity.md:11,21 'smul_mem_image (lattice)': the Lean (lean:64-68) proves only that psi(L) is stable under sigma(a); freeness on the image basis, psi(qL)=q^-1 psi(L) and the induced iso L/qL -> psiL/q^-1 psiL are not formalised and not listed as unformalised. Fix: list them as narrative-only steps in 'What the Lean covers'.",
+          "reverse-limit-q-to-infinity.md:19 'second member of Kashiwara's balanced triple': Kashiwara writes (V_Q, L_0, L_infty), where psi(L) = L_infty is the third member. Fix: 'the A_infty member L_infty = psi L(lambda) of the balanced triple (V_Q(lambda), L(lambda), psi L(lambda))'.",
+          "reverse-limit-q-to-infinity.lean:8 links reverse-crystal-bar-image.md, which does not exist (block file is reverse-limit-q-to-infinity.md).",
+          "reverse-limit-q-to-infinity.ts authorNotes 2026-11-29 still says 'Kept as conjecture'; stale beside the 2026-12-15 restatement (informational)."
+        ],
+        "notes": "Math checked against Kashiwara 1991 / Lusztig 1990: bar on U_q (E,F fixed, K->K^-1, q->q^-1) and psi(u v_lambda)=bar(u) v_lambda are standard; psi preserves weights; [n]_i! is bar-invariant so F^{(n)} is, and psi carries the i-string decomposition to the i-string decomposition, so psi commutes with e~_i,f~_i; psi L is an A_infty-lattice and psi B a basis of psiL/q^-1 psiL; transported crystal axioms hold; arrow colours and weights preserved. Step mapping: fact 1 -> smul_mem_image (stability only); fact 2 -> weight_preserved (hK: psi K = K' psi, hKK': K K' = id, hc: sigma c * c = 1, i.e. c=q^n) exactly matches md:13; fact 3 -> kashiwara_commute (hF = bar-invariance of divided powers, hE, hft = f~ well-defined on all string decompositions, which encodes the cited uniqueness; hdec = existence). No hypothesis restates the conclusion; hypotheses are satisfiable non-trivially (e.g. F n = id, E = 0, ft = id). Compiled with verify-lean-direct.sh, EXIT 0, 0 sorry. Axioms: kashiwara_commute [propext, Quot.sound]; weight_preserved [Quot.sound]; smul_mem_image [Quot.sound]."
+      }
+    ]
+  }
+}
