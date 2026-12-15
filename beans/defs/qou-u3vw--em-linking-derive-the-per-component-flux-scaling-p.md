@@ -24,3 +24,6 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## 2026-12-15 — re-checked on main 13a638a0c2 (binding hand-off, thread "Probe lattice stiffness and anisotropy")
+Still open, with no derivation of the flux scaling on main. One related diagnostic, which is not a derivation: the FCC site-sum Coulomb (merged #14648) gives the uniform-ball coefficient c_E(A) as an output. It is 1.346 at A = 4, 1.088 at 12, 1.041 at 16 and 0.966 at 40, a fall of 1.39 over A = 4..40. That is close to the required flux decline of 1.449 over A = 3..41. If the FH-link kappa is read against a Coulomb-type strength, part of its A-dependence may be the discreteness of the charge distribution rather than a flux law. A preregistered comparison of kappa(A) against 1/c_E(A) would test that. It is not run: it is research, and it needs the owner's go.

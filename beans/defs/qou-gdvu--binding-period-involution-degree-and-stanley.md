@@ -2,7 +2,7 @@
 # qou-gdvu
 $schema: bean/1.0.0
 title: 'Formalise the binding-period involution statistic: Stanley citation, degree n²−H_min(n), small-n values'
-status: todo
+status: scrapped
 type: task
 parent: qou-rtxm
 priority: normal
@@ -31,3 +31,7 @@ Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+
+## 2026-12-15 — scrapped (owner card, round 3 slice 01, tapped "B. Scrap 5 cited, keep 8 gaps")
+The result block already cites its proof from the literature. Under the three-status rule (proved, conjecture with beans, or citation), the citation is a complete status, so a Lean formalisation is optional. Nothing is deleted, and the block and its citation stay as they are. Reopen this bean if a Lean version is wanted later.

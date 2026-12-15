@@ -39,3 +39,6 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## 2026-12-15 — re-checked on main 13a638a0c2 (binding hand-off, thread "Probe lattice stiffness and anisotropy")
+The corpus has picked a row of the decision table: def:strand-twist-datum (appendix-standard-model/strand-twist-datum.md) defines t as "an independent label on β, not the twist the ambient ribbon structure already carries", and the remark says it "is not a reading of the ribbon structure". That is the free/independent row: Calugareanu-White-Fuller does not collapse T(t) into the writhe, but T(t) is then a free label, so the fit risk recorded under TwistBatteryVacuity is the live question. What remains open is not which framing, but whether a free integer label per strand can carry charge without selection. That is a math and content call for the owner, so this stays todo. Related: qou-kl39.
