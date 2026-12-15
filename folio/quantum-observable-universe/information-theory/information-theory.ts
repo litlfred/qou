@@ -61,6 +61,7 @@ export default chapter({
         "information-bandwidth",
         "information-bandwidth-remark",
         "speed-of-light-regimes-lieb-robinson",
+        "affine-causal-cone-figure",
         "braid-boost-inertial-equivalence",
         "braid-rest-energy",
         "braid-rest-energy-proof",

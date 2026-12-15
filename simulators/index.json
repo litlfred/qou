@@ -5,6 +5,37 @@
   "docs": "simulators/README.md",
   "simulators": [
     {
+      "ref": "sim:affine-causal-cone",
+      "title": "Causal cone of the $f_q$ iteration",
+      "page": "simulators/affine_causal_cone.html",
+      "block": "folio/quantum-observable-universe/information-theory/affine-causal-cone-sim.ts",
+      "uses": [
+        "def:information-speed-of-light",
+        "ex:q-connection"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "$q = 3/2, 2, 3$ ($c_q = 2, 1, 1/2$)",
+          "params": {
+            "qs": "3/2,2,3",
+            "fibres": 8,
+            "ticks": 6
+          }
+        }
+      ],
+      "url": "simulators/affine_causal_cone.html?qs=3%2F2%2C2%2C3&fibres=8&ticks=6",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/affine_causal_cone/affine_causal_cone.py"
+      ]
+    },
+    {
       "ref": "sim:beta-decay-braid",
       "title": "Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices",
       "page": "simulators/beta_decay_braid.html",
@@ -456,6 +487,37 @@
         "computations/ame-2020-binding-energies.witness.json"
       ],
       "mirrors": []
+    },
+    {
+      "ref": "sim:lrd-throat",
+      "title": "Little red dot throat (conditional schematic)",
+      "page": "simulators/lrd_throat.html",
+      "block": "folio/quantum-observable-universe/predicted-spectra/lrd-throat-sim.ts",
+      "uses": [
+        "conj:three-phase-balmer-cutoff",
+        "thm:gabriels-horn-differential-redshift"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Horn to depth $8$ with the three bands",
+          "params": {
+            "X": 8,
+            "mouth": "2",
+            "throat": "7/2"
+          }
+        }
+      ],
+      "url": "simulators/lrd_throat.html?X=8&mouth=2&throat=7%2F2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/lrd_throat/lrd_throat.py"
+      ]
     },
     {
       "ref": "sim:multi-level-jet-sum",
