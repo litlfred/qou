@@ -373,3 +373,7 @@ No change. The latest note above points at batch PR #8187 (closed), which was cl
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P3-related: P3 (PR #14569) derives the cusp holonomy/shape from the gluing data; the index-blindness claim is about the algebraic seed, not touched. Stays open.

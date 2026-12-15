@@ -75,3 +75,7 @@ No status change; the conjecture for `J_N(W)` itself is open. On `main`: inner-s
 
 ## 2026-11-23 — WS4 Consolidation Update (PR #9200)
 - Consolidated PL knot topology Part A (`#9072`) + Stage-2 general-position corner perturbation / `Δ`-equivalence (`QOU/MathlibExt/PLDeltaEquiv.lean`, `#9114` / `#8902`, 139 theorems, 0 `sorryAx`) in Ready PR https://github.com/litlfred/qou/pull/9200 (`fed262388bc`). Conjecture remains open.
+
+
+## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5-generalisation: Whitehead complement is an ideal octahedron; once P5 lands for 4_1 and 5_2 the same pipeline applies to other ideal gluings. Not in current scope; stays open.

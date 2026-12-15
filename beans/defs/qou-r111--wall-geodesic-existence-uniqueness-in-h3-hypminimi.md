@@ -31,3 +31,7 @@ No change; geodesic existence/uniqueness in H³ is a Mathlib-scale gap. The late
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+library-adjacent: Geodesic existence/uniqueness in H3 uses the same upper-half-space model (Core PoincareDistanceInvariant, PR #14576) but is not a P1-P5 milestone. Candidate follow-up; stays open.

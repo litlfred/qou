@@ -30,3 +30,7 @@ Untouched by design: algebraic independence of the volumes is an open problem (B
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.
+
+
+## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5-partial: P5 gives Vol of the glued manifold from its own ideal triangulation (IdealPoincarePolyhedron discharged); independence of the triangulation needs Mostow rigidity, not in the library plan. Stays open.

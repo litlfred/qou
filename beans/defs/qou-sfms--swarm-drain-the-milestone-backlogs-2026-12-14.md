@@ -124,3 +124,6 @@ Reconciled on main 1292118838: 8 completed with evidence (qou-uq5x, qou-buxs, qo
 
 ## 2026-12-15T12:04Z — lean-foundations batch (274), progress
 Reconciling against main 129211883 by block lean.ref resolution and commits naming each bean. Closed qou-2u26 (all 57 refs resolve; one dropped by owner card #13207). Re-measured qou-kfcl (38 → 27 duplicate FQNs; R_q collision gone). Chore PR folio-assistant-sci #305 for qou-hbox (false lean-docstring-honesty fail). Continuing.
+
+## 2026-12-15 — dilog/volume families mapped to the hyperbolic library (thread "Build a hyperbolic 3-space library in Lean")
+81 open beans (qou-r9ih 42, qou-n4nr 33, qou-yvgk 3, qou-tnz6/7/8 3). Closed as overtaken: 0 (no library milestone has merged yet; P1-P4 are PRs #14506, #14569, #14576, #14587). Mapped with a note: 6 (qou-cfxs P5-partial, qou-2szo P5-input, qou-tnz6 P5-family, qou-r75d P5-generalisation, qou-v57s P3-related, qou-r111 library-adjacent). Out of library scope, left as is: 75 (dilogarithm, Bloch group, quantum dilog, asymptotics). No new math. Table: /mnt/project-files/milestone-drain-2026-12-15/library-map-conjectures.tsv
