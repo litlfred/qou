@@ -66,7 +66,7 @@ from _precision import set_compute_dps  # noqa: E402
 # Raise dps BEFORE the mass-table decimal strings are lifted, not after:
 # mpmath's default is 15 dps, so `mp.mpf("<44 digits>")` would round on
 # construction and the ratios below would be float64 wearing a long decimal.
-set_compute_dps()
+set_compute_dps(85)
 
 sys.path.insert(0, str(Path(__file__).parent))
 # `codata_constants`, not `experimental_constants` (bean qou-5sg8). The latter's
@@ -293,6 +293,7 @@ def main():
                 if B_AME else None
             ),
             "wedderburn_terms": terms,
+            "weight_family": "markov_y_lambda_convention_D",
             "comparison_label": ref_label,
         })
 
