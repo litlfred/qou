@@ -1,6 +1,6 @@
-**Item 1: components.** The components of a closed braid are the cycles of its permutation. The generator $\sigma_1 \in B_2$ maps to the transposition $s = (0\,1)$ of $S_2$, so $\sigma_1^{\,n}$ maps to $s^n$. Since $s^2 = 1$, this is the identity when $n$ is even, giving two cycles, and $s$ itself when $n$ is odd, giving one.
+**Item 1: components.** The components of a closed braid are the cycles of its permutation \cite{lickorish1997}. The generator $\sigma_1 \in B_2$ maps to the transposition $s = (0\,1)$ of $S_2$, so $\sigma_1^{\,n}$ maps to $s^n$. Since $s^2 = 1$, this is the identity when $n$ is even, giving two cycles, and $s$ itself when $n$ is odd, giving one.
 
-**Item 2: the Conway polynomial.** At a crossing of $T(2,n+2)$, the skein triple consists of $L_+ = T(2,n+2)$, $L_- = T(2,n)$ (the crossing changed, after which a cancelling pair $\sigma_1 \sigma_1^{-1}$ is removed) and $L_0 = T(2,n+1)$ (the crossing smoothed, which deletes one letter of the word). The Conway skein relation $\nabla(L_+) - \nabla(L_-) = z\,\nabla(L_0)$ therefore gives
+**Item 2: the Conway polynomial.** At a crossing of $T(2,n+2)$, the skein triple consists of $L_+ = T(2,n+2)$, $L_- = T(2,n)$ (the crossing changed, after which a cancelling pair $\sigma_1 \sigma_1^{-1}$ is removed) and $L_0 = T(2,n+1)$ (the crossing smoothed, which deletes one letter of the word). The Conway polynomial is the link invariant with $\nabla(\text{unknot}) = 1$ and the skein relation $\nabla(L_+) - \nabla(L_-) = z\,\nabla(L_0)$, and it vanishes on split links \cite{lickorish1997}. The skein relation therefore gives
 
 $$
   \nabla_{n+2} = z\,\nabla_{n+1} + \nabla_n, \qquad \nabla_0 = 0, \quad \nabla_1 = 1,

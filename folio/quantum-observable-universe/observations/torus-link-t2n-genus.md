@@ -6,4 +6,4 @@
 
 *In particular $T(2,8)$ is a two-component link of Seifert genus $3$, with Euler characteristic $\chi = 2 - 8 = -6$ and $\mu = 2$ boundary components.*
 
-Items 1 and 2 and the Euler-characteristic count are computations in the braid group and in $\mathbb{Z}[z]$. The genus needs one classical fact from knot theory, the bound of the Conway polynomial by the size of a Seifert matrix \cite{lickorish1997}.
+Item 1 and the Euler-characteristic count are computations in the braid group and in the integers. Item 2 is a computation in $\mathbb{Z}[z]$ once the Conway skein relation and its normalisation are granted \cite{lickorish1997}. The genus needs in addition the bound of the Conway polynomial by the size of a Seifert matrix \cite{lickorish1997}.
