@@ -841,3 +841,5 @@ The four fabricated `PhiD4FConjecture` / `GeneralPhiD4FConjecture` instances are
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 2026-12-15 12:10Z drain manager, re-measured on main 129211883: 1 of 10 left: QOU/Observations/VacuumEpsilon.lean:41-44 (residual : ℝ, residual_eq_zero : residual = 0).
+
+- 2026-12-15 12:29Z (carriers thread, relayed): BLOCKED, the corpus has no Geom : Link → ℝ to type VacuumEpsilon's residual against.
