@@ -140,3 +140,26 @@ A second, stricter mark is a binding median below production's 0.56 %; it is not
 **Fail:** any band beyond ±15 MeV. That would mean the three shifts are not additive, or that a term outside
 volume, surface, Coulomb and symmetry carries the growth.
 Q_α and Q_β are reported and not scored.
+
+## Addendum 5: the β-valley diagnostic D2 (owner 18:23Z, "Fix Coulomb Z-slope first"; route card pending), pushed before it runs
+
+Corpus first: `docs/audits/2026-12-07-strong-outward-placement.md` and `…-strong-ground-state-coulomb.md` closed
+proton placement. No placement got below the uniform site-sum Coulomb, and the literature puts Coulomb polarisation at
+a few MeV in ²⁰⁸Pb. Both the ball and the site sum have the form Z(Z−1)·f(A), so the site sum's Z-slope at fixed A has
+the right shape and is about 16 % stronger. This diagnostic measures what moves the Q-values. It is diagnostic only:
+nothing is fitted and nothing feeds back.
+
+**D2**, on arms P, W, WX, WXF, over AME2020 nuclides with A ≥ 57 (non-estimated):
+1. **Valley.** For each A, Z₀ is the most bound isobar among the AME-listed ones, once for the model and once for AME.
+   Report the median signed ΔZ₀ = Z₀(model) − Z₀(AME) per band (57–150, 151–208, > 208).
+2. **Isobar steps.** For each adjacent pair (Z, Z+1) at fixed A, the step residual is
+   r = [B_m(Z+1) − B_m(Z)] − [B_AME(Z+1) − B_AME(Z)]. Split the model step into its Coulomb, symmetry and other parts.
+   Report the band medians of r and of each part.
+
+**Predictions.**
+* P: |median ΔZ₀| ≤ 0.5 in every band.
+* WX: median ΔZ₀ between −3.5 and −1.5 in the heavy bands (too few protons). The β-valley estimate gives
+  a_c/a_sym × 1.16 → ΔZ₀ ≈ −2.8 for A = 208, and the Slater exchange reduces it.
+* The WX − P change in the median step residual is carried by the Coulomb part to at least 80 %.
+* If these hold, the Q_β loss is the Coulomb-to-symmetry balance, and the next derivation is the symmetry stiffness,
+  not placement.
