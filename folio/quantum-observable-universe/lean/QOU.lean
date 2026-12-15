@@ -372,6 +372,8 @@ import MathlibExt.CombinatorialMapEuler
 import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ContactForms
+import MathlibExt.MultilinearBundleCore
+import MathlibExt.ReebVector
 import MathlibExt.Core
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
@@ -3486,7 +3488,10 @@ import QOU.Transcendental.MathlibExt.LocalCocycleGenerated
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport
 import QOU.Transcendental.MathlibExt.MahlerJensen
 import QOU.Transcendental.MathlibExt.ManifoldForms
+import QOU.Transcendental.MathlibExt.ManifoldFormBundle
 import QOU.Transcendental.MathlibExt.ManifoldFormsPullback
+import QOU.Transcendental.MathlibExt.ContactManifold
+import QOU.Transcendental.MathlibExt.ContactManifoldR3
 import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
 import QOU.Transcendental.MathlibExt.MultipleZetaSum
 import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
