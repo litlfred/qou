@@ -51,8 +51,8 @@ _COMP = _HERE.parent
 for _p in (str(_COMP), str(_HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from _li_2_q_util import load_q_50dps  # noqa: E402
-from substrate._precision import set_compute_dps  # noqa: E402
+from substrate.q_parameter import q_at  # noqa: E402
+from substrate._precision import set_compute_dps, fmt  # noqa: E402
 from substrate.experimental_constants import M_E_MEV  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 from b4_1four_complete_graph_writhe_signs import (  # noqa: E402
@@ -60,7 +60,7 @@ from b4_1four_complete_graph_writhe_signs import (  # noqa: E402
     neg_log_det_I_plus_G,
 )
 
-set_compute_dps()
+set_compute_dps(85)
 
 COMP = str(_COMP)
 
@@ -71,7 +71,7 @@ B4_TARGET = mp.mpf("9.2431")   # connected 4-body cumulant (b4_value_cumulant_ta
 
 def main() -> int:
     t0 = time.monotonic()
-    q, qi, z = load_q_50dps()
+    q = q_at(85)
     m_e = mp.mpf(str(M_E_MEV))
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
     E0 = _qbeta_e0.order_zero_scaled(m_e, q)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
@@ -86,10 +86,10 @@ def main() -> int:
     B_det2 = E0 * (-mp.log(det2))
     B_lin = 5 * g                           # the landed linear law
     q1 = {
-        "g_reeb": mp.nstr(g, 12),
-        "det_I_plus_G2_(1-g^2)": mp.nstr(det2, 10),
-        "B_det_form_MeV_E0*(-ln det)": mp.nstr(B_det2, 8),
-        "B_linear_5g_MeV_(landed law)": mp.nstr(B_lin, 8),
+        "g_reeb": fmt(g),
+        "det_I_plus_G2_(1-g^2)": fmt(det2),
+        "B_det_form_MeV_E0*(-ln det)": fmt(B_det2),
+        "B_linear_5g_MeV_(landed law)": fmt(B_lin),
         "B_AME_2H_MeV": mp.nstr(AME_B_2H, 8),
         "err_det_form_pct": mp.nstr(100 * (B_det2 - AME_B_2H) / AME_B_2H, 5),
         "err_linear_5g_pct": mp.nstr(100 * (B_lin - AME_B_2H) / AME_B_2H, 5),
@@ -155,11 +155,11 @@ def main() -> int:
 
     result = {
         "constants": {
-            "q0": mp.nstr(q, 12),
-            "g_reeb": mp.nstr(g, 12),
-            "g_ceiling_1/sqrt5": mp.nstr(ceiling, 12),
-            "headroom_1-sqrt5*g": mp.nstr(headroom, 8),
-            "E0_MeV_m_e/(q(q-1))": mp.nstr(E0, 8),
+            "q0": fmt(q),
+            "g_reeb": fmt(g),
+            "g_ceiling_1/sqrt5": fmt(ceiling),
+            "headroom_1-sqrt5*g": fmt(headroom),
+            "E0_MeV_m_e/(q(q-1))": fmt(E0),
         },
         "q1_deuteron_reconciliation": q1,
         "q2_1four_enumeration_at_g_reeb": rows,
