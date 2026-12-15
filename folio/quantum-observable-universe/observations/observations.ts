@@ -197,6 +197,8 @@ export default chapter({
         "lepton-mass-rule-loop-form-proof",
         "lepton-connector-monodromy",
         "lepton-connector-monodromy-proof",
+        "generation-twist-trace",
+        "generation-twist-trace-proof",
         "rem-hbar-square-cone-jackson",
         "rem-cone-nonabelian-stokes",
       ],

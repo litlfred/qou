@@ -100,6 +100,7 @@ export default chapter({
             "hecke-algebra-from-braiding",
             "f-bor-borromean-observable",
             "proton-normaliser-kl-coordinate",
+            "proton-normaliser-colour-closure",
             "borromean-word-minimal",
             "borromean-character-fibre",
           ],
