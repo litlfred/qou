@@ -135,7 +135,7 @@ This is a 2$\times$2 matrix with polynomial entries in $q$.
 | $\beta^-$ decay | $\Delta_\beta = T_{\mathrm{mix}} - T_{nn}$ | $\mathfrak{d} \to \mathfrak{u}$ crossing change |
 | $\beta^+$ decay | $-\Delta_\beta = T_{\mathrm{mix}} - T_{pp}$ | $\mathfrak{u} \to \mathfrak{d}$ crossing change |
 | Photon absorption | $L_\gamma$, left multiplication on $H_3(q)$ | photon word appended |
-| Pair creation | $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$ | $\gamma\gamma \to e^- e^+$ ([Breit--Wheeler](#def:breit-wheeler-pair-production)) |
+| Pair creation | $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$ | $\gamma\gamma \to e^- e^+$ (Breit--Wheeler) |
 
 For beta decay, $\Delta_\beta$ is **universal**
 ([beta decay matrix](#prop:beta-decay-transfer-matrix)):

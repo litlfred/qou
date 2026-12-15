@@ -13,6 +13,7 @@ export default proposition({
   uses: [],
   proofs: ["prf:molien-weight-probability"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"the functionals $\\Phi_k = \\sum_{\\mathrm{depth}(\\lambda) = k} w_\\lambda(q)\\log|P_\\lambda|$ of [the curvature-rank residue functional](#conj:plancherel-term-7-formulation) sum over $k$\" The conjecture refers back to this proposition." },
     {
       kind: "status",
       date: "2026-12-11",

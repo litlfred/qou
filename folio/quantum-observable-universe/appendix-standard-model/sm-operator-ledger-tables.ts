@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:sm-operator-ledger-tables",
-  title: "Operator ledger tables: multi-indices, the four comparison regimes, Rows 28--36, and the structural correspondence",
+  title: "Operator ledger: multi-indices, the three structural laws, and the named terms of Rows 28--36",
   defines: [
     "gqou-index-ym",
     "gqou-index-psi",
@@ -25,15 +25,8 @@ export default prose({
   uses: [
     "tbl:intro-sm-26-parameters",
     "prop:qou-flat-d4-operator-exhaustion",
-    "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
-    "thm:qou-operator-exhaustion-vs-physics-sm",
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "prop:two-port-transfer-channel-calculus",
     "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
-    "rem:gqou-row-channel-dictionary",
-    "conj:physics-sm-completeness-against-qou",
-    "conj:physics-sm-infrared-completeness-branch",
-    "conj:physics-sm-infrared-incompleteness-branch",
     "prop:discrete-quantum-pressure",
     "prop:transfer-matrix-identities",
     "prop:kron-reduction",
@@ -41,24 +34,18 @@ export default prose({
     "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
     "prop:hypercharge-fermat-cubic",
-    "thm:type-b-muon-equipartition-discharge",
-    "thm:two-stage-weinberg-chiral-threshold-rg",
-    "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
     "prop:jucys-murphy-four-row-wigner-cusp",
-    "thm:post-landing-sm-class-discharges",
     "prose:intro-sm-completeness-synopsis",
   ],
   cites: [
-    "codata2022",
-    "pdg2024",
     "madelung1927",
     "bohm1952",
     "reshetikhin-turaev1990",
     "lohitsiri-tong2020-hypercharge-flt",
-    "minkowski1977",
     "babu-leung-pantaleone1993",
-    "antusch-drees-kersten-lindner-ratz2001",
-    "amaldi-deboer-furstenau1991",
+  ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Split for reading order (owner card 2026-12-14 23:42Z, \"Yes: moves, wording, ledger split\"; issue #14480): this block keeps the multi-indices, the three structural laws and the named-term definitions; the four-regime comparison, the Rows 28--36 table and the structural correspondence moved word for word to prose:sm-operator-comparison-tables at the end of sec:sm-open-problems. The forward links to thm:gqou-multiindex-transfer-and-quantum-pressure-unification, prop:qou-flat-d4-operator-exhaustion and prop:tetrahedral-drift-sweedler-mean-and-euler-operator became plain words; those blocks use the terms defined here." },
   ],
   tags: ["appendix", "standard-model", "operator-completeness", "transfer-matrix", "quantum-pressure"],
 });
