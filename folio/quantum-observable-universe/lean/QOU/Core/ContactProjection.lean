@@ -86,4 +86,40 @@ theorem contact_existsUnique_dq (hsq : ι ≫ ι = 0) (hC : ι ≫ θ + θ ≫ �
         D ≫ piV ι θ = d ≫ piV ι θ :=
   QExtDeriv.existsUnique_dq (piV_idem hsq hC)
 
+/-- **`prop:categorical-q-ext-deriv-exists`, both parts.** (i) For every
+`d : X → Y` and idempotent `π_V`, `d_q` satisfies `π_H ∘ d_q = q⁻¹ π_H ∘ d` and
+`π_V ∘ d_q = π_V ∘ d`. (ii) The contact case: for a contraction `ι` and wedge `θ`
+with `ι ∘ ι = 0` and the Cartan relation, `π_V = θ ∘ ι` is idempotent, so (i)
+holds for it with no idempotency hypothesis. -/
+theorem q_ext_deriv_exists :
+    (∀ (d : X ⟶ Y) (πV : Y ⟶ Y), πV ≫ πV = πV → ∀ qinv : R,
+      QExtDeriv.dq qinv d πV ≫ QExtDeriv.horiz πV = qinv • (d ≫ QExtDeriv.horiz πV) ∧
+        QExtDeriv.dq qinv d πV ≫ πV = d ≫ πV) ∧
+    (∀ ι θ : Y ⟶ Y, ι ≫ ι = 0 → ι ≫ θ + θ ≫ ι = 𝟙 Y →
+      piV ι θ ≫ piV ι θ = piV ι θ ∧
+        ∀ (d : X ⟶ Y) (qinv : R),
+          QExtDeriv.dq qinv d (piV ι θ) ≫ QExtDeriv.horiz (piV ι θ) =
+              qinv • (d ≫ QExtDeriv.horiz (piV ι θ)) ∧
+            QExtDeriv.dq qinv d (piV ι θ) ≫ piV ι θ = d ≫ piV ι θ) :=
+  ⟨fun _ _ h _ => QExtDeriv.dq_conditions h,
+   fun _ _ hsq hC => ⟨piV_idem hsq hC, fun d qinv => contact_dq_conditions hsq hC d qinv⟩⟩
+
+/-- **`prop:categorical-q-ext-deriv-unique`, both parts.** (i) For every
+`d : X → Y` and idempotent `π_V`, `d_q` is the unique `D` with
+`π_H ∘ D = q⁻¹ π_H ∘ d` and `π_V ∘ D = π_V ∘ d`. (ii) The contact case: for `ι`, `θ`
+with `ι ∘ ι = 0` and the Cartan relation, `π_V = θ ∘ ι` is idempotent and (i)
+holds for it with no idempotency hypothesis. -/
+theorem q_ext_deriv_unique :
+    (∀ (d : X ⟶ Y) (πV : Y ⟶ Y), πV ≫ πV = πV → ∀ qinv : R,
+      ∃! D : X ⟶ Y, D ≫ QExtDeriv.horiz πV = qinv • (d ≫ QExtDeriv.horiz πV) ∧
+        D ≫ πV = d ≫ πV) ∧
+    (∀ ι θ : Y ⟶ Y, ι ≫ ι = 0 → ι ≫ θ + θ ≫ ι = 𝟙 Y →
+      piV ι θ ≫ piV ι θ = piV ι θ ∧
+        ∀ (d : X ⟶ Y) (qinv : R),
+          ∃! D : X ⟶ Y,
+            D ≫ QExtDeriv.horiz (piV ι θ) = qinv • (d ≫ QExtDeriv.horiz (piV ι θ)) ∧
+              D ≫ piV ι θ = d ≫ piV ι θ) :=
+  ⟨fun _ _ h _ => QExtDeriv.existsUnique_dq h,
+   fun _ _ hsq hC => ⟨piV_idem hsq hC, fun d qinv => contact_existsUnique_dq hsq hC d qinv⟩⟩
+
 end QOU.ContactProjection
