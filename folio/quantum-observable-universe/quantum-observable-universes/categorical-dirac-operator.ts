@@ -10,6 +10,8 @@ export default definition({
   uses: [
     "def:categorical-connection",
     "def:odd-dirac-operator",
+    "def:categorical-module-connection",
+    "prop:module-connection-twist",
   ],
   defines: ["categorical-dirac-operator"],
   authorNotes: [

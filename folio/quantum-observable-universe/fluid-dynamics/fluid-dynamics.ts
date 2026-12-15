@@ -23,6 +23,8 @@ export default chapter({
         "brane-fluid",
         "madelung-fluid",
         "discrete-quantum-pressure",
+        "twisted-discrete-quantum-pressure",
+        "twisted-discrete-quantum-pressure-proof",
         "discrete-quantum-pressure-madelung-factor",
         "quantum-volume",
         "quantum-volume-remark",
