@@ -25,6 +25,12 @@ from certified_separated import f_sign  # noqa: E402
 
 OUT = HERE / "c2-points.jsonl"
 TARGET = F(1, 10 ** 12)          # width of the p bracket at which a point is final
+DYAD = 2 ** 46                   # trial points are kept short: any rational trial point is a valid test
+
+
+def short(x):
+    """A nearby rational with denominator 2^46 (keeps the exact LDL^T cheap; validity is unaffected)."""
+    return F(round(x * DYAD), DYAD)
 
 
 def grid():
@@ -60,7 +66,9 @@ def certify_point(R, guess):
         lo, hi = R / 2, R
         assert sign(R, lo) == +1 and sign(R, hi) == -1, R
     while hi - lo > TARGET:
-        m = (lo + hi) / 2
+        m = short((lo + hi) / 2)
+        if not lo < m < hi:
+            break
         s = sign(R, m)
         if s == +1:
             lo = m
@@ -82,7 +90,7 @@ def run_chunk(args):
             (R1, m1), (R2, m2) = hist[-2], hist[-1]
             pred = m2 + (m2 - m1) * (R - R2) / (R2 - R1)   # linear extrapolation, then verified
             w = abs(m2 - m1) * (R - R2) / (R2 - R1) / 50 + F(1, 10 ** 9)
-            guess = (pred - w, pred + w)
+            guess = (short(pred - w), short(pred + w))
         lo, hi = certify_point(R, guess)
         hist.append((R, (lo + hi) / 2))
         Ulo = -2 * hi * hi / (R * R) + 1 / R
