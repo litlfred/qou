@@ -15,3 +15,10 @@ Source: /mnt/project-files/polytope-three-particle-2026-11-29/report.md (filed 2
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Lean #10265 merged; exact rational LP (reading 3) and the four-particle case still open. Grouped under Theme G (geometry, spectra and owner calls).
+
+## 2026-12-15 exact rational LP landed (lattice-stiffness thread)
+
+Reading 3 is now in the repo: `computations/probes/three_particle_exact_lp/` (PR #14707, issue #14706),
+preregistered. All three pass rules hold: dual feasible on 1944 states with zero gap; g* = 18.5246380954…
+identical rational (and duals, basis) to the 2026-11-29 scratch run; ILP = 30 at (3,3,3;1,2) and (3,3,3;2,1).
+Float-free port. Still open: the physical reading, the 1.874093 threshold and the four-particle case.
