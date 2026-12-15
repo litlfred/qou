@@ -179,5 +179,35 @@ d1["single_term_scale"] = single
 d1["joint_scales"] = {t: 1 - k for t, k in zip(live, kall)}
 d1["joint_band_rms_after"] = band_rms(res_all)
 out["D1"] = d1
+# Addendum 5 (D2): beta valley and isobar steps, A >= 57, AME non-estimated nuclides only. Diagnostic only.
+by_a = defaultdict(dict)
+for a, d, z, n in rows:
+    if a >= 57:
+        bm = H["bmap"][(z, n)]
+        by_a[a][z] = (bm, bm - d, {k: mp.mpf(v) for k, v in H["parts"][(z, n)].items()})
+d2 = {"dZ0": {}, "step_residual": {}, "step_parts": {}}
+for b, (lo, hi) in bands.items():
+    dz, rs, parts = [], [], defaultdict(list)
+    for a in sorted(x for x in by_a if lo <= x <= hi):
+        iso = by_a[a]
+        if len(iso) < 3:
+            continue
+        zs = sorted(iso)
+        z_m = max(zs, key=lambda z: iso[z][0])  # most bound isobar in the model (finite set, exact)
+        z_e = max(zs, key=lambda z: iso[z][1])  # and in AME
+        dz.append(mp.mpf(z_m - z_e))
+        for z in zs:
+            if z + 1 in iso:
+                r = (iso[z + 1][0] - iso[z][0]) - (iso[z + 1][1] - iso[z][1])
+                rs.append(r)
+                pc = iso[z + 1][2]["coulomb"] - iso[z][2]["coulomb"]
+                ps = iso[z + 1][2]["sym"] - iso[z][2]["sym"]
+                parts["coulomb"].append(pc)
+                parts["sym"].append(ps)
+                parts["other"].append((iso[z + 1][0] - iso[z][0]) - pc - ps)
+    d2["dZ0"][b] = {"median": median(dz), "mean": mp.fsum(dz) / len(dz), "n_A": len(dz)}
+    d2["step_residual"][b] = {"median": median(rs), "n_steps": len(rs)}
+    d2["step_parts"][b] = {k: median(v) for k, v in parts.items()}
+out["D2"] = d2
 (HERE / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=lambda v: mp.nstr(v, 20)) + "\n")
 print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=lambda v: mp.nstr(v, 10)))

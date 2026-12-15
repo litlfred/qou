@@ -173,3 +173,40 @@ Witnesses `score-WX.json`, `score-WXF.json`. Base: production arm_4, with a_vol 
   nuclei matches production's fitted bulk at 0.51 %. The derived a_vol and a_surf are right, and the fitted pair was
   absorbing the ball Coulomb's error. The open piece is the Z-dependence of the site-sum Coulomb, which sets the
   Q-values.
+
+## 10. D2: the β valley and the isobar steps (addendum 5)
+
+Witnesses: the `D2` blocks of `score-{P,W,WX,WXF}.json`. A ≥ 57, AME non-estimated nuclides only.
+
+**Valley shift ΔZ₀ = Z₀(model) − Z₀(AME)**, median (mean):
+
+| Arm | 57–150 | 151–208 | > 208 |
+|---|---|---|---|
+| P | 0 (+0.17) | 0 (+0.41) | 0 (0.00) |
+| W | 0 (+0.14) | 0 (+0.41) | 0 (+0.02) |
+| WX | 0 (−0.49) | **−1 (−1.17)** | **−2 (−1.53)** |
+| WXF | 0 (−0.16) | −1 (−0.86) | −2 (−1.27) |
+
+**Isobar step residual r**, median MeV, with the model step's Coulomb and symmetry parts:
+
+| Arm | r: 57–150 / 151–208 / > 208 | Coulomb part | Symmetry part |
+|---|---|---|---|
+| P | +0.24 / +0.68 / +0.15 | −11.45 / −15.91 / −17.74 | +11.50 / +13.03 / +16.77 |
+| WX | −0.80 / −1.22 / −2.11 | −12.43 / −17.79 / −20.01 | +11.50 / +13.03 / +16.77 |
+| WXF | −0.42 / −0.81 / −1.67 | −12.43 / −17.79 / −20.01 | +11.88 / +13.40 / +17.22 |
+
+| Prediction | Outcome |
+|---|---|
+| P: \|median ΔZ₀\| ≤ 0.5 in every band | **held**: 0 in every band |
+| WX: heavy median ΔZ₀ in [−3.5, −1.5] | **split**: > 208 holds (−2); 151–208 misses (−1, mean −1.17) |
+| The WX − P step change is ≥ 80 % Coulomb | **held**: 95 %, 99 %, 100 % by band |
+
+**What this says.**
+* The derived a_vol and a_surf (W) leave the valley and the steps unchanged. All of the Q_β loss comes from the
+  stronger site-sum Coulomb, which steepens each isobar step by 1–2.3 MeV and moves the heavy valley down by 1–2 protons.
+* Production's valley is right only because two errors cancel. In the isobar refit of `bulk_terms_site_geometry`, the
+  ball Coulomb is 13.5 % too weak along isobars (κ_C = +0.135), and the site sum fixes that (κ_C = −0.02). The symmetry
+  term is about 10 % too weak in both (κ_S ≈ 0.10–0.11, and D1 asks for ×1.12).
+* F1 stiffens the symmetry step the right way, but supplies only 20–37 % of what the site-sum Coulomb needs.
+* **Next derivation:** the remaining symmetry stiffness, about +11 % on the step, for example the virial half that is
+  still a reading. Proton placement is not the lever.
