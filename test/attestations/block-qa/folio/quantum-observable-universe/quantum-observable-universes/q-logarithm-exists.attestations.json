@@ -214,6 +214,24 @@
         "severity": "major",
         "evidence": "q-logarithm-exists.lean:71-86: QLogarithm.exists_in_shuffle_hopf (H) [Nonempty H] : Nonempty (QLogarithm H) with log_q = one = arbitrary h, coprod _ = (h,h), counit _ = 0 -- unrelated to exp_q, power series or Jackson integers.",
         "notes": "The statement (unique compositional inverse log_q(1+y) in yR[[y]] of exp_q, two-sided, with explicit cubic coefficient) has no Lean counterpart; the ref proves inhabitation of an unconstrained record by a degenerate witness (the narrative proof itself admits this). Proposed fix: formalise over a CommRing with the coefficients e_n given (divided-power form, no 1/[n]!): existence/uniqueness of the compositional inverse of x + sum e_n x^n (Mathlib PowerSeries / substitution), two-sidedness, and the order-2/3 coefficients; until then restate as conjecture with a tracking bean. Note statement uses fractions (ring-first)."
+      },
+      {
+        "field_hash": {
+          "md": "1b7e02b89e42",
+          "ts": "a2e174de9338",
+          "lean": "d0d43eef6f1b"
+        },
+        "result": "pass",
+        "notes": "Lean log_exists_unique/log_exp/log_coeff_two_three/log_coeff_three_sub_naive state the .md's existence+uniqueness in yR[[y]], log(exp x)=x, the cubic coefficient and naive-series comparison in cleared ring-first form; E via coeff n E*[n]_q!=1 with symmetric qInt is a faithful encoding (cleared forms check against the displayed rational coefficient). Narrative follows the Lean: first-order step subst_add_sub_dvd, approximants, limit, uniqueness induction, two-sided inverse via associativity, coefficient comparison.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1063,6 +1081,26 @@
         "reviewed_sha": "b361aaa45382d8054712719f1e2a1290c382a216",
         "evidence": "Read the block aloud-style for noun-heavy chains that stall. Block is one-sentence existence proposition; sentences are speakable.",
         "notes": "Pass. Noted: 'Under the hypotheses securing $\\exp_q$' uses 'securing' where 'guaranteeing the existence of' is meant - the corpus token-substitution class. Provenance checked: the file appears with this wording in root commit 230cdd113 and no earlier revision exists in this clone, so no prior wording can be recovered from git here."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "1b7e02b89e42",
+          "ts": "a2e174de9338",
+          "lean": "d0d43eef6f1b"
+        },
+        "result": "pass",
+        "notes": "Compiles with no sorry (axioms propext, Classical.choice, Quot.sound); inverse is constructed coefficient by coefficient over an arbitrary commutative ring, no hypothesis assumes the conclusion.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ]
   }

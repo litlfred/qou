@@ -214,6 +214,24 @@
         "severity": "major",
         "evidence": "q-heat-equation-exists.lean:24-33: theorem QHeatEquation.exists_solution (S) [Nonempty S] : Nonempty (QHeatEquation S) := <u := 0, dt_u := 0, dq_u := 0, evolves := by simp>; QAnalysis.lean:45-53 QHeatEquation has dt_u and dq_u as FREE fields unrelated to u or any Delta_q, and no initial datum.",
         "notes": "Vacuous relative to the statement (existence with u(0)=u0 for a QOU slice, title also claims uniqueness): Lean exhibits the zero triple of an unconstrained record, no Delta_q, no initial data, no uniqueness; ground ring is R (real time), not ring-first. Narrative proof (formal exp(-t Delta_q) series / Peter-Weyl expansion) is not what the Lean proves. Proposed fix: either formalise u(t)=sum_n (-t)^n Delta_q^n u0 / n! (divided powers) in R[[t]] with u(0)=u0 and derivative = -Delta_q u for a given linear Delta_q, or narrow the statement to what is proved / restate as conjecture with a bean; drop 'uniqueness' from the title."
+      },
+      {
+        "field_hash": {
+          "md": "25cf24b4073b",
+          "ts": "6c5e19e91793",
+          "lean": "79faef330c93"
+        },
+        "result": "pass",
+        "notes": "exists_solution gives u_0 and the shift recursion with u_n=(-Delta)^n u0 over any commutative ring (divided powers as coefficient sequence with dpDeriv the shift, a faithful encoding); exists_solution_ordinary gives the V[[t]] form with n! c_n=(-Delta)^n u0 when n! are units, equivalent to the displayed series. Narrative explains exactly these two steps, including units of n+1 from (n+1)!.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -970,6 +988,26 @@
         "reviewed_sha": "b361aaa45382d8054712719f1e2a1290c382a216",
         "evidence": "Read the block aloud-style for noun-heavy chains that stall. Block is two-sentence existence proposition; sentences are speakable.",
         "notes": "No fix needed."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "25cf24b4073b",
+          "ts": "6c5e19e91793",
+          "lean": "79faef330c93"
+        },
+        "result": "pass",
+        "notes": "Compiles with no sorry (standard axioms); the solution property is checked, not assumed, and the ordinary form needs the unit-inverse recursion and the n! identity factorial_smul_coeff.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ]
   }
