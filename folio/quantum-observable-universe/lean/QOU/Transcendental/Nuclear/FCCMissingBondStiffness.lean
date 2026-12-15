@@ -17,21 +17,17 @@ namespace QOU.Nuclear.FCCMissingBondStiffness
 
 open Real intervalIntegral
 
-/-- `∫₀^{2π} cos² = π`. -/
-theorem integral_cos_sq_two_pi : ∫ x in (0 : ℝ)..(2 * π), cos x ^ 2 = π := by
-  rw [integral_cos_sq]; simp
-
-/-- `∫₀^{2π} cos⁴ = 3π/4`, cleared: `4 ∫ cos⁴ = 3π`. -/
-theorem integral_cos_four_two_pi : 4 * ∫ x in (0 : ℝ)..(2 * π), cos x ^ 4 = 3 * π := by
-  have h := integral_cos_pow (a := 0) (b := 2 * π) (n := 2)
-  norm_num at h
-  rw [h]; ring
-
 /-- **The circle integral of an even quartic in `cos`**, cleared of denominators:
 `8 ∫₀^{2π} (a₀ + a₂ cos² + a₄ cos⁴) = 2π (8a₀ + 4a₂ + 3a₄)`. -/
 theorem circle_quartic_integral (a₀ a₂ a₄ : ℝ) :
     8 * ∫ x in (0 : ℝ)..(2 * π), (a₀ + a₂ * cos x ^ 2 + a₄ * cos x ^ 4)
       = 2 * π * (8 * a₀ + 4 * a₂ + 3 * a₄) := by
+  have c2 : ∫ x in (0 : ℝ)..(2 * π), cos x ^ 2 = π := by
+    rw [integral_cos_sq]; simp
+  have h4 : 4 * ∫ x in (0 : ℝ)..(2 * π), cos x ^ 4 = 3 * π := by
+    have h := integral_cos_pow (a := 0) (b := 2 * π) (n := 2)
+    norm_num at h
+    rw [h]; ring
   have i2 : IntervalIntegrable (fun x => a₂ * cos x ^ 2) MeasureTheory.volume 0 (2 * π) :=
     (by fun_prop : Continuous fun x => a₂ * cos x ^ 2).intervalIntegrable _ _
   have i4 : IntervalIntegrable (fun x => a₄ * cos x ^ 4) MeasureTheory.volume 0 (2 * π) :=
@@ -39,8 +35,7 @@ theorem circle_quartic_integral (a₀ a₂ a₄ : ℝ) :
   have i0 : IntervalIntegrable (fun _ : ℝ => a₀) MeasureTheory.volume 0 (2 * π) :=
     _root_.intervalIntegrable_const
   rw [integral_add (i0.add i2) i4, integral_add i0 i2, integral_const_mul, integral_const_mul,
-    integral_const, integral_cos_sq_two_pi]
-  have h4 := integral_cos_four_two_pi
+    integral_const, c2]
   simp only [sub_zero, smul_eq_mul]
   linear_combination 2 * a₄ * h4
 

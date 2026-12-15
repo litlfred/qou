@@ -240,6 +240,15 @@ theorem stiffness_axes :
 theorem lebedev26_average : (240 * 2004 + 384 * 1419 + 216 * 1224 : ℤ) = 840 * 1536 := by
   norm_num
 
+/-- **The average is family-free.** The `P₄`-content term `e (1260 n² − 2100 S)` of
+`stiffness_closed_form`, divided by `n²` and averaged by Lebedev-26, vanishes for every `e`
+(cleared by `36`: the three classes have `(n, S) = (1, 1), (2, 2), (3, 3)`). So the orientation-
+averaged stiffness is `4/5` for every shape family, not only for Bohr–Wheeler's. -/
+theorem lebedev26_average_P4_free (e : R) :
+    240 * (e * (1260 * 1 - 2100 * 1)) * 36 + 384 * (e * (1260 * 4 - 2100 * 2)) * 9
+      + 216 * (e * (1260 * 9 - 2100 * 3)) * 4 = 0 := by
+  ring
+
 /-! ## 2. About the Wulff shape
 
 Integer data: generators `g` (the six axes, scaled by `√2`), the stretch derivative
