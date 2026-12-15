@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T12:05:53Z
+updated_at: 2026-12-15T12:09:33Z
 parent: qou-swrm
 ---
 
@@ -132,3 +132,5 @@ Reconciling against main 129211883 by block lean.ref resolution and commits nami
 Reconciled 30 un-noted rows against main 129211883: none completed or superseded on evidence (old batch PRs closed unmerged, models still on main); a dated note and a theme are on each. Themes: C Coulomb radius and shape (8), B bond saturation and surface (12), G geometry and owner calls (8), chores q5pf and 9gj9. Next: q5pf sampled audit (chore PR), then theme cards for the manager.
 
 12:40Z: q5pf done as audit PR #14598 (issue #14597): 40-site sample, D 13 / R 16 / L 11; CODATA-2018 alpha typed in 62 files. Lattice probe PR #14459 now carries the closed-form Wulff-limit comparison.
+
+12:10Z lean-foundations batch: 3 theme cards saved unposted (check clean) in milestone-drain-2026-12-15/batch-lean-foundations-cards; manager messaged. 4 beans completed, 2 noted. Chore PR: folio-assistant-sci #305. PR #14465 handed to merge steward.
