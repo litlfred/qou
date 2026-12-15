@@ -6,26 +6,31 @@ Owner card 2026-12-14 23:54Z, option *"Typed Prop + non-vacuity witness"* (row i
 [`…-wave-c2.md`](2026-12-15-typed-carriers-wave-c2.md).
 
 **Outcome: no carrier in this wave can yet be stated on corpus objects.** Every C3 carrier
-compares two things, and in each case at least one of them is not defined in Lean. Most of
-them are the Markov trace on `H_n(q)` or something built from it, which is an `opaque`
-signature in `HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean`. Writing a `def … : Prop` over
-caller parameters again would repeat the defect this card retires, so this wave records the
-missing object for each carrier and changes no Lean. That one definition (a concrete Ocneanu
-Markov trace on `IwahoriHeckeOfSn R q n`, with the Gröbner–Shirshov filtration `J^ℓ(q)`)
-would unblock five of the rows below.
+compares two things, and in each case at least one of them is not defined in Lean. Writing a
+`def … : Prop` over caller parameters again would repeat the defect this card retires, so this
+wave records the missing object for each carrier and changes no Lean.
+
+The Markov trace itself is **not** the gap. A concrete Ocneanu trace exists on main:
+`heckeMarkovTrace s h z` on `QOU.Hecke.IwahoriHecke K q n`
+(`mass-endomorphism/markov-trace-hecke-functional.lean`, cyclic and normalised, built on the
+tower trace `towerTr`). What is missing is (a) the Gröbner–Shirshov filtration `J^ℓ(q)` on that
+algebra, which every graded trace and residue below is defined through, and (b) a link from
+the `opaque` `markovTrace` on the other presentation, `IwahoriHeckeOfSn R q n`
+(`HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean`), to `heckeMarkovTrace`. The first five
+rows below wait on (a).
 
 ## Literature
 
 The Markov trace exists and is unique once normalised (Jones 1987; Ocneanu, in Freyd et al.
-1985; Wenzl 1988, the blocks' own citations). A Lean construction would follow Geck–Pfeiffer
-2000 (*Characters of finite Coxeter groups and Iwahori–Hecke algebras*), from the standard basis `T_w`, which needs the reduced-expression basis of
-`IwahoriHeckeOfSn` first.
+1985; Wenzl 1988, the blocks' own citations), and the corpus has it. The filtration is the
+blocks' own construction (`prop:graded-markov-trace-from-gs-filtration`); no external
+reference defines it.
 
 ## Carriers that cannot yet be stated on corpus objects
 
 | block | carrier | what must exist first |
 |---|---|---|
-| `conj:gs-graded-markov-trace-existence` | `GradedMarkovTraceExistence R q n`: already on the corpus algebra `IwahoriHeckeOfSn` | `markovTrace` is `opaque`; also the filtration `J^ℓ(q)`, without which the fields are deliberately weaker than the conjecture |
+| `conj:gs-graded-markov-trace-existence` | `GradedMarkovTraceExistence R q n`: already on the corpus algebra `IwahoriHeckeOfSn` | the filtration `J^ℓ(q)`; and the class names the `opaque` `markovTrace` on `IwahoriHeckeOfSn`, not the concrete `heckeMarkovTrace` on `QOU.Hecke.IwahoriHecke` |
 | `conj:gs-residue-at-root-existence` | `ResidueAtRoot R`: the projection part is proved on main (`QHabiro.instResidueAtRoot`, `BraidKnotOctonion/QHabiroCompletion.lean`) | the open part, `Φ_q · tr_{M,ℓ} ∈` Habiro ring, needs the graded trace `tr_{M,ℓ}` |
 | `conj:gs-spectral-decomposition-existence` | field `spectral_decomposition` of `GBResidueSpectralSum R` (all data caller-supplied) | the descended trace, the graded traces and the residues as definitions |
 | `conj:gs-archimedean-agreement-trace`, `conj:gs-archimedean-agreement-residue` | `archimedean_agreement habiroTraceEval gbMass ε` (caller reals) | the degree-48 Markov-normalised Habiro trace of the proton braid evaluated at `u₀`, and the Gröbner–Shirshov mass, as definitions |
