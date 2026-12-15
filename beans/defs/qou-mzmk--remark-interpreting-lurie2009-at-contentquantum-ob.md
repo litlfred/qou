@@ -1,13 +1,13 @@
 ---
 # qou-mzmk
 title: Remark interpreting [lurie2009] at folio/quantum-observable-universe/lean/QOU/Glossary.lean
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:34:24Z
-updated_at: 2026-12-15T01:37:30Z
+updated_at: 2026-12-15T02:23:41Z
 parent: qou-aqfj
 ---
 
@@ -20,3 +20,6 @@ Raised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-v
 
 
 2026-12-15: fixed in PR #14528 (head c1b68ec1, issue #14522), handed to merge steward; complete after merge.
+
+
+2026-12-15: done; PR #14528 merged.

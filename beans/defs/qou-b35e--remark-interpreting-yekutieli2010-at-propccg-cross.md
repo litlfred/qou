@@ -1,13 +1,13 @@
 ---
 # qou-b35e
 title: Remark interpreting [yekutieli2010] at prop:ccg-crossed-module-structure
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:34:40Z
-updated_at: 2026-12-15T01:37:29Z
+updated_at: 2026-12-15T02:23:40Z
 parent: qou-vva9
 ---
 
@@ -20,3 +20,6 @@ Raised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-v
 
 
 2026-12-15: fixed in PR #14528 (head c1b68ec1, issue #14522), handed to merge steward; complete after merge.
+
+
+2026-12-15: done; PR #14528 merged.

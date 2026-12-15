@@ -1,13 +1,13 @@
 ---
 # qou-8j99
 title: Remark interpreting [finster2022] at folio/quantum-observable-universe/observations/cfs-compari…
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:39Z
-updated_at: 2026-12-15T01:37:31Z
+updated_at: 2026-12-15T02:23:41Z
 parent: qou-vva9
 ---
 
@@ -25,3 +25,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 2026-12-15: fixed in PR #14528 (head c1b68ec1, issue #14522), handed to merge steward; complete after merge.
+
+
+2026-12-15: done; PR #14528 merged.
