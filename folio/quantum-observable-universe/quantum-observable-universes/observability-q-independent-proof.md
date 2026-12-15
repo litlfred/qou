@@ -1,4 +1,4 @@
-*Argument sketch.* The point is that a section $q$ touches only the differential layer, while observability is a condition on a morphism space of $\mathbf{C}$ that the differential never enters; so the condition cannot see which section is chosen.
+The point is that a section $q$ touches only the differential layer, while observability is a condition on a morphism space of $\mathbf{C}$ that the differential never enters; so the condition cannot see which section is chosen.
 
 The space $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$
 is computed in the category $\mathbf{C}$.  Over the

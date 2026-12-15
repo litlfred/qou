@@ -1,11 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:observability-q-independent",
-  renamedFrom: ["thm:observability-q-independent"],
+export default proposition({
+  label: "prop:observability-q-independent",
+  renamedFrom: ["thm:observability-q-independent", "conj:observability-q-independent"],
+  proofs: ["prf:observability-q-independent"],
+  lean: { ref: "qou:QOU.Core.ObservabilitySectionIndependent" },
   authorNotes: [
-    { kind: "note", date: "2026-12-08", body: "Open; tracked by bean qou-naj0 (prove or refute)." },
-    { kind: "caveat", date: "2026-12-08", body: "No Lean declaration states this conjecture. `QOU.FluidDynamics.observability_q_independent` models no category, no Ad(A) and no differential d_q: its q-independence holds by definition of a constant function and its observability is a structure field, so it is not referenced here." },
+    { kind: "status", date: "2026-12-15", body: "Proved and restated as a proposition (bean qou-naj0). Owner card tap 20:20:57Z 2026-12-15, verbatim option \"Do both\" on \"Should I make the two small fixes I found among the remaining unclaimed rows?\" (thread \"Derive conjectures from braid relations\"). Lean `QOU.ObservabilitySection.hom_eq`, `observable_iff`: the section labels a category whose morphism spaces are those of C, so the statement holds by construction; that is its whole content, as the block says." },
+    { kind: "caveat", date: "2026-12-08", body: "`QOU.FluidDynamics.observability_q_independent` models no category, no Ad(A) and no differential d_q: its q-independence holds by definition of a constant function and its observability is a structure field, so it is not referenced here." },
   ],
   title:
     "Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",

@@ -1,9 +1,8 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:observability-q-independent-sketch",
-  renamedFrom: ["prf:observability-q-independent"],
-  interprets: "conj:observability-q-independent",
-  title: "Argument sketch for the section-independence of observability",
-  uses: ["conj:observability-q-independent"],
+export default proof({
+  label: "prf:observability-q-independent",
+  renamedFrom: ["rem:observability-q-independent-sketch"],
+  title: "Proof that observability is independent of the aether section",
+  uses: ["prop:observability-q-independent"],
 });

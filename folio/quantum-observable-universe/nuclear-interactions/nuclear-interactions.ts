@@ -492,6 +492,8 @@ export default chapter({
         "nine-strand-conditional-discharge",
         "nine-strand-conditional-discharge-proof",
         "nine-strand-conditional-discharge-comparison",
+        "hecke-braid-generators-generate",
+        "hecke-braid-generators-generate-proof",
         "hecke-anyonic-substrate",
         "root-of-unity-mtc-truncation",
         "kazhdan-lusztig-classical-limit",
