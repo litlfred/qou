@@ -26,16 +26,21 @@ qou-jvua). This file builds the bundle and the sections.
 * `ManifoldForm.IsContMDiffForm n ω`: `ω` is `C^n` as a section of the bundle (Mathlib's
   `ContMDiff` into the total space); `ManifoldForm.toSection` turns such a form into a Mathlib
   `ContMDiffSection`.
+* **`IsSmoothForm.isContMDiffForm`**: a form whose chart representations are `C^n`
+  (`ManifoldForm.IsSmoothForm`, the smoothness `ManifoldForm.extDeriv` is proved for) is a `C^n`
+  section, on a boundaryless `C^n` manifold.
 * `smoothForms I M F k n`: the `C^n` forms are a `𝕜`-submodule of `ManifoldForm I M F k`; its proofs
   are Mathlib's section arithmetic (`ContMDiffSection` is a module).
 
-Archimedean step: none (definitions only; the one analytic input, smoothness of the coordinate
-changes, is `VectorBundleCore.contDiff_compContinuousLinearMapL_diag` in `MathlibExt`).
+Archimedean step: T3 `IsSmoothForm.isContMDiffForm`   chartwise `C^n` forms are `C^n` sections
+(geometric step: the tangent-bundle coordinate change is the derivative of the inverse chart).
 
 ## What is NOT built
 
-* The comparison with the chartwise `IsSmoothForm` (that a `C^n` section has `C^n` chart
-  representations, and conversely), hence `d` as a map of smooth sections `C^{n+1} → C^n`.
+* The converse of `IsSmoothForm.isContMDiffForm` (a `C^n` section has `C^n` chart
+  representations): it needs smoothness to descend from multilinear to alternating maps (a closed
+  subspace), which Mathlib does not have. So `d` maps `IsSmoothForm` `C^{n+1}` forms to `C^n`
+  sections (`IsSmoothForm.extDeriv` then this theorem), but not yet sections to sections.
 * The alternating sub-bundle as a bundle in its own right (its model fibre is a closed subspace
   of the multilinear one; Mathlib has no lemma that smoothness descends to a closed subspace).
 * Wedge, integration, Stokes on sections; manifolds with boundary are allowed here, but `d` in
@@ -77,6 +82,36 @@ def toSection {n : WithTop ℕ∞} (ω : ManifoldForm I M F k) (hω : ω.IsContM
     ContMDiffSection I (ContinuousMultilinearMap 𝕜 (fun _ : Fin k ↦ E) F) n
       (formCore I M F k).Fiber :=
   ⟨ω.toTensor, hω⟩
+
+/-- **A form with `C^n` chart representations is a `C^n` section** of the `k`-tensor bundle
+(boundaryless `C^n` manifold). In the trivialisation at `x₀`, the section is
+`y ↦ (ω.inChart x₀) (φ y)` read as a multilinear map, `φ = extChartAt I x₀`: the tangent-bundle
+coordinate change `achart x₀ → achart y` at `y` is the derivative of `φ⁻¹` at `φ y`
+(`TangentBundle.symmL_trivializationAt`, `TangentBundle.symmL_trivializationAt_eq_core`). -/
+theorem IsSmoothForm.isContMDiffForm [I.Boundaryless] {n : WithTop ℕ∞} [IsManifold I n M]
+    {ω : ManifoldForm I M F k} (h : ω.IsSmoothForm n) : ω.IsContMDiffForm n := by
+  intro x₀
+  rw [contMDiffAt_section]
+  have hG : ContDiffAt 𝕜 n (fun z ↦ (ω.inChart x₀ z).toContinuousMultilinearMap)
+      (extChartAt I x₀ x₀) :=
+    ((ContinuousAlternatingMap.toContinuousMultilinearMapLI (𝕜 := 𝕜) (E := E) (F := F)
+      (ι := Fin k)).contDiff.comp_contDiffOn (h x₀)).contDiffAt
+      ((isOpen_extChartAt_target x₀).mem_nhds (mem_extChartAt_target x₀))
+  refine (hG.contMDiffAt.comp x₀ contMDiffAt_extChartAt).congr_of_eventuallyEq ?_
+  filter_upwards [extChartAt_source_mem_nhds (I := I) x₀] with y hy
+  have hy' : y ∈ (chartAt H x₀).source := by rwa [← extChartAt_source (I := I)]
+  have hT : (tangentBundleCore I M).coordChange (achart H x₀) (achart H y) y =
+      mfderiv 𝓘(𝕜, E) I (extChartAt I x₀).symm (extChartAt I x₀ y) := by
+    rw [← TangentBundle.symmL_trivializationAt_eq_core hy', TangentBundle.symmL_trivializationAt hy',
+      mfderivWithin_range_eq]
+  ext v
+  simp only [Function.comp_apply, VectorBundleCore.trivializationAt, toTensor, inChart,
+    ContinuousAlternatingMap.coe_toContinuousMultilinearMap]
+  change ω y (fun t ↦ (tangentBundleCore I M).coordChange (achart H x₀) (achart H y) y (v t)) =
+    ω ((extChartAt I x₀).symm (extChartAt I x₀ y))
+      ((mfderiv 𝓘(𝕜, E) I (extChartAt I x₀).symm (extChartAt I x₀ y)) ∘ v)
+  rw [hT, (extChartAt I x₀).left_inv hy]
+  rfl
 
 end ManifoldForm
 
