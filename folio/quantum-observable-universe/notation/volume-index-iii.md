@@ -22,7 +22,7 @@ This volume covers [Bring's Surface](#chap:brings-surface). It has 17 definition
 | [def:quaternionic-spectral-resolvents](#def:quaternionic-spectral-resolvents) | Quaternionic spectral resolvents | Bring's Surface | [`QOU.StandardModel.QuaternionicSpectralResolvents`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.QuaternionicSpectralResolvents) |
 | [def:bring-cone-tetraplectic-structure](#def:bring-cone-tetraplectic-structure) | Tetraplectic structure on the affine cone $C(\mathcal{B})$ over Bring's curve | Bring's Surface | [`QOU.Tetraplectic.BringCone`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.BringCone/QOU.Tetraplectic.BringCone) |
 | [def:q-reeb-flow-on-color-coords](#def:q-reeb-flow-on-color-coords) | The $q$-Reeb flow in color-sector coordinates | Bring's Surface | [`QOU.Core.QReebFlowOnColorCoords`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QReebFlowOnColorCoords) |
-| [def:hyperelliptic-quintic](#def:hyperelliptic-quintic) | The hyperelliptic quintic $\mathcal{X}_5 \colon y^2 = x^5 - 1$ | Bring's Surface | `QOU.BringsSurface.zeta5_residue_monodromy.HyperellipticQuintic` |
+| [def:hyperelliptic-quintic](#def:hyperelliptic-quintic) | The hyperelliptic quintic $\mathcal{X}_5 \colon y^2 = x^5 - 1$ | Bring's Surface | [`QOU.HyperellipticQuintic`](https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.HyperellipticQuintic/QOU.HyperellipticQuintic) |
 | [def:unit-particle-state](#def:unit-particle-state) | The unit particle state $\mathrm{Li}_q(z)$ | Bring's Surface | [`QOU.AlgebraicSubstrate.UnitParticleState`](https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.UnitParticleState/QOU.AlgebraicSubstrate.UnitParticleState) |
 
 #### Notation

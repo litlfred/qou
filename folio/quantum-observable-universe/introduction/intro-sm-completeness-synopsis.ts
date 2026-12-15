@@ -23,7 +23,7 @@ export default prose({
     "conj:sm-colour-stabilizer-action",
     "conj:strong-cp-nearest-neighbor-su3-coupling",
     "prop:hypercharge-fermat-cubic",
-    "prose:sm-operator-ledger-tables",
+    "prose:sm-operator-comparison-tables",
   ],
   tags: [
     "introduction",

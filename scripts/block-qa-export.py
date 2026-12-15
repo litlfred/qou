@@ -43,6 +43,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+import block_qa_store  # noqa: E402
 OUT = ROOT / "test" / "results" / "block-qa"
 ORDER = {"fail": 0, "warn": 1, "unknown": 2, "pass": 3, "n/a": 4}
 
@@ -79,16 +81,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--summary", action="store_true")
     a = ap.parse_args()
-    files = subprocess.run(["git", "ls-files", "folio/**/*.qa.json"], cwd=ROOT,
-                           capture_output=True, text=True, check=True).stdout.split()
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     crit = collections.defaultdict(lambda: collections.Counter())
     index, blocks = {}, {}
-    for f in files:
-        try:
-            d = json.load(open(ROOT / f, encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
+    # Story C4: each block's record from the attestation store plus the derived
+    # report (scripts/lib/block_qa_store.py), not the in-tree sidecar.
+    for br, d in block_qa_store.iter_blocks("folio", ROOT):
+        f = f"{br}.qa.json"
         label = d.get("label") or f
         rows, bc = {}, collections.Counter()
         for c, entries in (d.get("criteria") or {}).items():

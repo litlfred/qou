@@ -928,14 +928,54 @@ function fileHeadAliases(decls: Decl[]): Map<string, string> {
   return out;
 }
 
+/**
+ * Class names bound by an ANONYMOUS instance binder `[C …]` (no `name :`).
+ *
+ * With no binder name there is nothing to project through, so the proof writes
+ * the projection as `C.field` instead of `ctx.field`, and every pattern above
+ * (all keyed on a lowercase binder variable) misses it. Bean `qou-1ccx`: the
+ * Python rule-2 audit was taught this shape in PR #8919; this is the same
+ * teaching for the TS audit. The key is the class's last name component, so
+ * `[QOU.Foo.HasClaim X]` and `HasClaim.claim` meet.
+ */
+function anonymousInstanceClasses(sig: string): Set<string> {
+  const out = new Set<string>();
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < sig.length; i++) {
+    const c = sig[i];
+    if (c === "[" ) {
+      if (depth === 0) start = i;
+      depth++;
+    } else if (c === "]") {
+      depth--;
+      if (depth === 0 && start >= 0) {
+        const inner = sig.slice(start + 1, i).trim();
+        // A named binder has a depth-0 `name :`; an anonymous one starts with the class.
+        if (!/^[a-z_][\w']*\s*:/.test(inner)) {
+          const m = inner.match(/^([A-Za-z_][\w'.]*)/);
+          if (m) out.add(m[1].split(".").pop()!);
+        }
+        start = -1;
+      }
+    }
+  }
+  return out;
+}
+
+/** `C.field` / `by exact C.field`, where `C` (possibly namespaced) starts with a capital. */
+const ANON_PROJECTION_BODY =
+  /^(?:by\s+exact\s+)?((?:[A-Za-z_][\w']*\.)*[A-Z][\w']*)\.([A-Za-z_][\w']*)\s*$/;
+
 function projectionTypeMatchesConclusion(
   d: Decl,
   carriers: Map<string, Decl>,
   variable: string,
   fields: string[],
   aliases: Map<string, string>,
+  carrierOverride?: string,
 ): boolean {
-  const carrierName = binderCarriers(d.sig).get(variable);
+  const carrierName = carrierOverride ?? binderCarriers(d.sig).get(variable);
   if (!carrierName) return false;
   const carrier = carriers.get(carrierName);
   if (!carrier) return false; // declared in another file — stay conservative
@@ -964,7 +1004,12 @@ function projectionTypeMatchesConclusion(
   };
   const concl = conclusionTypeAscription(d.sig);
   if (!concl) return false;
-  const nc = ws(concl.replace(new RegExp(`\\b${variable}\\.`, "g"), ""));
+  const nc = ws(
+    concl.replace(
+      new RegExp(`\\b${variable.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.`, "g"),
+      "",
+    ),
+  );
   if (types.length === 1) return ws(types[0]!) === nc;
   // A tuple splits a conjunction across one field per conjunct.
   const bare = ws(types.join(" ∧ "));
@@ -1011,7 +1056,27 @@ function detectSelfAssuming(
     pat = "applied-tuple-projection";
     field = body.match(/\.([A-Za-z_][\w']*)/)?.[1];
   }
-  if (!pat) return undefined;
+  if (!pat) {
+    // qou-1ccx: anonymous instance binder `[HasClaim X]` proved by
+    // `HasClaim.claim`. Reported only on a character-exact type match of the
+    // field against the conclusion (the under-count rule), and EXEMPT like the
+    // other type-matched route, so it enters the review ledger as needs-agent
+    // without turning the gate red in the commit that finds it.
+    const am = body.match(ANON_PROJECTION_BODY);
+    if (!am) return undefined;
+    const cls = am[1].split(".").pop()!;
+    if (!anonymousInstanceClasses(d.sig).has(cls)) return undefined;
+    if (!projectionTypeMatchesConclusion(d, carriers, am[1], [am[2]], aliases, cls))
+      return undefined;
+    const h = mk(d, "proof-no-self-assuming-projection", "anonymous-binder-projection", true);
+    h.exempt_reason =
+      "type-matched projection through an anonymous instance binder (qou-1ccx; tracked, triage pending)";
+    h.detail =
+      `the proof is \`${am[1]}.${am[2]}\`, a field of the anonymous instance ` +
+      `binder \`[${cls} …]\` whose declared type is character-identical to the ` +
+      "conclusion — the theorem returns its own claim.";
+    return h;
+  }
   if (
     pat !== "tuple-projection" &&
     pat !== "applied-tuple-projection" &&

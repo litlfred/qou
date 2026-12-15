@@ -1,0 +1,230 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.433Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.475Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.516Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "One spaced em-dash pair in 700 chars, a true parenthetical carrying the measured ratios."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.557Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "No triples."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.600Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "Ends on a technical scope statement about the carried parameters r and c."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.642Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.684Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.724Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.766Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "\"super-exponential\" is hedged as \"observed\" and the numbers reproduce. I reimplemented w_std(k) = E_Planch[f^{lambda/(2,1)}] independently in pure Python (the corpus probe would not run here - no numpy) and got ratios 1.375, 1.855, 2.265, 2.281, 2.414, 2.620, 2.875 for k = 4..10, strictly increasing, so the block's \"(1.38 -> 2.88)\" is exact to the printed precision and the strictly-increasing claim holds over the checked range. The block is also correctly scoped as a conjecture with no fabricated Lean instance (authorNotes record k <= 10 verification only)."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:07:58.806Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "Reads aloud cleanly."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "0908d5c37c3f",
+          "lean_statement": "364816fab46e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:26.489Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.TowerGeometricLowerBound.tower_geometric_lower_bound proves wStd k = 0 for k<3, (1/30)(sqrt 2)^k <= wStd k for k>=3 and k!/(81 2^k) <= wStd k^2, with wStd = (sum_lambda (f^lambda)^2 f^{lambda/(2,1)})/k! built from genuine SYT and skew-SYT counts; sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "f19ab7dceb21",
+          "lean_statement": "aaf90de00037"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:10:27.839Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "tower_geometric_lower_bound: wStd k = 0 for k < 3; for every real r ≥ 0 with r² ≤ 2 and k ≥ 3, r^k ≤ 30·wStd k (r = √2 gives the block's (1/30)(√2)^k ≤ w_std(k) without forming Real.sqrt); and k!/(81·2^k) ≤ wStd k²."
+      }
+    ]
+  }
+}
