@@ -2235,6 +2235,557 @@
     "note": "ACCESS: Holt, Rinehart and Winston, Athena Series Selected Topics in Mathematics, translated by Michael Butler; owner-supplied PDF (23 pp text, 2026-12-06). Copyrighted translation: NOT placed in library/ (light ingest, owner 2026-12-04). UNVERIFIED: original German Einfuehrung in die Theorie der Gammafunktion (Teubner 1931). Source of the Bohr-Mollerup characterisation for the GammaMultiplication item; snapshot of the specific theorem only if a derivation relies on it."
   },
   {
+    "id": "arxiv-1805.06739v2.sec-022.1",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.10",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1949
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.11",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.12",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1803
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.13",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1925
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.14",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.15",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.16",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1809
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.17",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.18",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.19",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1919
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.2",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1964
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.20",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.21",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.22",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.23",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1808
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.24",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.25",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.26",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1964
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.27",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1806
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.28",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.29",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.3",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.30",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1978
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.31",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.32",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1934
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.33",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.34",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1805
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.35",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.36",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.37",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "URL": "http://math.ucr.edu/home/baez/ADE.htmlG"
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.38",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.39",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.4",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.40",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.41",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.42",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.43",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.44",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1806
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.45",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.46",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.47",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1952
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.48",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.5",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.6",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.7",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.8",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-022.9",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1961
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-front-matter.1",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1930
+        ]
+      ]
+    }
+  },
+  {
+    "id": "arxiv-1805.06739v2.sec-front-matter.2",
+    "type": "document",
+    "issued": {
+      "date-parts": [
+        [
+          1970
+        ]
+      ]
+    }
+  },
+  {
     "id": "asad2012",
     "type": "article-journal",
     "title": "Exact Evaluation of The Resistance in an Infinite Face-Centered Cubic Network",
@@ -42139,6 +42690,36 @@
     "note": "arXiv:nucl-th/0011057. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. C 63, 034005 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
   },
   {
+    "id": "mackenzie-moore-nicholas1962",
+    "type": "article-journal",
+    "title": "Bonds broken at atomically flat crystal surfaces—I: Face-centred and body-centred cubic crystals",
+    "author": [
+      {
+        "family": "Mackenzie",
+        "given": "J. K."
+      },
+      {
+        "family": "Moore",
+        "given": "A. J. W."
+      },
+      {
+        "family": "Nicholas",
+        "given": "J. F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1962
+        ]
+      ]
+    },
+    "container-title": "Journal of Physics and Chemistry of Solids",
+    "volume": "23",
+    "page": "185-196",
+    "note": "Broken-bond surface energy of FCC and BCC crystals as a function of the surface normal. Cited by QOU/Nuclear/FCCMissingBondStiffness.lean. Light ingest: citation only."
+  },
+  {
     "id": "madelung1927",
     "type": "article-journal",
     "title": "Quantentheorie in hydrodynamischer Form",
@@ -43240,6 +43821,27 @@
       ]
     },
     "note": "Lecture notes (78 pp), uploaded as a dvips PostScript 'lect.ps' (TeX output 2002-12-09). NO AUTHOR is printed in the file; the title matches P. Etingof's MIT lecture notes, an attribution by the ingesting agent that is not stated in the source and is unverified, so no author is recorded here. Steepest descent, Feynman calculus, matrix integrals, Euler characteristic of M_g, path integrals in QM, fermions. PDF library/lect-mathematical-ideas-notions-qft-2002/ (ps2pdf conversion; original lect.ps beside it)."
+  },
+  {
+    "id": "matheron1975",
+    "type": "book",
+    "title": "Random Sets and Integral Geometry",
+    "author": [
+      {
+        "family": "Matheron",
+        "given": "G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "publisher": "Wiley",
+    "publisher-place": "New York",
+    "note": "Set covariogram g(t) = vol(K ∩ (K + t)); its derivative at 0 in direction u is minus the projection area of K on u⊥. Cited by QOU/Nuclear/FCCMissingBondStiffness.lean. Light ingest: citation only."
   },
   {
     "id": "matsumoto1964",
@@ -53172,6 +53774,31 @@
     "page": "315-335",
     "DOI": "10.1007/BF02108331",
     "URL": "https://doi.org/10.1007/BF02108331"
+  },
+  {
+    "id": "schneider2014",
+    "type": "book",
+    "title": "Convex Bodies: The Brunn–Minkowski Theory",
+    "author": [
+      {
+        "family": "Schneider",
+        "given": "R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "volume": "151",
+    "DOI": "10.1017/CBO9781139003858",
+    "edition": "2",
+    "collection-title": "Encyclopedia of Mathematics and its Applications",
+    "publisher-place": "Cambridge",
+    "note": "Support functions, the planar area formula, zonotopes and projection bodies. Cited by QOU/Nuclear/FCCMissingBondStiffness.lean. Light ingest: citation only."
   },
   {
     "id": "schreiber-waldorf2013-nonabelian-gerbes",

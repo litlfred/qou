@@ -749,15 +749,15 @@
           "heading": false
         },
         {
-          "term": "icosahedron",
-          "heading": false
-        },
-        {
           "term": "polyhedra",
           "heading": false
         },
         {
           "term": "euler characteristic",
+          "heading": false
+        },
+        {
+          "term": "icosahedron",
           "heading": false
         },
         {
@@ -1307,8 +1307,8 @@
           "heading": false
         },
         {
-          "term": "quadratic form",
-          "heading": false
+          "term": "thurston",
+          "heading": true
         }
       ],
       "extract": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY space as one sheet of the “sphere” of radius i with respect to the quadratic form Q(X) = X2 1 + · · · + X2 n −X2 n+1 in Rn+1. The set Rn+1, equipped with this quadratic form and the associated inner product X · Y = n X i=1 X1Y1 −Xn+1Yn+1, is called En,1. First we will describe the geodesics on level sets Sr = {X : Q(X) = r2} of Q. Suppose that Xt is such a geodesic, with speed s =",

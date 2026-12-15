@@ -965,12 +965,12 @@
           "heading": true
         },
         {
-          "term": "construction",
-          "heading": true
-        },
-        {
           "term": "enforces",
           "heading": false
+        },
+        {
+          "term": "construction",
+          "heading": true
         },
         {
           "term": "pontryagin",

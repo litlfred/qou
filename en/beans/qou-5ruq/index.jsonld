@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5ruq--ppq-4-l2-relativistic-dirac-coulomb-breit-neutral.md"
   },
-  "dcterms:description": "Incorporate parameter-free relativistic Dirac-Coulomb-Breit atomic electron binding energies across `Z = 1..118` (`~0.7 MeV ≈ 3 ppm` at high `Z`) into the neutral atomic mass ledger alongside 3N Hecke cumulants (`qou-eptr`) and framing spin-orbit scale (`qou-frso`)."
+  "dcterms:description": "Incorporate parameter-free relativistic Dirac-Coulomb-Breit atomic electron binding energies across `Z = 1..118` (`~0.7 MeV ≈ 3 ppm` at high `Z`) into the neutral atomic mass ledger alongside 3N Hecke cumulants (`qou-eptr`) and framing spin-orbit scale (`qou-frso`).\n\n## 2026-12-15 — reconciled (milestone drain round 2, thread \"Probe lattice stiffness and anisotropy\")\nChecked against main 129211883. Status unchanged (todo). No implementation on main (no Dirac-Coulomb-Breit electron binding in computations/). Grouped under Theme G (geometry, spectra and owner calls)."
 }

@@ -651,11 +651,11 @@
           "heading": true
         },
         {
-          "term": "cartan matrix",
+          "term": "imaginary units",
           "heading": false
         },
         {
-          "term": "imaginary units",
+          "term": "cartan matrix",
           "heading": false
         },
         {
@@ -1163,8 +1163,8 @@
           "heading": false
         },
         {
-          "term": "fermions",
-          "heading": true
+          "term": "mathrm psl",
+          "heading": false
         }
       ],
       "extract": "In this section, we will present some ideas to uncover some explicit relations between fermions, given as hyperbolic knot complements, and number theory, notable quaternionic trace fields and algebraic K theory/Bloch group. However, we first need some definitions. A quaternion algebra over a field ${\\displaystyle F}$ is a four-dimensional central simple $F$-algebra. A quaternion algebra has a basis ${\\displaystyle",

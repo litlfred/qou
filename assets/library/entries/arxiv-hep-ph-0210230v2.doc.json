@@ -237,6 +237,10 @@
           "heading": false
         },
         {
+          "term": "lek",
+          "heading": false
+        },
+        {
           "term": "rev",
           "heading": false
         },
@@ -250,10 +254,6 @@
         },
         {
           "term": "mohapatra",
-          "heading": false
-        },
-        {
-          "term": "scheck",
           "heading": false
         }
       ],

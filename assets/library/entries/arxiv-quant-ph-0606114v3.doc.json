@@ -823,12 +823,12 @@
           "heading": false
         },
         {
-          "term": "quantum",
-          "heading": true
-        },
-        {
           "term": "ket",
           "heading": false
+        },
+        {
+          "term": "quantum",
+          "heading": true
         },
         {
           "term": "conjugate transpose",

@@ -8,9 +8,10 @@
   "dcterms:identifier": "qou-an4u",
   "dcterms:title": "PROVE(lean) queue (P3.HON)",
   "schema:additionalType": "feature",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-04T15:22:29Z",
-  "dcterms:modified": "2026-10-04T15:22:29Z",
+  "dcterms:modified": "2026-12-15T12:44:46Z",
   "dcterms:isPartOf": {
     "@id": "../qou-6qbv/",
     "dcterms:identifier": "qou-6qbv",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-an4u--provelean-queue-p3hon.md"
   },
-  "dcterms:description": "Groups the machine-generated 'PROVE(lean) queue' beans for P3.HON (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item."
+  "dcterms:description": "Groups the machine-generated 'PROVE(lean) queue' beans for P3.HON (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n\n## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')\nThe group has no child beans left (none under parent qou-an4u). Closed as an empty group.\n\nCorpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0."
 }

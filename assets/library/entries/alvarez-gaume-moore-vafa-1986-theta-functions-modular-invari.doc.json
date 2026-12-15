@@ -319,11 +319,11 @@
           "heading": false
         },
         {
-          "term": "spin structures",
+          "term": "riemann surface",
           "heading": false
         },
         {
-          "term": "riemann surface",
+          "term": "spin structures",
           "heading": false
         },
         {
@@ -760,11 +760,11 @@
           "heading": false
         },
         {
-          "term": "spin structures",
+          "term": "string amplitudes",
           "heading": false
         },
         {
-          "term": "string amplitudes",
+          "term": "spin structures",
           "heading": false
         },
         {
@@ -977,11 +977,11 @@
       "heading": true
     },
     {
-      "term": "spin bundle",
+      "term": "quillen holomorphic",
       "heading": false
     },
     {
-      "term": "quillen holomorphic",
+      "term": "spin bundle",
       "heading": false
     },
     {
@@ -989,12 +989,12 @@
       "heading": false
     },
     {
-      "term": "complex spin",
-      "heading": false
-    },
-    {
       "term": "theta functions",
       "heading": true
+    },
+    {
+      "term": "complex spin",
+      "heading": false
     },
     {
       "term": "dirac determinant",

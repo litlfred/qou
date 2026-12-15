@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:44:05Z",
-  "dcterms:modified": "2026-12-14T23:38:59Z",
+  "dcterms:modified": "2026-12-15T12:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../b9cj/",
     "dcterms:identifier": "b9cj",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5mbg--conjecture-conjch4-lp-dual-binding-prove-the-s4-sy.md"
   },
-  "dcterms:description": "Tracking bean for conj:ch4-lp-dual-binding (molecular-construction/ch4-lp-dual-binding). Open: the S4-symmetric strand ordering in H_26(q) minimises Phi_1 and the symmetry premium y_sym > 0. Conditional on conj:q-integer-mass-formula. Lean ref QOU.Observations.ch4_lp_dual_binding. Filed by qou-jaqj."
+  "dcterms:description": "Tracking bean for conj:ch4-lp-dual-binding (molecular-construction/ch4-lp-dual-binding). Open: the S4-symmetric strand ordering in H_26(q) minimises Phi_1 and the symmetry premium y_sym > 0. Conditional on conj:q-integer-mass-formula. Lean ref QOU.Observations.ch4_lp_dual_binding. Filed by qou-jaqj.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: mass, binding and molecule conjectures (card G2)."
 }

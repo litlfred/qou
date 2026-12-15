@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fcc-missing-bond-quadrupole-stiffness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fcc-missing-bond-quadrupole-stiffness",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fcc-missing-bond-quadrupole-stiffness",
+  "kind": "proposition",
+  "title": "Quadrupole stiffness of the FCC missing-bond surface: closed form about the ball, cusp at the Wulff shape",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bohr-wheeler-quadrupole-shape-factors"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fcc-missing-bond-quadrupole-stiffness"
+  ],
+  "cites": [
+    "references/matheron1975",
+    "references/schneider2014",
+    "references/mackenzie-moore-nicholas1962",
+    "references/bohr-wheeler1939"
+  ],
+  "tags": [
+    "liquid-drop",
+    "deformation",
+    "quadrupole",
+    "fcc",
+    "wulff-shape",
+    "anisotropy",
+    "stiffness"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form",
+  "text": "fcc-missing-bond-quadrupole-stiffness.md",
+  "leanSource": "fcc-missing-bond-quadrupole-stiffness.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fcc-missing-bond-quadrupole-stiffness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fcc-missing-bond-quadrupole-stiffness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fcc-missing-bond-quadrupole-stiffness</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fcc-missing-bond-quadrupole-stiffness">en/quantum-observable-universe/#prop:fcc-missing-bond-quadrupole-stiffness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Quadrupole stiffness of the FCC missing-bond surface: closed form about the ball, cusp at the Wulff shape.</strong> Let <code class="language-math math-inline">\Lambda</code> be the face-centred cubic lattice, with its twelve nearest-neighbour vectors <code class="language-math math-inline">\pm e</code> along the six axes <code class="language-math math-inline">d</code> (the unit vectors along <code class="language-math math-inline">(1, \pm 1, 0)</code>, <code class="language-math math-inline">(1, 0, \pm 1)</code>, <code class="language-math math-inline">(0, 1, \pm 1)</code>). For a bounded body <code class="language-math math-inline">\Omega</code>, let <code class="language-math math-inline">\langle M\rangle(\Omega)</code> be the number of missing bonds, that is, of pairs <code class="language-math math-inline">(x, e)</code> with <code class="language-math math-inline">x \in \Omega \cap (\Lambda + t)</code> and <code class="language-math math-inline">x + e \notin \Omega</code>, averaged over the offset <code class="language-math math-inline">t</code> in a cell of <code class="language-math math-inline">\Lambda</code>. Write <code class="language-math math-inline">P(\Omega, d)</code> for the area of the shadow of <code class="language-math math-inline">\Omega</code> on the plane <code class="language-math math-inline">d^{\perp}</code> and</p>
+<pre><code class="language-math math-display">F(\Omega) = \sum_{d} P(\Omega, d).</code></pre>
+<p>Assume the classical facts that (i) <code class="language-math math-inline">\langle M\rangle(\Omega) = \rho \sum_{e} \operatorname{vol}\bigl(\Omega \setminus (\Omega - e)\bigr)</code> with <code class="language-math math-inline">\rho</code> the site density, and (ii) for a smooth convex body of size <code class="language-math math-inline">R</code>, <code class="language-math math-inline">\operatorname{vol}(\Omega \setminus (\Omega - e)) = |e|\,P(\Omega, e/|e|) + O(|e|^3/R)</code> [@matheron1975], so that <code class="language-math math-inline">\langle M\rangle</code> is proportional to <code class="language-math math-inline">F</code> up to a relative error <code class="language-math math-inline">O(R^{-2})</code>; and (iii) the shadow of a body with support function <code class="language-math math-inline">h</code> on a plane has area <code class="language-math math-inline">\tfrac12\oint (h^2 - h_\theta^2)\,d\theta</code>, where a drop of radius <code class="language-math math-inline">R(1 + \varphi)</code> has <code class="language-math math-inline">h = R(1 + \varphi + \tfrac12 |\nabla\varphi|^2)</code> to second order [@schneider2014]. For item 3 assume also (iv) that the Wulff shape of the support function of a convex body is that body, so the Wulff shape of <code class="language-math math-inline">\sum_d |d\cdot\nu|</code> is the zonotope <code class="language-math math-inline">\sum_d[-d, d]</code>, and that the shadow of a zonotope with generators <code class="language-math math-inline">g_i</code> on the plane <code class="language-math math-inline">\hat v^{\perp}</code> has area <code class="language-math math-inline">\sum_{i&#x3C;j}|\det(g_i, g_j, \hat v)|</code> [@schneider2014]; and (v) that <code class="language-math math-inline">|a + b\alpha + O(\alpha^2)|</code> has one-sided slopes <code class="language-math math-inline">\pm\operatorname{sign}(a)\,b</code> at <code class="language-math math-inline">\alpha = 0</code> if <code class="language-math math-inline">a \neq 0</code> and <code class="language-math math-inline">|b|</code> on both sides if <code class="language-math math-inline">a = 0</code>. The function <code class="language-math math-inline">h(\nu) = \sum_d |d\cdot\nu|</code> is the broken-bond surface energy of the lattice [@mackenzie-moore-nicholas1962]. Let <code class="language-math math-inline">u</code> be a unit axis and <code class="language-math math-inline">K_4(u) = u_x^4 + u_y^4 + u_z^4 - \tfrac35</code>. Then:</p>
+<ol>
+<li>(About the ball.) For the drop</li>
+</ol>
+<pre><code class="language-math math-display">r(x) = R\Bigl(1 - \tfrac15\alpha^2 + \alpha P_2(u\cdot x) + \alpha^2\bigl(e_2 P_2(u\cdot x) + e_4 P_4(u\cdot x)\bigr)\Bigr),</code></pre>
+<p>whose volume is that of the ball to second order, <code class="language-math math-inline">F</code> has no term linear in <code class="language-math math-inline">\alpha</code> for any axis <code class="language-math math-inline">u</code>, and</p>
+<pre><code class="language-math math-display">F(\Omega_\alpha) = F(\Omega_0)\bigl(1 + \tfrac12\kappa(u)\,\alpha^2 + O(\alpha^3)\bigr), \qquad \kappa(u) = \frac45 + \frac{39 - 35e_4}{64}\,K_4(u).</code></pre>
+<ol start="2">
+<li>(The two standard families.) For the Bohr--Wheeler drop (<code class="language-math math-inline">e_2 = e_4 = 0</code>) [@bohr-wheeler1939], <code class="language-math math-inline">\kappa = \tfrac{167}{160}</code>, <code class="language-math math-inline">\tfrac{473}{640}</code>, <code class="language-math math-inline">\tfrac{51}{80}</code> along <code class="language-math math-inline">\langle 100\rangle</code>, <code class="language-math math-inline">\langle 110\rangle</code>, <code class="language-math math-inline">\langle 111\rangle</code>, so a body diagonal is the softest axis; and the average over axes by the Lebedev rule with 26 points gives <code class="language-math math-inline">\tfrac45</code>, the isotropic stiffness of Bohr and Wheeler, for every <code class="language-math math-inline">e_4</code>. For the volume-preserving spheroid, <code class="language-math math-inline">e_4 = \tfrac{27}{35}</code> and <code class="language-math math-inline">\kappa = \tfrac45 + \tfrac{3}{16}K_4(u)</code>. The stiffness is isotropic exactly when <code class="language-math math-inline">e_4 = \tfrac{39}{35}</code>.</li>
+<li>(About the Wulff shape.) By (iv) the Wulff shape of <code class="language-math math-inline">h</code> is the truncated octahedron <code class="language-math math-inline">W = \sum_d [-d, d]</code>. Let <code class="language-math math-inline">T_\alpha</code> stretch by <code class="language-math math-inline">e^{\alpha}</code> along <code class="language-math math-inline">u</code> and by <code class="language-math math-inline">e^{-\alpha/2}</code> across it. The first variation of <code class="language-math math-inline">F</code> at <code class="language-math math-inline">W</code> has no smooth part, and</li>
+</ol>
+<pre><code class="language-math math-display">F(T_\alpha W) = F(W)\bigl(1 + s(u)\,|\alpha| + O(\alpha^2)\bigr), \qquad s = \tfrac38,\ \tfrac14,\ \tfrac14 \text{ along } \langle 100\rangle,\ \langle 110\rangle,\ \langle 111\rangle .</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-missing-bond-quadrupole-stiffness.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-missing-bond-quadrupole-stiffness.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fcc-missing-bond-quadrupole-stiffness</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Quadrupole stiffness of the FCC missing-bond surface: closed form about the ball, cusp at the Wulff shape</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bohr-wheeler-quadrupole-shape-factors</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fcc-missing-bond-quadrupole-stiffness</dd>
+<dt>cites</dt><dd><ul><li>references/matheron1975</li><li>references/schneider2014</li><li>references/mackenzie-moore-nicholas1962</li><li>references/bohr-wheeler1939</li></ul></dd>
+<dt>tags</dt><dd><ul><li>liquid-drop</li><li>deformation</li><li>quadrupole</li><li>fcc</li><li>wulff-shape</li><li>anisotropy</li><li>stiffness</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form</dd>
+<dt>text</dt><dd>fcc-missing-bond-quadrupole-stiffness.md</dd>
+<dt>leanSource</dt><dd>fcc-missing-bond-quadrupole-stiffness.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

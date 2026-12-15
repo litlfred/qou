@@ -762,8 +762,8 @@
    "provenance": {
     "file": "computations/alpha-em-form-ladder.witness.json",
     "path": "data.ladder.muon.additive",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "0f0d5509e9e6"
+    "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+    "scriptHash": "b46a1ba4cd42"
    }
   },
   {
@@ -778,8 +778,8 @@
    "provenance": {
     "file": "computations/alpha-em-form-ladder.witness.json",
     "path": "data.ladder.muon.tree",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "0f0d5509e9e6"
+    "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+    "scriptHash": "b46a1ba4cd42"
    }
   },
   {
@@ -794,8 +794,8 @@
    "provenance": {
     "file": "computations/alpha-em-form-ladder.witness.json",
     "path": "data.ladder.muon.zero_mode",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "0f0d5509e9e6"
+    "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+    "scriptHash": "b46a1ba4cd42"
    }
   },
   {
@@ -1675,12 +1675,12 @@
     "folio/quantum-observable-universe/observations/mass-comparison-table.md"
    ],
    "formatted": "-55.28",
-   "value": "-55.2775193177461332718329966678189822123147575019493912814137",
+   "value": "-55.2775193177461332718329966678189822123147575019494326245623",
    "provenance": {
     "file": "computations/per-observable-100x-status.witness.json",
     "path": "data.qbeta_ruled_base.err_pct",
-    "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
-    "scriptHash": "a617eee58392"
+    "commitSha": "8c7bd0777c1cb2ff8bb3ee3a91c5da9b787fae84",
+    "scriptHash": "60b42527ad81"
    }
   },
   {
@@ -1691,12 +1691,12 @@
     "folio/quantum-observable-universe/observations/mass-comparison-table.md"
    ],
    "formatted": "0.4828",
-   "value": "0.482844357523662174962186509693064777538695492048793010539268",
+   "value": "0.482844357523662174962186509693064777538695492048792476250128",
    "provenance": {
     "file": "computations/per-observable-100x-status.witness.json",
     "path": "data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S",
-    "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
-    "scriptHash": "a617eee58392"
+    "commitSha": "8c7bd0777c1cb2ff8bb3ee3a91c5da9b787fae84",
+    "scriptHash": "60b42527ad81"
    }
   },
   {

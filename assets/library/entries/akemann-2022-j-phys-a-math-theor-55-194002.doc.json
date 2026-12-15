@@ -385,12 +385,12 @@
           "heading": false
         },
         {
-          "term": "airy",
-          "heading": true
-        },
-        {
           "term": "spacing distribution",
           "heading": false
+        },
+        {
+          "term": "airy",
+          "heading": true
         },
         {
           "term": "soft edge",

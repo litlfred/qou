@@ -559,12 +559,12 @@
           "heading": false
         },
         {
-          "term": "sum-to-unity",
-          "heading": false
-        },
-        {
           "term": "markov",
           "heading": true
+        },
+        {
+          "term": "sum-to-unity",
+          "heading": false
         },
         {
           "term": "toi",

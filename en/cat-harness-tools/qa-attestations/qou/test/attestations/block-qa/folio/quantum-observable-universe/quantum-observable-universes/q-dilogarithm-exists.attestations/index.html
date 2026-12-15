@@ -363,6 +363,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:42:03.859Z&quot;,
       &quot;reviewed_sha&quot;: &quot;bafe5a6303bbbad1885238259c71cb04603a87e8&quot;,
       &quot;notes&quot;: &quot;QDilogarithm.exists_of_addZeroClass proves Nonempty (QDilogarithm H) for AddZeroClass H by the all-zero record; the statement honestly claims only inhabitation (Class A2 disclosed: not the shuffle construction), the pentagon in the proof matches the Lean field, and the proof explains why the zero is needed.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;84b97997235e&quot;,
+        &quot;ts&quot;: &quot;9ee6a699fe49&quot;,
+        &quot;lean&quot;: &quot;8022d2b0b9a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;The .md states only inhabitation of QDilogarithm H over a carrier with a zero; exists_of_addZeroClass proves exactly Nonempty (QDilogarithm H) for AddZeroClass H, and the narrative&#39;s all-zero record with 0+0=(0+0)+0 matches nonempty_of_addZeroClass. The new sentence (the structure places no condition on log_q, in particular not E_q(log_q)=exp_q) is true of the structure in QOU/Core/QAnalysis.lean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-15T12:00:00.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f65c351b5ed61588c56de09fbf34fde6523cc8b9&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qlog-definition-independent-review-2026-12-15&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-15&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1228,6 +1246,26 @@
       &quot;reviewed_sha&quot;: &quot;b61b8161f6e60cc822c15c1ea7ad31197a6d8aa1&quot;,
       &quot;evidence&quot;: &quot;Full read: single-sentence proposition. No trap construction of any of the ten kinds is possible at this length. Statement cross-checked against def:q-dilogarithm, which defines Li_2^q as the unique level-2 primitive normalised by the pentagon relation -- consistent.&quot;,
       &quot;notes&quot;: &quot;No trap. Note, not fixed: the .ts title says &#39;Existence&#39; while the statement claims existence AND uniqueness.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;84b97997235e&quot;,
+        &quot;ts&quot;: &quot;9ee6a699fe49&quot;,
+        &quot;lean&quot;: &quot;8022d2b0b9a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Compiles, axiom propext only, no sorry. Non-vacuous for what it claims: an explicit witness of the stated inhabitation. Caveat recorded honestly: the witness is the zero record, so nothing about the shuffle-recursion Li_2^q is established, and the prose says so.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-15T12:00:00.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f65c351b5ed61588c56de09fbf34fde6523cc8b9&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qlog-definition-independent-review-2026-12-15&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-15&quot;
+      }
     }
   ]
 }</pre></dd>

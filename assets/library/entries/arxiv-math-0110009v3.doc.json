@@ -240,11 +240,11 @@
           "heading": false
         },
         {
-          "term": "error-correcting",
+          "term": "bounds",
           "heading": false
         },
         {
-          "term": "bounds",
+          "term": "error-correcting",
           "heading": false
         }
       ],

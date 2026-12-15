@@ -173,7 +173,7 @@
           "heading": false
         },
         {
-          "term": "simple lie",
+          "term": "finite dimensional",
           "heading": false
         }
       ],
@@ -260,12 +260,12 @@
           "heading": true
         },
         {
-          "term": "dimensional conformal",
-          "heading": true
-        },
-        {
           "term": "toshitake kohno",
           "heading": false
+        },
+        {
+          "term": "dimensional conformal",
+          "heading": true
         },
         {
           "term": "monodromy",

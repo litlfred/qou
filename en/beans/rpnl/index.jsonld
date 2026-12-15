@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:49:28Z",
-  "dcterms:modified": "2026-12-03T13:30:00Z",
+  "dcterms:modified": "2026-12-15T12:40:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tpzf/",
     "dcterms:identifier": "qou-tpzf",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rpnl--potts-fk-specialisation-on-bring-graph.md"
   },
-  "dcterms:description": "Fourth Gemini piece, item 4 (verdicts U6-U8 in the tau-critique report). The FK identity Z_Potts = Σ_F Q^k(F) v^|F| on Γ, the Q → 0 limit giving spanning trees and resistances (not Q = 1, which is trivial), and the 4^g = 256 Pfaffian count for Ising on genus 4. The '120 odd thetas ↔ 120 darts' claim is numerology unless S5 is shown to act freely and transitively on the odd theta characteristics of Bring's curve; check that separately. Done when: exact Tutte polynomial of Γ (or its needed specialisations) computed and cited, with any Lean statements decidable.\n\n\n## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `tpzf` named no bean (dangling). The only bean whose id ends in `tpzf` is `qou-tpzf` (graph theory on the Bring map), which matches this bean's Bring-graph subject. Re-pointed to `qou-tpzf`."
+  "dcterms:description": "Fourth Gemini piece, item 4 (verdicts U6-U8 in the tau-critique report). The FK identity Z_Potts = Σ_F Q^k(F) v^|F| on Γ, the Q → 0 limit giving spanning trees and resistances (not Q = 1, which is trivial), and the 4^g = 256 Pfaffian count for Ising on genus 4. The '120 odd thetas ↔ 120 darts' claim is numerology unless S5 is shown to act freely and transitively on the odd theta characteristics of Bring's curve; check that separately. Done when: exact Tutte polynomial of Γ (or its needed specialisations) computed and cited, with any Lean statements decidable.\n\n\n## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `tpzf` named no bean (dangling). The only bean whose id ends in `tpzf` is `qou-tpzf` (graph theory on the Bring map), which matches this bean's Bring-graph subject. Re-pointed to `qou-tpzf`.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: Bring graph theory (card G1)."
 }

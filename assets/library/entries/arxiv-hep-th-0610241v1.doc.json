@@ -918,15 +918,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "γab",
-          "heading": false
-        },
-        {
           "term": "riemannian",
           "heading": true
         },
         {
           "term": "vierbein",
+          "heading": false
+        },
+        {
+          "term": "γab",
           "heading": false
         }
       ],
@@ -1632,11 +1632,11 @@
       "heading": true
     },
     {
-      "term": "chamseddine",
+      "term": "tau neutrino",
       "heading": false
     },
     {
-      "term": "tau neutrino",
+      "term": "chamseddine",
       "heading": false
     }
   ],

@@ -100,12 +100,12 @@
           "heading": false
         },
         {
-          "term": "fermion",
-          "heading": false
-        },
-        {
           "term": "matter",
           "heading": true
+        },
+        {
+          "term": "fermion",
+          "heading": false
         },
         {
           "term": "masses",
@@ -203,11 +203,11 @@
           "heading": false
         },
         {
-          "term": "fermion ﬁelds",
+          "term": "yukawa sector",
           "heading": false
         },
         {
-          "term": "yukawa sector",
+          "term": "fermion ﬁelds",
           "heading": false
         },
         {

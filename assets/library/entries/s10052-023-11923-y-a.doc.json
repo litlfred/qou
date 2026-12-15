@@ -727,11 +727,11 @@
           "heading": false
         },
         {
-          "term": "generation",
+          "term": "states",
           "heading": true
         },
         {
-          "term": "states",
+          "term": "generation",
           "heading": true
         }
       ],
@@ -1100,11 +1100,11 @@
       "heading": false
     },
     {
-      "term": "division algebra",
+      "term": "sedenion model",
       "heading": false
     },
     {
-      "term": "sedenion model",
+      "term": "division algebra",
       "heading": false
     },
     {
@@ -1116,11 +1116,11 @@
       "heading": false
     },
     {
-      "term": "octonion units",
+      "term": "minimal ideals",
       "heading": false
     },
     {
-      "term": "minimal ideals",
+      "term": "octonion units",
       "heading": false
     },
     {

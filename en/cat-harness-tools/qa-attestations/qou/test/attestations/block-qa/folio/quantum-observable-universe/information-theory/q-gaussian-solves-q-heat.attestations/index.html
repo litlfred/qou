@@ -205,6 +205,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T15:36:48.779Z&quot;,
       &quot;reviewed_sha&quot;: &quot;d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1&quot;,
       &quot;evidence&quot;: &quot;q_gaussian_solves_q_heat_statement (q-gaussian-solves-q-heat.lean, new): heat eq with -Delta_q = q^-2 nabla^2 on Reeb-invariant data (stated hypothesis), unit mass + positivity, delta_0 limit via peak-function lemma for integrable g continuous at 0; kernel formula checked = standard heat kernel with D=q^-2. Axioms standard.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3008df8cd2d6&quot;,
+        &quot;ts&quot;: &quot;abd65d608ec9&quot;,
+        &quot;lean&quot;: &quot;c9b91f27ca59&quot;,
+        &quot;lean_statement&quot;: &quot;82ad5ce8d349&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:correct-three-independent-review-2026-12-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T12:57:27.542Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c5943962ece1ddc8569f96d316c08d4dbb20026b&quot;,
+      &quot;evidence&quot;: &quot;lean.ref q_gaussian_solves_q_heat_statement matches the .md statement clause by clause: heat equation d_t G_q = q^-2 sum_i d_i^2 G_q for t&gt;0 (the -Delta_q = q^-2 nabla^2 reduction is a stated hypothesis in both), G_q&gt;0 and unit mass, and int G_q(t,x) g(x) dx -&gt; g(0) for integrable g continuous at 0, q&gt;0. Kernel (4 pi t/q^2)^{-n/2} exp(-q^2|x|^2/4t) identical in both. The corrected qGaussianVariance = 2 n t/q^2 agrees with the proof .md (sigma^2 = 2t/q^2 per coordinate), checked by exact sympy integration. File compiles with lean (no output); #print axioms qGaussian_variance: propext, Classical.choice, Quot.sound.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [
@@ -807,6 +825,26 @@
       &quot;reviewed_at&quot;: &quot;2026-08-15T12:03:22.412Z&quot;,
       &quot;reviewed_sha&quot;: &quot;7109044220ca1eb3db19cb2a0b38275daeb0dbf3&quot;,
       &quot;evidence&quot;: &quot;full-text read; no non-speakable syntax construction found&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3008df8cd2d6&quot;,
+        &quot;ts&quot;: &quot;abd65d608ec9&quot;,
+        &quot;lean&quot;: &quot;c9b91f27ca59&quot;,
+        &quot;lean_statement&quot;: &quot;82ad5ce8d349&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:correct-three-independent-review-2026-12-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T12:57:27.542Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c5943962ece1ddc8569f96d316c08d4dbb20026b&quot;,
+      &quot;evidence&quot;: &quot;All three conjuncts of q_gaussian_solves_q_heat_statement are proved from Mathlib (direct differentiation; GaussianFourier.integral_rexp_neg_mul_sq_norm; peak-function lemma tendsto_integral_comp_smul_smul_of_integrable), no sorry, axiom, native_decide or True placeholder in the file (git grep). qGaussian_variance proves sigma^2 q^2 = 2nt and sigma^2 &lt; 2nt for q&gt;1 by field_simp/nlinarith; compiles clean at c5943962ece.&quot;
     }
   ]
 }</pre></dd>

@@ -496,19 +496,19 @@
           "heading": false
         },
         {
-          "term": "imaginary octonion",
-          "heading": false
-        },
-        {
           "term": "otimes tilde",
           "heading": false
         },
         {
-          "term": "pati-salam group",
+          "term": "imaginary octonion",
           "heading": false
         },
         {
-          "term": "split octonions",
+          "term": "gamma mathbb",
+          "heading": false
+        },
+        {
+          "term": "pati-salam group",
           "heading": false
         }
       ],
@@ -580,15 +580,15 @@
           "heading": true
         },
         {
+          "term": "x7e",
+          "heading": false
+        },
+        {
           "term": "x1e",
           "heading": false
         },
         {
           "term": "norm",
-          "heading": false
-        },
-        {
-          "term": "subgroups",
           "heading": false
         }
       ],
@@ -1196,11 +1196,11 @@
           "heading": false
         },
         {
-          "term": "barton",
+          "term": "mba",
           "heading": false
         },
         {
-          "term": "mba",
+          "term": "barton",
           "heading": false
         }
       ],

@@ -257,20 +257,20 @@
       "summary": null,
       "keywords": [
         {
-          "term": "chiral electroweak",
-          "heading": true
-        },
-        {
           "term": "echl gamma",
           "heading": false
         },
         {
-          "term": "chiral lagrangian",
+          "term": "chiral electroweak",
           "heading": true
         },
         {
           "term": "tau vec",
           "heading": false
+        },
+        {
+          "term": "chiral lagrangian",
+          "heading": true
         },
         {
           "term": "nll",

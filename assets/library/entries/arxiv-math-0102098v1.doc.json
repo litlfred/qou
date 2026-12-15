@@ -327,12 +327,12 @@
           "heading": false
         },
         {
-          "term": "linear combination",
-          "heading": false
-        },
-        {
           "term": "views",
           "heading": true
+        },
+        {
+          "term": "linear combination",
+          "heading": false
         },
         {
           "term": "centre",
@@ -543,11 +543,11 @@
           "heading": false
         },
         {
-          "term": "a1a",
+          "term": "c1c",
           "heading": false
         },
         {
-          "term": "c1c",
+          "term": "a1a",
           "heading": false
         }
       ],

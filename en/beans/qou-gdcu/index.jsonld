@@ -10,7 +10,7 @@
   "schema:additionalType": "feature",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-10-04T15:22:32Z",
-  "dcterms:modified": "2026-11-22T21:58:00Z",
+  "dcterms:modified": "2026-12-15T12:40:00Z",
   "dcterms:isPartOf": {
     "@id": "../b9cj/",
     "dcterms:identifier": "b9cj",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gdcu--provelean-queue-p2.md"
   },
-  "dcterms:description": "Groups the machine-generated 'PROVE(lean) queue' beans for P2 (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Grouping bean kept by owner decision 4 (2026-10-04)."
+  "dcterms:description": "Groups the machine-generated 'PROVE(lean) queue' beans for P2 (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Grouping bean kept by owner decision 4 (2026-10-04).\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: structural carriers and constructions (card G2)."
 }

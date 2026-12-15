@@ -604,8 +604,8 @@
           "heading": true
         },
         {
-          "term": "fermion",
-          "heading": true
+          "term": "cfsweblink",
+          "heading": false
         }
       ],
       "extract": "[]{#seccfsintro label=\"seccfsintro\"} We now give a self-contained introduction to the basic structures of a causal fermion system. We keep the explanations short, noting that detailed and elementary introductions to the physical and mathematical concepts can be found in the review papers [@dice2014; @review] and the comparison paper [@mmt-cfs Section 2.1]. We also refer the interested reader to the textbooks [@cfs;",
@@ -856,11 +856,11 @@
           "heading": false
         },
         {
-          "term": "spin connection",
+          "term": "pxyabs",
           "heading": false
         },
         {
-          "term": "pxyabs",
+          "term": "spin connection",
           "heading": false
         },
         {
@@ -1329,7 +1329,7 @@
       "heading": false
     },
     {
-      "term": "complex octonions",
+      "term": "mathbb otimes",
       "heading": false
     }
   ],

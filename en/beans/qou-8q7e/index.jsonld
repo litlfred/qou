@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:46Z",
-  "dcterms:modified": "2026-12-13T12:23:46Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8q7e--sm-gap-e8-a-discriminating-prediction-beyond-gell.md"
   },
-  "dcterms:description": "## Gap\nGMO, Coleman-Glashow and decuplet spacing are derived but gmo_cannot_discriminate holds: they do not test QOU against ordinary SU(3)_f.\n\n## Lean class / file\ngmo_cannot_discriminate (eightfold files); related qou-8pl2\n\n## What would discharge it\nFind one second-order relation that QOU fixes and SU(3)_f leaves free. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Close the eightfold derivations](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7)\n\n## Source\nPR 14055 §6 G18. Epic qou-4iop, milestone qou-htfv."
+  "dcterms:description": "## Gap\nGMO, Coleman-Glashow and decuplet spacing are derived but gmo_cannot_discriminate holds: they do not test QOU against ordinary SU(3)_f.\n\n## Lean class / file\ngmo_cannot_discriminate (eightfold files); related qou-8pl2\n\n## What would discharge it\nFind one second-order relation that QOU fixes and SU(3)_f leaves free. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Close the eightfold derivations](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7)\n\n## Source\nPR 14055 §6 G18. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/."
 }

@@ -1312,12 +1312,12 @@
           "heading": true
         },
         {
-          "term": "symmetric functions",
-          "heading": true
-        },
-        {
           "term": "bbe",
           "heading": false
+        },
+        {
+          "term": "symmetric functions",
+          "heading": true
         }
       ],
       "extract": "\\label{sec_sym-bub} The calculus of closed diagrams in the 2-category $\\Ucat_Q(\\mf{sl}_n)$ is remarkably rich. A prominent role is played by the non-nested dotted bubbles of a fixed orientation since any closed diagram in the graphical calculus for $\\Ucat_Q(\\mf{sl}_n)$ can be reduced to composites of such diagrams. There is a beautiful analogy between dotted bubbles in the graphical calculus and various bases for",

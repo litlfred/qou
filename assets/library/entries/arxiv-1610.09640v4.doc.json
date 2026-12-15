@@ -2534,11 +2534,11 @@
           "heading": false
         },
         {
-          "term": "splitting",
+          "term": "epimorphism",
           "heading": false
         },
         {
-          "term": "epimorphism",
+          "term": "splitting",
           "heading": false
         }
       ],
@@ -2770,11 +2770,11 @@
           "heading": false
         },
         {
-          "term": "str",
+          "term": "derived categories",
           "heading": false
         },
         {
-          "term": "derived categories",
+          "term": "str",
           "heading": false
         },
         {
@@ -2822,11 +2822,11 @@
           "heading": false
         },
         {
-          "term": "str",
+          "term": "strict homomorphism",
           "heading": false
         },
         {
-          "term": "strict homomorphism",
+          "term": "str",
           "heading": false
         }
       ],
@@ -3245,11 +3245,11 @@
           "heading": false
         },
         {
-          "term": "dta",
+          "term": "functor und",
           "heading": false
         },
         {
-          "term": "functor und",
+          "term": "dta",
           "heading": false
         }
       ],
@@ -3377,6 +3377,10 @@
           "heading": false
         },
         {
+          "term": "cohomological functor",
+          "heading": false
+        },
+        {
           "term": "contravariant cohomological",
           "heading": false
         },
@@ -3390,10 +3394,6 @@
         },
         {
           "term": "additive functor",
-          "heading": false
-        },
-        {
-          "term": "every distinguished",
           "heading": false
         }
       ],

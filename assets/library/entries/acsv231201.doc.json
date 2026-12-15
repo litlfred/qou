@@ -1263,11 +1263,11 @@
           "heading": false
         },
         {
-          "term": "chapters",
+          "term": "analytic combinatorics",
           "heading": false
         },
         {
-          "term": "analytic combinatorics",
+          "term": "chapters",
           "heading": false
         }
       ],
@@ -2338,11 +2338,11 @@
           "heading": false
         },
         {
-          "term": "gradient ﬂow",
+          "term": "phase function",
           "heading": false
         },
         {
-          "term": "phase function",
+          "term": "gradient ﬂow",
           "heading": false
         },
         {
@@ -2378,6 +2378,10 @@
           "heading": false
         },
         {
+          "term": "zre",
+          "heading": false
+        },
+        {
           "term": "β2n",
           "heading": false
         },
@@ -2391,10 +2395,6 @@
         },
         {
           "term": "claimed",
-          "heading": false
-        },
-        {
-          "term": "amplitude",
           "heading": false
         }
       ],

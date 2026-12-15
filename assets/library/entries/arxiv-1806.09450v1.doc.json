@@ -107,11 +107,11 @@
           "heading": false
         },
         {
-          "term": "lie groups",
+          "term": "bˆat",
           "heading": false
         },
         {
-          "term": "bˆat",
+          "term": "lie groups",
           "heading": false
         },
         {
@@ -194,11 +194,11 @@
           "heading": false
         },
         {
-          "term": "exceptional jordan",
+          "term": "jordan algebra",
           "heading": false
         },
         {
-          "term": "jordan algebra",
+          "term": "exceptional jordan",
           "heading": false
         },
         {
@@ -234,6 +234,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "emotional",
+          "heading": false
+        },
+        {
           "term": "temperamental",
           "heading": false
         },
@@ -244,10 +248,6 @@
         {
           "term": "lie",
           "heading": true
-        },
-        {
-          "term": "survey",
-          "heading": false
         }
       ],
       "extract": "[]{#sec3 label=\"sec3\"} There are excellent detailed expositions of the material of this section. We share the opinion of John Baez [@B] that to survey the early developments of this subject \"one still cannot do better than to read Freudenthal's classic 1964 paper [@F] on Lie groups and foundations of geometry\". Later work including the 1966 Vinberg's and the 1976 Ramond's (triality) constructions is given a self",
@@ -290,11 +290,11 @@
           "heading": true
         },
         {
-          "term": "moufang",
+          "term": "mathbb",
           "heading": false
         },
         {
-          "term": "mathbb",
+          "term": "moufang",
           "heading": false
         }
       ],
@@ -334,11 +334,11 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "tits",
           "heading": false
         },
         {
-          "term": "tits",
+          "term": "lie algebras",
           "heading": false
         },
         {

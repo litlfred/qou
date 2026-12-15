@@ -18030,6 +18030,55 @@
       "view": "/en/cat-harness/library/qou/arxiv-1804.10084v1/"
     },
     {
+      "id": "arxiv-1805.06739v2",
+      "instance": "qou",
+      "dir": "library/arxiv-1805.06739v2",
+      "title": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics 1",
+      "provenance": "ingested",
+      "rung": "paged",
+      "docId": "arxiv-1805.06739v2",
+      "sourceFile": "arxiv-1805.06739v2.pdf",
+      "sourceSha256": "7201a60bfd1117dc719c8c5dc1ee9ee9f5c8589e0a499507dc24b168b209db20",
+      "arxiv": "1805.06739v2",
+      "doi": "",
+      "documentClass": "",
+      "sections": 24,
+      "blocks": 35,
+      "images": 8,
+      "figures": 8,
+      "ocrPages": 0,
+      "hasOcr": false,
+      "hasManifest": true,
+      "hasStructure": true,
+      "hasImagesJson": true,
+      "pageStart": 1,
+      "pageEnd": 53,
+      "words": 16180,
+      "chars": 82242,
+      "bytes": 269131,
+      "upload": "absent",
+      "uploadInstance": "",
+      "avatar": {
+        "href": "/assets/library/avatars/qou/arxiv-1805.06739v2.png",
+        "src": "library/arxiv-1805.06739v2/cover.png",
+        "source": "cover"
+      },
+      "referencedBy": [],
+      "summaries": {
+        "prose": 24,
+        "summarised": 0,
+        "backlog": 24,
+        "draft": 0,
+        "confirmed": 0,
+        "stale": 0,
+        "rejected": 0,
+        "notSummarised": 24,
+        "unreadable": 0,
+        "empty": 0
+      },
+      "view": "/en/cat-harness/library/qou/arxiv-1805.06739v2/"
+    },
+    {
       "id": "arxiv-1806.09450v1",
       "instance": "qou",
       "dir": "library/arxiv-1806.09450v1",
@@ -49447,7 +49496,9 @@
   ],
   "refScan": {
     "unreadable": [
-      "computations/probes/adjacent-vs-full-probe.witness.json"
+      "computations/probes/adjacent-vs-full-probe.witness.json",
+      "computations/probes/lattice_stiffness_fcc/stiffness-mp8.witness.json",
+      "computations/probes/lattice_stiffness_fcc/stiffness.witness.json"
     ]
   }
 }

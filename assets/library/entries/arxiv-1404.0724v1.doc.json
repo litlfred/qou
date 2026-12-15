@@ -590,12 +590,12 @@
           "heading": true
         },
         {
-          "term": "conway",
-          "heading": true
-        },
-        {
           "term": "markov move",
           "heading": false
+        },
+        {
+          "term": "conway",
+          "heading": true
         },
         {
           "term": "markov theorem",
@@ -893,11 +893,11 @@
           "heading": false
         },
         {
-          "term": "cartan subalgebra",
+          "term": "hdihi",
           "heading": false
         },
         {
-          "term": "hdihi",
+          "term": "cartan subalgebra",
           "heading": false
         }
       ],

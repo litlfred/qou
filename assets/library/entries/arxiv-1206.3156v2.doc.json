@@ -563,7 +563,7 @@
           "heading": false
         },
         {
-          "term": "antiquark",
+          "term": "δml",
           "heading": false
         }
       ],
@@ -1044,12 +1044,12 @@
       "heading": false
     },
     {
-      "term": "physical quark",
-      "heading": true
-    },
-    {
       "term": "δµa δµb",
       "heading": false
+    },
+    {
+      "term": "physical quark",
+      "heading": true
     },
     {
       "term": "ﬂavour simulations",

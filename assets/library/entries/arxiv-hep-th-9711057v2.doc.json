@@ -667,12 +667,12 @@
       "heading": false
     },
     {
-      "term": "spectral density",
-      "heading": true
-    },
-    {
       "term": "frac prod",
       "heading": false
+    },
+    {
+      "term": "spectral density",
+      "heading": true
     },
     {
       "term": "chiral random-matrix",

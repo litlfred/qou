@@ -250,11 +250,11 @@
           "heading": false
         },
         {
-          "term": "milnor bar",
+          "term": "longrightarrow mbox",
           "heading": false
         },
         {
-          "term": "longrightarrow mbox",
+          "term": "milnor bar",
           "heading": false
         }
       ],

@@ -3763,11 +3763,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gab",
+          "term": "plete reducibility",
           "heading": false
         },
         {
-          "term": "plete reducibility",
+          "term": "gab",
           "heading": false
         },
         {
@@ -5793,12 +5793,12 @@
       "heading": true
     },
     {
-      "term": "gauge theories",
-      "heading": true
-    },
-    {
       "term": "ghost ﬁelds",
       "heading": false
+    },
+    {
+      "term": "gauge theories",
+      "heading": true
     },
     {
       "term": "trivial gauge",

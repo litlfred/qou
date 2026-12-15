@@ -162,11 +162,11 @@
           "heading": false
         },
         {
-          "term": "evaluation representations",
+          "term": "tensor functor",
           "heading": false
         },
         {
-          "term": "tensor functor",
+          "term": "evaluation representations",
           "heading": false
         }
       ],
@@ -282,12 +282,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gauge transformations",
-          "heading": true
-        },
-        {
           "term": "gamma varphi",
           "heading": false
+        },
+        {
+          "term": "gauge transformations",
+          "heading": true
         },
         {
           "term": "lambda gamma",

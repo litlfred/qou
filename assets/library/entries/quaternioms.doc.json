@@ -809,12 +809,12 @@
           "heading": false
         },
         {
-          "term": "division",
-          "heading": true
-        },
-        {
           "term": "associative",
           "heading": false
+        },
+        {
+          "term": "division",
+          "heading": true
         }
       ],
       "extract": "A (real) normed division algebra (A, ∥· ∥) is a ﬁnite-dimensional real algebra with unit 1, equipped with a norm such that ∥xy∥= ∥x∥∥y∥ ∀x, y ∈A, and where every nonzero element is invertible. A classical result due to Hurwitz shows that there are exactly four such algebras: R, C, H, O, with dimR = 1, 2, 4, 8, respectively [1,2]. They arise from the Cayley–Dickson construction: R double −−−→C double −−−→H double",
@@ -1165,11 +1165,11 @@
           "heading": false
         },
         {
-          "term": "dickson",
+          "term": "costs",
           "heading": false
         },
         {
-          "term": "costs",
+          "term": "non-associativity",
           "heading": false
         }
       ],
@@ -1396,11 +1396,11 @@
           "heading": false
         },
         {
-          "term": "associative sector",
+          "term": "depth ampliﬁcation",
           "heading": false
         },
         {
-          "term": "depth ampliﬁcation",
+          "term": "associative sector",
           "heading": false
         },
         {
@@ -2243,7 +2243,7 @@
           "heading": false
         },
         {
-          "term": "octonions",
+          "term": "strategy",
           "heading": false
         }
       ],

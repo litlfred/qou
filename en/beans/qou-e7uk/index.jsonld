@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T14:19:42Z",
-  "dcterms:modified": "2026-12-14T23:39:22Z",
+  "dcterms:modified": "2026-12-15T12:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../b9cj/",
     "dcterms:identifier": "b9cj",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e7uk--prove-bring-residue-resolvent-form.md"
   },
-  "dcterms:description": "Demoted from prop:bring-residue-resolvent by the result-completeness drain 2026-12-11 (owner standing rule, verbatim \"Yes, standing rule (Recommended)\", rule 1). The Lean bring-residue-resolvent.lean defines canonicalResolvent n q := (1 - h_q q^n)^{-1} and proves (1 - h_q q^n) * canonicalResolvent = 1 from a class field asserting the denominator is nonzero; the residue or Schwarz integral on Bring surface is not defined or evaluated. The statement also speaks of a simple pole of order n, which needs fixing (a simple pole has order 1). suslin1991 and thurston1978 are cited but do not prove this evaluation.\n\n## Done when\n\nA definition of the residue/Schwarz integral on Bring surface at the pole attached to alpha_shift(p,k) = n, and a Lean proof that it equals (1 - h_q q^n)^{-1}; or retirement to fsh-guts with the owner consent.\n\n\n\n2026-12-11: the content block now cites this work item as its tracking work item (owner card \"Apply all\", worker R1)."
+  "dcterms:description": "Demoted from prop:bring-residue-resolvent by the result-completeness drain 2026-12-11 (owner standing rule, verbatim \"Yes, standing rule (Recommended)\", rule 1). The Lean bring-residue-resolvent.lean defines canonicalResolvent n q := (1 - h_q q^n)^{-1} and proves (1 - h_q q^n) * canonicalResolvent = 1 from a class field asserting the denominator is nonzero; the residue or Schwarz integral on Bring surface is not defined or evaluated. The statement also speaks of a simple pole of order n, which needs fixing (a simple pole has order 1). suslin1991 and thurston1978 are cited but do not prove this evaluation.\n\n## Done when\n\nA definition of the residue/Schwarz integral on Bring surface at the pole attached to alpha_shift(p,k) = n, and a Lean proof that it equals (1 - h_q q^n)^{-1}; or retirement to fsh-guts with the owner consent.\n\n\n\n2026-12-11: the content block now cites this work item as its tracking work item (owner card \"Apply all\", worker R1).\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: structural carriers and constructions (card G2)."
 }

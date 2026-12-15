@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-13T12:23:31Z",
-  "dcterms:modified": "2026-12-13T12:23:31Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ouvk--sm-gap-instance-of-electroweakvevfixedpointclassp.md"
   },
-  "dcterms:description": "## Gap\nv_weak = N_v m_p is asserted as the Bring-Schwinger fixed point T_EW = N_v^tree + p^-1 with N_v^tree(q) = q([2]_q/2)[4]_q[6]_q[8]_q. Neither the fixed-point equation nor the product N_v^tree is derived.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean : ElectroweakVevFixedPointClassP (no instance)\n\n## What would discharge it\nDerive N_v^tree from the T(2,4), T(2,6), T(2,8) carriers and prove the fixed point, then instantiate; else name N_v as a premise. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Derive Higgs prefactor and weak-scale integer](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSwbMJWhDu8KNgGDJ2kt443)\n\n## Source\nPR 14055 §3b row v_weak; PR 14071 F1. Epic qou-4iop, milestone qou-htfv."
+  "dcterms:description": "## Gap\nv_weak = N_v m_p is asserted as the Bring-Schwinger fixed point T_EW = N_v^tree + p^-1 with N_v^tree(q) = q([2]_q/2)[4]_q[6]_q[8]_q. Neither the fixed-point equation nor the product N_v^tree is derived.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean : ElectroweakVevFixedPointClassP (no instance)\n\n## What would discharge it\nDerive N_v^tree from the T(2,4), T(2,6), T(2,8) carriers and prove the fixed point, then instantiate; else name N_v as a premise. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Derive Higgs prefactor and weak-scale integer](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSwbMJWhDu8KNgGDJ2kt443)\n\n## Source\nPR 14055 §3b row v_weak; PR 14071 F1. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main: the class has no derived instance (only a consistency witness at chosen values, where one exists). Owner-gated math; grouped on theme card 'sm-closure-cards/' (free SM factors / class restatements)."
 }

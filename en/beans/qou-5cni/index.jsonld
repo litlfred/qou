@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5cni",
+  "dcterms:title": "Bohr model: identify the kinetic coefficient τ with the quantum-pressure coefficient (2mτ = ħ²)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-15T13:37:08Z",
+  "dcterms:modified": "2026-12-15T13:37:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ktne/",
+    "dcterms:identifier": "qou-ktne",
+    "dcterms:title": "Session: Bohr model, Zeeman and g = 2 (PR #14740)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5cni--bohr-model-identify-the-kinetic-coefficient-%CF%84-wit.md"
+  },
+  "dcterms:description": "Gap (ii) of conj:bohr-model-closure. Show that the degree −2 coefficient τ of the Bohr scale balance is ħ ν_q with ν_q = ħ/(2m) the quantum-pressure coefficient (qou-0nqs), i.e. 2mτ = ħ², the field kinetic of BohrScaleHypotheses (QOU.Observations.BohrModel). No fitting."
+}

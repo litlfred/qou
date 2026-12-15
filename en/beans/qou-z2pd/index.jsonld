@@ -8,9 +8,10 @@
   "dcterms:identifier": "qou-z2pd",
   "dcterms:title": "Regenerate .jsonld for edited blocks of the narrative-proof owner batch 1",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:33:45Z",
-  "dcterms:modified": "2026-11-29T16:33:45Z",
+  "dcterms:modified": "2026-12-15T11:57:52Z",
   "dcterms:isPartOf": {
     "@id": "../qou-uisz/",
     "dcterms:identifier": "qou-uisz",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z2pd--regenerate-jsonld-for-edited-blocks-of-the-narrati.md"
   },
-  "dcterms:description": "rem:knot-volumes-verification was re-kinded from prf: (label and builder changed) and several statements/titles changed (b1-soft-sharpness-theorem, joint-galois-braid-discharged, lambda-scale-aether-form titles). Run gen-block-jsonld for the paper and the validator; confirm the remark builder accepts the computation field.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+  "dcterms:description": "rem:knot-volumes-verification was re-kinded from prf: (label and builder changed) and several statements/titles changed (b1-soft-sharpness-theorem, joint-galois-braid-discharged, lambda-scale-aether-form titles). Run gen-block-jsonld for the paper and the validator; confirm the remark builder accepts the computation field.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\n\n2026-12-15 (round-2 reconcile, thread File and reconcile unfiled and exposition beans): done on main: scripts/kg-update-check.sh --check PASS at 129211883844 (0 uncommitted nodes); rem:knot-volumes-verification is a remark with its .jsonld current."
 }

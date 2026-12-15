@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:36Z",
-  "dcterms:modified": "2026-12-13T12:23:36Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8nat--sm-gap-pmns-generator-pair-t1-t2-dirac-masses-m-di.md"
   },
-  "dcterms:description": "## Gap\nThe PMNS rows use a generator pair, Dirac masses and a tri-bimaximal pattern that are not located by name on main.\n\n## Lean class / file\nnot located; seesaw block carries the m_D,3 lock\n\n## What would discharge it\nLocate each parameter in Lean, then derive or name it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Derive CKM and PMNS texture parameters](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCcZ739hBRBozRPVB7VWyad)\n\n## Source\nPR 14071 F10. Epic qou-4iop, milestone qou-htfv."
+  "dcterms:description": "## Gap\nThe PMNS rows use a generator pair, Dirac masses and a tri-bimaximal pattern that are not located by name on main.\n\n## Lean class / file\nnot located; seesaw block carries the m_D,3 lock\n\n## What would discharge it\nLocate each parameter in Lean, then derive or name it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Derive CKM and PMNS texture parameters](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCcZ739hBRBozRPVB7VWyad)\n\n## Source\nPR 14071 F10. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nLocated on main: tri-bimaximal pattern = §2 of QOU/StandardModel/BringA4SeesawPMNS.lean (radical-free A_4 ⊂ Aut(Σ_4) 6×-scaled projector algebra); generator pair = the Gauss pair z and t_2 of §3 (U_PMNS = U_e† U_TBM, J_CP law 3 D_e² J = ± t_2 (1 − |z|²)); Dirac mass m_D = the seesaw block [[0, m_D],[m_D, M_R]] of §1. None is derived or named in the N-table; derive-or-name stays open (math; feeds qou-zazc)."
 }

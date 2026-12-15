@@ -2010,8 +2010,8 @@
           "heading": false
         },
         {
-          "term": "model",
-          "heading": true
+          "term": "isoradial",
+          "heading": false
         }
       ],
       "extract": "Theorem 12 proves an explicit, local expression for the massive Green function of an isoradial graph with the choice of weights (2). From the point of view of statistical mechanics, this feature is expected from models deﬁned on isoradial graphs that are Z-invariant. Although already present in the papers [Ken99, Ons44], the notion of Z-invariance has been fully developed by Baxter in the context of the integrable",

@@ -402,6 +402,10 @@
           "heading": false
         },
         {
+          "term": "pure twist",
+          "heading": false
+        },
+        {
           "term": "pure twist-word",
           "heading": false
         },
@@ -411,10 +415,6 @@
         },
         {
           "term": "permutation matrix",
-          "heading": false
-        },
-        {
-          "term": "permutation matrices",
           "heading": false
         }
       ],

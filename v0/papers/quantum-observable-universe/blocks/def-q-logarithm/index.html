@@ -22,20 +22,19 @@
   ],
   "label": "def:q-logarithm",
   "kind": "definition",
-  "title": "$q$-Logarithm (categorical adjoint)",
+  "title": "$q$-Logarithm",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-exponential"
   ],
   "tags": [
     "hopf-algebra",
     "primitive",
-    "q-logarithm",
-    "adjoint"
+    "q-logarithm"
   ],
   "defines": [
     "q-logarithm"
   ],
-  "leanRef": "qou:QOU.QLogarithm",
+  "leanRef": "qou:QOU.QLogarithm.inverse",
   "text": "q-logarithm.md",
   "leanSource": "q-logarithm.lean",
   "provenance": "authored"
@@ -72,8 +71,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-q-logarithm</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:q-logarithm">en/quantum-observable-universe/#def:q-logarithm</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.2.197</span> <strong><code class="language-math math-inline">q</code>-Logarithm (categorical adjoint).</strong> A primitive of <code class="language-math math-inline">\mathcal{H}_q</code> satisfies <code class="language-math math-inline">\Delta_q(p) = p \otimes 1 + 1 \otimes p</code> and <code class="language-math math-inline">\epsilon(p) = 0</code>. The <strong><dfn class="defterm" id="term-q-logarithm"><code class="language-math math-inline">q</code>-logarithm</dfn></strong> is the unique primitive <code class="language-math math-inline">\log_q \in \mathrm{Prim}(\mathcal{H}_q)</code> satisfying</p>
-<pre><code class="language-math math-display">  \log_q \circ \exp_q \;=\; \mathrm{id}.</code></pre>
+<p><span class="fa-block-kind">Definition I.2.197</span> <strong><code class="language-math math-inline">q</code>-Logarithm.</strong> A primitive of <code class="language-math math-inline">\mathcal{H}_q</code> satisfies <code class="language-math math-inline">\Delta_q(p) = p \otimes 1 + 1 \otimes p</code> and <code class="language-math math-inline">\epsilon(p) = 0</code>, so it has no component in degree <code class="language-math math-inline">0</code>. Let every Jackson integer <code class="language-math math-inline">[n]_q</code>, <code class="language-math math-inline">n \geq 1</code>, be a unit in the ground ring <code class="language-math math-inline">R</code>, and let <code class="language-math math-inline">\widehat{\mathcal{H}}_q = \prod_{d \geq 0} (\mathcal{H}_q)_d</code> be the completion of <code class="language-math math-inline">\mathcal{H}_q</code> in its grading, in which the <a href="../../../../../en/quantum-observable-universe/#def:q-exponential"><code class="language-math math-inline">q</code>-exponential</a> <code class="language-math math-inline">\exp_q</code> lives. For an element <code class="language-math math-inline">p</code> with no component in degree <code class="language-math math-inline">0</code> the series <code class="language-math math-inline">\mathcal{E}_q(p) = \sum_{n \geq 0} p^n/[n]_q!</code> converges in <code class="language-math math-inline">\widehat{\mathcal{H}}_q</code>. A <strong><dfn class="defterm" id="term-q-logarithm"><code class="language-math math-inline">q</code>-logarithm</dfn></strong> is a primitive <code class="language-math math-inline">\log_q \in \widehat{\mathcal{H}}_q</code> with</p>
+<pre><code class="language-math math-display">  \mathcal{E}_q(\log_q) \;=\; \exp_q .</code></pre>
+<p>There is at most one such primitive (<a href="../../../../../en/quantum-observable-universe/#prop:q-logarithm-unique">uniqueness of the <code class="language-math math-inline">q</code>-logarithm</a>), so <code class="language-math math-inline">\log_q</code>, when it exists, names it. Its series reading inverts <code class="language-math math-inline">\exp_q</code> under composition: in <code class="language-math math-inline">R[[y]]</code> there is exactly one series <code class="language-math math-inline">\log_q(1 + y) \in y\,R[[y]]</code> with <code class="language-math math-inline">\exp_q\bigl(\log_q(1 + y)\bigr) = 1 + y</code> (<a href="../../../../../en/quantum-observable-universe/#prop:q-logarithm-exists">existence of <code class="language-math math-inline">\log_q</code></a>).</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -83,11 +83,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:q-logarithm</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>$q$-Logarithm (categorical adjoint)</dd>
+<dt>title</dt><dd>$q$-Logarithm</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-q-exponential</dd>
-<dt>tags</dt><dd><ul><li>hopf-algebra</li><li>primitive</li><li>q-logarithm</li><li>adjoint</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hopf-algebra</li><li>primitive</li><li>q-logarithm</li></ul></dd>
 <dt>defines</dt><dd>q-logarithm</dd>
-<dt>leanRef</dt><dd>qou:QOU.QLogarithm</dd>
+<dt>leanRef</dt><dd>qou:QOU.QLogarithm.inverse</dd>
 <dt>text</dt><dd>q-logarithm.md</dd>
 <dt>leanSource</dt><dd>q-logarithm.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

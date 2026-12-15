@@ -213,6 +213,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T21:14:52.009Z&quot;,
       &quot;reviewed_sha&quot;: &quot;2eb62a75dd0d980d63944773b5404c201b515f78&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #14397. Only change (proof line 11): the closing Lean sentence naming photon_depth_lower_bound and depth_lower_bound moved to .ts. The proof steps (monotone filtration, F_1 in C_2, F_k in C_2k, hence k &gt;= ceil(N/2)) are unchanged and are the steps of depth_lower_bound in lean/QOU/StandardModel/PhotonStoppingDepth.lean. Earlier pass carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5a33a2abc079&quot;,
+        &quot;ts&quot;: &quot;e25c8470bc64&quot;,
+        &quot;lean&quot;: &quot;c192da759fce&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-review-14693&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T13:19:56.835Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cfa8b4375a896be11510c2b164f8dcffe0ac6276&quot;,
+      &quot;evidence&quot;: &quot;Only change: the sentence pointing to the sharper upper bound now cites prop:photon-stopping-depth-upper-bound (proved, Lean photonSpace_pow_eq_top) instead of the retired remark. Statement, hypotheses (the Iwahori-Matsumoto filtration facts, cited) and proof are unchanged and still match photon_depth_lower_bound (sibling .lean): multiplicative monotone C, 1 in C0, F1 &lt;= C2, x notin C(N-1) give ceil(N/2) &lt;= k whenever x in F1^k or F1^k = top. The retired remark was recycled (fsh-guts-deletion-guard OK).&quot;,
+      &quot;notes&quot;: &quot;Independent review, PR #14693 head cfa8b4375a896be11510c2b164f8dcffe0ac6276.&quot;
     }
   ]
 }</pre></dd>

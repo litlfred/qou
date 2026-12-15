@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/02547b1437b1db3ee0befc8018df4a46ddf67903",
-  "sourceCommitSha": "02547b1437b1db3ee0befc8018df4a46ddf67903",
-  "sourceTree": "3ea1df9a90381553f210073824ca951937d12b36",
-  "sourceCommitAt": "2026-12-15T00:53:38-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/ffb3e0d563a1ce3a4192a36b166ddc6027f71e51",
+  "sourceCommitSha": "ffb3e0d563a1ce3a4192a36b166ddc6027f71e51",
+  "sourceTree": "41e545104ced78c4781ed7692f7aa72eeb0b2979",
+  "sourceCommitAt": "2026-12-15T09:20:56-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 63,
     "TranslationSource": 202,
     "GraphTypology": 23,
-    "QaAttestation": 4400,
+    "QaAttestation": 4402,
     "Subgraph": 26,
     "Asset": 14,
     "Tool": 358
@@ -1441,7 +1441,7 @@
       "title": "QOU model rulings: photon, aether, symmetric crystals",
       "description": "\"Standing owner rulings on what the QOU model's objects are: the photon form (fourth term σ₀σ₁⁻¹), aether and brane terminology, and the symmetric-crystal (KLR / Kashiwara) authoring shortcuts. Read before touching photons, terminology or the Hecke reduction engine.\"",
       "instructionsPath": "skills/local/qou-model-rulings.md",
-      "instructionLines": 128,
+      "instructionLines": 134,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -16411,6 +16411,24 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/brings-surface/photon-response-hears-chirality (folio/quantum-observable-universe/brings-surface/photon-response-hears-chirality), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/photon-response-hears-chirality.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/brings-surface/photon-stopping-depth-upper-bound",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/brings-surface/photon-stopping-depth-upper-bound",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/brings-surface/photon-stopping-depth-upper-bound (folio/quantum-observable-universe/brings-surface/photon-stopping-depth-upper-bound), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/photon-stopping-depth-upper-bound.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/brings-surface/photon-vertex-class",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/brings-surface/photon-vertex-class",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/brings-surface/photon-vertex-class (folio/quantum-observable-universe/brings-surface/photon-vertex-class), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/photon-vertex-class.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -45676,7 +45694,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30211,
+      "fileCount": 30371,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -45692,7 +45710,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/library"
       ],
       "description": "L1 source content: one directory per ingested document, and reference DATASETS (e.g. CODATA) whose values are addressable as {{ qou.library.<entry>.<slug> }}.",
-      "fileCount": 102746,
+      "fileCount": 102849,
       "inSubgraph": "https://litlfred.github.io/qou/directory/library"
     },
     {
@@ -45708,7 +45726,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2309,
+      "fileCount": 2362,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -45742,7 +45760,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 15770,
+      "fileCount": 15848,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -45758,7 +45776,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/figure-provenance"
       ],
       "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131.",
-      "fileCount": 54,
+      "fileCount": 57,
       "inSubgraph": "https://litlfred.github.io/qou/directory/figures"
     },
     {
@@ -45839,7 +45857,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1155,
+      "fileCount": 1157,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -45874,7 +45892,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4400,
+      "fileCount": 4402,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -46029,7 +46047,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 9506,
+      "fileCount": 9580,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

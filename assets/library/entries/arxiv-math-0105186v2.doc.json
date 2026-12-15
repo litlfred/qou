@@ -404,12 +404,12 @@
           "heading": false
         },
         {
-          "term": "local model",
-          "heading": true
-        },
-        {
           "term": "dehn twist",
           "heading": false
+        },
+        {
+          "term": "local model",
+          "heading": true
         },
         {
           "term": "symplectic parallel",

@@ -695,6 +695,10 @@
           "heading": true
         },
         {
+          "term": "e2πiy",
+          "heading": false
+        },
+        {
           "term": "chern simons",
           "heading": false
         },
@@ -704,10 +708,6 @@
         },
         {
           "term": "simons invariants",
-          "heading": false
-        },
-        {
-          "term": "e4πiθ",
           "heading": false
         }
       ],

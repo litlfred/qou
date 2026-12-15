@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T18:40:00Z",
-  "dcterms:modified": "2026-11-29T18:40:00Z",
+  "dcterms:modified": "2026-12-15T14:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tpzf/",
     "dcterms:identifier": "qou-tpzf",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hy54--hyperbolic-stellated-honeycomb-5-2-5-4.md"
   },
-  "dcterms:description": "Options doc 5b, marked [P, unchecked]. The vertex figure {5,4} is the type of the Bring map but is hyperbolic, so the vertices are hyperideal. Check the literature (Coxeter 1954, star honeycombs in H^3) before claiming anything."
+  "dcterms:description": "Options doc 5b, marked [P, unchecked]. The vertex figure {5,4} is the type of the Bring map but is hyperbolic, so the vertices are hyperideal. Check the literature (Coxeter 1954, star honeycombs in H^3) before claiming anything.\n\n## Drain note 2026-12-15\n\nGrouped on theme card C (other math) for the owner. (thread \"Draw the nine paper figures\".)\n\n## Re-check 2026-12-15\n\nLiterature note 2026-12-15 (owner card \"Re-check corrections, read the two\"). Secondary sources only: Wikipedia, \"Uniform honeycombs in hyperbolic space\" (https://en.wikipedia.org/wiki/Uniform_honeycombs_in_hyperbolic_space), summarising Coxeter. They say there are no regular non-convex compact honeycombs in H^3; a form with a regular star polyhedron as cell or vertex figure turns out spherical. They list no {5/2,5,4}. That covers only the compact case. With vertex figure {5,4} the vertices are hyperideal, which those sources do not treat. Verdict: not established as usable. No source constructs it, and the compact theory rules out the finite-volume version. Confirming the hyperideal case needs Coxeter 1954 (primary), not read here."
 }

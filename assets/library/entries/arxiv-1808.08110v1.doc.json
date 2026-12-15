@@ -257,12 +257,12 @@
           "heading": false
         },
         {
-          "term": "factor jspin",
-          "heading": false
-        },
-        {
           "term": "triality",
           "heading": true
+        },
+        {
+          "term": "factor jspin",
+          "heading": false
         },
         {
           "term": "algebra cal",
@@ -317,11 +317,11 @@
           "heading": true
         },
         {
-          "term": "special jordan",
+          "term": "associative envelop",
           "heading": false
         },
         {
-          "term": "associative envelop",
+          "term": "special jordan",
           "heading": false
         },
         {

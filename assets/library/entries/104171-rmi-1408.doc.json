@@ -236,12 +236,12 @@
           "heading": false
         },
         {
-          "term": "octonions",
-          "heading": true
-        },
-        {
           "term": "semisimplification functor",
           "heading": false
+        },
+        {
+          "term": "octonions",
+          "heading": true
         },
         {
           "term": "hurwitz algebras",
@@ -446,12 +446,12 @@
       "heading": false
     },
     {
-      "term": "freudenthal magic",
-      "heading": true
-    },
-    {
       "term": "alberto daza-garcía",
       "heading": false
+    },
+    {
+      "term": "freudenthal magic",
+      "heading": true
     },
     {
       "term": "category rep",

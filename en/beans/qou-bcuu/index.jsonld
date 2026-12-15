@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:35Z",
-  "dcterms:modified": "2026-12-13T12:23:35Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bcuu--sm-gap-the-factor-4-in-m-nu2m-nu3-4-h02-n-table-f3.md"
   },
-  "dcterms:description": "## Gap\nThe ratio uses a balanced Hecke four-hop generation step; the 4 is not derived.\n\n## Lean class / file\nbring-a4-seesaw-pmns-comparison block\n\n## What would discharge it\nDerive the hop count from the generation bridge, or name it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Derive quark and neutrino masses (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDTg7b9RXUs7KL1sARBPDEc)\n\n## Source\nPR 14071 F3. Epic qou-4iop, milestone qou-htfv."
+  "dcterms:description": "## Gap\nThe ratio uses a balanced Hecke four-hop generation step; the 4 is not derived.\n\n## Lean class / file\nbring-a4-seesaw-pmns-comparison block\n\n## What would discharge it\nDerive the hop count from the generation bridge, or name it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Derive quark and neutrino masses (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDTg7b9RXUs7KL1sARBPDEc)\n\n## Source\nPR 14071 F3. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/."
 }
