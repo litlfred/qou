@@ -1094,3 +1094,7 @@ This bean's own note says its numbers sit on the pre-2026-11-15 interface letter
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
+PR #14887 (issue #14886), preregistered: production arm_4 gives b2 = 2.1827, b3 = +1.5100, b4 = +9.9667 MeV (AME2020 2.2246 / +1.4262 / +9.2434). arm_4's light sector (simplicial face/tet/K4) is neither assembly of the trilemma, so production escapes it. Still open here: whether the s10a log-form derivation has an unstated hypothesis (a corpus derivation question, not a production one), and attributing b3 to arm_4's light-sector terms (needs the producer to expose them).

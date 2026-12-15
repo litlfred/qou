@@ -323,3 +323,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8319, closed o
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+
+## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
+PR #14871 (issue #14870): f64_into_mpmath_audit --tier LAUNDERED reports none on main. Three z/h f64 round-trips were left (entanglement_orders, tower_isotope_absolute, brane_tower_two_avenues_probe); they now read Q_MP, and the regenerated witnesses are unchanged. The other mpf(str(float(...))) sites wrap values that are float at source (SnapPy volumes, numpy traces). Complete when the PR merges.

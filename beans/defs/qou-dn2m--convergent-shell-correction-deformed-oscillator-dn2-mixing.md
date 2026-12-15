@@ -35,3 +35,7 @@ The status "not started" is stale. Draft PR #13543 (head 12ccf4f717) has run sta
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
+The probe asked for on the owner card already exists: draft PR #13543 (head 12ccf4f717, last updated 2026-12-12) ran stages 1 to 6, converged at N* = 23 under 1 keV and refuted the arm over the full Q_alpha range (18.44 to 25.89 %). Nothing is promoted. That PR's thread owns the next step, which is the owner's "promote?" question if any stage passes.
