@@ -1573,6 +1573,13 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Brundan–Kleshchev 2009 (cyclotomic Hecke ↔ KLR isomorphism) ─
   { id: "brundankleshchev2009" },
 
+  // ── Ariki 2007 survey; Grojnowski 1999 (simple Hecke modules ↔ crystal B(Λ₀)) ─
+  { id: "ariki2007finite" },
+  { id: "grojnowski1999" },
+
+  // ── Freedman–Larsen–Wang 2002 (density of the Jones representation) ─
+  { id: "freedman-larsen-wang2002" },
+
   // ── Khovanov–Lauda 2009 (KLR / categorification of quantum groups) ─
   { id: "khovanovlauda2009" },
 

@@ -1,6 +1,6 @@
 The [half-life](#def:hadron-half-life) is defined through a rate built from five factors. What needs justification is that each factor is well defined, that the ones fixed by the algebra have the stated closed forms, and that the dependence statement at the end of the definition is correct: the rate depends on $q$ and the unit $\mu_0$, on the strand charges and $c_{\mathrm{em}}$ only through $t_2$, and on nothing else once the nucleus and its phase-space input $f(Q)$ are given. Each factor is examined in turn to record whether it is computed from $q$ or supplied as an input.
 
-## Decay rate from $q$ and $\mu_0$
+**Decay rate from $q$ and $\mu_0$**
 
 The torus knot $T_{3,5}$ mediates beta decay ([beta decay as crossing change](#def:beta-decay-skein), [force identification](#rem:force-knot-identification)). The $T_{3,5}$ braid $(\sigma_1\sigma_2)^5$ inserts at the converting quark. Its $10$ crossings partition into the electron word $e^- = \sigma_0\sigma_1\sigma_0$ ($3$, an explicit braid factor of the vertex), the neutrino unknot ($0$), and the nuclear re-reduction residue ($7$). The fundamental weak coupling is the weak vertex form factor $\mathcal{W}_2(q)$, the two-term Lagrangian trace of the $T_{3,5}$ braid word on three strands.
 

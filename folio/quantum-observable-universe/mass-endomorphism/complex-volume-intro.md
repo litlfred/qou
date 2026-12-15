@@ -4,11 +4,11 @@ The framework's two nuclear observables serve as the two real shadows of $\mathf
 
 The unified reconstruction $\mathfrak{E}_{\mathrm{bind}} + i\,\mathfrak{Q}_\beta = \mathfrak{V}$ is proved. The physical conjecture asserts that the measured binding and $Q$-value precisely equal these real and imaginary components under a shared normalization.
 
-## Fibre-level caveat
+**Fibre-level caveat**
 
 At the archimedean, observable level, $\mathrm{Im}(q_0) = 0$. Binding and $\mathfrak{Q}_\beta$ are both real measured quantities. The complex structure exists strictly at the fibre level (pre-$\tau$). $\mathfrak{E}_{\mathrm{bind}}$ and $\mathfrak{Q}_\beta$ are real observable shadows of one complex fibre object under different archimedean evaluations (the real-$q$ volume channel versus the root-of-unity Chern–Simons channel). There is no "complex mass."
 
-## Real shadow correspondence
+**Real shadow correspondence**
 
 This unified complex volume reframes the mass and $\beta$-decay narrative. One computes $\mathfrak{V}(K)$ once. Its real part supplies all binding energies; its imaginary part supplies all $Q$-values. They align aspect-by-aspect:
 

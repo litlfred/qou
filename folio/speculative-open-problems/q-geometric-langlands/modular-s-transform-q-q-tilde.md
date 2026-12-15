@@ -15,7 +15,7 @@ The [aether](quantum-observable-universe:rem:glossary-aether) enters this pictur
 
 The $S$-transform provides a structural duality. The parameter $q$ admits a bar-symmetric real parameterisation ($q \in \mathbb{R}_{>0}$) and a modular parameterisation ($q = e^{2\pi i \tau}$). The analytic continuation of every Hecke quantity to the modular parameter is well-defined. The $S$-transform $\tau \mapsto -1/\tau$ provides a categorical duality complementing the [bar involution](quantum-observable-universe:def:bar-involution).
 
-## The structural duality
+**The structural duality**
 
 The Hecke parameter has two natural parameterisations:
 
@@ -33,7 +33,7 @@ quantity to modular parameter is well-defined, and the $S$-transform
 $\tau \mapsto -1/\tau$ gives a categorical duality complementing
 bar.
 
-## Connection to TQFT / Volume Conjecture
+**Connection to TQFT / Volume Conjecture**
 
 The [Kashaev–Murakami–Murakami volume conjecture](quantum-observable-universe:conj:kashaev-volume-conjecture)
 asymptotics are governed by the limit $q \to e^{2\pi i / k}$ as
@@ -52,7 +52,7 @@ conjecture has content only for genuine $q$-series, such as Habiro-ring
 elements and state integrals, where the Garoufalidis--Kashaev pairing
 above is the established example.
 
-## Relationship to the complex-$q$ lift
+**Relationship to the complex-$q$ lift**
 
 The complex-$q$ extension
 ([The pre-Archimedean aether is polymorphic in its base ring](quantum-observable-universe:prop:q-zero-complex-extension)
@@ -78,7 +78,7 @@ parameter manifold:
 | Hermitian $*$ | complex with $\|q\| > 1$ | $q \mapsto \bar q^{-1}$ |
 | **modular $S$** | modular $\tau \in \mathbb{H}$ | $\tau \mapsto -1/\tau$ |
 
-## Structural position
+**Structural position**
 
 - **GB filtration level.** None: the $S$-transform is at the
   parameter level, not the Hecke-element level.
@@ -88,7 +88,7 @@ parameter manifold:
   with bar gives a $\mathbb{Z}/2 \times \mathbb{Z}/2$ structure on
   the modular q-parameter space.
 
-## Open R&D
+**Open R&D**
 
 1. **Analytic continuation framework**: verify every framework
    quantity (Hecke generators, Frobenius pairing, Markov trace,
@@ -111,7 +111,7 @@ parameter manifold:
 5. Closing the conjecture requires a numerical witness verifying the
    volume-conjecture asymptotic on $\tilde q_0$.
 
-## Cross-references
+**Cross-references**
 
 - The complex-$q$ lift: [The pre-Archimedean aether is polymorphic in its base ring](quantum-observable-universe:prop:q-zero-complex-extension) +
   [Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra](quantum-observable-universe:prop:lusztig-vs-hermitian-bar)

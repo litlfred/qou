@@ -19,7 +19,7 @@ which on the branch $\mathrm{Im} b^2 > 0$ converges and equals the Faddeev conto
 integral. It is the canonical solution — it satisfies both hypotheses with $c = 1$, so the
 admissible class is nonempty and the constant is genuinely pinned.
 
-## Why the shift equations alone do not suffice
+**Why the shift equations alone do not suffice**
 
 The two first-order $q$-difference equations are invariant under multiplication by any function
 elliptic for the aether lattice $\langle ib, i/b\rangle$: the shift multipliers cancel in the
@@ -36,7 +36,7 @@ not record, and one growth condition:
    nonconstant elliptic function has poles, so it violates the boundedness the strip-growth
    comparability enforces on the ratio.
 
-## Standing
+**Standing**
 
 Every analytic ingredient is established without contour integration. The product $\Phi_b$ is
 meromorphic on the branch (its two infinite products are entire, as locally-uniform limits of
@@ -48,7 +48,7 @@ are countable unions of the factor lattices. The remaining hypotheses — that t
 is comparable, meromorphic, and continuous where finite — are the honest content of "the physical
 $\Phi_b$ is a bona-fide meromorphic function", not a mathematical gap.
 
-## Published form of the product and the growth
+**Published form of the product and the growth**
 
 Faddeev, Kashaev and Volkov write the non-compact quantum dilogarithm, for
 $\mathrm{Re}\,b > 0$, $\mathrm{Im}\,b \ge 0$, as a ratio of two $q$-exponentials,

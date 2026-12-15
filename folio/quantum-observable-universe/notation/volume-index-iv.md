@@ -3,7 +3,7 @@
 
 This volume covers [Knots, Particles, and Confinement](#chap:knots-particles-confinement), [The Eightfold Way and Flavor Structure](#chap:eightfold-way), [Mass Analysis](#chap:mass-theory), [Predicted Particle Spectra](#chap:predicted-spectra), [Physical Observations](#chap:observations), [Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger](#app:standard-model). It has 114 definitions and 2 notation blocks. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.
 
-#### Definitions
+**Definitions**
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
@@ -122,7 +122,7 @@ This volume covers [Knots, Particles, and Confinement](#chap:knots-particles-con
 | [def:wenzl-A-operator](#def:wenzl-A-operator) | Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator | Mass Analysis | [`QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator) |
 | [def:z-boson](#def:z-boson) | Z boson | Knots, Particles, and Confinement | [`QOU.StandardModel.Particles.zBosonWord`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.zBosonWord) |
 
-#### Notation
+**Notation**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

@@ -36,7 +36,7 @@ recovers the hyperbolic volume; this is the content of the per-block
 [Kashaev as archimedean realization](#rem:kashaev-as-archimedean-realization)
 remark.
 
-### KVC as an explicit hypothesis
+**KVC as an explicit hypothesis**
 
 KVC is used throughout as an explicit hypothesis. Every downstream
 result that depends on it is conditional on KVC — and only on KVC
@@ -48,7 +48,7 @@ for $K_S$. Such a result becomes unconditional for a knot family
 The conjecture itself remains open at the level of $\pi_0$ —
 no claim of proof is made by stating it as a hypothesis.
 
-### Motivic perspective
+**Motivic perspective**
 
 KVC is, in motivic language, a **regulator statement**: the
 hyperbolic volume of $S^3 \setminus K$ is the image of a class in
@@ -65,7 +65,7 @@ $\mathbb{R}$ as the hyperbolic volume of the corresponding
 $q$-deformed regulator agrees with the classical one in the Kashaev
 limit.
 
-### Two published neighbours of the statement
+**Two published neighbours of the statement**
 
 Gukov's generalised volume conjecture is a one-parameter family that contains this statement. It predicts the limit of $\log J_N(K, e^{2\pi i/k})/k$ as $N, k \to \infty$ with $N/k$ fixed, as $\tfrac{1}{2\pi}\big(\mathrm{Vol}(l,m) + i\,2\pi^2\,\mathrm{CS}(l,m)\big)$ evaluated on the zero locus of the A-polynomial, and it reduces to the volume conjecture at $m = 1$ \cite[§5.2, eqs. (5.12)--(5.13)]{arxiv-hep-th-0306165v1}. For $4_1$ the source checks the real part of the family \cite[§5.3]{arxiv-hep-th-0306165v1}. The figure-eight case of the conjecture above is therefore the $m = 1$ member of that family.
 

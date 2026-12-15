@@ -1,13 +1,13 @@
-### Stage 1: Constituent atoms
+**Stage 1: Constituent atoms**
 
 - Carbon: $\mathcal{A}_C \in H_{18}(q)$, valence 4
 - Hydrogen $H_k$: $\mathcal{A}_{H_k} \in H_2(q)$, valence 1, for $k = 1, 2, 3, 4$
 
-### Stage 2: Molecular assembly in $H_{26}(q)$
+**Stage 2: Molecular assembly in $H_{26}(q)$**
 
 Total strands: $18 + 4 \times 2 = 26$. Each of carbon's 4 valence electrons is shared with one hydrogen, forming 4 single C--H bonds. Each bond contributes 2 attractive $\sigma^{-1}$ crossings.
 
-### Stage 3: Iterative construction
+**Stage 3: Iterative construction**
 
 1. Start with $\mathcal{A}_C$ in NF.
 2. Assemble $H_1$: embed in $H_{20}(q)$, apply inter-atomic crossings, apply 1 covalent bond operator (2 attractive crossings), reduce to NF.

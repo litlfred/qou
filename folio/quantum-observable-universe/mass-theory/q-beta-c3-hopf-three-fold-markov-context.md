@@ -1,15 +1,15 @@
-## Per-step categorical chain
+**Per-step categorical chain**
 
 The factorization arises from four structural facts:
 
-### Fact 1 — Hecke quadratic at each crossing
+**Fact 1 — Hecke quadratic at each crossing**
 
 Per the Iwahori-Hecke relation, $\sigma_i^2 = h \sigma_i + 1$ in
 $H_n(q)$. Repeated application generates a Laurent polynomial in
 $q$ at each crossing, with leading $q$-derivative entering at order
 $h \sim \hbar_q$.
 
-### Fact 2 — Markov cyclicity at $k$-fold closure
+**Fact 2 — Markov cyclicity at $k$-fold closure**
 
 The Markov closure $\widehat{\beta} \in S^3$ of a braid $\beta \in B_n$
 respects cyclicity: $\mathrm{tr}_M(xy) = \mathrm{tr}_M(yx)$. At the $k$-th order
@@ -18,7 +18,7 @@ combinatorial contribution gathers cyclic permutations of $k$
 crossings — equivalently, $k$-fold cyclic substructures of the
 underlying braid graph.
 
-### Fact 3 — 2-strand sub-braid extraction at order 3
+**Fact 3 — 2-strand sub-braid extraction at order 3**
 
 At order $\hbar_q^6$ (the third perturbative order), the dominant
 contribution to $\mathrm{tr}_M(\mathcal{B}_p) - \mathrm{tr}_M(\mathcal{B}_n)$ comes from
@@ -29,7 +29,7 @@ link** (or the unknot, for trivial sub-braids).
 The Hopf-link contribution survives at the classical limit; the
 unknot contribution is trivial.
 
-### Fact 4 — KL decategorification at $q = 1$
+**Fact 4 — KL decategorification at $q = 1$**
 
 By Kazhdan–Lusztig decategorification, the
 mass observable lives in the classical limit. At $q = 1$ the Jones
@@ -54,7 +54,7 @@ $$
 
 giving $c_3 = -2$ as a **structural prediction**, not an empirical fit.
 
-## Empirical confirmation (auxiliary $z_{\mathrm{aux}}$ expansion)
+**Empirical confirmation (auxiliary $z_{\mathrm{aux}}$ expansion)**
 
 Within the auxiliary loop-parameter expansion $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ evaluated at the muon-ratio $q_0$ anchor (currently on hold; at the canonical Markov parameter $z = q^3/(q^2+1)$ and proton-pinned $q_0$, no corresponding $c_k$ ladder has yet been derived):
 

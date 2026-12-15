@@ -74,6 +74,7 @@ export default remark({
     "operator-selection-lp",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-15", body: "The closed form $18Z + 21N + 1$ quoted here is superseded: prop:per-nucleon-shift-additive-linearity proves that, for the production word in convention D, the pole order at $u = 0$ is $12Z + 20N + 14$ for $Z, N \\geq 1$ (owner card 19:34:20Z 2026-12-15, \"Proposition, 12Z+20N+14\"). The text of this block still needs to be brought into line; tracked by bean qou-ihlj." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Witness: [`atomic-mass-via-rho-k.witness.json`](../../../computations/atomic-mass-via-rho-k.witness.json).\n\n" },
   ],
 });
