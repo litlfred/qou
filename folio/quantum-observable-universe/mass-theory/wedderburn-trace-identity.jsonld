@@ -28,7 +28,7 @@
     "hecke-algebra",
     "partition"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe",
+  "leanRef": "qou:QOU.SchurWeyl.sum_dim_weight_eq_one",
   "text": "wedderburn-trace-identity.md",
   "provenance": "authored"
 }
