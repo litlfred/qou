@@ -114,3 +114,28 @@ Readout unchanged from Part 1.
 Outcomes: all hold — the split word plus labels is a word per chiral fermion for the whole generation, with the ruled electron and neutrino words kept; S5 goes to the owner (the ruled neutrino is the sterile singlet under this reading). Any failure is reported as it stands.
 
 No measured value; exact arithmetic; nothing fitted.
+
+### Results (part 2)
+
+Probe `computations/probes/braid_word_split_and_vacuum_neutrino_probe.py`, witness `braid-word-split-and-vacuum-neutrino.witness.json`: **all eight claims hold as preregistered** (`allPassed: true`).
+
+| sector `(a, b)` | word `Δ_a ⊔ Δ_b` (strand indices from 1) | `Y` | `T₃` | states |
+|---|---|---|---|---|
+| (0,0) | `1` (neutrino: `σ₁^{±1}` on `𝟙𝟙`) | 0 | 0 | vacuum, `ν̄_L` |
+| (1,0) | `1` | −1/3 | 0 | `d_R` |
+| (2,0) | `σ₁` | −2/3 | 0 | `ū_L` |
+| (3,0) | `σ₁σ₂σ₁` | −1 | 0 | `e⁻_R` |
+| (0,1) | `1` | 1/2 | ±1/2 | `L̄_R` |
+| (1,1) | `1` | 1/6 | ±1/2 | `Q_L` |
+| (2,1) | `σ₁` | −1/6 | ±1/2 | `Q̄_R` |
+| (3,1) | `σ₁σ₂σ₁` | −1/2 | ±1/2 | `L_L` (`ν_L`, `e⁻_L`) |
+| (0,2) | `σ₁` | 1 | 0 | `e⁺_L` |
+| (1,2) | `σ₂` | 2/3 | 0 | `u_R` |
+| (2,2) | `σ₁σ₃` | 1/3 | 0 | `d̄_L` |
+| (3,2) | `σ₁σ₂σ₁σ₄` | 0 | 0 | `ν_R` |
+
+So, under C-split and C-ν: every state of the generation has a word; the ruled electron and neutrino words are kept; a weak doublet is exactly a state whose weak block is one free strand; the generation winding changes nothing read off; and the half twist alone can never carry `Q_L` or `L_L`, whatever `𝟙` strands are added (S6).
+
+**Point for the owner (S5).** The left-handed electron and its neutrino share the word `σ₁σ₂σ₁ ⊔ 1` and differ only in the line of the free `V` strand. The ruled neutrino `σ₁^{±1}` on `𝟙𝟙` is the weak *singlet* (sterile) neutrino, not that doublet partner.
+
+Standing: framework tier, conditional on C-split, C-ν and the Fock-space input. Not a derivation of the words: the splitting is the colour⊠weak model, named as a choice.
