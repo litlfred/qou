@@ -1,14 +1,14 @@
 ---
 # qou-x78p
-$schema: bean/1.0.0
 title: 'Dangling references: 82 lean.ref / label refs, 86 broken relative links, 12 missing computation scripts, 4 missing citation keys'
 status: todo
 type: task
+priority: normal
 tags:
     - reorg-2026-10-04
     - orphan-census
 created_at: 2026-10-04T15:31:23Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-15T00:02:52Z
 parent: qou-hqo3
 ---
 
@@ -25,3 +25,5 @@ Re-measured 2026-11-21: 22 broken relative links. 13 retargeted (unique-basename
 Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.
 
 Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.
+
+Progress 2026-12-15 (milestone drain qou-sfms, batch C): re-measured on main @ba19585. 20 broken relative links remained in folio/quantum-observable-universe/**/*.md, all to moved blocks; fixed in PR #14489 (issue #14488), head 8bf7e0ea1b61. Still open: cite keys with no folio/references entry: constantin1993 (2), beiraodaveiga2002 (4), enciso2017 (2), ebin-marsden1970 (1), wigner1939 (1).
