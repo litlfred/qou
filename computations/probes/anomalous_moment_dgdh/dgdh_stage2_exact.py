@@ -12,10 +12,14 @@ No measured value; no floating point.
 """
 import sympy as sp
 
-r, c, k0 = sp.symbols('r c kappa0', positive=True)   # r = sqrt(s)
+import sys
+c, k0, sn = sp.symbols('c kappa0 sn', real=True)
+if len(sys.argv) > 1 and sys.argv[1] == 'symbolic':
+    r = sp.symbols('r', positive=True)                   # r = sqrt(s) > 1, symbolic
+else:
+    r = sp.Rational(sys.argv[1]) if len(sys.argv) > 1 else sp.Rational(2)   # exact point
 x = (r**2 - 1) / 2                                     # s = 1 + 2x
 w = (r**2 - 1) / (2*r); E = (r**2 + 1) / (2*r)
-sn = sp.sqrt(1 - c**2)
 I = sp.I
 Z = sp.zeros(2)
 s0 = sp.eye(2); sx = sp.Matrix([[0, 1], [1, 0]]); sy = sp.Matrix([[0, -I], [I, 0]])
@@ -74,14 +78,23 @@ def msq(chi):
 
 
 diff = msq(sp.Matrix([1, 0])) - msq(sp.Matrix([0, 1]))         # J_z = 3/2 minus J_z = 1/2
-lin = sp.diff(diff, k0).subs(k0, 0)
-lin = sp.simplify(sp.expand(lin))
-print("odd-in-sin(theta) part vanishes:", sp.simplify(lin.subs(c, c) - lin.subs(sn, -sn)) == 0)
-integrand = sp.simplify(lin / (64*sp.pi**2*r**2))              # dsigma/dOmega, kappa0-linear part
-sig = sp.simplify(2*sp.pi*sp.integrate(integrand, (c, -1, 1)))
+lin = sp.expand(sp.diff(diff, k0).subs(k0, 0))
+num, den = sp.fraction(sp.together(lin))
+
+
+def reduce_sn(e):  # use sn^2 = 1 - c^2
+    P = sp.Poly(sp.expand(e), sn)
+    return sp.expand(sum(coef * (1 - c**2)**(m[0] // 2) * sn**(m[0] % 2) for m, coef in P.terms()))
+
+
+red, den = reduce_sn(num), reduce_sn(den)
+assert den.coeff(sn, 1) == 0, "denominator odd in sin(theta)"
+odd = red.coeff(sn, 1)
+print("r =", r, " odd-in-sin(theta) part vanishes:", sp.simplify(odd) == 0)
+integrand = sp.cancel(red.coeff(sn, 0) / den) / (64*sp.pi**2*r**2)   # kappa0-linear dsigma/dOmega
+sig = 2*sp.pi*sp.integrate(sp.apart(sp.cancel(integrand*64*sp.pi**2), c), (c, -1, 1)) / (64*sp.pi**2)
 alpha = 1/(4*sp.pi)
-xs = sp.symbols('x', positive=True)
-ratio = sp.simplify((sig / (2*sp.pi*alpha**2/x)).subs(r, sp.sqrt(1 + 2*xs)))
-bracket = 6 - 2*xs/(1+2*xs)**2 - (2 + 3/xs)*sp.log(1+2*xs)
-print("re-derived Delta sigma_1 / (2 pi alpha^2 / x) =", ratio)
-print("minus Eq. 12 bracket, simplified:", sp.simplify(sp.expand_log(ratio - bracket, force=True)))
+ratio = sp.nsimplify(0) + sp.expand(sig / (2*sp.pi*alpha**2/x))
+bracket = 6 - 2*x/(1+2*x)**2 - (2 + 3/x)*sp.log(1+2*x)
+d = sp.simplify(sp.expand_log(sp.expand(ratio - bracket), force=True))
+print("x =", x, " re-derived =", sp.simplify(ratio), "  Eq.12 =", bracket, "  difference =", d)
