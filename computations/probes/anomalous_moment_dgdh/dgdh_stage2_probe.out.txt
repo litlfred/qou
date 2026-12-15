@@ -1,0 +1,9 @@
+phi-independence |a-b| = 0.0
+Thomson ratio sigma/(8 pi alpha^2/3) at x=1e-6: 0.999998000005
+x=0.05   re-derived/(2 pi a^2/x) = 0.00812422403268512   Eq.12 bracket = 0.00812422403268512   rel.diff 3.5e-19
+x=0.2    re-derived/(2 pi a^2/x) = 0.075890344786319   Eq.12 bracket = 0.075890344786319   rel.diff 2.46e-19
+x=0.5    re-derived/(2 pi a^2/x) = 0.204822555520438   Eq.12 bracket = 0.204822555520438   rel.diff 1.45e-19
+x=1.0    re-derived/(2 pi a^2/x) = 0.284716334437229   Eq.12 bracket = 0.284716334437229   rel.diff 5.54e-21
+x=2.0    re-derived/(2 pi a^2/x) = 0.206967306480649   Eq.12 bracket = 0.206967306480649   rel.diff 9.8e-20
+x=5.0    re-derived/(2 pi a^2/x) = -0.317172337374937   Eq.12 bracket = -0.317172337374937   rel.diff 1.56e-19
+x=20.0   re-derived/(2 pi a^2/x) = -2.00797530331908   Eq.12 bracket = -2.00797530331908   rel.diff 2.82e-20
