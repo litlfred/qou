@@ -80,7 +80,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
 import _path_bridge as _bridge  # noqa: E402, F401
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # AME2020 Ursell cumulants, as carried by he4_body_order_shortfall_location_probe
 # and by the qou-edt7 bean.

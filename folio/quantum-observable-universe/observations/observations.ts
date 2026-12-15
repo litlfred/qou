@@ -552,6 +552,7 @@ export default chapter({
         "vacuum-polarization-virtual-pairs-table-data",
         "cp-violation-evidence",
         "cp-violation-spectral-form",
+        "cp-violation-spectral-form-proof",
         "cosmological-chirality-flip",
         "electron-immortality",
       ],

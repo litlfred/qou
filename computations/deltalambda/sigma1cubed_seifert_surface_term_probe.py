@@ -66,7 +66,7 @@ import mpmath as mp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # ── LOCKED targets (declared before any compute) ─────────────────────────────
 B_AME_DEUTERON = AME_B_DEUTERON_MEV_VALIDATION   # MeV, AME2020 — diagnostic only

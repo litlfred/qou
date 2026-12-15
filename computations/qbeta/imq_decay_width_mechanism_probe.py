@@ -105,7 +105,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 ME_MEV = "0.51099895069"          # CODATA 2022, CAL-1
 HBAR_MEV_S = "6.582119569e-22"    # CODATA exact-by-definition, MeV*s
