@@ -102,3 +102,19 @@ Measured 16.82. Structural reading: the cone of every connector is the same ℕ�
 directions, so ħ⁻² for every generation); its fundamental domain and the level-2g Plancherel sums move
 the scale by O(1), never by a factor ~10. None of the three derivable partition functions supplies a
 per-generation scale.
+
+## A separate length scale per generation (PREREG computations/probes/generation_length_scale, run once)
+Owner: "try... separate length scale. or q factor in length scale?"; "keep pushing".
+| rule | m_τ/m_μ at q0 | m_τ/m_e at q0 | verdict |
+|---|---|---|---|
+| S1 Vol_g/ħ^g (one Jackson direction per generation) | 14.86 | 3073 | fail, −11.6 % |
+| S2 Vol_g/ħ^(2g−2) (one direction per tetrahedron) | 150.0 | 31015 | fail |
+| S3 Vol_g/ħ_{q^(2g−3)}² (q-power step per twist) | 0.20 | 41 | fail |
+| S4+ Vol_g/ħ² · ℓ(q)^(g−2), ℓ = L-β/λ_C | 1.69 | 350 | fail |
+| S4− Vol_g/ħ² · ℓ(q)^−(g−2) | 1.28 | 265 | fail |
+Measured: 16.82 and 3477. S1 is the only rule of the right size; it is 11.6 % low and strongly
+q-dependent (16.2 at q = 1.1, 8.8 at q = 1.2), so it is not robust and is not selected. Lean
+`GenerationConeSeries.lean` proves its structural reading: the cone sum in n directions inverts
+(1 − p)ⁿ, so each extra direction is one more 1/ħ.
+Diagnostic only (a fit, never a result): the volume rule would need q_τ = 1.0302 for the τ,
+log q_τ / log q0 = 0.285.
