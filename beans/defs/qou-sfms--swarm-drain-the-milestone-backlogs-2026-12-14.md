@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T01:53:23Z
+updated_at: 2026-12-15T01:59:56Z
 parent: qou-swrm
 ---
 
@@ -88,3 +88,5 @@ Theme cards drafted in /mnt/project-files/milestone-drain-2026-12-14/batch-A-car
 - lean (36): in progress. qou-59x9 completed (BoxContent.lean now has 10 sorry-free theorems, standard axioms). qou-tknh not done on main (bare_mass_invariance still at predicted-spectra/antiparticle-crossing-reversal.lean:82).
 Batch A from this thread so far: 29 status changes (20 completed, 8 scrapped, plus qou-tjsm completed).
 - 2026-12-15T02:30Z figures sibling: draft PRs #14531 (v3bp q-triangle orbit), #14539 (hmv1 parallel transport, owner chose hyperbolic-triangle construction), #14541 (ds3f double slit; finding: w_q = q²λL/a vs β_q gives q). All exact simulator snapshots with sympy mirrors, not inserted; insertion cards pending. Owner also chose: 96jx compute a true branch point; 9gxz e_q at q = 3/2; 2foe labelled schematic. o0lc: figure already approved 2026-12-14 in open PR #14290. Still todo: tuig, 9gxz, 2foe, 96jx, sptw.
+
+- 2026-12-15 02:00Z (relayed for the carriers thread): waves C3–C7 with the steward, one PR per wave (#14520, #14526, #14532, #14542, #14546). Typed: double-magic delta-i bound (refuted at He-4). Other C3–C7 carriers have their missing object recorded in docs/audits/2026-12-15-typed-carriers-wave-c3..c7.md (Gröbner–Shirshov filtration on H_n(q), opaque constants, caller algebras, measured comparisons → probes only). Next: residual beans (hprp leftovers, k7ra, k7rb, 27ys, ewc4, n2un, fpjy). Manager: owner settled L4 (repoint 13), L6 (recycle 7, keep 6), C5 (park both), N53 cap dropped, citations ×10, q-log/q-heat Lean, figures after preview.
