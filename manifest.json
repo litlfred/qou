@@ -1,0 +1,8 @@
+{
+  "$schema": "state-manifest/v1",
+  "authoritative": true,
+  "subgraph": "search-index",
+  "keyedBy": "route",
+  "graphs": [{ "path": "search-index" }],
+  "note": "The site search indexes, kept off gh-pages (owner, 2026-12-15). Written wholesale by cat-harness-tools search-offload (publishRoute); the site manifest names a commit of this branch through raw GitHub."
+}
