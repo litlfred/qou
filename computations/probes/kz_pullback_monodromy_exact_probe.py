@@ -61,7 +61,7 @@ try:
 except Exception:  # pragma: no cover
     Q_50_DIGIT_STR = None
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 T0 = time.monotonic()
 
 # The six lasso words of colour_cubic_braid_monodromy_probe.py (departure-angle order), as

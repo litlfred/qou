@@ -66,7 +66,7 @@ HERE = Path(__file__).resolve().parent
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # CODATA-2022 / PDG constants — centralised in the registry
 # (computations/substrate/codata_constants.py) per the hidden-codata-

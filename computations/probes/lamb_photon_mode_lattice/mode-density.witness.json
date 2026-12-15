@@ -13,5 +13,7 @@
  },
  "leading_prefactor": "2/(3*pi): 4*pi*alpha * 4*pi/(2*pi)^3 * (1/2) * (2/3)",
  "P4_relative_correction_coefficient": "1/16",
- "P4_bound_one_over_a_in_me": "250"
+ "P4_bound_one_over_a_in_me": "250",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy series on the Z^3 lattice; no q0"
 }

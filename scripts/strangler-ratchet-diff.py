@@ -54,8 +54,13 @@ def ratchets() -> dict:
             if g["mode"] == "strict" and g["cmd"][-1] == "--check" and g["cmd"][0] == "python3"}
 
 
-# Paths a ratchet reads. Only these are extracted for the merge base.
-TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits"]
+# Paths a ratchet reads. Only these are extracted for the merge base. The base
+# must hold everything a ratchet reads at head, or the ratchet sees an empty
+# base and every finding main already has reads as new on every PR: the
+# result-completeness ratchet reads every folio block (.ts/.md/.lean/.qa.json)
+# and the block-QA attestation store (2026-12-15).
+TREE = ["folio", "scripts", "docs/audits", "test/results/block-qa",
+        "test/attestations/block-qa"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
 COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
@@ -106,10 +111,12 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
 
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
-    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v3-{sha[:12]}"
+    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v4-{sha[:12]}"
     if (cache / ".done").exists():
         return cache
-    r = subprocess.run(["git", "archive", "--format=tar", sha, *TREE], cwd=ROOT,
+    # git archive fails on a path the commit does not have: pass only those it has.
+    tree = [p for p in TREE if git("cat-file", "-e", f"{sha}:{p}").returncode == 0]
+    r = subprocess.run(["git", "archive", "--format=tar", sha, *tree], cwd=ROOT,
                        capture_output=True)
     if r.returncode != 0:
         return None

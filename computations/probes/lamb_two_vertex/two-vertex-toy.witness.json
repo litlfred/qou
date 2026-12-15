@@ -2,5 +2,7 @@
  "preregistration": "computations/probes/lamb_two_vertex/PREREGISTRATION.md",
  "odd_coefficients_zero_t1_t3_t5": true,
  "t2_equals_G0_V_G1_V_G0": true,
- "t4_nonzero": true
+ "t4_nonzero": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy toy resolvent over Q; no q0"
 }

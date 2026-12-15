@@ -90,7 +90,7 @@ from mpmath import mp                                           # noqa: E402
 
 from q_parameter import q_at                                    # noqa: E402
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 RESULTS: list[dict] = []
 
