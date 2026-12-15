@@ -3,6 +3,8 @@ import HeckeTemperleyLieb.HeckeTowerWitness
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import HeckeTemperleyLieb.IwahoriHecke
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
+import HeckeTemperleyLieb.HeckeCarrierEquiv
+import HeckeTemperleyLieb.HeckeTypeAPresentationEquiv
 
 /-!
 # The Markov trace as a linear functional on the Hecke tower, and the connected-sum rule
@@ -2318,3 +2320,364 @@ theorem markov_trace_hecke_functional_finite {K : Type*} [Field K] {q : K} {n : 
 end Bundle
 
 end QOU.BraidKnot.HeckeFunctional
+
+/-! ## The canonical presentations A and C
+
+The 2026-12-07 owner ruling makes two presentations of `H_n(q)` canonical: the T-form
+`IwahoriHeckeOfSn K q (n + 1)` (presentation A, at `strandMatrix (n + 1)`) and the two-parameter
+σ-form `QOU.SchurWeyl.Hecke R q qi n` (presentation C, `σ² = (q − qi) σ + q qi`). This section
+carries the Markov functional above to both by transport, and states the proposition's finite
+part on them. Nothing new is proved: every statement is the image of one above under an algebra
+isomorphism that is already on main.
+
+* **C.** At `q · qi = 1`, `QOU.SchurWeyl.carrierEquiv` with `Q = q · q`, `c = qi`, `d = q` is an
+  isomorphism `C R q qi n ≃ₐ H_n(q · q)`, `σ_i ↦ qi · T_i`. With `s = q`, `h = q − qi` the
+  rescaling `toTower` then sends `σ_i` to the tower generator itself (`toTowerC_σ`), so the trace
+  on C takes the value `z` on every generator, and the inclusion, shift, disjoint, connected-sum
+  and interface rules hold with no factor `s` (bean `qou-img9`, plan step 5: the ℕ-indexed tower
+  is kept as the generic-`h` engine and pointed at C). Ring-first: any commutative ring, `q` a
+  unit with named inverse `qi`, no division.
+* **A.** `QOU.BraidKnot.Hecke.algEquiv : IwahoriHeckeOfSn K q (n + 1) ≃ₐ H_n(q)`, `T_i ↦ T_i`,
+  carries the T-form statement at `s² = q`, `s h = q − 1` as it is written in the proposition.
+-/
+
+namespace QOU.BraidKnot.HeckeFunctional.Canonical
+
+open QOU.MathlibExt.HeckeTowerWitness QOU.BraidKnot.HeckeFunctional
+
+section C
+
+variable {R : Type*} [CommRing R] {q qi : R}
+
+/-- **C is the T-form at `q · q`**: `σ_i ↦ qi · T_i`, inverse `T_i ↦ q · σ_i`, for `q · qi = 1`. -/
+noncomputable def toIwahoriQ (hqi : q * qi = 1) (n : ℕ) :
+    QOU.SchurWeyl.Hecke R q qi n ≃ₐ[R] QOU.Hecke.IwahoriHecke R (q * q) n :=
+  QOU.SchurWeyl.carrierEquiv R q qi (q * q) qi q n (by linear_combination q * hqi)
+    (by linear_combination (q * qi) * hqi) hqi
+
+theorem toIwahoriQ_σ (hqi : q * qi = 1) {n : ℕ} (i : Fin n) :
+    toIwahoriQ hqi n (QOU.SchurWeyl.Hecke.σ R q qi n i)
+      = qi • QOU.Hecke.IwahoriHecke.σ R (q * q) n i := by
+  simp [toIwahoriQ, QOU.SchurWeyl.carrierEquiv, QOU.SchurWeyl.toIwahori,
+    QOU.SchurWeyl.Hecke.lift_σ]
+
+theorem toIwahoriQ_symm_σ (hqi : q * qi = 1) {n : ℕ} (i : Fin n) :
+    (toIwahoriQ hqi n).symm (QOU.Hecke.IwahoriHecke.σ R (q * q) n i)
+      = q • QOU.SchurWeyl.Hecke.σ R q qi n i := by
+  apply (toIwahoriQ hqi n).injective
+  rw [AlgEquiv.apply_symm_apply, map_smul, toIwahoriQ_σ, smul_smul,
+    show q * qi = 1 from hqi, one_smul]
+
+theorem hh_of (hqi : q * qi = 1) : q * (q - qi) = q * q - 1 := by linear_combination -hqi
+
+/-- **C into the tower**, `σ_i ↦ σ_i`, at `h = q − qi`: the rescaling `toTower` at `s = q`
+    after `toIwahoriQ`. -/
+noncomputable def toTowerC (hqi : q * qi = 1) (n : ℕ) :
+    QOU.SchurWeyl.Hecke R q qi n →ₐ[R] HeckeTower R (q - qi) :=
+  (toTower (n := n) q (q - qi) rfl (hh_of hqi)).comp (toIwahoriQ hqi n).toAlgHom
+
+theorem toTowerC_apply (hqi : q * qi = 1) {n : ℕ} (x : QOU.SchurWeyl.Hecke R q qi n) :
+    toTowerC hqi n x = toTower q (q - qi) rfl (hh_of hqi) (toIwahoriQ hqi n x) := rfl
+
+theorem toTowerC_σ (hqi : q * qi = 1) {n : ℕ} (i : Fin n) :
+    toTowerC hqi n (QOU.SchurWeyl.Hecke.σ R q qi n i) = twGen (q - qi) (i : ℕ) := by
+  rw [toTowerC_apply, toIwahoriQ_σ, map_smul, toTower_σ, smul_smul,
+    show qi * q = 1 by linear_combination hqi, one_smul]
+
+/-- The image of `C_m` lies in the tower's `H_m`. -/
+theorem toTowerC_mem_twH (hqi : q * qi = 1) {m : ℕ} (x : QOU.SchurWeyl.Hecke R q qi m) :
+    toTowerC hqi m x ∈ twH (q - qi) m :=
+  toTower_mem_twH q (q - qi) rfl (hh_of hqi) _
+
+/-- **The inclusion** `C_m → C_n`, `σ_i ↦ σ_i`, for `m ≤ n`: `heckeIncl` carried along
+    `toIwahoriQ`. -/
+noncomputable def inclC (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n) :
+    QOU.SchurWeyl.Hecke R q qi m →ₐ[R] QOU.SchurWeyl.Hecke R q qi n :=
+  (toIwahoriQ hqi n).symm.toAlgHom.comp ((heckeIncl hmn).comp (toIwahoriQ hqi m).toAlgHom)
+
+/-- **The shift** `C_m → C_n`, `σ_i ↦ σ_{i+k}`, for `m + k ≤ n`: `heckeShift` carried along
+    `toIwahoriQ`. -/
+noncomputable def shiftC (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k ≤ n) :
+    QOU.SchurWeyl.Hecke R q qi m →ₐ[R] QOU.SchurWeyl.Hecke R q qi n :=
+  (toIwahoriQ hqi n).symm.toAlgHom.comp ((heckeShift k hkn).comp (toIwahoriQ hqi m).toAlgHom)
+
+theorem inclC_σ (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n) (i : Fin m) :
+    inclC hqi hmn (QOU.SchurWeyl.Hecke.σ R q qi m i)
+      = QOU.SchurWeyl.Hecke.σ R q qi n (Fin.castLE hmn i) := by
+  simp only [inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, toIwahoriQ_σ,
+    map_smul, heckeIncl_σ, toIwahoriQ_symm_σ, smul_smul, show qi * q = 1 by linear_combination hqi,
+    one_smul]
+
+theorem shiftC_σ (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k ≤ n) (i : Fin m) :
+    shiftC hqi k hkn (QOU.SchurWeyl.Hecke.σ R q qi m i)
+      = QOU.SchurWeyl.Hecke.σ R q qi n ⟨(i : ℕ) + k, by omega⟩ := by
+  simp only [shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, toIwahoriQ_σ,
+    map_smul, heckeShift_σ, toIwahoriQ_symm_σ, smul_smul,
+    show qi * q = 1 by linear_combination hqi, one_smul]
+
+theorem toTowerC_inclC (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n)
+    (x : QOU.SchurWeyl.Hecke R q qi m) :
+    toTowerC hqi n (inclC hqi hmn x) = toTowerC hqi m x := by
+  simp only [toTowerC_apply, inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+    AlgEquiv.apply_symm_apply, toTower_heckeIncl_apply]
+
+theorem toTowerC_shiftC (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k ≤ n)
+    (x : QOU.SchurWeyl.Hecke R q qi m) :
+    toTowerC hqi n (shiftC hqi k hkn x) = shift (q - qi) k (toTowerC hqi m x) := by
+  simp only [toTowerC_apply, shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+    AlgEquiv.apply_symm_apply, toTower_heckeShift_apply]
+
+/-- **The Markov trace on C**: the tower trace after `toTowerC`. -/
+noncomputable def markovTraceC (z : R) (hqi : q * qi = 1) (n : ℕ) :
+    QOU.SchurWeyl.Hecke R q qi n →ₗ[R] R :=
+  (towerTr z (q - qi)).comp (toTowerC hqi n).toLinearMap
+
+theorem markovTraceC_apply (z : R) (hqi : q * qi = 1) {n : ℕ}
+    (x : QOU.SchurWeyl.Hecke R q qi n) :
+    markovTraceC z hqi n x = towerTr z (q - qi) (toTowerC hqi n x) := rfl
+
+/-- It is the T-form trace at `s = q`, `h = q − qi`, carried along `toIwahoriQ`. -/
+theorem markovTraceC_eq (z : R) (hqi : q * qi = 1) {n : ℕ}
+    (x : QOU.SchurWeyl.Hecke R q qi n) :
+    markovTraceC z hqi n x = heckeMarkovTrace q (q - qi) z rfl (hh_of hqi) (toIwahoriQ hqi n x) :=
+  rfl
+
+theorem markovTraceC_one (z : R) (hqi : q * qi = 1) {n : ℕ} :
+    markovTraceC z hqi n 1 = 1 := by
+  rw [markovTraceC_apply, map_one, towerTr_one]
+
+theorem markovTraceC_mul_comm (z : R) (hqi : q * qi = 1) {n : ℕ}
+    (x y : QOU.SchurWeyl.Hecke R q qi n) :
+    markovTraceC z hqi n (x * y) = markovTraceC z hqi n (y * x) := by
+  simp only [markovTraceC_apply, map_mul, towerTr_mul_comm]
+
+/-- On one generator: `tr(σ_i) = z` (no rescaling factor on C). -/
+theorem markovTraceC_σ (z : R) (hqi : q * qi = 1) {n : ℕ} (i : Fin n) :
+    markovTraceC z hqi n (QOU.SchurWeyl.Hecke.σ R q qi n i) = z := by
+  rw [markovTraceC_eq, toIwahoriQ_σ, map_smul, heckeMarkovTrace_σ, smul_eq_mul, ← mul_assoc,
+    show qi * q = 1 by linear_combination hqi, one_mul]
+
+/-- Coherence along the inclusions. -/
+theorem markovTraceC_inclC (z : R) (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n)
+    (x : QOU.SchurWeyl.Hecke R q qi m) :
+    markovTraceC z hqi n (inclC hqi hmn x) = markovTraceC z hqi m x := by
+  rw [markovTraceC_apply, markovTraceC_apply, toTowerC_inclC]
+
+/-- Rule (2) on C: `tr_{n}(x · σ_m) = z · tr_m x` for `x ∈ C_m`, `m < n`. -/
+theorem markovTraceC_markov (z : R) (hqi : q * qi = 1) {m n : ℕ} (hm : m < n)
+    (x : QOU.SchurWeyl.Hecke R q qi m) :
+    markovTraceC z hqi n (inclC hqi hm.le x * QOU.SchurWeyl.Hecke.σ R q qi n ⟨m, hm⟩)
+      = z * markovTraceC z hqi m x := by
+  rw [markovTraceC_apply, map_mul, toTowerC_inclC, toTowerC_σ,
+    towerTr_markov z (q - qi) m (toTowerC_mem_twH hqi x), markovTraceC_apply]
+
+/-- Rule (3) on C: no crossing between the clusters, `tr_n(x · y↑ᵐ) = tr_m x · tr_p y`. -/
+theorem markovTraceC_disjoint (z : R) (hqi : q * qi = 1) {m p n : ℕ} (hmn : m ≤ n)
+    (hpn : p + m ≤ n) (x : QOU.SchurWeyl.Hecke R q qi m) (y : QOU.SchurWeyl.Hecke R q qi p) :
+    markovTraceC z hqi n (inclC hqi hmn x * shiftC hqi m hpn y)
+      = markovTraceC z hqi m x * markovTraceC z hqi p y := by
+  rw [markovTraceC_apply, map_mul, toTowerC_inclC, toTowerC_shiftC,
+    towerTr_disjoint z (q - qi) m (toTowerC_mem_twH hqi x), markovTraceC_apply,
+    markovTraceC_apply]
+
+/-- Rule (4) on C, **the connected-sum rule**: `tr_n(x · σ_m · y↑ᵐ⁺¹) = z · tr_m x · tr_p y`. -/
+theorem markovTraceC_connectedSum (z : R) (hqi : q * qi = 1) {m p n : ℕ} (hmn : m ≤ n)
+    (hm : m < n) (hpn : p + (m + 1) ≤ n) (x : QOU.SchurWeyl.Hecke R q qi m)
+    (y : QOU.SchurWeyl.Hecke R q qi p) :
+    markovTraceC z hqi n
+        (inclC hqi hmn x * QOU.SchurWeyl.Hecke.σ R q qi n ⟨m, hm⟩ * shiftC hqi (m + 1) hpn y)
+      = z * markovTraceC z hqi m x * markovTraceC z hqi p y := by
+  rw [markovTraceC_apply]
+  simp only [map_mul]
+  rw [toTowerC_inclC, toTowerC_shiftC, toTowerC_σ,
+    towerTr_connectedSum z (q - qi) m (toTowerC_mem_twH hqi x), markovTraceC_apply,
+    markovTraceC_apply]
+
+/-- Rule (5) on C: a one-crossing interface letter `a + b σ_m` gives the factor `a + b z`. -/
+theorem markovTraceC_interface (z : R) (hqi : q * qi = 1) {m p n : ℕ} (hmn : m ≤ n)
+    (hm : m < n) (hpn : p + (m + 1) ≤ n) (x : QOU.SchurWeyl.Hecke R q qi m)
+    (y : QOU.SchurWeyl.Hecke R q qi p) (a b : R) :
+    markovTraceC z hqi n (inclC hqi hmn x * (a • 1 + b • QOU.SchurWeyl.Hecke.σ R q qi n ⟨m, hm⟩)
+        * shiftC hqi (m + 1) hpn y)
+      = (a + b * z) * markovTraceC z hqi m x * markovTraceC z hqi p y := by
+  rw [markovTraceC_apply]
+  simp only [map_mul, map_add, map_smul, map_one]
+  rw [toTowerC_inclC, toTowerC_shiftC, toTowerC_σ, towerTr_interface z (q - qi) m (toTowerC_mem_twH hqi x),
+    markovTraceC_apply, markovTraceC_apply]
+
+end C
+
+/-! ### The knot factor on C -/
+
+section KnotFactorC
+
+open QOU.Hecke.KnotFactor
+
+variable {K : Type*} [Field K] {q qi : K} {n : ℕ}
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
+
+/-- The symmetrizing trace `τ` on C, carried along `toIwahoriQ`. -/
+noncomputable def tauC (hqi : q * qi = 1) (n : ℕ) : QOU.SchurWeyl.Hecke K q qi n →ₗ[K] K :=
+  (QOU.Hecke.TwBasis.tau K (q * q) n).comp (toIwahoriQ hqi n).toLinearEquiv.toLinearMap
+
+theorem tauC_apply (hqi : q * qi = 1) (x : QOU.SchurWeyl.Hecke K q qi n) :
+    tauC hqi n x = QOU.Hecke.TwBasis.tau K (q * q) n (toIwahoriQ hqi n x) := rfl
+
+theorem tauC_mul_comm (hqi : q * qi = 1) (x y : QOU.SchurWeyl.Hecke K q qi n) :
+    tauC hqi n (x * y) = tauC hqi n (y * x) := by
+  simp only [tauC_apply, map_mul, QOU.Hecke.TwBasis.tau_mul_comm]
+
+theorem traceWeight_tauC_ne_zero (hqi : q * qi = 1)
+    (E : QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K) (a : ∀ i, J i) (i : ι) :
+    _root_.MathlibExt.traceWeight E (tauC hqi n) a i ≠ 0 := by
+  have hq : q * q ≠ 0 := by
+    have : q ≠ 0 := left_ne_zero_of_mul_eq_one hqi
+    exact mul_ne_zero this this
+  have h := QOU.Hecke.TwBasis.traceWeight_tau_ne_zero hq ((toIwahoriQ hqi n).symm.trans E) a i
+  simpa [_root_.MathlibExt.traceWeight, tauC_apply] using h
+
+/-- **The Markov instance of the knot-factor pairing on C**: for `q · qi = 1` and every
+    splitting `E` of C, the Markov trace is the `τ`-pairing with its central knot factor. -/
+noncomputable def markovKnotFactorC (z : K) (hqi : q * qi = 1)
+    (E : QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K) (a : ∀ i, J i) :
+    QOU.BraidKnot.KnotFactorFrobeniusPairing K (QOU.SchurWeyl.Hecke K q qi n) where
+  markovTrace := markovTraceC z hqi n
+  markovTrace_comm := markovTraceC_mul_comm z hqi
+  pairingTrace := tauC hqi n
+  knotFactor := knotFactor E (markovTraceC z hqi n) (tauC hqi n) a
+  knotFactor_central := knotFactor_comm E _ _ a
+  factorisation_holds := trace_eq_mul_knotFactor E _ _ (markovTraceC_mul_comm z hqi)
+    (tauC_mul_comm hqi) a (traceWeight_tauC_ne_zero hqi E a)
+
+theorem markovTraceC_eq_tau_mul_knotFactor (z : K) (hqi : q * qi = 1)
+    (E : QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K) (a : ∀ i, J i)
+    (x : QOU.SchurWeyl.Hecke K q qi n) :
+    markovTraceC z hqi n x
+      = tauC hqi n (x * knotFactor E (markovTraceC z hqi n) (tauC hqi n) a) :=
+  (markovKnotFactorC z hqi E a).factorisation_holds x
+
+end KnotFactorC
+
+/-! ### Presentation A -/
+
+section A
+
+open QOU.IwahoriHecke.TypeA
+
+variable {K : Type*} [CommRing K] {q : K} {n : ℕ}
+
+/-- **The Markov trace on A** (`IwahoriHeckeOfSn K q (n + 1)`, T-form), carried along
+    `QOU.BraidKnot.Hecke.algEquiv`. -/
+noncomputable def markovTraceA (s h z : K) (hs : s * s = q) (hh : s * h = q - 1) :
+    IwahoriHeckeOfSn K q (n + 1) →ₗ[K] K :=
+  (heckeMarkovTrace s h z hs hh).comp (QOU.BraidKnot.Hecke.algEquiv K q n).toLinearEquiv.toLinearMap
+
+theorem markovTraceA_apply (s h z : K) (hs : s * s = q) (hh : s * h = q - 1)
+    (x : IwahoriHeckeOfSn K q (n + 1)) :
+    markovTraceA s h z hs hh x
+      = heckeMarkovTrace s h z hs hh (QOU.BraidKnot.Hecke.algEquiv K q n x) := rfl
+
+/-- **The rescaling map on A**, `T_i ↦ s σ_i`, into the tower. -/
+noncomputable def toTowerA (s h : K) (hs : s * s = q) (hh : s * h = q - 1) :
+    IwahoriHeckeOfSn K q (n + 1) →ₐ[K] HeckeTower K h :=
+  (toTower s h hs hh).comp (QOU.BraidKnot.Hecke.algEquiv K q n).toAlgHom
+
+theorem toTowerA_σ (s h : K) (hs : s * s = q) (hh : s * h = q - 1) (i : Fin n) :
+    toTowerA s h hs hh (σ K q (n + 1) i) = s • twGen h (i : ℕ) := by
+  simp only [toTowerA, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
+  rw [show QOU.BraidKnot.Hecke.algEquiv K q n (σ K q (n + 1) i)
+      = QOU.Hecke.IwahoriHecke.σ K q n i from QOU.BraidKnot.Hecke.toTheirs_sigma K q n i,
+    toTower_σ]
+
+theorem markovTraceA_one (s h z : K) (hs : s * s = q) (hh : s * h = q - 1) :
+    markovTraceA (n := n) s h z hs hh 1 = 1 := by
+  rw [markovTraceA_apply, map_one, heckeMarkovTrace_one]
+
+theorem markovTraceA_mul_comm (s h z : K) (hs : s * s = q) (hh : s * h = q - 1)
+    (x y : IwahoriHeckeOfSn K q (n + 1)) :
+    markovTraceA s h z hs hh (x * y) = markovTraceA s h z hs hh (y * x) := by
+  simp only [markovTraceA_apply, map_mul, heckeMarkovTrace_mul_comm]
+
+theorem markovTraceA_σ (s h z : K) (hs : s * s = q) (hh : s * h = q - 1) (i : Fin n) :
+    markovTraceA s h z hs hh (σ K q (n + 1) i) = s * z := by
+  rw [markovTraceA_apply,
+    show QOU.BraidKnot.Hecke.algEquiv K q n (σ K q (n + 1) i)
+      = QOU.Hecke.IwahoriHecke.σ K q n i from QOU.BraidKnot.Hecke.toTheirs_sigma K q n i,
+    heckeMarkovTrace_σ]
+
+end A
+
+/-! ### The proposition on the canonical presentations -/
+
+section Bundle
+
+/-- **`prop:markov-trace-hecke-functional` on the canonical presentations.**
+
+* The tower part, rules (1)–(5), on the presented tower `H_∞` with generic `h`
+  (`markov_trace_hecke_functional`); the tower receives C at `h = q − qi`, `σ_i ↦ σ_i`, compatibly
+  with the inclusions and shifts (`toTowerC_σ`, `toTowerC_inclC`, `toTowerC_shiftC`).
+* The finite part on A, as the proposition writes it: for `s² = Q`, `s h = Q − 1`, the rescaling
+  `T_i ↦ s σ_i` is an algebra map `A → H_∞`, the composite trace is normalised and cyclic with
+  `tr(T_i) = s z`.
+* The finite part on C, at `q · qi = 1`: the trace is normalised and cyclic with `tr(σ_i) = z`,
+  and rules (2)–(5) hold on the finite algebras (inclusion `inclC`, shift `shiftC`) with no
+  rescaling factor.
+* Over a field, on C: for every splitting `E` of C into matrix blocks, the trace equals
+  `x ↦ τ(x κ)` for a central `κ`, `τ` the symmetrizing trace. -/
+theorem markov_trace_hecke_functional_canonical {K : Type*} [Field K]
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
+    (Q s h z : K) (hs : s * s = Q) (hh : s * h = Q - 1)
+    (q qi : K) (hqi : q * qi = 1) (n : ℕ)
+    (E : QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K) (a : ∀ i, J i) :
+    -- the tower
+    (∀ l : List ℕ, towerTr z h (twWord h l) = trWord z h (l.sum + 1) (zw l)) ∧
+    -- A: rescaling into the tower, normalised, cyclic, `tr(T_i) = s z`
+    (∀ i : Fin n, toTowerA s h hs hh (QOU.IwahoriHecke.TypeA.σ K Q (n + 1) i)
+        = s • twGen h (i : ℕ)) ∧
+    markovTraceA s h z hs hh (1 : QOU.IwahoriHecke.TypeA.IwahoriHeckeOfSn K Q (n + 1)) = 1 ∧
+    (∀ x y : QOU.IwahoriHecke.TypeA.IwahoriHeckeOfSn K Q (n + 1),
+      markovTraceA s h z hs hh (x * y) = markovTraceA s h z hs hh (y * x)) ∧
+    (∀ i : Fin n, markovTraceA s h z hs hh (QOU.IwahoriHecke.TypeA.σ K Q (n + 1) i) = s * z) ∧
+    -- C: into the tower, normalised, cyclic, `tr(σ_i) = z`, connected sum
+    (∀ i : Fin n, toTowerC hqi n (QOU.SchurWeyl.Hecke.σ K q qi n i) = twGen (q - qi) (i : ℕ)) ∧
+    markovTraceC z hqi n 1 = 1 ∧
+    (∀ x y : QOU.SchurWeyl.Hecke K q qi n,
+      markovTraceC z hqi n (x * y) = markovTraceC z hqi n (y * x)) ∧
+    (∀ i : Fin n, markovTraceC z hqi n (QOU.SchurWeyl.Hecke.σ K q qi n i) = z) ∧
+    (∀ {m : ℕ} (hm : m < n) (x : QOU.SchurWeyl.Hecke K q qi m),
+      markovTraceC z hqi n (inclC hqi hm.le x * QOU.SchurWeyl.Hecke.σ K q qi n ⟨m, hm⟩)
+        = z * markovTraceC z hqi m x) ∧
+    (∀ {m p : ℕ} (hmn : m ≤ n) (hpn : p + m ≤ n)
+      (x : QOU.SchurWeyl.Hecke K q qi m) (y : QOU.SchurWeyl.Hecke K q qi p),
+      markovTraceC z hqi n (inclC hqi hmn x * shiftC hqi m hpn y)
+        = markovTraceC z hqi m x * markovTraceC z hqi p y) ∧
+    (∀ {m p : ℕ} (hmn : m ≤ n) (hm : m < n) (hpn : p + (m + 1) ≤ n)
+      (x : QOU.SchurWeyl.Hecke K q qi m) (y : QOU.SchurWeyl.Hecke K q qi p),
+      markovTraceC z hqi n
+          (inclC hqi hmn x * QOU.SchurWeyl.Hecke.σ K q qi n ⟨m, hm⟩ * shiftC hqi (m + 1) hpn y)
+        = z * markovTraceC z hqi m x * markovTraceC z hqi p y) ∧
+    (∀ {m p : ℕ} (hmn : m ≤ n) (hm : m < n) (hpn : p + (m + 1) ≤ n)
+      (x : QOU.SchurWeyl.Hecke K q qi m) (y : QOU.SchurWeyl.Hecke K q qi p) (a b : K),
+      markovTraceC z hqi n
+          (inclC hqi hmn x * (a • 1 + b • QOU.SchurWeyl.Hecke.σ K q qi n ⟨m, hm⟩)
+            * shiftC hqi (m + 1) hpn y)
+        = (a + b * z) * markovTraceC z hqi m x * markovTraceC z hqi p y) ∧
+    -- C over a field: the central knot factor
+    ∃ κ : QOU.SchurWeyl.Hecke K q qi n, (∀ y, κ * y = y * κ) ∧
+      ∀ x, markovTraceC z hqi n x = tauC hqi n (x * κ) :=
+  ⟨fun l => towerTr_twWord z h l, toTowerA_σ s h hs hh, markovTraceA_one s h z hs hh,
+    markovTraceA_mul_comm s h z hs hh, markovTraceA_σ s h z hs hh, toTowerC_σ hqi,
+    markovTraceC_one z hqi, markovTraceC_mul_comm z hqi, markovTraceC_σ z hqi,
+    fun hm x => markovTraceC_markov z hqi hm x,
+    fun hmn hpn x y => markovTraceC_disjoint z hqi hmn hpn x y,
+    fun hmn hm hpn x y => markovTraceC_connectedSum z hqi hmn hm hpn x y,
+    fun hmn hm hpn x y a b => markovTraceC_interface z hqi hmn hm hpn x y a b,
+    ⟨QOU.Hecke.KnotFactor.knotFactor E (markovTraceC z hqi n) (tauC hqi n) a,
+      fun y => QOU.Hecke.KnotFactor.knotFactor_comm E _ _ a y,
+      fun x => markovTraceC_eq_tau_mul_knotFactor z hqi E a x⟩⟩
+
+end Bundle
+
+end QOU.BraidKnot.HeckeFunctional.Canonical
