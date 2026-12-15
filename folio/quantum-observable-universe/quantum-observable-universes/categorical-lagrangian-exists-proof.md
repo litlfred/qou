@@ -1,4 +1,4 @@
-**Proof.** Existence here means that the formula for $\mathcal{L}_q$ is well-typed: each of its two terms is an endomorphism of $A$, so their sum is one. The point to check is that both terms really start and end at $A$, which depends on how the Dirac operator and the adjoint section are typed.
+Existence here means that the formula for $\mathcal{L}_q$ is well-typed: each of its two terms is an endomorphism of $A$, so their sum is one. The point to check is that both terms really start and end at $A$, which depends on how the Dirac operator and the adjoint section are typed.
 
 *The kinetic term.* By [existence of the Dirac operator](#prop:categorical-dirac-operator-exists), $\mathcal{D}_\nabla$ is a morphism $A \to A$; its two ingredients $\nabla$ and $\iota_\xi\nabla$ enter through their endomorphism representatives, not as $1$-form-valued maps. A morphism from $A$ to itself can be composed with itself, so $\mathcal{D}_\nabla^2 = \mathcal{D}_\nabla \circ \mathcal{D}_\nabla$ is an endomorphism of $A$.
 

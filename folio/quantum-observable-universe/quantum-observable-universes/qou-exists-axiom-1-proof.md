@@ -1,4 +1,4 @@
-**Proof.** The whole argument is one move: to show that a non-zero $a$ is seen by the pairing, pair it with its own adjoint. Faithfulness says exactly that $h(a a^*)$ is non-zero, so $b = a^*$ is a witness. Everything else is bookkeeping about where $a^*$ lives.
+The whole argument is one move: to show that a non-zero $a$ is seen by the pairing, pair it with its own adjoint. Faithfulness says exactly that $h(a a^*)$ is non-zero, so $b = a^*$ is a witness. Everything else is bookkeeping about where $a^*$ lives.
 
 *Trivial left radical on $A$.* Suppose $h(ab) = 0$ for every $b \in A$. Taking $b = a^*$ gives $h(a a^*) = 0$, and faithfulness forces $a = 0$. So the only element pairing to zero with everything is $0$.
 

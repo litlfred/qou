@@ -1,4 +1,4 @@
-**Proof.** Every claim comes from one relation: the defining coefficients $a_n = 1/[n]_q!$ satisfy $a_n\,[n]_q! = 1$, and the Jackson derivative and the coproduct are both read off coefficient by coefficient. The flow equation is the recursion $a_{n+1}[n+1]_q = a_n$; the grouplike identity reduces to the factorial identity $\binom{a+b}{a}_q\,[a]_q!\,[b]_q! = [a+b]_q!$; and uniqueness is the same recursion run backwards from the constant term.
+Every claim comes from one relation: the defining coefficients $a_n = 1/[n]_q!$ satisfy $a_n\,[n]_q! = 1$, and the Jackson derivative and the coproduct are both read off coefficient by coefficient. The flow equation is the recursion $a_{n+1}[n+1]_q = a_n$; the grouplike identity reduces to the factorial identity $\binom{a+b}{a}_q\,[a]_q!\,[b]_q! = [a+b]_q!$; and uniqueness is the same recursion run backwards from the constant term.
 
 *The coefficients.* Write $w_n$ for the inverse of $[n+1]_q$ and define $a_0 = 1$, $a_{n+1} = w_n\, a_n$. Then $a_n\,[n]_q! = 1$ by induction: the case $n = 0$ is $1 \cdot 1$, and $a_{n+1}[n+1]_q! = (w_n [n+1]_q)(a_n [n]_q!) = 1$. No division in $R$ is used beyond the chosen inverses $w_n$.
 

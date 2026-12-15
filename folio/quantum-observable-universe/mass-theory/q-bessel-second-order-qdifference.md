@@ -1,4 +1,4 @@
-**Proof.** The generating function satisfies a three-term $q$-difference equation because its coefficients satisfy a two-term recurrence: shifting $w \mapsto qw$ multiplies $c_k$ by $q^k$, and the right combination of shifts reproduces the factor $(1 - q^k)(1 - q^{\nu+k})$ of the recurrence, while multiplying by $w$ shifts the index by one.
+The generating function satisfies a three-term $q$-difference equation because its coefficients satisfy a two-term recurrence: shifting $w \mapsto qw$ multiplies $c_k$ by $q^k$, and the right combination of shifts reproduces the factor $(1 - q^k)(1 - q^{\nu+k})$ of the recurrence, while multiplying by $w$ shifts the index by one.
 
 Throughout, $q$ and the order $\nu$ are formal parameters in a field; the argument is purely $q$-difference-algebraic. Write $(x;q)_k = \prod_{j=0}^{k-1}\bigl(1 - x q^{j}\bigr)$ for the $q$-Pochhammer symbol, and let
 

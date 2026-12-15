@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:nine-strand-saddle-factorises",
-  title: "C9-F: the nine-strand saddle factorises",
+  title: "C9-F: the nine-strand saddle factorises (weights pinned)",
   lean: { ref: "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises" },
   tags: ["beta-decay", "nine-strand", "neutron"],
   authorNotes: [
