@@ -5,6 +5,37 @@
   "docs": "simulators/README.md",
   "simulators": [
     {
+      "ref": "sim:affine-causal-cone",
+      "title": "Causal cone of the $f_q$ iteration",
+      "page": "simulators/affine_causal_cone.html",
+      "block": "folio/quantum-observable-universe/information-theory/affine-causal-cone-sim.ts",
+      "uses": [
+        "def:information-speed-of-light",
+        "ex:q-connection"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "$q = 3/2, 2, 3$ ($c_q = 2, 1, 1/2$)",
+          "params": {
+            "qs": "3/2,2,3",
+            "fibres": 8,
+            "ticks": 6
+          }
+        }
+      ],
+      "url": "simulators/affine_causal_cone.html?qs=3%2F2%2C2%2C3&fibres=8&ticks=6",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/affine_causal_cone/affine_causal_cone.py"
+      ]
+    },
+    {
       "ref": "sim:beta-decay-braid",
       "title": "Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices",
       "page": "simulators/beta_decay_braid.html",
@@ -104,10 +135,10 @@
         }
       ],
       "url": "simulators/braid_closure.html?word=s0+s1%5E-1+s0+s1%5E-1+s0+s1%5E-1+s0+s0+s1+s0+s0",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#top",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -593,7 +624,7 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/ring-mesh-stepper-sim.ts",
       "uses": [
-        "prop:kron-reduction"
+        "quantum-observable-universe:prop:kron-reduction"
       ],
       "views": [
         {
@@ -784,18 +815,17 @@
     },
     {
       "page": "simulators/q_tetrahedra.html",
-      "contract": false,
+      "contract": true,
       "registers": null,
-      "figure": null,
+      "figure": "#f3",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
     }
   ],
   "findings": [
-    "sim:braid-closure: simulators/braid_closure.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",

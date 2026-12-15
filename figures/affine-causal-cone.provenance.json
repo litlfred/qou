@@ -1,0 +1,30 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "id": "fig:affine-causal-cone",
+  "title": "Causal cone of the f_q iteration at illustrative q = 3/2, 2, 3",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:affine-causal-cone",
+    "title": "Causal cone of the f_q iteration",
+    "path": "simulators/affine_causal_cone.html"
+  },
+  "view": "default",
+  "params": {
+    "qs": "3/2,2,3",
+    "fibres": 8,
+    "ticks": 6
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "def:information-speed-of-light",
+    "ex:q-connection"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/affine-causal-cone.svg"
+  }
+}
