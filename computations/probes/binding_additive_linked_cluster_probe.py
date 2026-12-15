@@ -42,20 +42,22 @@ from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle
 from _precision import set_compute_dps  # noqa: E402
 from _witness_q0_stamp import stamp_q0  # noqa: E402 — bean 1j39, bucket C
 
-set_compute_dps()
+set_compute_dps(85)
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
 sys.path.insert(0, str(COMP))
 import closed_form_tau_M as C  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
 )
 
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
-M_E = mp.mpf("0.51099895069")
+Q0 = q_at(85)
+M_E = M_E_MEV
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 Z_MK = C.markov_z(Q0)
@@ -169,6 +171,8 @@ def main():
     # Hand-rolled write: never reaches WitnessBuilder.build(), so it never
     # stamped q0Anchor and no re-run would add one (bean `1j39`, bucket C).
     stamp_q0(witness, __file__)
+    witness["q0Anchor"] = "proton"
+    witness["q0Value"] = str(Q0)
 
     out = COMP / "binding-additive-linked-cluster-scan.witness.json"
     # Provenance stamp (bean qou-4un2): this producer writes its
