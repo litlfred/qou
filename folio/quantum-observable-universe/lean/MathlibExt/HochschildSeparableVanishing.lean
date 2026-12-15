@@ -1,5 +1,4 @@
 import MathlibExt.HochschildCochainCupAndGerstenhaber
-import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Multilinear.Curry
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 
@@ -23,7 +22,7 @@ Main results:
 * `hochschildCocycles_succ_eq_coboundaries` — `Zⁿ⁺¹ = Bⁿ⁺¹`.
 * `hhCohom_succ_subsingleton` — `HHⁿ⁺¹(A, A) = 0`.
 * `separable_hochschild` — vanishing in positive degree together with `HH⁰ ≃ Z(A)`.
-* `matrix_isSeparabilityFamily` — `Mₙ(R)` is separable, so the theorem is not vacuous.
+* `end_isSeparabilityFamily` — `End_R(Rᵐ)` is separable, so the theorem is not vacuous.
 -/
 
 namespace MathlibExt.HochschildSeparableVanishing
@@ -243,42 +242,68 @@ theorem separable_hochschild (h : IsSeparabilityFamily (R := R) a b) :
       Nonempty (HHCohom R A 0 ≃ₗ[R] Subalgebra.center R A) :=
   ⟨hhCohom_succ_subsingleton h, ⟨hh0CohomEquivCenter R A⟩⟩
 
-/-! ## Matrix algebras are separable -/
+/-! ## Endomorphism algebras of `Rᵐ` are separable -/
 
-/-- `e = ∑ⱼ E_{j i₀} ⊗ E_{i₀ j}` is a separability element of `Mₙ(R)`. -/
-theorem matrix_isSeparabilityFamily {m : Type*} [Fintype m] [DecidableEq m] (i₀ : m) :
-    IsSeparabilityFamily (R := R) (A := Matrix m m R)
-      (fun j => Matrix.single j i₀ 1) (fun j => Matrix.single i₀ j 1) := by
+/-- The elementary endomorphism `E j k : v ↦ v k · e_j` of `m → R`. -/
+def elemEnd {m : Type*} [DecidableEq m] (j k : m) : Module.End R (m → R) :=
+  LinearMap.single R (fun _ : m => R) j ∘ₗ LinearMap.proj k
+
+omit [Ring A] [Algebra R A] in
+theorem elemEnd_apply {m : Type*} [DecidableEq m] (j k : m) (v : m → R) :
+    elemEnd (R := R) j k v = Pi.single j (v k) := rfl
+
+omit [Ring A] [Algebra R A] in
+/-- `x = ∑ₗ vₗ · x(e_l)`: an endomorphism of `m → R` is determined by its columns. -/
+theorem end_apply_eq_sum {m : Type*} [Fintype m] [DecidableEq m]
+    (x : Module.End R (m → R)) (v : m → R) :
+    x v = ∑ l, v l • x (Pi.single l 1) := by
+  conv_lhs => rw [← Finset.univ_sum_single v]
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [← map_smul]
+  congr 1
+  ext p
+  by_cases hp : p = l
+  · subst hp
+    simp
+  · simp [hp]
+
+omit [Ring A] [Algebra R A] in
+/-- `e = ∑ⱼ E_{j i₀} ⊗ E_{i₀ j}` is a separability element of `End_R(Rᵐ)`, so the
+separable algebras of `separable_hochschild` include every split full endomorphism algebra. -/
+theorem end_isSeparabilityFamily {m : Type*} [Fintype m] [DecidableEq m] (i₀ : m) :
+    IsSeparabilityFamily (R := R) (A := Module.End R (m → R))
+      (fun j => elemEnd j i₀) (fun j => elemEnd i₀ j) := by
   constructor
-  · simp only [Matrix.single_mul_single_same, mul_one]
-    ext i j
-    simp only [Matrix.sum_apply, Matrix.single, Matrix.of_apply, Matrix.one_apply]
-    by_cases hij : i = j
-    · subst hij
-      simp
-    · simp only [hij, if_false]
-      rw [Finset.sum_eq_zero]
-      rintro k -
-      rw [if_neg]
-      rintro ⟨⟨rfl, -⟩, rfl, -⟩
-      exact hij rfl
+  · apply LinearMap.ext
+    intro v
+    simp only [LinearMap.coeFn_sum, Finset.sum_apply, Module.End.mul_apply, elemEnd_apply,
+      Pi.single_eq_same, Module.End.one_apply]
+    exact Finset.univ_sum_single v
   · intro x
-    have hL : ∀ j, x * Matrix.single j i₀ (1 : R) = ∑ k, x k j • Matrix.single k i₀ (1 : R) := by
+    have hL : ∀ j, x * elemEnd j i₀ = ∑ k, x (Pi.single j 1) k • elemEnd k i₀ := by
       intro j
-      ext p q
-      simp only [Matrix.mul_apply, Matrix.single, Matrix.of_apply, Matrix.sum_apply, Matrix.smul_apply,
-        smul_eq_mul]
-      by_cases hq : i₀ = q
-      · simp [hq]
-      · simp [hq]
-    have hR : ∀ j, Matrix.single i₀ j (1 : R) * x = ∑ l, x j l • Matrix.single i₀ l (1 : R) := by
+      apply LinearMap.ext
+      intro v
+      have hs : (Pi.single j (v i₀) : m → R) = v i₀ • (Pi.single j 1 : m → R) := by
+        ext p
+        by_cases hp : p = j
+        · subst hp
+          simp
+        · simp [hp]
+      rw [Module.End.mul_apply, elemEnd_apply, hs, map_smul]
+      ext p
+      simp [Finset.sum_apply, Pi.single_apply, elemEnd_apply, mul_comm]
+    have hR : ∀ j, elemEnd i₀ j * x = ∑ l, x (Pi.single l 1) j • elemEnd i₀ l := by
       intro j
-      ext p q
-      simp only [Matrix.mul_apply, Matrix.single, Matrix.of_apply, Matrix.sum_apply, Matrix.smul_apply,
-        smul_eq_mul]
-      by_cases hp : i₀ = p
-      · simp [hp]
-      · simp [hp]
+      apply LinearMap.ext
+      intro v
+      rw [Module.End.mul_apply, elemEnd_apply, end_apply_eq_sum x v]
+      ext p
+      by_cases hp : p = i₀
+      · subst hp
+        simp [Finset.sum_apply, elemEnd_apply, mul_comm]
+      · simp [Finset.sum_apply, elemEnd_apply, hp]
     simp only [hL, hR, TensorProduct.sum_tmul, TensorProduct.tmul_sum, TensorProduct.smul_tmul',
       TensorProduct.tmul_smul]
     rw [Finset.sum_comm]
