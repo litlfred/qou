@@ -1,6 +1,5 @@
 ---
 # qou-gcmn
-$schema: bean/1.0.0
 title: 'EM-linking: the B_pp confound is now the limiting systematic. The per-pair Coulomb unit is held at its A=3 H_6 value across the whole A=3..41 series, so any A-dependence of the underlying strong bond is absorbed into kappa and is indistinguishable from the geometric factor under test. Computing B_pp at higher A (H_2A trace, previously called intractable) or bounding its A-dependence would let the ~4% residual actually discriminate coth-saturation from Vol^{-1/3}. This is the single biggest blocker to closing qou-o6ml'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T21:25:42Z
-updated_at: 2026-12-15T16:56:02Z
+updated_at: 2026-12-15T17:46:20Z
 parent: qou-10v9
 ---
 
@@ -148,3 +147,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 
 2026-12-15 drift traced: owner ruling qou-hu1f (intra_order grouped->borromean, 2026-09-05). Forcing grouped reproduces the witness exactly. Ruled series: 0.642/0.326/0.169/0.089 MeV/bond at A=2..5. Re-baseline is with the owner.
+
+
+2026-12-15 ratio form (owner choice C, PR #14947): S_off/S_on = z^-(A-1) exactly (Markov property, Jones 1987) under both orderings, so the log-ratio pp bond is -E0 ln z = 2.0507 MeV for every A and delta = 0 in ratio form. The kappa slope 0.2605 is s*p alone. Re-baseline: #14935. Follow-up: a Lean connected-sum lemma (needs a block-shift API for MarkovTraceFamily).
