@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "038b20b78a2e",
+          "ts": "6703526bf012",
+          "lean": "ffb79df61168",
+          "lean_statement": "9f31f2a3778f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-muon-bloch",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T12:40:08.269Z",
+        "reviewed_sha": "b9b9be36e5d1e00e4bed3a7e88002cb0c6c308b3",
+        "evidence": "Independent review against QOU/MassTheory/MuonBlochRelation.lean (deps MuonLeptonRelation.lean, PreArchimedeanBloch.lean; no sorry in the cone). Statement: the pre-archimedean relation hbar_q^2 mu = m_e iota(2[zeta]) in a commutative K-algebra E with scalars through K -> E matches class MuonBlochRelation (hbar_unit, phi6, relation via algebraMap K E). Item 1 (readout) matches MuonBlochRelation.toLeptonRelation: reg : E ->+ K with reg(algebraMap k * x) = k * reg x yields MuonLeptonRelation q (reg (iota (fig8Class zeta))) (reg mu) m_e, i.e. r(mu) = m_e v hbar_q^{-2}. Item 2 (nothing lost) matches MuonBlochRelation.of_leptonRelation (via hbar_sq_mul_mMu, which the proof unfolds as multiplying by hbar_q^2) with converse toLeptonRelation at reg = id. Item 3 (consistency) matches muonBlochRelation_of_isUnit, mu = algebraMap(Ring.inverse(hbar^2) * m_e) * iota(2[zeta]); the q = 2 example over Q is muonBlochRelation_consistent (Lean at m_e = 1, narrative's general m_e follows from of_isUnit). The archimedean fact D(2[zeta]) = Vol(4_1) is labelled with neumann-zagier1985 and stated as context, not proved here; Bloch-group membership is linked to prop:pre-archimedean-figure-eight-bloch-class (fig8Class_mem_blochGroup). Proof opens with the mechanism (scalar-commuting readouts only change the number standing for the class) and each step explains its link; the hypothesis status is stated explicitly.",
+        "notes": "Independent review at HEAD b9b9be36e5d1"
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T12:40:08.269Z"
+}
