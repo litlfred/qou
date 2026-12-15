@@ -116,3 +116,6 @@ Reconciled 29 un-noted rows. Completed as done on main: qou-qyks (cf513baa73), q
 
 ## 2026-12-15 12:40Z — SM-closure batch (thread "Derive the α-step shell term from the trace")
 All 34 reconciled with dated notes. Completed: qou-1j51 (C1 theorem sectorDecay_isWeightTrace, N33 retired), qou-qaq2 (eightfold row now agrees with N5). Located: qou-8nat. No non-math chores. 31 open, owner-gated, on 3 cards in /mnt/project-files/milestone-drain-2026-12-15/sm-closure-cards/ (T1 labels, T2 free SM factors, T3 structural gaps); checker clean, unposted.
+
+## 2026-12-15 — physics-scope batch (168), thread "Probe O_h splitting of shell closures"
+Reconciled on main 1292118838: 8 completed with evidence (qou-uq5x, qou-buxs, qou-lsp9, qou-j6lf, qou-wt0l, qou-ultb, qou-plck, qou-0r9y). No non-math chore doable without an owner call (qou-ghwy is a 1,086-line producer rewrite, left open with reason). 160 math beans in three themes; cards unposted and checker-clean in /mnt/project-files/milestone-drain-2026-12-15/batch-physics-scope-cards/ (themes.md lists every bean).
