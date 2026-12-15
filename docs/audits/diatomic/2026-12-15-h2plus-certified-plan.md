@@ -175,3 +175,29 @@ These give the exact-state values of ⟨T⟩, ⟨V⟩ and ⟨V²⟩, and from th
 The interval widths are 10⁻⁷ to 10⁻⁹ E_h, which is 0.02 to 0.0006 cm⁻¹. That is already finer than the 0.89 cm⁻¹ gap between the Born–Oppenheimer fundamental and experiment. The Hardy route is crude where δ is largest (R = 3/2). A tighter route would compute ‖∇δ‖ directly from the residual instead of through the form bounds.
 
 Not yet certified: the ∂_R part of the adiabatic correction, the nonadiabatic W terms and the Darwin term. These are C5.3. Then C5.4 applies all of them over the full R grid and gives certified corrected levels.
+
+## C5.3a results: the full adiabatic correction is certified (2026-12-15)
+Script [`certify_c5_dboc.py`](../../../computations/probes/h2plus/certify_c5_dboc.py); witness `h2plus-certified-c5-dboc.witness.json`. Exact rationals; nonexact-compute reports the file clean.
+
+The adiabatic correction is E_ad = (1/2μ)[‖∂_Rψ‖² + ‖∂_θψ‖²/R²] + (1/4μ)⟨T⟩. C5.2 certified the last term. This step certifies the two derivative norms of the **exact** state.
+
+- **The derivative.** In scaled coordinates x = r/R the potential does not depend on R. Differentiating there and mapping back gives
+  ∂_Rψ = −(1/R)[Dψ + (H − λ₀)⁻¹ Q Vψ], where D = r·∇ + 3/2 and Q projects off ψ.
+  - The first term carries the nuclear cusps along with the nuclei.
+  - The second term is a resolvent applied to an L² source. In prolate coordinates r·∇ = [ξ(ξ²−1)∂_ξ + η(1−η²)∂_η]/(ξ² − η²), so every integral is a C5.1 log integral or an exact moment.
+- **The response.** A Galerkin solution g̃ is chosen by a grid-rounded solve, which does not need to be exact. Its strong residual is enclosed exactly. The gap β then bounds the response error by the residual divided by (β − η).
+- **Weighted closeness (new).** D and ∂_θ carry the weight |r|, so the error needs ‖|r|∇δ‖ and not just ‖∇δ‖. The function ζ = |r|δ satisfies (H − λ₀)ζ = |r|(H − λ₀)ψ̃ + [T, |r|]δ.
+  - The commutator is at most 3‖∇δ‖ (Hardy).
+  - The source |r|(H − λ₀)ψ̃ is an exact log integral.
+  - The gap and T ≤ 2(H + 4) bound ∇ζ.
+  - The ψ-component of ζ is controlled self-consistently through ‖|r|ψ‖.
+
+| R (a₀) | ‖∂_Rψ‖² | ‖∂_θψ‖² | derivative terms (E_h) | + (1/4μ)⟨T⟩ from C5.2 = E_ad (E_h) |
+|---|---|---|---|---|
+| 3/2 | [0.115006, 0.115669] | [0.138140, 0.138945] | [9.6071e-5, 9.6627e-5] | [2.9671e-4, 2.9736e-4] |
+| 2 | [0.1029968, 0.1031028] | [0.2868243, 0.2870882] | [9.51462e-5, 9.52398e-5] | [2.59081e-4, 2.59196e-4] |
+| 3 | [0.09294879, 0.09296213] | [0.8133404, 0.8134288] | [9.98392e-5, 9.98518e-5] | [2.291530e-4, 2.291685e-4] |
+
+The exploratory probe values (R = 2: ‖∂_Rψ‖² = 0.1030497, ‖∂_θψ‖² = 0.2869564, E_ad = 2.59139 × 10⁻⁴) lie inside. The widths are 0.14, 0.025 and 0.003 cm⁻¹. They are dominated by the weighted term ‖|r|∇δ‖, so a larger trial basis tightens them directly.
+
+Still open in C5.3: the nonadiabatic second-order terms (W_∥ along Σ_g, which reuses this response machinery, and W_⊥ through Π_g, which needs a Π_g gap) and the Darwin term (which needs a regularised identity).
