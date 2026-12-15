@@ -10,6 +10,8 @@ The closed triangle on the left of `a → b → c` is the set where the three si
 
 * `cross_add_left`, `cross_smul_left`: `cross` is linear in its first argument (and, by
   `cross_swap`, in its second).
+* `cross_mul_self`, `cross_pos_of_turn`: if `c − a = K (b − a)` with `Im K > 0` and `b ≠ a`,
+  the triangle `a b c` is positively oriented.
 * `mem_tri_translate`: translating the three vertices and the point by the same `d` does not
   change membership.
 
@@ -33,6 +35,23 @@ theorem cross_swap (u w : ℂ) : cross u w = -cross w u := by
 
 theorem cross_add_left (u v w : ℂ) : cross (u + v) w = cross u w + cross v w := by
   simp only [cross, Complex.add_re, Complex.add_im]; ring
+
+/-- `cross u (K u) = |u|² Im K`: turning `u` by `K` goes left exactly when `Im K > 0`. -/
+theorem cross_mul_self (u K : ℂ) : cross u (K * u) = (u.re * u.re + u.im * u.im) * K.im := by
+  simp only [cross, Complex.mul_re, Complex.mul_im]; ring
+
+/-- **A positive turn gives a positively oriented triangle.** If `c − a = K (b − a)` with
+`b ≠ a` and `Im K > 0`, then `c` lies strictly to the left of `a → b`. -/
+theorem cross_pos_of_turn {a b c K : ℂ} (hK : 0 < K.im) (hab : b ≠ a)
+    (hc : c - a = K * (b - a)) : 0 < cross (b - a) (c - a) := by
+  rw [hc, cross_mul_self]
+  refine mul_pos ?_ hK
+  have hu : b - a ≠ 0 := sub_ne_zero.mpr hab
+  rcases (Complex.ext_iff.not.mp hu) with h
+  simp only [Complex.zero_re, Complex.zero_im, not_and_or] at h
+  rcases h with h | h
+  · exact add_pos_of_pos_of_nonneg (mul_self_pos.mpr h) (mul_self_nonneg _)
+  · exact add_pos_of_nonneg_of_pos (mul_self_nonneg _) (mul_self_pos.mpr h)
 
 /-- **Translation keeps a triangle.** -/
 theorem mem_tri_translate (a b c z d : ℂ) :

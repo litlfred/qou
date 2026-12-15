@@ -3189,6 +3189,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TriangleInteriorSta
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkOrientation
 import QOU.Transcendental.MassTheory.PlacedIdealTetHalfSpaces
 import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion

@@ -10,7 +10,7 @@ Put the cusp vertex `w_m` of an ideal tetrahedron at `∞` by some `g ∈ SL(2, 
 depends on `g` only through a similarity, and that its shape is the cross-ratio of the four
 vertex vectors, written with the bracket `vdet u v = u₁ v₂ − u₂ v₁`:
 
-* `vdet_linSL`: `SL(2, ℂ)` keeps the bracket.
+* `vdet_linSL`: `SL(2, ℂ)` keeps the bracket; `vdet_smul`: scalars come out of it.
 * `shadow_sub_mul`: each side of the link triangle,
   `(shadow (g w_b) − shadow (g w_a)) · [w_m, w_a] [w_m, w_b] = κ² [w_b, w_a]`.
 * `shadow_shape`: the two sides at `a` are in the ratio of brackets,
@@ -38,6 +38,10 @@ theorem vdet_linSL (g : SL2C) (u v : ℂ × ℂ) : vdet (linSL g u) (linSL g v) 
   obtain ⟨v1, v2⟩ := v
   simp only [vdet, linSL, QOU.Core.IdealFaceForm.lin]
   linear_combination (u1 * v2 - u2 * v1) * linSL_det g
+
+/-- Scalars come out of the bracket. -/
+theorem vdet_smul (κ κ' : ℂ) (u v : ℂ × ℂ) : vdet (κ • u) (κ' • v) = κ * κ' * vdet u v := by
+  simp only [vdet, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
 
 /-- **A side of the link triangle.** If `g` sends the cusp vertex `w_m` to `(κ, 0)` and
 `w_a`, `w_b` are not projectively `w_m`, then
