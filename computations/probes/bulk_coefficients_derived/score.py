@@ -30,6 +30,9 @@ edits = [
     ("            bmap[(zi, ni)] = (\n                am * a_vol_tfcg",
      "            if arm_name.startswith('arm_4'):\n"
      "                _H.setdefault('terms', {})[(zi, ni)] = (ec_val, e_sym_val)\n"
+     "                _H.setdefault('parts', {})[(zi, ni)] = {'vol': am * a_vol_tfcg, 'surf': -a_surf_tfcg * (am ** (two / three)),"
+     " 'curv': -_ACURV * am ** (one / three), 'sym': e_sym_val, 'shell': sh_d, 'deform': db_def, 'octupole': b_oct_v,"
+     " 'pairing': dpair, 'pauli': -pauli_blk, 'coulomb': -ec_val}\n"
      "            bmap[(zi, ni)] = (\n                - _ACURV * am ** (one / three)\n                + am * a_vol_tfcg"),
     ("        arms_out[arm_name] = {\n",
      "        if arm_name.startswith('arm_4'):\n            _H['bmap'] = dict(bmap)\n        arms_out[arm_name] = {\n"),
@@ -95,5 +98,34 @@ out = {"arm": arm, "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
        "three_term_residual_vol_surf_asym": [float(v) for v in c],
        "three_term_rms_MeV": float(np.sqrt(((db - Xg @ c) ** 2).sum() / (len(db) - 3))),
        "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())}}
+# Addendum 1 (D1): per-term medians by band and single-term scale diagnostics (no scale is used anywhere).
+TERMS = ("vol", "surf", "curv", "sym", "shell", "deform", "octupole", "pairing", "pauli", "coulomb")
+brow = [(a, d, {k: float(v) for k, v in H["parts"][(z, n)].items()}) for a, d, z, n in rows
+        if a >= 57 and cls(z, n) == "bulkFccHoneycomb"]
+bands = {"57-150": (57, 150), "151-208": (151, 208), ">208": (209, 999)}
+d1 = {"band_median_terms": {b: {t: st.median([pt[t] for a, _d, pt in brow if lo <= a <= hi]) for t in TERMS}
+                            | {"dB": st.median([_d for a, _d, pt in brow if lo <= a <= hi])} for b, (lo, hi) in bands.items()}}
+dvec = np.array([d for _a, d, _p in brow])
+avec = np.array([a for a, _d, _p in brow])
+
+
+def band_rms(res):
+    meds = [np.median(res[(avec >= lo) & (avec <= hi)]) for lo, hi in bands.values()]
+    return float(np.sqrt(np.mean(np.square(meds))))
+
+
+single = {}
+for t in TERMS:
+    x = np.array([pt[t] for _a, _d, pt in brow])
+    if not np.any(x):
+        continue
+    k = float(x @ dvec / (x @ x))  # dB ~ k * T  =>  scale s = 1 - k removes it
+    single[t] = {"scale": 1 - k, "band_rms_before": band_rms(dvec), "band_rms_after": band_rms(dvec - k * x)}
+Xall = np.array([[pt[t] for t in TERMS if any(q[t] for _a, _d, q in brow)] for _a, _d, pt in brow])
+kall, *_ = np.linalg.lstsq(Xall, dvec, rcond=None)
+d1["single_term_scale"] = single
+d1["joint_scales"] = {t: 1 - float(k) for t, k in zip([t for t in TERMS if any(q[t] for _a, _d, q in brow)], kall)}
+d1["joint_band_rms_after"] = band_rms(dvec - Xall @ kall)
+out["D1"] = d1
 (HERE / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
 print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=float))

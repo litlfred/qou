@@ -59,3 +59,39 @@ are `score-O1*.json`.
 A facet-resolved surface energy: (111), (100) and (110) broken-cell energies per unit area from the same cell weights,
 with a Wulff or exposed-area shape. That would give a_surf without any regression. It needs its own preregistration
 and is not started.
+
+## 5. D1: what grows in the heavy excess (addendum 1)
+
+Per-term medians for bulk nuclei, MeV (from `score-P.json` and `score-V1.json`, key `D1`):
+
+| Band | Volume | Surface | Symmetry | Coulomb | Deformation | Shell | dB (P) | dB (V1) |
+|---|---|---|---|---|---|---|---|---|
+| 57–150 | 1579 | −359 | −47 | −261 | +1.4 | 0 | +1.9 | −14.9 |
+| 151–208 | 2613 | −502 | −98 | −594 | +1.0 | 0 | +16.2 | +9.9 |
+| > 208 | 3365 | −594 | −202 | −808 | +0.5 | −3.2 | +30.1 | +33.8 |
+
+Pairing, octupole and Pauli blocking have medians near 0 in every band.
+
+Single-term scale diagnostic: dB ≈ (1 − s)·T. This is diagnostic only. No scale is used anywhere.
+
+| Term (base P) | s that removes most growth | band-median rms 19.75 → |
+|---|---|---|
+| **Coulomb** | **1.030** | **5.11** |
+| **Symmetry** | **1.119** | 5.28 |
+| Volume | 0.994 | 6.90 |
+| Surface | 1.031 | 8.57 |
+| Shell, deformation, octupole, pairing, Pauli | (unphysical scales) | ≥ 15.5 |
+
+On V1 the same two terms lead: symmetry 1.087 (22.1 → 15.0) and Coulomb 1.021 (→ 15.2). With all terms fitted jointly
+(diagnostic), both bases give the same pair: **Coulomb ≈ 1.14 and symmetry ≈ 1.11.** The other scales are unphysical
+(Pauli 3.0, deformation −2), which marks them as noise carriers.
+
+* **The prediction held.** No single term removes the growth. The best single term is Coulomb, at a scale within 3 %
+  of 1. The excess is a smooth Coulomb-plus-symmetry mismatch, not one broken term. Shell, deformation and pairing do
+  not carry it.
+* **Cross-check with PR #14430.** The symmetry term wants to be about 11 % stiffer here. That is the same 11 % (about
+  1.4 MeV of 13.1) that the site-sum work found missing in the bulk potential half (sections 15–21 there: x₀ ≈ 0.06 or
+  m*/m ≈ 0.90). Two independent bases ask for the same symmetry stiffening.
+* So the heavy excess has two named sources: Coulomb too weak by 3–14 % (the site-sum Coulomb of PR #14430 is the
+  derived candidate) and symmetry too soft by about 11 % (open; needs an O(h⁰) SU(4)-breaking derivation). The volume
+  and surface coefficients are not the main carriers.
