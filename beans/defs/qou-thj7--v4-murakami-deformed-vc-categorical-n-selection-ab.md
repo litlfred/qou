@@ -33,3 +33,6 @@ Grouped on theme card A (figure-eight volume and the volume conjecture) for the 
 ## Re-check 2026-12-15
 
 Re-check 2026-12-15: the winding bound is proved (FigureEightDeformedMeridianWinding.lean). The anchor-free q0 chain is a model claim; no work is proposed unless the owner asks (plan P3).
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.

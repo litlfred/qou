@@ -30,3 +30,6 @@ Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread 
 ## Re-check 2026-12-15
 
 Re-checked 2026-12-15 and handed to the Lean foundations work, rank 6 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.

@@ -377,3 +377,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P3-related: P3 (PR #14569) derives the cusp holonomy/shape from the gluing data; the index-blindness claim is about the algebraic seed, not touched. Stays open.
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
