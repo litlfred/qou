@@ -1,36 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
+export default proposition({
+  label: "prop:cp-character-ratio-writhe",
+  renamedFrom: ["conj:cp-violation-spectral-form"],
+  title: "The alternating-to-symmetric character ratio of a braid depends only on its length and writhe",
+  uses: ["prop:pauli-factor-wedderburn", "prop:antiparticle-crossing-reversal"],
+  tags: ["cp-violation", "delta-cp", "alternating-block", "writhe", "one-dimensional-character"],
+  proofs: ["prf:cp-character-ratio-writhe"],
+  lean: { ref: "qou:QOU.Observations.CPWritheRatio" },
   authorNotes: [
-    {
-      kind: "status",
-      date: "2026-12-07",
-      body: "Tracked by bean qou-hjs8: what proves, refutes or supersedes this conjecture.",
-    },
-    {
-      kind: "deprecated",
-      date: "2026-11-28",
-      body: "Conjecture audit 2026-11-28 (chunk C): **FALSE (falsifiability clause); VACUOUS-LEAN.** `CPViolationSpectralForm` takes physicalDeltaCP free, satisfied by deltaCP itself. The ratio χ_(1ⁿ)/χ_(n) depends on the braid, not its closure: the unknot (amphicheiral) as σ₁ ∈ B₂ has ratio −q⁻², with imaginary part ½ at q = 1 + i (`unknot_braid_deltaCP`), contradicting \"amphicheiral ⇒ δ_CP = 0\". The phase difference is −2·writhe, not the crossing number. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
-    },
-  ],
-  label: "conj:cp-violation-spectral-form",
-  title:
-    "$\\delta_{\\mathrm{CP}}$ as imaginary part of the alternating-block character",
-  lean: {
-    ref: "qou:QOU.Observations.CPViolationSpectralForm",
-    validation: "not_checked",
-  },
-  uses: [
-    "prop:pauli-factor-wedderburn",
-    "sec:cp-violation-evidence",
-    "conj:complex-chirality-rotation",
-  ],
-  tags: [
-    "cp-violation",
-    "delta-cp",
-    "imaginary-character",
-    "alternating-block",
-    "complex-substrate",
-    "ckm-phase",
+    { kind: "status", date: "2026-12-15", body: "Restated as a proposition and proved (issue #14945, class-B braid pullback). Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\" on \"Open a draft math PR proving the four new braid lemmas from the table?\" (thread \"Pull back the other mixed-language conjectures\"). The 2026-11-28 audit (chunk C, `unknot_braid_deltaCP`) found the old conjecture false: the ratio depends on the braid word, not on its closure, so amphicheiral closures need not give zero. This proposition is the braid side that survives. The old wording and its vacuous Lean sibling are in the Recycle Bin (fsh-guts `retired-blocks/observations/`). Lean: `QOU.Observations.CPWritheRatio.alt_mul_pow_pos`, `append_pos`, `nPos_add_nNeg`." },
   ],
 });

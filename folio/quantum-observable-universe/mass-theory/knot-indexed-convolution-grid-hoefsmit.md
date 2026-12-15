@@ -1,3 +1,9 @@
-*In the setting of the [placement of the knot-indexed convolutions](#prop:knot-indexed-convolution-grid), the Hoefsmit pairing $x \mapsto \chi_\lambda(x)$ of $x \in H_m(q)$ with the character of the irreducible representation $\lambda \vdash m$ has placement depth $0$: for $x$ with coefficients in $\mathbb{Q}(q)$, $\chi_\lambda(x) \in \mathbb{Q}(q)$.*
+*In the setting of the [placement of the knot-indexed convolutions](#prop:knot-indexed-convolution-grid), let $q$ be generic, so that the scalars live in $\mathbb{Q}(q)$, and let $\lambda \vdash m$. On the free $\mathbb{Q}(q)$-module spanned by the standard tableaux of shape $\lambda$, Hoefsmit's operators*
 
-The expected argument is Hoefsmit's. The [seminormal form](#prop:hoefsmit-seminormal-form) as written has off-diagonal entries $b = \sqrt{a_\rho a_{-\rho} + 1}$, which are not rational. Rescaling each basis tableau by a nonzero constant changes the representation by a diagonal similarity $D\rho_\lambda D^{-1}$; with the scaling Hoefsmit uses, the two off-diagonal entries joining $s$ and $s_i$ become $1$ and $b^2 = a_\rho a_{-\rho} + 1$, and the diagonal entries $a_\rho = (q - q^{-1})/(1 - q^{-2\rho})$ are unchanged \cite{hoefsmit1974}. All entries are then in $\mathbb{Q}(q)$, a similarity does not change traces, and $\chi_\lambda(x) = \mathrm{tr}\,\rho_\lambda(x)$ is a sum of products of rational functions.
+$$
+  \sigma_i\, v_T \;=\; a_\rho\, v_T + c_\rho\, v_{s_i T},
+  \qquad
+  a_\rho = \frac{q - q^{-1}}{1 - q^{-2\rho}},\quad c_\rho = q^{-1} + a_\rho,
+$$
+
+*(with $\rho$ the axial distance from $i$ to $i+1$ in $T$, and the second term present only when $s_i T$ is standard) have all their entries in $\mathbb{Q}(q)$ and satisfy the Hecke relations. Hence the Hoefsmit pairing $x \mapsto \chi_\lambda(x)$ has placement depth $0$: for $x \in H_m(q)$ with coefficients in $\mathbb{Q}(q)$, $\chi_\lambda(x) \in \mathbb{Q}(q)$.*
