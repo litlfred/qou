@@ -9,6 +9,7 @@ checked dual-feasible at 50 dps with the duality gap equal to zero. A row that f
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -136,7 +137,7 @@ def main():
     out = {"prereg": "PREREGISTRATION.md (top: arms G/LP/ILP/M)", "b_pair_MeV": mp.nstr(a, 20),
            "w_like_ratio": mp.nstr(ev.w_like_ratio, 20), "placement": "mirror min(Z,N) on p_pref",
            "rows": rows}
-    (HERE / "classical-arms.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "classical-arms.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

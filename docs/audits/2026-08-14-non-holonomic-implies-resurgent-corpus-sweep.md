@@ -10,6 +10,8 @@
 > applied mechanically to the 45 documents in this arc that reference the ladder;
 > it asserts dependence on the ladder, not that any particular conclusion changes
 > under D.
+>
+> **Re-checked under convention D (2026-12-15, `qou-3qla`): not ladder-dependent.** The ladder is named only in passing or in a disclaimer; the conclusion is about another object and the banner below over-applies. Per-document verdict: [`2026-12-15-resurgence-arc-convention-d-recheck.md`](2026-12-15-resurgence-arc-convention-d-recheck.md).
 
 
 **Date:** 2026-08-14 · **Bean:** `qou-arvu` (spun out of `qou-tdp0`, PR #5032) ·

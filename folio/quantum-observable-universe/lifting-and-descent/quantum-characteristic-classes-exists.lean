@@ -38,9 +38,11 @@ theorem QuantumCharClasses.exists : Nonempty QuantumCharacteristicClass.{0} :=
 /-- **Quantum characteristic classes exist** ([`prop:quantum-characteristic-classes-exists`]):
     for a central extension `π : G' → G` (band `𝓑 = ker π` central) and local
     lifts `ξ` of a cocycle `g`, the defect `c_{abc}` is `𝓑`-valued and a
-    Čech 2-cocycle, so it defines a class in `H²(𝒮, 𝓑)`. Replaces
-    `QuantumCharClasses.exists`, which only exhibited an inhabitant of a
-    structure with no axioms. -/
+    Čech 2-cocycle, so it defines a class in `H²(𝒮, 𝓑)`; and that class
+    obstructs the lift: the defect is a band-valued coboundary exactly when
+    some lifts of `g` have trivial defect (`defect_coboundary_iff_lift`).
+    Replaces `QuantumCharClasses.exists`, which only exhibited an inhabitant
+    of a structure with no axioms. -/
 -- Ref: [leitner2026] lifting-and-descent/quantum-characteristic-classes-exists-proof.md
 theorem QuantumCharClasses.defect_is_band_cocycle {I G' G : Type*} [Group G'] [Group G]
     (π : G' →* G) {g : I → I → G} (hg : ∀ a b c, g a b * g b c = g a c)
@@ -48,8 +50,13 @@ theorem QuantumCharClasses.defect_is_band_cocycle {I G' G : Type*} [Group G'] [G
     (ξ : I → I → G') (hξ : ∀ a b, π (ξ a b) = g a b) :
     (∀ a b c, π (QuantumCharClasses.defect ξ a b c) = 1) ∧
     (∀ a b c d, QuantumCharClasses.defect ξ a b c * QuantumCharClasses.defect ξ a c d
-      = QuantumCharClasses.defect ξ b c d * QuantumCharClasses.defect ξ a b d) :=
+      = QuantumCharClasses.defect ξ b c d * QuantumCharClasses.defect ξ a b d) ∧
+    ((∃ β : I → I → G', (∀ a b, π (β a b) = 1) ∧
+        ∀ a b c, QuantumCharClasses.defect ξ a b c = β a b * β b c * (β a c)⁻¹) ↔
+      ∃ ξ' : I → I → G', (∀ a b, π (ξ' a b) = g a b) ∧
+        ∀ a b c, QuantumCharClasses.defect ξ' a b c = 1) :=
   ⟨QuantumCharClasses.defect_mem_ker π hg ξ hξ,
-    QuantumCharClasses.defect_cocycle π hg hcent ξ hξ⟩
+    QuantumCharClasses.defect_cocycle π hg hcent ξ hξ,
+    QuantumCharClasses.defect_coboundary_iff_lift π hcent ξ hξ⟩
 
 end QOU
