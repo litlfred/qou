@@ -445,12 +445,12 @@ For every `n ≥ 1`, the colimit degree `(kummerSurfaceData_genus4 n).deg` of th
 class of `tangentCocycle4` equals `-6 = χ(Surf)`. -/
 theorem deg_chern_tangentCocycle_genus4 (n : ℕ) [NeZero n] :
     (kummerSurfaceData_genus4 n).deg
-        (cechClass (Cov := IsOpenCover (X := Surf)) cover4 cover4_isOpenCover
-          (chernCocycle tangentCocycle4 tangentRealLift4 isRealLift_tangent4)) = -6 := by
+        (cechClass (Cov := IsSupCover (X := Surf)) cover4 cover4_isOpenCover
+          (chernTwoCocycle tangentCocycle4 tangentRealLift4 isRealLift_tangent4)) = -6 := by
   change Multiplicative.toAdd
       (genus4Equiv
-        (cechClass (Cov := IsOpenCover (X := Surf)) cover4 cover4_isOpenCover
-          (chernCocycle tangentCocycle4 tangentRealLift4 isRealLift_tangent4))) = -6
+        (cechClass (Cov := IsSupCover (X := Surf)) cover4 cover4_isOpenCover
+          (chernTwoCocycle tangentCocycle4 tangentRealLift4 isRealLift_tangent4))) = -6
   rw [genus4Equiv_cechClass]
   change Multiplicative.toAdd
       (degS (chernClass tangentCocycle4 tangentRealLift4 isRealLift_tangent4)) = -6
@@ -473,7 +473,7 @@ Bean `qou-bvxd` 4d):**
 `tangentCocycle4` admits an `n`-th root `U(1)` 1-cocycle on an open refinement of `cover4` if and
 only if `(n : ℤ) ∣ 6` (`n ∈ {1, 2, 3, 6}`). -/
 theorem genus4_tangent_nthRoot_exists_iff (n : ℕ) [NeZero n] :
-    (∃ (𝒲 : Cover.{0} (⊤ : Opens Surf)) (_ : IsOpenCover 𝒲) (ρ : 𝒲.Refines cover4)
+    (∃ (𝒲 : Cover.{0} (⊤ : Opens Surf)) (_ : IsSupCover 𝒲) (ρ : 𝒲.Refines cover4)
         (η : PresheafOfGroups.OneCocycle (contPresheaf Surf Circle) 𝒲.obj),
         ∀ (j j' : 𝒲.ι) ⦃T : Opens Surf⦄ (a : T ⟶ 𝒲.obj j) (b : T ⟶ 𝒲.obj j'),
           η.ev j j' a b ^ n = (pullOneCocycle cover4.obj ρ.r ρ.f tangentCocycle4).ev j j' a b) ↔
@@ -487,7 +487,7 @@ theorem genus4_tangent_nthRoot_exists_iff (n : ℕ) [NeZero n] :
 because `(2 : ℤ) ∣ 6`, `tangentCocycle4` unconditionally admits a square-root `U(1)` 1-cocycle on
 an open refinement of `cover4`. -/
 theorem genus4_tangent_spin_sqrt_exists :
-    ∃ (𝒲 : Cover.{0} (⊤ : Opens Surf)) (_ : IsOpenCover 𝒲) (ρ : 𝒲.Refines cover4)
+    ∃ (𝒲 : Cover.{0} (⊤ : Opens Surf)) (_ : IsSupCover 𝒲) (ρ : 𝒲.Refines cover4)
       (η : PresheafOfGroups.OneCocycle (contPresheaf Surf Circle) 𝒲.obj),
       ∀ (j j' : 𝒲.ι) ⦃T : Opens Surf⦄ (a : T ⟶ 𝒲.obj j) (b : T ⟶ 𝒲.obj j'),
         η.ev j j' a b ^ 2 = (pullOneCocycle cover4.obj ρ.r ρ.f tangentCocycle4).ev j j' a b :=

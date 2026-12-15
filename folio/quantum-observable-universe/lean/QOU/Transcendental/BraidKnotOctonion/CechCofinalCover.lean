@@ -49,12 +49,12 @@ def minimalCover (X : Type) [TopologicalSpace X] [AlexandrovDiscrete X] :
   obj x := ⟨nhdsKer {x}, isOpen_nhdsKer⟩
   arr _ := homOfLE le_top
 
-theorem minimalCover_isOpenCover : IsOpenCover (minimalCover X) := by
+theorem minimalCover_isOpenCover : IsSupCover (minimalCover X) := by
   intro y _
   exact Opens.mem_iSup.2 ⟨y, subset_nhdsKer (Set.mem_singleton y)⟩
 
 /-- The minimal cover refines every open cover. -/
-theorem minimalCover_refines (𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsOpenCover 𝒱) :
+theorem minimalCover_refines (𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsSupCover 𝒱) :
     Nonempty ((minimalCover X).Refines 𝒱) := by
   have hx : ∀ x : X, ∃ i, x ∈ 𝒱.obj i := fun x => Opens.mem_iSup.1 (h𝒱 (Set.mem_univ x))
   choose r hr using hx
@@ -67,7 +67,7 @@ theorem minimalCover_refines (𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsOpenC
 covers is `H²` of its minimal cover.** -/
 noncomputable def cechH2EquivMinimal {𝒜 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}}
     (hcomm : ∀ (T : (Opens X)ᵒᵖ) (x y : 𝒜.obj T), x * y = y * x) :
-    CechH2 𝒜 (IsOpenCover (X := X)) ≃ H2 (minimalCover X).obj 𝒜 :=
+    CechH2 𝒜 (IsSupCover (X := X)) ≃ H2 (minimalCover X).obj 𝒜 :=
   cechH2EquivCofinal hcomm (minimalCover X) minimalCover_isOpenCover minimalCover_refines
 
 end CentralExtension.Cech

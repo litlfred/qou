@@ -21,7 +21,7 @@ axioms, `0` transcendental-boundary tokens):
 2. **Star-cover colimit comparison (`toCech_bijective_gtri`):**
    - Longest-edge bisection (`PL.GTri.exists_fine`) + Lebesgue number lemma prove
      `hasGoodRefinement_gtri` for every open cover of `Ω`, whence
-     `H2 S₀.T.fam (contPresheaf Ω G) → CechH2 (contPresheaf Ω G) (IsOpenCover (X := Ω))` is
+     `H2 S₀.T.fam (contPresheaf Ω G) → CechH2 (contPresheaf Ω G) (IsSupCover (X := Ω))` is
      bijective (`toCech_bijective_gtri`).
 3. **Simplicial cochain complex & `cechH2EquivSimplicialH2`:**
    - Defines `IsSimplex F`, `Simp1 F`, `Simp2 F`, `Simp3 F`, differentials `simpD1` and `simpD2`
@@ -31,7 +31,7 @@ axioms, `0` transcendental-boundary tokens):
      `T : PL.Tri X` (since nonempty star intersections match `IsSimplex T.F` and star overlaps are
      preconnected via `T.connFamily_fam`).
    - Composes both halves to obtain
-     `cechH2EquivSimplicialH2 : CechH2 (contPresheaf Ω G) (IsOpenCover (X := Ω)) ≃ SimplicialH2 S₀.T.F G`,
+     `cechH2EquivSimplicialH2 : CechH2 (contPresheaf Ω G) (IsSupCover (X := Ω)) ≃ SimplicialH2 S₀.T.F G`,
      together with trivial-class detection `cechH2EquivSimplicialH2_eq_one_iff` and coefficient
      naturality `cechH2EquivSimplicialH2_map`.
 
@@ -179,7 +179,7 @@ variable {m : ℕ} {Ω : Set (Fin m → ℝ)} (S₀ : PL.GTri Ω)
 def starCover (T : PL.Tri Ω) : Cover.{0} (⊤ : Opens Ω) :=
   ⟨T.V, T.fam, fun _ => homOfLE le_top⟩
 
-theorem starCover_isOpenCover (T : PL.Tri Ω) : IsOpenCover (starCover T) := by
+theorem starCover_isOpenCover (T : PL.Tri Ω) : IsSupCover (starCover T) := by
   intro x _
   obtain ⟨v, hv⟩ := T.fam_covers x
   exact Opens.mem_iSup.2 ⟨v, hv⟩
@@ -202,8 +202,8 @@ theorem reach_self_gtri : PL.Reach G S₀.T.fam S₀.T.fam :=
 variable [Nonempty Ω]
 
 /-- **Every open cover of `Ω` admits a good refinement relative to the star cover `starCover S₀.T`.** -/
-theorem hasGoodRefinement_gtri (𝒱 : Cover.{0} (⊤ : Opens Ω)) (h𝒱 : IsOpenCover 𝒱) :
-    HasGoodRefinement (IsOpenCover (X := Ω)) (starCover S₀.T) (contPresheaf Ω G) 𝒱 := by
+theorem hasGoodRefinement_gtri (𝒱 : Cover.{0} (⊤ : Opens Ω)) (h𝒱 : IsSupCover 𝒱) :
+    HasGoodRefinement (IsSupCover (X := Ω)) (starCover S₀.T) (contPresheaf Ω G) 𝒱 := by
   letI : CompactSpace Ω := S₀.T.H.compactSpace
   have hcov : (Set.univ : Set Ω) ⊆ ⋃ i, ((𝒱.obj i : Opens Ω) : Set Ω) := by
     intro x _
@@ -230,7 +230,7 @@ theorem hasGoodRefinement_gtri (𝒱 : Cover.{0} (⊤ : Opens Ω)) (h𝒱 : IsOp
       exact ⟨hne.some, fun q hq => absurd hq (hj q)⟩
   choose ρ hρ using hsub
   let W : Cover.{0} (⊤ : Opens Ω) := starCover S.T
-  have hW : IsOpenCover W := starCover_isOpenCover S.T
+  have hW : IsSupCover W := starCover_isOpenCover S.T
   exact ⟨W, hW, ⟨⟨ρ, fun j => homOfLE (hρ j), fun _ => Subsingleton.elim _ _⟩⟩,
     ⟨r, fun j => homOfLE (hr j), fun _ => Subsingleton.elim _ _⟩, hbij⟩
 
@@ -238,9 +238,9 @@ theorem hasGoodRefinement_gtri (𝒱 : Cover.{0} (⊤ : Opens Ω)) (h𝒱 : IsOp
 on any nonempty linearly triangulated space `S₀ : PL.GTri Ω`, the star cover `starCover S₀.T`
 computes the full open-cover Čech colimit `Ȟ²(Ω; G)`. -/
 theorem toCech_bijective_gtri :
-    Function.Bijective (H2.toCech (Cov := IsOpenCover (X := Ω)) (starCover S₀.T)
+    Function.Bijective (H2.toCech (Cov := IsSupCover (X := Ω)) (starCover S₀.T)
       (starCover_isOpenCover S₀.T) :
-      H2 S₀.T.fam (contPresheaf Ω G) → CechH2 (contPresheaf Ω G) (IsOpenCover (X := Ω))) :=
+      H2 S₀.T.fam (contPresheaf Ω G) → CechH2 (contPresheaf Ω G) (IsSupCover (X := Ω))) :=
   toCech_bijective_of_good (contPresheaf_comm (X := Ω)) isCoverDirected_isOpenCover
     (starCover S₀.T) (starCover_isOpenCover S₀.T) (hasGoodRefinement_gtri S₀ G)
 
@@ -251,14 +251,14 @@ for any nonempty linearly triangulated space `S₀ : PL.GTri Ω` and any discret
 topological group `G`, the open-cover colimit `Ȟ²(Ω; C(-, G))` is in canonical bijection with
 the simplicial cohomology group `SimplicialH2 S₀.T.F G`. -/
 noncomputable def cechH2EquivSimplicialH2 :
-    CechH2 (contPresheaf Ω G) (IsOpenCover (X := Ω)) ≃ SimplicialH2 S₀.T.F G :=
+    CechH2 (contPresheaf Ω G) (IsSupCover (X := Ω)) ≃ SimplicialH2 S₀.T.F G :=
   (Equiv.ofBijective _ (toCech_bijective_gtri S₀ G)).symm.trans (starH2EquivSimplicialH2 S₀.T)
 
 theorem cechH2EquivSimplicialH2_cechClass (c : TwoCocycle S₀.T.fam (contPresheaf Ω G)) :
     cechH2EquivSimplicialH2 S₀
-        (cechClass (Cov := IsOpenCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T) c) =
+        (cechClass (Cov := IsSupCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T) c) =
       simplicialH2Mk S₀.T.F G (twoCocycleToSimplicialZ2 S₀.T c) := by
-  have heq : cechClass (Cov := IsOpenCover (X := Ω)) (starCover S₀.T)
+  have heq : cechClass (Cov := IsSupCover (X := Ω)) (starCover S₀.T)
       (starCover_isOpenCover S₀.T) c =
       H2.toCech (starCover S₀.T) (starCover_isOpenCover S₀.T) c.class := rfl
   rw [heq]
@@ -266,12 +266,12 @@ theorem cechH2EquivSimplicialH2_cechClass (c : TwoCocycle S₀.T.fam (contPreshe
   rw [Equiv.ofBijective_symm_apply_apply]
   rfl
 
-theorem cechH2EquivSimplicialH2_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens Ω)) (h𝒰 : IsOpenCover 𝒰)
-    (x : CechH2 (contPresheaf Ω G) (IsOpenCover (X := Ω))) :
+theorem cechH2EquivSimplicialH2_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens Ω)) (h𝒰 : IsSupCover 𝒰)
+    (x : CechH2 (contPresheaf Ω G) (IsSupCover (X := Ω))) :
     cechH2EquivSimplicialH2 S₀ x = 1 ↔ x = cechClass 𝒰 h𝒰 TwoCocycle.one := by
   rw [cechClass_one_eq 𝒰 (starCover S₀.T) h𝒰 (starCover_isOpenCover S₀.T)]
   have h1 : cechH2EquivSimplicialH2 S₀
-      (cechClass (Cov := IsOpenCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T)
+      (cechClass (Cov := IsSupCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T)
         (TwoCocycle.one : TwoCocycle S₀.T.fam (contPresheaf Ω G))) = 1 := by
     rw [cechH2EquivSimplicialH2_cechClass]
     exact starH2EquivSimplicialH2_one S₀.T
@@ -280,7 +280,7 @@ theorem cechH2EquivSimplicialH2_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens Ω)) (
 
 theorem cechH2EquivSimplicialH2_map {H : Type} [TopologicalSpace H] [CommGroup H]
     [IsTopologicalGroup H] [DiscreteTopology H] (φ : G →* H)
-    (x : CechH2 (contPresheaf Ω G) (IsOpenCover (X := Ω))) :
+    (x : CechH2 (contPresheaf Ω G) (IsSupCover (X := Ω))) :
     cechH2EquivSimplicialH2 S₀ (CechH2.map (postcomp Ω φ continuous_of_discreteTopology) x) =
       SimplicialH2.map S₀.T.F G φ (cechH2EquivSimplicialH2 S₀ x) := by
   obtain ⟨z, rfl⟩ := (toCech_bijective_gtri S₀ G).2 x
@@ -288,10 +288,10 @@ theorem cechH2EquivSimplicialH2_map {H : Type} [TopologicalSpace H] [CommGroup H
   | mk c =>
     change cechH2EquivSimplicialH2 S₀
         (CechH2.map (postcomp Ω φ continuous_of_discreteTopology)
-          (cechClass (Cov := IsOpenCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T) c)) =
+          (cechClass (Cov := IsSupCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T) c)) =
       SimplicialH2.map S₀.T.F G φ
         (cechH2EquivSimplicialH2 S₀
-          (cechClass (Cov := IsOpenCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T) c))
+          (cechClass (Cov := IsSupCover (X := Ω)) (starCover S₀.T) (starCover_isOpenCover S₀.T) c))
     rw [CechH2.map_cechClass, cechH2EquivSimplicialH2_cechClass, cechH2EquivSimplicialH2_cechClass]
     change simplicialH2Mk S₀.T.F H _ = simplicialH2Mk S₀.T.F H _
     apply congrArg (simplicialH2Mk S₀.T.F H)
