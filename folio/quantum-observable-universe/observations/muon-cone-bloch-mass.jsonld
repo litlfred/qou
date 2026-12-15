@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-muon-cone-bloch-mass",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:muon-cone-bloch-mass",
+  "kind": "proposition",
+  "title": "The cone-sum Bloch mass satisfies the pre-archimedean lepton relation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-muon-lepton-relation-pre-archimedean",
+    "papers/quantum-observable-universe/blocks/rem-hbar-square-cone-jackson",
+    "papers/quantum-observable-universe/blocks/rem-vol41-from-connector"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-muon-cone-bloch-mass"
+  ],
+  "tags": [
+    "muon",
+    "cal-2",
+    "bloch-group",
+    "pre-archimedean",
+    "ring-first",
+    "punctured-torus-bundle"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MuonRelation.coneBlochMass_relation",
+  "text": "muon-cone-bloch-mass.md",
+  "provenance": "authored"
+}

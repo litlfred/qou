@@ -1,6 +1,6 @@
 The mass endomorphism $\mathcal{M}$ carries more information than its real trace. Over $\mathbb{C}$, the projection defect $\mathrm{tr}_M\bigl((\Pi_{\text{free}}-\mathbf{1})\circ\mathcal{M}\bigr)$ defines a single complex observable, the complex volume $\mathfrak{V}(K)$. Here, $\Pi_{\text{free}}$ is the factorized projector onto unlinked constituents. One defines $\mathfrak{V}(K) = E_0\,\mathrm{tr}_M\bigl((\Pi_{\text{free}}-\mathbf{1})\circ\mathcal{M}\bigr)$. This acts as the QOU analogue to the Neumann–Zagier complex volume $\mathbb{V}(K) = \mathrm{Vol}(K) + i\,\mathrm{CS}(K)$, whose real part is conjectured to split into [tower-level Chern--Simons integrals](#conj:volume-tower-decomposition).
 
-The framework's two nuclear observables serve as the two real shadows of $\mathfrak{V}$. Binding energy forms the real part ($\mathfrak{E}_{\mathrm{bind}} = \mathrm{Re}\mathfrak{V}$). This is the bar-even, $\cosh$, strong channel representing stable binding. The $\beta$-decay $Q$-value forms the imaginary part ($\mathfrak{Q}_\beta = \mathrm{Im}\mathfrak{V}$). This is the bar-odd, $\sinh$, weak channel representing unstable decay.
+The framework's two nuclear observables serve as the two real shadows of $\mathfrak{V}$. Binding energy forms the real part ($\mathfrak{E}_{\mathrm{bind}} = \mathrm{Re}\mathfrak{V}$). This is the bar-even, $\cosh$, strong channel representing stable binding. The $\beta$-decay $Q$-value forms the imaginary part ($\mathfrak{Q}_\beta = \mathrm{Im}\mathfrak{V}$). This is the weak channel representing unstable decay. Its trace functionals carry an overall factor $q-q^{-1}=2\sinh\lambda$, so they vanish at $q=1$, but none of them has a definite bar parity.
 
 The unified reconstruction $\mathfrak{E}_{\mathrm{bind}} + i\,\mathfrak{Q}_\beta = \mathfrak{V}$ is proved. The physical conjecture asserts that the measured binding and $Q$-value precisely equal these real and imaginary components under a shared normalization.
 
@@ -15,7 +15,7 @@ This unified complex volume reframes the mass and $\beta$-decay narrative. One c
 | aspect | real part $\mathrm{Re}\mathfrak{V}$ | imaginary part $\mathrm{Im}\mathfrak{V}$ |
 |---|---|---|
 | **observable** | binding energy $\mathfrak{E}_{\mathrm{bind}}$ | $\beta$-decay $Q$-value $\mathfrak{Q}_\beta$ |
-| **bar-parity** | bar-even ($\sigma$-fixed, $x+\sigma x$) | bar-odd ($\sigma$-anti, $x-\sigma x$) |
+| **bar-parity** | bar-even ($\sigma$-fixed, $x+\sigma x$) | no definite bar parity; overall factor $q-q^{-1}$ |
 | **eigenvalue function** | $\tfrac{q+q^{-1}}{2}=\cosh\lambda$ | $\tfrac{q-q^{-1}}{2}=\sinh\lambda$ |
 | **archimedean evaluation** | real $q$ (hyperbolic) | root-of-unity $q$ ($\cosh \to \cos$, $\sinh \to i\sin$) |
 | **Neumann–Zagier analogue** | $\mathrm{Vol}(K)$ | $\mathrm{CS}(K)$ |
