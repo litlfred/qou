@@ -45,3 +45,6 @@ Progress 2026-11-24 (https://github.com/litlfred/qou/pull/9390, commits 05766e3c
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
+Still blocked on the lk inconsistency (CategoricalHiggsMechanism lk = 1 vs triplet T(2,4),T(2,6),T(2,8) lk 2,3,4) and the open Higgs-knot choice (4₁ vs T(2,8)). Needs a ruling before any instance.

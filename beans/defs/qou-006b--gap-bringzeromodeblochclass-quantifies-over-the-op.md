@@ -68,3 +68,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8221, closed o
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
+Unchanged since PR #7946: the class is now falsifiable (algebraic Bloch element with D-sum 2/(3π)) but neither proved nor refuted; torus-knot sources give D = 0. Open research, no Lean fix available without new mathematics.

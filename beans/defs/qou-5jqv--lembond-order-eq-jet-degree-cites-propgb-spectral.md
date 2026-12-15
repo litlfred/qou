@@ -149,3 +149,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
+Still blocked on which J^• reading lem:bond-order-eq-jet-degree means (Coxeter-length filtration vs the confinement filtration of prop:gb-spectral-sequence); the Lean sides with the citer. Needs a ruling on the citation target.

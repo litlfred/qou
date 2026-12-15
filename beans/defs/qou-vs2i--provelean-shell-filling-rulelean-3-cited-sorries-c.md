@@ -56,3 +56,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
+The three cited sorries are gone on main: shell_filling_rule.lean (now QOU/Observations/) is sorry-free and claim (iii) is derived from lp_strong_duality_uncond. Residual gap: claims (i) aufbau and (ii) Hund come from the hypothesis fields inner_shells_maximised / ground_singly_eq_max + singly_le_max, not from Φ₁ monotonicity. Fixing needs a Φ₁ model in Lean or restating (i)/(ii) as conjectures (three-kinds rule); owner card posted.

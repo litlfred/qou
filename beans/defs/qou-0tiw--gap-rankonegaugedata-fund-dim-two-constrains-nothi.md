@@ -76,3 +76,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8209, closed o
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
+su2_emergence is now a theorem, not an axiom. fund_dim_two is still a literal about SpinLabels. Route (b) would state it as the categorical dimension ev∘coev of qou.fundamentalObj from the rigid structure; but for a q-deformed fundamental that dimension is ±[2]_q, equal to 2 only at q = 1, so the field's intended value is a math choice; owner card posted.
