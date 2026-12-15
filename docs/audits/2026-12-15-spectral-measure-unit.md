@@ -80,7 +80,7 @@ horizontal `𝒟²` step is two `N` steps. Outcome, as predicted:
 |---|---|---|
 | L1 level `j` = word `X^{2j}Y`, weight `ħ_q(q⁻²)ʲ`; level 1 = mode 2 | **Proved** | `laplacianLevelWeight_eq`, `laplacianLevelWeight_one` |
 | L2 normalising level `j` gives the class iff `j = 1` | **Proved** | `linearSpectralMeasure_laplacian_level_iff` |
-| L3 normalising level 1 of the Laplacian's own law `(1 − q⁻²)(q⁻²)ʲ` | **Refutes** the class for every `q > 1` | `not_linearSpectralMeasure_of_laplacian_own_level_one` |
+| L3 normalising level 1 of the Laplacian's own law `(1 − q⁻²)(q⁻²)ʲ` | **Refutes** the class for every `q > 1`: that law is the Dirac law summed over the mode pair `{2j, 2j+1}`, so it puts `m_e` on `{X²Y, X³Y}`, not on `X²Y` | `not_linearSpectralMeasure_of_laplacian_own_level_one`, `laplacianOwnWeight_eq_pair` |
 
 So in the braided monoidal picture the premise reads "the first Laplacian level carries `m_e`,
 observed with the first-order weight `ħ_q`". The Laplacian grading picks the level; it does not

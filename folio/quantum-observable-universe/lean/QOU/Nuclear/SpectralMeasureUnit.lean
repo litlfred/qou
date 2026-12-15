@@ -184,7 +184,8 @@ two `N` steps. Laplacian level `j` is the Dirac word `X^{2j}Y`.
   (`not_linearSpectralMeasure_of_laplacian_own_level_one`).
 
 So the Laplacian grading picks the level (the first), but the weight at that level must be the
-first-order observation `ħ_q`, not the second-order `1 − q⁻²`. -/
+first-order observation `ħ_q`, not the second-order `1 − q⁻²`, which sums the two Dirac modes
+`2j`, `2j + 1` (`laplacianOwnWeight_eq_pair`). -/
 
 variable {K : Type*} [CommRing K]
 
@@ -201,6 +202,14 @@ theorem laplacianLevelWeight_one (ρ : K) : laplacianLevelWeight ρ 1 = diracMod
 
 /-- The Laplacian's own observation law: `(1 − ρ²)(ρ²)ʲ` (slot-depth law at `ρ²`). -/
 def laplacianOwnWeight (ρ : K) (j : ℕ) : K := (1 - ρ ^ 2) * (ρ ^ 2) ^ j
+
+/-- **Why L3 fails: the Laplacian law coarse-grains the Dirac law.** Level `j` of the
+Laplacian's own observation law is the Dirac weight of the pair of modes `2j` and `2j + 1`:
+`(1 − ρ²)(ρ²)ʲ = w_{2j} + w_{2j+1}`. So normalising it puts `m_e` on the bucket
+`{X^{2j}Y, X^{2j+1}Y}`, not on the single word `X^{2j}Y`. -/
+theorem laplacianOwnWeight_eq_pair (ρ : K) (j : ℕ) :
+    laplacianOwnWeight ρ j = diracModeWeight ρ (2 * j) + diracModeWeight ρ (2 * j + 1) := by
+  unfold laplacianOwnWeight diracModeWeight; rw [pow_succ, pow_mul]; ring
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
