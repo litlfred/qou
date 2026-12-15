@@ -251,3 +251,5 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 - 2026-12-15 Hecke core: #14784 head 3521a7736 (adds Gram form + radical); step 2 ring-first → PR #14809 (issue #14808), both with merge steward. Next: HW_λ ≅ Murphy cell module, then Schur–Weyl, Wenzl.
 
 2026-12-15 thread "Build Hecke cell modules through Wenzl": #14784 merged. Step 2b on PR #14817 (issue #14816): MurphyCellularGramRef.lean, ⟨x_λ,x_λ⟩ = P_λ(q). Step 2c on PR #14825 (issue #14824, stacked on #14817): MurphyCellularSandwich.lean, x_λ a x_λ ≡ κ·x_λ mod H^{>λ}, Graham–Lehrer action rule, and any H-submodule of S^λ holding x with ⟨y,x⟩ a unit is S^λ (Mathas 2.9, ring-first). Next: S^λ ≅ seminormal Specht at generic q.
+
+- 2026-12-15: #14800 (Clebsch–Gordan) and #14805 (U_q ruling row) merged; spin labels in PR #14829 (qou-kd9k), with steward.

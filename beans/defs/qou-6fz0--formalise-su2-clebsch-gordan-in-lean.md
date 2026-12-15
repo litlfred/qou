@@ -2,7 +2,7 @@
 # qou-6fz0
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:su2-clebsch-gordan (provedIn fulton-harris1991)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -32,3 +32,5 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 6. parity placement for m = n via the swap on w_k (sign (−1)^k).
 
 2026-12-15: Sl2Mod.su2_clebsch_gordan proved (MathlibExt/Sl2HighestWeight, MathlibExt/Sl2ClebschGordan; axioms propext, Classical.choice, Quot.sound): the module isomorphism over any commutative ring with 1..2(m+n)+2 units, plus the (−1)^k swap sign for m = n. lean.ref set. PR litlfred/qou#14800 (issue #14799), stacked on #14789, handed to the merge steward. Complete when it merges.
+
+- 2026-12-15: PR #14800 merged; completed.
