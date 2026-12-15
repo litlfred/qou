@@ -81,3 +81,29 @@ no scale is used anywhere. That would be a fit.
 Prediction: on V1 no single term removes the growth. The best single term is −E_C (Coulomb, which grows as
 Z²/A^(1/3)) or the volume term, with a scale within 5 % of 1. That means the excess is a smooth volume-plus-Coulomb
 mismatch, not one broken term.
+
+## Addendum 2: a_surf from facet energies and the Wulff shape (arm W), pushed before it runs
+
+The mass-descent thread proved (PR #14577, `QOU/MassTheory/MassDescentReadout.lean`, bean qou-sfbd) that a trace
+readout vanishes on commutators. So a surface term can only come from how the element depends on the nucleon graph:
+cells missing at the boundary. This arm derives exactly that, with no regression over shells.
+
+**Facet energies.** For each facet n ∈ {(100), (110), (111)}, build a slab of the ordered lattice: sites with
+0 ≤ p·n ≤ T, where T is even and large enough that the mid-plane density equals a_vol∞ to 10⁻⁸. Use the production
+cell weights, caps and shares (the same `build_tfcg_oct_complex`). Laterally, select a central column whose
+in-plane fractional coordinates are in [−c, c) for two in-plane lattice vectors a, b, so it holds whole periods,
+with c + 4 ≤ L. Then σ_n = Σ_column (a_vol∞ − ρ_i) / (2·(2c)²·|a×b|), in MeV per u² (u = d/√2, the integer-lattice
+unit). Two values of c must agree to 10⁻⁸.
+
+**Wulff shape.** W = {x : x·n̂ ≤ σ_n for all 26 facets of the three families}. Its volume V_W comes from exact
+vertex enumeration (mpmath). The scaling identity Σ σ_f A_f = 3V_W gives **a_surf^W = 3 V_W^(1/3) v₀^(2/3)**, with
+v₀ = 2 u³ per site. Production weights; the O1 variant is a secondary column.
+
+**Arm W (base P):** a_vol = a_vol∞, a_surf = a_surf^W, no curvature. Scored as in section 2.
+
+**Predictions.**
+* σ(111) < σ(100) < σ(110) per unit area (broken-bond ordering for FCC).
+* a_surf^W lies in [15, 20] MeV and below V1's 19.62, because V1's shell fit also carries edge and corner energy.
+* With a_surf^W below V1, arm W binds the heavy band *more* than V1. It fails the pass test (the heavy median halved).
+
+This arm derives a_surf; it does not, by itself, try to fix the excess, which D1 places in Coulomb and symmetry.
