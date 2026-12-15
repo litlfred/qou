@@ -1,6 +1,5 @@
 ---
 # qou-gcmn
-$schema: bean/1.0.0
 title: 'EM-linking: the B_pp confound is now the limiting systematic. The per-pair Coulomb unit is held at its A=3 H_6 value across the whole A=3..41 series, so any A-dependence of the underlying strong bond is absorbed into kappa and is indistinguishable from the geometric factor under test. Computing B_pp at higher A (H_2A trace, previously called intractable) or bounding its A-dependence would let the ~4% residual actually discriminate coth-saturation from Vol^{-1/3}. This is the single biggest blocker to closing qou-o6ml'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T21:25:42Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T16:53:07Z
 parent: qou-10v9
 ---
 
@@ -142,3 +141,6 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+
+2026-12-15: The preregistered A=5 continuation is void (PR #14923, issue #14922). On main, B_pp(2) = 0.642 MeV, against the committed 2.128, in both the resumable driver and the merged sparse probe, so the '13.0% decline' witness is stale. A=5 raw: 0.0887 MeV/bond. A=6 is about 18 h, out of reach. Next: find the change that moved B_pp(2) (owner decision).
