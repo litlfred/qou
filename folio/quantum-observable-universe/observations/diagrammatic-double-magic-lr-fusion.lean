@@ -4,6 +4,7 @@ import MathlibExt.MagicNumbers
 import Mathlib.Combinatorics.Young.YoungDiagram
 import MathlibExt.LittlewoodRichardson
 import MathlibExt.LRSymmetry.Conj
+import QOU.Confinement.BringShellBinding
 
 
 /-!
@@ -353,5 +354,57 @@ theorem not_lr_rigid {Z N : ℕ} (l : Partition Z) (m : Partition N) (hZ : 0 < Z
 theorem not_doubleMagicConjecture (Z N : ℕ) (c : DoubleMagicConjecture Z N) : False :=
   not_lr_rigid c.lambdaZ c.muN (pos_of_mem_magicSet c.doubleMagic.1)
     (pos_of_mem_magicSet c.doubleMagic.2) c.nuZN c.lr_vanishes_off
+
+/-! ### `conj:double-magic-delta-i-bound` on the LR objects
+
+`QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture` takes its
+compatibility predicate `IsLRCompatible` from the caller, so
+`IsLRCompatible iZ iN := |iN − iZ| ≤ 1` inhabits it. Here compatibility is
+the property the block names: the shell partitions can be chosen
+self-conjugate and their LR product is non-zero somewhere. That is weaker
+than `DoubleMagicConjecture` (no uniqueness), so the refutation below does
+not rest on `not_lr_rigid`. -/
+
+/-- Shell occupancies `Z` and `N` admit self-conjugate partitions with a
+    non-zero LR coefficient into some partition of `Z + N`. -/
+def IsSelfConjugateLRCompatible (Z N : ℕ) : Prop :=
+  ∃ (l : Partition Z) (m : Partition N) (n : Partition (Z + N)),
+    SelfConjugate l ∧ SelfConjugate m ∧ lr l m n ≠ 0
+
+open QOU.Interactions.BringShellBinding in
+/-- **`conj:double-magic-delta-i-bound`, typed.** On the Bring shells
+    `1 ≤ i ≤ 7`, the magic numbers `Z = magicAt iZ`, `N = magicAt iN` are
+    LR-compatible exactly when `|iN − iZ| ≤ 1`. -/
+def DeltaIBoundStatement : Prop :=
+  ∀ iZ iN Z N : ℕ, 1 ≤ iZ → iZ ≤ 7 → 1 ≤ iN → iN ≤ 7 →
+    magicAt iZ = some Z → magicAt iN = some N →
+    (IsSelfConjugateLRCompatible Z N ↔ |((iN : ℤ) - iZ)| ≤ 1)
+
+/-- Non-vacuity, failing side: `Z = N = 2` has no self-conjugate partition. -/
+theorem not_isSelfConjugateLRCompatible_two (N : ℕ) : ¬ IsSelfConjugateLRCompatible 2 N := by
+  rintro ⟨l, -, -, hl, -, -⟩
+  exact not_selfConjugate_two l hl
+
+/-- The empty diagram as a partition of `0`. -/
+def emptyPartition : Partition 0 := ⟨⊥, LittlewoodRichardson.card_bot⟩
+
+open scoped Classical in
+/-- Non-vacuity, holding side: `Z = N = 0`, with `c^∅_{∅ ∅} = 1`. -/
+theorem isSelfConjugateLRCompatible_zero : IsSelfConjugateLRCompatible 0 0 := by
+  refine ⟨emptyPartition, emptyPartition, emptyPartition, ?_, ?_, ?_⟩
+  · exact Subtype.ext (by
+      show (⊥ : YoungDiagram).transpose = ⊥
+      ext c; simp [YoungDiagram.mem_transpose])
+  · exact Subtype.ext (by
+      show (⊥ : YoungDiagram).transpose = ⊥
+      ext c; simp [YoungDiagram.mem_transpose])
+  · simp [lr, emptyPartition, LittlewoodRichardson.lrCoeff_bot_right]
+
+/-- **Refuted** at the first shell: `He-4` (`iZ = iN = 1`, `Z = N = 2`) has
+    `|Δi| = 0` but is not LR-compatible. -/
+theorem deltaIBoundStatement_refuted : ¬ DeltaIBoundStatement := by
+  intro h
+  have := (h 1 1 2 2 le_rfl (by norm_num) le_rfl (by norm_num) rfl rfl).mpr (by simp)
+  exact not_isSelfConjugateLRCompatible_two 2 this
 
 end QOU.LRFusion
