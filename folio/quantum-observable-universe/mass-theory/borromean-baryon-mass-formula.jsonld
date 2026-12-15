@@ -15,8 +15,7 @@
   "title": "Borromean baryon mass formula with common Borromean term $\\mathfrak{m}_{\\mathcal{B}_3}(q_0)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
-    "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
-    "papers/quantum-observable-universe/blocks/conj-graded-hecke-energy-truncation-bound"
+    "papers/quantum-observable-universe/blocks/def-typed-crossing-operator"
   ],
   "cites": [
     "references/thurston1978",

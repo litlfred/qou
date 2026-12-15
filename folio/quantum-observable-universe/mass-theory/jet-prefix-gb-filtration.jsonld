@@ -13,9 +13,6 @@
   "label": "conj:jet-prefix-gb-filtration",
   "kind": "conjecture",
   "title": "Jet-level prefix formula via Gröbner–Shirshov filtration (candidate Term 6)",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-confinement-grading-correspondence"
-  ],
   "tags": [
     "jet-level",
     "prefix-formula",

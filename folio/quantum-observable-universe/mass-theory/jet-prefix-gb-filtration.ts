@@ -9,7 +9,6 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
-    "conj:confinement-grading-correspondence",
   ],
   tags: [
     "jet-level",

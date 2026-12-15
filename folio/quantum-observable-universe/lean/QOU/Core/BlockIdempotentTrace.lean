@@ -15,6 +15,7 @@ successive energies). The ascending filtration is `F l = {x | x * P l = x}` with
 * `grade` — `x ↦ x * ε l` maps `F l` to the block `A ε l`, with kernel `F (l - 1)`
   (`grade_eq_zero_iff`) and image all of `A ε l` (`grade_surj`): the graded piece is the
   block.
+* `P_eq_one_of_unit_mem` — a unit lies in no proper level.
 * `gradedTrace` — `x ↦ t (x * ε l)`; it vanishes on `F (l - 1)` (`gradedTrace_lower`), so
   it is defined on the graded piece with no descent condition, and it is a trace
   (`gradedTrace_comm`).
@@ -110,6 +111,16 @@ theorem grade_surj (l : ℕ) (y : A) (hy : y * B.ε l = y) :
   show y * B.P l = y
   conv_lhs => rw [← hy]
   rw [mul_assoc, B.ε_mul_P, if_pos le_rfl, hy]
+
+/-- **A unit sits only at the top.** If `x` has a left inverse and lies in `F l`, then
+`P l = 1`: no proper level of the filtration contains a unit. In `H_n(q)` with `q` a unit,
+every `T_w` is a unit, so its confinement level is the top level. -/
+theorem P_eq_one_of_unit_mem (l : ℕ) (x y : A) (hyx : y * x = 1) (hx : x ∈ B.F l) :
+    B.P l = 1 := by
+  have hx' : x * B.P l = x := hx
+  calc B.P l = y * x * B.P l := by rw [hyx, one_mul]
+    _ = y * (x * B.P l) := by rw [mul_assoc]
+    _ = 1 := by rw [hx', hyx]
 
 /-- The graded trace. -/
 def gradedTrace (l : ℕ) (x : A) : K := B.t (x * B.ε l)

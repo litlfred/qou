@@ -1,0 +1,3 @@
+*Let $R$ be a commutative ring in which $q$ is a unit, and let $J_0 \subseteq J_1 \subseteq \cdots$ be the confinement filtration of $H_n(R, q)$ by block idempotents, $J_\ell = \{x : x P_\ell = x\}$ with $P_\ell = \varepsilon_0 + \cdots + \varepsilon_\ell$, as in the [graded Markov trace proposition](#prop:gs-graded-markov-trace-existence). If the image of a braid word lies in $J_\ell$, then $P_\ell = 1$, so $J_\ell$ is the whole algebra. In particular every $T_w$, and every element of the image of the braid group, has as its confinement level the top level, the first $\ell$ with $P_\ell = 1$.*
+
+So the confinement level does not separate braids. A filtration level can only distinguish elements that are not invertible, such as idempotents or elements of a single block.

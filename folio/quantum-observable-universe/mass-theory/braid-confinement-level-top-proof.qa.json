@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "43c5a889e640",
+          "ts": "f61ab0091381"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:45:57.376Z",
+        "reviewed_sha": "425b596c6e7a86cba146625a99643834e7a8bdb1",
+        "notes": "Statement and proof match Lean: Blocks.P_eq_one_of_unit_mem (a left-invertible element of F l forces P l = 1) and word_level_top (a product of generators is a unit via σUnit when q*qi = 1). CommRing, sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T19:45:57.376Z"
+}
