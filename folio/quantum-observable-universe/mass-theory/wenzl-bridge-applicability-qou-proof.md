@@ -77,7 +77,7 @@ The only inputs are the structure $(\mathbf{C}, A, \tau)$ of the
 parameter is chosen. The weights $s_\lambda(1, Q)$ vanish for $\lambda$ with
 more than two rows, consistent with the Temperley--Lieb quotient of Step 1.
 
-## Satisfaction of the hypotheses by the QOU aether
+**Satisfaction of the hypotheses by the QOU aether**
 
 | Hypothesis                                                            | QOU realisation                                                                                                                   |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

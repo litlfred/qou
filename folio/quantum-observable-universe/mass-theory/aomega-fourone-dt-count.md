@@ -6,7 +6,7 @@ $$
   A_\omega(4_1) \;=\; \dim \mathcal{H}_{\mathrm{BPS}}\big(T[4_1]\big) \;=\; 3 .
 $$
 
-### Derivation (through the bridge)
+**Derivation (through the bridge)**
 
 The bridge supplies two identifications, valid for every knot $K$:
 
@@ -33,7 +33,7 @@ class asserts no value of $A_\omega$. So the theorem *derives* that the
 figure-eight observable $A_\omega$ **is** the BPS degeneracy of $T[4_1]$ and
 equals $3$ — it does not assume it (the non-degeneracy requirement of the bridge class).
 
-### Scope
+**Scope**
 
 The result is **conditional** on the adopted bridge
 [Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies](#conj:stokes-dt-bps-bridge) **for $4_1$ as well as

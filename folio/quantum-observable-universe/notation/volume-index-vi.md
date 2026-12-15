@@ -3,7 +3,7 @@
 
 This volume covers [Gravity and Spacetime Emergence](#chap:gravity-spacetime-emergence), [Fluid Dynamics of the Brane](#chap:fluid-dynamics), [Stochastic Mechanics](#chap:stochastic-mechanics), [Information-Theoretic Perspectives](#chap:info-theory), [Measurement and Observation](#chap:measurement-observation). It has 36 definitions and 1 notation block. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.
 
-#### Definitions
+**Definitions**
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
@@ -44,7 +44,7 @@ This volume covers [Gravity and Spacetime Emergence](#chap:gravity-spacetime-eme
 | [def:torsion-knot-flow](#def:torsion-knot-flow) | Torsion-driven knot flow | Measurement and Observation | [`QOU.ParticleState`](https://litlfred.github.io/qou/en/lean/qou/#/m/MeasurementObservation.TorsionKnotFlow/QOU.ParticleState) |
 | [def:qns-unit-layers](#def:qns-unit-layers) | Unit layers of the $q$-NS classical limit | Fluid Dynamics of the Brane | [`QOU.FluidDynamics.qns_unit_layers`](https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.QnsUnitLayers/QOU.FluidDynamics.qns_unit_layers) |
 
-#### Notation
+**Notation**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

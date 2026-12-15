@@ -1,4 +1,4 @@
-## The model's operators compared with the Standard Model
+**The model's operators compared with the Standard Model**
 
 The Standard Model is a list of 27 terms ([the parameter ledger](#tbl:intro-sm-26-parameters)). This paper does not start from that list. It starts from the :refterm[Hecke algebra]{#hecke-algebra} $H_n(R, q)$ with its trace $\mathrm{tr}_M$, Bring's surface $\Sigma_4$ and the face-centred cubic cell, and asks which operators those structures allow. The natural question is then whether the two lists agree.
 
@@ -19,7 +19,7 @@ Why only these? Every two-port step is a $2 \times 2$ matrix. A $2 \times 2$ mat
 
 The [operator ledger tables](#prose:sm-operator-comparison-tables) in the Standard Model appendix give each row's index, its algebraic mechanism, its physical reading and its status. Their last table, linking each family to a braid relation, a tetrahedral operation and a transfer channel, is an interpretive dictionary ([row–channel dictionary](#rem:gqou-row-channel-dictionary)), not a proved correspondence.
 
-## Propositions, Theorems, and Conjectures on Standard Model Completeness and Realization
+**Propositions, Theorems, and Conjectures on Standard Model Completeness and Realization**
 
 Every logical step of the $36$-sector exhaustion, transfer-matrix, and quantum-pressure comparison and its upstream gauge-realization premises is isolated as an explicit statement in [Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger](#app:standard-model):
 

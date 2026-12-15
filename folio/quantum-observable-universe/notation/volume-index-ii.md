@@ -3,7 +3,7 @@
 
 This volume covers [Braids and Knots](#chap:path-integrals-braiding), [Quantum Networks and Entanglement](#chap:quantum-networks-entanglement), [The Mass Endomorphism](#chap:mass-endomorphism), [q-Hyperbolic Geometry](#chap:climax-volume-mass). It has 29 definitions and 6 notation blocks. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.
 
-#### Definitions
+**Definitions**
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
@@ -37,7 +37,7 @@ This volume covers [Braids and Knots](#chap:path-integrals-braiding), [Quantum N
 | [def:q-casimir](#def:q-casimir) | The $q$-Casimir element of $\mathcal{U}_q(\mathfrak{su}(2))$ | Braids and Knots | [`QOU.QCasimir`](https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.CasimirShared/QOU.QCasimir) |
 | [def:phi-q-piece](#def:phi-q-piece) | Φ$_q$-piece sub-link $K_S$ of a braid closure | The Mass Endomorphism | [`PhiQPiece.subLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/PhiQPiece.subLink) |
 
-#### Notation
+**Notation**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

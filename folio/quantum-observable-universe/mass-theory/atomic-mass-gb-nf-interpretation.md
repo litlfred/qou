@@ -1,4 +1,4 @@
-## Three equivalent forms
+**Three equivalent forms**
 
 The same observable $\mathfrak{m}(K)$ admits three rewritings.
 Each exposes different structure:
@@ -16,7 +16,7 @@ mass ratio $\mathfrak{m}(K)/m_e$: the leading $m_e$ factor is the CAL-1 scale
 set by fiat, so the MeV figures are that ratio rendered against the $m_e$ unit,
 not an independent absolute-mass prediction.
 
-## The categorical density factor $\rho_K$
+**The categorical density factor $\rho_K$**
 
 By the categorical-mass identity
 ([categorical mass = Markov](#prop:categorical-mass-markov)):
@@ -43,7 +43,7 @@ $$
 $\rho_K^{\mathrm{CODATA}}$ grows super-linearly in $A$, with
 $\rho_K(\mathrm{T}) / \rho_K(\mathfrak{p}) \approx 30.6$ for $A = 3$.
 
-## Open question: categorical derivation of $\rho_K$
+**Open question: categorical derivation of $\rho_K$**
 
 The (GB-NF) form makes the algebraic structure manifest: $\mathcal{B}_K$
 reduces to a unique normal form $\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)$ in
@@ -111,7 +111,7 @@ $$
 
 By anchoring the mass ratio to the muon-anchored Hecke energy rather than an empirical proton fit, the formula demonstrates that $\rho_K$ is categorically self-determined and not an ad-hoc calibration scalar. The small binding correction is thus a clean JSJ/q-CLT trace extrapolation.
 
-## Reading the three forms
+**Reading the three forms**
 
 The three forms encode the same physical mass $\mathfrak{m}(K)$
 parameterised by different calibration data:
@@ -128,7 +128,7 @@ factors through the Gröbner–Shirshov quotient — renders the
 applicable. The trace depends only on the braid class modulo the
 PBW relations.
 
-## Numerical evidence
+**Numerical evidence**
 
 * The $\rho_K^{\mathrm{CODATA}}$ vs $\rho_K^{6\text{-term}}$ table for $A = 1, 2, 3$.
 * The leading-order ansatz $\rho_K \approx (Z m_{\mathfrak{p}} + N m_{\mathfrak{n}})/(m_e \cdot |\!\mathrm{tr}_M\!|)$ ($0.14\%$ mean residual); mirror-pair analysis.

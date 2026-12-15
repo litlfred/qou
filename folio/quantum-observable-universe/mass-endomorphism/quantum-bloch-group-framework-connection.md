@@ -44,7 +44,7 @@ $\langle K \rangle = \sum_j \prod_{\text{tetrahedra}}
 Borromean rings, this gives $\langle \mathcal{B}_3 \rangle$
 whose archimedean evaluation yields $8G$.
 
-## Pre-archimedean side: $\mathfrak{B}(\widehat{\mathbb{Z}[q]})$
+**Pre-archimedean side: $\mathfrak{B}(\widehat{\mathbb{Z}[q]})$**
 
 The quantum Bloch group $\mathfrak{B}(q)$ has a natural
 **pre-archimedean refinement** over the Habiro ring

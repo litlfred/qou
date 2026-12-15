@@ -1,4 +1,4 @@
-# Per-block character closed forms and antipode pairing
+**Per-block character closed forms and antipode pairing**
 
 For all $q > 0$, the per-block characters over $H_3(q)$ take the exact rational forms:
 
