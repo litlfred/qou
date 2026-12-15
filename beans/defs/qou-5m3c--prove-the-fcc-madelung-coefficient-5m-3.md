@@ -10,7 +10,7 @@ tags:
     - coulomb
     - number-theory
 created_at: 2026-12-15T14:45:00Z
-updated_at: 2026-12-15T14:45:00Z
+updated_at: 2026-12-15T17:30:00Z
 ---
 
 Owner card 2026-12-15 14:37Z: "Full proof with van der Corput". Goal: in Lean,
@@ -29,6 +29,14 @@ Plan (see plan.md in the project files):
    (radial first moment); surface self-energy E(sigma) = o(A) by patches of size L (patch charges o(L^2)).
 5. Define the constant intrinsically, -M/a := G/2 - Epair(0)/2 - pi/4, and assemble.
 Follow-up (separate): identify this M with the Ewald value 0.895873 of Coldwell-Horsfall and Maradudin.
+
+Progress 2026-12-15:
+- Toolkit merged (PR #14848, issue #14840): vdc2_seq, em3, P2_trunc, row_P2, row_em, second_diff.
+- Radial part proved in Lean (branch claude/5m3-radial-*, not yet a PR): QOU/Transcendental/Radial/,
+  radial_little_o: sum over FCC of (R - |a|)_+ = pi R^4/6 + o(R^2); radial_bound gives
+  (18 delta + 66 eta + 33/(H+1)) R^2 + 1960 (H+1) eta^-3 R^(3/2) + O(R). Step C's sum is the ring identity
+  QOU/Core/FccRadialFaulhaber.lean. Standard axioms only.
+- Next: angular part E(sigma) = o(A), energy bookkeeping, intrinsic M, assembly.
 
 ## Done when
 The expansion with o(A) is proved in Lean, sorry-free, no measured input, and the block's note states it.
