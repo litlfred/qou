@@ -172,6 +172,8 @@ export default chapter({
         "per-nucleon-port-budget",
         "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
+        "bond-factor-tree-vs-cycle",
+        "bond-factor-tree-vs-cycle-proof",
         "strong-charge-symmetric",
         "hbar-derivative-reading",
         "decay-functional-weight-trace",
