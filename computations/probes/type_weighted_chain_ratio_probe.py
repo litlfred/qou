@@ -167,7 +167,7 @@ def main():
     # --- the colour-weighted pn interface, the one weighting left -------------
     from canonical_braid_crossings import _avg_color_delta
     from mpmath import mp, mpf
-    mp.dps = 50
+    mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     dlt = _avg_color_delta()
     wpnC = -(mpf(1) / 2 - dlt / 4)          # d_for_ctype "averaged_weighted"/h
     rm = mpf("950815") / mpf("1483044")

@@ -37,6 +37,7 @@ export default chapter({
         "quantum-weyl-colour-swap",
         "quantum-weyl-colour-swap-proof",
         "quantum-weyl-colour-swap-is-lusztig",
+        "quantum-weyl-colour-swap-is-lusztig-proof",
         "colour-tube-monodromy-braided",
       ],
     }),

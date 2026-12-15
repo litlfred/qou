@@ -44,7 +44,7 @@ ROOT = HERE.parents[2]
 for p in ("computations", "computations/qbeta", "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 A_MAX = 60
 PREMISES = ("chain", "T3", "V3", "V6", "planar", "KA")
 

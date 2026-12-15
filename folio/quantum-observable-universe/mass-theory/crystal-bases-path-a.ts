@@ -7,7 +7,7 @@ export default remark({
   interprets: "conj:per-nucleon-shift-additive-linearity",
   uses: [
     "conj:per-nucleon-shift-additive-linearity",
-    "conj:crystal-isospin-degeneracy",
+    "prop:crystal-isospin-degeneracy",
   ],
   tags: [
     "crystal-bases",
