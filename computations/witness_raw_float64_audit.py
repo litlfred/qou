@@ -248,6 +248,26 @@ LP_DUAL_F64_FIELDS = frozenset({
     "primal_obj", "dual_obj", "duality_gap",
 })
 
+# ── Name collisions inside the LP-dual carve-out (bean qou-f7af) ──
+#
+# The carve-out matches by field NAME, so a float that is not solver output
+# but happens to be called `x_star` or `duality_gap` is carved with it. These
+# are the reviewed cases: each is an exact value that no solver produced, so
+# there is nothing to migrate to MPFR. They stay counted in CARVED (this list
+# excuses nothing and changes no gate total); the report subtracts them to
+# give the LP-dual migration backlog that is actually owed. An entry whose
+# witness no longer carves anything is reported as stale.
+LP_DUAL_NAME_COLLISIONS: dict[str, tuple[str, str]] = {
+    "computations/whitehead-saddle.witness.json": (
+        "/saddle_location/x_star",
+        "saddle coordinate x* = 1/4 of the Whitehead volume integral, not LP output",
+    ),
+    "computations/probes/borromean-angle-structure-lp-probe.witness.json": (
+        "/data/comparison_table/sdp_side/beta_bor_nf_lp/duality_gap",
+        "copy of borromean-axial-coupling's exact duality gap 0 (Q(q) certificate)",
+    ),
+}
+
 # ── float64-integrator carve-out (qou-7kq3, owner-approved 2026-08-15) ──
 #
 # The sibling of the LP-dual carve-out, for the same reason: output that is
@@ -861,6 +881,15 @@ def main() -> int:
         print(f"  LP-dual carve-out excused      : {sum(CARVED.values()):,} "
               f"field(s) in {len(CARVED)} witness(es)  [NOT drained — see "
               f"LP_DUAL_F64_FIELDS]")
+        _coll = [f for f in LP_DUAL_NAME_COLLISIONS if f in CARVED]
+        _stale = [f for f in LP_DUAL_NAME_COLLISIONS if f not in CARVED]
+        if _coll:
+            print(f"    of which name collisions     : {len(_coll)} reviewed "
+                  f"field(s), not solver output [LP_DUAL_NAME_COLLISIONS]; "
+                  f"migration backlog owed: "
+                  f"{sum(CARVED.values()) - len(_coll):,}")
+        for _f in _stale:
+            print(f"    STALE collision entry (witness carves nothing): {_f}")
     if INTEGRAL:
         print(f"  integral-valued floats         : {sum(INTEGRAL.values()):,} "
               f"field(s) in {len(INTEGRAL)} witness(es)  [NOT a precision "
@@ -1030,6 +1059,9 @@ def main() -> int:
             "lp_dual_carved_out_fields": sum(CARVED.values()),
             "lp_dual_carved_out_by_file": dict(sorted(CARVED.items())),
             "lp_dual_carved_out_field_names": sorted(LP_DUAL_F64_FIELDS),
+            "lp_dual_name_collisions": {
+                f: {"path": pth, "reason": why}
+                for f, (pth, why) in sorted(LP_DUAL_NAME_COLLISIONS.items())},
             "ephemeral_duration_carved_out_fields": sum(EPHEMERAL.values()),
             "ephemeral_duration_carved_out_by_file": dict(
                 sorted(EPHEMERAL.items(), key=lambda kv: -kv[1])),
