@@ -1,16 +1,20 @@
-**Theorem (existence of the graded Markov trace).**
-*Let $H_n(R, q)$ carry the Gröbner–Shirshov confinement filtration $J^\bullet(q)$ ([confinement level](#def:confinement-level)). Let $\ell \in \{0, 1, \ldots, \ell(K, q)\}$ be a filtration level at which the Markov trace vanishes on the next level, $\mathrm{tr}_M\bigl(J^{\ell+1}(q)\bigr) = 0$; equivalently, since $J^{\ell+1}(q)$ is a two-sided ideal, $J^{\ell+1}(q)$ lies in the radical of the trace form ([graded Markov trace from the GS filtration](#prop:graded-markov-trace-from-gs-filtration)). At such a level there exists a well-defined real-valued functional*
+**Proposition (existence of the graded Markov trace).**
+*Let $R$ be a commutative ring and let $H_n(R, q)$ carry a Markov trace $\mathrm{tr}_M$ ([Jones–Markov trace](#thm:markov-trace-ring-level)), so that $\mathrm{tr}_M(xy) = \mathrm{tr}_M(yx)$. Let $\varepsilon_0, \varepsilon_1, \ldots$ be orthogonal central idempotents of $H_n(R, q)$, where $\varepsilon_\ell$ is the sum of the Wedderburn block idempotents at the $\ell$-th energy level. Write $P_\ell = \varepsilon_0 + \cdots + \varepsilon_\ell$ and let the confinement filtration be the ascending chain*
 
 $$
-  \mathrm{tr}_{M, \ell} \colon J^\ell(q) / J^{\ell+1}(q) \;\longrightarrow\; \mathbb{R}
+  J_\ell \;=\; \{\, x \in H_n(R, q) \;:\; x P_\ell = x \,\}, \qquad J_0 \subseteq J_1 \subseteq \cdots .
 $$
 
-*obtained as the :refterm[descent]{#descent} of the Markov trace $\mathrm{tr}_M$ ([Jones–Markov trace](#thm:markov-trace-ring-level)) along the projection $J^\ell(q) \twoheadrightarrow J^\ell(q) / J^{\ell+1}(q)$, and the values $\mathrm{tr}_{M, \ell}(T_w)$ at these levels depend only on the GS-normal form of $T_w$.*
+1. *The graded piece is a block: $x \mapsto x\varepsilon_\ell$ maps $J_\ell$ onto $H_n(R, q)\,\varepsilon_\ell$ with kernel $J_{\ell-1}$, so $J_\ell / J_{\ell-1} \cong H_n(R, q)\,\varepsilon_\ell$.*
+2. *At every level the functional*
 
-The condition is not automatic. When the trace form $(x, y) \mapsto \mathrm{tr}_M(xy)$ is non-degenerate, as for generic $q$, it holds only where $J^{\ell+1}(q) = 0$, that is, at the top non-zero level $\ell = \ell(K, q)$. Descent at lower levels needs a degenerate trace form, as at the Markov parameter $z = q^3/(q^2+1)$ for $n \ge 3$, where the radical is non-zero.
+$$
+  \mathrm{tr}_{M, \ell}(x) \;=\; \mathrm{tr}_M(x\,\varepsilon_\ell)
+$$
 
-**Categorical statement.** The Markov trace acts as a cyclic 0-cocycle on the Hochschild complex. It induces a functional on the associated graded piece $J^\ell/J^{\ell+1}$ exactly at the levels where it vanishes on $J^{\ell+1}$.
+   *vanishes on $J_{\ell-1}$, so it is defined on $J_\ell / J_{\ell-1}$ with no further condition, and it is a trace: $\mathrm{tr}_{M,\ell}(xy) = \mathrm{tr}_{M,\ell}(yx)$.*
+3. *For $w \in S_n$, the value $\mathrm{tr}_{M, \ell}(T_w)$ depends only on $w$: the product of the generators along any reduced word for $w$ is $T_w$, so any two reduced words give the same value.*
 
-**Conjectural status.** With the descent condition as hypothesis, the existence and uniqueness of $\mathrm{tr}_{M, \ell}$ is the [proposition on the GS filtration](#prop:graded-markov-trace-from-gs-filtration). What remains conjectural is that the values depend only on the GS-normal form of $T_w$, and which levels satisfy the descent condition for a given $K$ and $q$. Proving these requires a precise definition of the confinement level and the construction of $\mathrm{gr}^\ell H_n(R, q)$.
+The trace $\mathrm{tr}_{M,\ell}$ is the restriction of $\mathrm{tr}_M$ to the block sum at level $\ell$. It is not, in general, a descent of $\mathrm{tr}_M$ along $J_\ell \to J_\ell / J_{\ell-1}$: that would need $\mathrm{tr}_M(J_{\ell-1}) = 0$, which fails whenever a lower block carries a non-zero trace weight. Multiplying by the central idempotent $\varepsilon_\ell$ is what makes the graded trace exist at every level.
 
 **Empirical witness.** The formal derivation emits exact algebraic values for the :refterm[proton]{#categorical-proton}, :refterm[neutron]{#categorical-neutron}, and deuteron atoms. These agree with the Habiro-side values to a relative tolerance of $10^{-9}$.

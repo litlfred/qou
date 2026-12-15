@@ -1,13 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:gs-graded-markov-trace-existence",
+export default proposition({
+  label: "prop:gs-graded-markov-trace-existence",
+  renamedFrom: ["conj:gs-graded-markov-trace-existence"],
+  proofs: ["prf:gs-graded-markov-trace-existence"],
   title:
-    "Existence of the graded Markov trace on the GS filtration (categorical existence)",
-  lean: {
-    ref: "qou:QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence",
-    validation: "not_checked",
-  },
+    "Existence of the graded Markov trace on the block-idempotent confinement filtration",
+  lean: { ref: "qou:QOU.Core.BlockIdempotentTrace" },
   uses: [
     "prop:gb-spectral-sequence",
     "prop:graded-markov-trace-from-gs-filtration",
@@ -38,6 +37,7 @@ export default conjecture({
     "phase-2-sprint-4-discharge",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Proved and restated as a proposition on the ascending block-idempotent filtration. Owner card tap 19:35:02Z 2026-12-15, verbatim option \"Matsumoto: independent of the word\" on \"How should the graded Markov trace theorem read its 'depends only on the GS-normal form' clause?\" (thread \"Derive conjectures from braid relations\"), following the owner's card 13 answer \"Block idempotent form\" for the confinement filtration. Lean: `QOU.BlockIdempotentTrace.Blocks` (`P_idem`, `mem_F_mono`, `grade_eq_zero_iff`, `grade_surj`, `gradedTrace_lower`, `gradedTrace_comm`) in QOU/Core/BlockIdempotentTrace.lean, and `gradedTrace_reduced_word`, `gradedTrace_word_independent` (Matsumoto, `QOU.SchurWeyl.HeckeCoset.matsumoto`) in QOU/Core/BlockIdempotentTraceHecke.lean. The descent hypothesis of the previous wording is no longer needed." },
     { kind: "status", date: "2026-12-15", body: "Restated (owner card 2026-12-15, option A \"Correct all three\"; bean qou-ngrm). The statement asserted descent at every level l <= l(K,q), but prop:graded-markov-trace-from-gs-filtration shows descent holds iff tr_M vanishes on J^{l+1}, which for a non-degenerate trace form means J^{l+1} = 0. The statement now assumes that condition; the dependants gs-residue-at-root-existence and the truncation-bound proof sketch were narrowed to match. Old text in the Recycle Bin at fsh-guts/retired-blocks/mass-theory/2026-12-15-graded-trace-every-level/." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Lean encoding.** In `gb-residue-spectral-sum.lean`, this is encoded as the abstract class field `gradedTrace : Fin levelBound → ℝ` on `GBResidueSpectralSum`. Each atomic instance supplies its per-level values. Constructing a fully verifiable `def` requires Mathlib infrastructure for filtered algebras and remains tracked downstream.\n\n\n\nPromoting the formal Lean counterpart to a theorem requires formalising $\\mathrm{ConfinementLevel}$, constructing" },
   ],

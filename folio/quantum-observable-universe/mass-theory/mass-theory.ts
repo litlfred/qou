@@ -305,6 +305,7 @@ export default chapter({
       blocks: [
         "intro-gs-axiomatic-backing",
         "gs-graded-markov-trace-existence",
+        "gs-graded-markov-trace-existence-proof",
         "gs-residue-at-root-existence",
         "gs-spectral-decomposition-existence",
         "gs-spectral-sum-finite",

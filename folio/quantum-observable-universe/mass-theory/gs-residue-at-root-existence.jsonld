@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Existence of the cyclotomic residue at each filtration level",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gs-graded-markov-trace-existence",
+    "papers/quantum-observable-universe/blocks/prop-gs-graded-markov-trace-existence",
     "papers/quantum-observable-universe/blocks/def-habiro-ring"
   ],
   "tags": [

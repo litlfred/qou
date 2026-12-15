@@ -9,7 +9,7 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
-    "conj:gs-graded-markov-trace-existence",
+    "prop:gs-graded-markov-trace-existence",
     "def:habiro-ring",
   ],
   computation: {

@@ -15,7 +15,7 @@
   "title": "Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-spectrum-generating-function",
-    "papers/quantum-observable-universe/blocks/conj-gs-graded-markov-trace-existence"
+    "papers/quantum-observable-universe/blocks/prop-gs-graded-markov-trace-existence"
   ],
   "cites": [
     "references/khovanovlauda2009",
