@@ -130,4 +130,18 @@ theorem lande_formula_minus (ℓ gl gs g : K) (hg : (2 * ℓ + 1) * g = (2 * ℓ
 theorem normal_zeeman (u gl : K) : moment2 u gl gl = (gl * (2 * u + 1)) • (1 : Matrix (Fin 2) (Fin 2) K) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [moment2] <;> ring
 
+/-- **Statement of `prop:zeeman-lande-spin-half`.**  On the weight block `m = u + 1/2` of
+`V_ℓ ⊗ V_{1/2}` with `β² = (ℓ − u)(ℓ + u + 1)`: the spin-orbit split, the two idempotent
+relations, and the Landé factors of both multiplets. -/
+theorem zeeman_lande_statement (ℓ u β gl gs : K) (hβ : β ^ 2 = (ℓ - u) * (ℓ + u + 1)) :
+    Qplus ℓ u β * Qminus ℓ u β = 0
+      ∧ Qplus ℓ u β * Qplus ℓ u β = (2 * ℓ + 1) • Qplus ℓ u β
+      ∧ Qminus ℓ u β * Qminus ℓ u β = (-(2 * ℓ + 1)) • Qminus ℓ u β
+      ∧ Qplus ℓ u β * moment2 u gl gs * Qplus ℓ u β
+          = ((2 * u + 1) * (2 * ℓ * gl + gs)) • Qplus ℓ u β
+      ∧ Qminus ℓ u β * moment2 u gl gs * Qminus ℓ u β
+          = (-((2 * u + 1) * ((2 * ℓ + 2) * gl - gs))) • Qminus ℓ u β :=
+  ⟨spinOrbit_split ℓ u β hβ, Qplus_idem ℓ u β hβ, Qminus_idem ℓ u β hβ,
+    lande_plus ℓ u β gl gs hβ, lande_minus ℓ u β gl gs hβ⟩
+
 end QOU.Observations.ZeemanLande

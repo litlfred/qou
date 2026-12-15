@@ -1,0 +1,9 @@
+**Proof.** The [full-twist exponent](#prop:rydberg-content-ladder) gives $4C + 1 = n^2$ for the one-row diagram $(n-1)$, so the balance is $\mathcal{E}_n(s) = \tau n^2/s^2 - \kappa/s$, a balance of the form $K/s^2 - \kappa/s$ with $K = \tau n^2$. Everything below is a statement about that one function.
+
+**Levels.** For $K/s^2 - \kappa/s$ the value at $s = 2K/\kappa$ is $-\kappa^2/(4K)$ ([scale balance](#prop:rydberg-scale-balance)); with $K = \tau n^2$ this point is $r_n$ and the value is $E_n$. Multiplying $E_n$ by the unit $4\tau n^2$ gives $-\kappa^2$. The same identity at $n = 1$ reads $4\tau E_1 = -\kappa^2$, and subtracting gives $4\tau(n^2 E_n - E_1) = 0$; since $4\tau$ is a unit, $n^2 E_n = E_1$. So the whole ladder is the ground level divided by $n^2$, and the only place $n$ enters is the full-twist exponent.
+
+**Radii.** By definition $r_n = 2\tau n^2 \kappa^{-1}$, so $\kappa r_n = 2\tau n^2$, and the factor $n^2$ comes out: $r_n = n^2 \cdot 2\tau\kappa^{-1} = n^2 r_1$.
+
+**Virial relation.** The radius identity says $\kappa r_n = 2\tau n^2$, so the kinetic part $T_n = \tau n^2/r_n^2 = \kappa r_n/(2 r_n^2) = \kappa/(2r_n)$ is minus half the potential part $V_n = -\kappa/r_n$; this is $2T_n + V_n = 0$. The level is $E_n = T_n + V_n$, the value of the balance at $r_n$, and substituting $V_n = -2T_n$ gives $E_n = -T_n$ and $2E_n = V_n$. The kinetic and potential terms balance in the ratio forced by their degrees $-2$ and $-1$.
+
+**Rydberg formula.** Write the level identity for $m$ and for $n$: $4\tau m^2 E_m = -\kappa^2$ and $4\tau n^2 E_n = -\kappa^2$. Multiplying the first by $n^2$, the second by $m^2$ and subtracting gives $4\tau m^2 n^2(E_m - E_n) = -\kappa^2 n^2 + \kappa^2 m^2 = \kappa^2(m^2 - n^2)$. Dividing by the unit $4\tau m^2 n^2$ gives $E_m - E_n = (\kappa^2/4\tau)(1/n^2 - 1/m^2)$. $\square$

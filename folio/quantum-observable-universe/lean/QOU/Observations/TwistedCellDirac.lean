@@ -156,4 +156,22 @@ theorem orbital_cross_term (B x p : Fin 3 → A) (hB : ∀ c (y : A), Commute (B
 
 end Orbital
 
+/-! ## The two coupling factors together -/
+
+/-- **Statement of `prop:dirac-square-spin-factor`.**  The square of the Clifford Dirac
+operator couples curvature to the spin generators with coefficient `2`, and the orbital cross
+term couples the field to `L` with coefficient `1` (after halving the doubled potential). -/
+theorem spin_orbit_factors {A : Type*} [Ring A] (g n : Fin 3 → A) (S : Fin 3 → Fin 3 → A)
+    (hg : ∀ a, g a * g a = 1) (hanti : ∀ a b, a ≠ b → g a * g b = -(g b * g a))
+    (hc : ∀ a b, g a * n b = n b * g a) (hS : ∀ a b, g a * g b = 2 * S a b)
+    (B x p : Fin 3 → A) (hB : ∀ c (y : A), Commute (B c) y)
+    (hpx : ∀ a b, a ≠ b → Commute (p a) (x b)) :
+    (∑ a, g a * n a) * (∑ a, g a * n a)
+        = ∑ a, n a * n a
+          + 2 * (S 0 1 * (n 0 * n 1 - n 1 * n 0) + S 0 2 * (n 0 * n 2 - n 2 * n 0)
+            + S 1 2 * (n 1 * n 2 - n 2 * n 1))
+      ∧ ∑ a, (p a * potential2 B x a + potential2 B x a * p a)
+          = 2 * ∑ c, B c * angMom x p c :=
+  ⟨dirac_sq_spin g n S hg hanti hc hS, orbital_cross_term B x p hB hpx⟩
+
 end QOU.Observations.TwistedCellDirac

@@ -1,0 +1,10 @@
+**Conjecture (closure of the Bohr model).** *The four hypotheses on which [the Bohr model from the scale balance](#prop:bohr-model-from-scale-balance) and [its physical reading](#cor:bohr-model-physical-scale) rest are consequences of the aether:*
+
+1. ***The balance and its kinetic coefficient.*** *The energy of a bound level is a balance $K/s^2 - \kappa/s$ whose kinetic coefficient is $K = \tau(4C+1)$, with $4C+1$ the [full-twist exponent](#prop:rydberg-content-ladder), derived from the Hecke algebra rather than from the named hypothesis that the kinetic term is the [discrete quantum pressure](#prop:discrete-quantum-pressure) and the Coulomb term the Green function of the same Laplacian in dimension three.*
+2. ***The kinetic scale.*** *The kinetic coefficient is $\tau = \hbar\,\nu_q$ with $\nu_q = \hbar/(2m_e)$ the quantum-pressure coefficient, that is $2 m_e \tau = \hbar^2$.*
+3. ***The Coulomb scale.*** *The Green-function coupling is $\kappa = \alpha_{EM}\,\hbar c$, with $\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)$ at the aether parameter.*
+4. ***The frequency rule.*** *The [photon](#def:photon) exchanged between levels $m$ and $n$ carries the energy $E_m - E_n$, so that the Rydberg formula of the proposition is the hydrogen spectrum.*
+
+*Granting (1)–(4), the hydrogen levels are $E_n = -\alpha_{EM}^2 m_e c^2/(2n^2)$ and the radii $r_n = n^2\hbar/(m_e c\,\alpha_{EM})$, with $m_e$ the calibration unit and no other input. A finite nuclear mass replaces $m_e$ by the reduced mass, which this statement does not address.*
+
+What is already proved bears on (1). The degrees $-2$ and $-1$ matter only through their ratio, and ratio $2$ is equivalent to Pauli's reciprocal law; under the named pressure–Green hypothesis, ratio $2$ holds exactly in dimension three ([scale balance](#prop:rydberg-scale-balance)). Replacing $n$ by the quantum dimension $[n]_q$ does not give the Rydberg ladder ([quantum-dimension no-go](#prop:rydberg-qdim-ladder-not-rydberg)), so the $n^2$ must be the undeformed full-twist exponent.
