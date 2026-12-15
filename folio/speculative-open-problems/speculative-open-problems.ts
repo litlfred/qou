@@ -11,7 +11,7 @@ import { paper, chapterRef } from "../schema/builders";
 export default paper({
   title:
     "Speculative Formulations of Classical Open Problems in the Quantum Observable Universe",
-  authors: ["Frederick Carl Leitner"],
+  authors: ["Frederick Leitner"],
   affiliations: [],
   emails: ["frederick.leitner@gmail.com"],
   date: "2026-11-28",
