@@ -125,7 +125,7 @@ def analyze_levels():
 
 
 def analyze_weightbound():
-    mp.mp.dps = 50
+    mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     Q0 = Q_MP
     def qint(k):
         return (Q0 ** k - Q0 ** (-k)) / (Q0 - 1 / Q0)

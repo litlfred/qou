@@ -4,7 +4,7 @@ The [sign identity](#thm:parity-regime-selection) is used to select one of three
 2. **Even $A$**: the factorization is negative. The prescription restricts the sum to Frobenius-positive configurations ([confinement LP](#prop:confinement-lp)) and takes $Q = (\Sigma_{\mathrm{FP}} + 1) \times m_e$.
 3. **$A = 1$** (:refterm[neutron]{#categorical-neutron} decay): there are no spectators, and the prescription adds the :refterm[positron]{#positron-knot} correction, $Q = (S\Delta + 1) \times m_e$.
 
-The comparison of $a$ against $b$ is fixed: $a - b = (q^2-1)\bigl(3(q^2+1)^2 - 2q^2\bigr)/(4q^3) > 0$ for $q > 1$, so $|b| > |a|$.
+The comparison of $a$ against $b$ is fixed: $a - b = (q^2-1)(q^4+4q^2+1)/(2q^3) > 0$ for $q > 1$, so $|b| > |a|$.
 
 **Empirical comparison**
 

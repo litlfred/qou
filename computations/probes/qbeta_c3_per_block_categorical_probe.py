@@ -102,10 +102,12 @@ def chi_lambda_diff(q: sp.Symbol) -> dict[str, sp.Expr]:
 
 
 def load_q0_50_digit() -> str:
-    """Load canonical q_0 substrate value (50-decimal-digit string)."""
-    p = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-    data = json.load(open(p))
-    return data["derived_50_digit"]["q"]
+    """Canonical q_0 (50-decimal-digit string) from q_parameter: the proton pin
+    by default, the muon pin under QOU_Q0_ANCHOR=muon. It used to read
+    q-pinning-50-digit.witness.json:derived_50_digit.q, the muon pin, while
+    y_lambda came from the proton-anchored y-lambda-at-q0 witness (qou-aj91)."""
+    from q_parameter import Q_50_DIGIT_STR
+    return Q_50_DIGIT_STR
 
 
 def load_y_lambda_at_q0() -> dict[str, mp.mpf]:

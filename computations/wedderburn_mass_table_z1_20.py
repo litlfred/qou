@@ -99,7 +99,7 @@ from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION
 from codata_constants import M_C12_ATOMIC_MEV_VALIDATION, M_HE4_ATOMIC_MEV_VALIDATION  # noqa: E402  (AME registry)
 from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # --- inputs carried from the recovered producer witness -----------------------
 # git show 1359fe23ac:folio-assistant/computations/atom-mass-complete-wedderburn.witness.json

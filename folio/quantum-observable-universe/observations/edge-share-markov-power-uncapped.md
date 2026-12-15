@@ -1,4 +1,4 @@
-**Conjecture.** In the production complex with $n_e$ edges and $n_t$ triangles, every bond carries the share
+In the production complex with $n_e$ edges and $n_t$ triangles, every bond carries the share
 $$s \;=\; z_D^{\,n_t/n_e},\qquad z_D = \frac{q^3}{q^2+1},$$
 of its pair weight: the Markov weight raised to the number of completed cells per edge, with no cap. The capped form $z_D^{\min(1,\,n_t/n_e)}$ is the sibling hypothesis; it equals this one whenever $n_t \le n_e$.
 

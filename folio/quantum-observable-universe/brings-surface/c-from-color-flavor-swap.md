@@ -21,7 +21,7 @@ The framework historically collapses C, P, T into the single bar-involution [Bar
 | **P** | mirror reflection of braid diagram | writhe / signed-crossing classification ([signed-crossing bar-involution classification](../stochastic-mechanics/bar-involution-table3-data.md)) |
 | **T** | Markov-trace word reversal | trace-cyclicity dual |
 
-The bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the **composite CPT** in this categorisation, not as C alone. The C-component acts on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
+On Markov traces, the bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the **composite CPT** in this categorisation, not as C alone. As maps of $H_n(q)$ it does not factor this way: the mirror $\sigma_i \mapsto \sigma_i^{-1}$ is an algebra map only together with $q \mapsto q^{-1}$, so $P$ is already the bar-involution, and $T$ is the non-trivial anti-involution $\sigma_w \mapsto \sigma_{w^{-1}}$. The C-component acts on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
 
 **The conjectural content**
 
@@ -29,9 +29,9 @@ The proposition relies on the color-sheet flavor structure established in [Inter
 
 1. **C is well-defined.** The flavor-content map $(F_1, F_2) \mapsto (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) = W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
 2. **C is an involution.** Each color sheet flips back to its original flavor under two applications.
-3. **C commutes with bar-involution on the algebraic side.** This forces $\mathrm{CP} \cdot \mathrm{T}$ and $\mathrm{C} \cdot \mathrm{PT}$ to reduce to the bar-involution identity classified in [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md).
+3. **CPT factors on traces.** For the Markov trace, $\mathrm{tr} \circ \overline{(\cdot)} = \mathrm{tr} \circ (C \circ P \circ T)$: $C$ acts on colour-sheet labels only, so it fixes $H_n(q)$, and word reversal $T$ preserves the Markov trace, so on traces the composite is the mirror $P$, which is the bar-involution of [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md). This item holds without any conjecture; items 1 and 2 are the conjectural content.
 
-When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. The CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order, as three commuting Z/2 actions on the color-tube structure.
+When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. On Markov traces the CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order.
 
 **Algebraic invariants**
 
@@ -41,7 +41,7 @@ When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry o
 
 **The hypothesis in summary**
 
-The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) = W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the bar-involution factoring as $C \circ P \circ T$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube) is established.
+The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) = W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the Markov trace of the bar-involution factoring as $\mathrm{tr} \circ (C \circ P \circ T)$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube) is established.
 
 **Downstream consequence**
 
@@ -56,4 +56,4 @@ The statement is conjectural only for as long as [Inter-nucleon Hecke channel as
 **Cross-references**
 
 - Upstream class: [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube)
-- [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md)—the bar-involution = CPT composite identification at the algebraic level
+- [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md)—the bar-involution = CPT composite identification on Markov traces

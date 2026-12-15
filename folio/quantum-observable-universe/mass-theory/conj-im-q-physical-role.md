@@ -9,13 +9,13 @@ via the modulus operation). The physical role of $\mathrm{Im}(q)$
 — if any — must therefore be sought in observables not currently
 in the framework.*
 
-*This conjecture catalogues three candidate roles, each
+*This remark catalogues three candidate roles, each
 testable against a specific observable class. All three are now
 settled on the **archimedean** side of the algebraic→archimedean wall — the
 evaluation at $q_0$ — and all three remain open on the **fibre**,
 where $q$ is a formal variable and $\mathrm{Im}(q)$ is
-unconstrained. The conjecture is therefore restated as a
-fibre-level question; the archimedean findings are recorded in
+unconstrained. The question is therefore restated at the
+fibre level; the archimedean findings are recorded in
 the section *Reality of $\mathfrak{Q}_\beta$ at the :refterm[aether]{#aether}*
 below.*
 

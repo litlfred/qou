@@ -9,6 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
+    "prop:quantum-weyl-colour-swap-is-lusztig",
     "def:gauge-action-groupoid",
     "thm:su2-emergence",
     "def:coulomb-charge",
@@ -24,6 +25,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Restated (issue #14953, PR #14954). Owner card tap 17:42:41Z 2026-12-15, verbatim option \"Pin G_arch to the image\" on \"Fix SM gauge truncation, which is vacuous (any G_arch works)?\". G_arch is now the Tannaka group Aut⊗(τ|obs) of the truncation, not an arbitrary receiving group; the SU(3) paragraph now records that the colour input V = K³ (Jimbo gl₃, Lusztig identification) must be supplied, as thm:su2-emergence forbids deriving it from SU_q(2) data. The Lean carrier QOU.StandardModel.StandardModelTruncation is still stated over a free group and needs the same pinning (follow-up). Old wording in fsh-guts at retired-blocks/appendix-standard-model/sm-gauge-truncation.md." },
     { kind: "status", date: "2026-12-07", body: "Tracked by bean qou-ny41 (open work on this conjecture)." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: UNDERDEFINED. Class is over a free group G; satisfied by G = SU3×SU2×U1. G_arch is not defined anywhere, so no statement about the framework is made.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {

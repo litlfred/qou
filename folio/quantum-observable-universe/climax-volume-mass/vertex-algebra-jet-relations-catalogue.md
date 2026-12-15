@@ -343,7 +343,7 @@ $$
 
 Descended harmonics represent the particles already populated at level $n$; transient harmonics are **new particle states** spawned by the jet prolongation.
 
-**JC-8: \v{C}ech cocycle at level $n$**
+**JC-8: Čech cocycle at level $n$**
 
 $$
   T_{g^{(n)}_{ijk}} \cdot T_{g^{(n)}_{jkl}}

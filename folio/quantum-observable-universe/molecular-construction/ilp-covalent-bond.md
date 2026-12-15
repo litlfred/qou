@@ -2,9 +2,9 @@ The :refterm[covalent bond]{#covalent-bond-types} word is selected by the same r
 
 The computation reported here is the following. Let the nucleon be $V^m$ with $m \in \{3, 6\}$ and the electron $V^k$ with $k \in \{0, 3, 6\}$, the powers that pass reading 3 on their own three strands. At the proton-anchored $q = q_0 \approx 1.10998$, among the bond letters restricted to the powers $K \in \{V_s, V_s^2, V_s^3\}$ at $s \in \{4, 5\}$, the bonded $H_2$ word passes reading 3 exactly for $K = V_s^3$, at either site. The uniqueness is a statement about this family of powers only; it does not hold for the full term alphabet of the :refterm[photon]{#photon} (see the section below). This is a computation at one calibrated value of $q$, not a proposition.
 
-**Why the inverse trefoil is excluded**
+**Why the inverse electron word is excluded**
 
-An earlier selection took the minimum-crossing knot from a list of knots and obtained the inverse trefoil $T_{2,3}^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$. Every $\gamma\gamma$ word has even length, since each vertex contributes two letters, and the inverse trefoil has three. So it is not a $\gamma\gamma$ word and cannot be the bond word under the one rule.
+An earlier selection took the minimum-crossing knot from a list of knots and obtained the inverse electron word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$, whose closure is the negative Hopf link (not a trefoil). Every $\gamma\gamma$ word has even length, since each vertex contributes two letters, and this word has three. So it is not a $\gamma\gamma$ word and cannot be the bond word under the one rule.
 
 **Scope**
 

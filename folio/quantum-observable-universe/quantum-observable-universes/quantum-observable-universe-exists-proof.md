@@ -1,4 +1,4 @@
-**Proof.** Existence is shown by the finite model of the statement, in which the axioms of a [quantum observable universe](#def:quantum-observable-universe) can be checked by hand: each one reduces to a computation with weights in $\mathbb{Z} \times \mathbb{Z}$. The quantum-group triple of the second remark is then compared with the axioms; it satisfies them on every finite piece, but not as a whole, and the comparison says where.
+Existence is shown by the finite model of the statement, in which the axioms of a [quantum observable universe](#def:quantum-observable-universe) can be checked by hand: each one reduces to a computation with weights in $\mathbb{Z} \times \mathbb{Z}$. The quantum-group triple of the second remark is then compared with the axioms; it satisfies them on every finite piece, but not as a whole, and the comparison says where.
 
 **A finite witness**
 

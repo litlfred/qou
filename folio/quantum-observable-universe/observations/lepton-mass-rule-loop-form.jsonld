@@ -12,7 +12,7 @@
   ],
   "label": "prop:lepton-mass-rule-loop-form",
   "kind": "proposition",
-  "title": "The lepton mass rule in the vacuum ring: ħ² is the loop's departure from −2",
+  "title": "The lepton mass rule in the vacuum ring: $\\hbar^2$ is the loop's departure from −2",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
     "papers/quantum-observable-universe/blocks/prop-loop-parameter-lift",
