@@ -1,0 +1,21 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "id": "fig:q-triangle-orbit",
+  "title": "Orbit of V = σ₀σ₁⁻¹ in H₃(q) at illustrative q = 1, 6/5, 4/3, 3/2, and θ(q)",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:q-triangle-orbit",
+    "title": "Orbit of V in H₃(q)",
+    "path": "simulators/q_triangle_orbit.html"
+  },
+  "view": "default",
+  "params": { "qs": "1,6/5,4/3,3/2", "steps": 6 },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": ["qou:QOU.BraidsAndKnots.pion_half_figure_eight"],
+  "uses": ["prop:pion-half-figure-eight", "rem:figure-eight-reeb-theta-value"],
+  "empiricalInputs": false,
+  "output": { "path": "figures/q-triangle-orbit.svg" }
+}

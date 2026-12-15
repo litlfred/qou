@@ -104,10 +104,10 @@
         }
       ],
       "url": "simulators/braid_closure.html?word=s0+s1%5E-1+s0+s1%5E-1+s0+s1%5E-1+s0+s0+s1+s0+s0",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#top",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -517,6 +517,36 @@
       "mirrors": []
     },
     {
+      "ref": "sim:q-triangle-orbit",
+      "title": "Orbit of $V = \\sigma_0\\sigma_1^{-1}$ in $H_3(q)$",
+      "page": "simulators/q_triangle_orbit.html",
+      "block": "folio/quantum-observable-universe/braids-and-knots/q-triangle-orbit-sim.ts",
+      "uses": [
+        "prop:pion-half-figure-eight",
+        "rem:figure-eight-reeb-theta-value"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Small multiples at $q = 1, 6/5, 4/3, 3/2$ and $\\theta(q)$",
+          "params": {
+            "qs": "1,6/5,4/3,3/2",
+            "steps": 6
+          }
+        }
+      ],
+      "url": "simulators/q_triangle_orbit.html?qs=1%2C6%2F5%2C4%2F3%2C3%2F2&steps=6",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/q_triangle_orbit/q_triangle_orbit.py"
+      ]
+    },
+    {
       "ref": "sim:quantum-brings-surface",
       "title": "Quantum Bring's Surface Simulator",
       "page": "simulators/quantum_brings_surface.html",
@@ -593,7 +623,7 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/ring-mesh-stepper-sim.ts",
       "uses": [
-        "prop:kron-reduction"
+        "quantum-observable-universe:prop:kron-reduction"
       ],
       "views": [
         {
@@ -784,18 +814,17 @@
     },
     {
       "page": "simulators/q_tetrahedra.html",
-      "contract": false,
+      "contract": true,
       "registers": null,
-      "figure": null,
+      "figure": "#f3",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
     }
   ],
   "findings": [
-    "sim:braid-closure: simulators/braid_closure.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
