@@ -104,10 +104,10 @@
         }
       ],
       "url": "simulators/braid_closure.html?word=s0+s1%5E-1+s0+s1%5E-1+s0+s1%5E-1+s0+s0+s1+s0+s0",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#top",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -340,6 +340,35 @@
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
+    },
+    {
+      "ref": "sim:knot-exceptional-divisor",
+      "title": "A knot in the exceptional divisor",
+      "page": "simulators/knot_exceptional_divisor.html",
+      "block": "folio/quantum-observable-universe/brings-surface/knot-exceptional-divisor-sim.ts",
+      "uses": [
+        "sec:approach-to-exceptional-divisor",
+        "def:exceptional-divisor"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The electron word $\\sigma_0^2$: its closure is the Hopf link",
+          "params": {
+            "n": "2"
+          }
+        }
+      ],
+      "url": "simulators/knot_exceptional_divisor.html?n=2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py"
+      ]
     },
     {
       "ref": "sim:knot-periodic-table",
@@ -593,7 +622,7 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/ring-mesh-stepper-sim.ts",
       "uses": [
-        "prop:kron-reduction"
+        "quantum-observable-universe:prop:kron-reduction"
       ],
       "views": [
         {
@@ -784,18 +813,17 @@
     },
     {
       "page": "simulators/q_tetrahedra.html",
-      "contract": false,
+      "contract": true,
       "registers": null,
-      "figure": null,
+      "figure": "#f3",
       "capture": null,
-      "empiricalInputs": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
     }
   ],
   "findings": [
-    "sim:braid-closure: simulators/braid_closure.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
