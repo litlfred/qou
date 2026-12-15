@@ -12,7 +12,7 @@
   ],
   "label": "prop:ribbon-twist-spin-orbit-eigenvalue",
   "kind": "proposition",
-  "title": "The ribbon twist is q to the power 2L·S",
+  "title": "The ribbon balancing ratio is q to the power 2L·S",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
     "papers/quantum-observable-universe/blocks/prop-zeeman-lande-spin-half",
@@ -20,7 +20,8 @@
   ],
   "cites": [
     "references/reshetikhin-turaev1990",
-    "references/wenzl1988"
+    "references/wenzl1988",
+    "references/foldy-wouthuysen1950"
   ],
   "tags": [
     "spin-orbit",

@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:ribbon-twist-spin-orbit-eigenvalue",
-  title: "The ribbon twist is q to the power 2L·S",
+  title: "The ribbon balancing ratio is q to the power 2L·S",
   lean: {
     ref: "qou:QOU.Observations.RibbonSpinOrbit.ribbon_spin_orbit_statement",
     validation: "not_checked",
@@ -17,7 +17,7 @@ export default proposition({
     "prop:zeeman-lande-spin-half",
     "prop:dirac-coulomb-first-order",
   ],
-  cites: ["reshetikhin-turaev1990", "wenzl1988"],
+  cites: ["reshetikhin-turaev1990", "wenzl1988", "foldy-wouthuysen1950"],
   tags: ["spin-orbit", "ribbon-twist", "jones-wenzl", "fine-structure"],
   authorNotes: [
     { kind: "status", date: "2026-12-15", body: "Lean `QOU.Observations.RibbonSpinOrbit` (sorry-free): `twist_balance_plus`, `twist_balance_minus`, with `ZeemanLande.spinOrbit_Qplus` and `spinOrbit_Qminus`, bundled in `ribbon_spin_orbit_statement`. Answers audit item 7 of the Dirac-twist audit (2026-12-15): the ribbon route and the Dirac route are two factors of one spin-orbit term." },
