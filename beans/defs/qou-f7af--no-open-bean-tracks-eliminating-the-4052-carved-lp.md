@@ -1,6 +1,5 @@
 ---
 # qou-f7af
-$schema: bean/1.0.0
 title: No open bean tracks eliminating the 4,052 carved LP-dual float64s — qou-ftuv closed with route 2's solver half undone
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-23T07:36:54Z
-updated_at: 2026-12-15T15:14:31Z
+updated_at: 2026-12-15T17:17:28Z
 parent: qou-9nnz
 ---
 
@@ -118,3 +117,6 @@ computations/witness_raw_float64_audit.py on main 088284e8f4: LP-dual carve-out 
 
 
 2026-12-15 progress (thread Reconcile the compute and accuracy backlog): PRs #14766 (merged), #14775, #14788, #14793, #14802, #14812, #14818, #14827 cover bond-graph, nucleus SDP, h2 LP, he3 pair-knot (verdict flip, bean qou-c76x), rho_k gg trajectory, gap-A1 (mpf print crash fixed), option-B proton chain + borromean axial (pyhecke provenance() now aliases SDP strings under LP names). Remaining: deuteron-real-sdp phase B (raw scipy-highs LP with equality rows, needs an exact equality-row LP; bean qou-ftuv) and deuteron-from-scratch-ledger S4 (f64 SDP); whitehead-saddle x_star=0.25 is a name false positive (not LP output); angle-structure LP probe copies borromean-axial duality_gap 0.0. Two probes (lpdual-active-set-vs-edge-set-negative, qbk2-reeb-vs-lp-dual-active-channel) crash on main because deuteron-real-sdp's LP now has all 11 channels active (was 4 inactive) since #14420; their premises need re-reading, not a float fix.
+
+
+2026-12-15 later: #14812, #14818, #14827, #14835, #14849 (exact equality-row LP exact_lp.bounded_lp_min + deuteron phase B, owner card option A restated AppliedDeuteronRealSDP.lean prose), #14859 and #14905 merged. LP-dual migration backlog drained; remaining carve-out = 2 reviewed name collisions (LP_DUAL_NAME_COLLISIONS). Two probes that crash on the convention-D active set are bean qou-ncyx (content).
