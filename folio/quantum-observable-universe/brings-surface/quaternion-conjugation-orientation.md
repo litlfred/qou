@@ -1,4 +1,4 @@
-**Proposition.** *On the quaternion algebra $\mathbb{H}_R$ over any commutative ring $R$, let $\Gamma_i(p) = i\,p\,i$ be the chirality grading.*
+*On the quaternion algebra $\mathbb{H}_R$ over any commutative ring $R$, let $\Gamma_i(p) = i\,p\,i$ be the chirality grading.*
 
 1. *Conjugation $p \mapsto \bar p$ satisfies $\overline{qp} = \bar p\,\bar q$, so it turns left multiplication by $q$ into right multiplication by $\bar q$, and it exchanges the two $\mathrm{SU}(2)$ factors of $\mathrm{Spin}(4) = \mathrm{SU}(2)\times\mathrm{SU}(2)$ acting by $p \mapsto a\,p\,\bar b$: $\overline{a\,p\,\bar b} = b\,\bar p\,\bar a$.*
 2. *In coordinates conjugation is $\mathrm{diag}(1,-1,-1,-1)$, of determinant $-1$, while left multiplication by $q$ has determinant $(\mathrm{N}q)^2$. So conjugation reverses orientation, and a unit quaternion preserves it.*

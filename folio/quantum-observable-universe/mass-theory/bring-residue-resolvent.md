@@ -1,4 +1,4 @@
-**Conjecture.** For $n \ge 1$ write
+For $n \ge 1$ write
 $$
   F_n(q) = \frac{1}{1 - h_q \cdot q^n}, \qquad h_q = q - q^{-1}.
 $$

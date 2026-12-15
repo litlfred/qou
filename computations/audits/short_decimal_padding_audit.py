@@ -152,9 +152,9 @@ def classify(recorded: str):
 
 def _selftest() -> int:
     """Pin BOTH directions: the class fires, and the near-misses stay quiet."""
-    mp.dps = 50
+    mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     ame_d = mp.nstr(mpf("2.2245662"), 60, strip_zeros=False)
-    mp.dps = 50
+    mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     m_e = mp.nstr(mpf("0.51099895069"), 70, strip_zeros=False)
     cases = [
         # (label, recorded, expected verdict, expected short)
