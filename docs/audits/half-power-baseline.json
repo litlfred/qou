@@ -23,7 +23,6 @@
   "folio/quantum-observable-universe/braids-and-knots/chi-std-pernucleon-closed-form.lean": 1,
   "folio/quantum-observable-universe/braids-and-knots/convention-d-is-hecke-twist.md": 1,
   "folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.md": 2,
-  "folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md": 1,
   "folio/quantum-observable-universe/brings-surface/approach-to-exceptional-divisor.md": 2,
   "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.md": 3,
   "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.lean": 14,
@@ -251,6 +250,7 @@
   "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable-proof.md": 2,
   "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable.lean": 2,
   "folio/quantum-observable-universe/quantum-observable-universes/braiding-conventions-intro.md": 1,
+  "folio/quantum-observable-universe/quantum-observable-universes/markov-axioms-primitive.md": 1,
   "folio/quantum-observable-universe/quantum-observable-universes/sign-as-spin-structure.md": 1,
   "folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.md": 3,
   "folio/quantum-observable-universe/stochastic-mechanics/bar-involution-table3-data.md": 2
