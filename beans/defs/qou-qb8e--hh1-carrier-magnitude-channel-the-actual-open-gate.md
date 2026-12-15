@@ -1,6 +1,5 @@
 ---
 # qou-qb8e
-$schema: bean/1.0.0
 title: 'HH^1 carrier: the MAGNITUDE channel — the actual open gate for c_3'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T10:15:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:49:59Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -534,3 +533,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+Convention-D re-check (qou-3qla, merged PR #14606): this bean's target, the magnitude of the C-frame c_3 bar-odd channel, has no D-frame counterpart. The D-frame row is a rational function, c_3 = 1/2 exactly (DFrameCkLadderExact), its ladder converges, and every alien operator annihilates a convergent series (Sauzin arXiv:1405.0356 Lemma 4.2, Remark 27.2). Proposed for scrapping as answered on card R4 in thread "Work the resurgence and alien-calculus lane".

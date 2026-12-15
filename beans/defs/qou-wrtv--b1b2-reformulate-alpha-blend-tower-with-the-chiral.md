@@ -1,6 +1,5 @@
 ---
 # qou-wrtv
-$schema: bean/1.0.0
 title: 'B1/B2: reformulate alpha_blend_tower with the chirality term H_A^2 Phi_3 and excise the fitted alpha*'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T00:31:29Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:49:59Z
 parent: qou-3l2l
 ---
 
@@ -92,3 +91,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.

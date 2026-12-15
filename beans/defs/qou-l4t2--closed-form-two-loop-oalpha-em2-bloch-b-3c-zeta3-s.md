@@ -1,6 +1,5 @@
 ---
 # qou-l4t2
-$schema: bean/1.0.0
 title: Closed-Form Two-Loop O(alpha_EM^2) Bloch-B_3(C) / zeta(3) Schwinger Coefficient c_2 in 1/alpha_EM
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:49:58Z
 parent: qou-3l2l
 ---
 
@@ -132,3 +131,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.

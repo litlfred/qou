@@ -1,6 +1,5 @@
 ---
 # qou-rgiz
-$schema: bean/1.0.0
 title: 'Arc: alpha_EM per-loop measure 1/(8pi) — non-abelian Stokes germ route (owner-gated on MOC/Phi, low program-value)'
 status: todo
 type: feature
@@ -10,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-29T16:24:57Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:49:57Z
 parent: qou-3l2l
 blocked_by:
     - 08a2
@@ -49,3 +48,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8167, closed o
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.

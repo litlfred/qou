@@ -1,6 +1,5 @@
 ---
 # qou-yh67
-$schema: bean/1.0.0
 title: 'GAP: derive boost-enhancement A≈2.05 (c=√A≈1.4305) from substrate — distinct angle: NZ ½ potential normalization κ_shape/κ_pot=2 + precision-ceiling prune'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:51:10Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:50:00Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -110,3 +109,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.

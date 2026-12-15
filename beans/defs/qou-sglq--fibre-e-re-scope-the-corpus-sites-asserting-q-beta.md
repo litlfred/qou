@@ -1,6 +1,5 @@
 ---
 # qou-sglq
-$schema: bean/1.0.0
 title: 'FIBRE-E: re-scope the corpus sites asserting Q_beta bar-oddness as established -- the supporting quantity is not computable'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-19T14:21:19Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:49:59Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -33,3 +32,6 @@ Checked against origin/main: not completed and not superseded. Where this bean's
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+The D re-check strengthens this bean: the D-frame Q_beta row has no bar-odd S at all. The prose correction is already option B on the decay-mass-errors card T1; card R4 leaves it there to avoid a duplicate.

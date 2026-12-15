@@ -1,6 +1,5 @@
 ---
 # qou-vr3q
-$schema: bean/1.0.0
 title: 'Deep-dive 1: G3 monodromy/Stokes-constant keystone — derive A_ω (odd-face Q_β/Φ_b) as GGM 3d-index integer count'
 status: todo
 type: task
@@ -10,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-18T17:08:37Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T15:49:58Z
 parent: qou-avtq
 ---
 
@@ -126,3 +125,6 @@ Checked against origin/main: not completed and not superseded. Where this bean's
 ## Round-3 note 2026-12-15
 
 Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+Knot-side result (5_2/4_1 GGM Stokes data) stands under D; its odd-face Q_beta use is void (qou-3qla verdict V3). Remaining work is the resummation in Lean. Grouped with the knot-side beans (card R2) on card R4.
