@@ -1,18 +1,11 @@
 {
   "_comment": "Block .lean files with no .ts sibling, accepted as of this baseline (bean qou-tzeg). It may only shrink.",
   "orphans": [
-    "folio/quantum-observable-universe/braids-and-knots/chi-std-pernucleon-closed-form.lean",
-    "folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean",
     "folio/quantum-observable-universe/braids-and-knots/hecke-character-q-integer.lean",
-    "folio/quantum-observable-universe/braids-and-knots/pentagon-uv-commutation-woronowicz.lean",
-    "folio/quantum-observable-universe/braids-and-knots/scratch.lean",
     "folio/quantum-observable-universe/information-theory/q-reeb-lattice-vibration.lean",
     "folio/quantum-observable-universe/mass-theory/isospin-symmetry-breaking-su4-anomaly.lean",
     "folio/quantum-observable-universe/mass-theory/qbeta_c3_keystone_interaction.lean",
     "folio/quantum-observable-universe/mass-theory/strong-ck-recursion-kernel-constraints.lean",
-    "folio/quantum-observable-universe/molecular-construction/aufbau-open-strand-perron.lean",
-    "folio/quantum-observable-universe/quantum-observable-universes/categorical-irreducible-proof.lean",
-    "folio/quantum-observable-universe/quantum-observable-universes/reeb-gauge-group.lean",
-    "folio/quantum-observable-universe/quantum-universes/topological-mass-formula.lean"
+    "folio/quantum-observable-universe/quantum-observable-universes/reeb-gauge-group.lean"
   ]
 }

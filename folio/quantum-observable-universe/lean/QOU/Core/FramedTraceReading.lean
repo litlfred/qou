@@ -219,8 +219,9 @@ theorem framed_not_descending (q qi z h : R) (N : ℕ) (hq : q * qi = 1)
 PR 13853 (`QOU.PreTranscription.T0KinkLemma`) proves `ptrRight_braiding_eq_twist` and
 `ptrRight_stabilise_twist`: stabilising by the positive braiding multiplies the partial trace by the
 twist `θ_V`.  When `θ_V` acts on `V` by a unit scalar `t` (a hypothesis here, not proved), the
-positive kink multiplies the trace by `t`.  The negative curl `ptr(β⁻¹) = θ⁻¹` is OPEN there (the
-expected value under `pivotalOfRibbon` is `θ⁻²`, scalar `s`); here `s` is a hypothesis.
+positive kink multiplies the trace by `t`.  The negative curl `ptr(β⁻¹) = θ⁻¹` is proved for ribbon
+categories in `QOU.PreTranscription.T0NegativeKinkLemma`, so there `s = t⁻¹`; this ring-level file
+still takes `s` as a hypothesis.
 The framing weight per positive letter is `t⁻¹` (`t = q^N`), per negative letter `t`. -/
 
 /-- Positive kink: with framing weight `t⁻¹`, a positive curl multiplies the framed trace by 1. -/
@@ -230,7 +231,8 @@ theorem framed_pos_curl_one (t ti P : R) (ht : t * ti = 1) :
     _ = P := by rw [ht, one_mul]
 
 /-- Negative curl with scalar `s` and framing weight `t`: the factor is `t * s`.  It equals 1
-exactly when `s = t⁻¹`.  If `s = t⁻²` (the expected value, unproved), the factor is `t⁻¹`. -/
+exactly when `s = t⁻¹`, which is the value in a ribbon category
+(`T0NegativeKinkLemma.ptrRight_braiding_inv_eq_inv_twist`). -/
 theorem framed_neg_curl (t ti s P : R) (ht : t * ti = 1) (hs : s = ti) :
     t * (s * P) = P := by
   rw [hs]

@@ -5,6 +5,37 @@
   "docs": "simulators/README.md",
   "simulators": [
     {
+      "ref": "sim:affine-causal-cone",
+      "title": "Causal cone of the $f_q$ iteration",
+      "page": "simulators/affine_causal_cone.html",
+      "block": "folio/quantum-observable-universe/information-theory/affine-causal-cone-sim.ts",
+      "uses": [
+        "def:information-speed-of-light",
+        "ex:q-connection"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "$q = 3/2, 2, 3$ ($c_q = 2, 1, 1/2$)",
+          "params": {
+            "qs": "3/2,2,3",
+            "fibres": 8,
+            "ticks": 6
+          }
+        }
+      ],
+      "url": "simulators/affine_causal_cone.html?qs=3%2F2%2C2%2C3&fibres=8&ticks=6",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/affine_causal_cone/affine_causal_cone.py"
+      ]
+    },
+    {
       "ref": "sim:beta-decay-braid",
       "title": "Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices",
       "page": "simulators/beta_decay_braid.html",
@@ -316,6 +347,37 @@
       ]
     },
     {
+      "ref": "sim:jet-tower",
+      "title": "Jet tower of the $q$-exponential",
+      "page": "simulators/jet_tower.html",
+      "block": "folio/quantum-observable-universe/information-theory/jet-tower-sim.ts",
+      "uses": [
+        "prop:q-exponential-taylor",
+        "thm:graded-observational-completeness-and-inner-outer-ca"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Levels $N = 0, \\dots, 4$ at $q = 3/2$",
+          "params": {
+            "q": "3/2",
+            "top": 4,
+            "tmax": "2"
+          }
+        }
+      ],
+      "url": "simulators/jet_tower.html?q=3%2F2&top=4&tmax=2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/jet_tower/jet_tower.py"
+      ]
+    },
+    {
       "ref": "sim:knot-atom-diagrams",
       "title": "Knot Diagrams of Light Atoms ($Z \\leq 4$)",
       "page": "simulators/knot_atom_diagrams.html",
@@ -427,6 +489,37 @@
       "mirrors": []
     },
     {
+      "ref": "sim:lrd-throat",
+      "title": "Little red dot throat (conditional schematic)",
+      "page": "simulators/lrd_throat.html",
+      "block": "folio/quantum-observable-universe/predicted-spectra/lrd-throat-sim.ts",
+      "uses": [
+        "conj:three-phase-balmer-cutoff",
+        "thm:gabriels-horn-differential-redshift"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Horn to depth $8$ with the three bands",
+          "params": {
+            "X": 8,
+            "mouth": "2",
+            "throat": "7/2"
+          }
+        }
+      ],
+      "url": "simulators/lrd_throat.html?X=8&mouth=2&throat=7%2F2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/lrd_throat/lrd_throat.py"
+      ]
+    },
+    {
       "ref": "sim:multi-level-jet-sum",
       "title": "Multi-level jet-sum visualiser",
       "page": "simulators/multi_level_jet_sum.html",
@@ -515,6 +608,65 @@
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
+    },
+    {
+      "ref": "sim:q-double-slit-pattern",
+      "title": "$q$-deformed double-slit pattern (massive particle)",
+      "page": "simulators/q_double_slit_pattern.html",
+      "block": "folio/quantum-observable-universe/observations/q-double-slit-pattern-sim.ts",
+      "uses": [
+        "rem:double-slit-massive-pattern"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "$q = 1, 6/5, 3/2$ with $d/a = 3$",
+          "params": {
+            "qs": "1,6/5,3/2",
+            "ratio": "3",
+            "xmax": "5"
+          }
+        }
+      ],
+      "url": "simulators/q_double_slit_pattern.html?qs=1%2C6%2F5%2C3%2F2&ratio=3&xmax=5",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/q_double_slit_pattern/q_double_slit_pattern.py"
+      ]
+    },
+    {
+      "ref": "sim:q-parallel-transport",
+      "title": "Parallel transport round the triangle of $V$",
+      "page": "simulators/q_parallel_transport.html",
+      "block": "folio/quantum-observable-universe/quantum-observable-universes/q-parallel-transport-sim.ts",
+      "uses": [
+        "prop:pion-half-figure-eight",
+        "ex:q-connection"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Holonomy at $q = 1, 6/5, 4/3, 3/2$",
+          "params": {
+            "qs": "1,6/5,4/3,3/2"
+          }
+        }
+      ],
+      "url": "simulators/q_parallel_transport.html?qs=1%2C6%2F5%2C4%2F3%2C3%2F2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/q_parallel_transport/q_parallel_transport.py"
+      ]
     },
     {
       "ref": "sim:q-triangle-orbit",
