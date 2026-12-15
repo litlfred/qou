@@ -9,7 +9,7 @@ tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:43Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-15T02:45:00Z
 parent: qou-k3er
 ---
 
@@ -25,3 +25,7 @@ Owner hard rule: no math or physics content is changed. Done-when must include t
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-15 — owner card M re-check (batch D)
+
+Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Blocked on the platform: cat-harness-tools pipeline/script-walker.ts:112 and script-sweep.ts still write <dir>/script-qa/<base>.script-qa.json beside each script, so files moved off main would be recreated by the next sweep. Needs script-sweep to write test/results/script-qa first (platform change). Contents: 1,240 files, 1,234 script-derived, 1 agent entry. Only reader-writer in qou: computations/audits/silent_self_check_audit.py --write-sidecars.

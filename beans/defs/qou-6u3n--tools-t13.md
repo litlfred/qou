@@ -9,7 +9,7 @@ tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-12-15T02:45:00Z
 parent: qou-k3er
 ---
 
@@ -141,3 +141,7 @@ T13 row: `fsh-guts/` itself also left `main`.
 ## Claim reset 2026-11-15
 
 Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.
+
+## 2026-12-15 — owner card M re-check (batch D)
+
+Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Conflicts with the owner's earlier ruling that the LaTeX/PDF path (paper-builder-image.yml, make-all-tables, split-pdf) is 'ignore, not retire'. build-lean-mcp.yml may still feed a live folio server. Needs the owner before anything moves.

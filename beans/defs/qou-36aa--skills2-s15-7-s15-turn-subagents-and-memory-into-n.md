@@ -9,7 +9,7 @@ tags:
     - migration
     - skills2
 created_at: 2026-10-04T16:35:53Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-15T02:45:00Z
 parent: qou-7vh1
 ---
 
@@ -32,3 +32,7 @@ Owner hard rule: no math or physics content is changed. Done-when must include t
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-15 — owner card M re-check (batch D)
+
+Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Not a file move: converting the 7 BASELINE entries to measured{command,date,result} fields and choosing split points for the 200-line budget is per-entry judgement (see 2026-10-04 blockers). Needs the owner's OK.
