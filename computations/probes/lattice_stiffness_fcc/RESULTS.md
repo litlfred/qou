@@ -103,3 +103,17 @@ What changes against the 4³ reading:
 MeV (d²E/dα₂²): lattice −57.1 / 247.7 / 473.7 (surface 145.9 / 487.4 / 870.3, Coulomb −203.0 / −239.8 / −396.6);
 Bohr–Wheeler 163.9 / 155.8 / 111.4; arm_4 `db_def` 81.9 / 77.9 / 55.7 (added to binding). The surface part,
 taken from arm_4's functional, is still not smooth in A.
+
+
+## Against the closed-form large-A limit (from the thread "Prove the Wulff stiffness limit")
+
+For this shape family the offset-averaged raw missing-neighbour curvature has an exact A → ∞ limit,
+κ(u) = 4/5 + (39/64)(u_x⁴ + u_y⁴ + u_z⁴ − 3/5): ⟨100⟩ 167/160 = 1.044, ⟨110⟩ 473/640 = 0.739, ⟨111⟩ 51/80 = 0.6375,
+and exactly 4/5 for any degree-4 orientation average (Lebedev-26 included). It was derived by the Matheron
+covariogram / shadow-area route and checked numerically in `/mnt/project-files/wulff-stiffness-2026-12-15/RESULTS.md`
+(not in this PR). Read through this probe's β-window projection, the limit becomes 0.960 / 0.715 / 0.609
+(Lebedev 0.757, Δ = −0.46).
+
+This probe at 8³: ⟨100⟩ 1.02 / 1.04 / 1.10, ⟨110⟩ 0.79 / 0.95 / 1.09, ⟨111⟩ 0.86 / 0.64 / 0.91 (A = 150 / 166 / 238).
+A = 166 matches the limit's anisotropy (Δ = −0.45 against −0.46). A = 150 and 238 sit 0.1–0.3 high. The sign of
+the anisotropy (⟨111⟩ softer) agrees at every A.
