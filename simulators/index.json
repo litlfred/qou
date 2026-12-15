@@ -548,6 +548,36 @@
       "mirrors": []
     },
     {
+      "ref": "sim:q-double-slit-pattern",
+      "title": "$q$-deformed double-slit pattern (massive particle)",
+      "page": "simulators/q_double_slit_pattern.html",
+      "block": "folio/quantum-observable-universe/observations/q-double-slit-pattern-sim.ts",
+      "uses": [
+        "rem:double-slit-massive-pattern"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "$q = 1, 6/5, 3/2$ with $d/a = 3$",
+          "params": {
+            "qs": "1,6/5,3/2",
+            "ratio": "3",
+            "xmax": "5"
+          }
+        }
+      ],
+      "url": "simulators/q_double_slit_pattern.html?qs=1%2C6%2F5%2C3%2F2&ratio=3&xmax=5",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/q_double_slit_pattern/q_double_slit_pattern.py"
+      ]
+    },
+    {
       "ref": "sim:q-parallel-transport",
       "title": "Parallel transport round the triangle of $V$",
       "page": "simulators/q_parallel_transport.html",
