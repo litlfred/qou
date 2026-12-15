@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-14T16:14:50Z
-updated_at: 2026-12-15T05:40:00Z
+updated_at: 2026-12-15T11:50:00Z
 parent: qou-v2om
 ---
 
@@ -24,3 +24,6 @@ No Lean change can close this: the bean itself says no honest conditional fix ex
 
 ## 2026-12-15 — owner chose route (b): build the real formalisation
 Owner card tap 04:50:55Z "Build the real formalisation". Claimed by thread "Formalise the mass categorical descent". Issue #14572. Plan: (1) generic cocentre factorisation of trace readouts + derived additivity + transient = 0 iff trace — draft PR #14577 (`QOU/MassTheory/MassDescentReadout.lean`, T2, sorry-free); (2) instance on the Hecke tower / production Markov-trace atom readout; (3) restate `conj:mass-categorical-descent` on this basis (card first).
+
+## 2026-12-15 — step 3 pushed (owner card: "Restate as a proved proposition")
+#14577 head 052e97653: block restated as prop:mass-categorical-descent with explanatory proof prf:mass-categorical-descent; old wording in fsh-guts. Remaining before merge: independent narrative–Lean agreement review (result-completeness agreement:stale). Follow-up: qou-sfbd.
