@@ -19,8 +19,26 @@
         "reviewed_sha": "cbb60301863fd7f1a2936279ddae30a8dd665ad5",
         "evidence": "Item 1 existence/uniqueness/involution cited (kazhdan-lusztig1979 bar, kassel1995 presentation/reversal), normalisation q = KL q^{1/2} checked. Item 2: (sigma^-1)^2 - h sigma^-1 - 1 = -2h sigma^-1 = hecke_inv_untwisted; twisted relation = hecke_inv_bar; 2h=0 forced = no_rlinear_hecke_inv_antihom (field file). Item 3: (q^2+1)w = q^-1 = markov_inv_crossing_aux; w = z(q^-1) = markov_inv_crossing_bar; (q^2+1)(q^4 w - z)=0 = markov_inv_crossing_q4, cancelled as q^2+1 is a unit of Z[q^{+-1},(q^2+1)^{-1}]; generator-only claim now. Bundle kl_bar_hecke_anti_involution; fixed elements = KLBarInvolution.sym_fixed. Lean EXIT 0; axioms propext, Classical.choice, Quot.sound.",
         "notes": "Non-blocking: \"and not tr_M(sigma_i)\" follows from w = z - h with h != 0 but is not said; 2h != 0 in H_n uses that H_n is free over Z[q^{+-1}] with 1 in the basis (def:hecke-normal-form), worth one clause; anti-endomorphism is implicitly unital."
+      },
+      {
+        "field_hash": {
+          "md": "2486308cc914",
+          "ts": "88c686119a00",
+          "lean": "8551ff9c85f5",
+          "lean_statement": "a3fbeee8b798"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reattest-brief-i",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:16:00.579Z",
+        "reviewed_sha": "828126ff1bf160d41b516d37dd9309707a2bc687",
+        "evidence": "Re-read after the uncommitted edit removing the parenthetical \"(In this normalisation, sigma_i^2 = (q - q^{-1})sigma_i + 1, the parameter q is KL q^{1/2}.)\" from Item 1. The removal is logically inert: the statement itself fixes h = q - q^{-1} and sigma_i^2 = h sigma_i + 1, so S(h) = q^{-1} - q = -h and Items 2-3 still follow. Item 1 existence/uniqueness/involution remains cited (kazhdan-lusztig1979 bar composed with kassel1995 reversal), consistent with the .ts status note that existence is not formalised. Item 2: untwisted defect -2h sigma^-1 = hecke_inv_untwisted, twisted relation = hecke_inv_bar. Item 3: (q^2+1)w = q^{-1} = markov_inv_crossing_aux (rechecked by hand: (q^2+1)(q-q^{-1}) = q^3 - q^{-1}), w = z(q^{-1}) = markov_inv_crossing_bar, (q^2+1)(q^4 w - z) = 0 = markov_inv_crossing_q4; bundle kl_bar_hecke_anti_involution matches with h = q - qi. Lean file KLBarMarkovRingFirst.lean unchanged in the working tree (git status shows only the proof .md modified).",
+        "notes": "The removed remark was the only place the proof related its q to KL q^{1/2}; optional to restore as a footnote for readers comparing with the KL paper, not needed for correctness. Earlier non-blocking notes from agent:independent-rereview-brief-i still apply."
       }
     ]
   },
-  "updated_at": "2026-12-15T20:04:53.113Z"
+  "updated_at": "2026-12-15T20:16:00.579Z"
 }
