@@ -173,7 +173,8 @@ theorem param_neg_one (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) :
 at `p = r = 1`. -/
 theorem param_two (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) :
     seminormalParam q 2 * (q + Ring.inverse q) = q ^ 2 := by
-  have e := seminormalParam_rel_of_isUnit q 1 1 hq (unit_rz hq h4 (by norm_num)) (unit_rz hq h4 (by norm_num))
+  have e := seminormalParam_rel_of_isUnit q 1 1 hq (unit_rz hq h4 (by norm_num))
+    (unit_rz hq h4 (by norm_num))
     (unit_rz hq h4 (by norm_num))
   rw [param_one hq h4, show (1 + 1 : ℤ) = 2 by norm_num] at e
   linear_combination e
