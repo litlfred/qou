@@ -71,12 +71,20 @@ variable (D : Canonical R A)
 def pot (D : Canonical R A) : Fin 3 → A :=
   ![D.B 1 • D.x 2 - D.B 2 • D.x 1, D.B 2 • D.x 0 - D.B 0 • D.x 2, D.B 0 • D.x 1 - D.B 1 • D.x 0]
 
+lemma pot_0 : pot D 0 = D.B 1 • D.x 2 - D.B 2 • D.x 1 := rfl
+lemma pot_1 : pot D 1 = D.B 2 • D.x 0 - D.B 0 • D.x 2 := rfl
+lemma pot_2 : pot D 2 = D.B 0 • D.x 1 - D.B 1 • D.x 0 := rfl
+
 /-- Covariant momentum `∇_a = p_a − h (B × x)_a = p_a − A_a`. -/
 def cov (D : Canonical R A) (a : Fin 3) : A := D.p a - D.h • pot D a
 
 /-- Orbital angular momentum `L = x × p`. -/
 def L (D : Canonical R A) : Fin 3 → A :=
   ![D.x 1 * D.p 2 - D.x 2 * D.p 1, D.x 2 * D.p 0 - D.x 0 * D.p 2, D.x 0 * D.p 1 - D.x 1 * D.p 0]
+
+lemma L_0 : L D 0 = D.x 1 * D.p 2 - D.x 2 * D.p 1 := rfl
+lemma L_1 : L D 1 = D.x 2 * D.p 0 - D.x 0 * D.p 2 := rfl
+lemma L_2 : L D 2 = D.x 0 * D.p 1 - D.x 1 * D.p 0 := rfl
 
 lemma xp (a b : Fin 3) : brk (D.x a) (D.p b) = -(if b = a then D.c • (1 : A) else 0) := by
   rw [brk_anti, D.px]
@@ -97,19 +105,17 @@ theorem cov_curvature :
     module
   refine ⟨?_, ?_, ?_⟩
   · rw [key]
-    simp only [pot, Matrix.cons_val_zero, Matrix.cons_val_one, brk_sub_left, brk_sub_right,
+    simp only [pot_0, pot_1, brk_sub_left, brk_sub_right,
       brk_smul_left, brk_smul_right, D.pp, D.px, D.xx]
     simp
     linear_combination (norm := module) h2 • (-(D.B 2 * D.c) • (1 : A))
   · rw [key]
-    simp only [pot, Matrix.cons_val_zero, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons, brk_sub_left, brk_sub_right, brk_smul_left,
+    simp only [pot_0, pot_2, brk_sub_left, brk_sub_right, brk_smul_left,
       brk_smul_right, D.pp, D.px, D.xx]
     simp
     linear_combination (norm := module) h2 • ((D.B 1 * D.c) • (1 : A))
   · rw [key]
-    simp only [pot, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons, brk_sub_left, brk_sub_right, brk_smul_left,
+    simp only [pot_1, pot_2, brk_sub_left, brk_sub_right, brk_smul_left,
       brk_smul_right, D.pp, D.px, D.xx]
     simp
     linear_combination (norm := module) h2 • (-(D.B 0 * D.c) • (1 : A))
@@ -119,8 +125,7 @@ theorem L_algebra :
     brk (L D 0) (L D 1) = -D.c • L D 2 ∧ brk (L D 1) (L D 2) = -D.c • L D 0
       ∧ brk (L D 2) (L D 0) = -D.c • L D 1 := by
   refine ⟨?_, ?_, ?_⟩ <;>
-  · simp only [L, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons, brk_sub_left, brk_sub_right, brk_mul_left,
+  · simp only [L_0, L_1, L_2, brk_sub_left, brk_sub_right, brk_mul_left,
       brk_mul_right, D.pp, D.px, D.xx, xp]
     simp only [Fin.isValue, Fin.reduceEq, if_true, if_false, zero_mul, mul_zero, add_zero,
       zero_add, neg_zero, neg_mul, neg_neg, smul_mul_assoc, mul_smul_comm, one_mul,
@@ -150,6 +155,10 @@ lemma clifford_cyc (a b c : Fin 3) (hab : a ≠ b) (hbc : b ≠ c) (hca : c ≠ 
 def spin (c h : R) : Fin 3 → A :=
   ![(c * h) • (γ 1 * γ 2), (c * h) • (γ 2 * γ 0), (c * h) • (γ 0 * γ 1)]
 
+lemma spin_0 (c h : R) : spin γ c h 0 = (c * h) • (γ 1 * γ 2) := rfl
+lemma spin_1 (c h : R) : spin γ c h 1 = (c * h) • (γ 2 * γ 0) := rfl
+lemma spin_2 (c h : R) : spin γ c h 2 = (c * h) • (γ 0 * γ 1) := rfl
+
 include hg hanti in
 /-- **The spin generators carry the same normalisation as `L`.**  `[S₀, S₁] = −c S₂` and
 cyclically, the relations `L_algebra` proves for `L`. -/
@@ -158,8 +167,7 @@ theorem spin_algebra :
       ∧ brk (spin γ D.c D.h 1) (spin γ D.c D.h 2) = -D.c • spin γ D.c D.h 0
       ∧ brk (spin γ D.c D.h 2) (spin γ D.c D.h 0) = -D.c • spin γ D.c D.h 1 := by
   have h2 := D.two_h
-  simp only [spin, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons, brk_smul_left, brk_smul_right]
+  simp only [spin_0, spin_1, spin_2, brk_smul_left, brk_smul_right]
   rw [clifford_cyc γ hg hanti 1 2 0 (by decide) (by decide) (by decide),
     clifford_cyc γ hg hanti 2 0 1 (by decide) (by decide) (by decide),
     clifford_cyc γ hg hanti 0 1 2 (by decide) (by decide) (by decide),
@@ -181,15 +189,13 @@ theorem pauli_square (hcx : ∀ a b, Commute (γ a) (D.x b)) (hcp : ∀ a b, Com
     intro a b
     have hpot : Commute (γ a) (pot D b) := by
       fin_cases b <;>
-        simp only [pot, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+        simp only [pot_0, pot_1, pot_2, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
         exact ((hcx a _).smul_right _).sub_right ((hcx a _).smul_right _)
     exact ((hcp a b).sub_right (hpot.smul_right _)).eq
   obtain ⟨c01, c02, c12⟩ := cov_curvature D
   unfold brk at c01 c02 c12
   rw [dirac_sq_clifford γ (cov D) hg hanti hc, c01, c02, c12]
-  simp only [spin, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, mul_smul_comm, mul_one]
+  simp only [spin_0, spin_1, spin_2, Fin.sum_univ_three, mul_smul_comm, mul_one]
   rw [hanti 2 0 (by decide)]
   linear_combination (norm := module) h2 • ((D.c * D.B 0) • (γ 1 * γ 2)
     - (D.c * D.B 1) • (γ 0 * γ 2) + (D.c * D.B 2) • (γ 0 * γ 1))
@@ -207,8 +213,7 @@ lemma p_x_comm (a b : Fin 3) (hab : a ≠ b) : D.p a * D.x b = D.x b * D.p a := 
 /-- **The orbital cross term is `2 B · L`.** -/
 theorem orbital_cross :
     ∑ a, (D.p a * pot D a + pot D a * D.p a) = (2 : R) • ∑ k, D.B k • L D k := by
-  simp only [Fin.sum_univ_three, pot, L, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, mul_sub, sub_mul,
+  simp only [Fin.sum_univ_three, pot_0, pot_1, pot_2, L_0, L_1, L_2, mul_sub, sub_mul,
     mul_smul_comm, smul_mul_assoc]
   rw [p_x_comm D 0 1 (by decide), p_x_comm D 0 2 (by decide), p_x_comm D 1 0 (by decide),
     p_x_comm D 1 2 (by decide), p_x_comm D 2 0 (by decide), p_x_comm D 2 1 (by decide)]

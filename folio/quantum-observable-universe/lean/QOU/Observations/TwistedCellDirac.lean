@@ -10,7 +10,8 @@ import MathlibExt.CategoryTheory.OddDiracCurvature
 /-!
 # QOU.Observations.TwistedCellDirac — a U(1) twist, its curvature, and g = 2
 
-Paper block `prop:dirac-square-spin-factor`.  Ring-first, no measured value.
+Paper block `prop:twisted-plaquette-curvature`; the joint form of
+`prop:dirac-square-spin-factor` is in `PauliSpinFactor`.  Ring-first, no measured value.
 
 The categorical Dirac operator takes any connection.  Its coordinate readings so far use the
 uncharged one.  A U(1) twist puts a unit phase on every edge.  This file proves:
@@ -26,16 +27,17 @@ uncharged one.  A U(1) twist puts a unit phase on every edge.  This file proves:
    derivatives `∇₀, ∇₁, ∇₂`, then for `𝔇 = Σ γ_a ∇_a`
    `𝔇² = Σ ∇_a² + Σ_{a<b} γ_a γ_b F_ab`, `F_ab = ∇_a ∇_b − ∇_b ∇_a`.
    With the spin generators `Σ_ab = ½ γ_a γ_b`, this is `𝔇² = Σ ∇_a² + 2 Σ_{a<b} Σ_ab F_ab`:
-   the curvature couples to spin with coefficient `2`.  That `2` is `g_s`.
+   the curvature couples to spin with coefficient `2`.  Here the `2` enters through the
+   definition `Σ_ab = ½ γ_a γ_b`.
 3. *Orbital motion couples with factor 1* (`orbital_cross_term`): if `p_a` commutes with `x_b`
    for `a ≠ b` and the field components `B_c` are central, then for the doubled potential
    `A = B × x` the cross term of `Σ (p_a − A_a/2)²` is
    `Σ (p_a A_a + A_a p_a) = 2 B · L`, `L = x × p`.  Halved, it is `B · L`: coefficient `1`,
    which is `g_ℓ`.
 
-So the ratio of the two couplings is `g_s / g_ℓ = 2`, from the square of the Dirac operator,
-with no value put in.  The reading of `F` as `−i e B` and of the scale `1/(2m)` is not used
-here.
+Items 2 and 3 do not share one connection.  The statement that earns `g_s / g_ℓ = 2`, with one
+covariant momentum, the curvature computed from the field, and `L` and `S` in one
+normalisation, is `QOU.Observations.PauliSpinFactor.g_factor_statement`.
 -/
 
 namespace QOU.Observations.TwistedCellDirac
@@ -130,6 +132,13 @@ def potential2 (B x : Fin 3 → A) : Fin 3 → A :=
 def angMom (x p : Fin 3 → A) : Fin 3 → A :=
   ![x 1 * p 2 - x 2 * p 1, x 2 * p 0 - x 0 * p 2, x 0 * p 1 - x 1 * p 0]
 
+lemma potential2_0 (B x : Fin 3 → A) : potential2 B x 0 = B 1 * x 2 - B 2 * x 1 := rfl
+lemma potential2_1 (B x : Fin 3 → A) : potential2 B x 1 = B 2 * x 0 - B 0 * x 2 := rfl
+lemma potential2_2 (B x : Fin 3 → A) : potential2 B x 2 = B 0 * x 1 - B 1 * x 0 := rfl
+lemma angMom_0 (x p : Fin 3 → A) : angMom x p 0 = x 1 * p 2 - x 2 * p 1 := rfl
+lemma angMom_1 (x p : Fin 3 → A) : angMom x p 1 = x 2 * p 0 - x 0 * p 2 := rfl
+lemma angMom_2 (x p : Fin 3 → A) : angMom x p 2 = x 0 * p 1 - x 1 * p 0 := rfl
+
 /-- **Orbital cross term.**  If `p_a` commutes with `x_b` for `a ≠ b` and every `B_c` is
 central, then `Σ_a (p_a (B×x)_a + (B×x)_a p_a) = 2 B · L`. -/
 theorem orbital_cross_term (B x p : Fin 3 → A) (hB : ∀ c (y : A), Commute (B c) y)
@@ -149,18 +158,19 @@ theorem orbital_cross_term (B x p : Fin 3 → A) (hB : ∀ c (y : A), Commute (B
       exact (Commute.sub_right ((hB 0 (p 2)).symm.mul_right (hpx 2 1 (by decide)))
         ((hB 1 (p 2)).symm.mul_right (hpx 2 0 (by decide)))).eq
   simp_rw [hpA]
-  simp only [Fin.sum_univ_three, potential2, angMom]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [Fin.sum_univ_three, potential2_0, potential2_1, potential2_2, angMom_0, angMom_1,
+    angMom_2]
   noncomm_ring
 
 end Orbital
 
 /-! ## The two coupling factors together -/
 
-/-- **Statement of `prop:dirac-square-spin-factor`.**  The square of the Clifford Dirac
-operator couples curvature to the spin generators with coefficient `2`, and the orbital cross
-term couples the field to `L` with coefficient `1` (after halving the doubled potential). -/
+/-- **The two coupling factors, side by side.**  The square of the Clifford Dirac operator
+couples curvature to `Σ_ab = ½ γ_a γ_b` with coefficient `2`, and the orbital cross term couples
+the field to `L` with coefficient `1` (after halving the doubled potential).  The two items do
+not share a connection; `prop:dirac-square-spin-factor` rests on the joint form
+`QOU.Observations.PauliSpinFactor.g_factor_statement`. -/
 theorem spin_orbit_factors {A : Type*} [Ring A] (g n : Fin 3 → A) (S : Fin 3 → Fin 3 → A)
     (hg : ∀ a, g a * g a = 1) (hanti : ∀ a b, a ≠ b → g a * g b = -(g b * g a))
     (hc : ∀ a b, g a * n b = n b * g a) (hS : ∀ a b, g a * g b = 2 * S a b)
