@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected",
+    "path": "folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "069c4662a347",
+          "ts": "1713fd2b5212"
+        },
+        "result": "fail",
+        "notes": "DISAGREE (scope). The statement's main content is the classification: for nonzero xi in Lambda^4 V over any field, W is the smallest carrier of xi, r=4 iff xi decomposable, otherwise r>=6 (never 1,2,3,5). The narrative proof of all of this is correct (checked: smallest-carrier step via dual-basis contraction, r>=4 from Lambda^4 W != 0, r=5 excluded via the kernel of w|->w^xi into the line Lambda^5 W, rank-7 contractions e^{123},e^{023},e^{013},e^{012},e^{356},e^{346},e^{345}). lean.ref ranks_four_six_seven_occur proves only the closing example sentence (ranks 4, 6, 7 occur on K^8 for three specific 4-vectors); it says nothing about the smallest-carrier claim, item 1 (decomposable iff r=4) or item 2 (r>=6), and the .ts status note admits the general bound is not in Lean. The Lean is non-vacuous and sound for what it states, but it is not the human statement. Fix: either formalise the classification (smallest carrier, r>=4, r!=5, rank-4 iff decomposable) against rankOf, or move this lean.ref to a narrower block stating only that ranks 4, 6, 7 occur and track the classification's Lean with a bean. Never weaken the Lean to pass.",
+        "reviewed_at": "2026-12-15T17:39:16.000Z",
+        "reviewed_sha": "50a36d12cd9d841b4098ad85e8e558e2ade525d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/proof-narrative-lean-equivalence",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
+      }
+    ]
+  }
+}
