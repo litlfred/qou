@@ -1,28 +1,37 @@
 {
   "engine": "sympy series + mpmath 65 dps",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-14T16:38:21.177970+00:00",
-  "commitSha": "291914b5f50526848cfa56459814f4bc250666a4",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-15T19:40:51.322579+00:00",
+  "commitSha": "7523c7bfb9bb0af87f7e4b611ed1c3586a143859",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "qbeta-c3-per-block-categorical-probe",
   "scriptFile": "qbeta_c3_per_block_categorical_probe.py",
-  "scriptHash": "da32e9609a2b",
-  "scriptCommitSha": "c51e43fa21ce402607e90d774ed39845b19e4b87",
+  "scriptHash": "d1bd9e167528",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "clarabel": "0.11.1"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_c3_per_block_categorical_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_c3_per_block_categorical_probe.py"
   },
   "description": "T2 scaffold for per-block categorical c_3 derivation. Reproduces the order-audit ε-series per Wedderburn block and provides q_0 numerical values of y_λ, χ_λ, f_λ for the (n − p) pair-difference. The full c_3 derivation (connecting per-block ε¹ data to u³ ladder coefficient via a level-2 SU(2) Wenzl eigenphase / scaling map) is the follow-up probe — this scaffold provides the foundational per-block decomposition data.",
   "reference_blocks": [
@@ -68,21 +77,21 @@
     },
     "total_epsilon_1_coefficient": "-5",
     "chi_at_q0": {
-      "(3)": "-0.2603876773188875409678299384021051585713694975475",
-      "(2,1)": "-0.10681447001204184831103763732191695758011166823619",
-      "(1,1,1)": "-0.17153865926605784593979774906009395759912865147583"
+      "(3)": "-0.26038764179012080207328534278800868339582395384807",
+      "(2,1)": "-0.10681445765157804962363125892114490752183755404509",
+      "(1,1,1)": "-0.17153864377659950567184053169442511515877870210908"
     },
     "y_at_q0": {
       "(3)": "0.50540422650393080318755870324047227566035119774981",
-      "(2,1)": "0.2472978867480345984062206483797638621698244011251",
+      "(2,1)": "0.24729788674803459840622064837976386216982440112509",
       "(1,1,1)": "0.0"
     },
     "f_lambda_at_q0": {
-      "(3)": "-0.13160103264650748419533924160208665437035530613109262527270579922",
-      "(2,1)": "-0.026414992708089262810283300601301266165506555958370901600477014209",
+      "(3)": "-0.13160101469011861188575787563871262297752475439844557968230305875",
+      "(2,1)": "-0.026414989651372686169303554634111700911154548482288084718116393139",
       "(1,1,1)": "0.0"
     },
-    "sum_f_lambda_at_q0": "-0.15801602535459674700562254220338792053586186208946352687318281343"
+    "sum_f_lambda_at_q0": "-0.15801600434149129805506143027282432388867930288073366440041945189"
   },
   "acceptance_criteria": {
     "AC-1_c2_sum_equals_minus_one": "PENDING — requires implementing per-block c_2 via full Q_β/Q_base series.",
