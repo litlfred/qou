@@ -19,7 +19,7 @@
   "cites": [
     "references/jones1987"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondShareTreeVsCycle.tr_close_cycle",
+  "leanRef": "qou:QOU.Nuclear.BondFactorTreeVsCycle.bond_factor_tree_vs_cycle_statement",
   "text": "bond-factor-tree-vs-cycle-proof.md",
   "provenance": "authored"
 }

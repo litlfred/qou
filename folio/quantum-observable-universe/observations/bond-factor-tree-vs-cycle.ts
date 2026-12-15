@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bond-factor-tree-vs-cycle",
   title: "A bond's trace factor is the same on every tree bond and different on a cycle-closing bond",
-  lean: { ref: "qou:QOU.Nuclear.BondShareTreeVsCycle.tr_bond_fresh" },
+  lean: { ref: "qou:QOU.Nuclear.BondFactorTreeVsCycle.bond_factor_tree_vs_cycle_statement" },
   uses: ["conj:bond-share-is-contact-count"],
   cites: ["jones1987"],
   tags: ["nuclear-binding", "markov-trace"],

@@ -26,7 +26,7 @@
     "nuclear-binding",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondShareTreeVsCycle.tr_bond_fresh",
+  "leanRef": "qou:QOU.Nuclear.BondFactorTreeVsCycle.bond_factor_tree_vs_cycle_statement",
   "text": "bond-factor-tree-vs-cycle.md",
   "provenance": "authored"
 }
