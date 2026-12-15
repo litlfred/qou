@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T00:39:34Z
+updated_at: 2026-12-15T00:54:04Z
 parent: qou-swrm
 ---
 
@@ -73,3 +73,5 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 - 2026-12-15 batch D: card M moves: #14504 (S-REST-7), #14509 (C4 part 1). Scrapped overtaken 1yul, 72py. T8 blocked on platform script-sweep; T13/S15/S-REST-6 need owner. List: /mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-M-followup.md
 
 - 2026-12-15 00:40Z (relayed for the carriers thread): on main 592a0a9, lean-overclaim-audit.py finds 1 live contentless carrier (HigherStrandCharacterBifurcation) and 9 empty carriers, down from 39 for qou-hprp. Wave C1: PR #14498 (issue #14496) ready, head d8885b267 with the steward; 7 carriers stated on corpus objects, 8 recorded with the object that must exist first. Cards pending 0. Next wave C2.
+
+- 2026-12-15 00:55Z heartbeat 2: open beans 2507 → 2375 (−132). Merged from the drain: #14483, #14489, #14492, #14494, #14499, #14500, #14501, #14504, #14508, #14509. Open: #14498 (carriers C1), #14505 (sl3 faithfulness), #14506 (Poincaré P1+P2, hyperbolic library), #14511, #14512. Card R posted to owner.
