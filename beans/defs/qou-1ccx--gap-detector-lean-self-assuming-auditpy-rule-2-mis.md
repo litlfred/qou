@@ -2,13 +2,13 @@
 # qou-1ccx
 $schema: bean/1.0.0
 title: 'GAP (detector): lean-self-assuming-audit.py rule 2 misses the ANONYMOUS instance binder - [C X] + ClassName.field. Successor cause to qou-24m2, which fixed the NAMED [ctx : C] case'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:44:54Z
-updated_at: 2026-12-15T08:40:00Z
+updated_at: 2026-12-15T11:40:00Z
 parent: qou-5vkl
 ---
 
@@ -99,3 +99,7 @@ PR #14575 (issue #14574) removes `variational_einstein`, `variational_yang_mills
 ## 2026-12-15 08:40Z ledger verdicts
 
 PR #14586 (issue #14585) gives all six `proof-self-assuming-projection-py` rows a verdict: the three gauge rows and acoustic_horizon_regularity are genuine and resolved (#14575, #14581), tannaka_krein_isomorphism is advisory (an honest conjecture carrier), and qbeta_ck_truncation_canonical_conjecture is absent from the tree. Complete this bean when #14586 merges.
+
+## 2026-12-15 completed
+
+#14586 merged: every proof-self-assuming-projection-py row has a verdict, and the gauge projections were retired in #14575.
