@@ -1,5 +1,6 @@
 ---
 # qou-wgta
+$schema: bean/1.0.0
 title: 'P0: convention-C excision is INCOMPLETE -- 174 py + 61 lean + tools/ Rust core + a shipped package still on C, incl. 3 hybrids and the registry itself'
 status: todo
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-7lyl
+$schema: bean/1.0.0
 title: 'GAP: Lean proof that the HOMFLY trace degree equals word length on every homogeneous braid (MFW sharpness)'
 status: completed
 type: task

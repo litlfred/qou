@@ -1,5 +1,6 @@
 ---
 # qou-iehn
+$schema: bean/1.0.0
 title: 'Result-completeness: Lean for UGB thm:buchberger (S-polynomial criterion) and Leitner prop:integration (SPL1 hypotheses)'
 status: todo
 type: task

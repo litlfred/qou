@@ -1,5 +1,6 @@
 ---
 # qou-963q
+$schema: bean/1.0.0
 title: Define the jet-tower mass invariants (a_k(beta), Delta^(n)(rho), the unified knot-mass formula and its coefficients) in Lean
 status: todo
 type: task

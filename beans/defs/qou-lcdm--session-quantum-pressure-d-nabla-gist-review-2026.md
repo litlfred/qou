@@ -1,5 +1,6 @@
 ---
 # qou-lcdm
+$schema: bean/1.0.0
 title: 'Session: quantum pressure + D_nabla gist review (2026-12-03)'
 status: todo
 type: epic

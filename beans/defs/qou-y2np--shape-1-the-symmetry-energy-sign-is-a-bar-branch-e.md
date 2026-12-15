@@ -1,5 +1,6 @@
 ---
 # qou-y2np
+$schema: bean/1.0.0
 title: 'SHAPE-1: the symmetry-energy sign is a BAR BRANCH (exactly +/- 2 ln q), the corpus took the branch that fits nuclear binding worse, and beta-decay does NOT pin it (Q_beta uses |Delta net|)'
 status: todo
 type: task

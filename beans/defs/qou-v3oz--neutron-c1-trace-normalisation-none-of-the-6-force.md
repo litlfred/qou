@@ -1,5 +1,6 @@
 ---
 # qou-v3oz
+$schema: bean/1.0.0
 title: 'Neutron C1 trace normalisation: none of the 6 forced candidates works; open step is the β-decay reduction'
 status: todo
 type: task

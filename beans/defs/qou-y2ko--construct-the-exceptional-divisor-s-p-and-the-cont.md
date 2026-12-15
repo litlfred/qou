@@ -1,5 +1,6 @@
 ---
 # qou-y2ko
+$schema: bean/1.0.0
 title: Construct the exceptional divisor S_p and the contact structure (A, Theta) needed to state vertex-is-exceptional-divisor and defect-legendrian-knot
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ri9w
+$schema: bean/1.0.0
 title: 'GAP: exact FW->GGM Jacobian + Z[q^pm] Stokes prefactor linking 5₂ I_{0,0} to median-Borel resummation of Phi_{5₂}'
 status: todo
 type: task

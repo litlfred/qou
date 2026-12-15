@@ -1,5 +1,6 @@
 ---
 # qou-qqm4
+$schema: bean/1.0.0
 title: 'DERIVE c2: the second-order hbar_q coefficient of the trace difference -- and why the pairwise chain is nearly additive at that order'
 status: todo
 type: task

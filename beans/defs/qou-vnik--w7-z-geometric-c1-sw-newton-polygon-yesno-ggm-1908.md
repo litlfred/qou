@@ -1,5 +1,6 @@
 ---
 # qou-vnik
+$schema: bean/1.0.0
 title: 'W7: z-geometric C1<->SW Newton-polygon yes/no (GGM 1908.07065)'
 status: todo
 type: task

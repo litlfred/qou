@@ -1,5 +1,6 @@
 ---
 # qou-d7x7
+$schema: bean/1.0.0
 title: Prove or refute that the 25 Hecke relations present the QOU vertex algebra (conj:vertex-algebra-presentation)
 status: todo
 type: task

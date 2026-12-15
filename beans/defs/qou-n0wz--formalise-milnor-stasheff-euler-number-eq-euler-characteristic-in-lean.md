@@ -1,5 +1,6 @@
 ---
 # qou-n0wz
+$schema: bean/1.0.0
 title: Formalise Milnor–Stasheff Cor. 11.12 (Euler number of TS = χ(S)) in Lean (lem:unit-tangent-euler-number, provedIn)
 status: todo
 type: task

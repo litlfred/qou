@@ -1,5 +1,6 @@
 ---
 # qou-k6ch
+$schema: bean/1.0.0
 title: Formalise in Lean the reduction of metric connections to orthonormal frames, and pin the Kobayashi–Nomizu locator (cor:jet-prolongation-C)
 status: todo
 type: task

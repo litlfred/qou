@@ -1,5 +1,6 @@
 ---
 # qou-6fmd
+$schema: bean/1.0.0
 title: Vacuum ring contains a unit square root of q (conj:vacuum-ring-sqrt-q)
 status: todo
 type: task

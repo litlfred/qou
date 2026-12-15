@@ -1,5 +1,6 @@
 ---
 # qou-7b7v
+$schema: bean/1.0.0
 title: 'MATHLIB-INFRA EPIC: q-Gevrey order + q-difference Newton-polygon theory in Lean (absent from v4.24.0) — unblocks Tier-2 #4 (θ=½·C(m,2) bridge) AND the sinh/cosh scope-(b) no-identity theorem'
 status: todo
 type: feature

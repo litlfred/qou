@@ -1,5 +1,6 @@
 ---
 # qou-l71h
+$schema: bean/1.0.0
 title: 'Folding dictionary (b): Lean — one shaped 2↔3 move as an instance of the quantum-plane pentagon'
 status: todo
 type: task

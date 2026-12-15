@@ -1,5 +1,6 @@
 ---
 # qou-vg0g
+$schema: bean/1.0.0
 title: 'Conjecture conj:benzene-threading-emergence: prove T(2,6) is the LP-optimal pi configuration'
 status: todo
 type: task

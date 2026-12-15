@@ -1,5 +1,6 @@
 ---
 # qou-pdix
+$schema: bean/1.0.0
 title: 'GAP: derive the Q_beta ladder eigenphase alpha (S1 blocker) — carrier is vacuous, exact-bridge route refuted'
 status: todo
 type: task

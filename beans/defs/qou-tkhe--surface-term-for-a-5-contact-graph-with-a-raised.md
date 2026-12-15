@@ -1,5 +1,6 @@
 ---
 # qou-tkhe
+$schema: bean/1.0.0
 title: 'Surface term for A ≥ 5: contact graph with a raised cap, or an α-cluster inter-quartet bond word'
 status: todo
 type: task

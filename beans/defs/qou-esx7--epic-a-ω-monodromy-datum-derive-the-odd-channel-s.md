@@ -1,5 +1,6 @@
 ---
 # qou-esx7
+$schema: bean/1.0.0
 title: A_ω monodromy datum — derive the odd-channel Stokes constant (Qβ/m_n/Δpn trio, 2/7→5/7)
 status: todo
 type: feature

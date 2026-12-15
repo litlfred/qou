@@ -1,5 +1,6 @@
 ---
 # qou-cd2y
+$schema: bean/1.0.0
 title: 'GAP: beta-stability-line probe is degenerate either way — isobar-flat ruled binding, E_EM alone flips all pairs to β⁺; q0-stamp gate held red'
 status: todo
 type: task

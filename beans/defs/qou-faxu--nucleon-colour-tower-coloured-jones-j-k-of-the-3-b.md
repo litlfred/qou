@@ -1,5 +1,6 @@
 ---
 # qou-faxu
+$schema: bean/1.0.0
 title: 'Nucleon colour tower: coloured Jones J_k of the 3-braid closures for all k, and closureJones3 = Ocneanu trace'
 status: todo
 type: task

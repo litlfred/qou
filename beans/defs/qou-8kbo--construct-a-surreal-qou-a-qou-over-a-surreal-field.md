@@ -1,5 +1,6 @@
 ---
 # qou-8kbo
+$schema: bean/1.0.0
 title: Construct a surreal QOU (a QOU over a surreal field with standard part) so the surreal-appendix conjectures can be stated on real objects
 status: todo
 type: task

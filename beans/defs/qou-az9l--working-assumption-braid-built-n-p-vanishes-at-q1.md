@@ -1,5 +1,6 @@
 ---
 # qou-az9l
+$schema: bean/1.0.0
 title: 'Working assumption: braid-built n-p vanishes at q=1 (isospin breaking is O(h)); prove and formalise in general'
 status: todo
 type: task

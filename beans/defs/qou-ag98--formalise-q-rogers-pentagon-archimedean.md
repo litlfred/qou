@@ -1,5 +1,6 @@
 ---
 # qou-ag98
+$schema: bean/1.0.0
 title: Formalise the O((q-1)^2) q-deformed Rogers five-term relation (conj:q-rogers-pentagon-archimedean)
 status: completed
 type: task

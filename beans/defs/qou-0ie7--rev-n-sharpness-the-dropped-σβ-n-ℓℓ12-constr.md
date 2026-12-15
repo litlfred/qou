@@ -1,5 +1,6 @@
 ---
 # qou-0ie7
+$schema: bean/1.0.0
 title: 'REV_n sharpness: the dropped Σβ = n + ℓ(ℓ−1)/2 constraint after the (ℓ,W) route closed (takeover of #7093, qou-hok7)'
 status: todo
 type: task

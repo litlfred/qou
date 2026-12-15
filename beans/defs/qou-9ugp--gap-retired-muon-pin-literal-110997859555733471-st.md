@@ -2,14 +2,14 @@
 # qou-9ugp
 $schema: bean/1.0.0
 title: 'GAP: retired muon pin literal 1.10997859555733471 still hardcoded in ~180 computations/ producers outside the alpha cluster — all unstamped, invisible to the qou-3f7a anchor drain'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - sm-26
 created_at: 2026-09-03T16:32:23Z
-updated_at: 2026-11-29T10:26:37Z
+updated_at: 2026-12-15T12:35:00Z
 parent: qou-2002
 ---
 
@@ -330,3 +330,6 @@ stamp has turned out to be wrong.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+## 2026-12-15 12:30Z — claimed (thread "Migrate muon-q0 records to the proton anchor", https://claude.ai/code/session_01Qmmkt5vqqmWeRdcQDLSHfQ)
+Owner tapped "Everything, including migrations" on drain card R. Re-measured on main 088284e8f with `q0_provenance_audit.py` (whole tree): 206 witnesses carry a muon-valued anchor key (179 under computations/, 1 of them _deprecated; 25 docs/, 2 qou-mass/); 121 of them also carry proton. Manifest: ideal_muon 6, physical_proton 1803. Plan: classify each (comparison E1 / ideal E2 / anchor-defining / migrate), then one PR per directory (probes/, qbeta/, top level, …), regenerated from producers only.
+

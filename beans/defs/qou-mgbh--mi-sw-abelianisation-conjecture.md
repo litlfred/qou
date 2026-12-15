@@ -1,5 +1,6 @@
 ---
 # qou-mgbh
+$schema: bean/1.0.0
 title: Prove or refute conj:mi-sw-abelianisation (multiplicative integral on the exceptional divisor abelianises to a prolonged SW period under a Cartan hypothesis)
 status: todo
 type: task

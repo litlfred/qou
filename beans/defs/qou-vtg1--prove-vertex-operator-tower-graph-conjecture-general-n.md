@@ -1,5 +1,6 @@
 ---
 # qou-vtg1
+$schema: bean/1.0.0
 title: Prove conj:vertex-operator-tower-graph for general n (Bratteli star = Kron reduction for commuting new-strand pivots)
 status: completed
 type: task

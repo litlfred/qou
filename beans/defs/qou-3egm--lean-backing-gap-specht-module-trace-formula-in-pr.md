@@ -1,5 +1,6 @@
 ---
 # qou-3egm
+$schema: bean/1.0.0
 title: 'Lean backing gap: Specht-module trace formula in prop:nucleon-block-spectral-coordinates'
 status: todo
 type: task

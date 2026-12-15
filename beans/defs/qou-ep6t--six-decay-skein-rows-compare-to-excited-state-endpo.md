@@ -1,5 +1,6 @@
 ---
 # qou-ep6t
+$schema: bean/1.0.0
 title: Six-decay skein rows compare ⁶⁰Co and ¹³⁷Cs to excited-state endpoints, not ground-state Q
 status: todo
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-saiv
+$schema: bean/1.0.0
 title: Formalise the quasitriangular Yang–Baxter equation and the braid representation on tensor powers in Lean (prop:r-matrix-braiding-structure, provedIn kassel1995)
 status: todo
 type: task

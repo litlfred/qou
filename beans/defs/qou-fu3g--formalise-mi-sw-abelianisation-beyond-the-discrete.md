@@ -1,5 +1,6 @@
 ---
 # qou-fu3g
+$schema: bean/1.0.0
 title: Formalise mi-sw-abelianisation beyond the discrete Cartan step
 status: todo
 type: task

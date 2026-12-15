@@ -1,5 +1,6 @@
 ---
 # qou-rngn
+$schema: bean/1.0.0
 title: 'RC drain: trm-hopf-sigma1-sq-closed-form (agreement unreviewed)'
 status: completed
 type: task

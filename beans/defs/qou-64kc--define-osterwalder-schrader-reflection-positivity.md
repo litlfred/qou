@@ -1,5 +1,6 @@
 ---
 # qou-64kc
+$schema: bean/1.0.0
 title: Define Osterwalder–Schrader reflection positivity for the Reeb thermal circle so conj:os-reflection-positivity-from-reeb can be stated
 status: todo
 type: task

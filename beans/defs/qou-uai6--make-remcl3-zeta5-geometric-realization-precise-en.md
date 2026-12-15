@@ -1,5 +1,6 @@
 ---
 # qou-uai6
+$schema: bean/1.0.0
 title: Make rem:cl3-zeta5-geometric-realization precise enough to state as a conjecture
 status: todo
 type: task

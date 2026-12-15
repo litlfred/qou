@@ -1,5 +1,6 @@
 ---
 # qou-ihlj
+$schema: bean/1.0.0
 title: 'Settle conj:per-nucleon-shift-additive-linearity: prove, refute, or narrow'
 status: todo
 type: task

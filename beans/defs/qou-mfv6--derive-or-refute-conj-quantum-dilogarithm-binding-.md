@@ -1,5 +1,6 @@
 ---
 # qou-mfv6
+$schema: bean/1.0.0
 title: Derive or refute conj:quantum-dilogarithm-binding-energy (E_bind = Phi_q / hbar_q^2)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-c6tz
+$schema: bean/1.0.0
 title: Formalise the Bloch group, K_3^ind(F), the Borel regulator and the Goncharov period filtration so the depth-correspondence conjectures can be stated in Lean
 status: todo
 type: task

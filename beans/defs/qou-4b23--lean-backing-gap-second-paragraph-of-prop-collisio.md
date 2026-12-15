@@ -1,5 +1,6 @@
 ---
 # qou-4b23
+$schema: bean/1.0.0
 title: 'Lean backing gap: second paragraph of prop:collision-no-metastability'
 status: todo
 type: task

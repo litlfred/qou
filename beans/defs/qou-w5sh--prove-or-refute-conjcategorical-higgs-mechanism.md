@@ -1,5 +1,6 @@
 ---
 # qou-w5sh
+$schema: bean/1.0.0
 title: Prove or refute conj:categorical-higgs-mechanism
 status: todo
 type: task

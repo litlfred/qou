@@ -1,5 +1,6 @@
 ---
 # qou-0d7z
+$schema: bean/1.0.0
 title: Define trace-dominant and PSD-dominant Wedderburn blocks of canonical atom braids so conj:psd-trace-orthogonality can be stated
 status: todo
 type: task

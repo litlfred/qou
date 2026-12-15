@@ -1,5 +1,6 @@
 ---
 # qou-x7wk
+$schema: bean/1.0.0
 title: Formalise the categorical–geometric bridge square tau(pi_V ∘ d) = Theta ∧ iota_xi d (prop:categorical-archimedean-bridge)
 status: todo
 type: task

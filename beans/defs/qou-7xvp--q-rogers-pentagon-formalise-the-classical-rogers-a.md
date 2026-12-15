@@ -1,5 +1,6 @@
 ---
 # qou-7xvp
+$schema: bean/1.0.0
 title: 'q-Rogers pentagon: formalise the classical Rogers-Abel five-term identity for the real dilogarithm'
 status: todo
 type: task

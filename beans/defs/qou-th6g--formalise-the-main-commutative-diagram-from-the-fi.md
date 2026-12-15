@@ -1,5 +1,6 @@
 ---
 # qou-th6g
+$schema: bean/1.0.0
 title: Formalise the main commutative diagram from the field equation and the transport hypothesis (prop:main-commutative-diagram)
 status: todo
 type: task

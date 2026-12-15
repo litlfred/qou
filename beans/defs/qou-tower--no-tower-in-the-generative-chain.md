@@ -1,5 +1,6 @@
 ---
 # qou-tower
+$schema: bean/1.0.0
 title: 'There is no tower: the production chain reduces every nucleus to the same 6 dims'
 status: todo
 type: task

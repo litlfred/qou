@@ -1,5 +1,6 @@
 ---
 # qou-9wqx
+$schema: bean/1.0.0
 title: Drain the transcendental per-theorem units admitted from origin/main
 status: todo
 type: task

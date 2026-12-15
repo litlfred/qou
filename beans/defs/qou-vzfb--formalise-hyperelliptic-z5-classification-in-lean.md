@@ -1,5 +1,6 @@
 ---
 # qou-vzfb
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result thm:hyperelliptic-z5-classification (provedIn bolza1887)
 status: scrapped
 type: task

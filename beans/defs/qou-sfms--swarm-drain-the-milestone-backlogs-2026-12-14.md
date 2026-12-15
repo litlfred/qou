@@ -1,5 +1,6 @@
 ---
 # qou-sfms
+$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -154,3 +155,6 @@ Folded: qou-5gai (P1-P5), qou-7y3g (P5). Partly: qou-ct0m. Adjacent: qou-sd8y. O
 ## 2026-12-15 12:25Z — resurgence lane cards posted
 Docs PR #14606 handed to the merge steward (head 57d1112531). Cards R1 (C1 operator), R2 (knot-side Stokes/Habiro), R3 (leftovers) posted to the owner in thread "Work the resurgence and alien-calculus lane"; files in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/. Hyperbolic library thread told about qou-gfsr and qou-h7yk.
 - 2026-12-15T12:40Z figures batch (thread "Draw the nine paper figures"): q3em → PR #14593 (steward), i229 tool repair → PR #14621 (steward), k8q6 and hfv5 completed with evidence, 22 other rows noted; math theme cards next.
+
+## 2026-12-15 12:30Z — muon-q0 migration lane (thread "Migrate muon-q0 records to the proton anchor")
+Claimed qou-1c4y, qou-bypn, qou-9ugp under card R "Everything, including migrations". Live count on main 088284e8f: 206 witnesses hold a muon-valued anchor key (not ~840); 121 also hold proton. Next: classification, then directory tranches. Overlap with the ACCURACY rebuild thread will be coordinated before any shared file is touched.

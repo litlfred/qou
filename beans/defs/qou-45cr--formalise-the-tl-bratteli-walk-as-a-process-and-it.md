@@ -1,5 +1,6 @@
 ---
 # qou-45cr
+$schema: bean/1.0.0
 title: Formalise the TL Bratteli walk as a process and its almost-sure infinite reversals
 status: todo
 type: task

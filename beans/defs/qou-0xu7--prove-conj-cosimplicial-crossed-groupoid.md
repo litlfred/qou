@@ -1,5 +1,6 @@
 ---
 # qou-0xu7
+$schema: bean/1.0.0
 title: Prove conj:cosimplicial-crossed-groupoid (jet/descent maps form a cosimplicial crossed groupoid)
 status: todo
 type: task

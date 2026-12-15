@@ -1,5 +1,6 @@
 ---
 # qou-rfj2
+$schema: bean/1.0.0
 title: Prove the EM coupling from the Bring zero mode (conj:em-coupling-bring-zero-mode)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-q425
+$schema: bean/1.0.0
 title: 'M6: redo rj-canonical-inner-product in convention D'
 status: todo
 type: task

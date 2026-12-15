@@ -1,5 +1,6 @@
 ---
 # qou-bqt0
+$schema: bean/1.0.0
 title: 'Formalise Descartes inputs: Aut(S5) inner, Bring uniqueness among genus-4 S5-curves'
 status: todo
 type: task

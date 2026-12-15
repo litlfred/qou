@@ -1,5 +1,6 @@
 ---
 # qou-vyjx
+$schema: bean/1.0.0
 title: Formalise the Bring L2 action and typed eigenspace characters for the sunset selection rule
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6fc7
+$schema: bean/1.0.0
 title: Prove or refute conj:hook-weight-derivation
 status: todo
 type: task

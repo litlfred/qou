@@ -1,5 +1,6 @@
 ---
 # qou-kaz0
+$schema: bean/1.0.0
 title: Formalise Hoefsmit's seminormal representation of H_n(q) in Lean (prop:hoefsmit-seminormal-form, provedIn hoefsmit1974)
 status: todo
 type: task

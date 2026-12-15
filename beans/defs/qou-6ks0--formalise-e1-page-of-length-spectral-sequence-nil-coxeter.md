@@ -1,5 +1,6 @@
 ---
 # qou-6ks0
+$schema: bean/1.0.0
 title: Formalise E_1 of the length spectral sequence as Hochschild cohomology of the nil-Coxeter algebra (rem:gb-spectral-sequence-first-page)
 status: todo
 type: task

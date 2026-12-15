@@ -1,5 +1,6 @@
 ---
 # qou-abke
+$schema: bean/1.0.0
 title: Define the inter-nucleon colour-tube weight tensor W from the SO(3)-fibre data over Bring's surface
 status: todo
 type: task

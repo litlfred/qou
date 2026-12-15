@@ -1,5 +1,6 @@
 ---
 # qou-jenr
+$schema: bean/1.0.0
 title: 'N46 Kesten/FPdim principle: does the fibre functor preserve FPdim? (conj:fibre-preserves-fpdim)'
 status: todo
 type: task

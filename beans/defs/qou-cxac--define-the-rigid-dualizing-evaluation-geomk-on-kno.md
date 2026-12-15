@@ -1,5 +1,6 @@
 ---
 # qou-cxac
+$schema: bean/1.0.0
 title: Define the rigid dualizing evaluation Geom(K) on knot complements for conj:geom-yekutieli-alignment
 status: todo
 type: task

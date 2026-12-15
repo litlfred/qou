@@ -1,5 +1,6 @@
 ---
 # qou-e6r0
+$schema: bean/1.0.0
 title: Construct the alpha_k prefactors of conj:alpha-k-categorical-closure and decide which closure they satisfy
 status: todo
 type: task

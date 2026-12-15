@@ -1,5 +1,6 @@
 ---
 # qou-gru6
+$schema: bean/1.0.0
 title: 'Lean: construct an Ocneanu MarkovTraceFamily at general z on the presented Hecke tower (discharges trm-hopf-sigma1-sq existence)'
 status: todo
 type: task

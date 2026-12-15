@@ -1,5 +1,6 @@
 ---
 # qou-puex
+$schema: bean/1.0.0
 title: 'Lean: V_j is simple for generic q and every finite-rank type-1 simple U_q(sl2)-module is some V_j (closes prop:q-casimir-exists)'
 status: todo
 type: task

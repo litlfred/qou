@@ -1,5 +1,6 @@
 ---
 # qou-n72n
+$schema: bean/1.0.0
 title: 'Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution'
 status: todo
 type: epic

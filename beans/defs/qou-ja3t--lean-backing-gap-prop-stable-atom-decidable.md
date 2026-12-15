@@ -1,5 +1,6 @@
 ---
 # qou-ja3t
+$schema: bean/1.0.0
 title: 'Lean backing gap: prop:stable-atom-decidable'
 status: todo
 type: task

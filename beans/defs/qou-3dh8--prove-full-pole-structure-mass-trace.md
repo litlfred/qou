@@ -1,5 +1,6 @@
 ---
 # qou-3dh8
+$schema: bean/1.0.0
 title: Prove or cite the Habiro completion of the cleared Markov trace (conj:full-pole-structure-mass-trace)
 status: completed
 type: task

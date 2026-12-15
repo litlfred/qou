@@ -1,5 +1,6 @@
 ---
 # qou-31mb
+$schema: bean/1.0.0
 title: Formalise the Gröbner–Shirshov filtration J^•(q) of H_n(q) with its graded Markov trace, residues and GS masses
 status: todo
 type: task

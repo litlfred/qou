@@ -1,5 +1,6 @@
 ---
 # qou-rw26
+$schema: bean/1.0.0
 title: Prove the cyclotomic pole structure and residue decomposition of tr_M(T_w) (conj:gb-residue-spectral-sum)
 status: completed
 type: task

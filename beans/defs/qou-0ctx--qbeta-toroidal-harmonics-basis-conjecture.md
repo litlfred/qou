@@ -1,5 +1,6 @@
 ---
 # qou-0ctx
+$schema: bean/1.0.0
 title: Prove or refute conj:qbeta-toroidal-harmonics-basis (continuum limit of the Habiro trefoil trace governed by toroidal harmonics P_{n-1/2}^m)
 status: todo
 type: task

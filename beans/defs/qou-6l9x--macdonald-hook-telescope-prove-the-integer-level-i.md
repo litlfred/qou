@@ -1,5 +1,6 @@
 ---
 # qou-6l9x
+$schema: bean/1.0.0
 title: 'Macdonald hook telescope: prove the integer-level identity Z_n(Q^r) = ((1-Q^r)/(1-Q))^n'
 status: todo
 type: task

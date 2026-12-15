@@ -1,5 +1,6 @@
 ---
 # qou-hjsc
+$schema: bean/1.0.0
 title: 'Universal braid branching: formalise restriction of the seminormal rep rho_lambda to H_3'
 status: todo
 type: task

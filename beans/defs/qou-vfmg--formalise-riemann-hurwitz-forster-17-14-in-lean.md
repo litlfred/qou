@@ -1,5 +1,6 @@
 ---
 # qou-vfmg
+$schema: bean/1.0.0
 title: Formalise the Riemann–Hurwitz formula (Forster Thm. 17.14) in Lean (lem:riemann-hurwitz, provedIn)
 status: todo
 type: task

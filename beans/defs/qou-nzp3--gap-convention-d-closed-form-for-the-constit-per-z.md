@@ -1,5 +1,6 @@
 ---
 # qou-nzp3
+$schema: bean/1.0.0
 title: 'GAP: convention-D closed form for the constit per-Z step tr_M(proton)'
 status: todo
 type: task

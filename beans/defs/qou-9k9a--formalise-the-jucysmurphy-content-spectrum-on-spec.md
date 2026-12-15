@@ -1,5 +1,6 @@
 ---
 # qou-9k9a
+$schema: bean/1.0.0
 title: Formalise the Jucys–Murphy content spectrum on Specht modules in Lean (lem:piece-a-specht-character-trace, provedIn jucys1974)
 status: todo
 type: task

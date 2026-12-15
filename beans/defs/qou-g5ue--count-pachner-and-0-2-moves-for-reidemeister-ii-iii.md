@@ -1,5 +1,6 @@
 ---
 # qou-g5ue
+$schema: bean/1.0.0
 title: 'Folding dictionary (c): which Pachner moves relate the octahedral triangulations across Reidemeister II and III'
 status: todo
 type: task

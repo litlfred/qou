@@ -1,5 +1,6 @@
 ---
 # qou-qlma
+$schema: bean/1.0.0
 title: 'alpha = m_e/(q0(q0-1)) cannot be the nucleon-scale energy: derived bound alpha <= B_AME(2H)/ln2 = 3.2094 MeV, actual 4.1860 (+30.43%)'
 status: todo
 type: task

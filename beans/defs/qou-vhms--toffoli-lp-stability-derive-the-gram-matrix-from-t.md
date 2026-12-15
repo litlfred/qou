@@ -1,5 +1,6 @@
 ---
 # qou-vhms
+$schema: bean/1.0.0
 title: 'Toffoli LP stability: derive the Gram matrix from the Markov trace, Hecke *-Gram positivity, exact q_c'
 status: todo
 type: task

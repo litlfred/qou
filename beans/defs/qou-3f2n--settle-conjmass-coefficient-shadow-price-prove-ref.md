@@ -1,5 +1,6 @@
 ---
 # qou-3f2n
+$schema: bean/1.0.0
 title: 'Settle conj:mass-coefficient-shadow-price: prove, refute, or narrow'
 status: todo
 type: task

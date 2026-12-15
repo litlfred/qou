@@ -1,5 +1,6 @@
 ---
 # qou-55ub
+$schema: bean/1.0.0
 title: Formalise in Lean that the Markov trace, the Hoefsmit pairing and the electroweak coupling have placement depth 0 (conj:knot-indexed-convolution-grid)
 status: todo
 type: task

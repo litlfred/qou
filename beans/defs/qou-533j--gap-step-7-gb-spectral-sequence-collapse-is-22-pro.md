@@ -1,5 +1,6 @@
 ---
 # qou-533j
+$schema: bean/1.0.0
 title: 'GAP: step-7 GB spectral sequence collapse is 2=2, probe finds E5'
 status: todo
 type: task

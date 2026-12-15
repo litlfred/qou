@@ -1,5 +1,6 @@
 ---
 # qou-9y6i
+$schema: bean/1.0.0
 title: 'Lean backing gap: fermion/boson identification in prop:fermion-boson-knot-link'
 status: todo
 type: task

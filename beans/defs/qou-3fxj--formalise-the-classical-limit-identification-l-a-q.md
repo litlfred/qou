@@ -1,5 +1,6 @@
 ---
 # qou-3fxj
+$schema: bean/1.0.0
 title: Formalise the classical-limit identification L(A_q) = O(B_cl) and Serre-duality descent
 status: todo
 type: task

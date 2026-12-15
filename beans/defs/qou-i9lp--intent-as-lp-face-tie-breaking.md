@@ -1,5 +1,6 @@
 ---
 # qou-i9lp
+$schema: bean/1.0.0
 title: 'Intent as LP-face tie-breaking: no precise qou statement yet'
 status: todo
 type: task

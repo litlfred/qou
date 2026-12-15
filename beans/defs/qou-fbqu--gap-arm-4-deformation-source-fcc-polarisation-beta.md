@@ -1,5 +1,6 @@
 ---
 # qou-fbqu
+$schema: bean/1.0.0
 title: 'GAP: arm_4 deformation source (FCC polarisation beta2) disagrees with the shell''s own beta* (rho 0.53)'
 status: todo
 type: task

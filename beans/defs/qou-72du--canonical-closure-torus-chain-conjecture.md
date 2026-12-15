@@ -1,5 +1,6 @@
 ---
 # qou-72du
+$schema: bean/1.0.0
 title: 'Close conj:canonical-closure-torus-chain: formalise the chain form and verify the birman1974 / milnor1950 locators'
 status: todo
 type: task

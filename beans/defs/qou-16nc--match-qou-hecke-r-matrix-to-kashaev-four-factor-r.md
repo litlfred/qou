@@ -1,5 +1,6 @@
 ---
 # qou-16nc
+$schema: bean/1.0.0
 title: 'Folding dictionary (a): match the QOU Hecke R-matrix with Kashaev''s four-factor R-matrix through J_N = <K>_N'
 status: todo
 type: task

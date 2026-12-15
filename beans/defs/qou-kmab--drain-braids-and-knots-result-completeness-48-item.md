@@ -1,5 +1,6 @@
 ---
 # qou-kmab
+$schema: bean/1.0.0
 title: Drain braids-and-knots result-completeness (48 items)
 status: in-progress
 type: epic

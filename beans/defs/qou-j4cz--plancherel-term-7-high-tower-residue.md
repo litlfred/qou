@@ -1,5 +1,6 @@
 ---
 # qou-j4cz
+$schema: bean/1.0.0
 title: Prove or refute that the Molien-weighted residue functional extracts the high-tower (k >= 4) mass contribution (conj:plancherel-term-7-formulation)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gfsr
+$schema: bean/1.0.0
 title: 'Constructive 5: dilog/Stokes/Borel asymptotics as Habiro-ring and formal-series statements'
 status: todo
 type: task

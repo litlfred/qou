@@ -1,5 +1,6 @@
 ---
 # qou-iagg
+$schema: bean/1.0.0
 title: Re-score the Q_β / m_n / Δ_pn dashboard rows a SECOND time once a c_k ladder exists on the z_D base
 status: todo
 type: task

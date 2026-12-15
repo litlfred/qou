@@ -1,5 +1,6 @@
 ---
 # qou-b44n
+$schema: bean/1.0.0
 title: Formalise Markov's theorem (hard direction) in Lean (prop:markov-theorem, provedIn birman1974)
 status: todo
 type: task

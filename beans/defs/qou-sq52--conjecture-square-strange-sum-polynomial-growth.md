@@ -1,5 +1,6 @@
 ---
 # qou-sq52
+$schema: bean/1.0.0
 title: 'Conjecture: Σ_{n<N} (ζ;ζ)_n² grows polynomially (5₂ boundary value F(1))'
 status: todo
 type: task

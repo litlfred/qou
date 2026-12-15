@@ -1,5 +1,6 @@
 ---
 # qou-asep
+$schema: bean/1.0.0
 title: 'EPIC: ASEP reading of the corpus Hecke algebra (exclusion process, hop ratio q^2)'
 status: in-progress
 type: epic

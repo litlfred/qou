@@ -1,5 +1,6 @@
 ---
 # qou-kmnk
+$schema: bean/1.0.0
 title: 'Prove or refute conj:chirality-from-frobenius-self-pairing (chirality factor a_K = tau(beta beta*)/tau(1): chiral 1 + w h, amphichiral 1 - c_K h^2, Borromean product)'
 status: todo
 type: task

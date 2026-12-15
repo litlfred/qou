@@ -1,5 +1,6 @@
 ---
 # qou-fycw
+$schema: bean/1.0.0
 title: 'Conjecture conj:h2-lp-dual-binding: prove the LP-dual selects the interleaved H2 ordering'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tcl0
+$schema: bean/1.0.0
 title: 'Term completeness: block × rank × channel ledger for mass/binding/decay'
 status: todo
 type: feature

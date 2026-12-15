@@ -1,5 +1,6 @@
 ---
 # qou-9aj2
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:markov-theorem (provedIn birman1974)
 status: scrapped
 type: task

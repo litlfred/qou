@@ -1,5 +1,6 @@
 ---
 # qou-cis9
+$schema: bean/1.0.0
 title: Construct the kinetic and Coulomb Markov-trace components Phi_1^kin and Phi_1^Coul as Hecke-algebraic objects
 status: todo
 type: task

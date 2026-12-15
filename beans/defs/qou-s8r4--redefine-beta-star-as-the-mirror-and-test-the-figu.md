@@ -1,5 +1,6 @@
 ---
 # qou-s8r4
+$schema: bean/1.0.0
 title: Redefine β* in def:frobenius-self-pairing-chirality as the mirror and test a(4_1) = 1 − h²
 status: todo
 type: task

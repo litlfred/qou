@@ -1,5 +1,6 @@
 ---
 # qou-7yj0
+$schema: bean/1.0.0
 title: 'Ten classes named BorromeanQuark, all trivially inhabited: conditional-on-conjecture is decorative'
 status: todo
 type: task

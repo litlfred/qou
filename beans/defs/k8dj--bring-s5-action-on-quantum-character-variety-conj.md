@@ -1,5 +1,6 @@
 ---
 # k8dj
+$schema: bean/1.0.0
 title: 'Bring S5 action on the quantum character variety: conjecture, statement only'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8p6w
+$schema: bean/1.0.0
 title: Topological Mass Dilogarithm gap (tm_dilogarithm_evaluation.lean)
 status: todo
 type: task

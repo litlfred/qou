@@ -1,5 +1,6 @@
 ---
 # qou-vtlj
+$schema: bean/1.0.0
 title: 'Delta is not a two-way fork: the corpus carries FOUR net values, and the "13 crossings" sentence contradicts its own block'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-12ge
+$schema: bean/1.0.0
 title: Prove or refute conj:volume-tower-decomposition (Vol(K) = sum_n Phi_n(K), tower-level Chern-Simons integrals, absolutely convergent)
 status: todo
 type: task

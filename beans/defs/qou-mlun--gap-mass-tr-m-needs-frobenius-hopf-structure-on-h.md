@@ -1,5 +1,6 @@
 ---
 # qou-mlun
+$schema: bean/1.0.0
 title: 'GAP: mass = |tr_M| needs Frobenius-Hopf structure on H_n/rad'
 status: todo
 type: task

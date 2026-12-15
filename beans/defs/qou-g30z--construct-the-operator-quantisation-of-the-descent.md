@@ -1,5 +1,6 @@
 ---
 # qou-g30z
+$schema: bean/1.0.0
 title: Construct the operator quantisation of the descent involution and state conj:pentagon-uv-commutation non-circularly
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tmdb
+$schema: bean/1.0.0
 title: Prove or refute that the descended mass integrand is the base-level integrand (conj:topological-mass-cat-descended-base)
 status: todo
 type: task

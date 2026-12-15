@@ -1,5 +1,6 @@
 ---
 # qou-jbnv
+$schema: bean/1.0.0
 title: 'Probe: does one B3(C) radiative factor tighten Ft and tau_n together (no imported Delta_R)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7pb0
+$schema: bean/1.0.0
 title: 'A (BACKUP): fetch clean Braden-Northover arXiv 1206.6004 LaTeX source → exact sec4 j-normalization; kills the tau0 0.6% convention residual (only fixes the small band, not the binding constraint)'
 status: todo
 type: task

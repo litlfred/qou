@@ -1,5 +1,6 @@
 ---
 # qou-xau0
+$schema: bean/1.0.0
 title: Formalise Hochschild vanishing for separable algebras and the limit page of the length spectral sequence in Lean (prop:spectral-sequence-collapse, provedIn weibel1994)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-t0no
+$schema: bean/1.0.0
 title: Formalise in Lean the Seifert genus of torus knots and twist knots (cited seifert1935 in thm:embeddability-closure)
 status: todo
 type: task

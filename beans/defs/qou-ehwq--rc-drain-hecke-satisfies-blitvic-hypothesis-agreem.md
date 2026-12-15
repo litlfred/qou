@@ -1,5 +1,6 @@
 ---
 # qou-ehwq
+$schema: bean/1.0.0
 title: 'RC drain: hecke-satisfies-blitvic-hypothesis (agreement stale)'
 status: completed
 type: task

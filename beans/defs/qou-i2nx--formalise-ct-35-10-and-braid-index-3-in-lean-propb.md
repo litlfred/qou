@@ -1,5 +1,6 @@
 ---
 # qou-i2nx
+$schema: bean/1.0.0
 title: Formalise c(T_{3,5}) = 10 and braid index 3 in Lean (prop:box-braid-irreducibility, provedIn murasugi1996)
 status: todo
 type: task

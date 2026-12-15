@@ -1,5 +1,6 @@
 ---
 # qou-enn6
+$schema: bean/1.0.0
 title: Convention-C weights survive in the reader-facing three-channel H_3 table (alt weight 0.02 vs 0 exactly)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-e7ku
+$schema: bean/1.0.0
 title: 'W14 wave 4: appendices and back matter (appendix-surreals, appendix-surreals-archimedean, appendix-knot-periodic-table, appendix-standard-model, appendix-qvalues, appendix-knot-operations, appendix-transfer-matrices, appendix-knot-operations-archimedean, notation, glossary, index-of-definitions)'
 status: todo
 type: task

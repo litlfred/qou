@@ -1,5 +1,6 @@
 ---
 # qou-6cbt
+$schema: bean/1.0.0
 title: Formalise ideal-tetrahedron volume additivity and the Bloch–Wigner volume formula in Lean (prop:thurston-volume-additivity, provedIn thurston1978)
 status: todo
 type: task

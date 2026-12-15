@@ -1,5 +1,6 @@
 ---
 # qou-xy5l
+$schema: bean/1.0.0
 title: 'Result-completeness: narrative proofs for cor:spectral-half-line and prop:cyclotomic-l-value-decomposition (speculative-open-problems)'
 status: todo
 type: task

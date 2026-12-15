@@ -1,5 +1,6 @@
 ---
 # qou-bjov
+$schema: bean/1.0.0
 title: 'Formalise RSK: C_n(1) = sum f^lambda = I(n) (prop:content-genfun-palindromic)'
 status: todo
 type: task

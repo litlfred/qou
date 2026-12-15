@@ -1,5 +1,6 @@
 ---
 # qou-l1je
+$schema: bean/1.0.0
 title: 'B2 tau-lift resolution: build explicit H1(Bring) Hodge model, reduce lift to minimal tau-dictionary core (alpha_EM per-loop)'
 status: todo
 type: task

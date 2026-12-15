@@ -1,5 +1,6 @@
 ---
 # qou-4wlw
+$schema: bean/1.0.0
 title: 'GAP: 6 LP witnesses lack dual fields; lp_dual_solver lacks Gx>=b form'
 status: todo
 type: task

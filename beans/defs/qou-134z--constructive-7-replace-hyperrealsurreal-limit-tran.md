@@ -1,5 +1,6 @@
 ---
 # qou-134z
+$schema: bean/1.0.0
 title: 'Constructive 7: replace hyperreal/surreal limit transfer with h-adic inverse limits'
 status: todo
 type: task

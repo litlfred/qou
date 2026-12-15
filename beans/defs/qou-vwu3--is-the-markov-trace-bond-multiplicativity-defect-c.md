@@ -1,5 +1,6 @@
 ---
 # qou-vwu3
+$schema: bean/1.0.0
 title: Is the Markov-trace bond-multiplicativity defect CHARGE-sensitive? The n=4 cross term is derived on BARE generators; the production bonds are charge-dressed
 status: todo
 type: task

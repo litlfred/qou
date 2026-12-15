@@ -1,5 +1,6 @@
 ---
 # qou-n04i
+$schema: bean/1.0.0
 title: 'RED-TEAM: m_p = 2(m_μ·F_Bor − 6·m_e) — parameter-free-in-q₀ but fitted-by-selection (β_Bor/q³/2/6)'
 status: todo
 type: task

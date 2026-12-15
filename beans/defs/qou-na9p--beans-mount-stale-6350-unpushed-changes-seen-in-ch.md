@@ -1,5 +1,6 @@
 ---
 # qou-na9p
+$schema: bean/1.0.0
 title: 'Beans mount stale: ~6,350 unpushed changes seen in child mounts; children fast-forwarded cat/cat-harness/beans directly'
 status: todo
 type: bug

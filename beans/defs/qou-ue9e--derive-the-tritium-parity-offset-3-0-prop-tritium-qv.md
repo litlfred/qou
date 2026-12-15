@@ -1,5 +1,6 @@
 ---
 # qou-ue9e
+$schema: bean/1.0.0
 title: Derive the tritium parity offset δ₃ = 0 (prop:tritium-qvalue-symbolic assumes it)
 status: todo
 type: task

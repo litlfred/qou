@@ -1,5 +1,6 @@
 ---
 # qou-phir
+$schema: bean/1.0.0
 title: 'B2: Iwahori–Hecke algebra H_n(q) as field-algebra (via Mathlib Coxeter T_w basis / quadratic+braid rels) + cell/Specht modules'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-l52o
+$schema: bean/1.0.0
 title: Formalise Poincaré–Lefschetz duality H²(M̄, ∂M̄) ≅ H₁(M̄) for compact orientable 3-manifolds (prop:poincare-lefschetz-borromean)
 status: todo
 type: task

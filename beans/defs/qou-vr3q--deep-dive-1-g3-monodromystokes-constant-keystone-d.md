@@ -1,5 +1,6 @@
 ---
 # qou-vr3q
+$schema: bean/1.0.0
 title: 'Deep-dive 1: G3 monodromy/Stokes-constant keystone — derive A_ω (odd-face Q_β/Φ_b) as GGM 3d-index integer count'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-eflf
+$schema: bean/1.0.0
 title: Prove or refute the product identity c_8 = c_3 c_4 for the Q_beta coefficients for all b (conj:qbeta-c4-from-c3-c8-product-identity)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-sp1t
+$schema: bean/1.0.0
 title: 'S-polynomial table of the particle words in H3: read the lepton-vertex relation; extend past H3'
 status: todo
 type: task

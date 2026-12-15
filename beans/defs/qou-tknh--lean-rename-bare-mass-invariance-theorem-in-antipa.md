@@ -1,5 +1,6 @@
 ---
 # qou-tknh
+$schema: bean/1.0.0
 title: 'Lean: rename bare_mass_invariance theorem in antiparticle_crossing_reversal.lean'
 status: todo
 type: task

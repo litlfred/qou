@@ -1,5 +1,6 @@
 ---
 # qou-5mbg
+$schema: bean/1.0.0
 title: 'Conjecture conj:ch4-lp-dual-binding: prove the S4-symmetric ordering minimises Phi_1 for CH4'
 status: todo
 type: task

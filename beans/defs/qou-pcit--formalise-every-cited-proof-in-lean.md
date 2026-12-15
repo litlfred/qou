@@ -1,5 +1,6 @@
 ---
 # qou-pcit
+$schema: bean/1.0.0
 title: 'Epic: formalise in Lean every result proved by citation (provedIn)'
 status: in-progress
 type: epic

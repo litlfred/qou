@@ -1,5 +1,6 @@
 ---
 # qou-u977
+$schema: bean/1.0.0
 title: Prove the photon IR zero-mode / Bring mechanism (conj:photon-ir-zero-mode-bring)
 status: todo
 type: task

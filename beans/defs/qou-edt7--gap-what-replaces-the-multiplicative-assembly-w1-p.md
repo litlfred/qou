@@ -1,5 +1,6 @@
 ---
 # qou-edt7
+$schema: bean/1.0.0
 title: 'GAP: what replaces the multiplicative assembly W=1-PROD f — both corpus assemblies miss the 3-body sign, in OPPOSITE directions'
 status: todo
 type: task

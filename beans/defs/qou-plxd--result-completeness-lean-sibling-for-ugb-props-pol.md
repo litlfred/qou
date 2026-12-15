@@ -1,5 +1,6 @@
 ---
 # qou-plxd
+$schema: bean/1.0.0
 title: 'Result-completeness: Lean sibling for UGB prop:s-polynomial-decomposition'
 status: todo
 type: task

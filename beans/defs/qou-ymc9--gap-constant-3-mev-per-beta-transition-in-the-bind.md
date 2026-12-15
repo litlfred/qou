@@ -1,5 +1,6 @@
 ---
 # qou-ymc9
+$schema: bean/1.0.0
 title: 'GAP: constant ~+3 MeV per beta- transition in the binding-difference residual'
 status: todo
 type: task

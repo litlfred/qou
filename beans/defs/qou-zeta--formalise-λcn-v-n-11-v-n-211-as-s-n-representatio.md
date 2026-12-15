@@ -1,5 +1,6 @@
 ---
 # qou-zeta
+$schema: bean/1.0.0
 title: Formalise Λ²(C^n) ≅ V_(n-1,1) ⊕ V_(n-2,1,1) as S_n-representations in Lean (prop:exterior-square-borromean, provedIn fulton-harris1991)
 status: todo
 type: task

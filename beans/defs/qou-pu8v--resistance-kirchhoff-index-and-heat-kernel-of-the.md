@@ -1,5 +1,6 @@
 ---
 # qou-pu8v
+$schema: bean/1.0.0
 title: Resistance, Kirchhoff index and heat kernel of the Bring graph as a remark beside the discrete sunset
 status: completed
 type: task

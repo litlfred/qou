@@ -1,5 +1,6 @@
 ---
 # qou-u5qs
+$schema: bean/1.0.0
 title: gamma-gamma production DERIVES the contiguous strand layout, uniquely — and that is why there is no 3-cell
 status: todo
 type: task

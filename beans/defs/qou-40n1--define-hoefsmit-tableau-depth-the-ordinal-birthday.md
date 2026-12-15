@@ -1,5 +1,6 @@
 ---
 # qou-40n1
+$schema: bean/1.0.0
 title: Define Hoefsmit tableau depth (the ordinal birthday grading of the Jones polynomial) in Lean
 status: todo
 type: task

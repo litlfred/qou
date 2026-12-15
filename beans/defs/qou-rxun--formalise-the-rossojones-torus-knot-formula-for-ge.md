@@ -1,5 +1,6 @@
 ---
 # qou-rxun
+$schema: bean/1.0.0
 title: Formalise the Rosso–Jones torus-knot formula for general r in Lean (prop:rj-canonical-inner-product, provedIn rosso-jones1993)
 status: todo
 type: task
