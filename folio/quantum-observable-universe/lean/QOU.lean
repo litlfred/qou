@@ -3650,6 +3650,7 @@ import QOU.Transcendental.ExpSum.SecondDifference
 import QOU.Transcendental.ExpSum.VanDerCorput
 import QOU.Transcendental.Radial.PositivePart
 import QOU.Transcendental.Radial.RadialBound
+import QOU.Transcendental.Radial.RadialExplicit
 import QOU.Transcendental.Radial.RadialLittleO
 import QOU.Transcendental.Radial.RowBoundary
 import QOU.Transcendental.Radial.RowBox
