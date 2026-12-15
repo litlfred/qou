@@ -1065,6 +1065,8 @@ import QOU.Core.PlacedTetSides
 import QOU.Core.EdgeWedge
 import QOU.Core.EdgeCrossRatio
 import QOU.Core.EdgeCycleDevelop
+import QOU.Core.CuspHolonomy
+import QOU.Core.CuspPrism
 import QOU.Core.GluingPermSign
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.ImQAnchorCarrier
@@ -3168,6 +3170,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep.SectorTiling
 import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep.LocalEdgeTiling
 import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep.ChimneyCrossRatio
 import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep
+import QOU.Transcendental.MassTheory.IdealPoincareCuspStep.CuspParabolic
 import QOU.Transcendental.MassTheory.PlacedIdealTetHalfSpaces
 import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
