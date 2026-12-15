@@ -17,7 +17,10 @@ HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
-sys.path[:0] = [str(NUC), str(COMP)]
+sys.path[:0] = [str(NUC), str(COMP), str(COMP / "substrate")]
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(85)
 
 src = PROD.read_text(encoding="utf-8")
 anchor = "    fcc_pts = build_fcc_shell_ordering(340)\n"
