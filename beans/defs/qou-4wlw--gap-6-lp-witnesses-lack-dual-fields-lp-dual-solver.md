@@ -16,3 +16,7 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+
+## 2026-12-15 — precision drain pass (thread "Probe lattice stiffness and anisotropy")
+Not drained in this pass: the 6/32 validator named here was not found on main under that name (the source audit docs/audits/2026-12-04-gg-derivation-chain-red-team.md is not on main), and scripts/lp-dual-backend-check.py needs scipy, which this container lacks. The next agent should name the validator script in this bean first.

@@ -342,3 +342,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+
+## 2026-12-15 — precision drain pass (thread "Probe lattice stiffness and anisotropy")
+Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites in 574 files set mp.dps below 60 (300 at 50, 190 at 40, 76 at 30, 19 lower), down from 838 / 828. New sites are already blocked: the nonexact-compute ratchet in scripts/strangler-ratchet-diff.py flags mp.dps. Draining the rest is mechanical at the source line, but each producer's witness has to be regenerated with it, and many of those producers run for minutes. So it goes in batches by directory, with their witnesses, not as one sweep. Owner card 2026-12-15 ("Drain the mechanical ones now") covers it.
