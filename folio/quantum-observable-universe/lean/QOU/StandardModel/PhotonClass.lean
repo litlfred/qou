@@ -104,7 +104,6 @@ theorem delta_conj_photon_mem (H : HeckeH3Rel h a b) (c : Colour R) :
   rw [← PhotonGaugeBlindReadout.delta_conj_photon H c]
   exact photonClass_conj_mem H c (photon_mem_photonClass H c) (delta_mem_braidSubgroup H)
 
-omit [Algebra R A] in
 /-- **A cyclic trace takes one value on the photon's class.** -/
 theorem trace_photonClass (H : HeckeH3Rel h a b) (c : Colour R) (τ : A → R)
     (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) {x : A} (hx : x ∈ photonClass H c) :
@@ -135,26 +134,34 @@ def rho0inv : Matrix (Fin 2) (Fin 2) K := !![p, 1; 0, -q]
 /-- `σ₁⁻¹ = σ₁ − (q − q⁻¹)`. -/
 def rho1inv : Matrix (Fin 2) (Fin 2) K := !![-q, 0; 1, p]
 
+/-- The photon in the representation, with the ruled vertex `σ₀σ₁⁻¹`. -/
+def rhoPhoton (c : Colour K) : Matrix (Fin 2) (Fin 2) K :=
+  1 + c.phi0 • rho0 q p + c.phi1 • rho1 q p + c.phi01 • (rho0 q p * rho1inv q p)
+
+/-- The same weights with the mirror vertex `σ₁σ₀⁻¹` written in place of `σ₀σ₁⁻¹`. -/
+def rhoPhotonMirror (c : Colour K) : Matrix (Fin 2) (Fin 2) K :=
+  1 + c.phi0 • rho0 q p + c.phi1 • rho1 q p + c.phi01 • (rho1 q p * rho0inv q p)
+
 variable {q p} (hqp : q * p = 1)
 include hqp
 
 theorem rho0_mul_inv : rho0 q p * rho0inv q p = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho0, rho0inv, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hqp
+    simp [rho0, rho0inv, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
 
 theorem rho1_mul_inv : rho1 q p * rho1inv q p = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho1, rho1inv, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hqp
+    simp [rho1, rho1inv, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
 
 /-- The Hecke relation `σ₀² = (q − q⁻¹)σ₀ + 1`. -/
 theorem rho_quad0 : rho0 q p * rho0 q p = (q - p) • rho0 q p + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho0, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hqp
+    simp [rho0, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
 
 /-- The Hecke relation `σ₁² = (q − q⁻¹)σ₁ + 1`. -/
 theorem rho_quad1 : rho1 q p * rho1 q p = (q - p) • rho1 q p + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho1, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hqp
+    simp [rho1, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
 
 /-- The braid relation `σ₀σ₁σ₀ = σ₁σ₀σ₁`. -/
 theorem rho_braid :
@@ -166,23 +173,12 @@ theorem rho_braid :
   · linear_combination hqp
   · linear_combination (p + q) * hqp
 
-omit hqp in
-/-- The photon in the representation, with the ruled vertex `σ₀σ₁⁻¹`. -/
-def rhoPhoton (c : Colour K) : Matrix (Fin 2) (Fin 2) K :=
-  1 + c.phi0 • rho0 q p + c.phi1 • rho1 q p + c.phi01 • (rho0 q p * rho1inv q p)
-
-omit hqp in
-/-- The same weights with the mirror vertex `σ₁σ₀⁻¹` written in place of `σ₀σ₁⁻¹`. -/
-def rhoPhotonMirror (c : Colour K) : Matrix (Fin 2) (Fin 2) K :=
-  1 + c.phi0 • rho0 q p + c.phi1 • rho1 q p + c.phi01 • (rho1 q p * rho0inv q p)
-
 /-- **The vertex choice moves the determinant:**
 `det γ − det γ_mirror = φ₀₁(φ₀ − φ₁)(q³ − q⁻³)`. -/
 theorem det_photon_sub_det_mirror (c : Colour K) :
     (rhoPhoton q p c).det - (rhoPhotonMirror q p c).det
       = c.phi01 * (c.phi0 - c.phi1) * (q ^ 3 - p ^ 3) := by
-  simp [rhoPhoton, rhoPhotonMirror, rho0, rho1, rho0inv, rho1inv, Matrix.det_fin_two,
-    Matrix.mul_apply, Fin.sum_univ_two]
+  simp [rhoPhoton, rhoPhotonMirror, rho0, rho1, rho0inv, rho1inv, Matrix.det_fin_two]
   linear_combination c.phi01 * (c.phi0 - c.phi1) * (q - p) * hqp
 
 /-- **The vertex choice is not a conjugation:** when `φ₀₁(φ₀ − φ₁)(q³ − q⁻³) ≠ 0`, no unit
@@ -196,7 +192,7 @@ theorem photon_not_isConj_mirror (c : Colour K)
   apply hne
   rw [← det_photon_sub_det_mirror hqp c, ← hu, Matrix.det_mul, Matrix.det_mul,
     mul_comm (Matrix.det (u : Matrix (Fin 2) (Fin 2) K)), mul_assoc, ← Matrix.det_mul,
-    Units.inv_mul, Matrix.det_one, mul_one, sub_self]
+    Units.mul_inv, Matrix.det_one, mul_one, sub_self]
 
 end TwoDim
 
