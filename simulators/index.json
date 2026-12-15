@@ -144,6 +144,35 @@
       "mirrors": []
     },
     {
+      "ref": "sim:bring-branch-point",
+      "title": "Bring's tessellation at a branch point",
+      "page": "simulators/bring_branch_point.html",
+      "block": "folio/quantum-observable-universe/brings-surface/bring-branch-point-sim.ts",
+      "uses": [
+        "rem:brings-smoothness",
+        "def:brings-surface"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The {5,4} tiling centred at an edge midpoint, with the characteristic triangles",
+          "params": {
+            "tri": "1"
+          }
+        }
+      ],
+      "url": "simulators/bring_branch_point.html?tri=1",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/bring_branch_point/bring_branch_point.py"
+      ]
+    },
+    {
       "ref": "sim:brings-surface",
       "title": "Bring's Surface Simulator",
       "page": "simulators/brings_surface.html",
@@ -402,6 +431,35 @@
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
+    },
+    {
+      "ref": "sim:knot-exceptional-divisor",
+      "title": "A knot in the exceptional divisor",
+      "page": "simulators/knot_exceptional_divisor.html",
+      "block": "folio/quantum-observable-universe/brings-surface/knot-exceptional-divisor-sim.ts",
+      "uses": [
+        "sec:approach-to-exceptional-divisor",
+        "def:exceptional-divisor"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The electron word $\\sigma_0^2$: its closure is the Hopf link",
+          "params": {
+            "n": "2"
+          }
+        }
+      ],
+      "url": "simulators/knot_exceptional_divisor.html?n=2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py"
+      ]
     },
     {
       "ref": "sim:knot-periodic-table",
@@ -666,6 +724,36 @@
       "fetches": [],
       "mirrors": [
         "computations/figures/q_parallel_transport/q_parallel_transport.py"
+      ]
+    },
+    {
+      "ref": "sim:q-triangle-orbit",
+      "title": "Orbit of $V = \\sigma_0\\sigma_1^{-1}$ in $H_3(q)$",
+      "page": "simulators/q_triangle_orbit.html",
+      "block": "folio/quantum-observable-universe/braids-and-knots/q-triangle-orbit-sim.ts",
+      "uses": [
+        "prop:pion-half-figure-eight",
+        "rem:figure-eight-reeb-theta-value"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Small multiples at $q = 1, 6/5, 4/3, 3/2$ and $\\theta(q)$",
+          "params": {
+            "qs": "1,6/5,4/3,3/2",
+            "steps": 6
+          }
+        }
+      ],
+      "url": "simulators/q_triangle_orbit.html?qs=1%2C6%2F5%2C4%2F3%2C3%2F2&steps=6",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/q_triangle_orbit/q_triangle_orbit.py"
       ]
     },
     {

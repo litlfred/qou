@@ -245,10 +245,10 @@ theorem categorical_irreducible {C : Type u} [CategoryTheory.Category.{v} C]
     The pointer this docstring carried until 2026-09-07 — "for the
     derivation of self-duality from the variational principle see
     `variational_einstein`" — went to the wrong place.
-    `QOU.variational_einstein` states `ca.gravity = einsteinTensor +
-    stressTensor`, the Einstein equation, and is itself a projection of
-    `HasCategoricalEOM.einstein`; `variational_yang_mills` states the
-    gauge equation of motion.  Neither is the self-duality step.
+    That name stated `ca.gravity = einsteinTensor + stressTensor`, the
+    Einstein equation, as a projection of `HasCategoricalEOM.einstein`
+    (retired 2026-12-15; the field itself is the hypothesis), and
+    `variational_yang_mills` stated the gauge equation of motion.  Neither is the self-duality step.
 
     The derivation the block claims — that every critical point of the
     categorical Yang-Mills functional is an instanton — is the Bogomolny
@@ -404,15 +404,9 @@ structure CategoricalJet (C : Type u) [CategoryTheory.Category.{v} C]
   /-- **Exactness**: `kernelIncl ≫ jetEval = 0`. -/
   exact : kernelIncl ≫ jetEval = 0
 
-/-- Not derived here: this returns the structure field
-    `CategoricalJet.exact` as it is, so the content is carried by that
-    structure argument. A derivation is pending (§3b placeholder). -/
-theorem kernelIncl_exact {C : Type u}
-    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C]
-    (cj : CategoricalJet C) :
-    cj.kernelIncl ≫ cj.jetEval = 0 :=
-  cj.exact
+-- `kernelIncl_exact` restated the hypothesis `CategoricalJet.exact` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch2/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalJet.exact`.
 
 /-- **Proposition (Jet prolongation).**
     LaTeX: `\label{prop:categorical-jet-prolongation}` -/

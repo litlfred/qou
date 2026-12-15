@@ -285,6 +285,7 @@ export default chapter({
         "figure-eight-reeb-rotation-proof",
         "pion-half-figure-eight",
         "pion-half-figure-eight-proof",
+        "q-triangle-orbit-figure",
         "pion-half-figure-eight-phases-remark",
         "outro-braids-and-knots",
       ],
