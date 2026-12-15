@@ -57,6 +57,24 @@
         "reviewed_sha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
         "evidence": "Only change in #15037: two prose link anchors #conj:borromean-diquark-quadrupole-split -> #ident:borromean-diquark-quadrupole-split (theorem banner and item 3), plus the same id in uses[] and the KG node. Statement wording, proof and Lean unchanged; prior pass stands.",
         "notes": "Re-review after PR #15037 (Identification relabel). Reviewer did not author #15037. Diff read from the PR's file list."
+      },
+      {
+        "field_hash": {
+          "md": "f1e76742c9ab",
+          "ts": "8f36e43fbf17",
+          "lean": "f6c594b1561d",
+          "lean_statement": "7dcae90f6f93"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15037",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T21:01:15.668Z",
+        "reviewed_sha": "c2d2299f269eae19063a19d2184e2782c41c0862",
+        "evidence": "Only change in #15037 commit c2d2299f2 for this block: the link text word 'conjecture' became 'identification' in 2 link(s) whose anchor is #ident:borromean-diquark-quadrupole-split. No other word, statement, proof or Lean change; prior pass stands.",
+        "notes": "Second re-review after PR #15037 link-text fix. Reviewer did not author #15037. Checked with git word-diff c9b8857cd..c2d2299f2."
       }
     ]
   }
