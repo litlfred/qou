@@ -1,8 +1,8 @@
 {
   "engine": "clarabel-mpfr-lp",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:45:05.501646+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-15T13:53:31.409189+00:00",
+  "commitSha": "a3e673eba5c5a476f35a42b26e047b86f7519330",
   "assertions": [
     {
       "name": "sdp_bondgraph_degenerate",
@@ -18,7 +18,7 @@
   "computation": "binding-sdp-bondgraph-degenerate",
   "scriptFile": "binding_sdp_bondgraph_degenerate.py",
   "scriptHash": "fdd10ac5d4c6",
-  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
+  "scriptCommitSha": "a3e673eba5c5a476f35a42b26e047b86f7519330",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,6 +28,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
