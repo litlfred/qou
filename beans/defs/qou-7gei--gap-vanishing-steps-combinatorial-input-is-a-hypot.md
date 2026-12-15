@@ -407,3 +407,6 @@ Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread 
 ## Re-check 2026-12-15
 
 Re-checked 2026-12-15 and handed to the Lean foundations work, rank 2 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.
+
+## 2026-12-15: re-check (Lean-gaps drain, thread "Strengthen seven QOU-chapter Lean proofs")
+Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weights) is still blocked on the Hecke layer, by design.
