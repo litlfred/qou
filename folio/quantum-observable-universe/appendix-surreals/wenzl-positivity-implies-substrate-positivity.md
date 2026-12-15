@@ -1,97 +1,21 @@
-**Archimedean specialisation.** The companion conjecture [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb) isolates a single :refterm[aether]{#aether} hypothesis for Euclidean reflection positivity: $C^*$-Frobenius positivity of the QOU Frobenius--Hopf aether at $q = q_0$. This conjecture posits that this hypothesis is **derivable** from Wenzl's positivity criterion for $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ at $q_0 \in \mathbb{R}_{>1}$.
+**Archimedean specialisation.** The conjecture [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb) reduces Euclidean reflection positivity to one input: that the :refterm[aether]{#aether} carries a positive $C^*$-Frobenius structure at real $q$. This proposition supplies that input for the algebra, up to equivalence, under one structural hypothesis.
 
-**Conjecture (Wenzl positivity at $q_0$ implies aether
-$C^*$-Frobenius positivity).** *Wenzl's positivity criterion for the
-representation category $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ at
-$q = q_0 \in \mathbb{R}_{>1}$ — the criterion that picks out unitary
-fusion categories among the q-deformed semisimple ones — implies the
-aether $C^*$-Frobenius positivity axiom of*
-[Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb).
-*Equivalently, the Müger $C^*$-norm on the
-[Frobenius–Hopf aether](#def:frobenius-hopf-aether)
-$A$ at $q_0$, induced by the categorical trace of $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$,
-makes the antipode-twisted :refterm[Frobenius pairing]{#frobenius-pairing} $\langle\theta(\cdot),
-\cdot\rangle_F$ positive-definite on the positive-time Reeb half.*
+Fix $q \in \mathbb{R}_{>0}$ and let $\mathbf{C}_q = \mathrm{Rep}\,\mathrm{SU}_q(2)$ be the category of finite-dimensional unitary representations of Woronowicz's compact quantum group \cite{woronowicz1988}, for $0 < q \le 1$, and of $\mathrm{SU}_{q^{-1}}(2)$ for $q > 1$. It is a rigid $C^*$-tensor category with simple tensor unit, and as a $\mathbb{C}$-linear tensor category it is $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$; this is the unitary structure that Wenzl's criterion \cite{wenzl1988} provides on the whole real positive range.
 
-Here $\theta$ is the Reeb reflection (the antipodal
-$\mathbb{Z}_2 \subset U(1)$ of
-[Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb))
-and $\langle\cdot,\cdot\rangle_F$ the Frobenius form of $A$.
+An algebra $(X, m, \iota)$ in $\mathbf{C}_q$ is **haploid** if $\mathrm{Hom}(\mathbf{1}, X) = \mathbb{C}\,\iota$. A **Q-system** is an algebra whose multiplication satisfies $m\,m^* = \gamma\,\mathrm{id}_X$ for a scalar $\gamma > 0$; it is then a $C^*$-Frobenius algebra, with comultiplication $m^*$ and counit $\iota^*$.
 
-## The natural follow-up
+**Proposition.** *Let $(A, \mu, \eta, \Delta, \varepsilon, S)$ be a [Frobenius--Hopf aether](#def:frobenius-hopf-aether) in $\mathbf{C}_q$, $q \in \mathbb{R}_{>0}$, whose underlying algebra $(A, \mu, \eta)$ is haploid. Then there is a strictly positive isomorphism $T \in \mathrm{End}(A)$ such that*
 
-The OS-reflection-positivity conjecture [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb) leaves the aether $C^*$-Frobenius positivity axiom as the sole genuinely new input. That axiom has three free parameters:
+```tex
+\[
+  A_T = \bigl(A,\; T^{-1}\mu\,(T \otimes T),\; T^{-1}\eta\bigr)
+\]
+```
 
-1. **Choice of $C^*$-norm** on $A$ at $q_0$. The aether algebra
-   $A$ at $q_0 \in \mathbb{R}_{>1}$ admits several candidate
-   $C^*$-completions:
-   - the universal $C^*$-norm of $A$ as a $*$-algebra;
-   - the GNS norm with respect to the Frobenius pairing;
-   - the Müger norm built from the categorical trace of the ambient
-     tensor category.
-2. **Positivity of the antipode-twisted pairing** in the chosen norm.
-3. **Compatibility with the antipode $S$.**
+*is a normalised, standard Q-system, and $T^{-1}$ is an algebra isomorphism from $(A, \mu, \eta)$ to $A_T$. In particular $A_T$ is a $C^*$-Frobenius algebra: its comultiplication is $\mu_T^*$, its counit is $\eta_T^*$, and its pairing $e = \eta_T^*\,\mu_T$ has coevaluation $e^* = \mu_T^*\,\eta_T$, a standard solution of the conjugate equations.*
 
-The Müger norm has properties (2) and (3) *by construction* for
-*any* unitary $C^*$-tensor category $\mathbf{C}$ in the BKLR sense
-(Müger 2003, Bischoff–Kawahigashi–Longo–Rehren). The only open
-question is therefore whether $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$
-at $q_0 \in \mathbb{R}_{>1}$ is unitary as a $C^*$-tensor category.
-That is exactly the content of Wenzl's positivity criterion.
+*Proof.* Haploidy gives $\mathrm{Hom}(\mathbf{1}, A) = \mathbb{C}\,\eta$, and the adjoint $f \mapsto f^*$ is an antilinear bijection $\mathrm{Hom}(A, \mathbf{1}) \to \mathrm{Hom}(\mathbf{1}, A)$, so $\mathrm{Hom}(A, \mathbf{1})$ is one-dimensional too. Let $\epsilon_A$ be its element with $\epsilon_A\,\eta = \mathrm{id}_{\mathbf{1}}$. The aether's Frobenius form is then $\lambda = c\,\epsilon_A$ for a scalar $c$, and $c \ne 0$ because the pairing $\lambda\,\mu$ is non-degenerate (axiom 4 of the [Frobenius--Hopf aether](#def:frobenius-hopf-aether)). Rescaling the coevaluation of axiom 4 by $c$ gives a coevaluation for $\epsilon_A\,\mu$ satisfying both snake identities. That is the definition of a rigid haploid algebra \cite[Definition 2.14]{carpi-gaudio-giorgetti-hillier2023}. A haploid rigid algebra in a $C^*$-tensor category with simple unit is equivalent to a Q-system $A_T$ for a strictly positive $T$, which can be taken normalised and is standard in either case \cite[Theorem 3.2]{carpi-gaudio-giorgetti-hillier2023}. A Q-system is $C^*$-Frobenius by definition, and its pairing and coevaluation are adjoint to each other \cite[Remark 2.15]{carpi-gaudio-giorgetti-hillier2023}; standardness is part of Theorem 3.2. $\square$
 
-## Wenzl's criterion (recall)
+**What this does not give.** The proposition changes the algebra by $T$; it does not say that the aether's own comultiplication $\Delta$, counit $\varepsilon$ or antipode $S$ are the Q-system ones. Two inputs of the reflection-positivity conjecture therefore stay open. First, haploidy of the aether at $q_0$ is a hypothesis here, not a result. Second, the positive form above is not yet identified with the Reeb-reflection form $\langle \theta(\cdot), \cdot \rangle_F$ of [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb). Without haploidy the conclusion can fail: \cite[Example 3.11]{carpi-gaudio-giorgetti-hillier2023} gives a non-haploid Frobenius algebra equivalent to no Q-system, and \cite[Example 3.12]{carpi-gaudio-giorgetti-hillier2023} shows that haploidy alone does not give rigidity. Giorgetti--Yuan--Zhao prove that separable algebras in multitensor $C^*$-categories are unitarizable \cite{giorgetti-yuan-zhao2024}; whether their hypotheses cover $\mathbf{C}_q$, which would replace haploidy by separability, is not settled here.
 
-Wenzl proved (\cite{wenzl1988}, \cite{wenzl1990}, with the
-$\mathrm{SU}(N)$ generalisation by Wenzl and the
-$\mathfrak{sl}_n$-equivariant version by Kazhdan–Wenzl
-\cite{kazhdanwenzl1993}): the representation category
-$\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ admits a unitary structure
-(positive $C^*$-trace + positive inner product on each Hom space)
-iff $q$ lies in either:
-
-- $\{q = e^{i\pi / N} : N \geq 3\}$ (the roots-of-unity range
-  yielding the modular tensor categories at level $N - 2$); or
-- $\{q \in \mathbb{R}_{>0}\}$ (the real positive range, in
-  particular $q_0 \approx 1.10998$).
-
-The criterion is sharp: outside these two regions, the categorical
-trace fails to be positive, and no $C^*$-completion of the underlying
-algebra makes $\mathrm{Rep}$ a $C^*$-tensor category.
-
-The QOU aether parameter $q_0 \approx 1.10998$ lies in the second
-region (real positive). Wenzl's criterion therefore applies, and
-$\mathrm{Rep}(U_{q_0}(\mathfrak{sl}_2))$ is unitary. By the standard
-Müger / BKLR theory, *every* Frobenius algebra in a unitary
-$C^*$-tensor category is automatically a positive Frobenius algebra
-(in the sense of the aether axiom of
-[Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb)).
-
-## The conjecture's actual claim
-
-The conjecture is therefore the **identification step** between two
-positivity notions:
-
-(a) Wenzl-positivity of $\mathrm{Rep}(U_{q_0}(\mathfrak{sl}_2))$ as
-    a $C^*$-tensor category — established.
-(b) Aether $C^*$-Frobenius positivity of $(A, \mu, \eta, \Delta,
-    \varepsilon)$ as a Frobenius algebra in
-    $\mathrm{Rep}(U_{q_0}(\mathfrak{sl}_2))$ — needed by
-    [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb).
-
-(a) is a theorem; (b) is the aether axiom, so the conjecture is
-exactly the claim that (a) implies (b) via the categorical
-Frobenius–algebra theory of Müger / BKLR.
-## Structural role
-
-If this conjecture holds, Euclidean reflection positivity of the categorical Frobenius pairing at $q_0$ follows from:
-
-- [Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\mathrm{Aut}(\mathbb{P}(V))$](#conj:reeb-u1-chart-swap) — chart-swap $U(1)$ is the Reeb $U(1)$;
-- Wenzl positivity at $q_0 \in \mathbb{R}_{>1}$ \cite{wenzl1988};
-- Müger / BKLR positive-Frobenius theory;
-- This bridge conjecture identifying the induced $C^*$-Frobenius structure on $A$.
-
-Unitarity is compatible with $q = q_0$, but it does not single
-$q_0$ out. Wenzl's unitarity range is the whole real positive line,
-so every $q \in \mathbb{R}_{>0}$ satisfies it equally. The value of
-$q_0$ is fixed by the weak-modulus aether calibration, not by unitarity.
-
+Unitarity does not single out a value of $q$: every $q \in \mathbb{R}_{>0}$ satisfies Wenzl's criterion equally, and $q_0$ is fixed elsewhere by the aether calibration.
