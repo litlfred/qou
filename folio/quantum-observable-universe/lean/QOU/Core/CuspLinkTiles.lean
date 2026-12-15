@@ -23,7 +23,9 @@ tiled by triangles, one for every cusp walk:
 
 Proved here: an odd vertex map reverses the shared edge (`linkEdge_odd`); a tile is the
 triangle on any of its edges and the opposite corner (`linkTile_eq_edge`); a face crossing
-keeps the face's vertices (`linkVertex_cross`); `linkRel` is symmetric (`linkRel_symm`); the closed walks act on the tile
+keeps the face's vertices (`linkVertex_cross`) and can be undone (`linkCross_back`), so the tile across a face is the triangle on
+the reversed edge (`linkTile_cross_eq`) and misses the points strictly inside that side of
+the old tile (`not_mem_linkTile_cross`); `linkRel` is symmetric (`linkRel_symm`); the closed walks act on the tile
 indices by left multiplication (`linkIdxSMul`, `linkIdx_one_smul`, `linkIdx_mul_smul`); and the
 action moves each vertex by the conjugate holonomy (`linkVertex_smul`), so a translation
 of the plane carries tiles to tiles (`mem_linkTile_translate`). Ring arithmetic only.
@@ -89,6 +91,20 @@ theorem linkTile_eq_edge (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1
   fin_cases m <;> fin_cases k <;> simp at hk <;>
     simp [linkEdge, linkCorners] <;> first | rfl | exact tri_rotate _ _ _ | exact (tri_rotate _ _ _).symm
 
+/-- The open tile `j`. -/
+noncomputable def linkTileInt (j : LinkIdx G pair c₀) : Set ℂ :=
+  triInt (linkVertex W g₀ j (linkCorners j.1.1.2).1)
+    (linkVertex W g₀ j (linkCorners j.1.1.2).2.1) (linkVertex W g₀ j (linkCorners j.1.1.2).2.2)
+
+theorem linkTileInt_eq_edge (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1.2) :
+    linkTileInt W g₀ j = triInt (linkVertex W g₀ j (linkEdge j.1.1.2 k).1)
+      (linkVertex W g₀ j (linkEdge j.1.1.2 k).2) (linkVertex W g₀ j k) := by
+  unfold linkTileInt
+  generalize j.1.1.2 = m at hk ⊢
+  fin_cases m <;> fin_cases k <;> simp at hk <;>
+    simp [linkEdge, linkCorners] <;>
+      first | rfl | exact triInt_rotate _ _ _ | exact (triInt_rotate _ _ _).symm
+
 /-- The tile across the face `k` of the tile `j`. -/
 def linkCross (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1.2) : LinkIdx G pair c₀ :=
   ⟨(((G.partner j.1.1.1 k).1, G.perm j.1.1.1 k j.1.1.2), j.1.2 * (pair j.1.1.1 k)⁻¹),
@@ -102,6 +118,69 @@ theorem linkVertex_cross (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1
       d • W ((G.partner j.1.1.1 k).1, G.perm j.1.1.1 k x)) :
     linkVertex W g₀ (linkCross j k hk) (G.perm j.1.1.1 k x) = linkVertex W g₀ j x :=
   shadow_step g₀ j.1.2 (pair j.1.1.1 k) hd hp
+
+/-- **The tile across a face, seen from the shared edge.** Across the face `k` of `j`, whose
+edge in the link is `(x, y) = linkEdge m k`, the neighbouring tile is the triangle
+`y x c'`: the same two vertices in the opposite order, and its own third vertex. -/
+theorem linkTile_cross_eq (hwf : G.WellFormed) (j : LinkIdx G pair c₀) (k : Fin 4)
+    (hk : k ≠ j.1.1.2)
+    (hpv : ∀ x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair j.1.1.1 k) (W (j.1.1.1, x)) =
+      d • W ((G.partner j.1.1.1 k).1, G.perm j.1.1.1 k x)) :
+    linkTile W g₀ (linkCross j k hk) =
+      tri (linkVertex W g₀ j (linkEdge j.1.1.2 k).2) (linkVertex W g₀ j (linkEdge j.1.1.2 k).1)
+        (linkVertex W g₀ (linkCross j k hk) (G.perm j.1.1.1 k k)) := by
+  obtain ⟨-, -, -, hinv, hodd⟩ := hwf
+  have hinj : Function.Injective (G.perm j.1.1.1 k) := fun a b h => by
+    rw [← hinv j.1.1.1 k a, ← hinv j.1.1.1 k b, h]
+  have hk' : G.perm j.1.1.1 k k ≠ (linkCross j k hk).1.1.2 := fun h => hk (hinj h)
+  rw [linkTile_eq_edge W g₀ (linkCross j k hk) (G.perm j.1.1.1 k k) hk']
+  have hm : (linkCross j k hk).1.1.2 = G.perm j.1.1.1 k j.1.1.2 := rfl
+  rw [hm, linkEdge_odd _ hinj (hodd j.1.1.1 k) j.1.1.2 k hk.symm]
+  obtain ⟨-, -, h1k, h2k, -⟩ := linkEdge_ne j.1.1.2 k hk.symm
+  obtain ⟨d₁, hd₁, hp₁⟩ := hpv _ h1k
+  obtain ⟨d₂, hd₂, hp₂⟩ := hpv _ h2k
+  rw [linkVertex_cross W g₀ j k hk _ hd₁ hp₁, linkVertex_cross W g₀ j k hk _ hd₂ hp₂]
+
+/-- **A point strictly inside a side of a tile is not in the tile across that side.** -/
+theorem not_mem_linkTile_cross (hwf : G.WellFormed) (j : LinkIdx G pair c₀) (k : Fin 4)
+    (hk : k ≠ j.1.1.2)
+    (hpv : ∀ x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair j.1.1.1 k) (W (j.1.1.1, x)) =
+      d • W ((G.partner j.1.1.1 k).1, G.perm j.1.1.1 k x)) {z : ℂ}
+    (hz : 0 < cross (linkVertex W g₀ j (linkEdge j.1.1.2 k).2 -
+      linkVertex W g₀ j (linkEdge j.1.1.2 k).1) (z - linkVertex W g₀ j (linkEdge j.1.1.2 k).1)) :
+    z ∉ linkTile W g₀ (linkCross j k hk) := by
+  rw [linkTile_cross_eq W g₀ hwf j k hk hpv]
+  intro h
+  have h1 := h.1
+  set P := linkVertex W g₀ j (linkEdge j.1.1.2 k).1
+  set Q := linkVertex W g₀ j (linkEdge j.1.1.2 k).2
+  have e : cross (P - Q) (z - Q) = -cross (Q - P) (z - P) := by
+    simp only [cross, Complex.sub_re, Complex.sub_im]; ring
+  rw [e] at h1
+  linarith
+
+/-- **Crossing back.** The tile across the partner face of the tile across `k` is `j`. -/
+theorem linkCross_back (hwf : G.WellFormed)
+    (hpp : ∀ i k, pair (G.partner i k).1 (G.partner i k).2 = (pair i k)⁻¹)
+    (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1.2)
+    (hk' : (G.partner j.1.1.1 k).2 ≠ (linkCross j k hk).1.1.2) :
+    linkCross (linkCross j k hk) (G.partner j.1.1.1 k).2 hk' = j := by
+  obtain ⟨-, hpi, -, hinv, -⟩ := hwf
+  apply Subtype.ext
+  obtain ⟨⟨⟨i, m⟩, h⟩, hr⟩ := j
+  simp only [linkCross]
+  have e := hpi i k
+  have e2 : G.perm (G.partner i k).1 (G.partner i k).2 (G.perm i k m) = m := hinv i k m
+  rw [hpp, inv_inv, mul_assoc, inv_mul_cancel, mul_one, e2, e]
+
+/-- A predicate that a relation's steps respect is respected by the equivalence it generates. -/
+theorem eqvGen_iff_of_step {α : Type*} {r : α → α → Prop} {P : α → Prop}
+    (h : ∀ a b, r a b → (P a ↔ P b)) {a b : α} (hab : Relation.EqvGen r a b) : P a ↔ P b := by
+  induction hab with
+  | rel a b hr => exact h a b hr
+  | refl => exact Iff.rfl
+  | symm _ _ _ ih => exact ih.symm
+  | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
 /-- One face crossing between two tiles that both contain `y`. -/
 def linkStep (y : ℂ) (j j' : LinkIdx G pair c₀) : Prop :=
@@ -150,5 +229,43 @@ theorem mem_linkTile_translate (j j' : LinkIdx G pair c₀) (d : ℂ) (hc : j'.1
   obtain ⟨h1, h2, h3⟩ := hne j.1.1.2
   simp only [linkTile, hc, hv _ h1, hv _ h2, hv _ h3]
   exact mem_tri_translate _ _ _ _ _
+
+/-- **An isolated tile is glued only to itself**: if no face crossing at `y` starts or ends
+at `j`, then `j` is glued at `y` to `j` alone. -/
+theorem linkRel_eq_of_isolated (y : ℂ) (j : LinkIdx G pair c₀)
+    (hiso : ∀ a b, linkStep W g₀ y a b → a ≠ j ∧ b ≠ j) {k' : LinkIdx G pair c₀}
+    (h : linkRel W g₀ y j k') : k' = j :=
+  ((eqvGen_iff_of_step (P := fun x => x = j)
+    (fun a b hab => ⟨fun ha => absurd ha (hiso a b hab).1, fun hb => absurd hb (hiso a b hab).2⟩)
+    h).mp rfl)
+
+/-- **No face crossing at an inner point of a tile.** -/
+theorem linkStep_isolated_of_mem_int (hwf : G.WellFormed)
+    (hpp : ∀ i k, pair (G.partner i k).1 (G.partner i k).2 = (pair i k)⁻¹)
+    (hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, x)) =
+      d • W ((G.partner i k).1, G.perm i k x))
+    (j : LinkIdx G pair c₀) {y : ℂ} (hy : y ∈ linkTileInt W g₀ j) :
+    ∀ a b, linkStep W g₀ y a b → a ≠ j ∧ b ≠ j := by
+  -- the tile across any face of `j` misses `y`
+  have hout : ∀ k (hk : k ≠ j.1.1.2), y ∉ linkTile W g₀ (linkCross j k hk) := by
+    intro k hk
+    apply not_mem_linkTile_cross W g₀ hwf j k hk (hpv j.1.1.1 k)
+    rw [linkTileInt_eq_edge W g₀ j k hk] at hy
+    exact hy.1
+  rintro a b ⟨hya, hyb, k, hk, rfl⟩
+  refine ⟨?_, ?_⟩
+  · rintro rfl
+    exact hout k hk hyb
+  · intro hb
+    have hwf' := hwf
+    obtain ⟨-, -, hopp, hinv, -⟩ := hwf'
+    have hinj : Function.Injective (G.perm a.1.1.1 k) := fun x z h => by
+      rw [← hinv a.1.1.1 k x, ← hinv a.1.1.1 k z, h]
+    have hk' : (G.partner a.1.1.1 k).2 ≠ (linkCross a k hk).1.1.2 := by
+      rw [← hopp]; exact fun h => hk (hinj h)
+    have hback := linkCross_back hwf hpp a k hk hk'
+    subst hb
+    rw [← hback] at hya
+    exact hout _ _ hya
 
 end QOU.Core.CuspLinkTiles

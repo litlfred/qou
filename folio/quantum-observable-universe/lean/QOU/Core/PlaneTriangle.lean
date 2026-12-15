@@ -16,7 +16,8 @@ The closed triangle on the left of `a → b → c` is the set where the three si
 * `side_sum`, `mem_tri_cases`: the side functions add up to the orientation, and a point of a
   positively oriented triangle is inside it, inside exactly one side, or a vertex
   (`eq_zero_of_cross_eq_zero`: two non-parallel lines meet once).
-* `tri_rotate`: a cyclic rotation of the vertices gives the same triangle.
+* `tri_rotate`, `triInt_rotate`: a cyclic rotation of the vertices gives the same closed and
+  open (`triInt`) triangle.
 * `mem_tri_translate`: translating the three vertices and the point by the same `d` does not
   change membership.
 
@@ -63,6 +64,18 @@ theorem tri_rotate (a b c : ℂ) : tri a b c = tri b c a := by
   ext z
   simp only [tri, Set.mem_setOf_eq]
   tauto
+
+/-- The open triangle: all three side functions positive. -/
+def triInt (a b c : ℂ) : Set ℂ :=
+  {z | 0 < cross (b - a) (z - a) ∧ 0 < cross (c - b) (z - b) ∧ 0 < cross (a - c) (z - c)}
+
+theorem triInt_rotate (a b c : ℂ) : triInt a b c = triInt b c a := by
+  ext z
+  simp only [triInt, Set.mem_setOf_eq]
+  tauto
+
+theorem triInt_subset (a b c : ℂ) : triInt a b c ⊆ tri a b c :=
+  fun _ h => ⟨h.1.le, h.2.1.le, h.2.2.le⟩
 
 /-- **Translation keeps a triangle.** -/
 theorem mem_tri_translate (a b c z d : ℂ) :
