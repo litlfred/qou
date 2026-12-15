@@ -137,7 +137,7 @@ WITNESS_OUT = HERE / "bring-cubic-monodromy-probe.witness.json"
 # 50 significant digits: the branch points are separated by ~1.2e-1 and
 # the closest approach of a transported root to its neighbour is ~1e-2,
 # so this is ~48 digits of headroom on every comparison the run makes.
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # Continuation resolution. The guard below reports the worst
 # (step displacement) / (root separation) ratio actually attained; if

@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str((HERE / ".." / ".." / "tools" / "qou-substrate" / "python").resolve()))
 from qou_substrate.constants import Q_50_DIGIT_STR  # proton-pin q₀, 50-digit string  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q0 = mp.mpf(Q_50_DIGIT_STR)
 h = q0 - 1 / q0
 h2 = h ** 2
