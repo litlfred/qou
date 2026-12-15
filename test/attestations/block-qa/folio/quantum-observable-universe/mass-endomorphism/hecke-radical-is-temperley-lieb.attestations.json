@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/hecke-radical-is-temperley-lieb",
-    "path": "folio/quantum-observable-universe/mass-theory/hecke-radical-is-temperley-lieb"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-temperley-lieb",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-temperley-lieb"
   },
   "criteria": {
     "trap-negation-contrast": [
