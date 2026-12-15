@@ -201,3 +201,20 @@ with S_same = Σ_{j≠0, Δz even} s₀s_j g(r_j), S_cross = Σ_{Δz odd} s₀s_
 **Pass:** P1 and P2 hold. Then arm WXT = WX plus a_T·(N − Z)²/A in the symmetry term is scored against the addendum 4
 bar, and D2 is rerun on it. **Fail:** P1 or P2 fails, which is recorded as a negative for the tensor route at this
 strength reading.
+
+## Addendum 7: every bulk piece derived (arms WXL, WXFL), owner 18:40Z "keep exploring optios", pushed before it runs
+
+Arm L1 of `bulk_terms_site_geometry` (§18) derived the virial half as the Hartree–Fock exchange of a central (Wigner,
+x₀ = 0) contact force: c_pot = (1/3)(a_vol + (9/5)a_kin), with shape D(D+4)/A. That turns the last reading of the
+symmetry potential half into "derived under the Wigner-force reading". Here it is combined with the derived bulk:
+* **WXL** = WX plus L1's virial half, with c_pot evaluated at the derived a_vol∞ = 15.379, which gives 13.01 MeV.
+* **WXFL** = WXL plus F1's kinetic softening (κ_k = 1.5974900).
+Volume, surface, Coulomb and both symmetry halves are then all derived. The D(D+4) shape and the Wigner reading stay
+flagged. D2 is rerun on both.
+
+**Predictions.**
+* c_pot = 13.01 MeV, 0.13 below a_kin. The symmetry step weakens by about 1 %, so the D2 heavy valley shift stays in
+  [−2.5, −1], and the step residual moves by under 0.3 MeV from WX or WXF.
+* The binding median is within ±0.2 points of WX (0.51 %) or WXF (0.70 %).
+* **Pass (the "fully derived" bar):** the binding median is below 1 % and every signed band is within ±15 MeV, for
+  at least one of the two arms.
