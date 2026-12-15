@@ -94,6 +94,23 @@
         "reviewed_at": "2026-12-14T21:14:52.009Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (proof line 11): the closing Lean sentence naming photon_depth_lower_bound and depth_lower_bound moved to .ts. The proof steps (monotone filtration, F_1 in C_2, F_k in C_2k, hence k >= ceil(N/2)) are unchanged and are the steps of depth_lower_bound in lean/QOU/StandardModel/PhotonStoppingDepth.lean. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "5a33a2abc079",
+          "ts": "e25c8470bc64",
+          "lean": "c192da759fce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14693",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:19:56.835Z",
+        "reviewed_sha": "cfa8b4375a896be11510c2b164f8dcffe0ac6276",
+        "evidence": "Only change: the sentence pointing to the sharper upper bound now cites prop:photon-stopping-depth-upper-bound (proved, Lean photonSpace_pow_eq_top) instead of the retired remark. Statement, hypotheses (the Iwahori-Matsumoto filtration facts, cited) and proof are unchanged and still match photon_depth_lower_bound (sibling .lean): multiplicative monotone C, 1 in C0, F1 <= C2, x notin C(N-1) give ceil(N/2) <= k whenever x in F1^k or F1^k = top. The retired remark was recycled (fsh-guts-deletion-guard OK).",
+        "notes": "Independent review, PR #14693 head cfa8b4375a896be11510c2b164f8dcffe0ac6276."
       }
     ]
   }
