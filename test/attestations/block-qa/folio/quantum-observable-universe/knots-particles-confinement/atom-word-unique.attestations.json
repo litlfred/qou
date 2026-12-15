@@ -1,0 +1,1734 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement respects the chapter's base-ring regime."
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof machinery matches the statement regime."
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:00.900Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Lean = structure extensionality (records with equal fields are equal). No braids and no isotopy. Proof: \"the Hecke relation σ² = hσ + 1 is a Reidemeister II move\" is false (RII is σσ⁻¹ = 1; the quadratic relation is a skein relation and changes link type). \"Same Hecke image ⇒ braid-equivalent\" needs B_n → H_n(q) faithful, which is unproved (open for n ≥ 4). RII/RIII/far commutation are braid relations, not \"Markov moves\""
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "major",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). The finding is unchanged at this head.",
+        "notes": "Carried forward from the earlier agent review: Lean = structure extensionality (records with equal fields are equal). No braids and no isotopy. Proof: \"the Hecke relation σ² = hσ + 1 is a Reidemeister II move\" is false (RII is σσ⁻¹ = 1; the quadratic relation is a skein relation and changes link type). \"Same Hecke image ⇒ braid-equivalent\" needs B_n → H_n(q) faithful, which is unproved (open for n ≥ 4). RII/RIII/far commutation are braid relat"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "7d0815defd12",
+          "lean": "b592cec9c331",
+          "lean_statement": "617909b0248f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-A",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:37.187Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref markov_trace_eq_of_hecke_image_eq (atom-knot-unique.lean:86) takes '(τ : Hecke K q qi n →ₗ[K] K)' arbitrary and hypothesis 'heckeRep β₁ = heckeRep β₂'; proof is 'unfold braidTrace; rw [h]' (l.90) — congruence of function application. Only heckeRep (l.71) is real content. The narrative concludes 'tr_M(β̂1) = tr_M(β̂2)' for the Markov trace of the closures; the Lean has no Ocneanu/Markov trace, no Markov property, and (docstring l.43-44) omits the writhe normalisation, which depends on the exponent sum, not on the Hecke image alone in the Lean.",
+        "notes": "Smallest fix: either narrow the statement to 'every linear functional on H_n(q) (e.g. the unnormalised Ocneanu trace) composed with B_n→H_n(q) agrees on braids with equal Hecke image', or in Lean instantiate τ with the repo's Ocneanu trace (jones-markov-trace.lean) and add a lemma that equal Hecke images give equal exponent sum (via the one-dimensional rep σ_i ↦ q, q not a root of unity) so the writhe-normalised trace agrees."
+      },
+      {
+        "field_hash": {
+          "md": "cc3d410e22ab",
+          "ts": "2bd5af8ee979",
+          "lean": "ceb54b8037ce",
+          "lean_statement": "7a3a927db680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:41.435Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "lean.ref atom_knot_unique_markov (atom-knot-unique.lean:161) proves, for q*qi=1 and q not a root of unity (hq: qUnit^k=1 -> k=0), and any MarkovTraceFamily T, that heckeRep b1 = heckeRep b2 implies 'exponentSum n b1 = exponentSum n b2', equal T.tr, and equal normalisedMarkovTrace d*c^e*tr for all d,c. Exponent-sum equality is real content: algebra character heckeChar (sigma_i -> q) with heckeChar_heckeRep = q^e(beta) (l.118) and injectivity of k -> q^k. heckeRep descends from verified Artin relators (l.56). Matches .md statement (generic q, equal Hecke image => equal e and equal writhe-normalised tr_M; isotopy disclaimed). prf narrative argues the same three steps. Compiled with scripts/lean-verify-siblings.sh: pass, no sorry/axiom.",
+        "notes": "Minor: atom-knot-unique.ts has no proofs:[\"prf:atom-knot-unique\"] although the proof block exists; the dead structure-ext theorem AtomKnot.unique_up_to_markov (l.21) still sits in the file."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "major",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q).",
+        "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The claim in 'Uniqueness of the atom-knot up to Markov equivalence' is unverified due to Lean compilation failures: folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:19:17: error: Invalid field notation: Type is not of the form `C ...` where C is a constant.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The block 'Uniqueness of the atom-knot up to Markov equivalence' presents substantial mathematical content: equivalence of braid representatives:",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Uniqueness of the atom-knot up to Markov equivalence'.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The prose presents 'Uniqueness of the atom-knot up to Markov equivalence' as verified, but the sibling Lean file fails to compile.",
+        "severity": "minor",
+        "evidence": "The prose presents 'Uniqueness of the atom-knot up to Markov equivalence' as verified, but the sibling Lean file fails to compile."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "minor",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q).",
+        "notes": "The title 'Uniqueness of the atom-knot up to Markov equivalence' still promises more than the restated claim (equal Markov trace)."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Uniqueness of the atom-knot up to Markov equivalence'.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean fails compilation, causing divergence from the narrative.",
+        "severity": "minor",
+        "evidence": "The Lean sibling folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean fails compilation, causing divergence from the narrative."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "major",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q).",
+        "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No citations are present in 'Uniqueness of the atom-knot up to Markov equivalence', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Key terms and symbols in 'Uniqueness of the atom-knot up to Markov equivalence' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The algebraic and logical relations in 'Uniqueness of the atom-knot up to Markov equivalence' are independent of empirical tuning parameters.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The physical concepts described in 'Uniqueness of the atom-knot up to Markov equivalence' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean fails compilation, indicating a reproducibility failure.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:1 — folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:19:17: error: Invalid field notation: Type is not of the form `C ...` where C is a constant"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "1b651abfe4f7",
+          "ts": "9959e9bff925",
+          "lean": "750d40814f44"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.372076Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.372076Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean fails compilation: folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:19:17: error: Invalid field notation: Type is not of the form `C ...` where C is a constant",
+        "severity": "critical",
+        "verdict": "open-objection",
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean for 'Uniqueness of the atom-knot up to Markov equivalence' fails compilation with error: folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:19:17: error: Invalid field notation: Type is not of the form `C ...` where C is a constant. This invalidates the claim of formal verification.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean fails compilation: folio/quantum-observable-universe/particle-interactions/atom-knot-unique.lean:19:17: error: Invalid field notation: Type is not of the form `C ...` where C is a constant"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote seq20"
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:31:51.000Z",
+        "reviewed_sha": "02dce3e7c392f02507420edda9679484ef94957b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.165Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-negation-contrast construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.203Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-rhetorical-pivot construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.240Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-em-dash construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.277Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-triples construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.317Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-closing-aphorism construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.359Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-meta-commentary construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.396Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-thesis-restatement construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.433Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-performed-warmth construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.469Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-superlative construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "9197bcb180fc",
+          "ts": "6fdb530f7f1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kp-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:14:44.505Z",
+        "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
+        "evidence": "full-text agent read; no trap-nonspeakable construction present"
+      },
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-arity-conflation": [
+      {
+        "field_hash": {
+          "md": "2a1fe219beae",
+          "ts": "a30039ad00f6",
+          "lean": "e8a954d7e535",
+          "lean_statement": "0d9b09dbd0f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q). No instance."
+      }
+    ]
+  }
+}

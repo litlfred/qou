@@ -5,7 +5,7 @@ Uses:
     (f64 path: ~10s for ⁴He H_12; MPFR-50dps path: ~15min)
   - mpmath-direct y_λ(q_0) via wedderburn_jones_markov.y_lambda_at
     (sub-second for n=18; cached for n ≤ 21)
-  - IsotopeRecord schema for per-atom knot-operator catalogue
+  - IsotopeRecord schema for per-atom word-operator catalogue
 
 For each atom in the user-provided list:
   1. Build IsotopeRecord with knot-operator catalogue + braid word.

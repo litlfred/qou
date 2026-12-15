@@ -571,7 +571,7 @@ def main():
             "(N_v open). All canonical, no fits beyond the 4 structural inputs. "
             "p ≠ n via μ_d ≠ μ_u (Δ = μ_d − μ_u captures n-p splitting exactly)."
         )
-        .set_content_block("prop:atom-knot-mass-derivation")
+        .set_content_block("prop:atom-word-mass-derivation")
         .add_parameter("q_0", Q_0)
         .add_parameter("q_0_err", Q_0_ERR)
         .add_parameter("m_e_MeV", M_E_MEV)

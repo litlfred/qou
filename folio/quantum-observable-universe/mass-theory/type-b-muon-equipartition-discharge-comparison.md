@@ -6,7 +6,7 @@ $$
 \delta k(q_0) = -\frac{1}{3}\,\mathrm{tr}_{M,4}(P_1)\,(8 G) \approx {{ qou.computations.probes.muon-type-b-discharge-verify.data.proton_pinned_muon_discharge_85dps.delta_k_at_q0_85dps | precision: 7 }}, \qquad 12 - \delta k(q_0) \approx {{ qou.computations.probes.muon-type-b-discharge-verify.data.proton_pinned_muon_discharge_85dps.twelve_minus_delta_k_at_q0_85dps | precision: 10 }}.
 $$
 
-## Proton-calibrated $m_\mu$ uncertainty propagation and downstream $Q = 2/3$ Koide $m_\tau / m_e$ consistency
+**Proton-calibrated $m_\mu$ uncertainty propagation and downstream $Q = 2/3$ Koide $m_\tau / m_e$ consistency**
 
 Propagating the CODATA-2022 uncertainties of the admitted calibration inputs $(m_e, m_p / m_e)$ \cite{codata2022} through the implicit first-order jet derivative of $M_\mu(q)\,C_p(q) - \bigl(12 - \delta k(q)\bigr) = m_p / m_e$ yields the pole-corrected muon rest mass
 $$

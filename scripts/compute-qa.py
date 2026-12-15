@@ -81,6 +81,8 @@ GATES = [
       selftest=[PY, "computations/witness_raw_float64_audit.py", "--self-test"]),
     g("q0-value-drift", "Task_Staleness", "q0-value drift ratchet",
       [[PY, "computations/q0_value_drift_audit.py", "--strict"]]),
+    g("q0-declared-producer", "Task_Staleness", "Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+      [[PY, "computations/audits/q0_declared_producer_ratchet.py", "--check"]]),
     g("accuracy-scorecard", "Task_Staleness", "Observational accuracy scorecard drift & witness gate",
       [[PY, "scripts/generate-accuracy-scorecard.py", "--check"]],
       selftest=[PY, "scripts/generate-accuracy-scorecard.py", "--self-test"]),

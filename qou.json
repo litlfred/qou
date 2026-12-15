@@ -329,6 +329,18 @@
       }
     },
     {
+      "id": "search-index",
+      "path": "search-index/",
+      "storage": {
+        "branch": "cat/qou/search-index",
+        "keyedBy": "route"
+      },
+      "graphTypologies": [
+        "basic-cdn-site"
+      ],
+      "description": "The site's search indexes, kept off gh-pages (owner, 2026-12-15: \"search-data should be [off the site] ... have site pull from repo branch (via raw GitHub?)\", then \"use existing infra\"). A root publish runs cat-harness-tools' search-offload after the split: the whole index, every scope and every prebuilt index move here, are written wholesale to cat/qou/search-index by publishRoute, and the site's manifest (assets/js/search/manifest.json, which stays on gh-pages) names them by `base`, the raw GitHub URL of this directory at the pushed commit. Nothing is committed to main but a .gitkeep, which keeps the declared directory present so it resolves; the rest is gitignored. Only English is indexed."
+    },
+    {
       "id": "lean",
       "path": "folio/quantum-observable-universe/lean/",
       "graphTypologies": [

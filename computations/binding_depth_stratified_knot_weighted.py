@@ -246,7 +246,10 @@ def main() -> int:
         "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV,
         tolerance=1e-10, unit="B(D) MeV", source="AME 2020",
     )
-    builder.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    builder.save(_Q0_STAMP)
     return 0
 
 
