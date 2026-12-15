@@ -210,3 +210,33 @@ Witnesses: the `D2` blocks of `score-{P,W,WX,WXF}.json`. A ≥ 57, AME non-estim
 * F1 stiffens the symmetry step the right way, but supplies only 20–37 % of what the site-sum Coulomb needs.
 * **Next derivation:** the remaining symmetry stiffness, about +11 % on the step, for example the virial half that is
   still a reading. Proton placement is not the lever.
+
+## 11. Literature and corpus on the symmetry coefficient (owner card 18:26Z, "Literature first on a_sym")
+
+**Literature.**
+* Jiang et al., [arXiv:1403.6560](https://arxiv.org/abs/1403.6560): a_sym extracted from isobaric mass differences
+  depends strongly on the Coulomb form. With the exchange and diffuseness corrections it rises by about 2 MeV in heavy
+  nuclei. They fit a_sym(A) = S₀/(1 + κA^(−1/3)) with S₀ = 32.8 MeV and κ = 2.82. This is the correlation D2 finds: a
+  sharper Coulomb needs a stiffer symmetry term.
+* Comparison only, never fed back: that fitted form gives 22.2 MeV at A = 208. Production's
+  2a_kin/(1 + κ_ss u) gives 19.6 MeV, a ratio of 1.13. That matches D1 (×1.12) and D2 (about 11 % on the step).
+* The usual split is a kinetic part ε_F/3 ≈ 12–13 MeV plus a potential (isovector) part ≈ 19–20 MeV. Production's
+  kinetic half (a_kin = 13.14) matches the first. Its virial half (also a_kin, a reading) is about 6–7 MeV short of the
+  second.
+* Skyrme DFT surface and volume coefficients ([arXiv:1003.4864](https://arxiv.org/abs/1003.4864)): S_V = 20–31 MeV
+  depending on the force, so there is no interaction-free number.
+
+**Corpus.**
+* `docs/audits/2026-12-01-symmetry-energy-derivation-routes.md`, a recorded negative (owner 2026-12-01): the
+  symmetry energy is not derivable inside the adopted M(W). It names two open fronts: a whole-nucleus isospin state,
+  and functionals beyond M(W).
+* Sections 16, 18 and 20 of `bulk_terms_site_geometry` cover the contact exchange (Lane potential). With x₀ = 0 it
+  reproduces the virial half, 13.0 against 13.14, and supplies no more than that. The cell-count arms S1–S4 overshoot.
+* `docs/audits/2026-12-04-g5-exchange-sign-tensor.md` (Lean `ExchangeSignFromTensor`): the one-pion tensor force
+  acts only on S = 1, and its second-order coupling only lowers. In the literature this tensor channel carries a large
+  part of the isovector potential. The corpus has its sign structure, but no magnitude.
+
+**Conclusion.** The missing 11 % is the potential (isovector) part of the symmetry energy, which production carries as
+the virial-half reading. No corpus object supplies it, and the literature value is fitted. The candidate derivation is
+the second-order one-pion tensor term on the sites at range λ̄_π. Its sign is already proved in the corpus; the
+coupling strength is the open input.
