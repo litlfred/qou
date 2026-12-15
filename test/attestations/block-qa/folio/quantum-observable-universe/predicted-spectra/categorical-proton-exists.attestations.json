@@ -265,6 +265,24 @@
         "reviewed_at": "2026-12-11T16:26:52.261Z",
         "reviewed_sha": "bab89a6701476f1c2df5e7379eae61d03b76262e",
         "evidence": "Round 2: only change is math-mode fix of the strand-weight tuple in -proof.md:3. Lean exists_in_hecke recompiled (scratch BorromeanNormalForm olean): exists v, for every Hecke algebra s2 invertible with inverse s2-h and eval v = (s1(s2-h))^3; axioms propext, Quot.sound. Matches statement."
+      },
+      {
+        "field_hash": {
+          "md": "1e79623cf020",
+          "ts": "a42673c3eee1",
+          "lean": "4d5b1ee7d981",
+          "lean_statement": "bf810d1875b6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lp-stability-author-review-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:43:37.340Z",
+        "reviewed_sha": "11074c8aa9068630701c4d26bc71da5681059384",
+        "evidence": "Authoring agent's review (not independent). Existence paragraph unchanged; lean.ref exists_in_hecke states it exactly (earlier independent pass 2026-12-11). Stability paragraph checked against the sibling lpStable_at_zD (standard axioms only): stable at 11/10 and not at q=2 follow from the Q bounds 31/20 and 311/200 (also borromean_lpStable_at_eleven_tenths, borromean_not_lpStable_at_two); 'stable exactly for 1<q<=q*' = part 1 (iff sigmaPoly<=0, any ordered comm ring, so R) + part 2 (initial segment) + part 3 (strict: at most one root >1) + bounds. The one step not in Lean is existence of the real root q* between the bounds (intermediate value theorem), stated as such in the proof prose. Weighted-strand stability is not claimed.",
+        "notes": "PR #14704, issue #14703"
       }
     ],
     "proof-rater-strategy-clarity": [
