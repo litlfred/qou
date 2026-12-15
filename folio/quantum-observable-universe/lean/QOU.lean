@@ -1861,6 +1861,7 @@ import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MassRuleVacuumLoop
 import QOU.MassTheory.GenerationTwistTrace
+import QOU.MassTheory.GenerationConeSeries
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.NaStokesKeystone
