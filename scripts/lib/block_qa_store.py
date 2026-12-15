@@ -144,6 +144,13 @@ def read_block(block_root: str, root: Path = ROOT) -> dict | None:
         return None
     header_src = derived or legacy or {}
     out = {k: v for k, v in header_src.items() if k != "criteria"}
+    if not out.get("label") or not out.get("kind"):
+        # The store carries no header: take label and kind from the block's
+        # committed KG node (`<block>.jsonld`), as every block has one.
+        node = _load(root / f"{block_root}.jsonld") or {}
+        for key in ("label", "kind"):
+            if not out.get(key) and isinstance(node.get(key), str):
+                out[key] = node[key]
     if not out.get("paths"):
         out["paths"] = {
             ext: f"{block_root}.{ext}" for ext in BLOCK_EXTS if (root / f"{block_root}.{ext}").exists()
