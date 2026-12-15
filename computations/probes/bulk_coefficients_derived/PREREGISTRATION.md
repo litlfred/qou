@@ -1,0 +1,70 @@
+# Preregistration: derived volume and surface coefficients of arm_4 (bulk cell count), and the conversion cusp
+
+Written 2026-12-15, before any number below is computed. Owner card tap 12:01:02Z, option A "Derive the bulk
+coefficients" on "Which binding and decay residuals should be worked next?" (milestone drain T3; beans qou-fbqu,
+qou-ymc9, qou-q0gw, qou-y2np, qou-cd2y, qou-tcl0). The scope is a plan plus probes. Nothing is wired. Any production
+change needs a later card.
+
+## What production does (read from the code)
+
+`lipkin_nogami_shared_core_qbeta_qalpha_probe.py` evaluates the TFCG cell count E(A) (pair, face, tetrahedron, hinge,
+octahedron; caps are the geometric mean of the vertex caps min(1, 3/deg); edge shares z_D q^(−k/2)) on the eight heavy
+FCC shells A ∈ {68, 104, 140, 180, 216, 240, 276, 312}, at Z = A/2 (p_pref sublattice filled first). It then fits
+E(A)/A = a_vol − a_surf A^(−1/3) by least squares, giving a_vol = 14.76 and a_surf = 15.93 MeV. Both coefficients come
+from a two-term regression over A ≤ 312, where u = A^(−1/3) runs from 0.147 to 0.245. A curvature term (u²) would be
+absorbed into both.
+
+## Literature first
+
+* Liquid drop and droplet model: Weizsäcker 1935; Myers and Swiatecki 1966, 1969. The droplet model adds a curvature
+  term a_c A^(1/3).
+* Broken-bond (nearest-neighbour) surface energy of a lattice: the surface energy is the cohesive energy of the bonds
+  cut per unit area (standard solid-state result; Wulff construction for the equilibrium shape).
+* Corpus:
+  * `2026-12-06-weyl-surface-size-from-complex.md`: the exposed area of the FCC shell ordering is 1.42–1.51× the
+    smooth sphere area.
+  * `2026-12-05-strong-volume-deficit-map.md`, `2026-12-05-octahedral-cavities-strong-deficit.md`
+  * `2026-12-05-beta-conversion-strong-split.md`: the cusp.
+  * Probe `bulk_terms_site_geometry` (PR #14430): arms O1 and S1–S3. On the cell count's isospin dependence, the
+    ordered p_pref filling gives a cost linear in |N−Z| (c_W ≈ 2.63 MeV per unit), and the delocalized reading
+    removes it (c_W = 0.005).
+
+## Derivation (no AME, no fit)
+
+**V∞, the bulk per-nucleon cell energy.** On the infinite FCC lattice, with ordered isospin (p_pref = protons, others
+neutrons, Z = N), every site is equivalent up to the p/n swap. Every vertex has degree 12, so every cap is
+(3/12) = 1/4 per vertex. Every interior edge lies in 2 tetrahedra and 2 octahedra, so it has share z_D q^(−2). Define
+a_vol∞ = (energy of all cells, each split equally among its vertices) per site. Compute it as that local density at
+the central sites of a large cluster (A = 1000 and A = 2000, which must agree to 10⁻⁶ relative). This is a property
+of the cell count, not a fit.
+
+**Surface energy.** S(A) = a_vol∞·A − E(A) on the eight heavy shells, with E(A) computed directly with ordered
+occupancy. As a check, the direct E(A) must reproduce production's spline values at Z = A/2 to within the star
+filling difference, which is reported.
+
+**Arms** (all on production arm_4; the same arms on O1, w_oct = n_eff(1)·w_tet, as a secondary column):
+* **V1:** a_vol = a_vol∞. a_surf = least squares of S(A)/A^(2/3) on a constant over the eight shells (one coefficient
+  from the model's own numbers, as production, but with a_vol no longer free).
+* **V2:** a_vol = a_vol∞. (a_surf, a_curv) = least squares of S(A) = a_surf A^(2/3) + a_curv A^(1/3). The binding gains
+  −a_curv A^(1/3). This is the droplet-model curvature term, read from the cell count.
+
+Scores (same metrics as PR #14430): binding median %, A ≤ 16 band, Q_α 1051, Q_β 1009/1013, isobar κ_S, the
+three-term bulk residual (A ≥ 57), and the signed medians in A bands. The heavy-band median (A ≥ 151) is the target
+the card names (about +22 MeV of overbinding).
+
+**Cusp (qou-ymc9).** No new arm. PR #14430's S1 and S3 are the test on this footing: the cusp is a property of the
+ordered placement and vanishes in the delocalized reading. This probe records it in the plan and cites the
+witnesses. It does not re-run them.
+
+## Predictions (before any number)
+
+* **P1:** the central-site density converges, |a_vol∞(1000) − a_vol∞(2000)| < 10⁻⁶ relative.
+* **P2:** a_vol∞ lies within 1 MeV of the regression's 14.76. The regression's bias is a curvature leak
+  (a_vol_reg − a_vol∞ ≈ a_curv ū²), which is small at ū ≈ 0.19.
+* **P3:** the one-coefficient surface (V1) fits S(A)/A^(2/3) with relative scatter under 5 %, and V2's curvature
+  coefficient is significant (|a_curv| above its standard error).
+* **P4:** neither V1 nor V2 removes the heavy overbinding. The heavy-band median moves by less than 5 MeV. That
+  overbinding is not a regression artefact of a_vol, a_surf.
+
+A pass for V1 or V2 needs all of the following against production arm_4: heavy-band median reduced by at least half,
+binding median no worse, and Q_α and Q_β no worse. A pass would go to a card. It is not wired.
