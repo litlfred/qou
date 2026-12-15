@@ -1254,6 +1254,8 @@ export default chapter({
             "tower-binding-energy-table-data",
             "mass-table-z1-20",
             "mass-table-z1-20-table-data",
+            "atomic-q-reeb-universal-rho",
+            "atomic-q-reeb-mirror-comparison",
           ],
         }),
       ],

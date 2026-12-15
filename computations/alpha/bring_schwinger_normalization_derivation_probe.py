@@ -28,6 +28,14 @@ Run:
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -78,7 +86,7 @@ def main() -> int:
     alpha_inv_c22_sig = mpf(alpha_entry.uncertainty_str)
     alpha_inv_c22_sig_ppb = alpha_inv_c22_sig / alpha_inv_c22 * mpf("1e9")
 
-    alpha_inv_c18 = mpf("137.035999084")
+    alpha_inv_c18 = _ALPHA_EM_INV
     alpha_inv_c18_sig = mpf("0.000000021")
 
     m_p_gev = M_P_MEV_VALIDATION / mpf(1000)
