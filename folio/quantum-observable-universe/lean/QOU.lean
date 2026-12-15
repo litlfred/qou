@@ -729,6 +729,7 @@ import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GramConeMismatch
+import QOU.BringsSurface.HoefsmitBarSelfDual
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
 import QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5
