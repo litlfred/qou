@@ -235,3 +235,30 @@ Report per row: the 1,051 median, band medians, the N126/Z82 jumps, and mean and
 **Expectation.** K-fix reproduces T1's ±13 MeV jitter. K-q and K-1 are smooth in A, and their mean
 sits below S_reg (a surface placement binds less than the average site). Whether the Q_α median
 improves is open.
+
+## Addendum 6: stage G, the core rearrangement as γγ vertex moves (2026-12-15, owner card "Count γγ vertex moves"; before G runs)
+
+**Owner:** "keep track of foldings in γγ for rearrangement". Stage K showed that a K₄ glued onto
+a frozen A − 4 core misses the core's rearrangement in E(X_A) − X_{A−4}. Stage G counts that
+rearrangement exactly, in the corpus's own move, and assigns it no energy.
+
+**Move.** The γγ vertex letter V = σᵢσᵢ₊₁⁻¹ (photon term φ₀₁, owner ruling 2026-11-20) has two
+letters and unsigned holonomy q² (owner ruling 2026-12-03, `CoulombCellGammaGammaVertex`:
+`vertex_length`, `absHolonomy_vertex`). One nearest-neighbour hop of one nucleon is read as one
+vertex V. The FCC hop distance between sites differing by d (Σd even) is
+max(max|dᵢ|, (|d₁| + |d₂| + |d₃|)/2).
+
+**Count.** For a placement T, let D⁻ = (C_{A−4} ∪ T) \ C_A (sites to vacate) and
+D⁺ = C_A \ (C_{A−4} ∪ T) (sites to fill), |D⁻| = |D⁺| ≤ 4, with C_A the producer's A-site cluster.
+R(T) = the minimum over bijections D⁻ → D⁺ of the summed hop distances (exhaustive, at most 24
+bijections). This is an upper bound on the minimal γγ word length, exact as an integer.
+
+**Outputs (all exact integers).** Per parent A: R(T*) for the best placement T* of stage K; the
+generating polynomial P_A(q, t) = Σ_T q^{k(T)} t^{R(T)} ∈ ℤ[q, t]; and the q₀-weighted mean of
+q₀^{2R} (the holonomy factor). Diagnostic only: the Spearman correlation across A between R(T*) and
+the stage-K deficit K-fix − K-gs, and across placements at a few A between R(T) and ε_fix − ε(T).
+No energy per vertex is fitted or assumed (`GammaGammaPairReduction`: none is derived in the
+corpus).
+
+**Expectation.** R(T*) is small (0–4) and zero exactly where the filling order adds a K₄; the
+deficit correlates positively with R.
