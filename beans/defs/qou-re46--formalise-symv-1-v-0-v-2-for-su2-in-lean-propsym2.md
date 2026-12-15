@@ -2,7 +2,7 @@
 # qou-re46
 $schema: bean/1.0.0
 title: Formalise Sym²(V_1) ≅ V_0 ⊕ V_2 for SU(2) in Lean (prop:sym2-adjoint-traceless-spin-two, provedIn fulton-harris1991)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -24,3 +24,4 @@ Lean proves the decomposition of Sym² of the 3-dimensional irreducible sl_2-mod
 
 
 2026-12-15: Sl2Mod.sym2_adjoint_iso (MathlibExt/Sl2SymSquareSpinOne.lean) proves Sym²(V(2)) ≅ V(0) ⊕ V(4) as sl₂-modules over any commutative ring with 6 a unit; lean.ref repointed. PR litlfred/qou#14789 (issue #14780), handed to the merge steward. Complete when it merges.
+2026-12-15: PR #14789 merged.
