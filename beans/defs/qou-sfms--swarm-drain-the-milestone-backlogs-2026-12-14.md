@@ -127,3 +127,8 @@ Reconciling against main 129211883 by block lean.ref resolution and commits nami
 
 ## 2026-12-15 — dilog/volume families mapped to the hyperbolic library (thread "Build a hyperbolic 3-space library in Lean")
 81 open beans (qou-r9ih 42, qou-n4nr 33, qou-yvgk 3, qou-tnz6/7/8 3). Closed as overtaken: 0 (no library milestone has merged yet; P1-P4 are PRs #14506, #14569, #14576, #14587). Mapped with a note: 6 (qou-cfxs P5-partial, qou-2szo P5-input, qou-tnz6 P5-family, qou-r75d P5-generalisation, qou-v57s P3-related, qou-r111 library-adjacent). Out of library scope, left as is: 75 (dilogarithm, Bloch group, quantum dilog, asymptotics). No new math. Table: /mnt/project-files/milestone-drain-2026-12-15/library-map-conjectures.tsv
+
+## 2026-12-15 12:25Z — batch lattice-shell (thread "Probe lattice stiffness and anisotropy")
+Reconciled 30 un-noted rows against main 129211883: none completed or superseded on evidence (old batch PRs closed unmerged, models still on main); a dated note and a theme are on each. Themes: C Coulomb radius and shape (8), B bond saturation and surface (12), G geometry and owner calls (8), chores q5pf and 9gj9. Next: q5pf sampled audit (chore PR), then theme cards for the manager.
+
+12:40Z: q5pf done as audit PR #14598 (issue #14597): 40-site sample, D 13 / R 16 / L 11; CODATA-2018 alpha typed in 62 files. Lattice probe PR #14459 now carries the closed-form Wulff-limit comparison.
