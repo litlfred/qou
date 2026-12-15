@@ -1,0 +1,28 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "id": "fig:q-parallel-transport",
+  "title": "Parallel transport round the triangle of V at illustrative q = 1, 6/5, 4/3, 3/2 (a construction)",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:q-parallel-transport",
+    "title": "Parallel transport round the triangle of V",
+    "path": "simulators/q_parallel_transport.html"
+  },
+  "view": "default",
+  "params": {
+    "qs": "1,6/5,4/3,3/2"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "prop:pion-half-figure-eight",
+    "ex:q-connection"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/q-parallel-transport.svg"
+  }
+}
