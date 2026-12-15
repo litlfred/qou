@@ -2415,16 +2415,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_st('charge_Q')}: proved topological writhe $Q = \\tfrac{{1}}{{2}}\\operatorname{{writhe}}(H)$ |"
         ),
         (
-            f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
-            f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
-            f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
-            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and for a vertex satisfying the Hecke quadratic $-h^2$ is minus the Reeb pressure at $q^2$ (`ReebPressureBraided`; identity only, not a derivation of the loop factor, and the ruled photon vertex $\\sigma_0\\sigma_1^{{-1}}$ does not satisfy that quadratic), and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
-        ),
-        (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fc_ppb / TEN_9)}` | **`{_fmt_fixed(alpha_fc_pull, 2, signed=True)}σ`** | "
-            f"{_st('alpha_form_c')}: two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
+            f"{_st('alpha_form_c')}: **canonical form** (owner card 2026-12-15); two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
+        ),
+        (
+            f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
+            f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
+            f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
+            f"{_st('alpha_form_b')}: the rival zero-defect statement, Form C with nothing added at order $\\alpha^2$ (shown beside the canonical Form C, owner card 2026-12-15), on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and for a vertex satisfying the Hecke quadratic $-h^2$ is minus the Reeb pressure at $q^2$ (`ReebPressureBraided`; identity only, not a derivation of the loop factor, and the ruled photon vertex $\\sigma_0\\sigma_1^{{-1}}$ does not satisfy that quadratic), and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ ($8\\times 8$ Seifert $\\kappa_{{\\mathrm{{Seifert}}}}$) | `{_fmt_fixed(_m(alpha_seif['pred']), 9)}` | "
@@ -2439,16 +2439,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_st('alpha_legacy_cs')}: legacy $2\\times 2$ Chern–Simons baseline (`-0.468 ppm` gap vs Form B) |"
         ),
         (
-            f"| Rydberg constant $R_\\infty h c$ (Schwinger Form B) | `{_fmt_fixed(_m(ry_fb['pred']), 9)} eV` | "
-            f"`{_fmt_fixed(_m(ry_fb['exp']), 9)} ± 1.5e-11 eV` | `{_fmt_fixed(ry_fb_ppb, 3, signed=True)} ppb` | "
-            f"`{_fmt_ppq(ry_fb_ppb / TEN_9)}` | `{_fmt_fixed(ry_fb_zcomb, 2, signed=True)}σ` ($z_{{\\mathrm{{comb}}}}$) | "
-            f"{_st('rydberg_form_b')}: dependent row, not an independent test (error is $-2\\times$ the Form B $\\alpha^{{-1}}$ error); $\\tfrac{{1}}{{2}}m_e c^2 \\alpha_{{\\mathrm{{EM}}}}^2$ with Form B $\\alpha$ ($\\sigma_{{\\mathrm{{pred}}}} = 0.313\\;\\mathrm{{ppb}}$ from $m_e$) |"
-        ),
-        (
             f"| Rydberg constant $R_\\infty h c$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(ry_fc['pred']), 9)} eV` | "
             f"`{_fmt_fixed(_m(ry_fc['exp']), 9)} ± 1.5e-11 eV` | `{_fmt_fixed(ry_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(ry_fc_ppb / TEN_9)}` | **`{_fmt_fixed(ry_fc_zcomb, 2, signed=True)}σ`** ($z_{{\\mathrm{{comb}}}}$) | "
-            f"{_st('rydberg_form_c')}: dependent row, not an independent test (error is $-2\\times$ the Form C $\\alpha^{{-1}}$ error); two-loop Bloch-$B_3$ Rydberg (within $1\\sigma_{{\\mathrm{{comb}}}}$!) |"
+            f"{_st('rydberg_form_c')}: canonical form (owner card 2026-12-15); dependent row, not an independent test (error is $-2\\times$ the Form C $\\alpha^{{-1}}$ error); two-loop Bloch-$B_3$ Rydberg (within $1\\sigma_{{\\mathrm{{comb}}}}$!) |"
+        ),
+        (
+            f"| Rydberg constant $R_\\infty h c$ (Schwinger Form B) | `{_fmt_fixed(_m(ry_fb['pred']), 9)} eV` | "
+            f"`{_fmt_fixed(_m(ry_fb['exp']), 9)} ± 1.5e-11 eV` | `{_fmt_fixed(ry_fb_ppb, 3, signed=True)} ppb` | "
+            f"`{_fmt_ppq(ry_fb_ppb / TEN_9)}` | `{_fmt_fixed(ry_fb_zcomb, 2, signed=True)}σ` ($z_{{\\mathrm{{comb}}}}$) | "
+            f"{_st('rydberg_form_b')}: with the rival zero-defect Form B; dependent row, not an independent test (error is $-2\\times$ the Form B $\\alpha^{{-1}}$ error); $\\tfrac{{1}}{{2}}m_e c^2 \\alpha_{{\\mathrm{{EM}}}}^2$ with Form B $\\alpha$ ($\\sigma_{{\\mathrm{{pred}}}} = 0.313\\;\\mathrm{{ppb}}$ from $m_e$) |"
         ),
         (
             f"| Bare topological ${{}}^3\\mathrm{{H}}\\text{{--}}{{}}^3\\mathrm{{He}}$ Coulomb | `{_fmt_fixed(coul_dhe, 4)} MeV` | "
@@ -3747,10 +3747,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("Proton $m_p$", "m_p_MeV", "the proton pin itself; $0$ at the active pin"),
         ("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "independent row"),
         ("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", "dependent: same error as $m_K/m_\\pi$"),
-        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B)", "alpha_em_inv_form_b", "independent row"),
-        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form C)", "alpha_em_inv_form_c_bloch_b3", "Form B plus the two-loop Bloch-$B_3$ term"),
+        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form C, canonical)", "alpha_em_inv_form_c_bloch_b3", "independent row"),
+        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B)", "alpha_em_inv_form_b", "rival zero-defect statement: Form C without the two-loop Bloch-$B_3$ term"),
+        ("$R_\\infty h c$ (Form C, canonical)", "rydberg_form_c_eV", "dependent: $-2\\times$ the Form C $\\alpha^{-1}$ error"),
         ("$R_\\infty h c$ (Form B)", "rydberg_form_b_eV", "dependent: $-2\\times$ the Form B $\\alpha^{-1}$ error"),
-        ("$R_\\infty h c$ (Form C)", "rydberg_form_c_eV", "dependent: $-2\\times$ the Form C $\\alpha^{-1}$ error"),
         ("$v_{\\mathrm{weak}}$", "v_ew_GeV", "independent row"),
     ]
     pin_rows: list[str] = []

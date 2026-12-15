@@ -201,7 +201,19 @@ document)
   # paper's page is en/<slug>/, so the base is one level up. Without the flag
   # every citation was plain author-year text (owner, 2026-11-29: "lots of
   # ugly unlinked citatiosn").
-  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${LEAN_INDEX[@]}" --out "$DIR"
+  # The back-matter indices, listed after the figures and tables in each
+  # paper's Contents card and in the left navbar (owner, 2026-12-15: "need
+  # indices like bibliography, glossary in the TOC and LHS nanvbar"). The
+  # bibliography is its own page; the glossary, the notation register and the
+  # index of definitions are sections of Annex F (notation/notation.ts), and a
+  # paper that holds no such section gets no row for it.
+  INDICES=(
+    --index "Bibliography=../folio-assistant-core/bibliography/references/"
+    --index "Glossary=#sec:glossary-monoidal"
+    --index "Notation register=#sec:notation-register-section"
+    --index "Index of definitions=#sec:definition-index"
+  )
+  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
   ;;
 landing)
   python3 -I scripts/site-extras.py --landing-source "$DIR"
