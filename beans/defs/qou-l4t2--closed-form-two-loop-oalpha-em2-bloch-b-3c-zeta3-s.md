@@ -7,7 +7,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-12-15T15:49:58Z
+updated_at: 2026-12-15T15:51:18Z
 parent: qou-3l2l
 ---
 
@@ -134,3 +134,5 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
 Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.
+
+Note: PR #14088 (no_second_order_germ_log) is still OPEN, not merged, as of 2026-12-15 16:00Z.
