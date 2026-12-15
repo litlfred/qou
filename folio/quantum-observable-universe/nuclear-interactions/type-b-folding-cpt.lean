@@ -3,6 +3,7 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import HeckeTemperleyLieb.HeckeLanglandsDual
+import QOU.BraidsAndKnots.HeckeFoldHalfTwist
 
 /-!
 # QOU.BraidsAndKnots.TypeBFoldingCpt — the D22 conjecture carrier
@@ -300,7 +301,7 @@ theorem isHeckeFamily_rev : IsHeckeFamily q n (fun i => σ K q n i.rev) where
     exact h.symm
 
 /-- The fold as an algebra endomorphism of `H`. -/
-def heckeFoldHom : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n :=
+noncomputable def heckeFoldHom : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n :=
   liftFamily q n _ (isHeckeFamily_rev K q n)
 
 theorem heckeFoldHom_σ (i : Fin n) : heckeFoldHom K q n (σ K q n i) = σ K q n i.rev :=
@@ -312,7 +313,7 @@ theorem heckeFold_involutive :
   algHom_ext fun i => by simp [heckeFoldHom_σ]
 
 /-- **The diagram fold `θ : σ_i ↦ σ_{n−1−i}` on the corpus Hecke algebra.** -/
-def heckeFold : IwahoriHecke K q n ≃ₐ[K] IwahoriHecke K q n :=
+noncomputable def heckeFold : IwahoriHecke K q n ≃ₐ[K] IwahoriHecke K q n :=
   AlgEquiv.ofAlgHom (heckeFoldHom K q n) (heckeFoldHom K q n) (heckeFold_involutive K q n)
     (heckeFold_involutive K q n)
 
@@ -324,6 +325,22 @@ def IsFoldMoved (x : IwahoriHecke K q n) : Prop := heckeFold K q n x ≠ x
 
 /-- The unit is stable. -/
 theorem isFoldStable_one : IsFoldStable K q n 1 := map_one _
+
+/-- **The fold is conjugation by the half twist**: `Δ · x = θ x · Δ` for every `x`, with
+`Δ` the Garside element on `σ_0, …, σ_{n-1}`; any commutative ring `K`, any `q`. -/
+theorem halfTwist_mul_eq_heckeFold_mul (x : IwahoriHecke K q n) :
+    QOU.BraidsAndKnots.HalfTwist.halfTwist K q n * x
+      = heckeFold K q n x * QOU.BraidsAndKnots.HalfTwist.halfTwist K q n :=
+  QOU.BraidsAndKnots.HalfTwist.halfTwist_mul_eq_fold_mul K q n (heckeFoldHom K q n)
+    (heckeFoldHom_σ K q n) x
+
+/-- **Stable matter is the centraliser of the half twist** (for `q` a unit). -/
+theorem isFoldStable_iff_commute_halfTwist [Invertible q] (x : IwahoriHecke K q n) :
+    IsFoldStable K q n x ↔
+      QOU.BraidsAndKnots.HalfTwist.halfTwist K q n * x
+        = x * QOU.BraidsAndKnots.HalfTwist.halfTwist K q n :=
+  QOU.BraidsAndKnots.HalfTwist.fold_fixed_iff_commute K q n (heckeFoldHom K q n)
+    (heckeFoldHom_σ K q n) x
 
 /-- `σ_i + σ_{n−1−i}` is stable. -/
 theorem isFoldStable_sym (i : Fin n) : IsFoldStable K q n (σ K q n i + σ K q n i.rev) := by

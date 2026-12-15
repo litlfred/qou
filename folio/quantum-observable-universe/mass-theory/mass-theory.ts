@@ -219,6 +219,8 @@ export default chapter({
         "six-operators-via-vertex-factorisation-table-data",
         "breit-wheeler-vertex",
         "tmli-constituent-composite-agreement",
+        "writhe-normalised-markov-invariance",
+        "writhe-normalised-markov-invariance-proof",
         "transfer-matrix-level-independence-proof",
         "tmli-constituent-composite-agreement-proof",
         "hecke-markov-transition",
