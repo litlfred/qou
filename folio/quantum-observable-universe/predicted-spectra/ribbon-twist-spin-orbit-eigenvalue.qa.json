@@ -1,0 +1,45 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "33aab0a09786",
+          "ts": "ab55201f39ea",
+          "lean": "8539686e0362",
+          "lean_statement": "2602d5d6fb52"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:52:41.383Z",
+        "reviewed_sha": "dfda463d23b057e865e8461fe422defb8cc6889e",
+        "severity": "minor",
+        "evidence": "Statement (md:1-5) matches ribbon_spin_orbit_statement exactly (4 conjuncts; hbeta and K=R carried by 'in the setting of the Lande factor'); exponent arithmetic verified (4l^2+8l+3 both sides; 4l^2+4l+3 both sides; signs). Failures are framing only: (1) md:17, inside the Proof before the QED: 'The two exponent identities are the balancing axiom of a ribbon category' - the identities are closed-form arithmetic (Lean: ext; simp; ring) and are not the balancing axiom; balancing only interprets the ratio theta_{2j}/(theta_{2l} theta_1) as the double-braiding scalar on V_j (needs V_l (x) V_{1/2} semisimple, e.g. generic q), which no Lean in the cone states. An unproved claim sits in the proof as if it were a step. (2) md:7 and md:9 are unlabelled readings between statement and proof: identifying the image of Q_+/- with j = l +/- 1/2 and D with 2L.S is the Lande block's 'Physical reading (not part of the statement)'; 'angular part of 2k SO is L.S for a central potential' is correct physics (grad V = (V'/r) r gives sigma.(r x p) = sigma.L) but is not stated or proved in prop:dirac-coulomb-first-order; 'This settles... two factors of one term... does not count twice' is a modelling claim, not a theorem. (3) Proof does not open with the mechanism paragraph required by req-narrative-proof-exposition. (4) Title 'The ribbon twist is q to the power 2L.S' misnames: the twist theta_j is q^{j(j+1)} up to sign; it is the balancing ratio that is q^{2L.S}. No measured value enters.",
+        "notes": "Fixes: (a) delete md:17 from the proof; add after the statement a paragraph headed '**Reading (not part of the statement).**' saying: in a ribbon category, balancing theta_{V(x)W} = c_{W,V}c_{V,W}(theta_V(x)theta_W) and naturality make the double braiding act on a simple summand V_j of V_l(x)V_{1/2} (when it splits, e.g. q generic) as theta_{2j}/(theta_{2l}theta_1); items 1-2 compute that scalar as q^l and q^{-(l+1)}. (b) Put md:7 and md:9 under that same label; replace 'This settles how' with 'This is how we read'; and say the reduction of SO to (1/r)V' sigma.L for central V is the standard Pauli reduction, cited (e.g. foldy-wouthuysen1950 / Bethe-Salpeter), not a result of prop:dirac-coulomb-first-order. (c) Open the proof with one mechanism sentence: theta_n is a sign (-1)^n times A^{n(n+2)} = A^{(n+1)^2-1}, so each identity splits into a parity check and a comparison of quadratic exponents whose difference is linear in l; item 3 is quoted from the Lande proposition. Optionally note that 2l-1 is natural-number subtraction, hence l>=1. (d) Retitle to 'The ribbon balancing ratio is q to the power 2L·S'. (e) Optional: make item 3 explicit: 'with K = R, u, beta in R and beta^2 = (l-u)(l+u+1)'. After the fix, rerun this review."
+      },
+      {
+        "field_hash": {
+          "md": "2add460e8be5",
+          "ts": "15281ec96021",
+          "lean": "8539686e0362",
+          "lean_statement": "2602d5d6fb52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:54:42.123Z",
+        "reviewed_sha": "23ea22560de418856639587d296d347b40cc94bb",
+        "evidence": "Fresh review. Statement items 1-3 match the four conjuncts of QOU.Observations.RibbonSpinOrbit.ribbon_spin_orbit_statement exactly (A in R^x, q=A^4, theta_n=(-1)^n A^{n(n+2)} = ribbonTwistJWUnit, l>=1 with natural subtraction 2l-1, item 3 in the Lande setting K=R with Units2 R E, (l:R), u, beta in R, hbeta matching). Proof opens with the mechanism (theta_n=(-1)^n A^{(n+1)^2-1}: parity check plus comparison of quadratic exponents) and follows the Lean route (ext; simp unfolding ribbonTwistJWUnit; ring; for item 2 the l=k+1 substitution, narrated as 'l>=1 so 2l-1 is natural'); arithmetic checked: 4l^2+8l+3 both sides, 4l^2+4l+3 both sides, signs. Item 3 cites spinOrbit_Qplus/Qminus via the linked Lande block, with a correct one-line reason (Q+/- polynomials in D, Q+Q-=0). Readings are labelled ('Reading (not part of the statement)', 'This is how we read'): balancing scalar theta_{2j}/(theta_{2l}theta_1) on V_j (generic q), ratios q^l and q^{-(l+1)} equal the 2L.S eigenvalues j(j+1)-l(l+1)-3/4, channel ratio q^{2l+1} matches framing prop item 1, FW reduction cited to foldy-wouthuysen1950 - all correct. No measured value enters. All fixes (a)-(e) of the 2026-12-15T14:52 fail entry are applied.",
+        "notes": "Optional, not a failure: say 'every integer l >= 1' in the statement's opening (the Lean has l : Nat; it is implied by theta_n's strand index); in the anti-aligned sign check, '(-1)^{2l}(-1)^1 = (-1)^{2l+1}' would make the parity step explicit."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:54:42.123Z"
+}

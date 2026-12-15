@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ribbon-twist-spin-orbit-eigenvalue",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ribbon-twist-spin-orbit-eigenvalue",
+  "kind": "proposition",
+  "title": "The ribbon balancing ratio is q to the power 2L·S",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/prop-zeeman-lande-spin-half",
+    "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-first-order"
+  ],
+  "cites": [
+    "references/reshetikhin-turaev1990",
+    "references/wenzl1988",
+    "references/foldy-wouthuysen1950"
+  ],
+  "tags": [
+    "spin-orbit",
+    "ribbon-twist",
+    "jones-wenzl",
+    "fine-structure"
+  ],
+  "leanRef": "qou:QOU.Observations.RibbonSpinOrbit.ribbon_spin_orbit_statement",
+  "text": "ribbon-twist-spin-orbit-eigenvalue.md",
+  "provenance": "authored"
+}

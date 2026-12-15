@@ -52,6 +52,7 @@ export default chapter({
       blocks: [
         "double-slit-intro",
         "double-slit-q-phase",
+        "double-slit-aharonov-bohm",
         "double-slit-massive-pattern",
         "q-double-slit-pattern-figure",
         "double-slit-two-modes",

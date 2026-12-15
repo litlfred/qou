@@ -1,0 +1,18 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lawson-michelsohn1989",
+  "type": "book",
+  "title": "Spin Geometry",
+  "author": [
+    { "family": "Lawson", "given": "H. Blaine" },
+    { "family": "Michelsohn", "given": "Marie-Louise" }
+  ],
+  "collection-title": "Princeton Mathematical Series",
+  "volume": "38",
+  "publisher": "Princeton University Press",
+  "publisher-place": "Princeton, NJ",
+  "issued": { "date-parts": [[1989]] },
+  "ISBN": "9780691085425",
+  "URL": "https://press.princeton.edu/isbn/9780691085425",
+  "note": "Title, publisher and ISBN confirmed by web search 2026-12-15; year and series volume recalled. Light ingest: citation only. Cited for the spin^c Lichnerowicz formula."
+}

@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-dolbeault-twist-cancellation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:dolbeault-twist-cancellation",
+  "kind": "remark",
+  "title": "The Dolbeault reading is the twist that cancels the curvature term",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-dolbeault",
+    "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-dolbeault",
+  "cites": [
+    "references/lawson-michelsohn1989",
+    "references/huybrechts2005-complex-geometry"
+  ],
+  "tags": [
+    "lichnerowicz",
+    "dolbeault",
+    "spin-c",
+    "brings-surface",
+    "u1-twist"
+  ],
+  "text": "dolbeault-twist-cancellation.md",
+  "provenance": "authored"
+}
