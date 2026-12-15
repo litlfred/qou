@@ -209,7 +209,7 @@ function draw() {
   lab(zp.x + 6, zp.y - 6, "δ₀²", 12);
   lab(d1.x, d1.y + r1 + 20, "δ-disk on the surface at p", 11, "middle", "dim");
   lab(d2.x, d2.y + r1 + 20, "<tspan font-style=\"italic\">z</tspan>-disk at the branch value <tspan font-style=\"italic\">z</tspan><tspan baseline-shift=\"sub\" font-size=\"8\">c</tspan>", 11, "middle", "dim");
-  lab(d2.x, d2.y + r1 + 34, "each half of the δ-disk covers it once (cut dashed)", 11, "middle", "dim");
+  lab(d2.x, d2.y + r1 + 34, "each half-disk covers it once", 11, "middle", "dim");
 
   /* --- exact facts --- */
   const fx = 640; let fy = 330;
@@ -218,8 +218,8 @@ function draw() {
   line("Δ(<tspan font-style=\"italic\">z</tspan>) = −(" + ex.sextic.map((c, i) => `${c}${6 - i > 1 ? "z" + "⁰¹²³⁴⁵⁶"[6 - i] : 6 - i === 1 ? "z" : ""}`).join(" + ") + ")", 12);
   line("six simple branch values; none at z = ∞", 12, "dim");
   line(`Riemann–Hurwitz: 2·4 − 2 = 6·(−2) + ${ex.ramificationTotal},  ${ex.ramificationTotal} = 6 × 3`, 12);
-  line("over z_c two colours meet: x₂ = x₃, x₂ = x₄ or x₃ = x₄", 12, "dim");
-  line(`(2 3) fixes ${ex.fixedPointsOfTransposition} points, one over each z_c; 10 × 6 = 60 edges`, 12);
+  line("over <tspan font-style=\"italic\">z</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">c</tspan> two colours meet: x₂ = x₃, x₂ = x₄ or x₃ = x₄", 12, "dim");
+  line(`(2 3) fixes ${ex.fixedPointsOfTransposition} points, one over each <tspan font-style="italic">z</tspan><tspan baseline-shift="sub" font-size="9">c</tspan>; 10 × 6 = 60 edges`, 12);
   line("a vertex (C₄) is fixed only by a double transposition, so p is an edge midpoint (C₂)", 12, "dim");
   line("the half-turn about p is (2 3): it swaps the two pentagons on the edge", 12, "dim");
   line(`cosh² pV = ${ex.coshPV2.a.label()} + ${ex.coshPV2.b.label()}√5,   cosh² pF = ${ex.coshPF2.a.label()} + ${ex.coshPF2.b.label()}√5`, 12);
