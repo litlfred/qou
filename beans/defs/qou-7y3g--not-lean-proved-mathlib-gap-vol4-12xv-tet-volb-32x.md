@@ -121,3 +121,7 @@ identity and must not be cited as if it were.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P5: Vol(4_1) = 2 V_tet becomes unconditional once IdealPoincarePolyhedron is discharged (P5). Vol(B_3) = 2 V_oct is the same pipeline on an octahedral gluing, a follow-up after P5. Close the 4_1 half at P5 merge.

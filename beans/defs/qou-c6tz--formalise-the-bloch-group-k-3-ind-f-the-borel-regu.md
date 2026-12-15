@@ -16,3 +16,7 @@ Blocks: `conj:depth-2-identification-bloch-suslin`, `conj:b1-soft-sharpness-theo
 Missing objects: the Bloch group B(F) and its Bloch–Wigner regulator; K_3^ind(F) ⊗ ℚ with the Bloch–Suslin map; Borel's regulator and rank theorem; the depth-graded pieces G^(n)(H_q) of the convolution Hopf algebra and the archimedean map tau_arch; the Goncharov period filtration P_n. Mathlib has none of these (see survey work item qou-mlbg). Per-block work items: qou-d61q, qou-sdbm, qou-me6g, qou-si8d.
 
 Done when: each conjecture is stated in Lean as a named Prop on these objects (not assumed as a class field), or the work is split into smaller work items.
+
+
+## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Out of library scope: Bloch group, K_3, Borel regulator. Stays open.

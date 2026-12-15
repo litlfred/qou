@@ -110,3 +110,7 @@ Consequence: `HasBlochGroup`'s `kernel_torsion` should be restated on `B(ℂ) = 
 
 ## Progress Update (2026-11-28)
 - Landed `MathlibExt/BlochSuslinAndGoncharovB3.lean` (873 lines over `[CommRing R]`) via PR #10231 (`13900bbe51db6b303dc826e58ebde661c77a7027`).
+
+
+## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Out of library scope: polylogarithm, Bloch-Wigner and Bloch-Suslin groups are not hyperbolic-geometry milestones. Stays open.

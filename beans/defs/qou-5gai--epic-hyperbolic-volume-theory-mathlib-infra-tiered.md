@@ -174,3 +174,7 @@ Branch `claude/rtxm-hypvol-20261207`, draft PR https://github.com/litlfred/qou/p
 * `QOU/Transcendental/MassTheory/KnotComplementVolume.lean`: Riley holonomies `rileyHolonomy₄₁`, `rileyHolonomy₅₂` from the presented knot groups; `quotientVolume_figureEight : quotientVolume rileyGroup₄₁ = ofReal VOL_4_1` under class `FigureEightFundamentalDomain`; `quotientVolume_fiveTwo` and `fiveTwoTriangulation_quotientVolume` (FiveTwoTriangulation y₁ vol with vol := the volume of H³/rileyGroup₅₂) under class `FiveTwoFundamentalDomain`. Both classes are Prop-valued, carry no volume, have NO instance.
 
 Still named (not proved): Poincaré polyhedron theorem for the 4₁ domain (and AE-disjointness of T₁,T₂, elementary), the 5₂ fundamental domain, Riley faithfulness, Mostow rigidity.
+
+
+## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P1-P5: the library is this infrastructure (Poincare polyhedron theorem for ideal tetrahedra, discharging IdealPoincarePolyhedron). P1-P2 #14506, P3 #14569, P4 #14576 and #14587 (in progress). Close at P5 merge.
