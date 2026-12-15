@@ -3,7 +3,8 @@
 
   The Garside matrix element for a nucleus of mass number A
   factors as a product of per-nucleon contributions, each
-  decomposed into four channels by the T_{2,3} eigenstructure
+  decomposed into four channels by the eigenstructure of the half twist
+  Δ₃ = σ₀σ₁σ₀
   of H₃(q).
 
   Ref: [leitner2026] Ch 11 §9 / per-nucleon-channel-decomposition
@@ -15,11 +16,11 @@ import HeckeTemperleyLieb.QIntegerCanonical
 
 namespace QOU.ParticleInteractions
 
-/-- The four channels from T_{2,3} eigendecomposition. -/
+/-- The four channels from the Δ₃ = σ₀σ₁σ₀ eigendecomposition. -/
 inductive KnotChannel where
   | triv   -- trivial (λ = q³)
-  | conf   -- confining (λ = q⁻¹)
-  | unconf -- unconfining (λ = −q)
+  | conf   -- confining (λ = +1)
+  | unconf -- unconfining (λ = −1)
   | sign   -- sign (λ = −q⁻³)
 
 /-- The q-bracket `[2]_q = q + q⁻¹`. -/

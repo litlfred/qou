@@ -1,4 +1,4 @@
-**Conjecture.** In ${}^8\mathrm{Be} \to 2\alpha$ the two α clusters are fully preformed: the preformation factor $S_{\alpha\alpha}$ is $1$, so the width is the Gamow–Gurney–Condon WKB width alone.
+In ${}^8\mathrm{Be} \to 2\alpha$ the two α clusters are fully preformed: the preformation factor $S_{\alpha\alpha}$ is $1$, so the width is the Gamow–Gurney–Condon WKB width alone.
 
 The row also uses the measured $Q_\alpha$ (AME2020). That is a measured input, not a conjecture, and stays labelled as such.
 **Conjecture.** The width of an α-cluster decay channel is $\Gamma = S\,\Gamma_{\mathrm{WKB}}$ with formation probability $S = 1$; for ${}^8\mathrm{Be}\to\alpha\alpha$, $S_{\alpha\alpha} = 1$.

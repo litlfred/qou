@@ -1,4 +1,4 @@
-*Conjecture. The atomic Markov-trace denominator shift exponent of the canonical atomic braid (pppnnn ordering) obeys the additive recurrence*
+The atomic Markov-trace denominator shift exponent of the canonical atomic braid (pppnnn ordering) obeys the additive recurrence*
 
 $$
   \mathrm{shift}(Z+1, N) \;-\; \mathrm{shift}(Z, N) \;=\; 18,

@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:bond-share-is-contact-count",
-  title: "A nuclear bond keeps the bulk share at every contact",
+  title: "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)",
   lean: { ref: "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount" },
   uses: ["conj:three-strand-port-cap", "conj:bond-uses-one-fundamental-port"],
   tags: ["nuclear-binding"],
