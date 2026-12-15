@@ -349,3 +349,6 @@ Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites
 
 ## 2026-12-15 — batch 1 (PR #14920, issue #14919)
 7 scripts 50 → 70 dps (qbeta_interaction_q1/ ×6, allpairs_decay_turnover_exclusion_probe.py), witnesses byte-identical. Method: baseline run must reproduce the committed witness, then raise and re-run. 14 of 15 other tried candidates did not reproduce at baseline (timestamps or stale values), so a later batch needs a numeric-prefix comparison rather than byte identity.
+
+## 2026-12-15 — batch 2 (PR #14968, issue #14967); batch 1 merged (#14920)
+16 more scripts 50 → 70 dps, witnesses regenerated; accepted where every rewritten witness agrees with the committed one to 40 significant digits (metadata and sub-1e-40 residuals excepted). 24 of 40 left out: failures/timeouts, and stale witnesses whose values moved for non-precision reasons (oscillator_ladder, composite_qbeta_error_ablation, quantum_pressure_stability, asymmetry_pairing_residual, gg_binding_mass_chart): those need a separate staleness review before any dps change. Next batches: the same rule on computations/ outside probes/.
