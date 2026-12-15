@@ -72,6 +72,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1e5da4eed2b7",
+          "ts": "4f18a4f6f97e",
+          "lean": "5d789efcbdd3",
+          "lean_statement": "b4f411cd6646"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:44.290Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement, conditional on the Borromean quark model: with h = q − q⁻¹, 𝔈₀ = m_e/(q(q−1)), net(p) = 1 − h/2, net(n) = 1 − 3h/2 + h²/2 and Q_β = |net(n) − net(p)|𝔈₀, 𝔈₀·net(p)·Δtr = Q_β·Δtr/h. Lean binding_dressing_eq_qbeta_over_h [BorromeanQuark] (class in Confinement/neutron_qvalue_symbolic.lean carrying exactly these definitions and 0 < h) proves the same identity; the narrative's step net(n) − net(p) = −h·net(p) is the computation. The condition on the quark model is the class, as the statement says.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
       }
     ],
     "proof-statement-integrity": [

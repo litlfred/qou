@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import HeckeTemperleyLieb.HeckeLanglandsDual
 
 /-!
 # QOU.BraidsAndKnots.TypeBFoldingCpt — the D22 conjecture carrier
@@ -258,5 +259,77 @@ theorem typeBFoldingCpt_refutable_matter :
     ¬ TypeBFoldingCpt ℚ ℚ 3 0 (fun _ => 1) (AlgHom.id ℚ ℚ) (fun _ => False) (fun _ => True) := by
   intro hc
   exact ((hc.anti_iff_moved 0).mp trivial) (by simp)
+
+/-! ## The fold on the corpus Hecke algebra (owner card 2026-12-14)
+
+`TypeBFoldingCpt` is a class over a caller's algebra with the balanced quadratic
+`T_i² = (q − q⁻¹) T_i + 1`; the corpus algebra `QOU.Hecke.IwahoriHecke K q n` uses
+`σ_i² = (q − 1) σ_i + q`, so the class cannot be instantiated on it as written. What the block
+needs first is the fold itself on the corpus algebra, and that is constructed here:
+`heckeFold K q n : H ≃ₐ[K] H`, `σ_i ↦ σ_{n−1−i}` (the diagram involution `ι` of `A_n`,
+generators indexed from `0`), with `heckeFold_involutive`. Stable matter and antimatter are then
+the fixed and moved elements, `IsFoldStable` and `IsFoldMoved`, which are complementary by
+definition.
+
+The conjectural content of the block (that the fixed algebra is the type-`B` Hecke algebra of
+Lusztig's quasisplit weight function, and the C·P·T reading) is not stated: the corpus has no
+type-`B` Hecke algebra to compare with. The block's kind and prose are unchanged.
+
+-- Ref: [leitner2026] conj:type-b-folding-cpt
+-- Ref: [lusztig2003] -/
+
+section OnCorpus
+
+open QOU.Hecke QOU.Hecke.IwahoriHecke
+
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
+
+/-- The reversed generators `σ_{n−1−i}` satisfy the Hecke relations. -/
+theorem isHeckeFamily_rev : IsHeckeFamily q n (fun i => σ K q n i.rev) where
+  quadratic i := σ_quadratic K q n i.rev
+  braid i hi := by
+    have hb : ((⟨(i : ℕ) + 1, hi⟩ : Fin n).rev : ℕ) + 1 < n := by
+      simp [Fin.val_rev]; omega
+    have h := σ_braid K q n (⟨(i : ℕ) + 1, hi⟩ : Fin n).rev hb
+    have he : (⟨((⟨(i : ℕ) + 1, hi⟩ : Fin n).rev : ℕ) + 1, hb⟩ : Fin n) = i.rev := by
+      ext; simp [Fin.val_rev]; omega
+    rw [he] at h
+    exact h.symm
+  commute i j hij := by
+    have h := σ_commute K q n j.rev i.rev (by simp [Fin.val_rev]; omega)
+    exact h.symm
+
+/-- The fold as an algebra endomorphism of `H`. -/
+def heckeFoldHom : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n :=
+  liftFamily q n _ (isHeckeFamily_rev K q n)
+
+theorem heckeFoldHom_σ (i : Fin n) : heckeFoldHom K q n (σ K q n i) = σ K q n i.rev :=
+  liftFamily_σ q n _ (isHeckeFamily_rev K q n) i
+
+/-- The fold is an involution. -/
+theorem heckeFold_involutive :
+    (heckeFoldHom K q n).comp (heckeFoldHom K q n) = AlgHom.id K _ :=
+  algHom_ext fun i => by simp [heckeFoldHom_σ]
+
+/-- **The diagram fold `θ : σ_i ↦ σ_{n−1−i}` on the corpus Hecke algebra.** -/
+def heckeFold : IwahoriHecke K q n ≃ₐ[K] IwahoriHecke K q n :=
+  AlgEquiv.ofAlgHom (heckeFoldHom K q n) (heckeFoldHom K q n) (heckeFold_involutive K q n)
+    (heckeFold_involutive K q n)
+
+/-- Stable matter: the elements the fold fixes. -/
+def IsFoldStable (x : IwahoriHecke K q n) : Prop := heckeFold K q n x = x
+
+/-- Antimatter: the elements the fold moves. -/
+def IsFoldMoved (x : IwahoriHecke K q n) : Prop := heckeFold K q n x ≠ x
+
+/-- The unit is stable. -/
+theorem isFoldStable_one : IsFoldStable K q n 1 := map_one _
+
+/-- `σ_i + σ_{n−1−i}` is stable. -/
+theorem isFoldStable_sym (i : Fin n) : IsFoldStable K q n (σ K q n i + σ K q n i.rev) := by
+  show heckeFoldHom K q n _ = _
+  rw [map_add, heckeFoldHom_σ, heckeFoldHom_σ, Fin.rev_rev, add_comm]
+
+end OnCorpus
 
 end QOU.BraidsAndKnots

@@ -33,7 +33,11 @@
  *       statement's link to the remark/proof/example right after it and its
  *       own proof, a link to its own `tbl:` data tables (`uses`), or any
  *       link from an introduction (`introduction(...)`, `position: "opening"`
- *       or a `*-intro` / `intro-*` name) that opens its section.
+ *       or a `*-intro` / `intro-*` name) that opens its section. Also (owner
+ *       card 2026-12-14 23:42Z): a section intro named after its section that
+ *       follows only the chapter's opening intro(s); an `ssec:` subsection's
+ *       opening intro linking within that subsection; and a figure/table/
+ *       simulator linking its own sibling display.
  *       Both fail in EVERY chapter (owner ruling 2026-11-20: "All the
  *       chapters should be strict"), except the introduction, which
  *       previews the paper (PREVIEW_CHAPTERS, same ruling). This
@@ -242,6 +246,8 @@ export interface BlockRec {
   idx: number;
   chapter: string;
   section: string;
+  /** The enclosing `ssec:` container, when the block sits in one ("" otherwise). */
+  subsection?: string;
   name: string;
   md: string;
   label?: string;
@@ -250,16 +256,18 @@ export interface BlockRec {
   /** The labels in the manifest's `uses: [...]`. */
   uses?: string[];
 }
-function collect(node: any, chapter: string, section: string, base: string, out: BlockRec[]) {
+function collect(node: any, chapter: string, section: string, base: string, out: BlockRec[], subsection = "") {
   if (!node || typeof node !== "object") return;
-  const sec = typeof node.label === "string" && node.label.startsWith("sec:") ? node.label : section;
+  const lbl = typeof node.label === "string" ? node.label : "";
+  const sec = lbl.startsWith("sec:") ? lbl : section;
+  const ssec = lbl.startsWith("ssec:") ? lbl : lbl.startsWith("sec:") ? "" : subsection;
   if (Array.isArray(node.blocks))
     for (const b of node.blocks) {
       const name = typeof b === "string" ? b : b?.ref ?? b?.name ?? b?.id;
       if (typeof name !== "string") continue;
-      out.push({ idx: out.length, chapter, section: sec, name, md: join(base, `${name}.md`) });
+      out.push({ idx: out.length, chapter, section: sec, subsection: ssec, name, md: join(base, `${name}.md`) });
     }
-  for (const k of ["sections", "subsections", "children"]) if (Array.isArray(node[k])) for (const c of node[k]) collect(c, chapter, sec, base, out);
+  for (const k of ["sections", "subsections", "children"]) if (Array.isArray(node[k])) for (const c of node[k]) collect(c, chapter, sec, base, out, ssec);
 }
 export async function readingOrder(paperDir: string): Promise<BlockRec[]> {
   const paperName = paperDir.split("/").filter(Boolean).pop()!;
@@ -295,6 +303,50 @@ export const INTRO_NAME_RE = /-intro$|^intro-|^intro$/;
  */
 export function isLeanColumnHeader(line: string, next: string): boolean {
   return /^\s*\|.*\|\s*Lean\s*\|\s*$/.test(line) && /^\s*\|[\s:|-]+\|\s*$/.test(next);
+}
+const isIntro = (b: BlockRec | undefined) => !!b && (!!b.intro || INTRO_NAME_RE.test(b.name));
+/**
+ * A section intro that follows the chapter's own opening intro (owner card 2026-12-14 23:42Z, "Checker
+ * fixes for subsection intros"): `b` is an intro named after its section (`sec:foo` -> `foo-intro` or
+ * `intro-foo`), and every block before it in that section is an intro, the first of which opens the
+ * chapter. A second intro further into a section, or one not named after its section, is not exempt.
+ */
+export function opensSectionAfterChapterIntro(order: BlockRec[], b: BlockRec): boolean {
+  if (!isIntro(b) || !b.section.startsWith("sec:")) return false;
+  const stem = b.section.slice(4);
+  if (b.name !== `${stem}-intro` && b.name !== `intro-${stem}`) return false;
+  let i = b.idx - 1;
+  for (; i >= 0; i--) {
+    const p = order[i]!;
+    if (p.chapter !== b.chapter || p.section !== b.section) break;
+    if (!isIntro(p)) return false;
+  }
+  const first = order[i + 1]!;
+  return first !== b && (i < 0 || order[i]!.chapter !== b.chapter);
+}
+/**
+ * The opening intro of an `ssec:` subsection (its first block) may point ahead within that subsection,
+ * as a section's opening intro may (owner card 2026-12-14 23:42Z). Links out of the subsection still count.
+ */
+export function opensSubsection(order: BlockRec[], b: BlockRec): boolean {
+  if (!isIntro(b) || !b.subsection) return false;
+  const prev = b.idx > 0 ? order[b.idx - 1] : undefined;
+  return !prev || prev.chapter !== b.chapter || prev.subsection !== b.subsection;
+}
+const DISPLAY_KINDS = new Set(["fig", "tbl", "sim"]);
+/**
+ * A figure, table or simulator and its own sibling display (owner card 2026-12-14 23:42Z): both blocks are
+ * `fig:`/`tbl:`/`sim:`, in the same section with only such displays between them, and one label body equals
+ * the other or extends it at a hyphen (`fig:facet-split-net-depth2` and `sim:facet-split-net`).
+ */
+export function isSiblingDisplay(order: BlockRec[], a: BlockRec, t: BlockRec): boolean {
+  if (!a.label || !t.label || !DISPLAY_KINDS.has(kindOf(a)) || !DISPLAY_KINDS.has(kindOf(t))) return false;
+  if (a.chapter !== t.chapter || a.section !== t.section) return false;
+  const [lo, hi] = a.idx < t.idx ? [a.idx, t.idx] : [t.idx, a.idx];
+  for (let i = lo + 1; i < hi; i++) if (!DISPLAY_KINDS.has(kindOf(order[i]))) return false;
+  const x = a.label.slice(a.label.indexOf(":") + 1), y = t.label.slice(t.label.indexOf(":") + 1);
+  const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+  return l === s || l.startsWith(`${s}-`);
 }
 const STATEMENT_KINDS = new Set(["thm", "prop", "lem", "cor", "conj", "def"]);
 const COMPANION_KINDS = new Set(["rem", "prf", "ex"]);
@@ -392,7 +444,8 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
     const opensContainer = !prev || prev.section !== b.section || prev.chapter !== b.chapter;
     // A block named `*-intro` / `intro-*` is an introduction too (the Q5 convention); most section intros
     // are plain `prose(...)` blocks that carry neither marker (2026-12-14 jargon audit, owner default 2).
-    const introExempt = (!!b.intro || INTRO_NAME_RE.test(b.name)) && opensContainer;
+    const introExempt = (isIntro(b) && opensContainer) || opensSectionAfterChapterIntro(order, b);
+    const subsectionIntro = opensSubsection(order, b);
     const companion = companionIdx(order, b);
     if (classes.has("L4") && !preview && !introExempt)
       unfence(src).forEach((raw, i) => {
@@ -405,6 +458,9 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
           if (BACK_MATTER.has(tb.chapter) || tb.name.startsWith(b.name) || isOwnDataTable(order, b, t)) continue;
           // a statement's pointer to the remark/proof/example right after it (owner default 2, 2026-12-14)
           if (t === companion) continue;
+          // an opening subsection intro, within its subsection; a display's own sibling display (owner card 2026-12-14 23:42Z)
+          if (subsectionIntro && tb.chapter === b.chapter && tb.subsection === b.subsection) continue;
+          if (isSiblingDisplay(order, b, tb)) continue;
           hits.push({
             cls: "L4", criterion: "leak-reading-order",
             sub: tb.chapter !== b.chapter ? "forward-link-cross-chapter"

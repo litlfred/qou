@@ -1,0 +1,363 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/leray-profile-exclusions",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/leray-profile-exclusions"
+  },
+  "criteria": {
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Full read of the new remark at 4cccbdca6f. Each paragraph states a literature exclusion with its citation (NRS, Tsai, Seregin, Chae, Chae--Wolf, Bradshaw--Tsai) or a short proof (the L^2 cap L^infinity in L^3 interpolation). Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation; the final sentence ('evidence about the truncation only') is the scope claim of that paragraph, not an aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Full re-read of the remark at head a85e0f3349. Each paragraph states a literature exclusion with citation or a short proof. Declarative voice; no em-dash construction, reflex triple, pivot, aphorism, warmth, superlative or unspeakable notation. The rewritten decay paragraph now states the a < 1 case as a lower bound, |V(y,s)| >~ |y|^-a for large |y| uniformly in s, and derives |v(x,t)| >~ |x-x0|^-a (T-t)^((a-1)/2); checked: |y|^-a = |x-x0|^-a (T-t)^(a/2) times the prefactor (T-t)^(-1/2), and the exponent is negative for a < 1, so v is unbounded at each fixed x != x0. This fixes the earlier O-versus-~ gloss (an upper bound O(|y|^-a) cannot force unboundedness)."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "d08172c17de3",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:28:45.000Z",
+        "reviewed_sha": "4cccbdca6fca7a29c8b4cb88b66e3e366001fa87",
+        "evidence": "Remark interpreting def:leray-profile, placed directly after it in the fluid-dynamics chapter manifest."
+      },
+      {
+        "field_hash": {
+          "md": "cf58fa87085d",
+          "ts": "a09349cadb60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:34:54.000Z",
+        "reviewed_sha": "a85e0f33491ad03b69589fc9712597acc4d3d680",
+        "evidence": "Remark interpreting def:leray-profile, placed directly after it in the fluid-dynamics chapter manifest. Unchanged by the edit."
+      }
+    ]
+  }
+}
