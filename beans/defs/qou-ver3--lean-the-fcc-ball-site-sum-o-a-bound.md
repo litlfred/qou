@@ -2,14 +2,14 @@
 # qou-ver3
 $schema: bean/1.0.0
 title: 'Lean the FCC ball site-sum O(A) bound (FccBallSiteSumBound)'
-status: in-progress
+status: completed
 type: task
 tags:
     - lean
     - observations
     - coulomb
 created_at: 2026-12-14T23:09:38Z
-updated_at: 2026-12-15T13:30:00Z
+updated_at: 2026-12-15T14:21:00Z
 ---
 
 The proposition `prop:fcc-site-sum-ball-limit` (issue #14462) is proved in prose. Its Lean,
@@ -34,3 +34,5 @@ multipole (`FccPairMultipole.lean`, Core `FccCrossMultipole.lean` with the exact
 sup-norm shell count is inside the main file. Block status note updated. Waiting on the owner's go for the math PR;
 complete this bean when it merges. Still open, separately: the A^(−2/3) coefficient 5M/3.
 
+
+Merged in PR #14748 (2026-12-15).
