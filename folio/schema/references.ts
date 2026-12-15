@@ -989,6 +989,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wigner 1960: Unreasonable effectiveness ───────────────────
   { id: "wigner1960" },
+  { id: "wigner1939" },
 
   // ── Margolus & Levitin 1998: Quantum speed limit ─────────────
   { id: "margolus1998" },
@@ -4289,6 +4290,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "banica-vergnioux2008-growth-estimates" },
   { id: "kyed2008-l2-betti-coamenable" },
   { id: "lindemann1882" },
+  { id: "lieb-narnhofer1975" },
+  { id: "petrache-serfaty2017" },
+  { id: "coldwell-horsfall-maradudin1960" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
