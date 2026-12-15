@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "respects_archimedean_wall",
+ "family": "other",
+ "commit": "bcb1bbd9d7c821182e0324c82874c656559600d4",
+ "counts": {
+  "pass": 6
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 21,
+  "agent:pass": 6
+ }
+}

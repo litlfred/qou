@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "matrix-use",
+  "title": "Lean Matrix use only shrinks (restate over Module.End; see skills/local/matrix-to-end.md)",
+  "mode": "strict",
+  "because": "owner 2026-12-12: \"change all lean Matrix uses to End() uses where possible\", \"do properly, systematically; part of general strangulation guidance\"",
+  "command": "python3 scripts/matrix-use-ratchet.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 9.5,
+  "output_sha256": "67d63b8335a738abf6572efa1d3cfef579c6acec7306f8f5d033efe83fb3c9cd",
+  "output_head": "SHRANK quantum-observable-universes/categorical-action-exists.lean  type: 1 -> 0  (run --shrink to lower the baseline)\nmatrix uses: 35352 in 1373 files (baseline 35353 in 1374); new/grew 0, shrank 1",
+  "counts": {
+    "pass": 1
+  }
+}
