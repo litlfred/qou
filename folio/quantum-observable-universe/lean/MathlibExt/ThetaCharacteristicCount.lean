@@ -3,6 +3,9 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Algebra.BigOperators.Pi
 
 /-!
 # Even and odd theta characteristics in every genus
@@ -22,13 +25,14 @@ Atiyah 1971). With a symplectic basis, `H₁ = (𝔽₂ × 𝔽₂)^g`, the form
   `#{q₀ = q₀(c)}` zeros, since `q_c(x) = q₀(x + c) + q₀(c)`;
 * `theta_characteristic_counts`: exactly `2^(g−1)(2^g + 1)` characteristics `c` are even (their
   `q_c` has the larger number of zeros) and `2^(g−1)(2^g − 1)` are odd;
+* `existsUnique_qc`: every quadratic refinement of `ω` is `q_c` for a unique `c`, so the
+  characteristics are exactly the refinements;
 * `genus_four`: `136` and `120` at `g = 4`, the counts checked by `decide` for Bring's curve in
   `BraidKnotOctonion.BringThetaCharacteristicsSymplectic`.
 
 This derives, for all `g`, the counts that `evenThetaCount` / `oddThetaCount` in
 `QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic` state as definitions.
-Not formalised: that every quadratic refinement of `ω` is some `q_c` (shown for `g = 4` in the
-Bring file), and the identification of `H₁(Σ, 𝔽₂)` with `(𝔽₂ × 𝔽₂)^g`.
+Not formalised: the identification of `H₁(Σ, 𝔽₂)` with `(𝔽₂ × 𝔽₂)^g`.
 
 -- Ref: [farkas-kra1992] Farkas, Kra, Riemann Surfaces, §VI.3.
 -/
@@ -198,6 +202,79 @@ theorem theta_characteristic_counts (g : ℕ) (hg : 1 ≤ g) :
     rcases hz (q0 c) with h | h <;> rw [h]
     · exact iff_of_false (fun h' => hne h') (by decide)
     · exact iff_of_true rfl rfl
+
+/-! ## Every quadratic refinement of `ω` is a `q_c` -/
+
+/-- A quadratic refinement of `ω`. -/
+def IsRefinement {g : ℕ} (q : (Fin g → ZMod 2 × ZMod 2) → ZMod 2) : Prop :=
+  ∀ x y, q (x + y) = q x + q y + omega x y
+
+theorem zmod2_cases (a : ZMod 2) : a = 0 ∨ a = 1 := by decide +revert
+
+/-- `ω(c, ·)` evaluated on a coordinate vector. -/
+theorem omega_single {g : ℕ} (c : Fin g → ZMod 2 × ZMod 2) (i : Fin g) (p : ZMod 2 × ZMod 2) :
+    omega c (Pi.single i p) = (c i).1 * p.2 + (c i).2 * p.1 := by
+  rw [omega, Finset.sum_eq_single i]
+  · simp
+  · intro j _ hj; simp [hj]
+  · intro h; exact absurd (Finset.mem_univ i) h
+
+/-- **Classification**: every quadratic refinement `q` of `ω` is `q_c` for a unique `c`, namely
+`cᵢ = (f(eᵢᵛ), f(eᵢᵘ))` with `f = q − q₀` (which is additive). -/
+theorem existsUnique_qc {g : ℕ} {q : (Fin g → ZMod 2 × ZMod 2) → ZMod 2} (hq : IsRefinement q) :
+    ∃! c, ∀ x, q x = qc c x := by
+  set f : (Fin g → ZMod 2 × ZMod 2) → ZMod 2 := fun x => q x + q0 x with hf
+  have fadd : ∀ x y, f (x + y) = f x + f y := fun x y => by
+    simp only [hf, hq x y, q0_add]
+    have := zmod2_add_self (omega x y)
+    linear_combination this
+  let F : (Fin g → ZMod 2 × ZMod 2) →+ ZMod 2 :=
+    { toFun := f
+      map_zero' := by
+        have h := fadd 0 0
+        rw [add_zero] at h
+        have h2 := zmod2_add_self (f 0)
+        linear_combination (norm := first | ring1 | (ring_nf; reduce_mod_char)) h - h2
+      map_add' := fadd }
+  set c : Fin g → ZMod 2 × ZMod 2 := fun i => (f (Pi.single i (0, 1)), f (Pi.single i (1, 0)))
+    with hc
+  have hsmul : ∀ (i : Fin g) (a : ZMod 2) (e : ZMod 2 × ZMod 2), e = (1, 0) ∨ e = (0, 1) →
+      F (Pi.single i (a • e)) = a * F (Pi.single i e) := fun i a e _ => by
+    rcases zmod2_cases a with rfl | rfl
+    · rw [zero_smul, Pi.single_zero, map_zero, zero_mul]
+    · rw [one_smul, one_mul]
+  have hFx : ∀ x, F x = omega c x := fun x => by
+    have hx : x = ∑ i, (Pi.single i ((x i).1 • ((1 : ZMod 2), (0 : ZMod 2))) +
+        Pi.single i ((x i).2 • ((0 : ZMod 2), (1 : ZMod 2)))) := by
+      funext j
+      simp only [Finset.sum_add_distrib, Pi.add_apply, Finset.sum_apply, Pi.single_apply,
+        Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      ext <;> simp
+    conv_lhs => rw [hx]
+    rw [map_sum, omega]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_add, hsmul i _ _ (Or.inl rfl), hsmul i _ _ (Or.inr rfl)]
+    simp only [hc]
+    show _ = f (Pi.single i (0, 1)) * (x i).2 + f (Pi.single i (1, 0)) * (x i).1
+    change (x i).1 * f _ + (x i).2 * f _ = _
+    ring
+  refine ⟨c, fun x => ?_, fun c' hc' => ?_⟩
+  · have h := hFx x
+    change q x + q0 x = omega c x at h
+    rw [qc]
+    have := zmod2_add_self (q0 x)
+    linear_combination (norm := first | ring1 | (ring_nf; reduce_mod_char)) h + this
+  · funext i
+    have e1 := hc' (Pi.single i (0, 1))
+    have e2 := hc' (Pi.single i (1, 0))
+    have f1 := hFx (Pi.single i (0, 1))
+    have f2 := hFx (Pi.single i (1, 0))
+    change q _ + q0 _ = _ at f1 f2
+    simp only [qc, omega_single] at e1 e2 f1 f2
+    simp only [mul_zero, mul_one, add_zero, zero_add] at e1 e2 f1 f2
+    ext
+    · linear_combination (norm := first | ring1 | (ring_nf; reduce_mod_char)) e1 - f1
+    · linear_combination (norm := first | ring1 | (ring_nf; reduce_mod_char)) e2 - f2
 
 /-- At genus `4` (Bring's curve): `136` even and `120` odd characteristics. -/
 theorem genus_four : count 4 0 = 136 ∧ count 4 1 = 120 :=
