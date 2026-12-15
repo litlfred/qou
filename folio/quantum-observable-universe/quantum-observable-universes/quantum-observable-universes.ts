@@ -676,6 +676,7 @@ export default chapter({
         "truncated-jet-observer-coend-example",
         "q-ext-deriv",
         "q-connection",
+        "q-parallel-transport-figure",
         "q-torsion-leaf",
       ],
     }),
