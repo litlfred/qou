@@ -16,7 +16,7 @@ export default proposition({
     "hecke-algebra",
     "partition",
   ],
-  lean: { ref: "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe",
+  lean: { ref: "qou:QOU.SchurWeyl.sum_dim_weight_eq_one",
     validation: "leanok",
   },
   uses: ["prop:three-parameters-wedderburn"],
@@ -27,17 +27,18 @@ export default proposition({
       "§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "`lean.ref` now points at `QOU.SchurWeyl.sum_dim_weight_eq_one` (`lean/BraidKnotOctonion/MarkovNormalisation.lean`): $\\sum_{|\\nu| = n} f^\\nu\\, W_\\nu = 1$ for the Ocneanu weights $W_\\nu$ at $z = q^3/(q^2+1)$, over any field with $q \\neq 0$, $q^2 + 1 \\neq 0$ and $q^2$ not a root of unity. These weights are the Markov-trace coefficients: every Markov trace with parameter $z_D$ is the Ocneanu-weighted seminormal trace (`QOU.SchurWeyl.SeminormalRep.eq_wtrace_of_markov`). The Lean holds in any characteristic, but needs $q^2$ not a root of unity at every order, which is stronger than the statement's $[k]_q \\neq 0$ for $k \\le n$; that finite-$n$ form stays cited. The previous `lean.ref`, `plancherel_via_recipe`, assumed the identity as a class field (independent review 2026-12-15)." },
     {
       kind: "status",
       date: "2026-12-09",
       body: "The Markov-trace normalisation $\\sum_{\\lambda \\vdash n} d_\\lambda y_\\lambda(q) = \\mathrm{tr}_M(1) = 1$ on split semisimple $H_n(q)$ is cited (`provedIn`) to Wenzl §2–§3, Thm. 3.4 (and Jones §5).",
     },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration plancherel_via_recipe proves the normalisation of the recipe weights s_i/Z for arbitrary data and the existence of a block with d_λy_λ ≠ 0; the identity Σ_λ d_λ y_λ(q) = 1 for the Markov-trace weights of H_n(R, q) is a field of PlancherelViaRecipeContext and is not derived." },
+    { kind: "caveat", date: "2026-11-29", body: "(Superseded 2026-12-15.) The Lean declaration plancherel_via_recipe proves the normalisation of the recipe weights s_i/Z for arbitrary data and the existence of a block with d_λy_λ ≠ 0; the identity Σ_λ d_λ y_λ(q) = 1 for the Markov-trace weights of H_n(R, q) is a field of PlancherelViaRecipeContext and is not derived." },
     {
       kind: "note",
       date: "2026-08-07",
       body:
-        "**§7c base-ring note (archimedean specialisation).** The Lean " +
+        "(Superseded 2026-12-15.) **§7c base-ring note (archimedean specialisation).** The Lean " +
         "`PlancherelViaRecipe` states the Markov-trace normalisation " +
         "`Σ_λ d_λ y_λ(q) = 1` over `ℝ`, evaluated at the substrate anchor. " +
         "Separately (not a base-ring issue): the current declaration is a " +
