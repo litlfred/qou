@@ -163,3 +163,41 @@ nothing is fitted and nothing feeds back.
 * The WX − P change in the median step residual is carried by the Coulomb part to at least 80 %.
 * If these hold, the Q_β loss is the Coulomb-to-symmetry balance, and the next derivation is the symmetry stiffness,
   not placement.
+
+## Addendum 6: the one-pion tensor term on the sites (arm T), owner card 18:29Z "Pion tensor term on the sites", pushed before any code
+
+**Object.** The static one-pion-exchange pair energy between sites i, j at distance r, x = r/λ̄_π:
+V_ij = c · τ_i·τ_j · [σ_i·σ_j Y(x) + S₁₂ T(x)], Y = e^(−x)/x, T = (1 + 3/x + 3/x²) Y, S₁₂ = 3(σ_i·r̂)(σ_j·r̂) − σ_i·σ_j.
+Range λ̄_π, as in production. Spin and isospin come from production's own layering (addendum 6 of
+`bulk_terms_site_geometry`, Cook's FCC):
+* sites are integer (x, y, z) with x + y + z even, at spacing d = (3/2)λ̄_π;
+* isospin layers ⟂ z, with τ_z = +1 on even z;
+* spins are ±ẑ, with s = (−1)^x.
+In this classical ordered state, τ_i·τ_j → t_i t_j and σ_i·σ_j → s_i s_j, so S₁₂ = s_i s_j (3 r̂_z² − 1).
+
+**Strength (a reading, flagged; the corpus has no pion coupling).** The corpus has a g_A in tension
+(`rem:magnetic-axial-g-tension`) and no f_π, so f²/4π cannot be formed. The strength c is instead read from the
+corpus pair bond: the OPE central energy of a T = 0, S = 1 pair at the nearest-neighbour distance equals the pn bond,
+3c·Y(x_d) = b_pair, with x_d = 3/2 and b_pair = 2.278280187 MeV. No measured value enters.
+
+**Symmetry energy from the ordered state.** Let t_e and t_o be the mean τ_z on even and odd layers (mean field), and
+δ = (Z − N)/A = (t_e + t_o)/2. Per site,
+E(δ) = (c/4)[(t_e² + t_o²) S_same + 2 t_e t_o S_cross],
+with S_same = Σ_{j≠0, Δz even} s₀s_j g(r_j), S_cross = Σ_{Δz odd} s₀s_j g(r_j) and g = Y + (3 r̂_z² − 1) T.
+* **Reading D (dilution, primary):** extra neutrons go onto the proton layers, t_o = −1 and t_e = 1 + 2δ. Then
+  E(δ) − E(0) = c(S_same − S_cross)·δ + c·S_same·δ². The symmetry coefficient per nucleon is a_T = c·S_same, and the
+  linear |N − Z| (Wigner-like) coefficient is c(S_same − S_cross).
+* **Reading U (uniform, diagnostic):** t_e = t_o = δ, so a_T^U = (c/2)(S_same + S_cross).
+* The lattice sums are certified arb sums: an explicit finite shell sum plus a proved exponential tail bound.
+
+**Target (from D1, D2 and §11):** about +11 % of production's symmetry coefficient, 2a_kin/(1 + κ_ss u). That is
++2.2 MeV per δ² at A = 208, and +2.9 MeV in bulk.
+
+**Predictions.**
+* P1: a_T (reading D) is positive, so the tensor term stiffens the symmetry energy.
+* P2: a_T lies in [0.7, 6.6] MeV, within a factor 3 of the +2.2 target.
+* P3: the tensor part (the T(x) terms) is larger in magnitude than the central part (the Y(x) terms) in S_same.
+
+**Pass:** P1 and P2 hold. Then arm WXT = WX plus a_T·(N − Z)²/A in the symmetry term is scored against the addendum 4
+bar, and D2 is rerun on it. **Fail:** P1 or P2 fails, which is recorded as a negative for the tensor route at this
+strength reading.
