@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T13:16:10Z
+updated_at: 2026-12-15T13:34:21Z
 parent: qou-swrm
 ---
 
@@ -231,3 +231,5 @@ Fock-Slater site-sum arm scored (PR #14730, stacked on #14648, qou-pj0t): loses 
 posted (rec. exact probe of arm_4's half-space surface energy first; #14626 already covers the plain missing-bond limit).
 
 - 2026-12-15 13:29Z manager heartbeat (round 2): open beans 2507 → 2226 (round-1 close 2338; −112 in round 2). Policy from 13:08Z: siblings post owner cards in their own threads (sibling auto mode refuses relayed taps). Unposted: figures cards (3). New owner taps since 12:57Z: Hecke block migration A, gerbe→Čech A, LP stability A (result: not LP-stable for all q>1, fails at q=2, holds at 11/10).
+
+13:30Z Hecke core: card 4 A (owner 13:01Z) block migration underway. Murphy basis #14718, reverse limit #14731, photon stopping depth done by photon thread in #14693. #14671 conflict fixed (head 1e67f9e210). Remaining blocks: Goldman-Iwahori group (3), Pres (1), Markov functional (2), hecke-mass-trace interface (1).
