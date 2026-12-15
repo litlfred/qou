@@ -18,9 +18,9 @@ Then \cite[Thm. 5.7]{woronowicz1987}, \cite{klimyk-schmudgen1997}:
 $$
   \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
   = 
-  \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp 1})_{nn}}{[2j+1]_q},
+  \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp 1})_{mm}}{[2j+1]_q},
 $$
 
-the sign of the exponent being fixed by the order of the product \cite{woronowicz1987, klimyk-schmudgen1997}. The untwisted value $1/[2j+1]_q$ for every $(m, n)$ is false: at $j = \tfrac12$, with $D^{1/2}$ the fundamental matrix $\begin{pmatrix} a & -qc^\ast \\ c & a^\ast\end{pmatrix}$, the Haar state gives $\int_A c^\ast c = q^{\mp1}/[2]_q$ and $\int_A a^\ast a = q^{\pm1}/[2]_q$, which differ.
+the weight depending on the row index $m$, and the sign of the exponent being fixed by the order of the product and by whether the Woronowicz parameter is $q$ or $q^{-1}$ \cite{woronowicz1987, klimyk-schmudgen1997}. Summing over $m$ recovers unitarity, $\sum_m \int_A (D^j_{mn})^\dagger D^j_{mn} = 1$. The untwisted value $1/[2j+1]_q$ for every $(m, n)$ is false: at $j = \tfrac12$, with $D^{1/2}$ the fundamental matrix $\begin{pmatrix} a & -qc^\ast \\ c & a^\ast\end{pmatrix}$, the Haar state gives $\int_A c^\ast c = q^{\mp1}/[2]_q$ and $\int_A a^\ast a = q^{\pm1}/[2]_q$, which differ: $a$ and $c$ sit in different rows of one column.
 
-*(b) Completeness at generic $q$.* The matrix coefficients of all $V_j$ span a dense subalgebra of the Hilbert completion $L^2(A) = \overline{A}^{\int_A}$, and the rescaled coefficients $[2j+1]_q^{1/2}\,(F_j^{\mp 1})_{nn}^{-1/2} D^j_{mn}$ form an orthonormal basis \cite{woronowicz1987, klimyk-schmudgen1997}. This uses every spin $j \in \tfrac12\mathbb{Z}_{\ge 0}$, so it is a statement about the generic-$q$ category, which has infinitely many simple objects and is not a finite modular category. At a root of unity only finitely many $j$ occur and no such infinite decomposition holds.
+*(b) Completeness at generic $q$.* The matrix coefficients of all $V_j$ span a dense subalgebra of the Hilbert completion $L^2(A) = \overline{A}^{\int_A}$, and the rescaled coefficients $[2j+1]_q^{1/2}\,(F_j^{\mp 1})_{mm}^{-1/2} D^j_{mn}$ form an orthonormal basis \cite{woronowicz1987, klimyk-schmudgen1997}. This uses every spin $j \in \tfrac12\mathbb{Z}_{\ge 0}$, so it is a statement about the generic-$q$ category, which has infinitely many simple objects and is not a finite modular category. At a root of unity only finitely many $j$ occur and no such infinite decomposition holds.

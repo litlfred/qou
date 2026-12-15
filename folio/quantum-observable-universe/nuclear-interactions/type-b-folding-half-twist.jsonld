@@ -12,7 +12,7 @@
   ],
   "label": "prop:type-b-folding-half-twist",
   "kind": "proposition",
-  "title": "The diagram fold of $H_n(q)$ is conjugation by the half twist",
+  "title": "The diagram fold of the Hecke algebra on $n$ generators is conjugation by the half twist",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-type-b-folding-half-twist"
   ],

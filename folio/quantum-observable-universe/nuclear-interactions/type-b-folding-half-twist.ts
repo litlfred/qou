@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:type-b-folding-half-twist",
-  title: "The diagram fold of $H_n(q)$ is conjugation by the half twist",
+  title: "The diagram fold of the Hecke algebra on $n$ generators is conjugation by the half twist",
   proofs: ["prf:type-b-folding-half-twist"],
   cites: ["garside1969"],
   lean: {
