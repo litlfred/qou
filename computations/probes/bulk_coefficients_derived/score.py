@@ -3,6 +3,8 @@
 producer's witness; AME2020 enters only the scores (comparison side).
 Arms: P (production as is), V1, V2, W (Wulff a_surf, addendum 2); O1, O1V1, O1V2 (w_oct = n_eff(1) w_tet).
   V1: a_vol = a_vol_inf, a_surf = V1 fit (derive.json).  V2: plus -a_curv A^(1/3) in the bulk binding.
+  WX, WXF (addendum 4): W plus the site-sum Coulomb with Slater exchange (bulk_terms_site_geometry arm B2's Coulomb);
+  WXF also softens the kinetic symmetry half with the certified kappa_k (arm F1's symmetry term).
 Usage: score.py ARM
 """
 import json
@@ -15,10 +17,12 @@ COMP = HERE.parents[1]
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W"), arm
+assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF"), arm
 D = json.loads((HERE / "derive.json").read_text())
 base = "O1" if arm.startswith("O1") else "production"
-V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm == "W" else None)
+V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm.startswith("W") else None)
+SITE = arm in ("WX", "WXF")
+BT = HERE.parent / "bulk_terms_site_geometry"
 
 import mpmath as mp  # noqa: E402
 
@@ -41,6 +45,19 @@ edits = [
      "    if _AVOL is not None:\n        a_vol_tfcg, a_surf_tfcg = _AVOL, _ASURF\n"
      "    _H['a_vol'] = a_vol_tfcg\n    _H['a_surf'] = a_surf_tfcg\n"),
 ]
+if SITE:
+    _yuk = ("    def ec_single_yukawa(z_i: int, a_i: int, r0_fm: mp.mpf) -> mp.mpf:\n"
+            "        if z_i < 2 or a_i < 1:\n            return zero\n")
+    edits.append((_yuk, _yuk + "        return _SITE(z_i, a_i)\n"))
+if arm == "WXF":
+    _KK = json.loads((BT / "fermi-split.json").read_text())["Y_half"]["kappa_k"]
+    _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
+    edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)) * (mp.mpf(d_iso * d_iso) / am)"
+                  " - (a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 4)) / am)\n"))
+    _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
+    edits.append((_qb, "            _ak = a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)\n"
+                  "            d_sym = (-_ak * (mp.mpf(df * df - di * di) / am)) - (a_kin_fcc / (one + kappa_ss * ua))"
+                  " * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)\n"))
 if base == "O1":
     edits.append(("    w_oct = b_pair * (rho_q1 ** 4)\n", "    w_oct = b_pair * (rho_q1 ** 4)\n    w_oct = _NEFF * w_tet\n"))
 for a, b in edits:
@@ -57,6 +74,22 @@ def _wkb_or_nan(*a):
         return {"T_half_prolate_s": mp.nan}
 
 
+_site_ec = None
+if SITE:
+    # Site-sum Coulomb with Slater exchange at d = (3/2) lam_pi, Y_half spread (coulomb_fcc_site_radii; arm B2).
+    sys.path.insert(0, str(HERE.parent / "coulomb_fcc_site_radii"))
+    import sitesum as S  # noqa: E402
+    _SS = S.SiteSum(340)
+    _D, _SP = S.spacings(_SS.C)["D2"], S.spreads(_SS.C)["Y_half"]
+    _E2 = _SS.C["aq"] * _SS.C["hbar_c"]
+    _EXC = mp.mpf(3) / 4 * (mp.mpf(3) / (2 * mp.pi)) ** (mp.mpf(2) / 3)
+
+    def _site_ec(z, a):
+        if a > 340:
+            raise ValueError(f"A = {a} beyond the site table")
+        r_s = _D * mp.cbrt(3 * mp.mpf(a) / (4 * mp.pi * mp.sqrt(2)))
+        ex = mp.mpf(0) if z < 2 else -_EXC * _E2 * mp.mpf(z) ** (mp.mpf(4) / 3) / r_s
+        return mp.mpf(_SS.E_C(z, a, _D, _SP)) + ex
 B = D[base]
 avol = asurf = None
 acurv = mp.mpf(0)
@@ -67,7 +100,7 @@ elif V == "W":  # addendum 2: a_surf from facet energies and the Wulff shape (wu
 elif V == "V2":
     avol, asurf, acurv = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V2"]["a_surf"]), mp.mpf(B["V2"]["a_curv"])
 g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_coeff_score", "__file__": str(PROD), "_H": {},
-     "_AVOL": avol, "_ASURF": asurf, "_ACURV": acurv, "_NEFF": mp.mpf(D["n_eff_O1"])}
+     "_AVOL": avol, "_ASURF": asurf, "_SITE": _site_ec, "_ACURV": acurv, "_NEFF": mp.mpf(D["n_eff_O1"])}
 exec(compile(src, str(PROD), "exec"), g)
 g["main"]()
 H = g["_H"]

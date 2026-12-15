@@ -148,3 +148,28 @@ c = 2 and c = 3 agree to 12 figures, and the mid-plane density equals a_vol∞ t
 All seven score arms were rerun with `score.py` in exact mpmath arithmetic. Every number in sections 1–6 agrees with
 the float64 run to better than 10⁻³ relative, so no table here moves. `wulff.json` is identical.
 `scripts/nonexact-compute-audit.py --check` lists none of this probe's files.
+
+## 9. Arms WX, WXF: derived Coulomb and symmetry on the derived coefficients (addendum 4)
+
+Witnesses `score-WX.json`, `score-WXF.json`. Base: production arm_4, with a_vol and a_surf from arm W (both derived).
+
+| Arm | Coulomb | Symmetry | Binding | Q_α | Q_β 1009 | Signed median dB: 57–150 / 151–208 / > 208 | Three-term residual; rms |
+|---|---|---|---|---|---|---|---|
+| P (production) | ball | production | 0.56 % | 18.4 % | 9.6 % | +1.9 / +16.2 / +30.1 | +0.57, −2.56, −0.55; 2.98 |
+| W | ball | production | 2.32 % | 43.6 % | 9.6 % | +12.9 / +49.4 / +80.7 | +1.18, −4.95, −0.55; 2.95 |
+| **WX** | site sum + exchange | production | **0.51 %** | 59.0 % | 25.3 % | **−2.4 / −9.7 / −11.0** | −0.27, +0.97, +1.56; 1.95 |
+| WXF | site sum + exchange | F1 (κ_k) | 0.70 % | 57.4 % | 17.8 % | −4.1 / −12.3 / −15.9 | −0.26, +0.92, +0.98; 1.97 |
+
+* **WX passes** its preregistered test: every band is within ±15 MeV, and the binding median falls below W's.
+  It also passes the stricter mark: 0.51 % is below production's fitted 0.56 %. The additive estimate
+  (−2.6 / −10.0 / −9.8) held to 1.2 MeV.
+* **WXF fails narrowly.** The A > 208 band sits at −15.9 MeV, beyond the ±15 window. F1 halves the asymmetry residual
+  (1.56 → 0.98) and lowers Q_β from 25.3 to 17.8 %, but it costs binding (0.51 → 0.70 %).
+* **The cost is in the Q-values.** Q_α rises from 18.4 to 59 % and Q_β from 9.6 to 25 %. Both moves come with the
+  site-sum Coulomb, which had the same effect in `bulk_terms_site_geometry` (B2: Q_α 87.7 %, Q_β 25.3 %). The isospin-averaged
+  site sum gets the total E_C right (κ_C ≈ 0), but not its derivative in Z at fixed A, which is what a Q-value
+  measures.
+* **Reading.** With all four bulk pieces derived (volume, surface, Coulomb, symmetry kinetic half), the binding of 2548
+  nuclei matches production's fitted bulk at 0.51 %. The derived a_vol and a_surf are right, and the fitted pair was
+  absorbing the ball Coulomb's error. The open piece is the Z-dependence of the site-sum Coulomb, which sets the
+  Q-values.
