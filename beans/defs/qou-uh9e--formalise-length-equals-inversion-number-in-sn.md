@@ -2,7 +2,7 @@
 # qou-uh9e
 $schema: bean/1.0.0
 title: 'Formalise in Lean: the minimum number of adjacent transpositions for pi in S_n equals inv(pi) (Bjorner-Brenti Prop. 1.5.2), for prop:sorting-color-energy item 3'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -19,3 +19,4 @@ Citation-Lean bean from the 2026-12-11 result-completeness drain (owner 2026-12-
 Lean proves, for lists of distinct naturals (or Equiv.Perm (Fin n)), that every adjacent swap changes the inversion count by exactly one and that a list with positive inversion count has an adjacent disordered pair, hence that inv(pi) is the minimum number of adjacent swaps that sort pi; and the citation in prf:sorting-color-energy gains the Lean reference.
 
 - 2026-12-15: Lean done in PR #14837 (issue #14836): QOU.BraidKnot.inversionCount_eq_min_swaps; with merge steward. Complete when merged.
+- 2026-12-15: PR merged; completed.

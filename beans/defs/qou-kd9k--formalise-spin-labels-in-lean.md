@@ -2,7 +2,7 @@
 # qou-kd9k
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:spin-labels (provedIn kassel1995)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -27,3 +27,4 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 3. Spin-labels theorem: simple type-1 modules are the V(2j) of dimension 2j+1, in both settings.
 
 - 2026-12-15: Lean done in PR #14829 (issue #14828): UqSl2Mod.spin_labels proves the q = 1 and generic-q classifications, standard axioms; with merge steward. Complete when merged.
+- 2026-12-15: PR merged; completed.
