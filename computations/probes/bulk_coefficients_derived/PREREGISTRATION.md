@@ -113,3 +113,30 @@ This arm derives a_surf; it does not, by itself, try to fix the excess, which D1
 `score.py` no longer uses numpy, `statistics` or float64: the three-term residual and the D1 joint scales use the exact
 normal equations in mpmath (`mp.lu_solve` on the Gram matrix), and the medians are exact. `wulff.py` keys its facet
 normals by integers. No arm, prediction or pass criterion changes.
+
+## Addendum 4: derived Coulomb and symmetry on the derived coefficients (arms WX, WXF), owner 2026-12-15 18:20Z "how address coloumb/surface issues?", pushed before it runs
+
+D1 puts the heavy excess in Coulomb and symmetry, not in volume or surface. Both have derived replacements already in
+the corpus, so this addendum combines them with arm W. Nothing is fitted.
+* **WX** = W (a_vol∞ = 15.379, a_surf^W = 18.360) plus the site-sum Coulomb of `coulomb_fcc_site_radii`. That is
+  every `ec_single_yukawa` replaced by the isospin-averaged FCC site sum at d = (3/2)λ̄_π with the Y½ spread, plus the
+  Slater exchange term. This is the same Coulomb as arm B2 of `bulk_terms_site_geometry`.
+* **WXF** = WX plus F1's symmetry term: the kinetic half softened by κ_k = 1.5974900 (certified,
+  `bulk_terms_site_geometry/fermi-split.json`), with the virial half unchanged.
+
+**Additive estimate** (shifts read off existing witnesses, assumed additive; signed median dB, MeV):
+
+| | A 57–150 | 151–208 | > 208 |
+|---|---|---|---|
+| production | +1.9 | +16.2 | +30.1 |
+| W − production | +11.0 | +33.2 | +50.6 |
+| site-sum Coulomb + exchange (B2) − production | −15.5 | −59.4 | −90.5 |
+| WX, estimate | −2.6 | −10.0 | −9.8 |
+| F1 − O1 | −1.0 | −2.7 | −5.1 |
+| WXF, estimate | −3.6 | −12.7 | −14.9 |
+
+**Pass (each arm):** |signed median dB| ≤ 15 MeV in all three bands, *and* a binding median below arm W's 2.32 %.
+A second, stricter mark is a binding median below production's 0.56 %; it is not expected.
+**Fail:** any band beyond ±15 MeV. That would mean the three shifts are not additive, or that a term outside
+volume, surface, Coulomb and symmetry carries the growth.
+Q_α and Q_β are reported and not scored.
