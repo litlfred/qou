@@ -43,7 +43,9 @@ import re
 # the quadratic-only quotient `IwahoriHeckeQuot` (Quotient.lean), `Tw.lean`, and
 # the stand-in `structure HeckeAlgebra` in CasimirShared, PathIntegrals,
 # knot-eigenbasis-complete and the frobenius-antipode stub (ported onto C, or
-# renamed `ScalarTraceModel`).  Every other row has an explicit map to A or C;
+# renamed `ScalarTraceModel`).  Retired 2026-12-15 with zero consumers (PR for
+# qou-img9 step 1): `IwahoriHecke.IwahoriHecke` (Defn.lean) and
+# `HeckeTwBasis.Hecke` (HeckeTwBasis.lean).  Every other row has an explicit map to A or C;
 # see the map in PR #12957 and QOU/BraidsAndKnots/HeckeInfinitePresentationsEquiv.lean.
 DECLS = [
     ("A  MathlibExt.IwahoriHecke.HeckeAlgebra  (CANONICAL T-form, general Coxeter matrix)",
@@ -54,8 +56,6 @@ DECLS = [
      "lean/HeckeTemperleyLieb/IwahoriHecke.lean", "IwahoriHecke"),
     ("B' IwahoriHecke.TypeA.IwahoriHeckeOfSn  (A at strandMatrix)",
      "lean/HeckeTemperleyLieb/TypeA.lean", "IwahoriHeckeOfSn"),
-    ("D  IwahoriHecke.IwahoriHecke  (A at coxeterMatrixOn S)",
-     "lean/HeckeTemperleyLieb/Defn.lean", "IwahoriHecke"),
     ("G  GoldmanIwahori.Hecke  (goldmanIwahoriEquiv to C)",
      "lean/QOU/Core/HeckeGoldmanIwahori.lean", "Hecke"),
     ("S  MassTheory.HeckeSectorRep.Hecke  (N-indexed; sectorEquivTower)",
@@ -76,8 +76,6 @@ DECLS = [
      "lean/HeckeTemperleyLieb/MarkovTraceOnHecke.lean", "HeckeAlgebra"),
     ("BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra  (structure)",
      "lean/HeckeTemperleyLieb/IwahoriHeckeAPI.lean", "IwahoriHeckeAlgebra"),
-    ("HeckeTwBasis.Hecke  (Perm ->_0 R, a free module)",
-     "lean/BraidKnotOctonion/HeckeTwBasis.lean", "Hecke"),
 ]
 
 
