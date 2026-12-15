@@ -94,6 +94,7 @@ export default chapter({
         "brings-smoothness",
         "colour-ratio-mobius-matrix",
         "approach-to-exceptional-divisor",
+        "knot-in-exceptional-divisor-figure",
         "thurston-relaxation",
       ],
     }),

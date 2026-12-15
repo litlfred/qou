@@ -404,6 +404,35 @@
       "mirrors": []
     },
     {
+      "ref": "sim:knot-exceptional-divisor",
+      "title": "A knot in the exceptional divisor",
+      "page": "simulators/knot_exceptional_divisor.html",
+      "block": "folio/quantum-observable-universe/brings-surface/knot-exceptional-divisor-sim.ts",
+      "uses": [
+        "sec:approach-to-exceptional-divisor",
+        "def:exceptional-divisor"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The electron word $\\sigma_0^2$: its closure is the Hopf link",
+          "params": {
+            "n": "2"
+          }
+        }
+      ],
+      "url": "simulators/knot_exceptional_divisor.html?n=2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py"
+      ]
+    },
+    {
       "ref": "sim:knot-periodic-table",
       "title": "Knot-Centric Periodic Table with Beta Decay",
       "page": "simulators/knot_periodic_table.html",
