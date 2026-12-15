@@ -1,12 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
 /**
  * Conditional hypothesis behind the Type-B Higgs/flavour boundary pole companion rows
  * (`m_mu_type_b` and `delta_m_np_strong_type_b`) of the accuracy scorecard.
  * Formalised as the hypothesis class `TypeBHiggsPoleSplitClass` with no global instance.
  */
-export default conjecture({
-  label: "conj:type-b-higgs-pole-split",
+export default identification({
+  label: "ident:type-b-higgs-pole-split",
   title:
     "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm",
   lean: {

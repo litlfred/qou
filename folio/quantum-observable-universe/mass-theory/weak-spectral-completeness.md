@@ -30,7 +30,7 @@ $W \leftrightarrow \sigma_1^4$, $Z \leftrightarrow \sigma_3^6$,
 $H \leftrightarrow \sigma_5^8$ are a naming recorded in
 [the Hoefsmit electroweak cell-content discussion](#rem:hoefsmit-ew-cell-content-context);
 their physical content is
-[the $(W^\pm, Z, H) \leftrightarrow (T(2,4), T(2,6), T(2,8))$ torus-link triplet](#conj:electroweak-higgs-torus-link-triplet).
+[the $(W^\pm, Z, H) \leftrightarrow (T(2,4), T(2,6), T(2,8))$ torus-link triplet](#ident:electroweak-higgs-torus-link-triplet).
 This proposition concerns the algebra the three carriers generate and does
 not use that identification.
 

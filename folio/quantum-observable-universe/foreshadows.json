@@ -123,7 +123,7 @@
         "prop:gravity-trace-equation-dim3"
       ]
     },
-    "conj:mass-endomorphism-tower": {
+    "ident:mass-endomorphism-tower": {
       "derived": [
         "rem:mass-endomorphism-tower-phi-q-history"
       ],
@@ -1222,11 +1222,11 @@
     },
     "prop:phi-q-tower-algebraic-stratification": {
       "derived": [
-        "conj:mass-endomorphism-tower"
+        "ident:mass-endomorphism-tower"
       ],
       "declared": [],
       "effective": [
-        "conj:mass-endomorphism-tower"
+        "ident:mass-endomorphism-tower"
       ]
     },
     "prop:pre-archimedean-figure-eight-bloch-class": {
@@ -1456,7 +1456,7 @@
         "conj:bond-share-is-contact-count",
         "conj:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
-        "conj:electroweak-vev-fixed-point",
+        "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "conj:linear-spectral-measure",
         "conj:muon-lepton-relation",
@@ -1479,7 +1479,7 @@
         "conj:bond-share-is-contact-count",
         "conj:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
-        "conj:electroweak-vev-fixed-point",
+        "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "conj:linear-spectral-measure",
         "conj:muon-lepton-relation",
@@ -3007,7 +3007,7 @@
     },
     "sec:introduction-named-choices": {
       "derived": [
-        "conj:electroweak-higgs-torus-link-triplet",
+        "ident:electroweak-higgs-torus-link-triplet",
         "conj:one-sided-vertex-normalisation",
         "def:annular-particle-label",
         "def:antineutrino-knot",
@@ -3041,7 +3041,7 @@
       ],
       "declared": [],
       "effective": [
-        "conj:electroweak-higgs-torus-link-triplet",
+        "ident:electroweak-higgs-torus-link-triplet",
         "conj:one-sided-vertex-normalisation",
         "def:annular-particle-label",
         "def:antineutrino-knot",

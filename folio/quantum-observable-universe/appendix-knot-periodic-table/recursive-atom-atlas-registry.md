@@ -225,7 +225,7 @@ Each per-isotope record lists the knot operators used to build its canonical bra
 | p–n | $\sigma + \bigl(-h(1/2 - \delta/4)\bigr)\cdot\mathbf{1}$ (colour-tube-weighted average) |
 
 where $h = q_0 - q_0^{-1}$ and $\delta$ is the aether flavour split of
-[the aether flavor split conjecture](#conj:flavor-split-aether-mass).
+[the aether flavor split identification](#ident:flavor-split-aether-mass).
 
 The $\delta = 0$ form $\sigma + (-h/2)\cdot\mathbf{1}$ is **not** the p–n
 interface: it is the intra-nucleon quark crossing, and it never appears at a
@@ -383,7 +383,7 @@ _This table summarizes element stability: predicted neutron count $N_{\mathrm{pr
 
 **Per-element coverage (AME 2020 cross-reference)**
 
-_Rendered from the per-element isotope computations. Each row carries the framework value, the AME 2020 reference, and the residual. For free nucleons (p, n) the entry is the $m_e$-scaled rendering of the mass ratio conditional on the [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula). For D and up, the prediction is the binding energy; the AME 2020 reference is the total binding energy. $M_{\mathrm{atom}}$ is the composite atomic mass $N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$. The **Calibration $\sigma_{\mathrm{pred}}$ (ppb)** column records the 80-dps Fréchet--Jacobian uncertainty propagated from the physical calibration inputs $(m_e, \mathfrak{D}_\beta)$ across the constituent mass sum $Z(m_{\mathfrak{p}} + m_e) + N m_{\mathfrak{n}}$ (including the $0.31\;\mathrm{ppb}$ electron-mass scale uncertainty even at $N = 0$).
+_Rendered from the per-element isotope computations. Each row carries the framework value, the AME 2020 reference, and the residual. For free nucleons (p, n) the entry is the $m_e$-scaled rendering of the mass ratio conditional on the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula). For D and up, the prediction is the binding energy; the AME 2020 reference is the total binding energy. $M_{\mathrm{atom}}$ is the composite atomic mass $N \cdot m_n + Z \cdot m_p + Z \cdot m_e - B$. The **Calibration $\sigma_{\mathrm{pred}}$ (ppb)** column records the 80-dps Fréchet--Jacobian uncertainty propagated from the physical calibration inputs $(m_e, \mathfrak{D}_\beta)$ across the constituent mass sum $Z(m_{\mathfrak{p}} + m_e) + N m_{\mathfrak{n}}$ (including the $0.31\;\mathrm{ppb}$ electron-mass scale uncertainty even at $N = 0$).
 
 **neutron (Z = 0)**
 

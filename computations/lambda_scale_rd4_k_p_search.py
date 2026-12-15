@@ -116,7 +116,7 @@ def main() -> int:
         "Vol(K_p) = m_p/m_e · ℏ_q² ≈ 18.03, eliminating the λ_scale "
         "fudge factor from the Borromean baryon mass formula."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
 
     print(f"Target Vol(K_p) = m_p/m_e · ℏ_q² = {mp.nstr(VOL_K_P_TARGET, 15)}")

@@ -971,7 +971,7 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         st = er.get("status", "Unclassified")
         if st == "Derived":
             lk = f" [theorem]({er['basis']})" if er.get("basis") else " (no theorem link recorded)"
-        elif st == "Conditional":
+        elif st in ("Conditional", "Identification"):
             cj = [f"[`{c['label']}`]({c['md']})" for c in er.get("conjectures", [])]
             lk = " on " + ", ".join(cj) if cj else " (no paper conjecture link recorded)"
         else:
@@ -1214,7 +1214,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # from the epistemic-status witness; a hypothesis with no paper conjecture yet is said so.
     def _conj_md(rid: str) -> str:
         r = es_rows.get(rid, {})
-        if r.get("status") != "Conditional":
+        if r.get("status") not in ("Conditional", "Identification"):
             return ""
         links = [f"[`{c['label']}`]({c['md']})" for c in r.get("conjectures", [])]
         out = " on " + ", ".join(links) if links else ""
@@ -2047,7 +2047,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_sci(_m(ct_a1['dm_np_sigma_pred_MeV']), 3)} MeV` | `{_fmt_rel_human(ct_dm_rel)}` | `{_fmt_ppq(ct_dm_rel)}` | "
             f"`{_fmt_fixed(ct_dm_pull, 1, signed=True)}σ` | No | "
             f"**[Conditional]({gl_rel})** on [`conj:cottingham-np-split`](folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md), "
-            f"[`conj:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md): "
+            f"[`ident:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md): "
             f"unit-exact Walker–Loud once-subtracted $\\mathrm{{SU}}(6)$ Cottingham + Reeb Foldy–Darwin recoil closes $\\Delta m_{{np}}$ to "
             f"**`{_fmt_fixed(ct_ev, 1, signed=True)} eV`** ($m_n = {_fmt_mev_11sig(_m(ct_a1['m_n_pred_MeV']))}\\;\\mathrm{{MeV}}$, "
             f"`{_fmt_fixed(_m(ct_a1['m_n_rel_ppm']), 3, signed=True)} ppm`; Borromean $4\\bar\\lambda_p$ pathway `{_fmt_fixed(_m(ct_b1['dm_np_pred_MeV']), 6)} MeV`, "
@@ -2088,7 +2088,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(dm31_exp, 5)} ± {_fmt_fixed(dm31_unc, 5)} eV` | "
             f"`—` | `{_fmt_rel_human(dm31_rel)}` | `{_fmt_ppq(dm31_rel)}` | "
             f"`{_fmt_fixed(dm31_pull, 2, signed=True)}σ` | No | "
-            f"**[Conditional]({gl_rel})** on [`conj:bring-a4-seesaw-pmns-weinberg-lock`](folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.md): "
+            f"**[Conditional]({gl_rel})** on [`ident:bring-a4-seesaw-pmns-weinberg-lock`](folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.md): "
             f"Weinberg-locked $M_R^{{(k=14)}}(q_0) = 6.936\\times 10^{{10}}\\;\\mathrm{{GeV}}$ (`0` free $M_R$), $\\Delta m_{{21}}^2/\\Delta m_{{31}}^2 = {_fmt_fixed(_m(ss_s1['dm21_over_dm31_ratio_85dps']), 5)}$ "
             f"(`{_fmt_fixed(_m(ss_s1['dm21_over_dm31_rel_pct_vs_nufit60']), 2, signed=True)}%`), $\\sum m_\\nu = {_fmt_fixed(_m(ss_s1['sum_m_nu_eV_85dps']), 4)}\\;\\mathrm{{eV}} < 0.12\\;\\mathrm{{eV}}$; "
             f"Bring-$A_4$ PMNS $\\theta_{{13}} = {_fmt_fixed(_m(pm_c3['theta13_PMNS_deg_85dps']), 4)}°$ (**`{_fmt_fixed(_m(pm_c3['theta13_pull_sigma_vs_pdg2024']), 2, signed=True)}σ`**, "
@@ -2519,7 +2519,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (two-stage Left–Right RG) | `{_fmt_fixed(s2w_2st, 6)}` | "
             f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | `{_fmt_rel_human(s2w_2st_rel)}` | "
             f"`{_fmt_ppq(s2w_2st_rel)}` | `{_fmt_fixed(s2w_2st_pull, 2, signed=True)}σ` | "
-            f"**[Conditional]({gl_rel})** on [`conj:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md): "
+            f"**[Conditional]({gl_rel})** on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md): "
             f"$N_{{H,\\mathrm{{IR}}}}=2$ $B_{{(2,1)}}$ doublet + $D$-parity seesaw threshold $M_R^{{(k=14)}} = 6.936\\times 10^{{10}}\\;\\mathrm{{GeV}} \\to M_U = \\Lambda_{{\\mathrm{{EWB}}}} = 2.144\\times 10^{{15}}\\;\\mathrm{{GeV}}$ (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$, no arm selected) |"
         ),
         (
@@ -2532,7 +2532,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Strong-CP vacuum angle $\\bar\\theta$ (nearest-neighbour skew-Cayley $\\mathrm{{SU}}(3)$) | `0` tree (`2.25e-16` 3L) | "
             f"`< 1.0e-10` ($\\lvert d_n\\rvert < 1.8\\times 10^{{-26}}\\;e\\cdot\\mathrm{{cm}}$) | `0` (exact tree) | `0` | **`0.0σ`** | "
-            f"**[Conditional]({gl_rel})** on [`conj:strong-cp-nearest-neighbor-su3-coupling`](folio/quantum-observable-universe/appendix-standard-model/strong-cp-nearest-neighbor-su3-coupling.md): "
+            f"**[Conditional]({gl_rel})** on [`ident:strong-cp-nearest-neighbor-su3-coupling`](folio/quantum-observable-universe/appendix-standard-model/strong-cp-nearest-neighbor-su3-coupling.md): "
             f"exact $\\operatorname{{Im}}\\det(M_u M_d) = 0$ coexisting with $J_{{\\mathrm{{CP}}}} \\neq 0$; 3-loop $\\lvert\\delta\\bar\\theta_{{\\mathrm{{loop}}}}\\rvert = {_fmt_sci(th_loop, 3)}$ (`5.65` decades below bound, zero axion) |"
         ),
     ])
@@ -2560,7 +2560,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ | `{_fmt_fixed(cb_s2w, 6)}` | "
         f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | `{_fmt_rel_human(cb_s2w_rel)}` | "
         f"`{_fmt_ppq(cb_s2w_rel)}` | `{_fmt_fixed(cb_s2w_pull, 2, signed=True)}σ` | "
-        f"**[Conditional]({gl_rel})** on [`conj:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md), [`conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture`](folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture.md): [`thm:coupled-qou-beyond-sm-predictive-system`](folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.md) "
+        f"**[Conditional]({gl_rel})** on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md), [`conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture`](folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture.md): [`thm:coupled-qou-beyond-sm-predictive-system`](folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.md) "
         f"(simultaneous 3-stage gauge + Bernoulli Yukawa + $\\mathrm{{SU}}(2)_L$-eliminated dim-5 Weinberg RG at $k_H=2$: $\\overline{{m}}_b = {_fmt_fixed(cb_mb, 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(cb_mb_rel, 3, signed=True)}%` **`{_fmt_fixed(cb_mb_pull, 2, signed=True)}σ`**, $\\overline{{m}}_c = {_fmt_fixed(_m(cb_k2['mc_msbar_mc_GeV']), 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(_m(cb_k2['mc_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $m_s = {_fmt_fixed(_m(cb_k2['ms_2GeV_MeV']), 2)}\\;\\mathrm{{MeV}}$ `{_fmt_fixed(_m(cb_k2['ms_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $\\sqrt{{\\Delta m_{{31}}^2}} = {_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ `{_fmt_fixed(cb_dm_rel, 2, signed=True)}%` / LR tree `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_meV']), 2)}\\;\\mathrm{{meV}}` `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_rel_pct_vs_nufit60']), 2, signed=True)}%`, `0` fit, no arm selected) |"
     )
 
@@ -3073,7 +3073,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ew_sel = (
         f"**[Selected]({gl_rel})**: rests on the kaon–pion contrast $R_{{K/\\pi}} = [3]_q[4]_q$, the pair $(3,4)$ selected in the "
         f"kaon-to-pion row (one selected ingredient makes the estimate selected); also on "
-        f"[`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md)"
+        f"[`ident:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md)"
     )
     ck_un = ckm3["candidate_arms"]["arms"][1]
     ck_fr = ckm3["candidate_arms"]["arms"][2]
@@ -3100,7 +3100,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ct_qb, 6)} MeV` | `{_fmt_fixed(bq_qb_exp, 6)} ± {_fmt_sci(bq_qb_sexp, 2)} MeV` | "
             f"**`{_fmt_rel_human(ct_qb_rel)}`** | `{_fmt_ppq(ct_qb_rel)}` | `{_fmt_fixed(ct_qb_pull, 1, signed=True)}σ` | "
             f"**[Conditional]({gl_rel})** on [`conj:cottingham-np-split`](folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md), "
-            f"[`conj:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md): "
+            f"[`ident:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md): "
             f"matches free-neutron $Q_{{\\beta^-}}$ to **`+35.4 eV` (`+45.22 ppm`)** (`0` free parameters, no arm selected); agreement {_ag(None, ct_qb_pull)} |"
         ),
         (
@@ -4176,7 +4176,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             names = seen.setdefault(_status(rid), [])
             if lbl not in names:
                 names.append(lbl)
-        order = ["Derived", "Selected", "Conditional", "Unclassified", "Calibration"]
+        order = ["Derived", "Selected", "Conditional", "Identification", "Unclassified", "Calibration"]
         return "; ".join(f"{k} ({', '.join(seen[k])})" for k in order if k in seen)
 
     nuc_m_1s = sum(1 for x in nuclide_records if x["m_pull"] <= mpf(1))
@@ -4499,8 +4499,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         st = _status(rid) if rid else "Unclassified"
         cell = _ref(st.lower(), st.lower())
         r = es_rows.get(rid or "", {})
-        if st == "Conditional":
-            # Paper-internal links to the conjectures the row rests on (owner, 2026-12-04).
+        if st in ("Conditional", "Identification"):
+            # Paper-internal links to the conjectures (or identifications) the row rests on (owner, 2026-12-04).
             links = [f"[{c['label'].split(':', 1)[1]}](#{c['label']})" for c in r.get("conjectures", [])]
             if links:
                 cell += " on " + ", ".join(links)
@@ -4676,7 +4676,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W$, $\\overline{{m}}_b$ & $\\sqrt{{\\Delta m_{{31}}^2}}$ | ${_fmt_fixed(cb_s2w, 6)}$; ${_fmt_fixed(cb_mb, 4)}\\;\\mathrm{{GeV}}$; ${_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ | "
             f"$0.23122$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
-            f"{_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#conj:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
+            f"{_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
         ),
         # Owner card 2026-12-14 ("Make the counit-skein value the headline deuteron row?" ->
         # "Yes, headline it as conditional"): the counit skein leads, marked conditional on its

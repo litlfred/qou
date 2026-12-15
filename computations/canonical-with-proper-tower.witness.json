@@ -1,7 +1,7 @@
 {
   "computation": "canonical-with-proper-tower",
-  "description": "Canonical-with-proper-tower binding: per-generator V̂_i computed via Jucys-Murphy eigenvalue Plancherel averages (no H_3 shortcut), fed into the Φ_q tower formula of conj:mass-endomorphism-tower.  Single jet level; multi-level extension requires Kähler-differential propagation (open).  pair_mode ∈ {adjacent, full} toggles the audit-flagged adjacent-only restriction.",
-  "timestamp": "2026-12-15T22:42:18.725857+00:00",
+  "description": "Canonical-with-proper-tower binding: per-generator V̂_i computed via Jucys-Murphy eigenvalue Plancherel averages (no H_3 shortcut), fed into the Φ_q tower formula of ident:mass-endomorphism-tower.  Single jet level; multi-level extension requires Kähler-differential propagation (open).  pair_mode ∈ {adjacent, full} toggles the audit-flagged adjacent-only restriction.",
+  "timestamp": "2026-12-15T23:38:04.037220+00:00",
   "parameters": {
     "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "vhat_weights": "pre-convention-D JM-weighted sym/alt blend (not z*a+b), kept by owner ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; convention-D z*a+b gives m_p/m_e = inf (PR #8590)",
@@ -475,11 +475,11 @@
     }
   ],
   "scriptFile": "canonical_tower.py",
-  "scriptHash": "8d3cdf7fe775",
-  "scriptCommitSha": "a773d820ae7d5bdb99b4677b545819717f573fa6",
-  "commitSha": "f55d2540d07f89b37bb5a2690e62441b89245029",
+  "scriptHash": "84e476892eac",
+  "scriptCommitSha": "1e14a65515b14e6db41f9fe2cdf70162df943854",
+  "commitSha": "f37b9f6979ad1eb4a193a0afcbb83441c32c2f32",
   "engine": "mpmath",
-  "computedAt": "2026-12-15T22:42:19.260764+00:00",
+  "computedAt": "2026-12-15T23:38:04.085113+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:31:59.111844+00:00",
-  "commitSha": "8c75c402c52e57dafceadb3e294689120ca93258",
+  "computedAt": "2026-12-15T19:57:05.836807+00:00",
+  "commitSha": "94ca93688f91da8392d4ff3b1e5bcfe5d2876ab1",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,15 +14,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "31cd77689741",
-  "scriptCommitSha": "8c75c402c52e57dafceadb3e294689120ca93258",
+  "scriptHash": "78a92b37410b",
+  "scriptCommitSha": "94ca93688f91da8392d4ff3b1e5bcfe5d2876ab1",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -42,13 +42,14 @@
     ],
     "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
   },
-  "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
+  "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {
     "statuses": [
       "Calibration",
       "Derived",
       "Selected",
       "Conditional",
+      "Identification",
       "Unclassified"
     ],
     "vocabulary": {
@@ -59,6 +60,7 @@
         "derived",
         "selected",
         "conditional",
+        "identification",
         "unclassified"
       ],
       "agreements": [
@@ -160,7 +162,7 @@
         "gloss": "conditional (relabelled from Derived 2026-12-12, owner card): the Lean theorem takes as hypotheses the boundary scale Lambda_Bor = 8G m_e with unit coefficient and the replacement 12 -> 12 - delta_k of the fitted proton constant 12 (ruling 2026-11-18); neither is derived. Lambda_Bor=8G is the only hit of 22 preregistered scales (probes/lambda_bor_selection), a 0.47 % match, not a derivation. Via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)",
         "conjectures": [
           {
-            "label": "conj:type-b-higgs-pole-split",
+            "label": "ident:type-b-higgs-pole-split",
             "md": "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
             "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm"
@@ -337,7 +339,7 @@
         "gloss": "conditional on TypeBHiggsPoleSplitClass: strong n-p isospin splitting |chi_{(3,1)}((V^3 - 1)(D_1 - 1))| m_p = (q_0^2 - 1)^4 m_p = +2.72065 MeV vs continuum lattice QCD +2.52 +- 0.17(stat) +- 0.24(syst) MeV (Borsanyi et al. 2015)",
         "conjectures": [
           {
-            "label": "conj:type-b-higgs-pole-split",
+            "label": "ident:type-b-higgs-pole-split",
             "md": "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
             "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm"
@@ -364,7 +366,7 @@
         "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: neutron mass m_p + q_0^(-1/2) R_Bor^(4)(q_0) m_p = 939.573486 MeV (+8.58 ppm vs CODATA 2022, zero free parameters; cuts -18.35 ppm scored residual by 2.14x)",
         "conjectures": [
           {
-            "label": "conj:borromean-diquark-quadrupole-split",
+            "label": "ident:borromean-diquark-quadrupole-split",
             "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
             "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
@@ -396,7 +398,7 @@
         "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: pre-fibre H_3(q) Borromean diquark polarization (+1.37109 MeV) plus trace-free quark charge quadrupole R-framing contraction (-0.06970 MeV), net Delta m_np = q_0^(-1/2) R_Bor^(4)(q_0) m_p = 1.30140 MeV (+0.6235% vs CODATA 2022, cutting -1.333% by 2.14x)",
         "conjectures": [
           {
-            "label": "conj:borromean-diquark-quadrupole-split",
+            "label": "ident:borromean-diquark-quadrupole-split",
             "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
             "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
@@ -505,7 +507,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -561,7 +563,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -610,7 +612,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -657,7 +659,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -692,7 +694,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -738,7 +740,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -785,7 +787,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -841,7 +843,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -972,7 +974,7 @@
             "label": "conj:bond-share-is-contact-count",
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact"
+            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:bond-uses-one-fundamental-port",
@@ -989,7 +991,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -1043,7 +1045,7 @@
             "label": "conj:bond-share-is-contact-count",
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact"
+            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:bond-uses-one-fundamental-port",
@@ -1060,7 +1062,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -1106,7 +1108,7 @@
             "label": "conj:bond-share-is-contact-count",
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact"
+            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:bond-uses-one-fundamental-port",
@@ -1123,7 +1125,7 @@
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
@@ -1636,7 +1638,7 @@
         "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: free-neutron beta-decay Q-value Delta m_np - m_e = q_0^(-1/2) R_Bor^(4)(q_0) m_p - m_e = 0.790397 MeV (+1.0307% vs CODATA 2022, zero free parameters; instantiates NucleonSplitScale conditionally at Lambda = m_p, cutting -2.204% by 2.14x)",
         "conjectures": [
           {
-            "label": "conj:borromean-diquark-quadrupole-split",
+            "label": "ident:borromean-diquark-quadrupole-split",
             "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
             "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
@@ -1709,7 +1711,7 @@
             "label": "conj:nine-strand-saddle-factorises",
             "md": "folio/quantum-observable-universe/observations/nine-strand-saddle-factorises.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises"
+            "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
           },
           {
             "label": "conj:nine-strand-hopf-quantum",
@@ -1769,15 +1771,15 @@
         "name": "tritium beta-decay Q-value"
       },
       "v_weak": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "status": "Identification",
+        "derivation_status": "identification",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/identification",
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean",
         "basis_excerpt": "ElectroweakVevFixedPointClass",
         "gloss": "conditional on ElectroweakVevFixedPointClass",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -1892,7 +1894,7 @@
         "gloss": "free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -1938,7 +1940,7 @@
         "gloss": "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -1984,7 +1986,7 @@
         "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -2032,7 +2034,7 @@
         "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -2085,7 +2087,7 @@
         "gloss": "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card 2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -2132,7 +2134,7 @@
         "gloss": "superallowed 0+ -> 0+ comparative half-life Ft = K_beta / (2 |V_ud(q_0)|^2) with |M_F|^2 = 2, |M_GT|^2 = 0 (3113.46 s vs Hardy-Towner 3072.27 +/- 0.72 s, +1.34%); zero fitted parameter, conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass (inner radiative correction Delta_R^V not included)",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -2172,7 +2174,7 @@
         "gloss": "triton K_3 mirror-doublet half-life t_{1/2}(3H -> 3He) with proved 64-state Slater matrix elements |M_F|^2 = 1, |M_GT|^2 = 3 (B_eff = 1 + 3 g_A^(0)(q_0)^2 = 5.72134) and Dirac-Coulomb phase space at measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -2222,7 +2224,7 @@
         "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs 9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
         "conjectures": [
           {
-            "label": "conj:electroweak-vev-fixed-point",
+            "label": "ident:electroweak-vev-fixed-point",
             "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
@@ -2418,7 +2420,8 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 60,
+      "Conditional": 59,
+      "Identification": 1,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],

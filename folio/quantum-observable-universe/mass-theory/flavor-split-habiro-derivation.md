@@ -42,14 +42,14 @@ $$
 
 is a structured near-match, not a derived closed form: it reproduces the target to a residual of $\approx 1.76 \times 10^{-6}$ absolute ($\approx 0.128\%$ relative), and its status is that of a candidate whose categorical derivation is open.
 
-**The conjectured $X(q)$ Habiro element**
+**The identified $X(q)$ Habiro element**
 
-In the $\alpha_{\mathrm{EM}}$ case, the $\mathcal{O}(\alpha^{2})$ residual $(1 - h^{2}\alpha)$ arises by projecting the two-vertex insertion onto the fully antisymmetric (singlet) photon-exchange channel, whose $\sigma_i$ eigenvalue is $-q^{-1}$. The conjecture transports this mechanism to the weak $\beta$-decay flavor split:
+In the $\alpha_{\mathrm{EM}}$ case, the $\mathcal{O}(\alpha^{2})$ residual $(1 - h^{2}\alpha)$ arises by projecting the two-vertex insertion onto the fully antisymmetric (singlet) photon-exchange channel, whose $\sigma_i$ eigenvalue is $-q^{-1}$. The identification transports this mechanism to the weak $\beta$-decay flavor split:
 
 1. The $W$-boson interaction involves four fermion strands (matter strand and neutrino strand), placing the evaluation at $H_4(q)$.
 2. The weak interaction is strictly left-handed, so it projects onto the fully alternating channel of $H_4$, the sign-block partition $(1^{4}) = (1,1,1,1)$.
 3. The Wenzl projector weight for this Wedderburn block is $W_{(1^{4})} = 1/[4]_q!$.
 
-In the alternating channel the generator acts by its sign eigenvalue $-q^{-1}$, so the crossing-reversed two-vertex insertion $\sigma_i^{-2}$ evaluates to $(-q^{-1})^{-2} = q^{2}$, and the exact expansion $q^{2} = 1 + h\,q$ plays the role that $q^{-2} = 1 - h\,q^{-1}$ plays in the photon singlet channel. Weighted by the alternating quantum dimension $1/[4]_q!$ and combined with the crossing energy, this is conjectured to produce the multiplicative refinement displayed above, identifying the $\approx 1.76 \times 10^{-6}$ residual as the weak-force analog of the Schwinger $(1 - h^{2}\alpha)$ term.
+In the alternating channel the generator acts by its sign eigenvalue $-q^{-1}$, so the crossing-reversed two-vertex insertion $\sigma_i^{-2}$ evaluates to $(-q^{-1})^{-2} = q^{2}$, and the exact expansion $q^{2} = 1 + h\,q$ plays the role that $q^{-2} = 1 - h\,q^{-1}$ plays in the photon singlet channel. Weighted by the alternating quantum dimension $1/[4]_q!$ and combined with the crossing energy, this is identified with the multiplicative refinement displayed above, identifying the $\approx 1.76 \times 10^{-6}$ residual as the weak-force analog of the Schwinger $(1 - h^{2}\alpha)$ term.
 
 The exact categorical polynomial for the $H_4$ alternating projection — the step that would turn the refinement factor from an order-of-magnitude bracket into a closed form — remains open.
