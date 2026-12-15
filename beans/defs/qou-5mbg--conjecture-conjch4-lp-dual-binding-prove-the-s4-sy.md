@@ -10,8 +10,12 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-14T23:38:59Z
+updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
 ---
 
 Tracking bean for conj:ch4-lp-dual-binding (molecular-construction/ch4-lp-dual-binding). Open: the S4-symmetric strand ordering in H_26(q) minimises Phi_1 and the symmetry premium y_sym > 0. Conditional on conj:q-integer-mass-formula. Lean ref QOU.Observations.ch4_lp_dual_binding. Filed by qou-jaqj.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: mass, binding and molecule conjectures (card G2).

@@ -10,7 +10,7 @@ tags:
     - tracking
     - braids-and-knots
 created_at: 2026-12-11T01:30:57Z
-updated_at: 2026-12-14T23:39:04Z
+updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
 ---
 
@@ -21,3 +21,7 @@ conj:quantum-weyl-colour-swap-is-lusztig (folio/quantum-observable-universe/brai
 ## Done when
 
 A Lean proof derives the table from Lusztig's formula and the JimboGl3Singlet coproduct (or a cited source gives the matrix), and the conjecture is merged back into the proposition by owner card. Literature first (Lusztig 1993 §5; Jantzen, Lectures on Quantum Groups ch. 8).
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: structural carriers and constructions (card G2).

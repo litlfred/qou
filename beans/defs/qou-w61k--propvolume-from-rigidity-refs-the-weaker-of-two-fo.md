@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T10:38:07Z
-updated_at: 2026-11-29T10:23:53Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -62,3 +62,7 @@ block has one formalisation rather than two disagreeing ones.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: The PR it cites (#8206) was closed unmerged. The block now lives as su2-volume-from-rigidity; the label in the title is renamed, so re-read the defect against that block.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).

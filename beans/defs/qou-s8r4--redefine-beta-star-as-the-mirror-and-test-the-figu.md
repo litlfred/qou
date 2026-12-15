@@ -10,7 +10,7 @@ tags:
     - tracking
     - mass-endomorphism
 created_at: 2026-12-11T00:56:48Z
-updated_at: 2026-12-14T23:39:03Z
+updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
 ---
 
@@ -25,3 +25,7 @@ Redefine β* as the mirror image of β: each letter σ_i^{±1} is replaced by σ
 ## Done when
 
 The definition is fixed (owner card for the definition change), and a(4_1) is proved (narrative proof + Lean) or refuted, after which the conjecture is promoted, narrowed or retired with the owner's consent.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).

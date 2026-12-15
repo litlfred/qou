@@ -10,7 +10,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-09-07T19:24:33Z
-updated_at: 2026-12-05T09:17:55Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -127,3 +127,7 @@ Producer `aomega_m3_pretzel_index_factorisation_blocks_probe.py` (6/6), audit
 ## Part 19 (2026-12-05): block orthogonality, the GZ quadratic relation lifted to x ≠ 1
 
 Branch claude/pretzel-237-orthogonality-2026-12-05. With pole-value descendants (q side s^a, q⁻¹ side s̃^b), the descendant fusion equals the exact descendant index (residual ∝ q⁸). At equal arguments O_ab(x) = Σ_α θ_α c_α B^α_a(x;q)B^α_b(x;q⁻¹), θ = (x², x⁻², 1,1,1,1), c = (1,1,½,½,½,½), is q-independent and Hankel: h(−6..4) = χ⁴−2χ²+2, χ³−χ, χ², χ, 1, 0, 0, 0, 1, χ, χ²+1 (χ = x+1/x). 6×6 window a,b ∈ {−3..2} has det −1 (Lean orthogonalityWindow_det, any comm ring). Level-2 analogue of GGM (Wortho); the pairing is the index pairing, no sign twist. Entries in ℤ[χ_V] not ℤ[s] (third derivation of the Part 18 ring verdict). Numerical certification (two q, integer Fourier fit to 1e-30). Still open: region matrices M_R(x;q) → S⁺(x;0). Audit docs/audits/2026-12-05-pretzel-level2-block-orthogonality.md.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).

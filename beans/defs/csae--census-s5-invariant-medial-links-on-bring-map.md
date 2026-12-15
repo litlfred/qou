@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T16:49:28Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-tpzf
 ---
 
@@ -16,3 +16,7 @@ Option C of the tau critique (/mnt/project-files/graph-theory-tau-critique-2026-
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `tpzf` named no bean (dangling). The only bean whose id ends in `tpzf` is `qou-tpzf` (graph theory on the Bring map), which matches this bean's Bring-graph subject. Re-pointed to `qou-tpzf`.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: Bring graph theory (card G1).

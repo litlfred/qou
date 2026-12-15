@@ -6,8 +6,12 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:05Z
-updated_at: 2026-12-14T23:38:55Z
+updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
 ---
 
 Split out of prop:quantum-dilogarithm-volume by owner card 2026-12-07 19:18Z (Apply all 18; PR #13096). Phi_q is now def:quantum-dilogarithm-volume; the binding-energy identification rests on conj:topological-mass-formula and conj:quantum-dilogarithm and is not derived. Related: qou-tm3c.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).

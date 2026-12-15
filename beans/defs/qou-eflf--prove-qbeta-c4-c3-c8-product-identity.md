@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:30:45Z
-updated_at: 2026-12-14T23:39:05Z
+updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
 ---
 
@@ -18,3 +18,7 @@ Demoted from prop:qbeta-c4-from-c3-c8-product-identity by the result-completenes
 ## Done when
 
 Lean definitions of c_3, c_4, c_8 as functions of b from the Q_beta expansion and a Lean proof of c_8 = c_3 c_4 for all b (this likely follows once conj:qbeta-c-k-closed-forms is proved); or a counterexample and retirement to fsh-guts with the owner consent.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: mass, binding and molecule conjectures (card G2).

@@ -5,7 +5,7 @@ title: Free vs wired currents for the gamma^m braid-word direct limit (recurrenc
 status: todo
 type: task
 created_at: 2026-11-29T18:05:00Z
-updated_at: 2026-11-29T18:05:00Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-tpzf
 ---
 
@@ -13,3 +13,7 @@ The Kirchhoff work (PR #10391, MathlibExt/Electrical/) proves free/wired exhaust
 Conjecture: with conductances bounded above, the gamma^m networks form a strip of bounded width, hence recurrent (Nash-Williams cutset criterion), hence HD = constants and R^F_inf = R^W_inf.
 ## Done when
 The gamma^m network is defined in Lean as an `Exhaustion`, and either free = wired is proved (Nash-Williams lower bound on R^W_n) or a precise obstruction is stated.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: Bring graph theory (card G1).

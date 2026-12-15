@@ -8,8 +8,12 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:08:33Z
-updated_at: 2026-11-29T18:08:33Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-tpzf
 ---
 
 From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 1a (recommended). Farey words RL, R^2L, R^4L proved in QOU/Observations/LeptonFareyWords.lean. Next: shape/gluing equations for the layered triangulation of the 4-punctured-sphere bundle (closure plus axis), via LayeredFlipPtolemyStokes; Guéritaud-Futer 2006 and Agol 2011 cited. Backups 1b Epstein-Penner/Ford (needs SnapPy, case by case), 1c octahedra per crossing (not canonical). Caution: closure-plus-axis complement is not the knot complement except for 4_1.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: Bring graph theory (card G1).

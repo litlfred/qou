@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T19:32:15Z
-updated_at: 2026-12-14T23:39:23Z
+updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
 ---
 
@@ -22,3 +22,7 @@ Each of the 24 jet relations (11 structural, 4 descent, 9 cohomological) is deri
 
 
 2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: structural carriers and constructions (card G2).

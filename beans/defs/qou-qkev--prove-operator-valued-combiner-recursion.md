@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:36:42Z
-updated_at: 2026-12-14T23:39:06Z
+updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
 ---
 
@@ -18,3 +18,7 @@ Demoted from prop:operator-valued-combiner-convergence by the result-completenes
 ## Done when
 
 Definitions of cv(A) = chi^lambda(beta_atom) in H_{3A}(q) and of the LR peel weight w(A), and a Lean proof (or counterexample) of cv(A+1) = w(A) cv(A) for A >= 2; then the block returns to a proposition.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: mass, binding and molecule conjectures (card G2).
