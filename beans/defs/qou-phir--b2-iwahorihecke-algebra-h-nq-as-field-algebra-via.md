@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:21:38Z
-updated_at: 2026-12-15T01:02:27Z
+updated_at: 2026-12-15T01:36:03Z
 parent: qou-k4oq
 ---
 
@@ -1317,3 +1317,7 @@ Brick 3 is the one with real mathematical content; 1, 2 and 4 are plumbing over 
 2026-12-15 (batch-B drain thread): owner card 'Ring-first via Murphy cell ideal'. Draft PR #14505: step 1 H·x₄·H = spanMurphy(ν₁≥4) and step 2a quotient basis (Murphy elems ν₁≤3), any CommRing, q invertible, sorry-free. Remaining: 2b identify toIwahori∘(σ↦−σ)(altAt m) = xComp (cFirst m) (needs T_w factorization of the S₄ sum, embedded at m+4); 3 Härterich triangularity on V^{⊗n}. Rulings row PR #14500.
 
 2026-12-15 01:2xZ: PR #14505 now has steps 1–2 complete (ker toA2 = Φ⁻¹(H·x₄·H), H/⟨Alt₄⟩ free on Murphy ν₁≤3, any ring). Owner card 00:42Z: keep going to the full proof. Step 3 plan (Härterich via Ryom-Hansen 2105.00099 Thm 18) posted on #14505.
+
+
+
+2026-12-15 (batch-B drain thread): sl₃ faithfulness over any ring is DONE on PR #14505 (head 2f9a40b1fe, handed to merge steward). Sl3FaithfulAnyRing.jHom_eq_zero_iff_toA2 and a2Jimbo_injective hold over any CommRing with q·qi = 1, sorry-free, standard axioms. Route: Jimbo word support/top coefficient (Sl3TensorWord), sorted coset elements strictly shortest (PermColourCoset), easy half of Schensted (SchenstedFirstRow), Mirsky-sorted RSK family (Sl3RSKFamily), unitriangular block + Orzech against quotientBasis. No Specht-module theory needed. Once #14505 merges, this bean's sl₃ item is complete.

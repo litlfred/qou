@@ -1,6 +1,5 @@
 ---
 # qou-img9
-$schema: bean/1.0.0
 title: Six Iwahori-Hecke presentations coexist in the Lean tree
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-11-29T10:23:40Z
+updated_at: 2026-12-15T01:36:03Z
 parent: qou-k4oq
 ---
 
@@ -287,3 +286,7 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+2026-12-15: PR #14505 adds Sl3AltIwahori.toIwahoriSq, an explicit AlgEquiv between the skein presentation Hecke R q qi n (σ² = (q−qi)σ + q·qi) and IwahoriHecke R (qi²) n (T² = (Q−1)T + Q), σ ↦ −q·T, over any CommRing with q·qi = 1. One more cheap isomorphism for the consolidation map.
