@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/volume-conjecture-figure-eight-borromean",
+    "path": "folio/quantum-observable-universe/mass-theory/volume-conjecture-figure-eight-borromean"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "125448cd026c",
+          "ts": "7fb8e57f2bc1",
+          "lean": "55786c8a193e",
+          "lean_statement": "cf21a1ffe0e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:13.896Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Agree, with the scope the narrative itself states. 4_1: kashaev N is the real part of the Habiro element figureEight at zeta_N, kashaev_eq_sum gives the positive product sum (the algebraic part), and kashaev_saddle_volume (the lean.ref) gives (2 pi/N) log kashaev N -> VOL_4_1 = 2 Cl_2(pi/3) via the Riemann-sum/Clausen squeeze (the analytic part). B_3: tendsto_two_pi_log_borromeanKashaev and tendsto_log_borromeanKashaev_vol in BorromeanVolume.lean give the limit 8 Cl_2(pi/2) for the explicit positive sum. Both files sorry-free (the word occurs only in comments). As the narrative says, equality of these sums with the coloured Jones values (Habiro's cyclotomic expansion) is cited, and Vol is identified with the Clausen values by definition. Suggestion: add a capstone conjunction of the two limits and point lean.ref at it, since the ref names only the 4_1 half."
+      },
+      {
+        "field_hash": {
+          "md": "8a84683c1423",
+          "ts": "73b54458f7a5",
+          "lean": "68fd8ee817e2",
+          "lean_statement": "cf21a1ffe0e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14401",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:49.210Z",
+        "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
+        "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Change: the scope paragraph after the proof (volume-conjecture-figure-eight-borromean.md:45) lost the Lean-specific wording (formalised without sorry, transcendental layer, FigureEightVolumeSqueeze, BorromeanVolume), kept in a .ts authorNote; it now reads 'The algebraic part of the proof takes place in the Habiro ring ... The theorem is about the Habiro element and the explicit positive sums; that these equal the coloured Jones invariants at zeta_N is Habiro's cyclotomic expansion ..., which is cited. No statement about the transcendence of the volumes is made.' Both scope points are still stated in mathematical words. Statement and squeeze proof unchanged; kashaev_saddle_volume (lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeLiterature.lean:59) is the 4_1 limit and the B_3 limit is in BorromeanVolume, as in the earlier pass."
+      }
+    ]
+  }
+}

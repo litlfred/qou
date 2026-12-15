@@ -332,6 +332,23 @@
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
         "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands. Earlier verdict carried: [sidecar review 2026-11-15, issue #8030] sibling `def jp_categorical_jet : Nonempty C := ⟨fhd.obj⟩` (vacuous). Library ref returns the class field `antipode_involutive` (S'²=id), which is not in the statement and is false for general Hopf algebras. S↔P: Step 2 asserts that Δ restricts to Δ' : J¹→J¹⊗J¹ \"by the Frobenius relation\" with no computation; Step 1's \"ε∘m non-degenerate ⇒ Ω¹ is a direct summand of A⊗A\" needs a splitting of m (special/separable Frobenius), not stated; the char-p paragraph cites [leitner2005] for a different construction (Dist(G))"
+      },
+      {
+        "field_hash": {
+          "md": "3b05ca4547f1",
+          "ts": "36f9ca0820b5",
+          "lean": "5f625bba7999",
+          "lean_statement": "8dd74fdbc2c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-snrz-drain-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:48.974Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read statement, proof and MathlibExt/JetModuleSplitting.lean. jetRetract_comp_jetSection (r o l = id, both R-algebra maps by construction), jet_split, ker_jetRetract (ker r = image of I) and kaehlerEquivKerJetRetract (ker r = I/I^2 = Omega) cover every clause, for any commutative R-algebra S."
       }
     ],
     "proof-rater-strategy-clarity": [
