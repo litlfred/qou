@@ -81,7 +81,10 @@ def to_mpf(v) -> mp.mpf:
 def load_q_anchors() -> dict:
     """Load the proton and muon q₀ pinning values."""
     q_pin = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))
-    q_proton = mp.mpf(q_pin["derived_50_digit"]["q"])
+    # derived_50_digit.q is the MUON pin (q_parameter's _MUON_Q_STR); the proton
+    # value comes from the proton pin itself (qou-aj91).
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q_PROTON_STR
+    q_proton = mp.mpf(_Q_PROTON_STR)
     # muon pin
     try:
         from qou_substrate.constants import q_muon_at
