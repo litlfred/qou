@@ -10,7 +10,7 @@ tags:
     - 7c
     - base-ring
 created_at: 2026-12-04T22:10:00Z
-updated_at: 2026-12-04T22:10:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-s028
 ---
 
@@ -24,3 +24,7 @@ Plan:
 3. Regenerate Gen and Gen2, check that the value theorems still match, and shrink the baseline row for Gen and the exception for Gen2.
 
 Pure algebra; no measured value enters.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

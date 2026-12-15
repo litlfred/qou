@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-05T09:00:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,7 @@ Mathlib has no braid groups (the repo supplies `MathlibExt/BraidGroup.lean`), an
 [... truncated; see the issue]
 
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Done: stage 1 (#8906), Delta => PL isotopy (#8920), stage 3 regular projections (#9052), PL general-position groundwork (#10061, #10314), C1 isotopy => Delta and Moise-Bing as a named gap (#9071), converse groundwork (#9067, #9084). Open: PL isotopy => Delta converse, Moise-Bing, finiteness/transversality of double points, stage 4-5 diagrams and Reidemeister, stage 6 Alexander and Markov.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

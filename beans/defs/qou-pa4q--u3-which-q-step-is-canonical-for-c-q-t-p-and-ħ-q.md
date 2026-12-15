@@ -5,7 +5,7 @@ title: 'U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downst
 status: todo
 type: task
 created_at: 2026-11-30T18:57:54Z
-updated_at: 2026-11-30T18:57:54Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-s028
 ---
 
@@ -18,3 +18,7 @@ DOWNSTREAM IMPACT (measured 2026-11-30, proton q0 = 1.10997858275138...):
 2. c_q re-reading leaves q0 alone; it rescales E = 𝔪 c_q² (bean qou-91w7) and the unit charts of def:categorical-hamiltonian (E₀ = 𝔪_e c_q² ħ_q in MeV). c²/c_q² = 1.232 (bwd), 0.277 (h), 1.107 (h/2), 1.111 (ln q). Reach: 15 blocks use def:information-speed-of-light; 20 use def:quantum-planck-constant; 96 .py files reference HBAR_Q.
 3. Known mixed chains (inventory 2026-11-30): Kelvin dispersion (symmetric D_q, ħ_q units), q-heat kernel ((q−q⁻¹)⁻² operator, weight-1 via q⁻¹ + ħ_q = 1), c_q (fwd) vs t_P (bwd).
 Prerequisite: U1 (one upstream q-step definition, owner card 2026-11-30) so the dependence is a single edge. Anti-fit: choose by derivation, never by which step improves a compared number.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

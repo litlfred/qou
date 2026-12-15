@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-10-04T15:46:35Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-trd0
 ---
 
@@ -47,3 +47,7 @@ Was in-progress with no bean update since 2026-08-18 and no main commit naming i
 
 
 Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: drain the derivation-chain gap (tiered, 1299 actionable)
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

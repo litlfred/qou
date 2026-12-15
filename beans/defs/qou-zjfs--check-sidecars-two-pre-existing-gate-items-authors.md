@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:04:40Z
-updated_at: 2026-10-04T15:16:55Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -261,3 +261,7 @@ cap (5.7× and 25.8×), and neither is a way to refresh one block.
 I recorded 57 as though it were the directory's size. It is not: `observations/` holds
 enough blocks for the 258 figure, so the 57-run was the one being selective, by a rule I
 have not identified.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

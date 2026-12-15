@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-03T13:30:00Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-s028
 ---
 
@@ -18,3 +18,7 @@ Split out of `qou-ssf9` on 2026-12-03 so the trace bean can close. Both items we
 2. **Re-pose the a-K LP on the two-row quotient.** This is a modelling choice: under convention D the l>=3 rows carry y=0, so the dual is not identified there. Whether the LP should be stated on the quotient is an owner question. Do not do it without a ruling.
 
 Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

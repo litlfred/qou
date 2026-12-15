@@ -9,7 +9,7 @@ tags:
     - orphan-census
     - needs-owner
 created_at: 2026-10-04T15:31:24Z
-updated_at: 2026-10-12T19:36:53Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-trd0
 ---
 
@@ -45,3 +45,7 @@ Two salvage notes for whoever takes the other eleven:
 
 Bean stays `todo`: eleven modules remain, and the census decision is tagged
 `needs-owner`.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: needs-owner. Verdict: open; tagged needs-owner. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

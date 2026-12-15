@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-k3er
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-15T13:00:00Z
 ---
 
 Found while draining the q0-anchor refill ratchet (PR #8751, owner request
@@ -42,3 +42,7 @@ these five.
 ## 2026-12-03 — reparented qou-c20n -> qou-k3er (Stability migration sweep)
 Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 Session epic `qou-c20n` is being closed. This item is an open owner decision on five probes (options 1/2/3; the default no-op is safe), so it moves to the computations/witnesses migration epic unchanged.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

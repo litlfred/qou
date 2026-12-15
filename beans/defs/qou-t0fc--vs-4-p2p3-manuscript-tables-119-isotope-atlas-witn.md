@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-19T07:06:02Z
-updated_at: 2026-11-20T08:30:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-v6so
 ---
 
@@ -36,3 +36,7 @@ Grounded in `computations/audits/paper-status-variable-substitution-and-stalenes
 ## 2026-11-20 W13 (#8526, PR #8539)
 
 Correction: 2/443 table-data files use Liquid (not 3; wired ones are recomputed-low-isotope-mass-table-table1-data and sigma-shell-from-beta-chain-derivation-table-data). 119 Z-witnesses confirmed. Blocked on the facade owner ask on #8526. Not touched.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg or QA drain under its own owner card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

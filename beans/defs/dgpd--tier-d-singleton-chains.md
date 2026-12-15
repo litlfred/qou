@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: dgap
 ---
 
@@ -28,3 +28,7 @@ claim of provenance.
 ## 2026-12-03 — re-parented (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-trd0` -> `dgap`. This bean's own body says "Parent dgap", and `dgap` (the derivation-chain drain feature) is its tier programme; a task under a feature is a legal parent. No content change.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

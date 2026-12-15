@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T11:05:30Z
-updated_at: 2026-12-03T13:45:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-trd0
 ---
 
@@ -74,3 +74,7 @@ Still open: computations/ground-state-ordering-argmin-sweep.witness.json holds t
 ## 2026-12-03 — re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Unchanged since 2026-11-28. `computations/ground-state-ordering-argmin-sweep.witness.json` on main `7d3442341` still carries the C-frame `pn` closed_form `-0.92940083296317…`, `max_A 16` and no `scriptHash`. Its last commit (`de1c1558e`, 2026-12-02) was an unrelated bulk commit, not a refresh. Refreshing it moves every phi value, so it stays the owner's call. Stays `todo`.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-26T17:56:12Z
-updated_at: 2026-12-03T13:40:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -116,3 +116,7 @@ Measured by importing `folio/values/registry.ts` (`WITNESSED_VALUES`) with bun o
 - **Coexistence (option 3): still open, owner's call.** `q-pinning-50-digit.witness.json` carries 14 of 103 entries (14 %, was 19 of 68 = 28 %); `master-atlas-80dps.witness.json` now carries 40. The registry key is still one `name` -> one `witnessFile`, so a two-pin quantity cannot be expressed. Children `qou-h59j` (deliverable 3) and `qou-t0fc` wait on the owner ask on #8526.
 
 Stays `todo`: option 3 is open.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

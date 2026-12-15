@@ -7,7 +7,7 @@ type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-07T16:40:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-n4r9
 ---
 
@@ -24,3 +24,7 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 
 ## 2026-12-07 — classified (classify-only, per decision 10) (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
 All 3,884 files under docs/audits/ (was 2,934 on 11-21) classified, nothing moved: content 2,681, attestations 502, beans-notes 319, beans-surveys 205, qa-reports 105, unclear 72. Estimated 5–10% row error, mostly content vs attestations. Compute witnesses kept as content (owner parity rule treats them as math). Table, rules and a reproducing script: /mnt/project-files/cat-harness-migration-2026-12-07/docs-audits-classification.{tsv,md}, docs-audits-classify.py. Before any move: count inbound references (S17 found 189/212 referenced).
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
