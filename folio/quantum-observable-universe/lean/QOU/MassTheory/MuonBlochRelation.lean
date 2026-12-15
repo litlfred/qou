@@ -1,0 +1,114 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import QOU.MassTheory.MuonLeptonRelation
+import QOU.MassTheory.PreArchimedeanBloch
+
+/-!
+# QOU.MassTheory.MuonBlochRelation — the muon premise before the archimedean step
+
+Owner card 2026-12-15 ("Yes: Bloch class + restated premise", thread "Build the muon premise
+instance"), after the owner's "archimedian limit? Vol(4_1) pre-archimedan" and "motivic approach?".
+
+`conj:muon-lepton-relation` states `m_μ / m_e = Vol(4₁) / ħ_q²` with `Vol(4₁)` a real number. A ring
+mass lies in `ℚ(q)`, so the relation as stated mixes a ring element with a transcendental period.
+Here the period is replaced by its pre-archimedean source, the Bloch class of the figure-eight
+complement, `fig8Class ζ = 2[ζ] ∈ B(F)` with `ζ² − ζ + 1 = 0` (`fig8Class_mem_blochGroup`,
+ring-level, in `PreArchimedeanBloch`). The restated premise lives in a module `M` over the mass ring
+`K` that receives Bloch classes through an additive map `ι : P(F) →+ M`:
+
+  `ħ_q² • μ = m_e • ι (2[ζ])`     (`MuonBlochRelation`)
+
+with `μ ∈ M` the pre-archimedean muon mass. Nothing here is archimedean:
+
+* `MuonBlochRelation.toLeptonRelation`: every `K`-linear readout `reg : M →ₗ[K] K` turns the
+  restated premise into `MuonLeptonRelation q (reg (ι (2[ζ]))) (reg μ) m_e`. The volume is the
+  readout of the Bloch class, applied once, at the end.
+* `MuonBlochRelation.of_leptonRelation`: conversely, in `M = K` with `ι` given, the numeric relation
+  with `v = ι (2[ζ])` is the restated premise. So the restatement loses nothing.
+* `muonBlochRelation_consistent`: the class has a model (non-vacuity), with no global instance.
+
+The archimedean step is the Bloch–Wigner regulator `D : P(ℂ) →+ ℝ` at `ζ = e^{iπ/3}`, where
+`D (2[ζ]) = 2·Cl₂(π/3) = Vol(4₁)` (`regulator_fig8Class`, under `QOU/Transcendental/`); taking
+`ι = D` and `reg = id` gives back `conj:muon-lepton-relation` verbatim. This file does not import it.
+
+What stays a hypothesis: that the muon carries the Bloch class of its connector `g = μe⁻¹`
+(rem:vol41-from-connector), with the factor `ħ_q⁻²`. No instance is declared; no measured value
+is used.
+
+-- Ref: [neumann-zagier1985] Neumann, Zagier, Volumes of hyperbolic three-manifolds, Topology 24 (1985) 307-332.
+-- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
+-- Ref: [zagier-dilogarithm] Zagier, The dilogarithm function, in Frontiers in Number Theory, Physics, and Geometry II (2007) 3-65.
+-/
+
+namespace QOU.MassTheory.MuonRelation
+
+open QOU.Archimedean.PreArchimedeanBloch
+
+section
+
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
+variable {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
+
+/-- **Conjecture (no instance): the muon premise before the archimedean step.** The
+pre-archimedean muon mass `μ ∈ M` satisfies `ħ_q² • μ = m_e • ι (2[ζ])`, where `2[ζ]`
+(`ζ² − ζ + 1 = 0`) is the Bloch class of the figure-eight complement. -/
+class MuonBlochRelation (q mE : K) (ζ : F) (ι : PreBloch F →+ M) (μ : M) : Prop where
+  /-- `ħ_q` is a unit. -/
+  hbar_unit : IsUnit (hbarQ q)
+  /-- `ζ` is a root of the sixth cyclotomic polynomial, so `2[ζ] ∈ B(F)`. -/
+  phi6 : ζ ^ 2 - ζ + 1 = 0
+  /-- The relation, with the Bloch class in place of the volume. -/
+  relation : hbarQ q ^ 2 • μ = mE • ι (fig8Class ζ)
+
+/-- Under the restated premise the class on the right is a Bloch class (`B(F)`, ring-level). -/
+theorem MuonBlochRelation.fig8_mem {q mE : K} {ζ : F} {ι : PreBloch F →+ M} {μ : M}
+    (h : MuonBlochRelation q mE ζ ι μ) : fig8Class ζ ∈ BlochGroup F :=
+  fig8Class_mem_blochGroup h.phi6
+
+/-- **Readout.** Every `K`-linear readout `reg : M →ₗ[K] K` sends the restated premise to the
+numeric lepton relation, with volume `reg (ι (2[ζ]))` and muon mass `reg μ`. -/
+theorem MuonBlochRelation.toLeptonRelation {q mE : K} {ζ : F} {ι : PreBloch F →+ M} {μ : M}
+    (h : MuonBlochRelation q mE ζ ι μ) (reg : M →ₗ[K] K) :
+    MuonLeptonRelation q (reg (ι (fig8Class ζ))) (reg μ) mE where
+  hbar_unit := h.hbar_unit
+  relation := by
+    have hu := h.hbar_unit.pow 2
+    have e : hbarQ q ^ 2 * reg μ = mE * reg (ι (fig8Class ζ)) := by
+      have := congrArg reg h.relation
+      simpa only [map_smul, smul_eq_mul] using this
+    calc reg μ = Ring.inverse (hbarQ q ^ 2) * (hbarQ q ^ 2 * reg μ) := by
+          rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
+      _ = mE * reg (ι (fig8Class ζ)) * Ring.inverse (hbarQ q ^ 2) := by rw [e]; ring
+
+/-- **Nothing is lost.** In `M = K`, the numeric relation with volume `ι (2[ζ])` is the restated
+premise. -/
+theorem MuonBlochRelation.of_leptonRelation {q mE mMu : K} {ζ : F} {ι : PreBloch F →+ K}
+    (hζ : ζ ^ 2 - ζ + 1 = 0) (h : MuonLeptonRelation q (ι (fig8Class ζ)) mMu mE) :
+    MuonBlochRelation q mE ζ ι mMu where
+  hbar_unit := h.hbar_unit
+  phi6 := hζ
+  relation := by
+    rw [smul_eq_mul, smul_eq_mul]
+    exact (hbar_sq_mul_mMu (h := h)).trans (mul_comm _ _)
+
+end
+
+/-- **Non-vacuity.** For any `ζ` with `ζ² − ζ + 1 = 0` and any class map `ι` into `ℚ`, the
+class has a model at `q = 2` (`ħ_q = 1/2`), with `μ = 4 · ι (2[ζ])`. This is consistency only: the
+model defines `μ` from the class, which is what the conjecture asserts and does not prove. -/
+theorem muonBlochRelation_consistent {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
+    {ζ : F} (hζ : ζ ^ 2 - ζ + 1 = 0) (ι : PreBloch F →+ ℚ) :
+    MuonBlochRelation (2 : ℚ) (1 : ℚ) ζ ι (4 * ι (fig8Class ζ)) where
+  hbar_unit := by
+    unfold hbarQ
+    rw [Ring.inverse_eq_inv']
+    exact isUnit_iff_ne_zero.mpr (by norm_num)
+  phi6 := hζ
+  relation := by
+    unfold hbarQ
+    rw [Ring.inverse_eq_inv', smul_eq_mul, smul_eq_mul]
+    ring
+
+end QOU.MassTheory.MuonRelation
