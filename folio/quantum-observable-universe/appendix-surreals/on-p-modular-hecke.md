@@ -116,11 +116,11 @@ Hecke algebra near roots of unity. Specifically:
  graph is the **Dynkin diagram $A_{p-1}$**, generalising the
  binary $A_1$ of generic Hecke.
 
-In QOU specifically, the **golden-ratio degeneration** at
+In QOU specifically, the **golden-ratio point** at
 $q_{\mathrm{gold}} = 1/\varphi^2$
 ([golden-ratio degeneration](#rem:golden-ratio-degeneration), if
-present) is the $p = 5$ case: the Descartes elliptic curve nodes
-at $\zeta_5$, and Hecke fusion becomes 5-ary.
+present) is the $p = 5$ case: the Descartes elliptic curve reaches
+$j = 1728$ there (it stays smooth), and Hecke fusion becomes 5-ary.
 
 ## Implications for QOU
 
