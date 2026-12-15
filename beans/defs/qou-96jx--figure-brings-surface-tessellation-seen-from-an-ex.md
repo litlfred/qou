@@ -2,13 +2,13 @@
 # qou-96jx
 $schema: bean/1.0.0
 title: 'Figure: Bring''s surface tessellation seen from an exceptional-divisor point'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - figures
 created_at: 2026-11-29T01:18:19Z
-updated_at: 2026-11-29T01:18:19Z
+updated_at: 2026-12-15T01:40:00Z
 parent: qou-ftm4
 ---
 

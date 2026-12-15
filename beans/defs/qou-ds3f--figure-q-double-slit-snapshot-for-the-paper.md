@@ -2,13 +2,13 @@
 # qou-ds3f
 $schema: bean/1.0.0
 title: 'Figure: q-double slit snapshot for the paper'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - figures
 created_at: 2026-11-29T01:18:20Z
-updated_at: 2026-11-29T01:18:20Z
+updated_at: 2026-12-15T01:40:00Z
 parent: qou-ftm4
 ---
 
