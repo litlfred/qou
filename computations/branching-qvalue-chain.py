@@ -66,8 +66,11 @@ print("\n─── Level 1: Per-nucleon channel sums (symbolic) ───")
 # a = Σ_c G_P(c) = sum over 4 channels for proton
 # b = Σ_c G_N(c) = sum over 4 channels for neutron
 #
-# From the handover session (verified numerically):
-a_sym = -h / 2
+# Regular (Frobenius, dimension-weighted) trace of the typed product; the
+# standard module S^(2,1) counts twice (owner ruling 2026-12-15, #14936).
+# b is the regular trace of the neutron product; a = -h^3/4 is the regular
+# trace of the proton product. The earlier a = -h/2 needed a mistyped proton.
+a_sym = -h**3 / 4
 b_sym = -3 * (q**2 - 1) * (q**2 + 1)**2 / (4 * q**3)
 
 a_num = float(a_sym.subs(q, q0))
@@ -81,7 +84,7 @@ db_dq = float(sp.diff(b_sym, q).subs(q, q0))
 a_err = abs(da_dq) * Q_ERR
 b_err = abs(db_dq) * Q_ERR
 
-print(f"  a = Σ G_P(c) = -h/2")
+print(f"  a = Σ G_P(c) = -h³/4  (regular trace)")
 print(f"    symbolic: {a_sym}")
 print(f"    at q₀:    {a_num:.15f} ± {a_err:.2e}")
 print(f"  b = Σ G_N(c)")
@@ -228,7 +231,7 @@ def qvalue_even(Z, N, name, Q_obs, Q_obs_err):
 
         # G_P(c) and G_N(c) from the branching computation:
         # These were computed symbolically in the handover session
-        # a = Σ G_P(c) = -h/2 (verified)
+        # a = Σ G_P(c) = -h³/4 (regular trace, #14936)
         # b = Σ G_N(c) = -3(q²-1)(q²+1)²/(4q³) (verified)
 
         # For Frobenius filter we need individual channel values

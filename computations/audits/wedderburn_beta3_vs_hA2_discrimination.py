@@ -44,7 +44,7 @@ from pathlib import Path
 
 from mpmath import mp, mpf
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # --- recorded parameters (witness `parameters` block, verbatim) ---------------
 P = {

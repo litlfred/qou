@@ -3,7 +3,7 @@
 1. *the Markov trace $\mathrm{tr}_M \colon H_m(q) \to \mathbb{Q}(q)$, $m \ge 1$, with loop value $z = q^3/(q^2+1)$: an element of $H_m(q)$ with coefficients in $\mathbb{Q}(q)$ has trace in $\mathbb{Q}(q)$;*
 2. *the electroweak interface coupling $\bowtie_K$, which sends an electroweak braid word in $B_6$ with interface $I$ to its image in $H_6(q)$: that image has coefficients in $\mathbb{Z}[q^{\pm 1}] \subset \mathbb{Q}(q)$.*
 
-The same placement for the Hoefsmit pairing $x \mapsto \chi_\lambda(x)$ is the [Hoefsmit-pairing placement](#conj:knot-indexed-convolution-grid-hoefsmit), not part of this proposition.
+The same placement for the Hoefsmit pairing $x \mapsto \chi_\lambda(x)$ is proved separately as the [Hoefsmit-pairing placement](#prop:knot-indexed-convolution-grid-hoefsmit), not part of this proposition.
 
 The knot index $K$ of the stratum is read off from the input: a closed braid for the trace, the electroweak braid for the coupling. The placement table also lists categorical linking $\mathrm{Lk}_R^{(k)}$ at depth $0$, which rests on a conjectural operation, and places the hyperbolic volume at depth $2$, the Chern–Simons invariant and the Bring trilogarithm at depth $3$; those placements concern archimedean values or conjectural operations and are not part of the proposition. The grid structure and its role in separating input shape from output
 transcendence depth are described in
