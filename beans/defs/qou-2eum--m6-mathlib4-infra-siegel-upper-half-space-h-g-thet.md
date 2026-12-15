@@ -69,3 +69,5 @@ RESCOPE. Item 3 names 'modular curve X₀(15)' and 'Jac(Bring) ~ E_15^4'. The he
 2026-12-15 (same thread): owner card chose 'Restate over Module.End first'. PR #14726 now head 9187b99: basis-free over Module.End, zero Matrix uses, act_mem for Artinian V over a commutative ring; strangler clean, KG PASS; handed to merge steward.
 
 2026-12-15 (same thread): step 2 theta characteristics for every genus in MathlibExt/ThetaCharacteristicCount.lean (PR #14806, issue #14804): q0 zero/one counts 2^(g-1)(2^g±1), q_c refines ω with #{q0 = q0(c)} zeros, so 2^(g-1)(2^g+1) even / 2^(g-1)(2^g-1) odd characteristics; genus 4 gives 136/120. Open: every refinement is some q_c for general g; Bring period matrix; conductor-50 isogeny.
+
+2026-12-15 (same thread): period-matrix gate, algebraic side, in MathlibExt/BringPolarizationForm.lean (PR #14822, issue #14821): C = 5 − e eᵀ, C² − 6C + 5 = 0 (eigenvalues 1,5,5,5), positive as a sum of squares, Z = τC ∈ Siegel set ⇔ ι(τ̄−τ)h(v,Cv) > 0. Open: S₅-fixed locus of 𝔥₄ equals {τC}; τ₀ stays transcendental.
