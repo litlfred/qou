@@ -11,7 +11,7 @@ $$
 $$
 reflecting the cleared negative pairwise and self-charge contrast $(-3)$ between neutron $(ddu)$ and proton $(uud)$ established in Item 3 and mirroring the positive-strong versus negative-electromagnetic competition established in continuum lattice QCD+QED \cite{borsanyi-et-al-2015,cottingham1963}.
 
-## Empirical comparison against CODATA 2022 and conditional relation to the nucleon split scale
+**Empirical comparison against CODATA 2022 and conditional relation to the nucleon split scale**
 
 At the empirical comparison boundary against CODATA 2022 \cite{codata2022}, summing $\Delta\mathfrak{m}_{\mathrm{strong}} + \Delta\mathfrak{m}_{\mathrm{quad}}$ yields three zero-parameter conditional observables:
 

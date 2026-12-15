@@ -1,12 +1,15 @@
 This catalogues the analytic error bounds from the main paper alongside their surreal $\ordw$-equivalents. The main paper expresses bounds in classical Big-O, little-o, and geometric-tail forms. They are translated using [Big-O via $\ordw$](#rem:conway-normal-form). The main paper stays in classical notation, and this catalog serves as a formal anchor.
 
-### Chapter: Braids and Knots
+**Chapter: Braids and Knots**
+
 See [Table 1](#tbl:body-asymptotics-catalog-table1-data).
 
-### Chapter: Fluid Dynamics
+**Chapter: Fluid Dynamics**
+
 See [Table 2](#tbl:body-asymptotics-catalog-table2-data).
 
-### Classical-limit blocks
+**Classical-limit blocks**
+
 See [Table 3](#tbl:body-asymptotics-catalog-table3-data).
 
 The classical statement and the $\ordw$-statement are logically equivalent:

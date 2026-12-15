@@ -1,4 +1,4 @@
-## Scope — which trace, in which channel
+**Scope — which trace, in which channel**
 
 This proposition concerns the **Jones / Temperley–Lieb** normalisation of the
 $\mathrm{H}_3(q)$ Markov trace — the trace at Ocneanu parameter $z = q^3/(q^2+1)$ whose value on a braid closure is the
@@ -23,7 +23,7 @@ $$
   \bigl(y_{(2,1)} - y'_{(2,1)}\bigr)\bigl(-3h^4 - h^6\bigr).
 $$
 
-## Immediate corollary — the Borromean closed form in one line
+**Immediate corollary — the Borromean closed form in one line**
 
 For any writhe-$0$ braid $\beta \in B_3$ with $\pi(\beta) = \mathrm{id} \in S_3$:
 
@@ -37,7 +37,7 @@ The entire $h$-dependence of such traces is carried by the single
 standard-channel character; the Borromean closed form is this identity
 evaluated at $\chi^{(2,1)}(\beta_{\mathrm{Bor}}) = 2 - 3h^4 - h^6$.
 
-## Non-uniformity of the weights — chirality of the Jones trace
+**Non-uniformity of the weights — chirality of the Jones trace**
 
 A bar-involution argument would suggest $y_{(3)} = y_{(1^3)}$ (the
 transpose pair). It fails: the transpose symmetry $\lambda
@@ -53,7 +53,7 @@ $\mathrm{tr}_M(w) = 2^{\,c(w) - n}$ on $\mathbb{C}[S_3]$ ($c(w)$ =
 number of cycles), and Schur orthogonality reproduces
 $(\tfrac12, \tfrac14, 0)$ directly.
 
-## Notation note — $y_\lambda$, $\mu_\lambda$, $\chi^\lambda$, $w_\lambda$ are distinct
+**Notation note — $y_\lambda$, $\mu_\lambda$, $\chi^\lambda$, $w_\lambda$ are distinct**
 
 Four $\lambda$-indexed scalars appear in the Hecke-algebra blocks of
 this paper. They are easy to conflate by symbol similarity but encode
@@ -75,7 +75,7 @@ independent data:
   for $n = 3$) from the Wenzl weights of this proposition
   ($\tfrac12, \tfrac14, 0$).
 
-## Significance for the Borromean derivation
+**Significance for the Borromean derivation**
 
 The $1/4$ factor in
 [$h^4(\mathrm{tr}_M(\beta_{\mathrm{Bor}})) = (-3) \cdot (1/4) = -3/4$](../mass-theory/borromean-h4-categorical-derivation.md)

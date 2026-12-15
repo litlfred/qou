@@ -4,7 +4,7 @@ The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies CAL-2 (th
 
 No fourth calibration or numerological substitution is introduced. The clauses of [Exactly three calibration inputs](#conj:three-calibration-inputs) remain in force.
 
-## CAL-1 ($m_e$) — unit choice + cohomological period
+**CAL-1 ($m_e$) — unit choice + cohomological period**
 
 CAL-1 has two roles:
 
@@ -15,7 +15,7 @@ CAL-1 has two roles:
 
 The framework requires the conversion factor $m_e(\text{MeV})/m_e(\text{natural}) \approx 4.57 \times 10^{-3}$ MeV. This is a unit choice, not a fundamental constant.
 
-## CAL-2 ($m_p/m_e$ active proton pin; $m_\mu/m_e$ muon pin on hold) --- aether $q_0$ pin
+**CAL-2 ($m_p/m_e$ active proton pin; $m_\mu/m_e$ muon pin on hold) --- aether $q_0$ pin**
 
 In the ideal three-calibration formulation, CAL-2 specifies $q_0$ via $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, where $4_1$ is the amphichiral Higgs period-coupling knot while the muon's own three-strand carrier is $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ (with $T(2,5)$ retained as the two-strand backup). In all active evaluations, the muon-ratio pin is **on hold** pending rederivation of the $4_1$ period coupling from the three-strand muon braid word, and $q_0$ is anchored solely on the proton-to-electron ratio $m_p/m_e$:
 
@@ -29,7 +29,7 @@ Quantitatively, the CODATA-2022 extraction of $c_3$ (a unit-free coefficient: th
 
 So the aether rests on **two** pins, and the $\mu$–$p$ tension ($\approx 11.6$ ppb) is a two-way tension. What the decay sector does supply is a falsifiable lever of a different kind: a sharper neutron $Q$-value shrinks $\sigma(c_3)$ (currently $\approx 0.79$, set by $\sigma(Q_\beta)$ with $dc_3/dQ\approx 2.07\times10^{6}\,\mathrm{MeV}^{-1}$); the sensitivity $dq^{*}/d\mathfrak{Q}_\beta$ has not been re-derived on the CODATA-2022 dataset.
 
-### Which pin the numbers actually use
+**Which pin the numbers actually use**
 
 The paragraph above argues that the muon is the *structurally* preferred anchor. It is not the pin the computed values use.
 
@@ -47,7 +47,7 @@ Two consequences follow:
 - **An $m_\mu$ reproduced at the muon-anchored $q_0$ is not an accuracy result.** It is the calibration restated. Quoting it as a prediction double-counts the input.
 - **The two layers must never be mixed inside a single computed quantity.** A number built from an ideal-layer input and an experimental-layer input carries the $11.6$ ppb tension as a silent error term, regardless of how small the final discrepancy looks.
 
-## CAL-3 ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) and CAL-2 proxy $\mathfrak{Q}_\beta$
+**CAL-3 ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) and CAL-2 proxy $\mathfrak{Q}_\beta$**
 
 CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$). This is independent of $(m_e, q_0)$. The parameter $\mathfrak{Q}_\beta$ proxies CAL-2.
 
@@ -56,7 +56,7 @@ The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $
 - Values and status of the reproduction: see [calibration inputs](#rem:calibration-inputs).
 - Higher-order corrections correspond to traces over Khovanov-Rozansky strata.
 
-## Summary table
+**Summary table**
 
 | CAL | Pinned quantity | Cohomological derivation candidate | Status |
 |---|---|---|---|
@@ -65,7 +65,7 @@ The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $
 | CAL-3 | $m_\pi$ | independent of $(m_e,q_0)$ | :refterm[calibration]{#estimate-status-calibration} |
 | *(derived)* | $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta$ | Khovanov-Rozansky strata | :refterm[open]{#estimate-status-open} |
 
-## Scope exclusions
+**Scope exclusions**
 
 This analysis:
 - Proposes no fourth calibration.
@@ -75,6 +75,6 @@ This analysis:
 
 It structuralizes the framework's calibrations.
 
-## Significance
+**Significance**
 
 The framework aims to reduce the Standard Model's 26 free parameters (19 without neutrino masses and mixing) to a single unit choice, a categorically extracted $q_0$, and a derived hadronic residual.

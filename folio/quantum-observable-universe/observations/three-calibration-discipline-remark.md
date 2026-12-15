@@ -1,4 +1,4 @@
-## Homogeneity of the chain
+**Homogeneity of the chain**
 
 Induction along the 19-link derivation chain. At each step:
 
