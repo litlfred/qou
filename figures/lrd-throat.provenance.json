@@ -1,0 +1,30 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "id": "fig:lrd-throat",
+  "title": "Little red dot throat: Gabriel's horn with the three conditional u-regimes (schematic)",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:lrd-throat",
+    "title": "Little red dot throat (conditional schematic)",
+    "path": "simulators/lrd_throat.html"
+  },
+  "view": "default",
+  "params": {
+    "X": 8,
+    "mouth": "2",
+    "throat": "7/2"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "conj:three-phase-balmer-cutoff",
+    "thm:gabriels-horn-differential-redshift"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/lrd-throat.svg"
+  }
+}
