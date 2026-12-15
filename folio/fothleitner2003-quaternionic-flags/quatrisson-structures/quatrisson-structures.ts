@@ -12,7 +12,7 @@ export default chapter({
     section({
       title: "Rank",
       label: "sec:rank",
-      blocks: ["rank-of-quatrisson", "rank-divisible-by-four", "fl-rank-corrected", "fl-rank-corrected-proof", "fl-rank-nambu"],
+      blocks: ["rank-of-quatrisson", "rank-divisible-by-four", "fl-rank-corrected", "fl-rank-corrected-proof", "fl-rank-examples", "fl-rank-examples-proof", "fl-rank-nambu"],
     }),
     section({
       title: "Tetraplectic leaves",

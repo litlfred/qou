@@ -12,10 +12,9 @@
   ],
   "label": "prop:fl-rank-corrected",
   "kind": "proposition",
-  "title": "Lemma 3.6, corrected (which ranks occur)",
+  "title": "Lemma 3.6, corrected (the possible ranks)",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/rank-of-quatrisson",
-    "papers/fothleitner2003-quaternionic-flags/blocks/rem-rank-divisible-by-four-withdrawn"
+    "papers/fothleitner2003-quaternionic-flags/blocks/rank-of-quatrisson"
   ],
   "proofs": [
     "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-rank-corrected"
@@ -23,7 +22,6 @@
   "cites": [
     "references/fothleitner2003"
   ],
-  "leanRef": "fothleitner2003:FothLeitner2003.RankCorrected.ranks_four_six_seven_occur",
   "text": "fl-rank-corrected.md",
   "provenance": "authored"
 }
