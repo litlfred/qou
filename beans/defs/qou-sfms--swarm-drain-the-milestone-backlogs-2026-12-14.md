@@ -1,5 +1,6 @@
 ---
 # qou-sfms
+$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -235,3 +236,5 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 13:30Z Hecke core: card 4 A (owner 13:01Z) block migration underway. Murphy basis #14718, reverse limit #14731, photon stopping depth done by photon thread in #14693. #14671 conflict fixed (head 1e67f9e210). Remaining blocks: Goldman-Iwahori group (3), Pres (1), Markov functional (2), hecke-mass-trace interface (1).
 
 2026-12-15 13:48Z thread "File and reconcile unfiled and exposition beans": round 2 done. Merged: #14603, #14619 (card 4), #14629, #14660 (card 2), #14699 (card 3), #14733 (golden geometry, card 5 option A). Beans completed: 39ft, q0gn, dsvy, pvsb, ngrm, rn0v, etkh. New: qou-hfs0 (Lean class GradedMarkovTraceExistence still every-level; owner card needed). Card 1 moved to its own thread.
+
+- 2026-12-15 14:00Z muon-q0 lane: PRs #14700, #14742, #14744, #14754 with the steward (27 producers moved to the proton pin, no verdict changed). Detail on qou-1c4y.

@@ -1,5 +1,6 @@
 ---
 # qou-ktne
+$schema: bean/1.0.0
 title: 'Session: Bohr model, Zeeman and g = 2 (PR #14740)'
 status: in-progress
 type: epic

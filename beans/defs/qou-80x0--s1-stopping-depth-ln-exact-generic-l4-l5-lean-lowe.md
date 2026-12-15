@@ -1,5 +1,6 @@
 ---
 # qou-80x0
+$schema: bean/1.0.0
 title: 'S1: stopping depth L(n) — exact generic L(4), L(5); Lean lower bound abstract + model checks'
 status: todo
 type: task

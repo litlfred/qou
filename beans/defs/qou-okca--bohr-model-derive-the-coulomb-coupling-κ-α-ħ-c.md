@@ -1,5 +1,6 @@
 ---
 # qou-okca
+$schema: bean/1.0.0
 title: 'Bohr model: derive the Coulomb coupling κ = α ħ c of the Green function'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-r7qm
+$schema: bean/1.0.0
 title: '§7c push: QBeta cluster (SubstratePeriodsIndependent, OhtsukiTowerBarParity, PeriodLatticeBasis) to generic R'
 status: todo
 type: task

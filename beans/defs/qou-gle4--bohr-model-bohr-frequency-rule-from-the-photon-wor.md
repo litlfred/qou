@@ -1,5 +1,6 @@
 ---
 # qou-gle4
+$schema: bean/1.0.0
 title: 'Bohr model: Bohr frequency rule from the photon word'
 status: todo
 type: task

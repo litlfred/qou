@@ -1,5 +1,6 @@
 ---
 # qou-5cni
+$schema: bean/1.0.0
 title: 'Bohr model: identify the kinetic coefficient τ with the quantum-pressure coefficient (2mτ = ħ²)'
 status: todo
 type: task
