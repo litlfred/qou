@@ -15,6 +15,6 @@ export default proposition({
   cites: ["lande1921", "zeeman1897"],
   tags: ["zeeman", "lande", "spin-orbit", "g-factor", "classical-recovery"],
   authorNotes: [
-    { kind: "status", date: "2026-12-15", body: "Lean `QOU.Observations.ZeemanLande` (sorry-free): `spinOrbit_split`, `Qplus_idem`, `Qminus_idem`, `lande_plus`, `lande_minus`, `lande_formula_plus`, `lande_formula_minus`, `normal_zeeman`, bundled in `zeeman_lande_statement`. The off-diagonal ladder entry enters only through its square, so no square root is taken." },
+    { kind: "status", date: "2026-12-15", body: "Lean `QOU.Observations.ZeemanLande` (sorry-free): `spinOrbit_split`, `Qplus_idem`, `Qminus_idem`, `Qminus_Qplus`, `Qplus_sub_Qminus`, `spinOrbit_Qplus`, `spinOrbit_Qminus`, `lande_plus`, `lande_minus`, `lande_formula_plus`, `lande_formula_minus`, `normal_zeeman`, bundled in `zeeman_lande_statement`. The off-diagonal ladder entry enters only through its square, so no square root is taken." },
   ],
 });

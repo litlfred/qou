@@ -24,7 +24,7 @@
     "hartree",
     "named-hypothesis"
   ],
-  "leanRef": "qou:QOU.Observations.BohrModel.bohr_physical_reading",
+  "leanRef": "qou:QOU.Observations.BohrModel.bohr_physical_statement",
   "text": "bohr-model-physical-scale.md",
   "provenance": "authored"
 }

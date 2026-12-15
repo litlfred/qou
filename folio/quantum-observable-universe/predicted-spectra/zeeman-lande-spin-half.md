@@ -10,7 +10,7 @@ $$
 
 *Then:*
 
-1. ***Spin–orbit split.*** *$Q_+ Q_- = 0$, $Q_+^2 = (2\ell+1) Q_+$ and $Q_-^2 = -(2\ell+1) Q_-$. So, when $2\ell + 1$ is a unit, $Q_+/(2\ell+1)$ and $-Q_-/(2\ell+1)$ are complementary orthogonal idempotents, on which $D$ acts as $\ell$ and as $-(\ell+1)$.*
+1. ***Spin–orbit split.*** *$Q_+ Q_- = Q_- Q_+ = 0$, $Q_+ - Q_- = (2\ell+1)I$, $Q_+^2 = (2\ell+1) Q_+$, $Q_-^2 = -(2\ell+1) Q_-$, $DQ_+ = \ell\,Q_+$ and $DQ_- = -(\ell+1)\,Q_-$. So, when $2\ell + 1$ is a unit, $Q_+/(2\ell+1)$ and $-Q_-/(2\ell+1)$ are complementary orthogonal idempotents, on which $D$ acts as $\ell$ and as $-(\ell+1)$.*
 2. ***Landé factors.*** *$Q_+ M Q_+ = 2m\,(2\ell g_\ell + g_s)\, Q_+$ and $Q_- M Q_- = -2m\,((2\ell+2) g_\ell - g_s)\, Q_-$. If $g_+ \in K$ satisfies $(2\ell+1) g_+ = 2\ell g_\ell + g_s$, then with $J = 2\ell + 1$*
 $$
   2J(J+2)\, g_+ = g_\ell\,\bigl(J(J+2) + 4\ell(\ell+1) - 3\bigr) + g_s\,\bigl(J(J+2) - 4\ell(\ell+1) + 3\bigr),
@@ -22,7 +22,7 @@ $$
 
 **Proof.** By $e_{ij}e_{kl} = \delta_{jk}e_{il}$, the product of $\sum a_{ij}e_{ij}$ and $\sum b_{kl}e_{kl}$ is $\sum_{i,l}\bigl(\sum_j a_{ij}b_{jl}\bigr)e_{il}$: block operators multiply by the rule for $2 \times 2$ coefficient arrays, with $I$ as the identity, and no basis of the ambient space is used. Everything is then a computation with those arrays, in which $\beta$ appears only through $\beta^2$, which the hypothesis replaces by $(\ell - u)(\ell + u + 1)$.
 
-*Split.* $D$ has trace $u - (u+1) = -1$ and determinant $-u(u+1) - \beta^2 = -\ell(\ell+1)$, so by Cayley–Hamilton $D^2 + D - \ell(\ell+1) = 0$, which factors as $(D + (\ell + 1)I)(D - \ell I) = 0$. That is $Q_+Q_- = 0$. Writing $Q_+ = Q_- + (2\ell + 1)I$ gives $Q_+^2 = Q_+Q_- + (2\ell+1)Q_+ = (2\ell+1)Q_+$, and likewise $Q_-^2 = -(2\ell+1)Q_-$. In the physical reading, $J^2 = L^2 + S^2 + 2\mathbf{L}\cdot\mathbf{S}$, so the two values of $D$ are $j(j+1) - \ell(\ell+1) - \tfrac34$ at $j = \ell + \tfrac12$ and at $j = \ell - \tfrac12$.
+*Split.* $D$ has trace $u - (u+1) = -1$ and determinant $-u(u+1) - \beta^2 = -\ell(\ell+1)$, so by Cayley–Hamilton $D^2 + D - \ell(\ell+1) = 0$, which factors as $(D + (\ell + 1)I)(D - \ell I) = 0$. That is $Q_+Q_- = 0$. Writing $Q_+ = Q_- + (2\ell + 1)I$ gives $Q_+^2 = Q_+Q_- + (2\ell+1)Q_+ = (2\ell+1)Q_+$, and likewise $Q_-^2 = -(2\ell+1)Q_-$. The two factors are polynomials in $D$, so $Q_-Q_+ = Q_+Q_- = 0$, and $Q_+ - Q_- = (2\ell+1)I$ by definition. Finally $DQ_+ = (Q_- + \ell I)Q_+ = \ell Q_+$ and $DQ_- = (Q_+ - (\ell+1)I)Q_- = -(\ell+1)Q_-$. In the physical reading, $J^2 = L^2 + S^2 + 2\mathbf{L}\cdot\mathbf{S}$, so the two values of $D$ are $j(j+1) - \ell(\ell+1) - \tfrac34$ at $j = \ell + \tfrac12$ and at $j = \ell - \tfrac12$.
 
 *Landé factors.* A rank-one idempotent $P$ among the block operators satisfies $PMP = \operatorname{tr}(PM)\,P$, so the moment on each multiplet is a multiple of the projector, and the multiple is the expectation of $M$. Expanding $Q_+ M Q_+$ entry by entry and replacing $\beta^2$ gives $(2u+1)(2\ell g_\ell + g_s)\,Q_+$; the same for $Q_-$ gives the second factor. In the displayed identity at $J = 2\ell + 1$, the difference of the two sides is $2(2\ell+3)$ times the relation $(2\ell+1)g_+ - (2\ell g_\ell + g_s)$, so it vanishes; at $J = 2\ell - 1$ it is $2(2\ell-1)$ times the relation for $g_-$.
 

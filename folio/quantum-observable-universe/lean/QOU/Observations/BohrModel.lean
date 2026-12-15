@@ -162,6 +162,25 @@ theorem bohr_physical_reading (H : BohrScaleHypotheses K) (h2 : IsUnit (2 : K))
     have := (H.hbar_unit.mul_right_eq_zero).mp h0
     linear_combination this
 
+/-- **Statement of `cor:bohr-model-physical-scale`.**  Under the scale hypotheses:
+`2 E_1 = −α² m c²` and `m α c r_1 = ħ`; `m α c` is a unit; and for every `n` that is a unit,
+`2 n² E_n = −α² m c²` and `m α c r_n = n² ħ`. -/
+theorem bohr_physical_statement (H : BohrScaleHypotheses K) (h2 : IsUnit (2 : K))
+    (hτ : IsUnit H.τ) (hκ : IsUnit H.κ) (n : ℕ) (hnu : IsUnit (n : K)) :
+    2 * bohrLevel H.τ H.κ 1 = -H.α ^ 2 * H.mass * H.c ^ 2
+      ∧ H.mass * H.α * H.c * bohrRadius H.τ H.κ 1 = H.hbar
+      ∧ IsUnit (H.mass * H.α * H.c)
+      ∧ 2 * (n : K) ^ 2 * bohrLevel H.τ H.κ n = -H.α ^ 2 * H.mass * H.c ^ 2
+      ∧ H.mass * H.α * H.c * bohrRadius H.τ H.κ n = (n : K) ^ 2 * H.hbar := by
+  obtain ⟨hE, hr⟩ := bohr_physical_reading H h2 hτ hκ
+  have hl := bohr_level_ladder H.τ H.κ h2 hτ n hnu
+  have hs := bohr_radius_scaling H.τ H.κ n
+  refine ⟨hE, hr, ?_, ?_, ?_⟩
+  · exact isUnit_of_mul_isUnit_left (x := H.mass * H.α * H.c) (y := bohrRadius H.τ H.κ 1)
+      (hr ▸ H.hbar_unit)
+  · rw [mul_assoc, hl, hE]
+  · rw [hs, ← hr]; ring
+
 /-- **Statement of `prop:bohr-model-from-scale-balance`.**  With the full-twist coefficient
 `K = τ (4C + 1)` of the one-row diagram `(n − 1)` (`fourCasimir`), for all `m, n ≥ 1`:
 the minimum of the scale balance is `E_n` at `r_n`; `n² E_n = E_1`; `r_n = n² r_1`; the
