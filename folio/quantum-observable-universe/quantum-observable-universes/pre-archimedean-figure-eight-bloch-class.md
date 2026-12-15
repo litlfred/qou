@@ -1,4 +1,4 @@
-**Proposition.** *Let $F$ be a field. Write $\mathcal{P}(F)$ for the pre-Bloch group: the free abelian group on symbols $[z]$, $z \in F \setminus \{0,1\}$, modulo the five-term relations, one for each pair $x, y \in F \setminus \{0,1\}$ with $x \neq y$,*
+*Let $F$ be a field. Write $\mathcal{P}(F)$ for the pre-Bloch group: the free abelian group on symbols $[z]$, $z \in F \setminus \{0,1\}$, modulo the five-term relations, one for each pair $x, y \in F \setminus \{0,1\}$ with $x \neq y$,*
 
 $$
   [x] - [y] + \Bigl[\frac{y}{x}\Bigr] - \Bigl[\frac{1-x^{-1}}{1-y^{-1}}\Bigr] + \Bigl[\frac{1-x}{1-y}\Bigr] = 0 .
