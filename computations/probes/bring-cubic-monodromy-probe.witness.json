@@ -68,7 +68,7 @@
   },
   "numeric": {
     "base_point": "2",
-    "dps": 50,
+    "dps": 70,
     "n_circle_steps": 2000,
     "n_segment_steps": 800,
     "branch_point_min_separation": "0.117242314729",
@@ -82,7 +82,7 @@
           "re": "-0.97481553297803860307",
           "im": "-0.22301272758464377094"
         },
-        "discriminant_residual": "4.4080365e-50",
+        "discriminant_residual": "6.1897405e-70",
         "segment_clearance": "0.444814373971",
         "permutation": [
           1,
@@ -100,7 +100,7 @@
           "re": "-0.97481553297803860307",
           "im": "0.22301272758464377094"
         },
-        "discriminant_residual": "4.4080365e-50",
+        "discriminant_residual": "6.1897405e-70",
         "segment_clearance": "0.444814373971",
         "permutation": [
           2,
@@ -118,7 +118,7 @@
           "re": "0.10582958618826802099",
           "im": "-0.93713893783890343691"
         },
-        "discriminant_residual": "4.2764235e-50",
+        "discriminant_residual": "2.8978173e-70",
         "segment_clearance": "0.135607405778",
         "permutation": [
           2,
@@ -136,7 +136,7 @@
           "re": "0.10582958618826802099",
           "im": "0.93713893783890343691"
         },
-        "discriminant_residual": "4.2764235e-50",
+        "discriminant_residual": "2.8978173e-70",
         "segment_clearance": "0.135607405778",
         "permutation": [
           1,
@@ -154,7 +154,7 @@
           "re": "0.11898594678977058208",
           "im": "-1.053640742712109145"
         },
-        "discriminant_residual": "8.5528471e-50",
+        "discriminant_residual": "3.2398582e-70",
         "segment_clearance": "0.108071748775",
         "permutation": [
           1,
@@ -172,7 +172,7 @@
           "re": "0.11898594678977058208",
           "im": "1.053640742712109145"
         },
-        "discriminant_residual": "8.5528471e-50",
+        "discriminant_residual": "3.2398582e-70",
         "segment_clearance": "0.108071748775",
         "permutation": [
           2,
@@ -270,13 +270,13 @@
       "eightfold-open-problems item 7 (colour antisymmetry)"
     ]
   },
-  "scriptHash": "af013e959dca",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
-  "commitSha": "79e2a903449ef29602f9de9eebfeda5264688c93",
+  "scriptFile": "bring_cubic_monodromy_probe.py",
+  "scriptHash": "c8ae9cba9bd5",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
   "engine": "python",
-  "computedAt": "2026-08-29T20:06:23.544492+00:00",
+  "computedAt": "2026-12-15T17:57:42.866717+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "bring_cubic_monodromy_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -120,7 +120,7 @@ from mpmath import mp  # noqa: E402
 
 WITNESS_OUT = HERE / "bring-monodromy-full-twist-probe.witness.json"
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 N_CIRCLE = 4000          # samples on each small loop around a branch point
 N_SEGMENT = 1500         # samples on each radial segment
 N_BIG_CIRCLE = 8000      # samples on the large circle

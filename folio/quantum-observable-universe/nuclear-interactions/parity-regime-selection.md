@@ -10,4 +10,4 @@ $$
 
 *that is, $\mathrm{sign}(a^Z \cdot b^{N-1}) = (-1)^{A-1}$.*
 
-For the per-nucleon channel sums both hypotheses $a < 0$ and $b < 0$ hold for all $q > 1$ ([spectator normalization](#def:spectator-normalization)). How the sign is used to choose a Q-value formula is recorded in the parity-regime dispatch remark below.
+The theorem is a statement about any $a, b < 0$. Whether the per-nucleon channel sums satisfy these hypotheses is unverified: the recorded closed forms ([spectator normalization](#def:spectator-normalization)) are negative for $q > 1$, but they are not reproduced, and a trace of the typed products gives $a = +h/2 > 0$ (issue #14936). How the sign is used to choose a Q-value formula is recorded in the parity-regime dispatch remark below.
