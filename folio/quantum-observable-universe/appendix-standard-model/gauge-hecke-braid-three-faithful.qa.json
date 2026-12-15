@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f112262bc00",
+          "ts": "9864172402d1",
+          "lean": "09b322729a04",
+          "lean_statement": "aba7d21016b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-braid-pullback-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:32:54.863Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "notes": "Independent cold review (separate agent from the author): heckeBraidThree_injective states B3 -> H3(q)^x over Z[q,q^-1], sigma_i -> sigma_i, injective; Hecke is the genuine RingQuot. Steps 1-4 match rho1_hecke/T_eq_one, ev_rho2_hecke, kernelIsDeltaFour, exponentSum_delta_four; matrices and q -> i specialisation re-checked in sympy; Delta^2 = 1 on [2,1] checked. Lean sorry-free, axioms propext/Classical.choice/Quot.sound. No measured values."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:32:54.863Z"
+}
