@@ -2,7 +2,7 @@
 # qou-xau0
 $schema: bean/1.0.0
 title: Formalise Hochschild vanishing for separable algebras and the limit page of the length spectral sequence in Lean (prop:spectral-sequence-collapse, provedIn weibel1994)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -25,3 +25,4 @@ A Lean statement and proof that HH^k(A, A) = 0 for k ≥ 1 for a separable algeb
 ## Log
 
 - 2026-12-15: PR #14884 (issue #14883): MathlibExt/HochschildSeparableVanishing.lean, separable_hochschild (HH^{n+1}=0 via contracting homotopy + HH^0 ≃ Z(A)), non-vacuity end_isSeparabilityFamily; lean.ref wired. With merge steward.
+- 2026-12-15: merged in #14884. Completed (the §5.5 convergence step and the separability of H_n(R,q) are not part of the Done-when).
