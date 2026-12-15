@@ -375,6 +375,7 @@ import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ContactForms
 import MathlibExt.MultilinearBundleCore
+import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.ReebVector
 import MathlibExt.Core
 import MathlibExt.CuspShapeBarParity
