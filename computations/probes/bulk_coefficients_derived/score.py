@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Score the derived bulk coefficients in the production producer (PREREGISTRATION.md). Nothing is written to the
+producer's witness; AME2020 enters only the scores (comparison side).
+Arms: P (production as is), V1, V2; O1, O1V1, O1V2 (w_oct = n_eff(1) w_tet).
+  V1: a_vol = a_vol_inf, a_surf = V1 fit (derive.json).  V2: plus -a_curv A^(1/3) in the bulk binding.
+Usage: score.py ARM
+"""
+import json
+import statistics as st
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+COMP = HERE.parents[1]
+NUC = COMP / "nuclear"
+PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
+arm = sys.argv[1]
+assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2"), arm
+D = json.loads((HERE / "derive.json").read_text())
+base = "O1" if arm.startswith("O1") else "production"
+V = arm[-2:] if arm.endswith(("V1", "V2")) else None
+
+import mpmath as mp  # noqa: E402
+
+src = PROD.read_text(encoding="utf-8")
+edits = [
+    ("            bmap[(zi, ni)] = (\n                am * a_vol_tfcg",
+     "            if arm_name.startswith('arm_4'):\n"
+     "                _H.setdefault('terms', {})[(zi, ni)] = (ec_val, e_sym_val)\n"
+     "            bmap[(zi, ni)] = (\n                - _ACURV * am ** (one / three)\n                + am * a_vol_tfcg"),
+    ("        arms_out[arm_name] = {\n",
+     "        if arm_name.startswith('arm_4'):\n            _H['bmap'] = dict(bmap)\n        arms_out[arm_name] = {\n"),
+    ("            wkb = froman_prolate_wkb_half_life(\n", "            wkb = _wkb_or_nan(\n"),
+    ("    out_path = wb.save()", "    _H['arms'] = clean_arms_out\n    out_path = '(not saved)'"),
+    ('if __name__ == "__main__":\n    raise SystemExit(main())', ""),
+    ("    a_surf_tfcg = -(nk_sh * suy_t - su_sh * sy_t) / det_sh\n",
+     "    a_surf_tfcg = -(nk_sh * suy_t - su_sh * sy_t) / det_sh\n"
+     "    if _AVOL is not None:\n        a_vol_tfcg, a_surf_tfcg = _AVOL, _ASURF\n"
+     "    _H['a_vol'] = a_vol_tfcg\n    _H['a_surf'] = a_surf_tfcg\n"),
+]
+if base == "O1":
+    edits.append(("    w_oct = b_pair * (rho_q1 ** 4)\n", "    w_oct = b_pair * (rho_q1 ** 4)\n    w_oct = _NEFF * w_tet\n"))
+for a, b in edits:
+    assert src.count(a) == 1, a
+    src = src.replace(a, b, 1)
+sys.path[:0] = [str(NUC), str(COMP)]
+
+
+def _wkb_or_nan(*a):
+    from radial_star_qalpha_and_prolate_wkb_probe import froman_prolate_wkb_half_life as _f
+    try:
+        return _f(*a)
+    except TypeError:
+        return {"T_half_prolate_s": mp.nan}
+
+
+B = D[base]
+avol = asurf = None
+acurv = mp.mpf(0)
+if V == "V1":
+    avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V1"]["a_surf"])
+elif V == "V2":
+    avol, asurf, acurv = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V2"]["a_surf"]), mp.mpf(B["V2"]["a_curv"])
+g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_coeff_score", "__file__": str(PROD), "_H": {},
+     "_AVOL": avol, "_ASURF": asurf, "_ACURV": acurv, "_NEFF": mp.mpf(D["n_eff_O1"])}
+exec(compile(src, str(PROD), "exec"), g)
+g["main"]()
+H = g["_H"]
+a4 = H["arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
+ame = {(e["Z"], e["N"]): e for e in json.loads((COMP / "data" / "ame2020.json").read_text())["entries"]}
+rows = []
+for (z, n), (ec, es) in H["terms"].items():
+    e = ame.get((z, n))
+    if not e or e.get("binding_energy_per_A_estimated") or e.get("binding_energy_per_A_keV") is None:
+        continue
+    a = z + n
+    rows.append((a, float(H["bmap"][(z, n)]) - float(e["binding_energy_per_A_keV"]) * a / 1000, z, n))
+band = lambda lo, hi: st.median([d for a, d, *_ in rows if lo <= a <= hi])  # noqa: E731
+cls = g["classify_nuclear_phase"]
+bulk = [(a, d, z) for a, d, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"]
+Ab = np.array([a for a, _, _ in bulk], float)
+Zb = np.array([z for _, _, z in bulk], float)
+db = np.array([d for _, d, _ in bulk])
+Xg = np.c_[Ab, Ab ** (2 / 3), (Ab - 2 * Zb) ** 2 / Ab]
+c, *_ = np.linalg.lstsq(Xg, db, rcond=None)
+out = {"arm": arm, "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
+       "binding_2548_median_pct": a4["binding_2548_median_pct"],
+       "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"],
+       "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"],
+       "qbeta_1013_unified_median_pct": a4["qbeta_1013_unified_median_pct"],
+       "signed_median_dB_MeV": {"A57-150": band(57, 150), "A151-208": band(151, 208), "A>208": band(209, 999), "A>=151": band(151, 999)},
+       "three_term_residual_vol_surf_asym": [float(v) for v in c],
+       "three_term_rms_MeV": float(np.sqrt(((db - Xg @ c) ** 2).sum() / (len(db) - 3))),
+       "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())}}
+(HERE / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=float))
