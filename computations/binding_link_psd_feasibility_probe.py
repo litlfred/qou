@@ -1,6 +1,6 @@
 """binding_link_psd_feasibility_probe.py — Topic 3 of PR #1712.
 
-Tests whether the **binding link** K (rather than the whole-atom knot)
+Tests whether the **binding link** K (rather than the whole-atom word)
 is the SDP-canonical object for the deuteron, per the structural
 decomposition in `conj-canonical-knot-id-sdp.md §"Structural
 decomposition"`:
@@ -60,7 +60,7 @@ from joint_tower_sdp_solver_v2 import (  # noqa: E402
 
 set_compute_dps()
 
-# Per the recursive-atom-knot-atlas + conj-canonical-knot-id-sdp:
+# Per the recursive-atom-atlas + conj-canonical-knot-id-sdp:
 TESTS = [
     # (name, braid_word, classification)
     ("²H whole-atom 6_2",
@@ -179,7 +179,7 @@ def main() -> int:
     w_out = WitnessBuilder("binding-link-psd-feasibility-probe", engine="python")
     w_out.set_description(
         "Topic 3 of PR #1712: tests whether the BINDING LINK K (not the "
-        "whole-atom knot) is the SDP-canonical object for the deuteron, "
+        "whole-atom word) is the SDP-canonical object for the deuteron, "
         "per conj-canonical-knot-id-sdp.md structural decomposition. "
         "Tests K = L_H (Hopf) for ²H at H_3, with controls (²H 6_2 = "
         "atlas whole-atom, ³He L6a4 = PR #1698 PSD ✓, unknot = trivial)."

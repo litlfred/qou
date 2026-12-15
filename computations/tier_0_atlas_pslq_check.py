@@ -25,7 +25,7 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 # Ref: [manuscript] conj:bring-hyperbolic-knot-bloch-decomposition
 # Ref: [manuscript] rem:figure-8-archimedean-illustration
 # Ref: [manuscript] binding-scale-catalan
-# Ref: [manuscript] recursive-atom-knot-atlas
+# Ref: [manuscript] recursive-atom-atlas
 
 import json
 from witness_base import WitnessBuilder  # noqa: E402
@@ -50,7 +50,7 @@ def main() -> None:
     v2 = 8 * cl2_pi_half
     # Hyperbolic volumes for 6_2 and 8_11 (high-precision known constants)
     # Sourced from SnapPy at high precision; values cited in
-    # recursive-atom-knot-atlas.md.
+    # recursive-atom-atlas.md.
     v3 = mpf("4.4008354924779311327842466420115226538195841018537"
              "9398892918725716731795829093796158929739181849")
     v4 = mpf("8.2862710479413574611146286395076196815770488043144"

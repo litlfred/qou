@@ -54,7 +54,7 @@ hypothesis.
 Refs:
 - ident:borromean-baryon-mass-formula §Status #2
 - Kauffman 1987 (bracket polynomial)
-- recursive-atom-knot-atlas.md §Layer-1 |tr_M| table
+- recursive-atom-atlas.md §Layer-1 |tr_M| table
 - prop:y-lambda-closed-form-wenzl-bridge (Markov-trace consumer)
 """
 from __future__ import annotations

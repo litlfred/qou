@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-Z shard producer for the recursive atom-knot atlas (`Z = 0..118`).
+"""Per-Z shard producer for the recursive atom-word atlas (`Z = 0..118`).
 
 Extends `canonical_mass_table_extended.py` with full AME 2020 coverage across
 `Z = 0..118` (`3558` nuclides). Emits `canonical-isotope-witness-Z<NN>.witness.json`
@@ -357,7 +357,7 @@ def emit_z_shard(
             engine="python+mpmath",
         )
         .set_description(
-            f"Per-Z={Z} shard of the recursive atom-knot atlas (element {el}, 85 dps, "
+            f"Per-Z={Z} shard of the recursive atom-word atlas (element {el}, 85 dps, "
             "proton pin). Wires the closed-form 3D tetrahedral α-simplex coordination "
             "(`TetrahedralAlphaSimplexCoordination`), exact 4x4 Cauchy–Binet Hankel "
             "SU(4) Plancherel normalization `Z_{3A}^{(4)}(q_0)`, and two-term QED "

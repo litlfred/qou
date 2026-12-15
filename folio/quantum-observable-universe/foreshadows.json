@@ -462,13 +462,13 @@
         "def:quantum-volume"
       ]
     },
-    "def:recursive-atom-knot-atlas": {
+    "def:recursive-atom-atlas": {
       "derived": [
-        "rem:recursive-atom-knot-atlas-registry"
+        "rem:recursive-atom-atlas-registry"
       ],
       "declared": [],
       "effective": [
-        "rem:recursive-atom-knot-atlas-registry"
+        "rem:recursive-atom-atlas-registry"
       ]
     },
     "def:reeb-thermal-circle": {
@@ -2422,7 +2422,7 @@
         "tbl:non-commutative-probability-dictionary-table-data"
       ]
     },
-    "rem:nuclear-knot-classification-argument": {
+    "rem:nuclear-word-classification-argument": {
       "derived": [
         "rem:epistemic-status-of-calibrations"
       ],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L5 Q-value derivation across the recursive atom-knot atlas.
+"""L5 Q-value derivation across the recursive atom-word atlas.
 
 For every (Z, N) in AME 2020, compute the β-decay Q-value via:
 
@@ -94,7 +94,7 @@ def derive_q_beta_minus(
 ) -> dict:
     """Compute Q_β⁻ across nuclear vs atomic mass conventions.
 
-    The recursive atom-knot atlas stores `composite_mass.M_pred_MeV`
+    The recursive atom-word atlas stores `composite_mass.M_pred_MeV`
     as the **nuclear** mass (N·m_n + Z·m_p − B) but
     `composite_mass.M_AME_MeV` is the **atomic** mass (atomic_mass_u
     × 931.494). The two conventions differ by Z·m_e (bound
@@ -242,7 +242,7 @@ def main() -> int:
         WitnessBuilder("q-values-derived", engine="python")
         .set_description(
             "L5 β-decay Q-value derivations across the recursive "
-            "atom-knot atlas. For every (Z, A) with a daughter "
+            "atom-word atlas. For every (Z, A) with a daughter "
             "(Z+1, A) in AME 2020, computes Q_β⁻(A, Z) = "
             "M_atom(A, Z) − M_atom(A, Z+1). Both framework "
             "prediction (via composite mass M_pred = N·m_n + "

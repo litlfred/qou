@@ -100,7 +100,7 @@ asymptotic states.
 
 The proton and neutron rest masses in the FULL form require the
 multi-term unified knot mass formula
-([`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)):
+([`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)):
 
     M(𝔥) = ρ · [|tr_M(T_w)| + tower(T_w) + tr_M(C_dim_q)]
     m_𝔥 = m_e · M(𝔥)|_{q = q_0}
@@ -863,7 +863,7 @@ def _full_chain_stub(observable: str, blocker: str) -> mp.mpf:
         f"24-46 of that file). Neither is the FULL framework "
         f"prediction. Per owner directive 2026-05-10: do not consume "
         f"either as a substitute. Wire the FULL multi-term unified "
-        f"knot mass formula (prop:atom-knot-mass-derivation) once the "
+        f"knot mass formula (prop:atom-word-mass-derivation) once the "
         f"LP-dual shadow-price closure (prop:operator-selection-lp) "
         f"or Phase 2 m_e_Hecke 50-dps lift lands."
     )
