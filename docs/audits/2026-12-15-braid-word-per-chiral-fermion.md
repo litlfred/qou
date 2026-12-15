@@ -139,3 +139,7 @@ So, under C-split and C-ν: every state of the generation has a word; the ruled 
 **Point for the owner (S5).** The left-handed electron and its neutrino share the word `σ₁σ₂σ₁ ⊔ 1` and differ only in the line of the free `V` strand. The ruled neutrino `σ₁^{±1}` on `𝟙𝟙` is the weak *singlet* (sterile) neutrino, not that doublet partner.
 
 Standing: framework tier, conditional on C-split, C-ν and the Fock-space input. Not a derivation of the words: the splitting is the colour⊠weak model, named as a choice.
+
+### Conjugation (owner ruling 2026-12-15, photon as a B₃-conjugacy class)
+
+Every readout here is a function of the label counts `(a, b)` of a labelled closure. Conjugating the word, `β ↦ gβg⁻¹`, gives an isotopic closure and carries the labelling along `g`'s permutation, so `(a, b)`, and with them `Y`, `T₃` and chirality, are unchanged. The words in the tables are representatives of their conjugacy classes, as `γ(φ)` is for the photon; tuples of fermions are read up to simultaneous conjugation. The neutrino's framing `±1` is the writhe, also a conjugation invariant.
