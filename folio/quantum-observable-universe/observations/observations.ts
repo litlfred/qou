@@ -189,6 +189,8 @@ export default chapter({
         "muon-lepton-relation",
         "muon-lepton-relation-pre-archimedean",
         "muon-lepton-relation-pre-archimedean-proof",
+        "proton-borromean-assembly-pre-archimedean",
+        "proton-borromean-assembly-pre-archimedean-proof",
         "muon-cone-bloch-mass",
         "muon-cone-bloch-mass-proof",
         "rem-hbar-square-cone-jackson",
