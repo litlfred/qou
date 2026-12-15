@@ -329,6 +329,7 @@ export default chapter({
         "helium-scale-balance",
         "helium-scale-balance-proof",
         "helium-hylleraas-convergence",
+        "helium-relativistic-finite-mass",
         "quantum-dilogarithm-volume",
         "quantum-dilogarithm-binding-energy",
         "quantum-dilogarithm-volume-derivation",

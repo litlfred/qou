@@ -254,6 +254,12 @@
   },
   "computations/probes/helium_hylleraas/hylleraas.py": {
    "precision": "Locates the lowest generalised eigenvalue of exact rational Hylleraas matrices at 50 digits to propose an interval and select zeta; every reported value is then certified as an exact rational interval of width 1e-12 by Sylvester inertia (exact LDL^T) in certify.py, recorded in the witness."
+  },
+  "computations/probes/helium_breit_pauli/expvals.py": {
+   "precision": "Matrix elements are exact in Q + Q ln2 + Q pi^2; the 50-digit eigenvector of the exact Hylleraas problem is needed to form variational expectation values, which are inherently approximate (the state itself is variational)."
+  },
+  "computations/probes/helium_breit_pauli/compare.py": {
+   "*": "Comparison with measured values only (NIST, CODATA); never an input to a proof."
   }
  },
  "rust": {
