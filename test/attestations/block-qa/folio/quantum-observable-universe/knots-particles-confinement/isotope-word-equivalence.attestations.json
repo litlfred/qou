@@ -231,6 +231,24 @@
         "reviewed_at": "2026-12-08T00:39:11.100Z",
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "lean.ref QOU.BraidsAndKnots.IsotopeKnot.equivalence (lean/QOU/BraidsAndKnots/IsotopeKnot/equivalence.lean:49) is 'Equivalence isIsotope ∧ ∀ Z : ℕ, Equivalence (fun K₁ K₂ : {K : AtomKnot // K.Z = Z} => K₁.1.protonBlock = K₂.1.protonBlock)', on the concrete QOU.BraidKnot.AtomKnot record (protonBlock field), with isIsotope K1 K2 := Z equal ∧ protonBlock equal. The second conjunct is exactly the .md (fixed Z, agreement of proton-quark blocks). The old EquivalenceContext stub with claim_* fields is gone; proof goes via isIsotope_iff_isoEquiv to the kernel-of-a-map equivalence, no assumed conclusion, no sorry; olean srcsha matches. Narrative proof (isotope-knot-equivalence-proof.md) gives the f(K1)=f(K2) mechanism for both forms, matching the Lean. The result is elementary but the statement claims nothing more."
+      },
+      {
+        "field_hash": {
+          "md": "4b6ffea1614b",
+          "ts": "819be3c29507",
+          "lean": "06e9f44239f4",
+          "lean_statement": "6130b41bd449"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15034",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T22:39:20.445Z",
+        "reviewed_sha": "f55d2540d07f89b37bb5a2690e62441b89245029",
+        "evidence": "Changes in #15034: block renamed prop:isotope-knot-equivalence -> prop:isotope-word-equivalence; statement words atom-knots -> atom words and def link def:isotope-knot -> def:isotope-word; lean.ref and library module IsotopeKnot -> IsotopeWord, AtomKnot -> AtomWord, with identical types and proofs (checked by diff against the parent). Prior pass (kpc-rereview-R1) stands.",
+        "notes": "Re-review after PR #15034 (atom knot -> atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d."
       }
     ],
     "proof-rater-strategy-clarity": [
