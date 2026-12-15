@@ -15,23 +15,24 @@ instance"), after the owner's "archimedian limit? Vol(4_1) pre-archimedan" and "
 mass lies in `ℚ(q)`, so the relation as stated mixes a ring element with a transcendental period.
 Here the period is replaced by its pre-archimedean source, the Bloch class of the figure-eight
 complement, `fig8Class ζ = 2[ζ] ∈ B(F)` with `ζ² − ζ + 1 = 0` (`fig8Class_mem_blochGroup`,
-ring-level, in `PreArchimedeanBloch`). The restated premise lives in a module `M` over the mass ring
-`K` that receives Bloch classes through an additive map `ι : P(F) →+ M`:
+ring-level, in `PreArchimedeanBloch`). The restated premise lives in a commutative
+`K`-algebra `E` that receives Bloch classes through an additive map `ι : P(F) →+ E`:
 
-  `ħ_q² • μ = m_e • ι (2[ζ])`     (`MuonBlochRelation`)
+  `ħ_q² · μ = m_e · ι (2[ζ])`     (`MuonBlochRelation`, scalars through `algebraMap K E`)
 
-with `μ ∈ M` the pre-archimedean muon mass. Nothing here is archimedean:
+with `μ ∈ E` the pre-archimedean muon mass. Nothing here is archimedean:
 
-* `MuonBlochRelation.toLeptonRelation`: every `K`-linear readout `reg : M →ₗ[K] K` turns the
+* `MuonBlochRelation.toLeptonRelation`: every additive readout `reg : E →+ K` commuting with the
+  scalars of `K` turns the
   restated premise into `MuonLeptonRelation q (reg (ι (2[ζ]))) (reg μ) m_e`. The volume is the
   readout of the Bloch class, applied once, at the end.
-* `MuonBlochRelation.of_leptonRelation`: conversely, in `M = K` with `ι` given, the numeric relation
+* `MuonBlochRelation.of_leptonRelation`: conversely, in `E = K` with `ι` given, the numeric relation
   with `v = ι (2[ζ])` is the restated premise. So the restatement loses nothing.
 * `muonBlochRelation_consistent`: the class has a model (non-vacuity), with no global instance.
 
 The archimedean step is the Bloch–Wigner regulator `D : P(ℂ) →+ ℝ` at `ζ = e^{iπ/3}`, where
 `D (2[ζ]) = 2·Cl₂(π/3) = Vol(4₁)` (`regulator_fig8Class`, under `QOU/Transcendental/`); taking
-`ι = D` and `reg = id` gives back `conj:muon-lepton-relation` verbatim. This file does not import it.
+`E = K = ℝ`, `ι = D` and `reg = id` gives back `conj:muon-lepton-relation` verbatim. This file does not import it.
 
 What stays a hypothesis: that the muon carries the Bloch class of its connector `g = μe⁻¹`
 (rem:vol41-from-connector), with the factor `ħ_q⁻²`. No instance is declared; no measured value
@@ -49,40 +50,42 @@ open QOU.Archimedean.PreArchimedeanBloch
 section
 
 variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
-variable {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
+variable {K : Type*} [CommRing K] {E : Type*} [CommRing E] [Algebra K E]
 
 /-- **Conjecture (no instance): the muon premise before the archimedean step.** The
-pre-archimedean muon mass `μ ∈ M` satisfies `ħ_q² • μ = m_e • ι (2[ζ])`, where `2[ζ]`
-(`ζ² − ζ + 1 = 0`) is the Bloch class of the figure-eight complement. -/
-class MuonBlochRelation (q mE : K) (ζ : F) (ι : PreBloch F →+ M) (μ : M) : Prop where
+pre-archimedean muon mass `μ ∈ E` satisfies `ħ_q² · μ = m_e · ι (2[ζ])`, where `2[ζ]`
+(`ζ² − ζ + 1 = 0`) is the Bloch class of the figure-eight complement and the scalars act through
+`algebraMap K E`. -/
+class MuonBlochRelation (q mE : K) (ζ : F) (ι : PreBloch F →+ E) (μ : E) : Prop where
   /-- `ħ_q` is a unit. -/
   hbar_unit : IsUnit (hbarQ q)
   /-- `ζ` is a root of the sixth cyclotomic polynomial, so `2[ζ] ∈ B(F)`. -/
   phi6 : ζ ^ 2 - ζ + 1 = 0
   /-- The relation, with the Bloch class in place of the volume. -/
-  relation : hbarQ q ^ 2 • μ = mE • ι (fig8Class ζ)
+  relation : algebraMap K E (hbarQ q ^ 2) * μ = algebraMap K E mE * ι (fig8Class ζ)
 
 /-- Under the restated premise the class on the right is a Bloch class (`B(F)`, ring-level). -/
-theorem MuonBlochRelation.fig8_mem {q mE : K} {ζ : F} {ι : PreBloch F →+ M} {μ : M}
+theorem MuonBlochRelation.fig8_mem {q mE : K} {ζ : F} {ι : PreBloch F →+ E} {μ : E}
     (h : MuonBlochRelation q mE ζ ι μ) : fig8Class ζ ∈ BlochGroup F :=
   fig8Class_mem_blochGroup h.phi6
 
-/-- **Readout.** Every `K`-linear readout `reg : M →ₗ[K] K` sends the restated premise to the
-numeric lepton relation, with volume `reg (ι (2[ζ]))` and muon mass `reg μ`. -/
-theorem MuonBlochRelation.toLeptonRelation {q mE : K} {ζ : F} {ι : PreBloch F →+ M} {μ : M}
-    (h : MuonBlochRelation q mE ζ ι μ) (reg : M →ₗ[K] K) :
+/-- **Readout.** Every additive readout `reg : E →+ K` that commutes with the scalars of `K`
+sends the restated premise to the numeric lepton relation, with volume `reg (ι (2[ζ]))` and muon
+mass `reg μ`. -/
+theorem MuonBlochRelation.toLeptonRelation {q mE : K} {ζ : F} {ι : PreBloch F →+ E} {μ : E}
+    (h : MuonBlochRelation q mE ζ ι μ) (reg : E →+ K)
+    (hreg : ∀ (k : K) (x : E), reg (algebraMap K E k * x) = k * reg x) :
     MuonLeptonRelation q (reg (ι (fig8Class ζ))) (reg μ) mE where
   hbar_unit := h.hbar_unit
   relation := by
     have hu := h.hbar_unit.pow 2
     have e : hbarQ q ^ 2 * reg μ = mE * reg (ι (fig8Class ζ)) := by
-      have := congrArg reg h.relation
-      simpa only [map_smul, smul_eq_mul] using this
+      rw [← hreg, ← hreg, h.relation]
     calc reg μ = Ring.inverse (hbarQ q ^ 2) * (hbarQ q ^ 2 * reg μ) := by
           rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
       _ = mE * reg (ι (fig8Class ζ)) * Ring.inverse (hbarQ q ^ 2) := by rw [e]; ring
 
-/-- **Nothing is lost.** In `M = K`, the numeric relation with volume `ι (2[ζ])` is the restated
+/-- **Nothing is lost.** In `E = K`, the numeric relation with volume `ι (2[ζ])` is the restated
 premise. -/
 theorem MuonBlochRelation.of_leptonRelation {q mE mMu : K} {ζ : F} {ι : PreBloch F →+ K}
     (hζ : ζ ^ 2 - ζ + 1 = 0) (h : MuonLeptonRelation q (ι (fig8Class ζ)) mMu mE) :
@@ -90,7 +93,7 @@ theorem MuonBlochRelation.of_leptonRelation {q mE mMu : K} {ζ : F} {ι : PreBlo
   hbar_unit := h.hbar_unit
   phi6 := hζ
   relation := by
-    rw [smul_eq_mul, smul_eq_mul]
+    simp only [Algebra.algebraMap_self, RingHom.id_apply]
     exact (hbar_sq_mul_mMu (h := h)).trans (mul_comm _ _)
 
 end
@@ -107,8 +110,9 @@ theorem muonBlochRelation_consistent {F : Type*} [CommRing F] [Nontrivial F] [De
     exact isUnit_iff_ne_zero.mpr (by norm_num)
   phi6 := hζ
   relation := by
+    simp only [Algebra.algebraMap_self, RingHom.id_apply]
     unfold hbarQ
-    rw [Ring.inverse_eq_inv', smul_eq_mul, smul_eq_mul]
+    rw [Ring.inverse_eq_inv']
     ring
 
 end QOU.MassTheory.MuonRelation

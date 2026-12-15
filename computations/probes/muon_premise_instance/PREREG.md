@@ -28,3 +28,9 @@ the muon relation restated as hbar_q^2 · m_mu = m_e · beta in B(F) ⊗ ring, w
 applied last. This makes the premise ring-level; it does not by itself prove it.
 Literature: Neumann–Zagier 1985; Neumann 2004 (Bloch invariant); Zagier, "The dilogarithm
 function" (2007); Goncharov (motivic dilogarithm); Bonahon–Wong–Yang II (arXiv 2203.05730).
+
+## Amendment after the run (method only, same numbers)
+The first run used mpmath root finding at 60 dps (also reported the Vol/hbar^2 check, +2.11206e-7).
+To meet the exact-compute gate the probe was rewritten exactly: each level's pin is a polynomial
+in Q[q], its roots in (1, 3] are isolated exactly, and values are evaluated only at the end. The
+three level results are identical to the first run to every printed digit. No candidate changed.
