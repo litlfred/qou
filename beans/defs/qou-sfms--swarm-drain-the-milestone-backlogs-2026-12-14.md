@@ -243,3 +243,5 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 
 - 2026-12-15 Hecke core (thread "Build Hecke cell modules through Wenzl"): step 1 cell modules → PR #14784 (issue #14782), handed to merge steward. Starting step 2 (highest weight).
 - 2026-12-15 15:30Z: qou-re46 → PR #14789 (Sym²(V₁) ≅ V₀ ⊕ V₂ exact, new sl₂ layer MathlibExt/Sl2Modules). Ruling PR #14760 with steward.
+
+- 2026-12-15T14:25Z (claude, thread "Migrate muon-q0 records to the proton anchor"): all six migration PRs merged (#14700, #14742, #14744, #14754, #14771, #14777). Census on main: 183 witnesses still hold a muon-valued anchor (206 at start). Remaining: labelled comparison/E1-E2 records, *-muon switch variants, ideal/anchor-defining records, docs/audits; producers failing on main and 6 orphan witnesses reported; float64 producers tracked in issue #14781 (owner card pending).

@@ -147,3 +147,5 @@ Owner tapped "Everything, including migrations" on drain card R. Re-measured on 
 
 ## 2026-12-15 14:45Z — re-measured
 Manifest ideal_muon is down to 6 stems; group A's five left it in the 2026-11-28 move. Group B (hydrogen_step_by_step, low_isotope_sign_flip_diagnostic, qbeta_fsc_g_pattern_comparison, verify_isospin_bar_anomaly) now keep the pin file only as an upstream record; q comes through q_parameter. mass_sweep_wiring_status is float64 (see qou-1c4y). qbeta_decay_sdp_extended_ck stays ideal_muon. Other direct readers moved in #14771 and #14777.
+
+- 2026-12-15T14:25Z (claude, thread "Migrate muon-q0 records to the proton anchor"): all six migration PRs merged (#14700, #14742, #14744, #14754, #14771, #14777). Census on main: 183 witnesses still hold a muon-valued anchor (206 at start). Remaining: labelled comparison/E1-E2 records, *-muon switch variants, ideal/anchor-defining records, docs/audits; producers failing on main and 6 orphan witnesses reported; float64 producers tracked in issue #14781 (owner card pending).
