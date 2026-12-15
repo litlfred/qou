@@ -30,7 +30,14 @@ neutrons there are `a` p–p bonds, one p–n bond and `b` n–n bonds, so
 which is affine in `(Z, N)`: adding a proton adds `v P_p + v (z + d_pp)`, adding a
 neutron adds `v P_n + v (z + d_nn)` (`v_tr_atomWord_canonical_succ_left`,
 `…_succ_right`). The five numbers `v P_p`, `v P_n`, `v (z + d_pp)`, `v (z + d_pn)`,
-`v (z + d_nn)` are the whole content of any closed form such as `18Z + 21N + 1`.
+`v (z + d_nn)` are the whole content of any closed form.
+
+In convention D they are `−9`, `−9`, `3`, `−5`, `−1` at `q = 0` (from
+`NucleonWordTraceClosedForm.protonPoly_conventionD`, `neutronPoly_conventionD` and the
+bond closed forms below), so for `Z, N ≥ 1` the order is `−(6Z + 10N + 7)`: pole order
+`12Z + 20N + 14` in `u` with `q = u²`. This **refutes** the conjectured
+`18Z + 21N + 1` for the production word (deuteron `46`, not `40`); exact symbolic
+traces at `(Z, N) = (1,1), (2,1), (1,2), (2,2)` agree with `−(6Z + 10N + 7)`.
 
 ## What is not claimed
 

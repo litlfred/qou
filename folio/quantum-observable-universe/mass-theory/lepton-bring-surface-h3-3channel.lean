@@ -107,6 +107,10 @@ theorem lepton_V_hat_electron_formula
 
 /-! ## The three H₃ characters on σ₁ⁿ
 
+Scope: the Lean below proves scalar identities about the two eigenvalues `q` and
+`-q⁻¹`. That these are the eigenvalues of σ₁ on the seminormal blocks is the
+standard seminormal form (Hoefsmit), cited, not built here.
+
 In Young's seminormal basis σ₁ acts diagonally on every irreducible H₃-block: on
 a standard tableau with `1, 2` in one row it is `q`, with `1, 2` in one column it
 is `-q⁻¹`. So σ₁ⁿ has character `qⁿ` on the trivial block (3), `(-q⁻¹)ⁿ` on the sign
@@ -132,13 +136,13 @@ theorem neg_qinv_root {R : Type*} [CommRing R] (q : Rˣ) (h : R)
   calc (-(↑q⁻¹ : R))^2 = (↑q⁻¹ : R)^2 - (q : R) * (↑q⁻¹ : R) + 1 := by rw [hq]; ring
     _ = h * (-(↑q⁻¹ : R)) + 1 := by rw [hh_def]; ring
 
-/-- **Trivial block (3).** `χ_(3)(σ₁ⁿ) = qⁿ = a_n q + b_n`. -/
+/-- **Trivial block (3).** Its character value on σ₁ⁿ, `qⁿ`, equals `a_n q + b_n`. -/
 theorem chi_sym_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
     (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
     (q : R)^n = (hecke_ab h n).1 * (q : R) + (hecke_ab h n).2 :=
   hecke_ab_correct (q : R) h (q_root q h hh_def) n
 
-/-- **Sign block (1,1,1).** `χ_(1,1,1)(σ₁ⁿ) = (-q⁻¹)ⁿ = a_n (-q⁻¹) + b_n`. -/
+/-- **Sign block (1,1,1).** Its character value on σ₁ⁿ, `(-q⁻¹)ⁿ`, equals `a_n (-q⁻¹) + b_n`. -/
 theorem chi_alt_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
     (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
     (-(↑q⁻¹ : R))^n = (hecke_ab h n).1 * (-(↑q⁻¹ : R)) + (hecke_ab h n).2 :=
