@@ -1,5 +1,7 @@
 {
  "$schema": "qou-figure-witness/v1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact knot invariants with no q0 value; q0 is not read",
  "figure": "fig:knot-in-exceptional-divisor",
  "generator": "computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py",
  "construction": "closure of sigma_0^n in B_2, drawn as the torus link T(2, n) round S_p; base schematic",

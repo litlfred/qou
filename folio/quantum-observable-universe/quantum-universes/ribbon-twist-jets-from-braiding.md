@@ -1,4 +1,4 @@
-**Remark (the twist jets come from the braiding).** In a braided monoidal category with a twist $\theta$, the balancing law ties $\theta$ to the braiding $\beta$. The order-by-order consequences of $\theta$ on the aether object are therefore statements about $\beta$ (the twist itself is extra data, a torsor of choices, and is not determined by $\beta$):
+In a braided monoidal category with a twist $\theta$, the balancing law ties $\theta$ to the braiding $\beta$. The order-by-order consequences of $\theta$ on the aether object are therefore statements about $\beta$ (the twist itself is extra data, a torsor of choices, and is not determined by $\beta$):
 
 * *Order 0.* $\theta_{\mathbf{1}} = \mathrm{id}$: the singlet carries no twist.
 * *Order 1.* The failure of $\theta$ to be multiplicative is exactly the monodromy, $M_{X,Y} = \theta_{X\otimes Y}\circ(\theta_X^{-1}\otimes\theta_Y^{-1})$, and $M_{X,Y}$ commutes with $f\otimes g$ for all morphisms $f,g$. On a singlet channel $f\colon X\otimes Y\to\mathbf{1}$ the monodromy acts as $\theta_X^{-1}\otimes\theta_Y^{-1}$, which is the categorical form of the meson-singlet twist.
