@@ -1,5 +1,5 @@
 import { prose } from "../../schema/builders";
 
 export default prose({
-  label: "prose:intro-atom-isotope words",
+  label: "prose:intro-atom-isotope-words",
 });

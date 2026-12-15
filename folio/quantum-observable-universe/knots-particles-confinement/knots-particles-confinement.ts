@@ -327,9 +327,9 @@ export default chapter({
     // ── §10. Atom and isotope words ────────────────────────────────
     section({
       title: "Atom and isotope words",
-      label: "sec:atom-isotope words",
+      label: "sec:atom-isotope-words",
       blocks: [
-        "intro-atom-isotope words",
+        "intro-atom-isotope-words",
         "atom-word",
         "atom-word-remark",
         "atom-word-exists",
