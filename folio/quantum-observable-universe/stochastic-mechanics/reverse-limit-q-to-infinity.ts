@@ -1,12 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:reverse-limit-q-to-infinity",
+export default proposition({
+  label: "prop:reverse-crystal-bar-image",
+  renamedFrom: ["conj:reverse-limit-q-to-infinity"],
   title:
-    "Reverse limit $q \\to \\infty$ — symmetric counterpart of Kashiwara crystal $q \\to 0$ via bar involution (algebraic fragment)",
+    "The reverse crystal at $q \\to \\infty$ is the bar image of the Kashiwara crystal",
   lean: {
-    ref: "qou:HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA",
-    validation: "leanok",
+    ref: "qou:QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute",
   },
   uses: [
     "def:bar-involution",
@@ -17,6 +17,12 @@ export default conjecture({
     "lusztig1990",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body:
+        "Restated as a definition plus a proposition by owner card tap 17:27:41Z 2026-12-15, option \"Bar-image definition, fix arrows\" (thread \"Define and report the T3 braid conjectures\", issue #14939). The earlier statement that colour-i arrows become colour -i arrows was false, since the bar involution preserves weights; the old text is in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15. The Lean ref moved from the Hecke fragment (evalAtInfty_comp_polyToInvPolyHomA, still cited in the prose) to the bar-image steps.",
+    },
     {
       kind: "status",
       date: "2026-11-29",
@@ -44,5 +50,6 @@ export default conjecture({
     "closure-tier-b",
     "phase-2-sprint-3-discharge",
     "partial-closure-algebraic",
+    "crystal-base",
   ],
 });
