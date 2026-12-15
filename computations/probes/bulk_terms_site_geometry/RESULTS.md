@@ -450,3 +450,36 @@ The well-depth and α-step threads have the per-nucleus witnesses (`B_model_MeV_
   spin–isospin splitting of the s-wave bond at order 1/N_c². The corpus has none (its spin reading of the letter is the
   only spin-resolved bond, and it is too large). The new open item is therefore a corpus account of the size of the
   SU(4) breaking. The Lane potential itself is settled at leading order.
+
+## 21. Corpus search for an SU(4)-breaking size (owner card 00:40Z, "Look for SU(4) breaking in corpus")
+
+No scoring arm. This is a corpus read, so there is no preregistration. Files read:
+* `2026-12-03-spin-reading-14c.md`
+* `2026-12-05-nucleon-su4-two-coupling.md`, `-scale-g.md`, `-shared-factor.md`
+* `2026-12-06-bridge-contact-singlet-reduction.md`
+* `2026-12-04-g5-isospin-stabilizer.md`
+* `2026-12-12-su4-casimir-replaces-isospin-cusp-beta.md`
+
+**What the corpus has.**
+* **One spin-resolved s-wave bond: the bare letter V(2)³ under the spin reading.**
+  * w(S=1)/w(S=0) = 2.30. This is the same object as `NucleonSU4TwoCoupling`'s w10/w01 = 2.30 and
+    μ/κ = −(w10−w01)/w̄ = −0.786.
+  * Read as a contact-force mixture it gives x₀ = 0.393, which is arm L2: far beyond 1/N_c² and too stiff for Q_β.
+  * Its sign is the physical one (³S₁ stronger, so x₀ > 0, which is also the sign the residual asks for). The sign
+    rests on the spin reading, which is still open (#11199).
+* **The absolute splitting is of order h³.** The 14C audit finds the T-gap about 220× short, and the scale-g audit
+  finds it 122× short. The ratio 2.30 is not small, but the splitting is.
+* **The one normalisation that would make x₀ small is already declined in the corpus.** That normalisation divides the
+  O(h³) letter splitting by the O(h⁰) production bond (the deuteron log trace). `2026-12-05-nucleon-su4-scale-g.md`
+  calls it "a hybrid of two words" and says "choosing it would be selection against the target". It is not computed
+  here, for the same reason.
+* SU(4) as a symmetry is used in the corpus (singlet quartets, 3/8 bridge factor; Casimir T(T+1) replacing the isospin
+  cusp). Each of those uses assumes the symmetric limit. None derives a breaking size.
+
+**Verdict.** The corpus has no derived size of SU(4) breaking in the s-wave contact. The sign it suggests is right
+(x₀ > 0). The only size it gives (x₀ = 0.39 from the bare letter) is about 7× the bracket (about 0.06). The small-x₀
+normalisation was declined earlier as selection.
+
+**Status of the symmetry gap.** About +1 MeV in (N−Z)²/A is open. It needs one new derived object: either the
+SU(4)-breaking ratio of the s-wave bond at its own order, or an isoscalar m* < m. The work plan should carry it as a
+bean ("derive the s-wave ¹S₀/³S₁ splitting at O(h⁰)").
