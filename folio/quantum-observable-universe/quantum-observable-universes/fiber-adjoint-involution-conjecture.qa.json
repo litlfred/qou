@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a4d254f5efd2",
+          "ts": "86d239efc3cf",
+          "lean": "91abce960f0c",
+          "lean_statement": "c67539593c49"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:32:17.197Z",
+        "reviewed_sha": "4148efff510fa767d098b10cc05bf220b5e63841",
+        "notes": "Items 1-4 / Steps 1-5 match Lean: Sl2Fibre.invariant_values + invariant_form_eq (item 1, Step 2), transport_orbit + weight_J_rho0 (item 2, Step 3), transport_injective with traceForm_definite (item 3, Step 4), InvariantVanishing.fixed_eq_zero (item 4, Step 5); sl2Realisation realises H,E,F and the torus z=(3+4i)/5, Weyl E-F and rotation 3/5+4/5(F-E) on a 2-dim complex inner product space (Step 1). Sorry-free; axioms propext/choice/Quot.sound. Ring-first core, one archimedean def."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:32:17.197Z"
+}

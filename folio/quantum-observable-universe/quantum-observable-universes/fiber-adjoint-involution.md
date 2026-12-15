@@ -18,4 +18,4 @@ When the fibre is identified with $A$, so that $\mathrm{Ad}(A)$ sits inside $A$,
 \end{equation}
 ```
 
-That the image of $\sigma$ is the coadjoint orbit of a highest-weight vector, and that observability holds for every gauge group acting irreducibly on $\mathrm{Ad}(A)$, is the [fibre–adjoint orbit conjecture](#conj:fiber-adjoint-involution-conjecture).
+That the image of $\sigma$ is a coadjoint orbit through the dominant weight, and that observability holds for every gauge group acting irreducibly on $\mathrm{Ad}(A)$, is the [fibre–adjoint orbit proposition](#prop:fiber-adjoint-orbit).

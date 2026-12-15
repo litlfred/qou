@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d7000772a6c6",
+          "ts": "c75aa4e032bd",
+          "lean": "1fd228534799",
+          "lean_statement": "b3ed62087dc5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:40:13.526Z",
+        "reviewed_sha": "4148efff510fa767d098b10cc05bf220b5e63841",
+        "notes": "Re-review after one-sentence edit: the closing pointer now names prop:fiber-adjoint-orbit (dominant weight) instead of the retired conjecture. Items 1-3 and the Lean fiber_adjoint_involution are unchanged; the caveat authorNote still holds."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:40:13.526Z"
+}

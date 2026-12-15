@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fiber-adjoint-orbit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fiber-adjoint-orbit",
+  "kind": "proof",
+  "title": "Proof that the projective line is a coadjoint orbit in the adjoint object",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-orbit",
+    "papers/quantum-observable-universe/blocks/prop-fai-projector-coadjoint-orbit-full",
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution"
+  ],
+  "text": "fiber-adjoint-orbit-proof.md",
+  "provenance": "authored"
+}
