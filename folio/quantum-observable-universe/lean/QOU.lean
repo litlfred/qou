@@ -88,6 +88,7 @@ import BraidKnotOctonion.OS.NonVacuity
 import BraidKnotOctonion.OS.Syntax
 import BraidKnotOctonion.OS.Unique
 import BraidKnotOctonion.OS.Universal
+import BraidKnotOctonion.OcneanuMarkovStabilisation
 import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
 import BraidKnotOctonion.OcneanuTraceFaithful
 import BraidKnotOctonion.OctonionCocycle
