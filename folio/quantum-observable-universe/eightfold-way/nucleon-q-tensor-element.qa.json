@@ -1,0 +1,45 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "42f2617c684e",
+          "ts": "1257fedb4e49",
+          "lean": "b431bfaf938f",
+          "lean_statement": "5c2a171b1d84"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:22:08.854Z",
+        "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
+        "severity": "minor",
+        "evidence": "Lean compiles sorry-free, axioms propext/Quot.sound/Classical.choice only; non-vacuous (ZZ_adjoint_adjoint inhabits the hypotheses of nucleon_block_rank_one). Core claim a = beta Z(x)Z, elements beta(q^-2,-1,-1,q^2), items 1 and 3 agree with nucleon_block_rank_one, nucleon_elements_proportional, undeformed_rank_one_iff. Drift: (1) nucleon-q-tensor-element.md:21 'so it is minus the proton element exactly when q^2 = 1' is false when beta = 0 (a00 = 0 gives a01 = -a00 at every q) and over rings with zero divisors; Lean neutron_up_eq_neg_iff (NucleonQTensorElement.lean:157-159) proves only 'a 0 1 = -a 0 0 <-> (q*q - 1) * a 0 0 = 0', and the proof md:39 states that correct form, so the statement overclaims both. (2) md:14 hypothesis 'q^2 != 1' with no ground ring named: Step 2 (proof md:33) needs q^2-1 a non-zero-divisor (the Lean header line 21 says so). (3) Step 4 (proof md:41) 'On V^{(x)3} the spin-1/2 part is V (x) M' needs V^{(x)3} semisimple, i.e. [3]_q invertible; the statement's hypotheses ([2]_q invertible, q^2 != 1) allow q^2 a primitive cube root of unity, where [3]_q = 0 and the decomposition fails, yet item 1 (md:20) applies the result to the magnetic-moment and axial operators on three quarks. (4) md:24 'With the other standard coproduct the exponent changes sign (-q^{-2}). At q^2 != 1 the ratio differs from -1 under either coproduct' is asserted in the statement but proved neither in the proof md nor in the Lean (header 43-44 calls it a convention).",
+        "notes": "Fixes: md:21 -> 'when beta != 0 (over a field), it is minus the proton element exactly when q^2 = 1'; md:14 -> name the ground ring (a field, or require q^2-1 a non-zero-divisor); add '[3]_q invertible' (or 'q not a root of unity') to the hypotheses used by Step 4 / item 1, or restrict item 1 to operators already on the block; md:24 -> either one line of proof (swap gives K -> K^-1, i.e. q -> q^-1) or mark as a remark. Narrative is explanatory, not a Lean copy; md:43 correctly marks Z = ad_E F, weight-zero-is-diagonal, the End V splitting and the Step 4 reduction as stated, not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "8c7aac5baaab",
+          "ts": "1257fedb4e49",
+          "lean": "b431bfaf938f",
+          "lean_statement": "5c2a171b1d84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:26:24.024Z",
+        "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
+        "evidence": "Re-read prop + proof md against lean/QOU/StandardModel/NucleonQTensorElement.lean (compiles, EXIT 0, no sorry). Each Lean theorem matches a narrative claim: qtr_adE/adF/adK = Step 1 invariance; two_mul_diag/diag_of_qtr_zero = Step 2; nucleon_block_rank_one = beta*(q^-2,-1,-1,q^2) with beta=q^2 a00; nucleon_elements_proportional = item 1; neutron_up_eq(_neg_iff) = item 2 (now 'for beta != 0'); undeformed_rank_one_iff = item 3. Field hypothesis with q^2!=1, [2]_q!=0, [3]_q!=0 stated (prop line 1); [3]_q used for V^{(x)3} semisimplicity in Step 4 with jimbo1986. Unformalised facts (Z=ad_E F, weight zero diagonal, End V = R1 + ker qtr, q-Wigner-Eckart reduction) declared in proof line 19 and Lean header (i)-(iii). sympy (python3 -I): Z=diag(q^-1,-q); tr(K ad_x A) invariance; both coproducts are algebra maps on V(x)V; for the opposite coproduct (antipode S E=-K^-1 E, S F=-F K) tr(K^-1 .) is ad-invariant while tr(K .) is not, and the weight-zero kernel gives ratio -q^-2. Remark is correct. No measured values.",
+        "notes": "Nits only, no fix required: (1) nucleon-q-tensor-element.md:1 vs :8-9 - items 2 and 3 say 'exactly when q^2 = 1' while the standing hypothesis assumes q^2 != 1, so under the hypotheses they read 'never'; true (Lean proves the general iff) but could say 'at q^2 != 1 it is never minus the proton element'. Item 3 does not need q^2 != 1 at all. (2) nucleon-q-tensor-element-proof.md:3 'The proof uses no other division' slightly overstates: Step 1 uses [2]_q invertible, Step 4 uses [3]_q != 0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:26:24.024Z"
+}

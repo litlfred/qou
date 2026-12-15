@@ -1,0 +1,45 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5c8382d8cb00",
+          "ts": "42198fcc10da",
+          "lean": "55b76968f084",
+          "lean_statement": "ca69cb6636fc"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:22:19.282Z",
+        "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
+        "severity": "minor",
+        "evidence": "All three Lean files compile sorry-free (axioms propext/Quot.sound/Classical.choice only): det_charTableH4 = [2]^3[3][4], det_charTableH5 = -[2]^4[3]^2[4][5], jones_markov_unique_h4/h5 (exists-unique under IsUnit det), det_heckeCharMatrixH3 = -[2]_q[3]_q (alpha-k-derivation-procedure.lean:94). These match the md formula, sign and diagonal 1,-[2],[2]^2,[3],-[2](1+Q^2) (proof md:27) and the n=5 extra factors -[2][3],[5]. Reviewer recomputed charTableH4/H5 independently (own seminormal form in Q, quadratic and braid relations checked, words w_mu traced): entry-for-entry identical. Drift: (1) jones-markov-weights-unique-proof.md:30 'The Lean proof covers n <= 5' and md:26 'The entries of B come from the traces of products of Hoefsmit's seminormal matrices' present as proved what the Lean takes as data: charTableH4/H5 (HeckeCharacterTableDet.lean:42-60) are literal matrices, and that they are chi_lambda(w_mu) is not formalised; this is disclosed only in the .ts status note and the Lean header (lines 13-15), not in the reader-facing narrative. (2) md:16 '(n <= 5)' includes n = 1, 2, which no Lean and no proof step covers (true by hand: n = 2 gives -q^{-1}[2]_Q). (3) md:17 'the condition for H_n(q) to be semisimple' is uncited.",
+        "notes": "Fixes: in proof Step 2 add one sentence that the n = 4, 5 tables are computed from the seminormal form in exact arithmetic (script cited) and entered into the Lean as data, so the Lean checks their determinants, not that they are the characters; change md:30 to 'The Lean checks the determinant for n = 3, 4, 5'; write '3 <= n <= 5' or add the n = 1, 2 cases in one line; cite the semisimplicity criterion (e.g. Dipper-James / geckpfeiffer2000). No measured values; Step 3 (general n) is clearly marked as cited; narrative is explanatory. With the disclosure added this is a pass."
+      },
+      {
+        "field_hash": {
+          "md": "725ff55f5cfa",
+          "ts": "eb4761e52718",
+          "lean": "55b76968f084",
+          "lean_statement": "ca69cb6636fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:26:25.046Z",
+        "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
+        "evidence": "Re-read prop + proof md against lean/QOU/BraidsAndKnots/HeckeCharacterTableDet.lean and mass-theory/alpha-k-derivation-procedure.lean (both compile EXIT 0, no sorry). Fixes in place: (a) proof Step 2 says tables are computed data and Lean checks determinants, not that they are characters; (b) product formula restricted to 3<=n<=5 in prop line 2 and proof Step 3; (c) semisimplicity criterion cited dipper-james1987. Independent recomputation (python3 -I, own Hoefsmit-type seminormal form in Q=q^2, quadratic/braid/commutation relations asserted) reproduces charTableH4 and charTableH5 entry by entry, with det (1+Q)^3[3][4] and -(1+Q)^4[3]^2[4][5], matching det_charTableH4/H5. Step 2 diagonals match lowerH4/lowerH5 (n=5 extra -(Q+1)(Q^2+Q+1) and [5]). n=3: q^-3 (1+Q)(1+Q+Q^2) = [2]_q[3]_q matches det_heckeCharMatrixH3 = -[2]_q[3]_q. Q=1 values 6, 96, 2880 match det_at_one. General n invertibility explicitly cited (geckpfeiffer2000), not claimed formalised. No measured values.",
+        "notes": "No remaining defect found. The identification of the Lean matrices with Hecke characters remains unformalised, as both the proof (Step 2) and the Lean header say; this referee recomputed it independently and it agrees."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:26:25.046Z"
+}
