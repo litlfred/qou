@@ -51,8 +51,13 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
 )
 import sitesum  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+from fractions import Fraction  # noqa: E402
+
 DPS = 30
-mp.mp.dps = DPS
+set_compute_dps(DPS)
+# production's own a_vol, a_surf as its witness records them (gate G0)
+PROD_WITNESS = REPO / "computations" / "nuclear" / "nilsson-oddodd-qbeta-and-translead-qalpha.witness.json"
 
 NUCLEI = ((150, 62), (166, 68), (238, 92))
 BETAS = [round(-0.25 + 0.025 * k, 3) for k in range(23)]
@@ -223,19 +228,30 @@ def gate_g0(C):
     det = n * su2 - su * su
     a_vol = (su2 * sy - su * suy) / det
     a_surf = -(n * suy - su * sy) / det
-    return float(a_vol), float(a_surf), [float(y) for y in ys]
+    return a_vol, a_surf, [float(y) for y in ys]
+
+
+def _projection_weights(betas):
+    """Exact rational weights w2, w3 with K2 = Σ w2_i (y_i − y_0), K3 = Σ w3_i (y_i − y_0): the least-squares
+    projection onto (1/2)K2 β² + (1/6)K3 β³ written as a fixed linear functional, (MᵀM)⁻¹Mᵀ over ℚ."""
+    bs = [Fraction(b).limit_denominator(1000) for b in betas]
+    cols = [[b * b / 2 for b in bs], [b ** 3 / 6 for b in bs]]
+    g = [[sum(x * y for x, y in zip(ci, cj)) for cj in cols] for ci in cols]
+    det = g[0][0] * g[1][1] - g[0][1] * g[1][0]
+    inv = [[g[1][1] / det, -g[0][1] / det], [-g[1][0] / det, g[0][0] / det]]
+    return [[inv[r][0] * cols[0][i] + inv[r][1] * cols[1][i] for i in range(len(bs))] for r in range(2)]
 
 
 def curvature(betas, ys):
-    """LSQ projection of y(β) − y(0) onto (1/2)K2 β² + (1/6)K3 β³; and central differences at h = 0.1, 0.2."""
-    b = np.asarray(betas)
-    y = np.asarray(ys) - ys[betas.index(0.0)]
-    M = np.stack([0.5 * b * b, b ** 3 / 6], 1)
-    (K2, K3), *_ = np.linalg.lstsq(M, y, rcond=None)
-    out = {"K2": float(K2), "K3": float(K3)}
-    for h in (0.1, 0.2):
-        yp, ym = ys[betas.index(round(h, 3))], ys[betas.index(round(-h, 3))]
-        out[f"K2_cd{h}"] = float((yp + ym - 2 * ys[betas.index(0.0)]) / (h * h))
+    """K2, K3 by the exact rational projection above; and central differences at h = 1/10, 1/5."""
+    w2, w3 = _projection_weights(betas)
+    i0 = betas.index(0.0)
+    y = [v - ys[i0] for v in ys]
+    out = {"K2": sum(float(w) * v for w, v in zip(w2, y)), "K3": sum(float(w) * v for w, v in zip(w3, y))}
+    for k in (4, 8):  # h = k/40
+        h = Fraction(k, 40)
+        yp, ym = ys[i0 + k], ys[i0 - k]
+        out[f"K2_cd{float(h)}"] = (yp + ym - 2 * ys[i0]) / float(h * h)
     return out
 
 
@@ -274,10 +290,13 @@ def main():
     t0 = time.time()
     C = arm4_constants()
     a_vol, a_surf, ys_g0 = gate_g0(C)
-    lines = [f"G0: a_vol = {a_vol:.6f}, a_surf = {a_surf:.6f} (production 14.76 / 15.93)"]
+    pw = json.loads(PROD_WITNESS.read_text())["data"]["scales_and_stage_t2_identities"]
+    pv, ps = mp.mpf(pw["a_vol_tfcg_MeV"]), mp.mpf(pw["a_surf_tfcg_MeV"])
+    lines = [f"G0: a_vol = {mp.nstr(a_vol, 12)}, a_surf = {mp.nstr(a_surf, 12)}"
+             f" (production witness {mp.nstr(pv, 12)} / {mp.nstr(ps, 12)})"]
     sel_ok = gate_select()
     lines.append(f"G0b: deformed-cluster selection at the hole, beta = 0, equals production's closed shells: {sel_ok}")
-    g0_ok = abs(a_vol - 14.76) < 0.006 and abs(a_surf - 15.93) < 0.006 and sel_ok
+    g0_ok = abs(a_vol - pv) < mp.mpf(10) ** -20 and abs(a_surf - ps) < mp.mpf(10) ** -20 and sel_ok
     lines.append(f"G0 {'PASS' if g0_ok else 'FAIL'}; y(A) = " + ", ".join(f"{y:.5f}" for y in ys_g0))
     print("\n".join(lines), flush=True)
     if not g0_ok or gate_only:
@@ -286,7 +305,7 @@ def main():
 
     coul = Coul()
     coul.check()
-    E_s_of = lambda A: a_surf * A ** (2 / 3)  # noqa: E731
+    E_s_of = lambda A: float(a_surf) * A ** (2 / 3)  # noqa: E731
 
     # All 64 offsets are computed: B_arm4's proton fill is pinned to the hole (1/2,1/2,1/2) and to the
     # p/n sublattice classes, so it is not invariant under every FCC translation (PREREGISTRATION addendum 1).
@@ -395,7 +414,7 @@ def main():
         "probe": "lattice_stiffness_fcc",
         "preregistration": "PREREGISTRATION.md",
         "measured_inputs": [],
-        "gate_G0": {"a_vol": a_vol, "a_surf": a_surf, "pass": g0_ok},
+        "gate_G0": {"a_vol": str(a_vol), "a_surf": str(a_surf), "pass": g0_ok},
         "betas": BETAS,
         "offsets_canonical": [list(u) for u in offsets],
         "results": {str(A): res[A] for A in res},
