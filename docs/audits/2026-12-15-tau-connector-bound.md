@@ -66,3 +66,15 @@ generation step τμ⁻¹ = σ₀² changes it by a factor near q^{±2} ≈ 1.2�
 rule "weight/ħ²" with one ħ for all leptons is ruled out for these four weights; a single rule
 would need the generation to enter through something that scales like a power of 1/ħ (≈ 10 per
 power at q0) or of the twist at much larger degree. Neither is derived; no candidate is selected.
+
+## Calibration and length scales (owner asked 2026-12-15: "recall different length scales and CAL123... are they applied approtiatley here?")
+- CAL-1 (m_e, λ_C): every rule is a ratio m_x/m_e; no absolute mass. Correct.
+- CAL-2 (q₀, L-β): in the canonical layer q₀ is defined by m_μ/m_e = Vol(4₁)/ħ², so a muon row is not a
+  test there; only m_τ/m_μ is. The search used the proton-pinned production q₀ (physical-layer
+  precision substitution), and its column (b) re-pin is a selection move, reported but not evidence.
+- CAL-3 (m_π, λ̄_π): not used. Using it for the tau would be a fourth calibration.
+- Robustness: m_τ/m_μ for every trace weight across 1 < q ≤ 2 stays ≤ 7 (≈ 1.2–1.5 at q ≈ 1.11; scan
+  over q = 1.01…2.0). The volume bound is q-free. So no choice of length scale for q rescues these
+  rules. prop:generation-twist-trace explains why: a linear trace weight changes by a factor tending
+  to q² per generation. A per-generation factor ≈ 16.8 would need the generation to enter through a
+  different scale per generation (e.g. a factor ≈ 1/ħ ≈ 10), which would have to be derived.

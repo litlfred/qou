@@ -111,6 +111,38 @@ theorem rho_mu_einv : ρ (μ * e⁻¹) = R ^ 2 * (R ^ 1 * L) * (R ^ 2)⁻¹ := b
 theorem rho_tauR_muinv : ρ (tauR * μ⁻¹) = R ^ 2 := by
   rw [tauR_mul_mu_inv, map_pow, ρ_σ0]
 
+/-! ### Every generation: `σ₀^(2g) σ₁⁻¹` -/
+
+/-- The lepton word of generation `g` in the family of the muon (`g = 2`) and tau (`g = 3`). -/
+def lep (g : ℕ) : B3 := σ0 ^ (2 * g) * σ1⁻¹
+
+theorem lep_two : lep 2 = μ := by simp [lep, μ]
+
+theorem lep_three : lep 3 = tauR := by simp [lep, tauR]
+
+/-- **The generation step is the two-strand full twist:** `lep (g + 1) = σ₀² · lep g`. -/
+theorem lep_succ (g : ℕ) : lep (g + 1) = σ0 ^ 2 * lep g := by
+  simp only [lep, ← mul_assoc, ← pow_add]; ring_nf
+
+/-- Consecutive generations differ by `σ₀²`: `lep (g+1) · (lep g)⁻¹ = σ₀²`. -/
+theorem lep_succ_mul_inv (g : ℕ) : lep (g + 1) * (lep g)⁻¹ = σ0 ^ 2 := by
+  rw [lep_succ]; group
+
+/-- **The connector of generation `g + 2`** is conjugate, by `σ₀²`, to `σ₀^(2g+1) σ₁⁻¹`. -/
+theorem lep_connector_conj (g : ℕ) :
+    (σ0 ^ 2)⁻¹ * (lep (g + 2) * e⁻¹) * σ0 ^ 2 = σ0 ^ (2 * g + 1) * σ1⁻¹ := by
+  have h := connector_conj ((2 * (g + 2) : ℕ) : ℤ)
+  rw [zpow_natCast] at h
+  simp only [lep]
+  rw [h, show ((2 * (g + 2) : ℕ) : ℤ) - 3 = ((2 * g + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
+
+/-- Its monodromy is `R² (R^(2g+1) L) R⁻²`: a word of `2g + 2` letters. -/
+theorem rho_lep_connector (g : ℕ) :
+    ρ (lep (g + 2) * e⁻¹) = R ^ 2 * (R ^ (2 * g + 1) * L) * (R ^ 2)⁻¹ := by
+  have h : lep (g + 2) * e⁻¹ = σ0 ^ 2 * (σ0 ^ (2 * g + 1) * σ1⁻¹) * (σ0 ^ 2)⁻¹ := by
+    rw [← lep_connector_conj]; group
+  rw [h, map_mul, map_mul, map_inv, map_pow, ρ_σ0, rho_pow_mul_inv]
+
 /-! ### The layered triangulation of `R³L`
 
 The Floyd–Hatcher layering of `QOU.Observations.LayeredTriangulation`, run on the word `LLLR`. -/
@@ -138,6 +170,30 @@ theorem layer_tau_trace : monodromy wTau 0 0 + monodromy wTau 1 1 = 5 := by deci
 theorem layer_tau_allEdgesAssigned : allEdgesAssigned wTau = true := by decide
 
 theorem layer_tau_facesMatch : facesMatch wTau = true := by decide
+
+/-- **One tetrahedron per letter**, for every word and every starting triangle. -/
+theorem layer_length (w : List Letter) (st : State) : (layer w st).1.length = w.length := by
+  induction w generalizing st with
+  | nil => rfl
+  | cons l w ih => simp [layer, ih]
+
+/-- The layering word `Lᵏ R` of the generation connector `R^k L`. -/
+def wGen (k : ℕ) : List Letter := List.replicate k .L ++ [.R]
+
+/-- It has `k + 1` tetrahedra: two per generation step. -/
+theorem layer_gen_length (k : ℕ) : (layer (wGen k) State.init).1.length = k + 1 := by
+  simp [layer_length, wGen]
+
+theorem wGen_three : wGen 3 = wTau := rfl
+
+/-- The closing maps for the next two generations (`k = 5, 7`): `[[k+1, k], [1, 1]]`. -/
+theorem layer_gen5_monodromy : monodromy (wGen 5) = ![![6, 5], ![1, 1]] := by decide
+
+theorem layer_gen7_monodromy : monodromy (wGen 7) = ![![8, 7], ![1, 1]] := by decide
+
+theorem layer_gen5_checks : allEdgesAssigned (wGen 5) = true ∧ facesMatch (wGen 5) = true := by
+  decide
+
 
 end Layering
 
