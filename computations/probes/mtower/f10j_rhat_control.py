@@ -16,6 +16,7 @@ sys.path.insert(0, str(HERE))
 import f10j_cable_probe as C  # noqa: E402
 
 mp, q, h, qi = C.mp, C.q, C.h, C.qi
+mp.mp.dps = max(80, mp.mp.dps)
 B = {("2H", "[4,2]"): mp.mpf("0.6546395394"), ("2H", "[3,3]"): mp.mpf("0.4560020061"),
      ("3H", "[5,4]"): mp.mpf("1.194577917"), ("3He", "[5,4]"): mp.mpf("1.056491459"),
      ("4He", "[6,6]"): mp.mpf("0.9549081802")}            # from f10j_rhat_probe.out.txt (10 digits)
