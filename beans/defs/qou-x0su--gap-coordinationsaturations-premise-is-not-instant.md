@@ -1,15 +1,13 @@
 ---
 # qou-x0su
-$schema: bean/1.0.0
 title: 'GAP: CoordinationSaturation''s premise is not instantiated in the channel binding_canonical uses'
 status: todo
-pr: 8284
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T03:09:04Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:56:47Z
 parent: qou-v2om
 ---
 
@@ -147,3 +145,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8284, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Batch PR #8284 closed unmerged; binding_canonical.py still on main, premise not instantiated. Grouped under Theme B (bond saturation, surface and cluster binding).
+
+
+## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
+Kept, rescoped: binding_canonical.py is in production's import closure (via mass_table_comprehensive.py), so the uninstantiated CoordinationSaturation premise still matters. Done when the premise is instantiated in the channel binding_canonical uses, or binding_canonical leaves production. Card C2 option A.

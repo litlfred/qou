@@ -1,14 +1,13 @@
 ---
 # qou-ooqh
-$schema: bean/1.0.0
 title: 'GAP-2: M_3 Borromean-triple count per isotope (⁴He magic surplus)'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T23:11:26Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:56:45Z
 parent: qou-v2om
 blocked_by:
     - qou-lzoh
@@ -35,3 +34,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8343, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Batch PR #8343 closed unmerged; M_3 count per isotope not on main. Grouped under Theme B (bond saturation, surface and cluster binding).
+
+
+## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
+Scrapped (not deleted). Evidence it drives no production number: its object is not in the import closure of the production producers (lipkin_nogami_shared_core_qbeta_qalpha_probe.py arm_4 and mass_table_comprehensive.py, 69 modules, main 129211883; matches are comments only), no folio block or Lean file on main cites this bean, and its only work was a batch PR closed unmerged on the owner's 2026-11-20 / 2026-11-29 triage. Batch PR #8343. Card C2 option A (manager call).

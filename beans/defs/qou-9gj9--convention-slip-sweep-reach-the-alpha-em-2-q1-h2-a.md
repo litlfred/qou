@@ -1,15 +1,14 @@
 ---
 # qou-9gj9
-$schema: bean/1.0.0
 title: 'Convention-slip sweep: reach the alpha_EM = [2]_q(1-h^2 alpha) / EM self-energy sign surface and the gravity+information channels (not reached in 2026-08-08 sweep)'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T13:05:02Z
-updated_at: 2026-11-29T10:26:23Z
+updated_at: 2026-12-15T12:56:45Z
 parent: qou-3l2l
 ---
 
@@ -27,3 +26,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Sweep not re-run since PR #8156 (closed). Convention-D migration (owner 2026-11-27) changed the surface; a fresh sweep is a non-math audit chore. Grouped under non-math chore.
+
+
+## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
+Scrapped as superseded (not deleted). The 2026-08-08 balanced/unbalanced convention-slip sweep surface was replaced by the convention-D migration (owner 2026-11-27, owner-rulings row 471) and its audit tooling on main: scripts/convention-c-*-audit.py, scripts/convention-d-sweep-triage.py, scripts/lean-markov-convention-audit.py. The only work on this bean, PR #8156, was closed unmerged. Card C3 option A (manager call). Reopen if a slip is found that those audits miss.

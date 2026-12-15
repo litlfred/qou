@@ -1,6 +1,5 @@
 ---
 # qou-yczy
-$schema: bean/1.0.0
 title: 'Probe: numerically test the na-Stokes curvature route to -pi^2/3 (bar-even cosh / bar-odd sinh channel split; -pi^2/3 = -2*(pi^2/6) decomposition against the surface-ordering term).'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-26T12:23:36Z
-updated_at: 2026-11-29T10:25:05Z
+updated_at: 2026-12-15T12:56:48Z
 parent: qou-wp3h
 ---
 
@@ -25,3 +24,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). PR #8164 closed unmerged; probe not on main. Grouped under Theme B (bond saturation, surface and cluster binding).
+
+
+## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
+Kept, rescoped: cited by Lean on main (YekutieliTrefoilDiscretization.lean, BorromeanChiPerRep.lean) as remaining input; the probe (PR #8164) never merged. Open as a research item, not a production input. Card C2 option A.

@@ -1,6 +1,5 @@
 ---
 # qou-prjo
-$schema: bean/1.0.0
 title: 'GAP: deuteron Delta_lambda magnitude — naive per-pair z dead across A; surviving object is transverse NA-Stokes surface-curvature (not braid-word, not scale, not level, not edge, not DT-count)'
 status: todo
 type: task
@@ -10,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-02T19:09:10Z
-updated_at: 2026-11-29T10:24:06Z
+updated_at: 2026-12-15T12:56:48Z
 parent: qou-v2om
 ---
 
@@ -615,3 +614,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Open as stated; no later main commit closes the deuteron Delta_lambda magnitude. Grouped under Theme B (bond saturation, surface and cluster binding).
+
+
+## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
+Kept, rescoped: cited by Lean on main (CrossTermFixedPointCount.lean, DeuteronKappaThreeSixteenthsReconciliation.lean, YekutieliTrefoilDiscretization.lean) as the transverse surface-curvature surviving object; open as a research item, not a production input. Card C2 option A.

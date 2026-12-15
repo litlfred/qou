@@ -1,16 +1,13 @@
 ---
 # qou-3lsb
-$schema: bean/1.0.0
 title: 'GAP-4: cluster/halo deviations below max-contact (⁶Li α+d, ⁹Be)'
 status: todo
-pr: 8327
-branch: feat/qou-3lsb-3wxk-ebs6-se8k-wdij
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T23:11:26Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:56:47Z
 parent: qou-v2om
 ---
 
@@ -48,3 +45,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8327, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Batch PR #8327 closed unmerged; halo deviations below max-contact not derived on main. Grouped under Theme B (bond saturation, surface and cluster binding).
+
+
+## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
+Kept, rescoped: production still carries the light halo geometry (LI6_HALO_SITES in the arm_4 producer's light map), so derived halo deviations below max-contact (6Li alpha+d, 9Be) remain live. Card C2 option A.

@@ -1,15 +1,13 @@
 ---
 # qou-fcn8
-$schema: bean/1.0.0
 title: Derive the magic-shell coordination regime switch (chain z=A-1 -> magic M~2); fill BondExtensiveBinding
 status: todo
-pr: 8306
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:53:59Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:56:47Z
 parent: qou-v2om
 ---
 
@@ -23,3 +21,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8306, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Batch PR #8306 closed unmerged; forced-chain log-family coefficient still open (same object as qou-brng). Grouped under Theme B (bond saturation, surface and cluster binding).
+
+
+## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
+Kept, rescoped: the open item is the conditional structure BondExtensiveBinding in QOU/MassTheory/CoordinationBinding.lean (carried on main, not derived). Done when that hypothesis is discharged or retired with the owner's consent. Card C2 option A.
