@@ -1,5 +1,9 @@
 """Diagnostic (PREREG.md): mu and tau words on the H_3(q) tower, and their layered tetrahedra.
 Exact sympy; SnapPy high precision for shapes. No measured value is used anywhere."""
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "substrate"))
+from _precision import set_compute_dps  # noqa: E402
 import itertools, sympy as sp
 
 q = sp.symbols("q", positive=True)
@@ -148,7 +152,7 @@ try:
     from snappy.snap import polished_tetrahedra_shapes  # noqa
     P("\nLayered tetrahedra (punctured-torus bundles b++<word>), shapes and Bloch-Wigner D(z):")
     import mpmath as mp
-    mp.mp.dps = 40
+    set_compute_dps()
 
     def D(zz):
         zz = mp.mpc(zz)

@@ -1,8 +1,12 @@
 """PREREG.md: two-channel tau. Census volumes from SnapPy (periods); exact q algebra in mpmath at
 high precision. Measured values only in the final comparison."""
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "substrate"))
+from _precision import set_compute_dps  # noqa: E402
 import warnings; warnings.filterwarnings("ignore")
 import snappy, mpmath as mp
-mp.mp.dps = 40
+set_compute_dps()
 INPUTS = {"q0": "1.109978582751380", "m_mu_over_m_e": "206.7682827", "m_tau_over_m_e": "3477.23"}
 vol = {w: mp.mpf(str(snappy.ManifoldHP("b++" + w).volume())) for w in ["LR", "LLR", "LLLLR", "LLLLLR"]}
 out = [f"census volumes: {{RL: {mp.nstr(vol['LR'],15)}, R2L: {mp.nstr(vol['LLR'],15)}, R4L: {mp.nstr(vol['LLLLR'],15)}, R5L: {mp.nstr(vol['LLLLLR'],15)}}}"]
