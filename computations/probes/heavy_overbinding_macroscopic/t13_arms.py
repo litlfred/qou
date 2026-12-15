@@ -10,8 +10,9 @@ HERE = Path(__file__).resolve().parent
 NUC = HERE.parents[1] / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-STAR = arm.endswith("s")  # T16b: shell term at the well's beta* (Addendum 13)
-BSTAR = {tuple(map(int, k.split(","))): v for k, v in json.loads((HERE / "t16-beta-star.json").read_text())["beta_star"].items()} if STAR else {}
+STAR = arm[-1] in "sm"  # s: T16b well beta* (Addendum 13); m: T18 beta_min with arm_4 stiffness (deformation_stiffness/)
+_SF = {"s": HERE / "t16-beta-star.json", "m": HERE.parent / "deformation_stiffness" / "t18-beta-min.json"}
+BSTAR = {tuple(map(int, k.split(","))): v for k, v in json.loads(_SF[arm[-1]].read_text())["beta_star"].items()} if STAR else {}
 base = arm[:-1] if STAR else arm
 T = {}
 for c in range(4):
