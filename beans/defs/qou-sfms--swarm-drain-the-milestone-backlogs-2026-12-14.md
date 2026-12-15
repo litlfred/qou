@@ -242,3 +242,4 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 - 2026-12-15 lane 1 (riemann-surfaces-bring, thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgD3bPEeWtTiwYXjM4ta9Aro): further PRs to merge steward: #14709 (a56g item a, S5 code model + class distributions), #14726 (2eum step 1, Siegel over Module.End per owner card), #14757 (mq3p step 2, hyperelliptic one-point RR). All strangler clean, KG PASS.
 
 - 2026-12-15 Hecke core (thread "Build Hecke cell modules through Wenzl"): step 1 cell modules → PR #14784 (issue #14782), handed to merge steward. Starting step 2 (highest weight).
+- 2026-12-15 15:30Z: qou-re46 → PR #14789 (Sym²(V₁) ≅ V₀ ⊕ V₂ exact, new sl₂ layer MathlibExt/Sl2Modules). Ruling PR #14760 with steward.
