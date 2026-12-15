@@ -30,48 +30,53 @@ atomic_chirality_residue.py (the nuclear chirality-residue scanner).
 """
 from __future__ import annotations
 
+import os as _os_h3a
 import sys
 from pathlib import Path
 
-import numpy as np
-
 _HERE = Path(__file__).resolve().parent
-_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
-                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), _HERE.parents[1])
-for _p in (str(_HERE),
-           str(_QOU_ROOT / "tools" / "pyhecke" / "python"),
-           str(_QOU_ROOT / "tools" / "qou-substrate" / "python")):
+_QOU_ROOT = next(
+    (_a for _a in Path(__file__).resolve().parents
+     if (_a / "tools" / "qou-substrate" / "python").is_dir()),
+    _HERE.parents[1],
+)
+for _p in (
+    str(_HERE),
+    str(_QOU_ROOT / "tools" / "pyhecke" / "python"),
+    str(_QOU_ROOT / "tools" / "qou-substrate" / "python"),
+):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-import _path_bridge  # noqa: F401
-from witness_base import WitnessBuilder
-from q_parameter import Q as q0, HA as h
-import os as _os_h3a  # noqa: E402
+import _path_bridge  # noqa: F401, E402
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+
 # Cited producer: build the H_3A seminormal blocks at full mpf precision,
 # not from the float64 npz cache (bean qou-ugh9; coordinator pick 2026-12-11).
 # Must be set before mass_at_3A_proper is imported (it reads the flag once).
 _os_h3a.environ.setdefault("QOU_H3A_MPF", "1")
-from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
+from mass_at_3A_proper import _cached_seminormal  # noqa: E402
+
+DPS = 85
 
 
-def signed_content(lam):
+def signed_content(lam: tuple[int, ...]) -> int:
     return sum(j - i for i, row in enumerate(lam) for j in range(row))
 
 
-def q_int(c, q):
-    return (q ** c - q ** (-c)) / (q - 1.0 / q) if c != 0 else 0.0
-
-
-def _nstr4(x):
-    """Display only: 4 decimals with sign, for mpf or float traces."""
-    import mpmath as _mpm
-    v = _mpm.mpf(x.real) if hasattr(x, "real") else _mpm.mpf(x)
-    return ("+" if v >= 0 else "") + _mpm.nstr(v, 4, min_fixed=-1, max_fixed=1)
+def q_int(c: int, q: mp.mpf) -> mp.mpf:
+    if c == 0:
+        return mp.mpf(0)
+    qi = mp.mpf(1) / q
+    return (q ** c - qi ** c) / (q - qi)
 
 
 def main() -> None:
-    w = WitnessBuilder("h2s-chirality-residue-s3-holonomy", engine="python")
-    q = float(q0)
+    set_compute_dps(DPS)
+    w = WitnessBuilder("h2s-chirality-residue-s3-holonomy", engine="mpmath")
+    q = q_at(DPS)
 
     print("=" * 72)
     print("H₂S chiral residue → c_λ=0 (2,1) block ; residue = S³ holonomy")
@@ -84,19 +89,19 @@ def main() -> None:
         c = signed_content(lam)
         dq2 = q_int(c, q) ** 2
         chir = (c == 0)
-        blocks[name] = {"content": c, "D_q2": dq2, "chirality_cell": chir}
-        print(f"  {name:>9}{c:>15}{dq2:>16.4f}{('YES ←' if chir else 'no'):>17}")
+        blocks[name] = {"content": c, "D_q2": fmt(dq2), "chirality_cell": chir}
+        print(f"  {name:>9}{c:>15}{float(dq2):>16.4f}{('YES ←' if chir else 'no'):>17}")
     print()
     print("  ⇒ the CHIRAL channel is exactly the (2,1) standard block "
           "(c_λ=0, D_q²=0,")
     print("    the q-Dirac kernel) — the block the chiral p-orbital occupies.")
 
-    # the chiral p-lone occupies the (2,1) block; its S³ holonomy = the residue
     # Exact over Q(q) (bean qou-k7r3): the (2,1) seminormal blocks at a
     # sympy Symbol, traces reduced as rational functions of q.
     import sympy as sp
+
     q_sym = sp.Symbol("q", positive=True)
-    sig, dim, _ = _cached_seminormal((2, 1), q_sym)
+    sig, _dim, _ = _cached_seminormal((2, 1), q_sym)
     s0, s1 = sp.Matrix(sig[0]), sp.Matrix(sig[1])
     chi_p_lone = sp.simplify((s0 * s0 * s1).trace())  # chiral 3p_z σ₀σ₀σ₁ (defect 2)
     chi_s_lone = sp.simplify((s0 * s1 * s0).trace())  # self-dual 3s² σ₀σ₁σ₀ (palindrome)
@@ -119,7 +124,7 @@ def main() -> None:
         "around ζ_ℓ, the remaining compute."
     )
     w.set_content_block("prop:symmetric-block-domain-weight")
-    w.add_parameter("q", q)
+    w.add_parameter("q", fmt(q))
     w.add_data("blocks_signed_content_and_dirac_curvature", blocks)
     w.add_data("chiral_channel_block", "(2,1)")
     w.add_data("p_lone_char_on_21", str(chi_p_lone))
