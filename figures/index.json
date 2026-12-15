@@ -1,9 +1,16 @@
 {
   "$schema": "qou-figure-index/v1",
   "records": [
+    "affine-causal-cone.provenance.json",
     "braid-closure-electron.provenance.json",
+    "bring-tessellation-at-branch-point.provenance.json",
     "facet-split-net-depth2.provenance.json",
+    "jet-tower.provenance.json",
+    "knot-in-exceptional-divisor.provenance.json",
+    "lrd-throat.provenance.json",
+    "q-double-slit-pattern.provenance.json",
     "q-parallel-transport.provenance.json",
+    "q-triangle-orbit.provenance.json",
     "ring-mesh-slit-steps.provenance.json"
   ]
 }
