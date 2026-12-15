@@ -20,7 +20,7 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
     "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
-    "papers/quantum-observable-universe/blocks/conj-braiding-eigenvalue-extraction-conjecture"
+    "papers/quantum-observable-universe/blocks/prop-braiding-hecke-scalars"
   ],
   "text": "braiding-eigenvalue-extraction-proof.md",
   "provenance": "authored"

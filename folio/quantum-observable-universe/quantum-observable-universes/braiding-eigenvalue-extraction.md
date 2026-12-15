@@ -4,4 +4,4 @@ Let $R$ be a field and let $A = \mathrm{End}(V \otimes V)$, for the :refterm[fun
 2. The spectrum of $\beta$ is exactly $\{q, -q^{-1}\}$: these are the two eigenvalues of the braiding.
 3. The braiding satisfies the Hecke relation $(\beta - q)(\beta + q^{-1}) = 0$ in $A$.
 
-Items 1 and 3, and the inclusion of $\{q, -q^{-1}\}$ in the spectrum of a non-scalar $\beta$, hold over any commutative ring $R$ once $\beta^2 = a\beta + 1$ and $q^2 = aq + 1$. That the qou braiding meets the hypotheses, a two-dimensional $\mathrm{End}(V \otimes V)$ in the Hecke normalisation, is the [braiding Hecke conjecture](#conj:braiding-eigenvalue-extraction-conjecture).
+Items 1 and 3, and the inclusion of $\{q, -q^{-1}\}$ in the spectrum of a non-scalar $\beta$, hold over any commutative ring $R$ once $\beta^2 = a\beta + 1$ and $q^2 = aq + 1$. That the qou braiding meets the hypotheses, a two-dimensional $\mathrm{End}(V \otimes V)$ in the Hecke normalisation, holds in the semisimple setting by the [braiding Hecke proposition](#prop:braiding-hecke-scalars).

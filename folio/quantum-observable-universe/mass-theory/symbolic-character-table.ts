@@ -1,12 +1,14 @@
-import { conjecture } from "../../schema/builders";
-export default conjecture({
-  label: "conj:symbolic-character-table",
-  renamedFrom: ["prop:symbolic-character-table"],
-  tracking: ["qou-d7kc"],
+import { proposition } from "../../schema/builders";
+export default proposition({
+  label: "prop:symbolic-character-table",
+  renamedFrom: ["conj:symbolic-character-table"],
+  proofs: ["prf:symbolic-character-table"],
+  lean: { ref: "qou:QOU.BraidsAndKnots.SeminormalCharacterTable" },
   title: "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
   uses: ["prop:wedderburn-trace-identity"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Proved and restated as a proposition (bean qou-d7kc). Owner card tap 16:24:35Z 2026-12-15, verbatim option \"Fully reducing conjectures\" on \"Which braid pullback should I turn into a math PR first?\" (thread \"Derive conjectures from braid relations\"). Lean: the trace of Hoefsmit's operator in the tableau basis (`QOU.BraidKnot.SeminormalCharacter.trace_gen_eq_counts`, every shape and generator), the self-conjugate column (`chi21`, `chi311`, `chi321`, `chi4111`, via the bijection with the hook-length tableaux in `SeminormalCharacterCount`), and the [3,1,1] products (`chi311_pair`, `chi311_far`, `chi311_triple`). The statement now gives the general count formula, of which c_λ ∈ Q(q²) is a consequence for every n." },
     { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-d7kc): the lean.ref named no declaration, and the Lean in the tree proves only the tableau counts $c_\\lambda = f^\\lambda/2$ (`QOU.BraidKnot.ClambdaColumn`), not that the Hecke character is $c_\\lambda h$. The argument (Hoefsmit's seminormal form, a tableau count, and an exact computation for the $[3,1,1]$ pair characters) is kept as `rem:symbolic-character-table-argument`." },
     {
       kind: "note",

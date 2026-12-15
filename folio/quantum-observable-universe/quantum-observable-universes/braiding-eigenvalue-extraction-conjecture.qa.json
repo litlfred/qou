@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ffd8da04980e",
+          "ts": "fa57633c92a2",
+          "lean": "01c179056a74",
+          "lean_statement": "94c6b8aeff85"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:05:45.130Z",
+        "reviewed_sha": "3302abe52ba29a9e7e5944fbef19d783b060f4a5",
+        "notes": "Items 1-3 and prf:braiding-hecke-scalars Steps 2-4 match QOU.BraidingSchur: acts_by_scalars, hecke_relation (q^-1 = -lambda_-, no division), sq_eq_one_of_symmetric, eq_one_or_neg_one_of_symmetric, neg_one_occurs. Step 1 (Schur) is the TwoBlock.span hypothesis. Sorry-free; axioms propext/choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:05:45.130Z"
+}

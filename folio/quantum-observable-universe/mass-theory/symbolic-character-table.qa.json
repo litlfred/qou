@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d5fc08b12f7e",
+          "ts": "c85c0669c335",
+          "lean": "2238c03d783b",
+          "lean_statement": "5726ba20715a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:thread-braid-pullback",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T16:48:17.871Z",
+        "reviewed_sha": "4e0227be79ca2066afaaf6e90e895a0c13eb289a",
+        "notes": "Statement and prf:symbolic-character-table match the Lean: trace_gen/trace_gen_eq_counts (Steps 2-3), card_eq_counts, rowCount_eq_colCount + trace_gen_selfConj (Step 4), card_syt_eq + chi21/chi311/chi321/chi4111 (column), diag_gen_gen(_gen) + chi311_pair/far/triple (Step 5). Lean sorry-free, axioms propext/choice/Quot.sound only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T16:48:17.871Z"
+}

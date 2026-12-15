@@ -151,6 +151,7 @@ export default chapter({
         "braiding-eigenvalue-extraction",
         "braiding-eigenvalue-extraction-proof",
         "braiding-eigenvalue-extraction-conjecture",
+        "braiding-hecke-scalars-proof",
         "spectral-chart-correspondence",
         "spectral-chart-correspondence-proof",
         "quantum-su2",
@@ -610,6 +611,7 @@ export default chapter({
         "categorical-coordinate-ring",
         "categorical-coordinate-ring-proof",
         "categorical-chart-transition-semidirect",
+        "categorical-chart-transition-semidirect-proof",
       ],
     }),
 
