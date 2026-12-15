@@ -477,7 +477,8 @@
       "evidence": "SHA REFRESHED 2026-08-30, verdict unchanged. This declaration was NOT touched: its signature and body are byte-identical to origin/main (checked by extracting the declaration from both revisions and comparing). The file's hash moved because OTHER self-assuming projections were removed from it in the same commit (bean `qou-z9ws`), and the ledger keys freshness on the whole file. It remains a `genuine` field-projection.\n\nPrior evidence: Conclusion-carrying class + bare projection (AGENTS §3b-cond item 5). `ConvergenceBound.bound` IS `|f_k - f_inf| ≤ C_q/(k-3)` verbatim, and the theorem is `:= hi.bound` — it derives nothing. The class axiomatises the CONCLUSION, not hypotheses, so an instance is the whole content. Mitigation: `convergenceBound_refl` is a real instance, but only for the degenerate f_k = f_inf case, where the bound is 0 ≤ nonneg. Fix: carry the convergence HYPOTHESES (e.g. a Cauchy/tail estimate) as fields and derive the bound, or demote the accessor and let callers write `hi.bound`.",
       "stale_prev_verdict": "needs-agent",
       "reviewed_at": "2026-08-30T14:13:22Z",
-      "reviewer": "agent"
+      "reviewer": "agent",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/Archimedean/TMCorrespondence.lean::matrixChain_eq_buildChains_axiom::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -1899,7 +1900,8 @@
         "agent_skill": "local/lean-proof-vacuity-audit",
         "id": "local/lean-proof-vacuity-audit",
         "kind": "agent"
-      }
+      },
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/LiftingDescent/tm_eigenspace_decomp.lean::TmEigenspaceDecompContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
@@ -1952,7 +1954,8 @@
         "id": "local/lean-proof-vacuity-audit",
         "agent_skill": "local/lean-proof-vacuity-audit",
         "agent_date": "2026-09-02"
-      }
+      },
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/Mass/HeckeTowerMackey.lean::level2_gram::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -2828,7 +2831,8 @@
       "reviewed_at": "2026-08-24T10:52:56.000Z",
       "disposition": "structure-field-accessor",
       "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 6401f805d, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `legit` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\nRe-review after this file changed on main. The change was elsewhere in the file -- main's `q : R_q` / `qinv` work on CategoricalQExtDeriv -- and this declaration appears NOWHERE in that diff (0 matching +/- lines, measured against 9a41a7ca574..origin/main). That is the basis for restoring the prior verdict rather than re-deriving it. Prior evidence stands: `CategoricalJetProlongation.commutes` is the defining compatibility square of a prolongation, and the theorem is an accessor universally quantified over `jp`.",
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Instanton.lean::kernelIncl_exact::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -2910,7 +2914,8 @@
         "agent_date": "2026-09-07",
         "agent_model": "claude-opus-5"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/TopologicalMass/cat_descended_is_base_mass.lean::descended_trace_is_base_trace::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -2928,7 +2933,8 @@
         "agent_date": "2026-09-07",
         "agent_model": "claude-opus-5"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/Torsion/JetProlongation.lean::jet_prolongation_C::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -4220,7 +4226,8 @@
       "line": 99,
       "verdict": "needs-agent",
       "file_sha": "fbca35cfaa55",
-      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`.",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/MathlibExt/HasseSchmidtAndQDividedPowerRMatrix.lean::toFun_zero::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",
