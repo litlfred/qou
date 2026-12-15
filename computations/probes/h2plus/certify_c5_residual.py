@@ -80,6 +80,20 @@ def trial(R, a, I_, J_, shift):
     return {(i, 2 * j): x[k] for k, (i, j) in enumerate(idx)}
 
 
+def inv_w(P, a):
+    """Interval for int_1^inf int_-1^1 P(xi, eta) e^{-2a xi} / (xi^2 - eta^2) d eta d xi, divided by e^{-2a}."""
+    A, B = {}, {}
+    for (p, r), v in P.items():
+        if not v:
+            continue
+        k = r // 2
+        A[p + 2 * k] = A.get(p + 2 * k, 0) + v                       # x^p * x^(2k) * L/x
+        for m in range(k):
+            B[p + 2 * (k - 1 - m)] = B.get(p + 2 * (k - 1 - m), 0) - v * F(2, 2 * m + 1)
+    Avec = [A.get(i, F(0)) for i in range(max(A) + 1)]
+    return LI.logint(Avec, 2 * a) + sum(v * xi_moment(p, a) for p, v in B.items())
+
+
 def residual(R, a, psi):
     """(rayleigh quotient, upper bound on ||(H-e)psi||^2/||psi||^2 at e = that quotient rounded)."""
     # norm and <psi, H psi> exactly (both / (pi R^3/4) e^{-2a})
@@ -94,20 +108,7 @@ def residual(R, a, psi):
     rq = ii(pmul(psi, Hpoly)) / nrm
     e = F(round(rq * 2 ** 100), 2 ** 100)
     N = padd(Hpoly, sc(pmul(W, psi), -e))
-    N2 = pmul(N, N)
-    A, B = {}, {}
-    for (p, r), v in N2.items():
-        if not v:
-            continue
-        k = r // 2
-        A[p + 2 * k] = A.get(p + 2 * k, 0) + v                       # x^p * x^(2k) * L/x
-        for m in range(k):
-            B[p + 2 * (k - 1 - m)] = B.get(p + 2 * (k - 1 - m), 0) - v * F(2, 2 * m + 1)
-    Avec = [A.get(i, F(0)) for i in range(max(A) + 1)]
-    logpart = LI.logint(Avec, 2 * a)
-    poly = sum(v * xi_moment(p, a) for p, v in B.items())
-    r2 = logpart + poly                                            # / e^{-2a}, same units as nrm * 2
-    # ii() includes the factor 2 from int deta (eta_moment) on both; r2 integrates eta in closed form
+    r2 = inv_w(pmul(N, N), a)
     var = LI.I(r2.lo / nrm, r2.hi / nrm)
     return rq, e, var, nrm
 

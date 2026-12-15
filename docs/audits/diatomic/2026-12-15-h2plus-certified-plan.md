@@ -153,3 +153,25 @@ The certificate has three steps.
 | 3 | −0.910896197382 | 4.52 × 10⁻¹⁵ | −1/2 | 2.7 × 10⁻¹⁴ |
 
 So the trial state is within about 10⁻⁶ (in norm) of the exact electronic ground state at these R. This is the input that C5.2 needs: certified expectation values for the ∇² part of the adiabatic correction and for the α² terms. Next after that is C5.3, the response terms ∂_Rψ and W.
+
+## C5.2 results: certified expectations of the exact electronic state (2026-12-15)
+Script [`certify_c5_expect.py`](../../../computations/probes/h2plus/certify_c5_expect.py); witness `h2plus-certified-c5-expect.witness.json`. Exact rationals; nonexact-compute reports the file clean.
+
+How it works. Write the trial state as ψ̃ = cψ + δ, with ψ the exact ground state and ‖δ‖² bounded by the C5.1 excited-state weight. An expectation ⟨A⟩_ψ then differs from ⟨A⟩_ψ̃ by terms in ‖δ‖ times ‖A^{1/2}ψ̃‖-type norms. Three cited facts bound those norms:
+- the Hardy inequality ∫|f|²/r² ≤ 4∫|∇f|², applied at each nucleus, so V² ≤ 32T as forms;
+- the hydrogen lower bound, which gives T ≤ 2(H_el + 4) as forms;
+- the Temple inequality, which encloses the exact eigenvalue λ₀ from below by η − var/(β − η).
+
+These give the exact-state values of ⟨T⟩, ⟨V⟩ and ⟨V²⟩, and from them two correction terms. Both are products of a certified expectation and a prefactor: μ = M/2 (CAL-2) and α (CODATA 2022, a labelled measured input that enters only as a prefactor, never as a premise of a proof).
+- The ∇² part of the adiabatic correction, (1/4μ)⟨T⟩.
+- The mass–velocity term, −(α²/2)⟨(E − V)²⟩.
+
+| R (a₀) | λ₀ (E_h) | ⟨T⟩ | (1/4μ)⟨T⟩ (E_h) | mass–velocity (E_h) |
+|---|---|---|---|---|
+| 3/2 | [−1.2489898721229, −1.2489898721214] | [0.736796, 0.737143] | [2.006359e-4, 2.007302e-4] | [−5.70769e-5, −5.68948e-5] |
+| 2 | [−1.1026342144952, −1.1026342144949] | [0.602018, 0.602099] | [1.6393453e-4, 1.6395664e-4] | [−4.246398e-5, −4.242171e-5] |
+| 3 | [−0.91089619738232, −0.91089619738231] | [0.474880, 0.474890] | [1.2931383e-4, 1.2931669e-4] | [−3.1621762e-5, −3.1616570e-5] |
+
+The interval widths are 10⁻⁷ to 10⁻⁹ E_h, which is 0.02 to 0.0006 cm⁻¹. That is already finer than the 0.89 cm⁻¹ gap between the Born–Oppenheimer fundamental and experiment. The Hardy route is crude where δ is largest (R = 3/2). A tighter route would compute ‖∇δ‖ directly from the residual instead of through the form bounds.
+
+Not yet certified: the ∂_R part of the adiabatic correction, the nonadiabatic W terms and the Darwin term. These are C5.3. Then C5.4 applies all of them over the full R grid and gives certified corrected levels.
