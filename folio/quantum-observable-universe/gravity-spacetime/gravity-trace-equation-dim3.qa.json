@@ -18,8 +18,26 @@
         "reviewed_at": "2026-12-11T14:41:58.234Z",
         "reviewed_sha": "300dbfe5b4ee713581452be07bc212df3c1e9b82",
         "evidence": "Narrative steps match Lean: scaling = coeff_scaling/density_scaling (gravity-trace-equation-dim3.lean:35,40), first variation = first_variation_integrand (:55), pointwise criticality = critical_iff (:74), homothety = homothety_deriv/homothety_critical_iff (:88,:100); Jerison-Lee transformation law and integration by parts cited (jerison-lee1987) and named in the caveat; kappa!=0 stated; axioms propext/Classical.choice/Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "7bed6958b0fa",
+          "ts": "71a2923a697d",
+          "lean": "5e04cf731ea2",
+          "lean_statement": "15c48b947b68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14493",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T00:07:29.094Z",
+        "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
+        "evidence": "Only change, in the Reading paragraph after the statement: two links (routes to a gravitational coupling; the gravitational-coupling conjecture) are removed, words kept. Statement unchanged.",
+        "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-11T14:41:58.234Z"
+  "updated_at": "2026-12-15T00:07:29.094Z"
 }

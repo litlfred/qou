@@ -177,6 +177,7 @@ export default chapter({
         "physics-sm-completeness-against-qou-question",
         "physics-sm-infrared-completeness-branch",
         "physics-sm-infrared-incompleteness-branch",
+        "sm-operator-comparison-tables",
       ],
     }),
   ],

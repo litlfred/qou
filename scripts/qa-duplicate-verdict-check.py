@@ -46,14 +46,34 @@ from collections import defaultdict
 from pathlib import Path
 
 CONTENT = Path("folio")
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+import block_qa_store  # noqa: E402
+
+
+class _Record(type(Path())):
+    """A block's composed QA record (store + derived report; story C4), named
+    `<block>.qa.json` as the in-tree sidecar was, so the report reads the same."""
+
+    doc: dict
+
+
+def _records() -> list:
+    out = []
+    for br, doc in block_qa_store.iter_blocks(str(CONTENT)):
+        r = _Record(f"{br}.qa.json")
+        r.doc = doc
+        out.append(r)
+    return out
 
 
 def slots(path: Path):
     """Yield (criterion, reviewer_id, entries) for every agent group in one sidecar."""
-    try:
-        doc = json.loads(path.read_text(encoding="utf8"))
-    except (OSError, json.JSONDecodeError):
-        return
+    doc = getattr(path, "doc", None)
+    if doc is None:
+        try:
+            doc = json.loads(path.read_text(encoding="utf8"))
+        except (OSError, json.JSONDecodeError):
+            return
     for criterion, entries in (doc.get("criteria") or {}).items():
         if not isinstance(entries, list):
             continue
@@ -88,7 +108,7 @@ def main(argv):
     paths = (
         [Path(t) for t in targets]
         if targets
-        else sorted(CONTENT.glob("**/*.qa.json"))
+        else _records()
     )
 
     contradictions, redundant, undetermined, reaudits = [], [], [], []

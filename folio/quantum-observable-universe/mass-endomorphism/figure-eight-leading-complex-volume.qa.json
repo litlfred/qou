@@ -33,8 +33,24 @@
         "reviewed_at": "2026-12-14T21:14:36.354Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Change (line 42): this branch removed 'and is not formalised' from the sentence on identifying tau from the A-polynomial (moved to .ts); this re-review restores the scope in mathematical words: 'is computational and is not part of the proposition'. Items 1-5 and the proof (lines 1-30) are unchanged; they involve only kappa = sqrt3/4 and Vol(4_1), matching QOU.Knot.FigureEightComplexVolume.imV41 (lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume.lean). Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "b6a9f46c74d5",
+          "ts": "2d40e9a27ed7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14493",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T00:07:29.867Z",
+        "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
+        "evidence": "Only change: the link on 'the quartic coefficient' is removed, words kept; the sentence still says items 3 and 4 concern the leading form only. Statement items unchanged.",
+        "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
       }
     ]
   },
-  "updated_at": "2026-12-14T21:14:36.354Z"
+  "updated_at": "2026-12-15T00:07:29.867Z"
 }
