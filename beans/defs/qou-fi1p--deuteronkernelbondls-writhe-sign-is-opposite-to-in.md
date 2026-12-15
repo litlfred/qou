@@ -115,3 +115,6 @@ Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — held (owner tap "A. Hold it, move on to sl3", 16:35Z)
+The sign of bondL (DeuteronTwoBodyKernel.lean:209) vs the +1/2 power of InterfaceScalar is not fixed now: both carriers rest on the superseded pp/nn letter assignment (γγ / V(2)³ ruling 2026-12-14). Resume once the bond-letter rewrite lands; flipping today would break bondL_strictMono on a superseded assignment.
