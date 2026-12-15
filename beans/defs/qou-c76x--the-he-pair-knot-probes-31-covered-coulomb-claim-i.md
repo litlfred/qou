@@ -1,5 +1,6 @@
 ---
 # qou-c76x
+$schema: bean/1.0.0
 title: 'The ³He pair-knot probe''s ''31% covered'' Coulomb claim is stale: upstream coverage is now 5.91%'
 status: todo
 type: bug
