@@ -3,7 +3,7 @@ from mpmath import mp, mpf, cos, pi, log, clsin, nstr, sqrt
 
 from qou_substrate.precision import COMPUTE_DPS
 
-mp.workdps(COMPUTE_DPS).__enter__()  # project precision; holds for the whole run
+mp.dps = max(mp.dps, COMPUTE_DPS)  # project precision; holds for the whole run
 
 
 def kashaev(n):
