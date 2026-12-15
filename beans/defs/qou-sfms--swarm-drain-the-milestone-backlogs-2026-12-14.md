@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-14T23:57:02Z
+updated_at: 2026-12-15T00:07:03Z
 parent: qou-swrm
 ---
 
@@ -64,3 +64,5 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 
 - 2026-12-15 00:30Z batch E (thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgE5TdKRdvftBerw3txAmnvW): 54 todo at start. Completed 8 with evidence (wb9b, 4r7y, nt08, d2cu, 8ont, lwoj, 38vi, nt10); scrapped 0; progress notes on kpja, djv9; ewqp in-progress. PR #14492 (half-power ratchet, tooling) handed to the merge steward at f663347bf. Cards pending: 0. Now: qou-sprt exact certificate.
 - 2026-12-15 manager took option A on cards W and C (no owner card needed; L routed to batch B). W: PR #14494 (issue #14491) adds the tautological-assertion ratchet (blocking at 38) and runs the vacuous-green audit (advisory; 65 new) from precision-gates; qou-26f2, qou-srvu claimed; re-runs held until the ACCURACY rebuild lands. C: 42 re-checked at main bef0c2941d, 2 closed on evidence (qou-67v7, qou-vjyz); short list at /mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/theme-C-short-list.md (9 real and unstarted, 1 overtaken in part needing a view (qou-6q4e :val), 20 still owner-gated, 9 tracker/platform).
+
+- 2026-12-15 00:08Z heartbeat: open beans 2507 → 2381 (−126). No-milestone 576 → 137 (filed by C). A 27 closed + bond-letter ruling PR; C 57 closed, 9 scrapped, PR #14489; D PRs #14483, #14494; E 8 closed, PR #14492; B sl3 faithfulness (owner-approved) in progress; carriers thread running.
