@@ -29,7 +29,7 @@
     "young-symmetrizer",
     "on-shell"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.three_parameters_wedderburn",
+  "leanRef": "qou:QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring",
   "text": "three-parameters-wedderburn.md",
   "provenance": "authored"
 }

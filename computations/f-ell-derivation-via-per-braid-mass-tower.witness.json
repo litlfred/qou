@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T18:25:24.561873+00:00",
-  "commitSha": "9b7e8d1a2993fb8b6e6dd327bc89d9854e01106c",
+  "computedAt": "2026-12-15T13:19:32.376719+00:00",
+  "commitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 101,
+  "durationMs": 108,
   "computation": "f-ell-derivation-via-per-braid-mass-tower",
   "scriptFile": "f_ell_derivation_via_per_braid_mass_tower.py",
-  "scriptHash": "fb8fb24f1805",
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptHash": "095e71416080",
+  "scriptCommitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,36 +42,36 @@
     "purpose": "Test whether per-braid mass tower alone (no SUPERSEDED ρ_q) gives correct lepton mass ratios"
   },
   "constants": {
-    "q_0": "1.10997859564273904668179512938000175270006556102901155037235",
-    "h": "0.209060322150316746630800261501919885980137169225879101743756",
-    "z_markov": "0.612688050638272415220888927646110664831964631360779672361904",
-    "hbar_q_sq": "0.00981718852772242543775020243251766665605420059457020080229582",
-    "cal2_target_codata": "206.768282700000000000000000000000000000000000000000022363848"
+    "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "h": "0.209060298795639315430846213129674943859757495263024555381696",
+    "z_markov": "0.612688037146465251595829863945899248026308391545064759724287",
+    "hbar_q_sq": "0.00981718645427507381056905717956425288904928457539794617042749",
+    "cal2_target_codata": "206.7682827"
   },
   "electron": {
     "braid": "σ_1³ trefoil (1 generator)",
     "V_e": "0.594",
-    "m_electron_dimensionless": "1.11767535119319221775592149761880088990361254408164307336008",
-    "li2q_neg_Ve": "-0.523675351193192217755921497618800889903612544081643073360081"
+    "m_electron_dimensionless": "1.11767535113255127272964712824550769097036968524343049455393",
+    "li2q_neg_Ve": "-0.523675351132551272729647128245507690970369685243430494553931"
   },
   "muon_scenario_A_figure_eight": {
     "braid": "4_1 figure-eight (canonical paper; using proton V̂_i as crude proxy)",
     "V_0": "0.989",
     "V_1": "0.971",
     "V_01_product": "0.960319",
-    "m_muon_dimensionless": "2.87713814378638482160604428561998960363682220061699806154389",
-    "ratio_m_mu_over_m_e": "2.57421633277932623861979668221692243800138477893945732459974",
-    "codata_ratio": "206.768282700000000000000000000000000000000000000000022363848",
-    "relative_error_percent": -98.75502359493198,
+    "m_muon_dimensionless": "2.87713813033831372480122544844928265376725485075722833505924",
+    "ratio_m_mu_over_m_e": "2.57421632088681364789823354114179778048673637772310892965306",
+    "codata_ratio": "206.7682827",
+    "relative_error_percent": -98.7550236006836,
     "caveat": "V̂_0=0.989, V̂_1=0.971 are PROTON-specific values from mass-endomorphism-tower.md line 362-363. Using them for muon is a CRUDE TEST; the framework does not publish muon-specific V̂_i."
   },
   "cross_check_proton": {
-    "ratio_m_p_over_m_e_computed": "2.57421633277932623861979668221692243800138477893945732459974",
+    "ratio_m_p_over_m_e_computed": "2.57421632088681364789823354114179778048673637772310892965306",
     "codata_m_p_over_m_e": "1836.15",
     "paper_reports": "1870 (1.8% error) per mass-endomorphism-tower.md line 384"
   },
   "verdict": "FAR — >50% from CODATA; per-braid mass tower with PROTON V̂_i values DOES NOT give muon mass. Either V̂_i are muon-specific (unpublished) or the per-braid mass tower needs different inputs for leptons.",
-  "timestamp": "2026-12-11T18:25:24+00:00",
-  "q0Anchor": "muon",
-  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
+  "timestamp": "2026-12-15T13:19:32+00:00",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

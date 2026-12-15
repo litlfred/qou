@@ -1,6 +1,7 @@
 """All-strand tower level weights at finite orders. Preregistration: PREREGISTRATION-tower-allstrands.md (cb3ad4d62).
 mpmath at set_compute_dps(); proton pin. F_need: comparison only (audit 2026-12-08)."""
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import pathlib
 import sys
 
@@ -77,4 +78,4 @@ out = {"x": mp.nstr(x0, 12), "T_need_over_wired": mp.nstr(F_need, 10), "w1_neede
 for r in rows:
     print(r["reading"].ljust(24), str(r["N"]).ljust(4), r["w1"].ljust(10), r["T_over_wired"].ljust(13), r["cell_vs_target_pct"])
 print("hits", hits, "decoy", out["decoy_hit_rate"], "n", len(rows))
-(HERE / "result_tower_allstrands.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "result_tower_allstrands.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
