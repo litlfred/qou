@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-16T01:38:59Z
-updated_at: 2026-11-29T10:25:15Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-v2om
 ---
 
@@ -32,3 +32,6 @@ Was in-progress with no bean update since 2026-09-16 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+`lean/HeckeTemperleyLieb/BranchingPushforwardMultiplicativity.lean` is on main, with 10 theorems and no sorry token. I could not compile it here, because the `TwistedFrobeniusHopf` package is not on this lean-direct path, so it is unverified. The bean's second and third parts (the entangled deviation determines the binding; the substrate-phase recursion class) are not formalised.

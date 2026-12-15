@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T22:56:20Z
-updated_at: 2026-11-29T10:23:21Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-v2om
 ---
 
@@ -63,3 +63,6 @@ Related: `qou-ai7v` (the q-Gaussian tier, same argument, also unchanged),
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+The disproved sign gate is code, not a Lean statement. Changing it touches a producer under the ACCURACY hold, so it waits for that rebuild.

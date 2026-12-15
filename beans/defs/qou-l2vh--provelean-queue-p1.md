@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:22:22Z
-updated_at: 2026-11-22T21:54:30Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-10v9
 ---
 
@@ -23,3 +23,6 @@ Groups the machine-generated 'PROVE(lean) queue' beans for P1 (owner decision 4,
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+Grouping bean: 5 children completed, 7 scrapped, 1 still todo. Stays open for that one.

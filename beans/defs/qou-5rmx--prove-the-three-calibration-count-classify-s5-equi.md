@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T20:22:51Z
-updated_at: 2026-11-29T16:44:58Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-2002
 ---
 
@@ -16,3 +16,6 @@ Thread 'Prove the three-calibration count' (2026-11-28). Restates conj:calibrati
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+`MathlibExt/RepresentationTheory/SymFiveStandard.lean` gives the S5 standard representation's commutant and invariant form. The classification of S5-equivariant polarised Hodge structures on 2W is not in Lean. Stays open.

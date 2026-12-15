@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-11-29T23:15:00Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-qdpz
 ---
 
@@ -16,3 +16,6 @@ Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map
 
 ## Done when
 Closed forms derived in Lean and the threshold theorem proved.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+Partial. `QOU/MassTheory/HeckePairTraces.lean` proves explicit rational thresholds for some Hecke pair characters. The H6 closed forms from a seminormal trace, and the q>1.107135 / q>1.104128 thresholds, are not in Lean.
