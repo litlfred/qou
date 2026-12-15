@@ -4,8 +4,10 @@
 The model (the effective Hamiltonian of the exploratory probes, preregistered there):
   H_w = -(d/dR) c(R) (d/dR) + U(R) + dU(R) + N(N+1) c_perp(R) / R^2,
   c = 1/(2mu) - W_par/mu^2,  c_perp = 1/(2mu) - W_perp/(mu^2 R^2),  dU = E_ad + E_MV + E_D,
-with the corrections switched on over the C3 window [3/5, 61/10] (outside it H_w is the BO operator;
-the vibrational states v <= 2 have negligible weight there, but that statement is not certified).
+with the corrections switched on over [1, 61/10] (outside it H_w is the BO operator; the vibrational
+states v <= 2 have negligible weight there, but that statement is not certified). Below R = 1 the
+one-shot cell gap certificate of C5.4b does not close (the 2s/3d sigma_g pair crowds the window), so
+the corrections are not certified there.
 Inputs, all proved: the C2 envelope U_lo <= U <= U_hi, and per C2 grid cell the C5.4b enclosures of dU,
 W_par and W_perp/R^2 (c54/cell-*.jsonl, certify_c54_cell.py).
 
@@ -52,7 +54,13 @@ def load_corr():
     return rows
 
 
+CORR_LO = F(1)                      # corrections switched on over [CORR_LO, 61/10]
+
+
 def lookup(rows, keys, R0, R1):
+    if R1 <= CORR_LO:
+        z = (F(0), F(0))
+        return (R0, R1, z, z, z)
     i = bisect.bisect_right(keys, R0) - 1
     r = rows[i]
     assert r[0] <= R0 and R1 <= r[1], ("no correction data for", R0, R1)
@@ -158,7 +166,7 @@ def upper(N, rows):
 def mass_minorant(rows):
     """Polynomial w~(R) >= W_par,hi on every window cell, and w~ >= 0 on the window: c~ = 1/(2mu) - w~/mu^2."""
     pts = [((r[0] + r[1]) / 2, r[3][1]) for r in rows]
-    nodes = [C3.A_ + (C3.B_ - C3.A_) * F(k, 6) for k in range(7)]
+    nodes = [CORR_LO + (C3.B_ - CORR_LO) * F(k, 6) for k in range(7)]
     vals = []
     for x in nodes:
         near = [w for (m, w) in pts if abs(m - x) <= F(1, 10)]
@@ -178,6 +186,9 @@ def mass_minorant(rows):
         viol = max(viol, r[3][1] - lo_w)
     coef[0] += viol
     rng = poly_range(coef, C3.A_, C3.B_, pieces=200)
+    if rng[0] < 0:                                   # c~ <= 1/(2mu) also where the corrections are off
+        coef[0] -= rng[0]
+        rng = poly_range(coef, C3.A_, C3.B_, pieces=200)
     assert rng[0] >= 0
     return coef, rng[1]
 
