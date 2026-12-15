@@ -89,7 +89,7 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 #: Every registered `q0` this corpus carries, so the test is not a two-way guess.
 PINS = {
