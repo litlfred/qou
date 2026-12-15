@@ -5,6 +5,7 @@ Levels eps = x_{l,k}^2 (hbar^2/2mR^2) + C hbar omega <l.s>, R = lambda_pi A^(1/3
 Model-internal; no measured value enters. Exact series in mpmath; zeros by sign change + bisection.
 """
 import json, sys
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 import mpmath as mp
 HERE = Path(__file__).resolve().parent
@@ -66,5 +67,5 @@ for label, p in (("p_q0^-2", Q0 ** -2), ("p_q0^-1_secondary", Q0 ** -1)):
     hits = sorted({2, 8, 20, 28, 50, 82, 126} & {c for c, _ in top})
     res[label] = {"p": mp.nstr(p, 12), "top10_gaps_particle_number_and_gap_hw": top, "magic_hits": hits,
                   "first_zeros_l0_l1": [[mp.nstr(z, 8) for z in zeros(mp.mpf(l) + mp.mpf(1) / 2, p, 4)] for l in (0, 1)]}
-(HERE / "t15-q-bessel-well.json").write_text(json.dumps(res, indent=1))
-print(json.dumps(res, indent=1))
+(HERE / "t15-q-bessel-well.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
