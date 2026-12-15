@@ -1644,6 +1644,7 @@ import QOU.MassTheory.Backing.WedderburnAsNoncommFourier
 import QOU.MassTheory.Backing.WedderburnWeightCanonical
 import QOU.MassTheory.BalancedCarrierJacobi
 import QOU.MassTheory.BalancedMomentConfluence
+import QOU.MassTheory.BarIsStarOnUnitary
 import QOU.MassTheory.BarParityClusterObstruction
 import QOU.MassTheory.BarParityExclusion
 import QOU.MassTheory.BindingClassicalKernel
