@@ -11,7 +11,7 @@ over `ℚ(q) = RatFunc ℚ` at the generic parameter `q = X`: `X^{2x} ≠ 1` for
 
 So the seminormal operators of every shape, and hence every character value of an element with
 coefficients in `ℚ(q)`, lie in `ℚ(q)`: no square root is needed. This is the statement of
-`conj:knot-indexed-convolution-grid-hoefsmit` (placement depth `0` of the Hoefsmit pairing).
+`prop:knot-indexed-convolution-grid-hoefsmit` (placement depth `0` of the Hoefsmit pairing).
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 -/
