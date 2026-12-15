@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T21:09:18.477Z",
+  "generated": "2026-12-15T20:00:09.347Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -85,9 +85,9 @@
     },
     {
       "slug": "aether-parameter",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "The aether parameter",
       "block": "def:aether-parameter",
       "kind": "definition",
       "lean": "qou:QOU.AetherParameterRing.aether_parameter_ring"
@@ -204,19 +204,19 @@
       "slug": "atom",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope knots",
-      "block": "def:atom-knot",
+      "section": "Atom and isotope words",
+      "block": "def:atom-word",
       "kind": "definition",
-      "lean": "qou:QOU.BraidKnot.AtomKnot"
+      "lean": "qou:QOU.BraidKnot.AtomWord"
     },
     {
-      "slug": "atom-knot",
+      "slug": "atom-word",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope knots",
-      "block": "def:atom-knot",
+      "section": "Atom and isotope words",
+      "block": "def:atom-word",
       "kind": "definition",
-      "lean": "qou:QOU.BraidKnot.AtomKnot"
+      "lean": "qou:QOU.BraidKnot.AtomWord"
     },
     {
       "slug": "atomic-braid",
@@ -252,7 +252,7 @@
       "section": "Markov trace axioms and the bar involution",
       "block": "def:bar-involution",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.BarInvolution"
+      "lean": "qou:QOU.BraidKnot.BarInvolutionDef.BarInvolution"
     },
     {
       "slug": "bare-photon",
@@ -261,7 +261,7 @@
       "section": "Torus-knot generators and the Hecke photon vertex",
       "block": "def:photon",
       "kind": "definition",
-      "lean": "qou:QOU.Photon.photon"
+      "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
     },
     {
       "slug": "benzene-molecular-braid",
@@ -397,6 +397,15 @@
       "block": "rem:glossary-braided-monoidal-category",
       "kind": "remark",
       "lean": null
+    },
+    {
+      "slug": "branch-link",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Atom and isotope words",
+      "block": "def:atom-word",
+      "kind": "definition",
+      "lean": "qou:QOU.BraidKnot.AtomWord"
     },
     {
       "slug": "brane",
@@ -936,7 +945,7 @@
       "section": "Confined Particles, Collision Gaps, and Dirichlet Separation",
       "block": "def:collision-transition",
       "kind": "definition",
-      "lean": "qou:ToricConicOpt.CollisionBarrier.Allowed"
+      "lean": "qou:QOU.Optimization.CollisionBarrier.Allowed"
     },
     {
       "slug": "collision-transition",
@@ -945,7 +954,7 @@
       "section": "Confined Particles, Collision Gaps, and Dirichlet Separation",
       "block": "def:collision-transition",
       "kind": "definition",
-      "lean": "qou:ToricConicOpt.CollisionBarrier.Allowed"
+      "lean": "qou:QOU.Optimization.CollisionBarrier.Allowed"
     },
     {
       "slug": "color-sector-coords",
@@ -1008,7 +1017,7 @@
       "section": "Torus-knot generators and the Hecke photon vertex",
       "block": "def:photon",
       "kind": "definition",
-      "lean": "qou:QOU.Photon.photon"
+      "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
     },
     {
       "slug": "commutative-qou",
@@ -1242,7 +1251,7 @@
       "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
       "block": "def:delta-q-decoration",
       "kind": "definition",
-      "lean": "qou:QOU.QResolvent.delta_q"
+      "lean": "qou:QOU.BraidKnot.delta_q"
     },
     {
       "slug": "demand-profile",
@@ -1728,7 +1737,7 @@
       "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
       "block": "def:fusion-process",
       "kind": "definition",
-      "lean": "qou:QOU.Confinement.Interactions.FusionProcessBlock.Process.isRearrangement"
+      "lean": "qou:QOU.Interactions.FusionProcessBlock.Process.isRearrangement"
     },
     {
       "slug": "gauge-action-groupoid",
@@ -1998,7 +2007,7 @@
       "section": "Glossary of standard terms: polynomials, series and algebras",
       "block": "rem:glossary-hecke-algebra",
       "kind": "remark",
-      "lean": "qou:QOU.GoldmanIwahori.Hecke"
+      "lean": "qou:QOU.SchurWeyl.Hecke"
     },
     {
       "slug": "hecke-curvature-2-cocycle",
@@ -2025,7 +2034,7 @@
       "section": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
       "block": "def:hecke-normal-form",
       "kind": "definition",
-      "lean": "qou:QOU.Braiding.HeckeNormalForm"
+      "lean": "qou:HeckeNormalForm"
     },
     {
       "slug": "helion",
@@ -2142,7 +2151,7 @@
       "section": "Bring's surface from symmetry constraints and algebraic substructure",
       "block": "def:hyperelliptic-quintic",
       "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.zeta5_residue_monodromy.HyperellipticQuintic"
+      "lean": "qou:QOU.HyperellipticQuintic"
     },
     {
       "slug": "ideal",
@@ -2253,13 +2262,13 @@
       "lean": "qou:QOU.StandardModel.Particles.Nucleus"
     },
     {
-      "slug": "isotope-knot",
+      "slug": "isotope-word",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope knots",
-      "block": "def:isotope-knot",
+      "section": "Atom and isotope words",
+      "block": "def:isotope-word",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.IsotopeKnot"
+      "lean": "qou:QOU.BraidsAndKnots.IsotopeWord"
     },
     {
       "slug": "iterated-confinement-layer",
@@ -2601,7 +2610,7 @@
       "section": "Confined Particles, Collision Gaps, and Dirichlet Separation",
       "block": "def:collision-transition",
       "kind": "definition",
-      "lean": "qou:ToricConicOpt.CollisionBarrier.Allowed"
+      "lean": "qou:QOU.Optimization.CollisionBarrier.Allowed"
     },
     {
       "slug": "metric-space",
@@ -3298,9 +3307,9 @@
     },
     {
       "slug": "neutrino-knot",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Fundamental fermions",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Borromean Nucleon Topology and the Aether Flavor-Split Polynomial",
       "block": "def:neutrino-knot",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.neutrinoWord"
@@ -3546,7 +3555,7 @@
       "section": "Torus-knot generators and the Hecke photon vertex",
       "block": "def:photon",
       "kind": "definition",
-      "lean": "qou:QOU.Photon.photon"
+      "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
     },
     {
       "slug": "photon-pair-coefficient-triple",
@@ -3762,7 +3771,7 @@
       "section": "Heisenberg commutator",
       "block": "def:q-deformed-commutator",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator"
+      "lean": "qou:QOU.ArchimedeanUniverse.qDeformedCommutator"
     },
     {
       "slug": "q-dilogarithm",
@@ -3795,7 +3804,7 @@
       "slug": "q-exponential",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "$q$-Exponential and $q$-logarithm",
+      "section": "Linear $q$-transforms: heat, Laplace, Fourier",
       "block": "def:q-exponential",
       "kind": "definition",
       "lean": "qou:QOU.QExponential"
@@ -3843,7 +3852,7 @@
       "section": "$q$-Exponential and $q$-logarithm",
       "block": "def:q-logarithm",
       "kind": "definition",
-      "lean": "qou:QOU.QLogarithm"
+      "lean": "qou:QOU.QLogarithm.inverse"
     },
     {
       "slug": "q-momentum",
@@ -3879,7 +3888,7 @@
       "section": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
       "block": "def:q-pochhammer-partial-product",
       "kind": "definition",
-      "lean": "qou:QPochhammer.partialProduct"
+      "lean": "qou:QOU.QPochhammer.partialProduct"
     },
     {
       "slug": "q-reeb-flow-on-color-coords",
@@ -3924,7 +3933,7 @@
       "section": "Pair production and knot-operator selection",
       "block": "def:Q-value-transition",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.QqValue.value"
+      "lean": "qou:QOU.Archimedean.QqValue.value"
     },
     {
       "slug": "q-yang-mills-levi",
@@ -3984,7 +3993,7 @@
       "slug": "quantum-entropy",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
+      "section": "Surface-integral entropy and temperature",
       "block": "def:quantum-entropy",
       "kind": "definition",
       "lean": "qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp"
@@ -4027,9 +4036,9 @@
     },
     {
       "slug": "quantum-pressure",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
+      "chapter": "fluid-dynamics",
+      "chapterTitle": "Fluid Dynamics of the Brane",
+      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
       "block": "def:quantum-pressure",
       "kind": "definition",
       "lean": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ"
@@ -4056,7 +4065,7 @@
       "slug": "quantum-su2",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding, the Jones--Markov trace and the vertex operator",
+      "section": "Braiding eigenvalues and the aether parameter",
       "block": "def:quantum-su2",
       "kind": "definition",
       "lean": "qou:QOU.QuantumSu2"
@@ -4065,7 +4074,7 @@
       "slug": "quantum-temperature",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
+      "section": "Surface-integral entropy and temperature",
       "block": "def:quantum-temperature",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumTemperature"
@@ -4081,9 +4090,9 @@
     },
     {
       "slug": "quantum-volume",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
+      "chapter": "fluid-dynamics",
+      "chapterTitle": "Fluid Dynamics of the Brane",
+      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
       "block": "def:quantum-volume",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumVolume"
@@ -4152,13 +4161,13 @@
       "lean": null
     },
     {
-      "slug": "recursive-atom-knot-atlas",
+      "slug": "recursive-atom-atlas",
       "chapter": "appendix-knot-periodic-table",
       "chapterTitle": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
-      "section": "Nuclide registry ($Z = 0ldots 118$) and light-atom knot diagrams",
-      "block": "def:recursive-atom-knot-atlas",
+      "section": "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams",
+      "block": "def:recursive-atom-atlas",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.atomKnotAtlas"
+      "lean": "qou:QOU.BraidsAndKnots.atomAtlas"
     },
     {
       "slug": "recursive-brane-tower",
@@ -4752,7 +4761,7 @@
       "section": "Categorical fine-structure and color falsifiability",
       "block": "def:schwinger-measure-unit",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.SchwingerMeasureUnit.density"
+      "lean": "qou:QOU.Archimedean.SchwingerMeasureUnit.density"
     },
     {
       "slug": "sector-labelled-mass",
@@ -4875,7 +4884,7 @@
       "slug": "stable-atom",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope knots",
+      "section": "Atom and isotope words",
       "block": "def:stable-atom",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.StableAtom"
@@ -5190,7 +5199,7 @@
       "slug": "unstable-atom",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope knots",
+      "section": "Atom and isotope words",
       "block": "def:unstable-atom",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.UnstableAtom"
@@ -5391,7 +5400,7 @@
       "section": "Cosimplicial Crossed Groupoid Structure",
       "block": "def:yekutieli-triple",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.CosimplicialCrossedGroupoid.YekutieliTriple"
+      "lean": "qou:QOU.LiftingDescent.YekutieliTriple"
     },
     {
       "slug": "young-diagram",

@@ -615,7 +615,7 @@ import QOU.BraidsAndKnots.InterNucleonChannelColorTube
 import QOU.BraidsAndKnots.InterfaceComposition
 import QOU.BraidsAndKnots.IsospinClassSingleton
 import QOU.BraidsAndKnots.IsospinMurphyOctet
-import QOU.BraidsAndKnots.IsotopeKnot
+import QOU.BraidsAndKnots.IsotopeWord
 import QOU.BraidsAndKnots.KLRAlgebraBasic
 import QOU.BraidsAndKnots.KnotClosureDetection
 import QOU.BraidsAndKnots.KZResidues
@@ -780,7 +780,7 @@ import QOU.BringsSurface.W12SeifertData
 import QOU.BringsSurface.WignerAxiom
 import QOU.BringsSurface.zeta5_residue_monodromy
 import QOU.Chemistry.CoulsonBentRow2Hybridization
-import QOU.Confinement.AtomKnot
+import QOU.Confinement.AtomWord
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Confinement.AtomicityFormInvariance
 import QOU.Confinement.AtomicityFromSelfDuality

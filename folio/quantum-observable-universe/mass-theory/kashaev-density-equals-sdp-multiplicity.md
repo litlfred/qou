@@ -1,7 +1,8 @@
 **(Conditional.)**
 Under the [Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)
-applied to an atomic Hecke element $T_w$ with `Markov closure` knot/link
-$K_w$, the multiplicative density prefactor
+applied to a :refterm[branch link]{#branch-link} $K_w$ of an atomic Hecke element $T_w$
+(the atom word $T_w$ itself has no complement and no volume, so which branch,
+or which mean over branches, enters is part of the conjecture), the multiplicative density prefactor
 $\rho_F \in \mathbb{Z}_{>0}$ in the binding-energy formula
 
 $$
@@ -18,7 +19,7 @@ $$
   \rho_F  \;=\;  \nu_{\mathrm{SDP}}(K_w)
 $$
 
-per [`atom-knot-mass-derivation`](#conj:atom-knot-mass-derivation)
+per [`atom-word-mass-derivation`](#conj:atom-word-mass-derivation)
 §Algorithm step 3 (the joint-tower SDP solve that produces
 $\nu_{\mathrm{SDP}}$ as a non-negative integer multiplicity).
 
@@ -26,7 +27,7 @@ $\nu_{\mathrm{SDP}}$ as a non-negative integer multiplicity).
 
 The identity is exact on the SDP-confirmed
 hyperbolic atoms (per
-[`atom-knot-mass-derivation`](#conj:atom-knot-mass-derivation) line 265):
+[`atom-word-mass-derivation`](#conj:atom-word-mass-derivation) line 265):
 
 | Atom | $K_w$ | $\rho_F$ (legacy) | $\nu_{\mathrm{SDP}}$ |
 |------|-------|-------------------|----------------------|
@@ -123,7 +124,7 @@ binding formula it feeds, and nothing more.
 
 Before the present convention, three distinct quantities used the symbol $\rho$
 in QOU compute and content (per
-[`atom-knot-mass-derivation`](#conj:atom-knot-mass-derivation) §Notation):
+[`atom-word-mass-derivation`](#conj:atom-word-mass-derivation) §Notation):
 
 - $\nu_{\mathrm{SDP}}$ — integer Wedderburn multiplicity (this conjecture)
 - $\rho_K$ — CODATA-fit \cite{codata2022} density per knot
@@ -136,7 +137,7 @@ removing the third unnamed $\rho$.
 
 - the atom assignment of the binding computation, which reads
   $\nu_{\mathrm{SDP}}$ and emits $B_{\mathrm{pred}} = \nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}(K)$
-- [`atom-knot-mass-derivation`](#conj:atom-knot-mass-derivation)
+- [`atom-word-mass-derivation`](#conj:atom-word-mass-derivation)
   §Algorithm step 3 — supplies $\nu_{\mathrm{SDP}}$ via joint-tower SDP
 
 ## What remains open
@@ -163,5 +164,5 @@ removing the third unnamed $\rho$.
 - Underlying Kashaev–Murakami–Murakami volume conjecture:
   [`kashaev-volume-conjecture`](kashaev-volume-conjecture.md)
 - $\nu_{\mathrm{SDP}}$ algorithmic definition:
-  [`atom-knot-mass-derivation`](atom-knot-mass-derivation.md)
+  [`atom-word-mass-derivation`](atom-word-mass-derivation.md)
   §Algorithm step 3

@@ -44,7 +44,7 @@ four rows do not share one:
     ³He Z2N1  n = 3A =  9   w = 4Z = 8
     ⁴He Z2N2  n = 3A = 12   w = 4Z = 8
 
-`n(K) = 3(Z+N)` is the **braid index** of the atom (`atom-knot.md`), i.e. the
+`n(K) = 3(Z+N)` is the **braid index** of the atom (`atom-word.md`), i.e. the
 lowest level of the substrate tower. Under the owner ruling — states are
 Gröbner–Shirshov normal forms and the observable is the trace at the lowest
 level — these canonical words **are** the states, so comparing `w` across

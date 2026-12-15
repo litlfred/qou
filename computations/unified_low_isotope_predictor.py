@@ -429,7 +429,7 @@ def main():
             "in subtractive form. Δm_shell = σ_shell ILP-derived. SINGLE "
             "β-decay calibration throughout."
         )
-        .set_content_block("prop:atom-knot-mass-derivation")
+        .set_content_block("prop:atom-word-mass-derivation")
         # PROVENANCE parameters, recorded EXACTLY (bean `qou-syit`). `Q_0` and
         # `M_E_MEV` are float64 module constants whose exact sources exist
         # (`Q_50_DIGIT_STR`, `experimental_constants._M_E_MEV`), so recording

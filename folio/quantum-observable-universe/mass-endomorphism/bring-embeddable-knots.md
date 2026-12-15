@@ -6,7 +6,7 @@ $$
   \bigl\{ K \,:\, g(K) \;\leq\; 4 \bigr\}.
 $$
 
-By the [generation completeness theorem](#prop:knot-eigenbasis-complete), a finite list of torus-knot generators combined with skein crossing changes generates this class. The recursive atom-knot atlas lists the canonical low-genus representatives.
+By the [generation completeness theorem](#prop:knot-eigenbasis-complete), a finite list of torus-knot generators combined with skein crossing changes generates this class. The recursive atom-word atlas lists the canonical low-genus representatives.
 
 ### Genus stratification and generators
 

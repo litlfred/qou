@@ -828,7 +828,7 @@ def knot_factor(Z, N):
     derivation path. Currently using the product formula for A≤4
     and generic for A≥5.
 
-    Reference: prop:nuclear-knot-classification, prop:confined-knot-binding
+    Reference: prop:nuclear-word-classification, prop:confined-knot-binding
     """
     A = Z + N
     if A <= 1: return 1.0

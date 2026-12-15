@@ -1606,7 +1606,7 @@ $g$ & Canonical knots / links & Braid word & Vol (depth-2 period) \\
 1 & trefoil $3_1 = T(2,3)$ & $\sigma_1^3 \in B_2$ & $0$ (chiral, not hyperbolic) \\
 1 & figure-8 $4_1$ & $(\sigma_1 \sigma_2^{-1})^2 \in B_3$ & $2\,\mathrm{Cl}_2(\pi/3) \approx\allowbreak{} 2.02988$ ✓ \\
 1 & knot $5_2$ & $\sigma_1^2 \sigma_2^{-1} \sigma_1 \sigma_2^{-1} \in B_3$ & $\approx 2.82812\ldots$ (chiral hyperbolic) \\
-2 & proton $\mathcal{B}_3$ & $(\sigma_1 \sigma_2^{-1})^3 \in B_3$ & per the paper's recursive atom-knot atlas (\texttt{.\allowbreak{}.\allowbreak{}/\allowbreak{}appendix-\allowbreak{}knot-\allowbreak{}periodic-\allowbreak{}table/\allowbreak{}recursive-\allowbreak{}atom-\allowbreak{}knot-\allowbreak{}atlas.\allowbreak{}md}) \\
+2 & proton $\mathcal{B}_3$ & $(\sigma_1 \sigma_2^{-1})^3 \in B_3$ & per the paper's recursive atom-word atlas (\texttt{.\allowbreak{}.\allowbreak{}/\allowbreak{}appendix-\allowbreak{}knot-\allowbreak{}periodic-\allowbreak{}table/\allowbreak{}recursive-\allowbreak{}atom-\allowbreak{}knot-\allowbreak{}atlas.\allowbreak{}md}) \\
 2 & knot $6_2$, $6_3$, $\ldots$ & various $\in B_3, B_4$ & $\approx 4.40083, 5.69301, \ldots$ \\
 2 & Borromean rings $L_{6a4}$ & $(\sigma_1 \sigma_2^{-1})^3 \in B_3$ closure & $8 G \approx 7.32772$ \\
 3 & $T(3, 4) = 8_{19}$ & $(\sigma_1 \sigma_2)^4 \in B_3$ & $0$ (torus, not hyperbolic) \\
@@ -2057,7 +2057,7 @@ $T_{3,4}$ & $8_{19}$ & $(\sigma_0\sigma_1\sigma_2)^4 \in B_4$ & Hopf\allowbreak{
 $T_{3,5}$ & $10_{124}$ & $(\sigma_0\sigma_1\sigma_2)^5 \in B_4$ & $\beta$-decay vertex & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
 Borromean & $6^3_2$ ($\mathcal{B}_3$) & $\sigma_0\sigma_1\sigma_2\sigma_0\sigma_1\sigma_2 \in B_4$ & proton, neutron, $^4$He, $\alpha$-scale & \hyperref[prop:binding-scale-catalan]{binding-scale-catalan} \\
 $\beta$-decay operator & $T_\beta$ & $\sigma_0\sigma_1^{-1} \in H_3(q)$ & weak vertex on neutron $\to$ proton & \hyperref[cor:spectral-decomposition-qvalue]{spectral-decomposition-qvalue} \\
-Atomic braid & $T_w(Z,N)$ & $\mathtt{atom\_braid\_word\_3A}(Z,N) \in H_{3A}(q)$ & nucleus binding & \hyperref[prop:atom-knot-mass-derivation]{atom-knot-mass-derivation} \\
+Atomic braid & $T_w(Z,N)$ & $\mathtt{atom\_braid\_word\_3A}(Z,N) \in H_{3A}(q)$ & nucleus binding & \hyperref[prop:atom-word-mass-derivation]{atom-word-mass-derivation} \\
 \bottomrule
 \end{tabular}
 \par
@@ -15364,7 +15364,7 @@ Goncharov's motivic conjecture at $\mathbb{Q}(\zeta_5)$ & Same conjecture at $\m
 \toprule
 Tool & Role in attacking Goncharov at $\mathbb{Q}(\zeta_5)$ \\
 \midrule
-Recursive atom-knot atlas & explicit braid words for $g \leq 4$ knots over Bring-natural shape parameters \\
+Recursive atom-word atlas & explicit braid words for $g \leq 4$ knots over Bring-natural shape parameters \\
 Hecke normal form (Gröbner–Shirshov) & canonical reduction; equality of NF $\Leftrightarrow$ equality in $H_n(q)$ \\
 Markov trace pinning & unique trace; equality of Markov traces $\Leftrightarrow$ Jones-coincident pair \\
 GB stratification (depth grading) & filters Hecke centre by max-hook; depth-$k$ projector $\mathrm{proj}_{Z^{(k)}(A)}$ extracts depth-$k$ component \\
@@ -15756,7 +15756,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:antineutrino-knot]{def} & Antineutrino as mirror unknot $T_{1,0}^{\sigma}$ & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}Antineutrino} \\
 \hyperref[def:arc-space]{def} & Arc space $\mathcal{L}(X)$ of the brane tower & Ch 4 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}LiftingDescent.\allowbreak{}ArcSpace} \\
 \hyperref[def:archimedean-realization-functor]{def} & Archimedean realization functor $\mathcal{R}_{\mathrm{top}}$ & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidsKnots.\allowbreak{}ArchimedeanRealizationFunctor} \\
-\hyperref[def:atom-knot]{def} & Atom as a knot via Gröbner normal form & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}AtomKnot} \\
+\hyperref[def:atom-word]{def} & Atom as a knot via Gröbner normal form & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}AtomWord} \\
 \hyperref[def:atomic-braid]{def} & Atomic braid $H_{A+Z}(q)$ & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}AtomicBraid.\allowbreak{}NeutralAtom} \\
 \hyperref[def:benzene-molecular-braid]{def} & Benzene $C_6H_6$ as a molecular braid & Ch 14 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Molecular.\allowbreak{}BenzeneBraid} \\
 \hyperref[def:beta-decay-skein]{def} & Beta decay as a Skein crossing change on the Gröbner normal form & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}BetaDecaySkein} \\
@@ -15833,7 +15833,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:information-theoretic-time]{def} & Information-Theoretic Time & Ch 18 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}informationTheoreticTime} \\
 \hyperref[def:poisson-object]{def} & Internal Poisson object & Ch 1 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}PoissonObject} \\
 \hyperref[def:involutive-structure]{def} & Involutive structure ($\ast$-structure) & Ch 1 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}InvolutiveStructure} \\
-\hyperref[def:isotope-knot]{def} & Isotope as a knot variant of fixed proton block & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}IsotopeKnot} \\
+\hyperref[def:isotope-word]{def} & Isotope as a knot variant of fixed proton block & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}IsotopeWord} \\
 \hyperref[def:bundle-isotopy-equivalence]{def} & Isotopy equivalence of bundle initial conditions & Ch 19 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BundleIsotopyEquiv} \\
 \hyperref[def:jet-horizon]{def} & Jet horizon (degree-$0$ vanishing locus) & Ch 18 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}JetHorizon} \\
 \hyperref[def:knot-operator-energy]{def} & Knot operator energy (LP-dual shadow price) & Ch 9 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}KnotOperatorEnergy} \\
@@ -16107,7 +16107,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:descent-eigenspaces]{prop} & Eigenspaces of the descent involution & Ch 4 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Torsion.\allowbreak{}idempotent\_\allowbreak{}direct\_\allowbreak{}sum\_\allowbreak{}decomposition} \\
 \hyperref[prop:em-coupling-projection]{prop} & Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}isEmCoupling\_\allowbreak{}iff} \\
 \hyperref[prop:jucys-murphy-central-elements-qou]{prop} & Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}JucysMurphyCentralElementsQOU} \\
-\hyperref[prop:atom-knot-mass-derivation]{prop} & End-to-end derivation of atomic binding energies $B =\allowbreak{} \nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(\widehat{T_w})$ from the categorical action & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}atom\_\allowbreak{}knot\_\allowbreak{}mass\_\allowbreak{}derivation} \\
+\hyperref[prop:atom-word-mass-derivation]{prop} & End-to-end derivation of atomic binding energies $B =\allowbreak{} \nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(\widehat{T_w})$ from the categorical action & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}atom\_\allowbreak{}knot\_\allowbreak{}mass\_\allowbreak{}derivation} \\
 \hyperref[prop:borromean-hopf-energy-crossover]{prop} & Energy crossover between Borromean and Hopf-diquark phases & Ch 13 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}borromean\_\allowbreak{}hopf\_\allowbreak{}energy\_\allowbreak{}crossover} \\
 \hyperref[prop:eos-borromean-cfl]{prop} & Equation of state: Borromean hadronic matter vs CFL quark matter & Ch 13 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}eos\_\allowbreak{}borromean\_\allowbreak{}cfl} \\
 \hyperref[prop:branching-qvalue-factorization]{prop} & Exact factorization of the branching Q-value & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}ParticleInteractions.\allowbreak{}branching\_\allowbreak{}qvalue\_\allowbreak{}factorization} \\
@@ -16126,7 +16126,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:q-exponential-exists]{prop} & Existence of the $q$-exponential grouplike & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}QExponential.\allowbreak{}exists\_\allowbreak{}in\_\allowbreak{}shuffle\_\allowbreak{}hopf} \\
 \hyperref[prop:q-logarithm-exists]{prop} & Existence of the $q$-logarithm primitive & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}QLogarithm.\allowbreak{}exists\_\allowbreak{}in\_\allowbreak{}shuffle\_\allowbreak{}hopf} \\
 \hyperref[prop:q-resolvent-exists]{prop} & Existence of the $q$-resolvent & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}QResolvent.\allowbreak{}exists} \\
-\hyperref[prop:atom-knot-exists]{prop} & Existence of the atom-knot for any (Z, N) & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}AtomKnot.\allowbreak{}exists} \\
+\hyperref[prop:atom-word-exists]{prop} & Existence of the atom-word for any (Z, N) & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}AtomWord.\allowbreak{}exists} \\
 \hyperref[prop:categorical-q-connection-exists]{prop} & Existence of the categorical $q$-connection & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}CategoricalQConnection.\allowbreak{}exists} \\
 \hyperref[prop:categorical-q-ext-deriv-exists]{prop} & Existence of the categorical $q$-exterior derivative & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}CategoricalQExtDeriv.\allowbreak{}exists} \\
 \hyperref[prop:categorical-action-exists]{prop} & Existence of the categorical action & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}CategoricalAction.\allowbreak{}exists} \\
@@ -16194,7 +16194,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:integer-stability]{prop} & Integer stability: the valley of stability as a Diophantine constraint & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}integer\_\allowbreak{}stability} \\
 \hyperref[prop:skew-poisson-integration]{prop} & Integration of skewed-Poisson structures & Ch 3 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}skew\_\allowbreak{}poisson\_\allowbreak{}integration} \\
 \hyperref[prop:interface-knot-markov-z]{prop} & Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}interface\_\allowbreak{}knot\_\allowbreak{}markov\_\allowbreak{}z} \\
-\hyperref[prop:isotope-knot-equivalence]{prop} & Isotope relation is an equivalence & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}IsotopeKnot.\allowbreak{}equivalence} \\
+\hyperref[prop:isotope-word-equivalence]{prop} & Isotope relation is an equivalence & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}IsotopeWord.\allowbreak{}equivalence} \\
 \hyperref[prop:hecke-baer-star-generic]{prop} & Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$ & Ch 7 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}HeckeBaerStarGeneric.\allowbreak{}hecke\_\allowbreak{}baer\_\allowbreak{}star\_\allowbreak{}generic} \\
 \hyperref[prop:q-jacobiator]{prop} & Jacobiator of the q-Lie bracket & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}q\_\allowbreak{}jacobiator} \\
 \hyperref[prop:categorical-jet-prolongation]{prop} & Jet prolongation & Ch 4 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}categorical\_\allowbreak{}jet\_\allowbreak{}prolongation} \\
@@ -16244,7 +16244,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:tower-binding-energy]{prop} & Nuclear binding energy from the $3$-channel brane tower & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}ParticleInteractions.\allowbreak{}towerBinding} \\
 \hyperref[prop:generator-volume-decomposition]{prop} & Nuclear energy as a sum of generator volumes via Chebyshev recurrence & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}generator\_\allowbreak{}volume\_\allowbreak{}decomposition} \\
 \hyperref[prop:quantum-dilogarithm-volume]{prop} & Nuclear energy from the quantum dilogarithm of the Markov trace & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}quantum\_\allowbreak{}dilogarithm\_\allowbreak{}volume} \\
-\hyperref[prop:nuclear-knot-classification]{prop} & Nuclear knot classification: braid closure type determines binding scale & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}nuclear\_\allowbreak{}knot\_\allowbreak{}classification} \\
+\hyperref[prop:nuclear-word-classification]{prop} & Nuclear word classification: braid closure type determines binding scale & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}nuclear\_\allowbreak{}knot\_\allowbreak{}classification} \\
 \hyperref[prop:nuclear-spin-parity]{prop} & Nuclear spin is integral for even $A$ and half-integral for odd $A$ & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}nuclear\_\allowbreak{}spin\_\allowbreak{}parity} \\
 \hyperref[conj:four-term-pair-nucleon]{conj} & Nucleon derivation from 4-term photon pair production & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}ParticleInteractions.\allowbreak{}four\_\allowbreak{}term\_\allowbreak{}pair\_\allowbreak{}nucleon} \\
 \hyperref[prop:nucleon-ordering-factorization]{prop} & Nucleon-level ordering factorization via jet-descended confinement & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Interactions.\allowbreak{}nucleon\_\allowbreak{}ordering\_\allowbreak{}factorization} \\
@@ -16283,7 +16283,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:quantum-ideal-gas-law]{prop} & Quantum ideal gas law & Ch 18 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Information.\allowbreak{}IdealKnotGas} \\
 \hyperref[prop:ramified-disc-fusion]{prop} & Ramified-disc fusion at the foundry boundary & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidsKnots.\allowbreak{}RamifiedDiscFusion} \\
 \hyperref[prop:y-lambda-recipe-from-partition]{prop} & Recipe: $\lambda \mapsto y_\lambda(q)$ — explicit q-rational construction in $\sqrt q$ & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidsAndKnots.\allowbreak{}y\_\allowbreak{}lambda\_\allowbreak{}recipe\_\allowbreak{}from\_\allowbreak{}partition} \\
-\hyperref[prop:recursive-atom-knot-atlas]{prop} & Recursive atom-knot atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures & Knot-Periodic Table of the Elements & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidsAndKnots.\allowbreak{}recursive\_\allowbreak{}atom\_\allowbreak{}knot\_\allowbreak{}atlas} \\
+\hyperref[prop:recursive-atom-atlas]{prop} & Recursive atom-word atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures & Knot-Periodic Table of the Elements & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidsAndKnots.\allowbreak{}recursive\_\allowbreak{}atom\_\allowbreak{}knot\_\allowbreak{}atlas} \\
 \hyperref[prop:reeb-bundle-complement-equals-volume]{prop} & Reeb-bundle complement is the JSJ-graded volume sum (Reeb-bundle face of mass-volume) & Ch 10 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidsKnots.\allowbreak{}ReebBundleComplementEqualsVolume} \\
 \hyperref[prop:q-gaussian-solves-q-heat]{prop} & Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean) & Ch 18 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}qGaussianSolvesQHeat} \\
 \hyperref[prop:reidemeister-action-table]{prop} & Reidemeister moves on the categorical action: complete accounting & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Archimedean.\allowbreak{}reidemeister\_\allowbreak{}action\_\allowbreak{}table} \\
@@ -16372,7 +16372,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:q-exponential-unique]{prop} & Uniqueness of the $q$-exponential grouplike & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}QExponential.\allowbreak{}unique} \\
 \hyperref[prop:q-logarithm-unique]{prop} & Uniqueness of the $q$-logarithm primitive & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}QLogarithm.\allowbreak{}unique} \\
 \hyperref[prop:q-resolvent-unique]{prop} & Uniqueness of the $q$-resolvent & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}QResolvent.\allowbreak{}unique} \\
-\hyperref[prop:atom-knot-unique]{prop} & Uniqueness of the atom-knot up to Markov equivalence & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}AtomKnot.\allowbreak{}unique} \\
+\hyperref[prop:atom-word-unique]{prop} & Uniqueness of the atom-word up to Markov equivalence & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}BraidKnot.\allowbreak{}AtomWord.\allowbreak{}unique} \\
 \hyperref[prop:categorical-q-connection-unique]{prop} & Uniqueness of the categorical $q$-connection & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}CategoricalQConnection.\allowbreak{}unique} \\
 \hyperref[prop:categorical-q-ext-deriv-unique]{prop} & Uniqueness of the categorical $q$-exterior derivative & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}CategoricalQExtDeriv.\allowbreak{}unique} \\
 \hyperref[prop:categorical-action-unique]{prop} & Uniqueness of the categorical action (given $\Phi$) & Ch 2 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}CategoricalAction.\allowbreak{}unique} \\

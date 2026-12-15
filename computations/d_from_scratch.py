@@ -222,7 +222,7 @@ def main():
             "subtracted from a convention-C Habiro trace). NO Vol_hyp, NO BW "
             "(invalid at A=2), NO census."
         )
-        .set_content_block("prop:atom-knot-mass-derivation")
+        .set_content_block("prop:atom-word-mass-derivation")
         .add_parameter("q_0_mpf50", mp.nstr(Q0, 50))
         .add_parameter("m_e_MeV", M_E_MEV)
         .add_parameter("Q_beta_n_MeV", Q_NEUTRON_MEV)

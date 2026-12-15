@@ -8,7 +8,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:nuclear-knot-classification",
+    "conj:nuclear-word-classification",
     "rem:fibre-functor-rigidity",
     "conj:confinement-frobenius-reciprocity",
     "def:q-casimir",
