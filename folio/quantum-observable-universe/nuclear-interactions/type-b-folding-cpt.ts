@@ -10,12 +10,11 @@ export default conjecture({
   },
   uses: [
     "prop:type-b-folding-half-twist",
-    "conj:cpt-d6-d7-d8-closure",
+    "prop:cpt-d6-d7-d8-closure",
     "conj:c-from-color-flavor-swap",
-    "conj:p-from-braid-mirror",
+    "prop:p-from-braid-mirror",
     "prop:t-from-trace-cyclicity",
     "rem:breit-wheeler-vertex",
-    "conj:symmetric-crystal-pair-production",
   ],
   cites: [
     "kashiwara1991",

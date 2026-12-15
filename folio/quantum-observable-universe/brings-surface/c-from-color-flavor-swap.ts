@@ -13,7 +13,7 @@ export default conjecture({
         "when this block was rewritten from a branch work plan into a paper " +
         "section: this is D6 of the duality tracker (`docs/duality-tracker.md` " +
         "§1, and §2 Cluster A for the D5 -> D6 + D7 + D8 CPT decomposition); " +
-        "D7 = `conj:p-from-braid-mirror`, D8 = `prop:t-from-trace-cyclicity` " +
+        "D7 = `prop:p-from-braid-mirror`, D8 = `prop:t-from-trace-cyclicity` " +
         "-- both now authored. Type-B folding for chirality/CPT is D22 " +
         "(AGENTS.md §7b, `conj:type-b-folding-cpt`). Upstream " +
         "`conj:inter-nucleon-channel-color-tube` landed in PR #1111; its own " +
@@ -25,7 +25,7 @@ export default conjecture({
     },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): [CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure](#conj:cpt-orbit-closure-density) describes the **composite** CPT action." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): of [CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure](#conj:cpt-orbit-closure-density)" },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - [CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure](#conj:cpt-orbit-closure-density) becomes a corollary of $\\mathrm{CPT} = C \\cdot P \\cdot T$ once the charge-conjugation, parity and time-reversal components close jointly—the content of [CPT closure: charge conjugation, parity and time reversal jointly preserve the Markov trace](#conj:cpt-d6-d7-d8-closure)." },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - [CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure](#conj:cpt-orbit-closure-density) becomes a corollary of $\\mathrm{CPT} = C \\cdot P \\cdot T$ once the charge-conjugation, parity and time-reversal components close jointly—the content of [CPT closure: charge conjugation, parity and time reversal jointly preserve the Markov trace](#prop:cpt-d6-d7-d8-closure)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - Type-B folding for chirality and CPT ([Type-B Cartan folding realises CPT via symmetric-crystal $\\mathbb{Z}/2$ fixed points](#conj:type-b-folding-cpt)) is the symmetric-crystal analogue of this conjecture. Folding the $\\mathfrak{sl}_n$ Cartan datum to Type B realises C as a symmetric-crystal structure." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - [CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure](#conj:cpt-orbit-closure-density)—the CPT composite" },
   ],
@@ -37,7 +37,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:cpt-d6-d7-d8-closure",
+    "prop:cpt-d6-d7-d8-closure",
     "conj:inter-nucleon-channel-color-tube",
     "conj:cpt-orbit-closure-density",
     "def:bar-involution",
