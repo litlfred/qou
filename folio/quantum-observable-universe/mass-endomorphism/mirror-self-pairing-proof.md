@@ -6,6 +6,6 @@
 
 **Step 3: the Markov property.** $\tau(\sigma_1^{-1}\sigma_2) = z\,\tau(\sigma_1^{-1}) = z\,\tau(\sigma_1 - h) = z(z - h)$.
 
-**Step 4: the block $[2,1]$.** Write the two generators on this block as $2 \times 2$ matrices with eigenvalues $q$ and $-q^{-1}$: the reduced Burau matrices rescaled by $-q^{-1}$. Multiplying out $\sigma_1\sigma_2^{-1}\sigma_1^{-1}\sigma_2$ and taking the trace gives $-1 - h^2$, once $qq^{-1} = 1$ is used. With $[3]_q = q^2 + 1 + q^{-2}$ this equals $2 - [3]_q$. $\square$
+**Step 4: the block $[2,1]$.** Write the two generators on this block as $2 \times 2$ matrices with eigenvalues $q$ and $-q^{-1}$: the reduced Burau matrices rescaled by $-q^{-1}$. Multiplying out $\sigma_1\sigma_2^{-1}\sigma_1^{-1}\sigma_2$ and taking the trace gives $-1 - h^2$, once $qq^{-1} = 1$ is used. Since $h^2 = q^2 - 2 + q^{-2}$ and $[3]_q = q^2 + 1 + q^{-2}$, this is the same as $2 - [3]_q$. $\square$
 
 No division is used: the inverses are $\sigma_i - h$, and the coefficients stay in $\mathbb{Z}[q, q^{-1}]$.

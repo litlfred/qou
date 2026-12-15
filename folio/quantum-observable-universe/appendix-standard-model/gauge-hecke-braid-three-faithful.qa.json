@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-15T17:32:54.863Z",
         "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
         "notes": "Independent cold review (separate agent from the author): heckeBraidThree_injective states B3 -> H3(q)^x over Z[q,q^-1], sigma_i -> sigma_i, injective; Hecke is the genuine RingQuot. Steps 1-4 match rho1_hecke/T_eq_one, ev_rho2_hecke, kernelIsDeltaFour, exponentSum_delta_four; matrices and q -> i specialisation re-checked in sympy; Delta^2 = 1 on [2,1] checked. Lean sorry-free, axioms propext/Classical.choice/Quot.sound. No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "6f112262bc00",
+          "ts": "c1a512e53503",
+          "lean": "09d3765e48a4",
+          "lean_statement": "6b1985d4b816"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-braid-pullback-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:12:56.953Z",
+        "reviewed_sha": "78313625257dcc1ff932268770a00e7de6131fb6",
+        "notes": "Re-review after the owner-requested Matrix-to-End refactor (card 17:58Z): [2,1] block = gen0/gen1 in BurauTwoBlockEnd (toMatrix' equals the narrative matrices), specialisation via burauEnd_natural plus lift a+bq -> a+bi, bridge twisted g = i^e(g) burauNeg g; heckeBraidThree_injective unchanged in meaning; chi21_beta_mirror via trace_beta_mirror. No sorry, axioms propext/Classical.choice/Quot.sound (selfPairing_mirror: propext/Quot.sound). Wording fixes applied."
       }
     ]
   },
-  "updated_at": "2026-12-15T17:32:54.863Z"
+  "updated_at": "2026-12-15T18:12:56.953Z"
 }

@@ -8,11 +8,11 @@ $$
   \qquad
   \sigma_2 \mapsto \begin{pmatrix} -q^{-1} & 0 \\ -q & q \end{pmatrix}
 $$
-satisfy $M^2 = hM + 1$ and the braid relation, so they define $\rho_2 \colon H_3(q) \to M_2(\mathbb{Z}[q, q^{-1}])$. They are the reduced Burau matrices \cite{birman1974} at $t = q^2$, multiplied by $-q^{-1}$ so that their eigenvalues are the Hecke eigenvalues $q$ and $-q^{-1}$.
+written in the standard basis of $\mathbb{Z}[q, q^{-1}]^2$, satisfy $M^2 = hM + 1$ and the braid relation, so they define $\rho_2 \colon H_3(q) \to \mathrm{End}(\mathbb{Z}[q, q^{-1}]^2)$. They are the reduced Burau matrices \cite{birman1974} at $t = q^2$, multiplied by $-q^{-1}$ so that their eigenvalues are the Hecke eigenvalues $q$ and $-q^{-1}$.
 
 **Step 2: the one-dimensional block reads the exponent sum.** Each generator goes to $q$ under $\rho_1$, so a braid $g$ goes to $q^{e(g)}$. If $g \mapsto 1$ in $H_3(q)$ then $q^{e(g)} = 1$ in $\mathbb{Z}[q, q^{-1}]$, and since the monomials $q^k$ are distinct, $e(g) = 0$.
 
-**Step 3: specialise the two-dimensional block at $q = i$.** The ring map $\mathbb{Z}[q, q^{-1}] \to \mathbb{Z}[i]$ with $q \mapsto i$ sends $-q^{-1}$ to $i$ and $-q$ to $-i$, so the two matrices become
+**Step 3: specialise the two-dimensional block at $q = i$.** Applying the ring map $\mathbb{Z}[q, q^{-1}] \to \mathbb{Z}[i]$, $q \mapsto i$, entrywise commutes with $\rho_2$, and every vector over $\mathbb{Z}[i]$ lifts back ($a + bi$ comes from $a + bq$), so a braid acting trivially over $\mathbb{Z}[q, q^{-1}]$ also acts trivially over $\mathbb{Z}[i]$. The map sends $-q^{-1}$ to $i$ and $-q$ to $-i$, so the two matrices become
 $$
   i \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad i \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}.
 $$

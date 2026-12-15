@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
-import QOU.MassTheory.BraidThreeSL2ZKernel
+import QOU.StandardModel.BurauTwoBlockEnd
+import QOU.StandardModel.BurauTwoBlockMatrixBridge
 
 /-!
 # `B₃ → H₃(q)ˣ` is injective at generic `q`
@@ -16,21 +16,21 @@ is the case `n = 3` of `conj:gauge-hecke-realization`, read through the canonica
 
 `H₃(q)` has two representations that together see every braid.
 
-* `rho1 : H₃(q) → L`, `σᵢ ↦ q` (the trivial block). A braid `g` goes to `q^{e(g)}`, where
+* `rho1 : H₃(q) → L`, `σᵢ ↦ q` (the block `[3]`). A braid `g` goes to `q^{e(g)}`, where
   `e` is the exponent sum (`rho1_hecke`).
-* `rho2 : H₃(q) → M₂(L)`, the reduced Burau matrices rescaled to the Hecke eigenvalues
-  `q, −q⁻¹`: `σ₀ ↦ [[q, −q⁻¹], [0, −q⁻¹]]`, `σ₁ ↦ [[−q⁻¹, 0], [−q, q]]` (the block `[2, 1]`).
+* `rho2 : H₃(q) → End(L²)`, the block `[2, 1]`: the reduced Burau operators rescaled to the
+  Hecke eigenvalues `q, −q⁻¹` (`BurauTwoBlockEnd`). A braid `g` goes to `burauEnd q g`.
 
-Specialise `q ↦ i` in the Gaussian integers. Then `σ₀ ↦ i·[[1, 1], [0, 1]]` and
-`σ₁ ↦ i·[[1, 0], [−1, 1]]`, which are `i` times the integer Burau matrices at `t = −1`
-(`burauNeg`). So a braid `g` goes to `i^{e(g)} · burauNeg g` (`ev_rho2_hecke`).
+Specialise `q ↦ i` in the Gaussian integers (`burauEnd_natural`). There the block is `i^{e(g)}`
+times the integer Burau matrix at `t = −1` (`burauNeg`), which is the content of the coordinate
+file `BurauTwoBlockMatrixBridge`.
 
-If `g ↦ 1` in `H₃(q)`, then `q^{e(g)} = 1` in `L`, so `e(g) = 0`; hence `burauNeg g = 1`.
-The kernel of `burauNeg` is `⟨Δ⁴⟩` (`kernelIsDeltaFour`), so `g = Δ^{4k}`, and
-`e(Δ^{4k}) = 12k = 0` forces `k = 0`.
+If `g ↦ 1` in `H₃(q)`, then `q^{e(g)} = 1` in `L`, so `e(g) = 0`, and `burauEnd i g = 1`;
+hence `burauNeg g = 1`. The kernel of `burauNeg` is `⟨Δ⁴⟩` (`kernelIsDeltaFour`), so
+`g = Δ^{4k}`, and `e(Δ^{4k}) = 12k = 0` forces `k = 0`.
 
-No field, no order and no numerical value of `q` is used: the coefficients are the ring
-`ℤ[q, q⁻¹]` and the specialisation is a ring map to `ℤ[i]`.
+No field and no numerical value of `q` is used: the coefficients are the ring `ℤ[q, q⁻¹]` and
+the specialisation is a ring map to `ℤ[i]`.
 
 -- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008), §3.3 (Burau),
 --      §4.2 (Hecke algebras)
@@ -42,6 +42,7 @@ set_option autoImplicit false
 namespace QOU.StandardModel.GaugeHeckeBraidThree
 
 open QOU.MathlibExt.Braid QOU.Mass.BorromeanWordForcing LaurentPolynomial
+open QOU.StandardModel.BurauTwoBlockEnd QOU.StandardModel.BurauTwoBlockMatrixBridge
 
 /-- The coefficient ring `ℤ[q, q⁻¹]`. -/
 abbrev L : Type := LaurentPolynomial ℤ
@@ -54,6 +55,11 @@ noncomputable def qi : L := T (-1)
 
 theorem q_mul_qi : q * qi = 1 := by
   rw [q, qi, ← T_add]; norm_num
+
+theorem qi_mul_q : qi * q = 1 := by rw [mul_comm]; exact q_mul_qi
+
+/-- `q` as a unit of `L`. -/
+noncomputable def uq : Lˣ := ⟨q, qi, q_mul_qi, qi_mul_q⟩
 
 /-- `H₃(q)`, on the two generators `σ₀, σ₁`. -/
 abbrev H3 : Type := QOU.SchurWeyl.Hecke L q qi 2
@@ -84,49 +90,22 @@ theorem hecke_σ (i : Fin 2) : hecke (σ i) = heckeGen i :=
 
 /-! ## The two blocks -/
 
-/-- The Hecke-normalised reduced Burau matrices (block `[2, 1]`). -/
-noncomputable def burauQ : Fin 2 → Matrix (Fin 2) (Fin 2) L
-  | 0 => !![q, -qi; 0, -qi]
-  | 1 => !![-qi, 0; -q, q]
-
-theorem qi_mul_q : qi * q = 1 := by rw [mul_comm]; exact q_mul_qi
-
-theorem burauQ_quad (i : Fin 2) :
-    burauQ i * burauQ i = (q - qi) • burauQ i + (q * qi) • 1 := by
-  fin_cases i <;> refine Matrix.ext fun k l => ?_ <;> fin_cases k <;> fin_cases l <;>
-    simp only [burauQ, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply,
-      Matrix.add_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, smul_eq_mul,
-      Fin.isValue, Fin.zero_eta, Fin.mk_one, if_true, if_false, Fin.reduceEq] <;> ring
-
-theorem burauQ_braid :
-    burauQ 0 * burauQ 1 * burauQ 0 = burauQ 1 * burauQ 0 * burauQ 1 := by
-  refine Matrix.ext fun k l => ?_
-  fin_cases k <;> fin_cases l <;>
-    simp only [burauQ, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
-      Fin.isValue, Fin.zero_eta, Fin.mk_one] <;> ring
-
-/-- `rho2 : H₃(q) → M₂(ℤ[q, q⁻¹])`, the block `[2, 1]`. -/
-noncomputable def rho2 : H3 →ₐ[L] Matrix (Fin 2) (Fin 2) L :=
-  QOU.SchurWeyl.Hecke.lift L q qi 2 burauQ burauQ_quad
+/-- `rho2 : H₃(q) → End(L²)`, the block `[2, 1]`. -/
+noncomputable def rho2 : H3 →ₐ[L] Module.End L (Fin 2 → L) :=
+  QOU.SchurWeyl.Hecke.lift L q qi 2 (gen q qi) (gen_quad q qi)
     (fun i hi => by
       have : i = 0 := by ext; have := i.isLt; simp at hi ⊢; omega
-      subst this; simpa using burauQ_braid)
+      subst this; simpa [gen] using gen_braid q qi)
     (fun i j hij => by exfalso; have := i.isLt; omega)
 
 /-- `rho1 : H₃(q) → ℤ[q, q⁻¹]`, `σᵢ ↦ q` (the block `[3]`). -/
 noncomputable def rho1 : H3 →ₐ[L] L :=
   QOU.SchurWeyl.Hecke.lift L q qi 2 (fun _ => q)
-    (fun _ => by
-      simp only [smul_eq_mul, mul_one]; ring)
+    (fun _ => by simp only [smul_eq_mul, mul_one]; ring)
     (fun _ _ => rfl)
     (fun i j hij => by exfalso; have := i.isLt; omega)
 
 /-! ## `rho1` reads the exponent sum -/
-
-/-- `q` as a unit of `L`. -/
-noncomputable def uq : Lˣ := ⟨q, qi, q_mul_qi, qi_mul_q⟩
 
 theorem rho1_hecke (g : BraidGroup 2) :
     ((Units.map (rho1 : H3 →* L)) (hecke g)) = zpowersHom Lˣ uq (exponentSum 2 g) := by
@@ -159,94 +138,63 @@ theorem uq_zpow (n : ℤ) : ((uq ^ n : Lˣ) : L) = T n := by
       change T (-(n : ℤ)) * T (-1) = T (-(n : ℤ) - 1)
       rw [← T_add, sub_eq_add_neg]
 
-/-! ## Specialisation `q ↦ i` -/
+/-! ## `rho2` is the Burau block, and its specialisation at `q = i` -/
 
-/-- `i` as a unit of `ℤ[i]`. -/
-def ui : GaussianIntˣ := ⟨⟨0, 1⟩, ⟨0, -1⟩, by decide, by decide⟩
+theorem rho2_hecke (g : BraidGroup 2) :
+    rho2 ((hecke g : H3)) = (burauEnd uq g : Module.End L (Fin 2 → L)) := by
+  have : (Units.map (rho2 : H3 →* Module.End L (Fin 2 → L))).comp hecke = burauEnd uq := by
+    apply PresentedGroup.ext
+    intro i
+    apply Units.ext
+    change rho2 ((hecke (σ i) : H3)) = (burauEnd uq (σ i) : Module.End L (Fin 2 → L))
+    rw [hecke_σ, burauEnd_σ]
+    exact QOU.SchurWeyl.Hecke.lift_σ L q qi 2 _ _ _ _ i
+  exact congrArg Units.val (congrArg (fun f => f g) this)
 
 /-- The ring map `ℤ[q, q⁻¹] → ℤ[i]`, `q ↦ i`. -/
 noncomputable def ev : L →+* GaussianInt := eval₂ (Int.castRingHom GaussianInt) ui
 
-/-- Integer Burau at `t = −1`, as matrices over `ℤ[i]`. -/
-def burauNegI (g : BraidGroup 2) : Matrix (Fin 2) (Fin 2) GaussianInt :=
-  (Int.castRingHom GaussianInt).mapMatrix (burauNeg g : Matrix (Fin 2) (Fin 2) ℤ)
+theorem ev_uq : Units.map (ev : L →* GaussianInt) uq = ui := by
+  apply Units.ext
+  change ev (T 1) = ((ui : GaussianIntˣ) : GaussianInt)
+  rw [ev, eval₂_T, zpow_one]
 
-/-- `g ↦ i^{e(g)} · burauNeg g`, a monoid map `B₃ → M₂(ℤ[i])`. -/
-noncomputable def twisted : BraidGroup 2 →* Matrix (Fin 2) (Fin 2) GaussianInt where
-  toFun g := ((ui ^ Multiplicative.toAdd (exponentSum 2 g) : GaussianIntˣ) : GaussianInt) •
-    burauNegI g
-  map_one' := by simp [burauNegI]
-  map_mul' g h := by
-    simp only [map_mul, toAdd_mul, zpow_add, Units.val_mul, burauNegI,
-      Matrix.SpecialLinearGroup.coe_mul]
-    rw [smul_mul_smul_comm, mul_comm (((ui ^ _ : GaussianIntˣ) : GaussianInt))]
+/-- The preimage `a + b q` of the Gaussian integer `a + b i`. -/
+noncomputable def lift (w : GaussianInt) : L := (w.re : L) + (w.im : L) * q
 
-/-- `ev ∘ rho2 ∘ hecke` as a monoid map `B₃ → M₂(ℤ[i])`. -/
-noncomputable def evRho2 : BraidGroup 2 →* Matrix (Fin 2) (Fin 2) GaussianInt :=
-  ((ev.mapMatrix : Matrix (Fin 2) (Fin 2) L →+* Matrix (Fin 2) (Fin 2) GaussianInt) :
-    Matrix (Fin 2) (Fin 2) L →* Matrix (Fin 2) (Fin 2) GaussianInt).comp
-    ((rho2 : H3 →* Matrix (Fin 2) (Fin 2) L).comp ((Units.coeHom H3).comp hecke))
-
-theorem ev_q : ev q = ⟨0, 1⟩ := by
-  rw [ev, q, eval₂_T, zpow_one]; rfl
-theorem ev_qi : ev qi = ⟨0, -1⟩ := by
-  rw [ev, qi, eval₂_T, zpow_neg, zpow_one]; rfl
-
-theorem rho2_σ (i : Fin 2) : rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 i) = burauQ i :=
-  QOU.SchurWeyl.Hecke.lift_σ L q qi 2 _ _ _ _ i
-
-theorem ev_burauQ (i k l : Fin 2) :
-    ev (burauQ i k l) = ((ui : GaussianInt) • (Int.castRingHom GaussianInt).mapMatrix
-      (burauGen i : Matrix (Fin 2) (Fin 2) ℤ)) k l := by
-  fin_cases i <;> fin_cases k <;> fin_cases l <;>
-    simp only [burauQ, burauGen, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue,
-      Fin.zero_eta, Fin.mk_one, Matrix.smul_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
-      map_neg, map_zero, ev_q, ev_qi, eq_intCast, smul_eq_mul] <;> decide
-
-theorem ev_rho2_hecke : evRho2 = twisted := by
-  have key : evRho2.toHomUnits = twisted.toHomUnits := by
-    apply PresentedGroup.ext
-    intro i
-    apply Units.ext
-    simp only [MonoidHom.coe_toHomUnits]
-    change ev.mapMatrix (rho2 ((hecke (σ i) : H3))) = twisted (σ i)
-    rw [hecke_σ]
-    change ev.mapMatrix (rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 i)) = twisted (σ i)
-    rw [rho2_σ]
-    simp only [twisted, MonoidHom.coe_mk, OneHom.coe_mk, exponentSum_σ, toAdd_ofAdd, zpow_one,
-      burauNegI, burauNeg_σ]
-    refine Matrix.ext fun k l => ?_
-    rw [RingHom.mapMatrix_apply, Matrix.map_apply, ev_burauQ]
-  ext g : 1
-  exact congrArg Units.val (congrArg (fun f => f g) key)
+theorem ev_lift (w : GaussianInt) : ev (lift w) = w := by
+  have hq : ev q = ⟨0, 1⟩ := by rw [ev, q, eval₂_T, zpow_one]; rfl
+  rw [lift, map_add, map_mul, map_intCast, map_intCast, hq]
+  ext <;> simp
 
 /-! ## Faithfulness -/
-
-theorem burauNegI_injective_one {g : BraidGroup 2} (h : burauNegI g = 1) : burauNeg g = 1 := by
-  apply Subtype.ext
-  ext k l
-  have := congrArg (fun M => (M k l).re) h
-  simpa [burauNegI, Matrix.one_apply, apply_ite] using this
 
 /-- **`B₃ → H₃(q)ˣ` is injective at generic `q`.** -/
 theorem heckeBraidThree_injective : Function.Injective hecke := by
   rw [injective_iff_map_eq_one]
   intro g hg
-  -- The trivial block: `q^{e(g)} = 1`, so `e(g) = 0`.
+  -- The block `[3]`: `q^{e(g)} = 1`, so `e(g) = 0`.
   have he : Multiplicative.toAdd (exponentSum 2 g) = 0 := by
     have h1 := rho1_hecke g
     rw [hg, map_one] at h1
     have h2 := congrArg Units.val h1
     simp only [Units.val_one, zpowersHom_apply] at h2
     exact T_eq_one ((uq_zpow _).symm.trans h2.symm)
-  -- The block `[2, 1]` at `q = i`: `burauNeg g = 1`.
-  have hb : burauNeg g = 1 := by
-    have h3 := congrArg (fun f => f g) ev_rho2_hecke
-    simp only [evRho2, twisted, MonoidHom.coe_comp, Function.comp_apply, hg,
-      Units.val_one, map_one, MonoidHom.coe_mk, OneHom.coe_mk, he, zpow_zero] at h3
-    exact burauNegI_injective_one (by simpa using h3.symm)
-  -- The kernel of `burauNeg` is `⟨Δ⁴⟩`, and `e(Δ⁴) = 12`.
+  -- The block `[2, 1]`: `burauEnd q g = 1`, hence `burauEnd i g = 1`.
+  have hL : (burauEnd uq g : Module.End L (Fin 2 → L)) = 1 := by
+    rw [← rho2_hecke, hg, Units.val_one, map_one]
+  have hI : burauEnd ui g = 1 := by
+    apply Units.ext
+    apply LinearMap.ext
+    intro w
+    obtain ⟨v, rfl⟩ : ∃ v : Fin 2 → L, ev ∘ v = w :=
+      ⟨fun k => lift (w k), funext fun k => ev_lift (w k)⟩
+    have hn := burauEnd_natural ev uq g v
+    rw [ev_uq] at hn
+    rw [hn, hL]
+    rfl
+  -- The bridge: `burauNeg g = 1`; its kernel is `⟨Δ⁴⟩`, and `e(Δ⁴) = 12`.
+  have hb := burauNeg_eq_one_of_burauEnd_i he hI
   obtain ⟨k, rfl⟩ := kernelIsDeltaFour g hb
   have h12 : Multiplicative.toAdd (exponentSum 2 ((delta ^ 4) ^ k)) = 12 * k := by
     rw [map_zpow, exponentSum_delta_four, toAdd_zpow, toAdd_ofAdd, smul_eq_mul, mul_comm]
@@ -256,17 +204,23 @@ theorem heckeBraidThree_injective : Function.Injective hecke := by
 
 /-! ## The `[2, 1]` character of `β β*` for `β = σ₁σ₂⁻¹` (mirror reading)
 
-With `β* = σ₁⁻¹σ₂` (letters inverted, order kept), `ββ* = σ₁σ₂⁻¹σ₁⁻¹σ₂`. Its character on the
-block `[2, 1]` is `−1 − h²`, with `h = q − q⁻¹`. The inverse of `σᵢ` is `σᵢ − h`. -/
+With `β* = σ₁⁻¹σ₂` (letters inverted, order kept), `ββ* = σ₁σ₂⁻¹σ₁⁻¹σ₂`, and its trace on the
+block `[2, 1]` is `−1 − h²`, `h = q − q⁻¹` (`trace_beta_mirror`, proved over any commutative
+ring with `q qi = 1`). -/
 
-/-- **`χ_{[2,1]}(σ₁σ₂⁻¹σ₁⁻¹σ₂) = −1 − h²`.** -/
+/-- **`χ_{[2,1]}(σ₁σ₂⁻¹σ₁⁻¹σ₂) = −1 − h²` over `ℤ[q, q⁻¹]`.** -/
 theorem chi21_beta_mirror :
-    Matrix.trace (burauQ 0 * (burauQ 1 - (q - qi) • 1) * (burauQ 0 - (q - qi) • 1) * burauQ 1)
+    LinearMap.trace L (Fin 2 → L)
+      (rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 0) *
+        (rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 1) - (q - qi) • 1) *
+        (rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 0) - (q - qi) • 1) *
+        rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 1))
       = -1 - (q - qi) ^ 2 := by
-  simp only [Matrix.trace, Fin.sum_univ_two, Matrix.diag, burauQ, Matrix.mul_apply,
-    Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
-    Fin.isValue, smul_eq_mul, Fin.zero_eta, Fin.mk_one, if_true, Fin.reduceEq, if_false]
-  linear_combination (-qi ^ 2 + qi * q - q ^ 2 - 1) * q_mul_qi
+  have h0 : rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 0) = gen0 q qi :=
+    QOU.SchurWeyl.Hecke.lift_σ L q qi 2 _ _ _ _ 0
+  have h1 : rho2 (QOU.SchurWeyl.Hecke.σ L q qi 2 1) = gen1 q qi :=
+    QOU.SchurWeyl.Hecke.lift_σ L q qi 2 _ _ _ _ 1
+  rw [h0, h1]
+  exact trace_beta_mirror q qi q_mul_qi
 
 end QOU.StandardModel.GaugeHeckeBraidThree
