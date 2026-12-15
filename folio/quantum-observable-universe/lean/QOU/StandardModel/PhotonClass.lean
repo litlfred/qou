@@ -16,25 +16,23 @@
   * `trace_photonClass`: a cyclic trace takes one value on the class.
   * `conj_mul_conj`: simultaneous conjugation commutes with products, so `γγ` products of an
     n-photon configuration are defined on the class of the tuple.
-  * `det_photon_sub_det_mirror`, `photon_not_isConj_mirror`: in the two-dimensional
-    representation `ρ` of `H₃(R, q)` (`rho_quad0`, `rho_quad1`, `rho_braid`), writing the mirror
-    vertex `σ₁σ₀⁻¹` in place of `σ₀σ₁⁻¹` changes the determinant by
-    `φ₀₁(φ₀ − φ₁)(q³ − q⁻³)`; when that is nonzero the two elements are not conjugate. So
-    choosing the vertex inside `γ` is not a conjugation of `γ`, although every trace is blind to
-    it (`PhotonGaugeBlindReadout.trace_photon_vertex_gauge`).
+  * `trace_sq_sub_mirror`, `photon_not_isConj_mirror`: writing the mirror vertex `σ₁σ₀⁻¹` in
+    place of `σ₀σ₁⁻¹` changes the trace of the square by `2hφ₀₁(φ₀ − φ₁)(τ(V) − τ(1))` for
+    every cyclic `R`-linear `τ`; when that is nonzero the two elements are not conjugate. So
+    choosing the vertex inside `γ` is not a conjugation of `γ`, although every trace of `γ`
+    itself is blind to it (`PhotonGaugeBlindReadout.trace_photon_vertex_gauge`). On the
+    two-dimensional block `τ(V) − τ(1) = −[3]_q` (`MassTheory.PhotonCartanSplit.V_trace`), so the
+    difference is `−2φ₀₁(φ₀ − φ₁)(q³ − q⁻³)`.
 
-  Ring-first: a commutative ring `R`, `q` with a two-sided inverse `p` (`q * p = 1`); no field,
-  no fraction, no measured value.
+  Ring-first: a commutative ring `R` and an `R`-algebra `A`; no module, matrix, field,
+  fraction or measured value.
 
   -- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008), §1.3 (Garside element)
   -- Ref: [leitner2026] def:photon, prop:photon-vertex-class, prop:photon-gauge-blind-readout
 -/
 import QOU.StandardModel.PhotonGaugeBlindReadout
 import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
 
 set_option autoImplicit false
 
@@ -121,79 +119,77 @@ theorem conj_mul_conj (u : Aˣ) (x y : A) :
 
 /-! ### Choosing the vertex inside `γ` is not a conjugation of `γ` -/
 
-section TwoDim
+section VertexChoice
 
-variable {K : Type*} [CommRing K] (q p : K)
+/-- **The vertex choice is seen by the square.** For a cyclic `R`-linear `τ`, write
+`γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁V` with `V = σ₀σ₁⁻¹` and `γ' = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁V'` with the
+mirror vertex `V' = σ₁σ₀⁻¹`. Then `τ(γ²) − τ(γ'²) = 2hφ₀₁(φ₀ − φ₁)(τ(V) − τ(1))`. -/
+theorem trace_sq_sub_mirror (H : HeckeH3Rel h a b) (τ : A → R)
+    (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
+    (hadd : ∀ x y : A, τ (x + y) = τ x + τ y) (hsmul : ∀ (r : R) (x : A), τ (r • x) = r * τ x)
+    (c : Colour R) {V V' : A} (hV : V = a * (b - h • 1)) (hV' : V' = b * (a - h • 1)) :
+    τ ((1 + c.phi0 • a + c.phi1 • b + c.phi01 • V) * (1 + c.phi0 • a + c.phi1 • b + c.phi01 • V))
+      - τ ((1 + c.phi0 • a + c.phi1 • b + c.phi01 • V')
+          * (1 + c.phi0 • a + c.phi1 • b + c.phi01 • V'))
+      = 2 * h * c.phi01 * (c.phi0 - c.phi1) * (τ V - τ 1) := by
+  have hsub : ∀ x y : A, τ (x - y) = τ x - τ y := by
+    intro x y
+    have := hadd (x - y) y
+    rw [sub_add_cancel] at this
+    linear_combination -this
+  have ia : (a - h • 1) * a = 1 := PhotonGaugeBlindReadout.inv_mul_a H
+  have ib : (b - h • 1) * b = 1 := H.inv_mul
+  -- the crossings and the two vertices have one trace each
+  have fab : τ b = τ a := (PhotonGaugeBlindReadout.trace_s0_eq_s1 H τ hτ).symm
+  have fV : τ V' = τ V := by
+    have := (PhotonGaugeBlindReadout.trace_vertex_gauge H τ hτ).1
+    simp only [QOU.Photon.vertex, HeckeH3Rel.unitB_inv] at this
+    rw [hV, hV', this]; rfl
+  -- `V' = Δ V Δ⁻¹`, so `V'² = Δ V² Δ⁻¹`
+  have fVV : τ (V' * V') = τ (V * V) := by
+    have hb := units_braid H
+    have ev := congrArg Units.val (PhotonVertexConjugacyGauge.delta_conj_vertex hb)
+    simp only [Units.val_mul, unitA_val, HeckeH3Rel.unitB_val,
+      PhotonVertexConjugacyGauge.vertex] at ev
+    have ev' : ((delta H : Aˣ) : A) * V * (((delta H)⁻¹ : Aˣ) : A) = V' := by
+      rw [hV, hV']
+      simpa [delta, PhotonVertexConjugacyGauge.vertex, mul_assoc] using ev
+    rw [← ev', conj_mul_conj, trace_conj_unit τ hτ]
+  -- products of a crossing with a vertex
+  have f3 : τ (a * V') = τ b := by
+    rw [hV', hτ, mul_assoc, ia, mul_one]
+  have f4 : τ (V' * a) = τ b := by rw [hV', mul_assoc, ia, mul_one]
+  have f5 : τ (b * V) = τ a := by rw [hV, hτ, mul_assoc, ib, mul_one]
+  have f6 : τ (V * b) = τ a := by rw [hV, mul_assoc, ib, mul_one]
+  have e7 : a * V = h • V + (b - h • 1) := by
+    rw [hV, ← mul_assoc, H.quad_a, add_mul, smul_mul_assoc, one_mul]
+  have e9 : b * V' = h • V' + (a - h • 1) := by
+    rw [hV', ← mul_assoc, H.quad_b, add_mul, smul_mul_assoc, one_mul]
+  have f7 : τ (a * V) = h * τ V + τ b - h * τ 1 := by
+    rw [e7, hadd, hsmul, hsub, hsmul]; ring
+  have f8 : τ (V * a) = h * τ V + τ b - h * τ 1 := by rw [hτ, f7]
+  have f9 : τ (b * V') = h * τ V' + τ a - h * τ 1 := by
+    rw [e9, hadd, hsmul, hsub, hsmul]; ring
+  have f10 : τ (V' * b) = h * τ V' + τ a - h * τ 1 := by rw [hτ, f9]
+  simp only [mul_add, add_mul, mul_one, one_mul, smul_mul_assoc, mul_smul_comm,
+    hadd, hsmul]
+  rw [f3, f4, f5, f6, f7, f8, f9, f10, fVV, fV, fab]
+  ring
 
-/-- `σ₀` in the two-dimensional representation, with `p` standing for `q⁻¹`. -/
-def rho0 : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -p]
-/-- `σ₁` in the two-dimensional representation. -/
-def rho1 : Matrix (Fin 2) (Fin 2) K := !![-p, 0; 1, q]
-/-- `σ₀⁻¹ = σ₀ − (q − q⁻¹)`. -/
-def rho0inv : Matrix (Fin 2) (Fin 2) K := !![p, 1; 0, -q]
-/-- `σ₁⁻¹ = σ₁ − (q − q⁻¹)`. -/
-def rho1inv : Matrix (Fin 2) (Fin 2) K := !![-q, 0; 1, p]
-
-/-- The photon in the representation, with the ruled vertex `σ₀σ₁⁻¹`. -/
-def rhoPhoton (c : Colour K) : Matrix (Fin 2) (Fin 2) K :=
-  1 + c.phi0 • rho0 q p + c.phi1 • rho1 q p + c.phi01 • (rho0 q p * rho1inv q p)
-
-/-- The same weights with the mirror vertex `σ₁σ₀⁻¹` written in place of `σ₀σ₁⁻¹`. -/
-def rhoPhotonMirror (c : Colour K) : Matrix (Fin 2) (Fin 2) K :=
-  1 + c.phi0 • rho0 q p + c.phi1 • rho1 q p + c.phi01 • (rho1 q p * rho0inv q p)
-
-variable {q p} (hqp : q * p = 1)
-include hqp
-
-theorem rho0_mul_inv : rho0 q p * rho0inv q p = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho0, rho0inv, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
-
-theorem rho1_mul_inv : rho1 q p * rho1inv q p = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho1, rho1inv, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
-
-/-- The Hecke relation `σ₀² = (q − q⁻¹)σ₀ + 1`. -/
-theorem rho_quad0 : rho0 q p * rho0 q p = (q - p) • rho0 q p + 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho0, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
-
-/-- The Hecke relation `σ₁² = (q − q⁻¹)σ₁ + 1`. -/
-theorem rho_quad1 : rho1 q p * rho1 q p = (q - p) • rho1 q p + 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho1, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hqp
-
-/-- The braid relation `σ₀σ₁σ₀ = σ₁σ₀σ₁`. -/
-theorem rho_braid :
-    rho0 q p * rho1 q p * rho0 q p = rho1 q p * rho0 q p * rho1 q p := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rho0, rho1, Matrix.mul_apply, Fin.sum_univ_two]
-  · linear_combination (-p - q) * hqp
-  · linear_combination (-1 : K) * hqp
-  · linear_combination hqp
-  · linear_combination (p + q) * hqp
-
-/-- **The vertex choice moves the determinant:**
-`det γ − det γ_mirror = φ₀₁(φ₀ − φ₁)(q³ − q⁻³)`. -/
-theorem det_photon_sub_det_mirror (c : Colour K) :
-    (rhoPhoton q p c).det - (rhoPhotonMirror q p c).det
-      = c.phi01 * (c.phi0 - c.phi1) * (q ^ 3 - p ^ 3) := by
-  simp [rhoPhoton, rhoPhotonMirror, rho0, rho1, rho0inv, rho1inv, Matrix.det_fin_two]
-  linear_combination c.phi01 * (c.phi0 - c.phi1) * (q - p) * hqp
-
-/-- **The vertex choice is not a conjugation:** when `φ₀₁(φ₀ − φ₁)(q³ − q⁻³) ≠ 0`, no unit
-conjugates the photon to the same weights with the mirror vertex. -/
-theorem photon_not_isConj_mirror (c : Colour K)
-    (hne : c.phi01 * (c.phi0 - c.phi1) * (q ^ 3 - p ^ 3) ≠ 0) :
-    ¬ ∃ u : (Matrix (Fin 2) (Fin 2) K)ˣ,
-      (u : Matrix (Fin 2) (Fin 2) K) * rhoPhoton q p c * ((u⁻¹ : (Matrix (Fin 2) (Fin 2) K)ˣ) : _)
-        = rhoPhotonMirror q p c := by
+/-- **The vertex choice is not a conjugation:** if `2hφ₀₁(φ₀ − φ₁)(τ(V) − τ(1)) ≠ 0` for some
+cyclic `R`-linear `τ`, then no unit conjugates `γ` to the same weights with the mirror vertex. -/
+theorem photon_not_isConj_mirror (H : HeckeH3Rel h a b) (τ : A → R)
+    (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
+    (hadd : ∀ x y : A, τ (x + y) = τ x + τ y) (hsmul : ∀ (r : R) (x : A), τ (r • x) = r * τ x)
+    (c : Colour R) {V V' : A} (hV : V = a * (b - h • 1)) (hV' : V' = b * (a - h • 1))
+    (hne : 2 * h * c.phi01 * (c.phi0 - c.phi1) * (τ V - τ 1) ≠ 0) :
+    ¬ ∃ u : Aˣ, (u : A) * (1 + c.phi0 • a + c.phi1 • b + c.phi01 • V) * ((u⁻¹ : Aˣ) : A)
+        = 1 + c.phi0 • a + c.phi1 • b + c.phi01 • V' := by
   rintro ⟨u, hu⟩
   apply hne
-  rw [← det_photon_sub_det_mirror hqp c, ← hu, Matrix.det_mul, Matrix.det_mul,
-    mul_comm (Matrix.det (u : Matrix (Fin 2) (Fin 2) K)), mul_assoc, ← Matrix.det_mul,
-    Units.mul_inv, Matrix.det_one, mul_one, sub_self]
+  rw [← trace_sq_sub_mirror H τ hτ hadd hsmul c hV hV', ← hu, conj_mul_conj,
+    trace_conj_unit τ hτ, sub_self]
 
-end TwoDim
+end VertexChoice
 
 end QOU.StandardModel.PhotonClass

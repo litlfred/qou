@@ -11,7 +11,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-15",
-      body: "Owner ruling 2026-12-15, card tap *\"Whole γ, vertex as a result\"* (issue #14688). Lean `QOU.StandardModel.PhotonClass`: `vertex_isConj_commutator` (item 1, with `PhotonVertexConjugacyGauge.vertex_isConj_flip`, `vertex_isConj_mirror`, `vertex_isConj_rotate`), `rho_quad0`, `rho_quad1`, `rho_braid`, `det_photon_sub_det_mirror`, `photon_not_isConj_mirror` (item 2); traces from `PhotonGaugeBlindReadout.trace_photon_vertex_gauge`.",
+      body: "Owner ruling 2026-12-15, card tap *\"Whole γ, vertex as a result\"* (issue #14688). Lean `QOU.StandardModel.PhotonClass`: `vertex_isConj_commutator` (item 1, with `PhotonVertexConjugacyGauge.vertex_isConj_flip`, `vertex_isConj_mirror`, `vertex_isConj_rotate`), `trace_sq_sub_mirror`, `photon_not_isConj_mirror` (item 2, over any algebra with the H₃ relations and any cyclic R-linear τ); the two-dimensional value uses `QOU.MassTheory.PhotonCartanSplit.V_trace`; traces from `PhotonGaugeBlindReadout.trace_photon_vertex_gauge`.",
       see: "https://github.com/litlfred/qou/issues/14688",
     },
   ],
