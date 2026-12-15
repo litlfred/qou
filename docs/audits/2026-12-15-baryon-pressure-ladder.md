@@ -45,7 +45,7 @@ Mathematics first. No measured value enters any statement in §2–§3; observat
 
 Words of length ℓ in the photon letters `{σ₀, σ₁, V}` (monomials of the ruled photon representative), exact rational arithmetic: at `q₀` every pure-braid word up to `ℓ = 10` passes the q-ILP test (9,842 of 9,842), so the confined-baryon fraction is the pure share, `→ 1/6`. Near `q_N` and `φ` it drops to ≈ 0.13 by `ℓ = 9`. No fixed-length count gives `~10⁻⁹`. Look-elsewhere: 10 of 960 simple powers `aⁿ` of model constants land within a factor 2 of the observed η, so coincidences such as `3⁻¹⁹` are not evidence.
 
-**Next (owner, 2026-12-15: "do we get from PV=R=NT?").** The corpus's quantum ideal gas law (`prop:quantum-ideal-gas-law`, `P_q V_q = N T_q`, `T_q = ħ_q`) supplies a counting measure through the knot-gas partition function `z_q = Σ e^{−β_q 𝔖_q(K)}`. In equilibrium that measure suppresses baryons by `e^{−β_q 𝔖}`, the standard annihilation problem, so η must be read as a frozen asymmetry counted with that measure. This is the next preregistered round.
+**Round 4: the quantum ideal gas law (owner, 2026-12-15: *"do we get from PV=R=NT?"*).** `prop:quantum-ideal-gas-law` (`P_q V_q = N T_q`, `T_q = ħ_q`) does give a counting measure: at one temperature `N_B/N_γ = P_B/P_γ`, each species weighted by `e^{−β_q 𝔖^ex}`, plus one choice, a flat measure on the photon parameters `φ ≥ 0`. Exactly (production trace as the tensor model of `exclusion-forces-convention-d`): `tr_M(σ) = q³/(q²+1)`, `tr_M(V) = q²/(q²+1)²`, `tr_M(V³) = −(q¹² − 3q¹⁰ + 2q⁸ − 4q⁶ + 2q⁴ − 3q² + 1)/(q⁴(q²+1)²)`. The nucleon's excess action is negative (`−0.4226` at `q_N`, `−0.00144` at `q₀`), so the baryon-to-photon count is `20.7` at `q_N` and `96.8` at `q₀`; with the asymmetry `δ_CP(q_N) = 0.393` it is `8.2`. No real `q > 1` gives the observed value. An `O(1)` action at `β_q ≤ 10` cannot produce exponential suppression; reading the action as rest mass instead gives `e^{−18 500}`, the annihilation result. η is a frozen asymmetry set by out-of-equilibrium dynamics, so it needs the same missing `q(t)` as the BAO length.
 
 ## 6. What is derived and what is a reading
 
@@ -56,4 +56,4 @@ Words of length ℓ in the photon letters `{σ₀, σ₁, V}` (monomials of the 
 | "baryons emerge when the quantum pressure falls below −2 + √(3 + √3)" | proved statement; "emerge" under the ruled time direction is a reading |
 | `L(q)` as an "acoustic" scale; `1/√3` coincidence | reading |
 | BAO ratio as a function of η, `f_c` | standard physics with QOU's α; not a QOU derivation |
-| η | open; the word-count route is negative |
+| η | open; the word-count and equilibrium ideal-gas routes are negative; it needs a q(t) |
