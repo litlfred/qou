@@ -144,3 +144,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 12:30Z — claimed (thread "Migrate muon-q0 records to the proton anchor", https://claude.ai/code/session_01Qmmkt5vqqmWeRdcQDLSHfQ)
 Owner tapped "Everything, including migrations" on drain card R. Re-measured on main 088284e8f with `q0_provenance_audit.py` (whole tree): 206 witnesses carry a muon-valued anchor key (179 under computations/, 1 of them _deprecated; 25 docs/, 2 qou-mass/); 121 of them also carry proton. Manifest: ideal_muon 6, physical_proton 1803. Plan: classify each (comparison E1 / ideal E2 / anchor-defining / migrate), then one PR per directory (probes/, qbeta/, top level, …), regenerated from producers only.
 
+
+## 2026-12-15 14:45Z — re-measured
+Manifest ideal_muon is down to 6 stems; group A's five left it in the 2026-11-28 move. Group B (hydrogen_step_by_step, low_isotope_sign_flip_diagnostic, qbeta_fsc_g_pattern_comparison, verify_isospin_bar_anomaly) now keep the pin file only as an upstream record; q comes through q_parameter. mass_sweep_wiring_status is float64 (see qou-1c4y). qbeta_decay_sdp_extended_ck stays ideal_muon. Other direct readers moved in #14771 and #14777.

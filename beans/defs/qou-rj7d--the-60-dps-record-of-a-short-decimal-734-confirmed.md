@@ -1,5 +1,6 @@
 ---
 # qou-rj7d
+$schema: bean/1.0.0
 title: 'The 60-dps record of a SHORT decimal: 734 confirmed fields the float64-padding ratchet cannot see, including CAL-1 m_e'
 status: todo
 type: bug
