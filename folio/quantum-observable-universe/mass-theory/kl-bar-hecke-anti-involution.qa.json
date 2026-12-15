@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2486308cc914",
+          "ts": "88c686119a00",
+          "lean": "8551ff9c85f5",
+          "lean_statement": "a3fbeee8b798"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-brief-i",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:04:53.113Z",
+        "reviewed_sha": "cbb60301863fd7f1a2936279ddae30a8dd665ad5",
+        "evidence": "Item 1 existence/uniqueness/involution cited (kazhdan-lusztig1979 bar, kassel1995 presentation/reversal), normalisation q = KL q^{1/2} checked. Item 2: (sigma^-1)^2 - h sigma^-1 - 1 = -2h sigma^-1 = hecke_inv_untwisted; twisted relation = hecke_inv_bar; 2h=0 forced = no_rlinear_hecke_inv_antihom (field file). Item 3: (q^2+1)w = q^-1 = markov_inv_crossing_aux; w = z(q^-1) = markov_inv_crossing_bar; (q^2+1)(q^4 w - z)=0 = markov_inv_crossing_q4, cancelled as q^2+1 is a unit of Z[q^{+-1},(q^2+1)^{-1}]; generator-only claim now. Bundle kl_bar_hecke_anti_involution; fixed elements = KLBarInvolution.sym_fixed. Lean EXIT 0; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Non-blocking: \"and not tr_M(sigma_i)\" follows from w = z - h with h != 0 but is not said; 2h != 0 in H_n uses that H_n is free over Z[q^{+-1}] with 1 in the basis (def:hecke-normal-form), worth one clause; anti-endomorphism is implicitly unital."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T20:04:53.113Z"
+}
