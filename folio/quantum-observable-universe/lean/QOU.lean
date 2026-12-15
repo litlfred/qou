@@ -52,6 +52,7 @@ import BraidKnotOctonion.HeckeSemisimpleReal
 import BraidKnotOctonion.HeckeWedderburnAnyChar
 import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
+import BraidKnotOctonion.PlancherelWeightHecke
 import BraidKnotOctonion.HomflySkeinReference
 import BraidKnotOctonion.HookLengthFormula
 import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
@@ -263,6 +264,7 @@ import HeckeTemperleyLieb.HeckeToTemperleyLieb
 import HeckeTemperleyLieb.HeckeTowerBasicConstruction
 import HeckeTemperleyLieb.HeckeTowerBasicConstructionInstances
 import HeckeTemperleyLieb.HeckeWedderburn3
+import HeckeTemperleyLieb.HeckeWedderburn3Ring
 import HeckeTemperleyLieb.HeckeWedderburnData3
 import HeckeTemperleyLieb.HnMarkovTrace
 import HeckeTemperleyLieb.HoefsmitBBarParity
@@ -370,6 +372,8 @@ import MathlibExt.CombinatorialMapEuler
 import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ContactForms
+import MathlibExt.MultilinearBundleCore
+import MathlibExt.ReebVector
 import MathlibExt.Core
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
@@ -585,6 +589,7 @@ import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
 import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 import QOU.BraidsAndKnots.HeckeAlgebra
 import QOU.BraidsAndKnots.HeckeAnyonicSubstrate
+import QOU.BraidsAndKnots.HeckeCanonicalTypeABridge
 import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
@@ -647,6 +652,7 @@ import QOU.BraidsAndKnots.RibbonTwistRemainder
 import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.BraidsAndKnots.SeminormalFullTwist
 import QOU.BraidsAndKnots.SeminormalGeneral
+import HeckeTemperleyLieb.SeminormalHeckeRep
 import QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes
 import QOU.BraidsAndKnots.SkeinResolutionObstruction
 import QOU.BraidsAndKnots.SpectralSequenceBasicInstances
@@ -921,6 +927,8 @@ import QOU.Core.ContactSpectralFunctionalRealAlgebra
 import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.ConfigurationDiscriminant
 import QOU.Core.FccBallCoulombLimit
+import QOU.Core.FccCubeCross
+import QOU.Core.FccCrossMultipole
 import QOU.Core.HalfTwistPositions
 import QOU.Core.TwoTwistPositions
 import QOU.Core.BlockRotationPositions
@@ -1831,6 +1839,8 @@ import QOU.MassTheory.Mu3BaselineFragility
 import QOU.MassTheory.Mu3TargetWellPosedness
 import QOU.MassTheory.Mu4RhoFCluster
 import QOU.MassTheory.MuonLeptonRelation
+import QOU.MassTheory.MuonBlochRelation
+import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.NaStokesKeystone
@@ -1959,6 +1969,7 @@ import QOU.Nuclear.BirkhoffAmplitudeWellPosed
 import QOU.Nuclear.BirkhoffBarOddPythagorasBridge
 import QOU.Nuclear.BlockSimilarityInvariants
 import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
+import QOU.Nuclear.FCCMissingBondStiffness
 import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo
@@ -2541,6 +2552,7 @@ import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PhotonBraidedConjecture
 import QOU.StandardModel.PhotonGaugeBlindReadout
+import QOU.StandardModel.PhotonClass
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonStoppingDepth
@@ -3508,7 +3520,10 @@ import QOU.Transcendental.MathlibExt.LocalCocycleGenerated
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport
 import QOU.Transcendental.MathlibExt.MahlerJensen
 import QOU.Transcendental.MathlibExt.ManifoldForms
+import QOU.Transcendental.MathlibExt.ManifoldFormBundle
 import QOU.Transcendental.MathlibExt.ManifoldFormsPullback
+import QOU.Transcendental.MathlibExt.ContactManifold
+import QOU.Transcendental.MathlibExt.ContactManifoldR3
 import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
 import QOU.Transcendental.MathlibExt.MultipleZetaSum
 import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
@@ -3562,6 +3577,7 @@ import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.Nuclear.BarOddLadderShape
 import QOU.Transcendental.Nuclear.BetaVertexBudget
 import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
+import QOU.Transcendental.Nuclear.FCCMissingBondStiffness
 import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
 import QOU.Transcendental.Nuclear.BondWordOptionsReal
@@ -3598,6 +3614,10 @@ import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Transcendental.Nuclear.EigenphaseQuantization
 import QOU.Transcendental.Nuclear.EllipticRTheta
 import QOU.Transcendental.Nuclear.FccBallCoulombLimit
+import QOU.Transcendental.Nuclear.NewtonBallPotential
+import QOU.Transcendental.Nuclear.FccPairMultipole
+import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
+import QOU.Transcendental.Nuclear.FccBallSiteSumBound
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal

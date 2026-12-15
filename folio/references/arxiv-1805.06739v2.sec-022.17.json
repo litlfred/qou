@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.17",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[CL] A. Connes and J. Lott, Particle models and noncommutative geometry. Nucl. Phys. Proc. Suppl., B 18 (1990) 29–47 .",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  }
+}

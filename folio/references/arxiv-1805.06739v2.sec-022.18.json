@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.18",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[CS] J.H. Conway, D.A.Smith, On Quaternions and Octonions: Their Ge-ometry, Arithmetic and Symmetry A.K. Peters (2003) 1-143. J.C. Baez, Bull. (New Series) Amer. Math. Soc. 42(2005) 229-243 [CH] E. Corrigan, T.J. Hollowood, The exceptional Jordan algebra and the superstring, Commun. Math. Phys. 122 (1989) 393-410.",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  }
+}

@@ -400,14 +400,29 @@ def _is_full_precision_shadow(value, companion) -> bool:
     if isinstance(value, float) and isinstance(companion, str):
         return _sig_digits(companion) > _F64_SIG_DIGITS and _agrees(value, companion)
     if isinstance(value, list) and isinstance(companion, list):
+        # Element by element. A `None` beside a `None` is an unidentified
+        # entry (owner ruling 2026-11-25: unidentified LP rows publish null),
+        # not a float, so it neither needs nor excuses a shadow. A nested list
+        # (a per-row vector) is checked the same way, recursively. Every float
+        # must still be shadowed by a longer, agreeing string, and at least one
+        # float must be present, so an all-null list shadows nothing.
         if not value or len(value) != len(companion):
             return False
-        pairs = list(zip(value, companion))
-        if not all(isinstance(v, float) and isinstance(c, str) for v, c in pairs):
-            return False
-        return all(
-            _sig_digits(c) > _F64_SIG_DIGITS and _agrees(v, c) for v, c in pairs
-        )
+        floats = 0
+        for v, c in zip(value, companion):
+            if v is None and c is None:
+                continue
+            if isinstance(v, list) and isinstance(c, list):
+                if not _is_full_precision_shadow(v, c):
+                    return False
+                floats += 1
+                continue
+            if not (isinstance(v, float) and isinstance(c, str)):
+                return False
+            if not (_sig_digits(c) > _F64_SIG_DIGITS and _agrees(v, c)):
+                return False
+            floats += 1
+        return floats > 0
     return False
 
 

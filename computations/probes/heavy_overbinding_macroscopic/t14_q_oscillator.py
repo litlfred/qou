@@ -4,6 +4,7 @@ Spectrum (Bonatsos et al., quant-ph/9909002 eq. 3) plus C <l.s>, in units of hba
 by the D12a Kruppa routine (no continuum). Model-internal; no measured value enters. q0 from the corpus pin.
 """
 import json, sys
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 import numpy as np
 import mpmath as mp
@@ -59,5 +60,5 @@ for label, q in (("q0", Q0), ("sqrt_q0_secondary", mp.sqrt(Q0))):
     res[label] = {"q": mp.nstr(q, 12), "C": mp.nstr(C, 12), "top10_gaps_particle_number_and_gap_hw": g10,
                   "magic_hits": hits, "n_hits": len(hits), "dB_MeV": dB,
                   "first_levels": [(round(x[0], 4), x[2], x[3], f"{x[4]}/2") for x in lev[:30]]}
-(HERE / "t14-q-oscillator.json").write_text(json.dumps(res, indent=1))
-print(json.dumps({k: {kk: v[kk] for kk in ("top10_gaps_particle_number_and_gap_hw", "magic_hits", "dB_MeV")} for k, v in res.items()}, indent=1))
+(HERE / "t14-q-oscillator.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+print(json.dumps({k: {kk: v[kk] for kk in ("top10_gaps_particle_number_and_gap_hw", "magic_hits", "dB_MeV")} for k, v in res.items()}, indent=1, default=_mpf_strict_json_default))
