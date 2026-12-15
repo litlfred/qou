@@ -1,14 +1,13 @@
 ---
 # qou-kfcl
-$schema: bean/1.0.0
 title: 38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:49:53Z
-updated_at: 2026-12-15T13:48:19Z
+updated_at: 2026-12-15T14:09:17Z
 parent: qou-rtxm
 ---
 
@@ -405,3 +404,7 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 Issue #14751, PR #14752: all 11 FQNs compiler-confirmed on main and renamed on one side (IsSupCover, chernTwoCocycle, canonicalMarkovZD, asciiE0, ...Units namespace). Propose stage now 0.
+
+
+## 2026-12-15: done
+PR #14752 merged; duplicate-name audit 0.
