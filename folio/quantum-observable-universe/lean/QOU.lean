@@ -3630,6 +3630,12 @@ import QOU.Transcendental.Nuclear.NewtonBallPotential
 import QOU.Transcendental.Nuclear.FccPairMultipole
 import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
 import QOU.Transcendental.Nuclear.FccBallSiteSumBound
+import QOU.Transcendental.ExpSum.BernoulliTruncation
+import QOU.Transcendental.ExpSum.EulerMaclaurin
+import QOU.Transcendental.ExpSum.RowEquidistribution
+import QOU.Transcendental.ExpSum.RowLemma
+import QOU.Transcendental.ExpSum.SecondDifference
+import QOU.Transcendental.ExpSum.VanDerCorput
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
