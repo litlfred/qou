@@ -3541,6 +3541,7 @@ import QOU.Transcendental.Nuclear.EigenphaseQuantization
 import QOU.Transcendental.Nuclear.EllipticRTheta
 import QOU.Transcendental.Nuclear.FccBallCoulombLimit
 import QOU.Transcendental.Nuclear.NewtonBallPotential
+import QOU.Transcendental.Nuclear.FccPairMultipole
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
