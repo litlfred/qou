@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7dbe75bce43b",
+          "ts": "35ca5e1fe9b1",
+          "lean": "03ce3c32bbd9",
+          "lean_statement": "bb324dd55396"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:58:46.985Z",
+        "reviewed_sha": "c8e583f6521a474bc47194e765900f44e4f0d096",
+        "severity": "minor",
+        "evidence": "Lean proves only cardinalities: card (Fin 2 x Fin 2)=4, one 4-element subset, no k-subsets for k>4; no vector space, no exterior power (this Mathlib has no exterior-power basis). The narrative is honest about this, but the statement asserts dim V=4, dim Lambda^4 V=1, Lambda^k V=0 as if formalised; the basis-of-wedges step is unformalised.",
+        "notes": "Fix (statement): 'The standard basis of Lambda^k V is indexed by the k-element subsets of the four states |s,t>. Hence dim V = 4, Lambda^4 V is one-dimensional and Lambda^k V = 0 for k > 4.' and in the proof mark 'the wedge-basis fact is standard and not formalised; the Lean proves the subset counts.' Alternatively formalise via a Mathlib exterior-power basis when available."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:58:46.985Z"
+}
