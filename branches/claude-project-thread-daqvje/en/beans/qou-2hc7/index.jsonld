@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2hc7",
+  "dcterms:title": "CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T09:02:44Z",
+  "dcterms:modified": "2026-11-28T22:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-agth/",
+      "dcterms:identifier": "qou-agth",
+      "dcterms:title": "Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2hc7--cite-thurston-gt3m-is-held-as-a-33-page-ch1-2-exce.md"
+  },
+  "dcterms:description": "**Class M — held, correctly attributed, but the held copy cannot support the locators.**\n\n`library/thurston/` is registered as `[thurston1978]` (Thurston, *The Geometry and\nTopology of Three-Manifolds*, Princeton lecture notes 1978). `references.ts:3636-3641`\nrecords `pages: 33, sections: 22` — and that is the whole of what is ingested:\n**22 section files, 54,841 bytes, Chapters 1–2 only** (geometry and 3-manifolds;\nelliptic and hyperbolic geometry; hyperbolic trigonometry, `cosh d(x,y)`).\n\nMeasured inside the held copy, 2026-09-04:\n\n| phrase | files in `library/thurston/sections/` |\n|---|---:|\n| `gluing equation` | **0** |\n| `hyperbolization` / `hyperbolisation` | **0** / **0** |\n| `figure-eight` / `figure eight` | **0** / **0** |\n| `ideal simplex` | **0** |\n| `Haken` | **0** |\n| `ideal tetrahed` | 1 |\n| `Dehn surgery` | 2 |\n\n**113 files** cite `thurston1978`, and several cite it precisely for Chapter 4\nmaterial the held excerpt does not contain:\n\n- `folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean:91`\n  — `-- Ref: [thurston1978] §4.5 (gluing equations)`\n- `folio/quantum-observable-universe/lean/QOU/MathlibExt/ManifoldVolumeBridge.lean:112`\n  — `-- Ref: [thurston1978] Ch. 4 (hyperbolisation; the gluing-equation solution)`\n- `folio/quantum-observable-universe/lean/QOU/MathlibExt/ManifoldVolumePositive.lean:30`\n  — `-- Ref: [thurston1978] Ch. 4`\n- `folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean:142`\n  — `hyperbolic structure on figure-eight complement`\n- `folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.md:5,97`\n\n**The citations are very likely correct about the book** — GT3M Ch. 4 does carry\nthat material. The defect is that **no reader or agent can check a Ch. 4 locator\nagainst the corpus**, and corpus-grep path 5 for `gluing equation` will never land\nin `library/thurston`. That is exactly the failure mode path 5 exists to prevent.\n\n**Two fixes, either sufficient:**\n\n1. Ingest the full GT3M notes (freely distributed by MSRI,\n   <http://library.msri.org/books/gt3m/>) into `library/thurston/`, replacing the\n   33-page excerpt, and update `references.ts` `library.pages`/`sections`.\n2. Cheaper and already available: **`library/angled-survey`** (Futer–Guéritaud,\n   *From angled triangulations to hyperbolic structures*) is held and covers\n   exactly the cited material — `gluing equation` **10** section files,\n   `ideal tetrahed` **9**, `angle structure` **13**, `Rivin` **31**. Add it\n   alongside `thurston1978` at the Ch. 4 locators. It is **not registered in\n   `references.ts`** — check before citing.\n\n**Do NOT \"fix\" this by deleting the Thurston citations.** The attribution is right;\nthe holding is partial.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## 2026-11-21 — cite-intake drain (wave 1)\n\nVerdict: **done-partial** (commit `147d65c7df6`, branch `claude/cite-intake-drain-2026-11-21`, PR #8818, issue #8814). FG Def2.4/Prop2.5/Thm1.2 added at 3 named sites; other ~110 thurston1978 citers not swept; full GT3M ingest still open\n\nSuperseded-premise check: the edited text was read against `docs/coordination/owner-rulings.md` (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.\n\nStatus stays in-progress until PR #8818 merges.\n\n## 2026-11-21 — PR #8818 merged\n\nThe cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 10 (`c2e3c1fb`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`\n- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10180 (Thurston GT3M Ch 4/7 locator fixes) (`5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e`)."
+}

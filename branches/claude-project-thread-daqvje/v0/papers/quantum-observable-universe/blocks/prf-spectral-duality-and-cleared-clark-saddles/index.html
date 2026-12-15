@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:spectral-duality-and-cleared-clark-saddles</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-spectral-duality-and-cleared-clark-saddles",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:spectral-duality-and-cleared-clark-saddles",
+  "kind": "proof",
+  "title": "Cofactor pole factorization, reciprocal chart homogenization, triangular Cayley--Clark jet induction, shift-displacement boundary induction, and ordered-ring parity alternation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-spectral-duality-and-cleared-clark-saddles"
+  ],
+  "leanRef": "qou:QOU.Core.SpectralDualityAndClarkResolvent.spectral_duality_and_cleared_clark_saddles_package",
+  "text": "spectral-duality-and-cleared-clark-saddles-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-spectral-duality-and-cleared-clark-saddles/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:spectral-duality-and-cleared-clark-saddles</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-spectral-duality-and-cleared-clark-saddles</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:spectral-duality-and-cleared-clark-saddles">en/quantum-observable-universe/#prf:spectral-duality-and-cleared-clark-saddles</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Cofactor pole factorization, reciprocal chart homogenization, triangular Cayley--Clark jet induction, shift-displacement boundary induction, and ordered-ring parity alternation.</strong> For Item 1, splitting the finite product <code class="language-math math-inline">P_n(z) = \prod_{j=0}^{n-1} (z - a_j)</code> at index <code class="language-math math-inline">i</code> gives <code class="language-math math-inline">(z - a_i)\hat{P}_{n,i}(z) = P_n(z)</code>. When <code class="language-math math-inline">(z - a_i) u_i = 1</code> for every <code class="language-math math-inline">i</code>, distributing <code class="language-math math-inline">P_n(z)</code> across <code class="language-math math-inline">\sum_{i=0}^{n-1} w_i u_i</code> and substituting <code class="language-math math-inline">P_n(z) = (z - a_i)\hat{P}_{n,i}(z)</code> yields <code class="language-math math-inline">\sum_{i=0}^{n-1} \bigl((z - a_i)u_i\bigr) w_i \hat{P}_{n,i}(z) = \sum_{i=0}^{n-1} w_i \hat{P}_{n,i}(z) = S_n(z)</code>. Evaluating <code class="language-math math-inline">\hat{P}_{n,j}(a_i)</code> for <code class="language-math math-inline">j \neq i</code> hits the factor <code class="language-math math-inline">a_i - a_i = 0</code> inside <code class="language-math math-inline">\{0, \dots, n - 1\} \setminus \{j\}</code>, so <code class="language-math math-inline">\hat{P}_{n,j}(a_i) = 0</code> and <code class="language-math math-inline">S_n(a_i) = w_i \prod_{j \neq i} (a_i - a_j)</code>. Over an integral domain with pairwise distinct poles and <code class="language-math math-inline">w_i \neq 0</code>, every factor <code class="language-math math-inline">a_i - a_j</code> (<code class="language-math math-inline">j \neq i</code>) is nonzero, whence <code class="language-math math-inline">S_n(a_i) \neq 0</code>. Induction on finite index sets via the derivation rule <code class="language-math math-inline">(f g)' = f' g + f g'</code> together with <code class="language-math math-inline">(X - a_k)' = 1</code> gives <code class="language-math math-inline">P_n'(X) = \sum_{i=0}^{n-1} \hat{P}_{n,i}(X)</code>.</p>
+<p>For Item 2, distributing <code class="language-math math-inline">w_{\mathrm{ch}}^n = \prod_{i=0}^{n-1} w_{\mathrm{ch}}</code> into <code class="language-math math-inline">\prod_{i=0}^{n-1} (z - a_i)</code> and substituting <code class="language-math math-inline">z\,w_{\mathrm{ch}} = q_i</code> transforms each factor <code class="language-math math-inline">w_{\mathrm{ch}}(z - a_i) = z\,w_{\mathrm{ch}} - a_i w_{\mathrm{ch}}</code> into <code class="language-math math-inline">q_i - a_i w_{\mathrm{ch}}</code>; for each summand <code class="language-math math-inline">i</code> of <code class="language-math math-inline">w_{\mathrm{ch}}^{n-1} S_n(z)</code>, the erased index set <code class="language-math math-inline">\{0, \dots, n - 1\} \setminus \{i\}</code> has cardinality <code class="language-math math-inline">n - 1</code>, so distributing <code class="language-math math-inline">w_{\mathrm{ch}}^{n-1}</code> across the <code class="language-math math-inline">n - 1</code> factors of <code class="language-math math-inline">\hat{P}_{n,i}(z)</code> yields <code class="language-math math-inline">\prod_{j \neq i} (q_i - a_j w_{\mathrm{ch}})</code>. Induction on <code class="language-math math-inline">M</code> establishes <code class="language-math math-inline">(1 - a_0 w_{\mathrm{ch}})\sum_{m=0}^M (a_0 w_{\mathrm{ch}})^m = 1 - (a_0 w_{\mathrm{ch}})^{M+1}</code>. Interchanging finite sums decomposes <code class="language-math math-inline">\mathcal{C}_{\le M}[\mu_{a,w}](w_{\mathrm{ch}}) = \sum_{i=0}^{n-1} w_i \mathcal{C}_{\le M}[\delta_{a_i}](w_{\mathrm{ch}})</code>, and factoring <code class="language-math math-inline">\prod_{j=0}^{n-1} (1 - a_j w_{\mathrm{ch}}) = (1 - a_i w_{\mathrm{ch}})\prod_{j \neq i} (1 - a_j w_{\mathrm{ch}})</code> inside the <code class="language-math math-inline">i</code>-th summand substitutes <code class="language-math math-inline">(1 - a_i w_{\mathrm{ch}})\mathcal{C}_{\le M}[\delta_{a_i}](w_{\mathrm{ch}}) = 1 - (a_i w_{\mathrm{ch}})^{M+1}</code>.</p>
+<p>For Item 3, at degree <code class="language-math math-inline">m = 0</code> the hypothesis <code class="language-math math-inline">\theta_0 = 0</code> gives <code class="language-math math-inline">(1 - \alpha\theta_0)\Psi_{\alpha,0} = 1 \cdot 1 = 1 + \alpha\theta_0</code>. At degree <code class="language-math math-inline">m + 1</code>, separating the <code class="language-math math-inline">k = 0</code> term of the Cauchy product gives <code class="language-math math-inline">(1 - \alpha\theta_0)\Psi_{\alpha,m+1} - \alpha\sum_{j=0}^m \theta_{j+1}\Psi_{\alpha,m-j} = \Psi_{\alpha,m+1} - \alpha\sum_{j=0}^m \theta_{j+1}\Psi_{\alpha,m-j} = \alpha\theta_{m+1}</code> by definition of <code class="language-math math-inline">\Psi_{\alpha,m+1}</code>; strong induction on <code class="language-math math-inline">m</code> proves uniqueness of any solution on degrees <code class="language-math math-inline">0, \dots, K</code>, and rearranging <code class="language-math math-inline">(1 - \alpha\theta) * \Psi_\alpha = 1 + \alpha\theta</code> yields <code class="language-math math-inline">(\alpha\theta) * (1 + \Psi_\alpha) = \Psi_\alpha - 1</code>. If <code class="language-math math-inline">\theta^{(1)}_j = \theta^{(2)}_j</code> for all <code class="language-math math-inline">j \le K</code>, strong induction on <code class="language-math math-inline">m \le K</code> shows that <code class="language-math math-inline">\Psi_\alpha[\theta^{(1)}]_{m+1}</code> and <code class="language-math math-inline">\Psi_\alpha[\theta^{(2)}]_{m+1}</code> read only <code class="language-math math-inline">\theta_{j+1}</code> with <code class="language-math math-inline">j + 1 \le m + 1 \le K</code> and <code class="language-math math-inline">\Psi_{\alpha,m-j}</code> with <code class="language-math math-inline">m - j &#x3C; m + 1 \le K</code>, forcing equality at every <code class="language-math math-inline">m \le K</code>.</p>
+<p>For Item 4, subtracting reversed indices in <code class="language-math math-inline">\mathbb{Z}</code> gives <code class="language-math math-inline">(n - 1 - i) - (n - 1 - j) = j - i</code>, whence <code class="language-math math-inline">T_{\rho_n(i),\,\rho_n(j)} = c(j - i) = T_{j,i}</code>, while <code class="language-math math-inline">(i + 1) - (j + 1) = i - j</code> gives <code class="language-math math-inline">T_{i+1,\,j+1} - T_{i,j} = 0</code>. Given <code class="language-math math-inline">K^{(1)}, K^{(2)}</code> with vanishing interior shift-displacement agreeing on row <code class="language-math math-inline">0</code> and column <code class="language-math math-inline">0</code>, induction on row index <code class="language-math math-inline">k</code> uses row-<code class="language-math math-inline">0</code> agreement at <code class="language-math math-inline">k = 0</code>, column-<code class="language-math math-inline">0</code> agreement when the column index is <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">K^{(r)}_{k+1,\,j+1} = K^{(r)}_{k,j}</code> for positive column index <code class="language-math math-inline">j + 1</code>. Peeling the last and first terms of <code class="language-math math-inline">[m + 1]_q = \sum_{j=0}^m q^{m-j} q_i^j</code> yields <code class="language-math math-inline">[m + 1]_q = q [m]_q + q_i^m</code> and <code class="language-math math-inline">[m + 1]_q = q^m + q_i [m]_q</code>, whose difference is <code class="language-math math-inline">(q - q_i)[m]_q = q^m - q_i^m</code>. Over a strict ordered commutative ring with <code class="language-math math-inline">a_0 &#x3C; \dots &#x3C; a_{n-1}</code> and <code class="language-math math-inline">0 &#x3C; w_i</code>, partitioning <code class="language-math math-inline">\{0, \dots, n - 1\} \setminus \{i\}</code> into <code class="language-math math-inline">\{j &#x3C; i\}</code> (where <code class="language-math math-inline">a_i - a_j > 0</code>) and <code class="language-math math-inline">\{j > i\}</code> (cardinality <code class="language-math math-inline">n - 1 - i</code>, where <code class="language-math math-inline">a_i - a_j = -(a_j - a_i) &#x3C; 0</code>) extracts <code class="language-math math-inline">(-1)^{n-1-i}</code> times a product of strictly positive elements, so <code class="language-math math-inline">(-1)^{n-1-i} S_n(a_i) > 0</code>; multiplying adjacent indices <code class="language-math math-inline">k</code> and <code class="language-math math-inline">k + 1</code> leaves a single unpaired factor <code class="language-math math-inline">-1</code>, proving <code class="language-math math-inline">S_n(a_k) S_n(a_{k+1}) &#x3C; 0</code>. When <code class="language-math math-inline">1 &#x3C; q</code> and <code class="language-math math-inline">q\,q_i = 1</code>, <code class="language-math math-inline">q_i > 0</code> and <code class="language-math math-inline">[m + 1]_q = q [m]_q + q_i^m > [m]_q > 0</code> for all <code class="language-math math-inline">m \ge 1</code>, so <code class="language-math math-inline">[k + 2]_q^2 - [k + 1]_q^2 = ([k + 2]_q - [k + 1]_q)([k + 2]_q + [k + 1]_q) > 0</code>, making <code class="language-math math-inline">a_k = [k + 1]_q^2</code> strictly increasing and establishing <code class="language-math math-inline">S_N\bigl([k + 1]_q^2\bigr)\,S_N\bigl([k + 2]_q^2\bigr) &#x3C; 0</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/spectral-duality-and-cleared-clark-saddles-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/spectral-duality-and-cleared-clark-saddles-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:spectral-duality-and-cleared-clark-saddles</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Cofactor pole factorization, reciprocal chart homogenization, triangular Cayley--Clark jet induction, shift-displacement boundary induction, and ordered-ring parity alternation</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-spectral-duality-and-cleared-clark-saddles</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.SpectralDualityAndClarkResolvent.spectral_duality_and_cleared_clark_saddles_package</dd>
+<dt>text</dt><dd>spectral-duality-and-cleared-clark-saddles-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

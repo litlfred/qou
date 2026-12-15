@@ -1,0 +1,118 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0502",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "β-stability line: test the derived 1/A twist coefficient, as a diagnostic",
+  "decides": "β-stability line: test the derived 1/A twist coefficient, as a diagnostic",
+  "statement": "β-stability line: test the derived 1/A twist coefficient, as a diagnostic.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Test derived 1/A (Rec.)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L675",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L675",
+      "quote": "Test derived 1/A (Rec.)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10724",
+      "url": "https://github.com/litlfred/qou/pull/10724"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#9747",
+      "url": "https://github.com/litlfred/qou/pull/9747"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-o8lo"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 675"
+    }
+  ],
+  "summary": "β-stability line: test the derived 1/A twist coefficient, as a diagnostic",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L675",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10724",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "9747",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

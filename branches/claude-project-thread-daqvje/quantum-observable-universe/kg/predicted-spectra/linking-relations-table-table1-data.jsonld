@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-linking-relations-table-table1-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:linking-relations-table-table1-data",
+  "kind": "table",
+  "title": "Pairwise Hopf-linked torus-knot combinations and meson/diquark partner roles",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-linking-relations-table"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "linking-relations-table-table1-data.md",
+  "provenance": "authored"
+}

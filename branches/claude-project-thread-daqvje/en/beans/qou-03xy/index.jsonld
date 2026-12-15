@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-03xy",
+  "dcterms:title": "SM gap (ledger C7): beans qou-h1e0 and qou-brng are completed while the strong deficit and saturated-fraction kernel stay open",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:39Z",
+  "dcterms:modified": "2026-12-13T12:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-03xy--sm-gap-ledger-c7-beans-qou-h1e0-and-qou-brng-are-c.md"
+  },
+  "dcterms:description": "## Gap\nRule 13a forbids closing a bean whose subject is an open conjecture.\n\n## Lean class / file\nbeans qou-h1e0, qou-brng; ACCURACY.md 5.1 P1\n\n## What would discharge it\nReopen or confirm with the owner thread. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14055 §7 C7. Epic qou-4iop, milestone qou-htfv.\n\n## 2026-12-13 — done (thread \"Fix SM bookkeeping beans\")\nqou-h1e0 and qou-brng reopened to `todo` with rule-13a notes; both conjectures remain tracked there. This bean's task (bookkeeping) is mechanical, so closing it does not close any conjecture."
+}

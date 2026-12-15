@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/machleidt2001b",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Charge symmetry breaking of the nucleon-nucleon interaction: rho-omega mixing versus nucleon mass splitting",
+  "dcterms:creator": [
+    "Machleidt, R.",
+    "Muther, H."
+  ],
+  "dcterms:issued": "2001",
+  "bibo:doi": "10.1103/PhysRevC.63.034005",
+  "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0011057"
+}

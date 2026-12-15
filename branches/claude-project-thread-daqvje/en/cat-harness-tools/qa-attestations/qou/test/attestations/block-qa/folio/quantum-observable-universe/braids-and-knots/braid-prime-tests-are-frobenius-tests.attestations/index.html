@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-are-frobenius-tests.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-14ef9vo08sm.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-14ef9vo08sm","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-are-frobenius-tests.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-are-frobenius-tests.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-are-frobenius-tests.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-are-frobenius-tests&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/braids-and-knots/braid-prime-tests-are-frobenius-tests&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bf2ae577f672&quot;,
+        &quot;ts&quot;: &quot;25e5448cab14&quot;,
+        &quot;lean&quot;: &quot;d35f15e68794&quot;,
+        &quot;lean_statement&quot;: &quot;594346fe44de&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:braids-knots-drain-reviewer-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:52:22.002Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.Arithmetic.BraidPrimeTests.frob_8321 (lean/QOU/Arithmetic/BraidPrimeTests.lean:40) states only &#39;xPow 8321 8320 = (1, 0)&#39;. The statement also asserts the N = 5461 case, base-2 Fermat, (17/N) = +1, the Cayley-Hamilton consequence M^(N-1) = I mod N for every integer M with charpoly f, and non-conjugacy in B3 of the two Stern-Brocot braids. Sibling theorems cover 5461, Fermat and the squares mod the factors, but no declaration formalises the Cayley-Hamilton step or the braid-group non-conjugacy (sbWord_traces only computes SL2(Z) matrix traces 40, 36; no B3 -&gt; SL2(Z) map or conjugacy invariance). Named declaration proves a special case of part (1).&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0e4e90c4eb68&quot;,
+        &quot;ts&quot;: &quot;ca8d782b0ea2&quot;,
+        &quot;lean&quot;: &quot;31323edd591a&quot;,
+        &quot;lean_statement&quot;: &quot;3aef4b4b7b10&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b8&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:09:48.788Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e48d33dc1507d1c1ab010c17d8e77f413c134b75&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.MassTheory.Backing.BraidPrimeFrobenius.braid_prime_tests_are_frobenius_tests (lean/QOU/MassTheory/Backing/BraidPrimeFrobenius.lean:133-160) proves every claim: factorisations, Coprime N (2*17), Mathlib jacobiSym 17 N = 1, xPow N (N-1) = (1,0) (xPow/mulX in QOU/Arithmetic/BraidPrimeTests.lean:19-25 is exactly mult by x with x^2=7x-8), 2^(N-1)%N=1, the all-matrices claim via matrix_pow_eq_one_of_xPow (Cayley-Hamilton mul_self_fin_two + induction matrix_pow_eq_xPow, lines 41-82), list sums 9, burauNeg traces 40/36 (burauGen in BorromeanWordForcing.lean:384-386 = the statement&#39;s matrices), and not IsConj via trace_burauNeg_of_isConj. Re-checked in sympy: Jacobi=1, x^(N-1)=1, 2^(N-1)=1 mod N, square roots 19,12,21,71, images [[37,11],[10,3]], [[12,41],[7,24]]. Narrative matches the Lean structure. Nits (no fail): &#39;length 9&#39; is proved only as [3,1,2,3].sum = 9 (the braid exponents are visible in braid3710/braid4124 defs, lines 87-90); the kernel computation splits x^(N-1) as x^((N-1)/2) squared (BraidPrimeTests.lean:37-43), not a literal N-1 iteration as the narrative says.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ec595d1e1556&quot;,
+        &quot;ts&quot;: &quot;7a7048a9c367&quot;,
+        &quot;lean&quot;: &quot;d4eb16ef43c8&quot;,
+        &quot;lean_statement&quot;: &quot;597aeb4db9d0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b8&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:22:19.289Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e48d33dc1507d1c1ab010c17d8e77f413c134b75&quot;,
+      &quot;evidence&quot;: &quot;lean.ref braid_prime_tests_are_frobenius_tests (lean/QOU/MassTheory/Backing/BraidPrimeFrobenius.lean:66-80) proves every italic claim: factorisations, Nat.Coprime N (2*17), Mathlib jacobiSym 17 N = 1 by norm_num, xPow N (N-1) = (1,0) (frob_5461/frob_8321, QOU/Arithmetic/BraidPrimeTests.lean:37-43, mulX :19-20 is x*(a+bx) = -8b+(a+7b)x mod N), 2^(N-1)%N=1 by kernel decide, and for every Ring S with Algebra (ZMod N) S, A*A = 7A-8 -&gt; A^(N-1)=1 via pow_eq_xPow induction (:37-56). Independently re-checked in /tmp/revD with sympy: factorisations, jacobi_symbol(17,N)=1, x^(N-1) and x^((N-1)/2) both (1,0), 2^(N-1) mod N = 1 for both N. Narrative matches (Legendre squares 19,12,21,71 are seventeen_square_mod_factors; transfer by A^e = u_e + v_e A). Nits: Lean&#39;s &#39;squares it&#39; is actually iterX applied (N-1)/2 more times from x^((N-1)/2) = 1 (:38-39), same thing; the bundle carries an extra conjunct ([3,1,2,3].sum = 9 = [1,1,2,2,3].sum, :76) the statement no longer mentions; the second 2026-12-11 authorNote in the .ts still says the bundle proves the matrix Cayley-Hamilton step, Burau traces 40/36 and B3 non-conjugacy, which the first note and the Lean docstring (:24-27) say moved out -- correct that note.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ec595d1e1556&quot;,
+        &quot;ts&quot;: &quot;1f122dc737de&quot;,
+        &quot;lean&quot;: &quot;d4eb16ef43c8&quot;,
+        &quot;lean_statement&quot;: &quot;597aeb4db9d0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-11-b8&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:25:42.410Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e48d33dc1507d1c1ab010c17d8e77f413c134b75&quot;,
+      &quot;evidence&quot;: &quot;Re-record after .ts note correction. Both authorNotes now describe lean/QOU/MassTheory/Backing/BraidPrimeFrobenius.lean accurately: the ring-level root transfer pow_eq_one_of_xPow (L54-60, any Z/N-algebra, A*A = 7A-8 -&gt; A^(N-1)=1) replaced the matrix Cayley-Hamilton step; Burau traces 40/36 and B3 non-conjugacy are not in the Lean and are attributed to rem:braid-prime-tests-interpretation (module doc L22-25 agrees). Statement matches the bundle (L69-84): factorisations, coprime to 2*17, jacobiSym 17 N = 1, xPow N (N-1) = (1,0), 2^(N-1) mod N = 1, root transfer for both N. Proof&#39;s &#39;computes x^((N-1)/2), already 1, and squares it&#39; matches frob_5461/frob_8321 (QOU/Arithmetic/BraidPrimeTests.lean:37-43). Recomputed in Python/sympy: Jacobi +1, x^((N-1)/2)=x^(N-1)=(1,0), 2^(N-1)=1 mod N, the four square roots of 17. Minor: the Lean bundle&#39;s extra conjunct (digit sums [3;1,2,3], [1;1,2,2,3] = 9, L84) is not in the statement; harmless extra, belongs to the remark.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1506caf93ea8&quot;,
+        &quot;ts&quot;: &quot;9af7dd1d399b&quot;,
+        &quot;lean&quot;: &quot;d4eb16ef43c8&quot;,
+        &quot;lean_statement&quot;: &quot;597aeb4db9d0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14397&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:14:22.582Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2eb62a75dd0d980d63944773b5404c201b515f78&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14397. Only changes (proof lines 11, 13): removed &#39;the formal proof evaluates Mathlib&#39;s Jacobi symbol directly&#39; and &#39;which the Lean kernel carries out&#39; (now &#39;carried out by computing x^((N-1)/2) ... and squaring it&#39;, &#39;an exact computation&#39;); both moved to .ts authorNotes. Mathematical steps (Legendre symbols, Frobenius condition via x^2 = 7x - 8, Fermat test) unchanged and still match lean/QOU/MassTheory/Backing/BraidPrimeFrobenius.lean braid_prime_tests_are_frobenius_tests, which proves them by decide/norm_num. Earlier pass carries over.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

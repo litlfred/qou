@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lc97",
+  "dcterms:title": "RC drain: vorticity-lower-bound (structural conjecture-untracked)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:43:36Z",
+  "dcterms:modified": "2026-12-08T01:23:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hdub/",
+    "dcterms:identifier": "qou-hdub",
+    "dcterms:title": "Drain fluid-dynamics + quantum-networks result-completeness"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lc97--rc-drain-vorticity-lower-bound-structural-conjectu.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/fluid-dynamics/vorticity-lower-bound.ts: result-completeness finding `structural|conjecture-untracked` on main dff81ab26. Claimed by thread \"Drain fluid-dynamics and quantum-networks proofs\" (https://claude.ai/code/session_01Qmmkt6usaV2qRSarLvW9rh).\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\n2026-12-07: tracking bean qou-ivc4 named in an author note (PR #13200). Drains when #13200 merges."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h4ij",
+  "dcterms:title": "Execute idea A5+B4: Vector-2 double pincer (involution spectrum + zeta5 exact eval)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T19:57:42Z",
+  "dcterms:modified": "2026-07-24T15:40:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h4ij--execute-idea-a5b4-vector-2-double-pincer-involutio.md"
+  },
+  "dcterms:description": ""
+}

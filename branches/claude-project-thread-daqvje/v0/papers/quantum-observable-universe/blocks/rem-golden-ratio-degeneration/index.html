@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:golden-ratio-degeneration</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:golden-ratio-degeneration",
+  "kind": "remark",
+  "title": "The golden ratio as the boundary of stable chiral structure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve",
+  "tags": [
+    "golden-ratio",
+    "degeneration",
+    "chiral",
+    "elliptic-curve",
+    "substrate-parameter"
+  ],
+  "text": "golden-ratio-degeneration.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:golden-ratio-degeneration</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:golden-ratio-degeneration">en/quantum-observable-universe/#rem:golden-ratio-degeneration</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The golden ratio as the boundary of stable chiral structure.</strong> The Descartes elliptic curve <code class="language-math math-inline">\mathcal{E}_q</code> (<a href="../../../../../en/quantum-observable-universe/#prop:descartes-elliptic-curve">Descartes elliptic curve</a>) degenerates at a value of <code class="language-math math-inline">q</code> determined by the golden ratio.</p>
+<p>With <code class="language-math math-inline">s = \sqrt{q}</code>, the second Weierstrass coefficient factors as:</p>
+<pre><code class="language-math math-display">  s^3 \cdot r(q)
+  = 
+  \frac{5(s^2 + s - 1)(4s^4 - s^3 - 4s^2 + s + 4)}{27}.</code></pre>
+<p>The factor <code class="language-math math-inline">(s^2 + s - 1)</code> vanishes at:</p>
+<pre><code class="language-math math-display">  s =  \frac{\sqrt{5} - 1}{2}
+  =  \frac{1}{\varphi}
+  =  \varphi - 1,</code></pre>
+<p>where <code class="language-math math-inline">\varphi = (1 + \sqrt{5})/2</code> is the golden ratio. Since <code class="language-math math-inline">q = s^2</code>, this yields the golden ratio threshold:</p>
+<pre><code class="language-math math-display">  q_{\mathrm{gold}}
+  =  \frac{1}{\varphi^2}
+  =  \frac{3 - \sqrt{5}}{2}
+   \approx  0.382.</code></pre>
+<p>At <code class="language-math math-inline">q = q_{\mathrm{gold}}</code>, the constant term <code class="language-math math-inline">r(q)</code> vanishes and the Weierstrass equation reduces to <code class="language-math math-inline">y^2 = x^3 + p(q_{\mathrm{gold}})x = x(x^2 + p)</code>. The curve acquires a node at the origin. The smooth elliptic fiber pinches to a rational curve with a double point. The chiral fibration of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> loses its elliptic structure — the three color tubes <code class="language-math math-inline">(r, g, b)</code> collapse to a degenerate configuration where two roots coincide.</p>
+<p><strong>Origin of the golden ratio.</strong></p>
+<p>The polynomial <code class="language-math math-inline">s^2 + s - 1</code> is the minimal polynomial of <code class="language-math math-inline">1/\varphi</code> over <code class="language-math math-inline">\mathbb{Q}</code>. Its appearance in the Weierstrass coefficient is mathematically rigid. The Bring's surface is defined by <code class="language-math math-inline">\sum x_i = \sum x_i^2 = \sum x_i^3 = 0</code> in <code class="language-math math-inline">\mathbb{CP}^4</code>. The <code class="language-math math-inline">S_5</code> symmetry of this quintic acts on the Lagrange resolvents through fifth roots of unity <code class="language-math math-inline">\zeta = e^{2\pi i/5}</code>. The golden ratio satisfies <code class="language-math math-inline">\varphi = -2\cos(4\pi/5) = 2\cos(\pi/5)</code>, directly linking it to the <code class="language-math math-inline">\zeta</code>-action on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-color-tube-coordinates">color tube coordinates</a>. The degeneration at <code class="language-math math-inline">q = 1/\varphi^2</code> occurs exactly when the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> deformation resonates with the <code class="language-math math-inline">S_5</code> symmetry of Bring's surface.</p>
+<p><strong>Physical significance.</strong></p>
+<p>The golden ratio threshold divides the <code class="language-math math-inline">(q, \chi)</code> parameter space into three regimes:</p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th><code class="language-math math-inline">q</code></th>
+<th><code class="language-math math-inline">\mathcal{E}_q</code></th>
+<th>Chiral structure</th>
+<th>Nuclear stability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sub-golden</td>
+<td><code class="language-math math-inline">q &#x3C; 1/\varphi^2</code></td>
+<td>singular</td>
+<td>degenerate</td>
+<td>no stable hadrons</td>
+</tr>
+<tr>
+<td>Classical band</td>
+<td><code class="language-math math-inline">1/\varphi^2 &#x3C; q &#x3C; 1</code></td>
+<td>smooth</td>
+<td>intact but sub-classical</td>
+<td>symmetric nuclei (<code class="language-math math-inline">n = p</code>)</td>
+</tr>
+<tr>
+<td>Physical</td>
+<td><code class="language-math math-inline">q > 1</code></td>
+<td>smooth, <code class="language-math math-inline">\Delta &#x3C; 0</code></td>
+<td>one real component</td>
+<td>full nuclear chart</td>
+</tr>
+</tbody>
+</table>
+<p>The observed universe sits at <code class="language-math math-inline">q = q_0</code>, well above the golden threshold. The distance from the degeneration,</p>
+<pre><code class="language-math math-display">  q_0 - q_{\mathrm{gold}}
+  =  1.110 - 0.382
+  =  0.728,</code></pre>
+<p>measures the stability margin of the Descartes universe. It quantifies how far the chiral elliptic fiber is from collapsing.</p>
+<p><strong>The golden ratio in other contexts.</strong></p>
+<p>The appearance of <code class="language-math math-inline">\varphi</code> in the Descartes universe connects to its role in related algebraic structures:</p>
+<ul>
+<li><strong>Penrose tilings</strong>: <code class="language-math math-inline">\varphi</code> governs the quasicrystalline order of Penrose tilings. These are projections of the <code class="language-math math-inline">A_4</code> root lattice, which shares the <code class="language-math math-inline">S_5</code> symmetry underlying Bring's surface.</li>
+<li><strong>Fibonacci phyllotaxis</strong>: The golden angle <code class="language-math math-inline">2\pi/\varphi^2 \approx 137.5^\circ</code> optimises packing on surfaces, reflecting the same algebraic constraint <code class="language-math math-inline">(s^2 + s - 1 = 0)</code> that governs the chiral degeneration.</li>
+<li><strong><code class="language-math math-inline">E_8</code> and the icosahedron</strong>: The golden ratio arises in the McKay correspondence for the icosahedral group (order <code class="language-math math-inline">60</code>), which is <code class="language-math math-inline">A_5 \cong S_5/\mathbb{Z}_2</code> (the quotient of the symmetry group of Bring's surface by its centre).</li>
+</ul>
+<p>The golden ratio is not an input to the QOU framework. It emerges strictly from the <code class="language-math math-inline">S_5</code> symmetry of the quintic and the requirement <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/golden-ratio-degeneration.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/golden-ratio-degeneration.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:golden-ratio-degeneration</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The golden ratio as the boundary of stable chiral structure</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve</dd>
+<dt>tags</dt><dd><ul><li>golden-ratio</li><li>degeneration</li><li>chiral</li><li>elliptic-curve</li><li>substrate-parameter</li></ul></dd>
+<dt>text</dt><dd>golden-ratio-degeneration.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

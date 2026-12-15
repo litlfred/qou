@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:photon-gauge-blind-readout</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-gauge-blind-readout",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-gauge-blind-readout",
+  "kind": "proposition",
+  "title": "Trace readouts of a photon do not see its conjugation gauge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding",
+    "papers/quantum-observable-universe/blocks/prop-photon-response-determines-q"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "photon",
+    "hecke-algebra",
+    "trace",
+    "conjugation",
+    "tangent-space"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PhotonGaugeBlindReadout.trace_photon_vertex_gauge",
+  "text": "photon-gauge-blind-readout.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-photon-gauge-blind-readout/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:photon-gauge-blind-readout</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-photon-gauge-blind-readout</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:photon-gauge-blind-readout">en/quantum-observable-universe/#prop:photon-gauge-blind-readout</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Trace readouts of a photon do not see its conjugation gauge.</strong> <em>Let <code class="language-math math-inline">A</code> be an algebra over a commutative ring <code class="language-math math-inline">R</code> with elements <code class="language-math math-inline">\sigma_0, \sigma_1</code> satisfying the relations of <code class="language-math math-inline">H_3(R, q)</code>, for instance <code class="language-math math-inline">\mathrm{End}(V^{\otimes 3})</code> for a <a href="../../../../../en/quantum-observable-universe/#prop:hecke-relations-from-braiding">Hecke self-braiding</a>. Let <code class="language-math math-inline">\Delta = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> and <code class="language-math math-inline">W = \operatorname{span}\{\sigma_0, \sigma_1, V\}</code>. Then:</em></p>
+<ol>
+<li><em>Conjugation by <code class="language-math math-inline">\Delta</code> moves every <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a> to</em></li>
+</ol>
+<pre><code class="language-math math-display">  \Delta\,\gamma(\varphi_0, \varphi_1, \varphi_{01})\,\Delta^{-1} = 1 + \varphi_0\sigma_1 + \varphi_1\sigma_0 + \varphi_{01}\,\sigma_1\sigma_0^{-1},</code></pre>
+<p><em>and in <code class="language-math math-inline">H_3(R, q)</code> over a nontrivial ring <code class="language-math math-inline">\sigma_1\sigma_0^{-1} \notin W</code>. So the plane <code class="language-math math-inline">1 + W</code> of photons is not stable under conjugation.</em></p>
+<ol start="2">
+<li><em>Let <code class="language-math math-inline">\tau : A \to R</code> be <code class="language-math math-inline">R</code>-linear with <code class="language-math math-inline">\tau(xy) = \tau(yx)</code>. Then <code class="language-math math-inline">\tau(\sigma_0) = \tau(\sigma_1)</code>, and <code class="language-math math-inline">\tau</code> takes one value on the four neutral vertices <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code>, <code class="language-math math-inline">\sigma_1\sigma_0^{-1}</code>, <code class="language-math math-inline">\sigma_0^{-1}\sigma_1</code>, <code class="language-math math-inline">\sigma_1^{-1}\sigma_0</code>. Hence</em></li>
+</ol>
+<pre><code class="language-math math-display">  \tau\bigl(\gamma(\varphi_0, \varphi_1, \varphi_{01})\bigr) = \tau\bigl(\gamma(\varphi_1, \varphi_0, \varphi_{01})\bigr),</code></pre>
+<p><em>and replacing the vertex of a photon by any of the four neutral vertices leaves <code class="language-math math-inline">\tau \circ \gamma</code> unchanged.</em></p>
+<p><strong>Proof.</strong> The half twist exchanges the generators: from the braid relation, <code class="language-math math-inline">\Delta\sigma_0 = \sigma_0\sigma_1\sigma_0\sigma_0 = \sigma_1\sigma_0\sigma_1\sigma_0 = \sigma_1\Delta</code>, and likewise <code class="language-math math-inline">\Delta\sigma_1 = \sigma_0\Delta</code> <span class="cite" data-keys="kassel2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel2008/">Kassel and Turaev 2008</a>]</span>. Conjugation is an algebra automorphism, so it sends <code class="language-math math-inline">\gamma(\varphi)</code> term by term to <code class="language-math math-inline">1 + \varphi_0\sigma_1 + \varphi_1\sigma_0 + \varphi_{01}\sigma_1\sigma_0^{-1}</code>. In the regular representation of <code class="language-math math-inline">H_3(R, q)</code>, an element of <code class="language-math math-inline">W</code> has zero coefficient on the basis word <code class="language-math math-inline">\sigma_1\sigma_0</code>, while <code class="language-math math-inline">\sigma_1\sigma_0^{-1} = \sigma_1\sigma_0 - h\sigma_1</code> has coefficient <code class="language-math math-inline">1</code> there; so <code class="language-math math-inline">\sigma_1\sigma_0^{-1} \notin W</code>. For item 2, a cyclic <code class="language-math math-inline">\tau</code> satisfies <code class="language-math math-inline">\tau(u x u^{-1}) = \tau(x u^{-1} u) = \tau(x)</code> for every unit <code class="language-math math-inline">u</code>, so it is constant on conjugacy classes of units. Conjugation by <code class="language-math math-inline">\Delta</code> gives <code class="language-math math-inline">\tau(\sigma_0) = \tau(\sigma_1)</code>. The four neutral vertices form one conjugacy class: <code class="language-math math-inline">\Delta</code> sends <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> to <code class="language-math math-inline">\sigma_1\sigma_0^{-1}</code>, conjugation by <code class="language-math math-inline">\sigma_0^{-1}</code> then gives <code class="language-math math-inline">\sigma_0^{-1}\sigma_1</code>, and conjugation by <code class="language-math math-inline">\sigma_1^{-1}</code> sends <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> to <code class="language-math math-inline">\sigma_1^{-1}\sigma_0</code>. Finally <code class="language-math math-inline">\tau(\gamma(\varphi)) = \tau(1) + \varphi_0\tau(\sigma_0) + \varphi_1\tau(\sigma_1) + \varphi_{01}\tau(V)</code> by linearity, which is symmetric in <code class="language-math math-inline">\varphi_0, \varphi_1</code> and depends on the vertex only through <code class="language-math math-inline">\tau(V)</code>. <code class="language-math math-inline">\square</code></p>
+<p>So the tangent picture and the trace picture of a photon ask for different amounts of structure. The plane <code class="language-math math-inline">1 + W</code>, and with it the photon's tangent space at <code class="language-math math-inline">1</code>, depends on a choice inside a conjugacy class; only that class is intrinsic. A trace readout sees the class and nothing more: it is affine on <code class="language-math math-inline">1 + W</code> and symmetric in the two crossing weights, as the <a href="../../../../../en/quantum-observable-universe/#prop:photon-response-determines-q">Markov-trace response</a> <code class="language-math math-inline">1 + z(\varphi_0 + \varphi_1) + z(z - h)\varphi_{01}</code> shows. Conjugation needs only the braiding; the readout needs a cyclic trace, which in a category comes from a pivotal structure.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photon-gauge-blind-readout.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photon-gauge-blind-readout.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:photon-gauge-blind-readout</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Trace readouts of a photon do not see its conjugation gauge</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding</li><li>papers/quantum-observable-universe/blocks/prop-photon-response-determines-q</li></ul></dd>
+<dt>cites</dt><dd>references/kassel2008</dd>
+<dt>tags</dt><dd><ul><li>photon</li><li>hecke-algebra</li><li>trace</li><li>conjugation</li><li>tangent-space</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.PhotonGaugeBlindReadout.trace_photon_vertex_gauge</dd>
+<dt>text</dt><dd>photon-gauge-blind-readout.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

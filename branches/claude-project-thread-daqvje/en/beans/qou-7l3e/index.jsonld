@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7l3e",
+  "dcterms:title": "Lean: cable-closure trap identity τ₆((x⊗y)R33) = z³τ₃(x·y·Δ₃²)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-12-01T00:09:28Z",
+  "dcterms:modified": "2026-12-01T09:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-splp/",
+    "dcterms:identifier": "qou-splp",
+    "dcterms:title": "Probes: splay after spectral transform (formal-group splay u = E^-1(J_k); character splay [2,1]*[2,1] in TL_6)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7l3e--lean-cable-closure-trap-identity-%CF%84xyr33-z%CF%84xy%CE%B4.md"
+  },
+  "dcterms:description": "Requested by the M_tower lead (2026-12-01). Route (from F8): prove the B₆ word identity on BraidGroup words, i.e. (x⊗y)·R33 is conjugate to a triple stabilisation of x·y·Δ₃²; then apply the abstract Markov axioms three times. Needs an H₆ Markov-trace interface. Evidence: numerical, PR #10540 (f10j_cable_probe.out.txt: τ₆((x⊗y)·R33) = z³·τ₃(x·y·Δ₃²) exactly for pn, pp, nG, GG; 'trap confirmed').\n\n## Closed 2026-12-01\n\nProved in Lean, #10574 merged (ec06109fd), CableTrap.lean `cable_trap`, for any trace satisfying the abstract Markov axioms; an instance for the corpus H₆ trace is a follow-up."
+}

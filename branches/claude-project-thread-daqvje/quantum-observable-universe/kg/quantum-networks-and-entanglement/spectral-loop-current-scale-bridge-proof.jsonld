@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-spectral-loop-current-scale-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:spectral-loop-current-scale-bridge",
+  "kind": "proof",
+  "title": "Proof of the spectral loop-current and cubic-pole summation proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.SpectralLoopCurrent.cubic_casimir_generating_series",
+  "text": "spectral-loop-current-scale-bridge-proof.md",
+  "provenance": "authored"
+}

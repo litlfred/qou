@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3t17",
+  "dcterms:title": "Rebase+refresh #4579 continuant reverse divisibility onto current main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T03:04:56Z",
+  "dcterms:modified": "2026-08-09T03:22:54Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5b8n/",
+    "dcterms:identifier": "qou-5b8n",
+    "dcterms:title": "Session: stalled-PR cleanup (4579/4591/4594/4596/4597) + SM flavour-gap continuation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3t17--rebaserefresh-4579-continuant-reverse-divisibility.md"
+  },
+  "dcterms:description": ""
+}

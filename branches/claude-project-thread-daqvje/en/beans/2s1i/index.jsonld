@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2s1i",
+  "dcterms:title": "Compute Â_{4_1} (figure-eight AJ operator); verify recurrence annihilates J_n(4_1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T20:35:58Z",
+  "dcterms:modified": "2026-06-30T23:13:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2s1i--compute-%C3%A2-4-1-figure-eight-aj-operator-verify-rec.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-braiding-dirac-twist-defect",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braiding-dirac-twist-defect",
+  "kind": "proposition",
+  "title": "The braiding Dirac operator squares to the twist defect",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-odd-dirac-operator",
+    "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-braiding-dirac-twist-defect"
+  ],
+  "cites": [
+    "references/joyal1993",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "dirac",
+    "braiding",
+    "twist",
+    "monodromy",
+    "pre-transcription",
+    "ring-level"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2OddDirac.braiding_dirac_twist_defect",
+  "text": "braiding-dirac-twist-defect.md",
+  "provenance": "authored"
+}

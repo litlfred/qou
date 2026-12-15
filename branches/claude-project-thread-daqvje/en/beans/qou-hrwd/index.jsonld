@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hrwd",
+  "dcterms:title": "Hand-rolled witness dumps are a real class (280 producers) but NOT where the q0Anchor gap lives — the canonical serializer misses 1,158",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:30:00Z",
+  "dcterms:modified": "2026-11-29T10:14:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hrwd--hand-rolled-witness-dumps-are-not-where-the-q0-stamp-gap-lives.md"
+  },
+  "dcterms:description": "Raised by the `qou-p77d` sibling (#5996) as a coordination comment on\n#6017:\n\n> \"two producers write their witness through a hand-rolled\n> `json.dump(witness, f, indent=2)` instead of `WitnessBuilder` … They\n> stamp provenance by calling `_WB.stamp_staleness_metadata` directly, so\n> they *look* stamped, but they bypass the canonical serializer … If you\n> are auditing for unstamped or oddly-stamped witnesses, hand-rolled dumps\n> are a class worth grepping for.\"\n\nGood tip, and the class is real — but **measured, it is not the\ndiscriminator for stamping**, and using it as the audit lens would find\nabout a tenth of the gap.\n\n## Measured on `main`\n\n    hand-rolled json.dump(witness, ...) producers   283\n      ...that ALSO use WitnessBuilder.save            3\n      ...hand-rolled ONLY                           280\n\n    witnesses by producer style, q0Anchor present?\n\n      canonical (WitnessBuilder.save)   891 yes / 1,158 NO   -> 56.5 % missing\n      hand-rolled only                   80 yes /   159 NO   -> 66.5 % missing\n      other / unresolved                160 yes /   271 NO   -> 62.9 % missing\n\n**The class is 280, not 2** — the sibling named the two they happened to\nhit. So the grep is worth having.\n\n**But hand-rolled is only ~10 points worse than canonical**, and the\ncanonical bucket holds **1,158** of the 1,588 missing stamps — 7× the\nentire hand-rolled bucket. An audit keyed on `json.dump(witness` would\nsurface 159 of 1,588, i.e. **10 %**, and would report the other 90 % as\nclean because they went through the approved serializer.\n\n## What this means\n\n- **Do not use the serializer style as a stamping proxy.** Going through\n  `WitnessBuilder.save` does not imply a `q0Anchor`; `save()` stamps what\n  the producer passes it, and most producers pass nothing.\n- The refill ratchet's 1,627 unstamped witnesses are therefore *mostly a\n  canonical-path population*, which is the opposite of where a\n  \"bypasses the serializer\" framing would send you looking.\n- The hand-rolled class is still worth draining on its own merits\n  (consistency, `mpf` serialization — the sibling hit\n  `TypeError: Object of type mpf is not JSON serializable` in exactly\n  such a producer). It is just a different problem from the stamp gap.\n\n## Not done here\n\nNo producer was changed. #6017 fixes the two witnesses that took the two\nq0 gates red; this is a corpus-wide observation surfaced on that PR and\nrecorded so the tip is not lost — and so the tempting inference from it\nis not made.\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): Observation-only bean ('No producer was changed ... recorded so the tip is not lost'). Its conclusion is that serializer style is not the q0-stamp discriminator. The live stamp gap is tracked by qou-po7i and the qou-1c4y migration; my scan today finds about 1,450 of 3,984 witnesses with no q0Anchor. Nothing to do in this bean itself.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "1eo6",
+  "dcterms:title": "Tranche: narrow 67 bare `import Mathlib` cache-artifacts → cache-verifiable (PR #2845 follow-on)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-26T14:17:53Z",
+  "dcterms:modified": "2026-06-27T12:56:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/1eo6--tranche-narrow-67-bare-import-mathlib-cache-artifa.md"
+  },
+  "dcterms:description": ""
+}

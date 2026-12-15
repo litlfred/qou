@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tc7p",
+  "dcterms:title": "W1: read 0611181v2.pdf + 1172-N (Habiro) — transcribe Whitehead single-sum with 4-anchor verification",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-27T02:53:05Z",
+  "dcterms:modified": "2026-08-02T08:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tc7p--w1-read-0611181v2pdf-1172-n-habiro-transcribe-whit.md"
+  },
+  "dcterms:description": "DONE (PR #4400). Sources read in full: `library/arxiv-math-0611181v2/0611181v2.pdf` (van der\nVeen, arXiv:math/0611181 v2, all 12 pages via pypdf) and\n`library/1172-3/1172-3.pdf` identified as Habiro \"On the colored Jones\npolynomials of some simple links\" (RIMS Kōkyūroku 1172, 10 pages; the\nother 1172-N files are L²-torsion / Hikami / WRT papers).\n\nTranscription: `computations/whitehead_vdv_lemma1.py` — BOTH layers:\nthe generic-t tangle formula (T/B/C, p. 4, with the c+d=1 framing\nfactor rule) and Lemma 1's Kashaev-point closed forms (b=1 phase sum;\nb≥2 single n=M slice for N=2M+1 odd, zero for even N).\n\nAll 4 anchors PASSED (`whitehead-vdv-lemma1.witness.json`):\n- A1 internal t-form ↔ sin-form: worst rel err 3.5e-19 (b=1,2,3).\n- A2 external W_{0,1,1,1} ↔ corpus GL2011/Habiro Borromean: ≤ 1e-41.\n- A3 volume rate → 4G: W-link fit err 1.3e-3; b=2 chain err 9.3e-5.\n- A4 structural: S_{M,k} > 0; log S_{n,k} = 2(s_{n+k}−s_k)−s_n;\n  even-N vanishing; |J| = N^b (Σ_k S_{M,k})^{c+d} for b≥2 N odd.\n\nKEY FINDING for W2 (route selection): for b ≥ 2 chains at odd N the\nmodulus is EXACTLY the phase-free positive sum N^b (Σ_k S_{M,k})^{c+d}\n— fully elementary squeeze territory (1D, single n=M slice, reuses the\nS(k)/masterErr bricks). The b=1 Whitehead link proper carries outer\nphases χ_{N,n}^{−1} whose non-cancellation is vdV Lemma 4 (Gaussian/\nerfc stationary phase) — NOT elementary; will be a cited conditional\nclass. Same-volume target either way: Vol = 8(c+d)Λ(π/4); c+d=1 ⇒ 4G."
+}

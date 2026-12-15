@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "l7n4",
+  "dcterms:title": "Aggregate and run qa-merge-findings.ts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-28T23:24:10Z",
+  "dcterms:modified": "2026-07-05T22:50:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/l7n4--aggregate-and-run-qa-merge-findingsts.md"
+  },
+  "dcterms:description": "> **Resolved 2026-07-05 (swarm 3, PR #3371).** qa-merge-findings.ts run on the #3327 triage batch → {added:4, skipped:0}; 4 confirmatory agent entries appended, multi-reviewer history preserved, paths canonical."
+}

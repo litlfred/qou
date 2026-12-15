@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-76q6",
+  "dcterms:title": "Formalise in Lean that every knot diagram unknots by crossing changes (cited lickorish1997 in thm:generation-completeness)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T18:50:00Z",
+  "dcterms:modified": "2026-12-11T20:49:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-76q6--formalise-unknotting-by-crossing-changes.md"
+  },
+  "dcterms:description": "Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now states reachability of every knot from the unknot T_{1,0} by crossing changes (genus <= 4 as a special case), provedIn lickorish1997 Ch. 1 (finite unknotting number), with the reversal argument in prf:generation-completeness. The Lean declaration generation_completeness takes a crossing-descent property as a structure field. Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\".\n\n## Done when\n\nA Lean model of knot diagrams (e.g. planar diagram codes or braid closures) with crossing change as an involution, a proof that every diagram reaches an unknot diagram by finitely many crossing changes (e.g. via descending diagrams), and generation_completeness restated on it without context fields, cited from thm:generation-completeness.\n\nAlso (prose-only step of prf:generation-completeness):\n- *Reversal*: crossing change is an involution on diagrams, so applying the same u(K) crossing changes to the resulting unknot diagram returns the diagram of K, i.e. K is reachable from T_{1,0} by u(K) crossing changes.\n\nScope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this work item covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.\n\n\n\n2026-12-11: the content block now cites this work item as its tracking work item (owner card \"Apply all\", worker R1)."
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0622",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "In the classical-limit obstruction and the Wigner axiom, `Ad` is the bimodule `U_q(g)` itself, so `Obs = HH²(U_q, U_q)`; the finite-dimensional adjoint reading (which makes (W1)…",
+  "decides": "Which Ad does the Wigner axiom mean in HH2(U_q(sl2), Ad)?",
+  "statement": "In the classical-limit obstruction and the Wigner axiom, `Ad` is the bimodule `U_q(g)` itself, so `Obs = HH²(U_q, U_q)`; the finite-dimensional adjoint reading (which makes (W1) false at generic q) is excluded.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "q0",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Bimodule U_q itself; pin it",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L759",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L759",
+      "quote": "Bimodule U_q itself; pin it"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 759"
+    }
+  ],
+  "summary": "In the classical-limit obstruction and the Wigner axiom, `Ad` is the bimodule `U_q(g)` itself, so `Obs = HH²(U_q, U_q)`; the finite-dimensional adjoint reading (which makes (W1)…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L759",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

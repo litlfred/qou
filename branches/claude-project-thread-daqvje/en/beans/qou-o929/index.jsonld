@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o929",
+  "dcterms:title": "SM gap: instance of ColourBridge without forcing q = 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-12-13T12:23:32Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o929--sm-gap-instance-of-colourbridge-without-forcing-q.md"
+  },
+  "dcterms:description": "## Gap\nalpha_s needs the stabiliser of the 3-strand colour submodule to act as SU(3). Warning from the ledger thread: the class as stated forces q = 1 if E01 lies in the image, so an instance at generic q may be impossible as written.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean : ColourBridge (no instance)\n\n## What would discharge it\nRestate the class so that it is consistent at q != 1 (or prove the q = 1 obstruction as a scope-(b) theorem), then instantiate from a construction of the SU(3) action (see qou-ni4b, qou-8p1x). Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Fix strong-CP and colour-bridge classes](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuELju2fLMBeqZHNiJUR7G2a)\n\n## Source\nPR 14055 §3b alpha_s, G1, G15. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main: the class has no derived instance (only a consistency witness at chosen values, where one exists). Owner-gated math; grouped on theme card 'sm-closure-cards/' (free SM factors / class restatements)."
+}

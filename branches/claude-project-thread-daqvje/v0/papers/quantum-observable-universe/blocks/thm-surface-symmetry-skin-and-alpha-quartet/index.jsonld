@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:surface-symmetry-skin-and-alpha-quartet",
+  "kind": "theorem",
+  "title": "Two-channel symmetry-skin isobaric steps, self-interaction-free Fock--Slater and neutron-skin balance, Strutinsky $k \\in \\{1, 2\\}$ polynomial orthogonality, and four-body $K_4$ quartet peel laws",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-surface-symmetry-skin-and-alpha-quartet"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/myers-swiatecki1969",
+    "references/danielewicz2003",
+    "references/nolen-schiffer1969",
+    "references/strutinsky1967",
+    "references/bardeen-cooper-schrieffer1957",
+    "references/mayer1949"
+  ],
+  "tags": [
+    "nuclear-physics",
+    "symmetry-energy",
+    "neutron-skin",
+    "coulomb-exchange",
+    "strutinsky",
+    "alpha-decay",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.surface_symmetry_skin_and_alpha_quartet_package",
+  "text": "surface-symmetry-skin-and-alpha-quartet.md",
+  "leanSource": "surface-symmetry-skin-and-alpha-quartet.lean",
+  "provenance": "authored"
+}

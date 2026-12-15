@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o2ge",
+  "dcterms:title": "Sorry: QOU.exists_instance (Rep(U_q(g)) category)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:39:43Z",
+  "dcterms:modified": "2026-10-04T15:24:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o2ge--sorry-qouexists-instance-repu-qg-category.md"
+  },
+  "dcterms:description": "quantum-observable-universe-exists.lean: needs witness construction of QuantumObservableUniverse — requires Drinfeld-Jimbo Rep category formalized.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-b5w7` (work-plan reorganisation 2026-10-04). Evidence: both \"QOU.exists_instance (Rep U_q)\"; [M] exists_instance theorem now uncond, 0 sorry\nContent is untouched; only this work item is closed."
+}

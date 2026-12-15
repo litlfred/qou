@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nk51",
+  "dcterms:title": "Derive the two-level BCS gaps 27/26 and 33/26 E_TD (named choice N51)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:45:00Z",
+  "dcterms:modified": "2026-12-11T14:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nk51--derive-bcs-level-gaps-n51.md"
+  },
+  "dcterms:description": "Opened 2026-12-11 on the owner card (verbatim) *\"Named choices, no number change\"* and the owner's words in thread \"Audit the production nuclear constants\": *\"try derive fitted\"*, *\"make sure tracked\"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).\n\nThe production arm reads the proton 2f7/2–1h9/2 and neutron 2g9/2–1i11/2 gaps above ²⁰⁸Pb at the chamber point (ω, C, D) = (400, 26, 10). (400, 27, 10) is equally admissible and unused, and this point has D/ω = 1/40, not N50's 11/500, so the arm uses two Nilsson points.\n\n**Task.** Replace the hand-picked chamber point by the arm's own (C_K(q₀), D_N) spectrum, so the gaps follow from N50 (or from its derivation). That makes N51 derived from N50. Literature: Mayer–Jensen 1955.\n\n**Rules.** No fitting; preregister; production change needs the owner's card. Effect today: WKB 1.003 vs 0.991 dex only."
+}

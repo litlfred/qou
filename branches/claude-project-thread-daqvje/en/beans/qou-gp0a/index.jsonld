@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gp0a",
+  "dcterms:title": "SM gap (named choice N43): derive or justify \"spin-orbit radial normalisation class\"",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-13T12:23:56Z",
+  "dcterms:modified": "2026-12-13T12:23:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gp0a--sm-gap-named-choice-n43-derive-or-justify-spin-orb.md"
+  },
+  "dcterms:description": "## Gap\nN43 is an active named choice in intro-named-choices.md: adopted, not derived. No derivation has retired it.\n\n## Lean class / file\nintro-named-choices.md row N43\n\n## What would discharge it\nDerive it from the axioms (then retire the row), prove it necessary, or cite it as published mathematics. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14055 §5. Epic qou-4iop, milestone qou-htfv."
+}

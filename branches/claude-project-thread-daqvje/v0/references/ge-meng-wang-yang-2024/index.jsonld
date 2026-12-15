@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/ge-meng-wang-yang-2024",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the Volume Conjecture for hyperbolic Dehn-filled 3-manifolds along the twist knots",
+  "dcterms:creator": [
+    "Ge, Huabin",
+    "Meng, Yunpeng",
+    "Wang, Chuwen",
+    "Yang, Yuxuan"
+  ],
+  "dcterms:issued": "2024",
+  "dcterms:identifier": "https://arxiv.org/abs/2410.20489"
+}

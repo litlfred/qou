@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uf0p",
+  "dcterms:title": "P2: Frame-Robinson-Thrall hook-length formula (numSYT_mul_hookProduct)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T07:03:45Z",
+  "dcterms:modified": "2026-08-08T07:05:00Z",
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-7tim/",
+      "dcterms:identifier": "qou-7tim",
+      "dcterms:title": "P4: Specht standard basis (specht_finrank_eq_numSYT)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uf0p--p2-frame-robinson-thrall-hook-length-formula-numsy.md"
+  },
+  "dcterms:description": "`numSYT_mul_hookProduct (μ : YoungDiagram) : numSYT μ * hookProduct μ = (μ.card).factorial`\nin `QOU/BraidKnot/StandardYoungTableau.lean:149`.\n\nStated multiplicatively so it lives over ℕ (no division). The file calls\nthis \"the genuine formalisation target of this brick\".\n\n**Load-bearing.** Five other sorries reference `numSYT`; this is the\nentry point that unblocks the most, and unlike the Specht work it needs\nno representation theory to exist first.\n\nMathlib at the pinned rev has NOTHING to build on: 0 files matching\nhook_length, numStandardYoungTableaux, or RSK.\n\n## Known proof routes\n- **Greene–Nijenhuis–Wilf hook walk** (probabilistic). Shortest on paper,\n  but needs a probability argument over tableaux.\n- **Novelli–Pak–Stoyanovskii** (bijective). Most self-contained; builds an\n  explicit bijection. Probably the best fit for Lean.\n- **Induction via the branching rule.** Circular here — branching is\n  itself one of the deferred sorries.\n\n## Sizing\nMulti-week. A plausible Mathlib contribution in its own right.\n\n## Reasons for Scrapping\n\nDuplicate. This work was already tracked, in more detail and further\nalong, before I filed this — I created it without checking for existing\nbeans first, which the project guidance explicitly requires.\n\nCanonical trackers:\n- `sp00` — EPIC: Specht/S_n formalization program, phase-ordered with\n  children sp01–sp09. Already records `specht_submodule_dichotomy` (James\n  submodule theorem) as fully sorry-free since 2026-07-05, and carries the\n  real critical path: sp01 form_nondegenerate → specht_isSimple;\n  sp02 straightening + sp03 triangular-relocation → sp04 finrank=numSYT;\n  sp05 pairwise_noniso + sp06 exhausts → sp07; sp09 is the FRT\n  hook-length brick.\n- `qou-0ap1` — EPIC: Sₙ rep-theory infra build-out (Specht / SYT /\n  hook-length / seminormal).\n- `qou-v4if` / `qou-n4pv` — the Hadamard chain, already carrying the\n  actual proof route for the PI-2 Weierstrass estimate.\n- `qou-lbth` — complex-analysis Mathlib gaps.\n\nNothing here is lost: `qou-joo5` keeps the cross-cutting audit of all 14\nsorries and now points at these."
+}

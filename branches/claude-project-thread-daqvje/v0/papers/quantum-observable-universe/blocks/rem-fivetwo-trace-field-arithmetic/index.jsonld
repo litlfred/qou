@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-fivetwo-trace-field-arithmetic",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fivetwo-trace-field-arithmetic",
+  "kind": "remark",
+  "title": "The $5_2$ invariant trace field and its one quadratic field",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+  "cites": [
+    "references/neumann-reid",
+    "references/thurston1978",
+    "references/mostow1968"
+  ],
+  "tags": [
+    "five-two",
+    "trace-field",
+    "cubic-field",
+    "quadratic-resolvent",
+    "bar-odd"
+  ],
+  "text": "fivetwo-trace-field-arithmetic.md",
+  "provenance": "authored"
+}

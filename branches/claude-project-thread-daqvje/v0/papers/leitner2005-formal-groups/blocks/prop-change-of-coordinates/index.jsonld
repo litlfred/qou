@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/prop-change-of-coordinates",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:change-of-coordinates",
+  "kind": "proposition",
+  "title": "Proposition 6.3.1 (Change of coordinates)",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/prop-skew-poisson-from-group",
+    "papers/leitner2005-formal-groups/blocks/rem-tensor-decomposition",
+    "papers/leitner2005-formal-groups/blocks/lem-commutator-lemma"
+  ],
+  "proofs": [
+    "papers/leitner2005-formal-groups/blocks/prf-change-of-coordinates"
+  ],
+  "cites": [
+    "references/leitner2005"
+  ],
+  "tags": [
+    "change-of-coordinates",
+    "skew-poisson-morphism"
+  ],
+  "text": "change-of-coordinates.md",
+  "provenance": "authored"
+}

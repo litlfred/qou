@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zzal",
+  "dcterms:title": "paper-pdf: build every folio paper and publish its per-chapter PDFs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-28T17:39:54Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zzal--paper-pdf-build-every-folio-paper-and-publish-its.md"
+  },
+  "dcterms:description": "Branch `claude/site-exports-chapter-pdfs-20261128`. `paper-pdf.yml` builds every folio paper, not only the main one, and `scripts/publish-paper-pdf.sh` publishes each paper's `chapters/*.pdf` beside its monolithic PDF, so the site's per-chapter exports resolve.\n\nOwner consent: decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme (\"Open qou PRs and merge all\", 2026-11-28T17:33:28Z).\n\n\n\nPR: litlfred/qou#10099 (draft).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-03 — closed: landed (Stability migration sweep)\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\n- PR #10099 ('paper-pdf: build every paper and publish its per-chapter PDFs') merged on 2026-11-28T17:49:37Z. Commit dd415ddde59 is an ancestor of main (GitHub compare API: behind_by=0)."
+}

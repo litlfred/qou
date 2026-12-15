@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0173",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The flavour fundamental `W` is adopted as an axiom datum (option A of `qou-j3w6`), superseding owner decision 4d of 2026-10-10",
+  "decides": "The flavour fundamental `W` is adopted as an axiom datum (option A of `qou-j3w6`), superseding owner decision 4d of 2026-10-10",
+  "statement": "The flavour fundamental `W` is adopted as an axiom datum (option A of `qou-j3w6`), superseding owner decision 4d of 2026-10-10.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L199",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L199",
+      "quote": "A B C"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-j3w6"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-x08k"
+    },
+    {
+      "kind": "file",
+      "ref": "`def:flavoured-quantum-observable-universe`; `QOU/Core/FlavouredQuantumObservableUniverse.lean`; beans `qou-j3w6`, `qou-x08k`"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 199"
+    }
+  ],
+  "summary": "The flavour fundamental `W` is adopted as an axiom datum (option A of `qou-j3w6`), superseding owner decision 4d of 2026-10-10",
+  "createdAt": "2026-11-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L199",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

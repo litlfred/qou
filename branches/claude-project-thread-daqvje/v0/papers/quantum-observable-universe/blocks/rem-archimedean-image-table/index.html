@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:archimedean-image-table</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-archimedean-image-table",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:archimedean-image-table",
+  "kind": "remark",
+  "title": "Per-structure action of the archimedean realisation $\\tau$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
+    "papers/quantum-observable-universe/blocks/def-spatial-realization-functor"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
+  "tags": [
+    "archimedean",
+    "realization-functor",
+    "algebraic-infrastructure",
+    "mass-tower",
+    "homflypt"
+  ],
+  "text": "archimedean-image-table.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-archimedean-image-table/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:archimedean-image-table</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-archimedean-image-table</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:archimedean-image-table">en/quantum-observable-universe/#rem:archimedean-image-table</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Per-structure action of the archimedean realisation <code class="language-math math-inline">\tau</code>.</strong> The fibre functor <code class="language-math math-inline">\tau \colon \mathbf{C} \to \mathbf{Arch}</code>, followed by
+the archimedean evaluation <code class="language-math math-inline">\pi_\infty \colon \mathrm{Obj}(\mathbf{Arch}) \to \mathbb{R}</code>
+(<a href="../../../../../en/quantum-observable-universe/#def:archimedean-realization-functor">archimedean realization functor <code class="language-math math-inline">\mathcal{R}_{\mathrm{top}}</code></a>),
+maps each algebraic structure on the categorical side to a concrete
+real-valued object at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0</code>. (Per the notation
+register, <code class="language-math math-inline">\tau</code> is the functor; the archimedean realization
+<code class="language-math math-inline">\pi_\infty \circ \tau</code> is an evaluation into <code class="language-math math-inline">\mathbb{R}</code>, not itself a
+functor between QOU categories.) The table below
+catalogues these images systematically, distinguishing structures
+that are <strong>implemented</strong> in the current pipeline from those that
+remain open infrastructure targets.</p>
+<p>The organising principle: every row is a functorial image. Where the
+image is a scalar, it enters the mass formula directly. Where the
+image is a richer object (polynomial, matrix, family), it carries
+structural data beyond what any single scalar evaluation can access.
+The HOMFLYPT family (row 5) is the first non-trivial example: it
+simultaneously encodes the quantum <code class="language-math math-inline">\mathrm{SU}(N)</code> invariant for
+<em>every</em> rank <code class="language-math math-inline">N</code>, and its polynomial coefficients (integers,
+<code class="language-math math-inline">q</code>-independent) survive the functor as categorical constants.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:archimedean-image-table-table1-data">Table 1</a>.</p>
+<p><strong>Reading the table.</strong> Rows 1--4 and 7--9 form the <em>implemented
+derivation chain</em>: categorical data enters as a braid (row 1), is
+represented in the Hecke algebra (row 2), traced via the Markov
+trace (row 3 = row 4 at <code class="language-math math-inline">N = 2</code>), decomposed through
+Wedderburn / Frobenius (rows 7--8), and optimised via LP/SDP
+(row 9). Every step is implemented and produces a real observable
+at <code class="language-math math-inline">q_0</code>.</p>
+<p><strong>The duality column.</strong> Each algebraic structure admits a natural
+dual that pairs with it under a specific duality type. The
+physically deepest entries are:</p>
+<ul>
+<li>
+<p><strong>Row 2 (Hopf antipode).</strong> The Hecke antipode <code class="language-math math-inline">S(T_w) = T_{w^{-1}}</code>
+is the algebraic expression of <em>crossing reversal</em>. Under <code class="language-math math-inline">\tau</code>,
+this is the structural mechanism behind the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>/<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> mass
+split: the proton and neutron braids <code class="language-math math-inline">\beta_p, \beta_n</code> differ by
+crossing signs, and <code class="language-math math-inline">S</code> is the map between them. The
+<code class="language-math math-inline">\tau</code>-image of <code class="language-math math-inline">S</code> is the real-valued gap
+<code class="language-math math-inline">\mathrm{tr}_M(\beta_n) - \mathrm{tr}_M(\beta_p)</code>,
+which (after calibration) gives <code class="language-math math-inline">\mathfrak{Q}_\beta</code>.</p>
+</li>
+<li>
+<p><strong>Row 5 (HOMFLYPT mirror).</strong> The mirror <code class="language-math math-inline">P(\bar K) = P(K; a^{-1}, z)</code>
+simultaneously encodes chirality for <em>every</em> SU(<code class="language-math math-inline">N</code>) channel. This
+is the multi-<code class="language-math math-inline">N</code> generalisation of CPT in row 4 (Jones mirror):
+where row 4 gives matter/antimatter at <code class="language-math math-inline">N = 2</code>, row 5 gives
+matter/antimatter at every representation-theoretic rank.</p>
+</li>
+<li>
+<p><strong>Row 9 (LP strong duality).</strong> The primal/dual pair <code class="language-math math-inline">(x, y^*)</code> in
+the operator-selection LP is already central to the mass formula:
+<code class="language-math math-inline">y^*</code> are the binding-energy shadow prices, and strong duality
+guarantees that <code class="language-math math-inline">\sum t_i x_i^* = n_{\mathrm{target}} \cdot y_0^*</code>.
+The duality here is <em>self-contained</em> — both sides live at the
+same <code class="language-math math-inline">q_0</code> — whereas rows 2 and 5 are dualities that pair
+<em>different physical states</em> (proton/neutron, particle/antiparticle).</p>
+</li>
+</ul>
+<p>Row 5 (HOMFLYPT) is the highest-value open infrastructure target:
+it gives the <strong>entire</strong> <code class="language-math math-inline">N</code>-indexed family in a single computation,
+where the current pipeline accesses only the <code class="language-math math-inline">N = 2</code> slice. The
+polynomial coefficients are integers (<code class="language-math math-inline">q</code>-independent), so they
+sit on the <em>correct axis</em> for structural derivations that the
+reframing in
+identified: constants from <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>, not <code class="language-math math-inline">q</code>-dependent
+coincidences.</p>
+<p><strong>The HOMFLYPT specialisation family.</strong> For a braid closure
+<code class="language-math math-inline">\hat\beta</code> with HOMFLYPT polynomial
+<code class="language-math math-inline">P(\hat\beta; a, z) \in \mathbb{Z}[a^{\pm 1}, z^{\pm 1}]</code>:</p>
+<pre><code class="language-math math-display">  P(\hat\beta;\, q_0^{N-1},\, q_0 - q_0^{-1})
+  \;=\;
+  \text{quantum } \mathrm{SU}(N) \text{ invariant of } \hat\beta
+  \qquad (N = 2, 3, 4, \ldots)</code></pre>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:archimedean-image-table-table2-data">Table 2</a>.</p>
+<p>Each row is a <em>different functor image</em> of the same categorical
+object <code class="language-math math-inline">P(K)</code>, evaluated at a different representation-theoretic
+point. The mass tower may use different <code class="language-math math-inline">N</code>-slices for different
+particles — this is not constrained by the current pipeline, which
+accesses only <code class="language-math math-inline">N = 2</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/archimedean-image-table.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/archimedean-image-table.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:archimedean-image-table</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Per-structure action of the archimedean realisation $\tau$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form</li><li>papers/quantum-observable-universe/blocks/def-spatial-realization-functor</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-archimedean-realization-functor</dd>
+<dt>tags</dt><dd><ul><li>archimedean</li><li>realization-functor</li><li>algebraic-infrastructure</li><li>mass-tower</li><li>homflypt</li></ul></dd>
+<dt>text</dt><dd>archimedean-image-table.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

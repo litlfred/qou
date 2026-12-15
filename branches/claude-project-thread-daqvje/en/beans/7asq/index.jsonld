@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "7asq",
+  "dcterms:title": "Upstream validate: 9 pre-existing issues on main (defterm-declared x3 in per-nucleon-channel-decomposition + knot-particle-generation; missing Lean decls; 2 undefined cross-refs in pre-archimedean-derivation-chain) — found during PR #3258 prepare-merge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:16:18Z",
+  "dcterms:modified": "2026-07-11T22:23:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/7asq--upstream-validate-9-pre-existing-issues-on-main-de.md"
+  },
+  "dcterms:description": ""
+}

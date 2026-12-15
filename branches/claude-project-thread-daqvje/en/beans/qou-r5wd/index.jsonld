@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r5wd",
+  "dcterms:title": "Formalise in Lean the cited result prop:jonquiere-cyclotomic-tate-rationality (provedIn lewin1981)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "2026-12-12T01:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r5wd--formalise-jonquiere-cyclotomic-tate-rationality-in-lean.md"
+  },
+  "dcterms:description": "Block `prop:jonquiere-cyclotomic-tate-rationality` (folio/quantum-observable-universe/mass-theory/jonquiere-cyclotomic-tate-rationality.ts) is provedIn `lewin1981` (Jonquière's inversion relation for Li_n(z), evaluated at z = ζ_K). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-r5wd\"]`.\n\nThe block's lean.ref today is `qou:QOU.BraidKnot.JonquiereCyclotomicTateRationality.jonquiere_tate_rationality`; check whether it states the cited result or is a partial model/wrapper.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted."
+}

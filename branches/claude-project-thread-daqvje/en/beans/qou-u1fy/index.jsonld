@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u1fy",
+  "dcterms:title": "Cite 9705010v1.pdf at prop:sw-period-residue-sum",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:17Z",
+  "dcterms:modified": "2026-11-15T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19m0/",
+    "dcterms:identifier": "qou-19m0",
+    "dcterms:title": "Cite queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u1fy--cite-9705010v1pdf-at-propsw-period-residue-sum.md"
+  },
+  "dcterms:description": "prop:sw-period-residue-sum treats lambda_SW as a given meromorphic 1-form with poles at branch points; the definition and the period-coordinate property come from here.\n\n**From the source**\n- Sect. 2 (Seiberg-Witten Differentials) — A Seiberg-Witten differential is a meromorphic 1-form lambda on the family, characterised by the property that its periods furnish the special local coordinates on the base.\n  Use here: Gives lambda_SW a mathematical definition, which prop:sw-period-residue-sum and prop:mi-sw-abelianisation use as a primitive with only seiberg1994 behind it.\n\nSource: `library/arxiv-alg-geom-9705010v1/9705010v1.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-alg-geom-9705010v1/  ->  [donagi1997]\n  Seiberg-Witten Integrable Systems\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [donagi1997] as the citation key when you do it.\n\nDONE 2026-11-15 on branch claude/exposition-cite-queue-2026-11-15 (thread \"Polish the paper's exposition\"). Citation added with a locator checked against the held library text; wording scoped to what the source proves."
+}

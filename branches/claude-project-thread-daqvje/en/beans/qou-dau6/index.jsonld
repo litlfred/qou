@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dau6",
+  "dcterms:title": "GAP: cross_check_trM_1ppb --strict fails on main — peel witness computed at proton q0 but gate expects the muon pin",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T12:34:43Z",
+  "dcterms:modified": "2026-11-29T10:25:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dau6--gap-cross-check-trm-1ppb-strict-fails-on-main-peel.md"
+  },
+  "dcterms:description": "## Cross-link — and a retraction of my own framing (2026-08-23)\n\nI appended a note here calling this bean's diagnosis one of **three competing\nhypotheses**. That was wrong and never merged; this replaces it.\n\n**This bean and `qou-3zby` are both correct.** `667c9ab3f6` on `main`\n(2026-08-21) adjudicated the red and found **two simultaneous causes**: the\nC/D convention straddle (`qou-3zby`) *and* the muon/proton pin mismatch\n(this bean). The four-method classification, the fix path for each, and the\nwithdrawal of my spurious third candidate are recorded on `qou-3zby`.\n\n**Relevant to this bean specifically:** the guard gave *false assurance*. It\nrefused to start off-muon, which made the run look pin-uniform while a\ncommitted input (Habiro) sat at the **proton** pin — matching convention C\nthere to 2.71e-13, exact rather than near. It survived because the guard\nchecked one of its four inputs; Habiro has no `q0Value` to compare\n(`q0Anchor: ambiguous`) and Hoefsmit has no anchor at all. `667c9ab3f6`\nwidened the guard to every input that records a q0 and to NAME the ones that\ndo not.\n\nFix for this half: regenerate `habiro-coefficients-extended` under\n`QOU_Q0_ANCHOR=ideal`. Blocked — see `qou-iayk`.\n\n\n## Progress Update — 2026-11-16 (PR litlfred/qou#8176)\n\n- **Lean 4 Formalization (`0` `sorry`, `0` vacuity audit hits/advisories)**:\n  - `folio/quantum-observable-universe/lean/QOU/MassTheory/MuonAnchorInversionAndStraddleClassification.lean` (wired into `QOU.lean`) proves:\n    - `cal2MuonQ_roundtrip_and_excess`, `cal2MuonQ_secant_and_rel_shift`, and `cal2MuonQ_strict_three_value_ordering` (`qou-5op4`)\n    - `crossAnchor_drift_magnification_and_inv_hbar_sq_secant` (`qou-72rd`)\n    - `habiroSymbolicPayload_stamp_independent_and_secant` (`qou-mha1`)\n    - `markovZD_over_markovZC_and_diff` and `fourMethod_straddle_cross_ratio_and_rel_delta` (`qou-3zby`, `qou-dau6`)\n- **50-dps Verification Probe & Witness (`0` raw `float64` fields)**:\n  - `computations/probes/muon_anchor_inversion_and_straddle_classification_probe.py` -> `computations/probes/muon-anchor-inversion-and-straddle-classification-probe.witness.json` (`allPassed: true`, 4/4 assertions, `scriptHash: 3b8c800c79a2`, `scriptCommitSha: 80719a03fb31a87a5718702e605db5cbed1f57ce`).\n- **PR**: `litlfred/qou#8176` (`0e75c0ddb6a55fd2ce17a4041ac822379106c89c`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

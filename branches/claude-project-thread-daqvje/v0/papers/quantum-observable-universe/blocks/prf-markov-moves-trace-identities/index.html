@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:markov-moves-trace-identities</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-moves-trace-identities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-moves-trace-identities",
+  "kind": "proof",
+  "title": "Proof that Markov moves are trace identities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
+    "papers/quantum-observable-universe/blocks/thm-categorical-trace-properties",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid"
+  ],
+  "text": "markov-moves-trace-identities-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-markov-moves-trace-identities/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:markov-moves-trace-identities</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-markov-moves-trace-identities</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:markov-moves-trace-identities">en/quantum-observable-universe/#prf:markov-moves-trace-identities</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that Markov moves are trace identities.</strong> Both Markov moves say what can be pulled around a closed loop, so both reduce to the <a href="../../../../../en/quantum-observable-universe/#thm:categorical-trace-properties">trace calculus</a>.</p>
+<p><em>Markov I.</em> The action is a homomorphism, so <code class="language-math math-inline">\rho(g\beta g^{-1}) = \rho(g)\rho(\beta)\rho(g)^{-1}</code>, and the trace is invariant under conjugation by an isomorphism (cyclicity).</p>
+<p><em>Partial trace.</em> Take the dual of <code class="language-math math-inline">Y \otimes V</code> to be <code class="language-math math-inline">V^{*} \otimes Y^{*}</code> with nested cups and caps; by independence of the dual this does not change the trace, and by monoidality of the pivotal structure the closing map splits into the closing maps of <code class="language-math math-inline">V</code> and of <code class="language-math math-inline">Y</code>. The trace of <code class="language-math math-inline">g</code> is then a <code class="language-math math-inline">Y</code>-loop drawn around a <code class="language-math math-inline">V</code>-loop, and the <code class="language-math math-inline">V</code>-loop with <code class="language-math math-inline">g</code> inside it is by definition <code class="language-math math-inline">\operatorname{ptr}_V(g)</code>. No morphism moves past another; only the bracketing changes.</p>
+<p><em>Markov II.</em> Two properties of the partial trace give it. It is natural in the open strand: a morphism <code class="language-math math-inline">h \otimes \mathrm{id}_V</code> applied before <code class="language-math math-inline">g</code> slides out of the <code class="language-math math-inline">V</code>-loop, because <code class="language-math math-inline">h</code> and the cup act on different strands (interchange law), so <code class="language-math math-inline">\operatorname{ptr}_V(g \circ (h \otimes \mathrm{id}_V)) = \operatorname{ptr}_V(g) \circ h</code>. And a strand <code class="language-math math-inline">X</code> that the crossing does not touch passes straight through the loop, <code class="language-math math-inline">\operatorname{ptr}_V(\mathrm{id}_X \otimes c) = \mathrm{id}_X \otimes \operatorname{ptr}_V(c)</code>, by coherence alone. Applying the first with <code class="language-math math-inline">h = \beta</code> and the second to the crossing gives the open form, and item 2 turns it into the trace identity.</p>
+<p><em>Scalar curl.</em> If <code class="language-math math-inline">\operatorname{ptr}_V(c) = s \cdot \mathrm{id}_V</code>, the closed diagram <code class="language-math math-inline">s</code> sits beside the last strand of <code class="language-math math-inline">X \otimes V</code>. In a braided category the left and right actions of closed diagrams agree (<a href="../../../../../en/quantum-observable-universe/#prop:vacuum-monoid">vacuum monoid</a>, item 4), so <code class="language-math math-inline">s</code> beside the last strand is <code class="language-math math-inline">s</code> acting on all of <code class="language-math math-inline">X \otimes V</code>; it then slides past <code class="language-math math-inline">\beta</code> and, by linearity of the trace, out of the loop.</p>
+<p><em>No crossing.</em> This is multiplicativity, <code class="language-math math-inline">\operatorname{tr}(\beta \otimes \mathrm{id}_V) = \operatorname{tr}(\beta)\operatorname{tr}(\mathrm{id}_V)</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/markov-moves-trace-identities-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/markov-moves-trace-identities-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:markov-moves-trace-identities</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that Markov moves are trace identities</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities</li><li>papers/quantum-observable-universe/blocks/thm-categorical-trace-properties</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-monoid</li></ul></dd>
+<dt>text</dt><dd>markov-moves-trace-identities-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

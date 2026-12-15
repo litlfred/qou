@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["compute","is_palindromic","main","nucleus_name"],"struct":["HeckeElement","HeckeEngine","NucleusResult","PauliAccum","PriWord"],"type":["Word"]};

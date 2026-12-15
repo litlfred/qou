@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m3xr",
+  "dcterms:title": "Prove YoungTableauStandard.sum_dimSYT_eq_involution",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-04T01:55:41Z",
+  "dcterms:modified": "2026-08-30T13:29:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m3xr--prove-youngtableaustandardsum-dimsyt-eq-involution.md"
+  },
+  "dcterms:description": "## CLOSED 2026-08-30 (PR #6164) — PROVED, and NOT by RSK\n\n  QOU.Mass.sum_dimSYT_eq_involution_keystone (k) :\n    (Sum p : Nat.Partition k, dimSYT p) = KeystoneC8SuperExpBound.involutionNumber k\n\nThat is the field's EXACT statement, sorry-free; #print axioms on the whole chain gives\n[propext, Classical.choice, Quot.sound]. File: QOU/Mass/SumSYTEqInvolution.lean.\n\n## This bean's own \"Next step\" was WRONG, and that is why it sat for four weeks\n\nIt read: \"Infra-blocked: needs Mathlib theory that does not exist. Track upstream.\"\nThe premise -- that this needs RSK, which Mathlib lacks -- is false. Young's lattice is a\n1-DIFFERENTIAL POSET, and that route proves the same identity with finite combinatorics on\nYoungDiagram: no insertion, no bumping, no permutation<->tableau-pair bijection, nothing\nfrom Mathlib beyond YoungDiagram itself. The chain actually used:\n\n  numStandardYoungTableaux_branching     (already in the corpus, SYTBranchingRule)\n  card_addableCells_eq_card_cornerCells_succ  (already in the corpus, YoungDiagramAddable)\n  isCornerCell_addCell_iff               (NEW -- the corner-survival correspondence)\n  upSum_eq                               (NEW -- the up-operator identity, by induction on |mu|)\n  sum_numSYT_recurrence'                 (NEW -- s(n+2) = s(n+1) + (n+1) s(n), unconditional)\n  numStandardYoungTableaux_bot + the two base cases  (NEW)\n\nThe one genuinely new mathematical step is `isCornerCell_addCell_iff`, and it is a\nthree-case split on ROW INDICES closed by omega, because `corner_iff` and `addable_iff`\n(already present) reduce both notions to the row-length sequence.\n\nLESSON, worth more than the theorem: \"Mathlib lacks X, therefore blocked\" is only sound\nwhen X is actually REQUIRED. Here the standard textbook proof route (RSK) was mistaken for\nthe only route, and the bean recorded that mistake as an infra fact. Three docstrings in\ncontent Lean repeated it (SWPeriodSuperExponential, BindingClassicalKernel,\nYoungTableauStandard); all three are corrected in the same PR.\n\n## Still open, do NOT read this as closing more than it does\n\n* `branching_two_one`, the OTHER field of RSKIdentitiesContext, is untouched and open.\n* The discharged field has not been REMOVED from the class -- that moves every consumer's\n  signature and is a separate change.\n* The corpus carries TWO definitions of the involution numbers (QOU.Mass.involutionNumber\n  and QOU.BraidKnot.KeystoneC8SuperExpBound.involutionNumber). `involutionNumber_eq_keystone`\n  bridges them; de-duplicating is a follow-up."
+}

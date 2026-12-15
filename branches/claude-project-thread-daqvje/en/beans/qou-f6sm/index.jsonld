@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f6sm",
+  "dcterms:title": "Friedrichs-vs-Krein selection: survey and test candidate principles",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T21:51:10Z",
+  "dcterms:modified": "2026-08-01T22:16:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f6sm--friedrichs-vs-krein-selection-survey-and-test-cand.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hatf",
+  "dcterms:title": "Cite [avrin-2012] at rem:knot-formula-table",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:46Z",
+  "dcterms:modified": "2026-11-21T13:06:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hatf--cite-avrin-2012-at-remknot-formula-table.md"
+  },
+  "dcterms:description": "rem:knot-formula-table is the folio's knot-to-particle dictionary and fundamental-knots-operator-basis is its operator table; neither cites the registered prior art whose bibliography note explicitly flags the overlap.\n\n**From the source**\n- Abstract; §7-§8 — A two-knot (unknot + trefoil) torus model reproduces fermion/boson and lepton/hadron distinctions with spin, isospin, charge and CPT, and organises three generations via icosahedral SU(3) flavour scaffolding.\n  Use here: Prior art for the folio's knot-to-particle dictionary; citing it at the dictionary block is a priority claim the folio currently omits.\n\nSource: `library/symmetry-04-00039-v3/symmetry-04-00039-v3.pdf` (`avrin-2012`)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n2026-11-21: cited avrin-2012 in predicted-spectra/knot-formula-table.md (commit ca4c804db15, PR #8861), scoped to the dictionary idea only; the electron and quark assignments follow the 2026-11-20 rulings."
+}

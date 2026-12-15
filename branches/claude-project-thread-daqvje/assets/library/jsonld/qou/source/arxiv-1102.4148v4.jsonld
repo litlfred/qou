@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1102.4148v4",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1102.4148v4",
+  "contains": [
+    "library/arxiv-1102.4148v4/sections/sec-front-matter",
+    "library/arxiv-1102.4148v4/sections/sec-000",
+    "library/arxiv-1102.4148v4/sections/sec-001",
+    "library/arxiv-1102.4148v4/sections/sec-002",
+    "library/arxiv-1102.4148v4/sections/sec-003",
+    "library/arxiv-1102.4148v4/sections/sec-004"
+  ],
+  "provenance": "ingested",
+  "meta": {
+    "doc_id": "arxiv-1102.4148v4",
+    "source_file": "arxiv-1102.4148v4.pdf",
+    "source_sha256": "9ea5263756e61a422064e069f740eda6b648e126cfb3458d0f38d012d04c8b7e",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

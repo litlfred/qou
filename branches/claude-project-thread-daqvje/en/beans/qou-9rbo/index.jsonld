@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9rbo",
+  "dcterms:title": "Epic synthesis audit qou-x631: consolidate ~14 eliminated routes + A2 reduction into durable handoff",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T16:37:35Z",
+  "dcterms:modified": "2026-11-24T13:35:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-m6dn/",
+    "dcterms:identifier": "qou-m6dn",
+    "dcterms:title": "Conjectures: Hecke / KLR / Markov / Wenzl"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9rbo--epic-synthesis-audit-qou-x631-consolidate-14-elimi.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\nClosed post-merge: landed on origin/main in PR #9339 (b9565f66acf)."
+}

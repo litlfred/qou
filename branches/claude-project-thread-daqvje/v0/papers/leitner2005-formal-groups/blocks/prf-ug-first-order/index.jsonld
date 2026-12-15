@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/prf-ug-first-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ug-first-order",
+  "kind": "proof",
+  "title": "Proof of Proposition 3.2.3",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/prop-ug-first-order",
+    "papers/leitner2005-formal-groups/blocks/prop-skewed-biderivation"
+  ],
+  "cites": [
+    "references/leitner2005"
+  ],
+  "text": "ug-first-order-proof.md",
+  "provenance": "authored"
+}

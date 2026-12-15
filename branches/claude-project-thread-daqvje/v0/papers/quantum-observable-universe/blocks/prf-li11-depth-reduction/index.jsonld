@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-li11-depth-reduction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:li11-depth-reduction",
+  "kind": "proof",
+  "title": "Proof of the symbol-level Li_{1,1} reduction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-li11-depth-reduction"
+  ],
+  "text": "li11-depth-reduction-proof.md",
+  "provenance": "authored"
+}

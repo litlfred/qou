@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wzz0",
+  "dcterms:title": "R2c: κ̃₅ tall ladder — predeclared phase-law falsification test (arg = −5·arctan(t/π))",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T20:10:54Z",
+  "dcterms:modified": "2026-07-17T21:08:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wzz0--r2c-%CE%BA-tall-ladder-predeclared-phase-law-falsifica.md"
+  },
+  "dcterms:description": ""
+}

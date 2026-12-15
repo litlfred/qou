@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kron-reduction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kron-reduction",
+  "kind": "proof",
+  "title": "Proof of the Kron reduction proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/def-electrical-network"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.Network.kron_effRes",
+  "text": "kron-reduction-proof.md",
+  "provenance": "authored"
+}

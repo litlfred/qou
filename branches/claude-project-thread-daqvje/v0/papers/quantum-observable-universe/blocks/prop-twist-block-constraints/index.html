@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:twist-block-constraints</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twist-block-constraints",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twist-block-constraints",
+  "kind": "proposition",
+  "title": "The confinement constraints are twist–trace inequalities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-live-blocks-audible",
+    "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
+    "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel",
+    "papers/quantum-observable-universe/blocks/prop-gamma-gamma-endpoint-selection",
+    "papers/quantum-observable-universe/blocks/def-confined-particle"
+  ],
+  "cites": [
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "confinement",
+    "ilp",
+    "full-twist",
+    "ribbon",
+    "markov-trace",
+    "wedderburn-blocks",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.TwistBlockConstraints.twist_trace_constraint",
+  "text": "twist-block-constraints.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-twist-block-constraints/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:twist-block-constraints</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-twist-block-constraints</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:twist-block-constraints">en/quantum-observable-universe/#prop:twist-block-constraints</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The confinement constraints are twist–trace inequalities.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra with central, idempotent, pairwise orthogonal block elements <code class="language-math math-inline">e_\lambda</code> (<code class="language-math math-inline">\lambda</code> in a finite set <code class="language-math math-inline">\Lambda</code>) summing to <code class="language-math math-inline">1</code>, and let <code class="language-math math-inline">T \in A</code> act on block <code class="language-math math-inline">\lambda</code> by a scalar, <code class="language-math math-inline">T e_\lambda = c_\lambda e_\lambda</code>. For <code class="language-math math-inline">\lambda \in \Lambda</code> put</em></p>
+<pre><code class="language-math math-display">  P_\lambda(X) \;=\; \prod_{\mu \neq \lambda} (X - c_\mu),
+  \qquad
+  V_\lambda \;=\; \prod_{\mu \neq \lambda} (c_\lambda - c_\mu).</code></pre>
+<p><em>Then:</em></p>
+<ol>
+<li><em>every polynomial <code class="language-math math-inline">p</code> in <code class="language-math math-inline">T</code> is the sum of its values on the blocks, <code class="language-math math-inline">p(T) = \sum_\lambda p(c_\lambda)\, e_\lambda</code>; in particular <code class="language-math math-inline">P_\lambda(T) = V_\lambda\, e_\lambda</code>;</em></li>
+<li><em>for the weighted trace <code class="language-math math-inline">t = \sum_\lambda y_\lambda \chi_\lambda</code> of <a href="../../../../../en/quantum-observable-universe/#prop:live-blocks-audible">the live-block proposition</a>, with <code class="language-math math-inline">R</code>-linear block characters <code class="language-math math-inline">\chi_\lambda(w) = \tau_\lambda(e_\lambda w)</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  t\bigl(P_\lambda(T)\, w\bigr) \;=\; V_\lambda\, y_\lambda\, \chi_\lambda(w) \qquad (w \in A);</code></pre>
+<ol start="3">
+<li><em>if <code class="language-math math-inline">R</code> is ordered and <code class="language-math math-inline">V_\lambda y_\lambda > 0</code>, the <a href="../../../../../en/quantum-observable-universe/#def:confined-particle">confinement</a> constraint <code class="language-math math-inline">\chi_\lambda(w) \ge 0</code> holds exactly when <code class="language-math math-inline">t(P_\lambda(T)\, w) \ge 0</code>; if <code class="language-math math-inline">V_\lambda y_\lambda &#x3C; 0</code>, exactly when <code class="language-math math-inline">t(P_\lambda(T)\, w) \le 0</code>;</em></li>
+<li><em>on <code class="language-math math-inline">H_3(q)</code>, with <code class="language-math math-inline">q</code> a unit and <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code>, the full twist <code class="language-math math-inline">\Delta^2 = (\sigma_0\sigma_1)^3</code> acts on the <code class="language-math math-inline">q</code>-antisymmetriser <code class="language-math math-inline">e</code> of <a href="../../../../../en/quantum-observable-universe/#prop:photons-cannot-hear-tl-kernel">the Temperley–Lieb kernel</a> by <code class="language-math math-inline">q^{-6}</code>.</em></li>
+</ol>
+<p><strong>Proof.</strong> The whole argument is that a central element with a scalar on each block can be read one block at a time. If <code class="language-math math-inline">Tv = cv</code> then <code class="language-math math-inline">T^n v = c^n v</code>, so any polynomial <code class="language-math math-inline">p</code> has <code class="language-math math-inline">p(T)v = p(c)v</code>. Writing <code class="language-math math-inline">1 = \sum_\lambda e_\lambda</code> and applying this to each <code class="language-math math-inline">e_\lambda</code> gives the first half of item 1. The polynomial <code class="language-math math-inline">P_\lambda</code> has a root at every <code class="language-math math-inline">c_\mu</code> with <code class="language-math math-inline">\mu \neq \lambda</code>, so only the <code class="language-math math-inline">\lambda</code> term survives, with value <code class="language-math math-inline">V_\lambda</code>; this is Lagrange interpolation with the denominator kept as a factor, so nothing is divided.</p>
+<p>For item 2, substitute <code class="language-math math-inline">P_\lambda(T) = V_\lambda e_\lambda</code>. The trace is <code class="language-math math-inline">R</code>-linear, so <code class="language-math math-inline">V_\lambda</code> comes out, and <a href="../../../../../en/quantum-observable-universe/#prop:live-blocks-audible">the live-block proposition</a> (item 1 there) says the trace hears <code class="language-math math-inline">e_\lambda w</code> only through <code class="language-math math-inline">y_\lambda \chi_\lambda(w)</code>. Item 3 is item 2 divided through by the sign of <code class="language-math math-inline">V_\lambda y_\lambda</code>: multiplying by a positive element preserves and reflects <code class="language-math math-inline">\ge 0</code>, and multiplying by a negative one reverses it. For item 4, each generator acts on <code class="language-math math-inline">e</code> by <code class="language-math math-inline">-q^{-1}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:photons-cannot-hear-tl-kernel">Temperley–Lieb kernel</a>, item 1), and <code class="language-math math-inline">(\sigma_0\sigma_1)^3</code> is a product of six generators, so it acts by <code class="language-math math-inline">(-q^{-1})^6 = q^{-6}</code>. <code class="language-math math-inline">\square</code></p>
+<p>So every confinement constraint is a sign condition on one Markov trace, taken of a polynomial in the full twist times the word; nothing else about the block is needed. The data are ribbon data: the twist scalars <code class="language-math math-inline">c_\lambda</code> come from the <a href="../../../../../en/quantum-observable-universe/#prop:full-twist-twists">ribbon twist</a>, which gives <code class="language-math math-inline">\Delta^2</code> the scalar <code class="language-math math-inline">\theta_D\theta_V^{-3}</code> on the block of <code class="language-math math-inline">D</code>, and the weights <code class="language-math math-inline">y_\lambda</code> come from the Markov trace.</p>
+<p>On <code class="language-math math-inline">H_3(q)</code> the three blocks <code class="language-math math-inline">(3)</code>, <code class="language-math math-inline">(2,1)</code>, <code class="language-math math-inline">(1,1,1)</code> have twist scalars <code class="language-math math-inline">q^6</code>, <code class="language-math math-inline">1</code> and <code class="language-math math-inline">q^{-6}</code> (the last is item 4; the other two are cited <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>). The middle block has <code class="language-math math-inline">P_{(2,1)}(X) = (X - q^6)(X - q^{-6})</code> and <code class="language-math math-inline">V_{(2,1)} = (1 - q^6)(1 - q^{-6}) = -(q^3 - q^{-3})^2</code>. Over an ordered field with <code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">q \neq 1</code> this is negative, and at the <a href="../../../../../en/quantum-observable-universe/#prop:gamma-gamma-endpoint-selection">two-row weights</a> <code class="language-math math-inline">y_{(2,1)} > 0</code>. So the reading-3 constraint on the live block <code class="language-math math-inline">(2,1)</code> reads</p>
+<pre><code class="language-math math-display">  \chi_{(2,1)}(w) \ge 0
+  \quad\Longleftrightarrow\quad
+  t\bigl((\Delta^2 - q^6)(\Delta^2 - q^{-6})\, w\bigr) \;\le\; 0 .</code></pre>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/twist-block-constraints.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/twist-block-constraints.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:twist-block-constraints</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The confinement constraints are twist–trace inequalities</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-live-blocks-audible</li><li>papers/quantum-observable-universe/blocks/prop-full-twist-twists</li><li>papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel</li><li>papers/quantum-observable-universe/blocks/prop-gamma-gamma-endpoint-selection</li><li>papers/quantum-observable-universe/blocks/def-confined-particle</li></ul></dd>
+<dt>cites</dt><dd>references/wenzl1988</dd>
+<dt>tags</dt><dd><ul><li>confinement</li><li>ilp</li><li>full-twist</li><li>ribbon</li><li>markov-trace</li><li>wedderburn-blocks</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.TwistBlockConstraints.twist_trace_constraint</dd>
+<dt>text</dt><dd>twist-block-constraints.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

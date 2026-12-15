@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "niq9",
+  "dcterms:title": "Session: Prove Lean sorry stubs Batch 10",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T04:30:32Z",
+  "dcterms:modified": "2026-06-24T04:32:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/niq9--session-prove-lean-sorry-stubs-batch-10.md"
+  },
+  "dcterms:description": ""
+}

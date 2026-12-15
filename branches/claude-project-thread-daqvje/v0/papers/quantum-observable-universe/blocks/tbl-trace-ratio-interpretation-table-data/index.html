@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tbl:trace-ratio-interpretation-table-data</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-trace-ratio-interpretation-table-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:trace-ratio-interpretation-table-data",
+  "kind": "table",
+  "title": "Trace ratio per affected generator: six verification nuclei",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-trace-ratio-interpretation"
+  ],
+  "tags": [
+    "markov-trace",
+    "half-life",
+    "verification-nuclei"
+  ],
+  "text": "trace-ratio-interpretation-table-data.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/tbl-trace-ratio-interpretation-table-data/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>tbl:trace-ratio-interpretation-table-data</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/tbl-trace-ratio-interpretation-table-data</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#tbl:trace-ratio-interpretation-table-data">en/quantum-observable-universe/#tbl:trace-ratio-interpretation-table-data</a>.</p>
+<section class="fa-node-text">
+<div class="fa-numbered fa-numbered-table" markdown="1">
+<p><strong>Table 282.</strong> <em>Trace ratio per affected generator: six verification nuclei</em> <a href="../../../../../en/quantum-observable-universe/#tbl:trace-ratio-interpretation-table-data" class="block-anchor" aria-label="Link to Table 282" title="Link to Table 282"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+<table>
+<thead>
+<tr>
+<th><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">Nucleus</a></th>
+<th align="center">Affected gens</th>
+<th align="right"><code class="language-math math-inline">\prod \lvert\hat{V}^{\mathrm{par}}/\hat{V}^{\mathrm{dau}}\rvert</code></th>
+<th align="right"><code class="language-math math-inline">\lvert\mathcal{M}_q\rvert^2</code> rel.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">{}^{3}\mathrm{H}</code></td>
+<td align="center"><code class="language-math math-inline">\sigma_0, \sigma_1</code></td>
+<td align="right"><code class="language-math math-inline">1.09</code></td>
+<td align="right"><code class="language-math math-inline">1.00</code> (ref)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{14}\mathrm{C}</code></td>
+<td align="center"><code class="language-math math-inline">\sigma_0</code>--<code class="language-math math-inline">\sigma_6</code></td>
+<td align="right"><code class="language-math math-inline">1.72</code></td>
+<td align="right"><code class="language-math math-inline">2.47</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{60}\mathrm{Co}</code></td>
+<td align="center"><code class="language-math math-inline">\sigma_0</code>--<code class="language-math math-inline">\sigma_{27}</code></td>
+<td align="right"><code class="language-math math-inline">41.3</code></td>
+<td align="right"><code class="language-math math-inline">1{,}432</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{90}\mathrm{Sr}</code></td>
+<td align="center"><code class="language-math math-inline">\sigma_0</code>--<code class="language-math math-inline">\sigma_{38}</code></td>
+<td align="right"><code class="language-math math-inline">175</code></td>
+<td align="right"><code class="language-math math-inline">25{,}610</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{137}\mathrm{Cs}</code></td>
+<td align="center"><code class="language-math math-inline">\sigma_0</code>--<code class="language-math math-inline">\sigma_{55}</code></td>
+<td align="right"><code class="language-math math-inline">3{,}106</code></td>
+<td align="right"><code class="language-math math-inline">8.1 \times 10^6</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{210}\mathrm{Bi}</code></td>
+<td align="center"><code class="language-math math-inline">\sigma_0</code>--<code class="language-math math-inline">\sigma_{83}</code></td>
+<td align="right"><code class="language-math math-inline">271{,}454</code></td>
+<td align="right"><code class="language-math math-inline">6.2 \times 10^{10}</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Computational results for the trace ratio <code class="language-math math-inline">\hat{V}^{\mathrm{par}} / \hat{V}^{\mathrm{dau}}</code> across the six verification nuclei (<code class="language-math math-inline">{}^{3}\mathrm{H}</code>, <code class="language-math math-inline">{}^{14}\mathrm{C}</code>, <code class="language-math math-inline">{}^{60}\mathrm{Co}</code>, <code class="language-math math-inline">{}^{90}\mathrm{Sr}</code>, <code class="language-math math-inline">{}^{137}\mathrm{Cs}</code>, <code class="language-math math-inline">{}^{210}\mathrm{Bi}</code>), showing the squared topological matrix element <code class="language-math math-inline">|\mathcal{M}_q|^2</code> spans 10 orders of magnitude.</em></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/trace-ratio-interpretation-table-data.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/trace-ratio-interpretation-table-data.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Table</code> <code>doco:Table</code></p>
+<dl>
+<dt>label</dt><dd>tbl:trace-ratio-interpretation-table-data</dd>
+<dt>kind</dt><dd>table</dd>
+<dt>title</dt><dd>Trace ratio per affected generator: six verification nuclei</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-trace-ratio-interpretation</dd>
+<dt>tags</dt><dd><ul><li>markov-trace</li><li>half-life</li><li>verification-nuclei</li></ul></dd>
+<dt>text</dt><dd>trace-ratio-interpretation-table-data.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

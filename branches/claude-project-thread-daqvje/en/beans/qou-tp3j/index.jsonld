@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tp3j",
+  "dcterms:title": "Remark interpreting [chlouveraki2016-hdr] at qou:QOU.MassTheory.wenzl_bridge_applicability_qou",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:23Z",
+  "dcterms:modified": "2026-11-24T13:03:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aqfj/",
+    "dcterms:identifier": "qou-aqfj",
+    "dcterms:title": "Remark-interpreting queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tp3j--remark-interpreting-chlouveraki2016-hdr-at-qouqoum.md"
+  },
+  "dcterms:description": "The Lean -- Ref: at wenzl-bridge-applicability-qou.lean:82/:106 cites 'HDR Theorem 6.20' without noting that the printed theorem is for Yokonuma-Hecke Y_{d,n}(q) and that the Hecke uniqueness used here is its d=1 case. Record the specialisation so a reader does not have to re-derive it from the PDF.\n\n**From the source**\n- Thm 6.20 — Unique linear Markov trace on the Yokonuma-Hecke tower Y_{d,n}(q) fixed by cyclicity, normalisation and the Markov/framing rules; at d=1 it is the Ocneanu trace on H_n(q).\n  Use here: Backs the uniqueness hypothesis MarkovTraceFamilyOneDim that wenzl_bridge_applicability_qou consumes; the d=1 sentence is the exact Hecke specialisation the corpus needs.\n\nSource: `library/hdr/HDR.pdf` (`chlouveraki2016-hdr`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-22 — fixed in PR #9116: wenzl-bridge-applicability-qou: HDR Thm 6.20 Ref lines now say it is the Y_{d,n}(q) statement, with the d=1 Ocneanu-trace case.\n\nSession: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): wenzl-bridge-applicability-qou updated to specify [chlouveraki2016-hdr] Thm 6.20 is Y_{d,n}(q) applied at d=1 in merged PR #9116 (5b2931ddbcb / 3885f1e31ec)."
+}

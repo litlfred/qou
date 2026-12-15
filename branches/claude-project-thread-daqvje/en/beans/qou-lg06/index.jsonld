@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lg06",
+  "dcterms:title": "LG-6: Nuclear Interactions (19) & Predicted Spectra (20) Semantic Lean Upgrades (39 blocks)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T19:55:00Z",
+  "dcterms:modified": "2026-11-19T19:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lg99/",
+    "dcterms:identifier": "qou-lg99",
+    "dcterms:title": "Epic: Corpus-Wide Semantic Lean Gap Elimination (351 flagged provable blocks + 5 conjecture refs across LG-1..LG-8)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lg06--lg-6-nuclear-interactions-19-predicted-spectra-20-se.md"
+  },
+  "dcterms:description": "Upgrade the 39 flagged `.lean` files in `nuclear-interactions/` and `predicted-spectra/` (`beta-stability`, `confinement-frobenius-reciprocity`, `alpha-em-shift-multiplicative-chain`, `baryon-product-from-alt`, `categorical-neutron-exists`, `gamma-gamma-generates-particles`, `breit-wheeler-pair-production`, etc.)."
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gqou-multiindex-transfer-and-quantum-pressure-unification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gqou-multiindex-transfer-and-quantum-pressure-unification",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-identities",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "transfer-matrix",
+    "quantum-pressure"
+  ],
+  "text": "gqou-multiindex-transfer-and-quantum-pressure-unification-proof.md",
+  "provenance": "authored"
+}

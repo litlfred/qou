@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:flavor-split-habiro-derivation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-flavor-split-habiro-derivation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:flavor-split-habiro-derivation",
+  "kind": "conjecture",
+  "title": "Habiro element for the flavor split $\\mathfrak{m}_{\\mathfrak{n}} - \\mathfrak{m}_{\\mathfrak{p}}$ via the $H_4$ alternating channel",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-neutron-proton-splitting",
+    "papers/quantum-observable-universe/blocks/prop-alpha-em-habiro-bar-involution"
+  ],
+  "tags": [
+    "flavor-split",
+    "delta-pn",
+    "habiro-element",
+    "hopf-antipode",
+    "h4-alternating-channel",
+    "wenzl-weight",
+    "near-match",
+    "open-conjecture"
+  ],
+  "leanRef": "qou:QOU.FlavorSplit.topological_flavor_split",
+  "text": "flavor-split-habiro-derivation.md",
+  "leanSource": "flavor-split-habiro-derivation.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-flavor-split-habiro-derivation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:flavor-split-habiro-derivation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-flavor-split-habiro-derivation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:flavor-split-habiro-derivation">en/quantum-observable-universe/#conj:flavor-split-habiro-derivation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Habiro element for the flavor split <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}}</code> via the <code class="language-math math-inline">H_4</code> alternating channel.</strong> <em>The residual of the nucleon flavor split <code class="language-math math-inline">\Delta_{pn}</code> against its baseline coupling closes multiplicatively through the alternating channel of <code class="language-math math-inline">H_4(q)</code>: the weak two-vertex insertion, weighted by the alternating quantum dimension <code class="language-math math-inline">1/[4]_q!</code>, refines the baseline as</em></p>
+<pre><code class="language-math math-display">  X_{\mathrm{exact}}(q) \;=\; X_{\mathrm{baseline}}(q) \cdot
+  \Bigl[\, 1 + \mathcal{O}\!\bigl(h^{2}/[4]_q!\bigr) \,\Bigr],
+  \qquad h = q - q^{-1},</code></pre>
+<p><em>in structural parallel with the <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> refinement <code class="language-math math-inline">[2]_q\,(1 - h^{2}\alpha)</code>.</em></p>
+<p>The goal is to derive structurally, rather than merely evaluate numerically, the residual for the nucleon flavor split, treating the weak <code class="language-math math-inline">\beta</code>-decay insertion the same way the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">photon</a> vertex is treated in the <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> derivation (<a href="../../../../../en/quantum-observable-universe/#prop:alpha-em-habiro-bar-involution"><code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> Habiro element</a>).</p>
+<h2>Topological parity and the Hopf antipode</h2>
+<p>The proton (<code class="language-math math-inline">uud</code>) and neutron (<code class="language-math math-inline">udd</code>) differ topologically by a single crossing reversal, which corresponds to the Hopf antipode <code class="language-math math-inline">S(T_w) = T_{w^{-1}}</code> in the Hecke algebra <code class="language-math math-inline">H_n(q)</code>. The mass difference is driven by the trace difference <code class="language-math math-inline">\mathrm{tr}_M(T_{w^{-1}}) - \mathrm{tr}_M(T_w)</code>. For the 3-strand nucleon braid word <code class="language-math math-inline">\sigma_1^{3}</code>, the crossing reversal evaluates algebraically as</p>
+<pre><code class="language-math math-display">  \sigma_1^{3} - \sigma_1^{-3}
+  \;=\;
+  \bigl((h^{2}+1)\,\sigma_1 + h\bigr) - \bigl((1+h^{2})\,\sigma_1 - 2h - h^{3}\bigr)
+  \;=\;
+  3h + h^{3}
+  \;=\;
+  q^{3} - q^{-3}.</code></pre>
+<p>The bare topological difference is thus a central scalar: the chiral <code class="language-math math-inline">\sigma_1</code> terms cancel identically, leaving exactly <code class="language-math math-inline">q^{3} - q^{-3} = h\,(h^{2}+3)</code>. This identity is exact algebra over any commutative ring containing the Hecke data.</p>
+<h2>The <code class="language-math math-inline">X(q)</code> baseline coupling</h2>
+<p>The empirical flavor split is the fractional difference</p>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{target}} \;=\; \frac{\mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}}}{(\mathfrak{m}_{\mathfrak{p}} + \mathfrak{m}_{\mathfrak{n}})/2} \;\approx\; 0.00137748 .</code></pre>
+<p>The baseline topological coupling evaluated at <code class="language-math math-inline">q_0</code>,</p>
+<pre><code class="language-math math-display">  X_{\mathrm{baseline}}(q) \;=\; \frac{(q-1)^{2}\,(1 - q^{-4})}{3} \;\approx\; 0.00137571 ,</code></pre>
+<p>is a structured near-match, not a derived closed form: it reproduces the target to a residual of <code class="language-math math-inline">\approx 1.76 \times 10^{-6}</code> absolute (<code class="language-math math-inline">\approx 0.128\%</code> relative), and its status is that of a candidate whose categorical derivation is open.</p>
+<h2>The conjectured <code class="language-math math-inline">X(q)</code> Habiro element</h2>
+<p>In the <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code> case, the <code class="language-math math-inline">\mathcal{O}(\alpha^{2})</code> residual <code class="language-math math-inline">(1 - h^{2}\alpha)</code> arises by projecting the two-vertex insertion onto the fully antisymmetric (singlet) photon-exchange channel, whose <code class="language-math math-inline">\sigma_i</code> eigenvalue is <code class="language-math math-inline">-q^{-1}</code>. The conjecture transports this mechanism to the weak <code class="language-math math-inline">\beta</code>-decay flavor split:</p>
+<ol>
+<li>The <code class="language-math math-inline">W</code>-boson interaction involves four fermion strands (matter strand and neutrino strand), placing the evaluation at <code class="language-math math-inline">H_4(q)</code>.</li>
+<li>The weak interaction is strictly left-handed, so it projects onto the fully alternating channel of <code class="language-math math-inline">H_4</code>, the sign-block partition <code class="language-math math-inline">(1^{4}) = (1,1,1,1)</code>.</li>
+<li>The Wenzl projector weight for this Wedderburn block is <code class="language-math math-inline">W_{(1^{4})} = 1/[4]_q!</code>.</li>
+</ol>
+<p>In the alternating channel the generator acts by its sign eigenvalue <code class="language-math math-inline">-q^{-1}</code>, so the crossing-reversed two-vertex insertion <code class="language-math math-inline">\sigma_i^{-2}</code> evaluates to <code class="language-math math-inline">(-q^{-1})^{-2} = q^{2}</code>, and the exact expansion <code class="language-math math-inline">q^{2} = 1 + h\,q</code> plays the role that <code class="language-math math-inline">q^{-2} = 1 - h\,q^{-1}</code> plays in the photon singlet channel. Weighted by the alternating quantum dimension <code class="language-math math-inline">1/[4]_q!</code> and combined with the crossing energy, this is conjectured to produce the multiplicative refinement displayed above, identifying the <code class="language-math math-inline">\approx 1.76 \times 10^{-6}</code> residual as the weak-force analog of the Schwinger <code class="language-math math-inline">(1 - h^{2}\alpha)</code> term.</p>
+<p>The exact categorical polynomial for the <code class="language-math math-inline">H_4</code> alternating projection — the step that would turn the refinement factor from an order-of-magnitude bracket into a closed form — remains open.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/flavor-split-habiro-derivation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/flavor-split-habiro-derivation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:flavor-split-habiro-derivation</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Habiro element for the flavor split $\mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}}$ via the $H_4$ alternating channel</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-neutron-proton-splitting</li><li>papers/quantum-observable-universe/blocks/prop-alpha-em-habiro-bar-involution</li></ul></dd>
+<dt>tags</dt><dd><ul><li>flavor-split</li><li>delta-pn</li><li>habiro-element</li><li>hopf-antipode</li><li>h4-alternating-channel</li><li>wenzl-weight</li><li>near-match</li><li>open-conjecture</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FlavorSplit.topological_flavor_split</dd>
+<dt>text</dt><dd>flavor-split-habiro-derivation.md</dd>
+<dt>leanSource</dt><dd>flavor-split-habiro-derivation.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

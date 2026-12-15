@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-fold-level-ladder-how-it-fits",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fold-level-ladder-how-it-fits",
+  "kind": "remark",
+  "title": "The Fermi gas, the fold ladder and the Casimir together",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fold-level-ladder-scaling",
+    "papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-fold-level-ladder-scaling",
+  "tags": [
+    "nuclear-binding",
+    "symmetry-energy",
+    "fold-level",
+    "interpretation"
+  ],
+  "text": "fold-level-ladder-how-it-fits.md",
+  "provenance": "authored"
+}

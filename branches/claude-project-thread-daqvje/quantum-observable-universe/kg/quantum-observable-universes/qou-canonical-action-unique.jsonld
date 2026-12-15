@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-qou-canonical-action-unique",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:qou-canonical-action-unique",
+  "kind": "conjecture",
+  "title": "Uniqueness of the canonical action up to a scalar",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
+    "papers/quantum-observable-universe/blocks/sec-categorical-action-notation"
+  ],
+  "tags": [
+    "action",
+    "canonical",
+    "uniqueness",
+    "normalisation",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.qou_canonical_action_unique_up_to_scalar",
+  "text": "qou-canonical-action-unique.md",
+  "provenance": "authored"
+}

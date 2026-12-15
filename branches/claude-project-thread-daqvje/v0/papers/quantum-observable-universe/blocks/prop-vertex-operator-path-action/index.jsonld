@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vertex-operator-path-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vertex-operator-path-action",
+  "kind": "proposition",
+  "title": "The vertex operator on the Bratteli graph: modes act level by level, with Markov weights on the edges",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-operator-path-action"
+  ],
+  "cites": [
+    "references/goodman-delaharpe-jones1989",
+    "references/wenzl1988",
+    "references/murphy1992"
+  ],
+  "tags": [
+    "vertex-operator",
+    "bratteli-graph",
+    "tower-graph",
+    "conditional-expectation",
+    "quantum-dimension"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.mode_eq_left_mul",
+  "text": "vertex-operator-path-action.md",
+  "provenance": "authored"
+}

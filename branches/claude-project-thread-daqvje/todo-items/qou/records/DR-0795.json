@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0795",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The neutrino is the unknot with framing ±1: ν is the closure of σ₁ ∈ B₂ and ν̄ of σ₁⁻¹",
+  "decides": "How should the corpus state the neutrino's framing?",
+  "statement": "The neutrino is the unknot with framing ±1: ν is the closure of σ₁ ∈ B₂ and ν̄ of σ₁⁻¹. Both have twist Tw = 0 (charge twist) and writhe ±1, so framing Lk = Tw + Wr = ±1 distinguishes them.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "q0",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: unknot, framing ±1 (σ1^±1)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L105",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L105",
+      "quote": "A: unknot, framing ±1 (σ1^±1)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`def:neutrino-knot`, `def:antineutrino-knot`; audit `docs/audits/2026-12-07-neutron-static-reading.md` §Pass 11"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 105"
+    }
+  ],
+  "summary": "The neutrino is the unknot with framing ±1: ν is the closure of σ₁ ∈ B₂ and ν̄ of σ₁⁻¹",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L105",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

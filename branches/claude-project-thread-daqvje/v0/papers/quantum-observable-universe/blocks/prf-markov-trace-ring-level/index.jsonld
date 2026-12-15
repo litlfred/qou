@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-trace-ring-level",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-trace-ring-level",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.MarkovTraceRingLevel.markov_trace_ring_level",
+  "text": "markov-trace-ring-level-proof.md",
+  "provenance": "authored"
+}

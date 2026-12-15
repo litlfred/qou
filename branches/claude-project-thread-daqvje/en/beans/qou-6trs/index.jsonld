@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6trs",
+  "dcterms:title": "GAP: QU axiom 3 (symmetric Frobenius) is prose-only — no Lean field",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T19:46:49Z",
+  "dcterms:modified": "2026-08-14T19:48:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6trs--gap-qu-axiom-3-symmetric-frobenius-is-prose-only-n.md"
+  },
+  "dcterms:description": ""
+}

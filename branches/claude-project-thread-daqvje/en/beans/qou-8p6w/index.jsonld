@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8p6w",
+  "dcterms:title": "Topological Mass Dilogarithm gap (tm_dilogarithm_evaluation.lean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-12T10:23:09Z",
+  "dcterms:modified": "2026-12-15T02:32:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p6w--topological-mass-dilogarithm-gap-tm-dilogarithm-ev.md"
+  },
+  "dcterms:description": "## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8308, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n\n## 2026-12-15 — checked against main's Lean (milestone drain qou-sfms, batch A, theme card 'lean' option A)\nQOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean has no sorry: the chart evaluation is the hypothesis field chart_eval of TmDivisorChartInputs, and the block is a conjecture (2026-11-21). The analytic input is still open; this stays as its tracking bean. Status unchanged.\nThread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua"
+}

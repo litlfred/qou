@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "adwr",
+  "dcterms:title": "Session: idle-backlog-drain — small Lean module drains + yaq1 triage",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-23T11:31:00Z",
+  "dcterms:modified": "2026-06-23T11:31:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/adwr--session-idle-backlog-drain-small-lean-module-drain.md"
+  },
+  "dcterms:description": ""
+}

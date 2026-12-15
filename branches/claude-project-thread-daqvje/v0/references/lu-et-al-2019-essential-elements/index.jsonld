@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lu-et-al-2019-essential-elements",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Essential elements for nuclear binding",
+  "dcterms:creator": [
+    "Lu, Bing-Nan",
+    "Li, Ning",
+    "Elhatisari, Serdar",
+    "Lee, Dean",
+    "Epelbaum, Evgeny",
+    "Meißner, Ulf-G."
+  ],
+  "dcterms:issued": "2019"
+}

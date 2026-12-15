@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ougq",
+  "dcterms:title": "SF11 follow-up: phase-scrambled Sabra comparison — isolate phase effect from triad-structure difference (the SF10 confound) (epic qou-a3n3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T04:08:07Z",
+  "dcterms:modified": "2026-08-15T10:17:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ougq--sf11-follow-up-phase-scrambled-sabra-comparison-is.md"
+  },
+  "dcterms:description": ""
+}

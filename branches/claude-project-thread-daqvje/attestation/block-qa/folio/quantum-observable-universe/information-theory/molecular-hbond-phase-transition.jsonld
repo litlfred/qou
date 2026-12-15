@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-daqvje",
+    "sha": "052e97653df859c28eea7dccebd28939ee9d2605",
+    "pr": "claude/project-thread-daqvje",
+    "run": "49532725402"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition (folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

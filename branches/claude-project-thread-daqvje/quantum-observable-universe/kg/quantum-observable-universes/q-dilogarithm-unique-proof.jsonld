@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-dilogarithm-unique-argument",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-dilogarithm-unique-argument",
+  "kind": "remark",
+  "title": "Uniqueness of the $q$-dilogarithm evaluation from the rank-one claim",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-q-dilogarithm-unique"
+  ],
+  "tags": [
+    "partial-results",
+    "conjecture-support"
+  ],
+  "text": "q-dilogarithm-unique-proof.md",
+  "provenance": "authored"
+}

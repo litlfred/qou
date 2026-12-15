@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-theorem",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:drinfeld-kohno-theorem",
+  "kind": "proposition",
+  "title": "The Drinfeld--Kohno theorem: the monodromy of the Knizhnik--Zamolodchikov connection is the $R$-matrix representation",
+  "cites": [
+    "references/kohno1987",
+    "references/drinfeld1990",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "drinfeld-kohno",
+    "kz-connection",
+    "monodromy",
+    "r-matrix",
+    "classical"
+  ],
+  "text": "drinfeld-kohno-theorem.md",
+  "provenance": "authored"
+}

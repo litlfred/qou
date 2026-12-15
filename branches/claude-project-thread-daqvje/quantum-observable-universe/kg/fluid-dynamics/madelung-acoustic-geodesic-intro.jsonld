@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-madelung-acoustic-geodesic-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:madelung-acoustic-geodesic-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-half-twist-dihedral-framing-and-pion-sphere-ladder"
+  ],
+  "text": "madelung-acoustic-geodesic-intro.md",
+  "provenance": "authored"
+}

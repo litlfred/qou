@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mtower-q-base",
+  "kind": "proposition",
+  "title": "The $q$-base expansion of $\\mathrm{Li}_2^q$, the radial weights and the convention-D Markov parameter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
+  ],
+  "tags": [
+    "mass-tower",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.MtowerQBase.mtower_q_base",
+  "text": "mtower-q-base.md",
+  "provenance": "authored"
+}

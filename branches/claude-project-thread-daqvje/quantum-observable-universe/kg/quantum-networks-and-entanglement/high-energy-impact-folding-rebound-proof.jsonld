@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-high-energy-impact-folding-rebound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:high-energy-impact-folding-rebound",
+  "kind": "proof",
+  "title": "Proof of q-tetrahedron hinge Stokes cost, Rayleigh pleating stiffening, and two-stage fold-then-rebound",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
+  "text": "high-energy-impact-folding-rebound-proof.md",
+  "provenance": "authored"
+}
