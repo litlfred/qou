@@ -537,6 +537,7 @@ import QOU.BraidsAndKnots.ChiralTwistTransfer
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
 import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
 import QOU.BraidsAndKnots.ColorPairIsotypicDecomposition
+import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
 import QOU.BraidsAndKnots.ColourTubeMirrorReading
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
 import QOU.BraidsAndKnots.ConfinementLevel
@@ -1608,6 +1609,7 @@ import QOU.LiftingDescent.tm_eigenspace_decomp
 import QOU.LiftingDescent.tm_transient_localisation
 import QOU.LiftingDescent.weak_equiv_invariance
 import QOU.MassTheory.A3PrecisionOrderSeparation
+import QOU.MassTheory.KLBarMarkovRingFirst
 import QOU.MassTheory.A3UnitsConsistency
 import QOU.MassTheory.A4PrecisionOrderSeparation
 import QOU.MassTheory.ActiveSetDominance
@@ -2373,6 +2375,7 @@ import QOU.Nuclear.WritheNormalisation
 import QOU.Nuclear.YekutieliTrefoilDiscretization
 import QOU.Nuclear.Zeta4DescentCarrier
 import QOU.Observations.AngleStructureFeasibility
+import QOU.Observations.TorusLinkT2nConway
 import QOU.Observations.AppendixSurreals
 import QOU.Observations.AxisConvolutionOperator
 import QOU.Observations.AxisKashaevReading

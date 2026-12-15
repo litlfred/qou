@@ -211,7 +211,10 @@ def main() -> int:
                     f"t = {mp.nstr(t_stat, 4)} on 6 dof exceeds the 2.447 two-sided p=0.05 critical "
                     f"value, and a straight line has rms {mp.nstr(rms_about_line, 4)} against the "
                     f"mean's {mp.nstr(rms_dev, 4)}. At A=3 (0s q-Hankel) the ratio is {mp.nstr(ratio_at_A3, 4)}."))
-        out = wb.save()
+        import q_parameter as _qp  # anchor of every q this run read (qou-po7i)
+        _a = "muon" if _qp._anchor in ("ideal", "muon") else "proton"
+        out = wb.save({"q0Anchor": _a, "q0Value": _qp.Q_50_DIGIT_STR,
+                 "q0AnchorReason": "reads q through q_parameter"})
         print(f"\nWitness: {out}")
     return 0
 

@@ -23,7 +23,7 @@ per [`atom-word-mass-derivation`](#conj:atom-word-mass-derivation)
 §Algorithm step 3 (the joint-tower SDP solve that produces
 $\nu_{\mathrm{SDP}}$ as a non-negative integer multiplicity).
 
-## Evidence (two confirmed atoms)
+**Evidence (two confirmed atoms)**
 
 The identity is exact on the SDP-confirmed
 hyperbolic atoms (per
@@ -70,7 +70,7 @@ SDP framing is canonical. At the doubly-magic point the prefactor is an
 **empirical effective binding coefficient** ($\approx 1.89$, Coulomb-corrected
 $\approx 1.94$), not an integer categorical multiplicity.
 
-## Categorical home
+**Categorical home**
 
 This identity is of the **MacMahon-style partition-algebra** type.
 The Wedderburn multiplicity of $T_w$'s SDP solution is a
@@ -94,7 +94,7 @@ $H_n(q)$, so the identification of $\nu_{\mathrm{SDP}}$ as a
 partition-algebra count above is made here and is not supplied by
 it.
 
-## Conditional structure
+**Conditional structure**
 
 The conjecture is **conditional on the joint-tower SDP completeness**:
 i.e. the joint-tower SDP solver of
@@ -120,7 +120,7 @@ saturating projection whose dimension it is meant to be is not constructed
 here — so what it states is the positive-integrality of the prefactor and the
 binding formula it feeds, and nothing more.
 
-## Notation hazard resolved
+**Notation hazard resolved**
 
 Before the present convention, three distinct quantities used the symbol $\rho$
 in QOU compute and content (per
@@ -133,14 +133,14 @@ in QOU compute and content (per
 The present convention consolidates around the canonical $\nu_{\mathrm{SDP}}$ name,
 removing the third unnamed $\rho$.
 
-## Where $\nu_{\mathrm{SDP}}$ is used
+**Where $\nu_{\mathrm{SDP}}$ is used**
 
 - the atom assignment of the binding computation, which reads
   $\nu_{\mathrm{SDP}}$ and emits $B_{\mathrm{pred}} = \nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}(K)$
 - [`atom-word-mass-derivation`](#conj:atom-word-mass-derivation)
   §Algorithm step 3 — supplies $\nu_{\mathrm{SDP}}$ via joint-tower SDP
 
-## What remains open
+**What remains open**
 
 1. **${}^{4}\mathrm{He}$ resolved (negative).** The binding-arbiter probe
    found $\rho_F(⁴\mathrm{He}) \approx 1.889$ — not an integer, and no
@@ -159,7 +159,7 @@ removing the third unnamed $\rho$.
    $\nu_{\mathrm{SDP}} = 2$ across the α-cluster recursion would close
    the inheritance step.
 
-## Cross-references
+**Cross-references**
 
 - Underlying Kashaev–Murakami–Murakami volume conjecture:
   [`kashaev-volume-conjecture`](kashaev-volume-conjecture.md)

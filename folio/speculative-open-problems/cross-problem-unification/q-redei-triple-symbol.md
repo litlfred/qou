@@ -2,7 +2,7 @@ For coprime integers $p_1, p_2 \ge 2$, the continued fraction of $p_2/p_1$ is a 
 
 **Conjecture (speculative).** *There is a three-component link $\Lambda(p_1, p_2, p_3)$, constructed from the continued fractions of the three ratios of distinct odd primes $p_1, p_2, p_3$ by a rule fixed independently of the primes, such that an evaluation of its $\mathrm{SU}_q(2)$ (Jones--Kauffman) invariant at a root of unity recovers the Rédei triple symbol $[p_1, p_2, p_3]$ whenever that symbol is defined, and whose $q$-dependence away from that root refines it.*
 
-## Status and obstructions
+**Status and obstructions**
 
 In arithmetic topology a prime corresponds to a knot, the Legendre symbol to a linking number modulo $2$, and the Rédei symbol to Milnor's triple linking number, whose model is the Borromean rings. Kim's arithmetic Chern--Simons theory \cite{kim2020-arith-cs1} and the abelian arithmetic multi-prime entanglement entropy construction of Chung, Kim, Kim, Park, and Yoo \cite{chung-kim-kim-park-yoo2024}---the arithmetic counterpart of multi-boundary link entanglement in three-dimensional Chern--Simons gauge theory \cite{balasubramanian-fliss-leigh-parrikar2017}---use finite gauge groups; no quantum-group invariant of primes is known, so the conjecture is stated on the topological side only.
 

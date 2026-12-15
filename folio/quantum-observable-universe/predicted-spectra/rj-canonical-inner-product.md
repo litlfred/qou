@@ -1,6 +1,6 @@
 The Markov trace on the Iwahori–Hecke algebra $H_r(q)$ induces a canonical bilinear form on the representation ring $R(H_r(q))$ via Schur orthogonality. The form is degenerate, and it is an inner product on the span of the two-row classes.
 
-## Statement
+**Statement**
 
 *Let $H_r(q)$ be the Iwahori–Hecke algebra on $r$ strands with parameter $q \neq 0$ not a root of unity. Let $R(H_r(q)) = \bigoplus_{\lambda \vdash r} \mathbb{Z} \cdot [\lambda]$ be its representation ring.*
 

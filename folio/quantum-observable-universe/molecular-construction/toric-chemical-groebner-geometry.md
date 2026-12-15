@@ -1,6 +1,6 @@
 Because $\eta_2 \approx 1.77 \times 10^{-6} \ll 1$, Layer $\mathcal{L}_2$ nuclear cores remain invariant across ambient chemical transformations, reducing molecular reaction stoichiometry to integer lattice geometry and toric commutative algebra \cite{deloera-hemmecke-koeppe2013,craciun-dickenstein-shiu-sturmfels2009}.
 
-### Smith normal form, lattice saturation, and the toric test-set hierarchy
+**Smith normal form, lattice saturation, and the toric test-set hierarchy**
 
 Computing $\ker_{\mathbb{Z}}(A_{\mathrm{chem}})$ via Hermite or Smith normal form $U A_{\mathrm{chem}} V = \mathrm{diag}(d_1, \dots, d_r, 0, \dots, 0)$ yields a saturated free sublattice of $\mathbb{Z}^M$: even when invariant factors carry prime torsion in $\mathbb{Z}^E / A_{\mathrm{chem}}\mathbb{Z}^M$ (for instance $\mathrm{SNF}(A_{\mathrm{CHO}}) = \mathrm{diag}(1, 1, 2)$ owing to even hydrogen parity across $(\mathrm{C},\mathrm{H}_2,\mathrm{O}_2,\mathrm{CO},\mathrm{CO}_2,\mathrm{H}_2\mathrm{O},\mathrm{CH}_4)$), the kernel $\ker_{\mathbb{Z}}(A_{\mathrm{chem}})$ is torsion-free and generates the prime toric ideal
 
@@ -18,7 +18,7 @@ $$
   \bigl|\mathcal{G}(A_{\mathrm{CHO}})\bigr| = 33.
 $$
 
-### Zero-temperature Sturmfels–Thomas reduction and finite-temperature Birch equilibria
+**Zero-temperature Sturmfels–Thomas reduction and finite-temperature Birch equilibria**
 
 At $T \to 0$, minimizing molar enthalpy $h_f^\top u$ over the discrete stoichiometric fiber polytope $P_b \cap \mathbb{N}^M = \{u \in \mathbb{N}^M : A_{\mathrm{chem}} u = b\}$ reduces to monomial normal-form division modulo the $h_f$-oriented Gröbner test set \cite{sturmfels-thomas1997}. On the inventory $b = (2, 8, 4)^\top$ ($17$ feasible integer points in $P_b \cap \mathbb{N}^7$), unburned synthesis gas $u_0 = (0,4,1,2,0,0,0)$ ($2\,\mathrm{CO} + 4\,\mathrm{H}_2 + \mathrm{O}_2$) reduces confluently in three exothermic binomial rewrites to the unique integer-programming global minimum $u^* = (2,0,0,0,0,4,0)$ ($2\,\mathrm{C} + 4\,\mathrm{H}_2\mathrm{O}$).
 

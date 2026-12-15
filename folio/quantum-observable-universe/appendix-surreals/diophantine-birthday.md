@@ -8,7 +8,7 @@ to avoid collision with the surreal infinitesimal $\varepsilon =
 
 These are analytic statements about approximation rates. The surreal framework suggests a **direct algebraic shadow**. Algebraic and transcendental numbers distinguish themselves by the *birthday trajectory* of their sign sequences ([birthday grading](#def:birthday-grading)).
 
-## Setup
+**Setup**
 
 Every real number $\alpha \in \mathbb{R} \subset \mathbf{No}$ has a
 canonical sign sequence $s_\alpha : \alpha_{\mathrm{birth}} \to
@@ -25,7 +25,7 @@ $$
 
 This serves as the birthday analogue of the classical continued-fraction convergent sequence. Two regimes bracket the behaviour. A quadratic irrational has an eventually periodic continued fraction, limiting its birthday trajectory to logarithmic growth. In contrast, a Liouville number has unboundedly growing partial quotients, forcing a trajectory that climbs toward $\omega$.
 
-## Conjecture
+**Conjecture**
 
 **Conjecture (Algebraic-transcendental discrimination via birthday trajectory).**
 The birthday trajectory discriminates algebraic from transcendental numbers:
@@ -54,7 +54,7 @@ The birthday trajectory discriminates algebraic from transcendental numbers:
    algebraic); for transcendental $\alpha$, $a_j$ may grow
    unboundedly.
 
-## Naturality of the construction
+**Naturality of the construction**
 
 Surreal construction is *exactly* the continued-fraction-like
 recursive construction of reals:
@@ -71,7 +71,7 @@ measures it algebraically (via birthday trajectory).
 Both are studying the same
 object: **how efficiently rationals approach a real**.
 
-## Conjectural consequences
+**Conjectural consequences**
 
 1. **New proof strategy for Roth's theorem**: Roth's theorem
    becomes a statement about the birthday-growth rate of
@@ -94,7 +94,7 @@ object: **how efficiently rationals approach a real**.
    transcendental) has a specific birthday trajectory. If
    computable, this would *decide* its algebraic status.
 
-## Specialisation to QOU
+**Specialisation to QOU**
 
 The aether parameter $q_0$ is the observed aether value at the point of observation; it is extracted by a canonical categorical procedure (via fibre-functor rigidity, Tannaka-Krein, etc.) but its numerical value is empirical. The conjecture predicts:
 
@@ -117,7 +117,7 @@ Computing $q_0$'s actual birthday trajectory would:
 - decide its algebraic status (open in this paper);
 - give a birthday-based characterisation of the QOU aether.
 
-## Proof strategy
+**Proof strategy**
 
 **Reduction to continued fractions (provable now, modulo the
 algebraicity conjecture)**:
@@ -163,7 +163,7 @@ fraction $\leftrightarrow$ birthday bijection is established. The deep content
 (distinguishing algebraic from transcendental) depends on Roth's
 theorem, which is deep but classical.
 
-## Discussion
+**Discussion**
 
 **Open**, but the reduction to continued fractions is
 classical. The conjecture restates Roth / Liouville in

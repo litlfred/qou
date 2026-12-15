@@ -36,7 +36,7 @@ $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ —
 namely the three Wedderburn blocks (sym, std, alt) of
 $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderburn)).*
 
-## Allowed substitutions
+**Allowed substitutions**
 
 - $q_0$ is a canonical constant *only* via CAL-2; downstream compute
   must carry $q_0$ symbolically as long as possible and substitute
@@ -58,7 +58,7 @@ $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderbur
 - $m_e$ enters as the unique dimensional bridge from $\mathbb{Q}(q_0)$
   to MeV.
 
-## Forbidden substitutions
+**Forbidden substitutions**
 
 The framework forbids:
 
@@ -83,7 +83,7 @@ The framework forbids:
   and all nuclear binding energies must be derived from
   $\{m_e, q_0, m_{\pi^{\pm}}\}$, not introduced as inputs.
 
-## (Co)homological alignment
+**(Co)homological alignment**
 
 The Wedderburn-Artin decomposition
 $H_3(R, q) \cong M_1^{\mathrm{sym}} \oplus M_2^{\mathrm{std}} \oplus M_1^{\mathrm{alt}}$
@@ -109,6 +109,6 @@ number of calibrations would require deforming the categorical
 aether to a different on-shell quotient, which would no longer
 satisfy the QOU axioms.
 
-## Comparison with the Standard Model
+**Comparison with the Standard Model**
 
 How these three calibrations stand against the twenty-six free parameters of the Standard Model, and why a fourth calibration would falsify the framework, is explained in [calibration inputs](#rem:calibration-inputs).
