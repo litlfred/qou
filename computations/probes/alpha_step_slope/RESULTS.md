@@ -105,3 +105,30 @@ The q-weighted row fails worse: the weight [d]_q/d grows with the multiplet size
 
 **Reading.** The construction (shell step = removed orbitals minus smooth chemical potential)
 stands; the smoothing it inherited does not. Nothing is adopted.
+
+## 7. Stage S2: plateau Strutinsky (addendum 3; `stage_s2.py` → `stage-s2.json`)
+
+The plateau condition picks γ* = 1.0 ħω (order 6) and 0.9 ħω (order 4), both inside the grid. The
+closed forms match quadrature exactly at the check level. Shell energies are now negative at the
+magic numbers, as they should be: δE/ħω = −0.04, −0.53, −1.03, −1.31 at 28, 50, 82, 126 (order 6),
+so about −17 MeV for ²⁰⁸Pb (both species).
+
+| row | median | A < 150 | 150–209 | A ≥ 210 | Z, N ≤ 150 | N126 jump (AME 2.36) | Z82 jump (AME 2.40) |
+|---|---|---|---|---|---|---|---|
+| arm_4 | 18.44 % | 30.2 % | 24.2 % | 8.2 % | — | 3.11 | 4.21 |
+| S2 order 6, ordinary | 35.2 % | 68.8 % | 37.0 % | 22.7 % | 38.0 % | 3.28 | 5.52 |
+| S2 order 6, ordinary, no deformation step | 38.1 % | 77.8 % | 38.8 % | 23.3 % | 40.3 % | 3.52 | 5.97 |
+| S2 order 4, ordinary | 34.7 % | 65.3 % | 37.2 % | 22.6 % | 37.6 % | 3.29 | 5.55 |
+| S2 order 6, q-weighted | 298 % | 274 % | 320 % | 255 % | 307 % | 13.1 | −21.3 |
+
+**Reading.**
+- The plateau removes S1's drift (45 % → 35 %), and the result does not depend on the order (6
+  against 4 agree to 0.5 %). It is still worse than arm_4.
+- Every shell step tried, arm_4's table and both derived ones, overshoots the Z82 jump by about a
+  factor two (5.3–5.5 against 2.4 MeV) and N126 by 1.4. A spherical single-particle spectrum with
+  sharp occupations overstates the closure step. In the Strutinsky method that step is reduced by
+  the pairing correction δP: pairing smears the occupations across the gap. Deformation away from
+  the closures does the same.
+- The q-weighted row fails at every order. Weighting the levels by [2j+1]_q/(2j+1) is not a
+  workable reading of the shell trace.
+- Nothing is adopted.
