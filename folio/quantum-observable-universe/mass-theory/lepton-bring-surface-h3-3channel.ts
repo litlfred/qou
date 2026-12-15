@@ -13,6 +13,7 @@ export default conjecture({
     "conj:per-braid-mass-tower",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Owner card tap 19:34:42Z 2026-12-15, verbatim option \"Use the character a·h + 2b\" on \"Fix the standard term of the lepton H₃ formula how?\" (thread \"Prove the nuclear pole-order pullbacks\"). The standard term was z·a + b, the H₂ Markov trace, not a character; it is now the (2,1) character a·h + 2b = qⁿ + (−q⁻¹)ⁿ, proved for every n in the Lean (chi_std_pow, lepton_V_hat_eq_character_sum). The electron value is recomputed: 0.524 at the proton pin (was 0.586, which used the convention-C z). Still a conjecture: no block defines V̂_ℓ independently of the formula (bean qou-3d49)." },
     { kind: "status", date: "2026-11-30", body: "Owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\" (applied by the M_tower lead, cascade from conj:per-braid-mass-tower). Was conj:lepton-bring-surface-h3-3channel. CONJECTURE: no narrative proof; the lean.ref `lepton_V_hat_h3_3channel` is a definition, not a theorem (the file proves only the Hecke recursion `hecke_ab_correct` and the electron instance `lepton_V_hat_electron_formula`); no block defines $\\hat V^{\\mathrm{full}}_\\ell$ independently, so the evaluation is not proved against a definition; and it uses conj:per-braid-mass-tower. Bean: qou-3d49 (cascade)." },
     {
       kind: "status",
@@ -68,5 +69,6 @@ export default conjecture({
   cites: [
     "wenzl1988",
     "jones1987",
+    "hoefsmit1974",
   ],
 });
